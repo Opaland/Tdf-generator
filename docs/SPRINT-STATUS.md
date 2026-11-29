@@ -2156,6 +2156,16 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
+- [ ] Édition 1963 (routine quotidienne du 29/11/2026, tentative 1/10) :
+  aucune étape de 1963 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1963/`) ; 23 fichiers (1, 2a, 2b, 3 à 5,
+  6a, 6b, 7 à 21), md5 tous distincts, même format que 1964 (468 px de
+  large, km en italique, lisibles à l'agrandissement) ; 2b est le plan du
+  contre-la-montre de Jambes avec un profil sans km sous les noms.
+  Critères d'acceptation : ceux de 1964 ; la règle 4 précisée ne s'étend
+  à 1963 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; un km imprimé illisible reste non placé (APPRENTISSAGES
+  27) ; audit Mireille avant la PR, écarts restants en issue.
 - [x] Édition 1964 (routine quotidienne du 28/11/2026, tentative 1/10) :
   aucune étape de 1964 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1964/`) ; 25 fichiers (1, 2, 3a, 3b, 4
