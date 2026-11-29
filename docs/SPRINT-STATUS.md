@@ -410,6 +410,11 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 29/11 : **1963 verte** à la tentative 1/10 (bloquants de
+      l'audit corrigés ; écarts restants en issue #640) ; règle 4 précisée
+      rejouée sur 1977 (PR « Règle 4 : 1977 »). Édition prévue le 30/11 :
+      **1962**, tentative 1/10 (vérifier d'abord la source,
+      `1957_1966/1962/`) ; règle 4 : 1978.
     - État au 28/11 : **1964 verte** à la tentative 1/10 (bloquants de
       l'audit corrigés ; écarts restants en issue #636) ; règle 4 précisée
       rejouée sur 1976 (PR #635). Édition prévue le 29/11 : **1963**,
@@ -2156,7 +2161,7 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
-- [ ] Édition 1963 (routine quotidienne du 29/11/2026, tentative 1/10) :
+- [x] Édition 1963 (routine quotidienne du 29/11/2026, tentative 1/10) :
   aucune étape de 1963 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1963/`) ; 23 fichiers (1, 2a, 2b, 3 à 5,
   6a, 6b, 7 à 21), md5 tous distincts, même format que 1964 (468 px de
@@ -2166,6 +2171,14 @@ et côtes traversées avec leur kilomètre.
   à 1963 que si le compte des km imprimés multiples de 10 et de 5 montre
   le même motif ; un km imprimé illisible reste non placé (APPRENTISSAGES
   27) ; audit Mireille avant la PR, écarts restants en issue.
+  Fait : 23 étapes, 448 points dont 373 placés ; règle 4 précisée étendue
+  à 1963 (0 km imprimé multiple de 10 sur 331, 16 multiples de 5 ; le
+  contre-la-montre d'Arbois, gradué tous les 5 km, compte ses graduations
+  de 5) ; 2b et 6b sans km sous les noms (exception de la règle 4) ; étape
+  5 à rangée de km illisible, non contrôlable ; 17 étapes dans la
+  tolérance, 4 hors tolérance avec cause notée (2a, 6a, 7, 17), 0 tronçon
+  en voiture ; bloquants de l'audit Mireille corrigés (Poix, Gignod,
+  Beersel, Brissac, Revigny, Jallerange) ; écarts restants en issue #640.
 - [x] Édition 1964 (routine quotidienne du 28/11/2026, tentative 1/10) :
   aucune étape de 1964 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1964/`) ; 25 fichiers (1, 2, 3a, 3b, 4
