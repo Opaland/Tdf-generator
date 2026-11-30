@@ -77337,7 +77337,7 @@
        "label": "Chéraute",
        "km": 20,
        "kind": "ville",
-       "note": "237 m imprimés ; aucun km imprimé (graduation 20) ; mesuré ~18 ; colonne remesurée ≈ 20,1 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601) ; commune de Chéraute à 138 m (MNT) pour 237 imprimés, et à 9,2 km de Barcus pour 6,5 km de profil : non placé (règles 14 et 21)",
+       "note": "237 m imprimés ; aucun km imprimé (graduation 20) ; mesuré ~18 ; colonne remesurée ≈ 20,1 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601) ; commune de Chéraute à 138 m (MNT) pour 237 imprimés, et à 9,3 km de Barcus (placé à sa mairie) pour 6,5 km de profil : non placé (règles 7 et 11)",
        "confidence": "non-place"
       },
       {
@@ -78261,11 +78261,8 @@
        "label": "La Haie-Diot",
        "km": 30,
        "kind": "lieu-dit",
-       "note": "40 m imprimés ; aucun km imprimé (graduation 30) ; colonne remesurée ≈ 30,1 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601) ; maison isolée La Haie Diot (Nominatim) : à 4,3 km du Louroux-Béconnais pour 6,5, mais à 8,1 km de Candé pour 5,5 — km de Candé (35,5) ou de la graduation à revoir",
-       "lat": 47.53732,
-       "lon": -0.93849,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "40 m imprimés ; aucun km imprimé (graduation 30) ; colonne remesurée ≈ 30,1 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601) ; maison isolée La Haie Diot, seul lieu trouvé (recherche bornée), à 8,1 km de Candé pour 5,5 au profil alors que Le Louroux → Candé fait 12,0 km pour 12 : non placé (règles 7 et 11) (audit Mireille, 30/11/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Candé",
@@ -78570,8 +78567,8 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 29,
-      "suspect_legs": 2,
+      "legs": 28,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -79173,10 +79170,10 @@
        "label": "Quincampoix",
        "km": 10,
        "kind": "ville",
-       "note": "160 m imprimés ; aucun km imprimé (graduation 10) ; colonne remesurée ≈ 9,7 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601)",
-       "lat": 49.521,
-       "lon": 1.17464,
-       "how": "commune-ign",
+       "note": "160 m imprimés ; aucun km imprimé (graduation 10) ; colonne remesurée ≈ 9,7 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601) ; placé à la mairie de Quincampoix (Nominatim amenity=townhall) : le premier point était le centroïde administratif (règles 6 et 17) (audit Mireille, 30/11/2026)",
+       "lat": 49.5234855,
+       "lon": 1.1859667,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -79311,10 +79308,10 @@
        "label": "Coulonvillers",
        "km": 110,
        "kind": "ville",
-       "note": "110 m imprimés ; aucun km imprimé (graduation 110) ; colonne remesurée ≈ 110,0 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601)",
-       "lat": 50.14197,
-       "lon": 2.00663,
-       "how": "commune-ign",
+       "note": "110 m imprimés ; aucun km imprimé (graduation 110) ; colonne remesurée ≈ 110,0 au zoom, aucun km imprimé dessous (29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1963-1985 (règle 4 précisée, issue #601) ; placé à la mairie de Coulonvillers (Nominatim amenity=townhall) : le premier point était le centroïde IGN (règles 6 et 17) (audit Mireille, 30/11/2026)",
+       "lat": 50.141673,
+       "lon": 2.0079523,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -79514,11 +79511,11 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Rouen → Isneauville 7,3 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects : Les Essarts-Varimpré → Foucarmont (5 km au profil pour 5,6 à vol d'oiseau, hameau de Varimpré pris pour l'ancienne commune) ; Seclin → Wattignies (4 pour 5,1, points déjà aux mairies, km relus 214 et 218 : écart du profil) ; Hem → Roubaix (8,5 pour 4,2, circuit d'arrivée non imprimé). Hors tolérance (+5,8 %) depuis le rejeu de la règle 4 du 29/11/2026 (+3,4 % avant) : Quincampoix, posé sur la graduation 10, est à 16,0 km à vol d'oiseau de Saint-Martin-Osmonville pour 15 au profil, 18,2 km routés à vélo comme en voiture (18,1) — écart du profil sur ce tronçon, pas du routeur.",
+     "note": "Départ : Rouen → Isneauville 7,3 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects : Les Essarts-Varimpré → Foucarmont (5 km au profil pour 5,6 à vol d'oiseau, hameau de Varimpré pris pour l'ancienne commune) ; Seclin → Wattignies (4 pour 5,1, points déjà aux mairies, km relus 214 et 218 : écart du profil) ; Hem → Roubaix (8,5 pour 4,2, circuit d'arrivée non imprimé). Hors tolérance (+5,4 %) depuis le rejeu de la règle 4 du 29/11/2026 (+3,4 % avant), qui pose sur leur graduation Quincampoix (10), Martainneville (80) et Coulonvillers (110), placés à leur mairie : Blangy-sur-Bresle → Martainneville, 9,3 km à vol d'oiseau pour 8 au profil ; Coulonvillers → Longvillers, 6,0 pour 5 ; s'y ajoutent les tronçons déjà notés (Les Essarts-Varimpré → Foucarmont, Seclin → Wattignies, Hem → Roubaix) — écarts du profil, cause non établie.",
      "route_check": {
-      "routed_km": 251.3,
+      "routed_km": 250.3,
       "profile_km": 237.5,
-      "delta_pct": 5.8,
+      "delta_pct": 5.4,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
@@ -79762,7 +79759,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Charleroi imprimé deux fois : passage vers le km 174 (sans km imprimé) puis arrivée au km 192,5. Départ : Roubaix → Templeuve 9,3 km à vol d'oiseau pour 5,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (−10,1 %, −7,1 % depuis le rejeu de la règle 4 du 29/11/2026 qui place Montignies-sur-Sambre et le Bois de la Cambre) mais pas en voiture (−0,3 %, 186,2 km pour 186,8 avant ce rejeu) : le routeur vélo coupe au plus court, et la boucle autour de Charleroi n'est pas reconstituée (Marchienne-au-Pont → Lodelinsart 14,5 km au profil pour 4,6 à vol d'oiseau, Charleroi « passage » sans km). Aller-retour incertain de 2,5 km à Lodelinsart, Montignies-sur-Sambre (sans km imprimé) étant sauté.",
+     "note": "Charleroi imprimé deux fois : passage vers le km 174 (sans km imprimé) puis arrivée au km 192,5. Départ : Roubaix → Templeuve 9,3 km à vol d'oiseau pour 5,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (−10,1 %, −7,1 % depuis le rejeu de la règle 4 du 29/11/2026 qui place Montignies-sur-Sambre et le Bois de la Cambre) mais pas en voiture (−0,3 %, 186,2 km pour 186,8 avant ce rejeu) : le routeur vélo coupe au plus court, et la boucle autour de Charleroi n'est pas reconstituée (Marchienne-au-Pont → Lodelinsart 14,5 km au profil pour 4,6 à vol d'oiseau, Charleroi « passage » sans km). Montignies-sur-Sambre placé sur la graduation 180 (règle 4, 29/11/2026) : plus d'aller-retour à Lodelinsart ; Marchienne-au-Pont → Montignies, 6,4 km routés pour 9,5 au profil (boucle de Charleroi non reconstituée, Charleroi « passage » sans km).",
      "route_check": {
       "routed_km": 173.5,
       "profile_km": 186.8,
@@ -80176,7 +80173,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Tronçons suspects : Gex → Maconnex (4 km au profil pour 5,6 à vol d'oiseau) et Le Grand-Saconnex → Genève (2 pour 4,1) : écarts du profil ; Genève est placé dans la Vieille-Ville alors que les 376 m imprimés sont au niveau du lac (passage par les quais vraisemblable). Aller-retour incertain de 2,8 km vers Le Pasquier, Salins-les-Bains (sans km imprimé) étant sauté.",
+     "note": "Tronçons suspects : Gex → Maconnex (4 km au profil pour 5,6 à vol d'oiseau) et Le Grand-Saconnex → Genève (2 pour 4,1) : écarts du profil ; Genève est placé dans la Vieille-Ville alors que les 376 m imprimés sont au niveau du lac (passage par les quais vraisemblable). Salins-les-Bains placé sur la graduation 50 (règle 4, 29/11/2026) : plus d'aller-retour vers Le Pasquier.",
      "route_check": {
       "routed_km": 217,
       "profile_km": 216,
