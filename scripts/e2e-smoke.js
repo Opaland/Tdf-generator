@@ -107,7 +107,7 @@ async function main() {
       `/stage.html?id=${done.id}`, `/tour.html?id=${editions[0].id}`,
       '/edition.html?annee=1965&etape=11',
       '/passages.html?q=Galibier',
-      '/col.html?q=galibier', '/col.html?id=col-du-galibier',
+      '/col.html?q=galibier', '/col.html?id=col-galibier',
     ];
 
     // E2E_CHROMIUM : navigateur déjà installé dont la version ne correspond pas

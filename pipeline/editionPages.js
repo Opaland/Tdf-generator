@@ -226,57 +226,100 @@ function colSlug(name) {
   return foldName(name).replace(/ /g, '-') || 'col';
 }
 
+/** Clé de regroupement d'un col : nom comparable sans articles ni
+ * prépositions (« Col de Soulor » et « Col du Soulor », « Le Mont Ventoux »
+ * et « Mont Ventoux » : relecture adverse). */
+const COL_STOP = new Set(['de', 'du', 'des', 'd', 'l', 'la', 'le', 'les']);
+function colKey(label) {
+  return foldName(label).split(' ').filter((w) => w && !COL_STOP.has(w)).join(' ');
+}
+
 /** Index des cols et côtes des itinéraires curés (story 41.8) : une fiche
  * par col (nom et position), tous ses passages, et ce qu'il faut pour la
- * frise 1903 → dernière édition curée. Lecture seule. */
+ * frise 1903 → dernière édition curée. Lecture seule.
+ *
+ * Deux passes : les passages placés forment les fiches (même clé de nom à
+ * moins de COL_MERGE_KM) ; un passage sans position ne rejoint une fiche que
+ * si son nom n'en a qu'une, sinon il va dans une fiche « sans position »
+ * (rattacher au premier homonyme mettait une côte suisse sur une fiche
+ * normande : relecture adverse). Identifiant : le nom seul quand il est
+ * unique (sans articles : « col-galibier ») ; avec des homonymes, le nom suivi de la position de la fiche au
+ * dixième de degré (ou « sans-position ») — il ne dépend pas de l'ordre des
+ * éditions, que la curation de nouvelles années change. */
 function colsIndex(editions = readEditions()) {
   const years = Object.keys(editions).filter((y) => YEAR_RE.test(y)).sort();
-  const byKey = new Map();
-  const cols = [];
-  const slugs = new Map();
+  const entries = [];
+  let seq = 0;
   for (const y of years) {
     const st = editions[y].stages || {};
     for (const k of stageOrder(Object.keys(st))) {
       for (const t of st[k].towns || []) {
         if (t.kind !== 'col' && t.kind !== 'côte') continue;
-        const key = foldName(t.label);
+        const key = colKey(t.label);
         if (!key) continue;
-        const hasPos = Number.isFinite(t.lat) && Number.isFinite(t.lon);
-        if (!byKey.has(key)) byKey.set(key, []);
-        const same = byKey.get(key);
-        // Sans position, le passage rejoint la première fiche du même nom ;
-        // avec, la fiche dont la position de référence est à moins de
-        // COL_MERGE_KM, ou une fiche du même nom encore sans position.
-        let col = hasPos
-          ? same.find((c) => (c._ref ? distKm(c._ref[0], c._ref[1], t.lat, t.lon) <= COL_MERGE_KM : true))
-          : same[0];
-        if (!col) {
-          const base = colSlug(t.label);
-          const n = (slugs.get(base) || 0) + 1;
-          slugs.set(base, n);
-          col = { id: n === 1 ? base : `${base}-${n}`, name: t.label, kind: t.kind, passages: [], _ref: null };
-          same.push(col);
-          cols.push(col);
-        }
-        if (hasPos && !col._ref) col._ref = [t.lat, t.lon];
-        if (onMap(t) && col.lat === undefined) {
-          col.lat = Math.round(t.lat * 1e4) / 1e4;
-          col.lon = Math.round(t.lon * 1e4) / 1e4;
-        }
-        if (t.geocodeAs) col._village = true;
-        const note = t.note || '';
-        col.passages.push({
-          year: Number(y), stage: k, km: t.km, km_printed: kmIsPrinted(note),
-          altitude_m: printedAltitude(note), category: printedCategory(note),
-        });
+        entries.push({ y: Number(y), k, t, key, seq: seq++, hasPos: Number.isFinite(t.lat) && Number.isFinite(t.lon) });
       }
     }
   }
-  for (const c of cols) {
-    if (c.lat === undefined && c._village) c.at_village = true;
-    delete c._ref;
-    delete c._village;
+  const byKey = new Map();
+  const groups = [];
+  const join = (e, g) => {
+    g.items.push(e);
+    const { t } = e;
+    if (onMap(t) && g.lat === undefined) {
+      g.lat = Math.round(t.lat * 1e4) / 1e4;
+      g.lon = Math.round(t.lon * 1e4) / 1e4;
+    }
+    if (t.geocodeAs) g.village = true;
+  };
+  const make = (e, ref) => {
+    const g = { key: e.key, name: e.t.label, kind: e.t.kind, ref, items: [] };
+    if (!byKey.has(e.key)) byKey.set(e.key, []);
+    byKey.get(e.key).push(g);
+    groups.push(g);
+    return g;
+  };
+  for (const e of entries.filter((x) => x.hasPos)) {
+    const same = byKey.get(e.key) || [];
+    const g = same.find((c) => distKm(c.ref[0], c.ref[1], e.t.lat, e.t.lon) <= COL_MERGE_KM) || make(e, [e.t.lat, e.t.lon]);
+    join(e, g);
   }
+  const placedCount = new Map([...byKey].map(([k, v]) => [k, v.length]));
+  for (const e of entries.filter((x) => !x.hasPos)) {
+    const same = byKey.get(e.key) || [];
+    let g = placedCount.get(e.key) === 1 ? same[0] : same.find((c) => !c.ref);
+    if (!g) g = make(e, null);
+    join(e, g);
+  }
+  // Identifiants
+  const used = new Set();
+  for (const g of groups) {
+    // Clé sans articles : une variante de libellé (« Col de l'Izoard »,
+    // « Col d'Izoard ») ne change pas l'identifiant.
+    const base = g.key.replace(/ /g, '-');
+    let id = base;
+    if (byKey.get(g.key).length > 1) {
+      id = g.ref
+        ? `${base}-${String(Math.round(g.ref[0] * 10)).replace('-', 's')}-${String(Math.round(g.ref[1] * 10)).replace('-', 'o')}`
+        : `${base}-sans-position`;
+    }
+    let u = id;
+    for (let n = 2; used.has(u); n++) u = `${id}-${n}`;
+    used.add(u);
+    g.id = u;
+  }
+  const cols = groups.map((g) => {
+    g.items.sort((a, b) => a.seq - b.seq);
+    const c = { id: g.id, name: g.items[0].t.label, kind: g.kind, passages: [] };
+    if (g.lat !== undefined) { c.lat = g.lat; c.lon = g.lon; } else if (g.village) c.at_village = true;
+    c.passages = g.items.map(({ y, k, t }) => {
+      const note = t.note || '';
+      return { year: y, stage: k, km: t.km, km_printed: kmIsPrinted(note), altitude_m: printedAltitude(note), category: printedCategory(note) };
+    });
+    c._first = g.items[0].seq;
+    return c;
+  }).sort((a, b) => a._first - b._first);
+  for (const c of cols) delete c._first;
   const ys = years.map(Number);
   return { years: ys, first: FIRST_TOUR, last: ys.length ? ys[ys.length - 1] : FIRST_TOUR, no_tour: NO_TOUR, cols };
 }
@@ -284,5 +327,5 @@ function colsIndex(editions = readEditions()) {
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
   stageOrder, readEditions, editionPage, editionIndex, passagesIndex, distKm, MERGE_KM,
-  colsIndex, colSlug, foldName, NO_TOUR, COL_MERGE_KM,
+  colsIndex, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM,
 };

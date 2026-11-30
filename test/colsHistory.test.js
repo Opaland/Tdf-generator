@@ -38,10 +38,10 @@ const ED = {
 test('cols et côtes regroupés par nom (accents, casse) et position ; villes exclues', () => {
   const idx = ep.colsIndex(ED);
   assert.deepStrictEqual(idx.cols.map((c) => [c.id, c.name, c.passages.length]), [
-    ['col-du-tourmalet', 'Col du Tourmalet', 3],
-    ['col-d-aspin', "Col d'Aspin", 1],
-    ['cote-de-collat', 'Côte de Collat', 1],
-    ['cote-de-collat-2', 'Côte de Collat', 1],
+    ['col-tourmalet', 'Col du Tourmalet', 3],
+    ['col-aspin', "Col d'Aspin", 1],
+    ['cote-collat-452-36', 'Côte de Collat', 1],
+    ['cote-collat-440-10', 'Côte de Collat', 1],
   ]);
 });
 
@@ -72,7 +72,7 @@ test('frise : années curées, intervalle 1903 → dernière édition curée, an
   assert.deepStrictEqual(idx.no_tour, [1915, 1916, 1917, 1918, 1940, 1941, 1942, 1943, 1944, 1945, 1946]);
 });
 
-test('identifiant stable : minuscules ASCII, homonymes numérotés dans l’ordre d’apparition', () => {
+test('identifiant : minuscules ASCII', () => {
   assert.strictEqual(ep.colSlug("Côte d'Œuilly — Saint-Étienne"), 'cote-d-oeuilly-saint-etienne');
   assert.strictEqual(ep.colSlug('???'), 'col');
 });
@@ -86,8 +86,49 @@ test('données réelles : lues sans être réécrites, chaque passage pointe une
   const ids = new Set(idx.cols.map((c) => c.id));
   assert.strictEqual(ids.size, idx.cols.length, 'identifiants uniques');
   const eds = ep.readEditions();
-  for (const c of idx.cols.slice(0, 50)) {
+  for (const c of idx.cols) {
     for (const p of c.passages) assert.ok(eds[String(p.year)].stages[p.stage], `${c.id} ${p.year}/${p.stage}`);
   }
   assert.ok(idx.cols.some((c) => /galibier/i.test(c.name)));
+});
+
+// Relecture adverse : seuil, variantes de nom, homonymes sans position,
+// identifiants indépendants de l'ordre des éditions.
+const P = (label, lat, lon, extra = {}) => ({ label, km: 10, kind: 'col', lat, lon, ...extra });
+const one = (y, towns) => ({ [y]: { stages: { '1': { towns } } } });
+
+test('seuil de 5 km : à 3 km même fiche, à 8 km homonymes', () => {
+  // 0,027° de latitude ≈ 3 km ; 0,072° ≈ 8 km
+  const near = ep.colsIndex({ ...one(1970, [P('Col A', 45, 6)]), ...one(1971, [P('Col A', 45.027, 6)]) });
+  assert.strictEqual(near.cols.length, 1);
+  const far = ep.colsIndex({ ...one(1970, [P('Col A', 45, 6)]), ...one(1971, [P('Col A', 45.072, 6)]) });
+  assert.strictEqual(far.cols.length, 2);
+});
+
+test('variantes d’article et de préposition regroupées', () => {
+  const idx = ep.colsIndex({ ...one(1970, [P('Col du Soulor', 43, 0)]), ...one(1971, [P('Col de Soulor', 43, 0)]),
+    ...one(1972, [P('Le Mont Ventoux', 44.17, 5.28)]), ...one(1973, [P('Mont Ventoux', 44.17, 5.28)]) });
+  assert.deepStrictEqual(idx.cols.map((c) => [c.id, c.passages.length]), [['col-soulor', 2], ['mont-ventoux', 2]]);
+  assert.strictEqual(ep.colKey("Col de l'Izoard"), ep.colKey("Col d'Izoard"));
+});
+
+test('sans position : rejoint la fiche unique du nom, sinon une fiche « sans position »', () => {
+  const single = ep.colsIndex({ ...one(1970, [P('Côte X', 48, 0)]), ...one(1971, [{ label: 'Côte X', km: 5, kind: 'côte' }]) });
+  assert.deepStrictEqual(single.cols.map((c) => [c.id, c.passages.length]), [['cote-x', 2]]);
+  const homonyms = ep.colsIndex({ ...one(1970, [P('Côte X', 48, 0)]), ...one(1971, [P('Côte X', 46, 7)]),
+    ...one(1972, [{ label: 'Côte X', km: 5, kind: 'côte' }]) });
+  assert.deepStrictEqual(homonyms.cols.map((c) => [c.id, c.passages.map((p) => p.year)]),
+    [['cote-x-480-0', [1970]], ['cote-x-460-70', [1971]], ['cote-x-sans-position', [1972]]]);
+  assert.strictEqual(homonyms.cols[2].lat, undefined);
+});
+
+test('identifiants indépendants de l’ordre et des éditions ajoutées ; jamais en double', () => {
+  const a = { ...one(1966, [P('Côte B', 48.89, -0.49)]), ...one(1997, [P('Côte B', 45, 5)]), ...one(2005, [P('Côte B', 47.51, 2.71)]) };
+  const ids = ep.colsIndex(a).cols.map((c) => c.id);
+  const { 1966: _, ...without } = a;
+  const ids2 = ep.colsIndex(without).cols.map((c) => c.id);
+  assert.deepStrictEqual(ids2, ids.slice(1));
+  const dup = ep.colsIndex({ ...one(1970, [P('Col de X', 45, 6), P('Col de X 2', 46, 6)]), ...one(1971, [P('Col de X', 46, 6)]) });
+  const all = dup.cols.map((c) => c.id);
+  assert.strictEqual(new Set(all).size, all.length);
 });

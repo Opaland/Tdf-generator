@@ -10,7 +10,7 @@ const IDX = {
   years: [1962, 1963, 1970], first: 1903, last: 1970, no_tour: [1915, 1916, 1917, 1918, 1940, 1941, 1942, 1943, 1944, 1945, 1946],
   cols: [
     { id: 'cote-de-x', name: 'Côte de X', kind: 'côte', passages: [{ year: 1970, stage: '4', km: 12, km_printed: true, altitude_m: 300, category: null }] },
-    { id: 'col-du-galibier', name: 'Col du Galibier', kind: 'col', lat: 45.06, lon: 6.41, passages: [
+    { id: 'col-galibier', name: 'Col du Galibier', kind: 'col', lat: 45.06, lon: 6.41, passages: [
       { year: 1962, stage: '19', km: 98.5, km_printed: false, altitude_m: 2556, category: '1' },
       { year: 1963, stage: '17', km: 120, km_printed: true, altitude_m: 2645, category: 'HC' },
       { year: 1963, stage: '18', km: 3, km_printed: true, altitude_m: 2556, category: '1' },
@@ -19,8 +19,8 @@ const IDX = {
 };
 
 test('recherche : accents, casse, mot entier en tête ; tri par nombre de passages', () => {
-  assert.deepStrictEqual(C.search(IDX.cols, '').map((c) => c.id), ['col-du-galibier', 'cote-de-x']);
-  assert.deepStrictEqual(C.search(IDX.cols, 'GALIB').map((c) => c.id), ['col-du-galibier']);
+  assert.deepStrictEqual(C.search(IDX.cols, '').map((c) => c.id), ['col-galibier', 'cote-de-x']);
+  assert.deepStrictEqual(C.search(IDX.cols, 'GALIB').map((c) => c.id), ['col-galibier']);
   assert.deepStrictEqual(C.search(IDX.cols, 'cote').map((c) => c.id), ['cote-de-x']);
   assert.deepStrictEqual(C.search(IDX.cols, 'alibier'), []);
 });
@@ -55,7 +55,7 @@ test('altitudes imprimées : la plus fréquente d’abord ; lignes et passages �
   assert.deepStrictEqual(C.altitudes(IDX.cols[1]), [2556, 2645]);
   const row = C.rowHtml({ ...IDX.cols[1], name: '<b>X</b>' });
   assert.ok(row.includes('&lt;b&gt;X&lt;/b&gt;'));
-  assert.ok(row.includes('href="/col.html?id=col-du-galibier"'));
+  assert.ok(row.includes('href="/col.html?id=col-galibier"'));
   assert.ok(row.includes('<td>1962</td><td>1963</td>'));
   const p = C.passageHtml(IDX.cols[1].passages[1]);
   assert.ok(p.includes('href="/edition.html?annee=1963&amp;etape=17"'));
