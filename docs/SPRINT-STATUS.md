@@ -3885,6 +3885,28 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   Relecture adverse : 5 trouvailles corrigées (homonymes, doublons de
   position, « St », plafond de 500 lignes, tests).
 - [ ] 41.8 Fiches de cols et frise 1903 → aujourd'hui.
+  Précisé en ouvrant la story (issue #643, 30/11/2026). Critères :
+  - `npm run build:site` produit, sans réseau, `data/cols-history.json` :
+    chaque col ou côte des itinéraires curés, regroupé par nom (sans
+    accents ni casse) et position (au-delà de 5 km, homonymes séparés),
+    avec un identifiant stable, sa position quand il est placé à sa
+    position propre (pas une côte posée au village), et tous ses passages
+    (année, étape, km et s'il est imprimé, altitude et catégorie
+    imprimées) ; `GET /api/cols-history` sert le même index (test), lu
+    sans réécrire `stage_itineraries.json` ;
+  - l'index porte les années curées et l'intervalle de la frise : de 1903
+    à la dernière édition curée, années sans Tour (1915-1918, 1940-1946)
+    marquées ;
+  - `col.html` sans paramètre liste les cols (recherche par nom sans
+    accents ni casse, tri par nombre de passages) ; `col.html?id=…` montre
+    la fiche : nom, altitudes et catégories imprimées, carte si placé,
+    tableau des passages avec lien vers `edition.html?annee=…&etape=…`,
+    km « ≈ » quand il n'est pas imprimé ;
+  - la frise distingue, en texte et pas seulement en couleur : col franchi,
+    édition curée sans ce col, édition non curée, année sans Tour ; une
+    édition non curée n'est jamais présentée comme une absence ;
+  - lien dans la navigation ; e2e et axe sans violation ; aucun script en
+    ligne (CSP) ; attributions de carte comme ailleurs.
 - [ ] 41.9 Récits Claude : échantillon de 10 étapes curées (`--dry-run`,
   coût mesuré), puis lot complet si l'échantillon est conforme — bloqué
   tant que la clé `ANTHROPIC_API_KEY` n'est pas fournie.
