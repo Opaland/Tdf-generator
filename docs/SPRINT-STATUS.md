@@ -2097,7 +2097,7 @@ et côtes traversées avec leur kilomètre.
   contrôle BRouter sans aller-retour nouveau, causes des écarts mises à
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
-    [x] 1975 · [x] 1976 · [ ] 1977 · [ ] 1978 · [ ] 1979 · [ ] 1980 ·
+    [x] 1975 · [x] 1976 · [x] 1977 · [ ] 1978 · [ ] 1979 · [ ] 1980 ·
     [ ] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
   - 1969-1971 (23/11) : 72 noms repris, 64 placés (19 + 23 + 22), 8 non
     placés avec motif (carrefours introuvables ou incompatibles, frontière,
