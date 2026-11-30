@@ -89,6 +89,16 @@ entrée : on la marque « absorbée par … ».
     statut d'un point, relire la règle qu'elle cite, et ne faire que ce
     que la règle demande.
 
+28. **Un fichier de consignes dérivé par `sed` garde les faits de son
+    édition source** (29/11/2026). `p1963/FORMAT.md`, tiré de celui de
+    1964 par remplacement de l'année, annonçait encore aux trois agents de
+    transcription la liste des fichiers d'une autre édition (« 1b »,
+    « 5b Châteaulin », « 18 Mont Revard ») ; les agents l'ont signalé et
+    s'en sont tenus aux noms de fichiers, mais une consigne fausse donnée à
+    un agent peut aussi être suivie. Après une dérivation par `sed`,
+    relire les lignes propres à l'édition (correspondance fichiers →
+    étapes, cas particuliers) avant de lancer les agents.
+
 26. **Une requête qui renvoie un homonyme ne prouve pas l'absence**
     (28/11/2026). Pour Gourdon-Murat (1976/20), « Mairie, Gourdon-Murat »
     a renvoyé la place de la Mairie de Labastide-Murat (Lot), et j'ai

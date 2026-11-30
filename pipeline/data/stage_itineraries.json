@@ -2,6 +2,4635 @@
  "_notes": "Itinéraires détaillés (Epic 33) : villes et côtes traversées, avec leur kilomètre, transcrites à la main depuis le profil officiel cité dans source_url (profils du Dico du Tour, ledicodutour.com). Coordonnées ajoutées par scripts/geocode-itineraries.js : un point n'est placé que si la distance à vol d'oiseau depuis le point précédent ne dépasse pas l'écart de kilomètres du profil (+3 km ; +10 km depuis le km 0, le départ réel pouvant être hors du centre de la ville de départ) ; sinon il reste sans coordonnées. confidence : ok (un seul candidat compatible), ambigu (plusieurs candidats distincts de la source la plus fiable — col connu, puis commune IGN au nom exact, puis le reste —, le moins détourné retenu). Un point sans coordonnées n'est jamais utilisé par la recherche. Une côte est placée au village dont elle porte le nom (geocodeAs) : position approchée à quelques km près, jamais le sommet exact. partial: true = transcription partielle, seuls les points dont le kilomètre est lisible sans doute sur l image sont repris (un point absent n est pas une preuve que l étape n y est pas passée). length_km : longueur de l'étape lue sur le profil ; sur une transcription partielle, elle confirme que le dernier point est l'arrivée (sinon la contrainte vers l'arrivée n'est pas appliquée). kind lieu-dit : hameau ou quartier placé au centre de sa commune (geocodeAs) — comme une côte, jamais utilisé par la recherche.",
  "_source": "Profils d'étapes du Dico du Tour (https://www.ledicodutour.com), lus image par image ; seuls les noms de lieux et kilomètres (faits) sont repris, pas les images.",
  "editions": {
+  "1963": {
+   "stages": {
+    "1": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_1.jpg",
+     "towns": [
+      {
+       "label": "Nogent-sur-Marne",
+       "km": 0,
+       "kind": "ville",
+       "note": "départ (première colonne de la courbe ; titre « PARIS » à gauche, sans colonne propre) ; imprimé « NOGENT-sur-Marne » ; km 0 = début de la courbe ; hôtel de ville de Nogent-sur-Marne, place Roland-Nungesser (Nominatim amenity=townhall, recherche bornée) (règle 25)",
+       "confidence": "ok",
+       "lat": 48.8391857,
+       "lon": 2.4915142,
+       "how": "manual"
+      },
+      {
+       "label": "Noisy-le-Grand",
+       "km": 5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "84 m imprimés ; aucun km imprimé (mesuré ≈ 5,2) ; imprimé « NOISY-LE-GRAND » ; traits de limite Seine / S.-O. / Seine-et-Marne vers 3,8 et 6,3 ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Jossigny",
+       "km": 20,
+       "kind": "ville",
+       "note": "aucun km propre : colonne sur la graduation 20 (mesuré ≈ 19,9) ; « 126 m. » (sans nom) imprimé au km ≈ 27,5 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 48.83868,
+       "lon": 2.75312,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Tigeaux",
+       "km": 33.5,
+       "kind": "ville",
+       "note": "57 m imprimés",
+       "lat": 48.826,
+       "lon": 2.90128,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pézarches",
+       "km": 46.5,
+       "kind": "ville",
+       "lat": 48.73605,
+       "lon": 2.99235,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Amillis",
+       "km": 59.5,
+       "kind": "ville",
+       "lat": 48.74108,
+       "lon": 3.12848,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Ferté-Gaucher",
+       "km": 75.5,
+       "kind": "ville",
+       "note": "116 m imprimés ; imprimé « LA-FERTÉ-GAUCHER »",
+       "lat": 48.78128,
+       "lon": 3.30571,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montolivet",
+       "km": 88,
+       "kind": "ville",
+       "note": "176 m imprimés",
+       "lat": 48.82942,
+       "lon": 3.43934,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montmirail",
+       "km": 97.5,
+       "kind": "ville",
+       "note": "205 m imprimés ; entrée dans la Marne vers le km 91",
+       "lat": 48.87088,
+       "lon": 3.5382,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Corrobert",
+       "km": 104.5,
+       "kind": "ville",
+       "note": "196 m imprimés",
+       "lat": 48.91537,
+       "lon": 3.60492,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mareuil-en-Brie",
+       "km": 116.5,
+       "kind": "ville",
+       "note": "200 m imprimés",
+       "lat": 48.95879,
+       "lon": 3.74644,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Chaltrait",
+       "km": 129,
+       "kind": "ville",
+       "note": "214 m imprimés",
+       "lat": 48.9305,
+       "lon": 3.89615,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villers-aux-Bois",
+       "km": 132,
+       "kind": "ville",
+       "note": "imprimé « VILLERS-AU-BOIS »",
+       "lat": 48.9324,
+       "lon": 3.93564,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Mesnil-sur-Oger",
+       "km": 139,
+       "kind": "ville",
+       "note": "119 m imprimés ; imprimé « LE MESNIL-sur-OGER »",
+       "lat": 48.94631,
+       "lon": 4.02123,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cramant",
+       "km": 144,
+       "kind": "ville",
+       "note": "204 m imprimés",
+       "lat": 48.98765,
+       "lon": 3.99212,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Épernay",
+       "km": 152.5,
+       "kind": "ville",
+       "note": "77 m imprimés ; arrivée",
+       "lat": 49.04256,
+       "lon": 3.95287,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 136,
+      "profile_km": 132.5,
+      "delta_pct": 2.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 87,
+      "car_legs": 0,
+      "legs": 13,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "3": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_3.jpg",
+     "towns": [
+      {
+       "label": "Jambes",
+       "km": 0,
+       "kind": "ville",
+       "note": "280 m imprimés ; départ ; « BELGRADE » imprimé en petit sous « JAMBES » ; courbe dessinée au niveau de 280 m sur les profils 2a et 3, relief ≤ 222 m dans un rayon de 3 km (sondage du 29/11/2026) : la source dévie, le lieu est certain, le point se garde (règle 14)",
+       "lat": 50.45896,
+       "lon": 4.87233,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sombreffe",
+       "km": 16,
+       "kind": "ville",
+       "lat": 50.52254,
+       "lon": 4.59919,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sart-Dames-Avelines",
+       "km": 26,
+       "kind": "ville",
+       "lat": 50.56801,
+       "lon": 4.49263,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Nivelles",
+       "km": 39,
+       "kind": "ville",
+       "note": "90 m imprimés ; km peu lisible (39 ou 39,5 ; mesuré ≈ 39,3)",
+       "lat": 50.59769,
+       "lon": 4.32359,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Braine-le-Château",
+       "km": 51,
+       "kind": "ville",
+       "note": "56 m imprimés ; km peu lisible (51 ou 51,5 ; mesuré ≈ 51,0) ; imprimé « BRAINE-LE-CHATEAU »",
+       "lat": 50.68279,
+       "lon": 4.26699,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Halle",
+       "km": 57,
+       "kind": "ville",
+       "note": "36 m imprimés",
+       "lat": 50.73605,
+       "lon": 4.23743,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beersel",
+       "km": 66,
+       "kind": "ville",
+       "note": "85 m imprimés ; placé au bourg de Beersel (Nominatim place=town) : le premier point était celui de la commune, à Tourneppe, avec un aller-retour de 1,2 km (règles 6 et 9) (audit Mireille, 29/11/2026)",
+       "lat": 50.76608,
+       "lon": 4.30795,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Forest",
+       "km": 72,
+       "kind": "ville",
+       "note": "60 m imprimés",
+       "lat": 50.8118,
+       "lon": 4.31812,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Anderlecht",
+       "km": 77.5,
+       "kind": "ville",
+       "note": "35 m imprimés",
+       "lat": 50.82869,
+       "lon": 4.28956,
+       "how": "nominatim",
+       "confidence": "ambigu"
+      },
+      {
+       "label": "Zellik",
+       "km": 83.5,
+       "kind": "ville",
+       "note": "80 m imprimés ; imprimé « ZELLIK »",
+       "lat": 50.88425,
+       "lon": 4.27442,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Asse",
+       "km": 93.5,
+       "kind": "ville",
+       "note": "75 m imprimés",
+       "lat": 50.90943,
+       "lon": 4.20156,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Alost",
+       "km": 107,
+       "kind": "ville",
+       "note": "14 m imprimés ; imprimé « ALOST » (Aalst)",
+       "lat": 50.93832,
+       "lon": 4.03921,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Zottegem",
+       "km": 123.5,
+       "kind": "ville",
+       "note": "attribution douteuse : « 123ᵏ5 » sous un trait vers 123,8, l'étiquette « ZOTTEGEM » est centrée vers 127,3 (aucun autre nom ni trait voisin) ; retiré : « 123ᵏ5 » sous un trait vers 123,8 alors que l'étiquette est centrée vers 127,3, et 17,9 km à vol d'oiseau depuis Alost pour 16,5 : nom sans km propre (règle 3) (audit Mireille, 29/11/2026)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Nederbrakel",
+       "km": 138,
+       "kind": "ville",
+       "note": "41 m imprimés",
+       "lat": 50.80306,
+       "lon": 3.76479,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Renaix",
+       "km": 154,
+       "kind": "ville",
+       "note": "37 m imprimés ; imprimé « RENAIX » (Ronse)",
+       "lat": 50.74755,
+       "lon": 3.60209,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Anserœul",
+       "km": 165.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "aucun km imprimé (mesuré ≈ 165,5) ; imprimé « ANSEROEUL » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Tournai",
+       "km": 183,
+       "kind": "ville",
+       "note": "20 m imprimés",
+       "lat": 50.60565,
+       "lon": 3.38782,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bercu",
+       "km": 195,
+       "kind": "lieu-dit",
+       "note": "35 m imprimés ; km peu lisible (195 ou 195,5 ; mesuré ≈ 195,0) ; frontière Belgique-France juste après (trait vers 195,3) ; lieu-dit habité Bercu (Mouchin, IGN), MNT 36 m pour 35 (recherche bornée autour des voisins, règle 21)",
+       "lat": 50.52371,
+       "lon": 3.28117,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cysoing",
+       "km": 202,
+       "kind": "ville",
+       "note": "42 m imprimés",
+       "lat": 50.56778,
+       "lon": 3.21549,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bouvines",
+       "km": 204,
+       "kind": "ville",
+       "note": "29 m imprimés ; km « 204 » imprimé en petit, remonté entre les graduations 200 et 210 (mesuré ≈ 204,1)",
+       "lat": 50.57942,
+       "lon": 3.1872,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ascq",
+       "km": 211,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "33 m imprimés ; aucun km imprimé (mesuré ≈ 210,8) ; imprimé « ASQ » (peu lisible) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Hem",
+       "km": 215,
+       "kind": "ville",
+       "note": "32 m imprimés",
+       "lat": 50.65409,
+       "lon": 3.18394,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Roubaix",
+       "km": 218,
+       "kind": "ville",
+       "note": "30 m imprimés ; arrivée ; km imprimé illisible, coupé au bord droit de l'image (« 2… » seul visible ; mesuré ≈ 218) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; arrivée mesurée vers 218,6 à l'audit ; distance officielle 223 km (stage_towns), image coupée (audit Mireille, 29/11/2026)",
+       "lat": 50.69159,
+       "lon": 3.17417,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "note": "Total coupé au bord droit de l'image 63_3.jpg (« 2… » seul visible) : km de l'arrivée mesuré ≈ 218 en fin d'axe, non lu. Tronçons suspects : Zellik → Asse, 5,8 km à vol d'oiseau pour 10 au profil ; Hem → Roubaix, 4,2 km pour 3 (mairies), arrivée mesurée vers 218,6 au lieu de 218 à l'audit, soit 3,6 km au profil. Départ : Jambes → Sombreffe, 20,6 km à vol d'oiseau pour 16 au profil, départ réel hors du centre, non situé (règle 25).",
+     "route_check": {
+      "routed_km": 199.3,
+      "profile_km": 202,
+      "delta_pct": -1.3,
+      "tolerance_pct": 5,
+      "coverage_pct": 91,
+      "car_legs": 0,
+      "legs": 18,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "4": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_4.jpg",
+     "towns": [
+      {
+       "label": "Roubaix",
+       "km": 0,
+       "kind": "ville",
+       "note": "37 m imprimés ; départ",
+       "lat": 50.69159,
+       "lon": 3.17417,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Hem",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "32 m imprimés ; km peu lisible (mesuré ≈ 5,8)",
+       "lat": 50.65409,
+       "lon": 3.18394,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ascq",
+       "km": 11.5,
+       "kind": "ville",
+       "note": "28 m imprimés ; km peu lisible (mesuré ≈ 11,3)",
+       "lat": 50.61932,
+       "lon": 3.1314,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vendeville",
+       "km": 19.5,
+       "kind": "ville",
+       "note": "41 m imprimés ; km peu lisible (mesuré ≈ 19,7)",
+       "lat": 50.57557,
+       "lon": 3.07751,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Seclin",
+       "km": 23.5,
+       "kind": "ville",
+       "note": "30 m imprimés ; km peu lisible (23,5 ou 24 ; mesuré ≈ 23,9)",
+       "lat": 50.54521,
+       "lon": 3.02528,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carvin",
+       "km": 31.5,
+       "kind": "ville",
+       "note": "30 m imprimés ; entrée dans le Pas-de-Calais vers le km 29,5",
+       "lat": 50.49341,
+       "lon": 2.95775,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lens",
+       "km": 43.5,
+       "kind": "ville",
+       "note": "38 m imprimés ; km peu lisible (mesuré ≈ 43,8)",
+       "lat": 50.42917,
+       "lon": 2.83198,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Liévin",
+       "km": 48,
+       "kind": "ville",
+       "note": "60 m imprimés ; imprimé « LIÉVIN »",
+       "lat": 50.4245,
+       "lon": 2.7738,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Souchez",
+       "km": 51.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "75 m imprimés ; aucun km imprimé (mesuré ≈ 51,6) ; « 125 m. » (sans nom) imprimé au km ≈ 54,5 ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Arras",
+       "km": 63,
+       "kind": "ville",
+       "note": "63 m imprimés",
+       "lat": 50.29105,
+       "lon": 2.77722,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ransart",
+       "km": 75.5,
+       "kind": "ville",
+       "note": "103 m imprimés",
+       "lat": 50.2091,
+       "lon": 2.68705,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Monchy-au-Bois",
+       "km": 79,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "148 m imprimés ; aucun km imprimé (mesuré ≈ 78,8) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Sailly-au-Bois",
+       "km": 87,
+       "kind": "ville",
+       "note": "134 m imprimés",
+       "lat": 50.11987,
+       "lon": 2.59568,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bertrancourt",
+       "km": 92.5,
+       "kind": "ville",
+       "note": "147 m imprimés ; km peu lisible (mesuré ≈ 92,3) ; entrée dans la Somme vers le km 89",
+       "lat": 50.09336,
+       "lon": 2.55592,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Contay",
+       "km": 105,
+       "kind": "ville",
+       "note": "55 m imprimés",
+       "lat": 50.00533,
+       "lon": 2.47864,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Amiens",
+       "km": 123,
+       "kind": "ville",
+       "note": "23 m imprimés ; km peu lisible (mesuré ≈ 123,1)",
+       "lat": 49.89417,
+       "lon": 2.2957,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Salouël",
+       "km": 127.5,
+       "kind": "ville",
+       "note": "10 m imprimés ; km peu lisible (mesuré ≈ 128) ; imprimé « SALOUEL »",
+       "lat": 49.8709,
+       "lon": 2.24173,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Quevauvillers",
+       "km": 141,
+       "kind": "ville",
+       "note": "106 m imprimés ; imprimé « QUIVAUVILLERS » ; « 184 m. » (sans nom) imprimé au km ≈ 149",
+       "lat": 49.8233,
+       "lon": 2.08597,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Poix",
+       "km": 151,
+       "kind": "ville",
+       "note": "100 m imprimés ; imprimé « POIX » (Poix-de-Picardie) ; placé à la mairie de Poix-de-Picardie (Nominatim amenity=townhall, recherche bornée) : le premier point était Moyencourt-lès-Poix (règles 6 et 7) (audit Mireille, 29/11/2026)",
+       "lat": 49.775384,
+       "lon": 1.9847194,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Thieulloy-la-Ville",
+       "km": 157.5,
+       "kind": "ville",
+       "note": "193 m imprimés ; km peu lisible (157 ou 157,5 ; mesuré ≈ 156,8) ; imprimé « THIEULLOY-LA-VILLE » (peu lisible) ; commune de Thieulloy-la-Ville (Nominatim), à 4,9 km de Poix pour 6,5 et 13,1 km d'Abancourt pour 13,5, une fois Poix corrigé ; le refus précédent venait d'un voisin faux (règle 23) (audit Mireille, 29/11/2026)",
+       "lat": 49.74686,
+       "lon": 1.92952,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour près Hescamps",
+       "km": 162.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "201 m imprimés ; aucun km imprimé (mesuré ≈ 162,4) ; imprimé « CAR. PRÈS HERSCAMP » ; « 206 m. » (sans nom) imprimé au km ≈ 165,5 (limite Somme/Oise) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Abancourt",
+       "km": 171,
+       "kind": "ville",
+       "note": "199 m imprimés",
+       "lat": 49.69771,
+       "lon": 1.76468,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Formerie",
+       "km": 177.5,
+       "kind": "ville",
+       "note": "225 m imprimés ; km peu lisible (177 ou 177,5 ; mesuré ≈ 177,3)",
+       "lat": 49.64989,
+       "lon": 1.73055,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour N 319-D 236",
+       "km": 182,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "228 m imprimés ; aucun km imprimé (mesuré ≈ 182) ; imprimé « CAR. N. 319-D. 236 » ; entrée en Seine-Maritime vers le km 179,5 ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Gaillefontaine",
+       "km": 186,
+       "kind": "ville",
+       "note": "170 m imprimés ; imprimé « GAILLEFONTAINE »",
+       "lat": 49.65323,
+       "lon": 1.61541,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Forges-les-Eaux",
+       "km": 194,
+       "kind": "ville",
+       "note": "163 m imprimés ; km peu lisible (193,5 ou 194 ; mesuré ≈ 193,3)",
+       "lat": 49.61311,
+       "lon": 1.54553,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bosc-Bordel",
+       "km": 205,
+       "kind": "ville",
+       "note": "230 m imprimés ; imprimé « BOSC BORDEL »",
+       "lat": 49.59263,
+       "lon": 1.40777,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour N 319-N 28",
+       "km": 215.5,
+       "kind": "lieu-dit",
+       "note": "173 m imprimés ; km peu lisible (mesuré ≈ 215,7) ; imprimé « CAR. N. 319-N. 28 » ; carrefour introuvable sous ses numéros de 1963 (BD TOPO renumérotée, aucune extrémité commune) : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Le Vert-Galant",
+       "km": 221.5,
+       "kind": "lieu-dit",
+       "note": "167 m imprimés ; km peu lisible (mesuré ≈ 221,5) ; imprimé « LE VERT-GALANT » ; lieu-dit habité Vert Galant (Saint-André-sur-Cailly, IGN), MNT 166 m pour 167 (recherche bornée autour des voisins, règle 21)",
+       "lat": 49.54062,
+       "lon": 1.22229,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bois-Guillaume",
+       "km": 230.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "159 m imprimés ; aucun km propre : colonne près de la graduation 230 (mesuré ≈ 230,7) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Rouen",
+       "km": 235.5,
+       "kind": "ville",
+       "note": "31 m imprimés ; arrivée ; km peu lisible (235,5 ou 234,5 ; mesuré ≈ 234,8) ; hôtel de ville de Rouen, place du Général-de-Gaulle (Nominatim amenity=townhall, recherche bornée) : l'ancre était le centre de la commune (règles 22 et 25)",
+       "lat": 49.4433611,
+       "lon": 1.1000771,
+       "how": "manual",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 238.2,
+      "profile_km": 230,
+      "delta_pct": 3.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 23,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Tronçon suspect : Vendeville → Seclin, 5,0 km à vol d'oiseau pour 4 au profil."
+    },
+    "5": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_5.jpg",
+     "towns": [
+      {
+       "label": "Rouen",
+       "km": 0,
+       "kind": "ville",
+       "note": "départ ; altitude illisible (« 1? m. » ou « 3? m. ») ; hôtel de ville de Rouen, place du Général-de-Gaulle (Nominatim amenity=townhall, recherche bornée) : l'ancre était le centre de la commune (règles 22 et 25)",
+       "lat": 49.4433611,
+       "lon": 1.1000771,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Grand-Couronne",
+       "km": 8,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "16 m imprimés ; km imprimé illisible (mesuré ≈ 7,9 ; lecture probable « 8ᵏ ») ; imprimé « GRAND COURONNE » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Moulineaux",
+       "km": 13.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "136 m imprimés ; km imprimé illisible (mesuré ≈ 13,4 ; « 13 » ou « 13ᵏ5 ») ; altitude peu lisible (130 ou 136) ; entrée dans l'Eure vers le km 18 ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Bourgtheroulde",
+       "km": 22.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "127 m imprimés ; km imprimé illisible (mesuré ≈ 22,5 ; lecture probable « 22ᵏ5 ») ; imprimé « BOURGTHEROULDE » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Bosgouet",
+       "km": 34,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "140 m imprimés ; km imprimé illisible (mesuré ≈ 34,0 ; lecture probable « 34ᵏ ») ; imprimé « BOSGOUET » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Saint-Martin-du-Parc",
+       "km": 36,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "38 m imprimés ; aucun km imprimé (mesuré ≈ 36,2) ; imprimé « S'-MARTIN-DU-PARC » (peu lisible) ; altitude peu lisible (28 ou 38) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Carrefour N 138-N 13 (Malbrouck)",
+       "km": 45.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "144 m imprimés ; km imprimé illisible (mesuré ≈ 45,7 ; lecture probable « 45ᵏ5 ») ; imprimé « CAR. N. 138-N. 13 (MALBROUCK) » (peu lisible) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Bernay",
+       "km": 54.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "105 m imprimés ; km imprimé illisible (mesuré ≈ 54,7 ; lecture probable « 54ᵏ5 ») ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Carrefour D 131-D 49",
+       "km": 68.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "184 m imprimés ; aucun km imprimé (mesuré ≈ 68,4) ; imprimé « CAR. D. 131-D. 49 » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Orbec-en-Auge",
+       "km": 71.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "120 m imprimés ; km imprimé illisible (mesuré ≈ 71,5) ; imprimé « ORBEC-EN-AUGE » ; entrée dans le Calvados vers le km 70 ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Meulles",
+       "km": 79.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "213 m imprimés ; km imprimé illisible (mesuré ≈ 79,5 ; lecture probable « 79ᵏ5 ») ; « 148 m. » (sans nom, altitude peu lisible) imprimé au km ≈ 85 (limite Calvados/Orne) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Vimoutiers",
+       "km": 93,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "100 m imprimés ; km imprimé illisible (mesuré ≈ 92,6-93,2 ; « 92ᵏ5 » ou « 93ᵏ5 ») ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "L'Hôtellerie-Farault",
+       "km": 101.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "160 m imprimés ; km imprimé illisible (mesuré ≈ 101,4) ; imprimé « (L'HOTELLERIE-FAR…T) », nom peu lisible ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Trun",
+       "km": 111.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "60 m imprimés ; km imprimé illisible (mesuré ≈ 111,4) ; altitude peu lisible ; « 243 m. » (sans nom) imprimé au km ≈ 120 ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Argentan",
+       "km": 123,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "160 m imprimés ; km imprimé illisible (mesuré ≈ 122,9) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Écouché",
+       "km": 132.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "150 m imprimés ; km imprimé illisible (mesuré ≈ 132,3) ; imprimé « ECOUCHE » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Rânes",
+       "km": 143.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "140 m imprimés ; km imprimé illisible (mesuré ≈ 143,6) ; imprimé « RANES » ; « 210 m. » (sans nom) imprimé au km ≈ 152,5 ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "La Ferté-Macé",
+       "km": 157,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "200 m imprimés ; km imprimé illisible (mesuré ≈ 156,8-157,0) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Bagnoles-de-l'Orne",
+       "km": 164.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "170 m imprimés ; km imprimé illisible (mesuré ≈ 164,8 ; lecture probable « 164ᵏ5 ») ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Couterne",
+       "km": 168,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "130 m imprimés ; aucun km imprimé (mesuré ≈ 168,0) ; entrée dans la Mayenne vers le km 169,5 ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Lassay",
+       "km": 180.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "160 m imprimés ; km imprimé illisible (mesuré ≈ 180,3) ; imprimé « LASSAY » (Lassay-les-Châteaux) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Ambrières-le-Grand",
+       "km": 191.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "80 m imprimés ; km imprimé illisible (mesuré ≈ 191,4) ; imprimé « AMBRIÈRES-LE-GRAND » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Gorron",
+       "km": 205.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "km imprimé illisible (mesuré ≈ 205,3) ; nom peu lisible (« GORRON » ou « DORSON ») ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Levaré",
+       "km": 213.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "230 m imprimés ; km imprimé illisible (mesuré ≈ 213,5) ; nom peu lisible (« LEVARÉ » ou « LIVARÉ ») ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Saint-Ellier-du-Maine",
+       "km": 224,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "183 m imprimés ; km imprimé illisible (mesuré ≈ 223,7 ; lecture probable « 224ᵏ ») ; imprimé « S'-ELLIER-DU-MAINE » ; entrée en Ille-et-Vilaine (trait vers 223,7) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Fougères",
+       "km": 237.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "129 m imprimés ; km imprimé illisible (mesuré ≈ 237,5) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Romagné",
+       "km": 243.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "93 m imprimés ; km imprimé illisible (mesuré ≈ 243,5) ; altitude peu lisible ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Saint-Aubin-du-Cormier",
+       "km": 258,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "117 m imprimés ; km imprimé illisible (mesuré ≈ 257,9) ; imprimé « S'-AUBIN-DU-CORMIER » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Liffré",
+       "km": 267,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "113 m imprimés ; km imprimé illisible (mesuré ≈ 267,1) ; altitude peu lisible ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Fouillard",
+       "km": 275.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "79 m imprimés ; km imprimé illisible (mesuré ≈ 275,3) ; imprimé « FOUILLARD » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Rennes",
+       "km": 284.5,
+       "kind": "ville",
+       "note": "56 m imprimés ; arrivée ; km imprimé illisible (mesuré ≈ 284,6) ; imprimé « RENNES (VIL…) » (quartier entre parenthèses peu lisible) ; altitude peu lisible ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)",
+       "lat": 48.11134,
+       "lon": -1.68002,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "note": "Rangée des km illisible sur toute l'image 63_5.jpg (285 km sur 468 px), même agrandie : tous les km sont mesurés à l'échelle, aucun n'est lu ; les points intermédiaires restent non placés (règle 4) et le total ≈ 284,5 est mesuré. Une meilleure source est à chercher."
+    },
+    "7": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_7.jpg",
+     "towns": [
+      {
+       "label": "Angers",
+       "km": 0,
+       "kind": "ville",
+       "note": "28 m imprimés ; départ",
+       "lat": 47.47399,
+       "lon": -0.55156,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Brissac",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "63 m imprimés ; km peu lisible (lu 10ᵏ5 ; colonne mesurée ≈ 10,4, juste à droite de la graduation 10) ; placé à la mairie de Brissac-Quincé (Nominatim amenity=townhall) : le premier point était le centre de la commune nouvelle Brissac Loire Aubance (règles 6 et 15) (audit Mireille, 29/11/2026)",
+       "lat": 47.3569495,
+       "lon": -0.4489496,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Alleuds",
+       "km": 15.5,
+       "kind": "ville",
+       "note": "68 m imprimés ; imprimé « LES ALLEUDS »",
+       "lat": 47.3186,
+       "lon": -0.40863,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ambillou-Château",
+       "km": 23.5,
+       "kind": "ville",
+       "note": "70 m imprimés ; imprimé « AMBILLOU-CHATEAU » ; km peu lisible (23ᵏ5 lu, mesuré ≈ 23,6)",
+       "lat": 47.26168,
+       "lon": -0.34519,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Doué-la-Fontaine",
+       "km": 33.5,
+       "kind": "ville",
+       "note": "imprimé « DOUE-LA FONTAINE »",
+       "lat": 47.19379,
+       "lon": -0.27619,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Motte-Bourbon",
+       "km": 52,
+       "kind": "lieu-dit",
+       "note": "50 m imprimés ; imprimé « LA MOTTE-BOURBON » ; limite Maine-et-Loire / Vienne juste après",
+       "lat": 47.09724,
+       "lon": -0.08742,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Trois-Moutiers",
+       "km": 61.5,
+       "kind": "ville",
+       "note": "50 m imprimés ; imprimé « LES TROIS MOUTIERS » ; km peu lisible (61ᵏ5 lu, mesuré ≈ 61,7)",
+       "lat": 47.06164,
+       "lon": 0.0179,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Loudun",
+       "km": 69.5,
+       "kind": "ville",
+       "note": "90 m imprimés ; km peu lisible (69ᵏ5 lu, mesuré ≈ 69,5)",
+       "lat": 47.01023,
+       "lon": 0.08183,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mirebeau",
+       "km": 96.5,
+       "kind": "ville",
+       "note": "138 m imprimés ; km peu lisible (96ᵏ5 lu, mesuré ≈ 96,6)",
+       "lat": 46.786,
+       "lon": 0.18138,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Migné-Auxances",
+       "km": 116.5,
+       "kind": "ville",
+       "note": "80 m imprimés ; imprimé « MIGNE-AUXANCES » ; km peu lisible (116ᵏ5 ou 117ᵏ ; mesuré ≈ 116,6)",
+       "lat": 46.62675,
+       "lon": 0.31138,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Poitiers",
+       "km": 122.5,
+       "kind": "ville",
+       "note": "75 m imprimés ; km peu lisible (mesuré ≈ 122,5)",
+       "lat": 46.58026,
+       "lon": 0.3402,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mignaloux",
+       "km": 129.5,
+       "kind": "ville",
+       "note": "120 m imprimés ; imprimé « MIGNALOUX » ; km peu lisible (mesuré ≈ 129,4)",
+       "lat": 46.54433,
+       "lon": 0.41489,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fleuré",
+       "km": 140,
+       "kind": "ville",
+       "note": "131 m imprimés ; imprimé « FLEURE » ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 46.47803,
+       "lon": 0.52228,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "L'Hommaizé",
+       "km": 147,
+       "kind": "ville",
+       "note": "109 m imprimés ; imprimé « LHOMMAIZE » ; km peu lisible (mesuré ≈ 147,2) ; commune de Lhommaizé (Nominatim), MNT 97 m pour 109 (recherche bornée autour des voisins, règle 21)",
+       "lat": 46.4369763,
+       "lon": 0.598596,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lussac-les-Châteaux",
+       "km": 158,
+       "kind": "ville",
+       "note": "108 m imprimés ; imprimé « LUSSAC-LES-CHATEAUX » ; km peu lisible (mesuré ≈ 158,2)",
+       "lat": 46.40325,
+       "lon": 0.72516,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Moulismes",
+       "km": 171,
+       "kind": "ville",
+       "note": "143 m imprimés ; km peu lisible (mesuré ≈ 171,2) ; limite Vienne / Haute-Vienne vers le km 180 ; retiré : à 29,6 km à vol d'oiseau de Bellac pour 28 au profil, km peu lisible ; Lussac-les-Châteaux → Bellac fait 40,1 km pour 41 (règle 11) (audit Mireille, 29/11/2026)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Saint-Bonnet-de-Bellac",
+       "km": 188.5,
+       "kind": "ville",
+       "note": "200 m imprimés ; imprimé « Sᵗ-BONNET-DE-BELLAC » ; km peu lisible (mesuré ≈ 188,4) ; commune de Saint-Bonnet-de-Bellac (Nominatim) ; le refus précédent venait de Moulismes, retiré (règle 23) (audit Mireille, 29/11/2026)",
+       "lat": 46.1687242,
+       "lon": 0.9540837,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bellac",
+       "km": 199,
+       "kind": "ville",
+       "note": "244 m imprimés ; km peu lisible (mesuré ≈ 199,0)",
+       "lat": 46.12062,
+       "lon": 1.05006,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Conore",
+       "km": 218.5,
+       "kind": "lieu-dit",
+       "note": "imprimé « CONORE » ; km peu lisible (mesuré ≈ 218,6)",
+       "lat": 45.97767,
+       "lon": 1.15853,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Couzeix",
+       "km": 232,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "388 m imprimés ; aucun km imprimé (mesuré ≈ 232,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Limoges",
+       "km": 236,
+       "kind": "ville",
+       "note": "319 m imprimés ; arrivée ; imprimé « LIMOGES (PARC PRINCIPAL) » ; total lu « 236ᵏ » ; position reprise de 2000/8 (même lieu, époque vérifiée, règle 22) ; « Parc principal » non identifié : arrivée placée à l'hôtel de ville (règle 25) ; « Parc principal » : vraisemblablement le parc municipal des sports de Beaublanc, à confirmer (audit Mireille, 29/11/2026)",
+       "lat": 45.82712,
+       "lon": 1.26007,
+       "how": "nominatim",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 242.3,
+      "profile_km": 225.5,
+      "delta_pct": 7.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 17,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+7,4 %), et +12 % en voiture : Moulismes (171, peu lisible) retiré, à 29,6 km à vol d'oiseau de Bellac pour 28 au profil ; Loudun → Mirebeau, 31,3 km à vélo pour 27,6 en voiture (détour cyclable) ; Conore → Limoges, 18,5 km à vol d'oiseau pour 17,5 (lieu-dit Conore confirmé à Peyrilhac par géocodage inverse, audit Mireille). Départ : Angers → Brissac, 15,1 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "8": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_8.jpg",
+     "towns": [
+      {
+       "label": "Limoges",
+       "km": 0,
+       "kind": "ville",
+       "note": "237 m imprimés ; départ ; position reprise de 2000/8 (même lieu, époque vérifiée, règle 22)",
+       "lat": 45.82712,
+       "lon": 1.26007,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Vigen",
+       "km": 10,
+       "kind": "ville",
+       "note": "223 m imprimés ; imprimé « LE VIGEN » ; aucun km propre : colonne sur la graduation 10 (mesuré ≈ 10,2) ; « 427 m. » (sans nom) imprimé vers le km 15 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 45.75017,
+       "lon": 1.28884,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Traverse",
+       "km": 28,
+       "kind": "lieu-dit",
+       "lat": 45.61076,
+       "lon": 1.2274,
+       "how": "nominatim",
+       "note": "hameau La Traverse (La Roche-l'Abeille, Nominatim), MNT 382 m (recherche bornée autour des voisins, règle 21)",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Yrieix-la-Perche",
+       "km": 39.5,
+       "kind": "ville",
+       "note": "369 m imprimés ; imprimé « Sᵗ-YRIEIX-LA-PERCHE » ; limite Haute-Vienne / Dordogne vers le km 45",
+       "lat": 45.51275,
+       "lon": 1.20331,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Nouaille",
+       "km": 54.5,
+       "kind": "lieu-dit",
+       "note": "395 m imprimés ; aucun lieu « La Nouaille » trouvé entre Saint-Yrieix-la-Perche et Excideuil (géocodeur, recherche bornée) : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Excideuil",
+       "km": 66,
+       "kind": "ville",
+       "note": "155 m imprimés",
+       "lat": 45.33664,
+       "lon": 1.04901,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Savignac-les-Églises",
+       "km": 80,
+       "kind": "ville",
+       "note": "80 m imprimés ; imprimé « SAVIGNAC-LES-EGLISES » ; aucun km propre : colonne sur la graduation 80 (mesuré ≈ 80,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 45.27404,
+       "lon": 0.91478,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sarliac",
+       "km": 86.5,
+       "kind": "ville",
+       "note": "102 m imprimés ; imprimé « SARLIAC » ; km peu lisible (mesuré ≈ 86,5-87)",
+       "lat": 45.23928,
+       "lon": 0.87409,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Périgueux",
+       "km": 101,
+       "kind": "ville",
+       "note": "105 m imprimés ; imprimé « PERIGUEUX »",
+       "lat": 45.18402,
+       "lon": 0.71604,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Razac-sur-l'Isle",
+       "km": 112,
+       "kind": "ville",
+       "note": "imprimé « RAZAC-SUR-L'ISLE » ; un trait sans nom ni altitude porte « 115ᵏ » (mesuré ≈ 114,8) juste après",
+       "lat": 45.16474,
+       "lon": 0.60054,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mussidan",
+       "km": 136,
+       "kind": "ville",
+       "note": "57 m imprimés ; km peu lisible (136ᵏ lu, mesuré ≈ 136,3)",
+       "lat": 45.03695,
+       "lon": 0.3643,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montpon",
+       "km": 153,
+       "kind": "ville",
+       "note": "93 m imprimés",
+       "lat": 45.00811,
+       "lon": 0.1621,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villefranche-de-Lonchat",
+       "km": 163,
+       "kind": "ville",
+       "note": "imprimé « VILLEFRANCHE DE LONGCHAT » (peu lisible) ; limite Dordogne / Gironde vers le km 167,5",
+       "lat": 44.94917,
+       "lon": 0.05806,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Castillon-la-Bataille",
+       "km": 177,
+       "kind": "ville",
+       "note": "83 m imprimés",
+       "lat": 44.85333,
+       "lon": -0.04509,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Branne",
+       "km": 189,
+       "kind": "ville",
+       "lat": 44.83045,
+       "lon": -0.18722,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Camarsac",
+       "km": 203,
+       "kind": "ville",
+       "note": "37 m imprimés",
+       "lat": 44.83317,
+       "lon": -0.36505,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Bons-Enfants",
+       "km": 208.5,
+       "kind": "lieu-dit",
+       "note": "63 m imprimés ; imprimé « LES BONS ENFANTS »",
+       "lat": 44.82671,
+       "lon": -0.44858,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Quatre-Pavillons",
+       "km": 217.5,
+       "kind": "lieu-dit",
+       "note": "18 m imprimés ; imprimé « LES QUATRE PAVILLONS »",
+       "lat": 44.86578,
+       "lon": -0.51346,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pont-de-Pierre",
+       "km": 222.5,
+       "kind": "lieu-dit",
+       "note": "5 m imprimés ; imprimé « PONT-DE-PIERRE »",
+       "lat": 44.83841,
+       "lon": -0.56287,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bordeaux",
+       "km": 231.5,
+       "kind": "ville",
+       "note": "5 m imprimés ; arrivée ; imprimé « BORDEAUX (VÉLODROME) » ; vélodrome du parc Lescure, aujourd'hui stade Chaban-Delmas (Nominatim leisure=stadium, recherche bornée) ; l'arrivée de 1996 au quai Louis-XVIII n'est pas celle de 1963 (règle 22)",
+       "lat": 44.829308,
+       "lon": -0.5982638,
+       "how": "manual",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 228.2,
+      "profile_km": 221.5,
+      "delta_pct": 3,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 17,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Tronçons suspects : Camarsac → Les Bons-Enfants, 6,6 km à vol d'oiseau pour 5,5 au profil ; Pont-de-Pierre → Bordeaux (vélodrome), 3,0 km pour 9 (boucle d'arrivée non imprimée)."
+    },
+    "9": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_9.jpg",
+     "towns": [
+      {
+       "label": "Bordeaux",
+       "km": 0,
+       "kind": "ville",
+       "note": "5 m imprimés ; départ ; « 29 m. » (sans nom) imprimé sur sa propre colonne vers le km 17,7, juste avant Castres ; palais Rohan, hôtel de ville de Bordeaux (Nominatim amenity=townhall) (règle 25)",
+       "lat": 44.8379107,
+       "lon": -0.579702,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Castres-Gironde",
+       "km": 19.5,
+       "kind": "ville",
+       "note": "imprimé « CASTRES » ; km peu lisible (19ᵏ5 ou 17ᵏ5 ; colonne mesurée ≈ 19,4)",
+       "lat": 44.69644,
+       "lon": -0.44506,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Podensac",
+       "km": 28.5,
+       "kind": "ville",
+       "note": "15 m imprimés",
+       "lat": 44.65082,
+       "lon": -0.35577,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Langon",
+       "km": 42.5,
+       "kind": "ville",
+       "note": "22 m imprimés ; imprimé « LANGON » ; « 121 m. » (sans nom) imprimé vers le km 53",
+       "lat": 44.55307,
+       "lon": -0.24493,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bazas",
+       "km": 57.5,
+       "kind": "ville",
+       "note": "79 m imprimés ; « 110 m. » (sans nom) imprimé vers le km 62",
+       "lat": 44.43205,
+       "lon": -0.2126,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Captieux",
+       "km": 74.5,
+       "kind": "ville",
+       "note": "95 m imprimés",
+       "lat": 44.29205,
+       "lon": -0.26148,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Poteau",
+       "km": 86,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "133 m imprimés ; aucun km imprimé (mesuré ≈ 85,9) ; colonne confondue avec la limite Gironde / Landes ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Roquefort",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "65 m imprimés",
+       "lat": 44.03454,
+       "lon": -0.32228,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villeneuve-de-Marsan",
+       "km": 119.5,
+       "kind": "ville",
+       "note": "89 m imprimés",
+       "lat": 43.89176,
+       "lon": -0.30548,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Gein",
+       "km": 126,
+       "kind": "ville",
+       "note": "89 m imprimés",
+       "lat": 43.8361,
+       "lon": -0.30002,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aire-sur-l'Adour",
+       "km": 140.5,
+       "kind": "ville",
+       "note": "81 m imprimés ; imprimé « AIRE-SUR-L'ADOUR » ; « 150 m. » (sans nom) imprimé vers le km 145",
+       "lat": 43.70065,
+       "lon": -0.2647,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sarron",
+       "km": 153.5,
+       "kind": "ville",
+       "note": "limite Landes / Basses-Pyrénées juste avant ; « 240 m. » (sans nom) imprimé vers le km 162",
+       "lat": 43.59202,
+       "lon": -0.27348,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Anos",
+       "km": 177,
+       "kind": "ville",
+       "note": "204 m imprimés",
+       "lat": 43.3991,
+       "lon": -0.29158,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour D 39-D 22",
+       "km": 180,
+       "kind": "lieu-dit",
+       "note": "314 m imprimés ; imprimé « CAR. D. 39 - D. 22 » ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 180,5) ; « 336 m. » (sans nom) imprimé vers le km 186,7 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée) ; carrefour introuvable sous ses numéros de 1963 (BD TOPO renumérotée, aucune extrémité commune) : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Le Hameau",
+       "km": 192.5,
+       "kind": "lieu-dit",
+       "note": "226 m imprimés ; nom générique, plusieurs « Le Hameau » autour de Pau : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Pau",
+       "km": 202,
+       "kind": "ville",
+       "note": "179 m imprimés ; arrivée ; imprimé « PAU (CIRCUIT AUTOMOBILE) »",
+       "lat": 43.29575,
+       "lon": -0.36857,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 179.4,
+      "profile_km": 182.5,
+      "delta_pct": -1.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 90,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Tronçon suspect : Anos → Pau, 13,1 km à vol d'oiseau pour 25 au profil (Le Hameau, au km 192,5, non placé ; arrivée au circuit automobile)."
+    },
+    "10": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_10.jpg",
+     "towns": [
+      {
+       "label": "Pau",
+       "km": 0,
+       "kind": "ville",
+       "note": "206 m imprimés ; départ",
+       "lat": 43.29575,
+       "lon": -0.36857,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gan",
+       "km": 6.5,
+       "kind": "ville",
+       "note": "199 m imprimés",
+       "lat": 43.22709,
+       "lon": -0.38783,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rébénacq",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "288 m imprimés ; imprimé « REBENACQ »",
+       "lat": 43.15992,
+       "lon": -0.39646,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sévignacq-Meyracq",
+       "km": 21,
+       "kind": "ville",
+       "note": "468 m imprimés ; imprimé « SEVIGNACQ »",
+       "lat": 43.11377,
+       "lon": -0.41317,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bielle",
+       "km": 28,
+       "kind": "ville",
+       "note": "452 m imprimés",
+       "lat": 43.05484,
+       "lon": -0.43295,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Laruns",
+       "km": 35.5,
+       "kind": "ville",
+       "note": "525 m imprimés",
+       "lat": 42.98824,
+       "lon": -0.42663,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Eaux-Bonnes",
+       "km": 41.5,
+       "kind": "ville",
+       "note": "733 m imprimés",
+       "lat": 42.97283,
+       "lon": -0.39276,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col d'Aubisque",
+       "km": 53.5,
+       "kind": "col",
+       "note": "1710 m imprimés ; 1re cat. ; imprimé « COL D'AUBISQUE »",
+       "lat": 42.97658,
+       "lon": -0.33979,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de Soulor",
+       "km": 63.5,
+       "kind": "col",
+       "note": "1445 m imprimés ; limite Basses-Pyrénées / Hautes-Pyrénées vers le km 61 ; position reprise de 1967/17 (même lieu, époque vérifiée, règle 22)",
+       "lat": 42.96062,
+       "lon": -0.26113,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arrens",
+       "km": 71.5,
+       "kind": "ville",
+       "note": "877 m imprimés",
+       "lat": 42.95958,
+       "lon": -0.20696,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arras-en-Lavedan",
+       "km": 80.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "676 m imprimés ; aucun km imprimé (mesuré ≈ 80,6, juste après la graduation 80) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Argelès-Gazost",
+       "km": 83.5,
+       "kind": "ville",
+       "note": "462 m imprimés ; imprimé « ARGELÈS-GAZOST »",
+       "lat": 43.00511,
+       "lon": -0.09977,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pierrefitte-Nestalas",
+       "km": 90,
+       "kind": "ville",
+       "note": "490 m imprimés ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 42.95933,
+       "lon": -0.0739,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Luz-Saint-Sauveur",
+       "km": 101.5,
+       "kind": "ville",
+       "note": "711 m imprimés ; imprimé « LUZ Sᵗ-SAUVEUR »",
+       "lat": 42.87211,
+       "lon": -0.00434,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Barèges",
+       "km": 109,
+       "kind": "ville",
+       "note": "1238 m imprimés ; imprimé « BARÈGES »",
+       "lat": 42.89588,
+       "lon": 0.06224,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Tourmalet",
+       "km": 120,
+       "kind": "col",
+       "note": "2113 m imprimés ; 1re cat. ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 120,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 42.90839,
+       "lon": 0.1453,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sainte-Marie-de-Campan",
+       "km": 136.5,
+       "kind": "ville",
+       "note": "851 m imprimés ; imprimé « Sᵗᵉ MARIE-DE-CAMPAN »",
+       "lat": 42.98481,
+       "lon": 0.22762,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Campan",
+       "km": 143,
+       "kind": "ville",
+       "note": "640 m imprimés",
+       "lat": 43.01734,
+       "lon": 0.17733,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bagnères-de-Bigorre",
+       "km": 148.5,
+       "kind": "ville",
+       "note": "551 m imprimés ; arrivée ; imprimé « BAGNERES-DE-BIGORRE » ; position reprise de 2000/11 (même lieu, époque vérifiée, règle 22)",
+       "lat": 43.06807,
+       "lon": 0.15058,
+       "how": "nominatim",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 143.1,
+      "profile_km": 142,
+      "delta_pct": 0.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 16,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ : Pau → Gan, 7,8 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "11": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_11.jpg",
+     "towns": [
+      {
+       "label": "Bagnères-de-Bigorre",
+       "km": 0,
+       "kind": "ville",
+       "note": "551 m imprimés ; départ ; imprimé « BAGNÈRES-DE-BIGORRE »",
+       "lat": 43.06582,
+       "lon": 0.15309,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Campan",
+       "km": 5,
+       "kind": "ville",
+       "note": "640 m imprimés",
+       "lat": 43.01734,
+       "lon": 0.17733,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sainte-Marie-de-Campan",
+       "km": 11.5,
+       "kind": "ville",
+       "note": "851 m imprimés ; imprimé « Sᵗᵉ MARIE-DE-CAMPAN »",
+       "lat": 42.98481,
+       "lon": 0.22762,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col d'Aspin",
+       "km": 24.5,
+       "kind": "col",
+       "note": "1489 m imprimés ; 2e cat.",
+       "lat": 42.94233,
+       "lon": 0.32738,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arreau",
+       "km": 37.5,
+       "kind": "ville",
+       "note": "714 m imprimés",
+       "lat": 42.90546,
+       "lon": 0.35898,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bordères-Louron",
+       "km": 42,
+       "kind": "ville",
+       "note": "850 m imprimés ; imprimé « BORDÈRES-LOURON »",
+       "lat": 42.87204,
+       "lon": 0.3952,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de Peyresourde",
+       "km": 55,
+       "kind": "col",
+       "note": "1563 m imprimés ; 2e cat. ; imprimé « COL DE PEYRESOURDE » ; limite Hautes-Pyrénées / Haute-Garonne",
+       "lat": 42.80231,
+       "lon": 0.46308,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Garin",
+       "km": 61.5,
+       "kind": "ville",
+       "note": "1106 m imprimés",
+       "lat": 42.8085,
+       "lon": 0.51926,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Luchon",
+       "km": 69.5,
+       "kind": "ville",
+       "note": "628 m imprimés ; 1er passage",
+       "lat": 42.79106,
+       "lon": 0.59123,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Antignac",
+       "km": 75.5,
+       "kind": "ville",
+       "note": "601 m imprimés",
+       "lat": 42.8257,
+       "lon": 0.6002,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pont de Cazaux",
+       "km": 80,
+       "kind": "lieu-dit",
+       "note": "576 m imprimés ; imprimé « PONT DE CAZAUX » ; aucun km propre : colonne sur la graduation 80 (mesuré ≈ 80,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 42.86867,
+       "lon": 0.60794,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cierp",
+       "km": 87,
+       "kind": "ville",
+       "note": "489 m imprimés ; imprimé « CIERP »",
+       "lat": 42.91346,
+       "lon": 0.63873,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Béat",
+       "km": 91.5,
+       "kind": "ville",
+       "note": "501 m imprimés ; imprimé « Sᵗ BEAT »",
+       "lat": 42.9144,
+       "lon": 0.69281,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pont du Roy",
+       "km": 102.5,
+       "kind": "lieu-dit",
+       "note": "580 m imprimés ; imprimé « PONT DU ROY » ; frontière : entrée en Espagne ; Pont du Roi sur la Garonne, frontière (IGN), MNT 578 m pour 580 (recherche bornée autour des voisins, règle 21)",
+       "lat": 42.84871,
+       "lon": 0.7359,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bosost",
+       "km": 112.5,
+       "kind": "ville",
+       "note": "660 m imprimés ; imprimé « BOSOT » ; Espagne ; position reprise de 1974/16 (même lieu, époque vérifiée, règle 22)",
+       "lat": 42.7859893,
+       "lon": 0.69312,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Portillon",
+       "km": 121,
+       "kind": "col",
+       "note": "1308 m imprimés ; 2e cat. ; frontière : retour en Haute-Garonne",
+       "lat": 42.7691,
+       "lon": 0.6601,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Luchon",
+       "km": 131,
+       "kind": "ville",
+       "note": "630 m imprimés ; arrivée ; 2e passage",
+       "lat": 42.79106,
+       "lon": 0.59123,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 121.3,
+      "profile_km": 126,
+      "delta_pct": -3.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 15,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ : Bagnères-de-Bigorre → Campan, 5,7 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "12": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_12.jpg",
+     "towns": [
+      {
+       "label": "Luchon",
+       "km": 0,
+       "kind": "ville",
+       "note": "620 m imprimés ; départ",
+       "lat": 42.79106,
+       "lon": 0.59123,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pont-de-Chaum",
+       "km": 17,
+       "kind": "lieu-dit",
+       "note": "477 m imprimés ; imprimé « PONT-DE-CHAUM » ; pont de Chaum (Nominatim man_made=bridge), MNT 469 m pour 477 (recherche bornée autour des voisins, règle 21)",
+       "lat": 42.93865,
+       "lon": 0.64741,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col des Ares",
+       "km": 27.5,
+       "kind": "col",
+       "note": "796 m imprimés ; 3e cat. ; imprimé « COL DES ARES »",
+       "lat": 42.99092,
+       "lon": 0.69377,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Près Cazaunous",
+       "km": 33.5,
+       "kind": "lieu-dit",
+       "note": "486 m imprimés ; imprimé « PRÈS-CAZAUNOUS » ; position reprise de 1966/12 (même lieu, époque vérifiée, règle 22)",
+       "lat": 42.98348,
+       "lon": 0.73117,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de Buret",
+       "km": 37.5,
+       "kind": "col",
+       "note": "600 m imprimés",
+       "lat": 42.97812,
+       "lon": 0.77043,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Portet-d'Aspet",
+       "km": 49,
+       "kind": "col",
+       "note": "1070 m imprimés ; 2e cat. ; imprimé « COL DU PORTET D'ASPET » ; position reprise de 1972/9 (même lieu, époque vérifiée, règle 22)",
+       "lat": 42.94479,
+       "lon": 0.854,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Lary",
+       "km": 55,
+       "kind": "ville",
+       "note": "690 m imprimés ; imprimé « Sᵗ-LARY » ; colonne sur la limite Haute-Garonne / Ariège",
+       "lat": 42.92889,
+       "lon": 0.89466,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aucazein",
+       "km": 61.5,
+       "kind": "ville",
+       "note": "550 m imprimés",
+       "lat": 42.93606,
+       "lon": 0.97453,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Engomer",
+       "km": 70.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "460 m imprimés ; aucun km imprimé (mesuré ≈ 70,6, juste après la graduation 70) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Saint-Girons",
+       "km": 79,
+       "kind": "ville",
+       "note": "390 m imprimés ; imprimé « Sᵗ-GIRONS » ; « 479 m. » (sans nom) imprimé vers le km 90",
+       "lat": 42.98419,
+       "lon": 1.14645,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Clermont",
+       "km": 95.5,
+       "kind": "ville",
+       "note": "356 m imprimés",
+       "lat": 43.03883,
+       "lon": 1.29964,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Mas-d'Azil",
+       "km": 103,
+       "kind": "ville",
+       "note": "287 m imprimés ; imprimé « LE MAS D'AZIL »",
+       "lat": 43.07946,
+       "lon": 1.36132,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sabarat",
+       "km": 108.5,
+       "kind": "ville",
+       "note": "272 m imprimés",
+       "lat": 43.09941,
+       "lon": 1.38639,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carla-Bayle",
+       "km": 116.5,
+       "kind": "ville",
+       "note": "386 m imprimés ; imprimé « CARLA-BAYLE »",
+       "lat": 43.15004,
+       "lon": 1.3936,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Fossat",
+       "km": 120,
+       "kind": "ville",
+       "note": "240 m imprimés ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 120,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 43.1741,
+       "lon": 1.40655,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lézat-sur-Lèze",
+       "km": 133,
+       "kind": "ville",
+       "note": "209 m imprimés ; imprimé « LEZAT-sur-LEZE » ; limite Ariège / Haute-Garonne vers le km 135",
+       "lat": 43.2773,
+       "lon": 1.34623,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Sulpice-sur-Lèze",
+       "km": 139.5,
+       "kind": "ville",
+       "note": "200 m imprimés ; imprimé « Sᵗ-SULPICE-sur-LEZE »",
+       "lat": 43.3283,
+       "lon": 1.32041,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pinsaguel",
+       "km": 161.5,
+       "kind": "ville",
+       "note": "150 m imprimés",
+       "lat": 43.50999,
+       "lon": 1.38847,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Toulouse",
+       "km": 172.5,
+       "kind": "ville",
+       "note": "139 m imprimés ; arrivée ; imprimé « TOULOUSE VÉLODROME » ; aucun km imprimé (mesuré ≈ 172,5 : fin de l'axe, 2,5 km après la graduation 170) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)",
+       "lat": 43.60446,
+       "lon": 1.44424,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "note": "Aucun total imprimé sur l'image 63_12.jpg : km de l'arrivée mesuré ≈ 172,5 en fin d'axe, non lu.",
+     "route_check": {
+      "routed_km": 162.3,
+      "profile_km": 155.5,
+      "delta_pct": 4.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 90,
+      "car_legs": 0,
+      "legs": 16,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "13": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_13.jpg",
+     "towns": [
+      {
+       "label": "Toulouse",
+       "km": 0,
+       "kind": "ville",
+       "note": "146 m imprimés ; départ",
+       "lat": 43.60446,
+       "lon": 1.44424,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Jean",
+       "km": 5,
+       "kind": "ville",
+       "note": "206 m imprimés ; imprimé « Sᵗ-JEAN »",
+       "lat": 43.66482,
+       "lon": 1.50411,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gémil",
+       "km": 17,
+       "kind": "ville",
+       "note": "191 m imprimés ; imprimé « GEMIL »",
+       "lat": 43.7359,
+       "lon": 1.59165,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour près Saint-Sulpice",
+       "km": 25,
+       "kind": "lieu-dit",
+       "note": "91 m imprimés ; imprimé « CAR. PRÈS Sᵗ-SULPICE » ; limite Haute-Garonne / Tarn ; « carrefour près Saint-Sulpice » sans route nommée : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Rabastens",
+       "km": 33,
+       "kind": "ville",
+       "note": "117 m imprimés",
+       "lat": 43.82124,
+       "lon": 1.72404,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lisle-sur-Tarn",
+       "km": 41,
+       "kind": "ville",
+       "note": "127 m imprimés ; imprimé « LISLE-SUR-TARN »",
+       "lat": 43.85266,
+       "lon": 1.81007,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gaillac",
+       "km": 50,
+       "kind": "ville",
+       "note": "143 m imprimés ; aucun km propre : colonne sur la graduation 50 (mesuré ≈ 50,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 43.90168,
+       "lon": 1.89679,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cordes",
+       "km": 74,
+       "kind": "ville",
+       "note": "274 m imprimés ; imprimé « CORDES » ; placé au bourg de Cordes-sur-Ciel : le premier point était à 1,5 km au nord (règle 6) (audit Mireille, 29/11/2026)",
+       "lat": 44.0626,
+       "lon": 1.958,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Laguépie",
+       "km": 87,
+       "kind": "ville",
+       "note": "157 m imprimés ; imprimé « LAGUEPIE » ; Tarn-et-Garonne (T.-G.)",
+       "lat": 44.14666,
+       "lon": 1.96704,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Fouillade",
+       "km": 102.5,
+       "kind": "ville",
+       "note": "imprimé « LA FOUILLADE » ; « 500 m. » (sans nom) imprimé au km 113 (« 113ᵏ » imprimé sous sa colonne, mesuré ≈ 112,8)",
+       "lat": 44.2315,
+       "lon": 2.0389,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villefranche-de-Rouergue",
+       "km": 121,
+       "kind": "ville",
+       "note": "334 m imprimés ; imprimé « VILLEFRANCHE-DE-ROUERGUE » ; km peu lisible (mesuré ≈ 120,2-121,4)",
+       "lat": 44.35176,
+       "lon": 2.03754,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villeneuve",
+       "km": 134,
+       "kind": "ville",
+       "note": "431 m imprimés ; imprimé « VILLENEUVE D'AVEYRON »",
+       "lat": 44.44627,
+       "lon": 2.03239,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Loupiac",
+       "km": 147,
+       "kind": "ville",
+       "note": "324 m imprimés",
+       "lat": 44.53601,
+       "lon": 2.02248,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Figeac",
+       "km": 159,
+       "kind": "ville",
+       "note": "214 m imprimés ; km peu lisible (159ᵏ ou 158ᵏ5 ; mesuré ≈ 159,2)",
+       "lat": 44.60923,
+       "lon": 2.03243,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Viazac",
+       "km": 163.5,
+       "kind": "ville",
+       "note": "213 m imprimés ; km peu lisible (163ᵏ5 ou 161ᵏ5 ; mesuré ≈ 163,5) ; limite Lot / Cantal vers le km 174,5",
+       "lat": 44.64149,
+       "lon": 2.07548,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Maurs",
+       "km": 181,
+       "kind": "ville",
+       "note": "280 m imprimés",
+       "lat": 44.71042,
+       "lon": 2.19819,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Côte des Estresses",
+       "km": 191,
+       "kind": "côte",
+       "note": "498 m imprimés ; 3e cat. ; imprimé « COTE DES ESTRESSES » ; lieu-dit Les Estresses (Saint-Julien-de-Toursac, IGN), sommet de la côte, MNT 498 m pour 498 (recherche bornée autour des voisins, règle 21)",
+       "lat": 44.77395,
+       "lon": 2.20937,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cayrols",
+       "km": 199.5,
+       "kind": "ville",
+       "note": "592 m imprimés",
+       "lat": 44.83255,
+       "lon": 2.2332,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Mamet-la-Salvetat",
+       "km": 210,
+       "kind": "ville",
+       "note": "710 m imprimés ; imprimé « SAINT-MAMET » ; aucun km propre : colonne sur la graduation 210 (mesuré ≈ 209,9) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 44.85788,
+       "lon": 2.30653,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ytrac",
+       "km": 224.5,
+       "kind": "ville",
+       "note": "km peu lisible (224ᵏ5 lu, mesuré ≈ 224,1)",
+       "lat": 44.91118,
+       "lon": 2.3633,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aurillac",
+       "km": 234,
+       "kind": "ville",
+       "note": "660 m imprimés ; arrivée ; total lu « 234ᵏ » (peu lisible, fin d'axe mesurée ≈ 234,0)",
+       "lat": 44.92854,
+       "lon": 2.44331,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 220.7,
+      "profile_km": 229,
+      "delta_pct": -3.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 18,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ : Toulouse → Saint-Jean, 8,3 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "14": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_14.jpg",
+     "towns": [
+      {
+       "label": "Aurillac",
+       "km": 0,
+       "kind": "ville",
+       "note": "631 m imprimés ; départ ; imprimé « AURILLAC »",
+       "lat": 44.92854,
+       "lon": 2.44331,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Cirgues-de-Jordanne",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "801 m imprimés ; imprimé « St-CIRGUES-DE-JORDANNE »",
+       "lat": 45.0284,
+       "lon": 2.58117,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rudez",
+       "km": 26.5,
+       "kind": "lieu-dit",
+       "note": "imprimé « RUDEZ » ; position reprise de 1975/14 (même lieu, époque vérifiée, règle 22)",
+       "lat": 45.08593,
+       "lon": 2.67304,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Puy-Mary",
+       "km": 36.5,
+       "kind": "col",
+       "note": "1589 m imprimés ; imprimé « PUY-MARY » ; cercle « 3C » sur la montée (3e cat.) ; placé au Pas de Peyrol (Nominatim mountain_pass, 1 589 m), passage routier sous le Puy Mary : 1 589 m imprimés = altitude du col, le sommet du Puy Mary (1 783 m) n'est pas sur la route (règle 14)",
+       "lat": 45.1140957,
+       "lon": 2.6717462,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col d'Eylac",
+       "km": 38,
+       "kind": "col",
+       "confidence": "non-place",
+       "note": "1580 m imprimés ; imprimé « COL D'EYLAC » ; aucun km imprimé (mesuré ≈ 38,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Dienne",
+       "km": 48.5,
+       "kind": "ville",
+       "note": "1050 m imprimés ; imprimé « DIENNE »",
+       "lat": 45.15875,
+       "lon": 2.78681,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col d'Entremont",
+       "km": 52,
+       "kind": "col",
+       "confidence": "non-place",
+       "note": "1194 m imprimés ; imprimé « COL D'ENTREMONT » ; aucun km imprimé (mesuré ≈ 52,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Murat",
+       "km": 58.5,
+       "kind": "ville",
+       "note": "917 m imprimés ; imprimé « MURAT » ; km peu lisible (lu 55ᵏ5 ou 58ᵏ5, mesuré ≈ 58,9)",
+       "lat": 45.11321,
+       "lon": 2.86801,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Flour",
+       "km": 81.5,
+       "kind": "ville",
+       "note": "801 m imprimés ; imprimé « St-FLOUR » ; « 1103 m. » (sans nom) imprimé vers le km 92-93",
+       "lat": 45.03349,
+       "lon": 3.0931,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour N 590-D 401",
+       "km": 100.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "imprimé « CAR. N.590-D.401 » ; aucun km imprimé (mesuré ≈ 100,7, près de la graduation 100) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Lavoûte-Chilhac",
+       "km": 121.5,
+       "kind": "ville",
+       "note": "470 m imprimés ; imprimé « LAVOUTE-CHILHAC » ; km peu lisible (121 ou 121ᵏ5, mesuré ≈ 121,5)",
+       "lat": 45.1476,
+       "lon": 3.40246,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Paulhaguet",
+       "km": 134,
+       "kind": "ville",
+       "note": "551 m imprimés ; imprimé « PAULHAGUET »",
+       "lat": 45.20696,
+       "lon": 3.51555,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Côte de Collat",
+       "km": 145.5,
+       "kind": "côte",
+       "note": "1008 m imprimés ; imprimé « COTE DE COLLAT » ; cercle « 3C » (3e cat.) ; côte placée au village de Collat (IGN), MNT 1 016 m pour 1 008 (recherche bornée autour des voisins, règle 21)",
+       "confidence": "ok",
+       "lat": 45.24369,
+       "lon": 3.61012,
+       "how": "ign",
+       "geocodeAs": "Collat"
+      },
+      {
+       "label": "Saint-Pal-de-Senouire",
+       "km": 151.5,
+       "kind": "ville",
+       "note": "839 m imprimés ; imprimé « St-PAL-DE-SENOUIRE » ; km peu lisible (151 ou 151ᵏ5, mesuré ≈ 151,4)",
+       "lat": 45.25901,
+       "lon": 3.65196,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sembadel-Gare",
+       "km": 159,
+       "kind": "lieu-dit",
+       "note": "1091 m imprimés ; imprimé « SEMBADEL-GARE » ; mesuré ≈ 158,9",
+       "lat": 45.27709,
+       "lon": 3.72246,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fontannes",
+       "km": 164,
+       "kind": "ville",
+       "note": "1063 m imprimés ; imprimé « FONTANNES » ; position reprise de 1968/17 (même lieu, époque vérifiée, règle 22)",
+       "lat": 45.30175,
+       "lon": 3.76354,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Craponne-sur-Arzon",
+       "km": 172,
+       "kind": "ville",
+       "note": "915 m imprimés ; imprimé « CRAPONNE-sur-ARZON » ; km peu lisible (lu 172 ou 171ᵏ5, mesuré ≈ 172,1)",
+       "lat": 45.33117,
+       "lon": 3.84735,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Fonds",
+       "km": 180,
+       "kind": "lieu-dit",
+       "note": "817 m imprimés ; imprimé « LES FONDS » ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 179,5 ; trait possible à 177,7) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée) ; position reprise de 1968/17 (même lieu, époque vérifiée, règle 22) ; colonne à la limite des 0,5 km de la graduation (mesures ≈ 179,5 et ≈ 50,4-50,5) (audit Mireille, 29/11/2026)",
+       "lat": 45.35585,
+       "lon": 3.90499,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Usson-en-Forez",
+       "km": 185,
+       "kind": "ville",
+       "note": "910 m imprimés ; imprimé « USSON-EN-FOREZ »",
+       "lat": 45.38979,
+       "lon": 3.94134,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Estivareilles",
+       "km": 193,
+       "kind": "ville",
+       "note": "894 m imprimés ; imprimé « ESTIVAREILLES » ; km imprimé « 199 » (mesuré ≈ 198,8) sous un trait sans nom juste après",
+       "lat": 45.4165,
+       "lon": 4.00845,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montcodiol",
+       "km": 206,
+       "kind": "lieu-dit",
+       "note": "683 m imprimés ; imprimé « MONTCODIOL » (lecture peu sûre, peut-être « MONTCORDIOL ») ; mesuré ≈ 206,1 ; lieu-dit habité Montcoudiol (Aboën, IGN), imprimé « MONTCODIOL », MNT 704 m pour 683 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.40621,
+       "lon": 4.13826,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Firminy",
+       "km": 223,
+       "kind": "ville",
+       "note": "473 m imprimés ; imprimé « FIRMINY »",
+       "lat": 45.38697,
+       "lon": 4.28586,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Étienne",
+       "km": 236.5,
+       "kind": "ville",
+       "note": "517 m imprimés ; arrivée ; imprimé « St-ÉTIENNE » ; mesuré ≈ 236,7",
+       "lat": 45.44015,
+       "lon": 4.38731,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 232.9,
+      "profile_km": 222,
+      "delta_pct": 4.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 17,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ : Aurillac → Saint-Cirgues-de-Jordanne, 15,5 km à vol d'oiseau pour 14,5 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "15": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_15.jpg",
+     "towns": [
+      {
+       "label": "Saint-Étienne",
+       "km": 0,
+       "kind": "ville",
+       "note": "516 m imprimés ; départ ; imprimé « SAINT-ETIENNE »",
+       "lat": 45.44015,
+       "lon": 4.38731,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Grand Bois",
+       "km": 14,
+       "kind": "col",
+       "note": "1160 m imprimés ; imprimé « COL DU GRAND BOIS » ; cercle « 3C » (3e cat.)",
+       "lat": 45.33269,
+       "lon": 4.48016,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bourg-Argental",
+       "km": 25,
+       "kind": "ville",
+       "note": "524 m imprimés ; imprimé « BOURG-ARGENTAL »",
+       "lat": 45.29672,
+       "lon": 4.5608,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Branchet",
+       "km": 30,
+       "kind": "col",
+       "note": "676 m imprimés ; imprimé « COL DU BRANCHET » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 29,9) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée) ; col du Banchet (IGN, objet col), imprimé « COL DU BRANCHET », MNT 673 m pour 676 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.31037,
+       "lon": 4.59853,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Julien-Molin-Molette",
+       "km": 32,
+       "kind": "ville",
+       "note": "584 m imprimés ; imprimé « St-JULIEN M. M. »",
+       "lat": 45.32284,
+       "lon": 4.61457,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Félines",
+       "km": 42.5,
+       "kind": "ville",
+       "note": "400 m imprimés ; imprimé « FELINES »",
+       "lat": 45.31702,
+       "lon": 4.72812,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sablons",
+       "km": 49,
+       "kind": "ville",
+       "note": "139 m imprimés ; imprimé « SABLONS »",
+       "lat": 45.31787,
+       "lon": 4.77035,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Jarcieu",
+       "km": 63.5,
+       "kind": "ville",
+       "note": "229 m imprimés ; imprimé « JARCIEU »",
+       "lat": 45.3336,
+       "lon": 4.94618,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Peyrouse-Mornay",
+       "km": 68,
+       "kind": "ville",
+       "note": "260 m imprimés ; imprimé « LA PEYROUSE-MORNAY » ; lieu-dit Lapeyrouse-Mornay (IGN), MNT 256 m pour 260 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.3239,
+       "lon": 4.99544,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beaurepaire",
+       "km": 73,
+       "kind": "ville",
+       "note": "259 m imprimés ; imprimé « BEAUREPAIRE »",
+       "lat": 45.33911,
+       "lon": 5.05515,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pajay",
+       "km": 80,
+       "kind": "ville",
+       "note": "361 m imprimés ; imprimé « PAJAY » ; aucun km propre : colonne sur la graduation 80 (mesuré ≈ 80,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 45.364,
+       "lon": 5.14113,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Côte-Saint-André",
+       "km": 90,
+       "kind": "ville",
+       "note": "372 m imprimés ; imprimé « LA COTE-St-ANDRÉ » ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 45.39377,
+       "lon": 5.26049,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Frette",
+       "km": 98,
+       "kind": "ville",
+       "note": "425 m imprimés ; imprimé « LA FRETTE » ; position reprise de 1979/19 (même lieu, époque vérifiée, règle 22)",
+       "lat": 45.391,
+       "lon": 5.3618,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Grand-Lemps",
+       "km": 103,
+       "kind": "ville",
+       "note": "475 m imprimés ; imprimé « LE GRAND LEMPS »",
+       "lat": 45.39798,
+       "lon": 5.41972,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Voiron",
+       "km": 119,
+       "kind": "ville",
+       "note": "295 m imprimés ; imprimé « VOIRON »",
+       "lat": 45.36314,
+       "lon": 5.59108,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Étienne-de-Crossey",
+       "km": 127,
+       "kind": "ville",
+       "note": "451 m imprimés ; imprimé « St ÉTIENNE DE CROSSEY »",
+       "lat": 45.37824,
+       "lon": 5.64735,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Laurent-du-Pont",
+       "km": 136.5,
+       "kind": "ville",
+       "note": "415 m imprimés ; imprimé « St LAURENT-DU-PONT »",
+       "lat": 45.38763,
+       "lon": 5.73447,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Pierre-de-Chartreuse",
+       "km": 146.5,
+       "kind": "ville",
+       "note": "895 m imprimés ; imprimé « St-PIERRE-DE-CHARTREUSE »",
+       "lat": 45.34227,
+       "lon": 5.81469,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de Porte",
+       "km": 155,
+       "kind": "col",
+       "note": "1325 m imprimés ; imprimé « COL DE PORTE » ; cercle « 1C » (1re cat.)",
+       "lat": 45.28994,
+       "lon": 5.767,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Corenc",
+       "km": 168,
+       "kind": "ville",
+       "note": "470 m imprimés ; imprimé « CORENC »",
+       "lat": 45.21968,
+       "lon": 5.76178,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Grenoble",
+       "km": 174.5,
+       "kind": "ville",
+       "note": "210 m imprimés ; arrivée ; imprimé « GRENOBLE »",
+       "lat": 45.18756,
+       "lon": 5.73578,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 163.7,
+      "profile_km": 160.5,
+      "delta_pct": 2,
+      "tolerance_pct": 5,
+      "coverage_pct": 92,
+      "car_legs": 0,
+      "legs": 19,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "16": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_16.jpg",
+     "towns": [
+      {
+       "label": "Grenoble",
+       "km": 0,
+       "kind": "ville",
+       "note": "214 m imprimés ; départ ; imprimé « GRENOBLE »",
+       "lat": 45.18756,
+       "lon": 5.73578,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vizille",
+       "km": 13.5,
+       "kind": "ville",
+       "note": "272 m imprimés ; imprimé « VIZILLE »",
+       "lat": 45.07584,
+       "lon": 5.77159,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Séchilienne",
+       "km": 21.5,
+       "kind": "ville",
+       "note": "365 m imprimés ; imprimé « SECHILIENNE »",
+       "lat": 45.05393,
+       "lon": 5.83485,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rochetaillée",
+       "km": 38.5,
+       "kind": "lieu-dit",
+       "note": "701 m imprimés ; imprimé « ROCHETAILLÉE » ; lieu-dit habité Rochetaillée (Le Bourg-d'Oisans, IGN), MNT 711 m pour 701 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.11358,
+       "lon": 6.00655,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Rivier",
+       "km": 51.5,
+       "kind": "lieu-dit",
+       "note": "1196 m imprimés ; imprimé « LE RIVIER » ; km « 62ᵏ5 » imprimé sous la limite Isère/Savoie, sans nom ; hameau Le Rivier d'Allemond (Nominatim), MNT 1 266 m pour 1 196 : le premier placement, un Rivier près de Séchilienne, était un homonyme hors de la route du col de la Croix-de-Fer (règle 21)",
+       "lat": 45.2023064,
+       "lon": 6.040192,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de la Croix de Fer",
+       "km": 68,
+       "kind": "col",
+       "note": "2068 m imprimés ; imprimé « COL DE LA CROIX DE FER » ; cercle « 1C » (1re cat.) ; col de la Croix-de-Fer (Nominatim mountain_pass), MNT 2 065 m pour 2 068 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.2274902,
+       "lon": 6.2033309,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Sorlin-d'Arves",
+       "km": 75.5,
+       "kind": "ville",
+       "note": "1507 m imprimés ; imprimé « St-SORLIN D'ARVES » ; commune de Saint-Sorlin-d'Arves (Nominatim), MNT 1 522 m pour 1 507 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.221393,
+       "lon": 6.229047,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Jean-de-Maurienne",
+       "km": 98.5,
+       "kind": "ville",
+       "note": "569 m imprimés ; imprimé « St-JEAN-DE-MAURIENNE »",
+       "lat": 45.27755,
+       "lon": 6.34517,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Michel-de-Maurienne",
+       "km": 112.5,
+       "kind": "ville",
+       "note": "716 m imprimés ; imprimé « St-MICHEL-DE-MAURIENNE »",
+       "lat": 45.21788,
+       "lon": 6.47508,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Modane",
+       "km": 129.5,
+       "kind": "ville",
+       "note": "1057 m imprimés ; imprimé « MODANE »",
+       "lat": 45.20154,
+       "lon": 6.67282,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Verney",
+       "km": 140,
+       "kind": "lieu-dit",
+       "note": "1227 m imprimés ; imprimé « VERNEY » ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée) ; lieu-dit habité le Verney (Val-Cenis, IGN), MNT 1 222 m pour 1 227 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.23146,
+       "lon": 6.78358,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lanslebourg",
+       "km": 152.5,
+       "kind": "ville",
+       "note": "1399 m imprimés ; imprimé « LANSLEBOURG »",
+       "lat": 45.28526,
+       "lon": 6.87665,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bonneval-sur-Arc",
+       "km": 171.5,
+       "kind": "ville",
+       "note": "1783 m imprimés ; imprimé « BONNEVAL-sur-ARC »",
+       "lat": 45.37169,
+       "lon": 7.04679,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de l'Iseran",
+       "km": 184.5,
+       "kind": "col",
+       "note": "2770 m imprimés ; imprimé « COL DE L'ISERAN » ; cercle « 1C » (1re cat.)",
+       "lat": 45.41711,
+       "lon": 7.03085,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Val-d'Isère",
+       "km": 202,
+       "kind": "ville",
+       "note": "1820 m imprimés ; arrivée ; imprimé « VAL D'ISÈRE » ; mesuré ≈ 201,6",
+       "lat": 45.44956,
+       "lon": 6.97874,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 188.1,
+      "profile_km": 188.5,
+      "delta_pct": -0.2,
+      "tolerance_pct": 5,
+      "coverage_pct": 93,
+      "car_legs": 0,
+      "legs": 13,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "17": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_17.jpg",
+     "towns": [
+      {
+       "label": "Val-d'Isère",
+       "km": 0,
+       "kind": "ville",
+       "note": "1820 m imprimés ; départ ; imprimé « VAL D'ISÈRE »",
+       "lat": 45.44956,
+       "lon": 6.97874,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sainte-Foy-Tarentaise",
+       "km": 19,
+       "kind": "ville",
+       "note": "1048 m imprimés ; imprimé « Sᵀ FOY-TARENTAISE » (St ou Ste peu lisible)",
+       "lat": 45.59036,
+       "lon": 6.88491,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Séez",
+       "km": 27.5,
+       "kind": "ville",
+       "note": "984 m imprimés ; imprimé « SEEZ » ; mesuré ≈ 27,0",
+       "lat": 45.62299,
+       "lon": 6.80019,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Petit-Saint-Bernard",
+       "km": 55.5,
+       "kind": "col",
+       "note": "2188 m imprimés ; imprimé « COL DU PETIT St BERNARD » ; cercle « 2C » (2e cat.) ; frontière France/Italie",
+       "lat": 45.67925,
+       "lon": 6.88294,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Thuile",
+       "km": 68.5,
+       "kind": "ville",
+       "note": "1441 m imprimés ; imprimé « La THUILE » ; mesuré ≈ 69,0 ; village de La Thuile (Nominatim place=village) : le premier placement était le centre de la commune, en montagne à 2 245 m pour 1 441 imprimés (règle 14)",
+       "lat": 45.7162875,
+       "lon": 6.9486119,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pré-Saint-Didier",
+       "km": 78.5,
+       "kind": "ville",
+       "note": "1000 m imprimés ; imprimé « PRÉ St DIDIER »",
+       "lat": 45.76394,
+       "lon": 6.98535,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villeneuve",
+       "km": 100.5,
+       "kind": "ville",
+       "note": "670 m imprimés ; imprimé « VILLENEUVE » (Italie) ; commune de Villeneuve (Vallée d'Aoste, Nominatim), EU-DEM 662 m pour 670 (recherche bornée autour des voisins, règle 21)",
+       "lat": 45.70242,
+       "lon": 7.2075,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aoste",
+       "km": 110.5,
+       "kind": "ville",
+       "note": "583 m imprimés ; imprimé « AOSTE »",
+       "lat": 45.73731,
+       "lon": 7.3204,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gignod",
+       "km": 118,
+       "kind": "ville",
+       "note": "imprimé « GIGNOD » ; placé au village de Gignod (Nominatim place=village) : le premier point était celui de la commune, sur un sentier, avec un aller-retour de 4,5 km (règles 6 et 9) (audit Mireille, 29/11/2026)",
+       "lat": 45.77919,
+       "lon": 7.29568,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Rhémy",
+       "km": 134.5,
+       "kind": "ville",
+       "note": "imprimé « Sᵀ RHEMY »",
+       "lat": 45.8356,
+       "lon": 7.18386,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Grand-Saint-Bernard",
+       "km": 145.5,
+       "kind": "col",
+       "note": "2470 m imprimés ; imprimé « COL DU GRAND St BERNARD » ; cercle « 1C » (1re cat.) ; frontière Italie/Suisse",
+       "lat": 45.86812,
+       "lon": 7.16527,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bourg-Saint-Pierre",
+       "km": 158.5,
+       "kind": "ville",
+       "note": "1633 m imprimés ; imprimé « BOURG St PIERRE »",
+       "lat": 45.94893,
+       "lon": 7.20883,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Orsières",
+       "km": 172.5,
+       "kind": "ville",
+       "note": "877 m imprimés ; imprimé « ORSIÈRES »",
+       "lat": 46.03007,
+       "lon": 7.14536,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Martigny-Croix",
+       "km": 188.5,
+       "kind": "ville",
+       "note": "498 m imprimés ; imprimé « MARTIGNY-CROIX »",
+       "lat": 46.08572,
+       "lon": 7.05382,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de la Forclaz",
+       "km": 201.5,
+       "kind": "col",
+       "note": "1527 m imprimés ; imprimé « COL DE LA FORCLAZ » ; cercle « 1C » (1re cat.)",
+       "lat": 46.05773,
+       "lon": 7.00135,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Trient",
+       "km": 205.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "1270 m imprimés ; imprimé « TRIENT » ; km imprimé illisible (petits caractères entre 200 et 210, mesuré ≈ 205,4) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Le Châtelard",
+       "km": 210.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "1125 m imprimés ; imprimé « LE CHATELARD » ; aucun km imprimé (mesuré ≈ 210,6, près de la graduation 210) ; frontière Suisse/France ; non placé : km approché (règle 4) ; colonne remesurée vers 210,2 à l'audit : à relire au zoom avant de la poser sur la graduation 210 (audit Mireille, 29/11/2026)"
+      },
+      {
+       "label": "Col des Montets",
+       "km": 217,
+       "kind": "col",
+       "note": "1461 m imprimés ; imprimé « COL DES MONTETS » ; cercle « 3C » (3e cat.)",
+       "lat": 46.00391,
+       "lon": 6.92363,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Argentière",
+       "km": 220.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "1252 m imprimés ; imprimé « ARGENTIÈRES » ; aucun km imprimé (mesuré ≈ 220,7, près de la graduation 220) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Chamonix",
+       "km": 228.5,
+       "kind": "ville",
+       "note": "1034 m imprimés ; arrivée ; imprimé « CHAMONIX »",
+       "lat": 45.9231,
+       "lon": 6.87,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 197.6,
+      "profile_km": 209.5,
+      "delta_pct": -5.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 92,
+      "car_legs": 0,
+      "legs": 15,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (−5,7 %) : Séez → col du Petit-Saint-Bernard, 21,0 km routés à vélo pour 27,0 en voiture et 28 au profil (le routeur vélo coupe par un chemin) ; en voiture, l'étape fait −1,2 % (comparaison du 29/11/2026)."
+    },
+    "18": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_18.jpg",
+     "towns": [
+      {
+       "label": "Chamonix",
+       "km": 0,
+       "kind": "ville",
+       "note": "1037 m imprimés ; départ ; imprimé « CHAMONIX »",
+       "lat": 45.9231,
+       "lon": 6.87,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Houches",
+       "km": 6,
+       "kind": "ville",
+       "note": "991 m imprimés ; imprimé « LES HOUCHES »",
+       "lat": 45.89151,
+       "lon": 6.79914,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Fayet",
+       "km": 19.5,
+       "kind": "ville",
+       "note": "580 m imprimés ; imprimé « LE FAYET »",
+       "lat": 45.90546,
+       "lon": 6.70106,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sallanches",
+       "km": 26.5,
+       "kind": "ville",
+       "note": "554 m imprimés ; imprimé « SALLANCHES »",
+       "lat": 45.93612,
+       "lon": 6.63026,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cluses",
+       "km": 42.5,
+       "kind": "ville",
+       "note": "485 m imprimés ; imprimé « CLUSES »",
+       "lat": 46.06032,
+       "lon": 6.58042,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bonneville",
+       "km": 57.5,
+       "kind": "ville",
+       "note": "450 m imprimés ; imprimé « BONNEVILLE » (B peu net, lisible « SONNEVILLE ») ; mesuré ≈ 58,0",
+       "lat": 46.07758,
+       "lon": 6.40862,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Contamine-sur-Arve",
+       "km": 64.5,
+       "kind": "ville",
+       "note": "449 m imprimés ; imprimé « CONTAMINE-sur-ARVE »",
+       "lat": 46.12749,
+       "lon": 6.33957,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Annemasse",
+       "km": 78.5,
+       "kind": "ville",
+       "note": "433 m imprimés ; imprimé « ANNEMASSE » ; frontière France/Suisse vers le km 87",
+       "lat": 46.1934,
+       "lon": 6.23411,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Monnetier",
+       "km": 83,
+       "kind": "ville",
+       "note": "700 m imprimés ; imprimé « MONNETIER »",
+       "lat": 46.1607,
+       "lon": 6.20641,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Genève",
+       "km": 96,
+       "kind": "ville",
+       "note": "375 m imprimés ; imprimé « GENÈVE »",
+       "lat": 46.20176,
+       "lon": 6.1466,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ferney-Voltaire",
+       "km": 106,
+       "kind": "ville",
+       "note": "436 m imprimés ; imprimé « FERNEY-VOLTAIRE »",
+       "lat": 46.25671,
+       "lon": 6.10964,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Maconnex",
+       "km": 110,
+       "kind": "lieu-dit",
+       "note": "486 m imprimés ; imprimé « MACONNEX » ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 110,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 46.28793,
+       "lon": 6.08678,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gex",
+       "km": 116,
+       "kind": "ville",
+       "note": "628 m imprimés ; imprimé « GEX »",
+       "lat": 46.33385,
+       "lon": 6.05772,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de la Faucille",
+       "km": 127.5,
+       "kind": "col",
+       "note": "1323 m imprimés ; imprimé « COL-DE-LA-FAUCILLE » ; cercle « 2C » (2e cat.)",
+       "lat": 46.36926,
+       "lon": 6.01938,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mijoux",
+       "km": 136,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "985 m imprimés ; imprimé « MIJOUX » ; aucun km imprimé (mesuré ≈ 136,2) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Lajoux",
+       "km": 141,
+       "kind": "ville",
+       "note": "1180 m imprimés ; imprimé « LAJOUX »",
+       "lat": 46.37504,
+       "lon": 5.9728,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Septmoncel",
+       "km": 149,
+       "kind": "ville",
+       "note": "1044 m imprimés ; imprimé « SEPTMONCEL »",
+       "lat": 46.37025,
+       "lon": 5.912,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Claude",
+       "km": 161,
+       "kind": "ville",
+       "note": "441 m imprimés ; imprimé « St-CLAUDE »",
+       "lat": 46.38747,
+       "lon": 5.86439,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lavans-lès-Saint-Claude",
+       "km": 170.5,
+       "kind": "ville",
+       "note": "517 m imprimés ; imprimé « LAVANS-LES-St-CLAUDE » ; km peu lisible (lu 171ᵏ5 ou 170ᵏ5, mesuré ≈ 170,5)",
+       "lat": 46.38451,
+       "lon": 5.78135,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villard-d'Héria",
+       "km": 180.5,
+       "kind": "ville",
+       "note": "650 m imprimés ; imprimé « VILLARD D'HERIA »",
+       "lat": 46.418,
+       "lon": 5.73393,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Moirans-en-Montagne",
+       "km": 184,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "623 m imprimés ; imprimé « MOIRANS » ; aucun km imprimé (mesuré ≈ 184,2) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Brillat",
+       "km": 192.5,
+       "kind": "lieu-dit",
+       "note": "360 m imprimés ; imprimé « BRILLAT » ; aucun lieu Brillat trouvé à l'altitude imprimée (ferme du Brillat à 537 m pour 360) : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Orgelet",
+       "km": 202.5,
+       "kind": "ville",
+       "note": "508 m imprimés ; imprimé « ORGELET »",
+       "lat": 46.52058,
+       "lon": 5.61098,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Revigny",
+       "km": 218.5,
+       "kind": "ville",
+       "note": "534 m imprimés ; imprimé « REVIGNY » ; altitude peu lisible (534 ou 536) ; MNT 347 m au village pour 534 imprimés ; le relief atteint 601 m à 3 km (route vers Lons) : altitude vraisemblablement celle de la route au-dessus du village, point gardé au village (règle 14) ; retiré : la courbe reste vers 534 m jusqu'à Revigny avant la descente, le passage est au-dessus du village (MNT 347 m) et non au village (règle 14) (audit Mireille, 29/11/2026)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Conliège",
+       "km": 220.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "418 m imprimés ; imprimé « CONLIÈGE » ; aucun km imprimé (mesuré ≈ 220,6, près de la graduation 220) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Lons-le-Saunier",
+       "km": 225,
+       "kind": "ville",
+       "note": "255 m imprimés ; arrivée ; imprimé « LONS-LE-SAUNIER » ; km peu lisible (lu 226 ou 225, mesuré ≈ 224,7)",
+       "lat": 46.6727,
+       "lon": 5.559,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 226.3,
+      "profile_km": 219,
+      "delta_pct": 3.3,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 19,
+      "suspect_legs": 1,
+      "backtracks": 1,
+      "backtracks_uncertain": 0
+     },
+     "note": "Aller-retour de 4,8 km à Monnetier (vers Genève), non résolu : l'« ok » de l'étape ne vaut pas validation (règle 24). Les Houches → Le Fayet : 19,8 km routés et 7,7 à vol d'oiseau pour 13,5 au profil, vraisemblablement un détour du routeur vélo hors de la N205, non comparé en voiture. Départ : Chamonix → Les Houches, 6,5 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "19": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_19.jpg",
+     "towns": [
+      {
+       "label": "Arbois",
+       "km": 0,
+       "kind": "ville",
+       "note": "295 m imprimés ; départ ; imprimé « ARBOIS » ; contre-la-montre individuel (axe gradué tous les 5 km)",
+       "lat": 46.90322,
+       "lon": 5.77275,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vauxelles",
+       "km": 2,
+       "kind": "lieu-dit",
+       "note": "363 m imprimés ; imprimé « VAUXELLES »",
+       "lat": 46.9149,
+       "lon": 5.78607,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montigny-lès-Arsures",
+       "km": 3,
+       "kind": "ville",
+       "note": "353 m imprimés ; imprimé « MONTIGNY-LES-ARSURES »",
+       "lat": 46.92377,
+       "lon": 5.78015,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mouchard",
+       "km": 11,
+       "kind": "ville",
+       "note": "298 m imprimés ; imprimé « MOUCHARD »",
+       "lat": 46.9752,
+       "lon": 5.79758,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Port-Lesney",
+       "km": 15,
+       "kind": "ville",
+       "note": "250 m imprimés ; imprimé « PORT-LESNEY » ; aucun km propre : colonne sur la graduation 15 (mesuré ≈ 14,9) ; limite Jura/Doubs juste après (≈ 15,7) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 47.0053,
+       "lon": 5.82432,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Buffard",
+       "km": 19,
+       "kind": "ville",
+       "note": "258 m imprimés ; imprimé « BUFFARD » ; « 317 m. » (sans nom) imprimé au km ≈ 23",
+       "lat": 47.036,
+       "lon": 5.82449,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lombard",
+       "km": 25,
+       "kind": "ville",
+       "note": "287 m imprimés ; imprimé « LOMBARD » ; aucun km propre : colonne sur la graduation 25 (mesuré ≈ 25,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 47.0783,
+       "lon": 5.85362,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Quingey",
+       "km": 29,
+       "kind": "ville",
+       "note": "265 m imprimés ; imprimé « QUINGEY »",
+       "lat": 47.10386,
+       "lon": 5.88313,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Abbans-Dessus",
+       "km": 35.5,
+       "kind": "ville",
+       "note": "420 m imprimés ; imprimé « ABBANS-DESSUS »",
+       "lat": 47.1191,
+       "lon": 5.88136,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Boussières",
+       "km": 40,
+       "kind": "ville",
+       "note": "270 m imprimés ; imprimé « BOUSSIÈRES » ; aucun km propre : colonne sur la graduation 40 (mesuré ≈ 40,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 47.15636,
+       "lon": 5.90266,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Marne",
+       "km": 44.5,
+       "kind": "lieu-dit",
+       "note": "280 m imprimés ; imprimé « LA MARNE » ; lieu-dit habité la Marne (Montferrand-le-Château, IGN), MNT 245 m pour 280 (recherche bornée autour des voisins, règle 21)",
+       "lat": 47.19282,
+       "lon": 5.91681,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Avanne",
+       "km": 48.5,
+       "kind": "ville",
+       "note": "250 m imprimés ; imprimé « AVANNE »",
+       "lat": 47.2016,
+       "lon": 5.96333,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour D 106-N 73",
+       "km": 52,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "imprimé « CAR. D. 106 - N. 73 » ; aucun km imprimé (mesuré ≈ 52,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Besançon (vélodrome)",
+       "km": 55.5,
+       "kind": "ville",
+       "note": "270 m imprimés ; arrivée ; imprimé « BESANÇON (VÉLODROME) »",
+       "lat": 47.23802,
+       "lon": 6.02436,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "note": "Contre-la-montre individuel, axe gradué tous les 5 km ; aucun km imprimé n'y est multiple de 5 : un nom posé sur une graduation de 5 prend son km (règle 4 précisée). Tronçon suspect : Quingey → Abbans-Dessus, 1,7 km à vol d'oiseau pour 6,5 au profil (route de la vallée de la Loue non reconstituée).",
+     "route_check": {
+      "routed_km": 51.4,
+      "profile_km": 53.5,
+      "delta_pct": -4,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "20": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_20.jpg",
+     "towns": [
+      {
+       "label": "Besançon",
+       "km": 0,
+       "kind": "ville",
+       "note": "244 m imprimés ; départ ; imprimé « BESANÇON »",
+       "lat": 47.23802,
+       "lon": 6.02436,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pouilley-les-Vignes",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "225 m imprimés ; imprimé « POUILLEY-LES-VIGNES »",
+       "lat": 47.2569,
+       "lon": 5.93437,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Recologne",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "220 m imprimés ; imprimé « RECOLOGNE » ; km peu lisible (lu 16ᵏ5 ou 14ᵏ5, mesuré ≈ 14,3)",
+       "lat": 47.27324,
+       "lon": 5.82879,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Burgille",
+       "km": 18.5,
+       "kind": "ville",
+       "note": "213 m imprimés ; imprimé « BURGILLE »",
+       "lat": 47.26823,
+       "lon": 5.77607,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Jallerange",
+       "km": 27.5,
+       "kind": "ville",
+       "note": "243 m imprimés ; imprimé « JALLERANGE » ; trait coudé : nom posé vers 23,8, colonne et km à 27,3 ; km peu lisible (lu 22ᵏ5 ou 27ᵏ5) ; retiré : le nom et « 243 m. » sont sur le trait du km ≈ 23,5-24 (limite Doubs / Jura), le « 27½ » sous un autre trait sans nom vers 27,2 ; nom sans km propre, hors graduation (règles 2, 3 et 4) (audit Mireille, 29/11/2026)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Thervay",
+       "km": 31.5,
+       "kind": "ville",
+       "note": "imprimé « THERVAY » ; km peu lisible (30ᵏ5 ou 31ᵏ5, mesuré ≈ 31,4) ; commune de Thervay (Nominatim) ; le refus précédent venait de Jallerange, retiré (règle 23) (audit Mireille, 29/11/2026)",
+       "lat": 47.2488,
+       "lon": 5.61409,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cléry",
+       "km": 42.5,
+       "kind": "ville",
+       "note": "194 m imprimés ; imprimé « CLERY »",
+       "lat": 47.28802,
+       "lon": 5.49442,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pontailler-sur-Saône",
+       "km": 49.5,
+       "kind": "ville",
+       "note": "187 m imprimés ; imprimé « PONTAILLER »",
+       "lat": 47.30479,
+       "lon": 5.41275,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mirebeau-sur-Bèze",
+       "km": 62.5,
+       "kind": "ville",
+       "note": "200 m imprimés ; imprimé « MIREBEAU »",
+       "lat": 47.39795,
+       "lon": 5.31781,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bèze",
+       "km": 71.5,
+       "kind": "ville",
+       "note": "236 m imprimés ; imprimé « BÈZE » ; km peu lisible (lu 70ᵏ5 ou 71ᵏ5, mesuré ≈ 71,4)",
+       "lat": 47.46735,
+       "lon": 5.27039,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lux",
+       "km": 77,
+       "kind": "ville",
+       "note": "254 m imprimés ; imprimé « LUX »",
+       "lat": 47.49106,
+       "lon": 5.21203,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villey-sur-Tille",
+       "km": 94,
+       "kind": "ville",
+       "note": "imprimé « VILLEY-sur-TILLE »",
+       "lat": 47.56391,
+       "lon": 5.11796,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beneuvre",
+       "km": 117,
+       "kind": "ville",
+       "note": "500 m imprimés ; imprimé « BENEUVRE »",
+       "lat": 47.6919,
+       "lon": 4.94151,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Recey-sur-Ource",
+       "km": 131,
+       "kind": "ville",
+       "note": "302 m imprimés ; imprimé « RECEY »",
+       "lat": 47.77977,
+       "lon": 4.86072,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vanvey",
+       "km": 146,
+       "kind": "ville",
+       "note": "249 m imprimés ; imprimé « VANVEY »",
+       "lat": 47.83417,
+       "lon": 4.70837,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Châtillon-sur-Seine",
+       "km": 159,
+       "kind": "ville",
+       "note": "220 m imprimés ; imprimé « CHATILLON-sur-SEINE » ; mesuré ≈ 158,9",
+       "lat": 47.86075,
+       "lon": 4.57491,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montliot",
+       "km": 163,
+       "kind": "ville",
+       "note": "201 m imprimés ; imprimé « MONTLIOT »",
+       "lat": 47.89134,
+       "lon": 4.55899,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mussy-sur-Seine",
+       "km": 174,
+       "kind": "ville",
+       "note": "194 m imprimés ; imprimé « MUSSY » ; km peu lisible (lu 175 ou 174, mesuré ≈ 174,1)",
+       "lat": 47.97759,
+       "lon": 4.49754,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Neuville-sur-Seine",
+       "km": 185,
+       "kind": "ville",
+       "note": "168 m imprimés ; imprimé « NEUVILLE-sur-SEINE »",
+       "lat": 48.04183,
+       "lon": 4.41054,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bar-sur-Seine",
+       "km": 194,
+       "kind": "ville",
+       "note": "152 m imprimés ; imprimé « BAR-sur-SEINE »",
+       "lat": 48.11265,
+       "lon": 4.37591,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Virey-sous-Bar",
+       "km": 200,
+       "kind": "ville",
+       "note": "161 m imprimés ; imprimé « VIREY-sous-BAR » ; aucun km propre : colonne sur la graduation 200 (mesuré ≈ 200,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 48.13939,
+       "lon": 4.30931,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Parres-lès-Vaudes",
+       "km": 208,
+       "kind": "ville",
+       "note": "131 m imprimés ; imprimé « St-PARRES-LES-VAUDES » ; mesuré ≈ 207,9",
+       "lat": 48.17233,
+       "lon": 4.21695,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Verrières",
+       "km": 217.5,
+       "kind": "ville",
+       "note": "imprimé « VERRIÈRES »",
+       "lat": 48.23443,
+       "lon": 4.15094,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Troyes",
+       "km": 233.5,
+       "kind": "ville",
+       "note": "112 m imprimés ; arrivée ; imprimé « TROYES » ; km peu lisible (lu 231ᵏ5 ou 233ᵏ5, mesuré ≈ 233,2) ; hôtel de ville de Troyes, place Alexandre-Israël (Nominatim amenity=townhall, recherche bornée) (règles 22 et 25)",
+       "lat": 48.2976865,
+       "lon": 4.0735253,
+       "how": "manual",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 221,
+      "profile_km": 228,
+      "delta_pct": -3.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 21,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Tronçon suspect : Verrières → Troyes, 9,1 km à vol d'oiseau pour 16 au profil (entrée dans Troyes non imprimée). Départ : Besançon → Pouilley-les-Vignes, 7,1 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "21": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_21.jpg",
+     "towns": [
+      {
+       "label": "Troyes",
+       "km": 0,
+       "kind": "ville",
+       "note": "118 m imprimés ; départ ; imprimé « TROYES » ; hôtel de ville de Troyes, place Alexandre-Israël (Nominatim amenity=townhall, recherche bornée) (règles 22 et 25)",
+       "lat": 48.2976865,
+       "lon": 4.0735253,
+       "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Grange-au-Riz",
+       "km": 8,
+       "kind": "lieu-dit",
+       "note": "imprimé « LA-GRANGE-AU-RIZ » ; Grange-au-Rez (Montgueux) à 10,7 km de la mairie de Troyes pour 8 km de profil : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Fontvannes",
+       "km": 13,
+       "kind": "ville",
+       "note": "160 m imprimés ; imprimé « FONTVANNES »",
+       "lat": 48.27845,
+       "lon": 3.87242,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Estissac",
+       "km": 18,
+       "kind": "ville",
+       "note": "136 m imprimés ; imprimé « ESTISSAC »",
+       "lat": 48.27012,
+       "lon": 3.80715,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villemaur-sur-Vanne",
+       "km": 24,
+       "kind": "ville",
+       "note": "140 m imprimés ; imprimé « VILLEMAUR-sur-VANNE »",
+       "lat": 48.25749,
+       "lon": 3.72864,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villeneuve-l'Archevêque",
+       "km": 38,
+       "kind": "ville",
+       "note": "118 m imprimés ; imprimé « VILLENEUVE L'ARCHEVEQUE »",
+       "lat": 48.23637,
+       "lon": 3.55799,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lailly",
+       "km": 41,
+       "kind": "ville",
+       "note": "107 m imprimés ; imprimé « LAILLY » ; « 216 m. » (sans nom) imprimé au km ≈ 46,4",
+       "lat": 48.24336,
+       "lon": 3.52939,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Postolle",
+       "km": 50,
+       "kind": "ville",
+       "note": "134 m imprimés ; imprimé « LA POSTOLLE » ; aucun km propre : colonne sur la graduation 50 (mesuré ≈ 50,4) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée) ; colonne à la limite des 0,5 km de la graduation (mesures ≈ 179,5 et ≈ 50,4-50,5) (audit Mireille, 29/11/2026)",
+       "lat": 48.28151,
+       "lon": 3.44215,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Thorigny-sur-Oreuse",
+       "km": 54,
+       "kind": "ville",
+       "note": "113 m imprimés ; imprimé « THORIGNY-sur-CREUSE » (sic) ; km peu lisible (lu 56 ou 54, mesuré ≈ 54,0) ; « 178 m. » (sans nom) imprimé au km ≈ 60",
+       "lat": 48.29345,
+       "lon": 3.40088,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Servins",
+       "km": 60.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "144 m imprimés ; imprimé « SERVINS » ; aucun km imprimé (mesuré ≈ 60,7, près de la graduation 60) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Bray-sur-Seine",
+       "km": 74.5,
+       "kind": "ville",
+       "note": "59 m imprimés ; imprimé « BRAY-sur-SEINE »",
+       "lat": 48.415,
+       "lon": 3.2394,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cutrelles",
+       "km": 83,
+       "kind": "lieu-dit",
+       "note": "imprimé « CUTRELLES »",
+       "lat": 48.45932,
+       "lon": 3.16143,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villeneuve-les-Bordes",
+       "km": 92,
+       "kind": "ville",
+       "note": "imprimé « VILLENEUVE-LES-BORDES »",
+       "lat": 48.48658,
+       "lon": 3.04251,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Écrennes",
+       "km": 106,
+       "kind": "ville",
+       "note": "102 m imprimés ; imprimé « LES ECRENNES »",
+       "lat": 48.50314,
+       "lon": 2.86004,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Châtelet-en-Brie",
+       "km": 111.5,
+       "kind": "ville",
+       "note": "89 m imprimés ; imprimé « LE-CHATELET-EN-BRIE » ; km peu lisible (lu 110ᵏ5 ou 111ᵏ5, mesuré ≈ 111,5)",
+       "lat": 48.50443,
+       "lon": 2.79287,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Melun",
+       "km": 126,
+       "kind": "ville",
+       "note": "54 m imprimés ; imprimé « MELUN »",
+       "lat": 48.53993,
+       "lon": 2.66082,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour près Nandy",
+       "km": 134,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "imprimé « CAR. PRÈS NANDY » ; aucun km imprimé (mesuré ≈ 133,8) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Corbeil-Essonnes",
+       "km": 143.5,
+       "kind": "ville",
+       "note": "38 m imprimés ; imprimé « CORBEIL-ESSONNES »",
+       "lat": 48.61377,
+       "lon": 2.48181,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sainte-Geneviève-des-Bois",
+       "km": 154.5,
+       "kind": "ville",
+       "note": "90 m imprimés ; imprimé « Ste-GENEVIÈVE-DES-BOIS »",
+       "lat": 48.64079,
+       "lon": 2.32591,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Longjumeau",
+       "km": 163,
+       "kind": "ville",
+       "note": "72 m imprimés ; imprimé « LONGJUMEAU »",
+       "lat": 48.69438,
+       "lon": 2.29533,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Palaiseau",
+       "km": 167,
+       "kind": "ville",
+       "note": "105 m imprimés ; imprimé « PALAISEAU »",
+       "lat": 48.71446,
+       "lon": 2.24538,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Igny",
+       "km": 170,
+       "kind": "ville",
+       "note": "79 m imprimés ; imprimé « IGNY » ; aucun km imprimé ; colonne « 79 m. » sur le changement de barre du km 170 à l'échelle de Palaiseau, Petit-Clamart et Sèvres (audit Mireille, 29/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 48.7424,
+       "lon": 2.22578,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Petit-Clamart",
+       "km": 175.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "165 m imprimés ; imprimé « PETIT-CLAMART » ; aucun km imprimé (mesuré ≈ 175,5) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Sèvres",
+       "km": 181.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "38 m imprimés ; imprimé « SEVRES » ; aucun km imprimé (mesuré ≈ 181,3) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Paris (Parc des Princes)",
+       "km": 185.5,
+       "kind": "ville",
+       "note": "36 m imprimés ; arrivée ; imprimé « PARIS PARC DES PRINCES » ; position reprise de 1967/22b (même lieu, époque vérifiée, règle 22)",
+       "lat": 48.8413634,
+       "lon": 2.2530693,
+       "how": "nominatim",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 175.2,
+      "profile_km": 172.5,
+      "delta_pct": 1.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 93,
+      "car_legs": 0,
+      "legs": 18,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ : Troyes → Fontvannes, 15,0 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "2a": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_2a.jpg",
+     "towns": [
+      {
+       "label": "Reims",
+       "km": 0,
+       "kind": "ville",
+       "note": "113 m imprimés ; départ",
+       "lat": 49.25779,
+       "lon": 4.03193,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Witry-lès-Reims",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "110 m imprimés ; imprimé « WITRY-LES-REIMS »",
+       "lat": 49.2903,
+       "lon": 4.11564,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Isles-sur-Suippe",
+       "km": 14,
+       "kind": "ville",
+       "note": "83 m imprimés ; imprimé « ISLES-sur-SUIPPE » ; entrée dans les Ardennes vers le km 15",
+       "lat": 49.35486,
+       "lon": 4.1992,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Tagnon",
+       "km": 25.5,
+       "kind": "ville",
+       "note": "121 m imprimés",
+       "lat": 49.43882,
+       "lon": 4.28919,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rethel",
+       "km": 35.5,
+       "kind": "ville",
+       "note": "74 m imprimés",
+       "lat": 49.50914,
+       "lon": 4.36665,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Paradis",
+       "km": 41,
+       "kind": "lieu-dit",
+       "note": "110 m imprimés ; lieu-dit le Paradis (Sorbon, IGN), MNT 105 m pour 110 (recherche bornée autour des voisins, règle 21)",
+       "lat": 49.5495,
+       "lon": 4.38844,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Novion-Porcien",
+       "km": 47.5,
+       "kind": "ville",
+       "note": "117 m imprimés",
+       "lat": 49.59989,
+       "lon": 4.4236,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Signy-l'Abbaye",
+       "km": 58.5,
+       "kind": "ville",
+       "note": "234 m imprimés ; imprimé « SIGNY-L'ABBAYE »",
+       "lat": 49.69806,
+       "lon": 4.41945,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lépron-les-Vallées",
+       "km": 66.5,
+       "kind": "ville",
+       "note": "290 m imprimés ; imprimé « LÉPRON-LES-VALLÉES »",
+       "lat": 49.76104,
+       "lon": 4.4528,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rouvroy-sur-Audry",
+       "km": 72,
+       "kind": "ville",
+       "note": "177 m imprimés ; imprimé « ROUVROY-sur-AUDRY »",
+       "lat": 49.78799,
+       "lon": 4.49491,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lonny",
+       "km": 80.5,
+       "kind": "ville",
+       "note": "184 m imprimés",
+       "lat": 49.81556,
+       "lon": 4.58761,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Revin",
+       "km": 96.5,
+       "kind": "ville",
+       "note": "134 m imprimés",
+       "lat": 49.94212,
+       "lon": 4.63746,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fumay",
+       "km": 107,
+       "kind": "ville",
+       "note": "139 m imprimés",
+       "lat": 49.99102,
+       "lon": 4.70526,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fépin",
+       "km": 112.5,
+       "kind": "ville",
+       "note": "120 m imprimés ; imprimé « FÉPIN »",
+       "lat": 50.01857,
+       "lon": 4.7269,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vireux-Molhain",
+       "km": 120,
+       "kind": "ville",
+       "note": "110 m imprimés ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 120,0) ; imprimé « WIREUX MOLHAIN » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 50.08458,
+       "lon": 4.72389,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Givet",
+       "km": 130,
+       "kind": "ville",
+       "note": "100 m imprimés ; aucun km propre : colonne sur la graduation 130 (mesuré ≈ 130,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 50.13626,
+       "lon": 4.82487,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Heer-Agimont",
+       "km": 134,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "120 m imprimés ; aucun km imprimé (mesuré ≈ 134,0) ; imprimé « HEER-AGIMONT » ; frontière France-Belgique juste avant (trait vers 133,7) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Onhaye",
+       "km": 143,
+       "kind": "ville",
+       "note": "260 m imprimés ; imprimé « ONAYE »",
+       "lat": 50.24357,
+       "lon": 4.84086,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Dinant",
+       "km": 148.5,
+       "kind": "ville",
+       "note": "95 m imprimés",
+       "lat": 50.25918,
+       "lon": 4.91306,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Spontin",
+       "km": 159.5,
+       "kind": "ville",
+       "lat": 50.32262,
+       "lon": 5.00695,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour N 48-N 4",
+       "km": 164.5,
+       "kind": "lieu-dit",
+       "note": "imprimé « CAR. N. 48-N. 4 » ; carrefour introuvable sous ses numéros de 1963 (BD TOPO renumérotée, aucune extrémité commune) : non placé (règle 21)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Jambes",
+       "km": 184.5,
+       "kind": "ville",
+       "note": "280 m imprimés ; arrivée ; courbe dessinée au niveau de 280 m sur les profils 2a et 3, relief ≤ 222 m dans un rayon de 3 km (sondage du 29/11/2026) : la source dévie, le lieu est certain, le point se garde (règle 14)",
+       "lat": 50.45896,
+       "lon": 4.87233,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 192.9,
+      "profile_km": 179,
+      "delta_pct": 7.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 18,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+7,8 %) : entre Spontin et Jambes, 26,7 km routés à vélo pour 21,3 en voiture et 25 au profil — détour cyclable autour de l'actuelle N4 à chaussées séparées ; en voiture, l'étape fait +2,4 % (comparaison du 29/11/2026). Autres tronçons : Witry-lès-Reims → Isles-sur-Suippe, 12,4 km routés pour 8,5 (9,4 à vol d'oiseau) ; Isles-sur-Suippe → Tagnon, 16,0 routés pour 11,5. Départ : Reims → Witry-lès-Reims, 7,1 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "2b": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_2b.jpg",
+     "towns": [
+      {
+       "label": "Jambes",
+       "km": 0,
+       "kind": "ville",
+       "note": "280 m imprimés ; départ ; contre-la-montre sur le circuit de Jambes (plan « CIRCUIT 7km200 », « ARRIVÉE DÉPART » avenue Gouverneur Bovesse) ; profil gradué au km, aucun km imprimé sous les noms ; courbe dessinée au niveau de 280 m sur les profils 2a et 3, relief ≤ 222 m dans un rayon de 3 km (sondage du 29/11/2026) : la source dévie, le lieu est certain, le point se garde (règle 14)",
+       "lat": 50.45896,
+       "lon": 4.87233,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montagne Sainte-Barbe",
+       "km": 2,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "aucun km imprimé (mesuré ≈ 1,9 au centre de l'étiquette ; pas de trait sous le nom, la montée va des traits 1,7 à 2,3) ; imprimé « MONTAGNE SAINTE BARBE » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Avenue de Luxembourg",
+       "km": 4,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "aucun km propre : étiquette sur la graduation 4 (mesuré ≈ 4,0 ; pas de trait sous le nom, traits voisins à 3,2 et 4,7) ; imprimé « AVENUE DE LUXEMBOURG » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Jambes",
+       "km": 7.2,
+       "kind": "ville",
+       "note": "280 m imprimés ; arrivée ; imprimé « 7km2 » ; courbe dessinée au niveau de 280 m sur les profils 2a et 3, relief ≤ 222 m dans un rayon de 3 km (sondage du 29/11/2026) : la source dévie, le lieu est certain, le point se garde (règle 14)",
+       "lat": 50.45896,
+       "lon": 4.87233,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "note": "Contre-la-montre par équipes sur le circuit de Jambes (7,2 km imprimés), image 63_2b.jpg : plan du circuit et petit profil sans aucun km sous les noms ; noms non placés (exception de la règle 4)."
+    },
+    "6a": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_6a.jpg",
+     "towns": [
+      {
+       "label": "Rennes",
+       "km": 0,
+       "kind": "ville",
+       "note": "30 m imprimés ; départ",
+       "lat": 48.11134,
+       "lon": -1.68002,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Corps-Nuds",
+       "km": 15,
+       "kind": "ville",
+       "note": "imprimé « CORPS NUDS » ; km « 22ᵏ » imprimé sous un trait sans nom (mesuré ≈ 22,1)",
+       "lat": 47.97802,
+       "lon": -1.58737,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Retiers",
+       "km": 33,
+       "kind": "ville",
+       "note": "78 m imprimés",
+       "lat": 47.91287,
+       "lon": -1.38187,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Martigné-Ferchaud",
+       "km": 43.5,
+       "kind": "ville",
+       "note": "imprimé « MARTIGNY-FERCHAUD » ; bourg de Martigné-Ferchaud (IGN), imprimé « MARTIGNY-FERCHAUD » (recherche bornée autour des voisins, règle 21)",
+       "lat": 47.8303,
+       "lon": -1.31934,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Touche",
+       "km": 52,
+       "kind": "lieu-dit",
+       "note": "108 m imprimés ; limite Ille-et-Vilaine/Maine-et-Loire au km ≈ 51,5 ; position reprise de 1989/6 (même lieu, époque vérifiée, règle 22)",
+       "lat": 47.7762935,
+       "lon": -1.2372762,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pouancé",
+       "km": 58.5,
+       "kind": "ville",
+       "note": "88 m imprimés ; imprimé « POUANCÉ »",
+       "lat": 47.74034,
+       "lon": -1.17299,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vergonnes",
+       "km": 65,
+       "kind": "ville",
+       "note": "96 m imprimés",
+       "lat": 47.72641,
+       "lon": -1.08453,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Segré",
+       "km": 82.5,
+       "kind": "ville",
+       "note": "31 m imprimés ; imprimé « SEGRÉ »",
+       "lat": 47.68467,
+       "lon": -0.87062,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Andigné",
+       "km": 90,
+       "kind": "ville",
+       "note": "34 m imprimés ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,0) ; imprimé « ANDIGNE » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
+       "lat": 47.66584,
+       "lon": -0.78002,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Lion-d'Angers",
+       "km": 96.5,
+       "kind": "ville",
+       "note": "24 m imprimés ; imprimé « LE LION D'ANGERS »",
+       "lat": 47.62704,
+       "lon": -0.7131,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Membrolle-sur-Longuenée",
+       "km": 104.5,
+       "kind": "ville",
+       "note": "59 m imprimés ; imprimé « LA MEMBROLLE »",
+       "lat": 47.56164,
+       "lon": -0.6724,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Avrillé",
+       "km": 113.5,
+       "kind": "ville",
+       "note": "50 m imprimés ; imprimé « AVRILLÉ »",
+       "lat": 47.50457,
+       "lon": -0.59565,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Angers",
+       "km": 118.5,
+       "kind": "ville",
+       "note": "28 m imprimés ; arrivée",
+       "lat": 47.47399,
+       "lon": -0.55156,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 112.8,
+      "profile_km": 103.5,
+      "delta_pct": 9,
+      "tolerance_pct": 5,
+      "coverage_pct": 88,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+9,0 %) : la voiture est plus longue encore (+13 %) et l'écart se répartit sur tous les tronçons ; cause non établie (comparaison vélo / voiture du 29/11/2026). Départ : Rennes → Corps-Nuds, 16,3 km à vol d'oiseau pour 15 au profil, départ réel hors du centre, non situé (règle 25)."
+    },
+    "6b": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_6b.jpg",
+     "towns": [
+      {
+       "label": "Angers",
+       "km": 0,
+       "kind": "ville",
+       "note": "28 m imprimés ; départ ; contre-la-montre ; profil gradué au km, aucun km imprimé sous les noms",
+       "lat": 47.47399,
+       "lon": -0.55156,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour D 106-N 162",
+       "km": 9.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "58 m imprimés ; aucun km imprimé (mesuré ≈ 9,5) ; imprimé « CAR. D. 106-N. 162 » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Montreuil-Belfroy",
+       "km": 10.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "60 m imprimés ; aucun km imprimé (mesuré ≈ 10,5) ; imprimé « MONTREUIL-BELFROY » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Juigné-Béné",
+       "km": 12,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "aucun km propre : colonne sur la graduation 12 (mesuré ≈ 12,0) ; imprimé « JUIGNÉ-BÉNÉ » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Cantenay-Épinard",
+       "km": 16.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "30 m imprimés ; aucun km imprimé (mesuré ≈ 16,5) ; imprimé « CANTENAY-ÉPINARD » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Carrefour D 103-D 107",
+       "km": 17.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "aucun km imprimé (mesuré ≈ 17,5) ; imprimé « CARR. D. 103-D. 107 » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Angers",
+       "km": 24.5,
+       "kind": "ville",
+       "note": "28 m imprimés ; arrivée ; imprimé « 24ᵏ5 »",
+       "lat": 47.47399,
+       "lon": -0.55156,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "note": "Contre-la-montre individuel d'Angers (24,5 km imprimés), axe gradué au km sans aucun km sous les noms : noms non placés (exception de la règle 4)."
+    }
+   }
+  },
   "1964": {
    "stages": {
     "1": {
