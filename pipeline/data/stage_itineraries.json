@@ -11,10 +11,10 @@
        "label": "Nancy",
        "km": 0,
        "kind": "ville",
-       "note": "200 m imprimés ; départ ; sous le nom, imprimé « (CHAMPIGNEULLES) »",
-       "lat": 48.69372,
-       "lon": 6.18341,
-       "how": "commune-ign",
+       "note": "200 m imprimés ; départ ; sous le nom, imprimé « (CHAMPIGNEULLES) » ; départ placé à la mairie de Champigneulles, lieu imprimé sous NANCY (« NANCY (CHAMPIGNEULLES) »), comme 1982/3 (règle 25) (audit Mireille, 30/11/2026)",
+       "lat": 48.733735,
+       "lon": 6.165207,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -61,7 +61,7 @@
        "label": "La Lobe",
        "km": 34.5,
        "kind": "lieu-dit",
-       "note": "188 m imprimés ; imprimé « LA LOBE » ; km peu lisible (lu « 34ᵏ5 » ou « 36ᵏ5 »), colonne mesurée ≈ 34",
+       "note": "188 m imprimés ; imprimé « LA LOBE » ; km peu lisible (lu « 34ᵏ5 » ou « 36ᵏ5 »), colonne mesurée ≈ 34 ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -332,7 +332,7 @@
        "label": "Côte d'Oneux-Theux",
        "km": 9.5,
        "kind": "côte",
-       "note": "4e cat. ; imprimé « CÔTE D'ONEUX-THEUX »",
+       "note": "4e cat. ; imprimé « CÔTE D'ONEUX-THEUX » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -349,7 +349,7 @@
        "label": "Montagne de l'Invasion",
        "km": 20,
        "kind": "côte",
-       "note": "4e cat. ; imprimé « MONTAGNE DE L'INVASION » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée)",
+       "note": "4e cat. ; imprimé « MONTAGNE DE L'INVASION » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -488,10 +488,13 @@
       },
       {
        "label": "Halle",
-       "km": 10.5,
+       "km": 10,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "30 m imprimés ; imprimé « HALLE » ; aucun km propre : colonne près de la graduation 10 (mesuré ≈ 10,4) ; non placé : km approché (règle 4)"
+       "note": "30 m imprimés ; imprimé « HALLE » ; aucun km propre : colonne près de la graduation 10 (mesuré ≈ 10,4) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) (application uniforme du seuil de 0,5 km) (audit Mireille, 30/11/2026)",
+       "lat": 50.73605,
+       "lon": 4.23743,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Tubize",
@@ -648,8 +651,11 @@
        "label": "Côte de Toutencourt",
        "km": 187,
        "kind": "côte",
-       "note": "4e cat. ; imprimé « CÔTE DE TOUTENCOURT »",
-       "confidence": "non-place"
+       "note": "4e cat. ; imprimé « CÔTE DE TOUTENCOURT » ; village de Toutencourt (Nominatim), la côte y menant (Sailly-au-Bois 13.4/17 ; Rainneville 10.3/10 ; MNT 73) (audit Mireille, 30/11/2026)",
+       "lat": 50.0361928,
+       "lon": 2.4595932,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Rainneville",
@@ -673,17 +679,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 195.3,
-      "profile_km": 190.5,
-      "delta_pct": 2.5,
+      "routed_km": 201.4,
+      "profile_km": 197.5,
+      "delta_pct": 2,
       "tolerance_pct": 5,
-      "coverage_pct": 91,
+      "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 14,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Bruxelles → Tubize, 20,0 km à vol d'oiseau pour 17 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_4.jpg",
@@ -729,11 +736,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Thieuloy-la-Ville",
+       "label": "Thieulloy-la-Ville",
        "km": 32.5,
        "kind": "ville",
-       "note": "193 m imprimés ; imprimé « THIEULLOY-LA-VILLE »",
-       "confidence": "non-place"
+       "note": "193 m imprimés ; imprimé « THIEULLOY-LA-VILLE » ; commune de Thieulloy-la-Ville (Nominatim), imprimé « THIEULLOY » (Poix-de-Picardie 4.9/6.5 ; Formerie 17.9/19.5 ; MNT 186 pour 193) (audit Mireille, 30/11/2026)",
+       "lat": 49.74686,
+       "lon": 1.92952,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour près Hescamps",
@@ -790,7 +800,7 @@
        "label": "Carrefour N 319-N 28",
        "km": 90,
        "kind": "lieu-dit",
-       "note": "173 m imprimés ; imprimé « CARR. N. 319-N. 28 » ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée)",
+       "note": "173 m imprimés ; imprimé « CARR. N. 319-N. 28 » ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -878,15 +888,18 @@
        "label": "Carrefour N 182-D 110",
        "km": 155,
        "kind": "lieu-dit",
-       "note": "147 m imprimés ; imprimé « CARR. N.182-D.110 »",
+       "note": "147 m imprimés ; imprimé « CARR. N.182-D.110 » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Lillebonne",
-       "km": 160.5,
+       "km": 160,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "10 m imprimés ; aucun km propre : colonne près de la graduation 160 (mesuré ≈ 160,5) ; non placé : km approché (règle 4)"
+       "note": "10 m imprimés ; aucun km propre : colonne près de la graduation 160 (mesuré ≈ 160,5) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) (application uniforme du seuil de 0,5 km) (audit Mireille, 30/11/2026)",
+       "lat": 49.51883,
+       "lon": 0.53441,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Côte de Saint-Jean-de-Folleville",
@@ -924,17 +937,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 195.7,
+      "routed_km": 195.8,
       "profile_km": 193.5,
-      "delta_pct": 1.1,
+      "delta_pct": 1.2,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 15,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Amiens → Salouël, 4,7 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_5.jpg",
@@ -1030,7 +1044,7 @@
        "label": "Côte du Bois de la Haye",
        "km": 112,
        "kind": "côte",
-       "note": "4e cat. ; imprimé « CÔTE DU BOIS DE LA HAYE » ; limite Calvados / Manche vers le km 110",
+       "note": "4e cat. ; imprimé « CÔTE DU BOIS DE LA HAYE » ; limite Calvados / Manche vers le km 110 ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -1352,7 +1366,7 @@
        "label": "Côte de Quimper",
        "km": 2.5,
        "kind": "côte",
-       "note": "4e cat. ; imprimé « CÔTE DE QUIMPER »",
+       "note": "4e cat. ; imprimé « CÔTE DE QUIMPER » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -1542,7 +1556,8 @@
       "suspect_legs": 0,
       "backtracks": 1,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Quimper → Saint-Yvi, 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Aller-retour de 1,3 km à la traversée de Lorient (vers Hennebont), qui persiste avec le point à la mairie (à 80 m) : l'« ok » de l'étape ne vaut pas validation (règle 24)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_9.jpg",
@@ -1625,7 +1640,7 @@
        "label": "Carrefour D 127-E D 127",
        "km": 60,
        "kind": "lieu-dit",
-       "note": "39 m imprimés ; imprimé « CAR. D 127-E D 127 » ; altitude peu lisible (39 ou 35) ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 59,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée)",
+       "note": "39 m imprimés ; imprimé « CAR. D 127-E D 127 » ; altitude peu lisible (39 ou 35) ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 59,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -1765,10 +1780,13 @@
       },
       {
        "label": "Les Quatre-Pavillons",
-       "km": 199.5,
+       "km": 200,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "18 m imprimés ; imprimé « LES QUATRE-PAVILLONS » ; aucun km propre : colonne près de la graduation 200 (mesuré ≈ 199,5) ; non placé : km approché (règle 4)"
+       "note": "18 m imprimés ; imprimé « LES QUATRE-PAVILLONS » ; aucun km propre : colonne près de la graduation 200 (mesuré ≈ 199,5) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) (application uniforme du seuil de 0,5 km) (audit Mireille, 30/11/2026)",
+       "lat": 44.86578,
+       "lon": -0.51346,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Pont-de-Pierre",
@@ -1784,25 +1802,26 @@
        "label": "Bordeaux (Vélodrome)",
        "km": 214,
        "kind": "ville",
-       "note": "5 m imprimés ; arrivée ; imprimé « BORDEAUX (VÉLODROME) » ; km imprimé « 214ᵏ »",
-       "lat": 44.84123,
-       "lon": -0.58004,
-       "how": "stage_towns",
+       "note": "5 m imprimés ; arrivée ; imprimé « BORDEAUX (VÉLODROME) » ; km imprimé « 214ᵏ » ; arrivée posée au vélodrome du parc Lescure (stade Chaban-Delmas), comme 1963/8 : le premier point était le centre de Bordeaux (règle 22) (audit Mireille, 30/11/2026)",
+       "lat": 44.829308,
+       "lon": -0.5982638,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 200.9,
+      "routed_km": 202.6,
       "profile_km": 204.5,
-      "delta_pct": -1.8,
+      "delta_pct": -0.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Tronçon suspect : Pont-de-Pierre → Bordeaux (vélodrome du parc Lescure), 3,0 km à vol d'oiseau pour 9 au profil (boucle d'arrivée non imprimée)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_10.jpg",
@@ -1841,10 +1860,10 @@
        "label": "Béliet",
        "km": 36.5,
        "kind": "ville",
-       "note": "80 m imprimés ; imprimé « BELIET »",
-       "lat": 44.49306,
-       "lon": -0.79067,
-       "how": "nominatim",
+       "note": "80 m imprimés ; imprimé « BELIET » ; placé au quartier de Béliet (Nominatim place=quarter), à 1,9 km au nord du premier point, côté Belin (règles 6 et 15) (audit Mireille, 30/11/2026)",
+       "lat": 44.509886,
+       "lon": -0.788727,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -1967,18 +1986,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 180.2,
+      "routed_km": 180,
       "profile_km": 171,
-      "delta_pct": 5.4,
+      "delta_pct": 5.3,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
       "legs": 11,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,4 %) : la voiture est plus longue encore (+8,8 %), écart réparti sur la traversée des Landes (Liposthey → Labouheyre, Labouheyre → Souquet) ; cause non établie."
+     "note": "Hors tolérance (+5,3 %) : la voiture est plus longue encore (+8,8 %), écart réparti sur la traversée des Landes (Liposthey → Labouheyre, Labouheyre → Souquet) ; cause non établie. Départ : Bordeaux → Jauge, 18,4 km à vol d'oiseau pour 13,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_11.jpg",
@@ -1995,10 +2014,13 @@
       },
       {
        "label": "Ustaritz",
-       "km": 10.5,
+       "km": 10,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "5 m imprimés ; aucun km propre : colonne près de la graduation 10 (mesuré ≈ 10,3) ; non placé : km approché (règle 4)"
+       "note": "5 m imprimés ; aucun km propre : colonne près de la graduation 10 (mesuré ≈ 10,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) (application uniforme du seuil de 0,5 km) (audit Mireille, 30/11/2026)",
+       "lat": 43.39876,
+       "lon": -1.45622,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Cambo-les-Bains",
@@ -2143,13 +2165,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 138.4,
-      "profile_km": 138,
+      "routed_km": 145.9,
+      "profile_km": 145.5,
       "delta_pct": 0.3,
       "tolerance_pct": 5,
-      "coverage_pct": 89,
+      "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -2372,7 +2394,7 @@
        "label": "Antignac",
        "km": 164.5,
        "kind": "ville",
-       "note": "500 m imprimés ; imprimé « ANTIGNAC » ; mairie d'Antignac (Nominatim amenity=townhall), MNT 601 m pour 500 imprimés : écart de 101 m, à la limite de la règle 14, sans autre lieu de ce nom sur la route de Luchon ; point gardé au village",
+       "note": "500 m imprimés ; imprimé « ANTIGNAC » ; mairie d'Antignac (Nominatim amenity=townhall), MNT 601 m pour 500 imprimés : la source dévie : la courbe ne descend pas à 500 m entre Luchon (628 m) et Antignac, et 1962/14 imprime 601 m pour Antignac ; point gardé au village (règle 14) (audit Mireille, 30/11/2026)",
        "lat": 42.826763,
        "lon": 0.6002986,
        "how": "manual",
@@ -2437,7 +2459,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Pau → Soumoulou, 15,0 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_13.jpg",
@@ -2516,7 +2539,7 @@
        "label": "Tronsac",
        "km": 20,
        "kind": "lieu-dit",
-       "note": "468 m imprimés ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 19,6-20,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée)",
+       "note": "468 m imprimés ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 19,6-20,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -2725,7 +2748,7 @@
        "label": "Carrefour D 206-D 104",
        "km": 208.5,
        "kind": "lieu-dit",
-       "note": "imprimé « CAR. D.206-D.104 » (206 peu lisible, ou 204)",
+       "note": "imprimé « CAR. D.206-D.104 » (206 peu lisible, ou 204) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -2855,7 +2878,7 @@
        "label": "Carrefour N 609-N 609 A",
        "km": 113,
        "kind": "lieu-dit",
-       "note": "240 m imprimés ; imprimé « CAR. N 609 N 609-A » ; km peu lisible (lu « 1?3 », 113 à l'échelle, trait ≈ 112,6-113,6)",
+       "note": "240 m imprimés ; imprimé « CAR. N 609 N 609-A » ; km peu lisible (lu « 1?3 », 113 à l'échelle, trait ≈ 112,6-113,6) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -2906,14 +2929,14 @@
        "label": "La Taillade",
        "km": 171,
        "kind": "lieu-dit",
-       "note": "228 m imprimés",
+       "note": "228 m imprimés ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Bel Air",
        "km": 181.5,
        "kind": "lieu-dit",
-       "note": "160 m imprimés",
+       "note": "160 m imprimés ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -2946,7 +2969,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−5,6 %) : Béziers → Bédarieux, 33,9 km routés à vélo pour 36,7 en voiture et 41 au profil (le routeur vélo coupe) ; en voiture, l'étape fait −1,0 % (comparaison du 30/11/2026)."
+     "note": "Hors tolérance (−5,6 %) : Béziers → Bédarieux, 33,9 km routés à vélo pour 36,7 en voiture et 41 au profil (le routeur vélo coupe) ; en voiture, l'étape fait −1,0 % (comparaison du 30/11/2026). Départ : Carcassonne → Capendu, 17,4 km à vol d'oiseau pour 15 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_16.jpg",
@@ -3022,15 +3045,21 @@
        "label": "Fontvieille La Tour",
        "km": 81.5,
        "kind": "lieu-dit",
-       "note": "20 m imprimés ; imprimé « FONTVIEILLE LA TOUR »",
-       "confidence": "non-place"
+       "note": "20 m imprimés ; imprimé « FONTVIEILLE LA TOUR » ; commune de Fontvieille (Nominatim) (Saint-Gilles 22.8/28.5 ; Le Paradou 6.2/7 ; MNT 12 pour 20) (audit Mireille, 30/11/2026)",
+       "lat": 43.7264844,
+       "lon": 4.707674,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Le Paradou",
        "km": 88.5,
        "kind": "ville",
-       "note": "27 m imprimés",
-       "confidence": "non-place"
+       "note": "27 m imprimés ; Paradou (Nominatim ; « Le Paradou » renvoie à un homonyme du Var) (Saint-Gilles 28.7/35.5 ; Miramas 23.1/25.5 ; MNT 18 pour 27) (audit Mireille, 30/11/2026)",
+       "lat": 43.717414,
+       "lon": 4.78431,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Mouriès",
@@ -3053,7 +3082,7 @@
        "label": "Carrefour D 10-D 21 B",
        "km": 125,
        "kind": "lieu-dit",
-       "note": "23 m imprimés ; imprimé « CAR. D.10/D.21 B » ; km lu « 125ᵏ » (½ non vu), mesuré ≈ 124,8-125,0",
+       "note": "23 m imprimés ; imprimé « CAR. D.10/D.21 B » ; km lu « 125ᵏ » (½ non vu), mesuré ≈ 124,8-125,0 ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -3089,11 +3118,8 @@
        "label": "Côte du Tholonet",
        "km": 182,
        "kind": "côte",
-       "note": "4e cat.",
-       "lat": 43.52172,
-       "lon": 5.51204,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "4e cat. ; retiré : le point était le centre administratif du Tholonet, pas le sommet de la côte, et il était à 5,3 km d'Aix pour 3 au profil ; sommet non situé (règles 11 et 21) (audit Mireille, 30/11/2026) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Aix-en-Provence",
@@ -3107,17 +3133,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 170.6,
+      "routed_km": 177,
       "profile_km": 177,
-      "delta_pct": -3.6,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 10,
-      "suspect_legs": 1,
+      "legs": 11,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Montpellier → Vendargues, 9,0 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_17.jpg",
@@ -3182,7 +3209,7 @@
        "label": "Le Logis",
        "km": 69.5,
        "kind": "lieu-dit",
-       "note": "419 m imprimés",
+       "note": "419 m imprimés ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -3315,14 +3342,18 @@
        "label": "Aéroport",
        "km": 12,
        "kind": "lieu-dit",
-       "note": "imprimé « AEROPORT »",
+       "note": "imprimé « AEROPORT » ; candidat aéroport de Nice-Côte d'Azur, entrée (Nominatim aerodrome) incompatible (Antibes Juan-les-Pins 13.0/12 ; Pont de la Manda 11.7/11.5 ; MNT 3) : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Pont de la Manda",
        "km": 23.5,
        "kind": "lieu-dit",
-       "confidence": "non-place"
+       "lat": 43.76496,
+       "lon": 7.2035,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "pont de la Manda (Nominatim) (Antibes Juan-les-Pins 23.1/23.5 ; Saint-Martin-du-Var 6.4/8 ; MNT 60) (audit Mireille, 30/11/2026)"
       },
       {
        "label": "Saint-Martin-du-Var",
@@ -3398,11 +3429,8 @@
        "label": "Col de Restefond",
        "km": 121.5,
        "kind": "col",
-       "note": "2802 m imprimés ; 1re cat. ; imprimé « COL DE RESTEFOND » ; MNT 2 682 m au col de Restefond pour 2 802 imprimés : 2 802 m est l'altitude de la route au point culminant, sur la boucle de la cime de la Bonette ; le col de Restefond, imprimé, est sur cette route, point gardé (règle 14)",
-       "lat": 44.33631,
-       "lon": 6.80842,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "2802 m imprimés ; 1re cat. ; imprimé « COL DE RESTEFOND » ; MNT 2 682 m au col de Restefond pour 2 802 imprimés : 2 802 m est l'altitude de la route au point culminant, sur la boucle de la cime de la Bonette ; le col de Restefond, imprimé, est sur cette route, point gardé (règle 14) ; retiré : la courbe culmine à 2 802 m dans la colonne du nom, soit la route au-dessus du col (boucle de la cime de la Bonette), et non le col de Restefond (MNT 2 682 m) ; point culminant de la route non situé (règle 14) (audit Mireille, 30/11/2026) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Jausiers",
@@ -3441,8 +3469,11 @@
        "label": "Saint-Marcellin",
        "km": 176.5,
        "kind": "lieu-dit",
-       "note": "1650 m imprimés ; imprimé « St MARCELLIN » ; km peu lisible (lu « 17?½ »), 176,5 à l'échelle (trait ≈ 176,5)",
-       "confidence": "non-place"
+       "note": "1650 m imprimés ; imprimé « St MARCELLIN » ; km peu lisible (lu « 17?½ »), 176,5 à l'échelle (trait ≈ 176,5) ; hameau de Saint-Marcellin (Vars, Nominatim) (Saint-Paul-sur-Ubaye 11.7/17 ; Guillestre 6.4/10 ; MNT 1635 pour 1650) (audit Mireille, 30/11/2026)",
+       "lat": 44.609849,
+       "lon": 6.688359,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Guillestre",
@@ -3495,28 +3526,31 @@
        "label": "Sainte-Catherine",
        "km": 238.5,
        "kind": "lieu-dit",
-       "note": "1204 m imprimés ; imprimé « Ste CATHERINE »",
-       "confidence": "non-place"
+       "note": "1204 m imprimés ; imprimé « Ste CATHERINE » ; Sainte-Catherine (Briançon, Nominatim) (Col d'Izoard 11.5/21 ; Briançon 0.7/3 ; MNT 1209 pour 1204) (audit Mireille, 30/11/2026)",
+       "lat": 44.895637,
+       "lon": 6.635462,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Briançon",
        "km": 241.5,
        "kind": "ville",
-       "note": "1326 m imprimés ; arrivée ; total peu lisible (lu « 24?½ », fin d'axe mesurée ≈ 242) ; position reprise de 2017/18 (même lieu, époque vérifiée, règle 22) ; MNT 1 221 m à la mairie pour 1 326 imprimés : l'altitude imprimée est celle de la ville haute (cité Vauban), où l'arrivée était vraisemblablement jugée — à confirmer",
-       "lat": 44.8998,
-       "lon": 6.63346,
-       "how": "nominatim",
+       "note": "1326 m imprimés ; arrivée ; total peu lisible (lu « 24?½ », fin d'axe mesurée ≈ 242) ; position reprise de 2017/18 (même lieu, époque vérifiée, règle 22) ; arrivée posée en ville haute, place d'Armes (Nominatim), MNT 1 313 m pour 1 326 imprimés : la mairie, à 1 221 m, était à 105 m sous la cote (règle 14) (audit Mireille, 30/11/2026)",
+       "lat": 44.8989018,
+       "lon": 6.6429857,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 205.2,
-      "profile_km": 210,
-      "delta_pct": -2.3,
+      "routed_km": 213.5,
+      "profile_km": 218,
+      "delta_pct": -2,
       "tolerance_pct": 5,
-      "coverage_pct": 87,
+      "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 16,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3596,8 +3630,11 @@
        "label": "Rochetaillée",
        "km": 72.5,
        "kind": "lieu-dit",
-       "note": "709 m imprimés ; imprimé « ROCHETAILLEE »",
-       "confidence": "non-place"
+       "note": "709 m imprimés ; imprimé « ROCHETAILLEE » ; lieu-dit Rochetaillée (Le Bourg-d'Oisans) (Le Bourg-d'Oisans 6.9/7 ; Séchilienne 15.0/17 ; MNT 711 pour 709) (audit Mireille, 30/11/2026)",
+       "lat": 45.114626,
+       "lon": 6.006074,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Livet-Gavet",
@@ -3723,13 +3760,13 @@
      ],
      "note": "Total coupé au bord de l'image 1962_19.jpg : km de l'arrivée mesuré ≈ 204,5 en fin d'axe, non lu.",
      "route_check": {
-      "routed_km": 189.2,
+      "routed_km": 189.4,
       "profile_km": 197.5,
-      "delta_pct": -4.2,
+      "delta_pct": -4.1,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 15,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3791,7 +3828,7 @@
        "label": "Lafayette",
        "km": 30,
        "kind": "lieu-dit",
-       "note": "290 m imprimés ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée)",
+       "note": "290 m imprimés ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -3914,10 +3951,10 @@
        "label": "Ternand",
        "km": 32,
        "kind": "ville",
-       "note": "km peu lisible (31 ou 32), trait mesuré ≈ 31,8-31,9",
-       "lat": 45.94419,
-       "lon": 4.52881,
-       "how": "commune-ign",
+       "note": "km peu lisible (31 ou 32), trait mesuré ≈ 31,8-31,9 ; placé à la mairie de Ternand (Nominatim amenity=townhall) : le premier point était au village perché (règle 17) (audit Mireille, 30/11/2026)",
+       "lat": 45.944757,
+       "lon": 4.534692,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -4059,8 +4096,11 @@
        "label": "Saint-Ouen",
        "km": 214,
        "kind": "ville",
-       "note": "243 m imprimés ; imprimé « SAINT-OUEN »",
-       "confidence": "non-place"
+       "note": "243 m imprimés ; imprimé « SAINT-OUEN » ; commune de Saint-Ouen-sur-Loire (Nominatim) (Decize 15.4/15.5 ; Imphy 5.8/6.5 ; MNT 223 pour 243) (audit Mireille, 30/11/2026)",
+       "lat": 46.8833531,
+       "lon": 3.3018056,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Imphy",
@@ -4084,14 +4124,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 223.6,
+      "routed_km": 222.9,
       "profile_km": 219.5,
-      "delta_pct": 1.8,
+      "delta_pct": 1.6,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 1,
+      "legs": 18,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -4113,8 +4153,11 @@
        "label": "La Charité-sur-Loire",
        "km": 12.5,
        "kind": "ville",
-       "note": "175 m imprimés ; imprimé « LA CHARITE-SUR-LOIRE »",
-       "confidence": "non-place"
+       "note": "175 m imprimés ; imprimé « LA CHARITE-SUR-LOIRE » ; La Charité-sur-Loire (Nominatim), retestée depuis le départ à Pougues (règle 9) (Nevers / Pougues-les-Eaux 13.2/12.5 ; Herry 6.6/8.5 ; MNT 178 pour 175) (audit Mireille, 30/11/2026)",
+       "lat": 47.177135,
+       "lon": 3.018811,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Herry",
@@ -4140,8 +4183,11 @@
        "label": "Côte de Sancerre",
        "km": 41,
        "kind": "côte",
-       "note": "4e cat. ; imprimé « COTE DE SANCERRE »",
-       "confidence": "non-place"
+       "note": "4e cat. ; imprimé « COTE DE SANCERRE » ; Sancerre, sommet de la côte (Nominatim) (Ménétréol-sous-Sancerre 2.0/6 ; Bannay 7.2/8.5 ; MNT 302) (audit Mireille, 30/11/2026)",
+       "lat": 47.33069,
+       "lon": 2.839045,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Bannay",
@@ -4391,14 +4437,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 250.1,
-      "profile_km": 250.5,
-      "delta_pct": -0.1,
+      "routed_km": 262.1,
+      "profile_km": 259,
+      "delta_pct": 1.2,
       "tolerance_pct": 5,
-      "coverage_pct": 92,
+      "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 20,
-      "suspect_legs": 1,
+      "legs": 22,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -4420,35 +4466,35 @@
        "label": "Pont sur canal",
        "km": 1,
        "kind": "lieu-dit",
-       "note": "imprimé « PONT SUR CANAL 1 km. » (1er pont, au sud-est de Herentals)",
+       "note": "imprimé « PONT SUR CANAL 1 km. » (1er pont, au sud-est de Herentals) ; point du plan de circuit, non situé : non placé (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Sint-Sebastiaan",
        "km": 4.5,
        "kind": "lieu-dit",
-       "note": "imprimé « ST SÉBASTIAAN 4,5 km. » (rond-point dessiné)",
+       "note": "imprimé « ST SÉBASTIAAN 4,5 km. » (rond-point dessiné) ; point du plan de circuit, non situé : non placé (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Traversée P.N.",
        "km": 6.5,
        "kind": "lieu-dit",
-       "note": "imprimé « TRAVERSÉE P.N. 6,5 km. » (passage à niveau)",
+       "note": "imprimé « TRAVERSÉE P.N. 6,5 km. » (passage à niveau) ; point du plan de circuit, non situé : non placé (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Carrefour Watertorenstraat",
        "km": 7,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR WATERTORENSTRAAT 7 km. »",
+       "note": "imprimé « CARREFOUR WATERTORENSTRAAT 7 km. » ; point du plan de circuit, non situé : non placé (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Pont sur canal",
        "km": 8.5,
        "kind": "lieu-dit",
-       "note": "imprimé « PONT SUR CANAL 8,5 km. » (2e pont, au nord-est de Herentals)",
+       "note": "imprimé « PONT SUR CANAL 8,5 km. » (2e pont, au nord-est de Herentals) ; point du plan de circuit, non situé : non placé (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -4481,7 +4527,7 @@
        "label": "Carrefour N 771-D 4",
        "km": 11,
        "kind": "lieu-dit",
-       "note": "11 m imprimés ; imprimé « CARR. N 771 - D 4 » ; km imprimé « 11ᵏ »",
+       "note": "11 m imprimés ; imprimé « CARR. N 771 - D 4 » ; km imprimé « 11ᵏ » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -4506,10 +4552,10 @@
       },
       {
        "label": "Carrefour D 17-D 90",
-       "km": 29.5,
+       "km": 30,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "18 m imprimés ; imprimé « CARR. D 17 - D 90 » ; aucun km imprimé (mesuré ≈ 29,5 ; colonne juste avant la graduation 30) ; non placé : km approché (règle 4)"
+       "note": "18 m imprimés ; imprimé « CARR. D 17 - D 90 » ; aucun km imprimé (mesuré ≈ 29,5 ; colonne juste avant la graduation 30) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) (application uniforme du seuil de 0,5 km) (audit Mireille, 30/11/2026) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Étienne-de-Montluc",
@@ -4522,7 +4568,7 @@
        "label": "Carrefour D 17-D 101",
        "km": 42.5,
        "kind": "lieu-dit",
-       "note": "15 m imprimés ; imprimé « CARR. D 17 - D IOI »",
+       "note": "15 m imprimés ; imprimé « CARR. D 17 - D IOI » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
        "confidence": "non-place"
       },
       {
@@ -4596,8 +4642,11 @@
        "label": "Saint-Florent",
        "km": 134.5,
        "kind": "ville",
-       "note": "50 m imprimés ; imprimé « Sᵀ FLORENT » (vraisemblablement Saint-Florent-des-Bois, à confirmer)",
-       "confidence": "non-place"
+       "note": "50 m imprimés ; imprimé « Sᵀ FLORENT » (vraisemblablement Saint-Florent-des-Bois, à confirmer) ; Saint-Florent-des-Bois (Nominatim) (La Roche-sur-Yon 12.0/12 ; Mareuil-sur-Lay 9.8/10 ; MNT 50 pour 50) (audit Mireille, 30/11/2026)",
+       "lat": 46.594444,
+       "lon": -1.314722,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Mareuil-sur-Lay",
@@ -4621,18 +4670,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 143.5,
+      "routed_km": 143.8,
       "profile_km": 136.5,
-      "delta_pct": 5.1,
+      "delta_pct": 5.3,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,1 %) : la voiture est plus longue encore (+9,2 %) et l'écart se répartit (Savenay → Nantes 36,9 km à vélo, 40,8 en voiture, 34 au profil) ; cause non établie."
+     "note": "Hors tolérance (+5,3 %) : la voiture est plus longue encore (+9,2 %) et l'écart se répartit (Savenay → Nantes 36,9 km à vélo, 40,8 en voiture, 34 au profil) ; cause non établie."
     },
     "8b": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_8b.jpg",

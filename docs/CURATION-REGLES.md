@@ -85,6 +85,12 @@ dans la même PR que son correctif.
    **Un km imprimé mais illisible n'est pas un nom sans km** : il reste
    non placé avec « km imprimé illisible », jamais « km de la graduation »
    (1968/4, km 205-230, audit Mireille).
+   **Une arrivée sans km lisible se place quand même** : le lieu
+   d'arrivée est certain, seul son km l'est moins. Son km est mesuré en
+   fin d'axe et la note le dit (« km de fin d'axe mesuré et non lu ») ;
+   la note d'étape le rappelle, puisque l'écart profil / reconstitution
+   repose alors sur ce km mesuré (1963/3, 5, 12 ; 1962/1, 5, 19 : total
+   coupé, illisible ou non imprimé, audit Mireille du 30/11/2026).
 5. **Km strictement croissants** ; un nom présent deux fois dans une étape
    (Ettlingen 1987/3) se corrige sur la bonne occurrence, pas la première
    trouvée.
