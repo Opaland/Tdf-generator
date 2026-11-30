@@ -410,6 +410,11 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 30/11 : **1962 verte** à la tentative 1/10 (bloquants de
+      l'audit corrigés ; écarts restants en issue #645) ; règle 4 précisée
+      rejouée sur 1977 (PR #642). Édition prévue le 01/12 : **1961**,
+      tentative 1/10 (vérifier d'abord la source, `1957_1966/1961/`) ;
+      règle 4 : 1978.
     - État au 29/11 : **1963 verte** à la tentative 1/10 (bloquants de
       l'audit corrigés ; écarts restants en issue #640) ; règle 4 précisée
       rejouée sur 1977 (PR « Règle 4 : 1977 »). Édition prévue le 30/11 :
@@ -2161,6 +2166,30 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
+- [x] Édition 1962 (routine quotidienne du 30/11/2026, tentative 1/10) :
+  aucune étape de 1962 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1962/1962_<N>.jpg`) ; 24 fichiers (1, 2,
+  2b, 3 à 7, 8a, 8b, 9 à 22), md5 tous distincts, même format que 1963
+  (468 px de large, sauf 13 à 350 px, km en italique sous l'axe). 2b est un
+  plan du circuit de Herentals (à parcourir 2 fois) avec les km imprimés
+  sur le plan ; 8b (Luçon → La Rochelle) et 13 (Luchon → Superbagnères)
+  sont gradués au km sans km sous les noms.
+  Critères d'acceptation : ceux de 1963 ; la règle 4 précisée ne s'étend
+  à 1962 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; un km imprimé illisible reste non placé ; FORMAT.md
+  relu ligne à ligne après dérivation (APPRENTISSAGES 28) ; audit Mireille
+  avant la PR, écarts restants en issue.
+  Fait : 24 étapes, 476 points dont 347 placés ; règle 4 précisée étendue
+  à 1962 (0 km imprimé multiple de 10 sur 306, 17 multiples de 5 ; le
+  contre-la-montre de Bourgoin compte ses graduations de 5), appliquée
+  d'un seul seuil (toutes les mesures à 0,5 km ou moins) ; 8b et 13 sans
+  km sous les noms, 2b plan de circuit : non contrôlables ; 17 étapes
+  dans la tolérance, 3 hors tolérance avec cause notée (8a, 10, 15), 0
+  tronçon en voiture ; bloquants de l'audit Mireille corrigés (Béliet,
+  Sancerre, La Charité, Ternand, Tholonet et Restefond retirés, départ
+  à Champigneulles, arrivées au parc Lescure et en ville haute de
+  Briançon, départs notés) ; règle 4 précisée pour les arrivées à km de
+  fin d'axe mesuré ; écarts restants en issue #645.
 - [x] Édition 1963 (routine quotidienne du 29/11/2026, tentative 1/10) :
   aucune étape de 1963 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1963/`) ; 23 fichiers (1, 2a, 2b, 3 à 5,

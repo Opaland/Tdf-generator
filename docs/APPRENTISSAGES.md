@@ -134,6 +134,15 @@ entrée : on la marque « absorbée par … ».
     (`npx eslint . ; echo $?`) ou le bilan complet, jamais un `tail` qui
     peut tomber sur une ligne vide.
 
+30. **Le hook de commit teste la copie principale, pas le worktree**
+    (30/11/2026). `porte-avant-commit.sh` se place dans le dépôt de la
+    session, pas dans le dossier où `git commit` s'exécute : les commits
+    de `claude/edition-1962`, faits dans un worktree, sont passés alors
+    que `geocodeItineraries.test.js` y échouait (clé « 1962/2 » ambiguë,
+    l'étape 2 étant scindée dans `stage_towns.json`). Tant que l'issue
+    #646 n'est pas corrigée : dans un worktree, lancer `npm test` à la
+    main avant chaque commit et en lire le code de sortie (leçon 29).
+
 ## Données et curation (renvois)
 
 10. **Un remplacement mécanique de texte casse les notes** (08/11/2026).
