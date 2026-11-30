@@ -1,0 +1,186 @@
+'use strict';
+// Fiches de cols et frise 1903 → aujourd'hui (story 41.8, issue #643) : lit
+// l'index des cols des itinéraires curés (GET /api/cols-history,
+// data/cols-history.json sur le site statique). Une édition non curée n'est
+// jamais présentée comme une absence du col.
+
+const EFCol = {
+  MAX_ROWS: 300,
+
+  fold(s) {
+    return String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  },
+
+  /** Cols dont le nom contient la recherche, du plus franchi au moins franchi. */
+  search(cols, q) {
+    const f = EFCol.fold(q);
+    const hit = f ? cols.filter((c) => ` ${EFCol.fold(c.name)} `.includes(` ${f}`)) : cols.slice();
+    return hit.sort((a, b) => b.passages.length - a.passages.length || a.name.localeCompare(b.name, 'fr'));
+  },
+
+  /** Altitudes imprimées distinctes, de la plus fréquente à la plus rare. */
+  altitudes(col) {
+    const n = new Map();
+    for (const p of col.passages) if (p.altitude_m != null) n.set(p.altitude_m, (n.get(p.altitude_m) || 0) + 1);
+    return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([a]) => a);
+  },
+
+  /** Une case par année de first à last : franchi, curée sans le col,
+   * non curée, sans Tour. */
+  frise(col, idx) {
+    const curated = new Set(idx.years);
+    const noTour = new Set(idx.no_tour);
+    const by = new Map();
+    for (const p of col.passages) {
+      if (!by.has(p.year)) by.set(p.year, []);
+      by.get(p.year).push(p);
+    }
+    const out = [];
+    for (let y = idx.first; y <= idx.last; y++) {
+      let state = 'uncurated';
+      if (noTour.has(y)) state = 'no-tour';
+      else if (by.has(y)) state = 'crossed';
+      else if (curated.has(y)) state = 'curated';
+      out.push({ year: y, state, passages: by.get(y) || [] });
+    }
+    return out;
+  },
+
+  STATE_TEXT: {
+    crossed: 'col franchi',
+    curated: 'édition curée, col non franchi',
+    uncurated: 'édition pas encore curée : passage inconnu',
+    'no-tour': 'pas de Tour',
+  },
+  STATE_GLYPH: { crossed: '▲', curated: '·', uncurated: '?', 'no-tour': '×' },
+
+  /** Catégorie imprimée : « HC », « 1re », « 2e »… */
+  catText(c) {
+    return c === 'HC' ? 'HC' : c === '1' ? '1re' : `${c}e`;
+  },
+
+  kmText(p) {
+    return `${p.km_printed ? '' : '≈ '}${String(p.km).replace('.', ',')}`;
+  },
+
+  summary(col, idx) {
+    const cells = EFCol.frise(col, idx);
+    const crossed = cells.filter((c) => c.state === 'crossed').length;
+    const curated = cells.filter((c) => c.state === 'crossed' || c.state === 'curated').length;
+    const unknown = cells.filter((c) => c.state === 'uncurated').length;
+    return `Franchi lors de ${crossed} édition${crossed > 1 ? 's' : ''} sur les ${curated} éditions curées entre ${idx.first} et ${idx.last} ; ` +
+      `${unknown} édition${unknown > 1 ? 's' : ''} pas encore curée${unknown > 1 ? 's' : ''} : le col a pu y passer.`;
+  },
+
+  cellHtml(c) {
+    const extra = c.passages.length ? ` (étape ${c.passages.map((p) => `${p.stage}, km ${EFCol.kmText(p)}`).join(' ; étape ')})` : '';
+    const label = `${c.year} : ${EFCol.STATE_TEXT[c.state]}${extra}`;
+    return `<li class="frise-cell ${c.state}" title="${EF.esc(label)}"><span aria-hidden="true">${EFCol.STATE_GLYPH[c.state]}</span>` +
+      `<span class="sr-only">${EF.esc(label)}</span></li>`;
+  },
+
+  /** Frise par décennie, chacune précédée de son année de début. */
+  friseHtml(cells) {
+    const by = new Map();
+    for (const c of cells) {
+      const d = Math.floor(c.year / 10) * 10;
+      if (!by.has(d)) by.set(d, []);
+      by.get(d).push(c);
+    }
+    return [...by.entries()].map(([d, cs]) =>
+      `<li class="frise-decade"><span class="frise-label" aria-hidden="true">${EF.esc(d)}</span>` +
+      `<ol class="frise-years">${cs.map(EFCol.cellHtml).join('')}</ol></li>`).join('');
+  },
+
+  rowHtml(c) {
+    const ys = c.passages.map((p) => p.year);
+    const alt = EFCol.altitudes(c);
+    return `<tr><td><a href="/col.html?id=${encodeURIComponent(c.id)}">${EF.esc(c.name)}</a></td>` +
+      `<td>${alt.length ? `${EF.esc(alt[0])} m` : '—'}</td><td>${c.passages.length}</td>` +
+      `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
+  },
+
+  passageHtml(p) {
+    const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
+    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>` +
+      `<td>${EF.esc(EFCol.kmText(p))}</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
+      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
+  },
+};
+
+if (typeof module !== 'undefined') module.exports = EFCol;
+
+if (typeof document !== 'undefined') {
+  const status = (t) => { document.getElementById('col-status').textContent = t; };
+
+  function showList(idx, q) {
+    const rows = EFCol.search(idx.cols, q);
+    const shown = rows.slice(0, EFCol.MAX_ROWS);
+    document.querySelector('#col-list-table tbody').innerHTML = shown.map(EFCol.rowHtml).join('');
+    status(rows.length
+      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus franchi au moins franchi)` : ''}.`
+      : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
+  }
+
+  function showSheet(idx, col) {
+    document.title = `ÉtapeForge — ${col.name}`;
+    document.getElementById('col-title').textContent = col.name;
+    const alt = EFCol.altitudes(col);
+    const ys = col.passages.map((p) => p.year);
+    document.getElementById('col-facts').textContent =
+      `${col.kind === 'côte' ? 'Côte' : 'Col'} — altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'} ; ` +
+      `${col.passages.length} passage${col.passages.length > 1 ? 's' : ''} dans les étapes curées, de ${Math.min(...ys)} à ${Math.max(...ys)}.`;
+    document.getElementById('frise-summary').textContent = EFCol.summary(col, idx);
+    document.getElementById('frise').innerHTML = EFCol.friseHtml(EFCol.frise(col, idx));
+    document.querySelector('#col-passages tbody').innerHTML = col.passages.map(EFCol.passageHtml).join('');
+    const box = document.getElementById('col-map-box');
+    if (col.lat == null) {
+      box.innerHTML = `<h2>Position</h2><p class="meta-line">${col.at_village
+        ? 'Côte placée au village éponyme, pas sur la route : pas de position propre sur la carte.'
+        : 'Col non placé : son nom est imprimé sur le profil sans km propre, ou le lieu reste à sourcer.'}</p>`;
+      return;
+    }
+    const map = L.map('map');
+    EF.addBaseLayers(map, 0, 0);
+    L.circleMarker([col.lat, col.lon], { radius: 8, color: '#141414', fillColor: '#ffd320', fillOpacity: 1, weight: 2 })
+      .bindTooltip(EF.esc(col.name)).addTo(map);
+    map.setView([col.lat, col.lon], 11);
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await EF.initChrome('col');
+    let idx;
+    try {
+      idx = await EF.api('/api/cols-history');
+    } catch (err) {
+      status(`Index indisponible : ${err.message}`);
+      return;
+    }
+    document.getElementById('col-coverage').textContent =
+      `Cols et côtes imprimés sur les profils des ${idx.years.length} éditions dont le parcours a été transcrit village par village ` +
+      `(${idx.cols.length} cols et côtes). Les autres éditions ne sont pas couvertes.`;
+    const id = EF.qs('id');
+    if (id) {
+      const col = idx.cols.find((c) => c.id === id);
+      if (col) {
+        document.getElementById('col-sheet').hidden = false;
+        showSheet(idx, col);
+      } else {
+        status('Ce col n\'est pas dans l\'index des étapes curées.');
+        document.getElementById('col-list').hidden = false;
+        showList(idx, '');
+      }
+    } else {
+      document.getElementById('col-list').hidden = false;
+      const q = EF.qs('q') || '';
+      document.getElementById('col-q').value = q;
+      showList(idx, q);
+      document.getElementById('col-form').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        showList(idx, document.getElementById('col-q').value);
+      });
+    }
+    document.getElementById('col-main').dataset.ready = '1';
+  });
+}

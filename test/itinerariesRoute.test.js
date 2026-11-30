@@ -46,3 +46,10 @@ test('GET /api/passages : index des lieux de passage (story 41.7)', async () => 
   assert.deepStrictEqual(body, ep.passagesIndex());
   assert.ok(body.places.length > 1000);
 });
+
+// Story 41.8 (issue #643) : index des cols, même données que le site statique.
+test('GET /api/cols-history : index des cols des itinéraires curés', async () => {
+  const res = await fetch(`${base}/api/cols-history`);
+  assert.strictEqual(res.status, 200);
+  assert.deepStrictEqual(await res.json(), ep.colsIndex());
+});

@@ -126,6 +126,14 @@ entrée : on la marque « absorbée par … ».
    recherches bornées interrogeait déjà Nominatim. Avant toute requête
    manuelle : vérifier qu'aucun lot réseau ne tourne.
 
+29. **Une porte se lit à son code de sortie, pas à sa dernière ligne**
+    (30/11/2026). Pour la story 41.8, `npm run lint 2>&1 | tail -1` a
+    affiché une ligne vide, que j'ai prise pour un lint propre ; la CI de
+    la PR #644 a échoué sur une variable inutilisée, signalée deux lignes
+    plus haut. Pour une porte (lint, tests), lire le code de sortie
+    (`npx eslint . ; echo $?`) ou le bilan complet, jamais un `tail` qui
+    peut tomber sur une ligne vide.
+
 ## Données et curation (renvois)
 
 10. **Un remplacement mécanique de texte casse les notes** (08/11/2026).

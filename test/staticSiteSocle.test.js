@@ -136,6 +136,11 @@ test('itinéraires curés publiés : index et une page par édition', () => {
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data/passages.json'), 'utf8')), ep.passagesIndex());
   for (const f of ['passages.html', 'passages.js']) assert.ok(fs.existsSync(path.join(DIST, f)), `${f} manquant`);
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'edition.html'), 'utf8'), /(href|src)="\/(?!\/)/, 'chemin absolu resté dans edition.html');
+  // Story 41.8 : fiches de cols et frise.
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data/cols-history.json'), 'utf8')), ep.colsIndex());
+  for (const f of ['col.html', 'col.js']) assert.ok(fs.existsSync(path.join(DIST, f)), `${f} manquant`);
+  assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'col.html'), 'utf8'), /(href|src)="\/(?!\/)/, 'chemin absolu resté dans col.html');
+  assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'col.js'), 'utf8'), /href="\/col\.html/, 'lien absolu resté dans col.js');
 });
 
 test('mode statique : les routes d’itinéraires lisent les fichiers de data/', async () => {
@@ -147,6 +152,7 @@ test('mode statique : les routes d’itinéraires lisent les fichiers de data/',
     await EF.staticApi('/api/itineraries');
     await EF.staticApi('/api/itineraries/1965');
     await EF.staticApi('/api/passages');
+    await EF.staticApi('/api/cols-history');
   } finally { globalThis.fetch = realFetch; }
-  assert.deepStrictEqual(asked, ['data/itineraries.json', 'data/itinerary-1965.json', 'data/passages.json']);
+  assert.deepStrictEqual(asked, ['data/itineraries.json', 'data/itinerary-1965.json', 'data/passages.json', 'data/cols-history.json']);
 });
