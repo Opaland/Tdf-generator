@@ -69,3 +69,22 @@ test('frise par décennie : année de début affichée, cases dans l’ordre', (
   assert.ok(html.indexOf('>1900</span>') < html.indexOf('>1910</span>'));
   assert.strictEqual((html.match(/class="frise-cell /g) || []).length, 68);
 });
+
+// Vérification des tests (mutations survivantes).
+test('cases : libellé et symbole de chaque état ; titre échappé', () => {
+  const cur = C.cellHtml({ year: 1970, state: 'curated', passages: [] });
+  assert.ok(cur.includes('1970 : édition curée, col non franchi'));
+  assert.ok(C.cellHtml({ year: 1944, state: 'no-tour', passages: [] }).includes('>×<'));
+  assert.ok(C.cellHtml({ year: 1950, state: 'uncurated', passages: [] }).includes('>?<'));
+  const x = C.cellHtml({ year: 1962, state: 'crossed', passages: [{ stage: '<b>', km: 1, km_printed: true }] });
+  assert.ok(!x.includes('<b>'));
+  // une année sans Tour reste « pas de Tour » même avec un passage
+  const f = C.frise({ passages: [{ year: 1944, stage: '1', km: 1, km_printed: true }] }, { ...IDX, last: 1950 });
+  assert.strictEqual(f.find((c) => c.year === 1944).state, 'no-tour');
+});
+
+test('tri : le plus franchi d’abord même s’il vient après dans l’alphabet ; altitude la plus fréquente d’abord', () => {
+  const cols = [{ id: 'a', name: 'A', passages: [{}] }, { id: 'z', name: 'Z', passages: [{}, {}] }];
+  assert.deepStrictEqual(C.search(cols, '').map((c) => c.id), ['z', 'a']);
+  assert.deepStrictEqual(C.altitudes({ passages: [{ altitude_m: 2645 }, { altitude_m: 2556 }, { altitude_m: 2645 }] }), [2645, 2556]);
+});

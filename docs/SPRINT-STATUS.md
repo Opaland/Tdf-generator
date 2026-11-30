@@ -3884,7 +3884,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   traitée dans le navigateur), Archives y renvoie sur le site statique.
   Relecture adverse : 5 trouvailles corrigées (homonymes, doublons de
   position, « St », plafond de 500 lignes, tests).
-- [ ] 41.8 Fiches de cols et frise 1903 → aujourd'hui.
+- [x] 41.8 Fiches de cols et frise 1903 → aujourd'hui (PR à venir, issue #643).
   Précisé en ouvrant la story (issue #643, 30/11/2026). Critères :
   - `npm run build:site` produit, sans réseau, `data/cols-history.json` :
     chaque col ou côte des itinéraires curés, regroupé par nom (sans
@@ -3907,6 +3907,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     édition non curée n'est jamais présentée comme une absence ;
   - lien dans la navigation ; e2e et axe sans violation ; aucun script en
     ligne (CSP) ; attributions de carte comme ailleurs.
+  Fait : index de 2 138 cols et côtes (`colsIndex`, 546 ko), regroupés
+  par nom sans articles ni prépositions (« Col de Soulor » / « Col du
+  Soulor ») et position à 5 km ; identifiant tiré du nom sans articles
+  (« col-galibier »), suivi de la position au dixième de degré pour les
+  homonymes — indépendant de l'ordre des éditions ; un passage sans
+  position ne rejoint que la fiche unique de son nom, sinon une fiche
+  « sans position ». `col.html` : liste cherchable, fiche (altitudes et
+  catégories imprimées, passages, carte) et frise par décennie (symboles
+  ▲ · ? × et texte pour lecteur d'écran). Relecture adverse : 4
+  trouvailles corrigées (variantes de nom, homonymes sans position,
+  identifiants instables, seuil non testé) ; vérification des tests :
+  34 mutations, 6 survivantes tuées par des tests ajoutés.
 - [ ] 41.9 Récits Claude : échantillon de 10 étapes curées (`--dry-run`,
   coût mesuré), puis lot complet si l'échantillon est conforme — bloqué
   tant que la clé `ANTHROPIC_API_KEY` n'est pas fournie.

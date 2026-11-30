@@ -132,3 +132,11 @@ test('identifiants indépendants de l’ordre et des éditions ajoutées ; jamai
   const all = dup.cols.map((c) => c.id);
   assert.strictEqual(new Set(all).size, all.length);
 });
+
+// Vérification des tests (mutations survivantes).
+test('positions arrondies identiques : identifiants dédoublés ; coordonnées négatives sans « - »', () => {
+  const dup = ep.colsIndex({ ...one(1970, [P('Col Y', 45, 6)]), ...one(1971, [P('Col Y', 45.049, 6)]) });
+  assert.deepStrictEqual(dup.cols.map((c) => c.id), ['col-y-450-60', 'col-y-450-60-2']);
+  const neg = ep.colsIndex({ ...one(1970, [P('Col Z', -33.9, -70.6)]), ...one(1971, [P('Col Z', 10, 10)]) });
+  assert.deepStrictEqual(neg.cols.map((c) => c.id), ['col-z-s339-o706', 'col-z-100-100']);
+});
