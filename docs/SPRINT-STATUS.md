@@ -2161,6 +2161,19 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
+- [ ] Édition 1962 (routine quotidienne du 30/11/2026, tentative 1/10) :
+  aucune étape de 1962 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1962/1962_<N>.jpg`) ; 24 fichiers (1, 2,
+  2b, 3 à 7, 8a, 8b, 9 à 22), md5 tous distincts, même format que 1963
+  (468 px de large, sauf 13 à 350 px, km en italique sous l'axe). 2b est un
+  plan du circuit de Herentals (à parcourir 2 fois) avec les km imprimés
+  sur le plan ; 8b (Luçon → La Rochelle) et 13 (Luchon → Superbagnères)
+  sont gradués au km sans km sous les noms.
+  Critères d'acceptation : ceux de 1963 ; la règle 4 précisée ne s'étend
+  à 1962 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; un km imprimé illisible reste non placé ; FORMAT.md
+  relu ligne à ligne après dérivation (APPRENTISSAGES 28) ; audit Mireille
+  avant la PR, écarts restants en issue.
 - [x] Édition 1963 (routine quotidienne du 29/11/2026, tentative 1/10) :
   aucune étape de 1963 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1963/`) ; 23 fichiers (1, 2a, 2b, 3 à 5,
