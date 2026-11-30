@@ -305,174 +305,6 @@
       "backtracks_uncertain": 0
      }
     },
-    "2": {
-     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_2.jpg",
-     "towns": [
-      {
-       "label": "Spa",
-       "km": 0,
-       "kind": "ville",
-       "note": "260 m imprimés ; départ",
-       "lat": 50.49207,
-       "lon": 5.86276,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Theux",
-       "km": 7,
-       "kind": "ville",
-       "note": "169 m imprimés",
-       "lat": 50.53492,
-       "lon": 5.81329,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Côte d'Oneux-Theux",
-       "km": 9.5,
-       "kind": "côte",
-       "note": "4e cat. ; imprimé « CÔTE D'ONEUX-THEUX » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
-       "confidence": "non-place"
-      },
-      {
-       "label": "Verviers",
-       "km": 17.5,
-       "kind": "ville",
-       "note": "165 m imprimés",
-       "lat": 50.59324,
-       "lon": 5.86783,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Montagne de l'Invasion",
-       "km": 20,
-       "kind": "côte",
-       "note": "4e cat. ; imprimé « MONTAGNE DE L'INVASION » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
-       "confidence": "non-place"
-      },
-      {
-       "label": "Herve",
-       "km": 28,
-       "kind": "ville",
-       "note": "315 m imprimés",
-       "lat": 50.63916,
-       "lon": 5.7931,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Visé",
-       "km": 43,
-       "kind": "ville",
-       "note": "68 m imprimés ; imprimé « VISE »",
-       "lat": 50.73478,
-       "lon": 5.69364,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Tongres",
-       "km": 65,
-       "kind": "ville",
-       "note": "105 m imprimés ; imprimé « TONGRES » (Tongeren)",
-       "lat": 50.78063,
-       "lon": 5.46392,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Kortessem",
-       "km": 74.5,
-       "kind": "ville",
-       "note": "60 m imprimés",
-       "lat": 50.85924,
-       "lon": 5.38727,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Alken",
-       "km": 82,
-       "kind": "ville",
-       "lat": 50.87547,
-       "lon": 5.30799,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Lummen",
-       "km": 99,
-       "kind": "ville",
-       "lat": 50.98622,
-       "lon": 5.19186,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Halen",
-       "km": 105.5,
-       "kind": "ville",
-       "lat": 50.94794,
-       "lon": 5.11425,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Diest",
-       "km": 113.5,
-       "kind": "ville",
-       "note": "23 m imprimés",
-       "lat": 50.98443,
-       "lon": 5.05043,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Veerle",
-       "km": 125.5,
-       "kind": "ville",
-       "note": "19 m imprimés",
-       "lat": 51.06901,
-       "lon": 4.98647,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Punt",
-       "km": 135.5,
-       "kind": "lieu-dit",
-       "note": "20 m imprimés ; imprimé « PUNT »",
-       "lat": 51.14184,
-       "lon": 4.94533,
-       "how": "nominatim",
-       "confidence": "ok"
-      },
-      {
-       "label": "Herentals",
-       "km": 147,
-       "kind": "ville",
-       "note": "17 m imprimés ; arrivée",
-       "lat": 51.17654,
-       "lon": 4.83626,
-       "how": "nominatim",
-       "confidence": "ok"
-      }
-     ],
-     "route_check": {
-      "routed_km": 140.9,
-      "profile_km": 140,
-      "delta_pct": 0.7,
-      "tolerance_pct": 5,
-      "coverage_pct": 95,
-      "car_legs": 0,
-      "legs": 12,
-      "suspect_legs": 0,
-      "backtracks": 0,
-      "backtracks_uncertain": 0
-     }
-    },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_3.jpg",
      "towns": [
@@ -4444,6 +4276,174 @@
       "coverage_pct": 96,
       "car_legs": 0,
       "legs": 22,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "2a": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_2.jpg",
+     "towns": [
+      {
+       "label": "Spa",
+       "km": 0,
+       "kind": "ville",
+       "note": "260 m imprimés ; départ",
+       "lat": 50.49207,
+       "lon": 5.86276,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Theux",
+       "km": 7,
+       "kind": "ville",
+       "note": "169 m imprimés",
+       "lat": 50.53492,
+       "lon": 5.81329,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Côte d'Oneux-Theux",
+       "km": 9.5,
+       "kind": "côte",
+       "note": "4e cat. ; imprimé « CÔTE D'ONEUX-THEUX » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Verviers",
+       "km": 17.5,
+       "kind": "ville",
+       "note": "165 m imprimés",
+       "lat": 50.59324,
+       "lon": 5.86783,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montagne de l'Invasion",
+       "km": 20,
+       "kind": "côte",
+       "note": "4e cat. ; imprimé « MONTAGNE DE L'INVASION » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1962 comme dans la série 1963-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Herve",
+       "km": 28,
+       "kind": "ville",
+       "note": "315 m imprimés",
+       "lat": 50.63916,
+       "lon": 5.7931,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Visé",
+       "km": 43,
+       "kind": "ville",
+       "note": "68 m imprimés ; imprimé « VISE »",
+       "lat": 50.73478,
+       "lon": 5.69364,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Tongres",
+       "km": 65,
+       "kind": "ville",
+       "note": "105 m imprimés ; imprimé « TONGRES » (Tongeren)",
+       "lat": 50.78063,
+       "lon": 5.46392,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Kortessem",
+       "km": 74.5,
+       "kind": "ville",
+       "note": "60 m imprimés",
+       "lat": 50.85924,
+       "lon": 5.38727,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Alken",
+       "km": 82,
+       "kind": "ville",
+       "lat": 50.87547,
+       "lon": 5.30799,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lummen",
+       "km": 99,
+       "kind": "ville",
+       "lat": 50.98622,
+       "lon": 5.19186,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Halen",
+       "km": 105.5,
+       "kind": "ville",
+       "lat": 50.94794,
+       "lon": 5.11425,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Diest",
+       "km": 113.5,
+       "kind": "ville",
+       "note": "23 m imprimés",
+       "lat": 50.98443,
+       "lon": 5.05043,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Veerle",
+       "km": 125.5,
+       "kind": "ville",
+       "note": "19 m imprimés",
+       "lat": 51.06901,
+       "lon": 4.98647,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Punt",
+       "km": 135.5,
+       "kind": "lieu-dit",
+       "note": "20 m imprimés ; imprimé « PUNT »",
+       "lat": 51.14184,
+       "lon": 4.94533,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Herentals",
+       "km": 147,
+       "kind": "ville",
+       "note": "17 m imprimés ; arrivée",
+       "lat": 51.17654,
+       "lon": 4.83626,
+       "how": "nominatim",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 140.9,
+      "profile_km": 140,
+      "delta_pct": 0.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 12,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
