@@ -125,7 +125,7 @@ test('sans position : rejoint la fiche unique du nom, sinon une fiche « sans po
 test('identifiants indépendants de l’ordre et des éditions ajoutées ; jamais en double', () => {
   const a = { ...one(1966, [P('Côte B', 48.89, -0.49)]), ...one(1997, [P('Côte B', 45, 5)]), ...one(2005, [P('Côte B', 47.51, 2.71)]) };
   const ids = ep.colsIndex(a).cols.map((c) => c.id);
-  const { 1966: _, ...without } = a;
+  const without = Object.fromEntries(Object.entries(a).filter(([y]) => y !== '1966'));
   const ids2 = ep.colsIndex(without).cols.map((c) => c.id);
   assert.deepStrictEqual(ids2, ids.slice(1));
   const dup = ep.colsIndex({ ...one(1970, [P('Col de X', 45, 6), P('Col de X 2', 46, 6)]), ...one(1971, [P('Col de X', 46, 6)]) });
