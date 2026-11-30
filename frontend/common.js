@@ -56,6 +56,7 @@ const EF = {
       { href: '/traces.html', nav: 'traces', label: 'Mes traces', local: true },
       { href: '/edition.html', nav: 'edition', label: 'Parcours par édition' },
       { href: '/passages.html', nav: 'passages', label: 'Passé chez moi ?' },
+      { href: '/col.html', nav: 'col', label: 'Cols dans l\'histoire' },
       { href: '/archives.html', nav: 'archives', label: 'Archives 1903→' },
     ];
     if (!isStatic) return links;
@@ -96,6 +97,7 @@ const EF = {
     else if (p === 'api/climbs') file = 'data/climbs.json';
     else if (p === 'api/itineraries') file = 'data/itineraries.json';
     else if (p === 'api/passages') file = 'data/passages.json';
+    else if (p === 'api/cols-history') file = 'data/cols-history.json';
     else if ((m = p.match(/^api\/itineraries\/(\d{4})$/))) file = `data/itinerary-${m[1]}.json`;
     if (!file) throw new Error(EF.STATIC_MSG);
     const res = await fetch(file);

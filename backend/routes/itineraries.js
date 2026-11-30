@@ -4,7 +4,7 @@
 // données que data/itineraries.json et data/itinerary-<année>.json du site
 // statique (scripts/build-site.js).
 
-const { editionIndex, editionPage, passagesIndex, YEAR_RE } = require('../../pipeline/editionPages');
+const { editionIndex, editionPage, passagesIndex, colsIndex, YEAR_RE } = require('../../pipeline/editionPages');
 
 module.exports = function registerItineraries(app) {
   app.get('/api/itineraries', (req, res) => {
@@ -14,6 +14,11 @@ module.exports = function registerItineraries(app) {
   // recherche se fait dans le navigateur, ici comme sur le site statique.
   app.get('/api/passages', (req, res) => {
     res.json(passagesIndex());
+  });
+  // Fiches de cols et frise (story 41.8) : même index que
+  // data/cols-history.json du site statique.
+  app.get('/api/cols-history', (req, res) => {
+    res.json(colsIndex());
   });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });

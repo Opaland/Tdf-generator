@@ -205,7 +205,127 @@ function passagesIndex(editions = readEditions()) {
   return { years: years.map(Number), stages: Object.keys(stages).length, stage_names: stages, places };
 }
 
+/** Années sans Tour de France (guerres), marquées sur la frise. */
+const NO_TOUR = [1915, 1916, 1917, 1918, 1940, 1941, 1942, 1943, 1944, 1945, 1946];
+const FIRST_TOUR = 1903;
+/** Un même nom de col à plus de COL_MERGE_KM est un homonyme (« Côte de
+ * Collat » dans le Cantal et ailleurs) : fiche séparée. Un col se place de
+ * façon moins sûre qu'une ville (sommet, village éponyme) : marge plus
+ * large que MERGE_KM. */
+const COL_MERGE_KM = 5;
+
+/** Nom comparable : sans accents, ligatures, casse ni ponctuation. */
+function foldName(s) {
+  return String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae').replace(/Æ/g, 'AE')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/** Identifiant d'URL d'un col (« col-du-galibier ») : ASCII minuscule. */
+function colSlug(name) {
+  return foldName(name).replace(/ /g, '-') || 'col';
+}
+
+/** Clé de regroupement d'un col : nom comparable sans articles ni
+ * prépositions (« Col de Soulor » et « Col du Soulor », « Le Mont Ventoux »
+ * et « Mont Ventoux » : relecture adverse). */
+const COL_STOP = new Set(['de', 'du', 'des', 'd', 'l', 'la', 'le', 'les']);
+function colKey(label) {
+  return foldName(label).split(' ').filter((w) => w && !COL_STOP.has(w)).join(' ');
+}
+
+/** Index des cols et côtes des itinéraires curés (story 41.8) : une fiche
+ * par col (nom et position), tous ses passages, et ce qu'il faut pour la
+ * frise 1903 → dernière édition curée. Lecture seule.
+ *
+ * Deux passes : les passages placés forment les fiches (même clé de nom à
+ * moins de COL_MERGE_KM) ; un passage sans position ne rejoint une fiche que
+ * si son nom n'en a qu'une, sinon il va dans une fiche « sans position »
+ * (rattacher au premier homonyme mettait une côte suisse sur une fiche
+ * normande : relecture adverse). Identifiant : le nom seul quand il est
+ * unique (sans articles : « col-galibier ») ; avec des homonymes, le nom suivi de la position de la fiche au
+ * dixième de degré (ou « sans-position ») — il ne dépend pas de l'ordre des
+ * éditions, que la curation de nouvelles années change. */
+function colsIndex(editions = readEditions()) {
+  const years = Object.keys(editions).filter((y) => YEAR_RE.test(y)).sort();
+  const entries = [];
+  let seq = 0;
+  for (const y of years) {
+    const st = editions[y].stages || {};
+    for (const k of stageOrder(Object.keys(st))) {
+      for (const t of st[k].towns || []) {
+        if (t.kind !== 'col' && t.kind !== 'côte') continue;
+        const key = colKey(t.label);
+        if (!key) continue;
+        entries.push({ y: Number(y), k, t, key, seq: seq++, hasPos: Number.isFinite(t.lat) && Number.isFinite(t.lon) });
+      }
+    }
+  }
+  const byKey = new Map();
+  const groups = [];
+  const join = (e, g) => {
+    g.items.push(e);
+    const { t } = e;
+    if (onMap(t) && g.lat === undefined) {
+      g.lat = Math.round(t.lat * 1e4) / 1e4;
+      g.lon = Math.round(t.lon * 1e4) / 1e4;
+    }
+    if (t.geocodeAs) g.village = true;
+  };
+  const make = (e, ref) => {
+    const g = { key: e.key, name: e.t.label, kind: e.t.kind, ref, items: [] };
+    if (!byKey.has(e.key)) byKey.set(e.key, []);
+    byKey.get(e.key).push(g);
+    groups.push(g);
+    return g;
+  };
+  for (const e of entries.filter((x) => x.hasPos)) {
+    const same = byKey.get(e.key) || [];
+    const g = same.find((c) => distKm(c.ref[0], c.ref[1], e.t.lat, e.t.lon) <= COL_MERGE_KM) || make(e, [e.t.lat, e.t.lon]);
+    join(e, g);
+  }
+  const placedCount = new Map([...byKey].map(([k, v]) => [k, v.length]));
+  for (const e of entries.filter((x) => !x.hasPos)) {
+    const same = byKey.get(e.key) || [];
+    let g = placedCount.get(e.key) === 1 ? same[0] : same.find((c) => !c.ref);
+    if (!g) g = make(e, null);
+    join(e, g);
+  }
+  // Identifiants
+  const used = new Set();
+  for (const g of groups) {
+    // Clé sans articles : une variante de libellé (« Col de l'Izoard »,
+    // « Col d'Izoard ») ne change pas l'identifiant.
+    const base = g.key.replace(/ /g, '-');
+    let id = base;
+    if (byKey.get(g.key).length > 1) {
+      id = g.ref
+        ? `${base}-${String(Math.round(g.ref[0] * 10)).replace('-', 's')}-${String(Math.round(g.ref[1] * 10)).replace('-', 'o')}`
+        : `${base}-sans-position`;
+    }
+    let u = id;
+    for (let n = 2; used.has(u); n++) u = `${id}-${n}`;
+    used.add(u);
+    g.id = u;
+  }
+  const cols = groups.map((g) => {
+    g.items.sort((a, b) => a.seq - b.seq);
+    const c = { id: g.id, name: g.items[0].t.label, kind: g.kind, passages: [] };
+    if (g.lat !== undefined) { c.lat = g.lat; c.lon = g.lon; } else if (g.village) c.at_village = true;
+    c.passages = g.items.map(({ y, k, t }) => {
+      const note = t.note || '';
+      return { year: y, stage: k, km: t.km, km_printed: kmIsPrinted(note), altitude_m: printedAltitude(note), category: printedCategory(note) };
+    });
+    c._first = g.items[0].seq;
+    return c;
+  }).sort((a, b) => a._first - b._first);
+  for (const c of cols) delete c._first;
+  const ys = years.map(Number);
+  return { years: ys, first: FIRST_TOUR, last: ys.length ? ys[ys.length - 1] : FIRST_TOUR, no_tour: NO_TOUR, cols };
+}
+
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
   stageOrder, readEditions, editionPage, editionIndex, passagesIndex, distKm, MERGE_KM,
+  colsIndex, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM,
 };

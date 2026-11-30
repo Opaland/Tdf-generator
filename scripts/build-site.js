@@ -18,7 +18,7 @@ const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 // (Epic 36.1, 36.2) : copie et suppression à la main.
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
 const { CSP, withCspMeta } = require('../backend/csp');
-const { editionIndex, editionPage, passagesIndex } = require('../pipeline/editionPages');
+const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
 
 const ROOT = path.join(__dirname, '..');
 // ETAPEFORGE_DIST_DIR : sortie ailleurs que dist/ (tests).
@@ -47,6 +47,7 @@ const TOKENS = [
   ['/archives.html', 'archives.html'],
   ['/edition.html', 'edition.html'],
   ['/passages.html', 'passages.html'],
+  ['/col.html', 'col.html'],
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];
@@ -177,7 +178,10 @@ function main() {
   for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, editionPage(e.year));
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
-  console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage`);
+  // Fiches de cols et frise (story 41.8).
+  const colsHistory = colsIndex();
+  writeJson('data/cols-history.json', colsHistory);
+  console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage, ${colsHistory.cols.length} cols`);
 
   // --- 2. Frontend copié avec chemins réécrits ---------------------------------
   // `withFileTypes` : sans ça, un sous-dossier (ex. icons/, PWA) fait planter
