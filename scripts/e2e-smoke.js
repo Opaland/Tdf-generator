@@ -54,6 +54,7 @@ const READY = {
   '/tour.html': '#tour-stages tr',
   '/edition.html': '#stage-points tbody tr',
   '/passages.html': '#passages-table tbody tr',
+  '/col.html': '#col-main[data-ready="1"]',
 };
 
 /** Port libre attribué par l'OS : jamais de collision avec un serveur déjà lancé. */
@@ -106,6 +107,7 @@ async function main() {
       `/stage.html?id=${done.id}`, `/tour.html?id=${editions[0].id}`,
       '/edition.html?annee=1965&etape=11',
       '/passages.html?q=Galibier',
+      '/col.html?q=galibier', '/col.html?id=col-du-galibier',
     ];
 
     // E2E_CHROMIUM : navigateur déjà installé dont la version ne correspond pas

@@ -205,7 +205,84 @@ function passagesIndex(editions = readEditions()) {
   return { years: years.map(Number), stages: Object.keys(stages).length, stage_names: stages, places };
 }
 
+/** Années sans Tour de France (guerres), marquées sur la frise. */
+const NO_TOUR = [1915, 1916, 1917, 1918, 1940, 1941, 1942, 1943, 1944, 1945, 1946];
+const FIRST_TOUR = 1903;
+/** Un même nom de col à plus de COL_MERGE_KM est un homonyme (« Côte de
+ * Collat » dans le Cantal et ailleurs) : fiche séparée. Un col se place de
+ * façon moins sûre qu'une ville (sommet, village éponyme) : marge plus
+ * large que MERGE_KM. */
+const COL_MERGE_KM = 5;
+
+/** Nom comparable : sans accents, ligatures, casse ni ponctuation. */
+function foldName(s) {
+  return String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae').replace(/Æ/g, 'AE')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/** Identifiant d'URL d'un col (« col-du-galibier ») : ASCII minuscule. */
+function colSlug(name) {
+  return foldName(name).replace(/ /g, '-') || 'col';
+}
+
+/** Index des cols et côtes des itinéraires curés (story 41.8) : une fiche
+ * par col (nom et position), tous ses passages, et ce qu'il faut pour la
+ * frise 1903 → dernière édition curée. Lecture seule. */
+function colsIndex(editions = readEditions()) {
+  const years = Object.keys(editions).filter((y) => YEAR_RE.test(y)).sort();
+  const byKey = new Map();
+  const cols = [];
+  const slugs = new Map();
+  for (const y of years) {
+    const st = editions[y].stages || {};
+    for (const k of stageOrder(Object.keys(st))) {
+      for (const t of st[k].towns || []) {
+        if (t.kind !== 'col' && t.kind !== 'côte') continue;
+        const key = foldName(t.label);
+        if (!key) continue;
+        const hasPos = Number.isFinite(t.lat) && Number.isFinite(t.lon);
+        if (!byKey.has(key)) byKey.set(key, []);
+        const same = byKey.get(key);
+        // Sans position, le passage rejoint la première fiche du même nom ;
+        // avec, la fiche dont la position de référence est à moins de
+        // COL_MERGE_KM, ou une fiche du même nom encore sans position.
+        let col = hasPos
+          ? same.find((c) => (c._ref ? distKm(c._ref[0], c._ref[1], t.lat, t.lon) <= COL_MERGE_KM : true))
+          : same[0];
+        if (!col) {
+          const base = colSlug(t.label);
+          const n = (slugs.get(base) || 0) + 1;
+          slugs.set(base, n);
+          col = { id: n === 1 ? base : `${base}-${n}`, name: t.label, kind: t.kind, passages: [], _ref: null };
+          same.push(col);
+          cols.push(col);
+        }
+        if (hasPos && !col._ref) col._ref = [t.lat, t.lon];
+        if (onMap(t) && col.lat === undefined) {
+          col.lat = Math.round(t.lat * 1e4) / 1e4;
+          col.lon = Math.round(t.lon * 1e4) / 1e4;
+        }
+        if (t.geocodeAs) col._village = true;
+        const note = t.note || '';
+        col.passages.push({
+          year: Number(y), stage: k, km: t.km, km_printed: kmIsPrinted(note),
+          altitude_m: printedAltitude(note), category: printedCategory(note),
+        });
+      }
+    }
+  }
+  for (const c of cols) {
+    if (c.lat === undefined && c._village) c.at_village = true;
+    delete c._ref;
+    delete c._village;
+  }
+  const ys = years.map(Number);
+  return { years: ys, first: FIRST_TOUR, last: ys.length ? ys[ys.length - 1] : FIRST_TOUR, no_tour: NO_TOUR, cols };
+}
+
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
   stageOrder, readEditions, editionPage, editionIndex, passagesIndex, distKm, MERGE_KM,
+  colsIndex, colSlug, foldName, NO_TOUR, COL_MERGE_KM,
 };

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Les cols dans l'histoire du Tour</title>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="col-main">
+  <h1 id="col-title">Les cols dans l'histoire du Tour</h1>
+  <p class="meta-line" id="col-coverage">Chargement de l'index des cols…</p>
+  <div id="col-status" role="status" aria-live="polite"></div>
+
+  <section id="col-list" hidden>
+    <form class="toolbar" id="col-form">
+      <label class="field" style="min-width:260px;margin:0">Col ou côte
+        <input id="col-q" autocomplete="off" placeholder="ex. Galibier, Tourmalet" maxlength="100">
+      </label>
+      <button type="submit">Chercher</button>
+    </form>
+    <div class="card scrollx" tabindex="0" role="region" aria-label="Cols et côtes (tableau défilant)">
+      <table class="stats" id="col-list-table">
+        <thead><tr><th>Col ou côte</th><th>Altitude imprimée</th><th>Passages</th><th>Premier</th><th>Dernier</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="col-sheet" hidden>
+    <p><a href="/col.html">← Tous les cols</a></p>
+    <p class="meta-line" id="col-facts"></p>
+    <h2>Frise des éditions</h2>
+    <p class="meta-line" id="frise-summary"></p>
+    <div class="legend" aria-hidden="true">
+      <span><span class="frise-cell crossed">▲</span> col franchi</span>
+      <span><span class="frise-cell curated">·</span> édition curée sans ce col</span>
+      <span><span class="frise-cell uncurated">?</span> édition pas encore curée</span>
+      <span><span class="frise-cell no-tour">×</span> pas de Tour</span>
+    </div>
+    <ol class="frise" id="frise" aria-label="Frise des éditions du Tour"></ol>
+    <h2>Passages</h2>
+    <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
+      <table class="stats" id="col-passages">
+        <thead><tr><th>Édition</th><th>Étape</th><th>km de passage</th><th>Altitude imprimée</th><th>Catégorie</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="col-map-box">
+      <h2>Position</h2>
+      <div id="map" style="height:360px"></div>
+    </div>
+  </section>
+</main>
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/common.js"></script>
+<script src="/col.js"></script>
+</body>
+</html>
