@@ -10,7 +10,7 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
 
 | Couche | Commande | Quand | Bloquant ? | Réseau |
 |---|---|---|---|---|
-| Unitaires / intégration | `npm test` (`node --test`, 68 fichiers dans `test/`) | avant chaque commit (hook `porte-avant-commit.sh`), en CI à chaque PR et push sur main (Node 20 et 22) | **oui** | non (mocks HTTP locaux) |
+| Unitaires / intégration | `npm test` (`node --test`, tous les `test/*.test.js`) | avant chaque commit (hook `porte-avant-commit.sh`), en CI à chaque PR et push sur main (Node 20 et 22) | **oui** | non (mocks HTTP locaux) |
 | Lint | `npm run lint` (ESLint `eslint:recommended`) | hook avant commit, CI | **oui** | non |
 | Audit dépendances | `npm audit --audit-level=high` | CI | **oui** | oui (registre npm) |
 | Démo hors-ligne auto-vérifiée | `npm run demo` (`scripts/demo.js`, simulateur) | CI à chaque PR et push sur main, `/porte` avant PR | **oui** | non |

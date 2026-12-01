@@ -73,9 +73,11 @@ grep -rn "ce que.*ne fait pas\|100 % local\|aucune dépendance cloud\|aucun comp
 cat package.json | grep -A6 '"dependencies"'
 ```
 
-5 dépendances directes au 22/10/2026 (`better-sqlite3`, `express`,
-`fit-file-parser`, `leaflet`, `node-html-parser`) + 6 en dev (`eslint`,
-`@eslint/js`, `globals`, `espree`, `playwright`, `@stryker-mutator/core`) — toute nouvelle dépendance se justifie
+5 dépendances directes (`better-sqlite3`, `express`, `fit-file-parser`,
+`leaflet`, `node-html-parser`) + 8 en dev (`@anthropic-ai/sdk`,
+`@axe-core/playwright`, `@eslint/js`, `@stryker-mutator/core`, `eslint`,
+`espree`, `globals`, `playwright`) — liste vérifiée contre `package.json`
+par `test/docChiffres.test.js` ; toute nouvelle dépendance se justifie
 explicitement (voir `docs/BRIEF.md`, « ce qu'on ne fera pas » : pas de
 dépendance cloud propriétaire, pas de
 framework frontend).
