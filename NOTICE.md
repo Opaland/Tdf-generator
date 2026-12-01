@@ -56,6 +56,47 @@ enregistré par étape (`tracks.router`) : les étapes restaurées depuis le
 cache CI peuvent précéder la migration BRouter. Portée exacte des
 obligations ODbL pour ces fichiers : à confirmer.
 
+## Site public (GitHub Pages)
+
+Points juridiques du § 5 de `docs/ETUDE-NETATMO-SITE-TOUR.md` (story 41.10,
+issue #653).
+
+- **Marque « Tour de France »** : elle appartient à Amaury Sport
+  Organisation (ASO). Le site garde son propre nom (ÉtapeForge). Il
+  n'utilise ni logo, ni charte graphique, ni maillot. Chaque page porte en
+  pied « Site indépendant, non affilié à ASO ni au Tour de France ».
+  *Hypothèse de travail : les conditions d'ASO n'ont pas été lues.*
+- **Profils du Dico du Tour** (ledicodutour.com) : les itinéraires village
+  par village en sont transcrits (noms de lieux, km, altitudes imprimées).
+  Le site cite le profil de chaque étape par un lien. Il ne republie
+  aucune image : le profil s'ouvre sur le site source. Le pied de chaque
+  page nomme cette source. *Statut d'une compilation de faits tirée d'un
+  site tiers : à confirmer avec le Dico du Tour avant une ouverture large.*
+- **Serveurs publics de routage**, appelés par le pipeline (jamais par le
+  navigateur du visiteur). Leurs conditions ont été lues le 01/12/2026 :
+  - *OSRM, serveur de démonstration* (`router.project-osrm.org`, repli).
+    Sa [politique d'usage](https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy)
+    renvoie, pour le serveur actuel, à
+    [routing.openstreetmap.de](https://routing.openstreetmap.de/about.html)
+    et aux [conditions de la FOSSGIS](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/)
+    (non lues). Elle garde ses anciennes règles comme bonne pratique :
+    - pas d'usage excessif ;
+    - un User-Agent qui identifie l'application (le pipeline envoie le
+      sien) ;
+    - afficher l'attribution des données (ODbL) et la source des routes
+      (OSRM) ;
+    - pas d'accès revendu ni derrière un paywall ;
+    - aucune garantie de service.
+  - *BRouter* (`brouter.de`, routeur principal). Le logiciel est sous
+    licence MIT ([README](https://github.com/abrensch/brouter)). La
+    [page du projet](https://brouter.de/brouter/) n'écrit aucune condition
+    d'usage du serveur public : ni limite, ni attribution du service. Elle
+    demande seulement de créditer OpenStreetMap pour les données. Sa
+    politique de confidentialité n'a pas été lue. Par courtoisie, le
+    pipeline espace ses appels (`minDelayMs`, `pipeline/routing.js`).
+  - Les attributions du pied de page citent « © OpenStreetMap
+    contributors » et le routage (BRouter, repli OSRM).
+
 ## En résumé
 
 | | Licence | Redistribué par ce dépôt ? |
