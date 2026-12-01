@@ -14,7 +14,7 @@ module.exports = [
     languageOptions: { ecmaVersion: 2022, sourceType: 'commonjs', globals: { ...globals.node } },
   },
   {
-    files: ['backend/**/*.js', 'pipeline/**/*.js', 'scripts/**/*.js', 'test/**/*.js'],
+    files: ['backend/**/*.js', 'pipeline/**/*.js', 'scripts/**/*.js', 'test/**/*.js', '.claude/hooks/**/*.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'commonjs', globals: { ...globals.node } },
   },
   {
