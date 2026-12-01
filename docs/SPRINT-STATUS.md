@@ -3850,7 +3850,7 @@ Mousse de Poche). Une PR par story, relecture adverse sur tout code.
   écrite. Relecture adverse : nom de côte illisible au survol (fond
   sombre du survol global des boutons) — corrigé, et axe repasse après
   dépliage et survol d'une côte.
-- [ ] 42.5 Porte avant commit dans un worktree (issue #646) : le hook
+- [x] 42.5 Porte avant commit dans un worktree (issue #646, PR #654) : le hook
   `porte-avant-commit.sh` teste l'arbre où le `git commit` s'exécute, et
   non la copie principale de la session. Critères : (1) le dossier du
   commit se lit dans la commande — `cd <dossier>` qui la précède,
