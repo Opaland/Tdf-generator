@@ -3978,7 +3978,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
 - [ ] 41.9 Récits Claude : échantillon de 10 étapes curées (`--dry-run`,
   coût mesuré), puis lot complet si l'échantillon est conforme — bloqué
   tant que la clé `ANTHROPIC_API_KEY` n'est pas fournie.
-- [ ] 41.10 Points juridiques (§ 5 de l'étude) dans `NOTICE.md` et sur le
+- [x] 41.10 Points juridiques (§ 5 de l'étude, PR #655) dans `NOTICE.md` et sur le
   site : mention ASO, citation des profils sans republier les images,
   conditions BRouter et OSRM.
   Critères d'acceptation (déclarés le 01/12/2026, issue #653) :
