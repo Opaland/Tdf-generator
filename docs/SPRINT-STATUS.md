@@ -3986,7 +3986,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget
   de taille, modèles d'issue et de PR.
   Découpée le 01/12/2026, une PR par sous-item :
-  - [ ] 41.3a Modèles d'issue et de PR (issue #656). Critères :
+  - [x] 41.3a Modèles d'issue et de PR (issue #656, PR #657). Critères :
     - `.github/ISSUE_TEMPLATE/` porte un modèle « Problème » aux trois
       sections de la règle 11 (Constat, Scénario reproductible, Impact
       attendu) et un modèle « Story » (epic, critères d'acceptation
