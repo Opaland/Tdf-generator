@@ -410,6 +410,12 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 01/12 : **1961 verte** à la tentative 1/10 (bloquants de
+      l'audit corrigés ; écarts restants en issue #651) ; règle 4 précisée
+      rejouée sur 1978 (PR #648) ; CI rouge sur `npm audit` (alerte
+      critique cross-spawn) corrigée par la PR #650. Édition prévue le
+      02/12 : **1960**, tentative 1/10 (vérifier d'abord la source,
+      `1957_1966/1960/`) ; règle 4 : 1979.
     - État au 30/11 : **1962 verte** à la tentative 1/10 (bloquants de
       l'audit corrigés ; écarts restants en issue #645) ; règle 4 précisée
       rejouée sur 1977 (PR #642). Édition prévue le 01/12 : **1961**,
@@ -2166,7 +2172,7 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
-- [ ] Édition 1961 (routine quotidienne du 01/12/2026, tentative 1/10) :
+- [x] Édition 1961 (routine quotidienne du 01/12/2026, tentative 1/10) :
   aucune étape de 1961 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1961/61_<N>.jpg`) ; 22 fichiers (1a,
   1b, 2 à 21), md5 tous distincts, même format que 1962 (468 px de large,
@@ -2178,6 +2184,15 @@ et côtes traversées avec leur kilomètre.
   (étapes scindées) ; `npm test` lancé dans le worktree avant chaque
   commit (APPRENTISSAGES 30) ; audit Mireille avant la PR, écarts
   restants en issue.
+  Fait : 22 étapes, 429 points dont 382 placés ; règle 4 précisée étendue
+  à 1961 (3 km imprimés multiples de 10 sur 343, deux lectures douteuses
+  et une arrivée sur la dernière graduation, 18 multiples de 5) ; 1b sans
+  km sous les noms ; 12 étapes dans la tolérance, 9 hors tolérance
+  avec cause notée (2, 3, 6, 8, 11, 13, 14, 15, 19), 0 tronçon en voiture ; bloquants de
+  l'audit Mireille corrigés (Le Rivier et Croix de Fer, Turin au stade,
+  Carmagnola, Racconigi, Nalinnes, Lobbes et Ascq au village, Col de Tende
+  au portail du tunnel, km de l'étape 20 tranchés à l'échelle, carrefours
+  retrouvés dans la BD TOPO, départs notés) ; écarts restants en issue #651.
 - [x] Édition 1962 (routine quotidienne du 30/11/2026, tentative 1/10) :
   aucune étape de 1962 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1962/1962_<N>.jpg`) ; 24 fichiers (1, 2,

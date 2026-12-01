@@ -231,28 +231,28 @@
        "label": "Ascq",
        "km": 220.5,
        "kind": "ville",
-       "note": "28 m imprimés ; imprimé « ASCQ » ; km peu lisible (220 ou 220½ ; mesuré ≈ 220,3)",
-       "lat": 50.61932,
-       "lon": 3.1314,
-       "how": "nominatim",
+       "note": "28 m imprimés ; imprimé « ASCQ » ; km peu lisible (220 ou 220½ ; mesuré ≈ 220,3) ; village d'Ascq : le premier point était le centroïde de Villeneuve-d'Ascq, commune créée en 1970 (règle 15) (audit Mireille, 01/12/2026)",
+       "lat": 50.6195,
+       "lon": 3.1599,
+       "how": "manual",
        "confidence": "ok"
       },
       {
        "label": "Roubaix",
        "km": 230,
        "kind": "ville",
-       "note": "31 m imprimés ; arrivée ; total imprimé peu lisible (« 230 » ou « 230½ ») ; fin d'axe mesurée ≈ 230,0 ; aucun km imprimé (graduation 230) ; arrivée placée à la mairie de Roubaix (Grand-Place) : lieu certain, km de fin d'axe mesuré et non lu (règle 4, arrivées)",
+       "note": "31 m imprimés ; arrivée ; total imprimé peu lisible (« 230 » ou « 230½ ») ; fin d'axe mesurée ≈ 230,0 ; arrivée placée à la mairie de Roubaix (Grand-Place) : lieu certain, km de fin d'axe mesuré et non lu (règle 4, arrivées)",
        "lat": 50.6909297,
        "lon": 3.1740861,
        "how": "manual",
        "confidence": "ok"
       }
      ],
-     "note": "Rangée des km de l'image 61_2.jpg presque illisible (chiffres de 3 px) : les km sont des lectures douteuses tranchées à l'échelle, la mesure étant dite dans chaque note.",
+     "note": "Rangée des km de l'image 61_2.jpg presque illisible (chiffres de 3 px) : les km sont des lectures douteuses tranchées à l'échelle, la mesure étant dite dans chaque note. Hors tolérance (+5,3 % depuis qu'Ascq est au village, +4,5 % au centroïde de Villeneuve-d'Ascq), et +10,5 % en voiture (233,1 km pour 211) : écart réparti ; cause non établie (comparaison vélo / voiture du 01/12/2026).",
      "route_check": {
-      "routed_km": 220.5,
+      "routed_km": 222.1,
       "profile_km": 211,
-      "delta_pct": 4.5,
+      "delta_pct": 5.3,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
@@ -403,10 +403,10 @@
        "label": "Lobbes",
        "km": 155,
        "kind": "ville",
-       "note": "126 m imprimés ; « 224 m. » (sans nom) imprimé vers le km 159 (km imprimé « 158½ » ou « 159½ », peu lisible)",
-       "lat": 50.35393,
-       "lon": 4.23866,
-       "how": "nominatim",
+       "note": "126 m imprimés ; « 224 m. » (sans nom) imprimé vers le km 159 (km imprimé « 158½ » ou « 159½ », peu lisible) ; section de Lobbes (Nominatim) : le premier point était la relation de la commune (règle 6) (audit Mireille, 01/12/2026)",
+       "lat": 50.346,
+       "lon": 4.2655,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -423,17 +423,17 @@
        "label": "Nalinnes",
        "km": 175.5,
        "kind": "ville",
-       "note": "195 m imprimés",
-       "lat": 50.32574,
-       "lon": 4.4144,
-       "how": "nominatim",
+       "note": "195 m imprimés ; village de Nalinnes (place du Centre) : le premier point était le centroïde de la commune fusionnée Ham-sur-Heure-Nalinnes (règle 15) (audit Mireille, 01/12/2026)",
+       "lat": 50.3241,
+       "lon": 4.4452,
+       "how": "manual",
        "confidence": "ok"
       },
       {
        "label": "Chamborgneau",
        "km": 191.5,
        "kind": "lieu-dit",
-       "note": "257 m imprimés ; imprimé « CHAMBORGNEAU » (lecture du début incertaine) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
+       "note": "257 m imprimés ; imprimé « CHAMBORGNEAU » (lecture du début incertaine) ; rue de Chamborgneau (Loverval, Nominatim), seul objet de ce nom sur la route, EU-DEM 200 m pour 257 (règle 21) (audit Mireille, 01/12/2026) ; retiré : la rue de Chamborgneau (Loverval) crée un aller-retour de 1,4 km vers Charleroi (règle 24) ; lieu imprimé non situé sur la route (audit Mireille, 01/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -448,9 +448,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 155.5,
+      "routed_km": 154.3,
       "profile_km": 180,
-      "delta_pct": -13.6,
+      "delta_pct": -14.3,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
@@ -459,7 +459,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Hors tolérance (−13,6 %) à vélo, dans la tolérance en voiture (−2,3 %, 175,8 km pour 180) : le routeur vélo coupe au plus court ; Nalinnes → Charleroi, 9,8 km à vol d'oiseau pour 22 au profil, boucle finale autour de Charleroi non reconstituée (Chamborgneau non placé) (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance (−14,3 % après l'audit, Nalinnes au village) à vélo, dans la tolérance en voiture (−2,3 %, 175,8 km pour 180) : le routeur vélo coupe au plus court ; Nalinnes → Charleroi, 9,8 km à vol d'oiseau pour 22 au profil, boucle finale autour de Charleroi non reconstituée (Chamborgneau, seule rue de ce nom à Loverval, retiré pour aller-retour) (comparaison vélo / voiture du 01/12/2026)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_4.jpg",
@@ -680,7 +680,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Charleroi → Oret, 17,3 km à vol d'oiseau pour 14,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_5.jpg",
@@ -937,7 +938,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Tronçon suspect : Nancy → Laneuveville-devant-Nancy, 5,5 km à vol d'oiseau pour 4 au profil ; la mairie de Laneuveville est au point (essayée sans gain), le km 57½ marque vraisemblablement la sortie sud de Nancy. Départ : Metz → La Lobe, 16,8 km à vol d'oiseau pour 16 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_6.jpg",
@@ -996,7 +998,7 @@
        "label": "Carrefour N 417-D 2",
        "km": 78.5,
        "kind": "lieu-dit",
-       "note": "308 m imprimés ; imprimé « CAR. N. 417 - D. 2 » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
+       "note": "308 m imprimés ; imprimé « CAR. N. 417 - D. 2 » ; croisement N 417 × D 2 cherché dans la BD TOPO sous ces numéros sans résultat : non placé (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -1112,7 +1114,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+6,5 %), et +5,0 % en voiture : écart réparti (Sélestat → Ostheim, 17,4 km routés pour 13) ; cause non établie (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance (+6,5 %), et +5,0 % en voiture : écart réparti (Sélestat → Ostheim, 17,4 km routés pour 13) ; cause non établie (comparaison vélo / voiture du 01/12/2026). Départ : Strasbourg → Benfeld, 26,4 km à vol d'oiseau pour 25,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_7.jpg",
@@ -1171,7 +1173,7 @@
        "label": "Carrefour D 4-D 18",
        "km": 47,
        "kind": "lieu-dit",
-       "note": "234 m imprimés ; imprimé « CAR. D 4 - D 18 » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
+       "note": "234 m imprimés ; imprimé « CAR. D 4 - D 18 » ; aucun croisement D4 × D18 dans la BD TOPO aujourd'hui (le D18 voisin est celui du Doubs) : non placé (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -1326,7 +1328,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Belfort → Héricourt, 10,3 km à vol d'oiseau pour 10 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_8.jpg",
@@ -1385,8 +1388,11 @@
        "label": "Carrefour D 33-D 103",
        "km": 40.5,
        "kind": "lieu-dit",
-       "note": "497 m imprimés ; imprimé « CAR. D 33 - D 103 » (dernier nombre peu lisible : 103 ou 105) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "497 m imprimés ; imprimé « CAR. D 33 - D 103 » (dernier nombre peu lisible : 103 ou 105) ; croisement D33 × D105 de la BD TOPO, RGE ALTI 497 m pour 497 ; tranche « 103 ou 105 » en faveur de 105 (règle 21) (audit Mireille, 01/12/2026)",
+       "lat": 46.61896,
+       "lon": 4.49421,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Marizy",
@@ -1525,7 +1531,7 @@
        "label": "Villechenève",
        "km": 174,
        "kind": "ville",
-       "note": "840 m imprimés ; imprimé « VILLECHENEVE » ; retiré : MNT 716 m au village pour 840 imprimés ; le relief atteint 849 m à 3 km : passage vraisemblablement au-dessus du village, non situé (règle 14) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
+       "note": "840 m imprimés ; imprimé « VILLECHENEVE » ; retiré : MNT 716 m au village pour 840 imprimés ; le relief atteint 849 m à 3 km : passage vraisemblablement au-dessus du village, non situé (règle 14)",
        "confidence": "non-place"
       },
       {
@@ -1580,18 +1586,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 218.9,
+      "routed_km": 219,
       "profile_km": 233,
       "delta_pct": -6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−6,0 %) à vélo, dans la tolérance en voiture (−3,0 %, 226,1 km pour 233) : le routeur vélo coupe au plus court (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance (−6,0 %) à vélo, dans la tolérance en voiture (−3,0 %, 226,1 km pour 233) : le routeur vélo coupe au plus court (comparaison vélo / voiture du 01/12/2026). Départ : Chalon-sur-Saône → Givry, 8,4 km à vol d'oiseau pour 7,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_9.jpg",
@@ -1610,7 +1616,7 @@
        "label": "Col du Grand-Bois",
        "km": 14,
        "kind": "col",
-       "note": "1160 m imprimés ; 2e cat. ; km lu « 14 » (4 ou 6, colonne mesurée ≈ 13,9)",
+       "note": "1160 m imprimés ; 2e cat. ; km lu « 14 » (4 ou 6, colonne mesurée ≈ 13,9) ; le col du Grand-Bois est le col de la République (nom renvoyé par Nominatim) (audit Mireille, 01/12/2026)",
        "lat": 45.33269,
        "lon": 4.48016,
        "how": "nominatim",
@@ -1774,11 +1780,11 @@
        "label": "Col du Cucheron",
        "km": 198,
        "kind": "col",
-       "note": "1140 m imprimés ; 3e cat. ; « 794 m. » (sans nom) imprimé au km ≈ 201,5 (aucun km)",
+       "note": "1140 m imprimés ; 3e cat. ; « 794 m. » (sans nom) imprimé au km ≈ 201,5 (aucun km) ; géocodage inverse : route du col du Cucheron, MNT 1 139 m pour 1 140 (audit Mireille, 01/12/2026)",
        "lat": 45.36546,
        "lon": 5.83412,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Col de Porte",
@@ -1861,7 +1867,7 @@
        "label": "Le Rivier",
        "km": 51.5,
        "kind": "lieu-dit",
-       "note": "1096 m imprimés ; altitude peu lisible (1096 ou 1098) ; hameau Le Rivier d'Allemond (Nominatim), comme 1963/16 : le premier point, un Rivier près de Séchilienne, était un homonyme hors de la route du col de la Croix-de-Fer (règle 21)",
+       "note": "1196 m imprimés (lu « 1096 » à la transcription, « 1196 » à l'audit, comme 1963/16) ; hameau Le Rivier d'Allemond (Nominatim), comme 1963/16 : le premier point, un Rivier près de Séchilienne, était un homonyme hors de la route du col de la Croix-de-Fer (règle 21) ; MNT 1 266 m pour 1 196 (audit Mireille, 01/12/2026)",
        "lat": 45.2023064,
        "lon": 6.040192,
        "how": "manual",
@@ -1951,8 +1957,11 @@
        "label": "Bar",
        "km": 175.5,
        "kind": "lieu-dit",
-       "note": "1480 m imprimés ; imprimé « BAR » (frontière vraisemblable, ITALIE commence vers le km 171) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "1480 m imprimés ; imprimé « BAR » (frontière vraisemblable, ITALIE commence vers le km 171) ; hameau de Bar Cenisio (Venaus, Nominatim), EU-DEM 1 489 m pour 1 480 (règle 21) (audit Mireille, 01/12/2026)",
+       "lat": 45.18854,
+       "lon": 6.97723,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Susa",
@@ -2007,24 +2016,24 @@
        "label": "Turin",
        "km": 250.5,
        "kind": "ville",
-       "note": "245 m imprimés ; arrivée ; imprimé « TURIN STADIO COMMUNALE »",
-       "lat": 45.06776,
-       "lon": 7.68249,
-       "how": "stage_towns",
+       "note": "245 m imprimés ; arrivée ; imprimé « TURIN STADIO COMMUNALE » ; arrivée au stade communal de Turin (Stadio Olimpico Grande Torino, Nominatim), lieu imprimé « TURIN STADIO COMMUNALE » ; l'ancre était le centre de Turin (règle 22) (audit Mireille, 01/12/2026)",
+       "lat": 45.0417432,
+       "lon": 7.6500185,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 269.1,
+      "routed_km": 240.1,
       "profile_km": 237,
-      "delta_pct": 13.5,
+      "delta_pct": 1.3,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 15,
-      "suspect_legs": 1,
+      "legs": 17,
+      "suspect_legs": 0,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      }
     },
     "11": {
@@ -2044,19 +2053,19 @@
        "label": "Carmagnola",
        "km": 21,
        "kind": "ville",
-       "note": "240 m imprimés",
-       "lat": 44.87063,
-       "lon": 7.67771,
-       "how": "nominatim",
-       "confidence": "ambigu"
+       "note": "240 m imprimés ; mairie de Carmagnola, piazza Mazzini (Nominatim amenity=townhall) : le premier point était un second objet administratif à 4 km (règle 6) (audit Mireille, 01/12/2026)",
+       "lat": 44.8471072,
+       "lon": 7.7182811,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Racconigi",
        "km": 31.5,
        "kind": "ville",
-       "note": "260 m imprimés",
-       "lat": 44.77698,
-       "lon": 7.66121,
+       "note": "260 m imprimés ; ville de Racconigi (nœud place=town) : le premier point était la relation de la commune (règle 6) (audit Mireille, 01/12/2026)",
+       "lat": 44.7698,
+       "lon": 7.6789,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -2104,8 +2113,11 @@
        "label": "Col de Tende",
        "km": 111,
        "kind": "col",
-       "note": "1320 m imprimés ; 3e cat. ; frontière (fin de « ITALIE », début « ALPES-MARITIMES ») sous sa colonne ; retiré : 1 320 m imprimés pour 1 871 m au col (MNT) ; le passage était vraisemblablement le tunnel routier du col de Tende, dont la cote n'est pas mesurable au MNT : point non situé à cette altitude (règle 14) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "1320 m imprimés ; 3e cat. ; frontière (fin de « ITALIE », début « ALPES-MARITIMES ») sous sa colonne ; placé au portail nord du tunnel routier du col de Tende, MNT 1 324 m pour 1 320 imprimés : un point sur un tunnel se mesure aux portails (règle 14) ; le passage par le tunnel en 1961 est vraisemblable, non sourcé, et le tunnel est partiellement fermé depuis 2020 (audit Mireille, 01/12/2026)",
+       "lat": 44.16777,
+       "lon": 7.57139,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Tende",
@@ -2199,18 +2211,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 221,
+      "routed_km": 214.4,
       "profile_km": 204,
-      "delta_pct": 8.3,
+      "delta_pct": 5.1,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 15,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+8,3 %), et +8,5 % en voiture : Borgo San Dalmazzo → Tende, 46,3 km routés pour 37 au profil — le passage de 1961 (vraisemblablement le tunnel routier du col de Tende, voir le point retiré) n'est pas emprunté par les routeurs actuels ; Sospel → Col de Braus, 4,1 km à vol d'oiseau pour 12, montée en lacets (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance (+8,3 %), et +8,5 % en voiture : Borgo San Dalmazzo → Tende, 46,3 km routés pour 37 au profil — le passage de 1961 (vraisemblablement le tunnel routier du col de Tende, voir le point retiré) n'est pas emprunté par les routeurs actuels ; Sospel → Col de Braus, 4,1 km à vol d'oiseau pour 12, montée en lacets (comparaison vélo / voiture du 01/12/2026). Départ : Turin → Carmagnola, 24,7 km à vol d'oiseau pour 21 au profil, départ réel hors du centre, non situé (règle 25). Col de Tende (portail nord du tunnel) → Tende : 23,0 km routés pour 12,5 au profil et 8,9 à vol d'oiseau — le routeur évite le tunnel, partiellement fermé depuis 2020, et passe par la route du col ; écart dû à la reconstitution, pas au profil."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_12.jpg",
@@ -2239,8 +2251,11 @@
        "label": "Carrefour N 562-N 563",
        "km": 46.5,
        "kind": "lieu-dit",
-       "note": "228 m imprimés ; imprimé « CAR. N. 562 - N. 563 » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "228 m imprimés ; imprimé « CAR. N. 562 - N. 563 » ; croisement D562 × D563 de la BD TOPO, MNT 245 m pour 228 (règle 21) (audit Mireille, 01/12/2026)",
+       "lat": 43.59722,
+       "lon": 6.69053,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Les Quatre Chemins",
@@ -2333,7 +2348,7 @@
        "label": "Montagne du Cengle",
        "km": 186.5,
        "kind": "côte",
-       "note": "500 m imprimés ; 3e cat. ; imprimé « MONTAGNE DU CENGLE » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
+       "note": "500 m imprimés ; 3e cat. ; imprimé « MONTAGNE DU CENGLE » ; candidat « Barre du Cengle » (IGN, 474 m pour 500) écarté : crête hors de la route ; sommet de la côte non situé : non placé (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -2348,13 +2363,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 174,
+      "routed_km": 174.7,
       "profile_km": 178,
-      "delta_pct": -2.2,
+      "delta_pct": -1.9,
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -2506,7 +2521,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+6,8 %), et +5,8 % en voiture : écart réparti (Mauguio → Montpellier, 14,1 km routés pour 11) ; cause non établie (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance (+6,8 %), et +5,8 % en voiture : écart réparti (Mauguio → Montpellier, 14,1 km routés pour 11) ; cause non établie (comparaison vélo / voiture du 01/12/2026). Départ : Aix-en-Provence → Berre-l'Étang, 23,4 km à vol d'oiseau pour 22,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_14.jpg",
@@ -2698,7 +2713,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,7 %), et +11,8 % en voiture : écart réparti (Mireval → Sète) ; cause non établie (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance (+5,7 %), et +11,8 % en voiture : écart réparti (Mireval → Sète) ; cause non établie (comparaison vélo / voiture du 01/12/2026). Départ : Montpellier → Mireval, 12,9 km à vol d'oiseau pour 12,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_15.jpg",
@@ -2899,7 +2914,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+6,0 %), et +8,0 % en voiture : écart réparti (Camon → Marty, 40,6 km routés pour 36) ; cause non établie (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance (+6,0 %), et +8,0 % en voiture : écart réparti ; Camon → Marty, 40,6 km routés à vélo pour 35,9 en voiture et 36 au profil : le routeur vélo y fait un détour ; ailleurs, cause non établie (comparaison vélo / voiture du 01/12/2026). Départ : Perpignan → Cases-de-Pène, 12,7 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_16.jpg",
@@ -3072,7 +3087,7 @@
        "label": "Luchon",
        "km": 190,
        "kind": "ville",
-       "note": "630 m imprimés ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1961 comme dans la série 1962-1985 (règle 4 précisée)",
+       "note": "630 m imprimés ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1961 comme dans la série 1962-1985 (règle 4 précisée) ; mairie essayée : le tracé direct vers Superbagnères passe à 800 m de la mairie, l'aller-retour de 1,1 km persiste (audit Mireille, 01/12/2026)",
        "lat": 42.79106,
        "lon": 0.59123,
        "how": "nominatim",
@@ -3101,7 +3116,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 1,1 km à Luchon (vers Superbagnères), persistant : l'« ok » de l'étape ne vaut pas validation (règle 24)."
+     "note": "Aller-retour de 1,1 km à Luchon (vers Superbagnères), persistant : l'« ok » de l'étape ne vaut pas validation (règle 24). Départ : Toulouse → Saint-Lys, 23,7 km à vol d'oiseau pour 20 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_17.jpg",
@@ -3349,7 +3364,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Arrivée imprimée « PAU (CIRCUIT AUTOMOBILE) », posée à l'hôtel de ville : l'emplacement de la ligne d'arrivée sur le circuit de Pau-Ville reste à sourcer."
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_18.jpg",
@@ -3368,8 +3384,11 @@
        "label": "Carrefour N 134-D 40",
        "km": 11.5,
        "kind": "lieu-dit",
-       "note": "204 m imprimés ; imprimé « CAR. N 134 - D 40 » ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "204 m imprimés ; imprimé « CAR. N 134 - D 40 » ; croisement D834 × D40 de la BD TOPO, la D834 étant vraisemblablement l'ancienne N 134, MNT 196 m pour 204 (règle 21) (audit Mireille, 01/12/2026)",
+       "lat": 43.40136,
+       "lon": -0.36898,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Méracq",
@@ -3445,10 +3464,10 @@
        "label": "Camp du Poteau",
        "km": 116,
        "kind": "lieu-dit",
-       "note": "135 m imprimés ; altitude peu lisible (135 ou 133)",
-       "lat": 44.19109,
-       "lon": -0.27897,
-       "how": "nominatim",
+       "note": "135 m imprimés ; altitude peu lisible (135 ou 133) ; placé sur la route du Poteau (RGE ALTI 133 m pour 135) : le premier point était le centroïde du camp militaire, avec un aller-retour de 1 km (règles 9 et 24) (audit Mireille, 01/12/2026)",
+       "lat": 44.19233,
+       "lon": -0.27267,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -3513,18 +3532,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 189.2,
-      "profile_km": 181.5,
-      "delta_pct": 4.3,
+      "routed_km": 201.5,
+      "profile_km": 195.5,
+      "delta_pct": 3.1,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 14,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 1,0 km au Camp du Poteau (vers Captieux), point posé sur le camp militaire : l'« ok » de l'étape ne vaut pas validation (règle 24)."
+     "note": "Aller-retour de 1,0 km au Camp du Poteau (vers Captieux), point posé sur le camp militaire : l'« ok » de l'étape ne vaut pas validation (règle 24). Tronçon suspect : Saint-Sever → Mont-de-Marsan, 16,0 km à vol d'oiseau pour 14 au profil, km confirmés au zoom et points aux mairies : écart du profil."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_19.jpg",
@@ -3721,7 +3740,7 @@
        "label": "Carrefour N 704-N 20",
        "km": 97,
        "kind": "lieu-dit",
-       "note": "300 m imprimés ; imprimé lu « CARR. N 704-N 20 » (peu lisible) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
+       "note": "300 m imprimés ; imprimé lu « CARR. N 704-N 20 » (peu lisible) ; croisement cherché dans la BD TOPO sous ces numéros sans résultat (N 20 renumérotée) : non placé (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -3756,9 +3775,9 @@
       },
       {
        "label": "Berneuil",
-       "km": 137,
+       "km": 135,
        "kind": "ville",
-       "note": "263 m imprimés ; « 218 m. » (sans nom) imprimé au km ≈ 131 (mesuré), avant ce point ; km lu « 137 », colonne mesurée ≈ 134,9 (lecture « 135 » possible)",
+       "note": "263 m imprimés ; « 218 m. » (sans nom) imprimé au km ≈ 131 (mesuré), avant ce point ; km lu « 137 », colonne mesurée ≈ 134,9 (lecture « 135 » possible) ; km tranché à l'échelle : 135 (colonne 134,9 ; « 135 » lisible), la lecture « 137 » faisant un tronçon impossible (règle 3) (audit Mireille, 01/12/2026)",
        "lat": 46.06828,
        "lon": 1.1057,
        "how": "commune-ign",
@@ -3788,7 +3807,7 @@
        "label": "Carrefour N 675-N 713",
        "km": 170,
        "kind": "lieu-dit",
-       "note": "200 m imprimés ; imprimé lu « CARR. N 675-N 713 » (peu lisible) ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1961 comme dans la série 1962-1985 (règle 4 précisée) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
+       "note": "200 m imprimés ; imprimé lu « CARR. N 675-N 713 » (peu lisible) ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1961 comme dans la série 1962-1985 (règle 4 précisée) ; croisement cherché dans la BD TOPO sous ces numéros sans résultat : non placé (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -3842,8 +3861,11 @@
        "label": "Carrefour D 41-D 50",
        "km": 245,
        "kind": "lieu-dit",
-       "note": "131 m imprimés ; imprimé lu « CARR. D 41-D 50 » (peu lisible) ; km peu lisible (245 ou 245,5) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "131 m imprimés ; imprimé lu « CARR. D 41-D 50 » (peu lisible) ; km peu lisible (245 ou 245,5) ; croisement D41 × D50 de la BD TOPO, comme 1970/21, MNT 132 m pour 131 ; retesté depuis La Celle-Guenand à la mairie (règle 23) (audit Mireille, 01/12/2026)",
+       "lat": 46.87719,
+       "lon": 0.95239,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Celle-Guenand",
@@ -3867,9 +3889,9 @@
       },
       {
        "label": "Ligueil",
-       "km": 264.5,
+       "km": 266.5,
        "kind": "ville",
-       "note": "83 m imprimés ; km lu « 264,5 » (peu lisible), colonne mesurée ≈ 266,7 ; « 124 m. » (sans nom) au km ≈ 270,5 et « 114 m. » (sans nom) au km ≈ 274,5 (mesurés), après ce point",
+       "note": "83 m imprimés ; km lu « 264,5 » (peu lisible), colonne mesurée ≈ 266,7 ; « 124 m. » (sans nom) au km ≈ 270,5 et « 114 m. » (sans nom) au km ≈ 274,5 (mesurés), après ce point ; km tranché à l'échelle : 266.5 (colonne 266,7), la lecture « 264,5 » faisant un tronçon impossible (règle 3) (audit Mireille, 01/12/2026)",
        "lat": 47.04131,
        "lon": 0.81629,
        "how": "commune-ign",
@@ -3887,9 +3909,9 @@
       },
       {
        "label": "Saint-Branchs",
-       "km": 286.5,
+       "km": 288.5,
        "kind": "ville",
-       "note": "93 m imprimés ; km lu « 286,5 » (peu lisible), colonne mesurée ≈ 288,2",
+       "note": "93 m imprimés ; km lu « 286,5 » (peu lisible), colonne mesurée ≈ 288,2 ; km tranché à l'échelle : 288.5 (colonne 288,2), la lecture « 286,5 » faisant un tronçon impossible (règle 3) (audit Mireille, 01/12/2026)",
        "lat": 47.22692,
        "lon": 0.7702,
        "how": "commune-ign",
@@ -3930,11 +3952,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 22,
-      "suspect_legs": 3,
+      "legs": 23,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Tronçon suspect : Carrefour D 41-D 50 → La Celle-Guenand, 8,7 km à vol d'oiseau pour 7,5 au profil ; la colonne de La Celle-Guenand est mesurée ≈ 253,2 pour 252,5 lus (km à remesurer, issue #651)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_21.jpg",
@@ -4383,14 +4406,14 @@
        "label": "Versailles",
        "km": 136.5,
        "kind": "ville",
-       "note": "130 m imprimés ; arrivée ; aucun total imprimé : km de fin d'axe mesuré et non lu (mesuré ≈ 136,3) ; aucun km imprimé (graduation 136.5) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; position reprise de 1988/22 (même lieu, époque vérifiée, règle 22)",
+       "note": "130 m imprimés ; arrivée ; aucun total imprimé : km de fin d'axe mesuré et non lu (mesuré ≈ 136,3) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; position reprise de 1988/22 (même lieu, époque vérifiée, règle 22)",
        "lat": 48.8011996,
        "lon": 2.1303288,
        "how": "nominatim",
        "confidence": "ok"
       }
      ],
-     "note": "Aucun total imprimé sur l'image 61_1a.jpg : km de l'arrivée mesuré ≈ 136,5 en fin d'axe, non lu.",
+     "note": "Aucun total imprimé sur l'image 61_1a.jpg : km de l'arrivée mesuré ≈ 136,5 en fin d'axe, non lu. Départ : Rouen → Saint-Adrien, 8,5 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
       "routed_km": 134.9,
       "profile_km": 130,
