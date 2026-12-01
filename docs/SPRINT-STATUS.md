@@ -4046,7 +4046,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     gardées), `pull_request_template.md` ; `test/modelesGithub.test.js`
     (2 tests sur 3 échouent sans `ISSUE_TEMPLATE/`). Modèles sans code :
     pas de relecture adverse dédiée (règle 11).
-  - [ ] 41.3b Test des chiffres de la documentation (issue #658). Critères :
+  - [x] 41.3b Test des chiffres de la documentation (issue #658, PR #659). Critères :
     - les chiffres qui dérivent à chaque ajout ne sont plus figés
       (`docs/TESTING.md` : fichiers de test ; `docs/PRD.md` :
       vérifications de la démo) et un test refuse leur retour ;
