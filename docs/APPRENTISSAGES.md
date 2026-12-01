@@ -139,9 +139,13 @@ entrée : on la marque « absorbée par … ».
     session, pas dans le dossier où `git commit` s'exécute : les commits
     de `claude/edition-1962`, faits dans un worktree, sont passés alors
     que `geocodeItineraries.test.js` y échouait (clé « 1962/2 » ambiguë,
-    l'étape 2 étant scindée dans `stage_towns.json`). Tant que l'issue
-    #646 n'est pas corrigée : dans un worktree, lancer `npm test` à la
-    main avant chaque commit et en lire le code de sortie (leçon 29).
+    l'étape 2 étant scindée dans `stage_towns.json`). Corrigé par la story
+    42.5 (issue #646) : le hook lit le dossier du commit dans la commande
+    (`cd`, `git -C`, variables affectées plus tôt) et refuse le commit
+    quand il ne peut pas le savoir sans exécuter de code (`$(…)`, variable
+    inconnue). Conduite : écrire le chemin du worktree en clair ou par une
+    variable affectée dans la même commande ; le message du hook nomme
+    l'arbre testé, le relire.
 
 ## Données et curation (renvois)
 
