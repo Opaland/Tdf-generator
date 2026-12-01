@@ -4063,7 +4063,28 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `docs/` contrôlées (une mutation à 4 fait échouer le test). Test et
     documentation seuls, sans code applicatif : pas de relecture adverse
     dédiée (règle 11).
-  - [ ] 41.3c Porte locale lue dans `ci.yml`.
+  - [x] 41.3c Porte locale lue dans `ci.yml` (issue #660, PR #661). Critères :
+    - `npm run porte` (`scripts/porte.js`) lit les commandes `run:` des
+      jobs de `.github/workflows/ci.yml` et les lance dans l'ordre, en
+      sautant l'installation (`npm ci`, `playwright install`) et le job
+      `docker` (dit comme tel) ; elle s'arrête au premier échec et rend
+      son code de sortie ;
+    - `--liste` affiche les commandes sans les lancer ;
+    - un test vérifie la lecture sur le vrai `ci.yml` et sur un exemple
+      (étape ajoutée → reprise ; `run: |` multiligne refusé plutôt que mal
+      lu) ;
+    - le skill `porte` renvoie à `npm run porte` ; les « 10 vérifications »
+      figées (skill, nom d'étape de `ci.yml`) disparaissent.
+    Fait : `scripts/porte.js`, `test/porte.test.js` (8 tests), skill,
+    AGENTS.md et CLAUDE.md ; `npm run porte` vert dans le worktree (5
+    commandes, e2e avec `E2E_CHROMIUM`). Relecture adverse : la première
+    version effaçait `data/`, la vraie base de l'utilisateur, sans le
+    dire — remplacé par un `ETAPEFORGE_DATA_DIR` temporaire ; `if:`,
+    `env:`, `working-directory`, `continue-on-error`, guillemets,
+    commentaires, `${{ }}` et `run:` hors étape étaient lus de travers —
+    désormais refusés ; job Docker reconnu à son contenu, pas à son nom ;
+    CRLF, indentation à 4 et commentaires de clé lus ; signal et erreur
+    de lancement dits dans le message d'échec.
   - [ ] 41.3d Workflow « sources publiques » qui ouvre une issue.
   - [ ] 41.3e Budget de taille du premier écran.
 - [x] 41.4 Récits d'étapes rédigés par Claude : le mécanisme (demande de
