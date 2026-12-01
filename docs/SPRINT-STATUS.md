@@ -2166,6 +2166,18 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
+- [ ] Édition 1961 (routine quotidienne du 01/12/2026, tentative 1/10) :
+  aucune étape de 1961 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1961/61_<N>.jpg`) ; 22 fichiers (1a,
+  1b, 2 à 21), md5 tous distincts, même format que 1962 (468 px de large,
+  sauf 19 à 350 px, km en italique sous l'axe). 1b (contre-la-montre de
+  Versailles) est gradué au km sans km sous les noms.
+  Critères d'acceptation : ceux de 1962 ; la règle 4 précisée ne s'étend
+  à 1961 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; clés d'étape vérifiées contre `stage_towns.json`
+  (étapes scindées) ; `npm test` lancé dans le worktree avant chaque
+  commit (APPRENTISSAGES 30) ; audit Mireille avant la PR, écarts
+  restants en issue.
 - [x] Édition 1962 (routine quotidienne du 30/11/2026, tentative 1/10) :
   aucune étape de 1962 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1962/1962_<N>.jpg`) ; 24 fichiers (1, 2,
