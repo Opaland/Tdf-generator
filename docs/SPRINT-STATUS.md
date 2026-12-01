@@ -4046,7 +4046,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     gardées), `pull_request_template.md` ; `test/modelesGithub.test.js`
     (2 tests sur 3 échouent sans `ISSUE_TEMPLATE/`). Modèles sans code :
     pas de relecture adverse dédiée (règle 11).
-  - [ ] 41.3b Test des chiffres de la documentation.
+  - [x] 41.3b Test des chiffres de la documentation (issue #658, PR #659). Critères :
+    - les chiffres qui dérivent à chaque ajout ne sont plus figés
+      (`docs/TESTING.md` : fichiers de test ; `docs/PRD.md` :
+      vérifications de la démo) et un test refuse leur retour ;
+    - ceux qui restent sont comparés à leur source : nombre et noms des
+      dépendances directes et de développement
+      (`.claude/skills/revue-globale/SKILL.md` contre `package.json`),
+      nombre de checks de CI requis (`CLAUDE.md` contre les jobs de
+      `.github/workflows/ci.yml`, matrice comprise) ;
+    - le test échoue sur les chiffres actuels de `main` (6 en dev au lieu
+      de 8).
+    Fait : `test/docChiffres.test.js` (5 tests) ; TESTING.md et PRD.md ne
+    figent plus de compte ; liste des dépendances de la revue globale à
+    jour (8 en dev) ; mentions « N dépendances directes » de README et
+    `docs/` contrôlées (une mutation à 4 fait échouer le test). Test et
+    documentation seuls, sans code applicatif : pas de relecture adverse
+    dédiée (règle 11).
   - [ ] 41.3c Porte locale lue dans `ci.yml`.
   - [ ] 41.3d Workflow « sources publiques » qui ouvre une issue.
   - [ ] 41.3e Budget de taille du premier écran.
