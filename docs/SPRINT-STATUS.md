@@ -3864,8 +3864,14 @@ Mousse de Poche). Une PR par story, relecture adverse sur tout code.
   Fait : `.claude/hooks/dossier-commit.js` relit la commande sans
   l'exécuter (guillemets, here-documents et messages de commit ignorés,
   sous-shells, plusieurs commits) ; le hook teste chaque arbre trouvé et
-  le nomme dans son message ; `test/porteAvantCommit.test.js` (13 tests,
-  dont 2 qui échouent sur l'ancien hook).
+  le nomme dans son message ; `test/porteAvantCommit.test.js` (16 tests,
+  dont 2 qui échouent sur l'ancien hook). Relecture adverse : cinq
+  passages sans test corrigés — dossier absent (`cd /absent; git
+  commit` partait dans la session), `bash -c`, `env` et `GIT_WORK_TREE`
+  (désormais refusés), `--work-tree` ignoré, cd d'un sous-shell qui
+  persistait, cd conditionnel suivi de « ; » ; `~autre`, motifs et
+  accolades refusés ; `rm -rf data` limité à un dépôt ÉtapeForge où
+  `data/` est ignoré ; refus explicites sans node ni jq.
 
 ## Epic 41 — Pivot : un site sur le Tour de France (étude du 10/11/2026)
 

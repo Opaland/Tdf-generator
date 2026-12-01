@@ -27,8 +27,9 @@ const SEPARATEURS = ['&&', '||', ';;', ';', '|', '&', '\n', '(', ')'];
 function segments(commande) {
   const segs = [];
   let mots = [];
-  let mot = null; // {brut, guillemets: [...]} — on garde le brut pour l'expansion
+  let mot = null; // le brut, guillemets compris, pour l'expansion
   let heredocs = [];
+  let avant = null; // séparateur qui précède le segment en cours
   let i = 0;
   const finMot = () => {
     if (mot !== null) mots.push(mot);
@@ -36,7 +37,7 @@ function segments(commande) {
   };
   const finSeg = () => {
     finMot();
-    if (mots.length) segs.push(mots);
+    if (mots.length) segs.push({ mots, avant });
     mots = [];
   };
   while (i < commande.length) {
@@ -55,6 +56,7 @@ function segments(commande) {
         }
       }
       heredocs = [];
+      avant = '\n';
       i = pos;
       continue;
     }
@@ -77,6 +79,8 @@ function segments(commande) {
     const sep = SEPARATEURS.find((s) => commande.startsWith(s, i));
     if (sep) {
       finSeg();
+      if (sep === '(' || sep === ')') segs.push({ paren: sep });
+      avant = sep === ')' ? avant : sep;
       i += sep.length;
       continue;
     }
@@ -183,15 +187,39 @@ const AFFECTATION = /^([A-Za-z_]\w*)=/;
 // Options globales de git qui prennent un argument séparé.
 const OPTIONS_A_ARGUMENT = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--exec-path', '--config-env']);
 
-function dossiersCommit(commande, cwd, env = process.env) {
+// Variables d'environnement qui déplacent le dépôt de git.
+const VARIABLES_GIT = new Set(['GIT_DIR', 'GIT_WORK_TREE']);
+
+// Mots que bash développe en plusieurs chemins ou autrement qu'on ne le lit.
+function cheminLitteral(texte) {
+  if (/^~[^/]/.test(texte)) throw new Irresoluble(`chemin ${texte} (~utilisateur)`);
+  if (/[*?[]/.test(texte)) throw new Irresoluble(`chemin ${texte} (motif)`);
+  if (/\{[^}]*,[^}]*\}/.test(texte)) throw new Irresoluble(`chemin ${texte} (accolades)`);
+  return texte;
+}
+
+// Un segment qui n'est pas « git … commit » mais pourrait en lancer un :
+// bash -c, env, sudo, xargs, eval… On ne sait pas où il commite.
+function lanceCommitCache(mots) {
+  return mots.some((m) => /(^|[\s'"])commit([\s'"]|$)/.test(m));
+}
+
+function dossiersCommit(commande, cwd, env = process.env, existe = (d) => require('fs').existsSync(d)) {
   const vars = { ...env };
-  let dossier = cwd;
+  // dossier : chemin, ou Irresoluble si le dernier cd ne se lisait pas.
+  // incertain : le dernier cd peut ne pas s'être exécuté alors que la suite
+  // s'exécute (cd conditionnel, puis « ; » avant le commit).
+  let etat = { dossier: cwd, conditionnel: false, incertain: false };
+  const pile = [];
   const trouves = [];
-  const resout = (cible) => path.resolve(dossier, cible);
+  let precedent = null; // segment précédent, pour savoir si un cd est conditionnel
   for (const seg of segments(commande)) {
-    let mots = seg;
-    // Affectations en tête : `S=…` seul affecte la suite de la commande ;
-    // `S=… git commit` ne vaut que pour cette commande.
+    if (seg.paren === '(') { pile.push({ ...etat }); continue; }
+    if (seg.paren === ')') { if (pile.length) etat = pile.pop(); continue; }
+    // Après un « ; », un retour à la ligne ou un « || », le commit
+    // s'exécute même si le cd conditionnel ne l'a pas été.
+    if (etat.conditionnel && [';', '\n', '||', '&', ';;'].includes(seg.avant)) etat.incertain = true;
+    let mots = seg.mots;
     const affect = [];
     while (mots.length && AFFECTATION.test(mots[0])) {
       const [, nom] = AFFECTATION.exec(mots[0]);
@@ -210,57 +238,87 @@ function dossiersCommit(commande, cwd, env = process.env) {
       for (const [nom, brut] of affect) {
         try { vars[nom] = expanse(brut, vars); } catch { delete vars[nom]; }
       }
+      precedent = seg;
       continue;
     }
     const tete = expanse(mots[0], vars);
     if (tete === 'cd' || tete === 'pushd') {
-      const args = mots.slice(1).filter((m) => !/^-[LPe@]+$/.test(m));
-      if (!args.length) {
-        if (!vars.HOME) throw new Irresoluble('cd sans argument ni HOME');
-        dossier = vars.HOME;
-      } else if (args[0] === '-') {
-        throw new Irresoluble('cd -');
-      } else {
-        try {
-          dossier = resout(expanse(args[0], vars));
-        } catch (e) {
-          // Un cd irrésoluble ne compte que s'il précède un commit.
-          dossier = e;
+      const args = mots.slice(1).filter((m) => !/^-[LPe@]+$/.test(m) && m !== '--');
+      // Un cd qui suit « cmd && » ou « cmd || » peut ne pas s'exécuter.
+      const conditionnel = ['&&', '||'].includes(seg.avant) && precedent && precedent.mots
+        && !['cd', 'pushd'].includes(precedent.mots[0]);
+      let dossier;
+      try {
+        if (!args.length) {
+          if (!vars.HOME) throw new Irresoluble('cd sans argument ni HOME');
+          dossier = vars.HOME;
+        } else if (args[0] === '-') {
+          throw new Irresoluble('cd -');
+        } else {
+          const lu = cheminLitteral(expanse(args[0], vars));
+          if (!path.isAbsolute(lu) && etat.dossier instanceof Error) throw etat.dossier;
+          const cible = path.resolve(path.isAbsolute(lu) ? '/' : etat.dossier, lu);
+          // Un cd vers un dossier absent échoue : la suite s'exécuterait
+          // ailleurs que là où on croit.
+          if (!existe(cible)) throw new Irresoluble(`dossier ${cible} introuvable`);
+          dossier = cible;
         }
+      } catch (e) {
+        if (!(e instanceof Irresoluble)) throw e;
+        // Un cd irrésoluble ne compte que s'il précède un commit.
+        dossier = e;
+      }
+      etat = { dossier, conditionnel: Boolean(conditionnel), incertain: false };
+      precedent = seg;
+      continue;
+    }
+    precedent = seg;
+    if (tete !== 'git') {
+      if (lanceCommitCache(mots)) {
+        throw new Irresoluble(`commande « ${tete} » qui peut lancer un commit ailleurs`);
       }
       continue;
     }
-    if (tete !== 'git') continue;
-    let gitDir = null;
+    if (affect.some(([nom]) => VARIABLES_GIT.has(nom))) throw new Irresoluble('GIT_DIR ou GIT_WORK_TREE');
+    let gitDir = null; // chaîne des -C, éventuellement relative
+    let workTree = null;
+    let gitDirOpt = false;
     let k = 1;
     for (; k < mots.length; k++) {
       const m = mots[k];
       if (OPTIONS_A_ARGUMENT.has(m)) {
         if (k + 1 >= mots.length) break;
-        if (m === '-C') {
-          const arg = expanse(mots[k + 1], vars);
-          gitDir = gitDir ? path.resolve(gitDir, arg) : arg;
-        }
+        const arg = expanse(mots[k + 1], vars);
+        if (m === '-C') gitDir = !gitDir || path.isAbsolute(arg) ? cheminLitteral(arg) : path.join(gitDir, cheminLitteral(arg));
+        if (m === '--work-tree') workTree = cheminLitteral(arg);
+        if (m === '--git-dir') gitDirOpt = true;
         k++;
         continue;
       }
-      if (m.startsWith('--git-dir=') || m.startsWith('--work-tree=')) continue;
+      if (m.startsWith('--work-tree=')) { workTree = cheminLitteral(expanse(m.slice('--work-tree='.length), vars)); continue; }
+      if (m.startsWith('--git-dir=')) { gitDirOpt = true; continue; }
       if (m.startsWith('-')) continue;
       break;
     }
     if (k >= mots.length || expanse(mots[k], vars) !== 'commit') continue;
-    if (gitDir && path.isAbsolute(gitDir)) {
-      trouves.push(path.resolve(gitDir));
-      continue;
+    if (gitDirOpt && !workTree) throw new Irresoluble('--git-dir sans --work-tree');
+    let dir = gitDir;
+    if (workTree) dir = dir && !path.isAbsolute(workTree) ? path.join(dir, workTree) : workTree;
+    let base;
+    if (dir && path.isAbsolute(dir)) base = dir;
+    else {
+      if (etat.dossier instanceof Error) throw etat.dossier;
+      if (etat.incertain) throw new Irresoluble('cd conditionnel suivi de « ; » ou « || » avant le commit');
+      base = dir ? path.resolve(etat.dossier, dir) : etat.dossier;
     }
-    if (dossier instanceof Error) throw dossier;
-    trouves.push(gitDir ? resout(gitDir) : dossier);
+    if (!existe(base)) throw new Irresoluble(`dossier ${base} introuvable`);
+    trouves.push(path.resolve(base));
   }
   // « git commit » présent dans le texte mais introuvable comme commande
-  // (forme non prévue) : on teste le dernier dossier connu plutôt que rien.
+  // (here-document, message) : on teste le dernier dossier connu plutôt que rien.
   if (!trouves.length) {
-    if (dossier instanceof Error) throw dossier;
-    trouves.push(dossier);
+    if (etat.dossier instanceof Error) throw etat.dossier;
+    trouves.push(etat.dossier);
   }
   return [...new Set(trouves)];
 }
