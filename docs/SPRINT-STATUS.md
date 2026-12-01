@@ -4063,7 +4063,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `docs/` contrôlées (une mutation à 4 fait échouer le test). Test et
     documentation seuls, sans code applicatif : pas de relecture adverse
     dédiée (règle 11).
-  - [ ] 41.3c Porte locale lue dans `ci.yml` (issue #660). Critères :
+  - [x] 41.3c Porte locale lue dans `ci.yml` (issue #660, PR #661). Critères :
     - `npm run porte` (`scripts/porte.js`) lit les commandes `run:` des
       jobs de `.github/workflows/ci.yml` et les lance dans l'ordre, en
       sautant l'installation (`npm ci`, `playwright install`) et le job
