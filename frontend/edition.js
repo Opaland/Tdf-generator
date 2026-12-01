@@ -31,19 +31,20 @@ const EFEdition = {
     return 'non';
   },
 
-  /** Écart profil / reconstitution, en clair ; jamais masqué. */
   /**
    * Lien vers le profil source (story 41.10, issue #653) : le site cite le
-   * profil par un lien et n'en republie jamais l'image.
+   * profil par un lien et n'en republie jamais l'image. http(s) seulement.
    */
   sourceHtml(url) {
-    let host;
-    try { host = url ? new URL(url).hostname : null; } catch { host = null; }
-    if (!host) return '';
+    let u;
+    try { u = url ? new URL(url) : null; } catch { u = null; }
+    if (!u || !/^https?:$/.test(u.protocol) || !u.hostname) return '';
+    const host = u.hostname;
     return ` Source du profil : <a href="${EF.esc(url)}" rel="noopener" target="_blank">${EF.esc(host)}</a>` +
       ' (image non reprise ici, ouverte sur le site source).';
   },
 
+  /** Écart profil / reconstitution, en clair ; jamais masqué. */
   checkText(c) {
     if (!c) return 'non contrôlée';
     const d = String(c.delta_pct).replace('.', ',');

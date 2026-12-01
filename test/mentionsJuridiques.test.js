@@ -39,14 +39,19 @@ test('le lien vers le profil dit que l\'image n\'est pas reprise', () => {
   assert.strictEqual(E.sourceHtml(null), '');
   assert.strictEqual(E.sourceHtml('pas une url'), '');
   assert.match(E.sourceHtml('https://a.b/"><img src=x>'), /&quot;&gt;&lt;img/, 'url échappée');
+  assert.strictEqual(E.sourceHtml('javascript://x.com/%0aalert(1)'), '', 'schéma javascript: refusé');
+  assert.strictEqual(E.sourceHtml('data://x.com/a'), '');
 });
 
-test('aucune image du frontend n\'est alimentée par source_url', () => {
+test('source_url ne sert qu\'au lien de sourceHtml dans le frontend', () => {
+  // Une liste blanche plutôt que des motifs d'image : un alias
+  // (const u = s.source_url) ou un background-image passeraient sinon.
   const dir = path.join(RACINE, 'frontend');
+  const usages = [];
   for (const f of fs.readdirSync(dir).filter((x) => /\.(js|html)$/.test(x))) {
-    const src = fs.readFileSync(path.join(dir, f), 'utf8');
-    assert.doesNotMatch(src, /<img[^>]*source_url/, f);
-    assert.doesNotMatch(src, /\.src\s*=[^;\n]*source_url/, f);
-    assert.doesNotMatch(src, /new Image\([^)]*\)[\s\S]{0,80}source_url/, f);
+    fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach((l) => {
+      if (l.includes('source_url')) usages.push(`${f}: ${l.trim()}`);
+    });
   }
+  assert.deepStrictEqual(usages, ['edition.js: const src = EFEdition.sourceHtml(s.source_url);']);
 });

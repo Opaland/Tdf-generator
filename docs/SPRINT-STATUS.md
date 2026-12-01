@@ -3995,6 +3995,17 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   qui refuse toute balise `<img>` alimentée par `source_url` dans le
   frontend ; (5) porte verte, vérification Playwright de la page d'édition
   avant/après.
+  Fait : section « Site public » de `NOTICE.md` ; Dico du Tour dans
+  `ATTRIBUTIONS` ; `EFEdition.sourceHtml` (lien http(s) seulement, « image
+  non reprise ») ; `test/mentionsJuridiques.test.js`, dont une liste
+  blanche des usages de `source_url` dans le frontend. Vérifié en
+  navigateur sur 1965 : pied et lien affichés, aucune image du Dico du
+  Tour, aucune erreur de console. Relecture adverse : NOTICE disait les
+  conditions OSRM « lues » alors que seules les règles de l'ancien
+  serveur l'étaient (reformulé, Referer ajouté) ; schéma `javascript:`
+  accepté par le lien (refusé, testé) ; attributions communes à toutes
+  les pages (dit dans NOTICE) ; test d'image contournable (remplacé par
+  la liste blanche) ; commentaire déplacé.
 - [ ] 41.3 Reprises sans décision produit, applicables dans tous les cas
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget

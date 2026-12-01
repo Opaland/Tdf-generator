@@ -73,16 +73,18 @@ issue #653).
   page nomme cette source. *Statut d'une compilation de faits tirée d'un
   site tiers : à confirmer avec le Dico du Tour avant une ouverture large.*
 - **Serveurs publics de routage**, appelés par le pipeline (jamais par le
-  navigateur du visiteur). Leurs conditions ont été lues le 01/12/2026 :
+  navigateur du visiteur). Pages lues le 01/12/2026 :
   - *OSRM, serveur de démonstration* (`router.project-osrm.org`, repli).
     Sa [politique d'usage](https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy)
     renvoie, pour le serveur actuel, à
     [routing.openstreetmap.de](https://routing.openstreetmap.de/about.html)
     et aux [conditions de la FOSSGIS](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/)
-    (non lues). Elle garde ses anciennes règles comme bonne pratique :
+    (non lues) : *les conditions qui s'appliquent au serveur actuel
+    restent donc à lire.* Elle garde les règles de l'ancien serveur comme
+    bonne pratique :
     - pas d'usage excessif ;
     - un User-Agent qui identifie l'application (le pipeline envoie le
-      sien) ;
+      sien) et, s'il est connu, un Referer valide ;
     - afficher l'attribution des données (ODbL) et la source des routes
       (OSRM) ;
     - pas d'accès revendu ni derrière un paywall ;
@@ -96,6 +98,11 @@ issue #653).
     pipeline espace ses appels (`minDelayMs`, `pipeline/routing.js`).
   - Les attributions du pied de page citent « © OpenStreetMap
     contributors » et le routage (BRouter, repli OSRM).
+- **Une seule liste d'attributions** (`ATTRIBUTIONS`, `backend/exports.js`)
+  pour toutes les pages, mini-sites et roadbooks. Elle nomme toutes les
+  sources que l'application peut utiliser, même quand une page n'en
+  utilise qu'une partie : par exemple, le Dico du Tour figure aussi au
+  pied d'une étape importée d'une trace GPS.
 
 ## En résumé
 
