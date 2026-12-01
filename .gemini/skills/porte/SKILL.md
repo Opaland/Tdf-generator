@@ -22,7 +22,10 @@ npm run porte -- --liste    # les afficher sans les lancer
 Aujourd'hui : `npm test`, `npm run demo` (bilan « N/N » en fin de sortie),
 `npm run lint`, `npm audit --audit-level=high` et `npm run e2e` (smoke test
 navigateur des écrans, desktop et mobile). L'installation (`npm ci`,
-`playwright install`) et le job `docker` ne sont pas lancés ; la porte
+`playwright install`) et tout job qui appelle Docker ne sont pas lancés ;
+une forme de `ci.yml` que le script ne sait pas lire (`if:`, `env:`,
+guillemets, `${{ }}`, `run:` multiligne hors du job Docker…) l'arrête avec
+une erreur plutôt que d'être lue de travers ; la porte
 s'arrête au premier échec et en rend le code de sortie — le lire
 (APPRENTISSAGES 29).
 
@@ -47,9 +50,12 @@ d'être rejouée après un correctif, ou en fin de session sur une zone touchée
 
 ## Trois pièges, tous mesurés sur ce dépôt
 
-**Ne pas oublier de nettoyer `data/` avant `npm test`/`npm run demo`.** Une
-base SQLite laissée par une session précédente peut fausser un test qui
-suppose un état initial (`rm -rf data` avant de lancer).
+**Un état propre, sans toucher la base de l'utilisateur.** Une base SQLite
+laissée par une session précédente peut fausser un test qui suppose un état
+initial. `npm run porte` lance donc tout avec un `ETAPEFORGE_DATA_DIR`
+temporaire, supprimé à la fin ; `data/` (la vraie base, ou celle de
+`ETAPEFORGE_DATA_DIR`/`ETAPEFORGE_DB`) n'est jamais effacé. Une commande
+lancée à la main (`npm test` seul) n'a pas cette protection.
 
 **Le mode hors-ligne (`ETAPEFORGE_OFFLINE=1`, celui de `npm run demo` et de
 `npm test`) ne teste jamais les vrais appels réseau.** Une régression sur

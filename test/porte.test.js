@@ -4,7 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { commandesCi } = require('../scripts/porte');
+const { commandesCi, FormeInconnue } = require('../scripts/porte');
 
 const CI = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'ci.yml'), 'utf8');
 
@@ -30,6 +30,33 @@ test('une étape ajoutée à la CI rejoint la porte, dans l\'ordre', () => {
 test('un run: multiligne dans un job lu est refusé, pas mal lu', () => {
   assert.throws(() => commandesCi(yml('      - run: |\n          npm test\n')), /multiligne/);
   assert.throws(() => commandesCi(yml('      - name: x\n        run: >-\n          npm test\n')), /multiligne/);
+});
+
+test('relecture adverse : formes qui changeraient le sens refusées, pas mal lues', () => {
+  const etape = (x) => yml(`      - name: a\n${x}`);
+  for (const [cas, y] of [
+    ['commentaire', etape('        run: npm test # rapide\n')],
+    ['guillemets', etape('        run: "npm test"\n')],
+    ['${{ }}', etape('        run: npm test --x=${{ matrix.v }}\n')],
+    ['if d\'étape', etape('        if: github.event_name == \'push\'\n        run: npm run deploy\n')],
+    ['env d\'étape', etape('        env:\n          X: 1\n        run: npm test\n')],
+    ['working-directory', etape('        working-directory: sous\n        run: npm test\n')],
+    ['continue-on-error', etape('        continue-on-error: true\n        run: npm test\n')],
+    ['run dans un with', etape('        uses: x/y@v1\n        with:\n          run: foo\n')],
+    ['if de job', 'jobs:\n  deploy:\n    if: github.ref == \'refs/heads/main\'\n    steps:\n      - run: npm publish\n'],
+  ]) {
+    assert.throws(() => commandesCi(y), FormeInconnue, cas);
+  }
+});
+
+test('un job qui appelle docker est sauté quel que soit son nom', () => {
+  const y = 'jobs:\n  test:\n    steps:\n      - run: npm test\n  build-image: # kit Synology\n    steps:\n      - run: docker build .\n';
+  assert.deepStrictEqual(commandesCi(y), { commandes: ['npm test'], sautes: ['build-image'] });
+});
+
+test('CRLF, indentation à 4 espaces et commentaires de clé se lisent', () => {
+  const y = 'jobs: # tout\r\n    test: # rapide\r\n        steps:\r\n            - run: npm test\r\n';
+  assert.deepStrictEqual(commandesCi(y).commandes, ['npm test']);
 });
 
 test('ci.yml sans jobs ou sans commande : erreur explicite', () => {

@@ -4075,6 +4075,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
       lu) ;
     - le skill `porte` renvoie à `npm run porte` ; les « 10 vérifications »
       figées (skill, nom d'étape de `ci.yml`) disparaissent.
+    Fait : `scripts/porte.js`, `test/porte.test.js` (8 tests), skill,
+    AGENTS.md et CLAUDE.md ; `npm run porte` vert dans le worktree (5
+    commandes, e2e avec `E2E_CHROMIUM`). Relecture adverse : la première
+    version effaçait `data/`, la vraie base de l'utilisateur, sans le
+    dire — remplacé par un `ETAPEFORGE_DATA_DIR` temporaire ; `if:`,
+    `env:`, `working-directory`, `continue-on-error`, guillemets,
+    commentaires, `${{ }}` et `run:` hors étape étaient lus de travers —
+    désormais refusés ; job Docker reconnu à son contenu, pas à son nom ;
+    CRLF, indentation à 4 et commentaires de clé lus ; signal et erreur
+    de lancement dits dans le message d'échec.
   - [ ] 41.3d Workflow « sources publiques » qui ouvre une issue.
   - [ ] 41.3e Budget de taille du premier écran.
 - [x] 41.4 Récits d'étapes rédigés par Claude : le mécanisme (demande de
