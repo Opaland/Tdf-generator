@@ -7,17 +7,28 @@ description: "Lance la porte complète avant PR sur ÉtapeForge — tests, démo
 # La porte complète
 
 Le hook `PreToolUse` (`porte-avant-commit.sh`) ne couvre que `npm test`
-(≈2 s) avant chaque commit. Cette procédure lance le reste, avant d'ouvrir
-une PR.
+et eslint avant chaque commit. Cette procédure lance le reste, avant
+d'ouvrir une PR.
 
 ## L'ordre, et pourquoi
 
 ```bash
-npm test                    # tests unitaires (node:test)
-npm run demo                # 10 vérifications de bout en bout, mode hors-ligne
-npm run lint                # ESLint (eslint:recommended), en CI depuis le job « lint »
-npm audit --audit-level=high
+npm run porte               # les commandes `run:` de .github/workflows/ci.yml
+npm run porte -- --liste    # les afficher sans les lancer
 ```
+
+`scripts/porte.js` relit `ci.yml` au lieu d'en recopier la liste ici (story
+41.3c) : une étape ajoutée à la CI rejoint la porte sans autre changement.
+Aujourd'hui : `npm test`, `npm run demo` (bilan « N/N » en fin de sortie),
+`npm run lint`, `npm audit --audit-level=high` et `npm run e2e` (smoke test
+navigateur des écrans, desktop et mobile). L'installation (`npm ci`,
+`playwright install`) et le job `docker` ne sont pas lancés ; la porte
+s'arrête au premier échec et en rend le code de sortie — le lire
+(APPRENTISSAGES 29).
+
+Si le navigateur installé ne correspond pas au paquet `playwright` du dépôt
+(bac à sable cloud : `/opt/pw-browsers/chromium`), `npm run e2e` échoue au
+lancement : `E2E_CHROMIUM=/opt/pw-browsers/chromium npm run porte`.
 
 Si le changement touche `frontend/` (HTML/CSS/JS) : vérification visuelle
 Playwright, pas une simple relecture du diff.

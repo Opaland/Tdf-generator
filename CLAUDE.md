@@ -9,7 +9,8 @@ Générateur d'étapes du Tour de France (Node.js + SQLite, 100 % local) :
 ```bash
 npm test          # obligatoire avant tout commit (hook porte-avant-commit.sh)
 npm run lint      # idem
-npm run demo      # démo hors ligne auto-vérifiée, avant toute PR (/porte)
+npm run demo      # démo hors ligne auto-vérifiée
+npm run porte     # avant toute PR (/porte) : les commandes de ci.yml
 ```
 
 ## Propre à Claude Code

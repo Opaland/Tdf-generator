@@ -19,6 +19,7 @@
     "audit-col-homonyms": "node scripts/audit-col-homonyms.js",
     "test": "node --test",
     "lint": "eslint .",
+    "porte": "node scripts/porte.js",
     "monkey": "node scripts/monkey.js",
     "mutation": "stryker run",
     "benchmark": "node scripts/benchmark.js",

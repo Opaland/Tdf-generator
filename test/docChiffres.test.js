@@ -55,6 +55,8 @@ test('le nombre de checks de CI requis cité dans CLAUDE.md est celui de ci.yml'
 test('les chiffres qui dérivent à chaque ajout ne sont pas figés', () => {
   assert.doesNotMatch(plat(lire('docs/TESTING.md')), /\d+ fichiers dans `test\/`/);
   assert.doesNotMatch(plat(lire('docs/PRD.md')), /\d+ vérifications de bout en bout/);
+  assert.doesNotMatch(plat(lire('.claude/skills/porte/SKILL.md')), /\d+ vérifications/);
+  assert.doesNotMatch(lire('.github/workflows/ci.yml'), /\d+ checks/);
 });
 
 test('checksCi compte la matrice', () => {
