@@ -3850,6 +3850,22 @@ Mousse de Poche). Une PR par story, relecture adverse sur tout code.
   écrite. Relecture adverse : nom de côte illisible au survol (fond
   sombre du survol global des boutons) — corrigé, et axe repasse après
   dépliage et survol d'une côte.
+- [ ] 42.5 Porte avant commit dans un worktree (issue #646) : le hook
+  `porte-avant-commit.sh` teste l'arbre où le `git commit` s'exécute, et
+  non la copie principale de la session. Critères : (1) le dossier du
+  commit se lit dans la commande — `cd <dossier>` qui la précède,
+  `git -C <dossier> commit`, variables affectées plus tôt dans la même
+  commande (`S=…; cd $S/wt && git commit`) — relatif au `cwd` de
+  l'entrée du hook ; (2) un dossier qu'on ne sait pas résoudre sans
+  exécuter de code (`$(…)`, accent grave, variable inconnue) refuse le
+  commit avec la raison, au lieu de tester un autre arbre ; (3) un test
+  lance le hook sur deux dépôts jetables et vérifie lequel a été testé, et
+  échoue sur l'ancien hook ; (4) APPRENTISSAGES 30 renvoie au correctif.
+  Fait : `.claude/hooks/dossier-commit.js` relit la commande sans
+  l'exécuter (guillemets, here-documents et messages de commit ignorés,
+  sous-shells, plusieurs commits) ; le hook teste chaque arbre trouvé et
+  le nomme dans son message ; `test/porteAvantCommit.test.js` (13 tests,
+  dont 2 qui échouent sur l'ancien hook).
 
 ## Epic 41 — Pivot : un site sur le Tour de France (étude du 10/11/2026)
 
