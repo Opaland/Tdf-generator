@@ -4032,6 +4032,24 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget
   de taille, modèles d'issue et de PR.
+  Découpée le 01/12/2026, une PR par sous-item :
+  - [x] 41.3a Modèles d'issue et de PR (issue #656, PR #657). Critères :
+    - `.github/ISSUE_TEMPLATE/` porte un modèle « Problème » aux trois
+      sections de la règle 11 (Constat, Scénario reproductible, Impact
+      attendu) et un modèle « Story » (epic, critères d'acceptation
+      vérifiables) ;
+    - `.github/pull_request_template.md` reprend la forme des PR du dépôt
+      (`Closes #n`, Contenu, Relecture adverse, Vérifications avec codes
+      de sortie) ;
+    - un test échoue si un modèle manque ou perd une section.
+    Fait : `probleme.md`, `story.md`, `config.yml` (issues libres
+    gardées), `pull_request_template.md` ; `test/modelesGithub.test.js`
+    (2 tests sur 3 échouent sans `ISSUE_TEMPLATE/`). Modèles sans code :
+    pas de relecture adverse dédiée (règle 11).
+  - [ ] 41.3b Test des chiffres de la documentation.
+  - [ ] 41.3c Porte locale lue dans `ci.yml`.
+  - [ ] 41.3d Workflow « sources publiques » qui ouvre une issue.
+  - [ ] 41.3e Budget de taille du premier écran.
 - [x] 41.4 Récits d'étapes rédigés par Claude : le mécanisme (demande de
   l'utilisateur du 11/11/2026, « regarde pour implémenter Claude API dans le
   logiciel », en parallèle de la routine). Conception de l'étude (§ 4) :
