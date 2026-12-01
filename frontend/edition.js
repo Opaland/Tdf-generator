@@ -31,6 +31,19 @@ const EFEdition = {
     return 'non';
   },
 
+  /**
+   * Lien vers le profil source (story 41.10, issue #653) : le site cite le
+   * profil par un lien et n'en republie jamais l'image. http(s) seulement.
+   */
+  sourceHtml(url) {
+    let u;
+    try { u = url ? new URL(url) : null; } catch { u = null; }
+    if (!u || !/^https?:$/.test(u.protocol) || !u.hostname) return '';
+    const host = u.hostname;
+    return ` Source du profil : <a href="${EF.esc(url)}" rel="noopener" target="_blank">${EF.esc(host)}</a>` +
+      ' (image non reprise ici, ouverte sur le site source).';
+  },
+
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
   checkText(c) {
     if (!c) return 'non contrôlée';
@@ -164,9 +177,7 @@ if (typeof document !== 'undefined') {
     if (!s) return;
     setUrl(page.year, s.key);
     document.getElementById('stage-title').textContent = `${page.year} — ${stageLabel(s)}`;
-    let host;
-    try { host = s.source_url ? new URL(s.source_url).hostname : null; } catch { host = null; }
-    const src = host ? ` Source du profil : <a href="${EF.esc(s.source_url)}" rel="noopener" target="_blank">${EF.esc(host)}</a>.` : '';
+    const src = EFEdition.sourceHtml(s.source_url);
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(String(s.circuit_km).replace('.', ','))}.` : '';
     document.getElementById('stage-check').innerHTML = `<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : String(s.distance_km).replace('.', ','))} km.` +
       ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
