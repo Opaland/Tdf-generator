@@ -109126,8 +109126,11 @@
        "label": "Carrefour D.5/D.618",
        "km": 160,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "528 m imprimés ; aucun km imprimé (graduation 160) ; non placé : km approché (règle 4)"
+       "note": "528 m imprimés ; aucun km imprimé (graduation 160) ; colonne remesurée ≈ 160,1 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; croisement D 5 × D 618 retrouvé dans la BD TOPO (extrémité commune des tronçons), MNT 529 m pour 528 imprimés (02/12/2026)",
+       "confidence": "ok",
+       "lat": 42.981869,
+       "lon": 0.787848,
+       "how": "bdtopo"
       },
       {
        "label": "Henne Morte",
@@ -109181,7 +109184,7 @@
        "km": 202,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "630 m imprimés ; aucun km imprimé (graduation 200) ; Espagne (Val d'Aran) ; non placé : km approché (règle 4)"
+       "note": "630 m imprimés ; aucun km imprimé (graduation 200) ; Espagne (Val d'Aran) ; colonne remesurée ≈ 202,3 au zoom, à 2,3 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Bossòst",
@@ -109225,13 +109228,13 @@
      ],
      "note": "Profil 79_1a.jpg ; Les (Espagne) au km 202 sans km imprimé. Tronçons suspects (règle 11) : Col du Portillon → Saint-Mamet 5,0 km à vol d'oiseau pour 4 et Saint-Mamet → Luchon 1,3 pour 6 : la somme tient (10,4 routés pour 10), km de Saint-Mamet vraisemblablement décalé sur le profil ou passage par le haut du village (hypothèse).",
      "route_check": {
-      "routed_km": 212.5,
+      "routed_km": 212.8,
       "profile_km": 217.5,
-      "delta_pct": -2.3,
+      "delta_pct": -2.2,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 27,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -109254,15 +109257,21 @@
        "label": "Montauban-de-Luchon",
        "km": 1,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "633 m imprimés ; aucun km imprimé (graduation 1) ; non placé : km approché (règle 4)"
+       "note": "633 m imprimés ; aucun km imprimé (graduation 1) ; colonne remesurée ≈ 1,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; contre-la-montre gradué au km, qui n'imprime que des demi-km : ses graduations au km comptent",
+       "lat": 42.79179,
+       "lon": 0.60813,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Juzet-de-Luchon",
        "km": 3,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé JUZET ; aucun km imprimé (graduation 3) ; non placé : km approché (règle 4)"
+       "note": "imprimé JUZET ; aucun km imprimé (graduation 3) ; colonne remesurée ≈ 3,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; contre-la-montre gradué au km, qui n'imprime que des demi-km : ses graduations au km comptent",
+       "lat": 42.80805,
+       "lon": 0.60916,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Luchon (mairie)",
@@ -109309,15 +109318,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en montée Luchon → Superbagnères (23,750 km imprimés).",
+     "note": "Contre-la-montre individuel en montée Luchon → Superbagnères (23,750 km imprimés). Hors tolérance (+6,2 %) depuis que Montauban-de-Luchon et Juzet-de-Luchon sont placés (règle 4, 02/12/2026), qui font entrer le tour de Luchon dans la mesure : l'écart est dans la montée Pont de Ravi → Superbagnères, 13,6 km routés pour 12,3 au profil, autant en voiture (24,3 km pour 22,8 sur l'étape) ; cause non établie, la route d'aujourd'hui étant vraisemblablement plus longue que celle du profil.",
      "route_check": {
-      "routed_km": 19.2,
-      "profile_km": 18.25,
-      "delta_pct": 5,
+      "routed_km": 24.2,
+      "profile_km": 22.75,
+      "delta_pct": 6.2,
       "tolerance_pct": 5,
-      "coverage_pct": 76,
+      "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 2,
+      "legs": 4,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -109454,18 +109463,14 @@
        "confidence": "non-place"
       },
       {
-       "label": "Carrefour D.937/D.18",
+       "label": "Carrefour D.937/D.18 (Loucrup)",
        "km": 79,
        "kind": "lieu-dit",
-       "note": "542 m imprimés ; imprimé CARR D. 937/D. 18 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
-      },
-      {
-       "label": "Loucrup",
-       "km": 81,
-       "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé LOUCROUP ; aucun km imprimé (graduation 80) ; non placé : km approché (règle 4)"
+       "note": "542 m imprimés ; imprimé CARR D. 937/D. 18 ; étiquette sur deux lignes « 542 m CARR D. 937/D. 18 / LOUCROUP », un seul point : l'entrée « Loucrup » du km 81, transcrite comme un second nom, est supprimée ; croisement D 937 × D 18 retrouvé dans la BD TOPO, MNT 526 m pour 542 (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 43.11791,
+       "lon": 0.07044,
+       "how": "bdtopo"
       },
       {
        "label": "Escoubès-Pouts",
@@ -109561,8 +109566,8 @@
        "label": "La Herrère",
        "km": 140,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "imprimé LA HERRERE ; aucun km imprimé (graduation 140) ; limite Hautes-Pyrénées/Pyrénées-Atlantiques ; non placé : km approché (règle 4)"
+       "note": "imprimé LA HERRERE ; aucun km imprimé (graduation 140) ; limite Hautes-Pyrénées/Pyrénées-Atlantiques ; colonne remesurée ≈ 140,2 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; le hameau existe (Nominatim, 43,0336 N, Ferrières), mais au km 140 il serait à 6,2 km à vol d'oiseau d'Arthez-d'Asson (église) pour 5 au profil et à 2,5 de Ferrières pour 5,5 : le km de la graduation contredit la géographie, non placé (règle 11) (audit Mireille, 02/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Arthez-d'Asson",
@@ -109618,8 +109623,11 @@
        "label": "Côte d'Esquillot",
        "km": 170,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "326 m imprimés ; aucun km imprimé (graduation 170) ; pas de catégorie imprimée ; non placé : km approché (règle 4)"
+       "note": "326 m imprimés ; aucun km imprimé (graduation 170) ; pas de catégorie imprimée ; colonne remesurée ≈ 169,8 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; lieu-dit Esquillot (Bosdarros, IGN), MNT 318 m pour 326 imprimés ; recherche bornée (02/12/2026)",
+       "confidence": "ok",
+       "lat": 43.22464,
+       "lon": -0.36228,
+       "how": "ign"
       },
       {
        "label": "Gelos",
@@ -109644,13 +109652,13 @@
      ],
      "note": "Départ : Luchon → Saint-Aventin 4,1 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 178,
+      "routed_km": 179.5,
       "profile_km": 176.5,
-      "delta_pct": 0.8,
+      "delta_pct": 1.7,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -110114,8 +110122,8 @@
        "label": "Côte de Paimpont",
        "km": 150,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "255 m imprimés ; 4e cat. ; aucun km imprimé (graduation 150) ; non placé : km approché (règle 4)"
+       "note": "255 m imprimés ; 4e cat. ; aucun km imprimé (graduation 150) ; colonne remesurée ≈ 150,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; recherche bornée (02/12/2026) : aucun lieu à l'altitude imprimée (Paimpont 155 m, le Tertre 199 m pour 255) : non placé",
+       "confidence": "non-place"
       },
       {
        "label": "Paimpont",
@@ -110786,8 +110794,11 @@
        "label": "Carrefour D.929/D.119",
        "km": 20,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "95 m imprimés ; imprimé CARREFOUR D. 929/D. 119; aucun km imprimé (graduation 20); trait pointillé sur la graduation 20 ; non placé : km approché (règle 4)"
+       "note": "95 m imprimés ; imprimé CARREFOUR D. 929/D. 119; aucun km imprimé (graduation 20); trait pointillé sur la graduation 20 ; colonne remesurée ≈ 20,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; croisement D 929 × D 119 retrouvé dans la BD TOPO, MNT 98 m pour 95 imprimés (02/12/2026)",
+       "confidence": "ok",
+       "lat": 49.978693,
+       "lon": 2.570194,
+       "how": "bdtopo"
       },
       {
        "label": "Albert",
@@ -110858,7 +110869,7 @@
        "km": 59.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 60); colonne mesurée vers 59.5 à l'échelle ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 60); colonne remesurée ≈ 60,0 au zoom (02/12/2026), sur la graduation 60, mais le « 61,5 » imprimé à cheval sous la colonne revient plus vraisemblablement au Carrefour N.30/D.34B voisin (8 noms pour 6 km) : attribution douteuse, non placé (règle 4)"
       },
       {
        "label": "Carrefour N.30/D.34B",
@@ -110872,7 +110883,7 @@
        "km": 67,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "imprimé CARREFOUR N. 29/D. 16; aucun km imprimé (graduation 70); trait mesuré à 67.0 (limite Pas-de-Calais/Nord sur ce trait); l'étiquette 69.5 voisine est centrée vers 68 km, attribuée à Fontaine-Notre-Dame par l'échelle (doute) ; non placé : km approché (règle 4)"
+       "note": "imprimé CARREFOUR N. 29/D. 16; aucun km imprimé (graduation 70); trait mesuré à 67.0 (limite Pas-de-Calais/Nord sur ce trait); l'étiquette 69.5 voisine est centrée vers 68 km, attribuée à Fontaine-Notre-Dame par l'échelle (doute) ; colonne remesurée ≈ 67,0 au zoom, à 3,0 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Fontaine-Notre-Dame",
@@ -111102,15 +111113,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Amiens → Querrieu 10,9 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25). Hem → Roubaix 5,4 km routés pour 9 : arrivée au centre de Roubaix (ancre stage_towns), arrivée réelle non située.",
+     "note": "Départ : Amiens → Querrieu 10,9 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25). Hem → Roubaix 5,4 km routés pour 9 : arrivée au centre de Roubaix (ancre stage_towns), arrivée réelle non située. Hors tolérance (−5,6 %) depuis que le carrefour D.929/D.119 est placé (règle 4, 02/12/2026 ; il corrigeait Lahoussoye → Albert, 16,2 km en ligne droite pour 13) : en voiture, l'étape fait 196,2 km pour 194 (+1,1 %) ; le routeur vélo coupe par de petites routes de la Pévèle et du Valenciennois (Orchies → Nomain 3,7 km pour 6,5, 4,5 en voiture ; Bouvignies → Orchies 6,1 pour 8, 6,8 en voiture), et Hélesmes → Wandignies (6,5 pour 8,5) et Bachy → Camphin (6,4 pour 8) restent courts même en voiture : cause non établie pour ces deux tronçons (audit Mireille).",
      "route_check": {
-      "routed_km": 185.5,
+      "routed_km": 183.1,
       "profile_km": 194,
-      "delta_pct": -4.4,
+      "delta_pct": -5.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 29,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -111387,140 +111398,140 @@
        "km": 0.5,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "64 m imprimés ; aucun km imprimé (graduation 1) ; non placé : km approché (règle 4)"
+       "note": "64 m imprimés ; aucun km imprimé (graduation 1) ; colonne remesurée ≈ 0,6 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place Poelaert",
        "km": 1.1,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "64 m imprimés ; aucun km imprimé (graduation 1) ; non placé : km approché (règle 4)"
+       "note": "64 m imprimés ; aucun km imprimé (graduation 1) ; colonne remesurée ≈ 1,2 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Entrée du Bois de la Cambre",
        "km": 4.1,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "89 m imprimés ; imprimé ENTREE DU BOIS DE LA CAMBRE; entrée; aucun km imprimé (graduation 4) ; non placé : km approché (règle 4)"
+       "note": "89 m imprimés ; imprimé ENTREE DU BOIS DE LA CAMBRE; entrée; aucun km imprimé (graduation 4) ; colonne remesurée ≈ 4,2 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Sortie du Bois de la Cambre",
        "km": 9,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "84 m imprimés ; imprimé SORTIE DU BOIS DE LA CAMBRE; aucun km imprimé (graduation 9) ; non placé : km approché (règle 4)"
+       "note": "84 m imprimés ; imprimé SORTIE DU BOIS DE LA CAMBRE; aucun km imprimé (graduation 9) ; colonne remesurée ≈ 9,0 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place Poelaert",
        "km": 12,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "69 m imprimés ; 2e passage; aucun km imprimé (graduation 12) ; non placé : km approché (règle 4)"
+       "note": "69 m imprimés ; 2e passage; aucun km imprimé (graduation 12) ; colonne remesurée ≈ 12,0 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place du Palais",
        "km": 13,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "62 m imprimés ; aucun km imprimé (graduation 13) ; non placé : km approché (règle 4)"
+       "note": "62 m imprimés ; aucun km imprimé (graduation 13) ; colonne remesurée ≈ 13,0 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Porte de Tervuren",
        "km": 15.7,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "80 m imprimés ; aucun km imprimé (graduation 16) ; non placé : km approché (règle 4)"
+       "note": "80 m imprimés ; aucun km imprimé (graduation 16) ; colonne remesurée ≈ 15,7 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Rond-Point Schuman",
        "km": 17,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "70 m imprimés ; imprimé ROND-POINT SCHUMAN; aucun km imprimé (graduation 17) ; non placé : km approché (règle 4)"
+       "note": "70 m imprimés ; imprimé ROND-POINT SCHUMAN; aucun km imprimé (graduation 17) ; colonne remesurée ≈ 17,0 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place du Palais",
        "km": 19.3,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "52 m imprimés ; 2e passage; altitude peu lisible (52 ou 62); aucun km imprimé (graduation 19) ; non placé : km approché (règle 4)"
+       "note": "52 m imprimés ; 2e passage; altitude peu lisible (52 ou 62); aucun km imprimé (graduation 19) ; colonne remesurée ≈ 19,3 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Porte de Schaerbeek",
        "km": 20.5,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "imprimé PORTE DE SCHAERBEEK; aucun km imprimé (graduation 20) ; non placé : km approché (règle 4)"
+       "note": "imprimé PORTE DE SCHAERBEEK; aucun km imprimé (graduation 20) ; colonne remesurée ≈ 20,5 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place Liedts",
        "km": 21.9,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "24 m imprimés ; imprimé PLACE LIEDTS; aucun km imprimé (graduation 22) ; non placé : km approché (règle 4)"
+       "note": "24 m imprimés ; imprimé PLACE LIEDTS; aucun km imprimé (graduation 22) ; colonne remesurée ≈ 22,0 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place Masui",
        "km": 22.6,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "22 m imprimés ; imprimé PLACE MASIN (vraisemblablement place Masui, à confirmer); aucun km imprimé (graduation 23) ; non placé : km approché (règle 4)"
+       "note": "22 m imprimés ; imprimé PLACE MASIN (vraisemblablement place Masui, à confirmer); aucun km imprimé (graduation 23) ; colonne remesurée ≈ 22,8 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place Émile-Bockstael",
        "km": 24.1,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "36 m imprimés ; imprimé PLACE EMILE-BECKSTAEL; aucun km imprimé (graduation 24) ; non placé : km approché (règle 4)"
+       "note": "36 m imprimés ; imprimé PLACE EMILE-BECKSTAEL; aucun km imprimé (graduation 24) ; colonne remesurée ≈ 24,3 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place Sainctelette",
        "km": 26.6,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "22 m imprimés ; imprimé PLACE SAINCTELETTE; aucun km imprimé (graduation 27) ; non placé : km approché (règle 4)"
+       "note": "22 m imprimés ; imprimé PLACE SAINCTELETTE; aucun km imprimé (graduation 27) ; colonne remesurée ≈ 26,7 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Porte de Flandre",
        "km": 27.4,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 27) ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 27) ; colonne remesurée ≈ 27,5 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Porte de Ninove",
        "km": 28,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 28) ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 28) ; colonne remesurée ≈ 28,0 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Porte d'Anderlecht",
        "km": 28.4,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 28) ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 28) ; colonne remesurée ≈ 28,5 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Porte de Hal",
        "km": 30,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "36 m imprimés ; imprimé PORTE DE HALL; aucun km imprimé (graduation 30) ; non placé : km approché (règle 4)"
+       "note": "36 m imprimés ; imprimé PORTE DE HALL; aucun km imprimé (graduation 30) ; colonne remesurée ≈ 30,0 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "La Bourse",
        "km": 31.8,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 32) ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 32) ; colonne remesurée ≈ 31,7 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Place De Brouckère",
        "km": 32.4,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "imprimé PLACE BROUCKERE; aucun km imprimé (graduation 32) ; non placé : km approché (règle 4)"
+       "note": "imprimé PLACE BROUCKERE; aucun km imprimé (graduation 32) ; colonne remesurée ≈ 32,5 au zoom, profil sans aucun km imprimé sous ses noms (exception de la règle 4) (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Bruxelles (Carrefour de l'Europe)",
@@ -112106,10 +112117,13 @@
       },
       {
        "label": "La Chaux-de-Fonds",
-       "km": 90.5,
+       "km": 90,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "992 m imprimés ; imprimé LA CHAUX-DE-FONDS; aucun km imprimé (graduation 90); altitude peu lisible (992 ou 982) ; non placé : km approché (règle 4)"
+       "note": "992 m imprimés ; imprimé LA CHAUX-DE-FONDS; aucun km imprimé (graduation 90); altitude peu lisible (992 ou 982) ; colonne remesurée ≈ 90,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; ville de La Chaux-de-Fonds (relation communale, centre-ville) au lieu du centroïde du district, MNT 997 m (EU-DEM) pour 992 imprimés (02/12/2026)",
+       "lat": 47.10313,
+       "lon": 6.83258,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Vue des Alpes",
@@ -112155,8 +112169,11 @@
        "label": "Saint-Aubin-Sauges",
        "km": 130,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "469 m imprimés ; imprimé SAINT-AUBIN; aucun km imprimé (graduation 130); altitude peu lisible (469 ou 489) ; non placé : km approché (règle 4)"
+       "note": "469 m imprimés ; imprimé SAINT-AUBIN; aucun km imprimé (graduation 130); altitude peu lisible (469 ou 489) ; colonne remesurée ≈ 130,1 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 46.89459,
+       "lon": 6.77375,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Onnens",
@@ -112359,13 +112376,13 @@
      ],
      "note": "Départ : Belfort → Châtenois-les-Forges 8,9 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). Longueur : 252,5 km au profil, 248 dans stage_towns.",
      "route_check": {
-      "routed_km": 246.6,
+      "routed_km": 246.8,
       "profile_km": 245.5,
-      "delta_pct": 0.4,
+      "delta_pct": 0.5,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 35,
+      "legs": 37,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -112418,8 +112435,11 @@
        "label": "Bioge",
        "km": 20,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "528 m imprimés ; imprimé BIOGE; aucun km imprimé (graduation 20) ; non placé : km approché (règle 4)"
+       "note": "528 m imprimés ; imprimé BIOGE; aucun km imprimé (graduation 20) ; colonne remesurée ≈ 20,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 46.32438,
+       "lon": 6.58639,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "La Baume",
@@ -112488,13 +112508,13 @@
      ],
      "note": "Contre-la-montre individuel Évian → Morzine-Avoriaz (55,5 km imprimés). Départ : Évian-les-Bains → Amphion-les-Bains 4,1 km à vol d'oiseau pour 3,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 52.5,
+      "routed_km": 52.7,
       "profile_km": 52,
-      "delta_pct": 1,
+      "delta_pct": 1.3,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 7,
+      "legs": 8,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -112799,7 +112819,7 @@
        "km": 2.7,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "461 m imprimés ; aucun km imprimé (graduation 0) ; trait pointillé sans chiffre ; commune nouvelle Grand-Aigueblanche ; non placé : km approché (règle 4)"
+       "note": "461 m imprimés ; aucun km imprimé (graduation 0) ; trait pointillé sans chiffre ; commune nouvelle Grand-Aigueblanche ; colonne remesurée ≈ 3,3 au zoom, à 3,3 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Côte de Doucy",
@@ -113035,7 +113055,7 @@
        "km": 0.3,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "719 m imprimés ; aucun km imprimé (graduation 0) ; imprimé BOURG D'OISANS ; colonne au bord gauche du profil, vraisemblablement le km 0 réel (descente de l'Alpe non comptée, à confirmer) ; non placé : km approché (règle 4)"
+       "note": "719 m imprimés ; aucun km imprimé (graduation 0) ; imprimé BOURG D'OISANS ; colonne au bord gauche du profil, vraisemblablement le km 0 réel (descente de l'Alpe non comptée, à confirmer) ; colonne remesurée ≈ 0,0 au zoom, posé sur l'origine du profil (graduation 0), au même km que le départ : le départ réel est vraisemblablement Le Bourg-d'Oisans (règle 25), à reprendre (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "La Paute",
@@ -113071,8 +113091,11 @@
        "label": "Gavet",
        "km": 20,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "545 m imprimés ; aucun km imprimé (graduation 20) ; hameau (Livet-et-Gavet) ; non placé : km approché (règle 4)"
+       "note": "545 m imprimés ; aucun km imprimé (graduation 20) ; hameau (Livet-et-Gavet) ; colonne remesurée ≈ 20,1 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; hameau de Gavet (place=hamlet, Livet-et-Gavet), MNT 448 m pour 545 imprimés (écart sous 100 m) ; recherche bornée (02/12/2026)",
+       "lat": 45.06904,
+       "lon": 5.87198,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Barthélemy-de-Séchilienne",
@@ -113128,15 +113151,11 @@
        "label": "La Mure (près)",
        "km": 59.5,
        "kind": "lieu-dit",
-       "note": "863 m imprimés ; imprimé PRES LA MURE ; « près de » La Mure, lieu non précisé ; point de 2026/18 ; non placé : le bourg de La Mure donnait un aller-retour de 1,7 km vers Siévoz ; « près » sans lieu précis (règles 5 et 9)",
-       "confidence": "non-place"
-      },
-      {
-       "label": "Carrefour D 114 / D 26",
-       "km": 63,
-       "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 60) ; imprimé CARREFOUR D. 114/D. 26 ; pas de trait propre visible, vraisemblablement au même point que Siévoz (65,5) ; non placé : km approché (règle 4)"
+       "note": "863 m imprimés ; imprimé PRES LA MURE ; « près de » La Mure, lieu non précisé ; point de 2026/18 ; étiquette sur deux lignes « 863 m PRÈS LA MURE / CARREFOUR D. 114/D. 26 », un seul point (l'entrée du km 63 est supprimée) : croisement D 114 × D 26 retrouvé dans la BD TOPO, MNT 860 m pour 863 (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 44.91385,
+       "lon": 5.80001,
+       "how": "bdtopo"
       },
       {
        "label": "Siévoz",
@@ -113251,13 +113270,13 @@
      ],
      "note": "Étape en boucle L'Alpe d'Huez → L'Alpe d'Huez ; le profil commence à 719 m, au Bourg-d'Oisans (descente initiale vraisemblablement non comptée, hypothèse). Départ : L'Alpe d'Huez → La Paute 5,1 km à vol d'oiseau pour 2,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 111.6,
+      "routed_km": 114.5,
       "profile_km": 117,
-      "delta_pct": -4.6,
+      "delta_pct": -2.1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 20,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -113281,7 +113300,7 @@
        "km": 0.3,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "719 m imprimés ; aucun km imprimé (graduation 0) ; imprimé BOURG D'OISANS ; colonne au bord gauche du profil, vraisemblablement le km 0 réel (à confirmer) ; non placé : km approché (règle 4)"
+       "note": "719 m imprimés ; aucun km imprimé (graduation 0) ; imprimé BOURG D'OISANS ; colonne au bord gauche du profil, vraisemblablement le km 0 réel (à confirmer) ; colonne remesurée ≈ 0,0 au zoom, posé sur l'origine du profil (graduation 0), au même km que le départ : le départ réel est vraisemblablement Le Bourg-d'Oisans (règle 25), à reprendre (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "La Paute",
@@ -113317,8 +113336,8 @@
        "label": "Riouperoux",
        "km": 20,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "595 m imprimés ; aucun km imprimé (graduation 20) ; hameau (Livet-et-Gavet) ; 575 imprimé à l'étape 18 ; non placé : km approché (règle 4)"
+       "note": "595 m imprimés ; aucun km imprimé (graduation 20) ; hameau (Livet-et-Gavet) ; 575 imprimé à l'étape 18 ; colonne remesurée ≈ 20,1 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; placé au hameau, il serait à 6,9 km à vol d'oiseau de Séchilienne pour 4 au profil (règle 11 ; en 1979/18, sur la même route, Riouperoux est à 16,5 et Gavet à 20) : profil contradictoire, non placé (02/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Séchilienne",
@@ -113549,9 +113568,9 @@
      "circuit_km": 158.6,
      "note": "Le profil commence à 719 m, au Bourg-d'Oisans (hypothèse : descente de L'Alpe d'Huez non comptée) ; circuit final de Saint-Priest : 1er passage au km 158,6 (circuit_km, règle 19), arrivée au km 162. Départ : L'Alpe d'Huez → La Paute 5,1 km à vol d'oiseau pour 2,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 162.8,
+      "routed_km": 162.7,
       "profile_km": 156.1,
-      "delta_pct": 4.3,
+      "delta_pct": 4.2,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
@@ -113589,7 +113608,7 @@
        "km": 10.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "206 m imprimés ; aucun km imprimé (graduation 10) ; non placé : km approché (règle 4)"
+       "note": "206 m imprimés ; aucun km imprimé (graduation 10) ; colonne remesurée ≈ 10,2 au zoom, aucun trait de colonne visible, étiquette entre 9,6 et 11,7 (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Jonage",
@@ -113605,8 +113624,11 @@
        "label": "Pont-de-Jons",
        "km": 20,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 20) ; pont sur le Rhône, limite Rhône/Ain ; aucune altitude imprimée ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 20) ; pont sur le Rhône, limite Rhône/Ain ; aucune altitude imprimée ; colonne remesurée ≈ 20,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; pont de Jons sur le Rhône (man_made=bridge), MNT 183 m ; recherche bornée (02/12/2026)",
+       "confidence": "ok",
+       "lat": 45.81158,
+       "lon": 5.089,
+       "how": "nominatim"
       },
       {
        "label": "Côte de la Boisse",
@@ -113904,7 +113926,7 @@
        "km": 225,
        "kind": "côte",
        "confidence": "non-place",
-       "note": "431 m imprimés ; aucun km imprimé (graduation 220) ; trait pointillé sans chiffre ; 4e catégorie ; non placé : km approché (règle 4)"
+       "note": "431 m imprimés ; aucun km imprimé (graduation 220) ; trait pointillé sans chiffre ; 4e catégorie ; colonne remesurée ≈ 225,3 au zoom, à 4,7 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Dijon",
@@ -113925,7 +113947,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 30,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -114123,8 +114145,8 @@
        "label": "Côte de Messigny",
        "km": 10,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "453 m imprimés ; aucun km imprimé (graduation 10) ; 4e catégorie ; non placé : km approché (règle 4)"
+       "note": "453 m imprimés ; aucun km imprimé (graduation 10) ; 4e catégorie ; colonne remesurée ≈ 9,9 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; recherche bornée (02/12/2026) : aucun sommet de côte nommé ; le géocodeur l'avait posé au village de Messigny (312 m pour 453 imprimés), qui n'est pas le sommet : non placé",
+       "confidence": "non-place"
       },
       {
        "label": "Saussy",
@@ -114140,8 +114162,11 @@
        "label": "Vernot",
        "km": 20,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "328 m imprimés ; aucun km imprimé (graduation 20) ; altitude peu lisible (326 ou 328) ; non placé : km approché (règle 4)"
+       "note": "328 m imprimés ; aucun km imprimé (graduation 20) ; altitude peu lisible (326 ou 328) ; colonne remesurée ≈ 20,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 47.49268,
+       "lon": 4.97448,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Côte de Vernot",
@@ -114169,10 +114194,13 @@
       },
       {
        "label": "Carrefour de Saint-Broing-les-Moines",
-       "km": 51,
+       "km": 50,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "453 m imprimés ; aucun km imprimé (graduation 50) ; imprimé CARR ST-BROING-LES-M(OINES) ; sommet de bosse ; non placé : km approché (règle 4)"
+       "note": "453 m imprimés ; aucun km imprimé (graduation 50) ; imprimé CARR ST-BROING-LES-M(OINES) ; sommet de bosse ; colonne remesurée ≈ 50,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; croisement D 996 × D 121, la route de Saint-Broing-les-Moines, retrouvé dans la BD TOPO (MNT 445 m pour 453) : vraisemblablement le carrefour imprimé (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 47.688623,
+       "lon": 4.849229,
+       "how": "bdtopo"
       },
       {
        "label": "Châtellot (près)",
@@ -114243,7 +114271,7 @@
        "km": 108,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "218 m imprimés ; aucun km imprimé (graduation 110) ; imprimé CARREFOUR D. 965/D. 953 ; à la limite Côte-d'Or/Yonne ; non placé : km approché (règle 4)"
+       "note": "218 m imprimés ; aucun km imprimé (graduation 110) ; imprimé CARREFOUR D. 965/D. 953 ; à la limite Côte-d'Or/Yonne ; colonne remesurée ≈ 107,6 au zoom, à 2,4 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Paisson",
@@ -114372,13 +114400,13 @@
      ],
      "note": "Départ : Dijon → Messigny-et-Vantoux 9,6 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Saint-Cyr-les-Colons → Saint-Bris-le-Vineux 7,9 km routés pour 11,5 (côte d'Irancy non placée), détour non situé.",
      "route_check": {
-      "routed_km": 184.6,
+      "routed_km": 186.4,
       "profile_km": 183,
-      "delta_pct": 0.9,
+      "delta_pct": 1.9,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 20,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -114614,8 +114642,8 @@
        "label": "Carrefour D 406 / N 371",
        "km": 170,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "110 m imprimés ; aucun km imprimé (graduation 170) ; imprimé CARREFOUR D. 406/N. 371 ; non placé : km approché (règle 4)"
+       "note": "110 m imprimés ; aucun km imprimé (graduation 170) ; imprimé CARREFOUR D. 406/N. 371 ; colonne remesurée ≈ 170,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; aucun croisement D 406 × N 371 dans la BD TOPO entre Jossigny et Malnoue ; candidat : D 406 × D 471 (48,8273 N, 2,6807 E ; 108 m pour 110 imprimés, 5,5 km de Jossigny pour 5,5), si la D 471 est l'ancienne N 371, ce qui n'est pas sourcé : non placé (audit Mireille, 02/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Malnoue",
@@ -114834,7 +114862,7 @@
        "km": 91,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "103 m imprimés ; aucun km imprimé (graduation 90) ; non placé : km approché (règle 4)"
+       "note": "103 m imprimés ; aucun km imprimé (graduation 90) ; colonne remesurée ≈ 90,9 au zoom, à 0,9 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Dampierre-en-Yvelines",
@@ -114908,7 +114936,7 @@
        "km": 127,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 130) ; imprimé VELIZY-LE-BAS ; trois noms pour deux chiffres (129, 134,5), le 129 attribué au sommet du Pavé-des-Gardes (à confirmer) ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 130) ; imprimé VELIZY-LE-BAS ; trois noms pour deux chiffres (129, 134,5), le 129 attribué au sommet du Pavé-des-Gardes (à confirmer) ; colonne remesurée ≈ 126,4 au zoom, à 3,6 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Côte du Pavé des Gardes",
