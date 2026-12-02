@@ -351,3 +351,33 @@ m'obligeait à les relire avant de recommencer.
 `docs/CURATION-REGLES.md` en entier.** Toute erreur nouvelle trouvée en
 relecture y ajoute ou précise une règle, dans la PR de son correctif —
 la liste doit faire gagner le premier coup, pas documenter les reprises.
+
+## 17. Tout appel à Claude passe par la passerelle et le harnais
+
+Le 02/12/2026, douze issues ont ouvert de nouveaux usages de Claude (récits
+d'édition, de col, de commune, éditeur local avec la clé de l'utilisateur).
+Jusque-là, deux chemins d'appel coexistaient : l'un vérifiait, l'autre non
+(`fetch` brut, sans délai d'abandon). Et rien n'empêchait un test d'appeler
+la vraie API. Cédric a demandé un harnais global, plus des protections de
+dépense et contre l'abus en plus de la limite posée dans la console
+Anthropic (issue #689).
+
+**Tout appel à Claude passe par `pipeline/claude.js`** — seul fichier qui
+charge le SDK, lit la clé et appelle l'API ; `test/harnaisClaude.test.js` le
+vérifie sur tout le dépôt, sans autre exception que la liste datée du test.
+
+Concrètement :
+- un texte n'est rendu qu'après un vérificateur (`rediger`) ;
+- un lancement a un plafond de dépense (`Budget`, `--plafond`) ;
+- une route serveur passe par `Garde`. Elle impose un plafond par jour
+  conservé sur disque, une limite par IP et par utilisateur avec un blocage
+  doublé à chaque récidive, un disjoncteur global et l'interrupteur
+  `ETAPEFORGE_CLAUDE_COUPE=1` ;
+- les tests injectent le double `test/helpers/fauxClaude.js` : la passerelle
+  refuse tout vrai client sous `node --test`, et
+  partout sans l'accord explicite `ETAPEFORGE_CLAUDE_REEL=1` ;
+- un workflow qui reçoit la clé est manuel et en lecture seule, le jeton n'y
+  est pas persisté, et le secret n'entre que dans une seule étape
+  conditionnelle, avec l'accord explicite.
+
+Le site public n'appelle jamais Claude.

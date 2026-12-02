@@ -1,0 +1,323 @@
+'use strict';
+// Passerelle unique vers l'API Claude (harnais, issue #689, AGENTS.md
+// règle 17). Tout appel à Claude du dépôt passe par ici, et nulle part
+// ailleurs (test/harnaisClaude.test.js le vérifie sur tout le dépôt) :
+//
+// - seul fichier qui lit la clé (ANTHROPIC_API_KEY / ANTHROPIC_AUTH_TOKEN),
+//   charge le SDK et appelle `messages.create` ;
+// - sous `node --test`, aucun vrai client : `clientReel()` refuse même avec
+//   une clé présente — les tests injectent un double (test/helpers/fauxClaude.js) ;
+// - délai d'abandon et nombre de reprises fixés à la construction du client ;
+// - `rediger()` ne rend jamais un texte sans l'avoir passé à un vérificateur
+//   obligatoire : sinon seconde demande avec les écarts, puis rejet ;
+// - les motifs de rejet de chaque demande sont rendus (ou joints à l'erreur) ;
+// - `Budget` : plafond de dépense par lancement, vérifié avant chaque demande ;
+// - `Garde` (protection contre l'abus, à utiliser par toute route serveur ;
+//   les lancements en Actions sont tenus par `Budget`, le déclenchement
+//   manuel et la concurrence du workflow — demande de Cédric du 02/12/2026, en
+//   plus de la limite de dépense posée dans la console Anthropic) : plafond
+//   de dépense par jour conservé sur disque, limite d'appels par adresse IP
+//   et par utilisateur avec blocage progressif des récidivistes, disjoncteur
+//   global sur une rafale (attaque répartie sur plusieurs adresses), et
+//   interrupteur ETAPEFORGE_CLAUDE_COUPE=1. Toute route serveur qui appelle
+//   Claude passe par elle (vérifié par le harnais).
+//
+// La clé n'est jamais journalisée, jamais renvoyée, jamais écrite.
+
+/** Délai d'abandon d'une demande (ms) et reprises du SDK sur erreur réseau
+ * ou 429/5xx. Une demande avec réflexion peut durer plusieurs minutes. */
+const DELAI_MS = 10 * 60 * 1000;
+const REPRISES = 2;
+
+function erreur(code, message, extra = {}) {
+  return Object.assign(new Error(message), { code }, extra);
+}
+
+/** Vrai sous le lanceur de tests de Node (`node --test` pose cette variable
+ * dans chaque processus de test isolé). Ce n'est qu'une défense de plus :
+ * le vrai client exige surtout l'accord explicite ETAPEFORGE_CLAUDE_REEL=1,
+ * que seul l'environnement d'un lancement réel pose (relecture adverse :
+ * `--experimental-test-isolation=none` ou un test lancé à la main ne posent
+ * pas NODE_TEST_CONTEXT). */
+function sousTest(env = process.env) {
+  return Boolean(env.NODE_TEST_CONTEXT);
+}
+
+/** Construit le vrai client du SDK. `Sdk` et `enTest` ne servent qu'aux
+ * tests du harnais lui-même (vérifier les options sans réseau). */
+function clientReel({ env = process.env, Sdk = null, enTest = sousTest(env) } = {}) {
+  if (enTest) {
+    throw erreur('HARNAIS', 'harnais : aucun vrai client Claude sous node --test — injecter un double (test/helpers/fauxClaude.js)');
+  }
+  if (env.ETAPEFORGE_CLAUDE_COUPE === '1') {
+    throw erreur('COUPE', 'appels à Claude coupés (ETAPEFORGE_CLAUDE_COUPE=1)');
+  }
+  if (env.ETAPEFORGE_CLAUDE_REEL !== '1') {
+    throw erreur('HARNAIS', 'harnais : appel réel non autorisé — poser ETAPEFORGE_CLAUDE_REEL=1 pour un lancement payant voulu, ou lancer avec --dry-run');
+  }
+  if (!env.ANTHROPIC_API_KEY && !env.ANTHROPIC_AUTH_TOKEN) {
+    throw erreur('SANS_CLE', 'aucune clé : définir ANTHROPIC_API_KEY (appel payant), ou lancer avec --dry-run');
+  }
+  let Ctor = Sdk;
+  if (!Ctor) {
+    try {
+      // Dépendance de développement : absente de l'image de production
+      // (npm ci --omit=dev), où le serveur n'en a pas besoin.
+      const m = require('@anthropic-ai/sdk');
+      Ctor = m.default || m;
+    } catch {
+      throw erreur('SANS_SDK', 'SDK @anthropic-ai/sdk absent : lancer `npm ci` (dépendances de développement comprises)');
+    }
+  }
+  // Le SDK lit lui-même la clé dans l'environnement : elle ne transite pas
+  // par ce module, et n'apparaît dans aucun message d'erreur.
+  return new Ctor({ timeout: DELAI_MS, maxRetries: REPRISES });
+}
+
+/** Plafond de dépense d'un lancement, en dollars. `verifier(prevision)`
+ * refuse une demande dont le coût maximal prévu (entrée estimée + sortie
+ * plafonnée par max_tokens) dépasserait le plafond : une seule demande ne
+ * peut plus le crever. Un coût inconnu (modèle hors tarif) est refusé :
+ * un budget qu'on ne peut pas débiter ne protège rien. */
+class Budget {
+  constructor(plafondUsd) {
+    if (!(Number.isFinite(plafondUsd) && plafondUsd > 0)) throw erreur('HARNAIS', 'Budget : plafond en dollars > 0 attendu');
+    this.plafond = plafondUsd;
+    this.depense = 0;
+  }
+  debiter(usd) {
+    if (!Number.isFinite(usd)) throw erreur('BUDGET', 'coût inconnu (modèle hors tarif) : budget impossible à tenir');
+    this.depense += usd;
+  }
+  verifier(prevision = 0) {
+    if (!Number.isFinite(prevision)) throw erreur('BUDGET', 'coût inconnu (modèle hors tarif) : budget impossible à tenir');
+    if (this.depense + prevision > this.plafond) {
+      throw erreur('BUDGET', `plafond de dépense atteint (${this.depense.toFixed(4)} $ dépensés, demande prévue ≤ ${prevision.toFixed(4)} $, plafond ${this.plafond} $)`);
+    }
+  }
+}
+
+/** Jetons d'entrée estimés d'une demande, par excès (≈ 3 caractères par jeton). */
+function jetonsEstimes(params, fil) {
+  return Math.ceil((JSON.stringify(params.system || '').length + JSON.stringify(fil).length) / 3);
+}
+
+function texteDe(content) {
+  return (content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
+}
+
+/**
+ * Rédige un texte vérifié.
+ * @param client  client du SDK (ou double de test) exposant beta.messages.create
+ * @param o.params    paramètres de la demande, sans `messages`
+ * @param o.messages  messages initiaux
+ * @param o.verifier  (texte) => { ok, ecarts: string[] } — obligatoire
+ * @param o.relance   (ecarts) => texte de la seconde demande
+ * @param o.cout      (usage) => dollars (ou null si inconnu)
+ * @param o.budget    Budget facultatif
+ * @param o.demandes  nombre maximal de demandes (2 par défaut)
+ * Rend { text, model, usage, cost_usd, attempts, rejets } ; sinon lève
+ * UNVERIFIED (avec usage et rejets), REFUSAL ou BUDGET.
+ */
+async function rediger(client, { params, messages, verifier, relance, cout = () => null, budget = null, demandes = 2 } = {}) {
+  if (typeof verifier !== 'function') throw erreur('HARNAIS', 'harnais : rediger() exige un vérificateur');
+  if (typeof relance !== 'function') throw erreur('HARNAIS', 'harnais : rediger() exige une relance');
+  if (!client || !client.beta || !client.beta.messages || typeof client.beta.messages.create !== 'function') {
+    throw erreur('HARNAIS', 'harnais : client Claude invalide');
+  }
+  const fil = messages.slice();
+  const usage = { input_tokens: 0, output_tokens: 0 };
+  const rejets = [];
+  for (let n = 1; n <= demandes; n++) {
+    if (budget) {
+      try {
+        budget.verifier(cout({ input_tokens: jetonsEstimes(params, fil), output_tokens: params.max_tokens || 0 }));
+      } catch (e) {
+        throw Object.assign(e, { usage, rejets });
+      }
+    }
+    const res = await client.beta.messages.create({ ...params, messages: fil });
+    const u = { input_tokens: (res.usage && res.usage.input_tokens) || 0, output_tokens: (res.usage && res.usage.output_tokens) || 0 };
+    usage.input_tokens += u.input_tokens;
+    usage.output_tokens += u.output_tokens;
+    if (budget) {
+      try {
+        budget.debiter(cout(u));
+      } catch (e) {
+        throw Object.assign(e, { usage, rejets });
+      }
+    }
+    if (res.stop_reason === 'refusal') {
+      const cat = res.stop_details && res.stop_details.category;
+      throw erreur('REFUSAL', `refus du modèle${cat ? ` (${cat})` : ''}`, { usage, rejets });
+    }
+    const text = texteDe(res.content);
+    const v = verifier(text) || { ok: false, ecarts: ['vérificateur sans verdict'] };
+    const ecarts = Array.isArray(v.ecarts) ? v.ecarts : [];
+    if (v.ok === true && text && res.stop_reason !== 'max_tokens') {
+      return { text, model: res.model || params.model, usage, cost_usd: cout(usage), attempts: n, rejets };
+    }
+    rejets.push(ecarts.length ? ecarts : [res.stop_reason === 'max_tokens' ? 'texte tronqué' : 'texte vide']);
+    // Seconde demande : la réponse entière (réflexion comprise) puis les écarts.
+    fil.push({ role: 'assistant', content: res.content });
+    fil.push({ role: 'user', content: relance(rejets[rejets.length - 1]) });
+  }
+  throw erreur('UNVERIFIED', `texte non vérifié après ${demandes} demandes : ${rejets[rejets.length - 1].join(', ')}`, { usage, rejets });
+}
+
+// --- Garde contre l'abus --------------------------------------------------
+
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const GARDE_DEFAUT = {
+  parCle: { max: 5, fenetreMs: 60 * 1000 }, // par IP et par utilisateur
+  parHeure: { max: 30, fenetreMs: 60 * 60 * 1000 }, // par IP et par utilisateur
+  global: { max: 60, fenetreMs: 60 * 1000 }, // tous appelants confondus
+  blocageMs: 15 * 60 * 1000, // premier blocage ; doublé à chaque récidive
+  blocageMaxMs: 24 * 60 * 60 * 1000, // plafond du blocage, et délai d'oubli d'une récidive
+  disjoncteurMs: 30 * 60 * 1000,
+  plafondJourUsd: 5,
+  joursGardes: 7,
+};
+
+/** Jour UTC « AAAA-MM-JJ » : clé du registre de dépense (format propre à ce
+ * fichier, jamais comparé à une date SQLite — règle 3). */
+const jourUtc = (ms) => new Date(ms).toISOString().slice(0, 10);
+const identifiant = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+
+class Garde {
+  /**
+   * @param o.registre  fichier JSON de la dépense par jour (null : en mémoire)
+   * @param o.horloge   () => ms (injectée par les tests)
+   * @param o.env       environnement (interrupteur ETAPEFORGE_CLAUDE_COUPE)
+   */
+  constructor({ registre = null, horloge = Date.now, env = process.env, ...reglages } = {}) {
+    this.r = { ...GARDE_DEFAUT, ...reglages };
+    this.registre = registre;
+    this.horloge = horloge;
+    this.env = env;
+    this.appels = new Map(); // clé → horodatages récents
+    this.blocages = new Map(); // clé → { jusqua, niveau }
+    this.globaux = [];
+    this.disjoncteJusqua = 0;
+    this.memoire = {}; // registre en mémoire si aucun fichier
+    this.reserve = 0; // dépense prévue des demandes en cours (ce processus)
+    this.dernierMenage = 0;
+  }
+
+  /** Registre relu à chaque décision (plusieurs processus peuvent le
+   * partager). Illisible ou corrompu : refus (jamais « dépense 0 »). */
+  lireRegistre() {
+    if (!this.registre) return { ...this.memoire };
+    let brut;
+    try {
+      brut = fs.readFileSync(this.registre, 'utf8');
+    } catch (e) {
+      if (e.code === 'ENOENT') return {};
+      throw erreur('GARDE', 'registre de dépense illisible : appels refusés', { status: 503, reessayerDansMs: 0 });
+    }
+    try {
+      const d = JSON.parse(brut);
+      if (d && typeof d === 'object' && !Array.isArray(d)) return d;
+    } catch { /* corrompu : refus ci-dessous */ }
+    throw erreur('GARDE', 'registre de dépense corrompu : appels refusés', { status: 503, reessayerDansMs: 0 });
+  }
+
+  ecrireRegistre(doc) {
+    if (!this.registre) {
+      this.memoire = doc;
+      return;
+    }
+    fs.mkdirSync(path.dirname(this.registre), { recursive: true });
+    // Nom temporaire propre à l'écriture : deux processus ne se volent plus
+    // le même fichier (relecture adverse : ENOENT et débits perdus).
+    const tmp = `${this.registre}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(doc));
+    fs.renameSync(tmp, this.registre);
+  }
+
+  depenseDuJour() {
+    const v = this.lireRegistre()[jourUtc(this.horloge())];
+    return Number.isFinite(v) ? v : 0;
+  }
+
+  /** Oublie les horodatages hors fenêtre, les blocages expirés depuis plus
+   * de `blocageMaxMs` (la récidive est alors pardonnée). */
+  menage(t) {
+    if (t - this.dernierMenage < this.r.parCle.fenetreMs) return;
+    this.dernierMenage = t;
+    for (const [c, liste] of this.appels) {
+      const restants = liste.filter((x) => t - x < this.r.parHeure.fenetreMs);
+      if (restants.length) this.appels.set(c, restants);
+      else this.appels.delete(c);
+    }
+    for (const [c, b] of this.blocages) if (t - b.jusqua > this.r.blocageMaxMs) this.blocages.delete(c);
+  }
+
+  /** À appeler avant toute demande. `ip` ou `utilisateur` obligatoire (un
+   * appelant anonyme est refusé : il échapperait aux limites par clé).
+   * `prevision` : coût maximal prévu de la demande, réservé jusqu'à
+   * `debiter`. Lève GARDE (status 400, 429, ou 503) avec `reessayerDansMs`. */
+  autoriser({ ip = null, utilisateur = null, prevision = 0 } = {}) {
+    const t = this.horloge();
+    const refus = (message, status, ms) => erreur('GARDE', message, { status, reessayerDansMs: Math.max(0, Math.ceil(ms)) });
+    if (this.env.ETAPEFORGE_CLAUDE_COUPE === '1') throw refus('appels à Claude coupés (ETAPEFORGE_CLAUDE_COUPE=1)', 503, 0);
+    const cles = [identifiant(ip) && `ip:${identifiant(ip)}`, identifiant(utilisateur) && `u:${identifiant(utilisateur)}`].filter(Boolean);
+    if (!cles.length) throw refus('appelant non identifié : appel refusé', 400, 0);
+    if (!Number.isFinite(prevision) || prevision < 0) throw refus('coût prévu inconnu : appel refusé', 503, 0);
+    this.menage(t);
+    if (t < this.disjoncteJusqua) throw refus('appels à Claude suspendus : trop d\'appels en peu de temps', 503, this.disjoncteJusqua - t);
+    if (this.depenseDuJour() + this.reserve + prevision > this.r.plafondJourUsd) {
+      const demain = Date.parse(`${jourUtc(t)}T00:00:00Z`) + 86400000;
+      throw refus(`plafond de dépense du jour atteint (${this.r.plafondJourUsd} $)`, 503, demain - t);
+    }
+    for (const c of cles) {
+      const b = this.blocages.get(c);
+      if (b && t < b.jusqua) throw refus('trop d\'appels : appelant bloqué', 429, b.jusqua - t);
+    }
+    for (const c of cles) {
+      const recents = (this.appels.get(c) || []).filter((x) => t - x < this.r.parHeure.fenetreMs);
+      const minute = recents.filter((x) => t - x < this.r.parCle.fenetreMs).length;
+      if (minute >= this.r.parCle.max || recents.length >= this.r.parHeure.max) {
+        const prec = this.blocages.get(c);
+        const niveau = prec ? prec.niveau + 1 : 0;
+        const duree = Math.min(this.r.blocageMs * 2 ** niveau, this.r.blocageMaxMs);
+        this.blocages.set(c, { jusqua: t + duree, niveau });
+        throw refus('trop d\'appels : appelant bloqué', 429, duree);
+      }
+      this.appels.set(c, recents);
+    }
+    this.globaux = this.globaux.filter((x) => t - x < this.r.global.fenetreMs);
+    if (this.globaux.length >= this.r.global.max) {
+      this.disjoncteJusqua = t + this.r.disjoncteurMs;
+      throw refus('appels à Claude suspendus : trop d\'appels en peu de temps', 503, this.r.disjoncteurMs);
+    }
+    for (const c of cles) this.appels.get(c).push(t);
+    this.globaux.push(t);
+    this.reserve += prevision;
+    return { prevision };
+  }
+
+  // Limite connue : sans verrou entre processus, deux débits strictement
+  // simultanés peuvent se recouvrir (l'un est perdu). L'éditeur local n'a
+  // qu'un processus ; un déploiement multi-processus devra verrouiller.
+
+  /** Dépense réelle d'une demande autorisée (avec sa `prevision`), cumulée
+   * dans le registre du jour ; la réservation est libérée. Fusion, jamais
+   * remplacement : un recul d'horloge n'efface pas les autres jours. */
+  debiter(usd, { prevision = 0 } = {}) {
+    this.reserve = Math.max(0, this.reserve - (Number.isFinite(prevision) ? prevision : 0));
+    if (!Number.isFinite(usd)) throw erreur('BUDGET', 'coût inconnu : dépense impossible à compter');
+    if (usd <= 0) return;
+    const j = jourUtc(this.horloge());
+    const doc = this.lireRegistre();
+    doc[j] = (Number.isFinite(doc[j]) ? doc[j] : 0) + usd;
+    const jours = Object.keys(doc).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+    for (const k of jours.slice(0, Math.max(0, jours.length - this.r.joursGardes))) delete doc[k];
+    this.ecrireRegistre(doc);
+  }
+}
+
+module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, Budget, Garde, clientReel, rediger, sousTest, texteDe };

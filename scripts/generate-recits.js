@@ -3,12 +3,13 @@
 // Récits d'étapes rédigés par Claude (story 41.4) — génération hors serveur.
 //
 // Usage :
-//   node scripts/generate-recits.js 1978 [1979/5 …] [--limit 10] [--dry-run] [--force]
+//   node scripts/generate-recits.js 1978 [1979/5 …] [--limit 10] [--plafond 2] [--dry-run] [--force]
 //
 // - Une année = toutes ses étapes curées ; « année/étape » = une seule.
 // - --limit N : au plus N rédactions par lancement (10 par défaut : l'échantillon
 //   de l'étude, docs/ETUDE-NETATMO-SITE-TOUR.md § 4, avant tout lancement complet).
 // - --dry-run : montre les faits et un coût estimé, sans aucun appel à l'API.
+// - --plafond D : dépense maximale du lancement en dollars (2 par défaut, 20 au plus).
 // - --force : rédige même si un récit à jour existe (faits inchangés).
 //
 // Sans --dry-run, il faut une clé (ANTHROPIC_API_KEY, ou ANTHROPIC_AUTH_TOKEN) :
@@ -18,9 +19,16 @@
 
 const fs = require('fs');
 const recits = require('../pipeline/recits');
+const claude = require('../pipeline/claude');
+
+/** Plafond de dépense d'un lancement, en dollars (harnais) : le lancement
+ * s'arrête avant la demande qui le dépasserait. Indépendant de la limite
+ * posée dans la console Anthropic, qui reste le dernier rempart. */
+const PLAFOND_DEFAUT = 2;
+const PLAFOND_MAX = 20;
 
 function parseArgs(argv) {
-  const out = { targets: [], limit: 10, dryRun: false, force: false };
+  const out = { targets: [], limit: 10, dryRun: false, force: false, plafond: PLAFOND_DEFAUT };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') out.dryRun = true;
@@ -28,6 +36,9 @@ function parseArgs(argv) {
     else if (a === '--limit') {
       out.limit = Number(argv[++i]);
       if (!Number.isInteger(out.limit) || out.limit < 1) throw new Error('--limit attend un entier ≥ 1');
+    } else if (a === '--plafond') {
+      out.plafond = Number(argv[++i]);
+      if (!(out.plafond > 0 && out.plafond <= PLAFOND_MAX)) throw new Error(`--plafond attend un montant en dollars, de plus de 0 à ${PLAFOND_MAX}`);
     } else if (/^\d{4}(\/\w+)?$/.test(a)) out.targets.push(a);
     else throw new Error(`argument inconnu : ${a}`);
   }
@@ -67,20 +78,13 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     doc._notes = "Récits d'étapes rédigés par Claude à partir des faits curés (pipeline/recits.js) ; chaque nombre et chaque nom propre vérifié contre les faits ; facts_hash : empreinte des faits au moment de la rédaction (un récit dont les faits ont changé n'est plus affiché).";
   }
   let client = injected;
-  if (!args.dryRun && !client) {
-    if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
-      throw new Error('aucune clé : définir ANTHROPIC_API_KEY (appel payant), ou lancer avec --dry-run');
-    }
-    let Anthropic;
-    try {
-      // Dépendance de développement : absente de l'image de production
-      // (npm ci --omit=dev), où le serveur n'en a pas besoin.
-      Anthropic = require('@anthropic-ai/sdk');
-    } catch {
-      throw new Error('SDK @anthropic-ai/sdk absent : lancer `npm ci` (dépendances de développement comprises)');
-    }
-    client = new (Anthropic.default || Anthropic)();
+  // Passerelle unique (harnais, AGENTS.md règle 17) : clé, SDK, délai
+  // d'abandon et refus sous node --test sont dans pipeline/claude.js.
+  if (!args.dryRun && recits.costUsd(model, { input_tokens: 0, output_tokens: 0 }) == null) {
+    throw new Error(`modèle ${model} absent de la table des tarifs : plafond de dépense impossible à tenir`);
   }
+  if (!args.dryRun && !client) client = claude.clientReel();
+  const budget = new claude.Budget(args.plafond);
   let done = 0;
   let spent = 0;
   let estimated = 0;
@@ -108,7 +112,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
       continue;
     }
     try {
-      const r = await recits.writeNarrative(client, facts, { model });
+      const r = await recits.writeNarrative(client, facts, { model, budget });
       (doc.narratives[year] ||= {})[key] = {
         text: r.text,
         model: r.model,
@@ -117,11 +121,17 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
         usage: r.usage,
         cost_usd: r.cost_usd,
         attempts: r.attempts,
+        rejets: r.rejets,
       };
       writeDoc(doc, file);
       spent += r.cost_usd || 0;
       log(`${year}/${key} : récit vérifié (${r.attempts} demande${r.attempts > 1 ? 's' : ''}, ${r.cost_usd == null ? 'coût inconnu' : `${r.cost_usd.toFixed(4)} $`})`);
     } catch (err) {
+      if (err.code === 'BUDGET') {
+        if (err.usage) spent += recits.costUsd(model, err.usage) || 0;
+        log(`${year}/${key} : ${err.message} — arrêt.`);
+        break;
+      }
       if (err.code === 'UNVERIFIED' || err.code === 'REFUSAL') {
         if (err.usage) spent += recits.costUsd(model, err.usage) || 0;
         log(`${year}/${key} : écarté — ${err.message}`);

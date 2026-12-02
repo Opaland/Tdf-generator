@@ -26,6 +26,10 @@ on:
         description: 'Nombre maximal de récits rédigés (1 à 50)'
         required: true
         default: '10'
+      plafond:
+        description: 'Dépense maximale du lancement, en dollars (plus de 0, 20 au plus)'
+        required: true
+        default: '2'
       essai_a_blanc:
         description: 'Essai à blanc (aucun appel facturé)'
         type: boolean
@@ -51,6 +55,7 @@ jobs:
     env:
       CIBLES: ${{ inputs.cibles }}
       LIMITE: ${{ inputs.limite }}
+      PLAFOND: ${{ inputs.plafond }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -72,18 +77,25 @@ jobs:
           if ! [[ "$LIMITE" =~ ^[1-9][0-9]?$ ]] || (( LIMITE > 50 )); then
             echo "::error::limite invalide (entier de 1 à 50)"; exit 1
           fi
+          # Plafond de dépense (harnais, #689), en plus de la limite de la
+          # console Anthropic : nombre décimal de plus de 0 à 20.
+          if ! [[ "$PLAFOND" =~ ^[0-9]{1,2}(\.[0-9]{1,2})?$ ]] || [ "$(echo "$PLAFOND" | awk '{print ($1 > 0 && $1 <= 20)}')" != 1 ]; then
+            echo "::error::plafond invalide (dollars, de plus de 0 à 20)"; exit 1
+          fi
       - name: Essai à blanc
         if: ${{ inputs.essai_a_blanc }}
         run: |
           # shellcheck disable=SC2086 # découpage voulu : une cible par mot
-          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" --dry-run | tee journal.txt
+          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" --plafond "$PLAFOND" --dry-run | tee journal.txt
       - name: Lancement réel (payant)
         if: ${{ !inputs.essai_a_blanc }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Accord explicite d'appel payant, exigé par pipeline/claude.js.
+          ETAPEFORGE_CLAUDE_REEL: '1'
         run: |
           # shellcheck disable=SC2086 # découpage voulu : une cible par mot
-          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" 2>&1 | tee journal.txt
+          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
       - name: Conserver les récits rédigés
         if: ${{ always() && !inputs.essai_a_blanc }}
         uses: actions/upload-artifact@v4
