@@ -2188,6 +2188,18 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
+- [ ] Reprise 1960 (issue #665, demande de l'utilisateur du 02/12/2026) :
+  écarts restants après l'audit Mireille de l'édition 1960.
+  Critères d'acceptation : km de Brutelles (3), des Peintures (9) et
+  d'Héry (18) tranchés à l'échelle contre deux graduations ; Loucrup (10)
+  tranché par la règle 14 sur le relief le long de la route ; arrivées
+  laissées au centre-ville (Pau, Toulouse, Lorient, Besançon, Saint-Malo,
+  Millau) cherchées, placées sur leur lieu quand il est sourcé ; col de
+  Luitel / Chamrousse et départ de l'étape 16 sourcés par `henri` ou
+  laissés non placés avec ce qui a été essayé ; lieux introuvables
+  recherchés une seconde fois (variantes, BD TOPO) ; contrôle BRouter
+  public des étapes touchées, 0 tronçon en voiture ; audit Mireille sur
+  les points touchés ; ce qui reste, écrit dans l'issue.
 - [x] Édition 1960 (routine quotidienne du 02/12/2026, tentative 1/10) :
   aucune étape de 1960 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1960/60_<N>.jpg`) ; 22 fichiers (`60_1`
