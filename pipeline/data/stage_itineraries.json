@@ -311,7 +311,7 @@
        "label": "Charrière",
        "km": 190,
        "kind": "lieu-dit",
-       "note": "6 m imprimés ; imprimé « CHARRIÈRE (FRONTIÈRE FRANÇAISE) » (lecture du nom incertaine) ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : lecture du nom incertaine, aucun lieu « Charrière » à la frontière : non placé ; le hameau de Charrière existe (au nord de Bray-Dunes, près de la frontière, d'après une copie de l'article Wikipédia « Bray-Dunes »), mais aucune source ne le situe : non placé (reprise #665, sources henri, 02/12/2026)",
+       "note": "6 m imprimés ; imprimé « CHARRIÈRE (FRONTIÈRE FRANÇAISE) » (lecture du nom incertaine) ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : lecture du nom incertaine, aucun lieu « Charrière » à la frontière : non placé ; le hameau de Charrière existe (au nord de Bray-Dunes, près de la frontière, d'après une copie (areq.net) de l'article Wikipédia « Bray-Dunes », source primaire non lue), mais aucune source ne le situe : non placé (reprise #665, sources henri, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -1346,7 +1346,7 @@
        "label": "Saint-Malo",
        "km": 189,
        "kind": "ville",
-       "note": "arrivée ; imprimé « SAINT-MALO (PARC DES SPORTS) » ; arrivée laissée au centre de la ville : le parc des sports imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; aucune source ne situe le parc des sports de Saint-Malo de 1960 (reprise #665, sources henri, 02/12/2026)",
+       "note": "arrivée ; imprimé « SAINT-MALO (PARC DES SPORTS) » ; arrivée laissée au centre de la ville : le parc des sports imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; aucune source trouvée (henri, 02/12/2026) ne situe le parc des sports de Saint-Malo de 1960 (reprise #665, sources henri, 02/12/2026)",
        "lat": 48.64952,
        "lon": -2.02604,
        "how": "stage_towns",
@@ -1537,7 +1537,7 @@
        "label": "Lorient",
        "km": 191,
        "kind": "ville",
-       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; arrivée au stade du Moustoir, vélodrome de Lorient construit de 1956 à 1959 (Wikipédia, « Stade du Moustoir ») ; 1960 n'y est pas cité, mais c'est le seul vélodrome connu à Lorient, MNT 7 m (reprise #665, sources henri, 02/12/2026)",
+       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; arrivée vraisemblablement au stade du Moustoir, vélodrome de Lorient construit de 1956 à 1959 (Wikipédia, « Stade du Moustoir ») ; 1960 n'y est pas cité, mais c'est le seul vélodrome de Lorient que la recherche de henri a trouvé, MNT 7 m (reprise #665, sources henri, 02/12/2026)",
        "lat": 47.7489,
        "lon": -3.3692,
        "how": "nominatim",
@@ -1556,7 +1556,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Quéven → Lorient fait 5,9 km à vol d'oiseau pour 12 au profil : boucle finale non imprimée, vraisemblablement (règle 19) : le vélodrome du Moustoir, où l'arrivée est posée, est à 150 m de la mairie et n'explique pas l'écart. Départ : la ligne droite du départ (mairie) au premier point fait 6,8 km pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Quéven → Lorient fait 5,7 km à vol d'oiseau pour 12 au profil : boucle finale non imprimée, vraisemblablement (règle 19) : le vélodrome du Moustoir, où l'arrivée est posée, est à 0,3 km de l'hôtel de ville et n'explique pas l'écart. Départ : la ligne droite du départ (mairie) au premier point fait 6,8 km pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_7.jpg",
@@ -2532,11 +2532,11 @@
        "label": "Loucrup",
        "km": 117.5,
        "kind": "ville",
-       "note": "379 m imprimés ; altitude peu lisible (379 ou 339) ; placé sur la route, au village de Loucrup (MNT de la route 512 m) : de Montgaillard à Arcizac-ez-Angles, la route ne descend sous 400 m qu'après 6 km, vers Escoubès ; aucun passage à 379 (ou 339) m n'existe près de Loucrup, c'est la source qui dévie et le point se garde (règle 14 ; reprise #665, 02/12/2026)",
+       "note": "529 m imprimés (lu « 379 » à la transcription ; relu au zoom, la courbe culmine à Loucrup au-dessus de Montgaillard) ; village de Loucrup, point de 2008/10 (MNT 528 m) (audit Mireille, 02/12/2026)",
        "confidence": "ok",
-       "lat": 43.118282,
-       "lon": 0.078106,
-       "how": "brouter"
+       "lat": 43.11877,
+       "lon": 0.0711,
+       "how": "manual"
       },
       {
        "label": "Escoubès-Pouts",
@@ -2706,11 +2706,11 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance (+5,7 % à vélo, +6,2 % en voiture) : écart réparti (Cazères-sur-l'Adour → Aire-sur-l'Adour 10,1 km routés pour 8 ; Carrefour N 124-N 649 et N 124-N 134 non retrouvés) ; cause non établie.",
+     "note": "Hors tolérance (+5,8 % à vélo, +6,2 % en voiture) : écart réparti (Cazères-sur-l'Adour → Aire-sur-l'Adour 10,1 km routés pour 8 ; Carrefour N 124-N 649 et N 124-N 134 non retrouvés) ; cause non établie.",
      "route_check": {
-      "routed_km": 226.8,
+      "routed_km": 227,
       "profile_km": 214.5,
-      "delta_pct": 5.7,
+      "delta_pct": 5.8,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
@@ -3336,7 +3336,7 @@
        "confidence": "ok",
        "lat": 43.581,
        "lon": 1.8008,
-       "how": "nominatim"
+       "how": "manual"
       },
       {
        "label": "Cadix",
@@ -3584,7 +3584,7 @@
        "label": "Millau",
        "km": 224,
        "kind": "ville",
-       "note": "359 m imprimés ; arrivée (stade municipal) ; arrivée laissée au centre de la ville : le stade municipal imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; aucune source ne situe le stade municipal de Millau de 1960 (reprise #665, sources henri, 02/12/2026)",
+       "note": "359 m imprimés ; arrivée (stade municipal) ; arrivée laissée au centre de la ville : le stade municipal imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; aucune source trouvée (henri, 02/12/2026) ne situe le stade municipal de Millau de 1960 (reprise #665, sources henri, 02/12/2026)",
        "lat": 44.10067,
        "lon": 3.07776,
        "how": "stage_towns",
@@ -3951,7 +3951,7 @@
        "label": "Le Logis de Sainte-Anne",
        "km": 4,
        "kind": "lieu-dit",
-       "note": "30 m imprimés ; imprimé « LE LOGIS DE SAINTE-ANNE » ; arrêt « Sainte-Anne », route de Carpentras (Sorgues), dans le quartier Sainte-Anne : le logis lui-même n'est pas retrouvé (règle 21, lieu-dit connu par son arrêt), MNT 30 m (reprise #665, sources henri, 02/12/2026)",
+       "note": "30 m imprimés ; imprimé « LE LOGIS DE SAINTE-ANNE » ; arrêt « Sainte-Anne », route de Carpentras (Sorgues), vraisemblablement dans le quartier Sainte-Anne : le logis lui-même n'est pas retrouvé (règle 21, lieu-dit connu par son arrêt), MNT 30 m (reprise #665, sources henri, 02/12/2026)",
        "confidence": "ok",
        "lat": 43.98726,
        "lon": 4.89403,
@@ -4306,7 +4306,7 @@
        "confidence": "ok",
        "lat": 44.40133,
        "lon": 6.51232,
-       "how": "nominatim"
+       "how": "manual"
       },
       {
        "label": "Les Thuiles",
@@ -4461,7 +4461,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "La Fresquière → Les Thuiles fait 5,0 km à vol d'oiseau pour 4 au profil, à la limite de la règle 11 (point de 1965/16 ; km « 57 » lu) : tronçon suspect noté (reprise #665)."
+     "note": "La Fresquière → Les Thuiles fait 5,0 km à vol d'oiseau pour 4 au profil : Le Lauzet → Les Thuiles fait 14 km en 1960, 1965/16 et 1972/13, mais La Fresquière → Les Thuiles 5 km en 1965 et 1972 contre 4 en 1960 (km 57 confirmé, colonne vers 57,4) ; la source de 1960 place La Fresquière environ 1 km trop à l'est, point gardé comme en 1965/16 (audit Mireille, 02/12/2026)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_17.jpg",
@@ -4604,7 +4604,7 @@
        "confidence": "ok",
        "lat": 45.11092,
        "lon": 5.87487,
-       "how": "nominatim"
+       "how": "manual"
       },
       {
        "label": "Les Seiglières",
@@ -4934,7 +4934,7 @@
        "confidence": "ok",
        "lat": 45.794878,
        "lon": 6.483529,
-       "how": "ign"
+       "how": "manual"
       },
       {
        "label": "Flumet",
@@ -42889,18 +42889,18 @@
        "label": "Lorient",
        "km": 188,
        "kind": "ville",
-       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) », « 188 km »",
-       "lat": 47.74773,
-       "lon": -3.36609,
-       "how": "stage_towns",
+       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) », « 188 km » ; arrivée posée comme 1960/6 au stade du Moustoir, vraisemblablement le vélodrome imprimé (règle 6 ; reprise #665, audit Mireille, 02/12/2026)",
+       "lat": 47.7489,
+       "lon": -3.3692,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
      "note": "Départ : Dinard → Saint-Briac-sur-Mer 5,7 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25). Tronçons signalés au contrôle (règle 11) : Quéven → Lorient 6,6 km routés (5,9 à vol d'oiseau) pour 12,0 au profil : détour du profil non jalonné (boucle ou entrée de ville non imprimée).",
      "route_check": {
-      "routed_km": 177.9,
+      "routed_km": 177.6,
       "profile_km": 182.5,
-      "delta_pct": -2.5,
+      "delta_pct": -2.7,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,

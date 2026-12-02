@@ -2188,7 +2188,7 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
-- [ ] Reprise 1960 (issue #665, demande de l'utilisateur du 02/12/2026) :
+- [x] Reprise 1960 (issue #665, demande de l'utilisateur du 02/12/2026) :
   écarts restants après l'audit Mireille de l'édition 1960.
   Critères d'acceptation : km de Brutelles (3), des Peintures (9) et
   d'Héry (18) tranchés à l'échelle contre deux graduations ; Loucrup (10)
@@ -2200,6 +2200,18 @@ et côtes traversées avec leur kilomètre.
   recherchés une seconde fois (variantes, BD TOPO) ; contrôle BRouter
   public des étapes touchées, 0 tronçon en voiture ; audit Mireille sur
   les points touchés ; ce qui reste, écrit dans l'issue.
+  Fait : Loucrup relu « 529 m » (lu 379) et placé au village ; km de
+  Brutelles, des Peintures et d'Héry confirmés à l'échelle ; placés sur
+  sources de `henri` : sommet « Luitel Chamrousse » à Roche-Béranger
+  (1960/17 passe de −2,9 % à +0,4 %, sans aller-retour incertain), arrivée
+  de Lorient au Moustoir (reportée aussi en 1968/6, règle 6), pont de
+  Flon, sommet de la côte de Loubens à la limite départementale, Logis de
+  Sainte-Anne, La Fresquière (point de 1965/16, cause de l'écart écrite) ;
+  tunnel du Granier, Baraque de la Fontaine, Charrière, La Verguigière,
+  côte de Lafontasse, départ de l'étape 16 et arrivées de Pau, Toulouse,
+  Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
+  audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
+  l'écart de 1960/16).
 - [x] Édition 1960 (routine quotidienne du 02/12/2026, tentative 1/10) :
   aucune étape de 1960 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1960/60_<N>.jpg`) ; 22 fichiers (`60_1`
