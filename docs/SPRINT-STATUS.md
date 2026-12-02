@@ -2108,8 +2108,19 @@ et côtes traversées avec leur kilomètre.
   contrôle BRouter sans aller-retour nouveau, causes des écarts mises à
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
-    [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [ ] 1979 · [ ] 1980 ·
+    [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [ ] 1980 ·
     [ ] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+  - 1979 (02/12) : 50 noms repris (49 après fusion des étiquettes sur deux
+    lignes Loucrup et carrefour D 114 / D 26), 12 placés (dont trois
+    carrefours trouvés dans la BD TOPO), plus les deux étiquettes fusionnées
+    placées à leur km imprimé (carrefours D 937 / D 18 et D 114 / D 26) ; 20 noms du contre-la-montre de
+    Bruxelles (11) restent non placés, ce profil n'imprimant aucun km sous
+    ses noms ; La Herrère, Riouperoux (19), Boursies et la côte de
+    Messigny non placés avec motif. L'étape 2, contre-la-montre gradué au
+    km qui n'imprime que des demi-km, compte ses graduations au km. Contrôle BRouter : 1979/2
+    (+6,2 %) et 1979/9 (−5,6 %, +1,1 % en voiture) sortent de la tolérance,
+    cause notée ; 1979/18 passe de −4,6 % à −2,1 %. Audit Mireille : 4 bloquants
+    corrigés ; restes en issue #663.
   - 1969-1971 (23/11) : 72 noms repris, 64 placés (19 + 23 + 22), 8 non
     placés avec motif (carrefours introuvables ou incompatibles, frontière,
     passage sous autoroute, noms introuvables après recherche bornée, camp
