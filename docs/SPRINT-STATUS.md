@@ -4065,7 +4065,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   coût mesuré), puis lot complet si l'échantillon est conforme. Le secret
   de dépôt `ANTHROPIC_API_KEY` est posé par l'utilisateur (02/12/2026,
   clé dédiée à limite de dépense) ; la clé ne vit que dans les Actions.
-  - [ ] 41.9a Workflow manuel `recits.yml` (critères déclarés le
+  - [x] 41.9a Workflow manuel `recits.yml` (PR #669 ; critères déclarés le
     02/12/2026, issue #668) :
     - déclenché seulement à la main (`workflow_dispatch`), jamais sur un
       push, une PR ou un horaire ;
@@ -4085,11 +4085,22 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     présent pendant `npm ci` (job de rédaction en lecture seule,
     `persist-credentials: false`) ; test trop permissif (13 mutations
     rejouées, toutes tuées).
-  - [ ] 41.9b Échantillon réel de 10 étapes (1978/1a → 1978/9) : essai à
-    blanc local mesuré le 02/12/2026 à ≈ 0,14 $ hors réflexion ; lancement
-    réel par l'utilisateur depuis l'onglet Actions (le proxy de cette
-    session refuse l'API Actions), récits relus avant la PR.
-  - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme.
+  - [x] 41.9b Échantillon réel de 10 étapes (1978/1a → 1978/9) : essai à
+    blanc mesuré le 02/12/2026 à ≈ 0,14 $ hors réflexion (en local et sur
+    le runner, run 46871156592), lancement réel run 46871329957, récits
+    relus avant la PR. Résultat : 9 récits vérifiés, 1978/1b écarté après
+    2 demandes (« 10 », « Belgique » absents des faits — refus prudent) ;
+    7 récits sur 9 ont demandé une seconde rédaction. Dépense réelle
+    0,50 $ (≈ 0,05 $ par étape, 3,6 fois l'estimation : réflexion et
+    secondes demandes). Relecture contre les faits : superlatifs exacts
+    (point culminant de 1978/4 et 1978/6, seule côte de 1978/3 et 1978/9),
+    aucun nombre ni lieu inventé. Défauts : « Le 1 juillet » (date des
+    faits sans « 1er », 1978/2) et « contre-la-montre » pour le contre-la-
+    montre par équipes de 1978/4 (les faits ne distinguent pas les deux).
+  - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
+    1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
+    attente de décision (montant 3,6 fois supérieur à l'estimation sur
+    laquelle l'échantillon avait été décidé).
 - [x] 41.10 Points juridiques (§ 5 de l'étude, PR #655) dans `NOTICE.md` et sur le
   site : mention ASO, citation des profils sans republier les images,
   conditions BRouter et OSRM.
