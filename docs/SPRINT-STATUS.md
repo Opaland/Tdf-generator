@@ -4062,8 +4062,34 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   identifiants instables, seuil non testé) ; vérification des tests :
   34 mutations, 6 survivantes tuées par des tests ajoutés.
 - [ ] 41.9 Récits Claude : échantillon de 10 étapes curées (`--dry-run`,
-  coût mesuré), puis lot complet si l'échantillon est conforme — bloqué
-  tant que la clé `ANTHROPIC_API_KEY` n'est pas fournie.
+  coût mesuré), puis lot complet si l'échantillon est conforme. Le secret
+  de dépôt `ANTHROPIC_API_KEY` est posé par l'utilisateur (02/12/2026,
+  clé dédiée à limite de dépense) ; la clé ne vit que dans les Actions.
+  - [ ] 41.9a Workflow manuel `recits.yml` (critères déclarés le
+    02/12/2026, issue #668) :
+    - déclenché seulement à la main (`workflow_dispatch`), jamais sur un
+      push, une PR ou un horaire ;
+    - essai à blanc par défaut ; le secret n'entre que dans l'étape du
+      lancement réel, jamais dans l'essai à blanc ni dans `npm ci` ;
+    - cibles et limite passées par variables d'environnement, validées
+      (années ou année/étape, limite de 1 à 50) avant tout appel — aucune
+      interpolation `${{ inputs.* }}` dans un script ;
+    - un lancement réel pousse `stage_narratives.json` sur une branche
+      `recits/lancement-<run>-<essai>` (jamais `main`) et écrit la dépense
+      dans le résumé du job ; la fusion passe par une PR et la CI ;
+    - un test lit le workflow et vérifie ces quatre points.
+    Relecture adverse : 4 trouvailles corrigées — `| tee` sans pipefail
+    masquait l'échec du script (`shell: bash`) ; récits payés perdus si le
+    push échouait, et push refusé au « Re-run » (artefact en `always()`,
+    job `pousser` séparé, essai dans le nom de branche) ; jeton en écriture
+    présent pendant `npm ci` (job de rédaction en lecture seule,
+    `persist-credentials: false`) ; test trop permissif (13 mutations
+    rejouées, toutes tuées).
+  - [ ] 41.9b Échantillon réel de 10 étapes (1978/1a → 1978/9) : essai à
+    blanc local mesuré le 02/12/2026 à ≈ 0,14 $ hors réflexion ; lancement
+    réel par l'utilisateur depuis l'onglet Actions (le proxy de cette
+    session refuse l'API Actions), récits relus avant la PR.
+  - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme.
 - [x] 41.10 Points juridiques (§ 5 de l'étude, PR #655) dans `NOTICE.md` et sur le
   site : mention ASO, citation des profils sans republier les images,
   conditions BRouter et OSRM.

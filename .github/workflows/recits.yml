@@ -1,0 +1,143 @@
+name: Récits Claude (lancement manuel)
+
+# Story 41.9 : rédige les récits d'étapes (scripts/generate-recits.js) avec la
+# clé du dépôt, que seul ce workflow voit. Lancement à la main uniquement,
+# depuis l'onglet Actions : l'appel réel est payant.
+#
+# - Essai à blanc par défaut : faits et coût estimé, aucun appel, aucun secret.
+# - Job « rédiger » en lecture seule, sans jeton persisté (persist-credentials
+#   false) : ni npm ci ni le SDK ne peuvent écrire dans le dépôt. Le secret
+#   n'entre que dans l'étape du lancement réel. Le résultat part en artefact,
+#   même sur échec (récits déjà payés).
+# - Job « pousser » (seul en écriture) : pousse stage_narratives.json sur une
+#   branche recits/lancement-<run>-<essai>, jamais main ; la fusion passe par
+#   une PR et la CI.
+# - Les entrées passent par l'environnement et sont validées avant tout
+#   appel : jamais d'interpolation d'entrée dans un script (injection).
+
+on:
+  workflow_dispatch:
+    inputs:
+      cibles:
+        description: "Années ou année/étape, séparées par des espaces (ex. 1978 ou 1978/1a 1978/2)"
+        required: true
+        default: '1978'
+      limite:
+        description: 'Nombre maximal de récits rédigés (1 à 50)'
+        required: true
+        default: '10'
+      essai_a_blanc:
+        description: 'Essai à blanc (aucun appel facturé)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recits
+  cancel-in-progress: false
+
+defaults:
+  run:
+    # bash explicite : -o pipefail, sinon « | tee » masque l'échec du script.
+    shell: bash
+
+jobs:
+  rediger:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CIBLES: ${{ inputs.cibles }}
+      LIMITE: ${{ inputs.limite }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer
+        run: npm ci
+      - name: Valider les entrées
+        run: |
+          # [[ =~ ]] porte sur la chaîne entière (grep, lui, accepterait
+          # une première ligne valide suivie d'une seconde quelconque).
+          motif='^[0-9]{4}(/[0-9A-Za-z]{1,4})?( [0-9]{4}(/[0-9A-Za-z]{1,4})?){0,29}$'
+          if ! [[ "$CIBLES" =~ $motif ]]; then
+            echo "::error::cibles invalides (années ou année/étape séparées par des espaces)"; exit 1
+          fi
+          if ! [[ "$LIMITE" =~ ^[1-9][0-9]?$ ]] || (( LIMITE > 50 )); then
+            echo "::error::limite invalide (entier de 1 à 50)"; exit 1
+          fi
+      - name: Essai à blanc
+        if: ${{ inputs.essai_a_blanc }}
+        run: |
+          # shellcheck disable=SC2086 # découpage voulu : une cible par mot
+          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" --dry-run | tee journal.txt
+      - name: Lancement réel (payant)
+        if: ${{ !inputs.essai_a_blanc }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # shellcheck disable=SC2086 # découpage voulu : une cible par mot
+          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" 2>&1 | tee journal.txt
+      - name: Conserver les récits rédigés
+        if: ${{ always() && !inputs.essai_a_blanc }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: recits
+          path: |
+            pipeline/data/stage_narratives.json
+            journal.txt
+          if-no-files-found: ignore
+      - name: Résumé
+        if: ${{ always() }}
+        run: |
+          {
+            echo '## Récits Claude'
+            echo
+            echo '```'
+            cat journal.txt 2>/dev/null || echo '(pas de journal)'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  pousser:
+    needs: rediger
+    # Aussi après un échec partiel : les récits déjà vérifiés sont payés.
+    if: ${{ !cancelled() && !inputs.essai_a_blanc }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CIBLES: ${{ inputs.cibles }}
+      LIMITE: ${{ inputs.limite }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Récupérer les récits
+        # Pas d'artefact si « rédiger » a échoué avant d'écrire : rien à pousser.
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: recits
+          path: artefact
+      - name: Pousser les récits sur une branche de travail
+        run: |
+          if [ ! -f artefact/pipeline/data/stage_narratives.json ]; then
+            echo "Aucun fichier de récits."; exit 0
+          fi
+          cp artefact/pipeline/data/stage_narratives.json pipeline/data/stage_narratives.json
+          if git diff --quiet -- pipeline/data/stage_narratives.json; then
+            echo "Aucun récit nouveau."; exit 0
+          fi
+          # L'essai fait partie du nom : un « Re-run » garde le même GITHUB_RUN_ID.
+          branche="recits/lancement-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branche"
+          git add pipeline/data/stage_narratives.json
+          git commit -m "Récits Claude : lancement ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} (${CIBLES}, limite ${LIMITE})"
+          git push origin "$branche"
+          echo "Branche poussée : $branche" >> "$GITHUB_STEP_SUMMARY"

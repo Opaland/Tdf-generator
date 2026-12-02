@@ -220,6 +220,14 @@ node scripts/generate-recits.js 1978 --dry-run      # faits et coût estimé, au
 ANTHROPIC_API_KEY=… node scripts/generate-recits.js 1978/14 --limit 10
 ```
 
+Sans clé sur sa machine, le workflow manuel **Récits Claude**
+(`.github/workflows/recits.yml`, onglet Actions › Run workflow) lance le
+même script avec le secret de dépôt `ANTHROPIC_API_KEY` : essai à blanc
+par défaut, cibles validées, limite de 1 à 50. La rédaction tourne en
+lecture seule ; un second job pousse `stage_narratives.json` sur une branche
+`recits/lancement-<run>-<essai>`, jamais sur `main` : les récits se relisent
+dans une PR avant d'entrer.
+
 | Variable | Rôle |
 |---|---|
 | `ANTHROPIC_API_KEY` | clé de l'API Claude (console.anthropic.com, service payant ; fixer une limite de dépense dans la console). Lue par le script seulement. |
