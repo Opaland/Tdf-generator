@@ -16,24 +16,7 @@ const assert = require('node:assert');
 const recits = require('../pipeline/recits');
 const { main } = require('../scripts/generate-recits');
 
-/** Double du client du SDK : rend les réponses données dans l'ordre et garde
- * les paramètres de chaque appel. */
-function fakeClient(responses) {
-  const calls = [];
-  return {
-    calls,
-    beta: {
-      messages: {
-        create: async (params) => {
-          calls.push(JSON.parse(JSON.stringify(params)));
-          const r = responses[calls.length - 1];
-          if (!r) throw new Error('appel inattendu');
-          return r;
-        },
-      },
-    },
-  };
-}
+const { fauxClient: fakeClient } = require('./helpers/fauxClaude');
 const reply = (text, extra = {}) => ({
   model: 'claude-opus-5-5',
   stop_reason: 'end_turn',
@@ -156,21 +139,15 @@ test('writeNarrative : un texte tronqué (max_tokens) n\'est jamais accepté tel
   assert.strictEqual(r.attempts, 2);
 });
 
-test('script : --dry-run n\'appelle rien et n\'écrit rien ; sans clé il refuse de partir', async () => {
+test('script : --dry-run n\'appelle rien et n\'écrit rien ; sous les tests, aucun vrai client', async () => {
   const file = path.join(os.tmpdir(), `recits-dry-${process.pid}.json`);
   const logs = [];
   const r = await main(['1978/14', '--dry-run'], { file, log: (l) => logs.push(l) });
   assert.strictEqual(r.done, 1);
   assert.ok(!fs.existsSync(file));
-  const saved = { k: process.env.ANTHROPIC_API_KEY, t: process.env.ANTHROPIC_AUTH_TOKEN };
-  delete process.env.ANTHROPIC_API_KEY;
-  delete process.env.ANTHROPIC_AUTH_TOKEN;
-  try {
-    await assert.rejects(main(['1978/14'], { file, log: () => {} }), /aucune clé/);
-  } finally {
-    if (saved.k !== undefined) process.env.ANTHROPIC_API_KEY = saved.k;
-    if (saved.t !== undefined) process.env.ANTHROPIC_AUTH_TOKEN = saved.t;
-  }
+  // Sans double injecté, le script demande un vrai client : la passerelle
+  // le refuse sous node --test, clé présente ou non (harnais, #689).
+  await assert.rejects(main(['1978/14'], { file, log: () => {} }), (e) => e.code === 'HARNAIS');
 });
 
 test('script : récit vérifié stocké avec son empreinte ; écarté sinon ; --limit respecté ; à jour ignoré', async () => {

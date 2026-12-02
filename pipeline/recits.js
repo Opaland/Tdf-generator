@@ -22,6 +22,7 @@ const NARRATIVES_FILE = path.join(DATA_DIR, 'stage_narratives.json');
 /** Modèle par défaut : Claude Opus 5.5 ; ETAPEFORGE_RECITS_MODEL le change
  * (choix du propriétaire, story 41.2), lu par le script seulement. */
 const DEFAULT_MODEL = 'claude-opus-5-5';
+const claude = require('./claude');
 
 /** Tarifs publics en $ par million de jetons (entrée, sortie), d'après la
  * table des modèles de la référence de l'API Claude (en cache au 03/11/2026,
@@ -252,10 +253,6 @@ Règles strictes :
 - Choisis les passages marquants (départ, arrivée, cols et côtes avec leur altitude et leur catégorie) ; ne recopie pas la liste entière.
 - 120 à 200 mots, deux ou trois paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
 
-function textOf(content) {
-  return (content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
-}
-
 function costUsd(model, usage) {
   const p = PRICES[model];
   if (!p) return null;
@@ -266,47 +263,34 @@ function costUsd(model, usage) {
  * double de test exposant beta.messages.create). Rend { text, model,
  * usage, cost_usd, attempts } si le texte passe la vérification, sinon
  * lève une erreur `code: 'UNVERIFIED'` (ou 'REFUSAL'). */
-async function writeNarrative(client, facts, { model = DEFAULT_MODEL, effort = 'medium' } = {}) {
-  const messages = [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }];
-  const usage = { input_tokens: 0, output_tokens: 0 };
-  let last = null;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const res = await client.beta.messages.create({
-      model,
-      max_tokens: 16000,
-      system: SYSTEM,
-      messages,
-      output_config: { effort },
-      // Repli côté serveur sur un refus de classifieur (sinon la demande
-      // s'arrête) : forme « default », sans liste de modèles à entretenir.
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+async function writeNarrative(client, facts, { model = DEFAULT_MODEL, effort = 'medium', budget = null } = {}) {
+  // Passerelle unique (harnais, AGENTS.md règle 17) : vérification
+  // obligatoire, seconde demande avec les écarts, motifs de rejet rendus.
+  try {
+    return await claude.rediger(client, {
+      params: {
+        model,
+        max_tokens: 16000,
+        system: SYSTEM,
+        output_config: { effort },
+        // Repli côté serveur sur un refus de classifieur (sinon la demande
+        // s'arrête) : forme « default », sans liste de modèles à entretenir.
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+      },
+      messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
+      verifier: (text) => {
+        const v = verifyNarrative(text, facts);
+        return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
+      },
+      relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris le récit entier sans eux, en respectant toutes les règles.`,
+      cout: (usage) => costUsd(model, usage),
+      budget,
     });
-    usage.input_tokens += (res.usage && res.usage.input_tokens) || 0;
-    usage.output_tokens += (res.usage && res.usage.output_tokens) || 0;
-    if (res.stop_reason === 'refusal') {
-      const err = new Error(`refus du modèle${res.stop_details && res.stop_details.category ? ` (${res.stop_details.category})` : ''}`);
-      err.code = 'REFUSAL';
-      throw err;
-    }
-    const text = textOf(res.content);
-    const v = verifyNarrative(text, facts);
-    last = { text, v, model: res.model || model };
-    if (v.ok && text && res.stop_reason !== 'max_tokens') {
-      return { text, model: last.model, usage, cost_usd: costUsd(model, usage), attempts: attempt };
-    }
-    // Seconde demande : le contenu entier de la réponse est renvoyé tel quel
-    // (blocs de réflexion compris), puis la liste des écarts.
-    messages.push({ role: 'assistant', content: res.content });
-    messages.push({
-      role: 'user',
-      content: `Ce texte contient des éléments absents des faits : ${[...v.nombres, ...v.noms].join(', ') || 'texte vide ou tronqué'}. Réécris le récit entier sans eux, en respectant toutes les règles.`,
-    });
+  } catch (err) {
+    if (err.code === 'UNVERIFIED') err.message = err.message.replace('texte non vérifié', 'récit non vérifié');
+    throw err;
   }
-  const err = new Error(`récit non vérifié après 2 demandes : ${[...last.v.nombres, ...last.v.noms].join(', ')}`);
-  err.code = 'UNVERIFIED';
-  err.usage = usage;
-  throw err;
 }
 
 // --- Stockage -----------------------------------------------------------

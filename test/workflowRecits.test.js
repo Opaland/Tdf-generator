@@ -94,11 +94,11 @@ test('la validation des entrées précède tout lancement', () => {
   assert.ok(v >= 0 && v < noms.indexOf('Essai à blanc') && v < noms.indexOf('Lancement réel (payant)'));
 });
 
-test('validation : refuse ce qui n\'est pas année ou année/étape, limite de 1 à 50', () => {
+test('validation : refuse ce qui n\'est pas année ou année/étape, limite de 1 à 50, plafond de 0 à 20 $', () => {
   const script = etape(job('rediger'), 'Valider les entrées').split(/\n {8}run: \|\n/)[1].replace(/^ {10}/gm, '');
-  const essai = (CIBLES, LIMITE) => {
+  const essai = (CIBLES, LIMITE, PLAFOND = '2') => {
     try {
-      execFileSync('bash', ['-e', '-c', script], { env: { PATH: process.env.PATH, CIBLES, LIMITE }, stdio: 'pipe' });
+      execFileSync('bash', ['-e', '-c', script], { env: { PATH: process.env.PATH, CIBLES, LIMITE, PLAFOND }, stdio: 'pipe' });
       return true;
     } catch {
       return false;
@@ -112,6 +112,17 @@ test('validation : refuse ce qui n\'est pas année ou année/étape, limite de 1
   assert.strictEqual(essai('1978', '51'), false);
   assert.strictEqual(essai('1978', '0'), false);
   assert.strictEqual(essai('1978', 'a[$(id)]'), false, 'évaluation arithmétique');
+  // Plafond de dépense (harnais, #689).
+  assert.strictEqual(essai('1978', '10', '0.5'), true);
+  assert.strictEqual(essai('1978', '10', '20'), true);
+  assert.strictEqual(essai('1978', '10', '20.01'), false);
+  assert.strictEqual(essai('1978', '10', '0'), false);
+  assert.strictEqual(essai('1978', '10', '2;id'), false);
+  assert.strictEqual(essai('1978', '10', '2\n3'), false);
+});
+
+test('le plafond de dépense est passé aux deux lancements', () => {
+  for (const nom of ['Essai à blanc', 'Lancement réel']) assert.match(etape(job('rediger'), nom), /--plafond "\$PLAFOND"/);
 });
 
 test('récits payés conservés même sur échec, puis poussés sur une branche de travail', () => {

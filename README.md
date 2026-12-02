@@ -217,7 +217,7 @@ faits :
 
 ```bash
 node scripts/generate-recits.js 1978 --dry-run      # faits et coût estimé, aucun appel
-ANTHROPIC_API_KEY=… node scripts/generate-recits.js 1978/14 --limit 10
+ETAPEFORGE_CLAUDE_REEL=1 ANTHROPIC_API_KEY=… node scripts/generate-recits.js 1978/14 --limit 10 --plafond 2
 ```
 
 Sans clé sur sa machine, le workflow manuel **Récits Claude**
@@ -232,6 +232,19 @@ dans une PR avant d'entrer.
 |---|---|
 | `ANTHROPIC_API_KEY` | clé de l'API Claude (console.anthropic.com, service payant ; fixer une limite de dépense dans la console). Lue par le script seulement. |
 | `ETAPEFORGE_RECITS_MODEL` | modèle, `claude-opus-5-5` par défaut. |
+| `ETAPEFORGE_CLAUDE_REEL` | `1` : accord explicite d'appel payant, exigé en plus de la clé (jamais posé par les tests). |
+| `ETAPEFORGE_CLAUDE_COUPE` | `1` coupe tout appel à Claude, scripts et routes serveur (interrupteur d'urgence). |
+
+Tout appel à Claude passe par `pipeline/claude.js` (règle 17 d'`AGENTS.md`,
+vérifiée par `test/harnaisClaude.test.js`).
+
+En plus de la limite de dépense de la console Anthropic, le code impose
+d'autres protections :
+- un plafond par lancement (`--plafond`, 2 $ par défaut) ;
+- pour une route serveur, un plafond par jour conservé sur disque et une
+  limite d'appels par IP et par utilisateur, avec un blocage qui double à
+  chaque récidive ;
+- un disjoncteur global, si une rafale arrive de plusieurs adresses.
 
 ## Garde-fous et qualité
 

@@ -4097,6 +4097,39 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     aucun nombre ni lieu inventé. Défauts : « Le 1 juillet » (date des
     faits sans « 1er », 1978/2) et « contre-la-montre » pour le contre-la-
     montre par équipes de 1978/4 (les faits ne distinguent pas les deux).
+  - [x] 41.9d Harnais global des appels à Claude et des clés (issue #689,
+    demande de Cédric du 02/12/2026, protections de dépense et contre
+    l'abus en plus de la limite de la console Anthropic). Critères :
+    - passerelle unique `pipeline/claude.js` : seule à charger le SDK, lire
+      la clé, appeler l'API ; délai d'abandon et reprises fixés ; aucun
+      vrai client sous `node --test` ; vérificateur obligatoire ; motifs de
+      rejet rendus ; plafond par lancement (`--plafond`, workflow compris) ;
+    - `Garde` pour toute route serveur : plafond du jour persistant, limite
+      par IP et par utilisateur, blocage progressif, disjoncteur global,
+      interrupteur `ETAPEFORGE_CLAUDE_COUPE=1` ;
+    - `test/harnaisClaude.test.js` appliqué à tout le dépôt (code, pages,
+      workflows), double commun `test/helpers/fauxClaude.js`, règle 17
+      d'`AGENTS.md`.
+    Relecture adverse : 11 trouvailles corrigées.
+    - Le refus sous les tests reposait sur `NODE_TEST_CONTEXT`, absent sans
+      isolation : l'accord explicite `ETAPEFORGE_CLAUDE_REEL=1` est
+      désormais exigé.
+    - Le budget était muet sur un coût inconnu et pouvait être crevé par
+      une seule demande : refus du coût inconnu, coût maximal prévu.
+    - La dépense d'un arrêt pour budget n'était pas comptée.
+    - Un appelant anonyme échappait aux limites et la mémoire n'était
+      jamais purgée : refus de l'anonyme, ménage, récidive oubliée.
+    - Le registre se perdait entre processus, s'ouvrait sur un fichier
+      illisible et était effacé par un recul d'horloge : fichier
+      temporaire unique, relecture à chaque décision, refus, fusion des
+      jours, réservation.
+    - Contournements des motifs (import dynamique, autres paquets, CLI) ;
+      détection du chargement de la passerelle ; contrôles des workflows
+      (`secrets: inherit`, découpe des jobs, permissions exactes) ;
+      l'interrupteur n'arrêtait pas les scripts.
+    - Deux mutants survivaient.
+    9 mutations rejouées, toutes tuées. Limite documentée : deux débits
+    strictement simultanés de deux processus peuvent se recouvrir.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur
