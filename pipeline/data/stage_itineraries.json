@@ -103374,18 +103374,14 @@
        "confidence": "non-place"
       },
       {
-       "label": "Carrefour D.937/D.18",
+       "label": "Carrefour D.937/D.18 (Loucrup)",
        "km": 79,
        "kind": "lieu-dit",
-       "note": "542 m imprimés ; imprimé CARR D. 937/D. 18 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
-      },
-      {
-       "label": "Loucrup",
-       "km": 81,
-       "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé LOUCROUP ; aucun km imprimé (graduation 80) ; colonne remesurée ≈ 79,1 au zoom, vraisemblablement la 2e ligne de l'étiquette « CARR. D.937/D.18 », au km 79 imprimé sous elle (02/12/2026) : non placé, nom sans km (règle 4)"
+       "note": "542 m imprimés ; imprimé CARR D. 937/D. 18 ; étiquette sur deux lignes « 542 m CARR D. 937/D. 18 / LOUCROUP », un seul point : l'entrée « Loucrup » du km 81, transcrite comme un second nom, est supprimée ; croisement D 937 × D 18 retrouvé dans la BD TOPO, MNT 526 m pour 542 (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 43.11791,
+       "lon": 0.07044,
+       "how": "bdtopo"
       },
       {
        "label": "Escoubès-Pouts",
@@ -103481,7 +103477,7 @@
        "label": "La Herrère",
        "km": 140,
        "kind": "lieu-dit",
-       "note": "imprimé LA HERRERE ; aucun km imprimé (graduation 140) ; limite Hautes-Pyrénées/Pyrénées-Atlantiques ; colonne remesurée ≈ 140,2 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; lieu-dit La Herrère trouvé par le géocodeur (43,0336 N), mais à 6,2 km à vol d'oiseau d'Arthez-d'Asson pour 5 au profil (règle 11 ; pas de mairie d'Arthez-d'Asson dans Nominatim) (02/12/2026) : non placé",
+       "note": "imprimé LA HERRERE ; aucun km imprimé (graduation 140) ; limite Hautes-Pyrénées/Pyrénées-Atlantiques ; colonne remesurée ≈ 140,2 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; le hameau existe (Nominatim, 43,0336 N, Ferrières), mais au km 140 il serait à 6,2 km à vol d'oiseau d'Arthez-d'Asson (église) pour 5 au profil et à 2,5 de Ferrières pour 5,5 : le km de la graduation contredit la géographie, non placé (règle 11) (audit Mireille, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -103573,7 +103569,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -104784,7 +104780,7 @@
        "km": 59.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 60); colonne mesurée vers 59.5 à l'échelle ; colonne remesurée ≈ 60,0 au zoom, à 0,0 km de la graduation la plus proche (02/12/2026) : non placé, nom sans km (règle 4)"
+       "note": "aucun km imprimé (graduation 60); colonne remesurée ≈ 60,0 au zoom (02/12/2026), sur la graduation 60, mais le « 61,5 » imprimé à cheval sous la colonne revient plus vraisemblablement au Carrefour N.30/D.34B voisin (8 noms pour 6 km) : attribution douteuse, non placé (règle 4)"
       },
       {
        "label": "Carrefour N.30/D.34B",
@@ -105028,7 +105024,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Amiens → Querrieu 10,9 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25). Hem → Roubaix 5,4 km routés pour 9 : arrivée au centre de Roubaix (ancre stage_towns), arrivée réelle non située.",
+     "note": "Départ : Amiens → Querrieu 10,9 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25). Hem → Roubaix 5,4 km routés pour 9 : arrivée au centre de Roubaix (ancre stage_towns), arrivée réelle non située. Hors tolérance (−5,6 %) depuis que le carrefour D.929/D.119 est placé (règle 4, 02/12/2026 ; il corrigeait Lahoussoye → Albert, 16,2 km en ligne droite pour 13) : en voiture, l'étape fait 196,2 km pour 194 (+1,1 %) ; le routeur vélo coupe par de petites routes de la Pévèle et du Valenciennois (Orchies → Nomain 3,7 km pour 6,5, 4,5 en voiture ; Bouvignies → Orchies 6,1 pour 8, 6,8 en voiture), et Hélesmes → Wandignies (6,5 pour 8,5) et Bachy → Camphin (6,4 pour 8) restent courts même en voiture : cause non établie pour ces deux tronçons (audit Mireille).",
      "route_check": {
       "routed_km": 183.1,
       "profile_km": 194,
@@ -106034,7 +106030,7 @@
        "label": "La Chaux-de-Fonds",
        "km": 90,
        "kind": "ville",
-       "note": "992 m imprimés ; imprimé LA CHAUX-DE-FONDS; aucun km imprimé (graduation 90); altitude peu lisible (992 ou 982) ; colonne remesurée ≈ 90,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; ville de La Chaux-de-Fonds (relation communale, centre-ville) au lieu du centroïde du district, MNT 990 m pour 992 imprimés (02/12/2026)",
+       "note": "992 m imprimés ; imprimé LA CHAUX-DE-FONDS; aucun km imprimé (graduation 90); altitude peu lisible (992 ou 982) ; colonne remesurée ≈ 90,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; ville de La Chaux-de-Fonds (relation communale, centre-ville) au lieu du centroïde du district, MNT 997 m (EU-DEM) pour 992 imprimés (02/12/2026)",
        "lat": 47.10313,
        "lon": 6.83258,
        "how": "nominatim",
@@ -107066,15 +107062,11 @@
        "label": "La Mure (près)",
        "km": 59.5,
        "kind": "lieu-dit",
-       "note": "863 m imprimés ; imprimé PRES LA MURE ; « près de » La Mure, lieu non précisé ; point de 2026/18 ; non placé : le bourg de La Mure donnait un aller-retour de 1,7 km vers Siévoz ; « près » sans lieu précis (règles 5 et 9)",
-       "confidence": "non-place"
-      },
-      {
-       "label": "Carrefour D 114 / D 26",
-       "km": 63,
-       "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 60) ; imprimé CARREFOUR D. 114/D. 26 ; pas de trait propre visible, vraisemblablement au même point que Siévoz (65,5) ; colonne remesurée ≈ 59,6 au zoom, 2e ligne de l'étiquette « 863 m PRÈS LA MURE », au km 59,5 imprimé sous elle (02/12/2026) : non placé, nom sans km (règle 4)"
+       "note": "863 m imprimés ; imprimé PRES LA MURE ; « près de » La Mure, lieu non précisé ; point de 2026/18 ; étiquette sur deux lignes « 863 m PRÈS LA MURE / CARREFOUR D. 114/D. 26 », un seul point (l'entrée du km 63 est supprimée) : croisement D 114 × D 26 retrouvé dans la BD TOPO, MNT 860 m pour 863 (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 44.91385,
+       "lon": 5.80001,
+       "how": "bdtopo"
       },
       {
        "label": "Siévoz",
@@ -107189,13 +107181,13 @@
      ],
      "note": "Étape en boucle L'Alpe d'Huez → L'Alpe d'Huez ; le profil commence à 719 m, au Bourg-d'Oisans (descente initiale vraisemblablement non comptée, hypothèse). Départ : L'Alpe d'Huez → La Paute 5,1 km à vol d'oiseau pour 2,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 111.5,
+      "routed_km": 114.5,
       "profile_km": 117,
-      "delta_pct": -4.7,
+      "delta_pct": -2.1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -108115,8 +108107,11 @@
        "label": "Carrefour de Saint-Broing-les-Moines",
        "km": 50,
        "kind": "lieu-dit",
-       "note": "453 m imprimés ; aucun km imprimé (graduation 50) ; imprimé CARR ST-BROING-LES-M(OINES) ; sommet de bosse ; colonne remesurée ≈ 50,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
-       "confidence": "non-place"
+       "note": "453 m imprimés ; aucun km imprimé (graduation 50) ; imprimé CARR ST-BROING-LES-M(OINES) ; sommet de bosse ; colonne remesurée ≈ 50,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; croisement D 996 × D 121, la route de Saint-Broing-les-Moines, retrouvé dans la BD TOPO (MNT 445 m pour 453) : vraisemblablement le carrefour imprimé (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 47.688623,
+       "lon": 4.849229,
+       "how": "bdtopo"
       },
       {
        "label": "Châtellot (près)",
@@ -108322,7 +108317,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -108558,7 +108553,7 @@
        "label": "Carrefour D 406 / N 371",
        "km": 170,
        "kind": "lieu-dit",
-       "note": "110 m imprimés ; aucun km imprimé (graduation 170) ; imprimé CARREFOUR D. 406/N. 371 ; colonne remesurée ≈ 170,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; aucun croisement D 406 × N 371 dans la BD TOPO entre Jossigny et Malnoue (N 371 renumérotée) (02/12/2026) : non placé",
+       "note": "110 m imprimés ; aucun km imprimé (graduation 170) ; imprimé CARREFOUR D. 406/N. 371 ; colonne remesurée ≈ 170,0 au zoom, aucun km imprimé dessous (02/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; aucun croisement D 406 × N 371 dans la BD TOPO entre Jossigny et Malnoue ; candidat : D 406 × D 471 (48,8273 N, 2,6807 E ; 108 m pour 110 imprimés, 5,5 km de Jossigny pour 5,5), si la D 471 est l'ancienne N 371, ce qui n'est pas sourcé : non placé (audit Mireille, 02/12/2026)",
        "confidence": "non-place"
       },
       {
