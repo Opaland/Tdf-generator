@@ -410,6 +410,11 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 02/12 : **1960 verte** à la tentative 1/10 (bloquants de
+      l'audit corrigés ; écarts restants en issue #665) ; règle 4 précisée
+      rejouée sur 1979 (PR #664, restes en issue #663). Édition prévue le
+      03/12 : **1959**, tentative 1/10 (vérifier d'abord la source,
+      `1957_1966/1959/`) ; règle 4 : 1980.
     - État au 01/12 : **1961 verte** à la tentative 1/10 (bloquants de
       l'audit corrigés ; écarts restants en issue #651) ; règle 4 précisée
       rejouée sur 1978 (PR #648) ; CI rouge sur `npm audit` (alerte
@@ -2183,6 +2188,30 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
+- [x] Édition 1960 (routine quotidienne du 02/12/2026, tentative 1/10) :
+  aucune étape de 1960 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1960/60_<N>.jpg`) ; 22 fichiers (`60_1`
+  = 1a, 1b, 2 à 21), même format que 1961 (468 px de large, km en italique
+  sous l'axe ; 19, contre-la-montre Pontarlier → Besançon, à 450 px). 1b
+  (contre-la-montre de Bruxelles) n'est qu'un plan du circuit : étape non
+  contrôlable, comme 1962/2b.
+  Critères d'acceptation : ceux de 1961 ; la règle 4 précisée ne s'étend
+  à 1960 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; clés d'étape vérifiées contre `stage_towns.json` (étape
+  1 scindée en 1a et 1b) ; `npm test` lancé dans le worktree avant chaque
+  commit ; audit Mireille avant la PR, écarts restants en issue.
+  Fait : 21 étapes (1b, plan du circuit sans profil ni km, non
+  transcrite), 593 points dont 525 placés ; règle 4 précisée étendue à
+  1960 (2 km imprimés multiples de 10 sur 493, une arrivée sur la
+  dernière graduation et un « 210ᵏ » imprimé, 24 multiples de 5) ;
+  17 étapes dans la tolérance, 4 hors tolérance avec cause notée
+  (3, 4, 8, 10), 0 tronçon en voiture ; départs réels notés (règle
+  25 : Hellemmes, Atomium, départs fictifs) ; arrivées au Parc des
+  Princes, à Venoix, à Beaublanc, au parc Lescure, à Malo-les-Bains et en
+  ville haute de Briançon ; 8 bloquants de l'audit Mireille corrigés
+  (Courcouronnes, Donnemarie, Beychac, Baisieux, Noyelles, Atomium,
+  Grange au Rez, Saint-Bernard-du-Touvet) et Rouville lu pour
+  « BOUVILLE » ; écarts restants en issue #665.
 - [x] Édition 1961 (routine quotidienne du 01/12/2026, tentative 1/10) :
   aucune étape de 1961 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1961/61_<N>.jpg`) ; 22 fichiers (1a,
