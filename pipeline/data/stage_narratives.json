@@ -1,4 +1,115 @@
 {
  "_notes": "Récits d'étapes rédigés par Claude à partir des faits curés (pipeline/recits.js) ; chaque nombre et chaque nom propre vérifié contre les faits ; facts_hash : empreinte des faits au moment de la rédaction (un récit dont les faits ont changé n'est plus affiché).",
- "narratives": {}
+ "narratives": {
+  "1978": {
+   "2": {
+    "text": "Le 1 juillet 1978, l'étape 2 du Tour de France quitte Bruxelles, à 55 mètres d'altitude, pour rejoindre Saint-Amand-les-Eaux au terme de 199 km selon le profil. Le parcours file vers Groenendaal, au km 6, puis traverse Genval, Lasne et Genappe avant d'atteindre Nivelles au km 39. Après Croiseau, à 136 mètres, la route passe par Ronquières puis monte à Henripont, à 160 mètres, avant de gagner Soignies, Lens et Ath, à 32 mètres au km 88,5.\n\nLa suite emprunte un terrain plus vallonné. Après Flobecq, la course monte au Carrefour Houppeberg, à 145 mètres, puis à Louise-Marie, à 150 mètres au km 115, avant de redescendre sur Ronse. La route aborde alors les côtes répertoriées : le Mont de la Croix, en 4e catégorie, à 110 mètres au km 123, puis, après Berchem, le Mont de l'Enclus, lui aussi en 4e catégorie et à 110 mètres.\n\nLa fin d'étape traverse Anseroeul, Mourcourt et Tournai, au km 159,5, puis Lesdain et Laplaigne. Par Château-l'Abbaye et Bruille-Saint-Amand, elle rejoint l'arrivée de Saint-Amand-les-Eaux, à 35 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:28:05.418Z",
+    "facts_hash": "75cc59124e2942ca",
+    "usage": {
+     "input_tokens": 5648,
+     "output_tokens": 1956
+    },
+    "cost_usd": 0.06171,
+    "attempts": 2
+   },
+   "3": {
+    "text": "Le 2 juillet 1978, l'étape 3 relie Saint-Amand-les-Eaux à Saint-Germain-en-Laye. Le profil de l'étape annonce un parcours de 243,5 km. Le départ est donné à 17 m d'altitude. Le peloton traverse ensuite Wallers et Denain, puis rejoint Cambrai au km 39,5, à 75 m d'altitude.\n\nLa route s'élève vers Noyelles-sur-Escaut, à 120 m au km 48,5. Elle atteint ensuite Nurlu, à 150 m au km 72, avant de redescendre vers Péronne, à 54 m. Les coureurs enchaînent une longue traversée par Villers-Carbonnel et Fresnoy-lès-Roye. Ils passent à Montdidier au km 127,5, puis à Saint-Just-en-Chaussée au km 147,5.\n\nAprès Étouy et La Neuville-en-Hez survient la seule côte répertoriée sur le profil. La Côte de l'Escargot, classée en 4e catégorie, culmine à 161 m au km 167. La course redescend ensuite vers Angy, à 42 m au km 176, puis remonte à Neuilly-en-Thelle, à 130 m au km 191,5. Elle gagne Beaumont-sur-Oise au km 202 et traverse L'Isle-Adam et Méry-sur-Oise. Elle passe ensuite par Achères et Poissy, au km 235. L'arrivée est jugée à Saint-Germain-en-Laye, au km 243,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:28:21.999Z",
+    "facts_hash": "721c8bc785ecb8c0",
+    "usage": {
+     "input_tokens": 6560,
+     "output_tokens": 2020
+    },
+    "cost_usd": 0.06664,
+    "attempts": 2
+   },
+   "4": {
+    "text": "Le 3 juillet 1978, l'étape 4 du Tour de France 1978 relie Évreux à Caen sous la forme d'un contre-la-montre. Le profil de l'étape annonce 153 km. Au départ d'Évreux, à 65 m d'altitude, la route s'élève peu à peu vers Conches-en-Ouche, atteinte au km 18 à 144 m. Elle traverse ensuite La Vieille-Lyre, à 175 m au km 34.\n\nAprès Broglie, au km 54, le parcours touche son point le plus haut à Saint-Aubin-du-Thenney, à 198 m au km 57. Il redescend ensuite sur Orbec, à 120 m au km 65, et gagne Notre-Dame-de-Courson, à 113 m au km 77. Le profil signale la côte de Livarot, qui culmine à 70 m au km 88,5. La route file alors par Sainte-Marguerite-de-Viette et Boissey vers Saint-Pierre-sur-Dives, à 32 m au km 104.\n\nLe final remonte jusqu'à Cintheaux, à 103 m au km 123, puis gagne Fontenay-le-Marmion et Feuguerolles-Bully, à 90 m au km 139,5. Il plonge ensuite sur Louvigny, à 7 m au km 144,5. L'entrée du circuit de Caen se présente au km 148, et l'arrivée est jugée à Caen, à 8 m d'altitude, au km 153.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:28:37.266Z",
+    "facts_hash": "4b8dd59f6f8c4a26",
+    "usage": {
+     "input_tokens": 5083,
+     "output_tokens": 1838
+    },
+    "cost_usd": 0.05709,
+    "attempts": 2
+   },
+   "5": {
+    "text": "Le 4 juillet 1978, la 5e étape du Tour de France conduit les coureurs de Caen à Mazé-Montgeoffroy. Le profil de l'étape annonce 244 km. Le départ est donné à Caen, à 8 m d'altitude, et la route gagne Falaise au km 38.\n\nLe terrain devient ensuite plus accidenté. Après Putanges-Pont-Écrepin, la côte de Putanges culmine à 200 m au km 57,5, puis la côte de Rânes atteint 274 m au km 74,5, peu avant Joué-du-Bois, perché à 304 m. Au-delà de Pré-en-Pail, la côte des Avaloirs, classée en 4e catégorie, se présente au km 98,5. Le col de Saint-Sulpice suit au km 113,5, avant la côte de la Boissière, à 240 m au km 137,5, qui précède Sillé-le-Guillaume.\n\nLa seconde partie du parcours descend progressivement vers des terres plus basses. Les coureurs traversent Brûlon, Sablé-sur-Sarthe, à 28 m, puis Précigné au km 195 et Durtal au km 208. La côte de Beauvau, de 4e catégorie, s'élève à 85 m. Elle est la dernière côte répertoriée avant Jarzé, au km 222. Par Fontaine-Milon et Montgeoffroy, l'étape s'achève à Mazé-Montgeoffroy, à 23 m d'altitude, au km 244.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:28:55.091Z",
+    "facts_hash": "89a18e31469f590e",
+    "usage": {
+     "input_tokens": 6381,
+     "output_tokens": 1893
+    },
+    "cost_usd": 0.06338,
+    "attempts": 2
+   },
+   "6": {
+    "text": "Le 5 juillet 1978, l'étape 6 du Tour de France conduit le peloton de Mazé-Montgeoffroy à Poitiers, sur une distance de 162 km d'après le profil de l'étape. Le départ est donné à 29 m d'altitude, et la course gagne d'abord Les Rosiers-sur-Loire, au km 15. La route s'élève ensuite peu à peu vers Dénezé-sous-Doué puis Doué-la-Fontaine, atteinte au km 34 à 76 m, avant Les Verchers-sur-Layon, à 100 m.\n\nLe passage le plus marquant du parcours est la Côte d'Argenton, classée en 4e catégorie, dont le sommet est franchi au km 63 à 167 m d'altitude. Les coureurs rejoignent ensuite Bressuire, au km 79, qui constitue avec ses 184 m le point le plus élevé indiqué sur le profil. Le tracé se poursuit par Saint-Sauveur et Chiché, puis traverse Parthenay, à 172 m.\n\nLa dernière partie de l'étape mène les coureurs par La Ferrière-en-Parthenay, au km 123, puis par Chalandray, Ayron et Vouillé, au km 142. Après le lieu-dit Moulinet, l'arrivée est jugée à Poitiers, au km 162, à 116 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:29:06.354Z",
+    "facts_hash": "58a3ce89b88caa02",
+    "usage": {
+     "input_tokens": 1858,
+     "output_tokens": 1215
+    },
+    "cost_usd": 0.03173,
+    "attempts": 1
+   },
+   "7": {
+    "text": "Le 6 juillet 1978, l'étape 7 du Tour de France relie Poitiers à Bordeaux-Lac. Le profil de l'étape annonce 242 km. Le départ est donné à Poitiers, à 116 m d'altitude. La route file vers le sud par La Villedieu-du-Clain, au km 10,5, puis Gençay et Sommières-du-Clain, au km 32, à 157 m. Elle traverse ensuite Civray avant d'atteindre Ruffec au km 65.\n\nAprès Aigre, au km 87, le parcours propose sa première difficulté répertoriée : la Côte du Galiment, au km 89, culmine à 130 m et est classée en 4e catégorie. La route rejoint ensuite Rouillac, au km 102, puis redescend jusqu'à Châteauneuf-sur-Charente, au km 124,5, à 21 m. Elle remonte aussitôt vers la Côte du Montée, également de 4e catégorie, qui atteint 135 m. Un peu plus loin, la Côte d'Archiac, au km 148,5, s'élève à 111 m.\n\nLa fin de l'étape traverse Jonzac, au km 163,5, et Montendre, au km 181,5. Elle passe ensuite par Saint-André-de-Cubzac, au km 218,5, et Carbon-Blanc, au km 232. L'arrivée est jugée à Bordeaux-Lac, au km 242, à 5 m d'altitude seulement.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:29:24.342Z",
+    "facts_hash": "6a2b1c51c1f526ee",
+    "usage": {
+     "input_tokens": 6234,
+     "output_tokens": 1896
+    },
+    "cost_usd": 0.06286,
+    "attempts": 2
+   },
+   "8": {
+    "text": "Le 7 juillet 1978, l'étape 8 du Tour de France se court contre la montre, de Saint-Émilion à Sainte-Foy-la-Grande. Le profil de l'étape indique une longueur de 59,3 km. Le départ est donné à Saint-Émilion, à 23 m d'altitude, et le chrono s'élève aussitôt : dès le km 1, la côte de Saint-Émilion, classée en 4e catégorie, culmine à 100 m. La route redescend ensuite vers Saint-Laurent-des-Combes, au km 6, puis Saint-Étienne-de-Lisse, au km 9,5, à seulement 15 m.\n\nLe parcours remonte vers Saint-Genès-de-Castillon, à 99 m, puis traverse Puisseguin et Lussac avant d'atteindre Monbadon. Au km 30,5, le lieu-dit Saint-Cibard s'élève à 106 m. Après Villefranche-de-Lonchat, au km 37,5, la route aborde la côte de Carsac-de-Gurson, elle aussi en 4e catégorie, dont le sommet est à 100 m. Le tracé file ensuite vers Saint-Médard-de-Gurçon, au km 48,5, à 92 m.\n\nLa fin de l'effort est descendante : la route plonge vers Port-Sainte-Foy-et-Ponchapt, au km 57,5, à 18 m d'altitude, puis rejoint l'arrivée à Sainte-Foy-la-Grande, au km 59,3, à 20 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:29:40.838Z",
+    "facts_hash": "4ee74a31c23598e4",
+    "usage": {
+     "input_tokens": 4578,
+     "output_tokens": 1931
+    },
+    "cost_usd": 0.05693,
+    "attempts": 2
+   },
+   "9": {
+    "text": "Le 8 juillet 1978, la 9e étape du Tour de France relie Bordeaux à Biarritz sur 233 km, selon le profil de l'étape. Le départ est donné à Bordeaux, à 5 m d'altitude. Les coureurs passent par Villenave-d'Ornon, puis Léognan au km 5,5 et Saucats au km 13,5. La route traverse ensuite Hostens, au km 32,5 et à 80 m, avant Pissos au km 60,5 et Parentis-en-Born au km 84,5.\n\nLa deuxième moitié du parcours enchaîne les localités du Born et du Marensin : Mimizan au km 108,5, Lit-et-Mixe au km 130,5, Saint-Girons-en-Marensin au km 140,5, puis Léon et Moliets-et-Maâ au km 155,5. Après Vieux-Boucau-les-Bains, au km 163,5, se présente la seule difficulté répertoriée de la journée, la côte de Seignosse, classée en 4e catégorie au km 180,5. Le peloton atteint ensuite Seignosse, au km 184,5 et à 25 m.\n\nLe final passe par Saint-Vincent-de-Tyrosse au km 192 et par Saubrigues au km 198,5, à 50 m. La course rejoint ensuite Bayonne au km 221,5, au niveau de 5 m. Après La Négresse, l'arrivée est jugée à Biarritz, au km 233, à 40 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:29:50.814Z",
+    "facts_hash": "beb63242ae56275c",
+    "usage": {
+     "input_tokens": 2381,
+     "output_tokens": 1114
+    },
+    "cost_usd": 0.0318,
+    "attempts": 1
+   },
+   "1a": {
+    "text": "Le 30 juin 1978, l'étape 1a du Tour de France conduit les coureurs de Leiden à Sint Willebrord. Le profil de l'étape indique une distance de 135 km, sur un tracé qui ne comporte aucun col ni aucune côte répertoriés : les altitudes relevées restent très modestes du départ à l'arrivée.\n\nLe départ est donné à Leiden, à 18 m d'altitude. La route rejoint d'abord Den Haag, traversée au km 16 à seulement 10 m, puis Delft, atteinte au km 35 à 22 m. Le peloton passe ensuite par Rotterdam au km 54, à 13 m d'altitude, avant d'aborder la plus longue portion sans ville signalée sur le profil.\n\nIl faut attendre le km 121,5 pour retrouver un repère, Roosendaal, située à 25 m : c'est le point le plus élevé parmi les villes indiquées sur le profil. Les derniers kilomètres mènent alors jusqu'à Sint Willebrord, où l'arrivée est jugée au km 135, à 15 m d'altitude, au terme d'une étape au relief remarquablement plat.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-02T11:27:34.978Z",
+    "facts_hash": "c2cb060712deb7de",
+    "usage": {
+     "input_tokens": 960,
+     "output_tokens": 969
+    },
+    "cost_usd": 0.02322,
+    "attempts": 1
+   }
+  }
+ }
 }
