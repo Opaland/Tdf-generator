@@ -281,9 +281,9 @@
        "label": "Coxyde-Bad",
        "km": 180,
        "kind": "ville",
-       "note": "3 m imprimés ; imprimé « COXYDE BAD » (Koksijde-Bad) ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 180,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)",
-       "lat": 51.13172,
-       "lon": 2.67138,
+       "note": "3 m imprimés ; imprimé « COXYDE BAD » (Koksijde-Bad) ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 180,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; Koksijde-Bad (place=hamlet) : il était posé au même point qu'Oostduinkerke-Bad (0 km pour 3,5), MNT 11 m (02/12/2026)",
+       "lat": 51.118765,
+       "lon": 2.634928,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -350,7 +350,19 @@
        "how": "nominatim",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 200.6,
+      "profile_km": 201,
+      "delta_pct": -0.2,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 31,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_3.jpg",
@@ -726,7 +738,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Hors tolérance (+8,6 % à vélo, +11,7 % en voiture) : le contour de la baie de Somme (Noyelles → Saint-Valery-sur-Somme, 9,3 km routés pour 6, 6,8 à vol d'oiseau) et Brutelles → Eu (12,6 km à vol d'oiseau pour 11,5, mairie de Brutelles et centre d'Eu) ; carrefour N 40-D 19 non retrouvé ; cause non établie, la route d'aujourd'hui étant vraisemblablement plus longue que celle de 1960 autour de la baie.",
+     "route_check": {
+      "routed_km": 223.8,
+      "profile_km": 206,
+      "delta_pct": 8.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 31,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_4.jpg",
@@ -1028,7 +1053,20 @@
        "how": "nominatim",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Hors tolérance (+5,4 % à vélo, +10,7 % en voiture) : Dozulé → Argences fait 14,5 km à vol d'oiseau pour 13,5 au profil (centres de commune), et Pont de Tancarville → Sainte-Opportune-la-Mare 13,1 km routés pour 11 ; cause non établie.",
+     "route_check": {
+      "routed_km": 220.3,
+      "profile_km": 209,
+      "delta_pct": 5.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 27,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_5.jpg",
@@ -1310,7 +1348,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 185.1,
+      "profile_km": 177,
+      "delta_pct": 4.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 23,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_6.jpg",
@@ -1489,7 +1539,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 191.2,
+      "profile_km": 186,
+      "delta_pct": 2.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 14,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_7.jpg",
@@ -1713,7 +1775,19 @@
        "confidence": "ok"
       }
      ],
-     "note": "Rangée des km de l'image 60_7.jpg presque illisible (chiffres de 2 à 3 px) : les km sont des lectures tranchées à l'échelle, à ±0,5 km, la mesure étant dite dans chaque note."
+     "note": "Rangée des km de l'image 60_7.jpg presque illisible (chiffres de 2 à 3 px) : les km sont des lectures tranchées à l'échelle, à ±0,5 km, la mesure étant dite dans chaque note.",
+     "route_check": {
+      "routed_km": 246.2,
+      "profile_km": 236.5,
+      "delta_pct": 4.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 17,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_8.jpg",
@@ -1742,10 +1816,10 @@
        "label": "Brissac",
        "km": 13,
        "kind": "ville",
-       "note": "63 m imprimés",
-       "lat": 47.34714,
-       "lon": -0.41356,
-       "how": "commune-ign-prefixe",
+       "note": "63 m imprimés ; mairie de Brissac (Brissac-Quincé, Nominatim) : le premier point, vers Quincé, était à 10,5 km à vol d'oiseau d'Érigné pour 8 au profil (règle 11) ; km « 13ᵏ » relu sur l'image, MNT 66 m (02/12/2026)",
+       "lat": 47.356949,
+       "lon": -0.44895,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -1959,7 +2033,19 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aucun km imprimé à l'arrivée sur l'image 60_8.jpg : km de Limoges mesuré ≈ 240 en fin d'axe, non lu ; l'écart profil / reconstitution repose sur ce km mesuré."
+     "note": "Aucun km imprimé à l'arrivée sur l'image 60_8.jpg : km de Limoges mesuré ≈ 240 en fin d'axe, non lu ; l'écart profil / reconstitution repose sur ce km mesuré. Hors tolérance (+5,2 % à vélo, +8,8 % en voiture) : carrefour D 347 × D 46 (ex-N 147) → Mirebeau, 17,6 km routés pour 15, et Moulismes → Saint-Bonnet-de-Bellac, 21,0 km à vol d'oiseau pour 19,5 (centres de commune) ; cause non établie.",
+     "route_check": {
+      "routed_km": 247.2,
+      "profile_km": 235,
+      "delta_pct": 5.2,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 22,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_9.jpg",
@@ -2218,7 +2304,20 @@
        "how": "nominatim",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Beychac → Les Quatre-Pavillons fait 11,2 km à vol d'oiseau pour 9 au profil : le km de Beychac, lu « 200½ ou 201 », est vraisemblablement mal lu (tronçon suspect, règle 11).",
+     "route_check": {
+      "routed_km": 221.1,
+      "profile_km": 214.5,
+      "delta_pct": 3.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 22,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_10.jpg",
@@ -2598,7 +2697,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Hors tolérance (+5,7 % à vélo, +6,2 % en voiture) : écart réparti (Cazères-sur-l'Adour → Aire-sur-l'Adour 10,1 km routés pour 8 ; Carrefour N 124-N 649 et N 124-N 134 non retrouvés) ; cause non établie.",
+     "route_check": {
+      "routed_km": 226.8,
+      "profile_km": 214.5,
+      "delta_pct": 5.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 32,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_11.jpg",
@@ -2864,7 +2976,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 148.2,
+      "profile_km": 148,
+      "delta_pct": 0.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 92,
+      "car_legs": 0,
+      "legs": 22,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_12.jpg",
@@ -3147,7 +3271,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 180,
+      "profile_km": 173,
+      "delta_pct": 4,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 23,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_13.jpg",
@@ -3441,7 +3577,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 218.1,
+      "profile_km": 218,
+      "delta_pct": 0.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 22,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_14.jpg",
@@ -3757,7 +3905,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Aller-retour incertain de 1,4 km au col du Rey, signalé parce que la Baraque de la Fontaine, non placée, est sautée ; la Corniche des Cévennes est posée au début de la route du même nom.",
+     "route_check": {
+      "routed_km": 213.7,
+      "profile_km": 211.5,
+      "delta_pct": 1.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 27,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 1
+     }
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_15.jpg",
@@ -4056,7 +4217,19 @@
        "how": "nominatim",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 183.3,
+      "profile_km": 180,
+      "delta_pct": 1.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 26,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_16.jpg",
@@ -4255,7 +4428,19 @@
        "how": "nominatim",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 150.1,
+      "profile_km": 154,
+      "delta_pct": -2.5,
+      "tolerance_pct": 5,
+      "coverage_pct": 90,
+      "car_legs": 0,
+      "legs": 17,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_17.jpg",
@@ -4582,7 +4767,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Aller-retour incertain de 2,4 km aux Seiglières, signalé parce que le col de Luitel / Chamrousse, non placé, est sauté.",
+     "route_check": {
+      "routed_km": 219.4,
+      "profile_km": 226,
+      "delta_pct": -2.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 26,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 1
+     }
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_18.jpg",
@@ -4872,7 +5070,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 200.1,
+      "profile_km": 204.5,
+      "delta_pct": -2.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 23,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_19.jpg",
@@ -5024,7 +5234,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 74.7,
+      "profile_km": 73.5,
+      "delta_pct": 1.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 89,
+      "car_legs": 0,
+      "legs": 12,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_20.jpg",
@@ -5295,7 +5517,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 229.7,
+      "profile_km": 223.5,
+      "delta_pct": 2.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 24,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_21.jpg",
@@ -5620,7 +5854,20 @@
        "how": "nominatim",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Courcouronnes → Sainte-Geneviève-des-Bois fait 8,3 km à vol d'oiseau pour 6,5 au profil (centres de commune), et Donnemarie-en-Montois, posé au centre de la commune déléguée faute de mairie connue de Nominatim, fait un aller-retour de 1,1 km : tronçons suspects (règles 11 et 17), cause non établie.",
+     "route_check": {
+      "routed_km": 195.7,
+      "profile_km": 187,
+      "delta_pct": 4.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 26,
+      "suspect_legs": 1,
+      "backtracks": 1,
+      "backtracks_uncertain": 0
+     }
     },
     "1a": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_1.jpg",
@@ -5630,18 +5877,18 @@
        "km": 0,
        "kind": "ville",
        "confidence": "ok",
-       "note": "21 m imprimés ; départ ; « HELLEMMES » imprimé en petit sur la même colonne que LILLE (départ réel à Hellemmes ?), aucun km propre ; non placé : nom sans km propre, colonne sur une graduation (règle 4) ; départ placé à l'hôtel de ville de Lille (place Augustin Laurent, Nominatim) ; « HELLEMMES » imprimé sur la même colonne : départ réel vraisemblablement vers Hellemmes, non situé (règle 25)",
-       "lat": 50.6310173,
-       "lon": 3.0709347,
+       "note": "21 m imprimés ; départ ; « HELLEMMES » imprimé en petit sur la même colonne que LILLE (départ réel à Hellemmes ?), aucun km propre ; non placé : nom sans km propre, colonne sur une graduation (règle 4) ;  ; départ placé à Hellemmes, imprimé « HELLEMMES » sur la même colonne que LILLE, où la courbe commence (règle 25) : depuis l'hôtel de ville de Lille, Ascq était à 6,3 km à vol d'oiseau pour 3,5 (02/12/2026)",
+       "lat": 50.627453,
+       "lon": 3.109215,
        "how": "nominatim"
       },
       {
        "label": "Ascq",
        "km": 3.5,
        "kind": "ville",
-       "note": "28 m imprimés ; km « 3ᵏ5 » (colonne mesurée ≈ 3,3 à 17,75 px/km)",
-       "lat": 50.61932,
-       "lon": 3.1314,
+       "note": "28 m imprimés ; km « 3ᵏ5 » (colonne mesurée ≈ 3,3 à 17,75 px/km) ; village d'Ascq, point de 1961/2 (audit Mireille du 01/12/2026) : le premier point était à 5,1 km de Chéreng pour 3,5, MNT 32 m (02/12/2026)",
+       "lat": 50.6195,
+       "lon": 3.1599,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -5813,7 +6060,20 @@
        "how": "nominatim",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Hors tolérance (+5,6 % à vélo, +12,3 % en voiture) : Baisieux → Orcq fait 7,7 km à vol d'oiseau pour 6,5 au profil, Baisieux étant au centre de la commune et le poste-frontière d'Hertain non situé ; cause non établie.",
+     "route_check": {
+      "routed_km": 110.3,
+      "profile_km": 104.5,
+      "delta_pct": 5.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 15,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     }
    }
   },
