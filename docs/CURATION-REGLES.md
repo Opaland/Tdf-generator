@@ -64,7 +64,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1961** : sur les 506 km imprimés de
+   non placé. **La série commence en 1960** : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -79,7 +79,9 @@ dans la même PR que son correctif.
    n'imprime aucun km multiple de 5) ; en 1961, 3 sur 343, dont deux
    lectures douteuses (étape 2, rangée des km presque illisible) et une
    arrivée posée sur la dernière graduation, et 18 multiples de 5
-   (01/12/2026) — le motif
+   (01/12/2026) ; en 1960, 2 sur 493, une arrivée posée sur la dernière
+   graduation (Paris) et un lieu-dit mesuré sur la graduation, et 24
+   multiples de 5 (02/12/2026) — le motif
    est le même, la règle s'y applique. **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961) : l'absence de km n'y signale pas une graduation, ses noms restent

@@ -2,6 +2,3707 @@
  "_notes": "Itinéraires détaillés (Epic 33) : villes et côtes traversées, avec leur kilomètre, transcrites à la main depuis le profil officiel cité dans source_url (profils du Dico du Tour, ledicodutour.com). Coordonnées ajoutées par scripts/geocode-itineraries.js : un point n'est placé que si la distance à vol d'oiseau depuis le point précédent ne dépasse pas l'écart de kilomètres du profil (+3 km ; +10 km depuis le km 0, le départ réel pouvant être hors du centre de la ville de départ) ; sinon il reste sans coordonnées. confidence : ok (un seul candidat compatible), ambigu (plusieurs candidats distincts de la source la plus fiable — col connu, puis commune IGN au nom exact, puis le reste —, le moins détourné retenu). Un point sans coordonnées n'est jamais utilisé par la recherche. Une côte est placée au village dont elle porte le nom (geocodeAs) : position approchée à quelques km près, jamais le sommet exact. partial: true = transcription partielle, seuls les points dont le kilomètre est lisible sans doute sur l image sont repris (un point absent n est pas une preuve que l étape n y est pas passée). length_km : longueur de l'étape lue sur le profil ; sur une transcription partielle, elle confirme que le dernier point est l'arrivée (sinon la contrainte vers l'arrivée n'est pas appliquée). kind lieu-dit : hameau ou quartier placé au centre de sa commune (geocodeAs) — comme une côte, jamais utilisé par la recherche.",
  "_source": "Profils d'étapes du Dico du Tour (https://www.ledicodutour.com), lus image par image ; seuls les noms de lieux et kilomètres (faits) sont repris, pas les images.",
  "editions": {
+  "1960": {
+   "stages": {
+    "1a": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_1.jpg",
+     "towns": [
+      {
+       "label": "Lille",
+       "km": 0,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "21 m imprimés ; départ ; « HELLEMMES » imprimé en petit sur la même colonne que LILLE (départ réel à Hellemmes ?), aucun km propre ; non placé : nom sans km propre, colonne sur une graduation (règle 4)"
+      },
+      {
+       "label": "Ascq",
+       "km": 3.5,
+       "kind": "ville",
+       "note": "28 m imprimés ; km « 3ᵏ5 » (colonne mesurée ≈ 3,3 à 17,75 px/km)"
+      },
+      {
+       "label": "Chéreng",
+       "km": 7,
+       "kind": "ville"
+      },
+      {
+       "label": "Baisieux",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "imprimé « BAISIEUX (FRONTIÈRE FRANÇAISE) » ; frontière France → Belgique (colonne mesurée ≈ 10,4)"
+      },
+      {
+       "label": "Hertain",
+       "km": 12,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "40 m imprimés ; imprimé « HERTAIN (FRONTIÈRE BELGE) » ; aucun km imprimé (mesuré ≈ 12,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Orcq",
+       "km": 17,
+       "kind": "ville"
+      },
+      {
+       "label": "Tournai",
+       "km": 20,
+       "kind": "ville",
+       "note": "20 m imprimés ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Gaurin-Ramecroix",
+       "km": 28,
+       "kind": "ville",
+       "note": "imprimé « GAURIN-RAMECROIX » (colonne ≈ 27,9)"
+      },
+      {
+       "label": "Leuze",
+       "km": 39,
+       "kind": "ville",
+       "note": "47 m imprimés ; Leuze-en-Hainaut (colonne ≈ 39,3)"
+      },
+      {
+       "label": "Ath",
+       "km": 51.5,
+       "kind": "ville",
+       "note": "32 m imprimés"
+      },
+      {
+       "label": "Meslin-l'Évêque",
+       "km": 57.5,
+       "kind": "ville"
+      },
+      {
+       "label": "Bassilly",
+       "km": 64,
+       "kind": "ville",
+       "note": "49 m imprimés ; imprimé « BASSILY »"
+      },
+      {
+       "label": "Enghien",
+       "km": 71.5,
+       "kind": "ville",
+       "note": "58 m imprimés"
+      },
+      {
+       "label": "Herfelingen",
+       "km": 79.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "50 m imprimés ; aucun km imprimé (mesuré ≈ 79,4) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Kester",
+       "km": 81.5,
+       "kind": "ville",
+       "note": "65 m imprimés"
+      },
+      {
+       "label": "Gooik",
+       "km": 86,
+       "kind": "ville",
+       "note": "imprimé « GOOIK »"
+      },
+      {
+       "label": "Lennik-Saint-Martens",
+       "km": 90,
+       "kind": "ville",
+       "note": "40 m imprimés ; imprimé « LENNIK-Sᵗ-MARTENS » ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Anderlecht",
+       "km": 98.5,
+       "kind": "ville",
+       "note": "35 m imprimés"
+      },
+      {
+       "label": "Koekelberg",
+       "km": 104.5,
+       "kind": "ville",
+       "note": "40 m imprimés"
+      },
+      {
+       "label": "Bruxelles",
+       "km": 108,
+       "kind": "ville",
+       "note": "45 m imprimés ; arrivée ; imprimé « BRUXELLES (STADE DU HEYSEL) »"
+      }
+     ]
+    },
+    "2": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_2.jpg",
+     "towns": [
+      {
+       "label": "Bruxelles",
+       "km": 0,
+       "kind": "ville",
+       "note": "45 m imprimés ; départ ; imprimé « BRUXELLES (ATOMIUM) » ; échelle 9,66 px/km (0 à x=33, 200 à x=1965 sur big/2.png)"
+      },
+      {
+       "label": "Zellik",
+       "km": 5,
+       "kind": "ville",
+       "note": "76 m imprimés ; imprimé « ZELLIK »"
+      },
+      {
+       "label": "Asse",
+       "km": 12,
+       "kind": "ville",
+       "note": "75 m imprimés ; colonne ≈ 12,1"
+      },
+      {
+       "label": "Mazenzele",
+       "km": 16,
+       "kind": "ville",
+       "note": "50 m imprimés ; colonne ≈ 15,8"
+      },
+      {
+       "label": "Lebbeke",
+       "km": 23,
+       "kind": "ville",
+       "note": "8 m imprimés"
+      },
+      {
+       "label": "Termonde",
+       "km": 27,
+       "kind": "ville",
+       "note": "6 m imprimés ; Dendermonde"
+      },
+      {
+       "label": "Zele",
+       "km": 34,
+       "kind": "ville",
+       "note": "6 m imprimés"
+      },
+      {
+       "label": "Lokeren",
+       "km": 41,
+       "kind": "ville",
+       "note": "6 m imprimés"
+      },
+      {
+       "label": "Zeveneken",
+       "km": 48,
+       "kind": "ville",
+       "note": "5 m imprimés"
+      },
+      {
+       "label": "Zaffelare",
+       "km": 54,
+       "kind": "ville",
+       "note": "5 m imprimés"
+      },
+      {
+       "label": "Desteldonk",
+       "km": 60.5,
+       "kind": "ville",
+       "note": "8 m imprimés ; imprimé « DESTELDONCK »"
+      },
+      {
+       "label": "Sint-Amandsberg",
+       "km": 68,
+       "kind": "ville",
+       "note": "5 m imprimés ; imprimé « Sᵗ-AMANDSBERG »"
+      },
+      {
+       "label": "Gand",
+       "km": 73,
+       "kind": "ville",
+       "note": "6 m imprimés ; Gent"
+      },
+      {
+       "label": "Afsnee",
+       "km": 78,
+       "kind": "ville",
+       "note": "3 m imprimés"
+      },
+      {
+       "label": "Deurle",
+       "km": 84,
+       "kind": "ville",
+       "note": "3 m imprimés"
+      },
+      {
+       "label": "Deinze",
+       "km": 91,
+       "kind": "ville",
+       "note": "9 m imprimés"
+      },
+      {
+       "label": "Aarsele",
+       "km": 99,
+       "kind": "ville",
+       "note": "15 m imprimés"
+      },
+      {
+       "label": "Tielt",
+       "km": 106,
+       "kind": "ville",
+       "note": "44 m imprimés"
+      },
+      {
+       "label": "Pittem",
+       "km": 110.5,
+       "kind": "ville",
+       "note": "25 m imprimés ; km peu lisible (« 110ᵏ5 »), colonne mesurée ≈ 110,5"
+      },
+      {
+       "label": "Koolskamp",
+       "km": 115,
+       "kind": "ville",
+       "note": "40 m imprimés ; colonne ≈ 114,7"
+      },
+      {
+       "label": "Lichtervelde",
+       "km": 120,
+       "kind": "ville",
+       "note": "25 m imprimés ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 120,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Torhout",
+       "km": 127,
+       "kind": "ville",
+       "note": "22 m imprimés"
+      },
+      {
+       "label": "Gistel",
+       "km": 142,
+       "kind": "ville",
+       "note": "5 m imprimés"
+      },
+      {
+       "label": "Ostende",
+       "km": 153,
+       "kind": "ville",
+       "note": "5 m imprimés ; Oostende"
+      },
+      {
+       "label": "Westende-Village",
+       "km": 166,
+       "kind": "ville",
+       "note": "5 m imprimés ; imprimé « WESTENDE-VILLAGE »"
+      },
+      {
+       "label": "Nieuwpoort",
+       "km": 170,
+       "kind": "ville",
+       "note": "6 m imprimés ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 170,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Oostduinkerke-Bad",
+       "km": 176.5,
+       "kind": "ville",
+       "note": "3 m imprimés ; imprimé « OOSTDUINKERKE BAD »"
+      },
+      {
+       "label": "Coxyde-Bad",
+       "km": 180,
+       "kind": "ville",
+       "note": "3 m imprimés ; imprimé « COXYDE BAD » (Koksijde-Bad) ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 180,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "La Panne",
+       "km": 184,
+       "kind": "ville",
+       "note": "6 m imprimés ; De Panne"
+      },
+      {
+       "label": "Le Perroquet",
+       "km": 189,
+       "kind": "lieu-dit",
+       "note": "6 m imprimés ; imprimé « LE PERROQUET (FRONTIÈRE BELGE) » ; frontière (colonne ≈ 189,1)"
+      },
+      {
+       "label": "Charrière",
+       "km": 190,
+       "kind": "lieu-dit",
+       "note": "6 m imprimés ; imprimé « CHARRIÈRE (FRONTIÈRE FRANÇAISE) » (lecture du nom incertaine) ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Bray-Dunes",
+       "km": 192,
+       "kind": "ville",
+       "note": "imprimé « BRAY - DUNES » (colonne ≈ 192,6)"
+      },
+      {
+       "label": "Zuydcoote",
+       "km": 195,
+       "kind": "ville"
+      },
+      {
+       "label": "Leffrinckoucke",
+       "km": 200.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "aucun km imprimé (mesuré ≈ 200,5, près de la graduation 200) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Dunkerque Malo-les-Bains",
+       "km": 206,
+       "kind": "ville",
+       "note": "4 m imprimés ; arrivée ; imprimé « DUNKERQUE MALO-LES-BAINS »"
+      }
+     ]
+    },
+    "3": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_3.jpg",
+     "towns": [
+      {
+       "label": "Dunkerque Malo-les-Bains",
+       "km": 0,
+       "kind": "ville",
+       "note": "4 m imprimés ; départ ; échelle 9,485 px/km (0 à x=67, 200 à x=1964 sur big/3.png)"
+      },
+      {
+       "label": "Petite-Synthe",
+       "km": 3,
+       "kind": "ville",
+       "note": "3 m imprimés"
+      },
+      {
+       "label": "Grande-Synthe",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "2 m imprimés"
+      },
+      {
+       "label": "Loon-Plage",
+       "km": 11,
+       "kind": "ville",
+       "note": "3 m imprimés ; km peu lisible (« 11ᵏ », pourrait se lire « 8ᵏ ») ; colonne mesurée ≈ 10,8, tranché 11 à l'échelle"
+      },
+      {
+       "label": "Les Huttes",
+       "km": 17,
+       "kind": "lieu-dit",
+       "note": "2 m imprimés ; trait relié au « 17ᵏ » (colonne ≈ 16,9)"
+      },
+      {
+       "label": "Gravelines",
+       "km": 18,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "aucun km imprimé (mesuré ≈ 17,9) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Oye-Plage",
+       "km": 24.5,
+       "kind": "ville"
+      },
+      {
+       "label": "Marck",
+       "km": 31.5,
+       "kind": "ville",
+       "note": "3 m imprimés"
+      },
+      {
+       "label": "Calais",
+       "km": 39,
+       "kind": "ville",
+       "note": "4 m imprimés"
+      },
+      {
+       "label": "Coquelles",
+       "km": 44,
+       "kind": "ville",
+       "note": "4 m imprimés"
+      },
+      {
+       "label": "Saint-Inglevert",
+       "km": 52,
+       "kind": "ville",
+       "note": "105 m imprimés"
+      },
+      {
+       "label": "Wacquinghen",
+       "km": 65,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "65 m imprimés ; aucun km imprimé (mesuré ≈ 64,8) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Wimille",
+       "km": 68,
+       "kind": "ville",
+       "note": "51 m imprimés"
+      },
+      {
+       "label": "Boulogne-sur-Mer",
+       "km": 73.5,
+       "kind": "ville",
+       "note": "38 m imprimés"
+      },
+      {
+       "label": "Pont-de-Briques",
+       "km": 79,
+       "kind": "lieu-dit",
+       "note": "7 m imprimés"
+      },
+      {
+       "label": "Nesles",
+       "km": 86.5,
+       "kind": "ville",
+       "note": "40 m imprimés ; trait relié au « 86ᵏ5 » (colonne ≈ 86,5)"
+      },
+      {
+       "label": "Neufchâtel",
+       "km": 87.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "imprimé « NEUFCHÂTEL » (Neufchâtel-Hardelot ?) ; aucun km imprimé (mesuré ≈ 87,5) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Dannes",
+       "km": 91,
+       "kind": "ville"
+      },
+      {
+       "label": "Camiers",
+       "km": 94.5,
+       "kind": "ville"
+      },
+      {
+       "label": "Étaples",
+       "km": 100.5,
+       "kind": "ville",
+       "note": "km peu lisible (« 100ᵏ5 » ou « 102ᵏ5 ») ; colonne mesurée ≈ 100,5, d'où 100,5"
+      },
+      {
+       "label": "Le Trépied",
+       "km": 104,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "5 m imprimés ; imprimé « TRÉPIED » ; aucun km imprimé (mesuré ≈ 104,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Merlimont",
+       "km": 107.5,
+       "kind": "ville"
+      },
+      {
+       "label": "Berck",
+       "km": 113.5,
+       "kind": "ville",
+       "note": "7 m imprimés"
+      },
+      {
+       "label": "Waben",
+       "km": 119,
+       "kind": "ville",
+       "note": "6 m imprimés ; colonne ≈ 119,6"
+      },
+      {
+       "label": "Quend",
+       "km": 127.5,
+       "kind": "ville",
+       "note": "8 m imprimés"
+      },
+      {
+       "label": "Rue",
+       "km": 132.5,
+       "kind": "ville"
+      },
+      {
+       "label": "Favières",
+       "km": 138.5,
+       "kind": "ville",
+       "note": "8 m imprimés"
+      },
+      {
+       "label": "Noyelles",
+       "km": 147.5,
+       "kind": "ville",
+       "note": "Noyelles-sur-Mer"
+      },
+      {
+       "label": "Saint-Valery-sur-Somme",
+       "km": 153.5,
+       "kind": "ville",
+       "note": "8 m imprimés"
+      },
+      {
+       "label": "Sallenelle",
+       "km": 159.5,
+       "kind": "ville",
+       "note": "7 m imprimés"
+      },
+      {
+       "label": "Lanchères",
+       "km": 162,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "9 m imprimés ; aucun km imprimé (mesuré ≈ 162,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Brutelles",
+       "km": 165,
+       "kind": "ville"
+      },
+      {
+       "label": "Carrefour N 40-D 19",
+       "km": 170.5,
+       "kind": "lieu-dit",
+       "note": "86 m imprimés ; imprimé « CARR. N. 40 - D. 19 »"
+      },
+      {
+       "label": "Eu",
+       "km": 176.5,
+       "kind": "ville",
+       "note": "16 m imprimés"
+      },
+      {
+       "label": "Criel",
+       "km": 186,
+       "kind": "ville",
+       "note": "10 m imprimés ; Criel-sur-Mer"
+      },
+      {
+       "label": "Tocqueville-sur-Eu",
+       "km": 189,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "80 m imprimés ; imprimé « TOCQUEVILLE-SUR-EU » ; aucun km imprimé (mesuré ≈ 188,9) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Biville-sur-Mer",
+       "km": 192,
+       "kind": "ville"
+      },
+      {
+       "label": "Graincourt",
+       "km": 199,
+       "kind": "lieu-dit"
+      },
+      {
+       "label": "Neuville-lès-Dieppe",
+       "km": 205,
+       "kind": "ville",
+       "note": "42 m imprimés ; imprimé « NEUVILLE-LES-DIEPPE »"
+      },
+      {
+       "label": "Dieppe",
+       "km": 209,
+       "kind": "ville",
+       "note": "10 m imprimés ; arrivée"
+      }
+     ]
+    },
+    "4": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_4.jpg",
+     "towns": [
+      {
+       "label": "Dieppe",
+       "km": 0,
+       "kind": "ville",
+       "note": "10 m imprimés ; départ ; échelle ≈ 9,6 px/km, mesures faites contre les deux graduations voisines"
+      },
+      {
+       "label": "Petit-Appeville",
+       "km": 2,
+       "kind": "lieu-dit",
+       "note": "8 m imprimés ; imprimé « PETIT APPEVILLE » ; km peu lisible (« 2ᵏ »), colonne ≈ 2,1 ; « 88 m. » (sans nom) imprimé au km ≈ 6"
+      },
+      {
+       "label": "Ouville-la-Rivière",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "9 m imprimés ; colonne ≈ 10,3"
+      },
+      {
+       "label": "Bourg-Dun",
+       "km": 16,
+       "kind": "ville",
+       "note": "11 m imprimés"
+      },
+      {
+       "label": "La Chapelle-sur-Dun",
+       "km": 19,
+       "kind": "ville",
+       "note": "60 m imprimés ; colonne ≈ 18,8"
+      },
+      {
+       "label": "Veules-les-Roses",
+       "km": 22.5,
+       "kind": "ville",
+       "note": "17 m imprimés ; « 80 m. » (sans nom) imprimé au km ≈ 27"
+      },
+      {
+       "label": "Saint-Valery-en-Caux",
+       "km": 30.5,
+       "kind": "ville",
+       "note": "5 m imprimés ; « 97 m. » (sans nom) imprimé au km ≈ 39,5"
+      },
+      {
+       "label": "Cany-Barville",
+       "km": 42.5,
+       "kind": "ville",
+       "note": "18 m imprimés"
+      },
+      {
+       "label": "Ourville-en-Caux",
+       "km": 49,
+       "kind": "ville",
+       "note": "115 m imprimés"
+      },
+      {
+       "label": "Fauville-en-Caux",
+       "km": 57.5,
+       "kind": "ville",
+       "note": "134 m imprimés"
+      },
+      {
+       "label": "Yébleron",
+       "km": 63,
+       "kind": "ville",
+       "note": "139 m imprimés"
+      },
+      {
+       "label": "Bouville",
+       "km": 66.5,
+       "kind": "ville",
+       "note": "133 m imprimés ; imprimé « BOUVILLE » (lecture B/R incertaine)"
+      },
+      {
+       "label": "Bolbec",
+       "km": 72.5,
+       "kind": "ville",
+       "note": "44 m imprimés ; « 129 m. » (sans nom) imprimé au km ≈ 78,5"
+      },
+      {
+       "label": "Pont de Tancarville",
+       "km": 86.5,
+       "kind": "lieu-dit",
+       "note": "63 m imprimés ; imprimé « PONT DE TANCARVILLE »"
+      },
+      {
+       "label": "Sainte-Opportune-la-Mare",
+       "km": 97.5,
+       "kind": "ville",
+       "note": "130 m imprimés"
+      },
+      {
+       "label": "Pont-Audemer",
+       "km": 105.5,
+       "kind": "ville",
+       "note": "8 m imprimés ; km peu lisible, colonne mesurée ≈ 105,4"
+      },
+      {
+       "label": "Toutainville",
+       "km": 110,
+       "kind": "ville",
+       "note": "15 m imprimés ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 110,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Saint-Maclou",
+       "km": 114,
+       "kind": "ville",
+       "note": "115 m imprimés ; km peu lisible (« 114ᵏ », pourrait se lire « 111ᵏ ») ; colonne mesurée ≈ 114,1"
+      },
+      {
+       "label": "Beuzeville",
+       "km": 119.5,
+       "kind": "ville",
+       "note": "130 m imprimés"
+      },
+      {
+       "label": "Saint-Benoît-d'Hébertot",
+       "km": 126.5,
+       "kind": "ville",
+       "note": "140 m imprimés"
+      },
+      {
+       "label": "Pont-l'Évêque",
+       "km": 133.5,
+       "kind": "ville",
+       "note": "11 m imprimés"
+      },
+      {
+       "label": "Annebault",
+       "km": 144.5,
+       "kind": "ville",
+       "note": "140 m imprimés"
+      },
+      {
+       "label": "Dozulé",
+       "km": 152.5,
+       "kind": "ville",
+       "note": "29 m imprimés"
+      },
+      {
+       "label": "Argences",
+       "km": 166,
+       "kind": "ville",
+       "note": "14 m imprimés"
+      },
+      {
+       "label": "Conteville",
+       "km": 174,
+       "kind": "ville",
+       "note": "42 m imprimés ; « 121 m. » (sans nom) imprimé au km ≈ 179,3"
+      },
+      {
+       "label": "Bretteville-sur-Laize",
+       "km": 183,
+       "kind": "ville",
+       "note": "56 m imprimés"
+      },
+      {
+       "label": "Clinchamps",
+       "km": 190,
+       "kind": "ville",
+       "note": "64 m imprimés ; Clinchamps-sur-Orne ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Pont du Coudray",
+       "km": 194,
+       "kind": "lieu-dit",
+       "note": "13 m imprimés ; imprimé « PONT DU COUDRAY » (colonne ≈ 193,8)"
+      },
+      {
+       "label": "Amayé",
+       "km": 195.5,
+       "kind": "ville",
+       "note": "74 m imprimés ; imprimé « AMAYÉ » (Amayé-sur-Orne) ; km peu lisible (195,5 ou 196), colonne ≈ 195,7 ; « 100 m. » (sans nom) imprimé au km ≈ 203,3"
+      },
+      {
+       "label": "Caen",
+       "km": 211,
+       "kind": "ville",
+       "note": "40 m imprimés ; arrivée ; imprimé « CAEN (VÉLODROME DE VENOIX) »"
+      }
+     ]
+    },
+    "5": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_5.jpg",
+     "towns": [
+      {
+       "label": "Caen",
+       "km": 0,
+       "kind": "ville",
+       "note": "8 m imprimés ; départ ; échelle ≈ 10,7 px/km (0 à x=38, 180 à x=1963 sur big/5.png)"
+      },
+      {
+       "label": "Bretteville-l'Orgueilleuse",
+       "km": 12,
+       "kind": "ville",
+       "note": "50 m imprimés ; trait coudé de « 50 m. » jusqu'au pointillé du 12ᵏ (colonne ≈ 11,9)"
+      },
+      {
+       "label": "Sainte-Croix-Grand-Tonne",
+       "km": 16,
+       "kind": "ville",
+       "note": "50 m imprimés ; imprimé « SAINTE-CROIX-GRAND'TONNE »"
+      },
+      {
+       "label": "Saint-Léger",
+       "km": 19,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "80 m imprimés ; aucun km imprimé (mesuré ≈ 18,9) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Vieux-Pont",
+       "km": 21,
+       "kind": "ville",
+       "note": "35 m imprimés"
+      },
+      {
+       "label": "Bayeux",
+       "km": 27.5,
+       "kind": "ville",
+       "note": "50 m imprimés"
+      },
+      {
+       "label": "Montmirel",
+       "km": 30,
+       "kind": "lieu-dit",
+       "note": "80 m imprimés ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 29,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Subles",
+       "km": 35,
+       "kind": "ville",
+       "note": "55 m imprimés ; imprimé « 35 » (sans « k »)"
+      },
+      {
+       "label": "La Verguigière",
+       "km": 43.5,
+       "kind": "lieu-dit",
+       "note": "130 m imprimés ; imprimé « LA VERGUIGIÈRE » ou « LA VERQUIGIÈRE » (G/Q peu lisible)"
+      },
+      {
+       "label": "Virages de Bérigny",
+       "km": 53,
+       "kind": "lieu-dit",
+       "note": "91 m imprimés ; imprimé « VIRAGES DE BÉRIGNY »"
+      },
+      {
+       "label": "Saint-Lô",
+       "km": 65,
+       "kind": "ville",
+       "note": "54 m imprimés"
+      },
+      {
+       "label": "Candol",
+       "km": 68,
+       "kind": "lieu-dit",
+       "note": "18 m imprimés"
+      },
+      {
+       "label": "Saint-Samson",
+       "km": 74,
+       "kind": "ville",
+       "note": "130 m imprimés ; imprimé « SAINT-SAMSON » (Saint-Samson-de-Bonfossé ?)"
+      },
+      {
+       "label": "Villebaudon",
+       "km": 84,
+       "kind": "ville",
+       "note": "167 m imprimés"
+      },
+      {
+       "label": "Percy",
+       "km": 89.5,
+       "kind": "ville"
+      },
+      {
+       "label": "Villedieu-les-Poêles",
+       "km": 99,
+       "kind": "ville",
+       "note": "113 m imprimés"
+      },
+      {
+       "label": "Rouffigny",
+       "km": 104,
+       "kind": "ville",
+       "note": "175 m imprimés"
+      },
+      {
+       "label": "Saint-Pience-le-Parc",
+       "km": 110,
+       "kind": "ville",
+       "note": "166 m imprimés ; imprimé « SAINT-PIENCE-LE-PARC » ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 110,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Les Forges",
+       "km": 114,
+       "kind": "lieu-dit",
+       "note": "58 m imprimés"
+      },
+      {
+       "label": "Avranches",
+       "km": 121,
+       "kind": "ville",
+       "note": "71 m imprimés"
+      },
+      {
+       "label": "Pontaubault",
+       "km": 128,
+       "kind": "ville",
+       "note": "12 m imprimés ; colonne ≈ 128,2"
+      },
+      {
+       "label": "La Buvette",
+       "km": 130,
+       "kind": "lieu-dit",
+       "note": "64 m imprimés ; aucun km propre : colonne sur la graduation 130 (mesuré ≈ 130,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Brée",
+       "km": 138,
+       "kind": "lieu-dit",
+       "note": "imprimé « BRÉE » (colonne ≈ 138,3)"
+      },
+      {
+       "label": "Pontorson",
+       "km": 143,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "21 m imprimés ; aucun km imprimé (mesuré ≈ 143,0) ; colonne confondue avec le trait de limite Manche / Ille-et-Vilaine ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Ville-Chérel",
+       "km": 145,
+       "kind": "lieu-dit",
+       "note": "11 m imprimés ; imprimé « VILLE-CHÉREL » ; km peu lisible (145 ou 146), colonne ≈ 145,3 ; « 79 m. » (sans nom) imprimé au km ≈ 154"
+      },
+      {
+       "label": "Dol-de-Bretagne",
+       "km": 162,
+       "kind": "ville",
+       "note": "16 m imprimés"
+      },
+      {
+       "label": "La Gouesnière",
+       "km": 174.5,
+       "kind": "ville",
+       "note": "km peu lisible (174,5 ou 179,5), colonne mesurée ≈ 174,5"
+      },
+      {
+       "label": "Paramé",
+       "km": 185.5,
+       "kind": "ville",
+       "note": "imprimé « PARAMÉ »"
+      },
+      {
+       "label": "Saint-Malo",
+       "km": 189,
+       "kind": "ville",
+       "note": "arrivée ; imprimé « SAINT-MALO (PARC DES SPORTS) »"
+      }
+     ]
+    },
+    "6": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_6.jpg",
+     "towns": [
+      {
+       "label": "Saint-Malo",
+       "km": 0,
+       "kind": "ville",
+       "note": "départ ; échelle ≈ 10,6 px/km"
+      },
+      {
+       "label": "Saint-Jouan-des-Guérets",
+       "km": 5,
+       "kind": "ville",
+       "note": "12 m imprimés"
+      },
+      {
+       "label": "Châteauneuf-d'Ille-et-Vilaine",
+       "km": 11,
+       "kind": "ville",
+       "note": "imprimé « CHATEAUNEUF-D'ILLE-ET-VILAINE »"
+      },
+      {
+       "label": "Dinan",
+       "km": 28,
+       "kind": "ville",
+       "note": "75 m imprimés"
+      },
+      {
+       "label": "Broons",
+       "km": 52,
+       "kind": "ville",
+       "note": "94 m imprimés"
+      },
+      {
+       "label": "Éréac",
+       "km": 62,
+       "kind": "ville",
+       "note": "imprimé « ÉRÉAC »"
+      },
+      {
+       "label": "Merdrignac",
+       "km": 73,
+       "kind": "ville",
+       "note": "146 m imprimés"
+      },
+      {
+       "label": "Loudéac",
+       "km": 101,
+       "kind": "ville",
+       "note": "161 m imprimés"
+      },
+      {
+       "label": "Saint-Gonnery",
+       "km": 109.5,
+       "kind": "ville",
+       "note": "156 m imprimés ; « 104 m. » (sans nom) imprimé au km ≈ 116,5"
+      },
+      {
+       "label": "Pontivy",
+       "km": 123,
+       "kind": "ville",
+       "note": "61 m imprimés"
+      },
+      {
+       "label": "Le Sourn",
+       "km": 126.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "144 m imprimés ; aucun km imprimé (mesuré ≈ 126,7) ; « 170 m. », « 81 m. », « 117 m. » (sans nom) imprimés aux km ≈ 130, 133,5 et 136,5 ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Melrand",
+       "km": 139,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "85 m imprimés ; aucun km imprimé (mesuré ≈ 139,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Bubry",
+       "km": 144.5,
+       "kind": "ville",
+       "note": "90 m imprimés ; « 156 m. » (sans nom) imprimé au km ≈ 151"
+      },
+      {
+       "label": "Plouay",
+       "km": 159,
+       "kind": "ville",
+       "note": "66 m imprimés ; « 104 m. » (sans nom) imprimé au km ≈ 164,5"
+      },
+      {
+       "label": "Saint-Séverin",
+       "km": 168.5,
+       "kind": "lieu-dit",
+       "note": "77 m imprimés ; imprimé « SAINT-SÉVERIN »"
+      },
+      {
+       "label": "Pont-Scorff",
+       "km": 173,
+       "kind": "ville",
+       "note": "10 m imprimés ; imprimé « PONT SCORFF »"
+      },
+      {
+       "label": "Quéven",
+       "km": 179,
+       "kind": "ville",
+       "note": "44 m imprimés ; imprimé « QUÉVEN » ; « 10 m. » (sans nom) imprimé au km ≈ 188"
+      },
+      {
+       "label": "Lorient",
+       "km": 191,
+       "kind": "ville",
+       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) »"
+      }
+     ]
+    },
+    "7": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_7.jpg",
+     "towns": [
+      {
+       "label": "Lorient-Lanester",
+       "km": 0,
+       "kind": "ville",
+       "note": "9 m imprimés ; départ ; imprimé « LORIENT - LANESTER » ; échelle ≈ 8,37 px/km ; rangée des km presque illisible sur toute l'étape"
+      },
+      {
+       "label": "Hennebont",
+       "km": 7.5,
+       "kind": "ville",
+       "note": "29 m imprimés ; km peu lisible (« 7ᵏ5 »), colonne ≈ 7,2"
+      },
+      {
+       "label": "Brandérion",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "47 m imprimés ; km peu lisible, colonne ≈ 14,6"
+      },
+      {
+       "label": "Landévant",
+       "km": 21,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "30 m imprimés ; km imprimé illisible (20 ou 21 ; mesuré ≈ 21,1) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Auray",
+       "km": 35.5,
+       "kind": "ville",
+       "note": "41 m imprimés ; km peu lisible (« 35ᵏ5 »), colonne ≈ 35,8 ; « 43 m. » (sans nom) imprimé au km ≈ 43,5"
+      },
+      {
+       "label": "Vannes",
+       "km": 53.5,
+       "kind": "ville",
+       "note": "29 m imprimés ; km peu lisible (« 53ᵏ5 »), colonne ≈ 53,1 ; « 4 m. » (sans nom) imprimé au km ≈ 58,7"
+      },
+      {
+       "label": "Theix",
+       "km": 62.5,
+       "kind": "ville",
+       "note": "20 m imprimés ; km peu lisible, colonne ≈ 62,6"
+      },
+      {
+       "label": "La Trinité-Surzur",
+       "km": 67.5,
+       "kind": "ville",
+       "note": "31 m imprimés ; imprimé « LA TRINITÉ-SURZUR » ; km peu lisible, colonne ≈ 67,8"
+      },
+      {
+       "label": "Muzillac",
+       "km": 72.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "3 m imprimés ; aucun km imprimé (mesuré ≈ 72,6) ; « 57 m. » (sans nom) imprimé au km ≈ 88,5 ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "La Roche-Bernard",
+       "km": 94.5,
+       "kind": "ville",
+       "note": "30 m imprimés ; km peu lisible, colonne ≈ 94,5"
+      },
+      {
+       "label": "Pontchâteau",
+       "km": 113.5,
+       "kind": "ville",
+       "note": "5 m imprimés ; km peu lisible, colonne ≈ 113,5"
+      },
+      {
+       "label": "Campbon",
+       "km": 123.5,
+       "kind": "ville",
+       "note": "47 m imprimés ; km peu lisible, colonne ≈ 123,4"
+      },
+      {
+       "label": "Bouvron",
+       "km": 132.5,
+       "kind": "ville",
+       "note": "36 m imprimés ; km peu lisible, colonne ≈ 132,5"
+      },
+      {
+       "label": "Fay-de-Bretagne",
+       "km": 137,
+       "kind": "ville",
+       "note": "31 m imprimés ; km peu lisible, colonne ≈ 137,0 ; « 36 m. » (sans nom, 34 ou 36) imprimé au km ≈ 144"
+      },
+      {
+       "label": "Nort-sur-Erdre",
+       "km": 160.5,
+       "kind": "ville",
+       "note": "11 m imprimés ; km peu lisible, colonne ≈ 160,5 ; « 49 m. » et une cote illisible (sans nom) imprimées aux km ≈ 173 et 177"
+      },
+      {
+       "label": "Riaillé",
+       "km": 179.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "34 m imprimés ; km imprimé illisible (lu 177,5 ou 179,5 ; mesuré ≈ 179,7) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Saint-Mars-la-Jaille",
+       "km": 188,
+       "kind": "ville",
+       "note": "39 m imprimés ; km peu lisible (« 188ᵏ »), colonne ≈ 188,7"
+      },
+      {
+       "label": "Candé",
+       "km": 200.5,
+       "kind": "ville",
+       "note": "43 m imprimés ; km peu lisible, colonne ≈ 200,6 ; « 78 m. » (sans nom) imprimé au km ≈ 209"
+      },
+      {
+       "label": "Vern-d'Anjou",
+       "km": 216.5,
+       "kind": "ville",
+       "note": "40 m imprimés ; km peu lisible, colonne ≈ 216,5"
+      },
+      {
+       "label": "Le Brain-sur-Longuenée",
+       "km": 222.5,
+       "kind": "ville",
+       "note": "87 m imprimés ; imprimé « BRAIN-SUR-LONGUENÉE » ; km peu lisible, colonne ≈ 222,4"
+      },
+      {
+       "label": "La Membrolle",
+       "km": 230.5,
+       "kind": "ville",
+       "note": "53 m imprimés ; imprimé « LA MEMBROLLE » (La Membrolle-sur-Longuenée ?) ; km peu lisible (« 230ᵏ5 »), colonne ≈ 230,2"
+      },
+      {
+       "label": "Avrillé",
+       "km": 239.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "30 m imprimés ; km imprimé illisible (mesuré ≈ 239,5) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Angers",
+       "km": 244,
+       "kind": "ville",
+       "note": "20 m imprimés ; arrivée ; km « 244ᵏ » peu lisible, fin d'axe mesurée ≈ 244,4"
+      }
+     ],
+     "note": "Rangée des km de l'image 60_7.jpg presque illisible (chiffres de 2 à 3 px) : les km sont des lectures tranchées à l'échelle, à ±0,5 km, la mesure étant dite dans chaque note."
+    },
+    "8": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_8.jpg",
+     "towns": [
+      {
+       "label": "Angers",
+       "km": 0,
+       "kind": "ville",
+       "note": "20 m imprimés ; départ ; km 0 = début de la courbe"
+      },
+      {
+       "label": "Érigné",
+       "km": 5,
+       "kind": "ville",
+       "note": "33 m imprimés ; imprimé « ERIGNÉ »"
+      },
+      {
+       "label": "Brissac",
+       "km": 13,
+       "kind": "ville",
+       "note": "63 m imprimés"
+      },
+      {
+       "label": "Les Alleuds",
+       "km": 18,
+       "kind": "ville",
+       "note": "68 m imprimés ; km mesuré ≈ 17,6 (18 ou 19 peu lisible, tranché à l'échelle)"
+      },
+      {
+       "label": "Ambillou-Château",
+       "km": 26,
+       "kind": "ville",
+       "note": "70 m imprimés ; imprimé « AMBILLOU-CHÂTEAU »"
+      },
+      {
+       "label": "Louresse",
+       "km": 29.5,
+       "kind": "ville",
+       "note": "75 m imprimés ; imprimé « 29½ »"
+      },
+      {
+       "label": "Doué-la-Fontaine",
+       "km": 36,
+       "kind": "ville",
+       "note": "km peu lisible (35 ou 36), colonne mesurée ≈ 36,0 ; aucune altitude imprimée"
+      },
+      {
+       "label": "La Motte-Bourbon",
+       "km": 54.5,
+       "kind": "lieu-dit",
+       "note": "50 m imprimés ; imprimé « LA MOTTE-BOURBON »"
+      },
+      {
+       "label": "Les Trois-Moutiers",
+       "km": 64,
+       "kind": "ville",
+       "note": "50 m imprimés ; imprimé « LES TROIS MOUTIERS »"
+      },
+      {
+       "label": "Loudun",
+       "km": 72,
+       "kind": "ville",
+       "note": "90 m imprimés"
+      },
+      {
+       "label": "Carrefour N 147-D 46",
+       "km": 84,
+       "kind": "lieu-dit",
+       "note": "imprimé « CARR. N. 147 - D. 46 »"
+      },
+      {
+       "label": "Mirebeau",
+       "km": 99,
+       "kind": "ville",
+       "note": "128 m imprimés ; colonne mesurée ≈ 99,1"
+      },
+      {
+       "label": "Migné-Auxances",
+       "km": 120,
+       "kind": "ville",
+       "note": "80 m imprimés ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 120,5) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Poitiers",
+       "km": 126,
+       "kind": "ville",
+       "note": "126 m imprimés"
+      },
+      {
+       "label": "Mignaloux-Beauvoir",
+       "km": 133.5,
+       "kind": "ville",
+       "note": "130 m imprimés ; imprimé « 133½ »"
+      },
+      {
+       "label": "Fleuré",
+       "km": 144,
+       "kind": "ville",
+       "note": "131 m imprimés"
+      },
+      {
+       "label": "Lhommaizé",
+       "km": 151,
+       "kind": "ville",
+       "note": "109 m imprimés ; imprimé « LHOMMAIZE »"
+      },
+      {
+       "label": "Lussac-les-Châteaux",
+       "km": 162,
+       "kind": "ville",
+       "note": "108 m imprimés"
+      },
+      {
+       "label": "Moulismes",
+       "km": 173,
+       "kind": "ville",
+       "note": "143 m imprimés ; imprimé « MOULISMES »"
+      },
+      {
+       "label": "Saint-Bonnet-de-Bellac",
+       "km": 192.5,
+       "kind": "ville",
+       "note": "300 m imprimés ; altitude peu lisible (200 ou 300 ; le profil y est au niveau de Bellac 244 m)"
+      },
+      {
+       "label": "Bellac",
+       "km": 203,
+       "kind": "ville",
+       "note": "244 m imprimés"
+      },
+      {
+       "label": "Berneuil",
+       "km": 210.5,
+       "kind": "ville",
+       "note": "imprimé « 210½ » ; aucune altitude imprimée"
+      },
+      {
+       "label": "Couzeix",
+       "km": 236,
+       "kind": "ville",
+       "note": "388 m imprimés"
+      },
+      {
+       "label": "Limoges",
+       "km": 240,
+       "kind": "ville",
+       "note": "319 m imprimés ; arrivée (Stade Beaublanc) ; aucun km imprimé : km de fin d'axe mesuré et non lu (axe arrêté sur la graduation 240) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)"
+      }
+     ],
+     "note": "Aucun km imprimé à l'arrivée sur l'image 60_8.jpg : km de Limoges mesuré ≈ 240 en fin d'axe, non lu ; l'écart profil / reconstitution repose sur ce km mesuré."
+    },
+    "9": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_9.jpg",
+     "towns": [
+      {
+       "label": "Limoges",
+       "km": 0,
+       "kind": "ville",
+       "note": "268 m imprimés ; départ"
+      },
+      {
+       "label": "Aixe-sur-Vienne",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "205 m imprimés ; altitude peu lisible (205 ou 305 ; le profil est sous Limoges 268 m, donc 205) ; « 223 m. » (sans nom) imprimé vers le km 13"
+      },
+      {
+       "label": "Séreilhac",
+       "km": 17,
+       "kind": "ville",
+       "note": "299 m imprimés ; imprimé « SEREILHAC »"
+      },
+      {
+       "label": "Châlus",
+       "km": 32,
+       "kind": "ville",
+       "note": "374 m imprimés ; imprimé « CHALUS »"
+      },
+      {
+       "label": "Pont de Firbeix",
+       "km": 38,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "346 m imprimés ; aucun km imprimé (mesuré ≈ 38,2) ; limite Haute-Vienne / Dordogne à ce point ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Miallet",
+       "km": 47,
+       "kind": "ville",
+       "note": "321 m imprimés"
+      },
+      {
+       "label": "Saint-Saud",
+       "km": 54,
+       "kind": "ville",
+       "note": "309 m imprimés ; imprimé « SAINT-SAUD » (Saint-Saud-Lacoussière ?)"
+      },
+      {
+       "label": "Saint-Pardoux-la-Rivière",
+       "km": 64.5,
+       "kind": "ville",
+       "note": "133 m imprimés"
+      },
+      {
+       "label": "Champagnac-de-Bélair",
+       "km": 77.5,
+       "kind": "ville",
+       "note": "128 m imprimés ; imprimé « CHAMPAGNAC-DE-BÉLAIR »"
+      },
+      {
+       "label": "Brantôme",
+       "km": 83.5,
+       "kind": "ville",
+       "note": "103 m imprimés ; imprimé « BRANTOME »"
+      },
+      {
+       "label": "Bourdeilles",
+       "km": 93.5,
+       "kind": "ville",
+       "note": "87 m imprimés ; km peu lisible (91½ ou 93½), colonne mesurée ≈ 93,7"
+      },
+      {
+       "label": "Lisle",
+       "km": 101.5,
+       "kind": "ville",
+       "note": "90 m imprimés"
+      },
+      {
+       "label": "Tocane-Saint-Apre",
+       "km": 106.5,
+       "kind": "ville",
+       "note": "80 m imprimés ; colonne mesurée ≈ 106,9"
+      },
+      {
+       "label": "Ribérac",
+       "km": 120.5,
+       "kind": "ville",
+       "note": "69 m imprimés ; « 148 m. » (sans nom) imprimé vers le km 127"
+      },
+      {
+       "label": "Saint-Aulaye",
+       "km": 139.5,
+       "kind": "ville",
+       "note": "75 m imprimés ; colonne mesurée ≈ 139,1"
+      },
+      {
+       "label": "La Roche-Chalais",
+       "km": 151.5,
+       "kind": "ville",
+       "note": "42 m imprimés ; km peu lisible (150½ ou 151½), colonne mesurée ≈ 150,7 ; limite Dordogne / Gironde peu après"
+      },
+      {
+       "label": "Les Peintures",
+       "km": 164.5,
+       "kind": "ville",
+       "note": "28 m imprimés ; km peu lisible, colonne mesurée ≈ 163,5"
+      },
+      {
+       "label": "Coutras",
+       "km": 168.5,
+       "kind": "ville",
+       "note": "km peu lisible, colonne mesurée ≈ 168,2 ; aucune altitude imprimée"
+      },
+      {
+       "label": "Frappe",
+       "km": 177.5,
+       "kind": "lieu-dit",
+       "note": "km peu lisible (176½ ou 177½), colonne mesurée ≈ 176,7"
+      },
+      {
+       "label": "Les Billaux",
+       "km": 182,
+       "kind": "ville",
+       "note": "colonne mesurée ≈ 181,6"
+      },
+      {
+       "label": "Libourne",
+       "km": 186,
+       "kind": "ville",
+       "note": "15 m imprimés ; colonne mesurée ≈ 185,7"
+      },
+      {
+       "label": "Arveyres",
+       "km": 191.5,
+       "kind": "ville",
+       "note": "colonne mesurée ≈ 191,2"
+      },
+      {
+       "label": "Beychac",
+       "km": 201,
+       "kind": "ville",
+       "note": "18 m imprimés ; imprimé « BEYCHAC » (Beychac-et-Caillau) ; km peu lisible (200½ ou 201), colonne mesurée ≈ 200,3"
+      },
+      {
+       "label": "Les Quatre-Pavillons",
+       "km": 210,
+       "kind": "lieu-dit",
+       "note": "18 m imprimés ; imprimé « LES 4 PAVILLONS » ; colonne mesurée ≈ 209,9"
+      },
+      {
+       "label": "Bordeaux (Pont de Pierre)",
+       "km": 215.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "imprimé « BORDEAUX (PONT DE PIERRE) » ; aucun km imprimé (mesuré ≈ 215,4) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Bordeaux",
+       "km": 225,
+       "kind": "ville",
+       "note": "5 m imprimés ; arrivée (Vélodrome)"
+      }
+     ]
+    },
+    "10": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_10.jpg",
+     "towns": [
+      {
+       "label": "Mont-de-Marsan",
+       "km": 0,
+       "kind": "ville",
+       "note": "51 m imprimés ; départ ; « 88 m. » et « 87 m. » (sans nom) imprimés vers les km 3 et 7"
+      },
+      {
+       "label": "Carrefour N 124-N 649",
+       "km": 11,
+       "kind": "lieu-dit",
+       "note": "53 m imprimés ; imprimé « CARR. N. 124 - N. 649 » ; colonne mesurée ≈ 11,3"
+      },
+      {
+       "label": "Grenade-sur-Adour",
+       "km": 13.5,
+       "kind": "ville",
+       "note": "55 m imprimés ; colonne mesurée ≈ 13,9"
+      },
+      {
+       "label": "Bordères",
+       "km": 19.5,
+       "kind": "ville",
+       "note": "65 m imprimés ; imprimé « BORDÈRES » (Bordères-et-Lamensans ?) ; colonne mesurée ≈ 19,0"
+      },
+      {
+       "label": "Cazères",
+       "km": 23,
+       "kind": "ville",
+       "note": "74 m imprimés ; imprimé « CAZÈRES » (Cazères-sur-l'Adour ?)"
+      },
+      {
+       "label": "Carrefour N 124-N 134",
+       "km": 27,
+       "kind": "lieu-dit",
+       "note": "82 m imprimés ; imprimé « CARR. N. 124 - N. 134 »"
+      },
+      {
+       "label": "Aire-sur-l'Adour",
+       "km": 31,
+       "kind": "ville",
+       "note": "78 m imprimés ; imprimé « AIRE-SUR-ADOUR » ; limite Landes / Gers juste après"
+      },
+      {
+       "label": "Barcelonne-du-Gers",
+       "km": 33.5,
+       "kind": "ville",
+       "note": "82 m imprimés"
+      },
+      {
+       "label": "Saint-Germé",
+       "km": 41,
+       "kind": "ville",
+       "note": "100 m imprimés ; imprimé « SAINT-GERMÉ »"
+      },
+      {
+       "label": "Riscle",
+       "km": 48.5,
+       "kind": "ville",
+       "note": "105 m imprimés ; colonne mesurée ≈ 48,0"
+      },
+      {
+       "label": "Cahuzac",
+       "km": 54,
+       "kind": "ville",
+       "note": "126 m imprimés ; imprimé « CAHUZAC » (Cahuzac-sur-Adour ?) ; colonne mesurée ≈ 53,5"
+      },
+      {
+       "label": "Carrefour R.N. 646",
+       "km": 58,
+       "kind": "lieu-dit",
+       "note": "133 m imprimés ; imprimé « R.N. 646 » ; limite Gers / Hautes-Pyrénées"
+      },
+      {
+       "label": "Maubourguet",
+       "km": 74.5,
+       "kind": "ville",
+       "note": "179 m imprimés"
+      },
+      {
+       "label": "Vic-en-Bigorre",
+       "km": 83.5,
+       "kind": "ville",
+       "note": "215 m imprimés"
+      },
+      {
+       "label": "Pujo",
+       "km": 87.5,
+       "kind": "ville",
+       "note": "234 m imprimés"
+      },
+      {
+       "label": "Andrest",
+       "km": 90.5,
+       "kind": "ville",
+       "note": "km peu lisible, colonne mesurée ≈ 90,7"
+      },
+      {
+       "label": "Tarbes",
+       "km": 100.5,
+       "kind": "ville",
+       "note": "310 m imprimés ; km peu lisible (100½ ou 102½), colonne sur la graduation 100 (mesuré ≈ 100,1)"
+      },
+      {
+       "label": "Laloubère",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "333 m imprimés ; imprimé « LALOUBÈRE »"
+      },
+      {
+       "label": "Horgues",
+       "km": 106,
+       "kind": "ville",
+       "note": "360 m imprimés"
+      },
+      {
+       "label": "Arcizac-Adour",
+       "km": 110,
+       "kind": "ville",
+       "note": "399 m imprimés ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 109,5) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Montgaillard",
+       "km": 114,
+       "kind": "ville",
+       "note": "430 m imprimés"
+      },
+      {
+       "label": "Loucrup",
+       "km": 117.5,
+       "kind": "ville",
+       "note": "379 m imprimés ; altitude peu lisible (379 ou 339)"
+      },
+      {
+       "label": "Escoubès-Pouts",
+       "km": 121.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "385 m imprimés ; imprimé « ESCOUBÈS-POUTS » ; aucun km imprimé (mesuré ≈ 121,6) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Arcizac-ez-Angles",
+       "km": 124,
+       "kind": "ville",
+       "note": "408 m imprimés ; imprimé « ARCIZAC » ; colonne mesurée ≈ 124,5, trait de rappel ≈ 123,8"
+      },
+      {
+       "label": "Carrefour près Lugagnan",
+       "km": 131,
+       "kind": "lieu-dit",
+       "note": "385 m imprimés ; imprimé « CARR. PRÈS LUGAGNAN » ; km peu lisible (130 ou 131), colonne mesurée ≈ 130,3"
+      },
+      {
+       "label": "Agos-Vidalos",
+       "km": 136,
+       "kind": "ville",
+       "note": "405 m imprimés ; imprimé « AGOS VIDALOS »"
+      },
+      {
+       "label": "Argelès-Gazost",
+       "km": 141.5,
+       "kind": "ville",
+       "note": "462 m imprimés"
+      },
+      {
+       "label": "Aucun",
+       "km": 150.5,
+       "kind": "ville",
+       "note": "863 m imprimés ; km peu lisible (150½ ou 151½), colonne mesurée ≈ 151,0"
+      },
+      {
+       "label": "Arrens",
+       "km": 153.5,
+       "kind": "ville",
+       "note": "877 m imprimés ; imprimé « ARRENS » (Arrens-Marsous) ; km peu lisible (152½ ou 153½), trait de rappel ≈ 153,5"
+      },
+      {
+       "label": "Col de Soulor",
+       "km": 161.5,
+       "kind": "col",
+       "note": "1445 m imprimés ; km peu lisible (160½ ou 161½), colonne mesurée ≈ 161,8 ; « 1375 m. » (sans nom) imprimé vers le km 164,5, sur la limite Hautes / Basses-Pyrénées"
+      },
+      {
+       "label": "Col d'Aubisque",
+       "km": 171.5,
+       "kind": "col",
+       "note": "1710 m imprimés ; « T.C. » imprimé dans le sommet (catégorie)"
+      },
+      {
+       "label": "Eaux-Bonnes",
+       "km": 183.5,
+       "kind": "ville",
+       "note": "733 m imprimés"
+      },
+      {
+       "label": "Laruns",
+       "km": 189.5,
+       "kind": "ville",
+       "note": "525 m imprimés"
+      },
+      {
+       "label": "Bielle",
+       "km": 197,
+       "kind": "ville",
+       "note": "453 m imprimés ; altitude peu lisible"
+      },
+      {
+       "label": "Louvie-Juzon",
+       "km": 200.5,
+       "kind": "ville",
+       "note": "414 m imprimés ; km peu lisible (200½ ou 202½), colonne mesurée ≈ 200,6"
+      },
+      {
+       "label": "Sévignacq-Meyracq",
+       "km": 204,
+       "kind": "ville",
+       "note": "468 m imprimés ; imprimé « SEVIGNACQ »"
+      },
+      {
+       "label": "Rébénacq",
+       "km": 210.5,
+       "kind": "ville",
+       "note": "288 m imprimés ; imprimé « REBENACQ »"
+      },
+      {
+       "label": "Gan",
+       "km": 218.5,
+       "kind": "ville",
+       "note": "199 m imprimés ; km peu lisible (218½ ou 219), colonne mesurée ≈ 218,8"
+      },
+      {
+       "label": "Pau",
+       "km": 228,
+       "kind": "ville",
+       "note": "180 m imprimés ; arrivée (circuit automobile)"
+      }
+     ]
+    },
+    "11": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_11.jpg",
+     "towns": [
+      {
+       "label": "Pau",
+       "km": 0,
+       "kind": "ville",
+       "note": "210 m imprimés ; départ ; « 6ᵏ » imprimé sous un trait de colonne au km 6, sans nom ni altitude"
+      },
+      {
+       "label": "Soumoulou",
+       "km": 13,
+       "kind": "ville",
+       "note": "296 m imprimés"
+      },
+      {
+       "label": "Espoey",
+       "km": 16,
+       "kind": "ville",
+       "note": "313 m imprimés ; imprimé « ESPOEY »"
+      },
+      {
+       "label": "Livron",
+       "km": 19,
+       "kind": "ville",
+       "note": "331 m imprimés"
+      },
+      {
+       "label": "Barzun",
+       "km": 20,
+       "kind": "ville",
+       "note": "340 m imprimés ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Pontacq",
+       "km": 24,
+       "kind": "ville",
+       "note": "360 m imprimés ; limite Basses / Hautes-Pyrénées vers le km 27,5"
+      },
+      {
+       "label": "Loubajac",
+       "km": 30,
+       "kind": "ville",
+       "note": "412 m imprimés ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Poueyferré",
+       "km": 32.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "453 m imprimés ; imprimé « POUEYFERRÉ » ; aucun km imprimé (mesuré ≈ 32,4) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Lourdes",
+       "km": 36,
+       "kind": "ville",
+       "note": "405 m imprimés"
+      },
+      {
+       "label": "Agos-Vidalos",
+       "km": 44,
+       "kind": "ville",
+       "note": "415 m imprimés ; « 47ᵏ » imprimé sous un trait de colonne au km 47, sans nom ni altitude"
+      },
+      {
+       "label": "Argelès-Gazost",
+       "km": 49,
+       "kind": "ville",
+       "note": "462 m imprimés"
+      },
+      {
+       "label": "Pierrefitte-Nestalas",
+       "km": 55.5,
+       "kind": "ville",
+       "note": "490 m imprimés ; imprimé « 55ᵏ5 »"
+      },
+      {
+       "label": "Luz-Saint-Sauveur",
+       "km": 67,
+       "kind": "ville",
+       "note": "711 m imprimés"
+      },
+      {
+       "label": "Barèges",
+       "km": 74.5,
+       "kind": "ville",
+       "note": "1238 m imprimés"
+      },
+      {
+       "label": "Col du Tourmalet",
+       "km": 85.5,
+       "kind": "col",
+       "note": "2113 m imprimés ; 1re cat. (« 1re C. »)"
+      },
+      {
+       "label": "Gripp",
+       "km": 98,
+       "kind": "lieu-dit",
+       "note": "1004 m imprimés"
+      },
+      {
+       "label": "Sainte-Marie-de-Campan",
+       "km": 102,
+       "kind": "ville",
+       "note": "851 m imprimés ; colonne mesurée ≈ 101,9"
+      },
+      {
+       "label": "La Séoube",
+       "km": 105.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "960 m imprimés ; aucun km imprimé (mesuré ≈ 105,7) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Payolle",
+       "km": 108.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "1060 m imprimés ; aucun km imprimé (mesuré ≈ 108,7) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Col d'Aspin",
+       "km": 115,
+       "kind": "col",
+       "note": "1489 m imprimés ; 2e cat. (« 2e C. »)"
+      },
+      {
+       "label": "Arreau",
+       "km": 128,
+       "kind": "ville",
+       "note": "714 m imprimés"
+      },
+      {
+       "label": "Bordères-Louron",
+       "km": 132.5,
+       "kind": "ville",
+       "note": "850 m imprimés"
+      },
+      {
+       "label": "Anéran-Camors",
+       "km": 137.5,
+       "kind": "ville",
+       "note": "960 m imprimés ; imprimé « ANÉRAN-CAMORS »"
+      },
+      {
+       "label": "Col de Peyresourde",
+       "km": 145.5,
+       "kind": "col",
+       "note": "1563 m imprimés ; 1re cat. (« 1re C. ») ; limite Hautes-Pyrénées / Haute-Garonne"
+      },
+      {
+       "label": "Garin",
+       "km": 152,
+       "kind": "ville",
+       "note": "1111 m imprimés"
+      },
+      {
+       "label": "Cazeaux-de-Larboust",
+       "km": 153.5,
+       "kind": "ville",
+       "note": "1011 m imprimés"
+      },
+      {
+       "label": "Luchon",
+       "km": 161,
+       "kind": "ville",
+       "note": "629 m imprimés ; arrivée"
+      }
+     ]
+    },
+    "12": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_12.jpg",
+     "towns": [
+      {
+       "label": "Luchon",
+       "km": 0,
+       "kind": "ville",
+       "note": "629 m imprimés ; départ"
+      },
+      {
+       "label": "Antignac",
+       "km": 3,
+       "kind": "ville",
+       "note": "600 m imprimés"
+      },
+      {
+       "label": "Pont de Cazaux",
+       "km": 8,
+       "kind": "lieu-dit",
+       "note": "576 m imprimés ; imprimé « PONT DE CAZAUX »"
+      },
+      {
+       "label": "Cierp",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "485 m imprimés ; imprimé « CIERP » (Cierp-Gaud)"
+      },
+      {
+       "label": "Pont de Chaum",
+       "km": 17,
+       "kind": "lieu-dit",
+       "note": "480 m imprimés ; imprimé « PONT DE CHAUM »"
+      },
+      {
+       "label": "Col des Ares",
+       "km": 27.5,
+       "kind": "col",
+       "note": "796 m imprimés ; 3e cat. (« 3e C. »)"
+      },
+      {
+       "label": "Cazaunous",
+       "km": 34.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "486 m imprimés ; aucun km imprimé (mesuré ≈ 34,5 ; trait de rappel sans chiffre) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Col de Buret",
+       "km": 37.5,
+       "kind": "col",
+       "note": "600 m imprimés"
+      },
+      {
+       "label": "Henne-Morte",
+       "km": 44,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "825 m imprimés ; imprimé « HENNE-MORTE » ; aucun km imprimé (mesuré ≈ 43,8) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Col de Portet-d'Aspet",
+       "km": 49,
+       "kind": "col",
+       "note": "1070 m imprimés ; imprimé « COL DE PORTET D'ASPET », altitude « 1.070 m. » ; 2e cat. (« 2e C. »)"
+      },
+      {
+       "label": "Saint-Lary",
+       "km": 55,
+       "kind": "ville",
+       "note": "690 m imprimés ; limite Haute-Garonne / Ariège juste avant (≈ 53,3)"
+      },
+      {
+       "label": "Orgibet",
+       "km": 58.5,
+       "kind": "ville",
+       "note": "649 m imprimés ; colonne mesurée ≈ 57,9 ; km peu lisible (58 ou 58½)"
+      },
+      {
+       "label": "Aucazein",
+       "km": 61.5,
+       "kind": "ville",
+       "note": "550 m imprimés"
+      },
+      {
+       "label": "Audressein",
+       "km": 67,
+       "kind": "ville",
+       "note": "510 m imprimés"
+      },
+      {
+       "label": "Engomer",
+       "km": 70,
+       "kind": "ville",
+       "note": "460 m imprimés ; aucun km propre : colonne sur la graduation 70 (mesuré ≈ 70,4) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Moulis",
+       "km": 73,
+       "kind": "ville",
+       "note": "430 m imprimés"
+      },
+      {
+       "label": "Saint-Girons",
+       "km": 79,
+       "kind": "ville",
+       "note": "390 m imprimés"
+      },
+      {
+       "label": "Carrefour N 117-N 119",
+       "km": 87.5,
+       "kind": "lieu-dit",
+       "note": "438 m imprimés ; imprimé « CARR. N. 117 - N. 119 » ; « 479 m. » (sans nom) imprimé vers le km 90"
+      },
+      {
+       "label": "Clermont",
+       "km": 95.5,
+       "kind": "ville",
+       "note": "356 m imprimés"
+      },
+      {
+       "label": "Carrefour N 119-D 15",
+       "km": 99.5,
+       "kind": "lieu-dit",
+       "note": "332 m imprimés ; imprimé « CARR. N. 119 - D. 15 » ; km peu lisible (97½ ou 99½), colonne mesurée ≈ 99,1"
+      },
+      {
+       "label": "Le Mas-d'Azil",
+       "km": 103,
+       "kind": "ville",
+       "note": "287 m imprimés ; imprimé « LE MAS D'AZIL »"
+      },
+      {
+       "label": "Sabarat",
+       "km": 108.5,
+       "kind": "ville",
+       "note": "272 m imprimés"
+      },
+      {
+       "label": "Campagne",
+       "km": 113.5,
+       "kind": "ville",
+       "note": "260 m imprimés ; imprimé « CAMPAGNE » (Campagne-sur-Arize ?) ; km peu lisible (111½ ou 113½), colonne mesurée ≈ 113,3 ; « 399 m. » (sans nom) imprimé vers le km 119,5"
+      },
+      {
+       "label": "Le Fossat",
+       "km": 124,
+       "kind": "ville",
+       "note": "240 m imprimés"
+      },
+      {
+       "label": "Lézat-sur-Lèze",
+       "km": 136.5,
+       "kind": "ville",
+       "note": "209 m imprimés ; imprimé « LEZAT-SUR-LEZE » ; limite Ariège / Haute-Garonne vers le km 139"
+      },
+      {
+       "label": "Saint-Sulpice-sur-Lèze",
+       "km": 143,
+       "kind": "ville",
+       "note": "200 m imprimés ; imprimé « SAINT-SULPICE »"
+      },
+      {
+       "label": "Auge",
+       "km": 154,
+       "kind": "lieu-dit",
+       "note": "179 m imprimés ; imprimé « AUGE » (lieu non identifié)"
+      },
+      {
+       "label": "Pinsaguel",
+       "km": 165,
+       "kind": "ville",
+       "note": "150 m imprimés"
+      },
+      {
+       "label": "Toulouse",
+       "km": 176,
+       "kind": "ville",
+       "note": "139 m imprimés ; arrivée (Vélodrome)"
+      }
+     ]
+    },
+    "13": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_13.jpg",
+     "towns": [
+      {
+       "label": "Toulouse",
+       "km": 0,
+       "kind": "ville",
+       "note": "200 m imprimés ; départ"
+      },
+      {
+       "label": "Fonsegrives",
+       "km": 6,
+       "kind": "ville",
+       "note": "150 m imprimés ; imprimé « FONSEGRIVES » ; « 240 m. », « 148 m. » (peu lisible) et « 241 m. » (sans nom) imprimés vers les km 9 à 13"
+      },
+      {
+       "label": "Saussens",
+       "km": 23,
+       "kind": "ville",
+       "note": "210 m imprimés ; altitude imprimée « 210m. »"
+      },
+      {
+       "label": "Sommet de la côte de Loubens",
+       "km": 30,
+       "kind": "côte",
+       "note": "186 m imprimés ; imprimé « SOMMET DE LA CÔTE DE LOUBENS » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 29,8) ; limite Haute-Garonne / Tarn au même point ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Cadix",
+       "km": 37,
+       "kind": "lieu-dit",
+       "note": "207 m imprimés ; imprimé « CADIX »"
+      },
+      {
+       "label": "Puylaurens",
+       "km": 49,
+       "kind": "ville",
+       "note": "350 m imprimés"
+      },
+      {
+       "label": "Soual",
+       "km": 58,
+       "kind": "ville",
+       "note": "170 m imprimés"
+      },
+      {
+       "label": "Castres",
+       "km": 71,
+       "kind": "ville",
+       "note": "173 m imprimés ; colonne mesurée ≈ 70,7"
+      },
+      {
+       "label": "Lafontasse",
+       "km": 79,
+       "kind": "lieu-dit",
+       "note": "403 m imprimés"
+      },
+      {
+       "label": "Côte de Lafontasse",
+       "km": 81.5,
+       "kind": "côte",
+       "note": "537 m imprimés ; « 3e C. » imprimé sur la montée qui suit ; « 673 m. » (sans nom) imprimé vers le km 86"
+      },
+      {
+       "label": "Brassac",
+       "km": 95,
+       "kind": "ville",
+       "note": "487 m imprimés"
+      },
+      {
+       "label": "Col de la Bassine",
+       "km": 109,
+       "kind": "col",
+       "note": "885 m imprimés ; 3e cat. (« 3e C. »)"
+      },
+      {
+       "label": "Lacaune",
+       "km": 118,
+       "kind": "ville",
+       "note": "794 m imprimés"
+      },
+      {
+       "label": "Col de Sié",
+       "km": 122,
+       "kind": "col",
+       "note": "995 m imprimés ; imprimé « COL DE SIE » ; limite Tarn / Aveyron vers le km 125"
+      },
+      {
+       "label": "Saint-Sever-du-Moustier",
+       "km": 131,
+       "kind": "ville",
+       "note": "519 m imprimés ; « 422 m. » (sans nom) imprimé vers le km 138,5"
+      },
+      {
+       "label": "Belmont",
+       "km": 141.5,
+       "kind": "ville",
+       "note": "431 m imprimés ; imprimé « BELMONT » (Belmont-sur-Rance) ; km peu lisible (140½ ou 141½), colonne mesurée ≈ 141,3"
+      },
+      {
+       "label": "Buffières",
+       "km": 147.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "455 m imprimés ; imprimé « BUFFIÈRES » ; aucun km imprimé (mesuré ≈ 147,4) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Petit-Saint-Jean",
+       "km": 148.5,
+       "kind": "lieu-dit",
+       "note": "465 m imprimés ; imprimé « PETIT-SAINT-JEAN » ; colonne mesurée ≈ 148,8 (attribution du seul km « 148½ » du groupe Buffières / Petit-Saint-Jean / Saint-Pierre)"
+      },
+      {
+       "label": "Saint-Pierre",
+       "km": 151,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "432 m imprimés ; imprimé « SAINT-PIERRE » ; aucun km imprimé (mesuré ≈ 151,0) ; altitude peu lisible (432 ou 422) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Moulin-Neuf",
+       "km": 155,
+       "kind": "lieu-dit",
+       "note": "336 m imprimés ; imprimé « MOULIN-NEUF » ; colonne mesurée ≈ 154,5"
+      },
+      {
+       "label": "Vabres-l'Abbaye",
+       "km": 162.5,
+       "kind": "ville",
+       "note": "315 m imprimés ; imprimé « VABRES »"
+      },
+      {
+       "label": "Saint-Affrique",
+       "km": 166.5,
+       "kind": "ville",
+       "note": "325 m imprimés"
+      },
+      {
+       "label": "Côte de Tiergues",
+       "km": 171.5,
+       "kind": "côte",
+       "confidence": "non-place",
+       "note": "594 m imprimés ; aucun km imprimé lisible sous la colonne (trait de rappel visible, mesuré ≈ 171,5) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Lauras",
+       "km": 174,
+       "kind": "ville",
+       "note": "475 m imprimés ; imprimé « LAURAS »"
+      },
+      {
+       "label": "Roquefort-sur-Soulzon",
+       "km": 177,
+       "kind": "ville",
+       "note": "588 m imprimés ; imprimé « ROQUEFORT » ; colonne mesurée ≈ 176,6"
+      },
+      {
+       "label": "Tournemire",
+       "km": 180,
+       "kind": "ville",
+       "note": "503 m imprimés ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 180,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Causse du Larzac",
+       "km": 185,
+       "kind": "côte",
+       "note": "835 m imprimés ; imprimé « CAUSSE DU LARZAC » ; 3e cat. (« 3e C. »)"
+      },
+      {
+       "label": "Carrefour D 23-D 77",
+       "km": 196,
+       "kind": "lieu-dit",
+       "note": "770 m imprimés ; imprimé « CARR. D 23 D 77 »"
+      },
+      {
+       "label": "Carrefour D 77-D 277",
+       "km": 198.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "682 m imprimés ; imprimé « CARR. D 77 - D 277 » ; aucun km imprimé (mesuré ≈ 198,3) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "La Cavalerie",
+       "km": 202,
+       "kind": "ville",
+       "note": "706 m imprimés ; imprimé « LA CAVALERIE »"
+      },
+      {
+       "label": "Millau",
+       "km": 224,
+       "kind": "ville",
+       "note": "359 m imprimés ; arrivée (stade municipal)"
+      }
+     ]
+    },
+    "14": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_14.jpg",
+     "towns": [
+      {
+       "label": "Millau",
+       "km": 0,
+       "kind": "ville",
+       "note": "367 m imprimés ; départ"
+      },
+      {
+       "label": "Aguessac",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "373 m imprimés"
+      },
+      {
+       "label": "Rivière-sur-Tarn",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "380 m imprimés"
+      },
+      {
+       "label": "Boyne",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "390 m imprimés ; imprimé « BOYNE »"
+      },
+      {
+       "label": "Le Rozier",
+       "km": 19.5,
+       "kind": "ville",
+       "note": "390 m imprimés"
+      },
+      {
+       "label": "Le Truel",
+       "km": 24,
+       "kind": "lieu-dit",
+       "note": "518 m imprimés ; imprimé « LE TRUEL » ; limite Aveyron / Lozère au même point"
+      },
+      {
+       "label": "Meyrueis",
+       "km": 40.5,
+       "kind": "ville",
+       "note": "698 m imprimés"
+      },
+      {
+       "label": "La Bragouse",
+       "km": 46,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "780 m imprimés ; imprimé « LA BRAGOUSE » ; aucun km imprimé (mesuré ≈ 46,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Col de Perjuret",
+       "km": 52,
+       "kind": "col",
+       "note": "1028 m imprimés ; 3e cat. (« 3e C. »)"
+      },
+      {
+       "label": "Fraissinet-de-Fourques",
+       "km": 57,
+       "kind": "ville",
+       "note": "715 m imprimés ; imprimé « FRAISSINET DE FOURQUES »"
+      },
+      {
+       "label": "Les Vanels",
+       "km": 60.5,
+       "kind": "lieu-dit",
+       "note": "663 m imprimés ; km peu lisible (60½ ou 61½), colonne mesurée ≈ 61,0"
+      },
+      {
+       "label": "Baraque de la Fontaine",
+       "km": 70,
+       "kind": "lieu-dit",
+       "note": "626 m imprimés ; aucun km propre : colonne sur la graduation 70 (mesuré ≈ 70,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Col du Rey",
+       "km": 76,
+       "kind": "col",
+       "note": "992 m imprimés ; « 3e C. » imprimé sous le sommet suivant (Col du Rey / Corniche des Cévennes)"
+      },
+      {
+       "label": "Corniche des Cévennes",
+       "km": 77,
+       "kind": "lieu-dit",
+       "note": "1018 m imprimés ; imprimé « CORNICHE DES CÉVENNES »"
+      },
+      {
+       "label": "Col de Faïsses",
+       "km": 79,
+       "kind": "col",
+       "note": "1026 m imprimés ; imprimé « COL DE FAYSSES » (lecture peu sûre du Y)"
+      },
+      {
+       "label": "Le Pompidou",
+       "km": 87.5,
+       "kind": "ville",
+       "note": "778 m imprimés"
+      },
+      {
+       "label": "Saint-Roman-de-Tousque",
+       "km": 100,
+       "kind": "ville",
+       "note": "626 m imprimés ; imprimé « SAINT-ROMAN DE TOUSQUES » ; aucun km propre : colonne sur la graduation 100 (mesuré ≈ 99,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Col de l'Exil",
+       "km": 102,
+       "kind": "col",
+       "note": "704 m imprimés"
+      },
+      {
+       "label": "Col de Saint-Pierre",
+       "km": 108,
+       "kind": "col",
+       "note": "597 m imprimés ; limite Lozère / Gard au même point"
+      },
+      {
+       "label": "Saint-Jean-du-Gard",
+       "km": 115.5,
+       "kind": "ville",
+       "note": "189 m imprimés"
+      },
+      {
+       "label": "Pont des Abarines",
+       "km": 120.5,
+       "kind": "lieu-dit",
+       "note": "204 m imprimés ; imprimé « PONT DES ABARINES »"
+      },
+      {
+       "label": "Col d'Uglas",
+       "km": 126,
+       "kind": "col",
+       "note": "539 m imprimés ; 2e cat. (« 2e C. ») ; « 158 m. » (sans nom) imprimé vers le km 138,5"
+      },
+      {
+       "label": "Alès",
+       "km": 145.5,
+       "kind": "ville",
+       "note": "140 m imprimés ; imprimé « ALÈS »"
+      },
+      {
+       "label": "La Jasse",
+       "km": 150,
+       "kind": "lieu-dit",
+       "note": "aucun km propre : colonne sur la graduation 150 (mesuré ≈ 150,1) ; un km « 152 ou 153 » est imprimé sous un trait de rappel à ≈ 152,9 sans nom au-dessus ; aucune altitude imprimée ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Carrefour N 581-D 7",
+       "km": 160.5,
+       "kind": "lieu-dit",
+       "note": "imprimé « CARR. N. 581 - D. 7 »"
+      },
+      {
+       "label": "Carrefour près Baron",
+       "km": 165.5,
+       "kind": "lieu-dit",
+       "note": "imprimé « CARR. PRÈS BARON »"
+      },
+      {
+       "label": "Serviers",
+       "km": 172.5,
+       "kind": "ville",
+       "note": "125 m imprimés ; imprimé « SERVIERS » (Serviers-et-Labaume)"
+      },
+      {
+       "label": "Montaren",
+       "km": 175,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "imprimé « MONTAREN » (Montaren-et-Saint-Médiers) ; aucun km imprimé (mesuré ≈ 175,0) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Uzès",
+       "km": 179,
+       "kind": "ville",
+       "note": "138 m imprimés ; imprimé « UZÈS »"
+      },
+      {
+       "label": "Remoulins",
+       "km": 195,
+       "kind": "ville",
+       "note": "39 m imprimés ; « 154 m. » (sans nom) imprimé vers le km 201"
+      },
+      {
+       "label": "La Bégude-de-Saze",
+       "km": 205.5,
+       "kind": "lieu-dit",
+       "note": "69 m imprimés ; imprimé « LA BÉGUDE-DE-SAZE »"
+      },
+      {
+       "label": "Avignon",
+       "km": 217,
+       "kind": "ville",
+       "note": "44 m imprimés ; arrivée ; axe mesuré ≈ 216,5 en fin de barre"
+      }
+     ]
+    },
+    "15": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_15.jpg",
+     "towns": [
+      {
+       "label": "Le Pontet",
+       "km": 0,
+       "kind": "ville",
+       "note": "23 m imprimés ; départ : colonne du km 0 (« AVIGNON » imprimé en titre à gauche de l'axe, sans colonne propre) ; imprimé « 23 m.LE PONTET »"
+      },
+      {
+       "label": "Le Logis de Sainte-Anne",
+       "km": 4,
+       "kind": "lieu-dit",
+       "note": "30 m imprimés ; imprimé « LE LOGIS DE SAINTE-ANNE »"
+      },
+      {
+       "label": "Entraigues",
+       "km": 7,
+       "kind": "ville",
+       "note": "29 m imprimés ; imprimé « ENTRAIGUES »"
+      },
+      {
+       "label": "Carpentras",
+       "km": 19,
+       "kind": "ville",
+       "note": "100 m imprimés ; colonne mesurée ≈ 19,1"
+      },
+      {
+       "label": "Aubignan",
+       "km": 24,
+       "kind": "ville",
+       "note": "71 m imprimés"
+      },
+      {
+       "label": "Vacqueyras",
+       "km": 29.5,
+       "kind": "ville",
+       "note": "117 m imprimés"
+      },
+      {
+       "label": "Sablet",
+       "km": 37,
+       "kind": "ville",
+       "note": "160 m imprimés ; colonne mesurée ≈ 37,3"
+      },
+      {
+       "label": "Vaison-la-Romaine",
+       "km": 48.5,
+       "kind": "ville",
+       "note": "195 m imprimés ; km « 52½ » imprimé sans aucun nom au-dessus (colonne ≈ 52,5, entre Vaison et Entrechaux)"
+      },
+      {
+       "label": "Entrechaux",
+       "km": 55,
+       "kind": "ville",
+       "note": "270 m imprimés ; colonne mesurée ≈ 54,7"
+      },
+      {
+       "label": "Mollans-sur-Ouvèze",
+       "km": 61,
+       "kind": "ville",
+       "note": "283 m imprimés"
+      },
+      {
+       "label": "Pierrelongue",
+       "km": 63.5,
+       "kind": "ville",
+       "note": "306 m imprimés"
+      },
+      {
+       "label": "Buis-les-Baronnies",
+       "km": 70.5,
+       "kind": "ville",
+       "note": "370 m imprimés"
+      },
+      {
+       "label": "Sainte-Euphémie",
+       "km": 82,
+       "kind": "ville",
+       "note": "554 m imprimés ; imprimé « SAINTE-EUPHÉMIE »"
+      },
+      {
+       "label": "Montguers",
+       "km": 88.5,
+       "kind": "ville",
+       "note": "650 m imprimés"
+      },
+      {
+       "label": "Montauban",
+       "km": 91.5,
+       "kind": "ville",
+       "note": "698 m imprimés ; imprimé « MONTAUBAN » ; « LA-COMBE » imprimé juste à droite, plus haut (voir ligne suivante)"
+      },
+      {
+       "label": "La Combe",
+       "km": 93.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "aucun km imprimé (mesuré ≈ 93,7) ; imprimé « LA-COMBE », sans altitude, collé au libellé de Montauban : peut être la 2e ligne d'un même libellé « MONTAUBAN-LA-COMBE » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Montauban Ruissas",
+       "km": 96,
+       "kind": "lieu-dit",
+       "note": "842 m imprimés ; imprimé « MONTAUBAN RUISSAS »"
+      },
+      {
+       "label": "Col de Perty",
+       "km": 105,
+       "kind": "col",
+       "note": "1303 m imprimés ; 3e cat."
+      },
+      {
+       "label": "Laborel",
+       "km": 114,
+       "kind": "ville",
+       "note": "830 m imprimés"
+      },
+      {
+       "label": "Les Bègues",
+       "km": 118.5,
+       "kind": "lieu-dit",
+       "note": "754 m imprimés ; imprimé « LES BÈGUES »"
+      },
+      {
+       "label": "Orpierre",
+       "km": 123,
+       "kind": "ville",
+       "note": "682 m imprimés"
+      },
+      {
+       "label": "Eyguians",
+       "km": 131,
+       "kind": "ville",
+       "note": "596 m imprimés ; « 664 m. » (sans nom) imprimé vers le km 141, sans km"
+      },
+      {
+       "label": "Le Vivas",
+       "km": 153,
+       "kind": "lieu-dit",
+       "note": "570 m imprimés ; colonne mesurée ≈ 153,5 (km lu « 153 », peut-être « 153½ »)"
+      },
+      {
+       "label": "La Saulce",
+       "km": 157.5,
+       "kind": "ville",
+       "note": "590 m imprimés"
+      },
+      {
+       "label": "Tallard",
+       "km": 163,
+       "kind": "ville",
+       "note": "602 m imprimés"
+      },
+      {
+       "label": "Carrefour N 542-N 542 A",
+       "km": 170.5,
+       "kind": "lieu-dit",
+       "note": "imprimé « CARR. N. 542 - N. 542 A »"
+      },
+      {
+       "label": "Valserres",
+       "km": 173.5,
+       "kind": "ville",
+       "note": "670 m imprimés"
+      },
+      {
+       "label": "Jarjayes",
+       "km": 178,
+       "kind": "ville",
+       "note": "935 m imprimés ; km peu lisible (178 ou 177½), colonne mesurée ≈ 177,7"
+      },
+      {
+       "label": "Col de la Sentinelle",
+       "km": 180.5,
+       "kind": "col",
+       "note": "980 m imprimés ; 2e cat."
+      },
+      {
+       "label": "Gap",
+       "km": 187,
+       "kind": "ville",
+       "note": "735 m imprimés ; arrivée"
+      }
+     ]
+    },
+    "16": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_16.jpg",
+     "towns": [
+      {
+       "label": "Carrefour N 85-CD 44",
+       "km": 0,
+       "kind": "lieu-dit",
+       "note": "743 m imprimés ; départ : colonne du km 0 ; libellé sur deux lignes (« 743 m. » puis « CARR. N. 85 - C. D. 44 ») ; « GAP » imprimé en titre"
+      },
+      {
+       "label": "Remollon",
+       "km": 18,
+       "kind": "ville",
+       "note": "675 m imprimés"
+      },
+      {
+       "label": "La Bréole",
+       "km": 30.5,
+       "kind": "ville",
+       "note": "905 m imprimés ; imprimé « LA BRÉOLE »"
+      },
+      {
+       "label": "Carrefour N 100-N 100 B",
+       "km": 40,
+       "kind": "lieu-dit",
+       "note": "1140 m imprimés ; aucun km propre : colonne sur la graduation 40 (mesuré ≈ 39,8) ; imprimé « CARR. N. 100 - N. 100 B » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Le Lauzet",
+       "km": 47,
+       "kind": "ville",
+       "note": "891 m imprimés ; imprimé « LE LAUZET »"
+      },
+      {
+       "label": "La Fresquière",
+       "km": 57,
+       "kind": "lieu-dit",
+       "note": "1040 m imprimés ; imprimé « LA FRESQUIÈRE »"
+      },
+      {
+       "label": "Les Thuiles",
+       "km": 61,
+       "kind": "ville",
+       "note": "1108 m imprimés"
+      },
+      {
+       "label": "Barcelonnette",
+       "km": 68,
+       "kind": "ville",
+       "note": "1132 m imprimés"
+      },
+      {
+       "label": "Jausiers",
+       "km": 76,
+       "kind": "ville",
+       "note": "1213 m imprimés"
+      },
+      {
+       "label": "La Condamine-Châtelard",
+       "km": 81,
+       "kind": "ville",
+       "note": "1286 m imprimés ; imprimé « LA CONDAMINE- / CHATELARD »"
+      },
+      {
+       "label": "Saint-Paul-sur-Ubaye",
+       "km": 90,
+       "kind": "ville",
+       "note": "1466 m imprimés ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 89,8) ; imprimé « SAINT-PAUL- / SUR-UBAYE » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Col de Vars",
+       "km": 98,
+       "kind": "col",
+       "note": "2111 m imprimés ; 1re cat."
+      },
+      {
+       "label": "Saint-Marcellin-de-Vars",
+       "km": 107,
+       "kind": "ville",
+       "note": "1650 m imprimés ; imprimé « SAINT- / MARCELLIN- / DE-VARS »"
+      },
+      {
+       "label": "Guillestre",
+       "km": 117,
+       "kind": "ville",
+       "note": "1000 m imprimés"
+      },
+      {
+       "label": "Maison du Roy",
+       "km": 122,
+       "kind": "lieu-dit",
+       "note": "1065 m imprimés ; imprimé « MAISON DU ROY »"
+      },
+      {
+       "label": "Arvieux",
+       "km": 138,
+       "kind": "ville",
+       "note": "1540 m imprimés"
+      },
+      {
+       "label": "Col d'Izoard",
+       "km": 148,
+       "kind": "col",
+       "note": "2360 m imprimés ; 1re cat."
+      },
+      {
+       "label": "Cervières",
+       "km": 158,
+       "kind": "ville",
+       "note": "1608 m imprimés ; colonne mesurée ≈ 158,7"
+      },
+      {
+       "label": "Sainte-Catherine",
+       "km": 169,
+       "kind": "lieu-dit",
+       "note": "1204 m imprimés ; km peu lisible (169 ou 169½, mesuré ≈ 169,3)"
+      },
+      {
+       "label": "Briançon",
+       "km": 172,
+       "kind": "ville",
+       "note": "1326 m imprimés ; arrivée ; imprimé « BRIANÇON (CHAMP DE MARS) »"
+      }
+     ]
+    },
+    "17": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_17.jpg",
+     "towns": [
+      {
+       "label": "Briançon",
+       "km": 0,
+       "kind": "ville",
+       "note": "1210 m imprimés ; départ (« 1210 m. » à la colonne du km 0)"
+      },
+      {
+       "label": "Saint-Chaffrey",
+       "km": 3,
+       "kind": "ville",
+       "note": "1328 m imprimés"
+      },
+      {
+       "label": "Villeneuve-la-Salle",
+       "km": 7,
+       "kind": "ville",
+       "note": "1380 m imprimés ; imprimé « VILLENEUVE- / LA-SALLE » (deux lignes)"
+      },
+      {
+       "label": "Le Monêtier-les-Bains",
+       "km": 13,
+       "kind": "ville",
+       "note": "1501 m imprimés ; imprimé « MONÉTIER- / LES-BAINS »"
+      },
+      {
+       "label": "Col du Lautaret",
+       "km": 26.5,
+       "kind": "col",
+       "note": "2043 m imprimés ; 3e cat."
+      },
+      {
+       "label": "La Grave",
+       "km": 37.5,
+       "kind": "ville",
+       "note": "1460 m imprimés"
+      },
+      {
+       "label": "Le Freney-d'Oisans",
+       "km": 54,
+       "kind": "ville",
+       "note": "1010 m imprimés ; imprimé « LE FRENEY-D'OISANS »"
+      },
+      {
+       "label": "Le Bourg-d'Oisans",
+       "km": 65.5,
+       "kind": "ville",
+       "note": "726 m imprimés ; imprimé « BOURG D'OISANS »"
+      },
+      {
+       "label": "La Paute",
+       "km": 68,
+       "kind": "lieu-dit",
+       "note": "730 m imprimés ; km peu lisible (68 ou 68½, mesuré ≈ 68,6)"
+      },
+      {
+       "label": "Rochetaillée",
+       "km": 72.5,
+       "kind": "lieu-dit",
+       "note": "709 m imprimés ; imprimé « ROCHETAILLÉE »"
+      },
+      {
+       "label": "Livet-Gavet",
+       "km": 79,
+       "kind": "ville",
+       "note": "660 m imprimés"
+      },
+      {
+       "label": "Séchilienne",
+       "km": 89.5,
+       "kind": "ville",
+       "note": "364 m imprimés ; colonne mesurée ≈ 90"
+      },
+      {
+       "label": "Croix du Luitel",
+       "km": 100,
+       "kind": "lieu-dit",
+       "note": "1267 m imprimés ; aucun km propre : colonne sur la graduation 100 (mesuré ≈ 99,8) ; imprimé « CROIX DU LUITEL » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Col de Luitel (Chamrousse)",
+       "km": 107.5,
+       "kind": "col",
+       "note": "1720 m imprimés ; 1re cat. ; imprimé « COL DE LUITEL / CHAMROUSSE » (deux lignes) ; km peu lisible (107 ou 107½, mesuré ≈ 107,2)"
+      },
+      {
+       "label": "Les Seiglières",
+       "km": 121,
+       "kind": "lieu-dit",
+       "note": "1065 m imprimés ; imprimé « LES SEIGLIÈRES »"
+      },
+      {
+       "label": "Saint-Martin-d'Uriage",
+       "km": 126,
+       "kind": "ville",
+       "note": "615 m imprimés"
+      },
+      {
+       "label": "Uriage",
+       "km": 128,
+       "kind": "ville",
+       "note": "480 m imprimés"
+      },
+      {
+       "label": "Gières",
+       "km": 134,
+       "kind": "ville",
+       "note": "217 m imprimés ; colonne mesurée ≈ 133,6"
+      },
+      {
+       "label": "Domène",
+       "km": 138.5,
+       "kind": "ville",
+       "note": "246 m imprimés ; trait coudé ; colonne mesurée ≈ 138-139"
+      },
+      {
+       "label": "Le Versoud",
+       "km": 140,
+       "kind": "ville",
+       "note": "238 m imprimés ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Lancey",
+       "km": 143.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "230 m imprimés ; km imprimé illisible (« 14…½ », mesuré ≈ 143,5) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Les Eymes",
+       "km": 149.5,
+       "kind": "lieu-dit",
+       "note": "349 m imprimés ; km peu lisible (lu « 149½ », mesuré ≈ 149)"
+      },
+      {
+       "label": "Côte de Saint-Pancrasse",
+       "km": 158.5,
+       "kind": "côte",
+       "note": "980 m imprimés ; 3e cat. ; imprimé « CÔTE DE SAINT- / PANCRASSE »"
+      },
+      {
+       "label": "Saint-Bernard-du-Touvet",
+       "km": 167.5,
+       "kind": "ville",
+       "note": "904 m imprimés ; km peu lisible (lu « 167½ ») ; colonne du nom mesurée ≈ 165, trait vers ≈ 167,4 : à vérifier"
+      },
+      {
+       "label": "Le Touvet",
+       "km": 173.5,
+       "kind": "ville",
+       "note": "366 m imprimés"
+      },
+      {
+       "label": "Saint-Vincent-de-Mercuze",
+       "km": 176,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "348 m imprimés ; aucun km imprimé (mesuré ≈ 175,8) — voir Doutes ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "La Flachère",
+       "km": 178.5,
+       "kind": "ville",
+       "note": "433 m imprimés ; km peu lisible (178½, voire 175½)"
+      },
+      {
+       "label": "Chapareillan",
+       "km": 186.5,
+       "kind": "ville",
+       "note": "283 m imprimés"
+      },
+      {
+       "label": "La Palud",
+       "km": 189,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "464 m imprimés ; aucun km imprimé (mesuré ≈ 188,9) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Col du Granier",
+       "km": 197,
+       "kind": "col",
+       "note": "1134 m imprimés ; 2e cat. ; colonne mesurée ≈ 197,6"
+      },
+      {
+       "label": "Tunnel du Granier",
+       "km": 202,
+       "kind": "lieu-dit",
+       "note": "840 m imprimés ; colonne mesurée ≈ 202,6 (km lu « 202 », peut-être « 202½ »)"
+      },
+      {
+       "label": "Chambéry",
+       "km": 212.5,
+       "kind": "ville",
+       "note": "273 m imprimés ; altitude peu lisible (273 ou 373)"
+      },
+      {
+       "label": "Le Viviers",
+       "km": 224,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "234 m imprimés ; aucun km imprimé (mesuré ≈ 223,8) ; imprimé « LE VIVIERS » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Aix-les-Bains",
+       "km": 229,
+       "kind": "ville",
+       "note": "233 m imprimés ; arrivée ; km imprimé en fin d'axe « 229ᵏ »"
+      }
+     ]
+    },
+    "18": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_18.jpg",
+     "towns": [
+      {
+       "label": "Aix-les-Bains",
+       "km": 0,
+       "kind": "ville",
+       "note": "270 m imprimés ; départ"
+      },
+      {
+       "label": "Cusy",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "550 m imprimés"
+      },
+      {
+       "label": "Pont de Bange",
+       "km": 17.5,
+       "kind": "lieu-dit",
+       "note": "555 m imprimés ; imprimé « PONT DE BANGE »"
+      },
+      {
+       "label": "Glapigny",
+       "km": 24,
+       "kind": "lieu-dit",
+       "note": "imprimé « GLAPIGNY »"
+      },
+      {
+       "label": "Col de Leschaux",
+       "km": 27.5,
+       "kind": "col",
+       "note": "897 m imprimés"
+      },
+      {
+       "label": "La Chapelle-Saint-Maurice",
+       "km": 30,
+       "kind": "ville",
+       "note": "aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Saint-Jorioz",
+       "km": 39,
+       "kind": "ville",
+       "note": "465 m imprimés ; km « 42½ » imprimé sans aucun nom au-dessus (colonne ≈ 42,5)"
+      },
+      {
+       "label": "Bout-du-Lac",
+       "km": 47,
+       "kind": "lieu-dit",
+       "note": "449 m imprimés ; imprimé « BOUT-DU-LAC »"
+      },
+      {
+       "label": "Faverges",
+       "km": 56,
+       "kind": "ville",
+       "note": "516 m imprimés"
+      },
+      {
+       "label": "Les Fontaines d'Ugine",
+       "km": 67,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "415 m imprimés ; aucun km imprimé (mesuré ≈ 66,8) ; imprimé « LES FONTAINES D'UGINE » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Ugine",
+       "km": 68.5,
+       "kind": "ville",
+       "note": "480 m imprimés ; colonne mesurée ≈ 69"
+      },
+      {
+       "label": "Héry",
+       "km": 77.5,
+       "kind": "ville",
+       "note": "920 m imprimés ; imprimé « HÉRY » ; « 1040 m. » (sans nom) imprimé vers le km 79,5, sans km"
+      },
+      {
+       "label": "Pont-sur-le-Flon",
+       "km": 80.5,
+       "kind": "lieu-dit",
+       "note": "770 m imprimés ; imprimé « PONT-SUR-LE-FLON » ; altitude peu lisible"
+      },
+      {
+       "label": "Flumet",
+       "km": 84.5,
+       "kind": "ville",
+       "note": "905 m imprimés"
+      },
+      {
+       "label": "Col des Aravis",
+       "km": 96,
+       "kind": "col",
+       "note": "1498 m imprimés ; 2e cat."
+      },
+      {
+       "label": "La Clusaz",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "1040 m imprimés"
+      },
+      {
+       "label": "Le Grand-Bornand",
+       "km": 109.5,
+       "kind": "ville",
+       "note": "934 m imprimés ; colonne mesurée ≈ 110,4 ; « 1276 m » (sans nom) imprimé au km « 115 »"
+      },
+      {
+       "label": "Col de la Colombière",
+       "km": 120,
+       "kind": "col",
+       "note": "1618 m imprimés ; 2e cat. ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 120,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Le Reposoir",
+       "km": 126.5,
+       "kind": "ville",
+       "note": "982 m imprimés"
+      },
+      {
+       "label": "Cluses",
+       "km": 138.5,
+       "kind": "ville",
+       "note": "484 m imprimés ; km peu lisible (138½, mesuré ≈ 138,6)"
+      },
+      {
+       "label": "Col de Châtillon",
+       "km": 145.5,
+       "kind": "col",
+       "note": "738 m imprimés"
+      },
+      {
+       "label": "Mieussy",
+       "km": 155,
+       "kind": "ville",
+       "note": "635 m imprimés"
+      },
+      {
+       "label": "Saint-Jeoire",
+       "km": 161.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "579 m imprimés ; km imprimé illisible (« 16…½ », mesuré ≈ 161,3) ; « 609 m. » (sans nom) imprimé vers le km 164,5, sans km ; « 543 m » (sans nom) imprimé au km « 171 » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Boëge",
+       "km": 178.5,
+       "kind": "ville",
+       "note": "759 m imprimés ; imprimé « BOËGE »"
+      },
+      {
+       "label": "Col de Terramont",
+       "km": 189.5,
+       "kind": "col",
+       "note": "1098 m imprimés ; km peu lisible (lu « 189½ », mesuré ≈ 189,8)"
+      },
+      {
+       "label": "Lullin",
+       "km": 194.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "850 m imprimés ; km imprimé illisible (mesuré ≈ 194,6) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Vailly",
+       "km": 196.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "789 m imprimés ; km imprimé illisible (mesuré ≈ 196,8) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Reyvroz",
+       "km": 200,
+       "kind": "ville",
+       "note": "775 m imprimés ; aucun km propre : colonne sur la graduation 200 (mesuré ≈ 200,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Armoy",
+       "km": 206,
+       "kind": "ville",
+       "note": "635 m imprimés"
+      },
+      {
+       "label": "Thonon-les-Bains",
+       "km": 215,
+       "kind": "ville",
+       "note": "440 m imprimés ; arrivée"
+      }
+     ]
+    },
+    "19": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_19.jpg",
+     "towns": [
+      {
+       "label": "Pontarlier",
+       "km": 0,
+       "kind": "ville",
+       "note": "830 m imprimés ; départ ; contre-la-montre"
+      },
+      {
+       "label": "Sombacour",
+       "km": 9.5,
+       "kind": "ville",
+       "note": "750 m imprimés"
+      },
+      {
+       "label": "Beugney",
+       "km": 25,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "690 m imprimés ; aucun km imprimé (mesuré ≈ 25,1) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Bolandoz",
+       "km": 28.5,
+       "kind": "ville",
+       "note": "630 m imprimés"
+      },
+      {
+       "label": "Amancey",
+       "km": 31.5,
+       "kind": "ville",
+       "note": "590 m imprimés"
+      },
+      {
+       "label": "Amondans",
+       "km": 36,
+       "kind": "ville",
+       "note": "500 m imprimés"
+      },
+      {
+       "label": "Lizine",
+       "km": 41,
+       "kind": "lieu-dit",
+       "note": "395 m imprimés"
+      },
+      {
+       "label": "Courcelles",
+       "km": 48.5,
+       "kind": "ville",
+       "note": "360 m imprimés"
+      },
+      {
+       "label": "Quingey",
+       "km": 56,
+       "kind": "ville",
+       "note": "270 m imprimés"
+      },
+      {
+       "label": "Abbans-Dessus",
+       "km": 62.5,
+       "kind": "ville",
+       "note": "420 m imprimés ; imprimé « ABBANS - DESSUS »"
+      },
+      {
+       "label": "Boussières",
+       "km": 67,
+       "kind": "ville",
+       "note": "270 m imprimés"
+      },
+      {
+       "label": "La Marne",
+       "km": 71.5,
+       "kind": "lieu-dit",
+       "note": "280 m imprimés"
+      },
+      {
+       "label": "Avanne",
+       "km": 75.5,
+       "kind": "ville",
+       "note": "250 m imprimés"
+      },
+      {
+       "label": "Saint-Ferjeux",
+       "km": 80,
+       "kind": "lieu-dit",
+       "note": "aucun km propre : colonne sur la graduation 80 (mesuré ≈ 79,8) ; imprimé « Sᵗ-FERJEUX » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Besançon",
+       "km": 83,
+       "kind": "ville",
+       "note": "270 m imprimés ; arrivée ; imprimé « BESANÇON (VÉLODROME) »"
+      }
+     ]
+    },
+    "20": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_20.jpg",
+     "towns": [
+      {
+       "label": "Besançon",
+       "km": 0,
+       "kind": "ville",
+       "note": "344 m imprimés ; départ"
+      },
+      {
+       "label": "Pouilley-les-Vignes",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "255 m imprimés ; imprimé peu lisible (« POUILLEY-LES-VI…NES »)"
+      },
+      {
+       "label": "Recologne",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "220 m imprimés"
+      },
+      {
+       "label": "Marnay",
+       "km": 19,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "220 m imprimés ; aucun km imprimé (mesuré ≈ 19,2) ; colonne près de la limite Doubs / Haute-Saône ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Cult",
+       "km": 23,
+       "kind": "ville"
+      },
+      {
+       "label": "Venère",
+       "km": 30.5,
+       "kind": "ville",
+       "note": "259 m imprimés ; imprimé « VENÈRE »"
+      },
+      {
+       "label": "Gray",
+       "km": 44,
+       "kind": "ville",
+       "note": "221 m imprimés"
+      },
+      {
+       "label": "Champlitte",
+       "km": 63.5,
+       "kind": "ville",
+       "note": "250 m imprimés"
+      },
+      {
+       "label": "Piémont",
+       "km": 69,
+       "kind": "lieu-dit",
+       "note": "imprimé « PIÉMONT »"
+      },
+      {
+       "label": "Chassigny",
+       "km": 79.5,
+       "kind": "ville",
+       "note": "333 m imprimés"
+      },
+      {
+       "label": "Percey-le-Pautel",
+       "km": 86.5,
+       "kind": "ville",
+       "note": "310 m imprimés"
+      },
+      {
+       "label": "Langres",
+       "km": 97.5,
+       "kind": "ville",
+       "note": "461 m imprimés"
+      },
+      {
+       "label": "Humes",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "328 m imprimés"
+      },
+      {
+       "label": "Vesaignes",
+       "km": 115,
+       "kind": "ville",
+       "note": "315 m imprimés ; imprimé « VESAIGNES »"
+      },
+      {
+       "label": "Foulain",
+       "km": 122,
+       "kind": "ville",
+       "note": "290 m imprimés"
+      },
+      {
+       "label": "Chaumont",
+       "km": 132.5,
+       "kind": "ville",
+       "note": "335 m imprimés"
+      },
+      {
+       "label": "Jonchery",
+       "km": 138.5,
+       "kind": "ville",
+       "note": "275 m imprimés"
+      },
+      {
+       "label": "Juzennecourt",
+       "km": 149.5,
+       "kind": "ville",
+       "note": "302 m imprimés"
+      },
+      {
+       "label": "Colombey-les-Deux-Églises",
+       "km": 158.5,
+       "kind": "ville",
+       "note": "345 m imprimés ; imprimé « COLOMBEY-LES-2-ÉGLISES »"
+      },
+      {
+       "label": "Lignol-le-Château",
+       "km": 165,
+       "kind": "ville",
+       "note": "272 m imprimés"
+      },
+      {
+       "label": "Bar-sur-Aube",
+       "km": 173.5,
+       "kind": "ville",
+       "note": "167 m imprimés"
+      },
+      {
+       "label": "Arsonval",
+       "km": 179.5,
+       "kind": "ville",
+       "note": "166 m imprimés ; « 226 m. » (sans nom) imprimé vers le km 183, sans km"
+      },
+      {
+       "label": "Magny-Fouchard",
+       "km": 189,
+       "kind": "ville",
+       "note": "217 m imprimés ; km peu lisible (189 ou 189½, mesuré ≈ 188,5)"
+      },
+      {
+       "label": "Vendeuvre-sur-Barse",
+       "km": 194.5,
+       "kind": "ville",
+       "note": "158 m imprimés ; km peu lisible (194½ ou 193½, mesuré ≈ 193,5) ; « 167 m. » (sans nom) imprimé vers le km 199,5, sans km"
+      },
+      {
+       "label": "Lusigny",
+       "km": 210.5,
+       "kind": "ville",
+       "note": "130 m imprimés ; imprimé « LUSIGNY »"
+      },
+      {
+       "label": "Saint-Julien-les-Villas",
+       "km": 226,
+       "kind": "ville",
+       "note": "107 m imprimés"
+      },
+      {
+       "label": "Troyes",
+       "km": 229,
+       "kind": "ville",
+       "note": "112 m imprimés ; arrivée ; km imprimé en fin d'axe « 229ᵏ »"
+      }
+     ]
+    },
+    "21": {
+     "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_21.jpg",
+     "towns": [
+      {
+       "label": "Troyes",
+       "km": 0,
+       "kind": "ville",
+       "note": "118 m imprimés ; départ"
+      },
+      {
+       "label": "La Grange au Rez",
+       "km": 8,
+       "kind": "lieu-dit",
+       "note": "imprimé « LA GRANGE AU REZ »"
+      },
+      {
+       "label": "Fontvannes",
+       "km": 13,
+       "kind": "ville",
+       "note": "160 m imprimés"
+      },
+      {
+       "label": "Estissac",
+       "km": 18,
+       "kind": "ville",
+       "note": "136 m imprimés"
+      },
+      {
+       "label": "Villemaur-sur-Vanne",
+       "km": 24,
+       "kind": "ville",
+       "note": "140 m imprimés"
+      },
+      {
+       "label": "Villeneuve-l'Archevêque",
+       "km": 38,
+       "kind": "ville",
+       "note": "111 m imprimés ; imprimé « VILLENEUVE-L'ARCHEVÊQUE »"
+      },
+      {
+       "label": "Lailly",
+       "km": 41,
+       "kind": "ville",
+       "note": "107 m imprimés ; « 216 m. » (sans nom) imprimé vers le km 46,5, sans km"
+      },
+      {
+       "label": "La Postolle",
+       "km": 50.5,
+       "kind": "ville",
+       "note": "134 m imprimés ; colonne mesurée ≈ 50"
+      },
+      {
+       "label": "Thorigny-sur-Oreuse",
+       "km": 54,
+       "kind": "ville",
+       "note": "113 m imprimés ; « 178 m. » (sans nom) imprimé vers le km 59,5, sans km"
+      },
+      {
+       "label": "Servins",
+       "km": 60.5,
+       "kind": "lieu-dit",
+       "note": "144 m imprimés ; imprimé « SERVINS »"
+      },
+      {
+       "label": "Sergines",
+       "km": 68,
+       "kind": "ville",
+       "note": "110 m imprimés"
+      },
+      {
+       "label": "Bray-sur-Seine",
+       "km": 78.5,
+       "kind": "ville",
+       "note": "59 m imprimés"
+      },
+      {
+       "label": "Cutrelles",
+       "km": 87,
+       "kind": "lieu-dit",
+       "note": "imprimé « CUTRELLES »"
+      },
+      {
+       "label": "Donnemarie-en-Montois",
+       "km": 89.5,
+       "kind": "ville",
+       "note": "imprimé « DONNEMARIE-EN-MONTOIS »"
+      },
+      {
+       "label": "Villeneuve-les-Bordes",
+       "km": 96,
+       "kind": "ville"
+      },
+      {
+       "label": "Les Écrennes",
+       "km": 110,
+       "kind": "ville",
+       "note": "102 m imprimés ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 110,0) ; imprimé « LES ECRENNES » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Le Châtelet-en-Brie",
+       "km": 115.5,
+       "kind": "ville",
+       "note": "89 m imprimés ; imprimé « LE CHATELET-EN-BRIE »"
+      },
+      {
+       "label": "Melun",
+       "km": 130,
+       "kind": "ville",
+       "note": "54 m imprimés ; aucun km propre : colonne sur la graduation 130 (mesuré ≈ 130,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)"
+      },
+      {
+       "label": "Carrefour près Nandy",
+       "km": 138,
+       "kind": "lieu-dit",
+       "note": "imprimé « CARR. PRÈS NANDY » ; km lu 138 (ou 139), colonne mesurée ≈ 138,1"
+      },
+      {
+       "label": "Corbeil-Essonnes",
+       "km": 147.5,
+       "kind": "ville",
+       "note": "38 m imprimés"
+      },
+      {
+       "label": "Courcouronnes",
+       "km": 152,
+       "kind": "ville"
+      },
+      {
+       "label": "Sainte-Geneviève-des-Bois",
+       "km": 158.5,
+       "kind": "ville",
+       "note": "90 m imprimés ; imprimé « Sᵗᵉ GENEVIÈVE-DES-BOIS »"
+      },
+      {
+       "label": "Épinay-sur-Orge",
+       "km": 163,
+       "kind": "ville",
+       "note": "imprimé « EPINAY-SUR-ORGE »"
+      },
+      {
+       "label": "Longjumeau",
+       "km": 167,
+       "kind": "ville",
+       "note": "72 m imprimés"
+      },
+      {
+       "label": "Palaiseau",
+       "km": 171,
+       "kind": "ville",
+       "note": "105 m imprimés ; km peu lisible, colonne mesurée ≈ 170,6"
+      },
+      {
+       "label": "Igny",
+       "km": 174.5,
+       "kind": "ville",
+       "note": "79 m imprimés ; km peu lisible, colonne mesurée ≈ 174,4"
+      },
+      {
+       "label": "Jouy-en-Josas",
+       "km": 178.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "89 m imprimés ; aucun km imprimé (mesuré ≈ 178,7) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Pont Colbert",
+       "km": 183.5,
+       "kind": "lieu-dit",
+       "confidence": "non-place",
+       "note": "147 m imprimés ; aucun km imprimé (mesuré ≈ 183,3) ; imprimé « PONT COLBERT » ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Versailles",
+       "km": 186,
+       "kind": "ville",
+       "note": "135 m imprimés ; colonne mesurée ≈ 185,6-186,1"
+      },
+      {
+       "label": "Côte de Picardie",
+       "km": 189,
+       "kind": "côte",
+       "confidence": "non-place",
+       "note": "175 m imprimés ; aucun km imprimé (mesuré ≈ 188,9) ; pas de catégorie imprimée ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Ville-d'Avray",
+       "km": 191,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "130 m imprimés ; aucun km imprimé (mesuré ≈ 190,9) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Sèvres",
+       "km": 195.5,
+       "kind": "ville",
+       "note": "38 m imprimés ; imprimé « SÈVRES »"
+      },
+      {
+       "label": "Boulogne-Billancourt",
+       "km": 197.5,
+       "kind": "ville",
+       "confidence": "non-place",
+       "note": "35 m imprimés ; aucun km imprimé (mesuré ≈ 197,6) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Paris",
+       "km": 200,
+       "kind": "ville",
+       "note": "arrivée ; imprimé « PARIS PARC DES PRINCES » ; pas de km propre : la fin d'axe est la graduation « 200 »"
+      }
+     ]
+    }
+   }
+  },
   "1961": {
    "stages": {
     "2": {
