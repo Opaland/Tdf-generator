@@ -311,7 +311,7 @@
        "label": "Charrière",
        "km": 190,
        "kind": "lieu-dit",
-       "note": "6 m imprimés ; imprimé « CHARRIÈRE (FRONTIÈRE FRANÇAISE) » (lecture du nom incertaine) ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : lecture du nom incertaine, aucun lieu « Charrière » à la frontière : non placé",
+       "note": "6 m imprimés ; imprimé « CHARRIÈRE (FRONTIÈRE FRANÇAISE) » (lecture du nom incertaine) ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : lecture du nom incertaine, aucun lieu « Charrière » à la frontière : non placé ; le hameau de Charrière existe (au nord de Bray-Dunes, près de la frontière, d'après une copie de l'article Wikipédia « Bray-Dunes »), mais aucune source ne le situe : non placé (reprise #665, sources henri, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -664,7 +664,8 @@
        "lat": 50.14085,
        "lon": 1.52246,
        "how": "commune-ign",
-       "confidence": "ok"
+       "confidence": "ok",
+       "note": "km 165 confirmé à l'échelle : colonne mesurée à 165,0 (2,10 px/km entre les graduations 160 et 170) ; 163 tomberait sur le trait de Lanchères (reprise #665, 02/12/2026)"
       },
       {
        "label": "Carrefour N 40-D 19",
@@ -739,7 +740,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance : écart surtout sur Brutelles → Eu (12,6 km à vol d'oiseau pour 11,5, Brutelles à sa mairie, km « 165ᵏ » non remesuré) et le contour de la baie de Somme ; en voiture, l'étape est plus longue encore ; carrefour N 40-D 19 non retrouvé ; cause non établie (audit Mireille).",
+     "note": "Hors tolérance : écart surtout sur Brutelles → Eu (12,6 km à vol d'oiseau pour 11,5, Brutelles à sa mairie, km « 165ᵏ » confirmé à l'échelle, reprise #665) et le contour de la baie de Somme ; en voiture, l'étape est plus longue encore ; carrefour N 40-D 19 non retrouvé ; cause non établie (audit Mireille).",
      "route_check": {
       "routed_km": 221.9,
       "profile_km": 206,
@@ -1155,7 +1156,7 @@
        "label": "La Verguigière",
        "km": 43.5,
        "kind": "lieu-dit",
-       "note": "130 m imprimés ; imprimé « LA VERGUIGIÈRE » ou « LA VERQUIGIÈRE » (G/Q peu lisible) ; recherche bornée (02/12/2026) : aucun lieu « La Verguigière » ni « La Verquigière » : non placé",
+       "note": "130 m imprimés ; imprimé « LA VERGUIGIÈRE » ou « LA VERQUIGIÈRE » (G/Q peu lisible) ; recherche bornée (02/12/2026) : aucun lieu « La Verguigière » ni « La Verquigière » : non placé ; aucune page ne porte « La Verguigière » ni « La Verquigière » ; nom à relire au zoom ×9 (règle 23) (reprise #665, sources henri, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -1345,7 +1346,7 @@
        "label": "Saint-Malo",
        "km": 189,
        "kind": "ville",
-       "note": "arrivée ; imprimé « SAINT-MALO (PARC DES SPORTS) » ; arrivée laissée au centre de la ville : le parc des sports imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
+       "note": "arrivée ; imprimé « SAINT-MALO (PARC DES SPORTS) » ; arrivée laissée au centre de la ville : le parc des sports imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; aucune source ne situe le parc des sports de Saint-Malo de 1960 (reprise #665, sources henri, 02/12/2026)",
        "lat": 48.64952,
        "lon": -2.02604,
        "how": "stage_towns",
@@ -1536,17 +1537,17 @@
        "label": "Lorient",
        "km": 191,
        "kind": "ville",
-       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
-       "lat": 47.74773,
-       "lon": -3.36609,
-       "how": "stage_towns",
+       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; arrivée au stade du Moustoir, vélodrome de Lorient construit de 1956 à 1959 (Wikipédia, « Stade du Moustoir ») ; 1960 n'y est pas cité, mais c'est le seul vélodrome connu à Lorient, MNT 7 m (reprise #665, sources henri, 02/12/2026)",
+       "lat": 47.7489,
+       "lon": -3.3692,
+       "how": "nominatim",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 191.2,
+      "routed_km": 190.9,
       "profile_km": 186,
-      "delta_pct": 2.8,
+      "delta_pct": 2.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
@@ -1555,7 +1556,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Quéven → Lorient fait 5,9 km à vol d'oiseau pour 12 au profil : boucle finale non imprimée vers le vélodrome, vraisemblablement (règle 19). Départ : la ligne droite du départ (mairie) au premier point fait 6,8 km pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Quéven → Lorient fait 5,9 km à vol d'oiseau pour 12 au profil : boucle finale non imprimée, vraisemblablement (règle 19) : le vélodrome du Moustoir, où l'arrivée est posée, est à 150 m de la mairie et n'explique pas l'écart. Départ : la ligne droite du départ (mairie) au premier point fait 6,8 km pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_7.jpg",
@@ -2215,7 +2216,7 @@
        "label": "Les Peintures",
        "km": 164.5,
        "kind": "ville",
-       "note": "28 m imprimés ; km peu lisible, colonne mesurée ≈ 163,5",
+       "note": "28 m imprimés ; km peu lisible, colonne mesurée ≈ 163,5 ; km 164,5 confirmé à l'échelle : colonne mesurée à 164,5 (2,00 px/km), la mesure de 163,5 de la transcription était décalée d'un km (reprise #665, 02/12/2026)",
        "lat": 45.06981,
        "lon": -0.0978,
        "how": "commune-ign",
@@ -2531,8 +2532,11 @@
        "label": "Loucrup",
        "km": 117.5,
        "kind": "ville",
-       "note": "379 m imprimés ; altitude peu lisible (379 ou 339) ; recherche bornée (02/12/2026) : posé au centre IGN de Loucrup à 528 m pour 379 imprimés ; aucun lieu à l'altitude imprimée trouvé, non placé",
-       "confidence": "non-place"
+       "note": "379 m imprimés ; altitude peu lisible (379 ou 339) ; placé sur la route, au village de Loucrup (MNT de la route 512 m) : de Montgaillard à Arcizac-ez-Angles, la route ne descend sous 400 m qu'après 6 km, vers Escoubès ; aucun passage à 379 (ou 339) m n'existe près de Loucrup, c'est la source qui dévie et le point se garde (règle 14 ; reprise #665, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 43.118282,
+       "lon": 0.078106,
+       "how": "brouter"
       },
       {
        "label": "Escoubès-Pouts",
@@ -2695,7 +2699,7 @@
        "label": "Pau",
        "km": 228,
        "kind": "ville",
-       "note": "180 m imprimés ; arrivée (circuit automobile) ; arrivée laissée au centre de la ville : le circuit automobile imprimé n'est pas situé (comme dans les éditions voisines)",
+       "note": "180 m imprimés ; arrivée (circuit automobile) ; arrivée laissée au centre de la ville : le circuit automobile imprimé n'est pas situé (comme dans les éditions voisines) ; le circuit de Pau-Ville existait en 1960 (tracé de 1935, Wikipédia), à 0,4 km du centre ; l'emplacement de la ligne n'est pas sourcé (reprise #665, sources henri, 02/12/2026)",
        "lat": 43.29575,
        "lon": -0.36857,
        "how": "stage_towns",
@@ -2710,7 +2714,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 32,
+      "legs": 33,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3270,7 +3274,7 @@
        "label": "Toulouse",
        "km": 176,
        "kind": "ville",
-       "note": "139 m imprimés ; arrivée (Vélodrome) ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
+       "note": "139 m imprimés ; arrivée (Vélodrome) ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; piste : le Stadium du Ramier (vélodrome ouvert en 1949, Wikipédia), non relié à l'arrivée de 1960 par une source (reprise #665, sources henri, 02/12/2026)",
        "lat": 43.60446,
        "lon": 1.44424,
        "how": "stage_towns",
@@ -3328,8 +3332,11 @@
        "label": "Sommet de la côte de Loubens",
        "km": 30,
        "kind": "côte",
-       "note": "186 m imprimés ; imprimé « SOMMET DE LA CÔTE DE LOUBENS » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 29,8) ; limite Haute-Garonne / Tarn au même point ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : aucun sommet nommé trouvé (le seul candidat, « En Conte », porte un autre nom), non placé",
-       "confidence": "non-place"
+       "note": "186 m imprimés ; imprimé « SOMMET DE LA CÔTE DE LOUBENS » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 29,8) ; limite Haute-Garonne / Tarn au même point ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : aucun sommet nommé trouvé (le seul candidat, « En Conte », porte un autre nom), non placé ; posé sur la D 826 (ex-N 126) à la limite Haute-Garonne / Tarn imprimée au même point (entre Le Faget et Maurens-Scopont), à ±250 m ; aucun sommet nommé, MNT 172 m (reprise #665, sources henri, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 43.581,
+       "lon": 1.8008,
+       "how": "nominatim"
       },
       {
        "label": "Cadix",
@@ -3385,7 +3392,7 @@
        "label": "Côte de Lafontasse",
        "km": 81.5,
        "kind": "côte",
-       "note": "537 m imprimés ; « 3e C. » imprimé sur la montée qui suit ; « 673 m. » (sans nom) imprimé vers le km 86 ; recherche bornée (02/12/2026) : aucun sommet de côte nommé : non placé",
+       "note": "537 m imprimés ; « 3e C. » imprimé sur la montée qui suit ; « 673 m. » (sans nom) imprimé vers le km 86 ; recherche bornée (02/12/2026) : aucun sommet de côte nommé : non placé ; le hameau de Lafontasse (Burlats) est placé ; aucun sommet de côte nommé à l'IGN ni dans OSM (reprise #665, sources henri, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -3577,7 +3584,7 @@
        "label": "Millau",
        "km": 224,
        "kind": "ville",
-       "note": "359 m imprimés ; arrivée (stade municipal) ; arrivée laissée au centre de la ville : le stade municipal imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
+       "note": "359 m imprimés ; arrivée (stade municipal) ; arrivée laissée au centre de la ville : le stade municipal imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; aucune source ne situe le stade municipal de Millau de 1960 (reprise #665, sources henri, 02/12/2026)",
        "lat": 44.10067,
        "lon": 3.07776,
        "how": "stage_towns",
@@ -3585,13 +3592,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 218.1,
+      "routed_km": 218.3,
       "profile_km": 218,
       "delta_pct": 0.1,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3712,7 +3719,7 @@
        "label": "Baraque de la Fontaine",
        "km": 70,
        "kind": "lieu-dit",
-       "note": "626 m imprimés ; aucun km propre : colonne sur la graduation 70 (mesuré ≈ 70,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : aucune « Baraque de la Fontaine » : non placé",
+       "note": "626 m imprimés ; aucun km propre : colonne sur la graduation 70 (mesuré ≈ 70,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; recherche bornée (02/12/2026) : aucune « Baraque de la Fontaine » : non placé ; candidat : « la Baraque Carlèques » (Cans et Cévennes, 615 m), qui ne porte pas le nom imprimé : non placé (règle 21) (reprise #665, sources henri, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -3944,8 +3951,11 @@
        "label": "Le Logis de Sainte-Anne",
        "km": 4,
        "kind": "lieu-dit",
-       "note": "30 m imprimés ; imprimé « LE LOGIS DE SAINTE-ANNE » ; recherche bornée (02/12/2026) : aucun « Logis de Sainte-Anne » : non placé",
-       "confidence": "non-place"
+       "note": "30 m imprimés ; imprimé « LE LOGIS DE SAINTE-ANNE » ; arrêt « Sainte-Anne », route de Carpentras (Sorgues), dans le quartier Sainte-Anne : le logis lui-même n'est pas retrouvé (règle 21, lieu-dit connu par son arrêt), MNT 30 m (reprise #665, sources henri, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 43.98726,
+       "lon": 4.89403,
+       "how": "nominatim"
       },
       {
        "label": "Entraigues",
@@ -4226,13 +4236,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 183.3,
-      "profile_km": 180,
-      "delta_pct": 1.8,
+      "routed_km": 188.2,
+      "profile_km": 183,
+      "delta_pct": 2.8,
       "tolerance_pct": 5,
-      "coverage_pct": 96,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -4245,7 +4255,7 @@
        "label": "Carrefour N 85-CD 44",
        "km": 0,
        "kind": "lieu-dit",
-       "note": "743 m imprimés ; départ : colonne du km 0 ; libellé sur deux lignes (« 743 m. » puis « CARR. N. 85 - C. D. 44 ») ; « GAP » imprimé en titre ; départ réel au carrefour imprimé, où la courbe commence (règle 25) : aucun tronçon « D 44 » dans la BD TOPO autour de Gap (route renumérotée), carrefour non retrouvé (02/12/2026) : non placé ; le contrôle part du premier point placé",
+       "note": "743 m imprimés ; départ : colonne du km 0 ; libellé sur deux lignes (« 743 m. » puis « CARR. N. 85 - C. D. 44 ») ; « GAP » imprimé en titre ; départ réel au carrefour imprimé, où la courbe commence (règle 25) : aucun tronçon « D 44 » dans la BD TOPO autour de Gap (route renumérotée), carrefour non retrouvé (02/12/2026) : non placé ; le contrôle part du premier point placé ; la C.D. 44 des Hautes-Alpes de 1960 n'est pas identifiée (piste : WikiSara, ou carte IGN des années 1950) (reprise #665, sources henri, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -4292,8 +4302,11 @@
        "label": "La Fresquière",
        "km": 57,
        "kind": "lieu-dit",
-       "note": "1040 m imprimés ; imprimé « LA FRESQUIÈRE » ; recherche bornée (02/12/2026) : aucun lieu « La Fresquière » entre Le Lauzet et Les Thuiles : non placé",
-       "confidence": "non-place"
+       "note": "1040 m imprimés ; imprimé « LA FRESQUIÈRE » ; poteau indicateur « La Fresquière » (Méolans-Revel), point de 1965/16 (règle 21 : libellé déjà placé dans le fichier), MNT 1037 m (reprise #665, sources henri, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 44.40133,
+       "lon": 6.51232,
+       "how": "nominatim"
       },
       {
        "label": "Les Thuiles",
@@ -4437,17 +4450,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 150.1,
+      "routed_km": 150.4,
       "profile_km": 154,
-      "delta_pct": -2.5,
+      "delta_pct": -2.4,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 0,
+      "legs": 18,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "La Fresquière → Les Thuiles fait 5,0 km à vol d'oiseau pour 4 au profil, à la limite de la règle 11 (point de 1965/16 ; km « 57 » lu) : tronçon suspect noté (reprise #665)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_17.jpg",
@@ -4586,8 +4600,11 @@
        "label": "Col de Luitel (Chamrousse)",
        "km": 107.5,
        "kind": "col",
-       "note": "1720 m imprimés ; 1re cat. ; imprimé « COL DE LUITEL / CHAMROUSSE » (deux lignes) ; km peu lisible (107 ou 107½, mesuré ≈ 107,2) ; recherche bornée (02/12/2026) : aucun col du Luitel à 1 720 m ni lieu de Chamrousse compatible (étiquette sur deux lignes ; à sourcer, henri), non placé",
-       "confidence": "non-place"
+       "note": "1720 m imprimés ; 1re cat. ; imprimé « COL DE LUITEL / CHAMROUSSE » (deux lignes) ; km peu lisible (107 ou 107½, mesuré ≈ 107,2) ; vraisemblablement Roche-Béranger (Chamrousse), seul lieu de la montée à 1 720 m : le Dico du Tour nomme ce sommet « Luitel Chamrousse (1720 m) » en 1958 et 1960 (ledicodutour.com, page du col du Luitel) ; point devant la mairie de Chamrousse, MNT 1720 m (reprise #665, sources henri, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 45.11092,
+       "lon": 5.87487,
+       "how": "nominatim"
       },
       {
        "label": "Les Seiglières",
@@ -4744,7 +4761,7 @@
        "label": "Tunnel du Granier",
        "km": 202,
        "kind": "lieu-dit",
-       "note": "840 m imprimés ; colonne mesurée ≈ 202,6 (km lu « 202 », peut-être « 202½ ») ; recherche (02/12/2026) : le tunnel du Granier n'est pas connu de Nominatim ni de l'index POI : non placé",
+       "note": "840 m imprimés ; colonne mesurée ≈ 202,6 (km lu « 202 », peut-être « 202½ ») ; recherche (02/12/2026) : le tunnel du Granier n'est pas connu de Nominatim ni de l'index POI : non placé ; candidat : tunnel du Pas de la Fosse (D 912, 45,5133 N, 5,9251 E, 863 m au MNT), seul tunnel de la route du col du Granier vers Chambéry, mais sous un autre nom : non placé (règle 21) (reprise #665, sources henri, 02/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -4775,18 +4792,18 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aller-retour incertain de 2,4 km aux Seiglières, signalé parce que le col de Luitel / Chamrousse, non placé, est sauté. Croix du Luitel → Les Seiglières, 7,5 km à vol d'oiseau pour 21 : la montée de Chamrousse n'est pas placée. Départ : la ligne droite du départ (mairie) au premier point fait 3,6 km pour 3 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Départ : la ligne droite du départ (mairie) au premier point fait 3,6 km pour 3 au profil, départ réel hors du centre, non situé (règle 25). Le sommet « Luitel Chamrousse » (1 720 m) est posé à Roche-Béranger (reprise #665) : l'aller-retour incertain des Seiglières et le tronçon court Croix du Luitel → Les Seiglières disparaissent.",
      "route_check": {
-      "routed_km": 219.4,
+      "routed_km": 226.9,
       "profile_km": 226,
-      "delta_pct": -2.9,
+      "delta_pct": 0.4,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 26,
-      "suspect_legs": 1,
+      "legs": 27,
+      "suspect_legs": 0,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      }
     },
     "18": {
@@ -4903,7 +4920,7 @@
        "label": "Héry",
        "km": 77.5,
        "kind": "ville",
-       "note": "920 m imprimés ; imprimé « HÉRY » ; « 1040 m. » (sans nom) imprimé vers le km 79,5, sans km ; point de 1968/19 (époque vérifiée, règle 22)",
+       "note": "920 m imprimés ; imprimé « HÉRY » ; « 1040 m. » (sans nom) imprimé vers le km 79,5, sans km ; point de 1968/19 (époque vérifiée, règle 22) ; km 77,5 confirmé à l'échelle : trait mesuré à 77,4 (2,10 px/km), la mesure de 76,4 venait du centre du texte et non du trait (reprise #665, 02/12/2026)",
        "confidence": "ok",
        "lat": 45.772835,
        "lon": 6.472777,
@@ -4913,8 +4930,11 @@
        "label": "Pont-sur-le-Flon",
        "km": 80.5,
        "kind": "lieu-dit",
-       "note": "770 m imprimés ; imprimé « PONT-SUR-LE-FLON » ; altitude peu lisible ; recherche bornée (02/12/2026) : aucun lieu « Pont-sur-le-Flon » : non placé",
-       "confidence": "non-place"
+       "note": "770 m imprimés ; imprimé « PONT-SUR-LE-FLON » ; altitude peu lisible ; pont de Flon (Saint-Nicolas-la-Chapelle, index POI de la Géoplateforme), MNT 760 m (reprise #665, sources henri, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 45.794878,
+       "lon": 6.483529,
+       "how": "ign"
       },
       {
        "label": "Flumet",
@@ -5085,7 +5105,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 24,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -5236,7 +5256,7 @@
        "label": "Besançon",
        "km": 83,
        "kind": "ville",
-       "note": "270 m imprimés ; arrivée ; imprimé « BESANÇON (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
+       "note": "270 m imprimés ; arrivée ; imprimé « BESANÇON (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026) ; piste : le stade Léo-Lagrange (vélodrome détruit vers 1988-2000), non relié à l'arrivée de 1960 par une source (reprise #665, sources henri, 02/12/2026)",
        "lat": 47.23802,
        "lon": 6.02436,
        "how": "stage_towns",
