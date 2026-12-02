@@ -2172,6 +2172,18 @@ et côtes traversées avec leur kilomètre.
     causes notées. Audit Mireille : 1 bloquant corrigé (Gourdon-Murat à sa
     mairie, l'aller-retour de 1976/20 disparaît, −4,3 %), Strée à son
     église, 4 notes reprises.
+- [ ] Édition 1960 (routine quotidienne du 02/12/2026, tentative 1/10) :
+  aucune étape de 1960 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1960/60_<N>.jpg`) ; 22 fichiers (`60_1`
+  = 1a, 1b, 2 à 21), même format que 1961 (468 px de large, km en italique
+  sous l'axe ; 19, contre-la-montre Pontarlier → Besançon, à 450 px). 1b
+  (contre-la-montre de Bruxelles) n'est qu'un plan du circuit : étape non
+  contrôlable, comme 1962/2b.
+  Critères d'acceptation : ceux de 1961 ; la règle 4 précisée ne s'étend
+  à 1960 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; clés d'étape vérifiées contre `stage_towns.json` (étape
+  1 scindée en 1a et 1b) ; `npm test` lancé dans le worktree avant chaque
+  commit ; audit Mireille avant la PR, écarts restants en issue.
 - [x] Édition 1961 (routine quotidienne du 01/12/2026, tentative 1/10) :
   aucune étape de 1961 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1961/61_<N>.jpg`) ; 22 fichiers (1a,
