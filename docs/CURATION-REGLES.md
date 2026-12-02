@@ -80,7 +80,7 @@ dans la même PR que son correctif.
    lectures douteuses (étape 2, rangée des km presque illisible) et une
    arrivée posée sur la dernière graduation, et 18 multiples de 5
    (01/12/2026) ; en 1960, 2 sur 493, une arrivée posée sur la dernière
-   graduation (Paris) et un lieu-dit mesuré sur la graduation, et 24
+   graduation (Paris) et un « 210ᵏ » imprimé (Les 4 Pavillons, 1960/9), et 24
    multiples de 5 (02/12/2026) — le motif
    est le même, la règle s'y applique. **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en

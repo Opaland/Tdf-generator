@@ -11,9 +11,9 @@
        "label": "Bruxelles",
        "km": 0,
        "kind": "ville",
-       "note": "45 m imprimés ; départ ; imprimé « BRUXELLES (ATOMIUM) » ; échelle 9,66 px/km (0 à x=33, 200 à x=1965 sur big/2.png)",
-       "lat": 50.84674,
-       "lon": 4.35249,
+       "note": "45 m imprimés ; départ ; imprimé « BRUXELLES (ATOMIUM) » ; échelle 9,66 px/km (0 à x=33, 200 à x=1965 sur big/2.png) ; départ à l'Atomium, lieu imprimé « BRUXELLES (ATOMIUM) » (règle 22) : depuis le centre de Bruxelles, Zellik était à 6,9 km pour 5, MNT 58 m (audit Mireille, 02/12/2026)",
+       "lat": 50.8949,
+       "lon": 4.3414,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -624,10 +624,10 @@
        "label": "Noyelles",
        "km": 147.5,
        "kind": "ville",
-       "note": "Noyelles-sur-Mer",
-       "lat": 50.18977,
-       "lon": 1.72343,
-       "how": "commune-ign-prefixe",
+       "note": "Noyelles-sur-Mer ; mairie de Noyelles-sur-Mer (règle 17) au lieu du centroïde de la commune, MNT 9 m (audit Mireille, 02/12/2026)",
+       "lat": 50.1837,
+       "lon": 1.709,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -739,16 +739,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance (+8,6 % à vélo, +11,7 % en voiture) : le contour de la baie de Somme (Noyelles → Saint-Valery-sur-Somme, 9,3 km routés pour 6, 6,8 à vol d'oiseau) et Brutelles → Eu (12,6 km à vol d'oiseau pour 11,5, mairie de Brutelles et centre d'Eu) ; carrefour N 40-D 19 non retrouvé ; cause non établie, la route d'aujourd'hui étant vraisemblablement plus longue que celle de 1960 autour de la baie.",
+     "note": "Hors tolérance : écart surtout sur Brutelles → Eu (12,6 km à vol d'oiseau pour 11,5, Brutelles à sa mairie, km « 165ᵏ » non remesuré) et le contour de la baie de Somme ; en voiture, l'étape est plus longue encore ; carrefour N 40-D 19 non retrouvé ; cause non établie (audit Mireille).",
      "route_check": {
-      "routed_km": 223.8,
+      "routed_km": 221.9,
       "profile_km": 206,
-      "delta_pct": 8.6,
+      "delta_pct": 7.7,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
       "legs": 31,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -867,11 +867,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Bouville",
+       "label": "Rouville",
        "km": 66.5,
        "kind": "ville",
-       "note": "133 m imprimés ; imprimé « BOUVILLE » (lecture B/R incertaine) ; recherche bornée et variante Bolleville (02/12/2026) : Bolleville (140 m) tient dans le profil, mais ne porte pas le nom imprimé « BOUVILLE » : non placé",
-       "confidence": "non-place"
+       "note": "133 m imprimés ; imprimé « BOUVILLE » (lecture B/R incertaine) ; lu « BOUVILLE », première lettre B ou R au zoom : Rouville (mairie), qui tient dans le profil (3,45 km d'Yébleron pour 3,5) ; le Bouville de Seine-Maritime est près de Rouen, hors du parcours (règle 23), MNT 131 m (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 49.6152,
+       "lon": 0.4997,
+       "how": "nominatim"
       },
       {
        "label": "Bolbec",
@@ -1017,11 +1020,11 @@
        "label": "Clinchamps",
        "km": 190,
        "kind": "ville",
-       "note": "64 m imprimés ; Clinchamps-sur-Orne ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée)",
+       "note": "64 m imprimés ; Clinchamps-sur-Orne ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1960 comme dans la série 1961-1985 (règle 4 précisée) ; géocodage inverse : rue de Clinchamps-sur-Orne, nom confirmé (audit Mireille, 02/12/2026)",
        "lat": 49.08083,
        "lon": -0.39972,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Pont du Coudray",
@@ -1054,15 +1057,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance (+5,4 % à vélo, +10,7 % en voiture) : Dozulé → Argences fait 14,5 km à vol d'oiseau pour 13,5 au profil (centres de commune), et Pont de Tancarville → Sainte-Opportune-la-Mare 13,1 km routés pour 11 ; cause non établie.",
+     "note": "Hors tolérance (+5,6 % à vélo, +10,7 % ; Rouville placé, audit Mireille en voiture) : Dozulé → Argences fait 14,5 km à vol d'oiseau pour 13,5 au profil (Dozulé et Argences à moins de 0,1 km de leur mairie), et Pont de Tancarville → Sainte-Opportune-la-Mare 13,1 km routés pour 11 ; cause non établie. Départ : la ligne droite du départ (mairie) au premier point fait 2,9 km pour 2 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 220.3,
+      "routed_km": 220.7,
       "profile_km": 209,
-      "delta_pct": 5.4,
+      "delta_pct": 5.6,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -1342,7 +1345,7 @@
        "label": "Saint-Malo",
        "km": 189,
        "kind": "ville",
-       "note": "arrivée ; imprimé « SAINT-MALO (PARC DES SPORTS) » ; arrivée laissée au centre de la ville : le parc des sports imprimé n'est pas situé (comme dans les éditions voisines)",
+       "note": "arrivée ; imprimé « SAINT-MALO (PARC DES SPORTS) » ; arrivée laissée au centre de la ville : le parc des sports imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
        "lat": 48.64952,
        "lon": -2.02604,
        "how": "stage_towns",
@@ -1533,7 +1536,7 @@
        "label": "Lorient",
        "km": 191,
        "kind": "ville",
-       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (comme dans les éditions voisines)",
+       "note": "44 m imprimés ; arrivée ; imprimé « LORIENT (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
        "lat": 47.74773,
        "lon": -3.36609,
        "how": "stage_towns",
@@ -1551,7 +1554,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Quéven → Lorient fait 5,9 km à vol d'oiseau pour 12 au profil : boucle finale non imprimée vers le vélodrome, vraisemblablement (règle 19). Départ : la ligne droite du départ (mairie) au premier point fait 6,8 km pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_7.jpg",
@@ -2033,7 +2037,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aucun km imprimé à l'arrivée sur l'image 60_8.jpg : km de Limoges mesuré ≈ 240 en fin d'axe, non lu ; l'écart profil / reconstitution repose sur ce km mesuré. Hors tolérance (+5,2 % à vélo, +8,8 % en voiture) : carrefour D 347 × D 46 (ex-N 147) → Mirebeau, 17,6 km routés pour 15, et Moulismes → Saint-Bonnet-de-Bellac, 21,0 km à vol d'oiseau pour 19,5 (centres de commune) ; cause non établie.",
+     "note": "Aucun km imprimé à l'arrivée sur l'image 60_8.jpg : km de Limoges mesuré ≈ 240 en fin d'axe, non lu ; l'écart profil / reconstitution repose sur ce km mesuré. Hors tolérance (+5,2 % à vélo, +8,8 % en voiture) : carrefour D 347 × D 46 (ex-N 147) → Mirebeau, 17,6 km routés pour 15, et Moulismes → Saint-Bonnet-de-Bellac, 21,0 km à vol d'oiseau pour 19,5 (à moins de 0,1 km des mairies ; km 173 et 192½ remesurés à l'échelle, audit Mireille) ; cause non établie. Départ : la ligne droite du départ (mairie) au premier point fait 8,0 km pour 5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
       "routed_km": 247.2,
       "profile_km": 235,
@@ -2271,9 +2275,9 @@
        "label": "Beychac",
        "km": 201,
        "kind": "ville",
-       "note": "18 m imprimés ; imprimé « BEYCHAC » (Beychac-et-Caillau) ; km peu lisible (200½ ou 201), colonne mesurée ≈ 200,3",
-       "lat": 44.86942,
-       "lon": -0.37137,
+       "note": "18 m imprimés ; imprimé « BEYCHAC » (Beychac-et-Caillau) ; km peu lisible (200½ ou 201), colonne mesurée ≈ 200,3 ; bourg de Beychac (Nominatim landuse=residential) au lieu du centroïde de Beychac-et-Caillau (règle 6) ; km « 201ᵏ » lisible au zoom, MNT 51 m (audit Mireille, 02/12/2026)",
+       "lat": 44.8777,
+       "lon": -0.3945,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -2305,11 +2309,11 @@
        "confidence": "ok"
       }
      ],
-     "note": "Beychac → Les Quatre-Pavillons fait 11,2 km à vol d'oiseau pour 9 au profil : le km de Beychac, lu « 200½ ou 201 », est vraisemblablement mal lu (tronçon suspect, règle 11).",
+     "note": "Beychac posé au bourg (audit Mireille) : Beychac → Les Quatre-Pavillons fait 9,5 km à vol d'oiseau pour 9, 13 km routés (tracé routier). Les Quatre-Pavillons → Bordeaux, 7,8 km à vol d'oiseau pour 15 : boucle finale non imprimée vers le vélodrome, vraisemblablement (règle 19).",
      "route_check": {
-      "routed_km": 221.1,
+      "routed_km": 222.3,
       "profile_km": 214.5,
-      "delta_pct": 3.1,
+      "delta_pct": 3.6,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
@@ -2988,7 +2992,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : la ligne droite du départ (mairie) au premier point fait 15,0 km pour 13 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_12.jpg",
@@ -3265,7 +3270,7 @@
        "label": "Toulouse",
        "km": 176,
        "kind": "ville",
-       "note": "139 m imprimés ; arrivée (Vélodrome) ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (comme dans les éditions voisines)",
+       "note": "139 m imprimés ; arrivée (Vélodrome) ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
        "lat": 43.60446,
        "lon": 1.44424,
        "how": "stage_towns",
@@ -3283,7 +3288,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : la ligne droite du départ (mairie) au premier point fait 3,9 km pour 3 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_13.jpg",
@@ -3571,7 +3577,7 @@
        "label": "Millau",
        "km": 224,
        "kind": "ville",
-       "note": "359 m imprimés ; arrivée (stade municipal) ; arrivée laissée au centre de la ville : le stade municipal imprimé n'est pas situé (comme dans les éditions voisines)",
+       "note": "359 m imprimés ; arrivée (stade municipal) ; arrivée laissée au centre de la ville : le stade municipal imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
        "lat": 44.10067,
        "lon": 3.07776,
        "how": "stage_towns",
@@ -3589,7 +3595,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : la ligne droite du départ (mairie) au premier point fait 7,1 km pour 6 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_14.jpg",
@@ -3906,7 +3913,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aller-retour incertain de 1,4 km au col du Rey, signalé parce que la Baraque de la Fontaine, non placée, est sautée ; la Corniche des Cévennes est posée au début de la route du même nom.",
+     "note": "Aller-retour incertain de 1,4 km au col du Rey, signalé parce que la Baraque de la Fontaine, non placée, est sautée ; la Corniche des Cévennes est posée au début de la route du même nom. Départ : la ligne droite du départ (mairie) au premier point fait 6,3 km pour 5,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
       "routed_km": 213.7,
       "profile_km": 211.5,
@@ -4671,9 +4678,9 @@
       },
       {
        "label": "Saint-Bernard-du-Touvet",
-       "km": 167.5,
+       "km": 165,
        "kind": "ville",
-       "note": "904 m imprimés ; km peu lisible (lu « 167½ ») ; colonne du nom mesurée ≈ 165, trait vers ≈ 167,4 : à vérifier ; village de Saint-Bernard-du-Touvet (place=quarter) ; le premier point était à 1 458 m pour 904 imprimés (règle 14), MNT 927 m ; recherche bornée (02/12/2026)",
+       "note": "904 m imprimés ; km peu lisible (lu « 167½ ») ; colonne du nom mesurée ≈ 165, trait vers ≈ 167,4 : à vérifier ; village de Saint-Bernard-du-Touvet (place=quarter) ; le premier point était à 1 458 m pour 904 imprimés (règle 14), MNT 927 m ; recherche bornée (02/12/2026) ; km 165 de la colonne mesurée : l'étiquette « 167½ » est décalée vers la colonne voisine (règle 3) ; au km 167,5, Saint-Bernard → Le Touvet faisait 9,1 km routés pour 6 (audit Mireille, 02/12/2026)",
        "lat": 45.33005,
        "lon": 5.90275,
        "how": "nominatim",
@@ -4768,7 +4775,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aller-retour incertain de 2,4 km aux Seiglières, signalé parce que le col de Luitel / Chamrousse, non placé, est sauté.",
+     "note": "Aller-retour incertain de 2,4 km aux Seiglières, signalé parce que le col de Luitel / Chamrousse, non placé, est sauté. Croix du Luitel → Les Seiglières, 7,5 km à vol d'oiseau pour 21 : la montée de Chamrousse n'est pas placée. Départ : la ligne droite du départ (mairie) au premier point fait 3,6 km pour 3 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
       "routed_km": 219.4,
       "profile_km": 226,
@@ -4777,7 +4784,7 @@
       "coverage_pct": 99,
       "car_legs": 0,
       "legs": 26,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 1
      }
@@ -5082,7 +5089,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : la ligne droite du départ (mairie) au premier point fait 12,3 km pour 10,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_19.jpg",
@@ -5228,7 +5236,7 @@
        "label": "Besançon",
        "km": 83,
        "kind": "ville",
-       "note": "270 m imprimés ; arrivée ; imprimé « BESANÇON (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (comme dans les éditions voisines)",
+       "note": "270 m imprimés ; arrivée ; imprimé « BESANÇON (VÉLODROME) » ; arrivée laissée au centre de la ville : le vélodrome imprimé n'est pas situé (non cherché dans Nominatim pour 1960 ; laissé comme dans les éditions voisines, qui ne l'ont pas situé non plus) (audit Mireille, 02/12/2026)",
        "lat": 47.23802,
        "lon": 6.02436,
        "how": "stage_towns",
@@ -5246,7 +5254,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Quingey → Abbans-Dessus, 1,7 km à vol d'oiseau pour 6,5 : boucle de montée vers 420 m, non nommée sur le profil."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_20.jpg",
@@ -5529,7 +5538,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : la ligne droite du départ (mairie) au premier point fait 7,1 km pour 5,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1960/60_21.jpg",
@@ -5548,8 +5558,11 @@
        "label": "La Grange au Rez",
        "km": 8,
        "kind": "lieu-dit",
-       "note": "imprimé « LA GRANGE AU REZ » ; recherche bornée (02/12/2026) : lieu-dit Grange au Rez (Montgueux) trouvé, mais à 10,6 km à vol d'oiseau de Troyes pour 8 au profil (règle 11), non placé",
-       "confidence": "non-place"
+       "note": "imprimé « LA GRANGE AU REZ » ; lieu-dit Grange au Rez (Montgueux, place=locality), à 4,4 km de Fontvannes pour 5 : c'est le départ de Troyes qui est fictif (règle 25), MNT 188 m (audit Mireille, 02/12/2026)",
+       "confidence": "ok",
+       "lat": 48.2859,
+       "lon": 3.9304,
+       "how": "nominatim"
       },
       {
        "label": "Fontvannes",
@@ -5665,9 +5678,9 @@
        "label": "Donnemarie-en-Montois",
        "km": 89.5,
        "kind": "ville",
-       "note": "imprimé « DONNEMARIE-EN-MONTOIS »",
-       "lat": 48.48461,
-       "lon": 3.1353,
+       "note": "imprimé « DONNEMARIE-EN-MONTOIS » ; église Notre-Dame-de-la-Nativité de Donnemarie (règle 6) : l'aller-retour de 1,1 km au centre de la commune déléguée disparaît, MNT 81 m (audit Mireille, 02/12/2026)",
+       "lat": 48.4788,
+       "lon": 3.1324,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -5734,10 +5747,11 @@
        "label": "Courcouronnes",
        "km": 152,
        "kind": "ville",
-       "lat": 48.62997,
-       "lon": 2.43818,
+       "lat": 48.6226,
+       "lon": 2.4119,
        "how": "nominatim",
-       "confidence": "ok"
+       "confidence": "ok",
+       "note": "ancienne commune de Courcouronnes (Nominatim) au lieu du centroïde d'Évry-Courcouronnes (règle 15) : le tronçon vers Sainte-Geneviève-des-Bois (8,3 km pour 6,5) disparaît, MNT 78 m (audit Mireille, 02/12/2026)"
       },
       {
        "label": "Sainte-Geneviève-des-Bois",
@@ -5855,17 +5869,17 @@
        "confidence": "ok"
       }
      ],
-     "note": "Courcouronnes → Sainte-Geneviève-des-Bois fait 8,3 km à vol d'oiseau pour 6,5 au profil (centres de commune), et Donnemarie-en-Montois, posé au centre de la commune déléguée faute de mairie connue de Nominatim, fait un aller-retour de 1,1 km : tronçons suspects (règles 11 et 17), cause non établie.",
+     "note": "Départ de Troyes fictif : Troyes → Fontvannes fait 15,1 km à vol d'oiseau pour 13 au profil (règle 25).",
      "route_check": {
-      "routed_km": 195.7,
-      "profile_km": 187,
-      "delta_pct": 4.7,
+      "routed_km": 198.3,
+      "profile_km": 192,
+      "delta_pct": 3.3,
       "tolerance_pct": 5,
-      "coverage_pct": 94,
+      "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 26,
-      "suspect_legs": 1,
-      "backtracks": 1,
+      "legs": 27,
+      "suspect_legs": 0,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      }
     },
@@ -5877,7 +5891,7 @@
        "km": 0,
        "kind": "ville",
        "confidence": "ok",
-       "note": "21 m imprimés ; départ ; « HELLEMMES » imprimé en petit sur la même colonne que LILLE (départ réel à Hellemmes ?), aucun km propre ; non placé : nom sans km propre, colonne sur une graduation (règle 4) ;  ; départ placé à Hellemmes, imprimé « HELLEMMES » sur la même colonne que LILLE, où la courbe commence (règle 25) : depuis l'hôtel de ville de Lille, Ascq était à 6,3 km à vol d'oiseau pour 3,5 (02/12/2026)",
+       "note": "21 m imprimés ; départ ; « HELLEMMES » imprimé en petit sur la même colonne que LILLE (départ réel à Hellemmes ?), aucun km propre ;  ; départ placé à Hellemmes, imprimé « HELLEMMES » sur la même colonne que LILLE, où la courbe commence (règle 25) : depuis l'hôtel de ville de Lille, Ascq était à 6,3 km à vol d'oiseau pour 3,5 (02/12/2026)",
        "lat": 50.627453,
        "lon": 3.109215,
        "how": "nominatim"
@@ -5905,10 +5919,10 @@
        "label": "Baisieux",
        "km": 10.5,
        "kind": "ville",
-       "note": "imprimé « BAISIEUX (FRONTIÈRE FRANÇAISE) » ; frontière France → Belgique (colonne mesurée ≈ 10,4)",
-       "lat": 50.61488,
-       "lon": 3.24104,
-       "how": "commune-ign",
+       "note": "imprimé « BAISIEUX (FRONTIÈRE FRANÇAISE) » ; frontière France → Belgique (colonne mesurée ≈ 10,4) ; douane de Baisieux (arrêt « Baisieux – Douane », Nominatim), lieu imprimé « FRONTIÈRE FRANÇAISE » : depuis le centre de la commune, Orcq était à 7,7 km à vol d'oiseau pour 6,5 (règle 11), MNT 39 m (audit Mireille, 02/12/2026)",
+       "lat": 50.6066,
+       "lon": 3.2578,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -5938,7 +5952,7 @@
        "confidence": "ok"
       },
       {
-       "label": "Gaurin-Ramecroix",
+       "label": "Gaurain-Ramecroix",
        "km": 28,
        "kind": "ville",
        "note": "imprimé « GAURIN-RAMECROIX » (colonne ≈ 27,9) ; village de Gaurain-Ramecroix (place=village) ; imprimé « GAURIN », MNT 45 m ; recherche (02/12/2026)",
@@ -6061,16 +6075,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance (+5,6 % à vélo, +12,3 % en voiture) : Baisieux → Orcq fait 7,7 km à vol d'oiseau pour 6,5 au profil, Baisieux étant au centre de la commune et le poste-frontière d'Hertain non situé ; cause non établie.",
+     "note": "Départ à Hellemmes, où la courbe commence (règle 25) ; Baisieux posé à la douane, lieu imprimé.",
      "route_check": {
-      "routed_km": 110.3,
+      "routed_km": 109,
       "profile_km": 104.5,
-      "delta_pct": 5.6,
+      "delta_pct": 4.3,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
       "legs": 15,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
