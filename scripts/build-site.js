@@ -22,6 +22,14 @@ const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
+
+/** Colonnes du catalogue des côtes (cols.js : tri, filtres, records). */
+const CLIMB_INDEX_KEYS = ['id', 'stage_id', 'name', 'category', 'score', 'length_km', 'summit_ele_m', 'avg_gradient', 'max_gradient', 'stage_name', 'edition_name', 'edition_id'];
+function climbIndexRow(c) {
+  const o = {};
+  for (const k of CLIMB_INDEX_KEYS) o[k] = c[k] ?? null;
+  return o;
+}
 const { jsonPublic } = require('../pipeline/textePublic');
 const { choisirVitrine } = require('../pipeline/vitrine');
 const { stageKey, recitsDeLAnnee } = require('../backend/routes/recits');
@@ -189,9 +197,19 @@ function main() {
     )
     .all()
     // Seulement les côtes que l'export de leur étape garde.
-    .filter((c) => exportableClimbIds(c.stage_id).has(c.id))
-    .map((c) => ({ ...c, km_blocks: c.km_blocks ? JSON.parse(c.km_blocks) : [] }));
-  writeJson('data/climbs.json', climbs);
+    .filter((c) => exportableClimbIds(c.stage_id).has(c.id));
+  // Issue #705 : l'index ne garde que les colonnes du catalogue (4,5 Mo de
+  // JSON avec les profils) ; les profils (km_blocks) vont dans un fichier par
+  // étape, lu au dépliage d'une ligne.
+  const profils = new Map();
+  for (const c of climbs) {
+    if (!profils.has(c.stage_id)) profils.set(c.stage_id, {});
+    let b = [];
+    try { b = c.km_blocks ? JSON.parse(c.km_blocks) : []; } catch { /* profil corrompu : vide */ }
+    profils.get(c.stage_id)[c.id] = Array.isArray(b) ? b : [];
+  }
+  for (const [stageId, parId] of profils) writeJson(`data/climbs-stage-${stageId}.json`, parId);
+  writeJson('data/climbs.json', climbs.map(climbIndexRow));
 
   // Itinéraires curés village par village (story 41.6) : lus dans
   // pipeline/data/stage_itineraries.json, jamais réécrits.

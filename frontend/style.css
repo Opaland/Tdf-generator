@@ -451,3 +451,6 @@ code, a.url { overflow-wrap: anywhere; }
 .frise-cell.curated { color: var(--texte2); }
 .frise-cell.uncurated { background: var(--sable); }
 .frise-cell.no-tour { color: var(--texte2); border-style: dashed; }
+
+/* Ligne dépliable du catalogue des cols (issue #705 : plus de style en ligne). */
+#cols-table .col-row { cursor: pointer; }

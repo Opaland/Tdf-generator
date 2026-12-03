@@ -4469,6 +4469,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     le détail d'étape d'`edition.html` (texte seul, avertissement), lu dans
     `data/recits-<année>.json` en statique et `GET /api/recits/:année` en
     local — seulement les récits à jour.
+  - [x] 41.11l Catalogue des cols paginé (issue #705). Critères : 200
+    lignes rendues, « Afficher N de plus » (focus sur la première ligne
+    ajoutée), un filtre ou un tri repart de la première tranche ; l'index
+    publié `data/climbs.json` ne garde que les 12 colonnes du catalogue,
+    les profils vont dans `data/climbs-stage-<id>.json`, lus au dépliage
+    (route locale `GET /api/climbs/stage/:id`) ; curseur en classe CSS (plus
+    de style en ligne par ligne). Vérifié : e2e sur 450 côtes à 375 px
+    (200 → 400 → 450, bouton masqué en fin de liste, < 500 éléments
+    `[style]`, profil chargé au dépliage, filtre) ; test de construction
+    (index sans `km_blocks`, profil par étape) ; tri et filtres inchangés.
+    Temps en Slow 4G non mesuré ici (la base locale n'a que 6 côtes) : à
+    relever sur le site publié.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

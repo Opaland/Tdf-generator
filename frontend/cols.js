@@ -4,6 +4,12 @@
 
 let ALL = [];
 let sort = { k: 'summit_ele_m', asc: false };
+// Issue #705 : 5 597 côtes rendues d'un coup (73 000 nœuds, 774 684 px de
+// haut sur téléphone). Le tableau s'affiche par tranches ; un filtre ou un
+// tri repart de la première tranche.
+const TRANCHE = 200;
+let shown = TRANCHE;
+let ROWS = [];
 const CAT_ORDER = EFProfile.CAT_RANK;
 
 function filtered() {
@@ -42,7 +48,8 @@ function renderStats(rows) {
 }
 
 function render() {
-  const rows = filtered().sort((a, b) => {
+  shown = TRANCHE;
+  ROWS = filtered().sort((a, b) => {
     let va = a[sort.k];
     let vb = b[sort.k];
     if (sort.k === 'category') { va = CAT_ORDER[va] || 0; vb = CAT_ORDER[vb] || 0; }
@@ -51,34 +58,56 @@ function render() {
     const cmp = typeof va === 'string' ? String(va).localeCompare(String(vb)) : va - vb;
     return sort.asc ? cmp : -cmp;
   });
-  renderStats(rows);
-  const tbody = document.querySelector('#cols-table tbody');
-  tbody.innerHTML = rows
-    .map(
-      (c, i) => `<tr data-i="${i}" style="cursor:pointer" title="Entrée ou clic : déplier le profil">
+  renderStats(ROWS);
+  renderRows();
+}
+
+/** Ligne du tableau (sans style en ligne pour le curseur : classe CSS). */
+function rowHtml(c, i) {
+  return `<tr data-i="${i}" class="col-row" title="Entrée ou clic : déplier le profil">
         <td><button type="button" class="row-toggle" aria-expanded="false">${EF.esc(c.name || '—')}</button>${c.simulated ? '<span class="badge partial-badge" title="étape générée en mode hors-ligne : profil d\'altitude synthétique (simulateur), pas une mesure réelle — pentes affichées possiblement irréalistes">simulé</span>' : ''}</td>
         <td><span class="pill" style="background:${EFProfile.CAT_COLORS[c.category]};color:${EFProfile.CAT_TEXT[c.category]}">${EF.esc(c.category)}</span></td>
         <td>${c.summit_ele_m}</td><td>${EF.dec(c.length_km)}</td><td>${EF.dec(c.avg_gradient)}</td>
         <td>${EF.dec(c.max_gradient)}</td><td>${EF.dec(c.score)}</td>
         <td><a href="/stage.html?id=${c.stage_id}">${EF.esc(c.stage_name)}</a></td>
         <td>${EF.esc(c.edition_name || '—')}</td>
-      </tr>`
-    )
-    .join('');
+      </tr>`;
+}
+
+/** Profil d'une côte : km_blocks embarqués (serveur local) ou lus au
+ * dépliage dans le fichier de son étape (site statique, issue #705). */
+async function kmBlocks(c) {
+  if (Array.isArray(c.km_blocks)) return c.km_blocks;
+  const parStage = await EF.api(`/api/climbs/stage/${Number(c.stage_id)}`);
+  return Array.isArray(parStage?.[c.id]) ? parStage[c.id] : [];
+}
+
+function renderRows() {
+  const rows = ROWS;
+  const tbody = document.querySelector('#cols-table tbody');
+  tbody.innerHTML = rows.slice(0, shown).map(rowHtml).join('');
   // Recherche sans résultat : un message plutôt qu'un tableau vide (revue
   // globale du 19/10/2026).
   if (!rows.length) tbody.innerHTML = '<tr><td colspan="9" class="meta-line">Aucune côte ne correspond à ces filtres.</td></tr>';
-  const toggle = (tr) => {
+  const reste = rows.length - Math.min(shown, rows.length);
+  document.getElementById('cols-more-wrap').hidden = reste <= 0;
+  document.getElementById('cols-count').textContent = `${Math.min(shown, rows.length)} côtes affichées sur ${rows.length}.`;
+  document.getElementById('cols-more').textContent = `Afficher ${Math.min(TRANCHE, reste)} de plus`;
+  const toggle = async (tr) => {
     const existing = tr.nextElementSibling;
     const btn = tr.querySelector('.row-toggle');
     if (existing && existing.classList.contains('climb-expand')) { existing.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
     document.querySelectorAll('.climb-expand').forEach((x) => x.remove());
     tbody.querySelectorAll('.row-toggle[aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
     const c = rows[parseInt(tr.dataset.i, 10)];
-    if (!c.km_blocks || !c.km_blocks.length) return;
+    let blocks;
+    try { blocks = await kmBlocks(c); } catch { blocks = []; }
+    if (!blocks.length || !tr.isConnected) return;
+    // Double clic rapide : un autre dépliage a pu s'ouvrir pendant le chargement.
+    document.querySelectorAll('.climb-expand').forEach((x) => x.remove());
     const exp = document.createElement('tr');
     exp.className = 'climb-expand';
-    exp.innerHTML = `<td colspan="9">${EFProfile.renderClimbSVG(c, { width: 1000, height: 260 })}</td>`;
+    exp.innerHTML = `<td colspan="9">${EFProfile.renderClimbSVG({ ...c, km_blocks: blocks }, { width: 1000, height: 260 })}</td>`;
     tr.after(exp);
     btn.setAttribute('aria-expanded', 'true');
   };
@@ -104,6 +133,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     o.textContent = e.name;
     sel.appendChild(o);
   }
+  document.getElementById('cols-more').addEventListener('click', () => {
+    const avant = shown;
+    shown += TRANCHE;
+    renderRows();
+    // Le focus suit : première ligne ajoutée (clavier, lecteur d'écran).
+    document.querySelector(`#cols-table tr[data-i="${avant}"] .row-toggle`)?.focus();
+  });
   for (const id of ['f-cat', 'f-edition', 'f-search']) {
     document.getElementById(id).addEventListener('input', render);
   }

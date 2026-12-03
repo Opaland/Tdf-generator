@@ -91,3 +91,18 @@ test('GET /api/climbs : le champ interne stage_checks ne fuit jamais dans la ré
   const rows = await (await fetch(`${base}/api/climbs`)).json();
   assert.strictEqual(rows[0].stage_checks, undefined, 'le JSON brut de stages.checks est un détail d\'implémentation, pas une donnée à exposer');
 });
+
+// Issue #705 : profils des côtes d'une étape, lus au dépliage du catalogue.
+test('GET /api/climbs/stage/:id : km_blocks par côte, étape terminée seulement', async () => {
+  const db = getDb();
+  const done = insertStage(db, { name: 'Faite', checks: {} });
+  db.prepare('UPDATE climbs SET km_blocks = ? WHERE stage_id = ?').run(JSON.stringify([{ fromKm: 0, toKm: 1, gradient: 6 }]), done);
+  const draft = insertStage(db, { name: 'Brouillon', checks: {}, state: 'draft' });
+  const climbId = db.prepare('SELECT id FROM climbs WHERE stage_id = ?').get(done).id;
+  const body = await (await fetch(`${base}/api/climbs/stage/${done}`)).json();
+  assert.deepStrictEqual(body, { [climbId]: [{ fromKm: 0, toKm: 1, gradient: 6 }] });
+  assert.deepStrictEqual(await (await fetch(`${base}/api/climbs/stage/${draft}`)).json(), {});
+  assert.strictEqual((await fetch(`${base}/api/climbs/stage/abc`)).status, 400);
+  db.prepare('UPDATE climbs SET km_blocks = ? WHERE stage_id = ?').run('{pas du json', done);
+  assert.deepStrictEqual(await (await fetch(`${base}/api/climbs/stage/${done}`)).json(), { [climbId]: [] });
+});

@@ -261,6 +261,48 @@ async function main() {
       else console.log(`✔ nav ${width}px${nav.compact ? ' (menu)' : ''}`);
       await ctx.close();
     }
+
+    // Issue #705 : catalogue de 450 côtes sans profils embarqués (comme le
+    // site statique) — 200 lignes, « Afficher plus », profil lu au dépliage,
+    // un filtre repart de la première tranche.
+    {
+      // Service worker bloqué : il servirait /api/climbs sans passer par page.route.
+      const ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, serviceWorkers: 'block' });
+      const page = await ctx.newPage();
+      const errs = [];
+      page.on('pageerror', (e) => errs.push(`JS : ${e.message}`));
+      const rows = Array.from({ length: 450 }, (_, i) => ({ id: i + 1, stage_id: 9000 + (i % 5), name: `Côte ${i + 1}`, category: '4', score: 5, length_km: 2, summit_ele_m: 2000 - i, avg_gradient: 3, max_gradient: 4, stage_name: 'Étape', edition_name: 'Tour', edition_id: 1 }));
+      await page.route('**/api/climbs', (r) => r.fulfill({ json: rows }));
+      await page.route('**/api/climbs/stage/*', (r) => {
+        const sid = Number(r.request().url().split('/').pop());
+        const out = {};
+        for (const c of rows.filter((x) => x.stage_id === sid)) out[c.id] = [{ fromKm: 0, toKm: 1, gradient: 3, ele0: 100, ele1: 130 }, { fromKm: 1, toKm: 2, gradient: 3, ele0: 130, ele1: 160 }];
+        return r.fulfill({ json: out });
+      });
+      await page.goto(BASE + '/cols.html', { waitUntil: 'networkidle' });
+      /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+      const compte = () => page.evaluate(() => ({ n: document.querySelectorAll('#cols-table tr[data-i]').length, styles: document.querySelectorAll('main [style]').length, plus: !document.getElementById('cols-more-wrap').hidden, focus: document.activeElement?.closest('tr')?.dataset.i }));
+      /* eslint-enable no-undef */
+      let c = await compte();
+      if (c.n !== 200) errs.push(`${c.n} lignes rendues au départ (200 attendues)`);
+      if (c.styles >= 500) errs.push(`${c.styles} éléments à style en ligne`);
+      await page.click('#cols-more');
+      c = await compte();
+      if (c.n !== 400) errs.push(`${c.n} lignes après « Afficher plus » (400 attendues)`);
+      if (c.focus !== '200') errs.push(`focus après « Afficher plus » sur la ligne ${c.focus} (200 attendue)`);
+      await page.click('#cols-more');
+      c = await compte();
+      if (c.n !== 450 || c.plus) errs.push(`fin de liste : ${c.n} lignes, bouton ${c.plus ? 'encore visible' : 'masqué'}`);
+      await page.locator('.row-toggle').first().click();
+      try { await page.waitForSelector('.climb-expand svg', { state: 'attached', timeout: 5000 }); } catch { errs.push('profil non chargé au dépliage'); }
+      await page.fill('#f-search', 'Côte 1');
+      c = await compte();
+      if (c.n !== 111 && c.n !== 200) errs.push(`${c.n} lignes après filtre`);
+      if (c.n > 200) errs.push('le filtre ne repart pas de la première tranche');
+      if (errs.length) failures.push(`cols.html pagination\n    ${errs.join('\n    ')}`);
+      else console.log('✔ cols.html pagination (450 côtes)');
+      await ctx.close();
+    }
   } finally {
     if (browser) await browser.close();
     server.kill();

@@ -33,6 +33,9 @@ before(() => {
       const db = getDb();
       const ed = db.prepare("INSERT INTO editions (name, is_custom) VALUES ('Perso', 1)").run().lastInsertRowid;
       db.prepare('UPDATE stages SET edition_id = ?, stage_order = 1 WHERE id = ?').run(ed, id);
+      // Côte du catalogue (issue #705) : profil lu à part, pas dans l'index.
+      db.prepare("INSERT INTO climbs (stage_id, name, category, score, start_km, end_km, length_km, start_ele_m, summit_ele_m, avg_gradient, max_gradient, km_blocks) VALUES (?, 'Côte socle', '4', 9, 1, 3, 2, 310, 350, 2, 3, ?)")
+        .run(id, JSON.stringify([{ fromKm: 1, toKm: 2, gradient: 2, ele0: 310, ele1: 330 }, { fromKm: 2, toKm: 3, gradient: 2, ele0: 330, ele1: 350 }]));
       // Étape historique curée qui a un récit vérifié (1978/2, #671).
       const { stageDate } = require(${JSON.stringify(path.join(ROOT, 'pipeline/recits'))});
       const id2 = await importTrackAsStage(pts, { name: 'Bruxelles → Saint-Amand-les-Eaux' });
@@ -148,6 +151,21 @@ test('itinéraires curés publiés : index et une page par édition', () => {
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'col.js'), 'utf8'), /href="\/col\.html/, 'lien absolu resté dans col.js');
 });
 
+// Issue #705 : index des côtes léger, profils par étape lus au dépliage.
+test('catalogue des côtes : index sans profils, profils dans un fichier par étape', () => {
+  const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'data/climbs.json'), 'utf8'));
+  assert.ok(idx.length >= 1, 'côte du socle absente de l’index');
+  for (const c of idx) {
+    assert.ok(!('km_blocks' in c), 'profil resté dans l’index');
+    assert.deepStrictEqual(Object.keys(c).sort(), ['avg_gradient', 'category', 'edition_id', 'edition_name', 'id', 'length_km', 'max_gradient', 'name', 'score', 'stage_id', 'stage_name', 'summit_ele_m']);
+    const prof = JSON.parse(fs.readFileSync(path.join(DIST, `data/climbs-stage-${c.stage_id}.json`), 'utf8'));
+    assert.ok(Array.isArray(prof[c.id]), `profil de la côte ${c.id} absent`);
+  }
+  const socle = idx.find((c) => c.name === 'Côte socle');
+  const prof = JSON.parse(fs.readFileSync(path.join(DIST, `data/climbs-stage-${socle.stage_id}.json`), 'utf8'));
+  assert.deepStrictEqual(prof[socle.id].map((b) => b.ele1), [330, 350]);
+});
+
 test('mode statique : les routes d’itinéraires lisent les fichiers de data/', async () => {
   const EF = require('../frontend/common.js');
   const asked = [];
@@ -158,8 +176,9 @@ test('mode statique : les routes d’itinéraires lisent les fichiers de data/',
     await EF.staticApi('/api/itineraries/1965');
     await EF.staticApi('/api/passages');
     await EF.staticApi('/api/cols-history');
+    await EF.staticApi('/api/climbs/stage/12');
   } finally { globalThis.fetch = realFetch; }
-  assert.deepStrictEqual(asked, ['data/itineraries.json', 'data/itinerary-1965.json', 'data/passages.json', 'data/cols-history.json']);
+  assert.deepStrictEqual(asked, ['data/itineraries.json', 'data/itinerary-1965.json', 'data/passages.json', 'data/cols-history.json', 'data/climbs-stage-12.json']);
 });
 
 test('récits : le récit vérifié d’une étape curée est publié à part, et seulement pour elle (#671)', () => {
