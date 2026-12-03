@@ -282,7 +282,8 @@ function renderFiche() {
     EF.day(st.date), st.stage_type, st.status,
     `${EF.dec(st.generated_distance_km)} km`, `D+ ${st.total_ascent_m} m`,
     FULL.edition ? FULL.edition.name : null,
-    FULL.track ? `routage : ${FULL.track.router}` : null,
+    // Nom du routeur : vocabulaire d'outil, gardé pour l'éditeur (issue #694).
+    FULL.track && !window.EF_STATIC ? `routage : ${FULL.track.router}` : null,
   ].filter(Boolean).join(' · ');
   document.getElementById('st-meta').textContent = meta;
 
@@ -338,7 +339,7 @@ function renderFiche() {
   if (checks.offline) {
     const li = document.createElement('li');
     li.className = 'warn';
-    li.innerHTML = `<span class="st">⚠</span><b>Mode hors-ligne</b> — étape générée avec le simulateur (données synthétiques).`;
+    li.innerHTML = `<span class="st">⚠</span><b>Mode hors-ligne</b> — étape reconstituée avec le simulateur (données synthétiques).`;
     ul.appendChild(li);
   }
 
@@ -560,7 +561,11 @@ function renderFiche() {
 
   // Exports.
   if (window.EF_STATIC) {
-    document.getElementById('exp-json').href = `data/stage-${stageId}.json`;
+    // Données brutes téléchargées, pas affichées (issue #694).
+    const json = document.getElementById('exp-json');
+    json.href = `data/stage-${stageId}.json`;
+    json.setAttribute('download', `etape-${stageId}.json`);
+    json.textContent = 'Données (JSON)';
     document.getElementById('exp-gpx').style.display = 'none';
     document.getElementById('exp-tcx').style.display = 'none';
     document.getElementById('exp-kml').style.display = 'none';

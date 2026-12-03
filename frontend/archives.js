@@ -255,7 +255,12 @@ async function runLoadEditions() {
     .filter((e) => !sourcedOnly || (e.stage_count > 0 && e.curated_stage_count === e.stage_count));
   // allSettled : une édition supprimée entre la liste et son détail (404) ne
   // fait plus tomber toute la liste — elle seule affiche son erreur.
-  const fulls = await Promise.allSettled(shown.map((e) => EF.api(`/api/editions/${e.id}`)));
+  // Site public (issue #694) : détail chargé à l'ouverture seulement — une
+  // requête par édition au chargement (236 requêtes, 9 s sur le site).
+  const lazy = isStatic();
+  const ouvertes = new Set([...box.querySelectorAll('details[open]')].map((d) => d.dataset.ed));
+  const ouverteAuDepart = (e) => ouvertes.has(String(e.id)) || String(e.year) === '1903';
+  const fulls = await Promise.allSettled(shown.map((e) => (lazy && !ouverteAuDepart(e) ? Promise.resolve(null) : EF.api(`/api/editions/${e.id}`))));
   const siteLinks = await loadSiteLinks();
   // États ouvert/fermé lus APRÈS l'attente : un <details> ouvert pendant les
   // requêtes se refermait à la reconstruction (relecture adverse).
@@ -278,12 +283,13 @@ async function runLoadEditions() {
     const sourceBadge = fullySourced
       ? '<span class="badge sourced-badge">entièrement sourcé</span>'
       : `<span class="badge partial-badge">reconstruction partielle (${e.curated_stage_count || 0}/${e.stage_count} étapes sourcées)</span>`;
-    det.innerHTML = `
+    const resume = `
       <summary style="cursor:pointer;font-weight:700;padding:8px 0">${EF.esc(e.name)} — ${e.stage_count} étape${e.stage_count > 1 ? 's' : ''}
-        (${e.done_count || 0} générée${(e.done_count || 0) > 1 ? 's' : ''}) ${sourceBadge}</summary>
+        (${e.done_count || 0} ${isStatic() ? 'reconstituée' : 'générée'}${(e.done_count || 0) > 1 ? 's' : ''}) ${sourceBadge}</summary>`;
+    const corps = (f) => `
       <div class="card">
-        ${full.source && full.source.notes ? `<div class="note">${EF.esc(full.source.notes)}</div>` : ''}
-        ${full.source ? `<p class="meta-line">Sources : liste des étapes — ${EF.esc(full.source.liste_etapes || '')} ; points de passage — ${EF.esc(full.source.points_de_passage || '')}</p>` : ''}
+        ${f.source && f.source.notes ? `<div class="note">${EF.esc(f.source.notes)}</div>` : ''}
+        ${f.source ? `<p class="meta-line">Sources : liste des étapes — ${EF.esc(f.source.liste_etapes || '')} ; points de passage — ${EF.esc(f.source.points_de_passage || '')}</p>` : ''}
         <div class="toolbar">
           ${isStatic() ? '' : `<button data-genall="${e.id}">▶ Générer toutes les étapes</button>`}
           <a class="btn secondary" href="/tour.html?edition=${e.id}">Carte globale</a>
@@ -292,10 +298,24 @@ async function runLoadEditions() {
         <div class="scrollx" tabindex="0" role="region" aria-label="Étapes de ${EF.esc(e.name || 'l’édition')} (tableau défilant)">
           <table class="stage-list">
             <thead><tr><th>Étape</th><th>Date</th><th>Type</th><th>Dist. officielle</th><th>Reconstitution</th><th>État</th><th><span class="sr-only">Actions</span></th></tr></thead>
-            <tbody>${full.stages.map(stageRow).join('')}</tbody>
+            <tbody>${f.stages.map(stageRow).join('')}</tbody>
           </table>
         </div>
       </div>`;
+    if (!full) {
+      det.innerHTML = `${resume}<div class="card"><p class="meta-line">Chargement du détail…</p></div>`;
+      det.addEventListener('toggle', async function charger() {
+        if (!det.open) return;
+        det.removeEventListener('toggle', charger);
+        try {
+          det.innerHTML = resume + corps(await EF.api(`/api/editions/${e.id}`));
+          det.open = true;
+        } catch (err) {
+          det.querySelector('.card').innerHTML = `<p class="meta-line">Détail indisponible (${EF.esc(err.message)}) — refermer et rouvrir pour réessayer.</p>`;
+          det.addEventListener('toggle', charger); // nouvel essai à la prochaine ouverture
+        }
+      });
+    } else det.innerHTML = resume + corps(full);
     dets.push(det);
   });
   box.replaceChildren(...dets);
@@ -469,7 +489,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // géré) en mode EF_STATIC, où /api/editions/highlights n'a pas
   // d'équivalent statique — la grille de vignettes restait juste vide,
   // jamais visible en pratique donc jamais remarqué jusqu'ici.
-  loadMythicGrid().catch(() => {});
+  if (!window.EF_STATIC) loadMythicGrid().catch(() => {});
   let editions = [];
   try {
     editions = await loadEditions();

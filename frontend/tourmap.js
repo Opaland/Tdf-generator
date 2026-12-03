@@ -139,7 +139,8 @@ function renderStageList() {
   // rendait deux totaux d'apparence comparable qui ne l'étaient pas (revue
   // globale du 19/10/2026).
   const t = statTotals(statRows);
-  const partial = t.done < t.all ? ` <span class="meta-line">(${t.done}/${t.all} étapes générées)</span>` : '';
+  const fait = window.EF_STATIC ? 'reconstituées' : 'générées'; // issue #694
+  const partial = t.done < t.all ? ` <span class="meta-line">(${t.done}/${t.all} étapes ${fait})</span>` : '';
   document.querySelector('#tour-stages tfoot').innerHTML =
     `<tr><td></td><td>Total${partial}</td><td></td><td></td><td>${t.off || '—'}</td>` +
     `<td>${EF.dec(t.gen.toFixed(1))}</td><td></td><td>${t.dplus}</td><td>${t.nclimbs}</td>` +
@@ -274,7 +275,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
   const editions = await EF.api('/api/editions');
   const sel = document.getElementById('sel-edition');
   sel.innerHTML = editions.length
-    ? editions.map((e) => `<option value="${e.id}">${EF.esc(e.name)} (${e.done_count || 0}/${e.stage_count} générées)</option>`).join('')
+    ? editions.map((e) => `<option value="${e.id}">${EF.esc(e.name)} (${e.done_count || 0}/${e.stage_count} ${window.EF_STATIC ? 'reconstituées' : 'générées'})</option>`).join('')
     : '<option value="">— aucun tour : importez une édition dans Archives —</option>';
   sel.addEventListener('change', () => sel.value && loadEdition(sel.value));
   document.getElementById('btn-anim').addEventListener('click', animate);

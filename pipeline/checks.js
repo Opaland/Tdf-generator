@@ -116,9 +116,8 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
           label: `Points de passage espacés : ${l.from} → ${l.to}`,
           status: 'warn',
           detail: `${fr1(l.straightM / 1000)} km à vol d'oiseau sans point de passage intermédiaire — ` +
-            `au-delà de ~${VIA_GAP_WARN_M / 1000} km, le routeur peut improviser un chemin plausible mais faux ` +
-            `entre les deux (trouvaille Tour 1992 étape 10 : détour par Nidervisse/Porcelette, jamais empruntés ` +
-            `par la course). Envisager un point de passage supplémentaire si une source existe.`,
+            `au-delà de ~${VIA_GAP_WARN_M / 1000} km, l'itinéraire calculé peut prendre un chemin plausible mais ` +
+            `que la course n'a pas emprunté. Envisager un point de passage supplémentaire si une source existe.`,
         });
       }
     }
@@ -217,15 +216,15 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
           `${first.label} et ${last.label} sont deux communes distinctes mais proches ` +
           `(${fr1(straightM / 1000)} km à vol d'oiseau), pas un circuit : sans point de passage ` +
           `intermédiaire curé, le routeur trace un aller direct au lieu du tracé réel — vérifier s'il ` +
-          `manque des points de passage, voir pipeline/data/historic_routes.json`
+          `manque des points de passage dans le parcours curé`
         : `reconstitution quasi nulle (${fr1(kmGen)} km pour ${frDec(target)} km officiels) — ` +
           `probablement une étape en circuit (départ = arrivée) sans aucun point de passage curé : ` +
-          `impossible de reconstruire un tracé réel sans via, voir pipeline/data/historic_routes.json`,
+          `impossible de reconstruire un tracé réel sans point de passage`,
     });
   } else {
     items.push({
       id: 'distance',
-      label: 'Distance générée',
+      label: 'Distance reconstituée',
       status: 'ok',
       detail: `${fr1(kmGen)} km (pas de distance cible : étape créée)`,
     });
@@ -348,7 +347,7 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       status: 'warn',
       detail:
         `le tracé repasse sur lui-même en sens inverse sur cette portion — peut signaler un point de passage ` +
-        `qui force un détour plutôt qu'un vrai passage (trouvaille Tour 1992 étape 10, Côte de Buckwald), ou un ` +
+        `qui force un détour plutôt qu'un vrai passage, ou un ` +
         `aller-retour réel du parcours (ex. contre-la-montre avec demi-tour) — à vérifier au cas par cas. Si ` +
         `c'est un artefact, la distance est gonflée d'autant, et une côte détectée juste après peut être un ` +
         `artefact du rebroussement plutôt qu'un vrai relief` +

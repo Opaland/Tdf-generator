@@ -19,6 +19,7 @@ const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
+const { jsonPublic } = require('../pipeline/textePublic');
 const { choisirVitrine } = require('../pipeline/vitrine');
 const { stageKey } = require('../backend/routes/recits');
 const { currentNarrative } = require('../pipeline/recits');
@@ -33,7 +34,8 @@ const write = (rel, content) => {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, content);
 };
-const writeJson = (rel, obj) => write(rel, JSON.stringify(obj));
+// Textes stockés nettoyés à la publication (issue #694, pipeline/textePublic.js).
+const writeJson = (rel, obj) => write(rel, jsonPublic(obj));
 
 // Réécriture des URL absolues en relatives (l'app est servie sous un sous-chemin).
 // Le site public n'a pas l'éditeur (story 41.5, décision 41.2) : un renvoi à
@@ -248,7 +250,8 @@ function main() {
   const captures = fs.readdirSync(path.join(DIST, 'captures')).sort();
   // Amorces en fichiers, pas en scripts en ligne : la CSP du site les
   // refuserait (story 42.4).
-  write('static.js', 'window.EF_STATIC = true;\n');
+  // ef-static : masque les blocs .outil-local du site public (issue #694).
+  write('static.js', "window.EF_STATIC = true;\ndocument.documentElement.classList.add('ef-static');\n");
   write('hub.js', "document.addEventListener('DOMContentLoaded', () => EF.initChrome('accueil'));\n");
   write(
     'index.html',
@@ -278,8 +281,8 @@ function main() {
   <h1>ÉtapeForge — démo interactive</h1>
   <p class="meta-line">Générateur d'étapes du Tour de France, open source et 100 % local.
     Cette démo est <b>entièrement navigable</b> — ${simulated
-      ? 'données pré-générées avec le <b>simulateur hors-ligne</b> (tracés synthétiques, clairement étiquetés)'
-      : 'tracés routés sur le <b>vrai réseau routier</b> (OpenStreetMap) et <b>altimétrie réelle IGN</b>, pré-générés à la publication'} ;
+      ? 'données calculées à l\'avance avec le <b>simulateur hors-ligne</b> (tracés synthétiques, clairement étiquetés)'
+      : 'tracés routés sur le <b>vrai réseau routier</b> (OpenStreetMap) et <b>altimétrie réelle IGN</b>, calculés à la publication'} ;
     la création de vos propres étapes se fait dans la
     <a href="https://github.com/Opaland/Tdf-generator">version locale</a>.</p>
   <div class="hub">
