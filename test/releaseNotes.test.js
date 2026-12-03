@@ -30,6 +30,9 @@ function fakeLocalStorage(initial) {
 function fakeDocument() {
   return {
     created: [],
+    // Pas de <main> : le bandeau retombe après l'en-tête (EF.insererBandeau,
+    // issue #709).
+    querySelector: () => null,
     createElement(tag) {
       const closeBtn = { addEventListener(type, fn) { closeBtn.onClick = fn; } };
       const el = {

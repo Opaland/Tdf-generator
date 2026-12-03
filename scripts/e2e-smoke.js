@@ -43,6 +43,9 @@ const INTERACT = {
 };
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const BLOCKING = new Set(['serious', 'critical']);
+// Pages publiées sur le site public : aucune violation, quelle que soit sa
+// gravité (issue #709) ; l'éditeur local garde le seuil « serious ».
+const LOCALES = new Set(['/diag.html', '/traces.html']);
 
 // Élément rempli par le JS de chaque écran (vérifié sur la démo hors-ligne) :
 // sa présence prouve que la page a réellement rendu ses données.
@@ -171,7 +174,8 @@ async function main() {
         // de la page en est l'équivalent accessible. Tout le reste est contrôlé.
         const audit = async (state) => {
           const axe = await new AxeBuilder({ page }).withTags(AXE_TAGS).exclude('.leaflet-marker-pane').analyze();
-          for (const v of axe.violations.filter((x) => BLOCKING.has(x.impact))) {
+          const publique = !LOCALES.has(url.split('?')[0]);
+          for (const v of axe.violations.filter((x) => publique || BLOCKING.has(x.impact))) {
             const where = v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ');
             errs.push(`accessibilité${state} (${v.impact}) ${v.id} : ${v.help} — ${v.nodes.length} élément(s) : ${where}`);
           }

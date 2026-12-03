@@ -370,6 +370,14 @@ const EF = {
    * `header` : élément après lequel insérer le bandeau (même schéma que la
    * bannière EF_STATIC ci-dessus).
    */
+  /** Bandeau (démo, nouveautés) en tête du <main> : hors landmark, axe
+   * signale « region » (issue #709). Sans <main>, après l'en-tête. */
+  insererBandeau(header, el) {
+    const main = document.querySelector('main');
+    if (main) main.prepend(el);
+    else header.after(el);
+  },
+
   async checkReleaseNotes(header, currentVersion) {
     if (window.EF_STATIC || !currentVersion) return;
     // Tout, y compris la première lecture de localStorage, part du même
@@ -412,7 +420,7 @@ const EF = {
         localStorage.setItem('ef-last-seen-version', currentVersion);
         box.remove();
       });
-      header.after(box);
+      EF.insererBandeau(header, box);
     } catch {
       // Non essentiel : l'écran reste utilisable sans le bandeau.
     }
@@ -451,6 +459,17 @@ const EF = {
        </nav>
        <span class="offline-badge" id="offline-badge" title="mode hors-ligne — données simulées">hors-ligne<span class="long"> — données simulées</span></span>`;
     document.body.prepend(header);
+    // Lien d'évitement vers le contenu (issue #709), avant l'en-tête.
+    const main = document.querySelector('main');
+    if (main) {
+      main.id = main.id || 'contenu';
+      const skip = document.createElement('div');
+      skip.innerHTML = '<a class="skip-link" href="#contenu">Aller au contenu</a>';
+      const a = skip.firstChild;
+      a.setAttribute('href', `#${main.id}`);
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      document.body.prepend(a);
+    }
     const link = header.querySelector(`[data-nav="${active}"]`);
     if (link) link.classList.add('active');
     const toggle = header.querySelector('#nav-toggle');
@@ -491,7 +510,7 @@ const EF = {
             : ' — tracés routés sur OpenStreetMap, altimétrie réelle IGN, pré-générés à la publication'}). ` +
           `La création et la génération d'étapes nécessitent la version locale : ` +
           `<code>git clone https://github.com/Opaland/Tdf-generator && npm install && npm run demo && npm start</code>`;
-        header.after(note);
+        EF.insererBandeau(header, note);
       }
       footer.innerHTML = EF.footerHtml(st, !!window.EF_STATIC);
       if (st.offline) document.getElementById('offline-badge').style.display = 'inline-block';
