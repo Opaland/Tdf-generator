@@ -4525,6 +4525,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     mesure refaite sur le fond IGN. Contrôles e2e : fonds actuels
     désaturés, liseré présent, col nommé et dans la carte (page du nom le
     plus long), décennies sur des lignes distinctes à 375 px.
+  - [x] 41.11n Méthode et glossaire, aides contextuelles (issue #702).
+    Critères : page publique `methode.html` (lien en pied de page) couvrant
+    sources, reconstitution, itinéraire, écart et tolérance, couverture,
+    « ≈ » et « ? », point placé, catégories HC à 4, score, FIETS et récits
+    Claude, chacun avec une ancre ; source unique `EF.GLOSSAIRE` lue par la
+    page et par chaque bouton « ? » (`EF.aide`, `data-aide`) : bouton avec
+    `aria-expanded`/`aria-controls`, bulle au toucher, au clic et au
+    clavier, Échap rend le focus, lien vers la section ; plus de `title`
+    seul pour FIETS ; une seule définition de l'écart, (mesuré − référence)
+    ÷ référence, la référence nommée. Boutons hors des en-têtes de tableau
+    (masqués en vue empilée). Tests : seuils de catégorie et tolérance du
+    glossaire = ceux du pipeline ; chaque bouton vise un terme existant ;
+    e2e : page, ancre mal formée, bulle au toucher et au clavier à 375 px,
+    axe bulle ouverte. Relecture adverse : ancre mal formée qui supprimait
+    menu et pied de page ; colonne « Catégorie » de col.html (catégorie
+    imprimée) expliquée par la catégorie calculée → terme distinct ;
+    définitions de « placé » et de la couverture alignées sur le code.
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
