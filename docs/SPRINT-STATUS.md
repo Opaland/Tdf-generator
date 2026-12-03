@@ -4593,6 +4593,24 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (« Recherche de l'étape la plus proche… ») ; coordonnées jamais
     données pour une trace importée, même avec des points de passage
     (domicile possible, test d'API).
+  - [x] 41.11r Données lisibles par les assistants (issue #686).
+    Critères : `build-site` publie `llms.txt` (ce qu'est le site, licence
+    et attributions d'après NOTICE.md, mention ASO, liste des fichiers de
+    données et de leur rôle, lien vers la méthode) et `data/SCHEMA.md`
+    (champs et unités de chaque fichier, km du profil distingués des km
+    reconstitués, catégorie imprimée distincte de la catégorie calculée),
+    tous deux tirés d'une seule description (`pipeline/siteDocs.js`) ;
+    aucune donnée nouvelle. Test sur le site construit : chaque fichier
+    publié dans `data/` est décrit, et chaque description (hors
+    facultative) a au moins un fichier ; les clés annoncées existent dans
+    les fichiers publiés. Relecture adverse : `fromM` décrit « depuis le
+    pied » (c'est depuis le départ de l'étape, HIGH) ; `km_printed`,
+    `distance_km`, `category` (null), `official_distance_km` (corrigée,
+    vide), `edition-<id>.json`, garantie des récits et résumé de licence
+    trop affirmatifs → réserves de NOTICE.md reprises ; champs non décrits
+    ajoutés ; « depuis 1903 » → années transcrites lues dans les données ;
+    URL absolues ; le test qui passait avec des descriptions « FAUX »
+    vérifie désormais les clés et la référence de `fromM`.
   - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
     #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
     étape publiée, depuis le même export masqué que sa fiche (zones de
@@ -4612,7 +4630,6 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     → segment coupé ; trace importée non présentée comme reconstitution ;
     texte libre borné et sans caractère de contrôle ; lien masqué sans
     fichier.
-
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

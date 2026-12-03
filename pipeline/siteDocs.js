@@ -1,0 +1,161 @@
+'use strict';
+// Données du site public lisibles par les assistants (issue #686) :
+// `llms.txt` à la racine et `data/SCHEMA.md`, écrits par scripts/build-site.js
+// depuis cette seule description. Aucune donnée nouvelle : ce module décrit
+// les fichiers que le site publie déjà. test/staticSiteSocle.test.js vérifie
+// que chaque fichier publié dans data/ est décrit ici, et chaque description
+// suivie d'au moins un fichier (sauf les fichiers facultatifs).
+
+const SITE = 'https://opaland.github.io/Tdf-generator/';
+const DEPOT = 'https://github.com/Opaland/Tdf-generator';
+
+/** Fichiers de data/ : motif (expression régulière du nom), rôle, champs. */
+const FICHIERS = [
+  {
+    nom: 'itineraries.json', motif: /^itineraries\.json$/,
+    role: 'Index des éditions transcrites village par village.',
+    champs: '`[{ year, stages, points, placed, checked, within }]` : année, étapes transcrites, points de passage, points placés sur la carte, étapes contrôlées par routage, étapes dans la tolérance.',
+    cles: { element: ['year', 'stages', 'points', 'placed', 'checked', 'within'] },
+  },
+  {
+    nom: 'itinerary-<année>.json', motif: /^itinerary-\d{4}\.json$/,
+    role: 'Parcours d’une édition, village par village, transcrit des profils officiels publiés (source citée par étape).',
+    champs: '`{ year, stages: [{ key, depart, arrivee, distance_km, source_url, check, points, note, placed, circuit_km?, partial? }] }`. `distance_km` : longueur imprimée sur le profil quand la transcription la donne, sinon le km du dernier point (arrivée), lui-même parfois non lu avec certitude. `circuit_km` : km d’entrée sur un circuit final. `points[]` : `{ label, km, km_printed, kind, altitude_m, altitude_doubtful, placed, lat, lon, category?, col_id?, at_village? }` — `km_printed: false` : km non lu avec certitude sur le profil (mesuré à l’échelle, posé sur une graduation, illisible ou approché) ; `kind` : ville, lieu-dit, côte, col ; `category` : catégorie imprimée (null si non imprimée ou illisible) ; `placed: false` : point sans position propre sur la carte. `check` : contrôle par routage, ou null si l’étape n’est pas contrôlée, `{ routed_km, profile_km, delta_pct, tolerance_pct, coverage_pct, within, car_legs }` — `profile_km` : km du profil entre le premier et le dernier point routables (circuit final exclu), écart = (km routés − profile_km) ÷ profile_km, tolérance par défaut ±5 %, `coverage_pct` : part de l’étape contrôlée.',
+    cles: { racine: ['year', 'stages'], element: ['key', 'depart', 'arrivee', 'distance_km', 'source_url', 'check', 'points', 'placed'] },
+  },
+  {
+    nom: 'passages.json', motif: /^passages\.json$/,
+    role: 'Index des lieux de passage du Tour (recherche « passé chez moi »).',
+    champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon.',
+    cles: { racine: ['years', 'stages', 'stage_names', 'places'] },
+  },
+  {
+    nom: 'cols-history.json', motif: /^cols-history\.json$/,
+    role: 'Cols et côtes des éditions transcrites, avec chaque passage.',
+    champs: '`{ years, first, last, no_tour, cols: [{ id, name, kind, lat, lon, passages: [{ year, stage, km, km_printed, altitude_m, category }] }] }` — `years` : éditions transcrites, de `first` à `last` ; `no_tour` : années sans Tour ; `category` : catégorie imprimée sur le profil de cette édition (« HC », « 1 » à « 4 »), null si non imprimée ou illisible.',
+    cles: { racine: ['years', 'first', 'last', 'no_tour', 'cols'] },
+  },
+  {
+    nom: 'recits-<année>.json', motif: /^recits-\d{4}\.json$/,
+    role: 'Récits d’étape d’une édition rédigés par Claude, un modèle d’IA, à partir des seuls faits transcrits, avec un contrôle automatique aux limites documentées (chaque nombre doit être un fait de même nature, chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu).',
+    champs: '`{ recits: { "<étape>": { text, model, generated_at } } }` — seulement les récits dont les faits n’ont pas changé depuis la rédaction ; `{}` pour une édition sans récit.',
+    cles: { racine: ['recits'] },
+  },
+  {
+    nom: 'recit-<id>.json', motif: /^recit-\d+\.json$/, facultatif: true,
+    role: 'Récit d’une étape reconstituée (même origine et même contrôle que recits-<année>.json).',
+    champs: '`{ narrative: { text, model, generated_at } }`.',
+  },
+  {
+    nom: 'stages.json', motif: /^stages\.json$/,
+    role: 'Étapes reconstituées sur le réseau routier actuel (liste).',
+    champs: '`[{ id, name, date, stage_type, state, stage_order, official_distance_km, generated_distance_km, total_ascent_m, edition_id, edition_name, edition_year, … }]` — étapes générées seulement ; `official_distance_km` : distance donnée par Wikipédia (en), corrigée quand une source est citée, vide ou null pour une étape créée à la main ; `generated_distance_km` : longueur de la reconstitution routée, qui n’est pas le parcours d’époque.',
+    cles: { element: ['id', 'name', 'date', 'stage_type', 'state', 'official_distance_km', 'generated_distance_km', 'total_ascent_m', 'edition_id'] },
+  },
+  {
+    nom: 'stage-<id>.json', motif: /^stage-\d+\.json$/,
+    role: 'Fiche complète d’une étape reconstituée.',
+    champs: '`{ stage, edition, waypoints, track, samples, climbs, descents, kmAnalysis, fauxPlats, confidence, pain, itineraire? }` — `samples[]` : `{ idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m }` (distance en mètres depuis le départ, altitudes en mètres) ; `climbs[]` : côtes détectées sur le profil reconstitué (`category` calculée par le score longueur × pente, pas la catégorie imprimée) ; `itineraire` : `{ year, key }` de l’itinéraire transcrit de la même étape, s’il existe.',
+    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs'] },
+  },
+  {
+    // Pas un JSON : hors du contrôle « chaque .json publié est décrit ».
+    nom: 'etape-<id>.gpx', motif: /^etape-\d+\.gpx$/, facultatif: true,
+    role: 'Tracé GPX téléchargeable d’une étape reconstituée (issue #684).',
+    champs: 'GPX 1.1 : points de passage (`wpt`), tracé simplifié (écart d’environ 10 m au plus à l’horizontale et 5 m en altitude, au plus 4000 points ; tolérance réellement appliquée écrite dans `metadata/desc`), un segment par portion continue ; métadonnées : édition, nature du tracé (reconstitution ou trace enregistrée), écart à la distance officielle, source de la liste des étapes.',
+  },
+  {
+    nom: 'climbs.json', motif: /^climbs\.json$/,
+    role: 'Catalogue des côtes détectées sur les étapes reconstituées.',
+    champs: '`{ colonnes, lignes, etapes, editions }` — chaque ligne est un tableau dans l’ordre de `colonnes` ; `etapes` et `editions` donnent les noms par identifiant.',
+    cles: { racine: ['colonnes', 'lignes', 'etapes', 'editions'] },
+  },
+  {
+    nom: 'climbs-stage-<id>.json', motif: /^climbs-stage-\d+\.json$/,
+    role: 'Profil kilomètre par kilomètre des côtes d’une étape reconstituée.',
+    champs: '`{ "<id de côte>": [{ fromM, toM, ele0, ele1, gradient }] }` — blocs de 1 km : `fromM`, `toM` en mètres depuis le départ de l’étape, altitudes en mètres, pente en %.',
+  },
+  {
+    nom: 'editions.json', motif: /^editions\.json$/,
+    role: 'Éditions reconstituées (liste).',
+    champs: '`[{ id, year, name, category, source, stage_count, done_count, … }]`.',
+    cles: { element: ['id', 'year', 'name', 'stage_count', 'done_count'] },
+  },
+  {
+    nom: 'edition-<id>.json', motif: /^edition-\d+\.json$/,
+    role: 'Une édition reconstituée et ses étapes.',
+    champs: '`{ id, year, name, source, stages: [ … ] }` — toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
+    cles: { racine: ['id', 'year', 'name', 'stages'] },
+  },
+  {
+    nom: 'mapdata-<id>.json', motif: /^mapdata-\d+\.json$/,
+    role: 'Carte d’une édition reconstituée : tracé, profil et côtes de chaque étape.',
+    champs: '`{ edition, stages: [{ stage, waypoints, track, profile, climbs, kmAnalysis }] }` — tracé simplifié à 500 points et profil à 200 échantillons par étape, pour la carte.',
+    cles: { racine: ['edition', 'stages'] },
+  },
+  {
+    nom: 'sitelinks.json', motif: /^sitelinks\.json$/,
+    role: 'Page HTML autonome de chaque édition reconstituée.',
+    champs: '`{ "<id d’édition>": "tour-<année>-<id>.html" }`.',
+  },
+  {
+    nom: 'status.json', motif: /^status\.json$/,
+    role: 'État du site (mode statique, attributions).',
+    champs: '`{ offline, static, counts, attributions }`.',
+  },
+];
+
+// Résumé fidèle à NOTICE.md, réserves comprises (relecture adverse : un
+// résumé pour des machines qui réutilisent ne doit pas affirmer plus).
+const LICENCE = 'Code : licence MIT. Données : chacune sous sa propre licence, détaillée dans NOTICE.md '
+  + `(${DEPOT}/blob/main/NOTICE.md). Listes d’étapes, villes et distances issues de Wikipédia : CC BY-SA `
+  + '(attribution et partage dans les mêmes conditions). Coordonnées : IGN/Géoplateforme et © OpenStreetMap '
+  + 'contributors (ODbL ; portée exacte des obligations à confirmer). Villages et km transcrits des profils publiés '
+  + 'par le Dico du Tour (faits seuls, profil cité par lien ; statut de cette compilation à confirmer avec la source). '
+  + 'Récits : textes générés par Claude à partir de ces faits. Site indépendant, non affilié à ASO ni au Tour de France.';
+
+/** llms.txt (format llmstxt.org : titre, résumé, sections de liens). */
+function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
+  const l = [];
+  const url = (chemin) => `${site}${chemin}`;
+  const annees = premiere && derniere ? ` de ${premiere} à ${derniere}` : '';
+  l.push('# ÉtapeForge — le Tour de France, étape par étape');
+  l.push('');
+  l.push(`> Les parcours du Tour de France transcrits village par village${annees} à partir des profils publiés, et des étapes reconstituées sur le réseau routier actuel depuis 1903. Les km imprimés sur les profils et les km reconstitués sont toujours distingués ; l’écart entre les deux est affiché, jamais masqué.`);
+  l.push('');
+  l.push(`Site : ${site}`);
+  l.push(`Code source : ${DEPOT}`);
+  l.push('');
+  l.push('## Licence et attributions');
+  l.push('');
+  l.push(LICENCE);
+  if (attributions) { l.push(''); l.push(`Attributions : ${attributions}`); }
+  l.push('');
+  l.push('## Données (JSON, lecture seule)');
+  l.push('');
+  l.push(`- [data/SCHEMA.md](${url('data/SCHEMA.md')}): champs et unités de chaque fichier`);
+  l.push('');
+  // Un nom à motif (itinerary-<année>.json) n'est pas un lien : un fichier
+  // par année ou par identifiant, listé dans l'index correspondant.
+  for (const f of FICHIERS) l.push(`- ${f.nom.includes('<') ? `data/${f.nom}` : `[data/${f.nom}](${url(`data/${f.nom}`)})`}: ${f.role}`);
+  l.push('');
+  l.push('## Méthode');
+  l.push('');
+  l.push(`- [Méthode et glossaire](${url('methode.html')}): sources, reconstitution, écart et tolérance, couverture, catégories, récits rédigés par Claude.`);
+  l.push('');
+  return l.join('\n');
+}
+
+/** data/SCHEMA.md : un paragraphe par fichier. */
+function schemaMd() {
+  const l = ['# Schéma des données publiées', '',
+    'Fichiers JSON servis dans `data/`, en lecture seule. Distances en km sauf mention (`_m` : mètres), altitudes en mètres, pentes en %. '
+    + '« Profil » : km et altitudes imprimés sur le profil officiel publié ; « reconstitution » : tracé recalculé sur le réseau routier actuel, '
+    + 'qui n’est pas le chemin d’époque. Licences : NOTICE.md du dépôt.', ''];
+  for (const f of FICHIERS) {
+    l.push(`## ${f.nom}${f.facultatif ? ' (facultatif)' : ''}`, '', f.role, '', f.champs, '');
+  }
+  return l.join('\n');
+}
+
+module.exports = { FICHIERS, llmsTxt, schemaMd };

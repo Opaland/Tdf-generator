@@ -230,3 +230,44 @@ test('404.html : base du site, navigation publique relative, aucun script', () =
   // Récits publiés par édition curée.
   assert.ok(fs.existsSync(path.join(DIST, 'data/recits-1978.json')));
 });
+
+// Issue #686 : llms.txt et data/SCHEMA.md décrivent exactement les fichiers
+// publiés — chacun décrit, chaque description suivie d'un fichier.
+test('llms.txt et data/SCHEMA.md : chaque fichier de données décrit, et réciproquement', () => {
+  const { FICHIERS } = require('../pipeline/siteDocs');
+  const llms = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
+  const schema = fs.readFileSync(path.join(DIST, 'data/SCHEMA.md'), 'utf8');
+  assert.match(llms, /^# ÉtapeForge/);
+  assert.match(llms, /NOTICE\.md/);
+  assert.match(llms, /non affilié à ASO/);
+  const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => f.endsWith('.json'));
+  for (const f of publies) assert.ok(FICHIERS.some((d) => d.motif.test(f)), `${f} publié sans description`);
+  for (const d of FICHIERS) {
+    if (!d.facultatif) assert.ok(publies.some((f) => d.motif.test(f)), `${d.nom} décrit mais absent du site`);
+    assert.ok(llms.includes(`data/${d.nom}`), `${d.nom} absent de llms.txt`);
+    assert.ok(schema.includes(`## ${d.nom}`), `${d.nom} absent du schéma`);
+  }
+});
+
+// Relecture adverse #686 : le test précédent passait avec des descriptions
+// remplacées par « FAUX ». Les clés annoncées existent dans les fichiers
+// publiés ; deux affirmations précises sont vérifiées sur les données.
+test('SCHEMA.md : les clés annoncées existent dans les fichiers publiés', () => {
+  const { FICHIERS, llmsTxt } = require('../pipeline/siteDocs');
+  const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => f.endsWith('.json'));
+  for (const d of FICHIERS.filter((x) => x.cles)) {
+    for (const f of publies.filter((x) => d.motif.test(x))) {
+      const v = JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8'));
+      for (const k of d.cles.racine || []) assert.ok(k in v, `${f} : clé ${k} annoncée, absente`);
+      const el = Array.isArray(v) ? v[0] : v && Array.isArray(v.stages) ? v.stages[0] : null;
+      if (el) for (const k of d.cles.element || []) assert.ok(k in el, `${f} : clé ${k} d’élément annoncée, absente`);
+    }
+  }
+  // fromM des profils de côte : depuis le départ de l'étape, comme start_km.
+  const stage = JSON.parse(fs.readFileSync(path.join(DIST, 'data', publies.find((f) => /^stage-\d+\.json$/.test(f) && JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8')).climbs.length) || publies.find((f) => /^stage-/.test(f))), 'utf8'));
+  for (const c of stage.climbs || []) if (c.km_blocks && c.km_blocks.length && Number.isFinite(c.km_blocks[0].fromM)) assert.ok(Math.abs(c.km_blocks[0].fromM - c.start_km * 1000) < 1000, 'fromM compté depuis le pied ?');
+  // Années de transcription lues dans les données, URL absolues.
+  const txt = llmsTxt('a', { premiere: 1959, derniere: 2026 });
+  assert.match(txt, /village par village de 1959 à 2026/);
+  assert.match(txt, /\(https:\/\/[^)]+data\/stages\.json\): /);
+});
