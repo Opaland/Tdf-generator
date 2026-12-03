@@ -2212,6 +2212,19 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [ ] Édition 1959 (routine quotidienne du 03/12/2026, tentative 1/10) :
+  aucune étape de 1959 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1959/59_<N>.jpg`) ; 22 fichiers, un par
+  étape (`59_N` = étape N, 1 à 22), md5 distincts ; même format que 1960
+  (468 px de large, km en italique sous l'axe, décimales en exposant) ; 6
+  (contre-la-montre Blain → Nantes) en hauteur (350×393) ; 21
+  (contre-la-montre Seurre → Dijon, « départ réel » à Seurre) à 400 px.
+  Critères d'acceptation : ceux de 1960 ; la règle 4 précisée ne s'étend
+  à 1959 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; clés d'étape vérifiées contre `stage_towns.json` (22
+  étapes numérotées de 1 à 22) ; départ réel de 21 à Seurre ; `npm test`
+  lancé dans le worktree avant chaque commit ; audit Mireille avant la
+  PR, écarts restants en issue.
 - [x] Édition 1960 (routine quotidienne du 02/12/2026, tentative 1/10) :
   aucune étape de 1960 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1960/60_<N>.jpg`) ; 22 fichiers (`60_1`
