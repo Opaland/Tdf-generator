@@ -44,7 +44,12 @@ function drawTour(data, upTo) {
       }
     }
     const color = EF.typeColor(st.stage.stage_type);
-    const line = L.polyline(latlngs, { color, weight: 4, opacity: 0.9 });
+    // Liseré sombre sous le tracé (issue #704) : la couleur du type reste,
+    // le bord se détache des tuiles désaturées, même pour l'orange.
+    const lisere = L.polyline(latlngs, { color: '#141414', weight: 7, opacity: 0.85, interactive: false });
+    lisere.addTo(map);
+    layers.push(lisere);
+    const line = L.polyline(latlngs, { color, weight: 4, opacity: 1 });
     line.bindPopup(stagePopupHtml(st), { maxWidth: 380 });
     line.addTo(map);
     layers.push(line);

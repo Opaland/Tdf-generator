@@ -4506,6 +4506,25 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     objets → ≈ 0,56 Mo en colonnes (estimé sur 5 597 lignes synthétiques).
     Temps en Slow 4G non mesuré ici (6 côtes en base locale) : à relever
     sur le site publié.
+  - [x] 41.11m Cartes et page col lisibles (issue #704). Critères : fonds
+    actuels (Plan IGN, OSM : classe `fond-actuel`) désaturés en CSS, les
+    fonds historiques gardent leurs couleurs ; tracés du Tour, de
+    l'édition et de l'étape bordés d'un liseré #141414 ; pastille du col
+    nommée en permanence, au-dessus, sur plusieurs lignes au besoin ;
+    frise à glyphes `--fs-sm`, une décennie par ligne sous 640 px (cases
+    déjà à 24 px, légende en texte depuis 41.11i). Mesuré sur capture avec
+    les vraies tuiles, tracés masqués : Plan IGN (fond par défaut en
+    France, étape 1) moyenne #e1e1de, liseré 14,1:1 ; OSM (tour de démo)
+    #d3d9cc, liseré 12,8:1. La désaturation seule ne change presque rien
+    au contraste de luminance (plaine 3,25 → 3,24 sur IGN, accidentée
+    2,17) : l'orange #e67e22 n'atteint pas 3:1 même sur du blanc, d'où le
+    liseré plutôt qu'un changement des couleurs de type. Relecture
+    adverse : nom long coupé par le bord de la carte sur téléphone
+    (« Montée de Saint-Nizier-du-Moucherotte », bord droit 417 px pour une
+    carte de 355 → 258 px) et fonds historiques désaturés, corrigés ;
+    mesure refaite sur le fond IGN. Contrôles e2e : fonds actuels
+    désaturés, liseré présent, col nommé et dans la carte (page du nom le
+    plus long), décennies sur des lignes distinctes à 375 px.
   - [x] 41.11n Méthode et glossaire, aides contextuelles (issue #702).
     Critères : page publique `methode.html` (lien en pied de page) couvrant
     sources, reconstitution, itinéraire, écart et tolérance, couverture,
@@ -4519,7 +4538,6 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (masqués en vue empilée). Tests : seuils de catégorie et tolérance du
     glossaire = ceux du pipeline ; e2e : page, bulle au toucher et au
     clavier à 375 px, axe bulle ouverte.
-
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
