@@ -248,6 +248,31 @@ d'autres protections :
   chaque récidive ;
 - un disjoncteur global, si une rafale arrive de plusieurs adresses.
 
+## Interroger l'histoire du Tour avec son assistant (serveur MCP local)
+
+`npm run mcp` lance un serveur [MCP](https://modelcontextprotocol.io) en
+stdio (`scripts/mcp-server.js`, sans dépendance). Il permet à votre propre
+assistant d'interroger les itinéraires transcrits du dépôt, par exemple
+« quelles étapes sont passées par Bressuire ? » ou « les passages du Galibier
+dans les années 60 ».
+
+Quatre outils, en lecture seule :
+
+- `chercher_commune` : les passages dans un lieu ;
+- `etapes_edition` : les étapes d'une édition ;
+- `passages_col` : les passages d'un col, filtrables par années ;
+- `fiche_etape` : les points de passage d'une étape.
+
+Chaque réponse cite sa source. Le serveur n'écrit rien, ne fait aucun appel
+réseau et ne demande aucune clé : c'est l'assistant du visiteur qui
+travaille. Seules les éditions transcrites sont couvertes.
+
+- **Claude Code** : `claude mcp add etapeforge -- node /chemin/vers/Tdf-generator/scripts/mcp-server.js`
+- **Claude Desktop** : dans `claude_desktop_config.json`, ajouter
+  `"mcpServers": { "etapeforge": { "command": "node", "args": ["/chemin/vers/Tdf-generator/scripts/mcp-server.js"] } }`.
+
+Le serveur n'est publié sur aucun registre.
+
 ## Garde-fous et qualité
 
 - Rate limits respectés (files d'attente par hôte) ; progression affichée pour

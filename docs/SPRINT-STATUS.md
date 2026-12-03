@@ -4369,6 +4369,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   accepté par le lien (refusé, testé) ; attributions communes à toutes
   les pages (dit dans NOTICE) ; test d'image contournable (remplacé par
   la liste blanche) ; commentaire déplacé.
+- [ ] 41.12 Serveur MCP local (issue #687). Critères (déclarés le
+  03/12/2026, avant le code) : `scripts/mcp-server.js`, `npm run mcp`,
+  JSON-RPC 2.0 sur stdio sans dépendance (initialize, ping, tools/list,
+  tools/call ; notification sans réponse ; erreurs -32700/-32600/-32601/
+  -32602) ; outils `chercher_commune`, `etapes_edition`, `passages_col`
+  (filtre par années), `fiche_etape`, en lecture seule des itinéraires
+  curés, chaque réponse avec sa source ; entrées validées, erreur d'outil
+  et jamais d'exception (règle 8) ; test de chaque outil et d'une session
+  stdio complète dans un processus au réseau interdit ; installation
+  documentée dans le README (Claude Code, Claude Desktop) ; rien publié
+  sur un registre.
+  Relecture adverse : réponses de 47 à 187 ko (texte indenté en double
+  du contenu structuré, passages sans plafond) → JSON compact, 60
+  passages au plus par lieu avec le total et `passages_tronques`,
+  `tronque` au-delà de 20 lieux ; recherche par préfixe (« Pau » trouvait
+  Paulhac) → mots entiers ; champs en trop, nom d'outil non textuel,
+  identifiant de requête null ou objet, plage d'années inversée → refusés.
 - [ ] 41.3 Reprises sans décision produit, applicables dans tous les cas
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget
