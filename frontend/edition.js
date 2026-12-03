@@ -62,8 +62,6 @@ const EFEdition = {
     box.style.display = '';
   },
 
-  /** Récit de l'édition (issue #677), même règle que celui d'une étape :
-   * texte seul, avertissement, section masquée sans récit à jour. */
   /** Différences calculées avec l'édition précédente (issue #680) : HTML
    * échappé ; null sans comparaison (édition précédente non curée). Une
    * transcription partielle est signalée : une ville « absente » peut être
@@ -72,8 +70,12 @@ const EFEdition = {
     if (!c || !c.villes_etapes || !c.cols) return null;
     const a = c.precedente;
     const t = c.transcriptions || {};
-    const partielles = [a, c.edition].filter((y) => t[y] && !t[y].complete)
-      .map((y) => `${y} : ${t[y].etapes_numerotees_transcrites} étapes transcrites sur ${t[y].etapes_numerotees_au_programme ?? '?'}`);
+    // Relecture adverse : la précédente partielle rend douteux les lieux
+    // « nouveaux », la courante partielle les lieux « absents ».
+    const partielles = [a, c.edition].filter((y) => t[y] && !t[y].complete).map((y) =>
+      `${y} : ${t[y].etapes_numerotees_transcrites} étapes transcrites sur ${t[y].etapes_numerotees_au_programme ?? '?'}, ` +
+      `un lieu ${y === a ? '« nouveau »' : '« absent »'} peut figurer dans une étape non transcrite de ${y}`);
+    const n = (x) => EF.esc(String(x));
     const liste = (titre, xs, aucun) => (xs.length
       ? `<details><summary>${EF.esc(titre)} (${xs.length})</summary><p>${xs.map((x) => EF.esc(x)).join(', ')}</p></details>`
       : `<p class="meta-line">${EF.esc(titre)} : ${aucun}.</p>`);
@@ -81,13 +83,15 @@ const EFEdition = {
     const k = c.cols;
     return `<h2>Par rapport à <a href="edition.html?annee=${EF.esc(String(a))}">${EF.esc(String(a))}</a></h2>` +
       '<p class="meta-line">Différences calculées entre les deux transcriptions, sans rédaction.' +
-      (partielles.length ? ` Transcription partielle (${EF.esc(partielles.join(' ; '))}) : un lieu « absent » peut figurer dans une étape non transcrite.` : '') + '</p>' +
-      `<p><b>Villes-étapes</b> : ${v.nombre} (${v.nombre_precedente} en ${EF.esc(String(a))}), dont ${v.communes} déjà présentes.</p>` +
+      (partielles.length ? ` Transcription partielle — ${EF.esc(partielles.join(' ; '))}.` : '') + '</p>' +
+      `<p><b>Villes-étapes</b> : ${n(v.nombre)} (${n(v.nombre_precedente)} en ${n(a)}), dont ${n(v.communes)} déjà présentes.</p>` +
       liste('Nouvelles villes-étapes', v.nouvelles, 'aucune') + liste(`Villes-étapes de ${a} absentes`, v.absentes, 'aucune') +
-      `<p><b>Cols et côtes imprimés</b> : ${k.nombre} (${k.nombre_precedente} en ${EF.esc(String(a))}), dont ${k.communs} déjà franchis.</p>` +
+      `<p><b>Cols et côtes imprimés</b> : ${n(k.nombre)} (${n(k.nombre_precedente)} en ${n(a)}), dont ${n(k.communs)} déjà franchis.</p>` +
       liste('Nouveaux cols et côtes', k.nouveaux, 'aucun') + liste(`Cols et côtes de ${a} absents`, k.absents, 'aucun');
   },
 
+  /** Récit de l'édition (issue #677), même règle que celui d'une étape :
+   * texte seul, avertissement, section masquée sans récit à jour. */
   remplirPresentation(doc, n) {
     const box = doc.getElementById('edition-presentation');
     if (!box) return;

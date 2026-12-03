@@ -30,6 +30,29 @@ test('1979 / 1978 : ensembles cohérents, transcriptions décrites', () => {
   }
 });
 
+// Relecture adverse : variantes de graphie d'un même lieu.
+test('clé de lieu : articles, prépositions, ponctuation et précisions ignorés', () => {
+  const k = textes.cleLieu;
+  assert.strictEqual(k('Col du Soulor'), k('Col de Soulor'));
+  assert.strictEqual(k('Alpe d\'Huez'), k('L\'Alpe d\'Huez'));
+  assert.strictEqual(k('Mur-de-Grammont'), k('Mur de Grammont'));
+  assert.strictEqual(k('Serre-Chevalier (Chantemerle)'), k('Serre Chevalier'));
+  assert.notStrictEqual(k('Col du Soulor'), k('Col d\'Aubisque'));
+  // Sur toutes les comparaisons : aucun lieu à la fois nouveau et absent
+  // sous la même clé.
+  const annees = Object.keys(recits.sources().itineraries).filter((y) => /^\d{4}$/.test(y));
+  for (const y of annees) {
+    const c = textes.comparaison(y);
+    if (!c) continue;
+    for (const [p, m] of [[c.villes_etapes.nouvelles, c.villes_etapes.absentes], [c.cols.nouveaux, c.cols.absents]]) {
+      const s = new Set(m.map(k));
+      for (const v of p) assert.ok(!s.has(k(v)), `${y} : ${v}`);
+    }
+  }
+  const c61 = textes.comparaison(1961);
+  assert.ok(!c61.cols.nouveaux.includes('Col du Soulor') && !c61.cols.absents.includes('Col de Soulor'));
+});
+
 test('première édition curée, ou précédente non curée : pas de comparaison', () => {
   const annees = Object.keys(recits.sources().itineraries).filter((y) => /^\d{4}$/.test(y)).sort();
   assert.strictEqual(textes.comparaison(annees[0]), null);
@@ -55,7 +78,10 @@ test('affichage : HTML échappé, transcription partielle signalée, rien sans c
   assert.doesNotMatch(h, /<img/);
   assert.match(h, /&lt;img/);
   assert.match(h, /Par rapport à <a href="edition\.html\?annee=1978">1978<\/a>/);
-  assert.match(h, /Transcription partielle \(1979 : 23 étapes transcrites sur 24\)/);
+  assert.match(h, /Transcription partielle — 1979 : 23 étapes transcrites sur 24, un lieu « absent » peut figurer dans une étape non transcrite de 1979\./);
+  c.transcriptions[1978].complete = false;
+  assert.match(EFEdition.comparaisonHtml(c), /1978 : 22 étapes transcrites sur 22, un lieu « nouveau » peut figurer/);
+  c.transcriptions[1978].complete = true;
   assert.match(h, /Villes-étapes de 1978 absentes : aucune\./);
   assert.match(h, /Nouveaux cols et côtes : aucun\./);
   assert.match(h, /Cols et côtes de 1978 absents \(1\)/);

@@ -4271,7 +4271,14 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `data/SCHEMA.md`) ; section « Par rapport à <année> » sur
     `edition.html`, HTML échappé, transcription partielle signalée. La
     partie 2 (texte rédigé par Claude à partir de ces seules différences)
-    suit, avec son échantillon de 10 paires.
+    suit, avec son échantillon de 10 paires. Relecture adverse : variantes
+    de graphie d'un même lieu (« Col du Soulor » / « Col de Soulor »,
+    « Alpe d'Huez » / « L'Alpe d'Huez » : au moins 19 paires) comptées
+    nouvelles et absentes → clé de comparaison sans articles ni
+    ponctuation, testée sur toutes les éditions ; avertissement de
+    transcription partielle qui ne parlait que des « absents » → par année,
+    « nouveau » si la précédente est partielle, « absent » si la courante
+    l'est ; nombres échappés.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

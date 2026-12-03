@@ -214,6 +214,14 @@ function editionPrecedente(year) {
 }
 const editionPagesNoTour = new Set(require('./editionPages').NO_TOUR);
 
+/** Clé de comparaison d'un lieu : celle de `base`, ponctuation en espaces,
+ * articles et prépositions ignorés (relecture adverse : « Col du Soulor »
+ * et « Col de Soulor », « Alpe d'Huez » et « L'Alpe d'Huez » passaient pour
+ * deux lieux). `base` reste inchangée : elle entre dans les faits hachés
+ * des récits d'édition. */
+const MOTS_VIDES_LIEU = new Set(['de', 'du', 'des', 'd', 'la', 'le', 'les', 'l']);
+const cleLieu = (v) => base(v).split(/[^a-z0-9]+/).filter((w) => w && !MOTS_VIDES_LIEU.has(w)).join(' ');
+
 /** Différences calculées entre une édition curée et la précédente, si elle
  * est curée aussi : villes-étapes et cols (noms sans précision entre
  * parenthèses), décomptes. Chaque côté porte l'étendue de sa transcription
@@ -225,8 +233,8 @@ function comparaison(year) {
   if (!recits.curatedKeys(y).length || !recits.curatedKeys(prec).length) return null;
   const cote = (yy) => {
     const d = decompte(yy);
-    const villes = villesEtapes(yy);
-    const cols = [...new Map(colsEdition(yy).map((c) => [base(c.nom), c.nom])).values()];
+    const villes = [...new Map(villesEtapes(yy).reverse().map((v) => [cleLieu(v), v])).values()].reverse();
+    const cols = [...new Map(colsEdition(yy).reverse().map((c) => [cleLieu(c.nom), c.nom])).values()].reverse();
     return {
       edition: Number(yy),
       etapes_numerotees_transcrites: d.transcrites,
@@ -237,7 +245,7 @@ function comparaison(year) {
   };
   const a = cote(prec);
   const b = cote(y);
-  const moins = (x, ySet) => { const s = new Set(ySet.map(base)); return x.filter((v) => !s.has(base(v))); };
+  const moins = (x, ySet) => { const s = new Set(ySet.map(cleLieu)); return x.filter((v) => !s.has(cleLieu(v))); };
   return {
     edition: b.edition,
     precedente: a.edition,
@@ -342,4 +350,4 @@ function texteCourant(type, cle, doc = lireDoc(type)) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
-module.exports = { comparaison, editionPrecedente, TYPES, FICHIERS, SYSTEM_EDITION, editionFacts, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
+module.exports = { comparaison, editionPrecedente, cleLieu, TYPES, FICHIERS, SYSTEM_EDITION, editionFacts, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
