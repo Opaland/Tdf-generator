@@ -77,6 +77,12 @@ module.exports = function register(app) {
       .prepare(
         `SELECT s.id, s.name, s.date, s.stage_type, s.status, s.state, s.stage_order,
                 s.official_distance_km, s.generated_distance_km, s.total_ascent_m, s.checks,
+                -- Départ et arrivée (premier et dernier point placés) : le
+                -- comparateur propose l'étape la plus proche (issue #710).
+                (SELECT w.lat FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx LIMIT 1) AS start_lat,
+                (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx LIMIT 1) AS start_lon,
+                (SELECT w.lat FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) AS end_lat,
+                (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) AS end_lon,
                 s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year
          FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
          ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`

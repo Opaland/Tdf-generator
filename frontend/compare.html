@@ -14,12 +14,23 @@
 <main>
   <h1>Comparer deux étapes</h1>
   <div class="toolbar">
-    <label class="field u-m0 u-minw300">Étape A
-      <select id="sel-a"></select>
-    </label>
-    <label class="field u-m0 u-minw300">Étape B
-      <select id="sel-b"></select>
-    </label>
+    <!-- Recherche par nom, puis liste groupée par édition (issue #710). -->
+    <div class="u-minw300">
+      <label class="field u-m0">Étape A — rechercher
+        <input id="q-a" type="search" placeholder="nom, ville, année…" autocomplete="off">
+      </label>
+      <label class="field u-m0">Étape A
+        <select id="sel-a"></select>
+      </label>
+    </div>
+    <div class="u-minw300">
+      <label class="field u-m0">Étape B — rechercher
+        <input id="q-b" type="search" placeholder="nom, ville, année…" autocomplete="off">
+      </label>
+      <label class="field u-m0">Étape B
+        <select id="sel-b"></select>
+      </label>
+    </div>
     <label class="field u-m0">Axe des distances
       <select id="sel-axis">
         <option value="km">kilomètres absolus</option>
