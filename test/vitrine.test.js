@@ -21,6 +21,8 @@ test('arriveeAuLieu : fin du tracé à moins de 500 m du lieu d’arrivée', () 
   assert.strictEqual(arriveeAuLieu(etape(2, 'b', [42.9, 0.0], [42.91, 0.0])), false, '≈ 1,1 km');
   assert.strictEqual(arriveeAuLieu({ ...etape(3, 'c', [42.9, 0], [42.9, 0]), track: null }), false, 'sans tracé');
   assert.strictEqual(arriveeAuLieu({ ...etape(4, 'd', [42.9, 0], [42.9, 0]), waypoints: [] }), false, 'sans arrivée placée');
+  // Arrivée non placée : jamais remplacée par le départ (relecture adverse).
+  assert.strictEqual(arriveeAuLieu({ ...etape(6, 'f', [0, 0], [43.0001, 0]), waypoints: [{ kind: 'start', lat: 43, lon: 0 }, { kind: 'finish', lat: null, lon: null }] }), false);
   // Arrivée au sommet : dernier waypoint de type col.
   const sommet = { ...etape(5, 'e', [0, 0], [42.9, 0.001]), waypoints: [{ kind: 'start', lat: 43, lon: 0 }, { kind: 'col', lat: 42.9, lon: 0 }] };
   assert.strictEqual(arriveeAuLieu(sommet), true);

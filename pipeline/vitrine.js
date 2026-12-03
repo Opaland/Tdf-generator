@@ -13,8 +13,13 @@ function arriveeAuLieu(full) {
   const coords = full && full.track && full.track.geojson && full.track.geojson.geometry && full.track.geojson.geometry.coordinates;
   // Lieu d'arrivée : le waypoint « finish », sinon le dernier placé (une
   // arrivée au sommet est un « col » en dernière position).
-  const places = full ? (full.waypoints || []).filter((w) => Number.isFinite(w.lat) && Number.isFinite(w.lon)) : [];
-  const fin = places.filter((w) => w.kind === 'finish').pop() || places[places.length - 1];
+  // Une arrivée « finish » non placée n'est jamais remplacée par le départ
+  // (relecture adverse).
+  const wps = full ? full.waypoints || [] : [];
+  const place = (w) => w && Number.isFinite(w.lat) && Number.isFinite(w.lon);
+  const finish = wps.filter((w) => w.kind === 'finish').pop();
+  const dernier = wps[wps.length - 1];
+  const fin = finish ? (place(finish) ? finish : null) : (dernier && dernier.kind === 'col' && place(dernier) ? dernier : null);
   if (!Array.isArray(coords) || !coords.length || !fin) return false;
   const [lon, lat] = coords[coords.length - 1];
   return haversine({ lat, lon }, fin) <= ARRIVEE_MAX_M;
