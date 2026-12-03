@@ -11,8 +11,9 @@ global.EFProfile = require('../frontend/profile.js');
 
 test('largeur du viewBox : suit l\'écran en mobile, plafonnée en bureau', () => {
   const { responsiveWidth } = global.EFProfile;
-  assert.strictEqual(responsiveWidth(330, 1080), 420, 'téléphone : plancher 420 → texte à ~80 %');
-  assert.strictEqual(responsiveWidth(600, 1080), 720);
+  // Issue #703 : 1 unité = 1 px (le plancher 420 rendait le texte à ~80 %).
+  assert.strictEqual(responsiveWidth(330, 1080), 330, 'téléphone : largeur réelle');
+  assert.strictEqual(responsiveWidth(600, 1080), 600);
   assert.strictEqual(responsiveWidth(1400, 1080), 1080);
   assert.strictEqual(responsiveWidth(0, 1080), 1080, 'conteneur invisible : largeur nominale');
   assert.strictEqual(responsiveWidth(undefined, 1080), 1080);
