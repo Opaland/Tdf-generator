@@ -30,14 +30,40 @@ test('identifiants : uniques, stables pour un nom sans homonyme, position pour l
 test('faits de Pau : rôles, décennies et passages cohérents avec l’index', () => {
   const place = textes.communes(IDX).byId.get('pau');
   assert.strictEqual(PAU.nom, 'Pau');
-  assert.strictEqual(PAU.passages_transcrits, place[4].length);
+  assert.strictEqual(PAU.etapes_avec_passage, new Set(place[4].map((x) => `${x[0]}/${x[1]}`)).size);
   assert.strictEqual(PAU.editions_avec_passage, new Set(place[4].map((x) => x[0])).size);
-  assert.strictEqual(PAU.ville_de_depart + PAU.ville_d_arrivee + PAU.traversees, PAU.passages_transcrits);
+  for (const p of PAU.passages) assert.match(p.role, /^(ville de départ|traversée|ville d'arrivée)( puis (traversée|ville d'arrivée))*$/);
   assert.ok(PAU.ville_de_depart > 0 && PAU.ville_d_arrivee > 0);
-  assert.strictEqual(PAU.passages_par_decennie.reduce((s, d) => s + d.passages, 0), PAU.passages_transcrits);
+  assert.strictEqual(PAU.passages_par_decennie.reduce((s, d) => s + d.passages, 0), PAU.etapes_avec_passage);
   // Pas de km pour un départ ou une arrivée ; ni coordonnées.
   for (const p of PAU.passages) if (p.role !== 'traversée') assert.ok(!('km' in p));
   assert.doesNotMatch(JSON.stringify(PAU), /"(lat|lon)"/);
+});
+
+// Relecture adverse : une étape qui part et arrive dans la commune est un
+// seul passage.
+test('une étape, un passage : départ puis arrivée dans la même commune', () => {
+  const id = textes.communesEligibles().find((x) => textes.communeFacts(x).passages.some((p) => /départ puis .*arrivée/.test(p.role)));
+  assert.ok(id, 'au moins une étape en boucle (Versailles 1961/1b…)');
+  const f = textes.communeFacts(id);
+  const cles = f.passages.map((p) => `${p.edition}/${p.etape}`);
+  assert.strictEqual(new Set(cles).size, cles.length);
+});
+
+test('identifiants : suffixe ajouté au nom entier, jamais à la place d’un nombre', () => {
+  const idx = { places: [['Route 7', 1, 1, 'ville', []], ['Route-7', 2, 2, 'ville', []], ['Route 7!', 3, 3, 'ville', []]] };
+  assert.deepStrictEqual([...textes.communes(idx).byId.keys()], ['route-7', 'route-7-2', 'route-7-3']);
+});
+
+test('lecture des textes rapide : faits et index mémorisés', () => {
+  const ids = textes.communesEligibles().slice(0, 50);
+  const doc = { narratives: Object.fromEntries(ids.map((id) => [id, { text: 'x', model: 'm', generated_at: 't', facts_hash: recits.factsHash(textes.communeFacts(id)) }])) };
+  const t0 = Date.now();
+  assert.strictEqual(Object.keys(textes.communesAvecTexte(doc)).length, 50);
+  assert.ok(Date.now() - t0 < 1500, `${Date.now() - t0} ms pour 50 textes`);
+  const f = textes.communeFacts('pau');
+  f.nom = 'modifié';
+  assert.strictEqual(textes.communeFacts('pau').nom, 'Pau', 'copie rendue, mémoire intacte');
 });
 
 test('traversée : km seulement s’il est imprimé', () => {
@@ -64,12 +90,15 @@ test('éligibles : villes d’au moins 3 éditions, de la plus traversée ; ni c
 });
 
 test('vérification : texte fidèle accepté ; nom, nombre ou formule d’exhaustivité rejetés', () => {
-  const ok = `Dans les éditions transcrites, Pau compte ${PAU.passages_transcrits} passages répartis sur ${PAU.editions_avec_passage} éditions. `
+  const ok = `Dans les éditions transcrites, Pau compte ${PAU.etapes_avec_passage} passages répartis sur ${PAU.editions_avec_passage} éditions. `
     + `La ville a été ${PAU.ville_de_depart} fois ville de départ et ${PAU.ville_d_arrivee} fois ville d'arrivée.`;
   assert.deepStrictEqual(textes.verifierCommune(ok, PAU), { ok: true, nombres: [], noms: [], formules: [] });
   const v = textes.verifierCommune('Pau accueille pour la première fois le Tour, en Béarn, avec Merckx.', PAU);
   assert.ok(!v.ok && v.noms.includes('Béarn') && v.noms.includes('Merckx') && v.formules.length);
   assert.ok(!textes.verifierCommune('Le Tour ne l’a jamais oubliée.', PAU).ok);
+  for (const t of ['Pau est toujours ville d’étape.', 'Le Tour y passe à chaque édition.', 'Toutes les éditions y passent.', 'La dernière fois transcrite, en 2026.', 'Un record.']) {
+    assert.ok(!textes.verifierCommune(t, PAU).ok, t);
+  }
   assert.ok(!textes.verifierCommune('Au km 12 de l’étape.', PAU).ok);
   assert.match(textes.SYSTEM_COMMUNE, /80 à 150 mots/);
   assert.match(textes.SYSTEM_COMMUNE, /éditions transcrites/);
@@ -81,9 +110,9 @@ test('script --type commune : vérifié puis stocké ; écarté sinon ; index de
     const logs = [];
     const r0 = await main(['--type', 'commune', 'communes', '--dry-run', '--limit', '2'], { file, log: (l) => logs.push(l) });
     assert.strictEqual(r0.done, 2);
-    assert.match(logs.join('\n'), /^pau : \d+ passages, \d+ éditions/m);
+    assert.match(logs.join('\n'), /^pau : \d+ étapes, \d+ éditions/m);
     assert.ok(!fs.existsSync(file));
-    const bon = `Dans les éditions transcrites, Pau compte ${PAU.passages_transcrits} passages.`;
+    const bon = `Dans les éditions transcrites, Pau compte ${PAU.etapes_avec_passage} passages.`;
     const client = fauxClient([reponse(bon), reponse('Merckx.'), reponse('Merckx.')]);
     await main(['--type', 'commune', 'pau', 'sainte-marie-de-campan'], { file, client, log: () => {} });
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));

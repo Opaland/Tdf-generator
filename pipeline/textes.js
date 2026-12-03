@@ -376,7 +376,10 @@ function communes(idx = editionPages.passagesIndex()) {
   for (const p of idx.places) {
     let id = editionPages.colSlug(p[0]);
     if (parLibelle.get(p[0]) > 1) id += `-${coord(p[1])}-${coord(p[2])}`;
-    for (let n = 2; byId.has(id); n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
+    // Suffixe ajouté au nom de base (relecture adverse : « route-7 » perdait
+    // son 7 en devenant « route-2 »).
+    const racine = id;
+    for (let n = 2; byId.has(id); n++) id = `${racine}-${n}`;
     byId.set(id, p);
     ids.set(p, id);
   }
@@ -411,16 +414,41 @@ function rolePassage(editions, label, year, stage, km) {
  * passages : éditions et étapes, rôle de chaque passage, km imprimé d'une
  * traversée, décennies, cols curés à moins de RAYON_COLS_KM. null sous
  * EDITIONS_MIN_COMMUNE éditions, ou pour un lieu qui n'est pas une ville. */
+const communeFactsMemo = new WeakMap();
 function communeFacts(id, idx = editionPages.passagesIndex(), editions = editionPages.readEditions()) {
+  // Faits mémorisés par index (relecture adverse #679 : ~60 ms par texte à
+  // chaque lecture du serveur) ; copie rendue, l'appelant peut la modifier.
+  if (!communeFactsMemo.has(idx)) communeFactsMemo.set(idx, new Map());
+  const memo = communeFactsMemo.get(idx);
+  const k = String(id);
+  if (!memo.has(k)) memo.set(k, communeFactsCalcul(k, idx, editions));
+  const f = memo.get(k);
+  return f ? JSON.parse(JSON.stringify(f)) : null;
+}
+
+function communeFactsCalcul(id, idx, editions) {
   const p = communes(idx).byId.get(String(id)) || null;
   if (!p || p[3] !== 'ville' || nbEditions(p) < EDITIONS_MIN_COMMUNE) return null;
   const P = [...p[4]].sort((a, b) => a[0] - b[0] || String(a[1]).localeCompare(String(b[1]), 'fr', { numeric: true }));
-  const passages = P.map(([year, stage, km, printed]) => {
-    const o = { edition: year, etape: String(stage), role: rolePassage(editions, p[0], year, stage, km) };
-    if (o.role === 'traversée' && printed && Number.isFinite(km)) o.km = km;
+  // Un passage par étape : une étape qui part et arrive dans la commune
+  // (Versailles 1961/1b) ou la traverse deux fois n'est pas deux passages
+  // (relecture adverse).
+  const parEtape = new Map();
+  for (const [year, stage, km, printed] of P) {
+    const cle = `${year}/${stage}`;
+    const role = rolePassage(editions, p[0], year, stage, km);
+    const o = parEtape.get(cle) || { edition: year, etape: String(stage), roles: new Set() };
+    o.roles.add(role);
+    if (role === 'traversée' && printed && Number.isFinite(km) && !('km' in o)) o.km = km;
+    parEtape.set(cle, o);
+  }
+  const ORDRE = ['ville de départ', 'traversée', 'ville d\'arrivée'];
+  const passages = [...parEtape.values()].map(({ edition, etape, roles, km }) => {
+    const o = { edition, etape, role: ORDRE.filter((r) => roles.has(r)).join(' puis ') };
+    if (km != null) o.km = km;
     return o;
   });
-  const compte = (r) => passages.filter((x) => x.role === r).length;
+  const compte = (r) => passages.filter((x) => x.role.includes(r)).length;
   const decennies = new Map();
   for (const x of passages) { const d = Math.floor(x.edition / 10) * 10; decennies.set(d, (decennies.get(d) || 0) + 1); }
   const cols = editionPages.colsIndex(editions).cols
@@ -429,7 +457,7 @@ function communeFacts(id, idx = editionPages.passagesIndex(), editions = edition
     .slice(0, 5).map((c) => c.name);
   const facts = {
     nom: p[0],
-    passages_transcrits: passages.length,
+    etapes_avec_passage: passages.length,
     editions_avec_passage: nbEditions(p),
     ville_de_depart: compte('ville de départ'),
     ville_d_arrivee: compte('ville d\'arrivée'),
@@ -450,12 +478,13 @@ Règles strictes :
 - N'écris aucun nombre (année, numéro d'étape, km, nombre de passages) qui ne figure pas dans les faits, et recopie-le tel quel. N'arrondis pas, ne calcule rien, n'écris aucun nombre en lettres.
 - Ne cite ni vainqueur, ni coureur, ni anecdote, ni monument, ni spécialité locale, ni météo : tu ne les connais pas par les faits.
 - Les faits ne couvrent que les éditions transcrites, pas toutes les éditions du Tour : écris « dans les éditions transcrites », jamais « première fois », « jamais » ni « depuis toujours ».
+- etapes_avec_passage compte les étapes, pas les éditions : une étape qui part et arrive dans la commune n'est qu'une étape (rôle « ville de départ puis ville d'arrivée »).
 - km : le kilomètre de l'étape où le Tour traverse la commune, tel qu'imprimé sur le profil ; il n'est donné que pour une traversée. Une ville de départ ou d'arrivée n'a pas de km.
 - cols_et_cotes_proches : cols et côtes transcrits à moins de rayon_cols_km km de la commune, à vol d'oiseau ; ne dis pas qu'ils ont été franchis le même jour que le passage dans la commune.
 - 80 à 150 mots, un ou deux paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
 
 /** Formules qu'un texte de commune ne peut pas tenir (faits partiels). */
-const FORMULES_COMMUNE = /premi[eè]re fois|pour la premi[eè]re|jamais|depuis toujours|sans interruption|chaque ann[ée]e/i;
+const FORMULES_COMMUNE = /premi[eè]re fois|pour la premi[eè]re|derni[eè]re fois|jamais|toujours|sans interruption|chaque (ann[ée]e|[ée]dition)|toutes les [ée]ditions|syst[ée]matique|record|seule ville|unique/i;
 
 function verifierCommune(text, facts) {
   const v = verifier(text, facts);
@@ -551,7 +580,7 @@ const TYPES = {
     cles: (cible) => (cible === 'communes' ? communesEligibles() : (communeFacts(String(cible)) ? [String(cible)] : [])),
     faits: (cle) => communeFacts(cle),
     requete: requeteCommune,
-    resume: (facts) => `${facts.passages_transcrits} passages, ${facts.editions_avec_passage} éditions`,
+    resume: (facts) => `${facts.etapes_avec_passage} étapes, ${facts.editions_avec_passage} éditions`,
     lire: (doc, cle) => (Object.prototype.hasOwnProperty.call(doc.narratives, cle) ? doc.narratives[cle] : undefined),
     ecrire: (doc, cle, v) => { doc.narratives[cle] = v; },
     clesStockees: (doc) => Object.keys(doc.narratives),

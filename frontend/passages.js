@@ -170,17 +170,29 @@ if (typeof document !== 'undefined') {
   // ignore les réponses de la précédente.
   let recitsIdx = null;
   let jeton = 0;
+  // Textes déjà demandés (relecture adverse : chaque recherche et « afficher
+  // plus » redemandaient tout) ; au plus MAX_RECITS demandes par affichage.
+  const textes = new Map();
+  const MAX_RECITS = 30;
   function chargerRecitsIdx() {
-    if (!recitsIdx) recitsIdx = EF.api('/api/passages/recits').then(EFPassages.recitIds).catch(() => new Map());
+    if (!recitsIdx) {
+      recitsIdx = EF.api('/api/passages/recits').then(EFPassages.recitIds).catch(() => {
+        recitsIdx = null; // nouvel essai à la prochaine recherche
+        return new Map();
+      });
+    }
     return recitsIdx;
   }
   async function ajouterRecits(shown, matches, t) {
     const ids = await chargerRecitsIdx();
+    if (t !== jeton) return;
     const blocs = document.querySelectorAll('#passages-results .passage-lieu');
+    let n = 0;
     shown.forEach((g, i) => {
       const id = ids.get(EFPassages.cleLieu(matches[i].place));
-      if (!id || !blocs[i]) return;
-      EF.api(`/api/passages/recit/${encodeURIComponent(id)}`).then((r) => {
+      if (!id || !blocs[i] || n++ >= MAX_RECITS) return;
+      if (!textes.has(id)) textes.set(id, EF.api(`/api/passages/recit/${encodeURIComponent(id)}`).catch((e) => { textes.delete(id); throw e; }));
+      textes.get(id).then((r) => {
         if (t !== jeton) return;
         const node = EFPassages.recitNode(document, g.label, r && r.recit);
         if (node) blocs[i].querySelector('p.meta-line').after(node);

@@ -4308,6 +4308,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     dans `data/SCHEMA.md`) ; affichage dans le bloc du lieu sur
     `passages.html`, texte seul, « rédigé par Claude ». Échantillon réel de
     10 communes (plafond 1 $), relu à la main, avant tout lot.
+    Relecture adverse : lecture d'un texte à ~60 ms (index des passages et
+    faits recalculés à chaque lecture : ~2 min par chargement de
+    passages.html avec 1848 textes) → index et faits mémorisés, 50 textes
+    lus en moins de 1,5 s (testé) ; formules d'exhaustivité incomplètes
+    (« toujours », « chaque édition », « record ») → ajoutées ; requêtes de
+    textes sans plafond ni cache côté page → 30 au plus par affichage,
+    cache, nouvel essai après échec ; étape qui part et arrive dans la
+    commune comptée deux passages → un passage par étape ; suffixe
+    d'identifiant qui remplaçait un nombre du nom → ajouté au nom entier.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur
