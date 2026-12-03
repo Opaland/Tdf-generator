@@ -4394,6 +4394,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     en-têtes de colonne vides nommés ; e2e : 0 violation axe, toutes
     gravités, sur les pages publiques à 1440 et 375 px.
 
+  - [x] 41.11d Le GPX exporte le tracé routé (issue #701, préalable au GPX
+    public #684). Critères : un `trkpt` par point de la géométrie routée
+    (au lieu d'un par échantillon d'altimétrie : 348 pour 3816) ; distance
+    du GPX réimporté à moins de 1 % du tracé (test sur une route sinueuse,
+    où les échantillons seuls perdent plus de 5 %) ; altitude interpolée
+    entre les échantillons qui encadrent le point le long du tracé, juste
+    dans des lacets serrés, ré-ancrée après une zone de confidentialité ;
+    aucune altitude dans un trou de couverture
+    (règle 10) ; repli sur les échantillons sans géométrie.
+
   - [x] 41.11e Vitrine sans contenu aberrant (issue #699). Critères : la
     vitrine de l'accueil public n'est choisie que parmi les étapes dont le
     tracé finit à moins de 500 m du lieu d'arrivée (`pipeline/vitrine.js`,
