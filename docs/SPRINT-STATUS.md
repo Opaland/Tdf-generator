@@ -4329,6 +4329,14 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     exigée quand l'un des deux côtés est partiel ; formules sans limite
     de mot (« historique » rejeté) → « pour la première fois », « jamais »,
     « inédit », « record » en mots entiers ; ouvreurs de phrase ajoutés.
+    Échantillon réel (run 47132197854, plafond 1 $) : 10 paires de 1960 à
+    2020, 2 textes vérifiés (1960, 1985), 8 écartés, tous pour « deux »
+    dans « les deux éditions », 0,59 $ ; les 2 textes relus contre les
+    faits : fidèles, transcription partielle de 1985 signalée. Correctif :
+    « les deux éditions/parcours » accepté dans ce seul contexte (testé).
+    Second essai sur 4 paires (≈ 0,40 $) refusé par la permission de la
+    session : en attente de l'accord de Cédric, comme le lot (66 paires,
+    ≈ 4 $).
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur
