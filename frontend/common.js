@@ -98,6 +98,8 @@ const EF = {
     else if ((m = p.match(/^api\/editions\/(\d+)$/))) file = `data/edition-${m[1]}.json`;
     else if (p === 'api/climbs') file = 'data/climbs.json';
     else if (p === 'api/itineraries') file = 'data/itineraries.json';
+    // Récits d'une édition (issue #712), par clé d'étape.
+    else if ((m = p.match(/^api\/recits\/(\d{4})$/))) file = `data/recits-${m[1]}.json`;
     else if (p === 'api/passages') file = 'data/passages.json';
     else if (p === 'api/cols-history') file = 'data/cols-history.json';
     else if ((m = p.match(/^api\/itineraries\/(\d{4})$/))) file = `data/itinerary-${m[1]}.json`;

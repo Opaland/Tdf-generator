@@ -17,11 +17,14 @@ const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
 // (Epic 36.1, 36.2) : copie et suppression à la main.
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
+// Racine du site publié (issue #712, page 404 servie à toute profondeur).
+const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
+const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
 const { jsonPublic } = require('../pipeline/textePublic');
 const { choisirVitrine } = require('../pipeline/vitrine');
-const { stageKey } = require('../backend/routes/recits');
+const { stageKey, recitsDeLAnnee } = require('../backend/routes/recits');
 const { currentNarrative } = require('../pipeline/recits');
 
 const ROOT = path.join(__dirname, '..');
@@ -192,6 +195,9 @@ function main() {
   const itineraries = editionIndex();
   writeJson('data/itineraries.json', itineraries);
   for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, editionPage(e.year));
+  // Récits à jour par édition (issue #712) : un fichier par édition curée,
+  // vide sans récit, lu par le détail d'étape d'edition.html.
+  for (const e of itineraries) writeJson(`data/recits-${e.year}.json`, { recits: recitsDeLAnnee(e.year) });
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
   // Fiches de cols et frise (story 41.8).
@@ -335,6 +341,41 @@ function main() {
 <script src="static.js"></script>
 <script src="common.js"></script>
 <script src="hub.js"></script>
+</body>
+</html>`, CSP)
+  );
+
+  // --- 4. Page 404 propre au site (issue #712) ----------------------------------
+  // GitHub Pages la sert pour toute adresse inconnue, à n'importe quelle
+  // profondeur : <base> vers la racine du site, navigation sans script (CSP).
+  const nav404 = EFCommon.navLinks(true)
+    .map((l) => `<a href="${esc(l.href.replace(/^\//, ''))}">${esc(l.label)}</a>`).join('\n      ');
+  write(
+    '404.html',
+    withCspMeta(`<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="${SITE_BASE}">
+<title>Page introuvable — ÉtapeForge</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">Étape<span>Forge</span></div>
+  <nav aria-label="Navigation principale">
+      ${nav404}
+  </nav>
+</header>
+<main id="contenu">
+  <h1>Page introuvable</h1>
+  <p>Cette adresse ne correspond à aucune page du site. Le site a pu changer : les parcours, les cols et la
+    recherche par commune restent accessibles depuis l'accueil.</p>
+  <p><a class="btn" href="index.html">Retour à l'accueil</a> <a class="btn secondary" href="passages.html">Le Tour est-il passé chez moi ?</a></p>
+</main>
+<footer class="attrib">Site indépendant, non affilié à ASO ni au Tour de France.</footer>
 </body>
 </html>`, CSP)
   );

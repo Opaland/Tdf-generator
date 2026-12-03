@@ -4441,6 +4441,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     69 Ko et 2,8 s en Slow 4G, CPU ×4 (342 Ko et 8,9 s avant ; mesure unique) ; axe : 0
     violation. Test `accueilPublic.test.js` sur le site construit.
 
+  - [x] 41.11j États limites, page 404 et récits dans edition.html (issue
+    #712). Critères : une année non transcrite (`edition.html?annee=1950`)
+    est annoncée avec les trois éditions les plus proches et les Archives
+    (avant : 2026 affichée sans un mot) ; la fiche introuvable du site public
+    ne cite plus l'éditeur ; `404.html` propre au site (base du site,
+    navigation sans script, retour à l'accueil) ; « Récit de l'étape » dans
+    le détail d'étape d'`edition.html` (texte seul, avertissement), lu dans
+    `data/recits-<année>.json` en statique et `GET /api/recits/:année` en
+    local — seulement les récits à jour.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

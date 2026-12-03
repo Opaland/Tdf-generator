@@ -41,8 +41,10 @@ function pollRetryAfterNetworkError(err) {
   // 19/10/2026).
   if (err && err.status === 404) {
     document.getElementById('pg-title').textContent = 'Étape introuvable';
-    document.getElementById('pg-detail').textContent =
-      'Cette étape n\'existe pas ou plus (supprimée, ou édition réimportée). Retrouvez-la depuis l\'éditeur ou les archives.';
+    // Site public : pas d'éditeur à citer (issue #712).
+    document.getElementById('pg-detail').textContent = typeof window !== 'undefined' && window.EF_STATIC
+      ? 'Cette étape n\'existe pas ou plus sur ce site. Retrouvez les étapes depuis les archives ou les parcours par édition.'
+      : 'Cette étape n\'existe pas ou plus (supprimée, ou édition réimportée). Retrouvez-la depuis l\'éditeur ou les archives.';
     return;
   }
   poll.failures = (poll.failures || 0) + 1;

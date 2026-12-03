@@ -44,6 +44,19 @@ const EFEdition = {
       ' (image non reprise ici, ouverte sur le site source).';
   },
 
+  /** Éditions transcrites les plus proches d'une année (issue #712). */
+  prochesDe(year, index, n = 3) {
+    const y = Number(year);
+    return index.map((e) => e.year).sort((a, b) => Math.abs(a - y) - Math.abs(b - y) || a - b).slice(0, n);
+  },
+
+  /** Message d'une année demandée mais pas transcrite, avec les plus proches. */
+  anneeAbsenteHtml(asked, index) {
+    const liens = EFEdition.prochesDe(asked, index).map((y) => `<a href="edition.html?annee=${y}">${y}</a>`).join(', ');
+    return `L'édition ${EF.esc(asked)} n'est pas encore transcrite village par village. Éditions les plus proches : ${liens}. ` +
+      'Toutes les éditions depuis 1903 restent dans les <a href="archives.html">Archives</a>.';
+  },
+
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
   checkText(c) {
     if (!c) return 'non contrôlée';
@@ -189,7 +202,38 @@ if (typeof document !== 'undefined') {
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
     EF.labelCells(document.getElementById('stage-points'));
     renderMap(s);
+    showRecit(s.key);
     if (scroll) document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Récits de l'édition affichée, chargés une fois par année (issue #712).
+  let recits = { year: null, map: {} };
+  async function chargerRecits(year) {
+    if (recits.year === year) return;
+    recits = { year, map: {} };
+    try {
+      recits.map = (await EF.api(`/api/recits/${encodeURIComponent(year)}`)).recits || {};
+    } catch {
+      // Sans récit, la section reste masquée.
+    }
+  }
+
+  /** Récit de l'étape : texte seul (jamais innerHTML pour un texte produit
+   * par un modèle), avec son avertissement, comme sur la fiche d'étape. */
+  function showRecit(key) {
+    const box = document.getElementById('edition-recit');
+    const n = recits.map[key];
+    if (!n || typeof n.text !== 'string') { box.style.display = 'none'; return; }
+    const texte = document.getElementById('edition-recit-texte');
+    texte.replaceChildren(...n.text.split(/\n\s*\n/).map((para) => {
+      const pe = document.createElement('p');
+      pe.textContent = para.trim();
+      return pe;
+    }));
+    document.getElementById('edition-recit-meta').textContent =
+      `Rédigé par Claude (${n.model}) à partir des faits du profil de l'étape. Contrôle automatique : chaque nombre doit être ` +
+      'un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+    box.style.display = '';
   }
 
   function showError(err) {
@@ -206,6 +250,7 @@ if (typeof document !== 'undefined') {
     const sel = document.getElementById('sel-stage');
     sel.innerHTML = page.stages.map((s) => `<option value="${EF.esc(s.key)}">${EF.esc(stageLabel(s))}</option>`).join('');
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;
+    await chargerRecits(page.year);
     renderStats(page);
     renderStages(page);
     showStage(sel.value, false);
@@ -227,7 +272,15 @@ if (typeof document !== 'undefined') {
     const sel = document.getElementById('sel-year');
     sel.innerHTML = index.map((e) => `<option value="${e.year}">${e.year} — ${e.stages} étapes</option>`).join('');
     const asked = EF.qs('annee');
-    const year = index.some((e) => String(e.year) === asked) ? asked : String(index[index.length - 1].year);
+    const couverte = index.some((e) => String(e.year) === asked);
+    const year = couverte ? asked : String(index[index.length - 1].year);
+    if (asked && !couverte) {
+      // Année non transcrite (issue #712) : dit, avec les plus proches —
+      // l'édition la plus récente s'affichait sans un mot.
+      const note = document.getElementById('annee-absente');
+      note.innerHTML = EFEdition.anneeAbsenteHtml(asked, index);
+      note.style.display = '';
+    }
     sel.value = year;
     sel.addEventListener('change', () => loadYear(sel.value, null));
     document.getElementById('sel-stage').addEventListener('change', (ev) => showStage(ev.target.value, false));
