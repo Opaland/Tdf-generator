@@ -651,6 +651,81 @@ async function communeCandidates(query) {
   return value || [];
 }
 
+/**
+ * Suggestions distinguables (issue #711) : la Géoplateforme renvoyait
+ * « Laruns » ×3 sans département ni type — la POI « commune » est le centre
+ * du territoire communal (vers Gabas, ce qui a placé une arrivée à 1200 m),
+ * le point « municipality » de la BAN aussi ; le bourg est la POI « lieu-dit
+ * habité » du même nom dans la commune. Une commune n'est donc proposée
+ * qu'une fois, à son bourg quand il est connu ; chaque suggestion porte sa
+ * commune, son département et son type ; deux libellés ne sont jamais
+ * identiques. Même repli de nom que geopfSearch() (geopfLabel) : un
+ * résultat POI a `properties.name` en tableau (relecture du 28/08/2026).
+ */
+function suggestionsGeopf(features, max = 6) {
+  const { departementTexte } = require('./departements');
+  const first = (v) => (Array.isArray(v) ? v[0] : v);
+  const items = [];
+  for (const f of features) {
+    const p = f.properties || {};
+    const c = f.geometry && f.geometry.coordinates;
+    if (!Array.isArray(c) || !Number.isFinite(c[0]) || !Number.isFinite(c[1])) continue;
+    const label = String(geopfLabel(p, '') || '').trim();
+    if (!label) continue;
+    const name = String(first(p.name) || label);
+    const cats = Array.isArray(p.category) ? p.category.map(String) : [];
+    const citycode = String(first(p.citycode) || '');
+    const estCommune = p.type === 'municipality' || cats.includes('commune');
+    const commune = String(first(p.city) || (estCommune ? name : '') || '');
+    const habite = cats.includes('lieu-dit habité');
+    let type;
+    if (estCommune) type = 'commune';
+    else if (habite && commune && normName(name) === normName(commune)) type = 'bourg';
+    else if (isColQuery(label) || cats.includes('col')) type = 'col';
+    else if (cats.includes('sommet')) type = 'sommet';
+    else if (habite || p.type === 'locality') type = 'lieu-dit';
+    else if (p.type === 'street') type = 'rue';
+    else if (p.type === 'housenumber') type = 'adresse';
+    else type = cats[0] || 'lieu';
+    // label : libellé enregistré sur le point, inchangé (« Rue du Tourmalet
+    // 31500 Toulouse ») ; nom : affiché, la commune venant à côté.
+    items.push({ f, label, nom: String(p.name ? first(p.name) : label), name, commune, citycode, type, lat: c[1], lon: c[0] });
+  }
+  // Une commune une fois : son bourg s'il est connu, sinon le point BAN,
+  // sinon la POI ; à la place de sa première apparition.
+  const rang = { bourg: 0, commune: 1 };
+  const groupes = new Map();
+  const out = [];
+  for (const it of items) {
+    if (!(it.type in rang) || !it.citycode) { out.push(it); continue; }
+    const k = `${normName(it.name)}|${it.citycode}`;
+    const g = groupes.get(k);
+    if (!g) { groupes.set(k, it); out.push(it); continue; }
+    const pref = it.type === 'bourg' || (g.type !== 'bourg' && it.f.properties._type === 'address');
+    if (pref) Object.assign(g, { lat: it.lat, lon: it.lon, type: it.type === 'bourg' ? 'bourg' : g.type });
+  }
+  const TYPES = { commune: 'commune', bourg: 'commune (bourg)' };
+  const vus = new Set();
+  const res = [];
+  for (const it of out) {
+    const dep = departementTexte(it.citycode);
+    const lieu = it.commune && normName(it.commune) !== normName(it.nom) ? it.commune : '';
+    const detail = [lieu, dep].filter(Boolean).join(', ');
+    const typeTexte = TYPES[it.type] || it.type;
+    let texte = `${it.nom}${detail ? ` — ${detail}` : ''} · ${typeTexte}`;
+    if (vus.has(texte)) texte += ` (${it.lat.toFixed(3)}, ${it.lon.toFixed(3)})`;
+    if (vus.has(texte)) continue;
+    vus.add(texte);
+    res.push({
+      label: it.label, nom: it.nom, detail, type: typeTexte, texte, lat: it.lat, lon: it.lon,
+      kind: it.type === 'col' || isColQuery(it.label) ? 'col' : 'via',
+      provider: 'geopf',
+    });
+    if (res.length >= max) break;
+  }
+  return res;
+}
+
 async function geocodeSuggest(query) {
   if (!query || query.trim().length < 2) return [];
   if (isOffline()) {
@@ -671,24 +746,10 @@ async function geocodeSuggest(query) {
     return [{ label: s.label, lat: s.lat, lon: s.lon, ele: s.ele, kind: 'via', provider: 'simulateur' }];
   }
   const value = await geopfOrNull('geopf-suggest', { q: query }, async () => {
-    const url = `https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(query)}&limit=5&index=address,poi`;
+    // 10 résultats lus, au plus 6 rendus après regroupement (issue #711).
+    const url = `https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(query)}&limit=10&index=address,poi`;
     const json = await httpJson(url, { minDelayMs: 120 });
-    return (json.features || []).map((f) => {
-      // Même repli que geopfSearch() (geocode()) ci-dessus : un résultat
-      // trouvé uniquement via l'index POI a `properties.name` en tableau,
-      // jamais `properties.label` — sans geopfLabel(), `label` restait un
-      // tableau JS brut (assigné tel quel au waypoint côté éditeur) et
-      // isColQuery() ne reconnaissait jamais un sommet POI-only comme un col
-      // (trouvaille de relecture adverse, 28/08/2026).
-      const label = geopfLabel(f.properties, '');
-      return {
-        label,
-        lat: f.geometry.coordinates[1],
-        lon: f.geometry.coordinates[0],
-        kind: isColQuery(label) ? 'col' : 'via',
-        provider: 'geopf',
-      };
-    });
+    return suggestionsGeopf(json.features || []);
   });
   // value peut être `null` (requête rejetée par geopfOrNull) autant que [],
   // jamais laissé remonter tel quel : le contrat de geocodeSuggest() est un
@@ -698,4 +759,4 @@ async function geocodeSuggest(query) {
   return value || [];
 }
 
-module.exports = { geocode, geocodeCol, reverseGeocode, geocodeSuggest, communeCandidates, looksLikeFrance, isColQuery, pickFeature, pickNominatimFeature, normName };
+module.exports = { geocode, geocodeCol, reverseGeocode, geocodeSuggest, suggestionsGeopf, communeCandidates, looksLikeFrance, isColQuery, pickFeature, pickNominatimFeature, normName };

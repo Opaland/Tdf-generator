@@ -140,7 +140,17 @@ function wpRow(wp, i) {
           const d = document.createElement('div');
           d.setAttribute('role', 'option');
           d.id = `suggest-${i}-${k}`;
-          d.textContent = h.label + (h.kind === 'col' ? ' ⛰' : '');
+          // Commune, département et type (issue #711) : « Laruns » ×3 ne se
+          // distinguaient pas. textContent : texte venu d'une API.
+          const nom = document.createElement('span');
+          nom.textContent = (h.nom || h.label) + (h.kind === 'col' ? ' ⛰' : '');
+          d.appendChild(nom);
+          if (h.texte && h.nom) {
+            const info = document.createElement('span');
+            info.className = 'suggest-detail';
+            info.textContent = h.texte.slice(h.nom.length);
+            d.appendChild(info);
+          }
           d.addEventListener('mousedown', () => {
             wp.label = h.label;
             wp.lat = h.lat;

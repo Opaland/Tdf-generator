@@ -4542,6 +4542,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     menu et pied de page ; colonne « Catégorie » de col.html (catégorie
     imprimée) expliquée par la catégorie calculée → terme distinct ;
     définitions de « placé » et de la couverture alignées sur le code.
+  - [x] 41.11p Suggestions de lieux distinguables dans l'éditeur (issue
+    #711). Critères : chaque suggestion affiche son nom, sa commune quand
+    elle diffère, son département (table INSEE `pipeline/departements.js`)
+    et son type (commune, bourg, lieu-dit, col, sommet, rue, catégorie POI) ;
+    une commune n'est proposée qu'une fois, à son bourg (POI « lieu-dit
+    habité » du nom de la commune) plutôt qu'au centre du territoire
+    communal ; jamais deux libellés identiques (coordonnées ajoutées en
+    dernier recours) ; libellé enregistré sur le point inchangé. Tests sur
+    les réponses réelles de la Géoplateforme (« Laruns », « Pau »,
+    « Tourmalet », fixtures) : pour « Laruns », le village (42,986 /
+    −0,422) en premier, plus le centre communal (42,8957 / −0,4161).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

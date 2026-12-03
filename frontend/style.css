@@ -249,6 +249,7 @@ a.btn[aria-disabled="true"] { opacity: 0.5; cursor: default; pointer-events: non
 }
 .suggest div { padding: 7px 10px; cursor: pointer; font-size: 0.9em; }
 .suggest div:hover { background: var(--sable); }
+.suggest .suggest-detail { color: var(--texte2); }
 #map, .stagemap { height: 420px; border-radius: var(--radius-lg); border: 1px solid var(--bord); }
 .stagemap { height: 380px; }
 table.kmtable { border-collapse: collapse; width: 100%; font-size: 0.88em; }

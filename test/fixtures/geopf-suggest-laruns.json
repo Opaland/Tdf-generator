@@ -1,0 +1,188 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.416123,
+     42.895651
+    ]
+   },
+   "properties": {
+    "name": [
+     "Laruns"
+    ],
+    "toponym": "Laruns",
+    "category": [
+     "administratif",
+     "commune"
+    ],
+    "postcode": [
+     "64440"
+    ],
+    "citycode": [
+     "64320"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "extrafields": {
+     "population": "1177",
+     "status": "",
+     "cleabs": "COMMUNE_0000000009762779"
+    },
+    "classification": 3,
+    "territory": "METROPOLE",
+    "score": 0.9818181818181818,
+    "_type": "poi"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.422417,
+     42.986116
+    ]
+   },
+   "properties": {
+    "name": [
+     "Laruns"
+    ],
+    "toponym": "Laruns",
+    "category": [
+     "lieu-dit habité",
+     "zone d'habitation"
+    ],
+    "postcode": [
+     "64440"
+    ],
+    "citycode": [
+     "64320"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "city": [
+     "Laruns"
+    ],
+    "extrafields": {
+     "cleabs": "PAIHABIT0000000025143918"
+    },
+    "classification": 7,
+    "territory": "METROPOLE",
+    "score": 0.9454545454545454,
+    "_type": "poi"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.439634,
+     42.951911
+    ]
+   },
+   "properties": {
+    "label": "Laruns",
+    "score": 0.9362481818181818,
+    "id": "64320",
+    "type": "municipality",
+    "name": "Laruns",
+    "postcode": "64440",
+    "citycode": "64320",
+    "x": 419134.26,
+    "y": 6211954.76,
+    "population": 1177,
+    "city": "Laruns",
+    "context": "64, Pyrénées-Atlantiques, Nouvelle-Aquitaine",
+    "importance": 0.29873,
+    "depcode": "64",
+    "municipality": "Laruns",
+    "_type": "address"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.421094,
+     42.98025
+    ]
+   },
+   "properties": {
+    "name": [
+     "Laruns Aventures"
+    ],
+    "toponym": "Laruns Aventures",
+    "category": [
+     "parc de loisirs",
+     "zone d'activité ou d'intérêt"
+    ],
+    "postcode": [
+     "64440"
+    ],
+    "citycode": [
+     "64320"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "city": [
+     "Laruns"
+    ],
+    "extrafields": {
+     "cleabs": "SURFACTI0000002209804900"
+    },
+    "classification": 4,
+    "territory": "METROPOLE",
+    "score": 0.8818181818181817,
+    "_type": "poi"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.864893,
+     43.24459
+    ]
+   },
+   "properties": {
+    "name": [
+     "Laruns"
+    ],
+    "toponym": "Laruns",
+    "category": [
+     "lieu-dit habité",
+     "zone d'habitation"
+    ],
+    "postcode": [
+     "64130"
+    ],
+    "citycode": [
+     "64115"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "city": [
+     "Berrogain-Laruns"
+    ],
+    "extrafields": {
+     "cleabs": "PAIHABIT0000000025136611"
+    },
+    "classification": 7,
+    "territory": "METROPOLE",
+    "score": 0.8545454545454545,
+    "_type": "poi"
+   }
+  }
+ ]
+}
