@@ -836,7 +836,7 @@ function renderPrivacyZones() {
   const ul = document.getElementById('privacy-zones');
   if (!ul) return;
   ul.innerHTML = privacyZones.length
-    ? privacyZones.map((z, i) => `<li class="fauxplat-item">${EF.esc(EF.dec(z.lat))}, ${EF.esc(EF.dec(z.lon))} — rayon ${Number(z.radiusM)} m ` +
+    ? privacyZones.map((z, i) => `<li class="fauxplat-item">${EF.esc(EF.dec(z.lat, 6))}, ${EF.esc(EF.dec(z.lon, 6))} — rayon ${Number(z.radiusM)} m ` +
       `<button type="button" class="secondary" data-pz-del="${i}" aria-label="Supprimer la zone ${i + 1}">Supprimer</button></li>`).join('')
     : '<li class="fauxplat-item meta-line">Aucune zone : les exports contiennent la trace entière.</li>';
 }

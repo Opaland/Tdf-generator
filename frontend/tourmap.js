@@ -144,6 +144,7 @@ function renderStageList() {
     `<tr><td></td><td>Total${partial}</td><td></td><td></td><td>${t.off || '—'}</td>` +
     `<td>${EF.dec(t.gen.toFixed(1))}</td><td></td><td>${t.dplus}</td><td>${t.nclimbs}</td>` +
     `<td colspan="4"></td></tr>`;
+  EF.labelCells(document.getElementById('tour-stages'));
 }
 
 function renderStatTiles(data) {

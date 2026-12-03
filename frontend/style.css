@@ -305,6 +305,35 @@ table.stats th { background: var(--sable); cursor: pointer; user-select: none; w
 table.stats td:first-child, table.stats th:first-child { text-align: left; }
 table.stats tr:hover { background: #f6f1e4; }
 table.stats tfoot td { font-weight: 700; background: #f3ecd9; }
+/* Tableaux publics (issue #695) : texte à gauche, nombres à droite en
+   chiffres tabulaires, colonne par colonne (« Départ → arrivée » et « Lieu »
+   n'étaient plus alignés à droite avec les nombres). */
+table.stats { font-variant-numeric: tabular-nums; }
+table.stats.aligne th, table.stats.aligne td { text-align: left; }
+#edition-stages :is(th, td):nth-child(n+3),
+#stage-points :is(th, td):is(:nth-child(1), :nth-child(4)),
+#tour-stages :is(th, td):is(:nth-child(1), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8), :nth-child(9), :nth-child(11), :nth-child(12)),
+#cols-table :is(th, td):nth-child(n+3):nth-child(-n+7),
+#col-list-table :is(th, td):nth-child(n+2),
+#col-passages :is(th, td):is(:nth-child(1), :nth-child(3), :nth-child(4)),
+#passages-table :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(5)) { text-align: right; }
+/* Sous 640 px, les tableaux d'étapes (838 et 995 px de large dans une carte
+   de 333 px), et les points de passage, deviennent une pile de blocs : chaque valeur avec son intitulé
+   (data-label, posé par EF.labelCells), comme le comparateur. */
+@media (max-width: 640px) {
+  #edition-stages thead, #stage-points thead { display: none; }
+  /* tour.html : les en-têtes portent le tri — gardés, en pastilles
+     (relecture adverse : le tri disparaissait sur téléphone). */
+  #tour-stages thead, #tour-stages thead tr { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tour-stages thead th { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 1px solid var(--bord); border-radius: var(--radius-md); text-align: left !important; }
+  #edition-stages, #edition-stages :is(tbody, tfoot, tr, td),
+  #tour-stages, #tour-stages :is(tbody, tfoot, tr, td),
+  #stage-points, #stage-points :is(tbody, tr, td) { display: block; width: 100%; }
+  #edition-stages tr, #tour-stages tr, #stage-points tr { border: 1px solid var(--bord); border-radius: var(--radius-md); margin: 10px 0; padding: var(--space-2) 10px; }
+  #edition-stages td, #tour-stages td, #stage-points td { border: none; padding: 3px 0; text-align: left !important; }
+  #edition-stages td:empty, #tour-stages td:empty, #stage-points td:empty { display: none; }
+  #edition-stages td[data-label]::before, #tour-stages td[data-label]::before, #stage-points td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
+}
 /* Comparateur (#cmp-table) : sur mobile, une vraie table à 3 colonnes (Métrique,
    Étape A, Étape B) fait sortir la colonne Étape B de l'écran — la moitié de la
    comparaison disparaît sans indice qu'elle existe. En dessous de 640px, chaque
@@ -375,6 +404,8 @@ html { overflow-wrap: break-word; }
 code, a.url { overflow-wrap: anywhere; }
 /* Nom de côte dépliable (catalogue des cols) : un vrai bouton, d'aspect texte. */
 .row-toggle { all: unset; cursor: pointer; font: inherit; color: inherit; }
+/* Cible d'au moins 24×24 px (WCAG 2.5.8 ; numéros d'étape de 9×17 px, #695). */
+.row-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; box-sizing: border-box; }
 /* Pas le fond sombre du survol global des boutons : le texte resterait foncé dessus. */
 .row-toggle:hover { background: none; }
 .row-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
