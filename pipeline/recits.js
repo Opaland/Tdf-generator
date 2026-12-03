@@ -70,7 +70,10 @@ function curatedKeys(year) {
 function dateText(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   if (!m) return null;
-  return `${Number(m[3])} ${MOIS[Number(m[2]) - 1]} ${m[1]}`;
+  // « 1er » pour le premier du mois (#675) : le modèle reprend la forme des
+  // faits, et « Le 1 juillet » n'est pas du français.
+  const jour = Number(m[3]) === 1 ? '1er' : String(Number(m[3]));
+  return `${jour} ${MOIS[Number(m[2]) - 1]} ${m[1]}`;
 }
 
 /** Altitude et catégorie imprimées, lues dans la note du point (format de
