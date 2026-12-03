@@ -461,12 +461,12 @@ const EF = {
     document.body.prepend(header);
     // Lien d'évitement vers le contenu (issue #709), avant l'en-tête.
     const main = document.querySelector('main');
-    if (main) {
+    if (main && !document.querySelector('.skip-link')) {
       main.id = main.id || 'contenu';
-      const skip = document.createElement('div');
-      skip.innerHTML = '<a class="skip-link" href="#contenu">Aller au contenu</a>';
-      const a = skip.firstChild;
-      a.setAttribute('href', `#${main.id}`);
+      const a = document.createElement('a');
+      a.className = 'skip-link';
+      a.href = `#${main.id}`;
+      a.textContent = 'Aller au contenu';
       if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
       document.body.prepend(a);
     }

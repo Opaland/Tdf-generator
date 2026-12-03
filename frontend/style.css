@@ -62,6 +62,9 @@ header.topbar :focus-visible { outline-color: var(--jaune); }
   border-radius: var(--radius-md); font-weight: 700; text-decoration: none;
 }
 .skip-link:focus, .skip-link:focus-visible { top: 8px; }
+/* <main> ne reçoit le focus que par le lien d'évitement (tabindex=-1) : pas
+   de cadre autour de toute la page. */
+main[tabindex="-1"]:focus, main[tabindex="-1"]:focus-visible { outline: none; }
 header.topbar {
   background: var(--noir);
   color: var(--jaune);

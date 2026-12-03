@@ -11,7 +11,10 @@ const corps = (nom) => src.slice(src.indexOf(`${nom}(`), src.indexOf(`${nom}(`) 
 
 test('initChrome pose un lien d’évitement avant l’en-tête, vers le <main>', () => {
   const c = corps('async initChrome');
-  assert.match(c, /class="skip-link" href="#contenu">Aller au contenu<\/a>/);
+  assert.match(c, /a\.className = 'skip-link'/);
+  assert.match(c, /a\.textContent = 'Aller au contenu'/);
+  assert.match(c, /a\.href = `#\$\{main\.id\}`/);
+  assert.match(c, /!document\.querySelector\('\.skip-link'\)/, 'jamais en double');
   assert.match(c, /main\.id = main\.id \|\| 'contenu'/);
   // Inséré par prepend après l'en-tête : il se retrouve donc avant lui.
   assert.ok(c.indexOf('document.body.prepend(a)') > c.indexOf('document.body.prepend(header)'), 'lien avant l’en-tête dans le DOM');
