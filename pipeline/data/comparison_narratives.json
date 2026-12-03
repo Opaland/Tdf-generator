@@ -1,0 +1,39 @@
+{
+ "narratives": {
+  "1960": {
+   "text": "Entre 1959 et 1960, le parcours change en profondeur. Les transcriptions de 1959 et de 1960 sont complètes : 22 étapes numérotées en 1959, 21 en 1960. Le nombre de villes-étapes reste de 27, mais seules 2 communes figurent à la fois en 1959 et en 1960. L'édition 1960 compte 25 villes-étapes nouvelles, parmi lesquelles Lille, Bruxelles, Dunkerque Malo-les-Bains, Dieppe, Caen, Saint-Malo, Lorient, Lorient-Lanester, Angers et Limoges. À l'inverse, 25 villes de 1959 ne sont plus au programme, notamment Mulhouse, Metz, Namur, Roubaix, Rouen, Rennes, Blain, Nantes, La Rochelle et Bayonne.\n\nLes cols et côtes répertoriés passent de 25 à 34, et 4 seulement sont communs aux éditions 1959 et 1960. On en recense 30 nouveaux, dont le Col de Soulor, le Col d'Aubisque, le Col des Ares, le Col de Portet-d'Aspet, la Côte de Lafontasse, le Col de Sié et la Côte de Tiergues. 21 cols et côtes de 1959 disparaissent du parcours, parmi lesquels le Col de Bussang, le Mur de Grammont, le Puy Mary, le Col de Vendeix, le Puy de Dôme et le Col des Fourches.",
+   "model": "claude-opus-5-5",
+   "generated_at": "2026-12-03T14:55:17.659Z",
+   "facts_hash": "51a4a3b3a0bf50b9",
+   "usage": {
+    "input_tokens": 3393,
+    "output_tokens": 1563
+   },
+   "cost_usd": 0.04483,
+   "attempts": 2,
+   "rejets": [
+    [
+     "deux"
+    ]
+   ]
+  },
+  "1985": {
+   "text": "Entre 1984 et 1985, le parcours du Tour se renouvelle largement. La comparaison repose toutefois sur une transcription partielle pour 1985 : 21 étapes numérotées transcrites sur 22 au programme, alors que celle de 1984 est complète, avec 23 étapes sur 23. Un lieu présenté comme nouveau ou absent peut donc figurer dans une étape non transcrite.\n\nOn compte 34 villes-étapes en 1985 contre 33 l'année précédente, mais seules 3 communes se retrouvent d'une édition à l'autre. Les nouveautés sont au nombre de 31, parmi lesquelles Plumelec, Vannes, Lorient, Fougères, Pont-Audemer ou Reims. À l'inverse, 30 villes disparaissent, dont Montreuil, Bondy, Saint-Denis, Valenciennes, Béthune ou Alençon. Les cols et côtes répertoriés passent de 75 à 81, et seuls 10 d'entre eux figurent dans chacun des parcours. Parmi les 71 nouveaux figurent la Côte d'Helles, la Côte de la Forêt de Lanvaux ou la Côte de Mortain. Les 65 absents comprennent notamment la Côte de Coubron, la Côte de Gagny et la Côte de Rosny-sous-Bois.",
+   "model": "claude-opus-5-5",
+   "generated_at": "2026-12-03T14:56:51.432Z",
+   "facts_hash": "3c471a4d373e21bd",
+   "usage": {
+    "input_tokens": 4071,
+    "output_tokens": 2184
+   },
+   "cost_usd": 0.05996,
+   "attempts": 2,
+   "rejets": [
+    [
+     "deux"
+    ]
+   ]
+  }
+ },
+ "_notes": "Textes (comparaison avec l'édition précédente) rédigés par Claude à partir des faits curés (pipeline/textes.js) ; chaque nombre et chaque nom propre vérifié contre les faits ; facts_hash : empreinte des faits au moment de la rédaction (un texte dont les faits ont changé n'est plus affiché)."
+}

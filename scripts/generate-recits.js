@@ -9,16 +9,19 @@
 //   node scripts/generate-recits.js --type edition 1978 1977 [--dry-run] …
 //   node scripts/generate-recits.js --type col cols [--limit 10] [--dry-run] …
 //   node scripts/generate-recits.js --type commune communes [--limit 10] [--dry-run] …
+//   node scripts/generate-recits.js --type comparaison 1979 1980 [--dry-run] …
 //
 // - --type : « etape » (par défaut) ou « edition » (récit d'une édition en
 //   tête de edition.html, issue #677 ; fichier edition_narratives.json) ou
 //   « col » (histoire d'un col sur col.html, issue #678 ; fichier
 //   col_narratives.json ; cible : identifiant de fiche, ex. col-galibier,
 //   ou « cols » : tous les cols d'au moins 3 passages, du plus franchi au
-//   moins franchi) ou « commune » (« le Tour chez moi » sur passages.html,
+//   moins franchi), « commune » (« le Tour chez moi » sur passages.html,
 //   issue #679 ; fichier commune_narratives.json ; cible : identifiant, ex.
 //   pau, ou « communes » : toutes les villes traversées par au moins 3
-//   éditions, de la plus traversée à la moins traversée).
+//   éditions, de la plus traversée à la moins traversée) ou « comparaison »
+//   (ce qui change par rapport à l'édition précédente, sur edition.html,
+//   issue #680 ; fichier comparison_narratives.json ; cible : année).
 // - Une année = toutes ses étapes curées ; « année/étape » = une seule.
 // - --limit N : au plus N rédactions par lancement (10 par défaut : l'échantillon
 //   de l'étude, docs/ETUDE-NETATMO-SITE-TOUR.md § 4, avant tout lancement complet).
@@ -73,7 +76,7 @@ function parseArgs(argv) {
     else throw new Error(`argument inconnu : ${a}`);
   }
   if (!out.targets.length && !out.perimes) throw new Error('indiquer au moins une année ou année/étape (ex. 1978, 1978/14), un col (ex. col-galibier, ou cols), ou --perimes');
-  if (out.type === 'edition' && out.targets.some((t) => !/^\d{4}$/.test(t))) throw new Error('--type edition attend des années (ex. 1978)');
+  if ((out.type === 'edition' || out.type === 'comparaison') && out.targets.some((t) => !/^\d{4}$/.test(t))) throw new Error(`--type ${out.type} attend des années (ex. 1978)`);
   if (out.type === 'etape' && out.targets.some((t) => !/^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type etape attend des années ou année/étape (ex. 1978, 1978/14)');
   if (out.type === 'col' && out.targets.some((t) => /^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type col attend des identifiants de col (ex. col-galibier) ou « cols »');
   if (out.type === 'commune' && out.targets.some((t) => /^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type commune attend des identifiants de commune (ex. pau) ou « communes »');
