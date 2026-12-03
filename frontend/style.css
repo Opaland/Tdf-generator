@@ -452,9 +452,12 @@ code, a.url { overflow-wrap: anywhere; }
 .frise-cell.uncurated { background: var(--sable); }
 .frise-cell.no-tour { color: var(--texte2); border-style: dashed; }
 
-/* Cartes (issue #704) : tuiles désaturées, le tracé domine. */
-.leaflet-tile-pane { filter: saturate(.35); }
-.col-etiquette { font-weight: 700; font-size: var(--fs-sm); }
+/* Cartes (issue #704) : fonds actuels (Plan IGN, OSM) désaturés, le tracé
+   domine ; les fonds historiques gardent leurs couleurs d'origine. */
+.leaflet-layer.fond-actuel { filter: saturate(.35); }
+/* Nom du col : au-dessus de la pastille, sur plusieurs lignes au besoin
+   (un nom long sortait de la carte sur téléphone, relecture adverse). */
+.leaflet-tooltip.col-etiquette { font-weight: 700; font-size: var(--fs-sm); white-space: normal; width: max-content; max-width: 14em; text-align: center; }
 /* Frise : une décennie par ligne sur téléphone. */
 @media (max-width: 640px) {
   .frise { flex-direction: column; }

@@ -273,13 +273,15 @@ const EF = {
       'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0' +
         '&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png' +
         '&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-      { attribution: '© IGN/Géoplateforme', maxZoom: 18 }
+      // fond-actuel : désaturé en CSS (issue #704), pas les fonds historiques.
+      { attribution: '© IGN/Géoplateforme', maxZoom: 18, className: 'fond-actuel' }
     );
   },
   osmLayer() {
     return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap contributors',
       maxZoom: 19,
+      className: 'fond-actuel',
     });
   },
   inFrance(lat, lon) {
