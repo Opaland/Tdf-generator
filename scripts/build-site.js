@@ -264,43 +264,73 @@ function main() {
 <meta name="theme-color" content="#141414">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>ÉtapeForge — démo interactive</title>
+<title>ÉtapeForge — le Tour de France, étape par étape</title>
+<meta name="description" content="Les parcours du Tour de France depuis 1903, village par village, et les cols de son histoire. Site indépendant, non affilié à ASO.">
 <link rel="stylesheet" href="style.css">
 <style>
-  .hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 18px 0; }
-  .hub a { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px;
-           padding: 18px; text-decoration: none; color: var(--texte); display: block; }
-  .hub a:hover { background: var(--sable); }
-  .hub .t { font-weight: 800; font-size: 1.05em; margin-bottom: 6px; }
-  .hub .d { font-size: 0.85em; color: var(--texte2); }
+  .accroche { font-size: 1.05em; max-width: 46em; margin: 6px 0 4px; }
+  .independance { font-size: var(--fs-sm); color: var(--texte2); margin: 0 0 14px; }
+  .chez-moi { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; background: var(--carte);
+              border: 1px solid var(--bord); border-radius: 10px; padding: 14px; margin: 10px 0 18px; }
+  .chez-moi label { flex: 1 1 220px; font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
+  .chez-moi input { font: inherit; padding: 10px; min-height: 44px; box-sizing: border-box; }
+  .chez-moi button { min-height: 44px; }
+  .entrees, .hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 12px 0 18px; }
+  .entrees a, .hub a { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px;
+           padding: 16px; text-decoration: none; color: var(--texte); display: block; }
+  .entrees a { border-left: 4px solid var(--jaune); }
+  .entrees a:hover, .hub a:hover { background: var(--sable); }
+  .entrees .t, .hub .t { font-weight: 800; font-size: 1.05em; margin-bottom: 6px; }
+  .entrees .d, .hub .d { font-size: 0.85em; color: var(--texte2); }
+  #creer-ses-etapes { margin-top: 28px; }
+  #creer-ses-etapes code { display: block; overflow-wrap: anywhere; margin: 8px 0; }
   img.cap { max-width: 100%; border: 1px solid var(--bord); border-radius: 10px; margin: 8px 0; }
 </style>
 </head>
 <body>
 <main>
-  <h1>ÉtapeForge — démo interactive</h1>
-  <p class="meta-line">Générateur d'étapes du Tour de France, open source et 100 % local.
-    Cette démo est <b>entièrement navigable</b> — ${simulated
-      ? 'données calculées à l\'avance avec le <b>simulateur hors-ligne</b> (tracés synthétiques, clairement étiquetés)'
-      : 'tracés routés sur le <b>vrai réseau routier</b> (OpenStreetMap) et <b>altimétrie réelle IGN</b>, calculés à la publication'} ;
-    la création de vos propres étapes se fait dans la
-    <a href="https://github.com/Opaland/Tdf-generator">version locale</a>.</p>
-  <div class="hub">
-    ${demoStage ? `<a href="stage.html?id=${demoStage.id}"><div class="t">📈 Fiche d'étape</div>
-      <div class="d">${esc(demoStage.name)} — profil ASO, <b>profil 3D pivotable</b>, côte par côte, km par km, carte</div></a>` : ''}
-    <a href="tour.html"><div class="t">🗺 Carte globale</div>
-      <div class="d">Tour de France 1903 complet — tracés, popups, stats triables, animation</div></a>
-    <a href="cols.html"><div class="t">⛰ Catalogue des cols</div>
-      <div class="d">Toutes les côtes détectées — tri, filtres, profils déroulables</div></a>
-    <a href="compare.html"><div class="t">⚖️ Comparateur</div>
-      <div class="d">Deux étapes superposées, métriques côte à côte</div></a>
-    <a href="archives.html"><div class="t">🏛 Archives 1903→</div>
-      <div class="d">Reconstruction historique — distances officielles vs reconstituées, sources</div></a>
-    <a href="https://github.com/Opaland/Tdf-generator"><div class="t">✎ Créer ses étapes</div>
-      <div class="d">L'éditeur d'étapes est un outil local : version à installer depuis le dépôt</div></a>
+  <h1>Le Tour de France, étape par étape</h1>
+  <p class="accroche">Les parcours du Tour depuis 1903, reconstitués village par village à partir des profils
+    officiels, et les cols qui ont fait son histoire.</p>
+  <p class="independance">Site indépendant, non affilié à ASO ni au Tour de France.</p>
+  <form class="chez-moi" action="passages.html" method="get" role="search">
+    <label>Le Tour est-il passé chez vous ?
+      <input name="q" minlength="2" maxlength="100" placeholder="Votre commune, ex. Saint-Gervais" autocomplete="off" required>
+    </label>
+    <button type="submit">Chercher</button>
+  </form>
+  <div class="entrees">
+    <a href="edition.html"><div class="t">Parcours par édition</div>
+      <div class="d">Chaque étape d'une édition, ville par ville, sur la carte et en profil</div></a>
+    <a href="col.html"><div class="t">Cols dans l'histoire</div>
+      <div class="d">Les montées du Tour, leurs passages et leurs altitudes, édition après édition</div></a>
+    <a href="passages.html"><div class="t">Passé chez moi ?</div>
+      <div class="d">Les étapes passées par une commune, ou autour de votre position</div></a>
   </div>
-  <h2>Captures de la version locale</h2>
-  ${captures.map((c) => `<img class="cap" src="captures/${encodeURIComponent(c)}" alt="${esc(c)}" loading="lazy">`).join('\n  ')}
+  <h2>Explorer aussi</h2>
+  <div class="hub">
+    ${demoStage ? `<a href="stage.html?id=${demoStage.id}"><div class="t">Fiche d'étape</div>
+      <div class="d">${esc(demoStage.name)} — profil, côte par côte, km par km, carte</div></a>` : ''}
+    <a href="tour.html"><div class="t">Carte globale</div>
+      <div class="d">Une édition entière sur une carte, avec ses statistiques</div></a>
+    <a href="cols.html"><div class="t">Catalogue des côtes</div>
+      <div class="d">Toutes les côtes des étapes reconstituées — tri, filtres, profils</div></a>
+    <a href="compare.html"><div class="t">Comparateur</div>
+      <div class="d">Deux étapes superposées, métriques côte à côte</div></a>
+    <a href="archives.html"><div class="t">Archives 1903→</div>
+      <div class="d">Distances officielles et reconstituées, sources de chaque édition</div></a>
+  </div>
+  <section class="card" id="creer-ses-etapes" aria-labelledby="creer-titre">
+    <h2 id="creer-titre" style="margin-top:0">Créer ses étapes (version locale)</h2>
+    <p class="meta-line">L'éditeur d'étapes est un outil à installer chez soi, open source : ${simulated
+      ? 'les données de ce site sont simulées (tracés synthétiques, clairement étiquetés).'
+      : 'itinéraires sur OpenStreetMap et altimétrie IGN, comme sur ce site.'}</p>
+    <code>git clone https://github.com/Opaland/Tdf-generator &amp;&amp; npm install &amp;&amp; npm run demo &amp;&amp; npm start</code>
+    <details>
+      <summary>Captures de la version locale</summary>
+      ${captures.map((c) => `<img class="cap" src="captures/${encodeURIComponent(c)}" alt="${esc(c)}" loading="lazy">`).join('\n      ')}
+    </details>
+  </section>
 </main>
 <script src="static.js"></script>
 <script src="common.js"></script>

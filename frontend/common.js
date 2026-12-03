@@ -80,8 +80,7 @@ const EF = {
   // Mode « démo statique » (GitHub Pages) : les lectures sont servies par des
   // fichiers JSON pré-générés dans data/ ; toute écriture est refusée.
   STATIC_MSG:
-    'Démo statique (GitHub Pages) en lecture seule — pour créer et générer vos ' +
-    'propres étapes : git clone puis « npm install && npm run demo && npm start ».',
+    'Site public en lecture seule — pour créer vos propres étapes, voir « Créer ses étapes » en bas de l\'accueil.',
   async staticApi(path, opts) {
     if (opts && opts.method && opts.method.toUpperCase() !== 'GET') {
       throw new Error(EF.STATIC_MSG);
@@ -544,19 +543,8 @@ const EF = {
 
     try {
       const st = await EF.api('/api/status');
-      if (window.EF_STATIC) {
-        const note = document.createElement('div');
-        note.className = 'note';
-        note.style.margin = '10px 20px';
-        // Ni commande ni vocabulaire d'outil sur le site public (issue #694).
-        note.innerHTML =
-          `🌐 <b>Site public</b>${st.offline
-            ? ' (données simulées pour la démonstration)'
-            : ' — itinéraires sur OpenStreetMap et altimétrie IGN, calculés à la publication'}. ` +
-          `L'éditeur d'étapes est un outil à installer chez soi : voir le ` +
-          `<a href="https://github.com/Opaland/Tdf-generator">code source</a>.`;
-        EF.insererBandeau(header, note);
-      }
+      // Plus de bandeau d'installation sur le site public (issue #691) : la
+      // version locale est présentée une seule fois, en bas de l'accueil.
       footer.innerHTML = EF.footerHtml(st, !!window.EF_STATIC);
       if (st.offline) { document.getElementById('offline-badge').style.display = 'inline-block'; EF.fitNav(header); }
       EF.status = st;
