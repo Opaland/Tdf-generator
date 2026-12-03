@@ -546,7 +546,8 @@ function renderFiche() {
     EF.addBaseLayers(map, mid[0], mid[1]);
     // Tracé coloré par pente locale (lisible d'un coup d'œil, façon VeloViewer) :
     // halo sombre + segments entre échantillons successifs, teintés par gradient.
-    L.polyline(coords, { color: '#3a3a3a', weight: 6, opacity: 0.5 }).addTo(map);
+    // Liseré sombre sous les segments colorés (issue #704).
+    L.polyline(coords, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
     const segs = decimate(FULL.samples, 700);
     for (let i = 1; i < segs.length; i++) {
       const a = segs[i - 1];

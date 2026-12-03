@@ -116,6 +116,8 @@ async function main() {
       '/edition.html?annee=1967',
       '/passages.html?q=Galibier',
       '/col.html?q=galibier', '/col.html?id=col-galibier',
+      // Nom long : l'étiquette permanente reste dans la carte (relecture #704).
+      '/col.html?id=montee-saint-nizier-moucherotte',
     ];
 
     // E2E_CHROMIUM : navigateur déjà installé dont la version ne correspond pas
@@ -191,11 +193,35 @@ async function main() {
             for (let a = 0; a < polys.length; a++) for (let b = a + 1; b < polys.length; b++) if (!separes(polys[a], polys[b])) n++;
             return n;
           })(),
+          // Issue #704 : tuiles désaturées, tracés bordés, col nommé, frise.
+          tuiles: [...document.querySelectorAll('.leaflet-tile-pane > .leaflet-layer.fond-actuel')].filter((t) => !/saturate/.test(getComputedStyle(t).filter)).length
+            + (document.querySelector('.leaflet-tile-pane') && !document.querySelector('.leaflet-tile-pane > .fond-actuel') ? 1 : 0),
+          traces: (() => {
+            const paths = [...document.querySelectorAll('.leaflet-overlay-pane path')];
+            const lisere = paths.filter((x) => x.getAttribute('stroke') === '#141414').length;
+            const pleins = paths.filter((x) => !x.getAttribute('stroke-dasharray') && x.getAttribute('stroke') !== '#141414').length;
+            return { lisere, pleins };
+          })(),
+          colNomme: document.querySelector('#map .leaflet-marker-pane, #map .leaflet-overlay-pane') && document.querySelector('#col-main')
+            ? (document.querySelector('.col-etiquette')?.textContent || '').trim() : null,
+          colDeborde: (() => {
+            const e = document.querySelector('.col-etiquette');
+            const m = document.querySelector('#map');
+            if (!e || !m) return false;
+            const [a, b] = [e.getBoundingClientRect(), m.getBoundingClientRect()];
+            return a.left < b.left - 1 || a.right > b.right + 1;
+          })(),
+          decennies: [...document.querySelectorAll('.frise-decade')].map((d) => Math.round(d.getBoundingClientRect().top)),
         }));
         /* eslint-enable no-undef */
         if (lisible.decimales.length) errs.push(`nombre à plus de 2 décimales : ${lisible.decimales.join(', ')}`);
         if (lisible.svgPetit) errs.push(`${lisible.svgPetit} texte(s) de profil sous 11 px rendus`);
         if (lisible.chevauche) errs.push(`${lisible.chevauche} chevauchement(s) d'étiquettes de sommet`);
+        if (lisible.tuiles) errs.push('tuiles de carte non désaturées');
+        if (lisible.traces.pleins && !lisible.traces.lisere) errs.push(`tracé sans liseré (${lisible.traces.pleins} tracé(s))`);
+        if (lisible.colNomme === '') errs.push('pastille du col sans nom');
+        if (lisible.colDeborde) errs.push('nom du col coupé par le bord de la carte');
+        if (vp.width < 500 && lisible.decennies.length > 1 && new Set(lisible.decennies).size !== lisible.decennies.length) errs.push('frise : plusieurs décennies sur une même ligne');
         if (lisible.petits) errs.push(`${lisible.petits} bouton(s) de ligne de moins de 24×24 px`);
         if (vp.width < 500 && lisible.larges.length) errs.push(`tableau plus large que sa carte : ${lisible.larges.join(', ')}`);
         // Les marqueurs de carte se chevauchent selon le zoom (cible « partiellement

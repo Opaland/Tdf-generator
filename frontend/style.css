@@ -449,7 +449,7 @@ code, a.url { overflow-wrap: anywhere; }
 .frise-decade { display: flex; align-items: center; gap: var(--space-1); }
 .frise-label { font-size: var(--fs-xs); color: var(--texte2); min-width: 2.6em; text-align: right; }
 .frise-years { display: flex; gap: 2px; list-style: none; padding: 0; margin: 0; }
-.frise-cell { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; box-sizing: border-box; font-size: var(--fs-xs); line-height: 1; border-radius: var(--radius-xs); border: 1px solid var(--bord); color: var(--texte); background: var(--carte); }
+.frise-cell { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; box-sizing: border-box; font-size: var(--fs-sm); line-height: 1; border-radius: var(--radius-xs); border: 1px solid var(--bord); color: var(--texte); background: var(--carte); }
 .frise-cell.crossed { background: var(--jaune); border-color: var(--noir); color: var(--noir); }
 .frise-cell a { color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .frise-cell.curated { color: var(--texte2); }
@@ -458,3 +458,14 @@ code, a.url { overflow-wrap: anywhere; }
 
 /* Ligne dépliable du catalogue des cols (issue #705 : plus de style en ligne). */
 #cols-table .col-row { cursor: pointer; }
+
+/* Cartes (issue #704) : fonds actuels (Plan IGN, OSM) désaturés, le tracé
+   domine ; les fonds historiques gardent leurs couleurs d'origine. */
+.leaflet-layer.fond-actuel { filter: saturate(.35); }
+/* Nom du col : au-dessus de la pastille, sur plusieurs lignes au besoin
+   (un nom long sortait de la carte sur téléphone, relecture adverse). */
+.leaflet-tooltip.col-etiquette { font-weight: 700; font-size: var(--fs-sm); white-space: normal; width: max-content; max-width: 14em; text-align: center; }
+/* Frise : une décennie par ligne sur téléphone. */
+@media (max-width: 640px) {
+  .frise { flex-direction: column; }
+}

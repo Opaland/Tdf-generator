@@ -201,7 +201,11 @@ if (typeof document !== 'undefined') {
     // restaient en blanc (vu sur 1965/11).
     EF.addBaseLayers(map, 0, 0);
     const layer = L.layerGroup().addTo(map);
-    for (const run of EFEdition.runs(s.points)) L.polyline(run, { color: '#c0392b', weight: 3, opacity: 0.8 }).addTo(layer);
+    // Liseré sombre sous le tracé (issue #704) : lisible sur les tuiles.
+    for (const run of EFEdition.runs(s.points)) {
+      L.polyline(run, { color: '#141414', weight: 6, opacity: 0.85, interactive: false }).addTo(layer);
+      L.polyline(run, { color: '#c0392b', weight: 3, opacity: 1 }).addTo(layer);
+    }
     const placed = s.points.filter((p) => p.placed);
     for (const p of placed) {
       L.circleMarker([p.lat, p.lon], { radius: p.kind === 'col' || p.kind === 'côte' ? 6 : 4, color: '#141414', fillColor: p.kind === 'col' || p.kind === 'côte' ? '#ffd320' : '#fff', fillOpacity: 1, weight: 2 })

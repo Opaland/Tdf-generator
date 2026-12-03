@@ -150,7 +150,8 @@ if (typeof document !== 'undefined') {
     const map = L.map('map');
     EF.addBaseLayers(map, 0, 0);
     L.circleMarker([col.lat, col.lon], { radius: 8, color: '#141414', fillColor: '#ffd320', fillOpacity: 1, weight: 2 })
-      .bindTooltip(EF.esc(col.name)).addTo(map);
+      // Nom affiché en permanence (issue #704 : pastille jaune sans libellé).
+      .bindTooltip(EF.esc(col.name), { permanent: true, direction: 'top', offset: [0, -10], className: 'col-etiquette' }).addTo(map);
     map.setView([col.lat, col.lon], 11);
   }
 
