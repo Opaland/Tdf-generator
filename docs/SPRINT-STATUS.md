@@ -4641,6 +4641,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     ajoutés ; « depuis 1903 » → années transcrites lues dans les données ;
     URL absolues ; le test qui passait avec des descriptions « FAUX »
     vérifie désormais les clés et la référence de `fromM`.
+  - [ ] 41.11t Vainqueurs d'étape sourcés (issue #688). Fait : le
+    vainqueur lu par l'import Wikipédia (`source.vainqueur`) s'affiche sur
+    la fiche d'étape (site public et éditeur), avec sa source citée (page
+    Wikipédia (en) de l'édition, CC BY-SA) ; rien sans vainqueur connu, ni
+    pour une édition créée à la main ou d'une autre catégorie ; tests :
+    1er cas (1903, Maurice Garin, lu dans la page réelle), sans vainqueur,
+    étape à deux secteurs (1a/1b), échappement. Reste : le vainqueur dans
+    les faits des récits — `stage_towns.json`, d'où les faits sont tirés,
+    ne le contient pas ; l'y ajouter demande de régénérer ce fichier depuis
+    Wikipédia (import réseau, `scripts/build-stage-towns.js`), puis de
+    régénérer les récits dont l'empreinte change (#672).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
