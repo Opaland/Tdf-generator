@@ -13,7 +13,10 @@
 //   - un débordement horizontal (scrollWidth > largeur de la fenêtre) ;
 //   - une violation d'accessibilité « serious » ou « critical » (axe-core,
 //     WCAG 2.2 A/AA ; story 42.3, issue #567) ;
-//   - en mobile, avec le texte agrandi à 200 %, un débordement horizontal.
+//   - en mobile, avec le texte agrandi à 200 %, un débordement horizontal ;
+//   - un nombre affiché avec plus de 2 décimales, un bouton de ligne
+//     (.row-toggle) de moins de 24×24 px, et, en mobile, un tableau d'étapes
+//     plus large que sa carte (issue #695).
 // Les requêtes externes (tuiles IGN/OSM, CDN) sont coupées : le test reste
 // déterministe, sans réseau, comme le reste de la porte bloquante.
 //
@@ -106,6 +109,8 @@ async function main() {
       '/index.html', '/archives.html', '/cols.html', '/compare.html', '/diag.html', '/traces.html',
       `/stage.html?id=${done.id}`, `/tour.html?id=${editions[0].id}`,
       '/edition.html?annee=1965&etape=11',
+      // 1967 : « 9,300000000000004 » km au profil avant l'issue #695.
+      '/edition.html?annee=1967',
       '/passages.html?q=Galibier',
       '/col.html?q=galibier', '/col.html?id=col-galibier',
     ];
@@ -148,6 +153,19 @@ async function main() {
         // eslint-disable-next-line no-undef -- exécuté dans le navigateur (page.evaluate)
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         if (overflow > 1) errs.push(`débordement horizontal de ${overflow} px`);
+        // Issue #695 : nombres, cibles des boutons de ligne, tableaux d'étapes.
+        /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+        const lisible = await page.evaluate(() => ({
+          decimales: (document.body.innerText.match(/\d[,.]\d{3,}/g) || []).slice(0, 3),
+          petits: [...document.querySelectorAll('.row-toggle')].map((b) => b.getBoundingClientRect())
+            .filter((r) => r.width > 0 && (r.width < 23.5 || r.height < 23.5)).length,
+          larges: [...document.querySelectorAll('#edition-stages, #tour-stages, #stage-points')]
+            .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
+        }));
+        /* eslint-enable no-undef */
+        if (lisible.decimales.length) errs.push(`nombre à plus de 2 décimales : ${lisible.decimales.join(', ')}`);
+        if (lisible.petits) errs.push(`${lisible.petits} bouton(s) de ligne de moins de 24×24 px`);
+        if (vp.width < 500 && lisible.larges.length) errs.push(`tableau plus large que sa carte : ${lisible.larges.join(', ')}`);
         // Les marqueurs de carte se chevauchent selon le zoom (cible « partiellement
         // masquée ») : la règle target-size n'y a pas de sens, la liste des villes
         // de la page en est l'équivalent accessible. Tout le reste est contrôlé.

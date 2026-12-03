@@ -122,8 +122,36 @@ const EF = {
     return m ? `${m[3]}/${m[2]}/${m[1]}` : v;
   },
 
-  dec(v) {
-    return v == null ? v : String(v).replace('.', ',');
+  /** Nombre à virgule ; au-delà de `max` décimales (bruit de flottant,
+   * « 9,300000000000004 »), arrondi (issue #695). Une forme déjà fixée
+   * (« 12.0 », toFixed) est gardée telle quelle. */
+  dec(v, max = 2) {
+    if (v == null) return v;
+    const s = String(v);
+    const m = /^(-?\d+)\.(\d+)$/.exec(s);
+    if (m && m[2].length > max) {
+      const f = 10 ** max;
+      const n = Number(s);
+      // Arrondi symétrique : −0,125 → −0,13 comme 0,125 → 0,13.
+      return String((Math.sign(n) * Math.round(Math.abs(n) * f)) / f).replace('.', ',');
+    }
+    return s.replace('.', ',');
+  },
+
+  /** Intitulé de colonne sur chaque cellule (data-label), pour la vue
+   * empilée des tableaux sur téléphone (issue #695). Une cellule fusionnée
+   * (colspan) n'est pas étiquetée ; les suivantes gardent leur colonne. */
+  labelCells(table) {
+    if (!table) return;
+    const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    for (const tr of table.querySelectorAll('tbody tr, tfoot tr')) {
+      let col = 0;
+      for (const td of tr.children) {
+        const span = td.colSpan || 1;
+        if (span === 1 && heads[col]) td.dataset.label = heads[col];
+        col += span;
+      }
+    }
   },
 
   esc(s) {

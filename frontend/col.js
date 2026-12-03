@@ -61,7 +61,7 @@ const EFCol = {
   },
 
   kmText(p) {
-    return `${p.km_printed ? '' : '≈ '}${String(p.km).replace('.', ',')}`;
+    return `${p.km_printed ? '' : '≈ '}${EF.dec(p.km)}`;
   },
 
   summary(col, idx) {
