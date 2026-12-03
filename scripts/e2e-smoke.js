@@ -59,7 +59,7 @@ const READY = {
   '/stage.html': '#profile-box svg',
   '/tour.html': '#tour-stages tr',
   '/edition.html': '#stage-points tbody tr',
-  '/passages.html': '#passages-table tbody tr',
+  '/passages.html': '#passages-results .passage-lieu',
   '/col.html': '#col-main[data-ready="1"]',
 };
 

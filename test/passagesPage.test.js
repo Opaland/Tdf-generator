@@ -73,3 +73,37 @@ test('homonymes distingués par « départ → arrivée » de l’étape', () =>
   assert.deepStrictEqual(rows.map((r) => r.route), ['Saint-Gervais → Montreux', 'Grenoble → Valence']);
   assert.ok(P.rowHtml(rows[1]).includes('Grenoble → Valence'));
 });
+
+// Issue #696 : résultats groupés par lieu, du plus récent au plus ancien ;
+// pas de colonne vide ; état vide qui dit ce qui n'est pas couvert.
+test('groupes : un bloc par lieu, passages du plus récent au plus ancien, distance seulement si connue', () => {
+  const g = P.groups(P.byName(PLACES, 'galibier'), { '1966/10': 'A → B' });
+  assert.strictEqual(g.length, 1);
+  const ans = g[0].passages.map((x) => x.year);
+  assert.deepStrictEqual(ans, [...ans].sort((a, b) => b - a), 'récent d’abord');
+  const html = P.groupHtml(g[0]);
+  assert.match(html, /<h3[^>]*>Col du Galibier/);
+  assert.doesNotMatch(html, /—<\/|km de vous|à \d/, 'pas de distance en recherche par nom');
+  assert.match(html, /href="\/edition\.html\?annee=\d+&amp;etape=[^"]+"/);
+  const pres = P.groupHtml(P.groups(P.near(PLACES, 45.06, 6.41, 50))[0]);
+  assert.match(pres, /à \d+(,\d)? km/);
+  const evil = P.groupHtml({ label: '<img src=x onerror=1>', kind: 'ville', distance: null, passages: [{ year: 1965, stage: '"<x>', km: 3, printed: true, route: '<i>' }] });
+  assert.ok(!evil.includes('<img') && !evil.includes('<x>') && !evil.includes('"<') && !evil.includes('<i>'));
+});
+
+test('éditions non couvertes : intervalles lisibles', () => {
+  assert.deepStrictEqual(P.nonCouvertes([1959, 1960, 1961, 1965, 1966], 1903, 1966), ['1903–1958', '1962–1964']);
+  assert.deepStrictEqual(P.nonCouvertes([1903, 1904], 1903, 1904), []);
+  assert.deepStrictEqual(P.nonCouvertes([1910], 1903, 1911), ['1903–1909', '1911']);
+});
+
+test('edition.html : un lien ?etape= fait défiler jusqu’au détail et y place le focus (#696)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'edition.js'), 'utf8');
+  assert.match(src, /showStage\(sel\.value, !!\(key && sel\.value === key\)\)/, 'défilement seulement pour l’étape demandée');
+  const i = src.indexOf('if (scroll) {');
+  assert.ok(i > 0);
+  const bloc = src.slice(i, i + 600);
+  assert.match(bloc, /scrollIntoView/);
+  assert.match(bloc, /titre\.focus\(/);
+  assert.match(bloc, /setAttribute\('tabindex', '-1'\)/);
+});
