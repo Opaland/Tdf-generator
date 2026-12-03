@@ -50,7 +50,7 @@ test('GPX publié : métadonnées (édition, écart, simplification, source), te
   const gpx = stageToGpx(etape(), { simplifierM: 10 });
   assert.match(gpx, /Édition : Tour de France 1978 \(1978\)\./);
   assert.match(gpx, /écart à la distance officielle \(20,0 km\) : \+12,0 %/);
-  assert.match(gpx, /Tracé simplifié pour le téléchargement : \d+ points sur 400, écart au tracé routé de 10 m au plus/);
+  assert.match(gpx, /Tracé simplifié pour le téléchargement : \d+ points sur 400, écart au tracé d'origine d'environ 10 m au plus à l'horizontale et 5 m en altitude/);
   assert.match(gpx, /Liste des étapes : en\.wikipedia\.org/);
   assert.match(gpx, /<name>A &lt;b&gt;<\/name>/);
   assert.ok((gpx.match(/<trkpt /g) || []).length < 200);
@@ -58,4 +58,44 @@ test('GPX publié : métadonnées (édition, écart, simplification, source), te
   const plein = stageToGpx(etape());
   assert.strictEqual((plein.match(/<trkpt /g) || []).length, 400);
   assert.doesNotMatch(plein, /simplifié/);
+});
+
+// Relecture adverse #684.
+const { simplifier: simp } = require('../backend/exports');
+const dplus = (pts) => pts.reduce((a, p, i) => a + (i && p.ele > pts[i - 1].ele ? p.ele - pts[i - 1].ele : 0), 0);
+
+test('simplification en altitude : une montée en ligne droite garde son profil', () => {
+  const droite = Array.from({ length: 601 }, (_, i) => ({ lat: 45 + i * 0.0005, lon: 6, ele: i <= 300 ? i * 5 : (600 - i) * 5 }));
+  const s = simp(droite, 10);
+  assert.ok(s.length >= 3, `${s.length} points`);
+  assert.ok(Math.abs(dplus(s) - dplus(droite)) <= 10, `D+ ${dplus(s)} au lieu de ${dplus(droite)}`);
+});
+
+test('GPX : un trou du tracé (zone masquée) coupe le segment', () => {
+  const e = etape();
+  const c = e.track.geojson.geometry.coordinates;
+  // Trou de 2 km au milieu : les points 150 à 199 retirés.
+  e.track.geojson.geometry.coordinates = c.filter((_, i) => i < 150 || i >= 200);
+  e.samples = e.samples.filter((_, i) => i < 150 || i >= 200);
+  const gpx = stageToGpx(e, { simplifierM: 10 });
+  assert.strictEqual((gpx.match(/<trkseg>/g) || []).length, 2);
+});
+
+test('GPX d’une trace importée : pas présentée comme une reconstitution', () => {
+  const e = etape();
+  e.track.router = 'trace';
+  const gpx = stageToGpx(e, { simplifierM: 10 });
+  assert.match(gpx, /Trace enregistrée \(GPS\), pas un tracé reconstitué\./);
+  assert.doesNotMatch(gpx, /Tracé reconstitué/);
+});
+
+test('GPX : plafond de points, tolérance relevée et écrite', () => {
+  // Zigzag de ±15 m à chaque point : à 10 m, rien ne se simplifie.
+  const dense = Array.from({ length: 20000 }, (_, i) => ({ lat: 45 + i * 0.0001, lon: 6 + (i % 2 ? 0.0004 : 0) }));
+  const e = etape();
+  e.track.geojson.geometry.coordinates = dense.map((p) => [p.lon, p.lat]);
+  e.samples = dense.map((p, i) => ({ idx: i, dist_m: i * 11, lat: p.lat, lon: p.lon, ele_raw_m: 500 }));
+  const gpx = stageToGpx(e, { simplifierM: 10 });
+  assert.ok((gpx.match(/<trkpt /g) || []).length <= 4000);
+  assert.match(gpx, /d'environ (20|40|80|160) m au plus/);
 });

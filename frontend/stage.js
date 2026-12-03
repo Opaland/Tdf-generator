@@ -619,6 +619,8 @@ function renderFiche() {
     gpx.href = `data/etape-${stageId}.gpx`;
     gpx.setAttribute('download', `etape-${stageId}.gpx`);
     gpx.textContent = 'Télécharger le GPX';
+    // Pas de fichier sans échantillons (build-site, même condition) : pas de lien mort.
+    if (!FULL || !Array.isArray(FULL.samples) || !FULL.samples.length) gpx.style.display = 'none';
     document.getElementById('exp-tcx').style.display = 'none';
     document.getElementById('exp-kml').style.display = 'none';
     document.getElementById('exp-roadbook').style.display = 'none';

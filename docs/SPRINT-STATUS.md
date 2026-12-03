@@ -4605,6 +4605,13 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     local inchangé hors métadonnées. Taille : ≈ 45 Ko par étape sur la
     démo hors ligne (7 étapes, 291 Ko) ; budget du site complet à relever
     au prochain déploiement « full » (`du -sh dist` de pages.yml).
+    Relecture adverse : simplification planimétrique qui effaçait une
+    montée en ligne droite (D+ 1500 → 0) → critère d'altitude (5 m) ;
+    projection à la latitude moyenne de chaque corde ; plafond de 4000
+    points par GPX (tolérance doublée au besoin, écrite) ; trou de masquage
+    → segment coupé ; trace importée non présentée comme reconstitution ;
+    texte libre borné et sans caractère de contrôle ; lien masqué sans
+    fichier.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

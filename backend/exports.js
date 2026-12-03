@@ -151,39 +151,47 @@ function gpxTrackPoints(full) {
 
 /**
  * Simplification de Douglas-Peucker (issue #684, GPX du site public) :
- * garde les points qui s'écartent de plus de `tolM` mètres de la corde,
- * en projection locale équirectangulaire. Écart horizontal au tracé
- * d'origine ≤ tolM par construction ; premier et dernier points gardés.
+ * garde un point s'il s'écarte de la corde de plus de `tolM` mètres à
+ * l'horizontale OU de plus de `tolEleM` mètres en altitude (relecture
+ * adverse : un critère planimétrique seul effaçait une montée en ligne
+ * droite, D+ 1500 → 0). Projection locale à la latitude moyenne de chaque
+ * corde, même rayon terrestre que haversine. Extrémités gardées.
  */
-function simplifier(points, tolM) {
+function simplifier(points, tolM, tolEleM = 5) {
   if (!(tolM > 0) || points.length < 3) return points.slice();
-  const lat0 = (points[0].lat * Math.PI) / 180;
-  // Même rayon terrestre que haversine (6371 km) : l'écart garanti se
-  // mesure dans la même unité que les distances du pipeline.
   const mDeg = (Math.PI / 180) * 6371000;
-  const xy = points.map((p) => [p.lon * mDeg * Math.cos(lat0), p.lat * mDeg]);
   const garde = new Uint8Array(points.length);
   garde[0] = 1;
   garde[points.length - 1] = 1;
   const pile = [[0, points.length - 1]];
   while (pile.length) {
     const [a, b] = pile.pop();
-    const [ax, ay] = xy[a];
-    const [bx, by] = xy[b];
-    const dx = bx - ax;
-    const dy = by - ay;
-    const l2 = dx * dx + dy * dy;
-    let max = -1;
+    const pa = points[a];
+    const pb = points[b];
+    const cosm = Math.cos((((pa.lat + pb.lat) / 2) * Math.PI) / 180);
+    const xy = (p) => [(p.lon - pa.lon) * mDeg * cosm, (p.lat - pa.lat) * mDeg];
+    const [bx, by] = xy(pb);
+    const l2 = bx * bx + by * by;
+    const ea = Number.isFinite(pa.ele) ? pa.ele : null;
+    const eb = Number.isFinite(pb.ele) ? pb.ele : null;
+    let max = 0;
     let k = -1;
     for (let i = a + 1; i < b; i++) {
-      const t = l2 > 0 ? Math.max(0, Math.min(1, ((xy[i][0] - ax) * dx + (xy[i][1] - ay) * dy) / l2)) : 0;
-      const d = Math.hypot(xy[i][0] - (ax + t * dx), xy[i][1] - (ay + t * dy));
-      if (d > max) { max = d; k = i; }
+      const [x, y] = xy(points[i]);
+      const t = l2 > 0 ? Math.max(0, Math.min(1, (x * bx + y * by) / l2)) : 0;
+      const h = Math.hypot(x - t * bx, y - t * by) / tolM;
+      const e = points[i].ele;
+      const v = ea != null && eb != null && Number.isFinite(e) ? Math.abs(e - (ea + t * (eb - ea))) / tolEleM : 0;
+      const score = Math.max(h, v);
+      if (score > max) { max = score; k = i; }
     }
-    if (max > tolM) { garde[k] = 1; pile.push([a, k], [k, b]); }
+    if (max > 1) { garde[k] = 1; pile.push([a, k], [k, b]); }
   }
   return points.filter((_, i) => garde[i]);
 }
+
+/** Plafond de points d'un GPX publié (taille du site, issue #684). */
+const GPX_POINTS_MAX = 4000;
 
 /** Longueur d'une suite de points {lat, lon}, en mètres. */
 function longueurM(points) {
@@ -227,32 +235,61 @@ function stageToGpx(full, opts = {}) {
     .concat(climbWpts ? [climbWpts] : [])
     .join('\n');
   const tous = gpxTrackPoints(full);
-  const gardes = opts.simplifierM ? simplifier(tous, opts.simplifierM) : tous;
-  // Métadonnées (issue #684) : édition, étape, source, écart à la distance
-  // officielle ; reconstitution, pas le parcours d'époque.
+  // Simplification, tolérance doublée tant que le tracé dépasse
+  // GPX_POINTS_MAX points (taille du site publié, relecture adverse) ; la
+  // tolérance réellement appliquée est écrite dans les métadonnées.
+  let tol = opts.simplifierM || 0;
+  let gardes = tol ? simplifier(tous, tol) : tous;
+  while (tol && gardes.length > GPX_POINTS_MAX && tol < 160) {
+    tol *= 2;
+    gardes = simplifier(tous, tol);
+  }
+  // Métadonnées (issue #684) : édition, nature du tracé, écart à la
+  // distance officielle, simplification, source.
   const ed = full.edition || {};
-  const delta = Number(stage.official_distance_km) > 0 && Number(stage.generated_distance_km) > 0
-    ? ((stage.generated_distance_km - stage.official_distance_km) / stage.official_distance_km) * 100 : null;
+  const trace = full.track && full.track.router === 'trace';
+  const gen = Number(stage.generated_distance_km);
+  const off = Number(stage.official_distance_km);
+  const delta = off > 0 && gen > 0 ? ((gen - off) / off) * 100 : null;
   const fr = (n, d = 1) => Number(n).toFixed(d).replace('.', ',');
+  // Texte libre (nom d'édition, source) : borné, sans caractère de contrôle
+  // (XML 1.0 les refuse).
+  // eslint-disable-next-line no-control-regex -- retrait voulu des caractères de contrôle (XML 1.0)
+  const propre = (t, n = 300) => String(t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
   const lignes = [];
-  if (ed.name) lignes.push(`Édition : ${ed.name}${ed.year ? ` (${ed.year})` : ''}.`);
-  lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque) : ${fr(stage.generated_distance_km || 0)} km${delta != null ? `, écart à la distance officielle (${fr(stage.official_distance_km)} km) : ${delta >= 0 ? '+' : ''}${fr(delta)} %` : ''}.`);
+  if (ed.name) lignes.push(`Édition : ${propre(ed.name, 120)}${ed.year ? ` (${propre(ed.year, 10)})` : ''}.`);
+  if (trace) lignes.push('Trace enregistrée (GPS), pas un tracé reconstitué.');
+  else lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque)${gen > 0 ? ` : ${fr(gen)} km` : ''}${delta != null ? `, écart à la distance officielle (${fr(off)} km) : ${delta >= 0 ? '+' : ''}${fr(delta)} %` : ''}.`);
   if (gardes.length !== tous.length) {
     const l0 = longueurM(tous);
     const l1 = longueurM(gardes);
-    lignes.push(`Tracé simplifié pour le téléchargement : ${gardes.length} points sur ${tous.length}, écart au tracé routé de ${opts.simplifierM} m au plus, longueur ${l0 > 0 ? `${fr(((l1 - l0) / l0) * 100, 2)} %` : 'inchangée'}.`);
+    const dl = l0 > 0 ? ((l1 - l0) / l0) * 100 : 0;
+    lignes.push(`Tracé simplifié pour le téléchargement : ${gardes.length} points sur ${tous.length}, écart au tracé d'origine d'environ ${tol} m au plus à l'horizontale et 5 m en altitude, longueur ${Math.abs(dl) < 0.005 ? 'inchangée' : `${dl > 0 ? '+' : ''}${fr(dl, 2)} %`}.`);
   }
   let src = ed.source;
   try { if (typeof src === 'string') src = JSON.parse(src); } catch { src = null; }
-  if (src && typeof src.liste_etapes === 'string') lignes.push(`Liste des étapes : ${src.liste_etapes}.`);
-  const pts = gardes
+  if (src && typeof src.liste_etapes === 'string') lignes.push(`Liste des étapes : ${propre(src.liste_etapes)}.`);
+  // Un segment par portion continue : un trou (zone de confidentialité,
+  // saut de plus de 250 m) n'est pas relié par une droite.
+  const rang = new Map(tous.map((p, i) => [p, i]));
+  const segments = [[]];
+  for (let i = 0; i < gardes.length; i++) {
+    const p = gardes[i];
+    const q = gardes[i - 1];
+    // Saut dans le tracé d'origine (deux points voisins à plus de 250 m) :
+    // un nouveau segment.
+    const sautOrig = q && rang.get(p) - rang.get(q) === 1 && haversine(q, p) > 250;
+    if (sautOrig && segments[segments.length - 1].length) segments.push([]);
+    segments[segments.length - 1].push(p);
+  }
+  const pts = segments.filter((sg) => sg.length).map((sg) => `    <trkseg>\n${sg
     .map(
       (p) =>
         // <ele> omis sur un trou de couverture altimétrique (règle 10) : un
         // 0 m de repli faisait recompter un D+ fantôme à tout GPS qui relit.
         `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${Number.isFinite(p.ele) ? `<ele>${p.ele}</ele>` : ''}</trkpt>`
     )
-    .join('\n');
+    .join('\n')}\n    </trkseg>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="ÉtapeForge" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
@@ -262,9 +299,7 @@ function stageToGpx(full, opts = {}) {
 ${wpts}
   <trk>
     <name>${esc(stage.name)}</name>
-    <trkseg>
 ${pts}
-    </trkseg>
   </trk>
 </gpx>`;
 }
