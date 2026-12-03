@@ -12,7 +12,7 @@ const path = require('path');
 const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
-const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable } = require('../backend/exports');
+const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS_PUBLIQUES, loadExportable } = require('../backend/exports');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
 // (Epic 36.1, 36.2) : copie et suppression à la main.
@@ -108,7 +108,7 @@ function main() {
     offline: simulated,
     static: true,
     counts: {},
-    attributions: ATTRIBUTIONS,
+    attributions: ATTRIBUTIONS_PUBLIQUES,
   });
 
   const stages = db
@@ -244,7 +244,8 @@ function main() {
   const captures = fs.readdirSync(path.join(DIST, 'captures')).sort();
   // Amorces en fichiers, pas en scripts en ligne : la CSP du site les
   // refuserait (story 42.4).
-  write('static.js', 'window.EF_STATIC = true;\n');
+  // ef-static : masque les blocs .outil-local du site public (issue #694).
+  write('static.js', "window.EF_STATIC = true;\ndocument.documentElement.classList.add('ef-static');\n");
   write('hub.js', "document.addEventListener('DOMContentLoaded', () => EF.initChrome('accueil'));\n");
   write(
     'index.html',
@@ -274,8 +275,8 @@ function main() {
   <h1>ÉtapeForge — démo interactive</h1>
   <p class="meta-line">Générateur d'étapes du Tour de France, open source et 100 % local.
     Cette démo est <b>entièrement navigable</b> — ${simulated
-      ? 'données pré-générées avec le <b>simulateur hors-ligne</b> (tracés synthétiques, clairement étiquetés)'
-      : 'tracés routés sur le <b>vrai réseau routier</b> (OpenStreetMap) et <b>altimétrie réelle IGN</b>, pré-générés à la publication'} ;
+      ? 'données calculées à l\'avance avec le <b>simulateur hors-ligne</b> (tracés synthétiques, clairement étiquetés)'
+      : 'tracés routés sur le <b>vrai réseau routier</b> (OpenStreetMap) et <b>altimétrie réelle IGN</b>, calculés à la publication'} ;
     la création de vos propres étapes se fait dans la
     <a href="https://github.com/Opaland/Tdf-generator">version locale</a>.</p>
   <div class="hub">

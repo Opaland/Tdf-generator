@@ -189,7 +189,9 @@ test('aller-retour du tracé : une zone détectée → warn, ok global reste tru
   assert.ok(item, 'un item est créé pour la zone');
   assert.strictEqual(item.status, 'warn');
   assert.strictEqual(ok, true, 'un warn ne fait pas échouer le bloc global');
-  assert.match(item.detail, /Tour 1992 étape 10/);
+  // Issue #694 : plus d'anecdote de curation dans le message public.
+  assert.match(item.detail, /force un détour plutôt qu'un vrai passage/);
+  assert.doesNotMatch(item.detail, /Tour 1992|Buckwald/);
 });
 
 test('aller-retour du tracé : cite la côte détectée à proximité de la zone, quand il y en a une', () => {

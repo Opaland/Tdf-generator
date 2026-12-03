@@ -80,7 +80,7 @@ async function importEdition(year, { category = 'hommes', onProgress, refuseIfGe
     liste_etapes: isOffline()
       ? `fixture locale (structure Wikipédia « ${label} », CC BY-SA) — mode hors-ligne`
       : `en.wikipedia.org — « ${label} » (CC BY-SA)`,
-    points_de_passage: 'parcours curés (pipeline/data/historic_routes.json), d\'après Wikipédia / bikeraceinfo.com',
+    points_de_passage: 'parcours curés (historic_routes.json), d\'après Wikipédia / bikeraceinfo.com',
     notes,
   };
 

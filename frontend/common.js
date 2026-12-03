@@ -72,6 +72,7 @@ const EF = {
     const sources = EF.esc(st.attributions);
     return isStatic
       ? `${sources} · Site indépendant, non affilié à ASO ni au Tour de France. · ` +
+        '<a href="https://github.com/Opaland/Tdf-generator/blob/main/NOTICE.md">sources et licences</a> · ' +
         '<a href="https://github.com/Opaland/Tdf-generator">code source (MIT)</a>'
       : `${sources} · <a href="/diag.html">diagnostic APIs</a>`;
   },
@@ -205,9 +206,11 @@ const EF = {
   // tolérances acceptées ailleurs dans l'appli, ex. segments approximés) —
   // seul un vrai 'fail' change le badge, pas n'importe quelle réserve.
   stateBadge(state, checks) {
-    const labels = { done: 'générée', generating: 'génération…', error: 'erreur', draft: 'brouillon' };
+    // Site public (issue #694) : « reconstituée », le mot du lecteur.
+    const fait = typeof window !== 'undefined' && window.EF_STATIC ? 'reconstituée' : 'générée';
+    const labels = { done: fait, generating: 'génération…', error: 'erreur', draft: 'brouillon' };
     if (state === 'done' && checks && checks.ok === false) {
-      return `<span class="badge done-checkfail" title="au moins un audit qualité en échec — voir la fiche étape">générée ⚠</span>`;
+      return `<span class="badge done-checkfail" title="au moins un contrôle en échec — voir la fiche étape">${fait} ⚠</span>`;
     }
     // state vient de la base, donc aussi d'une sauvegarde réimportée : jamais
     // inséré brut (issue #486, XSS par sauvegarde forgée). Classe en liste
@@ -534,12 +537,13 @@ const EF = {
         const note = document.createElement('div');
         note.className = 'note';
         note.style.margin = '10px 20px';
+        // Ni commande ni vocabulaire d'outil sur le site public (issue #694).
         note.innerHTML =
-          `🌐 <b>Démo interactive statique</b> (GitHub Pages${st.offline
-            ? ', données simulées hors-ligne'
-            : ' — tracés routés sur OpenStreetMap, altimétrie réelle IGN, pré-générés à la publication'}). ` +
-          `La création et la génération d'étapes nécessitent la version locale : ` +
-          `<code>git clone https://github.com/Opaland/Tdf-generator && npm install && npm run demo && npm start</code>`;
+          `🌐 <b>Site public</b>${st.offline
+            ? ' (données simulées pour la démonstration)'
+            : ' — itinéraires sur OpenStreetMap et altimétrie IGN, calculés à la publication'}. ` +
+          `L'éditeur d'étapes est un outil à installer chez soi : voir le ` +
+          `<a href="https://github.com/Opaland/Tdf-generator">code source</a>.`;
         EF.insererBandeau(header, note);
       }
       footer.innerHTML = EF.footerHtml(st, !!window.EF_STATIC);

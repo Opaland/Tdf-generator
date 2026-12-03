@@ -652,6 +652,16 @@ const ATTRIBUTIONS =
   'Données historiques : Wikipédia (CC BY-SA), recoupées avec bikeraceinfo.com · ' +
   'Villages traversés : transcrits des profils du Dico du Tour (ledicodutour.com), cités par lien, images non reprises';
 
+/** Sources du site public (issue #694) : les services de calcul (routeurs,
+ * détaillés avec leurs conditions dans NOTICE.md, lié depuis le pied de page)
+ * ne sont pas du vocabulaire de lecteur. Les données et leurs licences, si. */
+const ATTRIBUTIONS_PUBLIQUES =
+  'Données : © IGN/Géoplateforme (altimétrie RGE ALTI, fonds de carte) · ' +
+  '© OpenStreetMap contributors (réseau routier des itinéraires) · ' +
+  'Altimétrie hors France : opentopodata.org (EU-DEM) · ' +
+  'Données historiques : Wikipédia (CC BY-SA), recoupées avec bikeraceinfo.com · ' +
+  'Villages traversés : transcrits des profils du Dico du Tour (ledicodutour.com), cités par lien, images non reprises';
+
 /** Page HTML autonome d'un tour : profils SVG inline + carte Leaflet (CDN) + données embarquées. */
 function tourToStandaloneHtml(editionId) {
   const db = getDb();
@@ -883,4 +893,4 @@ function standaloneCsp(html) {
   ].join('; ');
 }
 
-module.exports = { standaloneCsp, loadExportable, esc, stageToGpx, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS };
+module.exports = { standaloneCsp, loadExportable, esc, stageToGpx, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS, ATTRIBUTIONS_PUBLIQUES };

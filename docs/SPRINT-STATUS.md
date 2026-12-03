@@ -4404,6 +4404,19 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     aucune altitude dans un trou de couverture
     (règle 10) ; repli sur les échantillons sans géométrie.
 
+  - [x] 41.11f Le site public sans vocabulaire ni commandes d'outil (issue
+    #694). Critères : classe `ef-static` posée par `static.js`, blocs
+    `.outil-local` masqués (import, vignettes « mythiques » qui importaient,
+    tuiles « explorées », `npm run demo:2027`) ; bandeau public sans commande
+    d'installation ; « reconstituée » au lieu de « générée » ; « Contrôles
+    de cohérence » au lieu de « Audits qualité (checks) » ; routeur non
+    nommé sur la fiche publique ; pied de page public sans noms de routeurs
+    (`ATTRIBUTIONS_PUBLIQUES`), lien « sources et licences » vers
+    `NOTICE.md` ; messages des contrôles sans anecdote de curation (test) ;
+    « Export JSON » public devenu un téléchargement « Données (JSON) » ;
+    Archives : détail d'une édition chargé à son ouverture (requêtes de
+    données constantes, une par édition avant : 113 au catalogue).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
