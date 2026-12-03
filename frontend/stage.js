@@ -194,6 +194,23 @@ const CORRECTION_FIELDS = {
   start: ['départ', (v) => v],
   finish: ['arrivée', (v) => v],
 };
+/**
+ * Vainqueur de l'étape (issue #688), lu par l'import Wikipédia dans la
+ * source de l'étape, avec sa source citée : la page Wikipédia (en) de
+ * l'édition. Rien sans vainqueur connu, ni pour une étape d'une édition
+ * créée à la main (pas de source). `source` et `edition` peuvent venir
+ * d'une sauvegarde importée : tout est échappé, seule une année à 4
+ * chiffres entre dans l'URL.
+ */
+function vainqueurHtml(source, edition) {
+  const v = source && typeof source.vainqueur === 'string' ? source.vainqueur.trim() : '';
+  // Éditions masculines seulement : la page d'une autre catégorie a un autre titre.
+  if (!v || !edition || edition.is_custom || (edition.category && edition.category !== 'hommes') || !/^\d{4}$/.test(String(edition.year || ''))) return '';
+  const url = `https://en.wikipedia.org/wiki/${edition.year}_Tour_de_France`;
+  return `<div class="meta-line">Vainqueur de l'étape : <b>${EF.esc(v)}</b> — source : ` +
+    `<a href="${EF.esc(url)}" rel="noopener">Wikipédia (en), « ${EF.esc(String(edition.year))} Tour de France »</a> (CC BY-SA)</div>`;
+}
+
 function correctionsHtml(source) {
   const list = source && Array.isArray(source.corrections) ? source.corrections : [];
   const items = list
@@ -359,6 +376,7 @@ function renderFiche() {
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}</div>`;
   }
   reconstruction += correctionsHtml(st.source);
+  reconstruction += vainqueurHtml(st.source, FULL.edition);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
 
   // Profil 2D + profil 3D interactif (rotation à la souris, relief étirable —
@@ -983,7 +1001,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { correctionsHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.
