@@ -189,3 +189,17 @@ test('mode statique : la route du récit lit le fichier de récit de l’étape,
   const corps = src.slice(src.indexOf('async function loadRecit'), src.indexOf('async function loadRecit') + 400);
   assert.doesNotMatch(corps, /EF_STATIC/, 'loadRecit ne teste plus le mode statique');
 });
+
+// Issue #712 : page 404 propre au site, sans script, navigation publique.
+test('404.html : base du site, navigation publique relative, aucun script', () => {
+  const html = fs.readFileSync(path.join(DIST, '404.html'), 'utf8');
+  assert.match(html, /<base href="\/Tdf-generator\/">/);
+  assert.doesNotMatch(html, /<script/);
+  assert.match(html, /href="index\.html"/);
+  assert.match(html, /href="passages\.html"/);
+  assert.doesNotMatch(html.replace(/<base [^>]*>/, ''), /(href|src)="\/(?!\/)/, 'chemin absolu');
+  assert.doesNotMatch(html, /editeur|traces\.html/);
+  assert.match(html, /Content-Security-Policy/);
+  // Récits publiés par édition curée.
+  assert.ok(fs.existsSync(path.join(DIST, 'data/recits-1978.json')));
+});

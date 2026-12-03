@@ -6,7 +6,7 @@
 
 const { getDb } = require('../db');
 const { stageLabels } = require('../../pipeline/placeSearch');
-const { currentNarrative, stageDate } = require('../../pipeline/recits');
+const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
 
 /** Année et libellé (« 14 », « 12a ») d'une étape historique importée
  * d'une édition masculine, ou null. Une édition créée à la main (sans
@@ -27,7 +27,22 @@ function stageKey(db, id) {
   return { year: ed.year, key };
 }
 
+/** Récits à jour d'une édition curée, par clé d'étape (issue #712) — pour
+ * le détail d'étape d'edition.html. Un récit périmé n'est pas rendu. */
+function recitsDeLAnnee(year) {
+  const out = {};
+  for (const key of curatedKeys(year)) {
+    const n = currentNarrative(year, key);
+    if (n) out[key] = n;
+  }
+  return out;
+}
+
 module.exports = function registerRecits(app) {
+  app.get('/api/recits/:year', (req, res) => {
+    if (!/^\d{4}$/.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
+    res.json({ recits: recitsDeLAnnee(Number(req.params.year)) });
+  });
   app.get('/api/stages/:id/recit', (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id < 1) return res.status(400).json({ error: 'identifiant d\'étape invalide' });
@@ -37,3 +52,4 @@ module.exports = function registerRecits(app) {
 };
 
 module.exports.stageKey = stageKey;
+module.exports.recitsDeLAnnee = recitsDeLAnnee;
