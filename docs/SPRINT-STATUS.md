@@ -4672,6 +4672,25 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Wikipédia (import réseau, `scripts/build-stage-towns.js`), puis de
     régénérer les récits dont l'empreinte change (#672).
 
+  - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
+    #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
+    étape publiée, depuis le même export masqué que sa fiche (zones de
+    confidentialité : aucun point dans une zone, testé) ; tracé simplifié
+    par Douglas-Peucker à 10 m (écart au tracé routé ≤ 10 m, testé), le
+    nombre de points gardés et la variation de longueur écrits dans les
+    métadonnées, avec l'édition, la source de la liste des étapes et
+    l'écart à la distance officielle (« reconstitution, pas le parcours
+    d'époque ») ; la fiche statique affiche « Télécharger le GPX ». Export
+    local inchangé hors métadonnées. Taille : ≈ 45 Ko par étape sur la
+    démo hors ligne (7 étapes, 291 Ko) ; budget du site complet à relever
+    au prochain déploiement « full » (`du -sh dist` de pages.yml).
+    Relecture adverse : simplification planimétrique qui effaçait une
+    montée en ligne droite (D+ 1500 → 0) → critère d'altitude (5 m) ;
+    projection à la latitude moyenne de chaque corde ; plafond de 4000
+    points par GPX (tolérance doublée au besoin, écrite) ; trou de masquage
+    → segment coupé ; trace importée non présentée comme reconstitution ;
+    texte libre borné et sans caractère de contrôle ; lien masqué sans
+    fichier.
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

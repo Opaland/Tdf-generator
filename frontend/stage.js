@@ -640,7 +640,13 @@ function renderFiche() {
     json.href = `data/stage-${stageId}.json`;
     json.setAttribute('download', `etape-${stageId}.json`);
     json.textContent = 'Données (JSON)';
-    document.getElementById('exp-gpx').style.display = 'none';
+    // GPX publié par build-site (issue #684) : tracé simplifié, écart écrit dedans.
+    const gpx = document.getElementById('exp-gpx');
+    gpx.href = `data/etape-${stageId}.gpx`;
+    gpx.setAttribute('download', `etape-${stageId}.gpx`);
+    gpx.textContent = 'Télécharger le GPX';
+    // Pas de fichier sans échantillons (build-site, même condition) : pas de lien mort.
+    if (!FULL || !Array.isArray(FULL.samples) || !FULL.samples.length) gpx.style.display = 'none';
     document.getElementById('exp-tcx').style.display = 'none';
     document.getElementById('exp-kml').style.display = 'none';
     document.getElementById('exp-roadbook').style.display = 'none';

@@ -136,6 +136,11 @@ test('trace masquée : communes traversées et pénibilité retirées, site stat
     const txt = fs.readFileSync(path.join(dist, 'data', f), 'utf8');
     assert.doesNotMatch(txt, /Côte de chez moi|Ma commune|VilleDomicile/, f);
   }
+  // GPX publié (issue #684) : aucun point dans la zone, ni tracé ni waypoint.
+  const gpx = fs.readFileSync(path.join(dist, 'data', `etape-${traceId}.gpx`), 'utf8');
+  const pts = [...gpx.matchAll(/<(?:trkpt|wpt) lat="([-\d.]+)" lon="([-\d.]+)"/g)].map((m) => ({ lat: Number(m[1]), lon: Number(m[2]) }));
+  assert.ok(pts.length > 0, 'GPX vide');
+  assert.ok(pts.every((p) => !inZone(p, [HOME])), 'point du GPX publié dans la zone de confidentialité');
 });
 
 test('réglage illisible en base : la carte des traces est vide, les exports ne publient aucun point', async () => {

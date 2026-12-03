@@ -12,7 +12,7 @@ const path = require('path');
 const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
-const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable } = require('../backend/exports');
+const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx } = require('../backend/exports');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
 // (Epic 36.1, 36.2) : copie et suppression à la main.
@@ -22,6 +22,8 @@ const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
+// Tolérance de simplification des GPX publiés (issue #684), en mètres.
+const GPX_SIMPLIFIER_M = 10;
 
 /** Index du catalogue des côtes (issue #705), en colonnes : chaque ligne
  * est un tableau dans l'ordre de `colonnes` ; les noms d'étape et d'édition,
@@ -171,6 +173,11 @@ function main() {
     const fiche = fullWithoutHr(exportOf(s.id));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
     writeJson(`data/stage-${s.id}.json`, fiche);
+    // GPX téléchargeable (issue #684) : même export masqué (zones de
+    // confidentialité), tracé simplifié à 10 m, écart écrit dans le fichier.
+    if (fiche && Array.isArray(fiche.samples) && fiche.samples.length) {
+      write(`data/etape-${s.id}.gpx`, stageToGpx(fiche, { simplifierM: GPX_SIMPLIFIER_M }));
+    }
     const narrative = k ? currentNarrative(k.year, k.key) : null;
     if (narrative) writeJson(`data/recit-${s.id}.json`, { narrative });
   }
