@@ -46,7 +46,11 @@ function recitsDeLAnnee(year) {
  * seulement — la forme lue par edition.html, en local comme en statique. */
 function recitsEtEdition(year) {
   // Différences calculées avec l'édition précédente curée (issue #680).
-  return { recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)), comparaison: comparaison(year) };
+  // Texte rédigé à partir de ces seules différences (#680, partie 2).
+  return {
+    recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)),
+    comparaison: comparaison(year), comparaison_texte: texteCourant('comparaison', String(year)),
+  };
 }
 
 /** Histoire d'un col (issue #678), à jour seulement — la forme lue par

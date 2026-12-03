@@ -4310,6 +4310,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcription partielle qui ne parlait que des « absents » → par année,
     « nouveau » si la précédente est partielle, « absent » si la courante
     l'est ; nombres échappés.
+  - [ ] 41.9o Comparaison d'une édition à la précédente, partie 2 : texte
+    rédigé par Claude (issue #680). Critères (déclarés le 03/12/2026, avant
+    le code) : type `comparaison` dans `pipeline/textes.js` — faits tirés
+    de `comparaison(année)` seulement (listes tronquées à 10 lieux, totaux
+    gardés, étendue des deux transcriptions) ; consigne sans calcul,
+    coureur, distance totale ni raison d'un changement, transcriptions
+    partielles dites ; vérification générique et formules (« inédit »,
+    « jamais ») refusées ; `comparison_narratives.json` avec empreinte ;
+    `generate-recits.js --type comparaison` et `recits.yml` ; servi par
+    `/api/recits/:année` (`comparaison_texte`, décrit dans SCHEMA.md) ;
+    affiché en tête de la section « Par rapport à », texte seul. Échantillon
+    réel de 10 paires (plafond 1 $), relu à la main, avant tout lot.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

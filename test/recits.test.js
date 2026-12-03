@@ -428,5 +428,5 @@ test('GET /api/recits/:year : année invalide → 400 ; récits à jour seulemen
   const { recits: r } = await res.json();
   for (const [k, n] of Object.entries(r)) assert.deepStrictEqual(n, recits.currentNarrative(1978, k));
   // Récit de l'édition (#677) : null sans récit à jour.
-  assert.deepStrictEqual((await (await fetch(`${base}/api/recits/1903`)).json()), { recits: {}, edition: null, comparaison: null });
+  assert.deepStrictEqual((await (await fetch(`${base}/api/recits/1903`)).json()), { recits: {}, edition: null, comparaison: null, comparaison_texte: null });
 });

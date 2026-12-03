@@ -267,6 +267,68 @@ function comparaison(year) {
   };
 }
 
+// --- Type « comparaison » (#680, partie 2) ---------------------------------
+
+/** Lieux cités au plus par liste dans les faits d'une comparaison. */
+const MAX_LIEUX_COMPARAISON = 10;
+
+/** Faits d'une comparaison : les différences calculées par comparaison(),
+ * listes tronquées (les nombres totaux restent), étendue des deux
+ * transcriptions. null sans comparaison. */
+function comparaisonFacts(year) {
+  const c = comparaison(year);
+  if (!c) return null;
+  const t = (xs) => xs.slice(0, MAX_LIEUX_COMPARAISON);
+  const tr = (y) => {
+    const x = c.transcriptions[y];
+    return { edition: Number(y), etapes_numerotees_transcrites: x.etapes_numerotees_transcrites, etapes_numerotees_au_programme: x.etapes_numerotees_au_programme, transcription_complete: x.complete };
+  };
+  const v = c.villes_etapes;
+  const k = c.cols;
+  return {
+    edition: c.edition,
+    precedente: c.precedente,
+    transcription_edition: tr(c.edition),
+    transcription_precedente: tr(c.precedente),
+    villes_etapes: { nombre: v.nombre, nombre_precedente: v.nombre_precedente, communes_aux_deux: v.communes, nouvelles_nombre: v.nouvelles.length, nouvelles: t(v.nouvelles), absentes_nombre: v.absentes.length, absentes: t(v.absentes) },
+    cols: { nombre: k.nombre, nombre_precedente: k.nombre_precedente, communs_aux_deux: k.communs, nouveaux_nombre: k.nouveaux.length, nouveaux: t(k.nouveaux), absents_nombre: k.absents.length, absents: t(k.absents) },
+  };
+}
+
+const SYSTEM_COMPARAISON = `Tu rédiges, en français, ce qui change d'une édition du Tour de France à la précédente, pour un site d'histoire du Tour.
+Tu reçois les FAITS en JSON : les différences calculées entre les deux parcours transcrits. Ce sont les seules informations dont tu disposes.
+Règles strictes :
+- N'écris aucun nom de lieu, de personne ou d'équipe qui ne figure pas dans les faits. N'écris aucun nom de massif, de région ni de pays.
+- N'écris aucun nombre qui ne figure pas dans les faits, et recopie-le tel quel. Ne calcule rien (ni différence, ni pourcentage), n'écris aucun nombre en lettres.
+- Ne cite ni vainqueur, ni coureur, ni distance totale, ni contre-la-montre, ni sens de la boucle, ni raison d'un changement : tu ne les connais pas par les faits.
+- Les listes de lieux sont tronquées : utilise les nombres (nouvelles_nombre, absentes_nombre…) pour les totaux et ne présente pas une liste comme complète.
+- Si transcription_complete est faux pour l'une des deux éditions, dis que la comparaison porte sur des transcriptions partielles : un lieu « nouveau » ou « absent » peut figurer dans une étape non transcrite.
+- 100 à 180 mots, un ou deux paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
+
+const FORMULES_COMPARAISON = /pour la premi[eè]re fois|jamais|in[ée]dit|historique|record/i;
+
+function verifierComparaison(text, facts) {
+  const v = verifier(text, facts);
+  const m = FORMULES_COMPARAISON.exec(text);
+  const formules = m ? [m[0]] : [];
+  return { ...v, ok: v.ok && !formules.length, formules };
+}
+
+function requeteComparaison(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
+  return {
+    params: {
+      model, max_tokens: 16000, system: SYSTEM_COMPARAISON, output_config: { effort },
+      betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+    },
+    messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
+    verifier: (text) => {
+      const v = verifierComparaison(text, facts);
+      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms, ...v.formules] };
+    },
+    relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris le texte entier sans eux, en respectant toutes les règles.`,
+  };
+}
+
 const SYSTEM_EDITION = `Tu rédiges, en français, la présentation d'une édition du Tour de France pour un site d'histoire du Tour.
 Tu reçois les FAITS de l'édition en JSON : ce sont les seules informations dont tu disposes.
 Règles strictes :
@@ -412,6 +474,7 @@ const FICHIERS = {
   etape: recits.NARRATIVES_FILE,
   edition: path.join(recits.DATA_DIR, 'edition_narratives.json'),
   col: path.join(recits.DATA_DIR, 'col_narratives.json'),
+  comparaison: path.join(recits.DATA_DIR, 'comparison_narratives.json'),
 };
 
 /** Un type de texte : cibles (clés), faits, requête, libellé. Clé d'une
@@ -456,6 +519,18 @@ const TYPES = {
     clesStockees: (doc) => Object.keys(doc.narratives),
     annees: (doc) => Object.keys(doc.narratives),
   },
+  // Clé d'une comparaison : l'année de l'édition (comparée à la précédente).
+  comparaison: {
+    nom: 'comparaison avec l\'édition précédente',
+    cles: (cible) => (/^\d{4}$/.test(String(cible)) && comparaison(cible) ? [String(cible)] : []),
+    faits: (cle) => comparaisonFacts(cle),
+    requete: requeteComparaison,
+    resume: (facts) => `${facts.precedente} → ${facts.edition}, ${facts.villes_etapes.nouvelles_nombre} villes-étapes nouvelles, ${facts.cols.nouveaux_nombre} cols nouveaux`,
+    lire: (doc, cle) => doc.narratives[cle],
+    ecrire: (doc, cle, v) => { doc.narratives[cle] = v; },
+    clesStockees: (doc) => Object.keys(doc.narratives).filter((y) => /^\d{4}$/.test(y)),
+    annees: (doc) => Object.keys(doc.narratives).filter((y) => /^\d{4}$/.test(y)),
+  },
 };
 
 function lireDoc(type, file = FICHIERS[type]) {
@@ -484,4 +559,4 @@ function texteCourant(type, cle, doc = lireDoc(type)) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
-module.exports = { comparaison, editionPrecedente, cleLieu, TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
+module.exports = { comparaisonFacts, verifierComparaison, requeteComparaison, SYSTEM_COMPARAISON, comparaison, editionPrecedente, cleLieu, TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };

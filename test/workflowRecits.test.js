@@ -115,6 +115,9 @@ test('validation : refuse ce qui n\'est pas année ou année/étape, limite de 1
   assert.strictEqual(essai('col-galibier\nid', '10', '2', 'col'), false);
   assert.strictEqual(essai('Col', '10', '2', 'col'), false);
   assert.strictEqual(essai('col-galibier', '10', '2', 'etape'), false);
+  // Comparaison (#680) : des années.
+  assert.strictEqual(essai('1979 1980', '10', '2', 'comparaison'), true);
+  assert.strictEqual(essai('col-galibier', '10', '2', 'comparaison'), false);
   assert.strictEqual(essai('1978/1a 1979/22', '50'), true);
   // Récits périmés (#672) : le mot seul, rien d'autre.
   assert.strictEqual(essai('perimes', '10'), true);
@@ -173,10 +176,11 @@ test('récits payés conservés même sur échec, puis poussés sur une branche 
   const p = etape(job('pousser'), 'Pousser les récits');
   assert.match(p, /branche="recits\/lancement-\$\{GITHUB_RUN_ID\}-\$\{GITHUB_RUN_ATTEMPT\}"/);
   // Un fichier par type de texte (#677), seuls ceux qui ont changé.
-  assert.match(p, /for f in stage_narratives\.json edition_narratives\.json col_narratives\.json; do/);
+  assert.match(p, /for f in stage_narratives\.json edition_narratives\.json col_narratives\.json comparison_narratives\.json; do/);
   assert.match(p, /\n {10}git add "\$\{changes\[@\]\}"\n/);
   assert.match(garde, /edition_narratives\.json/);
   assert.match(garde, /col_narratives\.json/);
+  assert.match(garde, /comparison_narratives\.json/);
   assert.match(p, /\n {10}git push origin "\$branche"\n/);
   assert.strictEqual(CODE.match(/git (add|push)/g).length, 2, 'un seul add, un seul push');
   assert.doesNotMatch(CODE, /--force|\+refs|\bmain\b/);

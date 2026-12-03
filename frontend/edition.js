@@ -92,6 +92,25 @@ const EFEdition = {
 
   /** Récit de l'édition (issue #677), même règle que celui d'une étape :
    * texte seul, avertissement, section masquée sans récit à jour. */
+  /** Différences mises en mots par Claude (issue #680, partie 2) : texte
+   * seul (jamais innerHTML), avertissement ; null sans texte à jour. */
+  comparaisonTexteNode(doc, n) {
+    if (!n || typeof n.text !== 'string' || !n.text.trim()) return null;
+    const box = doc.createElement('div');
+    box.className = 'comparaison-texte';
+    const paras = n.text.split(/\n\s*\n/).filter((x) => x.trim()).map((para) => {
+      const pe = doc.createElement('p');
+      pe.textContent = para.trim();
+      return pe;
+    });
+    const meta = doc.createElement('p');
+    meta.className = 'meta-line';
+    meta.textContent = `Rédigé par Claude (${n.model}) à partir des seules différences calculées ci-dessous. Contrôle automatique : ` +
+      'chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+    box.replaceChildren(...paras, meta);
+    return box;
+  },
+
   remplirPresentation(doc, n) {
     const box = doc.getElementById('edition-presentation');
     if (!box) return;
@@ -295,13 +314,14 @@ if (typeof document !== 'undefined') {
     if (recits.year === year) return;
     // Objet propre à cette année : une réponse tardive d'une autre année
     // ne peut pas s'y écrire (relecture adverse #677).
-    const courant = { year, map: {}, edition: null, comparaison: null };
+    const courant = { year, map: {}, edition: null, comparaison: null, comparaisonTexte: null };
     recits = courant;
     try {
       const r = await EF.api(`/api/recits/${encodeURIComponent(year)}`);
       courant.map = r.recits || {};
       courant.edition = r.edition || null;
       courant.comparaison = r.comparaison || null;
+      courant.comparaisonTexte = r.comparaison_texte || null;
     } catch {
       // Sans récit, la section reste masquée ; nouvel essai au prochain
       // chargement de l'année (pas d'échec mis en cache).
@@ -309,11 +329,14 @@ if (typeof document !== 'undefined') {
     }
   }
 
-  function afficherComparaison(c) {
+  function afficherComparaison(c, texte) {
     const box = document.getElementById('edition-comparaison');
     const html = EFEdition.comparaisonHtml(c);
     box.innerHTML = html || '';
     box.hidden = !html;
+    // Texte rédigé par Claude (#680) : après le titre, texte seul.
+    const n = html && EFEdition.comparaisonTexteNode(document, texte);
+    if (n) box.querySelector('h2').after(n);
   }
 
   /** Récit de l'étape : texte seul (jamais innerHTML pour un texte produit
@@ -348,7 +371,7 @@ if (typeof document !== 'undefined') {
       if (page.year !== annee) return;
       showRecit(sel.value);
       EFEdition.remplirPresentation(document, recits.edition);
-      afficherComparaison(recits.comparaison);
+      afficherComparaison(recits.comparaison, recits.comparaisonTexte);
     });
     showStage(sel.value, !!(key && sel.value === key));
   }

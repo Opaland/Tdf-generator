@@ -19,9 +19,9 @@ on:
   workflow_dispatch:
     inputs:
       type:
-        description: "Type de texte : etape (récit d'étape), edition (récit d'une édition, issue #677) ou col (histoire d'un col, issue #678)"
+        description: "Type de texte : etape (récit d'étape), edition (récit d'une édition, issue #677) col (histoire d'un col, issue #678) ou comparaison (avec l'édition précédente, issue #680)"
         type: choice
-        options: [etape, edition, col]
+        options: [etape, edition, col, comparaison]
         default: etape
       cibles:
         description: "Années ou année/étape, séparées par des espaces (ex. 1978 ou 1978/1a 1978/2) ; pour un col, identifiants de fiche (ex. col-galibier) ou « cols » ; ou « perimes » : seulement les récits dont les faits ont changé"
@@ -90,8 +90,8 @@ jobs:
           if [ "$CIBLES" != perimes ] && ! [[ "$CIBLES" =~ $motif ]]; then
             echo "::error::cibles invalides (années ou année/étape, identifiants de col, séparés par des espaces, ou perimes)"; exit 1
           fi
-          if [ "$TYPE" != etape ] && [ "$TYPE" != edition ] && [ "$TYPE" != col ]; then
-            echo "::error::type invalide (etape, edition ou col)"; exit 1
+          if [ "$TYPE" != etape ] && [ "$TYPE" != edition ] && [ "$TYPE" != col ] && [ "$TYPE" != comparaison ]; then
+            echo "::error::type invalide (etape, edition, col ou comparaison)"; exit 1
           fi
           if ! [[ "$LIMITE" =~ ^[1-9][0-9]?$ ]] || (( LIMITE > 50 )); then
             echo "::error::limite invalide (entier de 1 à 50)"; exit 1
@@ -132,6 +132,7 @@ jobs:
             pipeline/data/stage_narratives.json
             pipeline/data/edition_narratives.json
             pipeline/data/col_narratives.json
+            pipeline/data/comparison_narratives.json
             journal.txt
           if-no-files-found: ignore
       - name: Résumé
@@ -170,7 +171,7 @@ jobs:
           # Un fichier par type de texte (issue #677) : seuls ceux qui ont
           # changé sont poussés.
           changes=()
-          for f in stage_narratives.json edition_narratives.json col_narratives.json; do
+          for f in stage_narratives.json edition_narratives.json col_narratives.json comparison_narratives.json; do
             if [ -f "artefact/pipeline/data/$f" ]; then
               cp "artefact/pipeline/data/$f" "pipeline/data/$f"
               if [ -n "$(git status --porcelain -- "pipeline/data/$f")" ]; then changes+=("pipeline/data/$f"); fi
