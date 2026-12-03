@@ -2,7 +2,7 @@
 
 Couleurs, espacement, composants — et pourquoi certaines duplications ne
 doivent pas être « corrigées ». Tout vit dans `frontend/style.css` (un seul
-fichier, ~200 lignes) et `frontend/common.js` (namespace `EF`) ; pas de
+fichier, environ 540 lignes) et `frontend/common.js` (namespace `EF`) ; pas de
 bibliothèque de composants, cohérent avec l'absence de framework frontend
 (voir `BRIEF.md`, « ce qu'on ne fera pas »).
 
@@ -34,6 +34,29 @@ insuffisant trouvé lors de l'audit UI/UX puis verrouillé par
   `test/contrast.test.js` — jamais mesuré lors du correctif de #18 à
   l'époque, qui ne portait que sur `--ok`/`--warn`) — 3.87:1 → **5.36:1** sur
   le fond du badge d'erreur (`#fbdcdc`), → **6.88:1** sur blanc.
+
+### Fonds d'état et neutres (issue #706)
+
+Plus aucune couleur hexadécimale hors de `:root` dans `style.css` (sauf
+`#fff`), vérifié par `test/designSystem.test.js`. Les valeurs déjà en usage
+ont été sorties de leurs règles, sans en changer aucune :
+
+| Variable | Valeur | Usage |
+|---|---|---|
+| `--warn-fond` | `#fdf0d8` | Badges « génération… », « partiel », faux plats, explorateur partiel |
+| `--ok-fond` | `#d9efe1` | Badges « générée », « sourcé », explorateur complet |
+| `--fail-fond` | `#fbdcdc` | Badges d'erreur |
+| `--neutre-fond` | `#e8e8e8` | Badge brouillon |
+| `--ligne-survol` | `#f6f1e4` | Ligne de tableau survolée ou paire |
+| `--ligne-total` | `#f3ecd9` | Ligne de total (`tfoot`) |
+| `--jaune-fond`, `--jaune-bord` | `#fdf6dd`, `#e8d48a` | Encart `.note` |
+| `--jaune-clair` | `#ffce54` | Texte du badge « hors-ligne » de la barre |
+| `--bleu-fond`, `--bleu-bord` | `#eef3fb`, `#b8cbe8` | Encart `.reconstruction` |
+| `--gris-clair`, `--gris-moyen`, `--gris-fonce` | `#eee`, `#ccc`, `#444` | Liens de la nav, barre de progression, boutons secondaires, badge « hors-ligne » |
+| `--noir-survol`, `--nav-survol` | `#333`, `#2a2a2a` | Survol des boutons sombres et de la nav |
+
+Les graphiques SVG ont leurs jetons `--chart-bg`, `--chart-axis` et
+`--chart-grid`, égaux à `EFProfile.CHART` (issue #703).
 
 **Ne pas revenir aux teintes plus vives sans faire passer
 `npm test -- test/contrast.test.js`** (ou recalculer les ratios à la main —
@@ -154,7 +177,7 @@ et après. Un nouveau composant pioche d'abord dans ces jetons.
 ## Composants
 
 - **`.card`** : conteneur blanc, bord `--bord`, rayon 10px — unité de base de
-  toute mise en page. `style="overflow-x:auto"` inline sur toute carte
+  toute mise en page. Classe `.u-ox-auto` (ou `.scrollx`) sur toute carte
   contenant un tableau qui peut dépasser en largeur (cols, comparateur,
   éditeur) — voir « Trois points de rupture mobile » plus bas pour pourquoi
   ce n'est pas toujours suffisant seul.
@@ -174,8 +197,32 @@ et après. Un nouveau composant pioche d'abord dans ces jetons.
 - **Tableaux** : trois classes selon le contexte — `table.kmtable` (analyse
   km par km, en-têtes triables), `table.stats` (cols, comparateur, sticky
   header), `table.stage-list` (liste d'étapes). Toutes bénéficient d'un
-  survol de ligne (`#f6f1e4`) pour la lisibilité, pas d'une couleur par
-  colonne.
+  survol de ligne (`--ligne-survol`) pour la lisibilité, pas d'une couleur par
+  colonne. **Alignement** (`table.stats.aligne`) : texte à gauche, colonne
+  numérique marquée `class="num"` sur son en-tête ; `EF.labelCells` recopie
+  la classe sur chaque cellule de la colonne (`.txt` force le texte à
+  gauche). Plus de règle `nth-child` par tableau (issue #706).
+- **`.tile`** (dans un conteneur `.tiles`) : vignette de lien de l'accueil,
+  titre `.t` et description `.d` ; `.tile.accent` ajoute le filet jaune des
+  entrées principales.
+- **`.swatch`** : pastille de légende 14 px (`.serre` : marge réduite ;
+  `.petit` : 10 px, bandes du profil). Sa couleur vient de son contexte
+  (classe d'état de l'explorateur, ou `style="background:…"` posé par le JS
+  pour une couleur de donnée).
+- **`.close-btn`** : bouton de fermeture d'un bloc positionné (visite
+  guidée, « Quoi de neuf ») ; la place et la taille restent propres à chaque
+  bloc (`.tour-close-btn`, `.whats-new-close`).
+- **Bouton « ? »** (`EF.aide`, issue #702) : bulle de définition tirée de
+  `EF.GLOSSAIRE`.
+- **Classes de mise en page** : les attributs `style=` des pages HTML sont
+  devenus des classes (`.u-m0`, `.u-minw280`, `.carte-h460`…, en fin de
+  `style.css`), en `!important` pour garder exactement la précédence d'un
+  style en ligne. Seul `style="display:none"` reste dans le HTML : c'est un
+  état que le JS bascule (`el.style.display = ''`).
+- **Refonte sans changement visuel** : `node scripts/compare-styles.js
+  <avant> <après>` relève styles calculés et boîtes de chaque élément de 9
+  écrans à 1280 et 375 px et doit répondre « Aucune différence » (protocole
+  de l'Epic 20).
 - **`.note`** (fond `#fdf6dd`) et **`.reconstruction`** (fond `#eef3fb`) :
   deux encarts informatifs visuellement distincts par intention — `.note`
   pour un avertissement/contexte général, `.reconstruction` spécifiquement
@@ -189,9 +236,9 @@ Trouvés et corrigés un par un en PR #24 (audit UI/UX, [#16](https://github.com
 **pas un seul breakpoint global**, parce que chacun répond à un contenu qui
 déborde à une largeur différente :
 
-- **720px** : la nav (`header.topbar`) bascule en menu ☰. Six liens + logo +
-  badge ne tiennent pas en dessous, et c'était le cas sur les 8 écrans sans
-  exception avant correctif.
+- **720px** : la nav (`header.topbar`) bascule en menu ☰. Les liens (8 sur le
+  site public, 9 en local) + logo + badge ne tiennent pas en dessous ; au-dessus,
+  `EF.fitNav` bascule aussi en menu si la ligne déborde (issue #692).
 - **640px** : le tableau de comparaison (`#cmp-table`, 3 colonnes) passe de
   colonnes à blocs empilés par métrique. Plus étroit que 720px parce qu'un
   tableau à 3 colonnes tolère un peu plus de compression qu'une nav à 6

@@ -18,10 +18,10 @@
     et placés à la main<span data-aide="itineraire"></span>. L'écart entre la distance du profil et la reconstitution routée est toujours affiché,
     même hors tolérance.<span data-aide="ecart"></span></p>
   <div class="toolbar">
-    <label class="field" style="min-width:200px;margin:0">Édition
+    <label class="field u-minw200 u-m0">Édition
       <select id="sel-year"></select>
     </label>
-    <label class="field" style="min-width:280px;margin:0">Étape
+    <label class="field u-minw280 u-m0">Étape
       <select id="sel-stage"></select>
     </label>
   </div>
@@ -35,8 +35,8 @@
   <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
     <table class="stats aligne" id="edition-stages">
       <thead><tr>
-        <th>Étape</th><th>Départ → arrivée</th><th>Profil (km)</th><th>Part contrôlée : routés pour profil (couverture)</th>
-        <th>Écart</th><th>Points placés</th>
+        <th>Étape</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th class="num">Part contrôlée : routés pour profil (couverture)</th>
+        <th class="num">Écart</th><th class="num">Points placés</th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -50,7 +50,7 @@
       <p class="meta-line" id="edition-recit-meta"></p><p class="meta-line">Méthode des récits <span data-aide="recits"></span></p>
     </section>
     <p class="meta-line" id="stage-note"></p>
-    <div id="map" style="height:460px"></div>
+    <div class="carte-h460" id="map"></div>
     <p class="meta-line">Points placés reliés par des lignes droites entre voisins placés : ce n'est pas le tracé
       de la route. Un point non placé coupe la ligne.</p>
     <h3>Profil des altitudes imprimées</h3>
@@ -58,7 +58,7 @@
     <h3>Village par village</h3>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Points de passage de l'étape (tableau défilant)">
       <table class="stats aligne" id="stage-points">
-        <thead><tr><th>km</th><th>Lieu</th><th>Type</th><th>Altitude imprimée</th><th>Placé</th></tr></thead>
+        <thead><tr><th class="num">km</th><th>Lieu</th><th>Type</th><th class="num">Altitude imprimée</th><th>Placé</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>

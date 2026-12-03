@@ -311,13 +311,6 @@ function main() {
   .chez-moi label { flex: 1 1 220px; font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
   .chez-moi input { font: inherit; padding: 10px; min-height: 44px; box-sizing: border-box; }
   .chez-moi button { min-height: 44px; }
-  .entrees, .hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 12px 0 18px; }
-  .entrees a, .hub a { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px;
-           padding: 16px; text-decoration: none; color: var(--texte); display: block; }
-  .entrees a { border-left: 4px solid var(--jaune); }
-  .entrees a:hover, .hub a:hover { background: var(--sable); }
-  .entrees .t, .hub .t { font-weight: 800; font-size: 1.05em; margin-bottom: 6px; }
-  .entrees .d, .hub .d { font-size: 0.85em; color: var(--texte2); }
   #creer-ses-etapes { margin-top: 28px; }
   #creer-ses-etapes code { display: block; overflow-wrap: anywhere; margin: 8px 0; }
   img.cap { max-width: 100%; border: 1px solid var(--bord); border-radius: 10px; margin: 8px 0; }
@@ -335,25 +328,25 @@ function main() {
     </label>
     <button type="submit">Chercher</button>
   </form>
-  <div class="entrees">
-    <a href="edition.html"><div class="t">Parcours par édition</div>
+  <div class="entrees tiles">
+    <a class="tile accent" href="edition.html"><div class="t">Parcours par édition</div>
       <div class="d">Chaque étape d'une édition, ville par ville, sur la carte et en profil</div></a>
-    <a href="col.html"><div class="t">Cols dans l'histoire</div>
+    <a class="tile accent" href="col.html"><div class="t">Cols dans l'histoire</div>
       <div class="d">Les montées du Tour, leurs passages et leurs altitudes, édition après édition</div></a>
-    <a href="passages.html"><div class="t">Passé chez moi ?</div>
+    <a class="tile accent" href="passages.html"><div class="t">Passé chez moi ?</div>
       <div class="d">Les étapes passées par une commune, ou autour de votre position</div></a>
   </div>
   <h2>Explorer aussi</h2>
-  <div class="hub">
-    ${demoStage ? `<a href="stage.html?id=${demoStage.id}"><div class="t">Fiche d'étape</div>
+  <div class="hub tiles">
+    ${demoStage ? `<a class="tile" href="stage.html?id=${demoStage.id}"><div class="t">Fiche d'étape</div>
       <div class="d">${esc(demoStage.name)} — profil, côte par côte, km par km, carte</div></a>` : ''}
-    <a href="tour.html"><div class="t">Carte globale</div>
+    <a class="tile" href="tour.html"><div class="t">Carte globale</div>
       <div class="d">Une édition entière sur une carte, avec ses statistiques</div></a>
-    <a href="cols.html"><div class="t">Catalogue des côtes</div>
+    <a class="tile" href="cols.html"><div class="t">Catalogue des côtes</div>
       <div class="d">Toutes les côtes des étapes reconstituées — tri, filtres, profils</div></a>
-    <a href="compare.html"><div class="t">Comparateur</div>
+    <a class="tile" href="compare.html"><div class="t">Comparateur</div>
       <div class="d">Deux étapes superposées, métriques côte à côte</div></a>
-    <a href="archives.html"><div class="t">Archives 1903→</div>
+    <a class="tile" href="archives.html"><div class="t">Archives 1903→</div>
       <div class="d">Distances officielles et reconstituées, sources de chaque édition</div></a>
   </div>
   <section class="card" id="creer-ses-etapes" aria-labelledby="creer-titre">
