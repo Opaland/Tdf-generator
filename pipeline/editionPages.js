@@ -64,7 +64,7 @@ function readEditions(file = DATA_FILE) {
  * placée au village éponyme (geocodeAs) n'est pas sur la route. */
 const onMap = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon) && !t.geocodeAs;
 
-function point(t) {
+function point(t, colId) {
   const note = t.note || '';
   const alt = printedAltitude(note);
   const p = {
@@ -76,7 +76,10 @@ function point(t) {
     altitude_doubtful: alt != null && ALT_DOUBTFUL.test(note),
     placed: onMap(t),
   };
-  if (t.kind === 'côte' || t.kind === 'col') p.category = printedCategory(note);
+  if (t.kind === 'côte' || t.kind === 'col') {
+    p.category = printedCategory(note);
+    if (colId) p.col_id = colId;
+  }
   if (p.placed) {
     p.lat = t.lat;
     p.lon = t.lon;
@@ -110,7 +113,7 @@ function routeCheck(rc) {
   };
 }
 
-function stage(key, s) {
+function stage(key, s, ids = null, year = null) {
   const towns = s.towns || [];
   const first = towns[0];
   const last = towns[towns.length - 1];
@@ -124,7 +127,7 @@ function stage(key, s) {
     // https seulement : le lien est rendu dans un href (relecture adverse).
     source_url: /^https:\/\/[^\s"<>]+$/.test(s.source_url || '') ? s.source_url : null,
     check: routeCheck(s.route_check),
-    points: towns.map(point),
+    points: towns.map((t, i) => point(t, ids && ids.get(`${year}/${key}/${i}`))),
   };
   if (Number.isFinite(s.circuit_km)) out.circuit_km = s.circuit_km;
   if (s.partial) out.partial = true;
@@ -138,7 +141,8 @@ function editionPage(year, editions = readEditions()) {
   const y = String(year);
   if (!YEAR_RE.test(y) || !editions[y]) return null;
   const stages = editions[y].stages || {};
-  return { year: Number(y), stages: stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k])) };
+  const ids = colIds(editions);
+  return { year: Number(y), stages: stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k], ids, Number(y))) };
 }
 
 /** Index des éditions curées : année, étapes, points, points placés,
@@ -250,6 +254,24 @@ function colKey(label) {
  * dixième de degré (ou « sans-position ») — il ne dépend pas de l'ordre des
  * éditions, que la curation de nouvelles années change. */
 function colsIndex(editions = readEditions()) {
+  return colsBuild(editions).index;
+}
+
+/** Identifiant de fiche de chaque col ou côte curé, par « année/étape/rang
+ * du point » (issue #697 : le tableau d'une étape renvoie aux fiches). */
+function colIds(editions = readEditions()) {
+  return colsBuild(editions).ids;
+}
+
+const colsCache = new WeakMap();
+function colsBuild(editions) {
+  if (colsCache.has(editions)) return colsCache.get(editions);
+  const built = colsCompute(editions);
+  colsCache.set(editions, built);
+  return built;
+}
+
+function colsCompute(editions) {
   const years = Object.keys(editions).filter((y) => YEAR_RE.test(y)).sort();
   const entries = [];
   let seq = 0;
@@ -260,7 +282,7 @@ function colsIndex(editions = readEditions()) {
         if (t.kind !== 'col' && t.kind !== 'côte') continue;
         const key = colKey(t.label);
         if (!key) continue;
-        entries.push({ y: Number(y), k, t, key, seq: seq++, hasPos: Number.isFinite(t.lat) && Number.isFinite(t.lon) });
+        entries.push({ y: Number(y), k, i: st[k].towns.indexOf(t), t, key, seq: seq++, hasPos: Number.isFinite(t.lat) && Number.isFinite(t.lon) });
       }
     }
   }
@@ -323,12 +345,14 @@ function colsIndex(editions = readEditions()) {
     return c;
   }).sort((a, b) => a._first - b._first);
   for (const c of cols) delete c._first;
+  const ids = new Map();
+  for (const g of groups) for (const e of g.items) ids.set(`${e.y}/${e.k}/${e.i}`, g.id);
   const ys = years.map(Number);
-  return { years: ys, first: FIRST_TOUR, last: ys.length ? ys[ys.length - 1] : FIRST_TOUR, no_tour: NO_TOUR, cols };
+  return { index: { years: ys, first: FIRST_TOUR, last: ys.length ? ys[ys.length - 1] : FIRST_TOUR, no_tour: NO_TOUR, cols }, ids };
 }
 
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
   stageOrder, readEditions, editionPage, editionIndex, passagesIndex, distKm, MERGE_KM,
-  colsIndex, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM,
+  colsIndex, colIds, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM,
 };

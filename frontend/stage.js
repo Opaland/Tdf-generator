@@ -286,6 +286,19 @@ function renderFiche() {
     FULL.track && !window.EF_STATIC ? `routage : ${FULL.track.router}` : null,
   ].filter(Boolean).join(' · ');
   document.getElementById('st-meta').textContent = meta;
+  // Maillage (issue #697) : la reconstitution renvoie à l'itinéraire curé.
+  const it = FULL.itineraire;
+  if (it && it.year && it.key) {
+    let p = document.getElementById('st-itineraire');
+    if (!p) {
+      p = document.createElement('p');
+      p.id = 'st-itineraire';
+      p.className = 'meta-line';
+      document.getElementById('st-meta').after(p);
+    }
+    p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
+      `Itinéraire curé de l'étape, village par village (${EF.esc(it.year)}, étape ${EF.esc(it.key)})</a>`;
+  }
 
   // Statistiques de la sortie — durée, vitesse moyenne/max (pipeline/rideStats.js) —
   // uniquement pour une trace importée avec horodatage exploitable (GPX <time> ou
@@ -443,7 +456,9 @@ function renderFiche() {
       `score ${EF.dec(c.score)} → catégorie ${EF.esc(c.category)}` +
       `${EFProfile.fietsIndex(c) != null ? ` · <span title="H² / (D × 10) + (sommet − 1000) / 1000 au-dessus de 1000 m (forme donnée par Runalyze ; le bonus d'altitude varie selon les sources)">indice FIETS ${EF.dec(EFProfile.fietsIndex(c))}</span>` : ''}` +
       `${c.irregularity_index != null ? ` · indice d'irrégularité ${EF.dec(c.irregularity_index)} (écart-type des pentes par km — un mur peut noyer dans la moyenne)` : ''}` +
-      ` · ${climbNameSourceLabel(c.name_source)} ${sourceBadge}${approxBadge}</p>`;
+      ` · ${climbNameSourceLabel(c.name_source)} ${sourceBadge}${approxBadge}` +
+      // Col nommé du parcours curé : sa fiche dans l'histoire (issue #697).
+      `${wp && wp.source === 'parcours curé' ? ` · <a href="${EF.esc(`/col.html?q=${encodeURIComponent(c.name)}`)}">histoire de ce col</a>` : ''}</p>`;
     climbsBox.appendChild(div);
   }
 

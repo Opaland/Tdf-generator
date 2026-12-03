@@ -4441,6 +4441,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     69 Ko et 2,8 s en Slow 4G, CPU ×4 (342 Ko et 8,9 s avant ; mesure unique) ; axe : 0
     violation. Test `accueilPublic.test.js` sur le site construit.
 
+  - [x] 41.11i Maillage entre étape, col et reconstitution (issue #697).
+    Critères : chaque col ou côte d'une étape curée porte l'identifiant de
+    sa fiche (`col_id`, même index que `col.html` — test sur 1965, 1978,
+    2024) et en est un lien dans « Village par village » ; chaque case
+    franchie de la frise d'un col mène à l'étape (cases portées à 24×24 px,
+    axe `target-size`) ; la fiche de reconstitution renvoie à l'itinéraire
+    curé et à l'histoire de ses cols curés ; parcours édition 1978 → étape
+    16 → col du Luitel en 2 clics depuis l'édition (Playwright, 1280 et
+    375 px ; 6 à 8 actions avant, dont une saisie).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
