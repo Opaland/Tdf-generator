@@ -4506,6 +4506,19 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     objets → ≈ 0,56 Mo en colonnes (estimé sur 5 597 lignes synthétiques).
     Temps en Slow 4G non mesuré ici (6 côtes en base locale) : à relever
     sur le site publié.
+  - [x] 41.11n Méthode et glossaire, aides contextuelles (issue #702).
+    Critères : page publique `methode.html` (lien en pied de page) couvrant
+    sources, reconstitution, itinéraire, écart et tolérance, couverture,
+    « ≈ » et « ? », point placé, catégories HC à 4, score, FIETS et récits
+    Claude, chacun avec une ancre ; source unique `EF.GLOSSAIRE` lue par la
+    page et par chaque bouton « ? » (`EF.aide`, `data-aide`) : bouton avec
+    `aria-expanded`/`aria-controls`, bulle au toucher, au clic et au
+    clavier, Échap rend le focus, lien vers la section ; plus de `title`
+    seul pour FIETS ; une seule définition de l'écart, (mesuré − référence)
+    ÷ référence, la référence nommée. Boutons hors des en-têtes de tableau
+    (masqués en vue empilée). Tests : seuils de catégorie et tolérance du
+    glossaire = ceux du pipeline ; e2e : page, bulle au toucher et au
+    clavier à 375 px, axe bulle ouverte.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

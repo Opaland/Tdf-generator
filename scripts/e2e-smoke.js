@@ -34,6 +34,12 @@ const GRACE_MS = 2000;
 // le nom de côte, devenu bouton, était illisible au survol — fond sombre du
 // survol global des boutons — sans que l'analyse de l'état initial le voie).
 const INTERACT = {
+  // Issue #702 : bulle « ? » ouverte (audit axe avec la bulle visible).
+  '/edition.html': async (page) => {
+    const b = page.locator('.aide').first();
+    await b.click();
+    await page.waitForSelector('.aide-bulle:not([hidden])', { timeout: 3000 });
+  },
   '/cols.html': async (page) => {
     const toggle = page.locator('.row-toggle').first();
     await toggle.click();
@@ -61,6 +67,7 @@ const READY = {
   '/edition.html': '#stage-points tbody tr',
   '/passages.html': '#passages-results .passage-lieu',
   '/col.html': '#col-main[data-ready="1"]',
+  '/methode.html': '#glossaire .glossaire-terme',
 };
 
 /** Port libre attribué par l'OS : jamais de collision avec un serveur déjà lancé. */
@@ -116,6 +123,7 @@ async function main() {
       '/edition.html?annee=1967',
       '/passages.html?q=Galibier',
       '/col.html?q=galibier', '/col.html?id=col-galibier',
+      '/methode.html#ecart',
     ];
 
     // E2E_CHROMIUM : navigateur déjà installé dont la version ne correspond pas
@@ -145,7 +153,7 @@ async function main() {
           if (r.url().startsWith(BASE) && r.status() >= 400) errs.push(`HTTP ${r.status()} : ${r.url().slice(BASE.length)}`);
         });
         await page.goto(BASE + url, { waitUntil: 'networkidle' });
-        const ready = READY[url.split('?')[0]];
+        const ready = READY[url.split(/[?#]/)[0]];
         try {
           await page.waitForSelector(ready, { state: 'attached', timeout: 5000 });
         } catch {
@@ -203,14 +211,14 @@ async function main() {
         // de la page en est l'équivalent accessible. Tout le reste est contrôlé.
         const audit = async (state) => {
           const axe = await new AxeBuilder({ page }).withTags(AXE_TAGS).exclude('.leaflet-marker-pane').analyze();
-          const publique = !LOCALES.has(url.split('?')[0]);
+          const publique = !LOCALES.has(url.split(/[?#]/)[0]);
           for (const v of axe.violations.filter((x) => publique || BLOCKING.has(x.impact))) {
             const where = v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ');
             errs.push(`accessibilité${state} (${v.impact}) ${v.id} : ${v.help} — ${v.nodes.length} élément(s) : ${where}`);
           }
         };
         await audit('');
-        const interact = INTERACT[url.split('?')[0]];
+        const interact = INTERACT[url.split(/[?#]/)[0]];
         if (interact) {
           try {
             await interact(page);
@@ -375,6 +383,42 @@ async function main() {
       /* eslint-enable no-undef */
       if (petit) failures.push(`stage.html rotation 1280 → 375 px\n    ${petit} texte(s) de profil sous 11 px`);
       else console.log('✔ stage.html rotation 1280 → 375 px');
+      await ctx.close();
+    }
+
+    // Issue #702 : bouton « ? » au toucher et au clavier, sur téléphone.
+    {
+      const ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true });
+      const page = await ctx.newPage();
+      const errs = [];
+      await page.goto(`${BASE}/stage.html?id=${done.id}`, { waitUntil: 'networkidle' });
+      await page.waitForSelector('.aide', { state: 'attached', timeout: 5000 }).catch(() => errs.push('aucun bouton « ? » sur la fiche d’étape'));
+      const b = page.locator('.aide').first();
+      if (await b.count()) {
+        await b.tap();
+        /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+        const etat = () => page.evaluate(() => {
+          const btn = document.querySelector('.aide');
+          const bulle = document.getElementById(btn.getAttribute('aria-controls'));
+          const r = bulle.getBoundingClientRect();
+          return { ouvert: btn.getAttribute('aria-expanded'), visible: !bulle.hidden && r.width > 0, dedans: r.left >= 0 && r.right <= innerWidth + 1, focus: document.activeElement === btn, lien: !!bulle.querySelector('a[href*="methode.html#"]') };
+        });
+        /* eslint-enable no-undef */
+        let e = await etat();
+        if (e.ouvert !== 'true' || !e.visible) errs.push('bulle non ouverte au toucher');
+        if (!e.dedans) errs.push('bulle hors de l’écran');
+        if (!e.lien) errs.push('bulle sans lien vers la méthode');
+        await page.keyboard.press('Escape');
+        e = await etat();
+        if (e.ouvert !== 'false' || e.visible) errs.push('Échap ne referme pas la bulle');
+        if (!e.focus) errs.push('focus non rendu au bouton après Échap');
+        await b.focus();
+        await page.keyboard.press('Enter');
+        e = await etat();
+        if (e.ouvert !== 'true') errs.push('bulle non ouverte au clavier');
+      }
+      if (errs.length) failures.push(`bouton « ? » (stage.html, 375 px)\n    ${errs.join('\n    ')}`);
+      else console.log('✔ bouton « ? » au toucher et au clavier');
       await ctx.close();
     }
   } finally {

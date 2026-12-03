@@ -144,7 +144,7 @@ if (typeof document !== 'undefined') {
     if (col.lat == null) {
       box.innerHTML = `<h2>Position</h2><p class="meta-line">${col.at_village
         ? 'Côte placée au village éponyme, pas sur la route : pas de position propre sur la carte.'
-        : 'Col non placé : son nom est imprimé sur le profil sans km propre, ou le lieu reste à sourcer.'}</p>`;
+        : 'Col non placé : son nom est imprimé sur le profil sans km propre, ou le lieu reste à sourcer.'}${EF.aide('place')}</p>`;
       return;
     }
     const map = L.map('map');

@@ -353,10 +353,10 @@ function renderFiche() {
   let reconstruction = '';
   if (delta != null) {
     reconstruction =
-      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b> — ` +
+      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')} — ` +
       `distance officielle ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
-      `(écart ${EF.formatDelta(delta)})</div>`;
+      `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}</div>`;
   }
   reconstruction += correctionsHtml(st.source);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
@@ -485,8 +485,9 @@ function renderFiche() {
     div.innerHTML =
       EFProfile.renderClimbSVG({ ...c }, { width: climbWidth(div), height: 300 }) +
       `<p class="meta-line">km ${EF.dec(c.start_km)} → ${EF.dec(c.end_km)} · du pied (${c.start_ele_m} m) au sommet (${c.summit_ele_m} m) · ` +
-      `score ${EF.dec(c.score)} → catégorie ${EF.esc(c.category)}` +
-      `${EFProfile.fietsIndex(c) != null ? ` · <span title="H² / (D × 10) + (sommet − 1000) / 1000 au-dessus de 1000 m (forme donnée par Runalyze ; le bonus d'altitude varie selon les sources)">indice FIETS ${EF.dec(EFProfile.fietsIndex(c))}</span>` : ''}` +
+      `score ${EF.dec(c.score)}${EF.aide('score')} → catégorie ${EF.esc(c.category)}${EF.aide('categories')}` +
+      // Définition au bouton « ? » (issue #702 : un `title` ne se lit pas au toucher).
+      `${EFProfile.fietsIndex(c) != null ? ` · indice FIETS ${EF.dec(EFProfile.fietsIndex(c))}${EF.aide('fiets')}` : ''}` +
       `${c.irregularity_index != null ? ` · indice d'irrégularité ${EF.dec(c.irregularity_index)} (écart-type des pentes par km — un mur peut noyer dans la moyenne)` : ''}` +
       ` · ${climbNameSourceLabel(c.name_source)} ${sourceBadge}${approxBadge}` +
       // Col nommé du parcours curé : sa fiche dans l'histoire (issue #697).

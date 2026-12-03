@@ -72,9 +72,77 @@ const EF = {
     const sources = EF.esc(st.attributions);
     return isStatic
       ? `${sources} · Site indépendant, non affilié à ASO ni au Tour de France. · ` +
+        '<a href="methode.html">méthode et glossaire</a> · ' +
         '<a href="https://github.com/Opaland/Tdf-generator/blob/main/NOTICE.md">sources et licences</a> · ' +
         '<a href="https://github.com/Opaland/Tdf-generator">code source (MIT)</a>'
-      : `${sources} · <a href="/diag.html">diagnostic APIs</a>`;
+      : `${sources} · <a href="/methode.html">méthode et glossaire</a> · <a href="/diag.html">diagnostic APIs</a>`;
+  },
+
+  /**
+   * Méthode et glossaire (issue #702) : source unique des définitions, lue
+   * par methode.html et par chaque bouton « ? » (EF.aide). Une seule
+   * définition par terme, en particulier de l'écart, qui en avait trois.
+   */
+  GLOSSAIRE: [
+    { id: 'sources', terme: 'Sources', def: "Liste des étapes, villes, distances et dates : Wikipédia (CC BY-SA), recoupée avec bikeraceinfo.com. Villages, cols et km de passage : transcrits à la main des profils officiels publiés (Dico du Tour, cités par lien). Fonds de carte, géocodage et altitudes : IGN Géoplateforme (RGE ALTI) en France, OpenStreetMap et EU-DEM ailleurs. Routage : BRouter, repli OSRM." },
+    { id: 'reconstitution', terme: 'Reconstitution', def: "Tracé d'une étape historique recalculé sur le réseau routier actuel entre ses villes, géocodées. Les routes ont changé depuis : la reconstitution donne l'allure de l'étape, pas le chemin exact emprunté." },
+    { id: 'itineraire', terme: 'Itinéraire village par village', def: "Points de passage imprimés sur le profil officiel d'une étape (villes, côtes, cols, km), transcrits et placés à la main sur la carte. Il est plus fidèle que la reconstitution mais pas toujours complet." },
+    { id: 'ecart', terme: 'Écart et tolérance', def: "Écart = (km mesurés sur la route − km de référence) ÷ km de référence, en %. Positif : la route est plus longue. La référence est la distance officielle de l'étape (fiche d'étape) ou, pour l'itinéraire village par village, les km imprimés sur le profil, sur la seule part contrôlée. Tolérance : ±5 %. L'écart est toujours affiché, même hors tolérance." },
+    { id: 'couverture', terme: 'Couverture', def: "Part de l'étape, en % de ses km imprimés, où l'itinéraire a pu être contrôlé par routage entre deux points placés. Une couverture faible veut dire que l'écart ne porte que sur un morceau de l'étape." },
+    { id: 'approx', terme: '« ≈ » et « ? »', def: "« ≈ » : km non imprimé sous le nom sur le profil (mesuré à l'échelle, porté par une graduation ou illisible). « ? » : altitude imprimée peu lisible." },
+    { id: 'place', terme: 'Point placé', def: "Point de l'itinéraire dont la position sur la carte a été vérifiée. Un point non placé (nom imprimé sans km propre, ou lieu encore à sourcer) reste dans la liste mais coupe la ligne sur la carte." },
+    { id: 'categories', terme: 'Catégories HC, 1 à 4', def: "Difficulté d'une côte détectée sur le profil, de 4 (la plus facile) à HC (hors catégorie), d'après son score : HC au-delà de 80, 1re au-delà de 32, 2e au-delà de 16, 3e au-delà de 6, 4e sinon. C'est une approximation du classement de l'organisateur, pas sa reconstruction." },
+    { id: 'score', terme: 'Score de côte', def: "Longueur (km) × pente moyenne (%). Plus il est élevé, plus la côte est longue et/ou raide. Il fixe la catégorie." },
+    { id: 'fiets', terme: 'Indice FIETS', def: "Autre mesure de la difficulté d'une montée : H² ÷ (D × 10), plus (sommet − 1000) ÷ 1000 au-dessus de 1000 m, avec H le dénivelé et D la distance en mètres. Forme donnée par Runalyze ; le bonus d'altitude varie selon les sources." },
+    { id: 'recits', terme: 'Récits rédigés par Claude', def: "Courts récits d'étape ou d'édition rédigés par Claude, un modèle d'IA, à partir des seuls faits du profil historique, en amont de la publication. Contrôle automatique avant publication : chaque nombre doit être un fait de même nature (km, altitude, catégorie, date) et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu. Le site n'appelle jamais Claude." },
+  ],
+  glossaire(id) {
+    return EF.GLOSSAIRE.find((g) => g.id === id) || null;
+  },
+  _aideN: 0,
+  /** Bouton « ? » d'un terme : bulle au toucher comme à la souris et au
+   * clavier (pas de `title` seul), lien vers sa section de methode.html. */
+  aide(id) {
+    const g = EF.glossaire(id);
+    if (!g) return '';
+    const n = `aide-${id}-${++EF._aideN}`;
+    return `<button type="button" class="aide" aria-expanded="false" aria-controls="${n}" aria-label="Définition : ${EF.esc(g.terme)}">?</button>` +
+      `<span class="aide-bulle" id="${n}" role="note" hidden>${EF.esc(g.def)} <a href="methode.html#${EF.esc(id)}">Méthode et glossaire</a></span>`;
+  },
+  /** Remplace chaque <span data-aide="terme"> d'une page par son bouton, et
+   * installe une fois l'ouverture des bulles (délégation : vaut aussi pour
+   * les boutons ajoutés plus tard par le JS de la page). */
+  poserAides(root) {
+    const doc = root ? root.ownerDocument || root : document;
+    for (const el of (root || doc).querySelectorAll('[data-aide]:empty')) el.innerHTML = EF.aide(el.dataset.aide);
+    if (doc._aidesActives) return;
+    doc._aidesActives = true;
+    const fermer = (sauf) => {
+      for (const b of doc.querySelectorAll('.aide[aria-expanded="true"]')) {
+        if (b === sauf) continue;
+        b.setAttribute('aria-expanded', 'false');
+        const bulle = doc.getElementById(b.getAttribute('aria-controls'));
+        if (bulle) bulle.hidden = true;
+      }
+    };
+    doc.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('.aide');
+      if (!b) { if (!e.target.closest || !e.target.closest('.aide-bulle')) fermer(); return; }
+      e.preventDefault();
+      e.stopPropagation(); // une ligne dépliable ou un en-tête triable ne réagit pas
+      const ouvrir = b.getAttribute('aria-expanded') !== 'true';
+      fermer(b);
+      b.setAttribute('aria-expanded', String(ouvrir));
+      const bulle = doc.getElementById(b.getAttribute('aria-controls'));
+      if (bulle) bulle.hidden = !ouvrir;
+    }, true);
+    doc.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const ouvert = doc.querySelector('.aide[aria-expanded="true"]');
+      if (!ouvert) return;
+      fermer();
+      ouvert.focus();
+    });
   },
 
   // Mode « démo statique » (GitHub Pages) : les lectures sont servies par des
@@ -494,6 +562,7 @@ const EF = {
 
   async initChrome(active) {
     EF.registerServiceWorker();
+    EF.poserAides();
     // La nav ne dépend d'aucun appel réseau (les liens sont statiques) — on
     // la construit et l'insère en tout premier, avant tout `await`, pour
     // qu'elle s'affiche sans attendre la vérification d'auth ni le statut
