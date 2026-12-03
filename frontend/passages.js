@@ -65,7 +65,7 @@ const EFPassages = {
 
   rowHtml(r) {
     const dist = r.distance == null ? '—' : `${String(Math.round(r.distance * 10) / 10).replace('.', ',')} km`;
-    const km = `${r.printed ? '' : '≈ '}${String(r.km).replace('.', ',')}`;
+    const km = `${r.printed ? '' : '≈ '}${EF.dec(r.km)}`;
     const href = `/edition.html?annee=${encodeURIComponent(r.year)}&etape=${encodeURIComponent(r.stage)}`;
     return `<tr><td>${EF.esc(r.label)}${r.kind && r.kind !== 'ville' ? ` <span class="meta-line">(${EF.esc(r.kind)})</span>` : ''}</td>` +
       `<td>${EF.esc(dist)}</td><td>${EF.esc(r.year)}</td>` +

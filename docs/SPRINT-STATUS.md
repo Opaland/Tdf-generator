@@ -4360,6 +4360,21 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   juste peut être rattaché au mauvais lieu, un nom sans majuscule n'est pas
   détecté.
 
+- [ ] 41.11 Refonte graphique et UX (audits lead designer et UX du
+  02/12/2026, demande de Cédric ; issues #691 à #712). Gains rapides d'abord,
+  une PR par issue, captures Playwright avant/après à 1280 et 375 px ; les
+  issues à décision (#693, #698, #707, #708) reçoivent une proposition, pas
+  de code, avant la réponse de Cédric.
+  - [x] 41.11a Tableaux lisibles et nombres formatés (issue #695).
+    Critères : aucune valeur à plus de 2 décimales à l'écran (contrôle e2e
+    sur toutes les pages, 1967 ajoutée : « 9,300000000000004 » km avant) ni
+    dans les données publiées (km du contrôle arrondis au dixième) ; texte à
+    gauche, nombres à droite en chiffres tabulaires dans les tableaux
+    publics ; sous 640 px, vue empilée avec intitulés pour les étapes de
+    l'édition, ses points de passage et le tableau de `tour.html` (aucun
+    tableau plus large que sa carte à 375 px, contrôle e2e) ; boutons de
+    ligne d'au moins 24×24 px (contrôle e2e ; 9×17 px avant).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

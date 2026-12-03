@@ -122,8 +122,46 @@ const EF = {
     return m ? `${m[3]}/${m[2]}/${m[1]}` : v;
   },
 
-  dec(v) {
-    return v == null ? v : String(v).replace('.', ',');
+  /** Nombre à virgule ; au-delà de `max` décimales (bruit de flottant,
+   * « 9,300000000000004 »), arrondi (issue #695). Une forme déjà fixée
+   * (« 12.0 », toFixed) est gardée telle quelle. */
+  dec(v, max = 2) {
+    if (v == null) return v;
+    const s = String(v);
+    const m = /^(-?\d+)\.(\d+)$/.exec(s);
+    if (m && m[2].length > max) {
+      const n = Number(s);
+      // Arrondi symétrique (−0,125 → −0,13 comme 0,125 → 0,13), décalage en
+      // notation exponentielle : 1,005 × 100 vaut 100,4999… en flottant
+      // (relecture adverse).
+      const r = Number(`${Math.round(Number(`${Math.abs(n)}e${max}`))}e-${max}`);
+      return String(Math.sign(n) * r || 0).replace('.', ',');
+    }
+    return s.replace('.', ',');
+  },
+
+  /** Intitulé de colonne sur chaque cellule (data-label), pour la vue
+   * empilée des tableaux sur téléphone (issue #695). Une cellule fusionnée
+   * (colspan) n'est pas étiquetée ; les suivantes gardent leur colonne.
+   * Rôles ARIA explicites : la vue empilée (display: block) retire sinon la
+   * sémantique de tableau aux lecteurs d'écran (relecture adverse). */
+  labelCells(table) {
+    if (!table) return;
+    const ths = [...table.querySelectorAll('thead th')];
+    const heads = ths.map((th) => th.textContent.trim());
+    if (table.setAttribute) table.setAttribute('role', 'table');
+    for (const th of ths) if (th.setAttribute) th.setAttribute('role', 'columnheader');
+    for (const tr of table.querySelectorAll('thead tr, tbody tr, tfoot tr')) {
+      if (tr.setAttribute) tr.setAttribute('role', 'row');
+      if (tr.parentNode && tr.parentNode.tagName === 'THEAD') continue;
+      let col = 0;
+      for (const td of tr.children) {
+        const span = td.colSpan || 1;
+        if (td.setAttribute) td.setAttribute('role', 'cell');
+        if (span === 1 && heads[col]) td.dataset.label = heads[col];
+        col += span;
+      }
+    }
   },
 
   esc(s) {

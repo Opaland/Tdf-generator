@@ -96,9 +96,12 @@ function routeCheck(rc) {
   const delta = Number.isFinite(rc.delta_pct)
     ? rc.delta_pct
     : Math.round(((rc.routed_km - rc.profile_km) / rc.profile_km) * 1000) / 10;
+  // Au dixième (issue #695) : une somme de km imprimés laissait du bruit de
+  // flottant dans les données publiées (« 9.300000000000004 »).
+  const r1 = (v) => Math.round(v * 10) / 10;
   return {
-    routed_km: rc.routed_km,
-    profile_km: rc.profile_km,
+    routed_km: r1(rc.routed_km),
+    profile_km: r1(rc.profile_km),
     delta_pct: delta,
     tolerance_pct: tol,
     coverage_pct: Number.isFinite(rc.coverage_pct) ? rc.coverage_pct : null,

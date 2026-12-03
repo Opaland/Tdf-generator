@@ -9,7 +9,7 @@ const EFEdition = {
   /** km d'un point : « ≈ » quand il n'est pas imprimé sous le nom. */
   kmText(p) {
     if (p.km == null) return '—';
-    const v = String(p.km).replace('.', ',');
+    const v = EF.dec(p.km);
     return p.km_printed ? v : `≈ ${v}`;
   },
 
@@ -47,10 +47,10 @@ const EFEdition = {
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
   checkText(c) {
     if (!c) return 'non contrôlée';
-    const d = String(c.delta_pct).replace('.', ',');
+    const d = EF.dec(c.delta_pct);
     const sign = c.delta_pct > 0 ? '+' : '';
     const part = c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : '';
-    return `${String(c.routed_km).replace('.', ',')} km routés pour ${String(c.profile_km).replace('.', ',')} km au profil${part} : ` +
+    return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
       `${sign}${d} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
   },
 
@@ -58,12 +58,12 @@ const EFEdition = {
   coverageText(c) {
     if (!c) return '—';
     const part = c.coverage_pct != null ? ` (${c.coverage_pct} %)` : '';
-    return `${String(c.routed_km).replace('.', ',')} pour ${String(c.profile_km).replace('.', ',')} km${part}`;
+    return `${EF.dec(c.routed_km)} pour ${EF.dec(c.profile_km)} km${part}`;
   },
 
   deltaText(c) {
     if (!c) return 'non contrôlée';
-    return `${c.delta_pct > 0 ? '+' : ''}${String(c.delta_pct).replace('.', ',')} %${c.within ? '' : ' (hors tolérance)'}`;
+    return `${c.delta_pct > 0 ? '+' : ''}${EF.dec(c.delta_pct)} %${c.within ? '' : ' (hors tolérance)'}`;
   },
 
   /** Lignes droites entre voisins placés : un point non placé coupe la
@@ -98,11 +98,11 @@ const EFEdition = {
     const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.km).toFixed(1)},${y(p.altitude_m).toFixed(1)}`).join(' ');
     const dots = pts.map((p) => `<circle cx="${x(p.km).toFixed(1)}" cy="${y(p.altitude_m).toFixed(1)}" r="3" fill="${p.altitude_doubtful ? '#a15818' : '#141414'}">` +
       `<title>${EF.esc(p.label)} — km ${EF.esc(EFEdition.kmText(p))}, ${EF.esc(EFEdition.altText(p))}</title></circle>`).join('');
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Profil des altitudes imprimées, de ${aMin} à ${aMax} m sur ${String(kmMax).replace('.', ',')} km" style="width:100%;height:auto;background:#fff">` +
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Profil des altitudes imprimées, de ${aMin} à ${aMax} m sur ${EF.dec(kmMax)} km" style="width:100%;height:auto;background:#fff">` +
       `<line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="#ddd5c2"/>` +
       `<text x="${pad.l - 6}" y="${y(aMax) + 4}" text-anchor="end" font-size="11" fill="#6b6b6b">${aMax} m</text>` +
       `<text x="${pad.l - 6}" y="${y(aMin) + 4}" text-anchor="end" font-size="11" fill="#6b6b6b">${aMin} m</text>` +
-      `<text x="${W - pad.r}" y="${H - 8}" text-anchor="end" font-size="11" fill="#6b6b6b">${String(kmMax).replace('.', ',')} km</text>` +
+      `<text x="${W - pad.r}" y="${H - 8}" text-anchor="end" font-size="11" fill="#6b6b6b">${EF.dec(kmMax)} km</text>` +
       `<path d="${line}" fill="none" stroke="#c0392b" stroke-width="2"/>${dots}</svg>`;
   },
 };
@@ -139,11 +139,12 @@ if (typeof document !== 'undefined') {
     document.querySelector('#edition-stages tbody').innerHTML = p.stages.map((s) => `<tr>
         <td><button type="button" class="row-toggle" data-key="${EF.esc(s.key)}" aria-label="Voir l'étape ${EF.esc(s.key)}">${EF.esc(s.key)}</button></td>
         <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
-        <td>${EF.esc(s.distance_km == null ? '—' : String(s.distance_km).replace('.', ','))}</td>
+        <td>${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
         <td>${EF.esc(EFEdition.coverageText(s.check))}</td>
         <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
         <td>${s.placed} / ${s.points.length}</td>
       </tr>`).join('');
+    EF.labelCells(document.getElementById('edition-stages'));
     for (const b of document.querySelectorAll('#edition-stages button[data-key]')) {
       b.addEventListener('click', () => {
         document.getElementById('sel-stage').value = b.dataset.key;
@@ -178,14 +179,15 @@ if (typeof document !== 'undefined') {
     setUrl(page.year, s.key);
     document.getElementById('stage-title').textContent = `${page.year} — ${stageLabel(s)}`;
     const src = EFEdition.sourceHtml(s.source_url);
-    const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(String(s.circuit_km).replace('.', ','))}.` : '';
-    document.getElementById('stage-check').innerHTML = `<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : String(s.distance_km).replace('.', ','))} km.` +
+    const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
+    document.getElementById('stage-check').innerHTML = `<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
       ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
     document.getElementById('stage-note').textContent = s.note ? `Note de curation : ${s.note}` : '';
     document.getElementById('stage-profile').innerHTML = EFEdition.profileSvg(s.points);
     document.querySelector('#stage-points tbody').innerHTML = s.points.map((p) => `<tr${p.placed ? '' : ' style="color:var(--texte2)"'}>
         <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EF.esc(p.label)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
+    EF.labelCells(document.getElementById('stage-points'));
     renderMap(s);
     if (scroll) document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
   }
