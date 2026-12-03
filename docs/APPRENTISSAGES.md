@@ -228,4 +228,12 @@ entrée : on la marque « absorbée par … ».
     pas dans le cache. Après avoir placé un départ ou corrigé un km, retirer
     les `non-place` sans motif écrit (pas de « non placé » ni de « règle »
     dans la note) avant de relancer le géocodeur.
+    **Précision du 03/12/2026** (1959/18) : le motif se lit dans la mention
+    « non placé : … », pas dans le seul mot « règle ». Les trois cols de
+    l'exception de la règle 4 portaient « (règle 4) » dans leur note et un
+    `non-place` posé par la première passe, faite sans départ : mon filtre
+    les a épargnés, et le Galibier et le Petit-Saint-Bernard sont restés non
+    placés jusqu'à ce que le bilan par étape les montre. Après une passe sans
+    départ, comparer la liste des non placés à celle des points que la
+    construction voulait placés.
 

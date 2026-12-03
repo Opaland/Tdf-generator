@@ -410,6 +410,11 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 03/12 : **1959 verte** à la tentative 1/10 (12 bloquants de
+      l'audit corrigés ; écarts restants en issue #713 ; règle 4 précisée
+      étendue à 1959) ; règle 4 précisée sur 1980 en PR séparée. Édition
+      prévue le 04/12 : **1958**, tentative 1/10 (source
+      `1957_1966/1958/`) ; règle 4 : 1981.
     - État au 02/12 : **1960 verte** à la tentative 1/10 (bloquants de
       l'audit corrigés ; écarts restants en issue #665) ; règle 4 précisée
       rejouée sur 1979 (PR #664, restes en issue #663). Édition prévue le
@@ -2212,6 +2217,33 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [x] Édition 1959 (routine quotidienne du 03/12/2026, tentative 1/10) :
+  aucune étape de 1959 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1959/59_<N>.jpg`) ; 22 fichiers, un par
+  étape (`59_N` = étape N, 1 à 22), md5 distincts ; même format que 1960
+  (468 px de large, km en italique sous l'axe, décimales en exposant) ; 6
+  (contre-la-montre Blain → Nantes) en hauteur (350×393) ; 21
+  (contre-la-montre Seurre → Dijon, « départ réel » à Seurre) à 400 px.
+  Critères d'acceptation : ceux de 1960 ; la règle 4 précisée ne s'étend
+  à 1959 que si le compte des km imprimés multiples de 10 et de 5 montre
+  le même motif ; clés d'étape vérifiées contre `stage_towns.json` (22
+  étapes numérotées de 1 à 22) ; départ réel de 21 à Seurre ; `npm test`
+  lancé dans le worktree avant chaque commit ; audit Mireille avant la
+  PR, écarts restants en issue.
+  Fait : 22 étapes, 560 points dont 278 placés. Les profils de 1959 laissent
+  56 % des noms sans km, et les rangées des km de 18 et 22 sont illisibles :
+  ces noms restent non placés (règle 4), sauf trois cols majeurs de 18
+  (Galibier au tunnel, Iseran, Petit-Saint-Bernard) et les arrivées mesurées
+  en fin d'axe (2, 3, 6, 18, 20, 22). Règle 4 précisée étendue à 1959
+  (3 km imprimés multiples de 10 sur 224, tous des arrivées ; 43 multiples
+  de 5) : 40 noms placés à leur graduation. Étape 18 : départ réel au col
+  du Lautaret, arrivée imprimée à Aoste. Contrôle BRouter : 13 étapes dans
+  la tolérance, 7 hors tolérance (2, 3, 11, 14, 16, 18, 21) avec leur cause
+  notée, 2 non contrôlables (15, 22). Audit Mireille : 12 bloquants corrigés
+  (règle 4 inscrite et appliquée partout, Ascq et Béliet aux villages,
+  Verfeil sans km, Chavelot au km 114, Moulineaux gardé, Martigny-Bourg,
+  causes des étapes 3, 11 et 18 réécrites, tronçons suspects notés) ;
+  restes en issue #713.
 - [x] Édition 1960 (routine quotidienne du 02/12/2026, tentative 1/10) :
   aucune étape de 1960 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1960/60_<N>.jpg`) ; 22 fichiers (`60_1`
