@@ -52,11 +52,9 @@ test('pied de page public : attribution complète et renvoi à NOTICE.md', () =>
   assert.match(EF.footerHtml({ attributions: 'x' }, true), /NOTICE\.md/);
 });
 
-test('bandeau du site public : aucune commande d’installation', () => {
+test('bandeau du site public : aucune commande d’installation (supprimé par #691)', () => {
   const src = lire('frontend/common.js');
-  const i = src.indexOf('if (window.EF_STATIC) {\n        const note');
-  assert.ok(i > 0);
-  assert.doesNotMatch(src.slice(i, i + 900), /npm (install|run)|git clone/);
+  assert.doesNotMatch(src, /npm (install|run)|git clone/);
 });
 
 test('textes déjà stockés : anecdotes et chemins internes retirés à la publication', () => {

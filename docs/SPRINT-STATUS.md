@@ -4430,6 +4430,17 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Archives : détail d'une édition chargé à son ouverture (requêtes de
     données constantes, une par édition avant : 113 au catalogue).
 
+  - [x] 41.11g L'accueil public devient l'entrée du site d'histoire (issue
+    #691). Critères : plus de « démo » dans le titre ni le h1 (« Le Tour de
+    France, étape par étape ») ; h1 et accroche dans le premier écran à
+    375 px ; champ « commune » vers `passages.html` ; trois entrées
+    (éditions, cols dans l'histoire, passé chez moi) ; « site indépendant,
+    non affilié à ASO » avant elles ; plus de bandeau d'installation sur
+    aucune page, seulement l'encart « Créer ses étapes (version locale) »
+    en bas de l'accueil, captures dans un `<details>` ; accueil mesuré à
+    69 Ko et 2,8 s en Slow 4G, CPU ×4 (342 Ko et 8,9 s avant ; mesure unique) ; axe : 0
+    violation. Test `accueilPublic.test.js` sur le site construit.
+
   - [x] 41.11h « Passé chez moi ? » lisible sur téléphone, état vide utile
     (issue #696). Critères : résultats groupés par lieu (un bloc par lieu,
     nombre de passages, distance seulement en recherche autour de soi),
