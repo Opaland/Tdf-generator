@@ -65,6 +65,12 @@ const FICHIERS = [
     cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs'] },
   },
   {
+    // Pas un JSON : hors du contrôle « chaque .json publié est décrit ».
+    nom: 'etape-<id>.gpx', motif: /^etape-\d+\.gpx$/, facultatif: true,
+    role: 'Tracé GPX téléchargeable d’une étape reconstituée (issue #684).',
+    champs: 'GPX 1.1 : points de passage (`wpt`), tracé simplifié (écart d’environ 10 m au plus à l’horizontale et 5 m en altitude, au plus 4000 points ; tolérance réellement appliquée écrite dans `metadata/desc`), un segment par portion continue ; métadonnées : édition, nature du tracé (reconstitution ou trace enregistrée), écart à la distance officielle, source de la liste des étapes.',
+  },
+  {
     nom: 'climbs.json', motif: /^climbs\.json$/,
     role: 'Catalogue des côtes détectées sur les étapes reconstituées.',
     champs: '`{ colonnes, lignes, etapes, editions }` — chaque ligne est un tableau dans l’ordre de `colonnes` ; `etapes` et `editions` donnent les noms par identifiant.',

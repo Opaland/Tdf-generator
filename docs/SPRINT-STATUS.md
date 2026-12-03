@@ -4672,6 +4672,37 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     ajoutés ; « depuis 1903 » → années transcrites lues dans les données ;
     URL absolues ; le test qui passait avec des descriptions « FAUX »
     vérifie désormais les clés et la référence de `fromM`.
+  - [ ] 41.11t Vainqueurs d'étape sourcés (issue #688). Fait : le
+    vainqueur lu par l'import Wikipédia (`source.vainqueur`) s'affiche sur
+    la fiche d'étape (site public et éditeur), avec sa source citée (page
+    Wikipédia (en) de l'édition, CC BY-SA) ; rien sans vainqueur connu, ni
+    pour une édition créée à la main ou d'une autre catégorie ; tests :
+    1er cas (1903, Maurice Garin, lu dans la page réelle), sans vainqueur,
+    étape à deux secteurs (1a/1b), échappement. Reste : le vainqueur dans
+    les faits des récits — `stage_towns.json`, d'où les faits sont tirés,
+    ne le contient pas ; l'y ajouter demande de régénérer ce fichier depuis
+    Wikipédia (import réseau, `scripts/build-stage-towns.js`), puis de
+    régénérer les récits dont l'empreinte change (#672).
+
+  - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
+    #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
+    étape publiée, depuis le même export masqué que sa fiche (zones de
+    confidentialité : aucun point dans une zone, testé) ; tracé simplifié
+    par Douglas-Peucker à 10 m (écart au tracé routé ≤ 10 m, testé), le
+    nombre de points gardés et la variation de longueur écrits dans les
+    métadonnées, avec l'édition, la source de la liste des étapes et
+    l'écart à la distance officielle (« reconstitution, pas le parcours
+    d'époque ») ; la fiche statique affiche « Télécharger le GPX ». Export
+    local inchangé hors métadonnées. Taille : ≈ 45 Ko par étape sur la
+    démo hors ligne (7 étapes, 291 Ko) ; budget du site complet à relever
+    au prochain déploiement « full » (`du -sh dist` de pages.yml).
+    Relecture adverse : simplification planimétrique qui effaçait une
+    montée en ligne droite (D+ 1500 → 0) → critère d'altitude (5 m) ;
+    projection à la latitude moyenne de chaque corde ; plafond de 4000
+    points par GPX (tolérance doublée au besoin, écrite) ; trou de masquage
+    → segment coupé ; trace importée non présentée comme reconstitution ;
+    texte libre borné et sans caractère de contrôle ; lien masqué sans
+    fichier.
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
