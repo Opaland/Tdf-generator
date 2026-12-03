@@ -197,7 +197,14 @@ if (typeof document !== 'undefined') {
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
     EF.labelCells(document.getElementById('stage-points'));
     renderMap(s);
-    if (scroll) document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
+    if (scroll) {
+      // Lien vers une étape (?etape=, issue #696) : le détail est sous le
+      // tableau ; on y va et on y place le focus (lecteurs d'écran, clavier).
+      const titre = document.getElementById('stage-title');
+      titre.setAttribute('tabindex', '-1');
+      document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
+      titre.focus({ preventScroll: true });
+    }
   }
 
   function showError(err) {
@@ -216,7 +223,7 @@ if (typeof document !== 'undefined') {
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;
     renderStats(page);
     renderStages(page);
-    showStage(sel.value, false);
+    showStage(sel.value, !!(key && sel.value === key));
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
