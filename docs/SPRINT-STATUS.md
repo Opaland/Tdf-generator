@@ -4346,8 +4346,8 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     prochains textes. Donnée curée à revoir, hors de cette story : 2026,
     étape 21, « Paris Champs-Élysées » en ville de départ. Lot des autres
     communes (1838) : en attente de décision (≈ 100 $ au coût mesuré).
-  - [ ] 41.9o Comparaison d'une édition à la précédente, partie 2 : texte
-    rédigé par Claude (issue #680). Critères (déclarés le 03/12/2026, avant
+  - [x] 41.9o Comparaison d'une édition à la précédente, partie 2 : texte
+    rédigé par Claude (issue #680, PR #751). Critères (déclarés le 03/12/2026, avant
     le code) : type `comparaison` dans `pipeline/textes.js` — faits tirés
     de `comparaison(année)` seulement (listes tronquées à 10 lieux, totaux
     gardés, étendue des deux transcriptions) ; consigne sans calcul,
