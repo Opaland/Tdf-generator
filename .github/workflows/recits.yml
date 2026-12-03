@@ -30,6 +30,10 @@ on:
         description: 'Dépense maximale du lancement, en dollars (plus de 0, 20 au plus)'
         required: true
         default: '2'
+      lot:
+        description: 'Par lot (API Message Batches, moitié prix ; attente de 5 h au plus, tous lots compris)'
+        type: boolean
+        default: false
       essai_a_blanc:
         description: 'Essai à blanc (aucun appel facturé)'
         type: boolean
@@ -50,12 +54,16 @@ defaults:
 jobs:
   rediger:
     runs-on: ubuntu-latest
+    # Lot (#674) : la passerelle attend au plus 5 h au total, tous lots
+    # compris, puis annule et lit ce qui est rédigé ; le job a de la marge.
+    timeout-minutes: 340
     permissions:
       contents: read
     env:
       CIBLES: ${{ inputs.cibles }}
       LIMITE: ${{ inputs.limite }}
       PLAFOND: ${{ inputs.plafond }}
+      LOT: ${{ inputs.lot }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -88,6 +96,8 @@ jobs:
           # « perimes » : récits dont les faits ont changé (#672).
           # shellcheck disable=SC2086 # découpage voulu : une cible par mot
           if [ "$CIBLES" = perimes ]; then set -- --perimes; else set -- $CIBLES; fi
+          # Lot (#674) : booléen du formulaire, « true » ou « false ».
+          if [ "$LOT" = true ]; then set -- "$@" --batch; fi
           node scripts/generate-recits.js "$@" --limit "$LIMITE" --plafond "$PLAFOND" --dry-run | tee journal.txt
       - name: Lancement réel (payant)
         if: ${{ !inputs.essai_a_blanc }}
@@ -99,6 +109,8 @@ jobs:
           # « perimes » : récits dont les faits ont changé (#672).
           # shellcheck disable=SC2086 # découpage voulu : une cible par mot
           if [ "$CIBLES" = perimes ]; then set -- --perimes; else set -- $CIBLES; fi
+          # Lot (#674) : booléen du formulaire, « true » ou « false ».
+          if [ "$LOT" = true ]; then set -- "$@" --batch; fi
           node scripts/generate-recits.js "$@" --limit "$LIMITE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
       - name: Conserver les récits rédigés
         if: ${{ always() && !inputs.essai_a_blanc }}
