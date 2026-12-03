@@ -4553,6 +4553,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     les réponses réelles de la Géoplateforme (« Laruns », « Pau »,
     « Tourmalet », fixtures) : pour « Laruns », le village (42,986 /
     −0,422) en premier, plus le centre communal (42,8957 / −0,4161).
+    Relecture adverse : clé de cache versionnée (le cache de 180 jours
+    resservait les anciennes suggestions) ; collectivités d'outre-mer
+    (975, 977, 978, 98x) ; catégorie IGN avant le nom (« Alpe d'Huez
+    Tourisme » n'est plus un col) ; « administratif » remplacé par la
+    catégorie suivante ; tests rendus discriminants. Vérifié dans l'éditeur
+    local (Playwright) : six suggestions distinctes pour « Laruns ».
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

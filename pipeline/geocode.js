@@ -678,15 +678,21 @@ function suggestionsGeopf(features, max = 6) {
     const estCommune = p.type === 'municipality' || cats.includes('commune');
     const commune = String(first(p.city) || (estCommune ? name : '') || '');
     const habite = cats.includes('lieu-dit habité');
+    // La catégorie IGN d'une POI prime sur le nom : « Alpe d'Huez
+    // Tourisme » est un office de tourisme, pas un col (relecture adverse).
+    const utiles = cats.filter((k) => k !== 'administratif');
     let type;
     if (estCommune) type = 'commune';
     else if (habite && commune && normName(name) === normName(commune)) type = 'bourg';
-    else if (isColQuery(label) || cats.includes('col')) type = 'col';
+    else if (cats.includes('col')) type = 'col';
     else if (cats.includes('sommet')) type = 'sommet';
-    else if (habite || p.type === 'locality') type = 'lieu-dit';
+    else if (habite) type = 'lieu-dit';
+    else if (utiles.length) type = utiles[0];
+    else if (isColQuery(label)) type = 'col';
+    else if (p.type === 'locality') type = 'lieu-dit';
     else if (p.type === 'street') type = 'rue';
     else if (p.type === 'housenumber') type = 'adresse';
-    else type = cats[0] || 'lieu';
+    else type = 'lieu';
     // label : libellé enregistré sur le point, inchangé (« Rue du Tourmalet
     // 31500 Toulouse ») ; nom : affiché, la commune venant à côté.
     items.push({ f, label, nom: String(p.name ? first(p.name) : label), name, commune, citycode, type, lat: c[1], lon: c[0] });
@@ -718,7 +724,7 @@ function suggestionsGeopf(features, max = 6) {
     vus.add(texte);
     res.push({
       label: it.label, nom: it.nom, detail, type: typeTexte, texte, lat: it.lat, lon: it.lon,
-      kind: it.type === 'col' || isColQuery(it.label) ? 'col' : 'via',
+      kind: it.type === 'col' || it.type === 'sommet' ? 'col' : 'via',
       provider: 'geopf',
     });
     if (res.length >= max) break;
@@ -745,7 +751,9 @@ async function geocodeSuggest(query) {
     const s = simGeocode(query);
     return [{ label: s.label, lat: s.lat, lon: s.lon, ele: s.ele, kind: 'via', provider: 'simulateur' }];
   }
-  const value = await geopfOrNull('geopf-suggest', { q: query }, async () => {
+  // v: 2 — format et nombre de résultats changés (issue #711) : sans nouvelle
+  // clé, le cache (180 jours) resservait les anciennes suggestions.
+  const value = await geopfOrNull('geopf-suggest', { q: query, v: 2 }, async () => {
     // 10 résultats lus, au plus 6 rendus après regroupement (issue #711).
     const url = `https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(query)}&limit=10&index=address,poi`;
     const json = await httpJson(url, { minDelayMs: 120 });

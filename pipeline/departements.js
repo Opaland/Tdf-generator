@@ -1,7 +1,8 @@
 'use strict';
 // Départements français (code INSEE → nom), pour distinguer les homonymes
-// des suggestions de lieux de l'éditeur (issue #711). Le code se lit au
-// début du code commune INSEE : deux caractères, trois outre-mer (97x).
+// des suggestions de lieux de l'éditeur (issue #711), et collectivités
+// d'outre-mer. Le code se lit au début du code commune INSEE : deux
+// caractères, trois outre-mer (97x, 98x).
 const DEPARTEMENTS = {
   '01': 'Ain', '02': 'Aisne', '03': 'Allier', '04': 'Alpes-de-Haute-Provence', '05': 'Hautes-Alpes', '06': 'Alpes-Maritimes',
   '07': 'Ardèche', '08': 'Ardennes', '09': 'Ariège', 10: 'Aube', 11: 'Aude', 12: 'Aveyron', 13: 'Bouches-du-Rhône',
@@ -18,13 +19,16 @@ const DEPARTEMENTS = {
   82: 'Tarn-et-Garonne', 83: 'Var', 84: 'Vaucluse', 85: 'Vendée', 86: 'Vienne', 87: 'Haute-Vienne', 88: 'Vosges',
   89: 'Yonne', 90: 'Territoire de Belfort', 91: 'Essonne', 92: 'Hauts-de-Seine', 93: 'Seine-Saint-Denis', 94: 'Val-de-Marne',
   95: "Val-d'Oise", 971: 'Guadeloupe', 972: 'Martinique', 973: 'Guyane', 974: 'La Réunion', 976: 'Mayotte',
+  // Collectivités d'outre-mer (code commune INSEE en 975, 977, 978, 98x).
+  975: 'Saint-Pierre-et-Miquelon', 977: 'Saint-Barthélemy', 978: 'Saint-Martin', 986: 'Wallis-et-Futuna',
+  987: 'Polynésie française', 988: 'Nouvelle-Calédonie',
 };
 
-/** Code département d'un code commune INSEE (« 64320 » → « 64 », « 97411 » → « 974 »). */
+/** Code département d'un code commune INSEE (« 64320 » → « 64 », « 97411 » → « 974 », « 98818 » → « 988 »). */
 function codeDepartement(citycode) {
   const c = String(citycode || '').toUpperCase();
   if (!/^(\d{5}|2[AB]\d{3})$/.test(c)) return null;
-  return c.startsWith('97') ? c.slice(0, 3) : c.slice(0, 2);
+  return c.startsWith('97') || c.startsWith('98') ? c.slice(0, 3) : c.slice(0, 2);
 }
 
 /** « Pyrénées-Atlantiques (64) », ou null. */
