@@ -4359,6 +4359,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   `tronque` au-delà de 20 lieux ; recherche par préfixe (« Pau » trouvait
   Paulhac) → mots entiers ; champs en trop, nom d'outil non textuel,
   identifiant de requête null ou objet, plage d'années inversée → refusés.
+- [x] 41.13 Revue de fin de routine du 03/12/2026 (diff 7fb99e7..main,
+  PR #718 à #749, agent dédié). Critères : tous les HIGH et MEDIUM
+  corrigés, LOW dans l'issue « RAF backlog 03/12 ». Résultat : aucun HIGH ;
+  MEDIUM — la note « année non transcrite » d'edition.html restait
+  affichée au-dessus de l'édition choisie ensuite → masquée au changement
+  d'année (vérifié par Playwright : 1930 puis 1980) ; LOW corrigés en
+  passant : `editionFacts` et `comparaison` partagent la même édition
+  précédente (années sans Tour), `cols-history.json` documente
+  `lat`/`lon` facultatifs et `at_village`.
 - [ ] 41.3 Reprises sans décision produit, applicables dans tous les cas
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget
