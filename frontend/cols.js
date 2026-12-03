@@ -99,6 +99,7 @@ function renderRows(from = 0) {
   document.getElementById('cols-more-wrap').hidden = reste <= 0;
   document.getElementById('cols-count').textContent = rows.length ? `${Math.min(shown, rows.length)} côtes affichées sur ${rows.length}.` : '';
   document.getElementById('cols-more').textContent = `Afficher ${Math.min(TRANCHE, reste)} de plus`;
+  EF.labelCells(document.getElementById('cols-table')); // colonnes .num (issue #706)
 }
 
 // Jeton du dernier dépliage demandé : une réponse plus ancienne (profil lent,

@@ -4542,6 +4542,24 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     menu et pied de page ; colonne « Catégorie » de col.html (catégorie
     imprimée) expliquée par la catégorie calculée → terme distinct ;
     définitions de « placé » et de la couverture alignées sur le code.
+  - [x] 41.11o Jetons du design system, composants dédoublonnés (issue
+    #706). Critères : aucune couleur hexadécimale hors de `:root` dans
+    `style.css` (sauf #fff), 16 jetons nommés pour les valeurs déjà en
+    usage ; composants uniques `.tile` (accueil, sorti du `<style>` de
+    build-site), `.swatch` (trois variantes de pastille), `.close-btn`
+    (visite guidée et « Quoi de neuf »), colonnes `.num`/`.txt` posées sur
+    l'en-tête et recopiées par `EF.labelCells` (fin des règles `nth-child`
+    par tableau) ; les 52 `style=` des HTML devenus des classes (seul l'état
+    `display:none`, basculé par le JS, reste) ; `DESIGN_SYSTEM.md` à jour ;
+    `test/designSystem.test.js`. Vérifié : `scripts/compare-styles.js`
+    (nouveau, protocole de l'Epic 20 outillé) — styles calculés et boîtes
+    de chaque élément identiques avant/après sur 9 écrans du site statique
+    et 8 de l'application locale (connexion, traces, diagnostic compris),
+    à 1280 et 375 px. Relecture adverse : curseur « grabbing » de la vue 3D
+    figé par un !important (le JS le bascule en ligne) → classe sans
+    !important, test ; outil élargi (éléments masqués, ::before, bordures
+    latérales, min-width, overflow-x, contrôle de page en erreur) ; test
+    des colonnes .num identiques aux anciennes nth-child.
   - [x] 41.11p Suggestions de lieux distinguables dans l'éditeur (issue
     #711). Critères : chaque suggestion affiche son nom, sa commune quand
     elle diffère, son département (table INSEE `pipeline/departements.js`)
@@ -4559,7 +4577,6 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Tourisme » n'est plus un col) ; « administratif » remplacé par la
     catégorie suivante ; tests rendus discriminants. Vérifié dans l'éditeur
     local (Playwright) : six suggestions distinctes pour « Laruns ».
-
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

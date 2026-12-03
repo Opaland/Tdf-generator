@@ -60,8 +60,8 @@ function drawTour(data, upTo) {
 
 function renderLegend() {
   document.getElementById('legend').innerHTML = Object.entries(EF.typeColors)
-    .map(([t, c]) => `<span><span class="sw" style="background:${c}"></span>${t}</span>`)
-    .join('') + `<span><span class="sw" style="background:#777;border:1px dashed #333"></span>transfert</span>`;
+    .map(([t, c]) => `<span><span class="swatch" style="background:${c}"></span>${t}</span>`)
+    .join('') + `<span><span class="swatch" style="background:#777;border:1px dashed #333"></span>transfert</span>`;
 }
 
 // Tableau de statistiques dense et triable (façon listes VeloViewer) + tuiles de totaux.
