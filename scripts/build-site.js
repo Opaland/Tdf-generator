@@ -19,6 +19,8 @@ const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
+const { stageKey } = require('../backend/routes/recits');
+const { currentNarrative } = require('../pipeline/recits');
 
 const ROOT = path.join(__dirname, '..');
 // ETAPEFORGE_DIST_DIR : sortie ailleurs que dist/ (tests).
@@ -123,7 +125,18 @@ function main() {
   // Site publié : jamais de fréquence cardiaque (donnée de santé, Epic 30).
   // loadExportable : une trace importée publiée sur le site statique passe par
   // les zones de confidentialité, comme ses exports (relecture adverse).
-  for (const s of stages) writeJson(`data/stage-${s.id}.json`, fullWithoutHr(exportOf(s.id)));
+  // Récit rédigé par Claude (#671) : seulement pour une étape historique
+  // curée dont le récit est à jour (mêmes conditions que la route
+  // /api/stages/:id/recit), dans son propre fichier data/recit-<id>.json :
+  // l'« Export JSON » de la fiche (data/stage-<id>.json) reste sans récit,
+  // donc jamais sans l'avertissement qui l'accompagne à l'écran. Sans récit,
+  // pas de fichier : la fiche ne montre rien (404 avalé par loadRecit).
+  for (const s of stages) {
+    writeJson(`data/stage-${s.id}.json`, fullWithoutHr(exportOf(s.id)));
+    const k = stageKey(db, s.id);
+    const narrative = k ? currentNarrative(k.year, k.key) : null;
+    if (narrative) writeJson(`data/recit-${s.id}.json`, { narrative });
+  }
 
   const editions = db
     .prepare(

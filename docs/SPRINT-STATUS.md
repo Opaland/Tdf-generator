@@ -4183,6 +4183,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `perimes` (mot seul, toujours manuel, essai à blanc par défaut) ; le
     nombre de récits périmés du dépôt est rapporté par `npm test`
     (diagnostic). Aucun lancement automatique : décision de Cédric.
+  - [x] 41.9e Récits sur le site public (issue #671). Critères : le
+    récit à jour d'une étape curée est publié dans son propre fichier
+    (`data/recit-<id>.json`, mêmes conditions que la route du serveur), et
+    seulement pour elle ; l'« Export JSON » de la fiche (`data/stage-<id>.json`)
+    reste sans récit ; la fiche statique l'affiche en texte seul, avec son
+    avertissement ; test sur une édition de test 1978/2. Fait : fichier écrit
+    par `scripts/build-site.js`, route statique du récit vers ce fichier,
+    `loadRecit` actif en mode statique ; captures à 375 et 1280 px. Relecture
+    adverse : récit d'abord joint à la fiche, donc exporté sans son
+    avertissement → fichier à part.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

@@ -683,7 +683,7 @@ function similarItemHtml(s) {
 // curée dont le récit a été vérifié contre les faits actuels. Texte seul
 // (textContent) : jamais d'innerHTML pour un texte produit par un modèle.
 async function loadRecit() {
-  if (window.EF_STATIC) return;
+  // Site statique : le récit est publié à part, data/recit-<id>.json (build-site, #671).
   try {
     const { narrative } = await EF.api(`/api/stages/${stageId}/recit`);
     if (!narrative || typeof narrative.text !== 'string') return;

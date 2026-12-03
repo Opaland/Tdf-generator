@@ -33,6 +33,11 @@ before(() => {
       const db = getDb();
       const ed = db.prepare("INSERT INTO editions (name, is_custom) VALUES ('Perso', 1)").run().lastInsertRowid;
       db.prepare('UPDATE stages SET edition_id = ?, stage_order = 1 WHERE id = ?').run(ed, id);
+      // Étape historique curée qui a un récit vérifié (1978/2, #671).
+      const { stageDate } = require(${JSON.stringify(path.join(ROOT, 'pipeline/recits'))});
+      const id2 = await importTrackAsStage(pts, { name: 'Bruxelles → Saint-Amand-les-Eaux' });
+      const ed78 = db.prepare("INSERT INTO editions (name, year, category, source, is_custom) VALUES ('Tour 1978', 1978, 'hommes', ?, 0)").run(JSON.stringify({ wikipedia: 'test' })).lastInsertRowid;
+      db.prepare('UPDATE stages SET edition_id = ?, stage_order = 2, date = ? WHERE id = ?').run(ed78, stageDate(1978, '2'), id2);
     })().catch((e) => { console.error(e); process.exit(1); });`;
   execFileSync(process.execPath, ['-e', setup], { env, stdio: 'pipe' });
   fs.writeFileSync(GUARD, `
@@ -155,4 +160,32 @@ test('mode statique : les routes d’itinéraires lisent les fichiers de data/',
     await EF.staticApi('/api/cols-history');
   } finally { globalThis.fetch = realFetch; }
   assert.deepStrictEqual(asked, ['data/itineraries.json', 'data/itinerary-1965.json', 'data/passages.json', 'data/cols-history.json']);
+});
+
+test('récits : le récit vérifié d’une étape curée est publié à part, et seulement pour elle (#671)', () => {
+  const { currentNarrative } = require('../pipeline/recits');
+  const attendu = currentNarrative(1978, '2');
+  assert.ok(attendu && attendu.text, 'récit 1978/2 à jour attendu dans stage_narratives.json');
+  const data = fs.readdirSync(path.join(DIST, 'data'));
+  const fiches = data.filter((f) => /^stage-\d+\.json$/.test(f));
+  assert.ok(fiches.length >= 2);
+  for (const f of fiches) {
+    assert.ok(!('narrative' in JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8'))), `${f} : l’export JSON ne porte pas le récit`);
+  }
+  const recits = data.filter((f) => /^recit-\d+\.json$/.test(f));
+  assert.strictEqual(recits.length, 1, 'un seul fichier de récit');
+  assert.ok(fiches.includes(recits[0].replace('recit-', 'stage-')), 'récit rattaché à une fiche publiée');
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data', recits[0]), 'utf8')), { narrative: attendu });
+});
+
+test('mode statique : la route du récit lit le fichier de récit de l’étape, et la fiche ne saute plus le récit (#671)', async () => {
+  const EF = require('../frontend/common.js');
+  const asked = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => { asked.push(String(url)); return { ok: true, json: async () => ({}) }; };
+  try { await EF.staticApi('/api/stages/12/recit'); } finally { globalThis.fetch = realFetch; }
+  assert.deepStrictEqual(asked, ['data/recit-12.json']);
+  const src = fs.readFileSync(path.join(ROOT, 'frontend/stage.js'), 'utf8');
+  const corps = src.slice(src.indexOf('async function loadRecit'), src.indexOf('async function loadRecit') + 400);
+  assert.doesNotMatch(corps, /EF_STATIC/, 'loadRecit ne teste plus le mode statique');
 });
