@@ -4577,6 +4577,22 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Tourisme » n'est plus un col) ; « administratif » remplacé par la
     catégorie suivante ; tests rendus discriminants. Vérifié dans l'éditeur
     local (Playwright) : six suggestions distinctes pour « Laruns ».
+  - [x] 41.11q Comparateur : choisir une étape sans liste de 2423 options
+    (issue #710). Critères : chaque sélecteur est groupé par édition
+    (`optgroup`, éditions récentes d'abord, traces personnelles en tête) et
+    précédé d'une recherche (nom, ville, année ; sans accents ni casse) ;
+    sans `?b=`, l'étape B est la plus proche de A (départs et arrivées, dans
+    un sens ou l'autre ; liste des étapes enrichie de `start_lat/lon`,
+    `end_lat/lon`, premier et dernier point placés) ; sans `?a=`, A est la
+    première étape de l'édition la plus récente (plus 1903 étapes 1 et 2).
+    Tests des fonctions pures (groupes, filtre, échappement, proximité,
+    extrémités) ; vérifié dans le navigateur à 375 px (une trace près de
+    Pau n'a plus « Lyon → Marseille » en B). Relecture adverse : un filtre
+    sans résultat puis effacé changeait l'étape choisie → dernier choix
+    gardé par côté ; sélecteurs remplis avant le chargement du tracé de A
+    (« Recherche de l'étape la plus proche… ») ; coordonnées jamais
+    données pour une trace importée, même avec des points de passage
+    (domicile possible, test d'API).
   - [x] 41.11r Données lisibles par les assistants (issue #686).
     Critères : `build-site` publie `llms.txt` (ce qu'est le site, licence
     et attributions d'après NOTICE.md, mention ASO, liste des fichiers de
@@ -4595,7 +4611,6 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     ajoutés ; « depuis 1903 » → années transcrites lues dans les données ;
     URL absolues ; le test qui passait avec des descriptions « FAUX »
     vérifie désormais les clés et la référence de `fromM`.
-
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
