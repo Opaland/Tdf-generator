@@ -153,17 +153,25 @@ test('itinéraires curés publiés : index et une page par édition', () => {
 
 // Issue #705 : index des côtes léger, profils par étape lus au dépliage.
 test('catalogue des côtes : index sans profils, profils dans un fichier par étape', () => {
-  const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'data/climbs.json'), 'utf8'));
+  const brut = JSON.parse(fs.readFileSync(path.join(DIST, 'data/climbs.json'), 'utf8'));
+  assert.ok(!Array.isArray(brut) && Array.isArray(brut.lignes), 'index en colonnes attendu');
+  const EF = require('../frontend/common.js');
+  const idx = EF.climbsIndex(brut);
   assert.ok(idx.length >= 1, 'côte du socle absente de l’index');
+  assert.ok(!JSON.stringify(brut).includes('km_blocks') && !JSON.stringify(brut).includes('"ele1"'), 'profil resté dans l’index');
   for (const c of idx) {
-    assert.ok(!('km_blocks' in c), 'profil resté dans l’index');
     assert.deepStrictEqual(Object.keys(c).sort(), ['avg_gradient', 'category', 'edition_id', 'edition_name', 'id', 'length_km', 'max_gradient', 'name', 'score', 'stage_id', 'stage_name', 'summit_ele_m']);
+    assert.ok(typeof c.stage_name === 'string' && c.stage_name, 'nom d’étape perdu');
     const prof = JSON.parse(fs.readFileSync(path.join(DIST, `data/climbs-stage-${c.stage_id}.json`), 'utf8'));
     assert.ok(Array.isArray(prof[c.id]), `profil de la côte ${c.id} absent`);
   }
   const socle = idx.find((c) => c.name === 'Côte socle');
   const prof = JSON.parse(fs.readFileSync(path.join(DIST, `data/climbs-stage-${socle.stage_id}.json`), 'utf8'));
   assert.deepStrictEqual(prof[socle.id].map((b) => b.ele1), [330, 350]);
+  assert.strictEqual(socle.edition_name, 'Perso');
+  // Liste du serveur local : rendue telle quelle ; donnée illisible : vide.
+  assert.deepStrictEqual(EF.climbsIndex([{ id: 1 }]), [{ id: 1 }]);
+  assert.deepStrictEqual(EF.climbsIndex(null), []);
 });
 
 test('mode statique : les routes d’itinéraires lisent les fichiers de data/', async () => {

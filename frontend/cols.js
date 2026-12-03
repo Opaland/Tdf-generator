@@ -134,7 +134,7 @@ async function toggle(tr) {
 document.addEventListener('DOMContentLoaded', async () => {
   await EF.initChrome('cols');
   const [climbs, editions] = await Promise.all([EF.api('/api/climbs'), EF.api('/api/editions')]);
-  ALL = climbs;
+  ALL = EF.climbsIndex(climbs);
   const sel = document.getElementById('f-edition');
   for (const e of editions) {
     const o = document.createElement('option');

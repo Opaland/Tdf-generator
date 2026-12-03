@@ -113,6 +113,22 @@ const EF = {
     return res.json();
   },
 
+  /** Catalogue des côtes : liste d'objets (serveur local) ou index en
+   * colonnes du site statique (issue #705, scripts/build-site.js). */
+  climbsIndex(data) {
+    if (Array.isArray(data)) return data;
+    if (!data || !Array.isArray(data.colonnes) || !Array.isArray(data.lignes)) return [];
+    const etapes = data.etapes || {};
+    const editions = data.editions || {};
+    return data.lignes.map((l) => {
+      const c = {};
+      data.colonnes.forEach((k, i) => { c[k] = l[i]; });
+      c.stage_name = etapes[c.stage_id] ?? null;
+      c.edition_name = c.edition_id != null ? editions[c.edition_id] ?? null : null;
+      return c;
+    });
+  },
+
   // Nombre affiché à la française : virgule décimale (revue globale du
   // 19/10/2026 : « 460.3 km » côtoyait « 12,3 km »). Pas de séparateur de
   // milliers, pour ne pas changer les entiers (« 1275 m »). null/undefined :
