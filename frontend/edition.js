@@ -402,7 +402,13 @@ if (typeof document !== 'undefined') {
       note.style.display = '';
     }
     sel.value = year;
-    sel.addEventListener('change', () => loadYear(sel.value, null));
+    sel.addEventListener('change', () => {
+      // La note d'une année non transcrite ne vaut que pour l'année
+      // demandée (revue de fin de routine du 03/12 : elle restait affichée
+      // au-dessus de l'édition choisie ensuite).
+      document.getElementById('annee-absente').style.display = 'none';
+      loadYear(sel.value, null);
+    });
     document.getElementById('sel-stage').addEventListener('change', (ev) => showStage(ev.target.value, false));
     await loadYear(year, EF.qs('etape'));
   });

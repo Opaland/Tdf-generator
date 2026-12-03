@@ -201,7 +201,9 @@ function editionFacts(year) {
   };
   // Comparaison factuelle avec l'édition précédente, si elle est curée : ce
   // qui n'était pas dans SA transcription, dont l'étendue est donnée.
-  const prec = String(Number(y) - 1);
+  // Même « édition précédente » que la comparaison (années sans Tour
+  // sautées ; revue de fin de routine du 03/12).
+  const prec = String(editionPrecedente(y));
   if (recits.curatedKeys(prec).length) {
     const dp = decompte(prec);
     const avant = new Set(villesEtapes(prec).map(base));

@@ -4260,7 +4260,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     factuels, transcriptions partielles signalées, rien d'inventé repéré ;
     199 à 255 mots. Lot complet : en attente de décision (67 éditions,
     ≈ 5 $ au coût mesuré).
-  - [ ] 41.9l Histoire de chaque col (issue #678). Critères (déclarés le
+  - [x] 41.9l Histoire de chaque col (issue #678, PR #747). Critères (déclarés le
     03/12/2026, avant le code) : type `col` dans `pipeline/textes.js` —
     faits tirés de l'index des cols (`cols-history`) seulement, pour les
     cols d'au moins 3 passages (éditions et étapes des passages, premier et
@@ -4291,7 +4291,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     1670 m imprimés pour le Télégraphe de 1964 à 1974 (1570 m ailleurs).
     Lot des 232 autres cols : en attente de décision (≈ 15 $ au coût
     mesuré, ≈ 7,5 $ par lot).
-  - [ ] 41.9m Comparaison d'une édition à la précédente, partie 1 sans LLM
+  - [x] 41.9m Comparaison d'une édition à la précédente, partie 1 sans LLM (PR #748)
     (issue #680). Critères (déclarés le 03/12/2026, avant le code) :
     `comparaison(année)` dans `pipeline/textes.js` — édition précédente du
     Tour (années sans Tour sautées), les deux curées, sinon null ;
@@ -4310,7 +4310,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcription partielle qui ne parlait que des « absents » → par année,
     « nouveau » si la précédente est partielle, « absent » si la courante
     l'est ; nombres échappés.
-  - [ ] 41.9n « Le Tour chez moi », texte par commune (issue #679).
+  - [x] 41.9n « Le Tour chez moi », texte par commune (issue #679, PR #750).
     Critères (déclarés le 03/12/2026, avant le code) : type `commune`
     dans `pipeline/textes.js` — identifiant de lieu stable (nom en ASCII,
     position au centième de degré pour les homonymes) ; villes (ni cols,
@@ -4346,8 +4346,8 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     prochains textes. Donnée curée à revoir, hors de cette story : 2026,
     étape 21, « Paris Champs-Élysées » en ville de départ. Lot des autres
     communes (1838) : en attente de décision (≈ 100 $ au coût mesuré).
-  - [ ] 41.9o Comparaison d'une édition à la précédente, partie 2 : texte
-    rédigé par Claude (issue #680). Critères (déclarés le 03/12/2026, avant
+  - [x] 41.9o Comparaison d'une édition à la précédente, partie 2 : texte
+    rédigé par Claude (issue #680, PR #751). Critères (déclarés le 03/12/2026, avant
     le code) : type `comparaison` dans `pipeline/textes.js` — faits tirés
     de `comparaison(année)` seulement (listes tronquées à 10 lieux, totaux
     gardés, étendue des deux transcriptions) ; consigne sans calcul,
@@ -4405,7 +4405,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   accepté par le lien (refusé, testé) ; attributions communes à toutes
   les pages (dit dans NOTICE) ; test d'image contournable (remplacé par
   la liste blanche) ; commentaire déplacé.
-- [ ] 41.12 Serveur MCP local (issue #687). Critères (déclarés le
+- [x] 41.12 Serveur MCP local (issue #687, PR #749). Critères (déclarés le
   03/12/2026, avant le code) : `scripts/mcp-server.js`, `npm run mcp`,
   JSON-RPC 2.0 sur stdio sans dépendance (initialize, ping, tools/list,
   tools/call ; notification sans réponse ; erreurs -32700/-32600/-32601/
@@ -4422,6 +4422,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   `tronque` au-delà de 20 lieux ; recherche par préfixe (« Pau » trouvait
   Paulhac) → mots entiers ; champs en trop, nom d'outil non textuel,
   identifiant de requête null ou objet, plage d'années inversée → refusés.
+- [x] 41.13 Revue de fin de routine du 03/12/2026 (diff 7fb99e7..main,
+  PR #718 à #749, agent dédié). Critères : tous les HIGH et MEDIUM
+  corrigés, LOW dans l'issue « RAF backlog 03/12 ». Résultat : aucun HIGH ;
+  MEDIUM — la note « année non transcrite » d'edition.html restait
+  affichée au-dessus de l'édition choisie ensuite → masquée au changement
+  d'année (vérifié par Playwright : 1930 puis 1980) ; LOW corrigés en
+  passant : `editionFacts` et `comparaison` partagent la même édition
+  précédente (années sans Tour), `cols-history.json` documente
+  `lat`/`lon` facultatifs et `at_village`.
 - [ ] 41.3 Reprises sans décision produit, applicables dans tous les cas
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget
