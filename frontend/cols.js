@@ -78,8 +78,10 @@ function render() {
     if (!c.km_blocks || !c.km_blocks.length) return;
     const exp = document.createElement('tr');
     exp.className = 'climb-expand';
-    exp.innerHTML = `<td colspan="9">${EFProfile.renderClimbSVG(c, { width: 1000, height: 260 })}</td>`;
+    exp.innerHTML = '<td colspan="9"></td>';
     tr.after(exp);
+    // Largeur réelle de la cellule : 1 unité = 1 px, texte lisible (#703).
+    exp.firstChild.innerHTML = EFProfile.renderClimbSVG(c, { width: EFProfile.responsiveWidth(exp.firstChild.clientWidth - (parseFloat(getComputedStyle(exp.firstChild).paddingLeft) || 0) - (parseFloat(getComputedStyle(exp.firstChild).paddingRight) || 0), 1000), height: 260 });
     btn.setAttribute('aria-expanded', 'true');
   };
   tbody.querySelectorAll('tr[data-i]').forEach((tr) => {

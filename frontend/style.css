@@ -3,6 +3,10 @@
    "a l'air" assez sombre. Toute retouche de ces trois variables doit
    repasser par ce test avant d'être considérée correcte. */
 :root {
+  /* Graphiques SVG (issue #703) : mêmes valeurs que EFProfile.CHART. */
+  --chart-bg: #faf6ec;
+  --chart-axis: #5f5134;
+  --chart-grid: #e8dfc9;
   --jaune: #ffd320;
   --noir: #141414;
   /* Anneau de focus (issue #709) : ≥ 3:1 sur --fond, --carte et --sable
