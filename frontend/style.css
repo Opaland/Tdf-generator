@@ -505,7 +505,8 @@ code, a.url { overflow-wrap: anywhere; }
 .carte-h360 { height: 360px !important; }
 .carte-h460 { height: 460px !important; }
 .carte-h560 { height: 560px !important; }
-.ruban-3d { cursor: grab !important; user-select: none !important; }
+/* Sans !important : stage.js bascule le curseur en ligne (grab ↔ grabbing). */
+.ruban-3d { cursor: grab; user-select: none; }
 /* Connexion et import de traces */
 .login-boite { max-width: 420px !important; margin: 60px auto !important; }
 .login-logo { display: inline-block !important; background: var(--noir) !important; color: var(--jaune) !important; padding: 4px 14px !important; border-radius: var(--radius-md) !important; }

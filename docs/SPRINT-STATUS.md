@@ -4538,7 +4538,11 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (nouveau, protocole de l'Epic 20 outillé) — styles calculés et boîtes
     de chaque élément identiques avant/après sur 9 écrans du site statique
     et 8 de l'application locale (connexion, traces, diagnostic compris),
-    à 1280 et 375 px.
+    à 1280 et 375 px. Relecture adverse : curseur « grabbing » de la vue 3D
+    figé par un !important (le JS le bascule en ligne) → classe sans
+    !important, test ; outil élargi (éléments masqués, ::before, bordures
+    latérales, min-width, overflow-x, contrôle de page en erreur) ; test
+    des colonnes .num identiques aux anciennes nth-child.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
