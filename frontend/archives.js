@@ -291,7 +291,7 @@ async function runLoadEditions() {
         </div>
         <div class="scrollx" tabindex="0" role="region" aria-label="Étapes de ${EF.esc(e.name || 'l’édition')} (tableau défilant)">
           <table class="stage-list">
-            <thead><tr><th>Étape</th><th>Date</th><th>Type</th><th>Dist. officielle</th><th>Reconstitution</th><th>État</th><th></th></tr></thead>
+            <thead><tr><th>Étape</th><th>Date</th><th>Type</th><th>Dist. officielle</th><th>Reconstitution</th><th>État</th><th><span class="sr-only">Actions</span></th></tr></thead>
             <tbody>${full.stages.map(stageRow).join('')}</tbody>
           </table>
         </div>

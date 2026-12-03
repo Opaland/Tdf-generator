@@ -5,6 +5,9 @@
 :root {
   --jaune: #ffd320;
   --noir: #141414;
+  /* Anneau de focus (issue #709) : ≥ 3:1 sur --fond, --carte et --sable
+     (le jaune n'y faisait que 1,35:1) ; jaune sur la barre noire. */
+  --focus: #1f3a93;
   --sable: #ead9b0;
   --fond: #faf7f0;
   --carte: #ffffff;
@@ -47,9 +50,21 @@ body {
    souris, pour ne pas ajouter un halo permanent sur chaque bouton cliqué. */
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--jaune);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+header.topbar :focus-visible { outline-color: var(--jaune); }
+/* Lien d'évitement (WCAG 2.4.1, issue #709) : premier Tab de chaque page,
+   caché tant qu'il n'a pas le focus. */
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 3000;
+  background: var(--carte); color: var(--texte); padding: 10px 14px;
+  border-radius: var(--radius-md); font-weight: 700; text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 8px; }
+/* <main> ne reçoit le focus que par le lien d'évitement (tabindex=-1) : pas
+   de cadre autour de toute la page. */
+main[tabindex="-1"]:focus, main[tabindex="-1"]:focus-visible { outline: none; }
 header.topbar {
   background: var(--noir);
   color: var(--jaune);
@@ -149,6 +164,9 @@ details > :not(summary) { margin-left: 2px; }
    carte/table le pattern déjà posé pour #cmp-table (PR #24), qui masquait
    la deuxième moitié d'une comparaison sans qu'aucun indice ne le montre. */
 .scrollx {
+  /* Contient les éléments en position absolue (.sr-only dans un en-tête de
+     colonne, issue #709) : sinon ils élargissent la page. */
+  position: relative;
   overflow-x: auto;
   background:
     linear-gradient(to right, var(--carte) 30%, rgba(255,255,255,0)),
