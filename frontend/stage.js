@@ -174,10 +174,12 @@ function profileStrips() {
 /** Légende des bandes, sous le profil : couleur = texte, jamais seule. */
 function profileLegendHtml(strips) {
   const sw = (c) => `<span aria-hidden="true" style="display:inline-block;width:10px;height:10px;background:${c};margin:0 3px 0 8px;vertical-align:middle"></span>`;
-  const parts = [];
-  if (strips.some((s) => s.label === 'Rev.')) parts.push('Bande « Rev. » :' + Object.values(SURFACE_STRIP).map((v) => `${sw(v.color)}${EF.esc(v.label)}`).join(''));
-  if (strips.some((s) => s.label === 'FC')) parts.push(`Bande « FC » (FC max ${Number(profileHrMax)} bpm) :` + HR_ZONES.map((z, i) => `${sw(HR_STRIP_COLORS[i])}${EF.esc(z.name)}`).join(''));
-  return parts.length ? `<p class="meta-line">${parts.join('<br>')}</p>` : '';
+  // Pente : fond teinté sous la courbe (issue #703 — couleurs sans légende).
+  const PENTES = ['< 5 %', '5–8 %', '8–10 %', '> 10 %'];
+  const parts = ['Pente :' + EFProfile.GRAD_COLORS.map((g, i) => `<span style="white-space:nowrap">${sw(g.color)}${PENTES[i]}</span>`).join(' ')];
+  if ((strips || []).some((s) => s.label === 'Rev.')) parts.push('Bande « Rev. » :' + Object.values(SURFACE_STRIP).map((v) => `${sw(v.color)}${EF.esc(v.label)}`).join(''));
+  if ((strips || []).some((s) => s.label === 'FC')) parts.push(`Bande « FC » (FC max ${Number(profileHrMax)} bpm) :` + HR_ZONES.map((z, i) => `${sw(HR_STRIP_COLORS[i])}${EF.esc(z.name)}`).join(''));
+  return `<p class="meta-line">${parts.join('<br>')}</p>`;
 }
 
 // Données officielles corrigées à l'import (Epic 33.19) : la valeur
@@ -225,7 +227,32 @@ function drawProfile(payload, { onlyIfResized = false } = {}) {
 let resizeTimer = null;
 function onResize() {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (FULL) drawProfile(toPayload(FULL), { onlyIfResized: true }); }, 200);
+  resizeTimer = setTimeout(() => {
+    if (!FULL) return;
+    drawProfile(toPayload(FULL), { onlyIfResized: true });
+    redrawClimbs();
+  }, 200);
+}
+
+/** Largeur du profil d'une côte : intérieur de sa carte (issue #703). */
+function climbWidth(div) {
+  const cs = getComputedStyle(div);
+  const inner = div.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  return EFProfile.responsiveWidth(inner, 1040);
+}
+
+/** Rotation d'écran : les profils de côte suivent la nouvelle largeur
+ * (relecture adverse #703 : dessinés une seule fois, texte à ~3 px après
+ * un passage paysage → portrait). */
+function redrawClimbs() {
+  for (const div of document.querySelectorAll('#climbs .climb-card[data-ci]')) {
+    const c = FULL.climbs[Number(div.dataset.ci)];
+    const svg = div.querySelector(':scope > svg');
+    if (!c || !svg) continue;
+    const width = climbWidth(div);
+    if (svg.viewBox.baseVal.width === width) continue;
+    svg.outerHTML = EFProfile.renderClimbSVG({ ...c }, { width, height: 300 });
+  }
 }
 
 function setupProfileMapHover(payload, map) {
@@ -422,9 +449,10 @@ function renderFiche() {
   // Côte par côte.
   const climbsBox = document.getElementById('climbs');
   climbsBox.innerHTML = FULL.climbs.length ? '' : '<p class="meta-line">Aucune côte détectée (seuil : ≥ 1,5 km à ≥ 3 %).</p>';
-  for (const c of FULL.climbs) {
+  for (const [ci, c] of FULL.climbs.entries()) {
     const div = document.createElement('div');
     div.className = 'card climb-card';
+    div.dataset.ci = String(ci);
     // Badge de confiance (backlog #10, section D, "lié à A") : seulement pour
     // un waypoint issu d'une reconstruction historique (source « parcours
     // curé » / « wikipedia ») — une étape éditeur/GPX n'a pas ce concept de
@@ -450,8 +478,10 @@ function renderFiche() {
     const approxBadge = overlapping
       ? `<span class="badge partial-badge" title="${EF.esc(overlapping.reason)} — pente max non fiable sur ce tronçon (interpolation en ligne droite, pas la route réelle)">segment approximé</span>`
       : '';
+    // Largeur intérieure de la carte (padding déduit) : 1 unité = 1 px (#703).
+    climbsBox.appendChild(div);
     div.innerHTML =
-      EFProfile.renderClimbSVG({ ...c }, { width: 1040, height: 300 }) +
+      EFProfile.renderClimbSVG({ ...c }, { width: climbWidth(div), height: 300 }) +
       `<p class="meta-line">km ${EF.dec(c.start_km)} → ${EF.dec(c.end_km)} · du pied (${c.start_ele_m} m) au sommet (${c.summit_ele_m} m) · ` +
       `score ${EF.dec(c.score)} → catégorie ${EF.esc(c.category)}` +
       `${EFProfile.fietsIndex(c) != null ? ` · <span title="H² / (D × 10) + (sommet − 1000) / 1000 au-dessus de 1000 m (forme donnée par Runalyze ; le bonus d'altitude varie selon les sources)">indice FIETS ${EF.dec(EFProfile.fietsIndex(c))}</span>` : ''}` +
@@ -459,7 +489,6 @@ function renderFiche() {
       ` · ${climbNameSourceLabel(c.name_source)} ${sourceBadge}${approxBadge}` +
       // Col nommé du parcours curé : sa fiche dans l'histoire (issue #697).
       `${wp && wp.source === 'parcours curé' ? ` · <a href="${EF.esc(`/col.html?q=${encodeURIComponent(c.name)}`)}">histoire de ce col</a>` : ''}</p>`;
-    climbsBox.appendChild(div);
   }
 
   // Faux-plats : longues portions à 1-3 % (sous le seuil de détection des

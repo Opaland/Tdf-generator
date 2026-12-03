@@ -4459,6 +4459,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     curé et à l'histoire de ses cols curés ; parcours édition 1978 → étape
     16 → col du Luitel en 2 clics depuis l'édition (Playwright, 1280 et
     375 px ; 6 à 8 actions avant, dont une saisie).
+  - [x] 41.11k Graphiques lisibles sur téléphone et en bureau (issue #703).
+    Critères : le viewBox du profil 2D et des profils de côte suit la
+    largeur intérieure réelle du conteneur (1 unité = 1 px, plancher 280) ;
+    aucun texte de profil sous 11 px rendus à 375 et 1280 px (mesuré avant :
+    6,1 px au profil, 2,6 px aux côtes à 375 px) ; aucune étiquette de
+    sommet n'en recouvre une autre (oblique, sinon omise : le repère reste) ;
+    titre de côte raccourci avec « … » et texte complet en `<title>` ;
+    légende de la teinte de pente (< 5 % · 5–8 % · 8–10 % · > 10 %) sous le
+    profil ; axes en `#5f5134` (≥ 4,5:1 sur le fond et sur blanc), jetons
+    `--chart-*` égaux à `EFProfile.CHART` ; contrôles e2e (texte ≥ 11 px,
+    chevauchements en rectangles orientés) sur `stage.html` aux deux
+    largeurs et après rotation 1280 → 375 px ; comparateur à la largeur
+    intérieure, graduations à 11. Relecture adverse : noms de cols proches
+    omis à tort (boîte englobante d'oblique) corrigé par un test exact,
+    pose des cols les plus durs d'abord, nom omis gardé en infobulle du
+    repère ; profils de côte redessinés au redimensionnement. Non couvert :
+    la vue 3D (`renderRibbon3D`, largeur fixe 1080) — reste à faire.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

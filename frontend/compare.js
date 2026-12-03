@@ -84,7 +84,7 @@ function overlaySVG(fa, fb, axis, alignStart, W = 1080) {
   for (let e = eMin; e <= eMax; e += step) {
     grid +=
       `<line x1="${M.l}" y1="${y(e).toFixed(1)}" x2="${W - M.r}" y2="${y(e).toFixed(1)}" stroke="#ddd" stroke-width="0.6" stroke-dasharray="3 4"/>` +
-      `<text x="${M.l - 6}" y="${(y(e) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#888">${alignStart && e > 0 ? '+' : ''}${e}</text>`;
+      `<text x="${M.l - 6}" y="${(y(e) + 3).toFixed(1)}" text-anchor="end" font-size="11" fill="#5f5134">${alignStart && e > 0 ? '+' : ''}${e}</text>`;
   }
   let axisTicks = '';
   const tickStep = axis === 'pct' ? 10 : EFProfile.niceStep(maxLen / 1000) * 1000;
@@ -92,7 +92,7 @@ function overlaySVG(fa, fb, axis, alignStart, W = 1080) {
     const xx = M.l + (d / maxLen) * (W - M.l - M.r);
     axisTicks +=
       `<line x1="${xx.toFixed(1)}" y1="${y(eMin)}" x2="${xx.toFixed(1)}" y2="${y(eMin) + 5}" stroke="#888"/>` +
-      `<text x="${xx.toFixed(1)}" y="${y(eMin) + 17}" text-anchor="middle" font-size="10" fill="#666">${axis === 'pct' ? d + ' %' : EF.dec(d / 1000)}</text>`;
+      `<text x="${xx.toFixed(1)}" y="${y(eMin) + 17}" text-anchor="middle" font-size="11" fill="#5f5134">${axis === 'pct' ? d + ' %' : EF.dec(d / 1000)}</text>`;
   }
 
   const marker = (f, pts, len, color) =>
@@ -129,8 +129,8 @@ function overlaySVG(fa, fb, axis, alignStart, W = 1080) {
     <rect x="${M.l}" y="8" width="12" height="12" fill="${COLOR_A}"/><text x="${M.l + 17}" y="18" font-size="11.5">${legend(fa.stage.name, legendRoom.a)}</text>
     <rect x="${narrow ? M.l : M.l + 330}" y="${narrow ? 26 : 8}" width="12" height="12" fill="${COLOR_B}"/><text x="${narrow ? M.l + 17 : M.l + 347}" y="${narrow ? 36 : 18}" font-size="11.5">${legend(fb.stage.name, legendRoom.b)}</text>
     ${alignStart ? (narrow
-      ? `<text x="${M.l}" y="52" font-size="10.5" fill="#666" font-style="italic">altitudes de départ alignées (dénivelé depuis le départ)</text>`
-      : `<text x="${W - M.r}" y="18" text-anchor="end" font-size="10.5" fill="#666" font-style="italic">altitudes de départ alignées — axe = dénivelé depuis le départ, pas l'altitude réelle</text>`) : ''}
+      ? `<text x="${M.l}" y="52" font-size="11" fill="#5f5134" font-style="italic">altitudes de départ alignées (dénivelé depuis le départ)</text>`
+      : `<text x="${W - M.r}" y="18" text-anchor="end" font-size="11" fill="#5f5134" font-style="italic">altitudes de départ alignées — axe = dénivelé depuis le départ, pas l'altitude réelle</text>`) : ''}
   </svg>`;
 }
 
@@ -187,7 +187,8 @@ async function update() {
       return;
     }
     box.innerHTML = overlaySVG(fa, fb, document.getElementById('sel-axis').value, document.getElementById('align-start').checked,
-      EFProfile.responsiveWidth(box.clientWidth, 1080));
+      // Largeur intérieure (padding de la carte déduit) : 1 unité = 1 px (#703).
+      EFProfile.responsiveWidth(box.clientWidth - (parseFloat(getComputedStyle(box).paddingLeft) || 0) - (parseFloat(getComputedStyle(box).paddingRight) || 0), 1080));
     metricRows(fa, fb);
   } catch (err) {
     if (seq === updateSeq) box.innerHTML = `<p class="meta-line">Erreur : ${EF.esc(err.message)}</p>`;

@@ -41,6 +41,14 @@
   // motif, pas une nouvelle couleur inventée. Vérifié par calcul :
   // #333333 sur #f08c00 = 5.09:1, #333333 sur #54d854 (cat.4) = 6.82:1.
   const CAT_TEXT = { HC: '#ffffff', 1: '#ffffff', 2: '#333333', 3: '#333333', 4: '#333333' };
+  /** Couleurs des graphiques (issue #703), mêmes valeurs que les jetons
+   * --chart-* de style.css (test/contrast.test.js). */
+  const CHART = { bg: '#faf6ec', axis: '#5f5134', grid: '#e8dfc9' };
+  /** Taille minimale du texte, en unités du viewBox — qui suit la largeur
+   * réelle du conteneur (1 unité = 1 px, responsiveWidth) : 11 px rendus. */
+  const FS_MIN = 11;
+  const fz = (n, mini) => (mini ? n : Math.max(n, FS_MIN));
+
   const GRAD_COLORS = [
     { max: 5, color: '#f7d154', text: '#333' },   // < 5 %
     { max: 8, color: '#f08c00', text: '#333' },   // 5–8 %
@@ -105,12 +113,13 @@
    * Largeur du viewBox d'un graphique pleine largeur, d'après la largeur
    * réelle de son conteneur (revue globale du 19/10/2026) : un viewBox fixe
    * de 1080 réduit à 330 px en mobile ramenait le texte à environ 3 px. Le
-   * viewBox suit l'écran (×1,2 : texte à environ 85 % de sa taille
-   * nominale) entre 420 et `max`. Conteneur absent ou invisible : `max`.
+   * viewBox prend la largeur réelle (1 unité = 1 px, issue #703 : le texte
+   * de 11 unités est rendu à 11 px), entre 280 et `max`. Conteneur absent
+   * ou invisible : `max`.
    */
   function responsiveWidth(clientWidth, max) {
     if (!(clientWidth > 0)) return max;
-    return Math.max(420, Math.min(max, Math.round(clientWidth * 1.2)));
+    return Math.max(280, Math.min(max, Math.round(clientWidth)));
   }
 
   function niceStep(rangeKm) {
@@ -224,7 +233,7 @@
       for (let e = eMin; e <= eMax; e += step) {
         grid +=
           `<line x1="${M.l}" y1="${y(e).toFixed(1)}" x2="${W - M.r}" y2="${y(e).toFixed(1)}" stroke="#d8cdb4" stroke-width="0.6" stroke-dasharray="3 4"/>` +
-          `<text x="${M.l - 6}" y="${(y(e) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#8a7a58">${e}</text>`;
+          `<text x="${M.l - 6}" y="${(y(e) + 3).toFixed(1)}" text-anchor="end" font-size="${fz(10, mini)}" fill="${CHART.axis}">${e}</text>`;
       }
     }
 
@@ -256,7 +265,7 @@
     for (let km = 0; km <= totalM / 1000; km += stepKm) {
       const xx = x(km * 1000);
       band += `<line x1="${xx.toFixed(1)}" y1="${bandY}" x2="${xx.toFixed(1)}" y2="${bandY + bandH}" stroke="#a08300" stroke-width="0.7"/>`;
-      if (!mini) band += `<text x="${xx.toFixed(1)}" y="${bandY + bandH + 12}" text-anchor="middle" font-size="10" fill="#555">${km}</text>`;
+      if (!mini) band += `<text x="${xx.toFixed(1)}" y="${bandY + bandH + 12}" text-anchor="middle" font-size="${fz(10, mini)}" fill="#555">${km}</text>`;
     }
 
     // Bandes d'information au pied du profil (backlog 34.6) : revêtement,
@@ -278,7 +287,7 @@
         }
         // Libellé dans la marge gauche : sous les graduations km, il ne
         // croise plus celles d'altitude.
-        strips += `<text x="${M.l - 4}" y="${(sy + SH - 0.5).toFixed(1)}" text-anchor="end" font-size="8" font-weight="bold" fill="#333">${esc(label)}</text>`;
+        strips += `<text x="${M.l - 4}" y="${(sy + SH - 0.5).toFixed(1)}" text-anchor="end" font-size="${fz(8, mini)}" font-weight="bold" fill="#333">${esc(label)}</text>`;
         k++;
       }
     }
@@ -352,7 +361,41 @@
         if (kept.some((k) => Math.abs(x(k.m) - x(l.m)) < 26 && l.priority < 3)) continue;
         kept.push(l);
       }
-      const ch = 10.5 * 0.58;
+      const ch = fz(10.5, mini) * 0.58;
+      // Étiquettes déjà posées, en rectangles orientés (issue #703 : deux
+      // étiquettes ne se recouvrent jamais). Une boîte englobante droite
+      // d'une oblique est bien plus large qu'elle : deux obliques parallèles
+      // et voisines s'y « recouvraient » et le 2e nom disparaissait
+      // (relecture adverse). Test exact par axes séparateurs.
+      const poses = [];
+      const TILT = (38 * Math.PI) / 180;
+      const boite = (f, xx, yy) => {
+        const w = Array.from(f.text).length * ch;
+        const h = fz(10.5, mini);
+        const [ox, oy] = [f.align === 'left' ? xx - 3 - w : xx + 3, yy - 13];
+        // u : sens de lecture ; v : vers le haut des lettres.
+        const [u, v] = f.align === 'tilt'
+          ? [[Math.cos(TILT), -Math.sin(TILT)], [-Math.sin(TILT), -Math.cos(TILT)]]
+          : [[1, 0], [0, -1]];
+        const pt = (a, b) => [ox + u[0] * a + v[0] * b, oy + u[1] * a + v[1] * b];
+        return [pt(0, -0.25 * h), pt(w, -0.25 * h), pt(w, 0.85 * h), pt(0, 0.85 * h)];
+      };
+      const separes = (p, q) => {
+        for (const poly of [p, q]) {
+          for (let i = 0; i < poly.length; i++) {
+            const [a, b] = [poly[i], poly[(i + 1) % poly.length]];
+            const n = [b[1] - a[1], a[0] - b[0]];
+            const proj = (pp) => pp.map((c) => c[0] * n[0] + c[1] * n[1]);
+            const [pa, qa] = [proj(p), proj(q)];
+            if (Math.max(...pa) <= Math.min(...qa) + 0.5 || Math.max(...qa) <= Math.min(...pa) + 0.5) return true;
+          }
+        }
+        return false;
+      };
+      const touche = (b) => poses.some((q) => !separes(b, q));
+      // Ordre de pose : cols les plus durs d'abord (un HC ne cède pas sa
+      // place à une 4e catégorie posée plus à gauche).
+      kept.sort((a, b) => b.priority - a.priority || (CAT_RANK[b.cat] || 0) - (CAT_RANK[a.cat] || 0) || a.m - b.m);
       for (const l of kept) {
         const xx = x(l.m);
         const yy = y(l.e);
@@ -374,36 +417,43 @@
           });
           if (clash) fit = fitLabel(l.text, xx, ay, W, { noFlat: true });
         }
+        let b = boite(fit, xx, yy);
+        if (touche(b) && fit.align !== 'tilt') {
+          fit = fitLabel(l.text, xx, yy - 13, W, { noFlat: true });
+          b = boite(fit, xx, yy);
+        }
+        const omis = touche(b);
+        if (!omis) poses.push(b);
         const pos = fit.align === 'tilt'
           ? `transform="translate(${(xx + 3).toFixed(1)} ${(yy - 13).toFixed(1)}) rotate(-38)"`
           : fit.align === 'right'
             ? `x="${(xx + 3).toFixed(1)}" y="${(yy - 13).toFixed(1)}"`
             : `x="${(xx - 3).toFixed(1)}" y="${(yy - 13).toFixed(1)}" text-anchor="end"`;
         ann +=
-          `<line x1="${xx.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${xx.toFixed(1)}" y2="${(yy - 10).toFixed(1)}" stroke="#666" stroke-width="0.8"/>` +
-          `<text ${pos} font-size="10.5" fill="#333">${fit.text !== l.text ? `<title>${esc(l.text)}</title>` : ''}${esc(fit.text)}</text>`;
+          `<line x1="${xx.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${xx.toFixed(1)}" y2="${(yy - 10).toFixed(1)}" stroke="#666" stroke-width="0.8">${omis ? `<title>${esc(l.text)}</title>` : ''}</line>` +
+          (omis ? '' : `<text class="som" ${pos} font-size="${fz(10.5, mini)}" fill="#333">${fit.text !== l.text ? `<title>${esc(l.text)}</title>` : ''}${esc(fit.text)}</text>`);
         if (l.cat) {
           const { color: cc, text: tc } = catStyle(l.cat);
           ann +=
-            `<circle cx="${xx.toFixed(1)}" cy="${(yy - 6).toFixed(1)}" r="8" fill="${cc}" stroke="#fff" stroke-width="1.2"/>` +
-            `<text x="${xx.toFixed(1)}" y="${(yy - 2.6).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="bold" fill="${tc}">${esc(l.cat)}</text>`;
+            `<circle cx="${xx.toFixed(1)}" cy="${(yy - 6).toFixed(1)}" r="${mini ? 8 : 9.5}" fill="${cc}" stroke="#fff" stroke-width="1.2">${omis ? `<title>${esc(l.text)}</title>` : ''}</circle>` +
+            `<text x="${xx.toFixed(1)}" y="${(yy - 2.6).toFixed(1)}" text-anchor="middle" font-size="${fz(8.5, mini)}" font-weight="bold" fill="${tc}">${esc(l.cat)}</text>`;
         }
         if (l.sprint) {
           ann +=
-            `<rect x="${(xx - 9).toFixed(1)}" y="${(yy - 15).toFixed(1)}" width="18" height="11" rx="2" fill="#1c6dd0" stroke="#fff" stroke-width="1.2"/>` +
-            `<text x="${xx.toFixed(1)}" y="${(yy - 6.7).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">SPR</text>`;
+            `<rect x="${(xx - (mini ? 9 : 13)).toFixed(1)}" y="${(yy - (mini ? 15 : 17)).toFixed(1)}" width="${mini ? 18 : 26}" height="${mini ? 11 : 14}" rx="2" fill="#1c6dd0" stroke="#fff" stroke-width="1.2"/>` +
+            `<text x="${xx.toFixed(1)}" y="${(yy - (mini ? 6.7 : 6.2)).toFixed(1)}" text-anchor="middle" font-size="${fz(7.5, mini)}" font-weight="bold" fill="#fff">SPR</text>`;
         }
       }
       // Encart distance / D+
       const st = data.stage || {};
       const dist = st.generated_distance_km != null ? st.generated_distance_km : Math.round(totalM / 100) / 10;
       ann +=
-        `<text x="${W - M.r}" y="16" text-anchor="end" font-size="13" font-weight="bold" fill="#222">${dec(dist)} km — D+ ${st.total_ascent_m != null ? st.total_ascent_m : '?'} m</text>`;
+        `<text x="${W - M.r}" y="16" text-anchor="end" font-size="${fz(13, mini)}" font-weight="bold" fill="#222">${dec(dist)} km — D+ ${st.total_ascent_m != null ? st.total_ascent_m : '?'} m</text>`;
     }
 
     return (
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profil de l'étape">` +
-      `<rect x="0" y="0" width="${W}" height="${H}" fill="#faf6ec"/>` +
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="${CHART.bg}"/>` +
       grid + silhouette + steepBands + band + strips + ann +
       `</svg>`
     );
@@ -414,6 +464,17 @@
    * (jaune < 5 %, orange 5–8 %, rouge 8–10 %, noir > 10 %), % sur chaque bloc —
    * rendu type profil de col ASO.
    */
+  /** Titre d'un profil de côte, raccourci s'il dépasse le graphique (issue
+   * #703 : « Côte de Lan… » coupé par le bord) ; texte complet en <title>. */
+  function titreCote(climb, x0, xMax) {
+    const full = `${climb.name} — ${dec(climb.length_km)} km à ${dec(climb.avg_gradient)} % (max ${dec(climb.max_gradient)} %)`;
+    const fs = 13.5;
+    const max = Math.max(4, Math.floor((xMax - x0) / (fs * 0.56)));
+    const chars = Array.from(full);
+    const shown = chars.length > max ? `${chars.slice(0, max - 1).join('').trimEnd()}…` : full;
+    return `<text x="${x0}" y="22" font-size="${fs}" font-weight="bold" fill="#222">${shown !== full ? `<title>${esc(full)}</title>` : ''}${esc(shown)}</text>`;
+  }
+
   function renderClimbSVG(climb, opts) {
     opts = opts || {};
     const W = opts.width || 760;
@@ -443,12 +504,15 @@
       // % au centre du bloc
       const cx = (x0 + x1) / 2;
       const cy = (y(b.ele0) + y(b.ele1)) / 2 + (y(eMin) - (y(b.ele0) + y(b.ele1)) / 2) / 2;
-      out += `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="bold" fill="${gs.text}">${dec(b.gradient.toFixed(1))}%</text>`;
+      // Libellés seulement si le bloc a la place (téléphone, côte longue :
+      // issue #703) ; la pente reste lisible à la couleur et au survol.
+      const large = x1 - x0;
+      if (!(large < 38)) out += `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" font-size="${fz(12)}" font-weight="bold" fill="${gs.text}">${dec(b.gradient.toFixed(1))}%</text>`;
       // altitude aux ruptures de km, le long de la pente
-      out += `<text x="${x0.toFixed(1)}" y="${(y(b.ele0) - 5).toFixed(1)}" text-anchor="middle" font-size="9" fill="#555">${Number.isFinite(b.ele0) ? b.ele0 : ''}</text>`;
+      if (!(large < 34)) out += `<text x="${x0.toFixed(1)}" y="${(y(b.ele0) - 5).toFixed(1)}" text-anchor="middle" font-size="${fz(9)}" fill="#555">${Number.isFinite(b.ele0) ? b.ele0 : ''}</text>`;
     }
     const last = blocks[blocks.length - 1];
-    out += `<text x="${x(last.toM).toFixed(1)}" y="${(y(last.ele1) - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" fill="#222">${climb.summit_ele_m} m</text>`;
+    out += `<text x="${x(last.toM).toFixed(1)}" y="${(y(last.ele1) - 8).toFixed(1)}" text-anchor="middle" font-size="${fz(10)}" font-weight="bold" fill="#222">${climb.summit_ele_m} m</text>`;
 
     // Ligne de crête.
     let ridge = `M ${x(blocks[0].fromM).toFixed(1)} ${y(blocks[0].ele0).toFixed(1)}`;
@@ -456,26 +520,28 @@
     out += `<path d="${ridge}" fill="none" stroke="#333" stroke-width="1.4"/>`;
 
     // Axe km (0 → longueur).
+    const pasKm = Math.max(1, Math.ceil(30 / Math.max(1, x(m0 + 1000) - x(m0))));
     for (let i = 0; i <= blocks.length; i++) {
       const m = m0 + i * 1000;
       if (m > m1 + 1) break;
+      if (i % pasKm && m < m1) continue;
       const xx = x(Math.min(m, m1));
       out +=
         `<line x1="${xx.toFixed(1)}" y1="${y(eMin)}" x2="${xx.toFixed(1)}" y2="${y(eMin) + 5}" stroke="#666"/>` +
-        `<text x="${xx.toFixed(1)}" y="${y(eMin) + 17}" text-anchor="middle" font-size="9.5" fill="#555">${i}</text>`;
+        `<text x="${xx.toFixed(1)}" y="${y(eMin) + 17}" text-anchor="middle" font-size="${fz(9.5)}" fill="#555">${i}</text>`;
     }
-    out += `<text x="${W - M.r}" y="${H - 4}" text-anchor="end" font-size="10" fill="#777">km depuis le pied de la côte</text>`;
+    out += `<text x="${W - M.r}" y="${H - 4}" text-anchor="end" font-size="${fz(10)}" fill="${CHART.axis}">km depuis le pied de la côte</text>`;
 
     // Titre avec pastille catégorie.
     const { color: cc, text: tc } = catStyle(climb.category);
     out +=
       `<circle cx="${M.l + 10}" cy="18" r="11" fill="${cc}" stroke="#fff" stroke-width="1.5"/>` +
-      `<text x="${M.l + 10}" y="22" text-anchor="middle" font-size="10.5" font-weight="bold" fill="${tc}">${esc(climb.category)}</text>` +
-      `<text x="${M.l + 28}" y="22" font-size="13.5" font-weight="bold" fill="#222">${esc(climb.name)} — ${dec(climb.length_km)} km à ${dec(climb.avg_gradient)} % (max ${dec(climb.max_gradient)} %)</text>`;
+      `<text x="${M.l + 10}" y="22" text-anchor="middle" font-size="${fz(10.5)}" font-weight="bold" fill="${tc}">${esc(climb.category)}</text>` +
+      titreCote(climb, M.l + 28, W - M.r);
 
     return (
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profil de ${esc(climb.name)}">` +
-      `<rect width="${W}" height="${H}" fill="#faf6ec"/>` + out + `</svg>`
+      `<rect width="${W}" height="${H}" fill="${CHART.bg}"/>` + out + `</svg>`
     );
   }
 
@@ -591,10 +657,10 @@
       marks +=
         `<line x1="${X(p).toFixed(1)}" y1="${yTop.toFixed(1)}" x2="${X(p).toFixed(1)}" y2="${(yTop - 16).toFixed(1)}" stroke="#555" stroke-width="1"/>` +
         `<circle cx="${X(p).toFixed(1)}" cy="${(yTop - 24).toFixed(1)}" r="9" fill="${cc}" stroke="#fff" stroke-width="1.5"/>` +
-        `<text x="${X(p).toFixed(1)}" y="${(yTop - 20.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="bold" fill="${tc}">${esc(c.category)}</text>` +
+        `<text x="${X(p).toFixed(1)}" y="${(yTop - 20.5).toFixed(1)}" text-anchor="middle" font-size="${fz(9)}" font-weight="bold" fill="${tc}">${esc(c.category)}</text>` +
         (X(p) > W - 170
-          ? `<text x="${(X(p) - 12).toFixed(1)}" y="${(yTop - 28).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#333">${esc(c.name)} (${c.summit_ele_m} m)</text>`
-          : `<text x="${(X(p) + 12).toFixed(1)}" y="${(yTop - 28).toFixed(1)}" font-size="10.5" fill="#333">${esc(c.name)} (${c.summit_ele_m} m)</text>`);
+          ? `<text x="${(X(p) - 12).toFixed(1)}" y="${(yTop - 28).toFixed(1)}" text-anchor="end" font-size="${fz(10.5)}" fill="#333">${esc(c.name)} (${c.summit_ele_m} m)</text>`
+          : `<text x="${(X(p) + 12).toFixed(1)}" y="${(yTop - 28).toFixed(1)}" font-size="${fz(10.5)}" fill="#333">${esc(c.name)} (${c.summit_ele_m} m)</text>`);
     }
 
     // Légende pente.
@@ -603,12 +669,12 @@
     items.forEach(([label, color], i) => {
       legend +=
         `<rect x="${pad + i * 86}" y="14" width="13" height="13" fill="${color}"/>` +
-        `<text x="${pad + i * 86 + 18}" y="25" font-size="11" fill="#444">${label}</text>`;
+        `<text x="${pad + i * 86 + 18}" y="25" font-size="${fz(11)}" fill="#444">${label}</text>`;
     });
 
     return (
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profil 3D de l'étape">` +
-      `<rect width="${W}" height="${H}" fill="#faf6ec"/>` +
+      `<rect width="${W}" height="${H}" fill="${CHART.bg}"/>` +
       legend +
       `<path d="${ground}" fill="none" stroke="#c9bd9c" stroke-width="1" stroke-dasharray="4 4"/>` +
       walls +
@@ -673,7 +739,7 @@
   // navigateur, reprise par cols.js et tourmap.js (même table que
   // CATEGORY_RANK, pipeline/climbs.js).
   const CAT_RANK = Object.freeze({ HC: 5, 1: 4, 2: 3, 3: 2, 4: 1 });
-  const EFProfile = { STRIP_STEP, CAT_RANK, fietsIndex, renderProfileSVG, fitLabel, responsiveWidth, renderClimbSVG, renderRibbon3D, decimate, niceStep, CAT_COLORS, CAT_TEXT, gradStyle, catStyle, climbApproxOverlap, profileHoverAt };
+  const EFProfile = { CHART, FS_MIN, GRAD_COLORS, STRIP_STEP, CAT_RANK, fietsIndex, renderProfileSVG, fitLabel, responsiveWidth, renderClimbSVG, renderRibbon3D, decimate, niceStep, CAT_COLORS, CAT_TEXT, gradStyle, catStyle, climbApproxOverlap, profileHoverAt };
   if (typeof module !== 'undefined' && module.exports) module.exports = EFProfile;
   global.EFProfile = EFProfile;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -164,9 +164,38 @@ async function main() {
             .filter((r) => r.width > 0 && (r.width < 23.5 || r.height < 23.5)).length,
           larges: [...document.querySelectorAll('#edition-stages, #tour-stages, #stage-points')]
             .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
+          // Issue #703 : texte des profils ≥ 11 px rendus, étiquettes sans chevauchement.
+          svgPetit: [...document.querySelectorAll('#profile-box svg, #climbs svg, #overlay-box svg')].flatMap((svg) => {
+            const sc = svg.getBoundingClientRect().width / ((svg.viewBox && svg.viewBox.baseVal.width) || 1);
+            return [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && t.getBoundingClientRect().width > 0)
+              .map((t) => parseFloat(getComputedStyle(t).fontSize) * sc).filter((px) => px < 10.9);
+          }).length,
+          // Rectangles orientés (getBBox + getCTM), test par axes séparateurs :
+          // la boîte droite d'une oblique déborde sur sa voisine parallèle.
+          chevauche: (() => {
+            const polys = [...document.querySelectorAll('#profile-box svg text.som')].filter((t) => t.textContent.trim()).map((t) => {
+              const b = t.getBBox();
+              const m = t.getScreenCTM();
+              return [[b.x, b.y], [b.x + b.width, b.y], [b.x + b.width, b.y + b.height], [b.x, b.y + b.height]]
+                .map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+            });
+            const separes = (p, q) => [p, q].some((poly) => poly.some((a, k) => {
+              const b = poly[(k + 1) % poly.length];
+              const n = [b[1] - a[1], a[0] - b[0]];
+              const pr = (pp) => pp.map((c) => c[0] * n[0] + c[1] * n[1]);
+              const [pa, qa] = [pr(p), pr(q)];
+              const len = Math.hypot(n[0], n[1]) || 1;
+              return Math.max(...pa) <= Math.min(...qa) + len || Math.max(...qa) <= Math.min(...pa) + len;
+            }));
+            let n = 0;
+            for (let a = 0; a < polys.length; a++) for (let b = a + 1; b < polys.length; b++) if (!separes(polys[a], polys[b])) n++;
+            return n;
+          })(),
         }));
         /* eslint-enable no-undef */
         if (lisible.decimales.length) errs.push(`nombre à plus de 2 décimales : ${lisible.decimales.join(', ')}`);
+        if (lisible.svgPetit) errs.push(`${lisible.svgPetit} texte(s) de profil sous 11 px rendus`);
+        if (lisible.chevauche) errs.push(`${lisible.chevauche} chevauchement(s) d'étiquettes de sommet`);
         if (lisible.petits) errs.push(`${lisible.petits} bouton(s) de ligne de moins de 24×24 px`);
         if (vp.width < 500 && lisible.larges.length) errs.push(`tableau plus large que sa carte : ${lisible.larges.join(', ')}`);
         // Les marqueurs de carte se chevauchent selon le zoom (cible « partiellement
@@ -259,6 +288,27 @@ async function main() {
       }
       if (errs.length) failures.push(`nav ${width}px\n    ${errs.join('\n    ')}`);
       else console.log(`✔ nav ${width}px${nav.compact ? ' (menu)' : ''}`);
+      await ctx.close();
+    }
+
+    // Relecture adverse #703 : rotation paysage → portrait, les profils de
+    // côte suivent la nouvelle largeur (texte toujours ≥ 11 px).
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.goto(`${BASE}/stage.html?id=${done.id}`, { waitUntil: 'networkidle' });
+      await page.waitForSelector('#climbs svg', { state: 'attached', timeout: 5000 }).catch(() => {});
+      await page.setViewportSize({ width: 375, height: 800 });
+      await page.waitForTimeout(600);
+      /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+      const petit = await page.evaluate(() => [...document.querySelectorAll('#climbs svg, #profile-box svg')].flatMap((svg) => {
+        const sc = svg.getBoundingClientRect().width / ((svg.viewBox && svg.viewBox.baseVal.width) || 1);
+        return [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && t.getBoundingClientRect().width > 0)
+          .map((t) => parseFloat(getComputedStyle(t).fontSize) * sc).filter((px) => px < 10.9);
+      }).length);
+      /* eslint-enable no-undef */
+      if (petit) failures.push(`stage.html rotation 1280 → 375 px\n    ${petit} texte(s) de profil sous 11 px`);
+      else console.log('✔ stage.html rotation 1280 → 375 px');
       await ctx.close();
     }
   } finally {

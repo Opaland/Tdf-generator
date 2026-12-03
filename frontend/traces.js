@@ -361,7 +361,7 @@ function buildCumulativeChart(daily, W, H) {
   const step = total > 3000 ? 1000 : total > 600 ? 200 : 50;
   for (let v = 0; v <= total; v += step) {
     grid += `<line x1="${M.l}" y1="${y(v).toFixed(1)}" x2="${W - M.r}" y2="${y(v).toFixed(1)}" stroke="#d8cdb4" stroke-width="0.6" stroke-dasharray="3 4"/>` +
-      `<text x="${M.l - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#8a7a58">${v}</text>`;
+      `<text x="${M.l - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#5f5134">${v}</text>`;
   }
   const startLabel = new Date(pts[0].date + 'T00:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' });
   const endLabel = new Date(pts[pts.length - 1].date + 'T00:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' });
@@ -369,8 +369,8 @@ function buildCumulativeChart(daily, W, H) {
     ${grid}
     <path d="${area}" fill="#ead9b0" stroke="none"/>
     <path d="${path}" fill="none" stroke="#7a5c2e" stroke-width="2"/>
-    <text x="${M.l}" y="${H - 4}" font-size="10" fill="#8a7a58">${EF.esc(startLabel)}</text>
-    <text x="${W - M.r}" y="${H - 4}" text-anchor="end" font-size="10" fill="#8a7a58">${EF.esc(endLabel)}</text>
+    <text x="${M.l}" y="${H - 4}" font-size="10" fill="#5f5134">${EF.esc(startLabel)}</text>
+    <text x="${W - M.r}" y="${H - 4}" text-anchor="end" font-size="10" fill="#5f5134">${EF.esc(endLabel)}</text>
   </svg>`;
 }
 
@@ -405,7 +405,7 @@ function buildWeeklyBarChart(daily, W, H) {
   const step = maxV > 300 ? 100 : maxV > 60 ? 20 : 5;
   for (let v = 0; v <= maxV; v += step) {
     grid += `<line x1="${M.l}" y1="${y(v).toFixed(1)}" x2="${W - M.r}" y2="${y(v).toFixed(1)}" stroke="#d8cdb4" stroke-width="0.6" stroke-dasharray="3 4"/>` +
-      `<text x="${M.l - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#8a7a58">${Math.round(v)}</text>`;
+      `<text x="${M.l - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#5f5134">${Math.round(v)}</text>`;
   }
   let bars = '';
   values.forEach((w, i) => {
@@ -466,7 +466,7 @@ function buildCalendarHeatmap(daily, { weeks = 52, today = new Date() } = {}) {
     const colStart = new Date(startMonday.getTime() + w * 7 * 86400000);
     const month = colStart.getUTCMonth();
     if (month !== lastMonth) {
-      labels += `<text x="${M.l + w * step}" y="${M.t - 5}" font-size="9" fill="#8a7a58">${EF.esc(colStart.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }))}</text>`;
+      labels += `<text x="${M.l + w * step}" y="${M.t - 5}" font-size="9" fill="#5f5134">${EF.esc(colStart.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }))}</text>`;
       lastMonth = month;
     }
     for (let d = 0; d < 7; d++) {
