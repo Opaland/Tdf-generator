@@ -139,9 +139,9 @@
       },
       {
        "label": "Chavelot",
-       "km": 113,
+       "km": 114,
        "kind": "ville",
-       "note": "313 m imprimés ; km peu lisible (113 ou 114 ; pointillé ≈ 112,7, étiquette ≈ 114,0)",
+       "note": "313 m imprimés ; km peu lisible (113 ou 114 ; pointillé ≈ 112,7, étiquette ≈ 114,0) ; km 114 retenu (étiquette ≈ 114,0) : à 113, la ligne droite depuis Épinal (7,1 km pour 6) dépassait le profil (audit Mireille)",
        "lat": 48.23797,
        "lon": 6.43755,
        "how": "commune-ign",
@@ -283,7 +283,7 @@
       "coverage_pct": 99,
       "car_legs": 0,
       "legs": 12,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -779,10 +779,10 @@
        "label": "Ascq",
        "km": 207,
        "kind": "ville",
-       "note": "37 m imprimés ; km peu lisible (206 ou 207 ; pointillé ≈ 206,1, étiquette ≈ 206,9)",
-       "lat": 50.61932,
-       "lon": 3.1314,
-       "how": "nominatim",
+       "note": "37 m imprimés ; km peu lisible (206 ou 207 ; pointillé ≈ 206,1, étiquette ≈ 206,9) ; placé au village d'Ascq (près de l'église Saint-Pierre), et non au centre de la commune fusionnée de Villeneuve-d'Ascq, 2 km à l'ouest (règles 15 et 21, audit Mireille)",
+       "lat": 50.619515,
+       "lon": 3.1599434,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -806,16 +806,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Écart (−7,4 % à vélo) dû au routeur : en voiture l'étape fait 203,6 km pour 203,5 au profil (règle 20) ; à vélo, raccourcis entre Lessines et Antoing (38,9 km pour 49) et entre Bléharies et Rumegies (5,9 km pour 16, détour du parcours non nommé par le profil).",
+     "note": "Écart (−8,6 % à vélo) dû au routeur et à un point non placé : en voiture l'étape fait 203,6 km pour 203,5 au profil (règle 20) ; à vélo, raccourci entre Lessines et Antoing (38,9 km pour 49) ; Bléharies → Rumegies (5,9 km pour 16) saute Saint-Amand (km 179), imprimé mais non placé.",
      "route_check": {
-      "routed_km": 188.4,
+      "routed_km": 186.1,
       "profile_km": 203.5,
-      "delta_pct": -7.4,
+      "delta_pct": -8.6,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
       "legs": 17,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -1049,10 +1049,13 @@
       },
       {
        "label": "Gaillefontaine",
-       "km": 180.5,
+       "km": 180,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "170 m imprimés ; aucun km propre : colonne près de la graduation 180 (mesuré ≈ 180,5 au pointillé, ≈ 179,1 au nom) ; non placé : km approché (règle 4)"
+       "note": "170 m imprimés ; aucun km propre : colonne près de la graduation 180 (mesuré ≈ 180,5 au pointillé, ≈ 179,1 au nom) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 180, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026)",
+       "lat": 49.65323,
+       "lon": 1.61541,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Forges-les-Eaux",
@@ -1070,10 +1073,10 @@
       },
       {
        "label": "Carrefour N 319-N 28",
-       "km": 209.5,
+       "km": 210,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "165 m imprimés ; imprimé « Carr. N.319-N.28 » ; aucun km imprimé (mesuré ≈ 209,7, près de la graduation 210) ; non placé : km approché (règle 4)"
+       "note": "165 m imprimés ; imprimé « Carr. N.319-N.28 » ; aucun km imprimé (mesuré ≈ 209,7, près de la graduation 210) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 210, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026) ; non placé : aucun croisement des deux numéros entre les voisins placés dans la BD TOPO (numéros de 1959 et numéros actuels essayés), ni lieu compatible en recherche bornée (règle 21)",
+       "confidence": "non-place"
       },
       {
        "label": "Vert-Galant",
@@ -1102,13 +1105,13 @@
      ],
      "note": "Départ : Roubaix → Hem 4,2 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 238.3,
+      "routed_km": 238.4,
       "profile_km": 228,
-      "delta_pct": 4.5,
+      "delta_pct": 4.6,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 14,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -1138,8 +1141,11 @@
        "label": "Moulineaux",
        "km": 13,
        "kind": "ville",
-       "note": "131 m imprimés ; km peu lisible (pointillé et étiquette ≈ 13,2) ; « 132 m. » (sans nom) imprimé vers le km ≈ 17-19, sans km ; non placé : le bourg de Moulineaux est au bord de la Seine (14 m au MNT) alors que la courbe passe à 131 m ; le relief atteint la cote sur le plateau de la commune (124 m à la Maison-Brûlée, RD 675) : passage au-dessus du lieu, point retiré (règle 14)",
-       "confidence": "non-place"
+       "note": "131 m imprimés ; km peu lisible (pointillé et étiquette ≈ 13,2) ; « 132 m. » (sans nom) imprimé vers le km ≈ 17-19, sans km ; placé au bourg de Moulineaux (arrêt « Mairie de Moulineaux ») : la courbe reste à plat vers 131 m autour du nom et le relief n'atteint pas la cote alentour (124 m au plus sur le plateau, sondes de l'audit Mireille) : la source dévie, le point se garde (règle 14)",
+       "confidence": "ok",
+       "lat": 49.341987,
+       "lon": 0.9657507,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Bourgtheroulde",
@@ -1153,10 +1159,10 @@
       },
       {
        "label": "Bosrobert",
-       "km": 30.5,
+       "km": 30,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "140 m imprimés ; aucun km imprimé (mesuré ≈ 30,5 au pointillé, ≈ 28,2 au nom, près de la graduation 30) ; non placé : km approché (règle 4)"
+       "note": "140 m imprimés ; aucun km imprimé (mesuré ≈ 30,5 au pointillé, ≈ 28,2 au nom, près de la graduation 30) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 30, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim, nom seul, et index POI, règle 21)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Martin",
@@ -1211,10 +1217,13 @@
       },
       {
        "label": "Meulles",
-       "km": 80.5,
+       "km": 80,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "212 m imprimés ; aucun km imprimé (mesuré ≈ 80,5, près de la graduation 80) ; « 165 m. » (sans nom) imprimé avec un km ≈ 87 (« 88 » peu lisible ; pointillé ≈ 86,1, étiquette ≈ 87,8) ; non placé : km approché (règle 4)"
+       "note": "212 m imprimés ; aucun km imprimé (mesuré ≈ 80,5, près de la graduation 80) ; « 165 m. » (sans nom) imprimé avec un km ≈ 87 (« 88 » peu lisible ; pointillé ≈ 86,1, étiquette ≈ 87,8) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 80, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026)",
+       "lat": 48.97639,
+       "lon": 0.33194,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Vimoutiers",
@@ -1403,7 +1412,7 @@
        "label": "Rennes",
        "km": 283,
        "kind": "ville",
-       "note": "26 m imprimés ; arrivée ; altitude peu lisible (26 ou 36) ; km peu lisible (étiquette en fin d'axe ≈ 283, peut-être poussée à gauche)",
+       "note": "26 m imprimés ; arrivée ; altitude peu lisible (26 ou 36) ; km peu lisible (étiquette en fin d'axe ≈ 283, peut-être poussée à gauche) ; ligne droite depuis Saint-Jean-sur-Couesnon : 30,5 km pour 29 au profil ; l'arrivée est vraisemblablement au-delà du km mesuré en fin d'axe (283 mesuré, 286 km officiels), à remesurer",
        "lat": 48.11134,
        "lon": -1.68002,
        "how": "stage_towns",
@@ -1411,13 +1420,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 267.5,
-      "profile_km": 260,
-      "delta_pct": 2.9,
+      "routed_km": 277.6,
+      "profile_km": 270,
+      "delta_pct": 2.8,
       "tolerance_pct": 5,
-      "coverage_pct": 91,
+      "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 18,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -1718,7 +1727,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Nantes → Saint-Étienne-de-Corcoué 28,5 km à vol d'oiseau pour 27 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Départ : Nantes → Saint-Étienne-de-Corcoué 28,5 km à vol d'oiseau pour 27 au profil, départ réel hors du centre, non situé (règle 25). Tronçon La Mothe-Achard → Talmont : 21,1 km routés pour 35, Les Sables-d'Olonne (nom sans km) n'étant pas placé.",
      "route_check": {
       "routed_km": 155.6,
       "profile_km": 163,
@@ -1969,7 +1978,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : La Rochelle → La Jarne 7 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Départ : La Rochelle → La Jarne 7 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Tronçon Carbon-Blanc → Bordeaux : 18 km au profil pour 8,3 à vol d'oiseau et 10,8 routés ; l'arrivée à Bordeaux a vraisemblablement fait un détour non nommé par le profil (arrivée en fin d'axe peu lisible).",
      "route_check": {
       "routed_km": 188.6,
       "profile_km": 196,
@@ -2037,10 +2046,10 @@
        "label": "Beliet",
        "km": 37,
        "kind": "ville",
-       "note": "80 m imprimés ; imprimé « BELIET » ; trait mesuré ≈ 37,5",
-       "lat": 44.49306,
-       "lon": -0.79067,
-       "how": "nominatim",
+       "note": "80 m imprimés ; imprimé « BELIET » ; trait mesuré ≈ 37,5 ; placé au quartier de Béliet, et non sur la commune Belin-Béliet, qui tombait sur Belin (règle 15, audit Mireille)",
+       "lat": 44.509886,
+       "lon": -0.788727,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -2096,10 +2105,13 @@
       },
       {
        "label": "Mézos",
-       "km": 99.5,
+       "km": 100,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "25 m imprimés ; imprimé « MEZOS » ; aucun km imprimé (mesuré ≈ 99,5-99,7, près de la graduation 100, aucun repère visible) ; non placé : km approché (règle 4)"
+       "note": "25 m imprimés ; imprimé « MEZOS » ; aucun km imprimé (mesuré ≈ 99,5-99,7, près de la graduation 100, aucun repère visible) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 100, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026)",
+       "lat": 44.0791,
+       "lon": -1.16481,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Julien-en-Born",
@@ -2158,10 +2170,13 @@
       },
       {
        "label": "Soustons",
-       "km": 149.5,
+       "km": 150,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "11 m imprimés ; aucun km imprimé (mesuré ≈ 149,6) ; non placé : km approché (règle 4)"
+       "note": "11 m imprimés ; aucun km imprimé (mesuré ≈ 149,6) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 150, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026)",
+       "lat": 43.75079,
+       "lon": -1.32955,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Tosse",
@@ -2219,16 +2234,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Bordeaux → Gradignan 7,9 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Départ : Bordeaux → Gradignan 7,9 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25). Tronçon Urt → Bayonne : 16,5 km routés pour 26, Briscous et Saint-Pierre-d'Irube (noms sans km) n'étant pas placés.",
      "route_check": {
-      "routed_km": 201.5,
+      "routed_km": 202.9,
       "profile_km": 204,
-      "delta_pct": -1.2,
+      "delta_pct": -0.5,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 10,
-      "suspect_legs": 1,
+      "legs": 12,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -2675,7 +2690,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Écart (−6,2 % à vélo) : BRouter ne route pas le col d'Aspin (tronçons Sainte-Marie-de-Campan → Arreau non mesurés à vélo) ; en voiture −3,4 % (112 km pour 116). Barbazan → Valentine : 10,8 km pour 15, détour non nommé ; fin d'axe tassée (Valentine imprimée 119, arrivée mesurée vers 118,8).",
+     "note": "Écart (−6,2 % à vélo, −3,4 % en voiture) : fin d'axe tassée — « 119 » est imprimé sous une colonne mesurée vers 115,9 et l'arrivée « 120 » vers 118,8 ; Valentine → Saint-Gaudens fait 2,2 km à vol d'oiseau pour 1 au profil ; Barbazan → Valentine 10,8 km pour 15.",
      "route_check": {
       "routed_km": 108.8,
       "profile_km": 116,
@@ -2800,19 +2815,16 @@
       },
       {
        "label": "Verfeil",
-       "km": 112,
+       "km": 109,
        "kind": "ville",
-       "note": "200 m imprimés ; trait du 112 mesuré ≈ 112,7, confondu avec la limite Haute-Garonne / Tarn ; repère sur la courbe sous le nom mesuré ≈ 109,1",
-       "lat": 43.65704,
-       "lon": 1.6606,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "200 m imprimés ; trait du 112 mesuré ≈ 112,7, confondu avec la limite Haute-Garonne / Tarn ; repère sur la courbe sous le nom mesuré ≈ 109,1 ; non placé : le « 112 » imprimé est sous la limite Haute-Garonne / Tarn (≈ 111,8), pas sous Verfeil, dont la colonne est vers 109 hors de toute graduation : nom sans km (règle 4, audit Mireille)",
+       "confidence": "non-place"
       },
       {
        "label": "Le Ramel",
        "km": 116,
        "kind": "lieu-dit",
-       "note": "258 m imprimés ; sommet",
+       "note": "258 m imprimés ; sommet ; le point est dans la commune de Verfeil alors que le profil le place après la limite Haute-Garonne / Tarn : à relire",
        "lat": 43.66984,
        "lon": 1.72599,
        "how": "nominatim",
@@ -2892,14 +2904,14 @@
      ],
      "note": "Départ : Saint-Gaudens → Beauchalot 11,7 km à vol d'oiseau pour 10 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 178.2,
+      "routed_km": 178,
       "profile_km": 174,
-      "delta_pct": 2.4,
+      "delta_pct": 2.3,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 10,
-      "suspect_legs": 1,
+      "legs": 9,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -3177,7 +3189,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 1
-     }
+     },
+     "note": "Tronçon L'Hermet → Le Garric : 9 km routés pour 5 au profil (5,3 à vol d'oiseau), détour du routeur. Deux tronçons autour d'Entraygues sont routés en voiture (BRouter HTTP 400), à remesurer."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1959/59_14.jpg",
@@ -3398,7 +3411,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Écart (−10,9 % à vélo, −5,8 % en voiture) : tronçons aux points non placés (Bort-les-Orgues, Tauves et d'autres noms sans km, règle 4) — Riom-ès-Montagnes → La Bourboule 54,8 km pour 67 ; Aurillac → Salers 40 km pour 47 (Jussac, Saint-Cernin non placés). L'arrivée « Clermont-Ferrand » est imprimée à 803 m, vraisemblablement sur les hauteurs (non localisée), et gardée au centre.",
+     "note": "Écart (−10,9 % à vélo, −5,8 % en voiture) : tronçons aux points non placés (Bort-les-Orgues, Tauves et d'autres noms sans km, règle 4) — Riom-ès-Montagnes → La Bourboule 54,8 km pour 67 ; Aurillac → Salers 40 km pour 47 (Jussac, Saint-Cernin non placés). L'arrivée « Clermont-Ferrand » est imprimée à 803 m, vraisemblablement sur les hauteurs (non localisée), et gardée au centre. Tronçon La Bourboule → Le Mont-Dore : 6,5 km routés pour 10, le col de Vendeix (nom sans km) n'étant pas placé.",
      "route_check": {
       "routed_km": 163.9,
       "profile_km": 184,
@@ -3574,8 +3587,11 @@
        "label": "Saint-Amant",
        "km": 110,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "801 m imprimés ; imprimé « ST-AMANT. » ; creux de la courbe ; aucun km propre : colonne près de la graduation 110 (mesuré ≈ 109,8) ; non placé : km approché (règle 4)"
+       "note": "801 m imprimés ; imprimé « ST-AMANT. » ; creux de la courbe ; aucun km propre : colonne près de la graduation 110 (mesuré ≈ 109,8) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 110, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026) ; aller-retour « incertain » signalé vers le col des Fourches : un point non placé est sauté entre les deux (règle 9)",
+       "lat": 45.57554,
+       "lon": 3.61298,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
       },
       {
        "label": "Col des Fourches",
@@ -3662,16 +3678,16 @@
      ],
      "note": "Écart (−6,5 % à vélo, −4,6 % en voiture) : tronçons aux points non placés (Côte des Margerides, Sainte-Agathe, Cunlhat, Ambert, Saint-Anthème : noms sans km ou introuvables) — Pont-de-Dore → Vollore 25 km pour 30,5, Augerolles → Col des Fourches 31 km pour 37.",
      "route_check": {
-      "routed_km": 178.7,
+      "routed_km": 181.5,
       "profile_km": 191,
-      "delta_pct": -6.5,
+      "delta_pct": -4.9,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 0,
       "backtracks": 0,
-      "backtracks_uncertain": 0
+      "backtracks_uncertain": 1
      }
     },
     "17": {
@@ -3773,10 +3789,13 @@
       },
       {
        "label": "Le Grand-Serre",
-       "km": 80.5,
+       "km": 80,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "380 m imprimés ; imprimé « LE GRAND SERRE » ; aucun km imprimé (mesuré ≈ 80,4) ; non placé : km approché (règle 4)"
+       "note": "380 m imprimés ; imprimé « LE GRAND SERRE » ; aucun km imprimé (mesuré ≈ 80,4) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 80, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026)",
+       "lat": 45.27016,
+       "lon": 5.10348,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Clair",
@@ -3909,7 +3928,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3932,7 +3951,7 @@
        "label": "Col du Galibier",
        "km": 7,
        "kind": "col",
-       "note": "2556 m imprimés ; imprimé « 2.556 m. COL DU GALIBIER » ; « 2e C » imprimé sous le col ; km imprimé illisible (mesuré ≈ 7,3 au sommet ; lecture probable « 7 ») ; exception tolérée : col majeur indispensable à la mesure, km mesuré à l'échelle (règle 4) ; placé au tunnel du Galibier (Nominatim highway, OSM) : 2 556 m imprimés = altitude du tunnel, portails à 2 558 et 2 562 m (règle 14, mesure aux portails) ; la route du col (2 642 m) n'existe que depuis 1976",
+       "note": "2556 m imprimés ; imprimé « 2.556 m. COL DU GALIBIER » ; « 2e C » imprimé sous le col ; km imprimé illisible (mesuré ≈ 7,3 au sommet ; lecture probable « 7 ») ; exception tolérée : col majeur indispensable à la mesure, km lu sur la graduation (km imprimé illisible, colonne mesurée à l'échelle) (règle 4) ; placé au tunnel du Galibier (Nominatim highway, OSM) : 2 556 m imprimés = altitude du tunnel, portails à 2 558 et 2 562 m (règle 14, mesure aux portails) ; la route du col (2 642 m) n'existe que depuis 1976",
        "confidence": "ok",
        "lat": 45.064448,
        "lon": 6.4076951,
@@ -4026,7 +4045,7 @@
        "label": "Col de l'Iseran",
        "km": 113.5,
        "kind": "col",
-       "note": "2770 m imprimés ; imprimé « 2.770 m. COL DE L'ISERAN » ; « 1re C » imprimé dans la courbe ; km imprimé illisible (mesuré ≈ 113,3 ; lecture possible « 113 ») ; exception tolérée : col majeur indispensable à la mesure, km mesuré à l'échelle (règle 4)",
+       "note": "2770 m imprimés ; imprimé « 2.770 m. COL DE L'ISERAN » ; « 1re C » imprimé dans la courbe ; km imprimé illisible (mesuré ≈ 113,3 ; lecture possible « 113 ») ; exception tolérée : col majeur indispensable à la mesure, km lu sur la graduation (km imprimé illisible, colonne mesurée à l'échelle) (règle 4)",
        "lat": 45.41711,
        "lon": 7.03085,
        "how": "nominatim",
@@ -4064,7 +4083,7 @@
        "label": "Col du Petit-Saint-Bernard",
        "km": 185.5,
        "kind": "col",
-       "note": "2188 m imprimés ; imprimé « 2.188 m. COL DU PETIT SAINT BERNARD » ; « 1re C » imprimé dans la courbe ; frontière Savoie / Italie ; km imprimé illisible (mesuré ≈ 185,3 ; lecture possible « 185 ») ; exception tolérée : col majeur indispensable à la mesure, km mesuré à l'échelle (règle 4) ; col placé (Nominatim mountain_pass), 2 188 m au MNT pour 2 188 imprimés",
+       "note": "2188 m imprimés ; imprimé « 2.188 m. COL DU PETIT SAINT BERNARD » ; « 1re C » imprimé dans la courbe ; frontière Savoie / Italie ; km imprimé illisible (mesuré ≈ 185,3 ; lecture possible « 185 ») ; exception tolérée : col majeur indispensable à la mesure, km lu sur la graduation (km imprimé illisible, colonne mesurée à l'échelle) (règle 4) ; col placé (Nominatim mountain_pass), 2 188 m au MNT pour 2 188 imprimés",
        "confidence": "ok",
        "lat": 45.679248,
        "lon": 6.8829399,
@@ -4102,11 +4121,8 @@
        "label": "Villeneuve",
        "km": 230,
        "kind": "ville",
-       "note": "670 m imprimés ; aucun km propre : colonne sur la graduation 230 (mesuré ≈ 230,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée) ; placé au point du village de Villeneuve (Nominatim, Vallée d'Aoste), 662 m à EU-DEM pour 670 imprimés",
-       "confidence": "ok",
-       "lat": 45.702417,
-       "lon": 7.2074956,
-       "how": "nominatim-manuel"
+       "note": "670 m imprimés ; aucun km propre : colonne sur la graduation 230 (mesuré ≈ 230,2) ; placé au point du village de Villeneuve (Nominatim, Vallée d'Aoste), 662 m à EU-DEM pour 670 imprimés ; non placé : rangée des km de 59_18.jpg illisible, rien ne dit qu'aucun km n'était imprimé sous ce nom ; la règle 4 précisée ne s'applique pas (audit Mireille)",
+       "confidence": "non-place"
       },
       {
        "label": "Sarre",
@@ -4126,15 +4142,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Le profil 59_18.jpg part du col du Lautaret (km 0, colonne où la courbe commence, règle 25), pas de Grenoble : sa longueur (≈ 242,5 km mesurés en fin d'axe) est celle de l'étape officielle (243 km), le départ réel était donc au Lautaret. Arrivée imprimée « AOSTE », alors que la ville-étape annoncée est Saint-Vincent (à confirmer par une autre source). Rangée des km illisible (chiffres de 1,5 à 2 px) : les noms restent non placés (règle 4), sauf l'arrivée (km de fin d'axe mesuré) et trois cols majeurs (exception de la règle 4, km mesuré à l'échelle), sans lesquels le tracé entre le Lautaret et Aoste n'aurait pas de sens. Écart (−8,0 % à vélo, −7,6 % en voiture) : entre le col de l'Iseran et le col du Petit-Saint-Bernard, 54 à 56 km routés pour 72 au profil, à vélo comme en voiture ; les points intermédiaires (Val-d'Isère, Tignes, Sainte-Foy, Séez) restent non placés (km illisibles), la cause n'est pas établie.",
+     "note": "Le profil 59_18.jpg part du col du Lautaret (km 0, colonne où la courbe commence, règle 25), pas de Grenoble : sa longueur (≈ 242,5 km mesurés en fin d'axe) est celle de l'étape officielle (243 km), le départ réel était donc au Lautaret. Arrivée imprimée « AOSTE », placée à l'hôtel de ville d'Aoste. Rangée des km illisible (chiffres de 1,5 à 2 px) : les noms restent non placés (règle 4), sauf l'arrivée (km de fin d'axe mesuré) et trois cols majeurs (exception de la règle 4, km mesuré à l'échelle), sans lesquels le tracé entre le Lautaret et Aoste n'aurait pas de sens. Écart (−8,0 % à vélo, −7,6 % en voiture) : entre le col de l'Iseran et le col du Petit-Saint-Bernard, Séez n'est pas placé (km illisible) et le routeur, comme la voiture, quitte la vallée à Sainte-Foy par La Rosière : 54 à 56 km routés pour 72 au profil (audit Mireille). Les 243 km officiels correspondent au profil Lautaret → Aoste ; une arrivée à Saint-Vincent, annoncée par stage_towns.json, serait environ 26 km plus loin : l'arrivée imprimée (Aoste) est retenue.",
      "route_check": {
-      "routed_km": 216.7,
+      "routed_km": 215.8,
       "profile_km": 235.5,
-      "delta_pct": -8,
+      "delta_pct": -8.4,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 4,
+      "legs": 3,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -4239,10 +4255,10 @@
        "label": "Martigny",
        "km": 104,
        "kind": "ville",
-       "note": "498 m imprimés ; creux de la courbe",
-       "lat": 46.10312,
-       "lon": 7.07274,
-       "how": "nominatim",
+       "note": "498 m imprimés ; creux de la courbe ; placé à Martigny-Bourg (rue du Bourg), sur la route du col de la Forclaz : au centre de Martigny-Ville, le tracé faisait un aller-retour de 2,5 km (règle 9, audit Mireille)",
+       "lat": 46.090759,
+       "lon": 7.0644631,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -4392,16 +4408,16 @@
       }
      ],
      "route_check": {
-      "routed_km": 213.6,
+      "routed_km": 210.4,
       "profile_km": 211,
-      "delta_pct": 1.2,
+      "delta_pct": -0.3,
       "tolerance_pct": 5,
       "coverage_pct": 84,
       "car_legs": 0,
       "legs": 15,
       "suspect_legs": 1,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      }
     },
     "20": {
@@ -4554,7 +4570,7 @@
        "label": "Saint-Amour",
        "km": 136.5,
        "kind": "ville",
-       "note": "231 m imprimés ; imprimé « ST-AMOUR » ; km « 136⁵ »",
+       "note": "231 m imprimés ; imprimé « ST-AMOUR » ; km « 136⁵ » ; aller-retour de 2,6 km signalé vers Le Villard : Saint-Amour est déjà à sa mairie (0,07 km), l'aller-retour reste avec le point à la mairie, traversée du bourg par la même route à l'entrée et à la sortie (règle 17)",
        "lat": 46.43588,
        "lon": 5.34218,
        "how": "commune-ign",
@@ -4562,17 +4578,20 @@
       },
       {
        "label": "Le Villard",
-       "km": 149.5,
+       "km": 150,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "226 m imprimés ; imprimé « LE VILLARD » ; aucun km propre : colonne près de la graduation 150 (mesuré ≈ 149,6) ; non placé : km approché (règle 4)"
+       "note": "226 m imprimés ; imprimé « LE VILLARD » ; aucun km propre : colonne près de la graduation 150 (mesuré ≈ 149,6) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 150, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026) ; hameau Le Villard (Le Miroir), 200 m au MNT pour 226 imprimés ; recherche bornée (règle 21)",
+       "lat": 46.52978,
+       "lon": 5.34337,
+       "how": "nominatim-borne",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour N 472-N 396",
-       "km": 159.5,
+       "km": 160,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "204 m imprimés ; imprimé « 204 m. Carr. N.472-N.396 » ; aucun km propre : colonne près de la graduation 160 (mesuré ≈ 159,5) ; non placé : km approché (règle 4)"
+       "note": "204 m imprimés ; imprimé « 204 m. Carr. N.472-N.396 » ; aucun km propre : colonne près de la graduation 160 (mesuré ≈ 159,5) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 160, l'éditeur n'imprimant pas ce km en 1959 comme dans la série 1960-1985 (règle 4 précisée, audit Mireille du 03/12/2026) ; non placé : aucun croisement des deux numéros entre les voisins placés dans la BD TOPO (numéros de 1959 et numéros actuels essayés), ni lieu compatible en recherche bornée (règle 21)",
+       "confidence": "non-place"
       },
       {
        "label": "Louhans",
@@ -4631,15 +4650,15 @@
      ],
      "note": "Départ : Annecy → La Balme-de-S. 10,6 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 194.9,
+      "routed_km": 197.1,
       "profile_km": 194.5,
-      "delta_pct": 0.2,
+      "delta_pct": 1.3,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 0,
-      "backtracks": 0,
+      "backtracks": 1,
       "backtracks_uncertain": 0
      }
     },

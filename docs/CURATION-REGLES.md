@@ -64,7 +64,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1960** : sur les 506 km imprimés de
+   non placé. **La série commence en 1959** (1960 d'abord, 1959 ajoutée le 03/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -81,8 +81,11 @@ dans la même PR que son correctif.
    arrivée posée sur la dernière graduation, et 18 multiples de 5
    (01/12/2026) ; en 1960, 2 sur 493, une arrivée posée sur la dernière
    graduation (Paris) et un « 210ᵏ » imprimé (Les 4 Pavillons, 1960/9), et 24
-   multiples de 5 (02/12/2026) — le motif
-   est le même, la règle s'y applique. **Sauf sur un profil qui n'imprime aucun km sous ses
+   multiples de 5 (02/12/2026) ; en 1959, 3 sur 224, trois arrivées posées sur la
+   dernière graduation (Rouen, La Rochelle, Saint-Gaudens), et 43 multiples de 5
+   (03/12/2026 ; 56 % des noms n'y ont pas de km, souvent loin de toute
+   graduation : seuls les noms à 0,5 km ou moins d'une graduation la prennent) — le motif
+   est le même, la règle s'y applique (la série commence donc en 1959). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
@@ -90,6 +93,14 @@ dans la même PR que son correctif.
    **Un km imprimé mais illisible n'est pas un nom sans km** : il reste
    non placé avec « km imprimé illisible », jamais « km de la graduation »
    (1968/4, km 205-230, audit Mireille).
+   **Ni sur une rangée de km entièrement illisible** (1959/18 et 1959/22) :
+   rien n'y dit qu'aucun km n'était imprimé sous un nom posé sur une
+   graduation, il reste non placé (Villeneuve, 1959/18, audit Mireille). Sur
+   une telle étape, l'exception des cols majeurs indispensables à la mesure
+   vaut aussi pour un col dont le km imprimé est illisible, sa colonne
+   mesurée à l'échelle et sa note disant « km lu sur la graduation » : le
+   Galibier, l'Iseran et le Petit-Saint-Bernard (1959/18) donnent un sens au
+   tracé du Lautaret à Aoste, qui sinon n'en aurait aucun.
    **Une arrivée sans km lisible se place quand même** : le lieu
    d'arrivée est certain, seul son km l'est moins. Son km est mesuré en
    fin d'axe et la note le dit (« km de fin d'axe mesuré et non lu ») ;
