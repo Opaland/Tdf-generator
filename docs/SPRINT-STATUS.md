@@ -4479,7 +4479,14 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (200 → 400 → 450, bouton masqué en fin de liste, < 500 éléments
     `[style]`, profil chargé au dépliage, filtre) ; test de construction
     (index sans `km_blocks`, profil par étape) ; tri et filtres inchangés.
-    Temps en Slow 4G non mesuré ici (la base locale n'a que 6 côtes) : à
+    Relecture adverse : dépliages concurrents (le plus ancien écrasait le
+    dernier, aria-expanded faux) → jeton de demande, un second clic
+    referme même pendant le chargement ; « Afficher plus » ajoute les
+    lignes sans refermer le profil ouvert ; panne de chargement annoncée ;
+    compteur `aria-live` hors du bloc masqué ; test du filtre rendu
+    discriminant (e2e : 4 échecs sur la version précédente). Temps en Slow
+    4G et taille réelle de l'index (≈ 1,4 Mo estimé sur 5 597 lignes
+    synthétiques) non mesurés ici, la base locale n'ayant que 6 côtes : à
     relever sur le site publié.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)

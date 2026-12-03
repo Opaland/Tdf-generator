@@ -82,44 +82,53 @@ async function kmBlocks(c) {
   return Array.isArray(parStage?.[c.id]) ? parStage[c.id] : [];
 }
 
-function renderRows() {
+/** Lignes du tableau : tout le corps (from = 0) ou la tranche suivante
+ * ajoutée à la fin, sans détruire un profil ouvert (relecture #705). */
+function renderRows(from = 0) {
   const rows = ROWS;
   const tbody = document.querySelector('#cols-table tbody');
-  tbody.innerHTML = rows.slice(0, shown).map(rowHtml).join('');
+  const html = rows.slice(from, shown).map((c, k) => rowHtml(c, from + k)).join('');
+  if (from === 0) {
+    demande++; // un profil en cours de chargement ne s'ouvrira plus
+    tbody.innerHTML = html;
+  } else tbody.insertAdjacentHTML('beforeend', html);
   // Recherche sans résultat : un message plutôt qu'un tableau vide (revue
   // globale du 19/10/2026).
   if (!rows.length) tbody.innerHTML = '<tr><td colspan="9" class="meta-line">Aucune côte ne correspond à ces filtres.</td></tr>';
   const reste = rows.length - Math.min(shown, rows.length);
   document.getElementById('cols-more-wrap').hidden = reste <= 0;
-  document.getElementById('cols-count').textContent = `${Math.min(shown, rows.length)} côtes affichées sur ${rows.length}.`;
+  document.getElementById('cols-count').textContent = rows.length ? `${Math.min(shown, rows.length)} côtes affichées sur ${rows.length}.` : '';
   document.getElementById('cols-more').textContent = `Afficher ${Math.min(TRANCHE, reste)} de plus`;
-  const toggle = async (tr) => {
-    const existing = tr.nextElementSibling;
-    const btn = tr.querySelector('.row-toggle');
-    if (existing && existing.classList.contains('climb-expand')) { existing.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
+}
+
+// Jeton du dernier dépliage demandé : une réponse plus ancienne (profil lent,
+// double clic) est ignorée — le dernier geste gagne (relecture #705).
+let demande = 0;
+
+async function toggle(tr) {
+  const tbody = tr.parentElement;
+  const btn = tr.querySelector('.row-toggle');
+  const fermer = () => {
     document.querySelectorAll('.climb-expand').forEach((x) => x.remove());
     tbody.querySelectorAll('.row-toggle[aria-expanded="true"]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
-    const c = rows[parseInt(tr.dataset.i, 10)];
-    let blocks;
-    try { blocks = await kmBlocks(c); } catch { blocks = []; }
-    if (!blocks.length || !tr.isConnected) return;
-    // Double clic rapide : un autre dépliage a pu s'ouvrir pendant le chargement.
-    document.querySelectorAll('.climb-expand').forEach((x) => x.remove());
-    const exp = document.createElement('tr');
-    exp.className = 'climb-expand';
-    exp.innerHTML = `<td colspan="9">${EFProfile.renderClimbSVG({ ...c, km_blocks: blocks }, { width: 1000, height: 260 })}</td>`;
-    tr.after(exp);
-    btn.setAttribute('aria-expanded', 'true');
   };
-  tbody.querySelectorAll('tr[data-i]').forEach((tr) => {
-    tr.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return; // laisser le lien vers l'étape agir
-      toggle(tr);
-    });
-    // Au clavier : le bouton du nom (Entrée, Espace) déclenche ce même clic.
-    // aria-expanded est porté par ce bouton : sur une ligne de tableau simple,
-    // il n'est pas permis (axe-core, story 42.3).
-  });
+  // Ouvert ou en cours de chargement : ce clic referme.
+  if (btn.getAttribute('aria-expanded') === 'true') { demande++; fermer(); return; }
+  const jeton = ++demande;
+  fermer();
+  btn.setAttribute('aria-expanded', 'true');
+  const c = ROWS[parseInt(tr.dataset.i, 10)];
+  let blocks = null;
+  let echec = false;
+  try { blocks = await kmBlocks(c); } catch { echec = true; }
+  if (jeton !== demande || !tr.isConnected) return;
+  if (!echec && !blocks.length) { btn.setAttribute('aria-expanded', 'false'); return; }
+  const exp = document.createElement('tr');
+  exp.className = 'climb-expand';
+  exp.innerHTML = echec
+    ? '<td colspan="9" class="meta-line">Profil indisponible : chargement impossible, réessayer plus tard.</td>'
+    : `<td colspan="9">${EFProfile.renderClimbSVG({ ...c, km_blocks: blocks }, { width: 1000, height: 260 })}</td>`;
+  tr.after(exp);
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -133,10 +142,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     o.textContent = e.name;
     sel.appendChild(o);
   }
+  // Délégation : un seul écouteur pour toutes les lignes, présentes et à venir.
+  // Au clavier, le bouton du nom (Entrée, Espace) déclenche ce même clic ;
+  // aria-expanded est porté par ce bouton (sur une ligne de tableau simple,
+  // il n'est pas permis : axe-core, story 42.3).
+  document.querySelector('#cols-table tbody').addEventListener('click', (e) => {
+    if (e.target.closest('a')) return; // laisser le lien vers l'étape agir
+    const tr = e.target.closest('tr[data-i]');
+    if (tr) toggle(tr);
+  });
   document.getElementById('cols-more').addEventListener('click', () => {
     const avant = shown;
     shown += TRANCHE;
-    renderRows();
+    renderRows(avant);
     // Le focus suit : première ligne ajoutée (clavier, lecteur d'écran).
     document.querySelector(`#cols-table tr[data-i="${avant}"] .row-toggle`)?.focus();
   });

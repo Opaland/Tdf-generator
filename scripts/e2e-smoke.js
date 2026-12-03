@@ -273,8 +273,10 @@ async function main() {
       page.on('pageerror', (e) => errs.push(`JS : ${e.message}`));
       const rows = Array.from({ length: 450 }, (_, i) => ({ id: i + 1, stage_id: 9000 + (i % 5), name: `Côte ${i + 1}`, category: '4', score: 5, length_km: 2, summit_ele_m: 2000 - i, avg_gradient: 3, max_gradient: 4, stage_name: 'Étape', edition_name: 'Tour', edition_id: 1 }));
       await page.route('**/api/climbs', (r) => r.fulfill({ json: rows }));
-      await page.route('**/api/climbs/stage/*', (r) => {
+      await page.route('**/api/climbs/stage/*', async (r) => {
         const sid = Number(r.request().url().split('/').pop());
+        if (sid === 9000) await new Promise((ok) => setTimeout(ok, 700)); // profil lent
+        if (sid === 9003) return r.fulfill({ status: 500, body: 'panne' });
         const out = {};
         for (const c of rows.filter((x) => x.stage_id === sid)) out[c.id] = [{ fromKm: 0, toKm: 1, gradient: 3, ele0: 100, ele1: 130 }, { fromKm: 1, toKm: 2, gradient: 3, ele0: 130, ele1: 160 }];
         return r.fulfill({ json: out });
@@ -286,6 +288,12 @@ async function main() {
       let c = await compte();
       if (c.n !== 200) errs.push(`${c.n} lignes rendues au départ (200 attendues)`);
       if (c.styles >= 500) errs.push(`${c.styles} éléments à style en ligne`);
+      // Profil ouvert puis « Afficher plus » : il reste ouvert (lignes ajoutées).
+      await page.locator('.row-toggle').nth(1).click();
+      try { await page.waitForSelector('.climb-expand svg', { state: 'attached', timeout: 5000 }); } catch { errs.push('profil non chargé au dépliage'); }
+      /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+      const etat = () => page.evaluate(() => ({ exp: [...document.querySelectorAll('.climb-expand')].map((x) => x.previousElementSibling?.dataset.i), ouverts: [...document.querySelectorAll('.row-toggle[aria-expanded="true"]')].map((b) => b.closest('tr').dataset.i), msg: document.querySelector('.climb-expand')?.textContent || '' }));
+      /* eslint-enable no-undef */
       await page.click('#cols-more');
       c = await compte();
       if (c.n !== 400) errs.push(`${c.n} lignes après « Afficher plus » (400 attendues)`);
@@ -293,12 +301,28 @@ async function main() {
       await page.click('#cols-more');
       c = await compte();
       if (c.n !== 450 || c.plus) errs.push(`fin de liste : ${c.n} lignes, bouton ${c.plus ? 'encore visible' : 'masqué'}`);
-      await page.locator('.row-toggle').first().click();
-      try { await page.waitForSelector('.climb-expand svg', { state: 'attached', timeout: 5000 }); } catch { errs.push('profil non chargé au dépliage'); }
-      await page.fill('#f-search', 'Côte 1');
+      if ((await etat()).exp.join() !== '1') errs.push('« Afficher plus » a refermé le profil ouvert');
+      // Dépliages concurrents : A (lent) puis B (rapide) — B gagne, un seul bouton ouvert.
+      await page.locator('.row-toggle').nth(0).click(); // ligne 0 : étape 9000, lente
+      await page.locator('.row-toggle').nth(2).click(); // ligne 2 : étape 9002
+      await page.waitForTimeout(1000);
+      let e = await etat();
+      if (e.exp.join() !== '2' || e.ouverts.join() !== '2') errs.push(`dépliages concurrents : profil ${e.exp.join() || 'aucun'}, boutons ouverts ${e.ouverts.join() || 'aucun'} (2 attendu)`);
+      // Double clic sur la ligne lente : ouvrir puis refermer avant la réponse.
+      await page.locator('.row-toggle').nth(0).click();
+      await page.locator('.row-toggle').nth(0).click();
+      await page.waitForTimeout(1000);
+      e = await etat();
+      if (e.exp.length || e.ouverts.length) errs.push(`double clic : ${e.exp.length} profil(s) ouvert(s), ${e.ouverts.length} bouton(s) ouvert(s)`);
+      // Panne de chargement : un message, pas un clic sans effet.
+      await page.locator('.row-toggle').nth(3).click();
+      await page.waitForTimeout(500);
+      e = await etat();
+      if (!/indisponible/.test(e.msg)) errs.push('panne de chargement du profil sans message');
+      // Filtre qui garde plus de 200 lignes : on repart de la première tranche.
+      await page.fill('#f-search', 'Côte');
       c = await compte();
-      if (c.n !== 111 && c.n !== 200) errs.push(`${c.n} lignes après filtre`);
-      if (c.n > 200) errs.push('le filtre ne repart pas de la première tranche');
+      if (c.n !== 200) errs.push(`${c.n} lignes après filtre (200 attendues : le filtre repart de la première tranche)`);
       if (errs.length) failures.push(`cols.html pagination\n    ${errs.join('\n    ')}`);
       else console.log('✔ cols.html pagination (450 côtes)');
       await ctx.close();
