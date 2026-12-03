@@ -6,7 +6,10 @@
 //   node scripts/generate-recits.js 1978 [1979/5 …] [--limit 10] [--plafond 2] [--dry-run] [--force]
 //   node scripts/generate-recits.js --perimes [1978 …] [--dry-run] …
 //   node scripts/generate-recits.js 1978 --batch [--limit 50] …
+//   node scripts/generate-recits.js --type edition 1978 1977 [--dry-run] …
 //
+// - --type : « etape » (par défaut) ou « edition » (récit d'une édition en
+//   tête de edition.html, issue #677 ; fichier edition_narratives.json).
 // - Une année = toutes ses étapes curées ; « année/étape » = une seule.
 // - --limit N : au plus N rédactions par lancement (10 par défaut : l'échantillon
 //   de l'étude, docs/ETUDE-NETATMO-SITE-TOUR.md § 4, avant tout lancement complet).
@@ -30,6 +33,7 @@
 
 const fs = require('fs');
 const recits = require('../pipeline/recits');
+const textes = require('../pipeline/textes');
 const claude = require('../pipeline/claude');
 
 /** Plafond de dépense d'un lancement, en dollars (harnais) : le lancement
@@ -39,13 +43,17 @@ const PLAFOND_DEFAUT = 2;
 const PLAFOND_MAX = 20;
 
 function parseArgs(argv) {
-  const out = { targets: [], limit: 10, dryRun: false, force: false, perimes: false, batch: false, plafond: PLAFOND_DEFAUT };
+  const out = { type: 'etape', targets: [], limit: 10, dryRun: false, force: false, perimes: false, batch: false, plafond: PLAFOND_DEFAUT };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') out.dryRun = true;
     else if (a === '--force') out.force = true;
     else if (a === '--perimes') out.perimes = true;
     else if (a === '--batch') out.batch = true;
+    else if (a === '--type') {
+      out.type = argv[++i];
+      if (!Object.prototype.hasOwnProperty.call(textes.TYPES, out.type)) throw new Error(`--type attend ${Object.keys(textes.TYPES).join(' ou ')}`);
+    }
     else if (a === '--limit') {
       out.limit = Number(argv[++i]);
       if (!Number.isInteger(out.limit) || out.limit < 1) throw new Error('--limit attend un entier ≥ 1');
@@ -56,17 +64,18 @@ function parseArgs(argv) {
     else throw new Error(`argument inconnu : ${a}`);
   }
   if (!out.targets.length && !out.perimes) throw new Error('indiquer au moins une année ou année/étape (ex. 1978, 1978/14), ou --perimes');
+  if (out.type === 'edition' && out.targets.some((t) => t.includes('/'))) throw new Error('--type edition attend des années (ex. 1978)');
   if (out.perimes && out.force) throw new Error('--perimes et --force sont incompatibles');
   return out;
 }
 
-function expand(targets) {
+/** Clés des textes visés : « année/étape » ou « année » selon le type. */
+function expand(targets, type = 'etape') {
   const list = [];
   for (const t of targets) {
-    const [year, key] = t.split('/');
-    const keys = key ? [key] : recits.curatedKeys(year);
-    if (!keys.length) console.error(`${year} : aucune étape curée`);
-    for (const k of keys) list.push([year, k]);
+    const keys = textes.TYPES[type].cles(t);
+    if (!keys.length) console.error(`${t} : aucune étape curée`);
+    list.push(...keys);
   }
   return list;
 }
@@ -108,12 +117,14 @@ function writeDoc(doc, file) {
   fs.renameSync(tmp, file);
 }
 
-async function main(argv = process.argv.slice(2), { client: injected, log = console.log, file = recits.NARRATIVES_FILE, attendre } = {}) {
+async function main(argv = process.argv.slice(2), { client: injected, log = console.log, file: fichier, attendre } = {}) {
   const args = parseArgs(argv);
+  const T = textes.TYPES[args.type];
+  const file = fichier || textes.FICHIERS[args.type];
   const model = process.env.ETAPEFORGE_RECITS_MODEL || recits.DEFAULT_MODEL;
-  const doc = recits.readNarratives(file);
+  const doc = textes.lireDoc(args.type, file);
   if (!doc._notes) {
-    doc._notes = "Récits d'étapes rédigés par Claude à partir des faits curés (pipeline/recits.js) ; chaque nombre et chaque nom propre vérifié contre les faits ; facts_hash : empreinte des faits au moment de la rédaction (un récit dont les faits ont changé n'est plus affiché).";
+    doc._notes = `Textes (${T.nom}) rédigés par Claude à partir des faits curés (pipeline/textes.js) ; chaque nombre et chaque nom propre vérifié contre les faits ; facts_hash : empreinte des faits au moment de la rédaction (un texte dont les faits ont changé n'est plus affiché).`;
   }
   let client = injected;
   // Passerelle unique (harnais, AGENTS.md règle 17) : clé, SDK, délai
@@ -130,15 +141,15 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   // sans cible (--perimes seul), sur toutes les étapes curées des années du
   // fichier — sinon absents et à jour seraient nuls par construction
   // (relecture adverse).
-  const all = args.targets.length ? expand(args.targets) : expand(Object.keys(doc.narratives).filter((y) => /^\d{4}$/.test(y)));
-  const states = all.map(([year, key]) => recits.narrativeState(year, key, doc));
+  const all = args.targets.length ? expand(args.targets, args.type) : expand(T.annees(doc), args.type);
+  const states = all.map((cle) => textes.etat(args.type, cle, doc));
   const count = (st) => states.filter((x) => x === st).length;
   const bilan = `Bilan avant lancement : ${count('perime')} périmé(s), ${count('absent')} absent(s), ${count('a_jour')} à jour.`;
   const list = args.perimes ? all.filter((_, i) => states[i] === 'perime') : all;
   const lot = [];
   const remise = args.batch ? claude.REMISE_LOT : 1;
-  const stocker = (year, key, hash, r) => {
-    (doc.narratives[year] ||= {})[key] = {
+  const stocker = (cle, hash, r) => {
+    T.ecrire(doc, cle, {
       text: r.text,
       model: r.model,
       generated_at: new Date().toISOString(),
@@ -148,25 +159,25 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
       attempts: r.attempts,
       rejets: r.rejets,
       ...(args.batch ? { lot: true } : {}),
-    };
+    });
     writeDoc(doc, file);
     spent += r.cost_usd || 0;
-    log(`${year}/${key} : récit vérifié (${r.attempts} demande${r.attempts > 1 ? 's' : ''}, ${r.cost_usd == null ? 'coût inconnu' : `${r.cost_usd.toFixed(4)} $`})${r.rejets && r.rejets.length ? ` — rejets : ${motifs(r.rejets)}` : ''}`);
+    log(`${cle} : récit vérifié (${r.attempts} demande${r.attempts > 1 ? 's' : ''}, ${r.cost_usd == null ? 'coût inconnu' : `${r.cost_usd.toFixed(4)} $`})${r.rejets && r.rejets.length ? ` — rejets : ${motifs(r.rejets)}` : ''}`);
   };
-  for (const [year, key] of list) {
+  for (const cle of list) {
     if (done >= args.limit) {
       log(`--limit ${args.limit} atteint : arrêt.`);
       break;
     }
-    const facts = recits.stageFacts(year, key);
+    const facts = T.faits(cle);
     if (!facts) {
-      log(`${year}/${key} : étape non curée, ignorée`);
+      log(`${cle} : non curée, ignorée`);
       continue;
     }
     const hash = recits.factsHash(facts);
-    const prev = doc.narratives[year] && doc.narratives[year][key];
+    const prev = T.lire(doc, cle);
     if (prev && prev.facts_hash === hash && !args.force) {
-      log(`${year}/${key} : récit à jour, ignoré`);
+      log(`${cle} : récit à jour, ignoré`);
       continue;
     }
     if (args.dryRun) {
@@ -174,27 +185,28 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
       for (const k of ['bas', 'attendu', 'haut']) if (e[k] != null) e[k] *= remise;
       if (e.attendu == null) estimated.inconnu = true;
       for (const k of ['bas', 'attendu', 'haut']) estimated[k] += e[k] || 0;
-      log(`${year}/${key} : ${facts.points.length} points, ≈ ${e.inputTokens} jetons en entrée, ≈ ${e.attendu == null ? '?' : `${e.attendu.toFixed(3)} $ (de ${e.bas.toFixed(3)} à ${e.haut.toFixed(3)} $)`}`);
+      log(`${cle} : ${T.resume(facts)}, ≈ ${e.inputTokens} jetons en entrée, ≈ ${e.attendu == null ? '?' : `${e.attendu.toFixed(3)} $ (de ${e.bas.toFixed(3)} à ${e.haut.toFixed(3)} $)`}`);
       done++;
       continue;
     }
     if (args.batch) {
-      lot.push({ year, key, hash, facts });
+      lot.push({ cle, hash, facts });
       done++;
       continue;
     }
     try {
-      const r = await recits.writeNarrative(client, facts, { model, budget });
-      stocker(year, key, hash, r);
+      const d = T.requete(facts, { model });
+      const r = await claude.rediger(client, { ...d, cout: (usage) => recits.costUsd(model, usage), budget });
+      stocker(cle, hash, r);
     } catch (err) {
       if (err.code === 'BUDGET') {
         if (err.usage) spent += recits.costUsd(model, err.usage) || 0;
-        log(`${year}/${key} : ${err.message} — arrêt.`);
+        log(`${cle} : ${err.message} — arrêt.`);
         break;
       }
       if (err.code === 'UNVERIFIED' || err.code === 'REFUSAL') {
         if (err.usage) spent += recits.costUsd(model, err.usage) || 0;
-        log(`${year}/${key} : écarté — ${err.message}${err.rejets && err.rejets.length ? ` — rejets : ${motifs(err.rejets)}` : ''}`);
+        log(`${cle} : écarté — ${err.message.replace('texte non vérifié', 'récit non vérifié')}${err.rejets && err.rejets.length ? ` — rejets : ${motifs(err.rejets)}` : ''}`);
       } else {
         throw err;
       }
@@ -205,8 +217,8 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     // Un seul lot (puis un second pour les rejets), par la passerelle.
     log(`Lot de ${lot.length} demande(s) soumis à l'API Message Batches (moitié prix) ; attente de la fin du lot…`);
     const demandes = lot.map((x) => {
-      const d = recits.narrativeRequest(x.facts, { model });
-      return { id: `${x.year}/${x.key}`, messages: d.messages, verifier: d.verifier, x, d };
+      const d = T.requete(x.facts, { model });
+      return { id: x.cle, messages: d.messages, verifier: d.verifier, x, d };
     });
     const res = await claude.redigerLot(client, {
       demandes,
@@ -219,7 +231,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     for (const dm of demandes) {
       const r = res[dm.id];
       if (r.ok) {
-        stocker(dm.x.year, dm.x.key, dm.x.hash, r);
+        stocker(dm.x.cle, dm.x.hash, r);
       } else {
         spent += r.cost_usd || 0;
         log(`${dm.id} : écarté — ${r.code} : ${r.motif}${r.rejets && r.rejets.length ? ` — rejets : ${motifs(r.rejets)}` : ''}`);
@@ -231,7 +243,11 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   const total = estimated.inconnu
     ? `? $ (modèle ${model} absent de la table des tarifs)`
     : `≈ ${estimated.attendu.toFixed(2)} $ (de ${estimated.bas.toFixed(2)} à ${estimated.haut.toFixed(2)} $)`;
-  log(args.dryRun ? `Estimation : ${total} pour ${done} étape(s) à rédiger, réflexion et secondes demandes comprises (calibrée sur les récits de 1978)${args.batch ? ', au tarif des lots (moitié prix)' : ''}.` : `Dépense : ${spent.toFixed(4)} $ pour ${done} étape(s).`);
+  // Type autre qu'« etape » : l'estimation reste calibrée sur les récits
+  // d'étape de 1978, le dire (relecture adverse #677).
+  const unite = args.type === 'etape' ? 'étape(s)' : 'texte(s)';
+  const calib = args.type === 'etape' ? 'calibrée sur les récits de 1978' : 'calibrée sur les récits d’étape de 1978, pas sur ce type de texte';
+  log(args.dryRun ? `Estimation : ${total} pour ${done} ${unite} à rédiger, réflexion et secondes demandes comprises (${calib})${args.batch ? ', au tarif des lots (moitié prix)' : ''}.` : `Dépense : ${spent.toFixed(4)} $ pour ${done} ${unite}.`);
   return { done, spent };
 }
 
