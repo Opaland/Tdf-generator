@@ -133,3 +133,19 @@ test('anneau de focus ≥ 3:1 sur --fond, --carte et --sable ; jaune sur la barr
   assert.match(css, /header\.topbar :focus-visible\s*\{[^}]*outline-color:\s*var\(--jaune\)/);
   assert.ok(contrastRatio(vars.jaune, vars.noir) >= 3);
 });
+
+// Issue #703 : texte d'axe des graphiques ≥ 4,5:1 sur leur fond, jetons
+// --chart-* partagés par le CSS et les graphiques SVG (mêmes valeurs).
+test('graphiques : jetons --chart-*, axe ≥ 4,5:1 sur le fond, valeurs identiques côté SVG', () => {
+  for (const k of ['chart-bg', 'chart-axis', 'chart-grid']) assert.ok(vars[k], `--${k} absent`);
+  assert.ok(contrastRatio(vars['chart-axis'], vars['chart-bg']) >= 4.5, `axe ${contrastRatio(vars['chart-axis'], vars['chart-bg']).toFixed(2)}:1`);
+  assert.ok(contrastRatio(vars['chart-axis'], '#ffffff') >= 4.5, 'axe sur blanc (comparateur, traces)');
+  const P = require('../frontend/profile.js');
+  assert.deepStrictEqual(P.CHART, { bg: vars['chart-bg'], axis: vars['chart-axis'], grid: vars['chart-grid'] });
+  const fs2 = require('fs');
+  const path2 = require('path');
+  for (const f of ['profile.js', 'compare.js', 'traces.js']) {
+    const src = fs2.readFileSync(path2.join(__dirname, '..', 'frontend', f), 'utf8');
+    assert.doesNotMatch(src, /fill="#(8a7a58|777|888)"/, `${f} : ancienne couleur d'axe`);
+  }
+});

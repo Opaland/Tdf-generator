@@ -127,8 +127,15 @@ async function toggle(tr) {
   exp.className = 'climb-expand';
   exp.innerHTML = echec
     ? '<td colspan="9" class="meta-line">Profil indisponible : chargement impossible, réessayer plus tard.</td>'
-    : `<td colspan="9">${EFProfile.renderClimbSVG({ ...c, km_blocks: blocks }, { width: 1000, height: 260 })}</td>`;
+    : '<td colspan="9"></td>';
   tr.after(exp);
+  if (!echec) {
+    // Largeur réelle de la cellule : 1 unité = 1 px, texte lisible (#703).
+    const td = exp.firstChild;
+    const cs = getComputedStyle(td);
+    const inner = td.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    td.innerHTML = EFProfile.renderClimbSVG({ ...c, km_blocks: blocks }, { width: EFProfile.responsiveWidth(inner, 1000), height: 260 });
+  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
