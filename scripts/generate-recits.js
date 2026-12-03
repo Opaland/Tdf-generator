@@ -4,6 +4,7 @@
 //
 // Usage :
 //   node scripts/generate-recits.js 1978 [1979/5 …] [--limit 10] [--plafond 2] [--dry-run] [--force]
+//   node scripts/generate-recits.js --perimes [1978 …] [--dry-run] …
 //
 // - Une année = toutes ses étapes curées ; « année/étape » = une seule.
 // - --limit N : au plus N rédactions par lancement (10 par défaut : l'échantillon
@@ -11,6 +12,9 @@
 // - --dry-run : montre les faits et un coût estimé, sans aucun appel à l'API.
 // - --plafond D : dépense maximale du lancement en dollars (2 par défaut, 20 au plus).
 // - --force : rédige même si un récit à jour existe (faits inchangés).
+// - --perimes : seulement les récits stockés dont les faits ont changé (#672) ;
+//   sans cible, tous ceux du fichier. Chaque lancement finit par un bilan :
+//   périmés, absents, à jour.
 //
 // Sans --dry-run, il faut une clé (ANTHROPIC_API_KEY, ou ANTHROPIC_AUTH_TOKEN) :
 // l'appel est payant. Modèle : ETAPEFORGE_RECITS_MODEL, sinon Claude Opus 5.5.
@@ -28,11 +32,12 @@ const PLAFOND_DEFAUT = 2;
 const PLAFOND_MAX = 20;
 
 function parseArgs(argv) {
-  const out = { targets: [], limit: 10, dryRun: false, force: false, plafond: PLAFOND_DEFAUT };
+  const out = { targets: [], limit: 10, dryRun: false, force: false, perimes: false, plafond: PLAFOND_DEFAUT };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dry-run') out.dryRun = true;
     else if (a === '--force') out.force = true;
+    else if (a === '--perimes') out.perimes = true;
     else if (a === '--limit') {
       out.limit = Number(argv[++i]);
       if (!Number.isInteger(out.limit) || out.limit < 1) throw new Error('--limit attend un entier ≥ 1');
@@ -42,7 +47,8 @@ function parseArgs(argv) {
     } else if (/^\d{4}(\/\w+)?$/.test(a)) out.targets.push(a);
     else throw new Error(`argument inconnu : ${a}`);
   }
-  if (!out.targets.length) throw new Error('indiquer au moins une année ou année/étape (ex. 1978, 1978/14)');
+  if (!out.targets.length && !out.perimes) throw new Error('indiquer au moins une année ou année/étape (ex. 1978, 1978/14), ou --perimes');
+  if (out.perimes && out.force) throw new Error('--perimes et --force sont incompatibles');
   return out;
 }
 
@@ -88,7 +94,13 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   let done = 0;
   let spent = 0;
   let estimated = 0;
-  for (const [year, key] of expand(args.targets)) {
+  // Bilan (#672), établi avant toute rédaction, sur l'ensemble des cibles.
+  const all = args.targets.length ? expand(args.targets) : recits.staleNarratives(doc);
+  const states = all.map(([year, key]) => recits.narrativeState(year, key, doc));
+  const count = (st) => states.filter((x) => x === st).length;
+  const bilan = `Bilan : ${count('perime')} périmé(s), ${count('absent')} absent(s), ${count('a_jour')} à jour.`;
+  const list = args.perimes ? all.filter((_, i) => states[i] === 'perime') : all;
+  for (const [year, key] of list) {
     if (done >= args.limit) {
       log(`--limit ${args.limit} atteint : arrêt.`);
       break;
@@ -141,6 +153,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     }
     done++;
   }
+  log(bilan);
   log(args.dryRun ? `Estimation : ≈ ${estimated.toFixed(2)} $ pour ${done} étape(s), sans la réflexion.` : `Dépense : ${spent.toFixed(4)} $ pour ${done} étape(s).`);
   return { done, spent };
 }

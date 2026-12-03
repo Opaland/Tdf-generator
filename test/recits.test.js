@@ -255,3 +255,53 @@ test('faits : km imprimé illisible ou de graduation omis', () => {
   });
   assert.ok(raw.some((t) => /km imprimé illisible/.test(t.note || '')));
 });
+
+// Issue #672 : repérage et régénération des récits périmés.
+test('narrativeState / staleNarratives : absent, à jour, périmé, étape plus curée (#672)', () => {
+  const facts14 = recits.stageFacts(1978, '14');
+  const doc = { narratives: { 1978: {
+    14: { text: 'x', facts_hash: recits.factsHash(facts14) },
+    13: { text: 'x', facts_hash: 'ancien' },
+    99: { text: 'x', facts_hash: 'ancien' },
+  } } };
+  assert.strictEqual(recits.narrativeState(1978, '14', doc), 'a_jour');
+  assert.strictEqual(recits.narrativeState(1978, '13', doc), 'perime');
+  assert.strictEqual(recits.narrativeState(1978, '12a', doc), 'absent');
+  assert.strictEqual(recits.narrativeState(1978, '99', doc), 'non_curee');
+  assert.deepStrictEqual(recits.staleNarratives(doc), [['1978', '13']], 'seuls les périmés régénérables');
+});
+
+test('script : --perimes ne rédige que les récits périmés ; le bilan sépare périmés, absents, à jour (#672)', async () => {
+  const file = path.join(os.tmpdir(), `recits-perimes-${process.pid}.json`);
+  try {
+    const facts14 = recits.stageFacts(1978, '14');
+    fs.writeFileSync(file, JSON.stringify({ narratives: { 1978: {
+      14: { text: GOOD_14, facts_hash: 'ancien' },
+      13: { text: 'x', facts_hash: recits.factsHash(recits.stageFacts(1978, '13')) },
+    } } }));
+    // Essai à blanc sur toute l'année : bilan par état.
+    const logs = [];
+    await main(['1978', '--dry-run', '--limit', '50'], { file, log: (l) => logs.push(l) });
+    const total = recits.curatedKeys(1978).length;
+    assert.ok(logs.some((l) => l === `Bilan : 1 périmé(s), ${total - 2} absent(s), 1 à jour.`), logs.slice(-2).join(' | '));
+    // --perimes sans cible : seul 1978/14 est rédigé.
+    const client = fakeClient([reply(GOOD_14)]);
+    const r = await main(['--perimes'], { file, client, log: () => {} });
+    assert.strictEqual(r.done, 1);
+    assert.strictEqual(client.calls.length, 1);
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.strictEqual(doc.narratives['1978']['14'].facts_hash, recits.factsHash(facts14));
+    // --perimes avec une cible : les absents de la cible ne sont pas rédigés.
+    const none = fakeClient([]);
+    assert.strictEqual((await main(['1978', '--perimes'], { file, client: none, log: () => {} })).done, 0);
+    assert.strictEqual(none.calls.length, 0);
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
+});
+
+test('fichier des récits du dépôt : nombre de récits périmés rapporté (#672)', (t) => {
+  const stale = recits.staleNarratives();
+  t.diagnostic(`récits périmés : ${stale.length}${stale.length ? ` (${stale.map((s) => s.join('/')).join(', ')})` : ''}`);
+  assert.ok(Array.isArray(stale));
+});
