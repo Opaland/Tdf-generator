@@ -4317,6 +4317,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     cache, nouvel essai après échec ; étape qui part et arrive dans la
     commune comptée deux passages → un passage par étape ; suffixe
     d'identifiant qui remplaçait un nombre du nom → ajouté au nom entier.
+    Échantillon réel (run 47130060784, plafond 1 $) : les 10 communes les
+    plus traversées, 8 textes vérifiés, 2 écartés (Pau, Luz-Saint-Sauveur :
+    numéros d'étape énumérés « 17 et 18 », « deux »), 0,55 $ ; 129 à 151
+    mots ; relus à la main contre les faits (rôles, km, départs et
+    arrivées de Laruns, Albertville, Bordeaux) : rien d'inventé ; deux
+    imprécisions de style (« dès le lendemain », déduit ; « la caravane »
+    pour le peloton) et des décimales à point → consigne précisée pour les
+    prochains textes. Donnée curée à revoir, hors de cette story : 2026,
+    étape 21, « Paris Champs-Élysées » en ville de départ. Lot des autres
+    communes (1838) : en attente de décision (≈ 100 $ au coût mesuré).
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

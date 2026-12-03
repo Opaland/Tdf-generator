@@ -481,6 +481,8 @@ Règles strictes :
 - etapes_avec_passage compte les étapes, pas les éditions : une étape qui part et arrive dans la commune n'est qu'une étape (rôle « ville de départ puis ville d'arrivée »).
 - km : le kilomètre de l'étape où le Tour traverse la commune, tel qu'imprimé sur le profil ; il n'est donné que pour une traversée. Une ville de départ ou d'arrivée n'a pas de km.
 - cols_et_cotes_proches : cols et côtes transcrits à moins de rayon_cols_km km de la commune, à vol d'oiseau ; ne dis pas qu'ils ont été franchis le même jour que le passage dans la commune.
+- Ne déduis aucun délai entre deux passages (« le lendemain ») ; c'est le peloton qui passe, pas la caravane.
+- Écris les décimales avec une virgule (« km 106,3 »).
 - 80 à 150 mots, un ou deux paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
 
 /** Formules qu'un texte de commune ne peut pas tenir (faits partiels). */
