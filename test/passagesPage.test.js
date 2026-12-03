@@ -107,3 +107,13 @@ test('edition.html : un lien ?etape= fait défiler jusqu’au détail et y place
   assert.match(bloc, /titre\.focus\(/);
   assert.match(bloc, /setAttribute\('tabindex', '-1'\)/);
 });
+
+test('CSS : l’alignement à droite des nombres reste une règle fermée, sans le style des blocs de lieu (relecture adverse #696)', () => {
+  const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'style.css'), 'utf8');
+  // Règle qui contient les sélecteurs des tableaux d'édition : elle se
+  // termine par text-align: right, et .passage-lieu n'en fait pas partie.
+  const i = css.indexOf('#edition-stages :is(th, td):nth-child(n+3)');
+  const bloc = css.slice(i, css.indexOf('}', i) + 1);
+  assert.match(bloc, /\{\s*text-align:\s*right;\s*\}$/);
+  assert.doesNotMatch(bloc, /passage-lieu/);
+});

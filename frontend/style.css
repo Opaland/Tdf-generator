@@ -336,7 +336,7 @@ table.stats.aligne th, table.stats.aligne td { text-align: left; }
 #tour-stages :is(th, td):is(:nth-child(1), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8), :nth-child(9), :nth-child(11), :nth-child(12)),
 #cols-table :is(th, td):nth-child(n+3):nth-child(-n+7),
 #col-list-table :is(th, td):nth-child(n+2),
-#col-passages :is(th, td):is(:nth-child(1), :nth-child(3), :nth-child(4)),
+#col-passages :is(th, td):is(:nth-child(1), :nth-child(3), :nth-child(4)) { text-align: right; }
 /* Passé chez moi ? (issue #696) : un bloc par lieu, sans tableau à défiler. */
 .passage-lieu { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg); padding: 10px 14px; margin: 10px 0; }
 .passage-lieu h3 { margin: 0 0 2px; font-size: 1.05em; }
