@@ -4394,6 +4394,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     en-têtes de colonne vides nommés ; e2e : 0 violation axe, toutes
     gravités, sur les pages publiques à 1440 et 375 px.
 
+  - [x] 41.11e Vitrine sans contenu aberrant (issue #699). Critères : la
+    vitrine de l'accueil public n'est choisie que parmi les étapes dont le
+    tracé finit à moins de 500 m du lieu d'arrivée (`pipeline/vitrine.js`,
+    testé ; sinon pas de vitrine) ; les records du catalogue des cols
+    excluent les montées de plus de 20 % de moyenne sur plus de 3 km et le
+    disent sous les records (`EF.recordsCols`) ; les deux données fautives
+    ont leur issue de curation (#728 Cahors → Hautacam 1994, #729 « Côte de
+    Chamonix-Mont-Blanc »).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
