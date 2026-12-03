@@ -51,8 +51,27 @@ test('commande d’installation seulement dans l’encart en bas, captures repli
   assert.ok(caps.length && caps.every((i) => i > det && i < html.indexOf('</details>', det)), 'captures dans un <details>');
 });
 
-test('plus de bandeau d’installation sur les autres pages', () => {
+test('plus de bandeau sur les autres pages : seul le « quoi de neuf » passe par insererBandeau', () => {
   const src = fs.readFileSync(path.join(ROOT, 'frontend/common.js'), 'utf8');
   assert.doesNotMatch(src, /git clone/);
-  assert.doesNotMatch(src, /Démo interactive statique/);
+  // Une définition et un seul appel (checkReleaseNotes, éditeur local) :
+  // un bandeau rajouté sur le site public, quel que soit son texte, en
+  // ajouterait un (relecture adverse).
+  assert.strictEqual((src.match(/EF\.insererBandeau\(/g) || []).length, 1);
+  const appel = src.lastIndexOf('EF.insererBandeau(');
+  assert.ok(appel > src.indexOf('async checkReleaseNotes('), 'appel dans checkReleaseNotes');
+});
+
+test('captures chargées seulement à l’ouverture (loading=lazy)', () => {
+  const caps = [...html.matchAll(/<img class="cap"[^>]*>/g)].map((m) => m[0]);
+  assert.ok(caps.length);
+  for (const c of caps) assert.match(c, /loading="lazy"/);
+});
+
+test('passages.html lance la recherche reçue en ?q= (formulaire de l’accueil)', () => {
+  global.EF = require('../frontend/common.js');
+  const src = fs.readFileSync(path.join(ROOT, 'frontend/passages.js'), 'utf8');
+  const i = src.indexOf("const q = EF.qs('q');");
+  assert.ok(i > 0, 'lecture de ?q=');
+  assert.match(src.slice(i, i + 300), /EFPassages\.byName\(index\.places, q\)/);
 });

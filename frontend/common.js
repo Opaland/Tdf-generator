@@ -381,10 +381,11 @@ const EF = {
    * une visite qui quitte la page sans le fermer le retrouve au chargement
    * suivant plutôt que de le perdre silencieusement.
    * `header` : élément après lequel insérer le bandeau (même schéma que la
-   * bannière EF_STATIC ci-dessus).
+   * bannière du site public, retirée par #691).
    */
-  /** Bandeau (démo, nouveautés) en tête du <main> : hors landmark, axe
-   * signale « region » (issue #709). Sans <main>, après l'en-tête. */
+  /** Bandeau (« quoi de neuf » de l'éditeur local) en tête du <main> : hors
+   * landmark, axe signale « region » (issue #709). Sans <main>, après
+   * l'en-tête. */
   insererBandeau(header, el) {
     const main = document.querySelector('main');
     if (main) main.prepend(el);
