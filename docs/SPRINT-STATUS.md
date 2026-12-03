@@ -4230,7 +4230,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `loadRecit` actif en mode statique ; captures à 375 et 1280 px. Relecture
     adverse : récit d'abord joint à la fiche, donc exporté sans son
     avertissement → fichier à part.
-  - [ ] 41.9k Récit de chaque édition, socle des textes Claude (issue
+  - [x] 41.9k Récit de chaque édition, socle des textes Claude (issue
     #677). Critères : `pipeline/textes.js` — registre de types de texte
     (`etape` inchangé, `edition` nouveau ; `col`, `commune`, `comparaison`
     à venir), faits assemblés par le code seul (villes-étapes, cols
@@ -4253,8 +4253,13 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Wikipédia, distance totale non vérifiée → faits retirés ou corrigés ;
     villes dédoublonnées ; comparaison avec une édition précédente
     partielle signalée par son étendue ; course de requêtes au changement
-    d'année. Reste : échantillon réel de 10 éditions (≈ 0,05 $ l'une,
-    plafond 1 $), relu avant tout lot.
+    d'année. Échantillon réel (run 47117522916, plafond 1 $) : 10 éditions
+    de 1959 à 2024, 9 récits vérifiés et 1 écarté (1985, « deux » en
+    lettres deux fois), 0,70 $ ; 6 sur 10 ont demandé une seconde demande
+    (« deux », « Viennent », « Comparée », « Œillon ») ; relus à la main :
+    factuels, transcriptions partielles signalées, rien d'inventé repéré ;
+    199 à 255 mots. Lot complet : en attente de décision (67 éditions,
+    ≈ 5 $ au coût mesuré).
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

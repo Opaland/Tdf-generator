@@ -75,7 +75,7 @@ const EFEdition = {
     });
     doc.getElementById('edition-presentation-texte').replaceChildren(...paras);
     doc.getElementById('edition-presentation-meta').textContent =
-      `Rédigé par Claude (${n.model}) à partir des seuls faits transcrits de l'édition (villes-étapes, cols imprimés, dates, distances Wikipédia). ` +
+      `Rédigé par Claude (${n.model}) à partir des seuls faits transcrits de l'édition (villes-étapes, cols imprimés, dates du programme). ` +
       'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
     box.style.display = '';
   },
