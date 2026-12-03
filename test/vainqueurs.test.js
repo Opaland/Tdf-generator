@@ -41,5 +41,29 @@ test('étape à deux secteurs (1a, 1b) : chaque secteur garde son vainqueur', ()
 });
 
 test('texte échappé (source importée d’une sauvegarde)', () => {
-  assert.doesNotMatch(vainqueurHtml({ vainqueur: '<img src=x onerror=1>' }, ED), /<img/);
+  const h = vainqueurHtml({ vainqueur: '<img src=x onerror=1> (FRA)' }, ED);
+  assert.match(h, /&lt;img src=x onerror=1&gt; \(FRA\)/);
+  assert.doesNotMatch(h, /<img/);
+});
+
+// Relecture adverse : la colonne Winner n'est pas toujours un coureur.
+test('2026 (étapes à venir, « — ») et étape annulée (« no winner ») : rien', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'fixtures', 'wikipedia_2026_en.html'), 'utf8');
+  const etapes = parseStagesFromHtml(html, 2026);
+  assert.ok(etapes.length > 0);
+  for (const e of etapes) assert.strictEqual(vainqueurHtml({ vainqueur: e.winner }, { ...ED, year: 2026 }, e.type), '', e.winner);
+  assert.strictEqual(vainqueurHtml({ vainqueur: 'no winner' }, { ...ED, year: 2019 }), '');
+});
+
+test('2025 : chaque vainqueur est un coureur, affiché', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'fixtures', 'wikipedia_2025_en.html'), 'utf8');
+  const etapes = parseStagesFromHtml(html, 2025);
+  assert.strictEqual(etapes.length, 21);
+  for (const e of etapes) assert.match(vainqueurHtml({ vainqueur: e.winner }, { ...ED, year: 2025 }), /Vainqueur de l'étape : <b>[^<]+ \([A-Z]{3}\)<\/b>/, e.winner);
+});
+
+test('contre-la-montre par équipes : « Équipe victorieuse » ; une équipe ailleurs : rien', () => {
+  assert.match(vainqueurHtml({ vainqueur: 'Molteni' }, { ...ED, year: 1971 }, 'clm par équipes'), /Équipe victorieuse : <b>Molteni<\/b>/);
+  assert.strictEqual(vainqueurHtml({ vainqueur: 'Molteni' }, { ...ED, year: 1971 }, 'plaine'), '');
+  assert.strictEqual(vainqueurHtml({ vainqueur: '—' }, { ...ED, year: 1971 }, 'clm par équipes'), '');
 });

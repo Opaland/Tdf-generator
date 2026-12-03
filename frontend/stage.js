@@ -202,12 +202,20 @@ const CORRECTION_FIELDS = {
  * d'une sauvegarde importée : tout est échappé, seule une année à 4
  * chiffres entre dans l'URL.
  */
-function vainqueurHtml(source, edition) {
+function vainqueurHtml(source, edition, stageType) {
   const v = source && typeof source.vainqueur === 'string' ? source.vainqueur.trim() : '';
   // Éditions masculines seulement : la page d'une autre catégorie a un autre titre.
   if (!v || !edition || edition.is_custom || (edition.category && edition.category !== 'hommes') || !/^\d{4}$/.test(String(edition.year || ''))) return '';
+  // La cellule Wikipédia n'est pas toujours un coureur (relecture adverse) :
+  // « — » (étape à venir), « no winner » (étape annulée), une équipe (contre-
+  // la-montre par équipes). Un coureur s'écrit « Nom (PAYS) » ; une équipe
+  // n'est nommée que pour un contre-la-montre par équipes ; sinon, rien.
+  let libelle;
+  if (/\([A-Z]{3}\)$/.test(v) && !/^no winner/i.test(v)) libelle = 'Vainqueur de l\'étape';
+  else if (stageType === 'clm par équipes' && /\p{L}/u.test(v) && !/^(no winner|none|cancel|annul)/i.test(v)) libelle = 'Équipe victorieuse';
+  else return '';
   const url = `https://en.wikipedia.org/wiki/${edition.year}_Tour_de_France`;
-  return `<div class="meta-line">Vainqueur de l'étape : <b>${EF.esc(v)}</b> — source : ` +
+  return `<div class="meta-line">${libelle} : <b>${EF.esc(v)}</b> — source : ` +
     `<a href="${EF.esc(url)}" rel="noopener">Wikipédia (en), « ${EF.esc(String(edition.year))} Tour de France »</a> (CC BY-SA)</div>`;
 }
 
@@ -376,7 +384,7 @@ function renderFiche() {
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}</div>`;
   }
   reconstruction += correctionsHtml(st.source);
-  reconstruction += vainqueurHtml(st.source, FULL.edition);
+  reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
 
   // Profil 2D + profil 3D interactif (rotation à la souris, relief étirable —
