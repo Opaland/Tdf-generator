@@ -4385,6 +4385,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     mot coupé en plein milieu dans les tableaux, à toutes les largeurs
     (contrôle e2e ; avant : « Hautacam » dans `tour.html` à 375 px).
 
+  - [x] 41.11d Le GPX exporte le tracé routé (issue #701, préalable au GPX
+    public #684). Critères : un `trkpt` par point de la géométrie routée
+    (au lieu d'un par échantillon d'altimétrie : 348 pour 3816) ; distance
+    du GPX réimporté à moins de 1 % du tracé (test sur une route sinueuse,
+    où les échantillons seuls perdent plus de 5 %) ; altitude interpolée
+    entre échantillons voisins, appariés dans l'espace (alignée après une
+    zone de confidentialité) ; aucune altitude dans un trou de couverture
+    (règle 10) ; repli sur les échantillons sans géométrie.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

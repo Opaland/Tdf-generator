@@ -1,4 +1,5 @@
 'use strict';
+const { haversine } = require('../pipeline/geo');
 // Exports : GPX du tracé, JSON complet, page HTML autonome par tour (mini-site).
 
 const fs = require('fs');
@@ -89,7 +90,49 @@ function nearestSample(samples, targetM) {
   return best;
 }
 
-/** GPX 1.1 du tracé (points d'altimétrie : lat/lon/ele brute). */
+/**
+ * Points du tracé pour le GPX (issue #701) : la géométrie routée, un point
+ * par sommet — pas les échantillons d'altimétrie (un tous les ~100 à 250 m),
+ * qui coupaient les virages : un GPX réimporté perdait 8,4 % de la distance
+ * sur une étape de montagne. Altitude interpolée entre l'échantillon le plus
+ * proche et son plus proche voisin ; absente si l'un d'eux est un trou de
+ * couverture (règle 10). Sans
+ * géométrie, repli sur les échantillons.
+ */
+function gpxTrackPoints(full) {
+  const coords = full.track && full.track.geojson && full.track.geojson.geometry && full.track.geojson.geometry.coordinates;
+  const samples = full.samples || [];
+  if (!Array.isArray(coords) || coords.length < 2) {
+    return samples.map((s) => ({ lat: s.lat, lon: s.lon, ele: Number.isFinite(s.ele_raw_m) ? s.ele_raw_m : null }));
+  }
+  // Appariement spatial, pas par distance cumulée : une zone de
+  // confidentialité retire des points de la géométrie ET des échantillons
+  // (pipeline/privacy.js) — une distance recalculée sauterait par-dessus le
+  // trou et décalerait toutes les altitudes qui suivent.
+  const out = [];
+  let j = 0;
+  const pos = (x) => ({ lat: x.lat, lon: x.lon });
+  for (const c of coords) {
+    const p = { lat: c[1], lon: c[0] };
+    let ele = null;
+    if (samples.length) {
+      while (j + 1 < samples.length && haversine(p, pos(samples[j + 1])) <= haversine(p, pos(samples[j]))) j++;
+      const a = samples[j];
+      const voisins = [samples[j - 1], samples[j + 1]].filter(Boolean);
+      const b = voisins.sort((x, y) => haversine(p, pos(x)) - haversine(p, pos(y)))[0] || a;
+      if (Number.isFinite(a.ele_raw_m) && Number.isFinite(b.ele_raw_m)) {
+        const da = haversine(p, pos(a));
+        const db = haversine(p, pos(b));
+        const t = da + db > 0 ? da / (da + db) : 0;
+        ele = Math.round((a.ele_raw_m + t * (b.ele_raw_m - a.ele_raw_m)) * 10) / 10;
+      }
+    }
+    out.push({ lat: p.lat, lon: p.lon, ele });
+  }
+  return out;
+}
+
+/** GPX 1.1 du tracé routé (altitude interpolée sur l'altimétrie brute). */
 function stageToGpx(full) {
   const { stage, samples, waypoints, climbs } = full;
   // Sommets des côtes détectées inclus comme waypoints nommés (catégorie + pente).
@@ -121,12 +164,12 @@ function stageToGpx(full) {
     })
     .concat(climbWpts ? [climbWpts] : [])
     .join('\n');
-  const pts = samples
+  const pts = gpxTrackPoints(full)
     .map(
-      (s) =>
+      (p) =>
         // <ele> omis sur un trou de couverture altimétrique (règle 10) : un
         // 0 m de repli faisait recompter un D+ fantôme à tout GPS qui relit.
-        `      <trkpt lat="${s.lat.toFixed(6)}" lon="${s.lon.toFixed(6)}">${Number.isFinite(s.ele_raw_m) ? `<ele>${s.ele_raw_m}</ele>` : ''}</trkpt>`
+        `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${Number.isFinite(p.ele) ? `<ele>${p.ele}</ele>` : ''}</trkpt>`
     )
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>

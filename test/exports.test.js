@@ -86,8 +86,9 @@ function makeFullDenseNearClimb() {
 
 // --- stageToGpx --------------------------------------------------------
 
-test('stageToGpx : trkpt un par sample, lat/lon arrondis à 6 décimales, ele via ?? (pas ||, 0 doit rester 0)', () => {
+test('stageToGpx (sans tracé) : trkpt un par sample, lat/lon arrondis à 6 décimales, ele via ?? (pas ||, 0 doit rester 0)', () => {
   const full = makeFull({
+    track: null,
     samples: [{ lat: 43.123456789, lon: 1.987654321, dist_m: 0, ele_raw_m: 0 }],
   });
   const gpx = stageToGpx(full);
@@ -492,4 +493,73 @@ test('stageToTcx : une date impossible (30 février) n\'est pas décalée au 2 m
   const tcx = stageToTcx(makeFull({ stage: { ...makeFull().stage, date: '2026-02-30' } }));
   assert.doesNotMatch(tcx, /2026-03-02/);
   assert.match(tcx, /<Time>2024-01-01T08:00:00\.000Z<\/Time>/);
+});
+
+// Issue #701 : le GPX suit le tracé routé (un trkpt par point de la
+// géométrie), pas les échantillons d'altimétrie (348 points pour 3816 : un
+// GPX réimporté perdait 8,4 % de la distance sur une route sinueuse).
+const { haversine, resamplePolyline } = require('../pipeline/geo');
+
+function routeSinueuse() {
+  const pts = [];
+  for (let i = 0; i <= 600; i++) pts.push({ lat: 43 + i * 0.0003, lon: 1 + 0.002 * Math.sin(i / 3) });
+  const samples = resamplePolyline(pts, 400).map((p, i) => ({ lat: p.lat, lon: p.lon, dist_m: p.dist, ele_raw_m: 500 + i, ele_smooth_m: 500 + i }));
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) total += haversine(pts[i - 1], pts[i]);
+  return { pts, samples, total };
+}
+
+function trkpts(gpx) {
+  return [...gpx.matchAll(/<trkpt lat="([-\d.]+)" lon="([-\d.]+)">(?:<ele>([-\d.]+)<\/ele>)?<\/trkpt>/g)]
+    .map((m) => ({ lat: Number(m[1]), lon: Number(m[2]), ele: m[3] === undefined ? null : Number(m[3]) }));
+}
+
+test('stageToGpx : un trkpt par point de la géométrie ; distance réimportée à moins de 1 % (#701)', () => {
+  const { pts, samples, total } = routeSinueuse();
+  const full = makeFull({
+    track: { geojson: { geometry: { coordinates: pts.map((p) => [p.lon, p.lat]) } }, distance_m: total, router: 'brouter', approx_segments: [] },
+    samples,
+  });
+  const t = trkpts(stageToGpx(full));
+  assert.strictEqual(t.length, pts.length);
+  let d = 0;
+  for (let i = 1; i < t.length; i++) d += haversine(t[i - 1], t[i]);
+  assert.ok(Math.abs(d - total) / total < 0.01, `GPX ${Math.round(d)} m pour ${Math.round(total)} m`);
+  // Échantillons seuls (ancien export) : nettement plus court sur cette route.
+  let ds = 0;
+  for (let i = 1; i < samples.length; i++) ds += haversine(samples[i - 1], samples[i]);
+  assert.ok((total - ds) / total > 0.05, 'la fixture discrimine');
+  // Altitude interpolée entre échantillons, jamais hors de leur plage.
+  assert.ok(t.every((p) => p.ele != null && p.ele >= 500 && p.ele <= 500 + samples.length));
+});
+
+test('stageToGpx : pas d’<ele> dans un trou de couverture altimétrique (règle 10, #701)', () => {
+  const { pts, samples, total } = routeSinueuse();
+  samples[5].ele_raw_m = null;
+  const full = makeFull({
+    track: { geojson: { geometry: { coordinates: pts.map((p) => [p.lon, p.lat]) } }, distance_m: total, router: 'brouter', approx_segments: [] },
+    samples,
+  });
+  const gpx = stageToGpx(full);
+  const t = trkpts(gpx);
+  assert.ok(t.some((p) => p.ele === null), 'trou laissé sans altitude');
+  assert.ok(!t.some((p) => p.ele === 0), 'jamais 0 m de repli');
+  assert.doesNotMatch(gpx, /<ele>NaN<\/ele>/);
+});
+
+test('stageToGpx : après un trou (zone de confidentialité), les altitudes restent alignées (#701)', () => {
+  const { pts, samples } = routeSinueuse();
+  // Retire un tronçon au milieu, dans la géométrie comme dans les échantillons.
+  const cache = (p) => p.lat > 43.06 && p.lat < 43.12;
+  const restePts = pts.filter((p) => !cache(p));
+  const resteSamples = samples.filter((p) => !cache(p));
+  const full = makeFull({
+    track: { geojson: { geometry: { coordinates: restePts.map((p) => [p.lon, p.lat]) } }, distance_m: 1, router: 'trace', approx_segments: [] },
+    samples: resteSamples,
+  });
+  const t = trkpts(stageToGpx(full));
+  // Altitude d'un point = celle des échantillons voisins (rampe 500 + i).
+  const dernier = t[t.length - 1];
+  const sDernier = resteSamples[resteSamples.length - 1];
+  assert.ok(Math.abs(dernier.ele - sDernier.ele_raw_m) <= 1, `${dernier.ele} pour ${sDernier.ele_raw_m}`);
 });
