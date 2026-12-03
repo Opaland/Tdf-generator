@@ -94,9 +94,9 @@ function nearestSample(samples, targetM) {
  * Points du tracé pour le GPX (issue #701) : la géométrie routée, un point
  * par sommet — pas les échantillons d'altimétrie (un tous les ~100 à 250 m),
  * qui coupaient les virages : un GPX réimporté perdait 8,4 % de la distance
- * sur une étape de montagne. Altitude interpolée entre l'échantillon le plus
- * proche et son plus proche voisin ; absente si l'un d'eux est un trou de
- * couverture (règle 10). Sans
+ * sur une étape de montagne. Altitude interpolée entre les deux échantillons
+ * qui encadrent le point en distance le long du tracé ; absente si l'un
+ * d'eux est un trou de couverture (règle 10). Sans
  * géométrie, repli sur les échantillons.
  */
 function gpxTrackPoints(full) {
@@ -105,25 +105,42 @@ function gpxTrackPoints(full) {
   if (!Array.isArray(coords) || coords.length < 2) {
     return samples.map((s) => ({ lat: s.lat, lon: s.lon, ele: Number.isFinite(s.ele_raw_m) ? s.ele_raw_m : null }));
   }
-  // Appariement spatial, pas par distance cumulée : une zone de
-  // confidentialité retire des points de la géométrie ET des échantillons
-  // (pipeline/privacy.js) — une distance recalculée sauterait par-dessus le
-  // trou et décalerait toutes les altitudes qui suivent.
+  // Distance cumulée le long du tracé (juste dans les lacets, où l'échantillon
+  // le plus proche peut être celui du virage d'au-dessus), ré-ancrée dans
+  // l'espace après un saut : une zone de confidentialité retire des points
+  // de la géométrie ET des échantillons (pipeline/privacy.js), et la distance
+  // recalculée sauterait par-dessus le trou (relecture adverse).
+  const SAUT_M = 250;
+  const FENETRE_M = 20000;
+  const pos = (x) => ({ lat: x.lat, lon: x.lon });
+  const ancre = (p, depuis) => {
+    // Échantillon le plus proche dans l'espace, vers l'avant seulement.
+    let best = null;
+    for (const sm of samples) {
+      if (sm.dist_m < depuis || sm.dist_m > depuis + FENETRE_M) continue;
+      const d = haversine(p, pos(sm));
+      if (!best || d < best.d) best = { d, sm };
+    }
+    return best ? best.sm.dist_m : depuis;
+  };
   const out = [];
   let j = 0;
-  const pos = (x) => ({ lat: x.lat, lon: x.lon });
-  for (const c of coords) {
-    const p = { lat: c[1], lon: c[0] };
+  let cible = 0;
+  for (let i = 0; i < coords.length; i++) {
+    const p = { lat: coords[i][1], lon: coords[i][0] };
+    if (i === 0) cible = samples.length ? ancre(p, samples[0].dist_m) : 0;
+    else {
+      const pas = haversine({ lat: coords[i - 1][1], lon: coords[i - 1][0] }, p);
+      cible = pas > SAUT_M ? ancre(p, cible) : cible + pas;
+    }
     let ele = null;
     if (samples.length) {
-      while (j + 1 < samples.length && haversine(p, pos(samples[j + 1])) <= haversine(p, pos(samples[j]))) j++;
+      while (j < samples.length - 2 && samples[j + 1].dist_m <= cible) j++;
       const a = samples[j];
-      const voisins = [samples[j - 1], samples[j + 1]].filter(Boolean);
-      const b = voisins.sort((x, y) => haversine(p, pos(x)) - haversine(p, pos(y)))[0] || a;
+      const b = samples[Math.min(j + 1, samples.length - 1)];
       if (Number.isFinite(a.ele_raw_m) && Number.isFinite(b.ele_raw_m)) {
-        const da = haversine(p, pos(a));
-        const db = haversine(p, pos(b));
-        const t = da + db > 0 ? da / (da + db) : 0;
+        const span = b.dist_m - a.dist_m;
+        const t = span > 0 ? Math.min(1, Math.max(0, (cible - a.dist_m) / span)) : 0;
         ele = Math.round((a.ele_raw_m + t * (b.ele_raw_m - a.ele_raw_m)) * 10) / 10;
       }
     }

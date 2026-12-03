@@ -4390,8 +4390,9 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (au lieu d'un par échantillon d'altimétrie : 348 pour 3816) ; distance
     du GPX réimporté à moins de 1 % du tracé (test sur une route sinueuse,
     où les échantillons seuls perdent plus de 5 %) ; altitude interpolée
-    entre échantillons voisins, appariés dans l'espace (alignée après une
-    zone de confidentialité) ; aucune altitude dans un trou de couverture
+    entre les échantillons qui encadrent le point le long du tracé, juste
+    dans des lacets serrés, ré-ancrée après une zone de confidentialité ;
+    aucune altitude dans un trou de couverture
     (règle 10) ; repli sur les échantillons sans géométrie.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)

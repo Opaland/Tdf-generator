@@ -563,3 +563,25 @@ test('stageToGpx : après un trou (zone de confidentialité), les altitudes rest
   const sDernier = resteSamples[resteSamples.length - 1];
   assert.ok(Math.abs(dernier.ele - sDernier.ele_raw_m) <= 1, `${dernier.ele} pour ${sDernier.ele_raw_m}`);
 });
+
+test('stageToGpx : lacets serrés, échantillons rares — altitude juste à chaque virage (#701, relecture adverse)', () => {
+  // 12 lacets superposés (aller-retour est-ouest en montant), un échantillon
+  // tous les 30 points : l'échantillon le plus proche est souvent celui du
+  // lacet voisin.
+  const pts = [];
+  for (let l = 0; l < 12; l++) {
+    for (let k = 0; k <= 20; k++) pts.push({ lat: 45 + l * 0.0006, lon: 6 + (l % 2 ? 20 - k : k) * 0.0004 });
+  }
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + haversine(pts[i - 1], pts[i]));
+  const samples = [];
+  for (let i = 0; i < pts.length; i += 30) samples.push({ lat: pts[i].lat, lon: pts[i].lon, dist_m: cum[i], ele_raw_m: i });
+  const full = makeFull({
+    track: { geojson: { geometry: { coordinates: pts.map((p) => [p.lon, p.lat]) } }, distance_m: cum[cum.length - 1], router: 'brouter', approx_segments: [] },
+    samples,
+  });
+  const t = trkpts(stageToGpx(full));
+  const derniere = samples[samples.length - 1];
+  const erreurs = t.filter((p, i) => i <= pts.indexOf(pts.find((q) => q.lat === derniere.lat && q.lon === derniere.lon)) && Math.abs(p.ele - i) > 6);
+  assert.deepStrictEqual(erreurs.length, 0, `${erreurs.length} altitude(s) fausse(s)`);
+});
