@@ -143,6 +143,9 @@ test('cible « perimes » traduite en --perimes, les autres passées telles quel
 test('lot : case à cocher, décochée par défaut, passée par l’environnement (#674)', () => {
   assert.match(CODE, /\n {6}lot:\n {8}description: [^\n]*\n {8}type: boolean\n {8}default: false\n/);
   assert.match(job('rediger'), /\n {6}LOT: \$\{\{ inputs\.lot \}\}\n/);
+  // Délai du job au-delà de l'attente maximale de la passerelle (5 h).
+  const t = Number((job('rediger').match(/\n {4}timeout-minutes: (\d+)\n/) || [])[1]);
+  assert.ok(t > 300 && t < 360, `timeout-minutes ${t}`);
 });
 
 test('le plafond de dépense est passé aux deux lancements', () => {

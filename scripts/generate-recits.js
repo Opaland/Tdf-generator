@@ -15,7 +15,10 @@
 // - --force : rédige même si un récit à jour existe (faits inchangés).
 // - --batch : un lot de l'API Message Batches (#674), à moitié prix ; même
 //   vérification, un texte rejeté repart dans un second lot ; le lancement
-//   attend la fin du lot (jusqu'à 5 h, souvent moins d'une heure).
+//   attend la fin des lots (5 h au plus au total, souvent moins d'une heure ;
+//   au-delà, annulation et lecture de ce qui est déjà rédigé). Le plafond est
+//   vérifié sur le coût maximal du lot (max_tokens par demande) : relever
+//   --plafond pour un gros lot.
 // - --perimes : seulement les récits stockés dont les faits ont changé (#672) ;
 //   sans cible, tous ceux du fichier. Chaque lancement finit par un bilan :
 //   périmés, absents, à jour.

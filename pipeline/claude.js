@@ -185,15 +185,20 @@ const HORS_LOT = ['fallbacks', 'betas', 'stream'];
  * @param o.budget    Budget facultatif, vérifié avant chaque lot sur son coût maximal
  * Rend { [id]: { ok: true, text, model, usage, cost_usd, attempts, rejets }
  *            | { ok: false, code, motif, usage, cost_usd, attempts, rejets } }.
- * code : UNVERIFIED, REFUSAL, BUDGET, DELAI, absent, errored, expired, canceled.
+ * code : UNVERIFIED, REFUSAL, BUDGET, DELAI, ERREUR, absent, errored, expired, canceled.
+ * Délai global `delaiMaxMs`, tous lots compris ; au-delà, le lot est annulé et
+ * ce qu'il a déjà rédigé est lu. Une panne rend les textes déjà vérifiés.
  */
 async function redigerLot(client, {
   demandes, params, relance, cout = () => null, budget = null, tours = 2,
-  intervalleMs = 60 * 1000, delaiMaxMs = 5 * 60 * 60 * 1000,
+  intervalleMs = 60 * 1000, delaiMaxMs = 5 * 60 * 60 * 1000, delaiAnnulationMs = 15 * 60 * 1000,
   attendre = (ms) => new Promise((r) => setTimeout(r, ms)), maintenant = () => Date.now(),
 } = {}) {
   if (!Array.isArray(demandes) || demandes.some((d) => !d || typeof d.verifier !== 'function')) {
     throw erreur('HARNAIS', 'harnais : redigerLot() exige un vérificateur par demande');
+  }
+  if (new Set(demandes.map((d) => d.id)).size !== demandes.length) {
+    throw erreur('HARNAIS', 'harnais : redigerLot() exige des identifiants de demande uniques');
   }
   if (typeof relance !== 'function') throw erreur('HARNAIS', 'harnais : redigerLot() exige une relance');
   const api = client && client.messages && client.messages.batches;
@@ -211,72 +216,103 @@ async function redigerLot(client, {
   const finir = (e, extra) => {
     res[e.d.id] = { ...extra, usage: e.usage, cost_usd: coutLot(e.usage), attempts: e.attempts, rejets: e.rejets };
   };
-  for (let tour = 1; tour <= tours; tour++) {
-    const lot = etats.filter((e) => !(e.d.id in res));
-    if (!lot.length) break;
-    if (budget) {
-      try {
-        budget.verifier(lot.reduce((t, e) => t + coutLot({ input_tokens: jetonsEstimes(p, e.fil), output_tokens: p.max_tokens || 0 }), 0));
-      } catch (err) {
-        for (const e of lot) finir(e, { ok: false, code: 'BUDGET', motif: err.message });
+  // Délai global, tous lots compris (relecture adverse : 5 h par lot et deux
+  // lots dépassaient la limite d'un job Actions, qui tuait le lancement).
+  const debut = maintenant();
+  let enCours = null;
+  try {
+    for (let tour = 1; tour <= tours; tour++) {
+      const lot = etats.filter((e) => !(e.d.id in res));
+      if (!lot.length) break;
+      if (budget) {
+        // Un coût inconnu n'est jamais compté pour 0 (règle 10) : la
+        // prévision devient inconnue, et le budget la refuse.
+        const prevs = lot.map((e) => coutLot({ input_tokens: jetonsEstimes(p, e.fil), output_tokens: p.max_tokens || 0 }));
+        try {
+          budget.verifier(prevs.some((x) => x == null) ? null : prevs.reduce((t, x) => t + x, 0));
+        } catch (err) {
+          for (const e of lot) finir(e, { ok: false, code: 'BUDGET', motif: err.message });
+          break;
+        }
+      }
+      // custom_id : l'API n'accepte que [a-zA-Z0-9_-] — l'index, pas l'id.
+      const parId = new Map(lot.map((e, i) => [`r${i}`, e]));
+      const cree = await api.create({ requests: [...parId].map(([cid, e]) => ({ custom_id: cid, params: { ...p, messages: e.fil } })) });
+      enCours = cree.id;
+      for (const e of lot) e.attempts++;
+      let fini = false;
+      let annule = false;
+      for (;;) {
+        const b = await api.retrieve(cree.id);
+        if (b.processing_status === 'ended') { fini = true; break; }
+        if (!annule && maintenant() - debut > delaiMaxMs) {
+          // Délai dépassé : annulation, puis lecture de ce qui est déjà
+          // rédigé (et payé) — jamais jeté (relecture adverse).
+          await api.cancel(cree.id);
+          annule = true;
+        } else if (annule && maintenant() - debut > delaiMaxMs + delaiAnnulationMs) {
+          break;
+        }
+        await attendre(intervalleMs);
+      }
+      if (!fini) {
+        for (const e of lot) finir(e, { ok: false, code: 'DELAI', motif: `lot ${cree.id} annulé, toujours pas terminé : résultats non lus` });
+        enCours = null;
         break;
       }
+      const vus = new Set();
+      for await (const r of await api.results(cree.id)) {
+        const e = parId.get(r.custom_id);
+        if (!e || e.d.id in res) continue;
+        vus.add(r.custom_id);
+        const type = r.result && r.result.type;
+        if (type !== 'succeeded') {
+          const code = type === 'canceled' && annule ? 'DELAI' : (type || 'errored');
+          finir(e, { ok: false, code, motif: code === 'DELAI' ? `délai de ${Math.round(delaiMaxMs / 60000)} min dépassé : lot ${cree.id} annulé` : `demande ${type || 'en erreur'} dans le lot` });
+          continue;
+        }
+        const m = r.result.message;
+        const u = { input_tokens: (m.usage && m.usage.input_tokens) || 0, output_tokens: (m.usage && m.usage.output_tokens) || 0 };
+        e.usage.input_tokens += u.input_tokens;
+        e.usage.output_tokens += u.output_tokens;
+        if (budget) {
+          const c = coutLot(u);
+          if (c != null) budget.debiter(c);
+        }
+        if (m.stop_reason === 'refusal') {
+          finir(e, { ok: false, code: 'REFUSAL', motif: 'refus du modèle' });
+          continue;
+        }
+        const text = texteDe(m.content);
+        const v = e.d.verifier(text) || { ok: false, ecarts: ['vérificateur sans verdict'] };
+        if (v.ok === true && text && m.stop_reason !== 'max_tokens') {
+          finir(e, { ok: true, text, model: m.model || p.model });
+          continue;
+        }
+        const ecarts = Array.isArray(v.ecarts) && v.ecarts.length ? v.ecarts : [m.stop_reason === 'max_tokens' ? 'texte tronqué' : 'texte vide'];
+        e.rejets.push(ecarts);
+        if (tour === tours || annule) {
+          finir(e, { ok: false, code: 'UNVERIFIED', motif: `texte non vérifié après ${e.attempts} demande(s) : ${ecarts.join(', ')}` });
+        } else {
+          e.fil.push({ role: 'assistant', content: m.content });
+          e.fil.push({ role: 'user', content: relance(ecarts) });
+        }
+      }
+      enCours = null;
+      for (const [cid, e] of parId) {
+        if (!vus.has(cid) && !(e.d.id in res)) finir(e, { ok: false, code: annule ? 'DELAI' : 'absent', motif: 'demande absente des résultats du lot' });
+      }
+      if (annule) break;
     }
-    // custom_id : l'API n'accepte que [a-zA-Z0-9_-] — l'index, pas l'id.
-    const parId = new Map(lot.map((e, i) => [`r${i}`, e]));
-    const cree = await api.create({ requests: [...parId].map(([cid, e]) => ({ custom_id: cid, params: { ...p, messages: e.fil } })) });
-    for (const e of lot) e.attempts++;
-    const debut = maintenant();
-    let fini = false;
-    for (;;) {
-      const b = await api.retrieve(cree.id);
-      if (b.processing_status === 'ended') { fini = true; break; }
-      if (maintenant() - debut > delaiMaxMs) break;
-      await attendre(intervalleMs);
+  } catch (err) {
+    // Panne (réseau, API) : les textes déjà vérifiés sont rendus, pas
+    // perdus avec l'exception (relecture adverse) ; le lot en cours est
+    // annulé si possible, son identifiant gardé dans le motif.
+    if (enCours) {
+      try { await api.cancel(enCours); } catch { /* l'identifiant reste dans le motif */ }
     }
-    if (!fini) {
-      await api.cancel(cree.id);
-      for (const e of lot) finir(e, { ok: false, code: 'DELAI', motif: `lot ${cree.id} non terminé après ${Math.round(delaiMaxMs / 60000)} min : annulé` });
-      break;
-    }
-    const vus = new Set();
-    for await (const r of await api.results(cree.id)) {
-      const e = parId.get(r.custom_id);
-      if (!e) continue;
-      vus.add(r.custom_id);
-      const type = r.result && r.result.type;
-      if (type !== 'succeeded') {
-        finir(e, { ok: false, code: type || 'errored', motif: `demande ${type || 'en erreur'} dans le lot` });
-        continue;
-      }
-      const m = r.result.message;
-      const u = { input_tokens: (m.usage && m.usage.input_tokens) || 0, output_tokens: (m.usage && m.usage.output_tokens) || 0 };
-      e.usage.input_tokens += u.input_tokens;
-      e.usage.output_tokens += u.output_tokens;
-      if (budget) {
-        try { budget.debiter(coutLot(u)); } catch { /* coût inconnu : refusé avant le lot par verifier() */ }
-      }
-      if (m.stop_reason === 'refusal') {
-        finir(e, { ok: false, code: 'REFUSAL', motif: 'refus du modèle' });
-        continue;
-      }
-      const text = texteDe(m.content);
-      const v = e.d.verifier(text) || { ok: false, ecarts: ['vérificateur sans verdict'] };
-      if (v.ok === true && text && m.stop_reason !== 'max_tokens') {
-        finir(e, { ok: true, text, model: m.model || p.model });
-        continue;
-      }
-      const ecarts = Array.isArray(v.ecarts) && v.ecarts.length ? v.ecarts : [m.stop_reason === 'max_tokens' ? 'texte tronqué' : 'texte vide'];
-      e.rejets.push(ecarts);
-      if (tour === tours) {
-        finir(e, { ok: false, code: 'UNVERIFIED', motif: `texte non vérifié après ${tours} demandes : ${ecarts.join(', ')}` });
-      } else {
-        e.fil.push({ role: 'assistant', content: m.content });
-        e.fil.push({ role: 'user', content: relance(ecarts) });
-      }
-    }
-    for (const [cid, e] of parId) {
-      if (!vus.has(cid)) finir(e, { ok: false, code: 'absent', motif: 'demande absente des résultats du lot' });
+    for (const e of etats) {
+      if (!(e.d.id in res)) finir(e, { ok: false, code: 'ERREUR', motif: `${err.message}${enCours ? ` (lot ${enCours})` : ''}` });
     }
   }
   // Ordre de sortie : celui des demandes.

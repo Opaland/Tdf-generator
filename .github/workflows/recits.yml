@@ -31,7 +31,7 @@ on:
         required: true
         default: '2'
       lot:
-        description: 'Par lot (API Message Batches, moitié prix ; fin du lot attendue jusqu’à 5 h)'
+        description: 'Par lot (API Message Batches, moitié prix ; attente de 5 h au plus, tous lots compris)'
         type: boolean
         default: false
       essai_a_blanc:
@@ -54,6 +54,9 @@ defaults:
 jobs:
   rediger:
     runs-on: ubuntu-latest
+    # Lot (#674) : la passerelle attend au plus 5 h au total, tous lots
+    # compris, puis annule et lit ce qui est rédigé ; le job a de la marge.
+    timeout-minutes: 340
     permissions:
       contents: read
     env:

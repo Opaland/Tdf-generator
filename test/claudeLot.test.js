@@ -75,3 +75,56 @@ test('redigerLot : vérificateur, relance et client de lots obligatoires', async
   await assert.rejects(claude.redigerLot(client, { ...base([item('a')]), relance: null }), (e) => e.code === 'HARNAIS');
   await assert.rejects(claude.redigerLot({ beta: {} }, base([item('a')])), (e) => e.code === 'HARNAIS');
 });
+
+// Relecture adverse de #674.
+test('redigerLot : une panne au second lot rend les textes déjà vérifiés, annule le lot en cours', async () => {
+  const client = fauxClientLot([{ r0: reponse('bon A'), r1: reponse('texte faux') }]);
+  const res = await claude.redigerLot(client, base([item('a'), item('b')]));
+  assert.strictEqual(res.a.ok, true, 'texte payé et vérifié : rendu malgré la panne');
+  assert.deepStrictEqual([res.b.ok, res.b.code], [false, 'ERREUR']);
+  assert.match(res.b.motif, /lot inattendu/);
+  // Panne pendant le suivi d'un lot créé : annulé, identifiant dans le motif.
+  const c2 = fauxClientLot([{ r0: reponse('bon') }]);
+  c2.messages.batches.retrieve = async () => { throw new Error('réseau'); };
+  const r2 = await claude.redigerLot(c2, base([item('a')]));
+  assert.deepStrictEqual(c2.annules, ['lot_1']);
+  assert.match(r2.a.motif, /réseau \(lot lot_1\)/);
+});
+
+test('redigerLot : délai dépassé → annulé, puis ce qui est déjà rédigé est lu et gardé', async () => {
+  let t = 0;
+  const client = fauxClientLot([{ r0: reponse('bon'), r1: { type: 'canceled' } }]);
+  let suivis = 0;
+  client.messages.batches.retrieve = async (id) => ({ id, processing_status: client.annules.length && ++suivis > 1 ? 'ended' : 'in_progress' });
+  const b = new claude.Budget(1);
+  const res = await claude.redigerLot(client, base([item('a'), item('b')], { maintenant: () => (t += 1000), delaiMaxMs: 2500, budget: b }));
+  assert.deepStrictEqual(client.annules, ['lot_1']);
+  assert.strictEqual(res.a.ok, true);
+  assert.deepStrictEqual([res.b.ok, res.b.code], [false, 'DELAI']);
+  assert.strictEqual(b.depense, 0.0006, 'dépense du texte lu comptée');
+  assert.strictEqual(client.lots.length, 1, 'aucun second lot après le délai');
+});
+
+test('redigerLot : coût inconnu jamais compté pour 0 — lot refusé (règle 10)', async () => {
+  const client = fauxClientLot([{ r0: reponse('bon') }]);
+  const res = await claude.redigerLot(client, base([item('a')], { cout: () => null, budget: new claude.Budget(1) }));
+  assert.strictEqual(client.lots.length, 0);
+  assert.deepStrictEqual([res.a.ok, res.a.code], [false, 'BUDGET']);
+});
+
+test('redigerLot : identifiants en double refusés', async () => {
+  await assert.rejects(claude.redigerLot(fauxClientLot([]), base([item('a'), item('a')])), (e) => e.code === 'HARNAIS');
+});
+
+test('redigerLot : texte tronqué ou vide jamais retenu ; le second lot reprend le texte rejeté', async () => {
+  const client = fauxClientLot([
+    { r0: reponse('bon mais coupé', { stop_reason: 'max_tokens' }), r1: reponse('') },
+    { r0: reponse('bon A'), r1: reponse('bon B') },
+  ]);
+  const res = await claude.redigerLot(client, base([item('a'), item('b')]));
+  assert.deepStrictEqual(res.a.rejets, [['texte tronqué']]);
+  assert.deepStrictEqual(res.b.rejets, [['texte vide']]);
+  const fil = client.lots[1][0].params.messages;
+  assert.deepStrictEqual(fil.map((m) => m.role), ['user', 'assistant', 'user']);
+  assert.match(JSON.stringify(fil[1].content), /bon mais coupé/);
+});

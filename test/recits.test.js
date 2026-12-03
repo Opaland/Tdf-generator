@@ -403,6 +403,17 @@ test('script : --batch rédige par lot, vérifie, renvoie le rejet dans un secon
     assert.strictEqual(n.cost_usd, Math.round(recits.costUsd(n.model, n.usage) * claude.REMISE_LOT * 1e5) / 1e5);
     assert.ok(!doc.narratives['1978']['13'], 'rejeté deux fois : jamais stocké');
     assert.ok(logs.some((l) => /^1978\/13 : écarté — UNVERIFIED/.test(l)), logs.join(' | '));
+    // La dépense des rejetés compte dans le total (relecture adverse).
+    const n13 = 2 * Math.round(recits.costUsd(n.model, { input_tokens: 1000, output_tokens: 300 }) * claude.REMISE_LOT * 1e5) / 1e5;
+    assert.strictEqual(r.spent.toFixed(5), (n.cost_usd + n13).toFixed(5));
+    // Essai à blanc : estimation au tarif des lots, moitié de l'appel direct.
+    const est = async (extra) => {
+      const l = [];
+      await main(['1978/9', '--dry-run', ...extra], { file: `${file}.vide`, log: (x) => l.push(x) });
+      return Number(l[l.length - 1].match(/≈ ([\d.]+) \$/)[1]);
+    };
+    const direct = await est([]);
+    assert.ok(Math.abs((await est(['--batch'])) - direct / 2) <= 0.011, 'moitié prix');
   } finally {
     fs.rmSync(file, { force: true });
   }
