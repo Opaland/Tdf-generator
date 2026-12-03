@@ -8,8 +8,8 @@
 //
 // Types : « etape » (pipeline/recits.js, inchangé), « edition » (récit de
 // l'édition en tête de edition.html) et « col » (histoire d'un col sur
-// col.html, #678). Les types « commune » et « comparaison » (#679, #680)
-// s'ajoutent ici.
+// col.html, #678) et « commune » (« le Tour chez moi » sur passages.html,
+// #679). Le type « comparaison » (#680) s'ajoute ici.
 
 const fs = require('fs');
 const path = require('path');
@@ -84,7 +84,10 @@ const COMMUN_EDITION = new Set(('edition editions grand boucle nouvelles nouveau
   // Ouvreurs de phrase rejetés à tort (relecture adverse #678).
   + 'culmine figure apparait revient reste souvent toujours parfois rarement regulierement ailleurs finalement '
   + 'imprimee imprime imprimees imprimes profil profils passe mention mentions releve releves constat variation '
-  + 'variations ecart evolution frequence present presente absent absente chacun chacune nous notons').split(' '));
+  + 'variations ecart evolution frequence present presente absent absente chacun chacune nous notons '
+  // Textes de commune (#679).
+  + 'ville villes commune depart departs arrivee arrivees traversee traversees accueille accueilli '
+  + 'kilometre kilometres sert servi voit vu passe').split(' '));
 
 /** Vérifie un texte contre ses faits : mêmes garanties et limites que
  * recits.verifyNarrative (nombre de même nature qu'un fait, aucun nombre en
@@ -352,12 +355,150 @@ function requeteCol(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } =
   };
 }
 
+// --- Type « commune » (#679) -------------------------------------------------
+
+/** Éditions minimum où une commune est traversée pour qu'elle ait un texte. */
+const EDITIONS_MIN_COMMUNE = 3;
+/** Rayon des cols « proches » cités dans les faits d'une commune. */
+const RAYON_COLS_KM = 10;
+
+const communesMemo = new WeakMap();
+/** Identifiants des lieux de l'index des passages (story 41.7) : le nom en
+ * ASCII (« pau ») ; s'il a des homonymes, suivi de la position au
+ * centième de degré (« saint-pierre-45p12-m0p51 »). */
+function communes(idx = editionPages.passagesIndex()) {
+  if (communesMemo.has(idx)) return communesMemo.get(idx);
+  const parLibelle = new Map();
+  for (const p of idx.places) parLibelle.set(p[0], (parLibelle.get(p[0]) || 0) + 1);
+  const coord = (x) => x.toFixed(2).replace('-', 'm').replace('.', 'p');
+  const byId = new Map();
+  const ids = new Map();
+  for (const p of idx.places) {
+    let id = editionPages.colSlug(p[0]);
+    if (parLibelle.get(p[0]) > 1) id += `-${coord(p[1])}-${coord(p[2])}`;
+    for (let n = 2; byId.has(id); n++) id = `${id.replace(/-\d+$/, '')}-${n}`;
+    byId.set(id, p);
+    ids.set(p, id);
+  }
+  const built = { byId, ids };
+  communesMemo.set(idx, built);
+  return built;
+}
+
+const nbEditions = (p) => new Set(p[4].map((x) => x[0])).size;
+
+/** Communes qui ont un texte : villes (pas les cols, côtes ni lieux-dits)
+ * traversées par au moins EDITIONS_MIN_COMMUNE éditions, de la plus
+ * traversée à la moins traversée. */
+function communesEligibles(idx = editionPages.passagesIndex()) {
+  const { ids } = communes(idx);
+  return idx.places.filter((p) => p[3] === 'ville' && nbEditions(p) >= EDITIONS_MIN_COMMUNE)
+    .sort((a, b) => nbEditions(b) - nbEditions(a) || b[4].length - a[4].length || (ids.get(a) < ids.get(b) ? -1 : 1))
+    .map((p) => ids.get(p));
+}
+
+/** Rôle d'un passage d'après sa place dans l'étape : premier point (ville
+ * de départ), dernier (ville d'arrivée), sinon traversée. */
+function rolePassage(editions, label, year, stage, km) {
+  const towns = ((editions[String(year)] || {}).stages || {})[stage]?.towns || [];
+  const i = towns.findIndex((t) => t.label === label && t.km === km);
+  if (i === 0) return 'ville de départ';
+  if (i >= 0 && i === towns.length - 1) return 'ville d\'arrivée';
+  return 'traversée';
+}
+
+/** Faits d'une commune, assemblés par le code seul depuis l'index des
+ * passages : éditions et étapes, rôle de chaque passage, km imprimé d'une
+ * traversée, décennies, cols curés à moins de RAYON_COLS_KM. null sous
+ * EDITIONS_MIN_COMMUNE éditions, ou pour un lieu qui n'est pas une ville. */
+function communeFacts(id, idx = editionPages.passagesIndex(), editions = editionPages.readEditions()) {
+  const p = communes(idx).byId.get(String(id)) || null;
+  if (!p || p[3] !== 'ville' || nbEditions(p) < EDITIONS_MIN_COMMUNE) return null;
+  const P = [...p[4]].sort((a, b) => a[0] - b[0] || String(a[1]).localeCompare(String(b[1]), 'fr', { numeric: true }));
+  const passages = P.map(([year, stage, km, printed]) => {
+    const o = { edition: year, etape: String(stage), role: rolePassage(editions, p[0], year, stage, km) };
+    if (o.role === 'traversée' && printed && Number.isFinite(km)) o.km = km;
+    return o;
+  });
+  const compte = (r) => passages.filter((x) => x.role === r).length;
+  const decennies = new Map();
+  for (const x of passages) { const d = Math.floor(x.edition / 10) * 10; decennies.set(d, (decennies.get(d) || 0) + 1); }
+  const cols = editionPages.colsIndex(editions).cols
+    .filter((c) => c.lat != null && editionPages.distKm(p[1], p[2], c.lat, c.lon) <= RAYON_COLS_KM)
+    .sort((a, b) => b.passages.length - a.passages.length || (a.name < b.name ? -1 : 1))
+    .slice(0, 5).map((c) => c.name);
+  const facts = {
+    nom: p[0],
+    passages_transcrits: passages.length,
+    editions_avec_passage: nbEditions(p),
+    ville_de_depart: compte('ville de départ'),
+    ville_d_arrivee: compte('ville d\'arrivée'),
+    traversees: compte('traversée'),
+    premier_passage_transcrit: passages[0],
+    dernier_passage_transcrit: passages[passages.length - 1],
+    passages_par_decennie: [...decennies].map(([d, n]) => ({ decennie: d, passages: n })),
+    passages,
+  };
+  if (cols.length) { facts.rayon_cols_km = RAYON_COLS_KM; facts.cols_et_cotes_proches = cols; }
+  return facts;
+}
+
+const SYSTEM_COMMUNE = `Tu rédiges, en français, « le Tour chez moi » : l'histoire des passages du Tour de France dans une commune, pour un site d'histoire du Tour.
+Tu reçois les FAITS de la commune en JSON : ce sont les seules informations dont tu disposes.
+Règles strictes :
+- N'écris aucun nom de lieu, de personne ou d'équipe qui ne figure pas dans les faits. N'écris aucun nom de département, de région, de massif ni de pays.
+- N'écris aucun nombre (année, numéro d'étape, km, nombre de passages) qui ne figure pas dans les faits, et recopie-le tel quel. N'arrondis pas, ne calcule rien, n'écris aucun nombre en lettres.
+- Ne cite ni vainqueur, ni coureur, ni anecdote, ni monument, ni spécialité locale, ni météo : tu ne les connais pas par les faits.
+- Les faits ne couvrent que les éditions transcrites, pas toutes les éditions du Tour : écris « dans les éditions transcrites », jamais « première fois », « jamais » ni « depuis toujours ».
+- km : le kilomètre de l'étape où le Tour traverse la commune, tel qu'imprimé sur le profil ; il n'est donné que pour une traversée. Une ville de départ ou d'arrivée n'a pas de km.
+- cols_et_cotes_proches : cols et côtes transcrits à moins de rayon_cols_km km de la commune, à vol d'oiseau ; ne dis pas qu'ils ont été franchis le même jour que le passage dans la commune.
+- 80 à 150 mots, un ou deux paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
+
+/** Formules qu'un texte de commune ne peut pas tenir (faits partiels). */
+const FORMULES_COMMUNE = /premi[eè]re fois|pour la premi[eè]re|jamais|depuis toujours|sans interruption|chaque ann[ée]e/i;
+
+function verifierCommune(text, facts) {
+  const v = verifier(text, facts);
+  const m = FORMULES_COMMUNE.exec(text);
+  const formules = m ? [m[0]] : [];
+  return { ...v, ok: v.ok && !formules.length, formules };
+}
+
+function requeteCommune(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
+  return {
+    params: {
+      model, max_tokens: 16000, system: SYSTEM_COMMUNE, output_config: { effort },
+      betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+    },
+    messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
+    verifier: (text) => {
+      const v = verifierCommune(text, facts);
+      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms, ...v.formules] };
+    },
+    relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris le texte entier sans eux, en respectant toutes les règles.`,
+  };
+}
+
+/** Textes de commune à jour, par identifiant, avec le nom et la position
+ * du lieu (pour le retrouver dans l'index des passages) : ce que lit
+ * passages.html avant de demander un texte. */
+function communesAvecTexte(doc = lireDoc('commune'), idx = editionPages.passagesIndex()) {
+  const out = {};
+  const { byId } = communes(idx);
+  for (const id of Object.keys(doc.narratives).sort()) {
+    const p = byId.get(id);
+    if (p && texteCourant('commune', id, doc)) out[id] = [p[0], p[1], p[2]];
+  }
+  return out;
+}
+
 // --- Registre et stockage --------------------------------------------------
 
 const FICHIERS = {
   etape: recits.NARRATIVES_FILE,
   edition: path.join(recits.DATA_DIR, 'edition_narratives.json'),
   col: path.join(recits.DATA_DIR, 'col_narratives.json'),
+  commune: path.join(recits.DATA_DIR, 'commune_narratives.json'),
 };
 
 /** Un type de texte : cibles (clés), faits, requête, libellé. Clé d'une
@@ -402,6 +543,20 @@ const TYPES = {
     clesStockees: (doc) => Object.keys(doc.narratives),
     annees: (doc) => Object.keys(doc.narratives),
   },
+  // Clé d'une commune : son identifiant (communes()). Cible : l'identifiant,
+  // ou « communes » pour toutes les communes éligibles, de la plus traversée
+  // à la moins traversée.
+  commune: {
+    nom: 'le Tour chez moi',
+    cles: (cible) => (cible === 'communes' ? communesEligibles() : (communeFacts(String(cible)) ? [String(cible)] : [])),
+    faits: (cle) => communeFacts(cle),
+    requete: requeteCommune,
+    resume: (facts) => `${facts.passages_transcrits} passages, ${facts.editions_avec_passage} éditions`,
+    lire: (doc, cle) => (Object.prototype.hasOwnProperty.call(doc.narratives, cle) ? doc.narratives[cle] : undefined),
+    ecrire: (doc, cle, v) => { doc.narratives[cle] = v; },
+    clesStockees: (doc) => Object.keys(doc.narratives),
+    annees: (doc) => Object.keys(doc.narratives),
+  },
 };
 
 function lireDoc(type, file = FICHIERS[type]) {
@@ -430,4 +585,4 @@ function texteCourant(type, cle, doc = lireDoc(type)) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
-module.exports = { TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
+module.exports = { communes, communesEligibles, communeFacts, communesAvecTexte, requeteCommune, verifierCommune, SYSTEM_COMMUNE, EDITIONS_MIN_COMMUNE, TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };

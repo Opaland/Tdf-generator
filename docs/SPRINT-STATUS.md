@@ -4291,6 +4291,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     1670 m imprimés pour le Télégraphe de 1964 à 1974 (1570 m ailleurs).
     Lot des 232 autres cols : en attente de décision (≈ 15 $ au coût
     mesuré, ≈ 7,5 $ par lot).
+  - [ ] 41.9n « Le Tour chez moi », texte par commune (issue #679).
+    Critères (déclarés le 03/12/2026, avant le code) : type `commune`
+    dans `pipeline/textes.js` — identifiant de lieu stable (nom en ASCII,
+    position au centième de degré pour les homonymes) ; villes (ni cols,
+    ni côtes, ni lieux-dits) traversées par au moins 3 éditions
+    transcrites ; faits tirés de l'index des passages seulement (éditions,
+    étapes, rôle — ville de départ, d'arrivée ou traversée —, km imprimé
+    d'une traversée, décennies, cols curés à moins de 10 km) ; consigne
+    sans coureur, département ni anecdote ; vérification générique et
+    formules d'exhaustivité refusées (« première fois », « jamais ») ;
+    `commune_narratives.json` avec empreinte ; `generate-recits.js --type
+    commune` et `recits.yml` ; lecture par `/api/passages/recits` (index
+    des communes qui ont un texte à jour) et `/api/passages/recit/:id`,
+    `data/recits-communes.json` et `data/recit-commune-<id>.json` (décrits
+    dans `data/SCHEMA.md`) ; affichage dans le bloc du lieu sur
+    `passages.html`, texte seul, « rédigé par Claude ». Échantillon réel de
+    10 communes (plafond 1 $), relu à la main, avant tout lot.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

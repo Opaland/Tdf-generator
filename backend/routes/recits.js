@@ -7,9 +7,10 @@
 const { getDb } = require('../db');
 const { stageLabels } = require('../../pipeline/placeSearch');
 const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
-const { texteCourant } = require('../../pipeline/textes');
+const { texteCourant, communesAvecTexte } = require('../../pipeline/textes');
 
-/** Identifiant de fiche de col (col.html?id=…) : lettres, chiffres, tirets. */
+/** Identifiant de fiche de col (col.html?id=…) ou de commune : lettres,
+ * chiffres, tirets. */
 const COL_ID_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
 
 /** Année et libellé (« 14 », « 12a ») d'une étape historique importée
@@ -54,7 +55,21 @@ function recitCol(id) {
   return { recit: COL_ID_RE.test(String(id)) ? texteCourant('col', String(id)) : null };
 }
 
+/** « Le Tour chez moi » d'une commune (issue #679), à jour seulement. */
+function recitCommune(id) {
+  return { recit: COL_ID_RE.test(String(id)) ? texteCourant('commune', String(id)) : null };
+}
+
 module.exports = function registerRecits(app) {
+  // Communes qui ont un texte à jour (#679) : { id: [nom, lat, lon] }, pour
+  // que passages.html ne demande que les textes qui existent.
+  app.get('/api/passages/recits', (req, res) => {
+    res.json(communesAvecTexte());
+  });
+  app.get('/api/passages/recit/:id', (req, res) => {
+    if (!COL_ID_RE.test(req.params.id)) return res.status(400).json({ error: 'identifiant de commune invalide' });
+    res.json(recitCommune(req.params.id));
+  });
   app.get('/api/cols-history/:id/recit', (req, res) => {
     if (!COL_ID_RE.test(req.params.id)) return res.status(400).json({ error: 'identifiant de col invalide' });
     res.json(recitCol(req.params.id));
@@ -75,3 +90,4 @@ module.exports.stageKey = stageKey;
 module.exports.recitsDeLAnnee = recitsDeLAnnee;
 module.exports.recitsEtEdition = recitsEtEdition;
 module.exports.recitCol = recitCol;
+module.exports.recitCommune = recitCommune;
