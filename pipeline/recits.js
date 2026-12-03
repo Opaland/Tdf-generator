@@ -346,7 +346,10 @@ function staleNarratives(doc = readNarratives()) {
 }
 
 module.exports = {
-  DEFAULT_MODEL, NARRATIVES_FILE, PRICES, SYSTEM,
+  DEFAULT_MODEL, NARRATIVES_FILE, PRICES, SYSTEM, DATA_DIR,
+  // Briques de vérification partagées avec les autres types de texte
+  // (pipeline/textes.js, issue #677).
+  numberKind, NUMBER_WORDS, COMMON, fold, dateText, printedAltitude, printedCategory, sources,
   curatedKeys, stageFacts, stageDate, factsHash, numbersIn, verifyNarrative,
   narrativeRequest, writeNarrative, costUsd, readNarratives, currentNarrative, narrativeState, staleNarratives,
   _resetCache: () => { cache = null; },
