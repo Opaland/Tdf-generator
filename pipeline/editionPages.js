@@ -278,11 +278,13 @@ function colsCompute(editions) {
   for (const y of years) {
     const st = editions[y].stages || {};
     for (const k of stageOrder(Object.keys(st))) {
-      for (const t of st[k].towns || []) {
+      // Rang par la boucle, pas indexOf : un même objet présent deux fois
+      // n'aurait qu'un identifiant (relecture adverse #697).
+      for (const [i, t] of (st[k].towns || []).entries()) {
         if (t.kind !== 'col' && t.kind !== 'côte') continue;
         const key = colKey(t.label);
         if (!key) continue;
-        entries.push({ y: Number(y), k, i: st[k].towns.indexOf(t), t, key, seq: seq++, hasPos: Number.isFinite(t.lat) && Number.isFinite(t.lon) });
+        entries.push({ y: Number(y), k, i, t, key, seq: seq++, hasPos: Number.isFinite(t.lat) && Number.isFinite(t.lon) });
       }
     }
   }

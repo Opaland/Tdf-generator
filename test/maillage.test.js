@@ -51,3 +51,9 @@ test('fiche de reconstitution : lien vers l’itinéraire curé et vers l’hist
   assert.match(src, /wp && wp\.source === 'parcours curé' \? ` · <a href="\$\{EF\.esc\(`\/col\.html\?q=\$\{encodeURIComponent\(c\.name\)\}`\)\}">histoire de ce col<\/a>`/);
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'scripts', 'build-site.js'), 'utf8'), /fiche\.itineraire = \{ year: k\.year, key: k\.key \}/);
 });
+
+test('serveur local : GET /api/stages/:id porte aussi l’itinéraire curé (relecture adverse)', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'backend', 'routes', 'stages.js'), 'utf8');
+  const i = src.indexOf("app.get('/api/stages/:id'");
+  assert.match(src.slice(i, i + 500), /full\.itineraire = \{ year: k\.year, key: k\.key \}/);
+});
