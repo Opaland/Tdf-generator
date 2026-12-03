@@ -38,12 +38,12 @@ test('champ commune vers passages.html, et les trois entrées', () => {
 
 test('indépendance vis-à-vis d’ASO dans le premier écran (avant les entrées)', () => {
   const i = html.search(/non affilié à ASO/);
-  assert.ok(i > 0 && i < html.indexOf('class="entrees"'), 'mention avant les entrées');
+  assert.ok(i > 0 && i < html.indexOf('class="entrees tiles"'), 'mention avant les entrées');
 });
 
 test('commande d’installation seulement dans l’encart en bas, captures repliées', () => {
   const encart = html.indexOf('id="creer-ses-etapes"');
-  assert.ok(encart > html.indexOf('class="entrees"'), 'encart après les entrées');
+  assert.ok(encart > html.indexOf('class="entrees tiles"'), 'encart après les entrées');
   assert.ok(html.indexOf('git clone') > encart, 'commande dans l’encart');
   assert.doesNotMatch(html.slice(0, encart), /git clone|npm (install|run|start)/);
   const caps = [...html.matchAll(/<img class="cap"/g)].map((m) => m.index);

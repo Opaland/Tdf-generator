@@ -4525,6 +4525,21 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     mesure refaite sur le fond IGN. Contrôles e2e : fonds actuels
     désaturés, liseré présent, col nommé et dans la carte (page du nom le
     plus long), décennies sur des lignes distinctes à 375 px.
+  - [x] 41.11o Jetons du design system, composants dédoublonnés (issue
+    #706). Critères : aucune couleur hexadécimale hors de `:root` dans
+    `style.css` (sauf #fff), 16 jetons nommés pour les valeurs déjà en
+    usage ; composants uniques `.tile` (accueil, sorti du `<style>` de
+    build-site), `.swatch` (trois variantes de pastille), `.close-btn`
+    (visite guidée et « Quoi de neuf »), colonnes `.num`/`.txt` posées sur
+    l'en-tête et recopiées par `EF.labelCells` (fin des règles `nth-child`
+    par tableau) ; les 52 `style=` des HTML devenus des classes (seul l'état
+    `display:none`, basculé par le JS, reste) ; `DESIGN_SYSTEM.md` à jour ;
+    `test/designSystem.test.js`. Vérifié : `scripts/compare-styles.js`
+    (nouveau, protocole de l'Epic 20 outillé) — styles calculés et boîtes
+    de chaque élément identiques avant/après sur 9 écrans du site statique
+    et 8 de l'application locale (connexion, traces, diagnostic compris),
+    à 1280 et 375 px.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

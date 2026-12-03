@@ -117,7 +117,7 @@ EF.openTour = function openTour() {
     // instinctivement le ✕ en haut à droite, pas mêlé à la navigation
     // (persona cycliste amateur).
     card.innerHTML = `
-      <button type="button" id="tour-close" class="tour-close-btn" aria-label="Fermer la visite guidée">✕</button>
+      <button type="button" id="tour-close" class="close-btn tour-close-btn" aria-label="Fermer la visite guidée">✕</button>
       <p class="tour-progress">Étape ${step + 1} / ${EF.TOUR_STEPS.length}</p>
       <h2>${EF.esc(s.title)}</h2>
       <p>${EF.esc(s.body)}</p>

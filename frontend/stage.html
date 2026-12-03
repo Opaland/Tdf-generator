@@ -55,11 +55,11 @@
         <button id="tab-3d" class="tab secondary" aria-pressed="false">Profil 3D interactif</button>
         <span id="ctl-3d" style="display:none" class="meta-line">
           glissez pour pivoter ·
-          relief ×<input id="stretch" type="range" min="0.5" max="3" step="0.1" value="1.4" style="vertical-align:middle" aria-label="Exagération verticale du relief 3D">
+          relief ×<input class="u-va-middle" id="stretch" type="range" min="0.5" max="3" step="0.1" value="1.4" aria-label="Exagération verticale du relief 3D">
         </span>
       </div>
       <div id="profile-box"></div>
-      <div id="ribbon-box" style="display:none;cursor:grab;user-select:none"></div>
+      <div class="ruban-3d" id="ribbon-box" style="display:none"></div>
     </div>
 
     <div id="hr-section" style="display:none">
@@ -74,30 +74,30 @@
     <div id="pain-section" style="display:none">
       <h2>Indice de pénibilité cumulée</h2>
       <div class="card">
-        <p id="pain-summary" style="margin:0;font-size:1.3em;font-weight:700"></p>
-        <p id="pain-detail" class="meta-line" style="margin-bottom:0"></p>
+        <p class="u-m0 u-fs130 u-fw700" id="pain-summary"></p>
+        <p id="pain-detail" class="meta-line u-mb0"></p>
       </div>
     </div>
 
     <div id="surface-section" style="display:none">
       <h2>Revêtement du tracé reconstitué</h2>
       <div class="card">
-        <p id="surface-summary" style="margin:0;font-weight:700"></p>
+        <p class="u-m0 u-fw700" id="surface-summary"></p>
         <ul class="fauxplat-list" id="surface-list"></ul>
-        <p id="surface-detail" class="meta-line" style="margin-bottom:0"></p>
+        <p id="surface-detail" class="meta-line u-mb0"></p>
       </div>
     </div>
 
     <div id="communes-section" style="display:none">
       <h2>Communes traversées par le tracé reconstitué</h2>
       <div class="card">
-        <p class="meta-line" style="margin-top:0">Commune qui contient chaque point du tracé, tous les kilomètres
+        <p class="meta-line u-mt0">Commune qui contient chaque point du tracé, tous les kilomètres
           (geo.api.gouv.fr, France seulement). Une commune traversée n'est pas forcément un bourg traversé,
           et une traversée plus courte que le pas peut manquer.</p>
         <button id="btn-communes" class="secondary">Calculer les communes traversées</button>
         <span id="communes-msg" class="meta-line"></span>
         <ol class="fauxplat-list" id="communes-list"></ol>
-        <p id="communes-detail" class="meta-line" style="margin-bottom:0"></p>
+        <p id="communes-detail" class="meta-line u-mb0"></p>
       </div>
     </div>
 

@@ -179,6 +179,8 @@ const EF = {
         const span = td.colSpan || 1;
         if (td.setAttribute) td.setAttribute('role', 'cell');
         if (span === 1 && heads[col]) td.dataset.label = heads[col];
+        // Alignement de la colonne (issue #706) : .num de l'en-tête recopié.
+        if (span === 1 && ths[col] && ths[col].classList && ths[col].classList.contains('num') && td.classList) td.classList.add('num');
         col += span;
       }
     }
@@ -449,7 +451,7 @@ const EF = {
       const box = document.createElement('div');
       box.className = 'note whats-new';
       box.innerHTML =
-        `<button class="whats-new-close" type="button" aria-label="Fermer">×</button>` +
+        `<button class="close-btn whats-new-close" type="button" aria-label="Fermer">×</button>` +
         unseen.map((n) => `<p><b>Quoi de neuf — v${EF.esc(n.version)}${n.title ? ' : ' + EF.esc(n.title) : ''}</b></p>` +
           `<ul>${(n.items || []).map((it) => `<li>${EF.esc(it)}</li>`).join('')}</ul>`).join('');
       box.querySelector('.whats-new-close').addEventListener('click', () => {

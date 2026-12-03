@@ -19,14 +19,14 @@
 
   <section id="col-list" hidden>
     <form class="toolbar" id="col-form">
-      <label class="field" style="min-width:260px;margin:0">Col ou côte
+      <label class="field u-minw260 u-m0">Col ou côte
         <input id="col-q" autocomplete="off" placeholder="ex. Galibier, Tourmalet" maxlength="100">
       </label>
       <button type="submit">Chercher</button>
     </form>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Cols et côtes (tableau défilant)">
       <table class="stats aligne" id="col-list-table">
-        <thead><tr><th>Col ou côte</th><th>Altitude imprimée</th><th>Passages</th><th>Premier</th><th>Dernier</th></tr></thead>
+        <thead><tr><th>Col ou côte</th><th class="num">Altitude imprimée</th><th class="num">Passages</th><th class="num">Premier</th><th class="num">Dernier</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -47,13 +47,13 @@
     <h2>Passages</h2>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
       <table class="stats aligne" id="col-passages">
-        <thead><tr><th>Édition</th><th>Étape</th><th>km de passage</th><th>Altitude imprimée</th><th>Catégorie</th></tr></thead>
+        <thead><tr><th class="num">Édition</th><th>Étape</th><th class="num">km de passage</th><th class="num">Altitude imprimée</th><th>Catégorie</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
     <div id="col-map-box">
       <h2>Position</h2>
-      <div id="map" style="height:360px"></div>
+      <div class="carte-h360" id="map"></div>
     </div>
   </section>
 </main>

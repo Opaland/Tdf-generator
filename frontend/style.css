@@ -40,6 +40,25 @@
   --fs-sm: 0.85em;
   --fs-md: 0.92em;
   --fs-lg: 1.1em;
+
+  /* Fonds d'état et neutres (issue #706) : valeurs déjà en usage, sorties
+     de leurs règles — aucune couleur en dur hors de :root (test). */
+  --warn-fond: #fdf0d8;
+  --ok-fond: #d9efe1;
+  --fail-fond: #fbdcdc;
+  --neutre-fond: #e8e8e8;
+  --ligne-survol: #f6f1e4;
+  --ligne-total: #f3ecd9;
+  --gris-clair: #eee;
+  --gris-moyen: #ccc;
+  --noir-survol: #333;
+  --nav-survol: #2a2a2a;
+  --gris-fonce: #444;
+  --jaune-clair: #ffce54;
+  --jaune-fond: #fdf6dd;
+  --jaune-bord: #e8d48a;
+  --bleu-fond: #eef3fb;
+  --bleu-bord: #b8cbe8;
 }
 * { box-sizing: border-box; }
 body {
@@ -88,17 +107,17 @@ header.topbar nav { display: flex; gap: var(--space-1); height: 100%; min-width:
 /* Un lien de nav ne se coupe jamais (« Accu/eil », « Compare/r », issue
    #692) : quand ils ne tiennent plus, la nav passe en menu (EF.fitNav). */
 header.topbar nav a {
-  color: #eee; text-decoration: none; padding: 0 14px;
+  color: var(--gris-clair); text-decoration: none; padding: 0 14px;
   display: flex; align-items: center; font-size: var(--fs-md);
   white-space: nowrap; overflow-wrap: normal;
 }
-header.topbar nav a:hover { background: #2a2a2a; }
+header.topbar nav a:hover { background: var(--nav-survol); }
 header.topbar nav a.active { background: var(--jaune); color: var(--noir); font-weight: 600; }
 header.topbar .offline-badge {
-  margin-left: auto; font-size: var(--fs-xs); background: #444; color: #ffce54;
+  margin-left: auto; font-size: var(--fs-xs); background: var(--gris-fonce); color: var(--jaune-clair);
   padding: 3px 10px; border-radius: var(--radius-xl); display: none;
 }
-header.topbar .user-badge { margin-left: auto; font-size: 0.82em; color: #ccc; white-space: nowrap; }
+header.topbar .user-badge { margin-left: auto; font-size: 0.82em; color: var(--gris-moyen); white-space: nowrap; }
 header.topbar .user-badge a { color: var(--jaune); text-decoration: none; }
 header.topbar .user-badge a:hover { text-decoration: underline; }
 /* ☰ à droite, cible de 44×44 px (issue #692 ; 31×29 avant). */
@@ -205,8 +224,8 @@ button, a.btn {
   padding: var(--space-2) var(--space-4); font-size: 0.95em; cursor: pointer; text-decoration: none;
   display: inline-block;
 }
-button:hover, a.btn:hover { background: #333; }
-button.secondary, a.btn.secondary { background: #eee; color: #333; border: 1px solid #ccc; }
+button:hover, a.btn:hover { background: var(--noir-survol); }
+button.secondary, a.btn.secondary { background: var(--gris-clair); color: var(--noir-survol); border: 1px solid var(--gris-moyen); }
 button.danger { background: var(--fail); color: #fff; }
 button:disabled { opacity: 0.5; cursor: default; }
 /* select:disabled : sans cette règle, frontend/tourmap.js désactivant
@@ -254,7 +273,7 @@ a.btn[aria-disabled="true"] { opacity: 0.5; cursor: default; pointer-events: non
 table.kmtable { border-collapse: collapse; width: 100%; font-size: 0.88em; }
 table.kmtable th, table.kmtable td { border: 1px solid var(--bord); padding: var(--space-1) var(--space-2); text-align: right; }
 table.kmtable th { background: var(--sable); cursor: pointer; user-select: none; position: sticky; top: 0; }
-table.kmtable tr:nth-child(even) { background: #f6f1e4; }
+table.kmtable tr:nth-child(even) { background: var(--ligne-survol); }
 .kmtable-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--bord); border-radius: var(--radius-md); }
 .checks li { margin: var(--space-1) 0; font-size: var(--fs-md); list-style: none; }
 .checks .st { display: inline-block; width: 20px; font-weight: 700; }
@@ -263,34 +282,34 @@ table.kmtable tr:nth-child(even) { background: #f6f1e4; }
 .checks .fail .st { color: var(--fail); }
 .badge {
   display: inline-block; border-radius: var(--radius-lg); padding: 2px 9px; font-size: var(--fs-xs);
-  background: #eee; color: #333; margin-left: 6px;
+  background: var(--gris-clair); color: var(--noir-survol); margin-left: 6px;
 }
-.badge.done { background: #d9efe1; color: var(--ok); }
-.badge.generating { background: #fdf0d8; color: var(--warn); }
-.badge.error { background: #fbdcdc; color: var(--fail); }
-.badge.draft { background: #e8e8e8; }
-.badge.done-checkfail { background: #fbdcdc; color: var(--fail); }
-.sourced-badge { background: #d9efe1; color: var(--ok); }
-.partial-badge { background: #fdf0d8; color: var(--warn); }
+.badge.done { background: var(--ok-fond); color: var(--ok); }
+.badge.generating { background: var(--warn-fond); color: var(--warn); }
+.badge.error { background: var(--fail-fond); color: var(--fail); }
+.badge.draft { background: var(--neutre-fond); }
+.badge.done-checkfail { background: var(--fail-fond); color: var(--fail); }
+.sourced-badge { background: var(--ok-fond); color: var(--ok); }
+.partial-badge { background: var(--warn-fond); color: var(--warn); }
 .progress-box { padding: var(--space-6); text-align: center; }
-.progress-bar { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin: var(--space-3) auto; max-width: 480px; }
+.progress-bar { height: 10px; background: var(--gris-clair); border-radius: 5px; overflow: hidden; margin: var(--space-3) auto; max-width: 480px; }
 .progress-bar > div { height: 100%; background: var(--jaune); width: 0; transition: width 0.4s; }
 .meta-line { color: var(--texte2); font-size: 0.9em; margin: var(--space-1) 0 var(--space-3); }
 .note {
-  background: #fdf6dd; border: 1px solid #e8d48a; border-radius: var(--radius-md);
+  background: var(--jaune-fond); border: 1px solid var(--jaune-bord); border-radius: var(--radius-md);
   padding: 10px 14px; font-size: 0.88em; margin: 10px 0;
 }
 .reconstruction {
-  background: #eef3fb; border: 1px solid #b8cbe8; border-radius: var(--radius-md);
+  background: var(--bleu-fond); border: 1px solid var(--bleu-bord); border-radius: var(--radius-md);
   padding: 10px 14px; font-size: var(--fs-md); margin: 10px 0;
 }
 .stage-list { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
 .stage-list td, .stage-list th { padding: 7px 10px; border-bottom: 1px solid var(--bord); text-align: left; }
-.stage-list tr:hover { background: #f6f1e4; }
+.stage-list tr:hover { background: var(--ligne-survol); }
 .climb-card { margin: 18px 0; }
 .fauxplat-list { list-style: none; margin: 0; padding: 0; }
 .fauxplat-item { margin: 6px 0; font-size: var(--fs-md); }
-.fauxplat-badge { background: #fdf0d8; color: var(--warn); margin-left: 0; margin-right: var(--space-2); }
+.fauxplat-badge { background: var(--warn-fond); color: var(--warn); margin-left: 0; margin-right: var(--space-2); }
 footer.attrib {
   border-top: 1px solid var(--bord); margin-top: 40px; padding: 14px 20px;
   font-size: var(--fs-xs); color: var(--texte2); text-align: center;
@@ -302,7 +321,7 @@ footer.attrib {
   padding: 10px 14px; cursor: pointer; text-align: left; min-width: 160px; flex: 1 1 200px;
   font-family: inherit;
 }
-.mythic-card:hover { background: #333; }
+.mythic-card:hover { background: var(--noir-survol); }
 .mythic-card .year { display: block; font-weight: 700; font-size: var(--fs-lg); }
 .mythic-card .highlight { display: block; font-size: var(--fs-sm); color: var(--sable); margin-top: 2px; }
 .explorer-grid { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -311,16 +330,17 @@ footer.attrib {
   font-weight: 700; font-size: var(--fs-sm); cursor: pointer; font-family: inherit; color: var(--noir);
 }
 .explorer-tile-unexplored { background: var(--bord); color: var(--texte); }
-.explorer-tile-partial { background: #fdf0d8; color: var(--noir); }
-.explorer-tile-complete { background: #d9efe1; color: var(--noir); }
-.explorer-legend-swatch {
-  display: inline-block; width: 14px; height: 14px; border-radius: var(--radius-xs); vertical-align: -2px; margin-right: 2px;
-}
-.explorer-legend-swatch.explorer-tile-unexplored { background: var(--bord); }
-.explorer-legend-swatch.explorer-tile-partial { background: #fdf0d8; }
-.explorer-legend-swatch.explorer-tile-complete { background: #d9efe1; }
+.explorer-tile-partial { background: var(--warn-fond); color: var(--noir); }
+.explorer-tile-complete { background: var(--ok-fond); color: var(--noir); }
+/* Pastille de légende, composant unique (issue #706) : légende des types
+   (.legend), de l'explorateur des archives, des bandes du profil. */
+.swatch { display: inline-block; width: 14px; height: 14px; border-radius: var(--radius-xs); vertical-align: -2px; margin-right: var(--space-1); }
+.swatch.serre { margin-right: 2px; }
+.swatch.petit { width: 10px; height: 10px; border-radius: 0; vertical-align: middle; margin: 0 3px 0 8px; }
+.swatch.explorer-tile-unexplored { background: var(--bord); }
+.swatch.explorer-tile-partial { background: var(--warn-fond); }
+.swatch.explorer-tile-complete { background: var(--ok-fond); }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: var(--fs-sm); margin: var(--space-2) 0; }
-.legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: var(--radius-xs); vertical-align: -2px; margin-right: var(--space-1); }
 .pill { display:inline-flex; align-items:center; justify-content:center; width: 22px; height: 22px; border-radius: 50%; font-size: 0.72em; font-weight: 700; color:#fff; margin-right:6px; }
 button.tab { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
 button.tab.active { background: var(--jaune); color: var(--noir); font-weight: 700; }
@@ -328,19 +348,18 @@ table.stats { border-collapse: collapse; width: 100%; font-size: 0.9em; }
 table.stats th, table.stats td { border-bottom: 1px solid var(--bord); padding: 6px 10px; text-align: right; }
 table.stats th { background: var(--sable); cursor: pointer; user-select: none; white-space: nowrap; }
 table.stats td:first-child, table.stats th:first-child { text-align: left; }
-table.stats tr:hover { background: #f6f1e4; }
-table.stats tfoot td { font-weight: 700; background: #f3ecd9; }
+table.stats tr:hover { background: var(--ligne-survol); }
+table.stats tfoot td { font-weight: 700; background: var(--ligne-total); }
 /* Tableaux publics (issue #695) : texte à gauche, nombres à droite en
    chiffres tabulaires, colonne par colonne (« Départ → arrivée » et « Lieu »
    n'étaient plus alignés à droite avec les nombres). */
 table.stats { font-variant-numeric: tabular-nums; }
 table.stats.aligne th, table.stats.aligne td { text-align: left; }
-#edition-stages :is(th, td):nth-child(n+3),
-#stage-points :is(th, td):is(:nth-child(1), :nth-child(4)),
-#tour-stages :is(th, td):is(:nth-child(1), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8), :nth-child(9), :nth-child(11), :nth-child(12)),
-#cols-table :is(th, td):nth-child(n+3):nth-child(-n+7),
-#col-list-table :is(th, td):nth-child(n+2),
-#col-passages :is(th, td):is(:nth-child(1), :nth-child(3), :nth-child(4)) { text-align: right; }
+/* Colonne numérique : classe .num posée sur l'en-tête dans le HTML, recopiée
+   sur chaque cellule par EF.labelCells (issue #706 : une règle par tableau
+   en nth-child, à retoucher à chaque colonne ajoutée). .txt : texte, à gauche. */
+table.stats.aligne .num { text-align: right; }
+table.stats.aligne .txt { text-align: left; }
 /* Passé chez moi ? (issue #696) : un bloc par lieu, sans tableau à défiler. */
 .passage-lieu { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg); padding: 10px 14px; margin: 10px 0; }
 .passage-lieu h3 { margin: 0 0 2px; font-size: 1.05em; }
@@ -402,28 +421,25 @@ table.stats.aligne th, table.stats.aligne td { text-align: left; }
 .tour-card h2 { margin: var(--space-1) 0 10px; padding-right: var(--space-6); }
 .tour-progress { color: var(--texte2); font-size: 0.8em; margin: 0 0 var(--space-1); text-transform: uppercase; letter-spacing: 0.5px; }
 .tour-actions { flex-wrap: wrap; margin-top: var(--space-4); }
-.tour-close-btn {
-  position: absolute; top: 14px; right: 14px;
+/* Bouton de fermeture, composant unique (issue #706) : la visite guidée et
+   « Quoi de neuf » n'en diffèrent que par la place et la taille. */
+.close-btn {
+  position: absolute;
   background: none; border: none; color: var(--texte2);
-  width: 30px; height: 30px; border-radius: var(--radius-sm); font-size: var(--fs-lg); line-height: 1;
+  border-radius: var(--radius-sm); font-size: var(--fs-lg); line-height: 1;
   cursor: pointer; padding: 0;
 }
-.tour-close-btn:hover { background: var(--bord); color: var(--texte); }
+.close-btn:hover { background: var(--bord); color: var(--texte); }
+.tour-close-btn { top: 14px; right: 14px; width: 30px; height: 30px; }
 
 /* Bandeau « Quoi de neuf » (backlog #234) : même famille visuelle que
    .note (fond sable clair), avec un bouton de fermeture façon
-   .tour-close-btn — jamais de nouvelle palette pour ce genre de bloc. */
+   .close-btn — jamais de nouvelle palette pour ce genre de bloc. */
 .whats-new { position: relative; margin: 10px 20px; padding-right: 40px; }
 .whats-new p { margin: 0 0 var(--space-1); }
 .whats-new ul { margin: 0 0 var(--space-2); padding-left: 20px; }
 .whats-new ul:last-child { margin-bottom: 0; }
-.whats-new-close {
-  position: absolute; top: 8px; right: 10px;
-  background: none; border: none; color: var(--texte2);
-  width: 26px; height: 26px; border-radius: var(--radius-sm); font-size: var(--fs-lg); line-height: 1;
-  cursor: pointer; padding: 0;
-}
-.whats-new-close:hover { background: var(--bord); color: var(--texte); }
+.whats-new-close { top: 8px; right: 10px; width: 26px; height: 26px; }
 
 /* Texte agrandi à 200 % (WCAG 1.4.4, story 42.3) : un mot long ou une URL
    se coupe plutôt que d'élargir la page. */
@@ -469,3 +485,51 @@ code, a.url { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .frise { flex-direction: column; }
 }
+
+/* Vignette de lien, composant unique (issue #706) : entrées et « Explorer
+   aussi » de l'accueil public (scripts/build-site.js). */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: var(--space-3) 0 18px; }
+.tile { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg);
+        padding: var(--space-4); text-decoration: none; color: var(--texte); display: block; }
+.tile.accent { border-left: 4px solid var(--jaune); }
+.tile:hover { background: var(--sable); }
+.tile .t { font-weight: 800; font-size: 1.05em; margin-bottom: 6px; }
+.tile .d { font-size: var(--fs-sm); color: var(--texte2); }
+
+/* Classes issues des attributs style= des pages (issue #706). En
+   !important : elles prennent exactement la place d'un style en ligne, qui
+   l'emportait sur toute règle (styles calculés identiques, vérifiés par
+   scripts/compare-styles.js). Seul display:none reste en ligne : c'est un
+   état que le JS bascule (el.style.display = ''). */
+/* Cartes Leaflet et vue 3D */
+.carte-h360 { height: 360px !important; }
+.carte-h460 { height: 460px !important; }
+.carte-h560 { height: 560px !important; }
+.ruban-3d { cursor: grab !important; user-select: none !important; }
+/* Connexion et import de traces */
+.login-boite { max-width: 420px !important; margin: 60px auto !important; }
+.login-logo { display: inline-block !important; background: var(--noir) !important; color: var(--jaune) !important; padding: 4px 14px !important; border-radius: var(--radius-md) !important; }
+.depot-zone { border: 2px dashed var(--bord) !important; border-radius: var(--radius-lg) !important; padding: 34px !important; }
+/* Utilitaires */
+.u-m0 { margin: 0 !important; }
+.u-mt0 { margin-top: 0 !important; }
+.u-mb0 { margin-bottom: 0 !important; }
+.u-m-2-0-0 { margin: 2px 0 0 !important; }
+.u-m-6-0-0 { margin: 6px 0 0 !important; }
+.u-ml2 { margin-left: var(--space-2) !important; }
+.u-mt2 { margin-top: var(--space-2) !important; }
+.u-ox-auto { overflow-x: auto !important; }
+.u-flex1 { flex: 1 !important; }
+.u-w120 { width: 120px !important; }
+.u-minw200 { min-width: 200px !important; }
+.u-minw260 { min-width: 260px !important; }
+.u-minw280 { min-width: 280px !important; }
+.u-minw300 { min-width: 300px !important; }
+.u-fs90 { font-size: 0.9em !important; }
+.u-fs130 { font-size: 1.3em !important; }
+.u-fw700 { font-weight: 700 !important; }
+.u-va-middle { vertical-align: middle !important; }
+.u-ta-center { text-align: center !important; }
+.u-jc-center { justify-content: center !important; }
+.u-curseur { cursor: pointer !important; }
+.u-blanc { color: #fff !important; }

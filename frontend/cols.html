@@ -17,16 +17,16 @@
     Cliquez un en-tête pour trier, une ligne pour dérouler le profil de la montée.</p>
   <div class="statgrid" id="cols-stats"></div>
   <div class="toolbar">
-    <label class="field" style="margin:0">Catégorie
+    <label class="field u-m0">Catégorie
       <select id="f-cat">
         <option value="">toutes</option>
         <option>HC</option><option>1</option><option>2</option><option>3</option><option>4</option>
       </select>
     </label>
-    <label class="field" style="margin:0">Tour / édition
+    <label class="field u-m0">Tour / édition
       <select id="f-edition"><option value="">tous</option></select>
     </label>
-    <label class="field" style="margin:0;min-width:200px">Recherche
+    <label class="field u-m0 u-minw200">Recherche
       <input id="f-search" placeholder="nom du col…">
     </label>
   </div>
@@ -34,9 +34,9 @@
     <table class="stats aligne" id="cols-table">
       <thead><tr>
         <th data-k="name">Col / côte</th><th data-k="category">Cat.</th>
-        <th data-k="summit_ele_m">Sommet (m)</th><th data-k="length_km">Longueur (km)</th>
-        <th data-k="avg_gradient">Pente moy. %</th><th data-k="max_gradient">Pente max %</th>
-        <th data-k="score" title="longueur (km) × pente moyenne (%) — catégorisation approximative façon ASO, pas une reconstruction de son barème officiel">Score</th><th data-k="stage_name">Étape</th><th data-k="edition_name">Tour</th>
+        <th class="num" data-k="summit_ele_m">Sommet (m)</th><th class="num" data-k="length_km">Longueur (km)</th>
+        <th class="num" data-k="avg_gradient">Pente moy. %</th><th class="num" data-k="max_gradient">Pente max %</th>
+        <th class="num" data-k="score" title="longueur (km) × pente moyenne (%) — catégorisation approximative façon ASO, pas une reconstruction de son barème officiel">Score</th><th data-k="stage_name">Étape</th><th data-k="edition_name">Tour</th>
       </tr></thead>
       <tbody></tbody>
     </table>

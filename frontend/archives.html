@@ -44,9 +44,9 @@
   </details>
 
   <div class="card" id="near-box">
-    <h2 style="margin-top:0">Le Tour est-il passé près de chez vous ?</h2>
+    <h2 class="u-mt0">Le Tour est-il passé près de chez vous ?</h2>
     <form class="row" id="near-form">
-      <label class="field" style="flex:1">Village ou ville<input id="near-q" maxlength="100" placeholder="ex. Porcelette" required></label>
+      <label class="field u-flex1">Village ou ville<input id="near-q" maxlength="100" placeholder="ex. Porcelette" required></label>
       <label class="field">Rayon<select id="near-radius">
         <option value="5">5 km</option><option value="10" selected>10 km</option><option value="20">20 km</option><option value="50">50 km</option>
       </select></label>
@@ -56,29 +56,29 @@
   </div>
 
   <div class="card outil-local">
-    <p class="meta-line" style="margin-top:0">Étapes mythiques — cliquer une vignette importe directement l'édition correspondante :</p>
+    <p class="meta-line u-mt0">Étapes mythiques — cliquer une vignette importe directement l'édition correspondante :</p>
     <div id="mythic-grid" class="mythic-grid"></div>
   </div>
 
   <div class="card outil-local" id="explorer-box" style="display:none">
-    <p class="meta-line" style="margin-top:0">Éditions explorées — une tuile par édition déjà importée, cliquer
+    <p class="meta-line u-mt0">Éditions explorées — une tuile par édition déjà importée, cliquer
       pour y aller directement. Explorée = au moins une étape générée sur cette édition (pas une notion
       géographique — l'app n'a pas de tuiles de carte).</p>
     <div id="explorer-grid" class="explorer-grid"></div>
-    <p class="meta-line" style="margin-bottom:0">
-      <span class="explorer-legend-swatch explorer-tile-unexplored"></span> importée, rien généré ·
-      <span class="explorer-legend-swatch explorer-tile-partial"></span> ½ partiellement générée ·
-      <span class="explorer-legend-swatch explorer-tile-complete"></span> ✓ entièrement générée
+    <p class="meta-line u-mb0">
+      <span class="swatch serre explorer-tile-unexplored"></span> importée, rien généré ·
+      <span class="swatch serre explorer-tile-partial"></span> ½ partiellement générée ·
+      <span class="swatch serre explorer-tile-complete"></span> ✓ entièrement générée
     </p>
   </div>
 
   <div class="card">
     <div class="toolbar outil-local">
-      <label class="field" style="margin:0">Importer une année (1903 → 2026)
-        <input id="f-year" type="number" min="1903" max="2026" value="1903" style="width:120px">
+      <label class="field u-m0">Importer une année (1903 → 2026)
+        <input class="u-w120" id="f-year" type="number" min="1903" max="2026" value="1903">
       </label>
-      <label class="field" style="margin:0">Catégorie
-        <select id="f-category" style="width:120px">
+      <label class="field u-m0">Catégorie
+        <select class="u-w120" id="f-category">
           <option value="hommes">Hommes</option>
           <option value="femmes">Femmes</option>
         </select>
@@ -86,7 +86,7 @@
       <button id="btn-import">Importer l'année</button>
       <span id="import-msg" class="meta-line" role="status" aria-live="polite" tabindex="-1"></span>
     </div>
-    <p class="meta-line outil-local" style="margin:0">Tour de France Femmes : Hommes et Femmes de la même année sont des
+    <p class="meta-line outil-local u-m0">Tour de France Femmes : Hommes et Femmes de la même année sont des
       éditions distinctes, l'import de l'une n'écrase jamais l'autre. Seule l'édition Femmes 2022 a des parcours curés
       (étapes 2 à 8). Une fixture hors-ligne existe pour 2022 (import possible même sans réseau) ; les autres
       années nécessitent un accès réseau réel — l'import y échoue proprement (pas de donnée inventée) si
@@ -96,7 +96,7 @@
       <span id="import-all-msg" class="meta-line"></span>
     </div>
     <div class="toolbar">
-      <label style="font-size:0.9em">
+      <label class="u-fs90">
         <input type="checkbox" id="f-sourced-only">
         N'afficher que les éditions entièrement sourcées
       </label>

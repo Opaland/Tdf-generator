@@ -15,7 +15,7 @@ const path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'cols.html'), 'utf8');
 
 test('en-tête "Score" porte un title expliquant la formule', () => {
-  const m = html.match(/<th\s+data-k="score"[^>]*>/);
+  const m = html.match(/<th\b[^>]*data-k="score"[^>]*>/);
   assert.ok(m, 'le <th data-k="score"> doit exister');
   assert.match(m[0], /title="[^"]*longueur[^"]*pente[^"]*"/i, 'title manquant ou n\'explique pas la formule (longueur × pente)');
 });

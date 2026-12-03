@@ -175,7 +175,7 @@ function profileStrips() {
 
 /** Légende des bandes, sous le profil : couleur = texte, jamais seule. */
 function profileLegendHtml(strips) {
-  const sw = (c) => `<span aria-hidden="true" style="display:inline-block;width:10px;height:10px;background:${c};margin:0 3px 0 8px;vertical-align:middle"></span>`;
+  const sw = (c) => `<span class="swatch petit" aria-hidden="true" style="background:${c}"></span>`;
   // Pente : fond teinté sous la courbe (issue #703 — couleurs sans légende).
   const PENTES = ['< 5 %', '5–8 %', '8–10 %', '> 10 %'];
   const parts = ['Pente :' + EFProfile.GRAD_COLORS.map((g, i) => `<span style="white-space:nowrap">${sw(g.color)}${PENTES[i]}</span>`).join(' ')];

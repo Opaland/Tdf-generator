@@ -124,6 +124,7 @@ if (typeof document !== 'undefined') {
     const rows = EFCol.search(idx.cols, q);
     const shown = rows.slice(0, EFCol.MAX_ROWS);
     document.querySelector('#col-list-table tbody').innerHTML = shown.map(EFCol.rowHtml).join('');
+    EF.labelCells(document.getElementById('col-list-table')); // colonnes .num (issue #706)
     status(rows.length
       ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus franchi au moins franchi)` : ''}.`
       : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
@@ -140,6 +141,7 @@ if (typeof document !== 'undefined') {
     document.getElementById('frise-summary').textContent = EFCol.summary(col, idx);
     document.getElementById('frise').innerHTML = EFCol.friseHtml(EFCol.frise(col, idx));
     document.querySelector('#col-passages tbody').innerHTML = col.passages.map(EFCol.passageHtml).join('');
+    EF.labelCells(document.getElementById('col-passages')); // colonnes .num (issue #706)
     const box = document.getElementById('col-map-box');
     if (col.lat == null) {
       box.innerHTML = `<h2>Position</h2><p class="meta-line">${col.at_village
