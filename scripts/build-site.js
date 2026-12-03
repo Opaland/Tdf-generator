@@ -72,6 +72,7 @@ const TOKENS = [
   ['/edition.html', 'edition.html'],
   ['/passages.html', 'passages.html'],
   ['/col.html', 'col.html'],
+  ['/methode.html', 'methode.html'],
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];

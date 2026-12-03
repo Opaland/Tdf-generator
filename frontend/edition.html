@@ -15,8 +15,8 @@
 <main>
   <h1>Parcours d'une édition, village par village</h1>
   <p class="meta-line">Villes, côtes et cols imprimés sur les profils officiels de chaque étape, transcrits
-    et placés à la main. L'écart entre la distance du profil et la reconstitution routée est toujours affiché,
-    même hors tolérance.</p>
+    et placés à la main<span data-aide="itineraire"></span>. L'écart entre la distance du profil et la reconstitution routée est toujours affiché,
+    même hors tolérance.<span data-aide="ecart"></span></p>
   <div class="toolbar">
     <label class="field u-minw200 u-m0">Édition
       <select id="sel-year"></select>
@@ -28,6 +28,10 @@
   <div class="note" id="annee-absente" role="status" style="display:none"></div>
   <div class="statgrid" id="edition-stats"></div>
   <h2>Étapes de l'édition</h2>
+  <!-- Boutons « ? » hors des en-têtes : masqués en vue empilée (téléphone)
+       et recopiés dans les libellés des cellules (issue #702). -->
+  <p class="meta-line">Colonnes : couverture<span data-aide="couverture"></span> · écart<span data-aide="ecart"></span> ·
+    points placés<span data-aide="place"></span></p>
   <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
     <table class="stats aligne" id="edition-stages">
       <thead><tr>
@@ -43,7 +47,7 @@
     <section id="edition-recit" style="display:none" aria-labelledby="edition-recit-titre">
       <h3 id="edition-recit-titre">Récit de l'étape</h3>
       <div id="edition-recit-texte"></div>
-      <p class="meta-line" id="edition-recit-meta"></p>
+      <p class="meta-line" id="edition-recit-meta"></p><p class="meta-line">Méthode des récits <span data-aide="recits"></span></p>
     </section>
     <p class="meta-line" id="stage-note"></p>
     <div class="carte-h460" id="map"></div>
@@ -59,7 +63,7 @@
       </table>
     </div>
     <p class="meta-line">« ≈ » : km non imprimé sous le nom (mesuré à l'échelle, porté par une graduation ou
-      illisible). « ? » : altitude imprimée peu lisible.</p>
+      illisible). « ? » : altitude imprimée peu lisible.<span data-aide="approx"></span></p>
   </section>
 </main>
 <script src="/vendor/leaflet/leaflet.js"></script>
