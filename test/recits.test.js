@@ -418,3 +418,14 @@ test('script : --batch rédige par lot, vérifie, renvoie le rejet dans un secon
     fs.rmSync(file, { force: true });
   }
 });
+
+// Issue #712 : récits d'une édition pour edition.html.
+test('GET /api/recits/:year : année invalide → 400 ; récits à jour seulement', async () => {
+  assert.strictEqual((await fetch(`${base}/api/recits/abcd`)).status, 400);
+  assert.strictEqual((await fetch(`${base}/api/recits/19788`)).status, 400);
+  const res = await fetch(`${base}/api/recits/1978`);
+  assert.strictEqual(res.status, 200);
+  const { recits: r } = await res.json();
+  for (const [k, n] of Object.entries(r)) assert.deepStrictEqual(n, recits.currentNarrative(1978, k));
+  assert.deepStrictEqual((await (await fetch(`${base}/api/recits/1903`)).json()), { recits: {} });
+});

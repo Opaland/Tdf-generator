@@ -44,6 +44,37 @@ const EFEdition = {
       ' (image non reprise ici, ouverte sur le site source).';
   },
 
+  /** Récit de l'étape dans le détail (issue #712) : texte seul, jamais
+   * innerHTML pour un texte produit par un modèle, avec son avertissement ;
+   * section masquée sans récit. `doc` injectable pour les tests. */
+  remplirRecit(doc, n) {
+    const box = doc.getElementById('edition-recit');
+    if (!n || typeof n.text !== 'string') { box.style.display = 'none'; return; }
+    const paras = n.text.split(/\n\s*\n/).map((para) => {
+      const pe = doc.createElement('p');
+      pe.textContent = para.trim();
+      return pe;
+    });
+    doc.getElementById('edition-recit-texte').replaceChildren(...paras);
+    doc.getElementById('edition-recit-meta').textContent =
+      `Rédigé par Claude (${n.model}) à partir des faits du profil de l'étape. Contrôle automatique : chaque nombre doit être ` +
+      'un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+    box.style.display = '';
+  },
+
+  /** Éditions transcrites les plus proches d'une année (issue #712). */
+  prochesDe(year, index, n = 3) {
+    const y = Number(year);
+    return index.map((e) => e.year).sort((a, b) => Math.abs(a - y) - Math.abs(b - y) || a - b).slice(0, n);
+  },
+
+  /** Message d'une année demandée mais pas transcrite, avec les plus proches. */
+  anneeAbsenteHtml(asked, index) {
+    const liens = EFEdition.prochesDe(asked, index).map((y) => `<a href="edition.html?annee=${y}">${y}</a>`).join(', ');
+    return `L'édition ${EF.esc(asked)} n'est pas encore transcrite village par village. Éditions les plus proches : ${liens}. ` +
+      'Toutes les éditions depuis 1903 restent dans les <a href="archives.html">Archives</a>.';
+  },
+
   /** Nom d'un point ; un col ou une côte curé mène à sa fiche (issue #697). */
   labelHtml(p) {
     if ((p.kind === 'col' || p.kind === 'côte') && p.col_id) {
@@ -197,6 +228,7 @@ if (typeof document !== 'undefined') {
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
     EF.labelCells(document.getElementById('stage-points'));
     renderMap(s);
+    showRecit(s.key);
     if (scroll) {
       // Lien vers une étape (?etape=, issue #696) : le détail est sous le
       // tableau ; on y va et on y place le focus (lecteurs d'écran, clavier).
@@ -205,6 +237,26 @@ if (typeof document !== 'undefined') {
       document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
       titre.focus({ preventScroll: true });
     }
+  }
+
+  // Récits de l'édition affichée, chargés une fois par année (issue #712).
+  let recits = { year: null, map: {} };
+  async function chargerRecits(year) {
+    if (recits.year === year) return;
+    recits = { year, map: {} };
+    try {
+      recits.map = (await EF.api(`/api/recits/${encodeURIComponent(year)}`)).recits || {};
+    } catch {
+      // Sans récit, la section reste masquée ; nouvel essai au prochain
+      // chargement de l'année (pas d'échec mis en cache).
+      if (recits.year === year) recits.year = null;
+    }
+  }
+
+  /** Récit de l'étape : texte seul (jamais innerHTML pour un texte produit
+   * par un modèle), avec son avertissement, comme sur la fiche d'étape. */
+  function showRecit(key) {
+    EFEdition.remplirRecit(document, recits.map[key]);
   }
 
   function showError(err) {
@@ -223,6 +275,9 @@ if (typeof document !== 'undefined') {
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;
     renderStats(page);
     renderStages(page);
+    // Récit chargé sans bloquer l'affichage (relecture adverse) : bonus.
+    const annee = page.year;
+    chargerRecits(annee).then(() => { if (page.year === annee) showRecit(sel.value); });
     showStage(sel.value, !!(key && sel.value === key));
   }
 
@@ -242,7 +297,15 @@ if (typeof document !== 'undefined') {
     const sel = document.getElementById('sel-year');
     sel.innerHTML = index.map((e) => `<option value="${e.year}">${e.year} — ${e.stages} étapes</option>`).join('');
     const asked = EF.qs('annee');
-    const year = index.some((e) => String(e.year) === asked) ? asked : String(index[index.length - 1].year);
+    const couverte = index.some((e) => String(e.year) === asked);
+    const year = couverte ? asked : String(index[index.length - 1].year);
+    if (asked && !couverte) {
+      // Année non transcrite (issue #712) : dit, avec les plus proches —
+      // l'édition la plus récente s'affichait sans un mot.
+      const note = document.getElementById('annee-absente');
+      note.innerHTML = EFEdition.anneeAbsenteHtml(asked, index);
+      note.style.display = '';
+    }
     sel.value = year;
     sel.addEventListener('change', () => loadYear(sel.value, null));
     document.getElementById('sel-stage').addEventListener('change', (ev) => showStage(ev.target.value, false));
