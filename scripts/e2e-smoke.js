@@ -198,11 +198,68 @@ async function main() {
           const big = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
           if (big > 1) errs.push(`texte à 200 % : débordement horizontal de ${big} px`);
         }
+        // Issue #692 : aucun mot coupé en deux (« Toulo/use ») dans les noms
+        // d'étape et de lieu des tableaux, à toutes les largeurs.
+        /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+        const coupes = await page.evaluate(() => {
+          const out = [];
+          for (const a of document.querySelectorAll('table.stats td a, table.stats td')) {
+            const t = a.firstChild;
+            if (!t || t.nodeType !== 3) continue;
+            const re = /[\p{L}']{4,}/gu;
+            let m;
+            while ((m = re.exec(t.data)) && out.length < 3) {
+              const r = document.createRange();
+              r.setStart(t, m.index);
+              r.setEnd(t, m.index + m[0].length);
+              const lignes = new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top)));
+              if (lignes.size > 1) out.push(m[0]);
+            }
+          }
+          return out;
+        });
+        /* eslint-enable no-undef */
+        if (coupes.length) errs.push(`mot coupé dans un tableau : ${coupes.join(', ')}`);
         const label = `${vp.width}px ${url}`;
         if (errs.length) failures.push(`${label}\n    ${errs.join('\n    ')}`);
         else console.log(`✔ ${label}`);
         await ctx.close();
       }
+    }
+    // Issue #692 : de 721 à 1440 px, aucun lien de nav sur deux lignes ;
+    // quand ils ne tiennent pas, menu ☰ de 44×44 px relié à la nav.
+    for (const width of [721, 800, 1024, 1100, 1280, 1440]) {
+      const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route('**/*', (route) => (route.request().url().startsWith(BASE) ? route.continue() : route.abort()));
+      await page.goto(`${BASE}/passages.html?q=Galibier`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(300);
+      /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+      const nav = await page.evaluate(() => {
+        const header = document.querySelector('header.topbar');
+        const toggle = document.getElementById('nav-toggle');
+        const r = toggle.getBoundingClientRect();
+        const lignes = [...header.querySelectorAll('nav a')].filter((a) => a.getClientRects().length).map((a) => {
+          const range = document.createRange();
+          range.selectNodeContents(a);
+          return { t: a.textContent, n: new Set([...range.getClientRects()].map((x) => Math.round(x.top))).size };
+        }).filter((x) => x.n > 1).map((x) => x.t);
+        return {
+          lignes, compact: header.classList.contains('nav-compact'),
+          toggle: { w: r.width, h: r.height, controls: toggle.getAttribute('aria-controls') },
+          deborde: header.scrollWidth > header.clientWidth + 1,
+        };
+      });
+      /* eslint-enable no-undef */
+      const errs = [];
+      if (nav.lignes.length) errs.push(`lien de nav sur plusieurs lignes : ${nav.lignes.join(', ')}`);
+      if (nav.deborde) errs.push('en-tête qui déborde');
+      if (nav.compact && (nav.toggle.w < 44 || nav.toggle.h < 44 || nav.toggle.controls !== 'site-nav')) {
+        errs.push(`menu ☰ de ${Math.round(nav.toggle.w)}×${Math.round(nav.toggle.h)} px, aria-controls=${nav.toggle.controls}`);
+      }
+      if (errs.length) failures.push(`nav ${width}px\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ nav ${width}px${nav.compact ? ' (menu)' : ''}`);
+      await ctx.close();
     }
   } finally {
     if (browser) await browser.close();

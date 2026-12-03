@@ -4375,6 +4375,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     tableau plus large que sa carte à 375 px, contrôle e2e) ; boutons de
     ligne d'au moins 24×24 px (contrôle e2e ; 9×17 px avant).
 
+  - [x] 41.11b Navigation sans mots coupés, menu tactile à 44 px (issue
+    #692). Critères : de 721 à 1440 px, aucun lien de nav sur deux lignes,
+    public et local (contrôle e2e à 6 largeurs ; avant : tous les liens sur
+    deux lignes à 1024 px) — la nav passe en menu ☰ dès que ses liens ne
+    tiennent plus (`EF.fitNav`, mesuré, au lieu du seuil fixe de 720 px) ;
+    ☰ à droite, 44×44 px (31×29 avant), `aria-controls` et `aria-expanded` ;
+    `overflow-wrap: anywhere` réservé au code et aux URL (`a.url`) ; aucun
+    mot coupé en plein milieu dans les tableaux, à toutes les largeurs
+    (contrôle e2e ; avant : « Hautacam » dans `tour.html` à 375 px).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
