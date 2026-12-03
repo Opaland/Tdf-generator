@@ -4183,6 +4183,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `perimes` (mot seul, toujours manuel, essai à blanc par défaut) ; le
     nombre de récits périmés du dépôt est rapporté par `npm test`
     (diagnostic). Aucun lancement automatique : décision de Cédric.
+  - [x] 41.9h Estimation calibrée et motifs de rejet journalisés (issue
+    #673). Critères : l'essai à blanc rend une fourchette (une demande / deux
+    demandes) et un attendu pondéré, calibrés sur l'échantillon mesuré de
+    1978 (≈ 1,9 caractère par jeton, ≈ 1 000 jetons de sortie par demande,
+    7 récits sur 10 en seconde demande) ; un test vérifie que la fourchette
+    encadre la dépense réelle de chaque récit stocké et que l'attendu total
+    est à ±30 % du réel ; les motifs de rejet de chaque demande sont
+    journalisés, récit retenu ou écarté (stockés dans `rejets` depuis
+    #689). Mesure : 1978 entier ≈ 1,22 $ (de 0,67 à 1,46 $), contre
+    0,14 $ pour 10 étapes avec l'ancienne estimation.
   - [x] 41.9e Récits sur le site public (issue #671). Critères : le
     récit à jour d'une étape curée est publié dans son propre fichier
     (`data/recit-<id>.json`, mêmes conditions que la route du serveur), et

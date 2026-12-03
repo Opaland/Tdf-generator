@@ -63,12 +63,31 @@ function expand(targets) {
   return list;
 }
 
-/** Estimation grossière avant tout appel : ≈ 4 caractères par jeton, et la
- * sortie supposée de 500 jetons + la réflexion (non comptée ici). */
+/** Calibration de l'estimation (#673), mesurée sur l'échantillon de 1978
+ * (runs 46871329957 et 47067258735, 10 récits vérifiés, 17 demandes) :
+ * - entrée : ≈ 1,9 caractère par jeton (faits JSON en français ; l'ancienne
+ *   hypothèse de 4 sous-estimait l'entrée de moitié) ;
+ * - sortie : ≈ 1 000 jetons par demande, réflexion comprise ;
+ * - seconde demande (texte rejeté par la vérification) : 7 récits sur 10 ;
+ *   son entrée vaut ≈ 1,6 fois la première (texte rejeté et écarts joints).
+ * Ce sont des moyennes d'un petit échantillon : la fourchette compte. */
+const CALIBRATION = { caracteresParJeton: 1.9, sortieParDemande: 1000, tauxSeconde: 0.7, entreeSeconde: 1.6 };
+
+/** Estimation avant tout appel : { inputTokens, bas, attendu, haut } en
+ * dollars — bas : une seule demande ; haut : deux demandes ; attendu :
+ * pondéré par le taux de seconde demande mesuré. */
 function estimate(facts, model) {
-  const inputTokens = Math.round((recits.SYSTEM.length + JSON.stringify(facts, null, 1).length) / 4);
-  return { inputTokens, cost: recits.costUsd(model, { input_tokens: inputTokens, output_tokens: 500 }) };
+  const c = CALIBRATION;
+  const inputTokens = Math.round((recits.SYSTEM.length + JSON.stringify(facts, null, 1).length) / c.caracteresParJeton);
+  const cout = (inp, out) => recits.costUsd(model, { input_tokens: Math.round(inp), output_tokens: out });
+  const bas = cout(inputTokens, c.sortieParDemande);
+  const haut = cout(inputTokens * (1 + c.entreeSeconde), 2 * c.sortieParDemande);
+  if (bas == null || haut == null) return { inputTokens, bas: null, attendu: null, haut: null };
+  return { inputTokens, bas, attendu: bas + c.tauxSeconde * (haut - bas), haut };
 }
+
+/** Motifs de rejet, demande par demande : « [A, B] puis [C] ». */
+const motifs = (rejets) => (rejets || []).map((r) => `[${r.join(', ')}]`).join(' puis ');
 
 function writeDoc(doc, file) {
   const tmp = `${file}.tmp`;
@@ -93,7 +112,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   const budget = new claude.Budget(args.plafond);
   let done = 0;
   let spent = 0;
-  let estimated = 0;
+  const estimated = { bas: 0, attendu: 0, haut: 0 };
   // Bilan (#672), établi avant toute rédaction, sur l'ensemble des cibles ;
   // sans cible (--perimes seul), sur toutes les étapes curées des années du
   // fichier — sinon absents et à jour seraient nuls par construction
@@ -121,8 +140,8 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     }
     if (args.dryRun) {
       const e = estimate(facts, model);
-      estimated += e.cost || 0;
-      log(`${year}/${key} : ${facts.points.length} points, ≈ ${e.inputTokens} jetons en entrée, ≈ ${e.cost == null ? '?' : e.cost.toFixed(3)} $ (hors réflexion)`);
+      for (const k of Object.keys(estimated)) estimated[k] += e[k] || 0;
+      log(`${year}/${key} : ${facts.points.length} points, ≈ ${e.inputTokens} jetons en entrée, ≈ ${e.attendu == null ? '?' : `${e.attendu.toFixed(3)} $ (de ${e.bas.toFixed(3)} à ${e.haut.toFixed(3)} $)`}`);
       done++;
       continue;
     }
@@ -140,7 +159,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
       };
       writeDoc(doc, file);
       spent += r.cost_usd || 0;
-      log(`${year}/${key} : récit vérifié (${r.attempts} demande${r.attempts > 1 ? 's' : ''}, ${r.cost_usd == null ? 'coût inconnu' : `${r.cost_usd.toFixed(4)} $`})`);
+      log(`${year}/${key} : récit vérifié (${r.attempts} demande${r.attempts > 1 ? 's' : ''}, ${r.cost_usd == null ? 'coût inconnu' : `${r.cost_usd.toFixed(4)} $`})${r.rejets && r.rejets.length ? ` — rejets : ${motifs(r.rejets)}` : ''}`);
     } catch (err) {
       if (err.code === 'BUDGET') {
         if (err.usage) spent += recits.costUsd(model, err.usage) || 0;
@@ -149,7 +168,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
       }
       if (err.code === 'UNVERIFIED' || err.code === 'REFUSAL') {
         if (err.usage) spent += recits.costUsd(model, err.usage) || 0;
-        log(`${year}/${key} : écarté — ${err.message}`);
+        log(`${year}/${key} : écarté — ${err.message}${err.rejets && err.rejets.length ? ` — rejets : ${motifs(err.rejets)}` : ''}`);
       } else {
         throw err;
       }
@@ -157,7 +176,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     done++;
   }
   log(bilan);
-  log(args.dryRun ? `Estimation : ≈ ${estimated.toFixed(2)} $ pour ${done} étape(s), sans la réflexion.` : `Dépense : ${spent.toFixed(4)} $ pour ${done} étape(s).`);
+  log(args.dryRun ? `Estimation : ≈ ${estimated.attendu.toFixed(2)} $ (de ${estimated.bas.toFixed(2)} à ${estimated.haut.toFixed(2)} $) pour ${done} étape(s), réflexion et secondes demandes comprises (calibrée sur l'échantillon de 1978).` : `Dépense : ${spent.toFixed(4)} $ pour ${done} étape(s).`);
   return { done, spent };
 }
 
@@ -168,4 +187,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { main, parseArgs };
+module.exports = { main, parseArgs, estimate, CALIBRATION };

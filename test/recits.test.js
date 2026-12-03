@@ -14,7 +14,7 @@ process.env.ETAPEFORGE_OFFLINE = '1';
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 const recits = require('../pipeline/recits');
-const { main, parseArgs } = require('../scripts/generate-recits');
+const { main, parseArgs, estimate } = require('../scripts/generate-recits');
 
 const { fauxClient: fakeClient } = require('./helpers/fauxClaude');
 const reply = (text, extra = {}) => ({
@@ -310,4 +310,34 @@ test('fichier des récits du dépôt : nombre de récits périmés rapporté (#6
   const stale = recits.staleNarratives();
   t.diagnostic(`récits périmés : ${stale.length}${stale.length ? ` (${stale.map((s) => s.join('/')).join(', ')})` : ''}`);
   assert.ok(Array.isArray(stale));
+});
+
+// Issue #673 : estimation calibrée sur l'échantillon mesuré (1978), rendue
+// en fourchette ; motifs de rejet journalisés.
+test('estimation : fourchette qui encadre la dépense réelle de l’échantillon 1978, attendu à ±30 % (#673)', () => {
+  const doc = recits.readNarratives();
+  let reel = 0; let attendu = 0; let n = 0;
+  for (const [key, s] of Object.entries(doc.narratives['1978'] || {})) {
+    const facts = recits.stageFacts(1978, key);
+    if (!facts || !(s.cost_usd > 0)) continue;
+    const e = estimate(facts, s.model);
+    assert.ok(e.bas <= e.attendu && e.attendu <= e.haut, key);
+    assert.ok(s.cost_usd >= e.bas * 0.7 && s.cost_usd <= e.haut * 1.3, `${key} : ${s.cost_usd} hors de ${e.bas}–${e.haut}`);
+    reel += s.cost_usd; attendu += e.attendu; n++;
+  }
+  assert.ok(n >= 5, `${n} récits mesurés`);
+  assert.ok(Math.abs(attendu - reel) / reel <= 0.3, `attendu ${attendu.toFixed(3)} $, réel ${reel.toFixed(3)} $`);
+});
+
+test('script : motifs de rejet journalisés, récit retenu ou écarté (#673)', async () => {
+  const file = path.join(os.tmpdir(), `recits-rejets-${process.pid}.json`);
+  try {
+    const logs = [];
+    const client = fakeClient([reply(`${GOOD_14} Bernard Hinault.`), reply(GOOD_14), reply('Bernard Hinault.'), reply('Eddy Merckx.')]);
+    await main(['1978/14', '1978/13'], { file, client, log: (l) => logs.push(l) });
+    assert.ok(logs.some((l) => /^1978\/14 : récit vérifié .*rejets : \[Bernard, Hinault\]/.test(l)), logs.join(' | '));
+    assert.ok(logs.some((l) => /^1978\/13 : écarté .*rejets : \[Bernard, Hinault\] puis \[Eddy, Merckx\]/.test(l)), logs.join(' | '));
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
 });
