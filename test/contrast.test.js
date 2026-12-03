@@ -118,3 +118,18 @@ test(`contraste WCAG : button.danger (texte blanc sur --fail) >= ${DANGER_BUTTON
 test('formule de contraste : cas de référence noir/blanc = 21:1', () => {
   assert.ok(Math.abs(contrastRatio('#000000', '#ffffff') - 21) < 0.01);
 });
+
+// Issue #709 (WCAG 2.4.7 / 2.4.11) : l'anneau de focus (--focus) se voit sur
+// tous les fonds clairs, et la règle de focus l'emploie bien ; sur la barre
+// noire, il reste jaune.
+test('anneau de focus ≥ 3:1 sur --fond, --carte et --sable ; jaune sur la barre noire', () => {
+  assert.ok(vars.focus, '--focus absent de :root');
+  for (const bg of ['fond', 'carte', 'sable']) {
+    const r = contrastRatio(vars.focus, vars[bg]);
+    assert.ok(r >= 3, `--focus sur --${bg} : ${r.toFixed(2)}:1`);
+  }
+  const regle = css.match(/a:focus-visible, button:focus-visible[^{]*\{([^}]*)\}/);
+  assert.ok(regle && /outline:\s*2px solid var\(--focus\)/.test(regle[1]), 'règle de focus sans var(--focus)');
+  assert.match(css, /header\.topbar :focus-visible\s*\{[^}]*outline-color:\s*var\(--jaune\)/);
+  assert.ok(contrastRatio(vars.jaune, vars.noir) >= 3);
+});
