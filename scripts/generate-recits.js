@@ -63,15 +63,20 @@ function expand(targets) {
   return list;
 }
 
-/** Calibration de l'estimation (#673), mesurée sur l'échantillon de 1978
- * (runs 46871329957 et 47067258735, 10 récits vérifiés, 17 demandes) :
- * - entrée : ≈ 1,9 caractère par jeton (faits JSON en français ; l'ancienne
- *   hypothèse de 4 sous-estimait l'entrée de moitié) ;
- * - sortie : ≈ 1 000 jetons par demande, réflexion comprise ;
- * - seconde demande (texte rejeté par la vérification) : 7 récits sur 10 ;
- *   son entrée vaut ≈ 1,6 fois la première (texte rejeté et écarts joints).
- * Ce sont des moyennes d'un petit échantillon : la fourchette compte. */
-const CALIBRATION = { caracteresParJeton: 1.9, sortieParDemande: 1000, tauxSeconde: 0.7, entreeSeconde: 1.6 };
+/** Calibration de l'estimation (#673), mesurée sur les récits de 1978
+ * stockés dans pipeline/data/stage_narratives.json (9 récits vérifiés,
+ * 15 demandes) — test/recits.test.js recalcule chaque constante sur ce
+ * fichier et échoue si elle s'en écarte :
+ * - entrée : ≈ 1,9 caractère par jeton (1,86 à 2,03 sur les récits rédigés
+ *   en une demande ; l'ancienne hypothèse de 4 sous-estimait l'entrée de
+ *   moitié) ;
+ * - sortie : ≈ 970 jetons par demande, réflexion comprise ;
+ * - seconde demande (texte rejeté par la vérification) : 6 récits sur 9 ;
+ *   son entrée vaut ≈ 1,6 fois la première (1,53 à 1,84 : texte rejeté et
+ *   écarts joints).
+ * Petit échantillon, et les mêmes récits servent à calibrer et à tester :
+ * l'estimation reste une fourchette, pas une promesse. */
+const CALIBRATION = { caracteresParJeton: 1.9, sortieParDemande: 970, tauxSeconde: 0.67, entreeSeconde: 1.6 };
 
 /** Estimation avant tout appel : { inputTokens, bas, attendu, haut } en
  * dollars — bas : une seule demande ; haut : deux demandes ; attendu :
@@ -112,7 +117,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   const budget = new claude.Budget(args.plafond);
   let done = 0;
   let spent = 0;
-  const estimated = { bas: 0, attendu: 0, haut: 0 };
+  const estimated = { bas: 0, attendu: 0, haut: 0, inconnu: false };
   // Bilan (#672), établi avant toute rédaction, sur l'ensemble des cibles ;
   // sans cible (--perimes seul), sur toutes les étapes curées des années du
   // fichier — sinon absents et à jour seraient nuls par construction
@@ -140,7 +145,8 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     }
     if (args.dryRun) {
       const e = estimate(facts, model);
-      for (const k of Object.keys(estimated)) estimated[k] += e[k] || 0;
+      if (e.attendu == null) estimated.inconnu = true;
+      for (const k of ['bas', 'attendu', 'haut']) estimated[k] += e[k] || 0;
       log(`${year}/${key} : ${facts.points.length} points, ≈ ${e.inputTokens} jetons en entrée, ≈ ${e.attendu == null ? '?' : `${e.attendu.toFixed(3)} $ (de ${e.bas.toFixed(3)} à ${e.haut.toFixed(3)} $)`}`);
       done++;
       continue;
@@ -176,7 +182,11 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     done++;
   }
   log(bilan);
-  log(args.dryRun ? `Estimation : ≈ ${estimated.attendu.toFixed(2)} $ (de ${estimated.bas.toFixed(2)} à ${estimated.haut.toFixed(2)} $) pour ${done} étape(s), réflexion et secondes demandes comprises (calibrée sur l'échantillon de 1978).` : `Dépense : ${spent.toFixed(4)} $ pour ${done} étape(s).`);
+  // Modèle sans tarif : pas de total trompeur à 0 $ (relecture adverse).
+  const total = estimated.inconnu
+    ? `? $ (modèle ${model} absent de la table des tarifs)`
+    : `≈ ${estimated.attendu.toFixed(2)} $ (de ${estimated.bas.toFixed(2)} à ${estimated.haut.toFixed(2)} $)`;
+  log(args.dryRun ? `Estimation : ${total} pour ${done} étape(s) à rédiger, réflexion et secondes demandes comprises (calibrée sur les récits de 1978).` : `Dépense : ${spent.toFixed(4)} $ pour ${done} étape(s).`);
   return { done, spent };
 }
 

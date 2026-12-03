@@ -14,7 +14,7 @@ process.env.ETAPEFORGE_OFFLINE = '1';
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 const recits = require('../pipeline/recits');
-const { main, parseArgs, estimate } = require('../scripts/generate-recits');
+const { main, parseArgs, estimate, CALIBRATION } = require('../scripts/generate-recits');
 
 const { fauxClient: fakeClient } = require('./helpers/fauxClaude');
 const reply = (text, extra = {}) => ({
@@ -314,19 +314,44 @@ test('fichier des récits du dépôt : nombre de récits périmés rapporté (#6
 
 // Issue #673 : estimation calibrée sur l'échantillon mesuré (1978), rendue
 // en fourchette ; motifs de rejet journalisés.
-test('estimation : fourchette qui encadre la dépense réelle de l’échantillon 1978, attendu à ±30 % (#673)', () => {
+test('estimation : chaque constante de calibration correspond aux récits mesurés du dépôt (#673)', () => {
+  // Mesures recalculées sur le fichier : une constante qui s'en écarte (ou
+  // l'ancienne hypothèse de 4 caractères par jeton, 500 jetons de sortie,
+  // une seule demande) fait échouer le test (relecture adverse).
   const doc = recits.readNarratives();
-  let reel = 0; let attendu = 0; let n = 0;
+  const C = CALIBRATION;
+  const caracteres = (facts) => recits.SYSTEM.length + JSON.stringify(facts, null, 1).length;
+  const unique = []; const seconde = []; let demandes = 0; let sortie = 0; let n = 0; let reel = 0; let attendu = 0;
   for (const [key, s] of Object.entries(doc.narratives['1978'] || {})) {
     const facts = recits.stageFacts(1978, key);
-    if (!facts || !(s.cost_usd > 0)) continue;
+    if (!facts || !s.usage || !(s.cost_usd > 0)) continue;
+    n++; demandes += s.attempts; sortie += s.usage.output_tokens;
+    if (s.attempts === 1) unique.push(caracteres(facts) / s.usage.input_tokens);
+    else seconde.push(s.usage.input_tokens / (caracteres(facts) / C.caracteresParJeton) - 1);
     const e = estimate(facts, s.model);
     assert.ok(e.bas <= e.attendu && e.attendu <= e.haut, key);
-    assert.ok(s.cost_usd >= e.bas * 0.7 && s.cost_usd <= e.haut * 1.3, `${key} : ${s.cost_usd} hors de ${e.bas}–${e.haut}`);
-    reel += s.cost_usd; attendu += e.attendu; n++;
+    reel += s.cost_usd; attendu += e.attendu;
   }
-  assert.ok(n >= 5, `${n} récits mesurés`);
-  assert.ok(Math.abs(attendu - reel) / reel <= 0.3, `attendu ${attendu.toFixed(3)} $, réel ${reel.toFixed(3)} $`);
+  const moy = (xs) => xs.reduce((x, y) => x + y, 0) / xs.length;
+  assert.ok(n >= 5 && unique.length >= 2 && seconde.length >= 2, `échantillon trop petit (${n})`);
+  const proche = (mesure, constante, tol, nom) => assert.ok(Math.abs(mesure - constante) / constante <= tol, `${nom} : mesuré ${mesure.toFixed(3)}, constante ${constante}`);
+  proche(moy(unique), C.caracteresParJeton, 0.1, 'caractères par jeton');
+  proche(sortie / demandes, C.sortieParDemande, 0.1, 'sortie par demande');
+  proche(moy(seconde), C.entreeSeconde, 0.15, 'entrée de la seconde demande');
+  assert.ok(Math.abs((demandes - n) / n - C.tauxSeconde) <= 0.1, `taux de seconde demande : mesuré ${((demandes - n) / n).toFixed(2)}`);
+  proche(attendu, reel, 0.15, 'dépense attendue de l’échantillon');
+});
+
+test('estimation : modèle sans tarif → total « ? », jamais 0 $ (#673)', async () => {
+  const avant = process.env.ETAPEFORGE_RECITS_MODEL;
+  process.env.ETAPEFORGE_RECITS_MODEL = 'modele-sans-tarif';
+  try {
+    const logs = [];
+    await main(['1978/14', '--dry-run'], { file: path.join(os.tmpdir(), `recits-inconnu-${process.pid}.json`), log: (l) => logs.push(l) });
+    assert.match(logs[logs.length - 1], /^Estimation : \? \$ \(modèle modele-sans-tarif absent/);
+  } finally {
+    if (avant === undefined) delete process.env.ETAPEFORGE_RECITS_MODEL; else process.env.ETAPEFORGE_RECITS_MODEL = avant;
+  }
 });
 
 test('script : motifs de rejet journalisés, récit retenu ou écarté (#673)', async () => {

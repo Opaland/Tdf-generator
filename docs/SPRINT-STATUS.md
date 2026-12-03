@@ -4185,14 +4185,17 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (diagnostic). Aucun lancement automatique : décision de Cédric.
   - [x] 41.9h Estimation calibrée et motifs de rejet journalisés (issue
     #673). Critères : l'essai à blanc rend une fourchette (une demande / deux
-    demandes) et un attendu pondéré, calibrés sur l'échantillon mesuré de
-    1978 (≈ 1,9 caractère par jeton, ≈ 1 000 jetons de sortie par demande,
-    7 récits sur 10 en seconde demande) ; un test vérifie que la fourchette
-    encadre la dépense réelle de chaque récit stocké et que l'attendu total
-    est à ±30 % du réel ; les motifs de rejet de chaque demande sont
-    journalisés, récit retenu ou écarté (stockés dans `rejets` depuis
-    #689). Mesure : 1978 entier ≈ 1,22 $ (de 0,67 à 1,46 $), contre
-    0,14 $ pour 10 étapes avec l'ancienne estimation.
+    demandes) et un attendu pondéré, calibrés sur les récits de 1978 stockés
+    (9 récits, 15 demandes : ≈ 1,9 caractère par jeton, ≈ 970 jetons de
+    sortie par demande, 6 récits sur 9 en seconde demande, entrée de la
+    seconde ≈ 1,6 fois la première) ; un test recalcule chaque constante sur
+    ce fichier et échoue si elle s'en écarte (calibration et contrôle sur les
+    mêmes récits : la fourchette n'est pas une promesse) ; un modèle sans
+    tarif donne un total « ? », jamais 0 $ ; les motifs de rejet de chaque
+    demande sont journalisés, récit retenu ou écarté (stockés dans `rejets`
+    depuis #689). Mesure : les 24 étapes curées de 1978, dont 9 déjà
+    rédigées, ≈ 1,2 $ — contre 0,14 $ pour 10 étapes avec l'ancienne
+    estimation, pour 0,50 $ réellement dépensés.
   - [x] 41.9e Récits sur le site public (issue #671). Critères : le
     récit à jour d'une étape curée est publié dans son propre fichier
     (`data/recit-<id>.json`, mêmes conditions que la route du serveur), et
