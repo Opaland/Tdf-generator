@@ -84,7 +84,9 @@ const COMMUN_EDITION = new Set(('edition editions grand boucle nouvelles nouveau
   // Ouvreurs de phrase rejetés à tort (relecture adverse #678).
   + 'culmine figure apparait revient reste souvent toujours parfois rarement regulierement ailleurs finalement '
   + 'imprimee imprime imprimees imprimes profil profils passe mention mentions releve releves constat variation '
-  + 'variations ecart evolution frequence present presente absent absente chacun chacune nous notons').split(' '));
+  + 'variations ecart evolution frequence present presente absent absente chacun chacune nous notons '
+  // Textes de comparaison (#680).
+  + 'compare comparee compares comparees desormais contrairement beaucoup hormis autrement transcription transcriptions partielle partielles').split(' '));
 
 /** Vérifie un texte contre ses faits : mêmes garanties et limites que
  * recits.verifyNarrative (nombre de même nature qu'un fait, aucun nombre en
@@ -305,12 +307,24 @@ Règles strictes :
 - Si transcription_complete est faux pour l'une des deux éditions, dis que la comparaison porte sur des transcriptions partielles : un lieu « nouveau » ou « absent » peut figurer dans une étape non transcrite.
 - 100 à 180 mots, un ou deux paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
 
-const FORMULES_COMPARAISON = /pour la premi[eè]re fois|jamais|in[ée]dit|historique|record/i;
+const FORMULES_COMPARAISON = /\b(pour la premi[eè]re fois|jamais|in[ée]dite?s?|record)\b/i;
+/** Différence calculée (relecture adverse : « 4 de moins » passait quand 4
+ * était un autre nombre des faits) : un nombre suivi de « de plus/de
+ * moins », ou précédé d'« écart », « hausse », « baisse »… */
+const CALCUL_COMPARAISON = /\d[\d\s,.]*\s*(?:\p{L}+[\s-]+){0,2}?(de plus|de moins|en plus|en moins)\b|(?<!\p{L})(écart|hausse|baisse|diminution|augmentation|perte|gain|soit)\s+(de\s+|d'\s*)?\d/iu;
 
 function verifierComparaison(text, facts) {
   const v = verifier(text, facts);
+  const formules = [];
   const m = FORMULES_COMPARAISON.exec(text);
-  const formules = m ? [m[0]] : [];
+  if (m) formules.push(m[0]);
+  const c = CALCUL_COMPARAISON.exec(text);
+  if (c) formules.push(`calcul : ${c[0].trim()}`);
+  // Transcription partielle d'un côté : le texte doit le dire (relecture
+  // adverse : « Le Tour 1979 compte 31 villes-étapes » passait, 31 étant
+  // le compte de la transcription).
+  const partielle = [facts.transcription_edition, facts.transcription_precedente].some((t) => t && !t.transcription_complete);
+  if (partielle && !/partiel|transcri/i.test(text)) formules.push('transcription partielle non signalée');
   return { ...v, ok: v.ok && !formules.length, formules };
 }
 

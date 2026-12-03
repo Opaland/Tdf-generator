@@ -90,8 +90,6 @@ const EFEdition = {
       liste('Nouveaux cols et côtes', k.nouveaux, 'aucun') + liste(`Cols et côtes de ${a} absents`, k.absents, 'aucun');
   },
 
-  /** Récit de l'édition (issue #677), même règle que celui d'une étape :
-   * texte seul, avertissement, section masquée sans récit à jour. */
   /** Différences mises en mots par Claude (issue #680, partie 2) : texte
    * seul (jamais innerHTML), avertissement ; null sans texte à jour. */
   comparaisonTexteNode(doc, n) {
@@ -111,6 +109,8 @@ const EFEdition = {
     return box;
   },
 
+  /** Récit de l'édition (issue #677), même règle que celui d'une étape :
+   * texte seul, avertissement, section masquée sans récit à jour. */
   remplirPresentation(doc, n) {
     const box = doc.getElementById('edition-presentation');
     if (!box) return;

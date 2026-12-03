@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       type:
-        description: "Type de texte : etape (récit d'étape), edition (récit d'une édition, issue #677) col (histoire d'un col, issue #678) ou comparaison (avec l'édition précédente, issue #680)"
+        description: "Type de texte : etape (récit d'étape), edition (récit d'une édition, issue #677), col (histoire d'un col, issue #678) ou comparaison (avec l'édition précédente, issue #680)"
         type: choice
         options: [etape, edition, col, comparaison]
         default: etape

@@ -4322,6 +4322,13 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `/api/recits/:année` (`comparaison_texte`, décrit dans SCHEMA.md) ;
     affiché en tête de la section « Par rapport à », texte seul. Échantillon
     réel de 10 paires (plafond 1 $), relu à la main, avant tout lot.
+    Relecture adverse : différence calculée acceptée quand elle égalait un
+    autre nombre des faits (18 années sur 67) → nombre suivi de « de
+    plus/de moins » ou précédé d'« écart », « hausse », « soit »… rejeté ;
+    transcription partielle non signalée acceptée (28 années sur 40) →
+    exigée quand l'un des deux côtés est partiel ; formules sans limite
+    de mot (« historique » rejeté) → « pour la première fois », « jamais »,
+    « inédit », « record » en mots entiers ; ouvreurs de phrase ajoutés.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur
