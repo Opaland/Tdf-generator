@@ -4176,6 +4176,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     - Deux mutants survivaient.
     9 mutations rejouées, toutes tuées. Limite documentée : deux débits
     strictement simultanés de deux processus peuvent se recouvrir.
+  - [x] 41.9i Agent de curation par la passerelle (issue #676). Critères :
+    `scripts/agent-curate-stage.js` appelle Claude par `pipeline/claude.js`
+    (plus de `fetch` brut ; délai d'abandon, accord explicite, `--plafond`,
+    vérificateur JSON avec seconde demande), modèle par défaut aligné sur
+    les récits ; son exception du harnais est retirée ; workflow manuel
+    `agent-curation.yml` (entrées validées, essai à blanc par défaut,
+    secret confiné à une étape, lecture seule, proposition dans le résumé
+    du job) ; jamais d'écriture dans `historic_routes.json` ; tests avec
+    un client injecté.
   - [x] 41.9e Récits sur le site public (issue #671). Critères : le
     récit à jour d'une étape curée est publié dans son propre fichier
     (`data/recit-<id>.json`, mêmes conditions que la route du serveur), et
