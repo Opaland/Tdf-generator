@@ -12,13 +12,14 @@ const path = require('path');
 const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
-const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS_PUBLIQUES, loadExportable } = require('../backend/exports');
+const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable } = require('../backend/exports');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
 // (Epic 36.1, 36.2) : copie et suppression à la main.
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
+const { jsonPublic } = require('../pipeline/textePublic');
 const { stageKey } = require('../backend/routes/recits');
 const { currentNarrative } = require('../pipeline/recits');
 
@@ -32,7 +33,8 @@ const write = (rel, content) => {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, content);
 };
-const writeJson = (rel, obj) => write(rel, JSON.stringify(obj));
+// Textes stockés nettoyés à la publication (issue #694, pipeline/textePublic.js).
+const writeJson = (rel, obj) => write(rel, jsonPublic(obj));
 
 // Réécriture des URL absolues en relatives (l'app est servie sous un sous-chemin).
 // Le site public n'a pas l'éditeur (story 41.5, décision 41.2) : un renvoi à
@@ -108,7 +110,7 @@ function main() {
     offline: simulated,
     static: true,
     counts: {},
-    attributions: ATTRIBUTIONS_PUBLIQUES,
+    attributions: ATTRIBUTIONS,
   });
 
   const stages = db

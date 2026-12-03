@@ -311,7 +311,8 @@ async function runLoadEditions() {
           det.innerHTML = resume + corps(await EF.api(`/api/editions/${e.id}`));
           det.open = true;
         } catch (err) {
-          det.querySelector('.card').innerHTML = `<p class="meta-line">Détail indisponible (${EF.esc(err.message)}).</p>`;
+          det.querySelector('.card').innerHTML = `<p class="meta-line">Détail indisponible (${EF.esc(err.message)}) — refermer et rouvrir pour réessayer.</p>`;
+          det.addEventListener('toggle', charger); // nouvel essai à la prochaine ouverture
         }
       });
     } else det.innerHTML = resume + corps(full);

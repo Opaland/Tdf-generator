@@ -43,12 +43,11 @@ test('badge d’état : « reconstituée » sur le site public, « générée »
   }
 });
 
-test('pied de page public : sources sans noms de routeurs, renvoi à NOTICE.md', () => {
-  const { ATTRIBUTIONS_PUBLIQUES } = require('../backend/exports');
-  assert.doesNotMatch(ATTRIBUTIONS_PUBLIQUES, /brouter|osrm/i);
-  assert.match(ATTRIBUTIONS_PUBLIQUES, /OpenStreetMap/);
-  assert.match(ATTRIBUTIONS_PUBLIQUES, /Dico du Tour \(ledicodutour\.com\)/);
-  assert.match(lire('scripts/build-site.js'), /attributions: ATTRIBUTIONS_PUBLIQUES/);
+// Le pied de page garde l'attribution complète, routeurs compris : la
+// politique d'usage d'OSRM demande d'afficher la source des routes
+// (NOTICE.md) — question juridique, pas de vocabulaire (relecture adverse).
+test('pied de page public : attribution complète et renvoi à NOTICE.md', () => {
+  assert.match(lire('scripts/build-site.js'), /attributions: ATTRIBUTIONS,/);
   const EF = require('../frontend/common.js');
   assert.match(EF.footerHtml({ attributions: 'x' }, true), /NOTICE\.md/);
 });
@@ -58,4 +57,18 @@ test('bandeau du site public : aucune commande d’installation', () => {
   const i = src.indexOf('if (window.EF_STATIC) {\n        const note');
   assert.ok(i > 0);
   assert.doesNotMatch(src.slice(i, i + 900), /npm (install|run)|git clone/);
+});
+
+test('textes déjà stockés : anecdotes et chemins internes retirés à la publication', () => {
+  const { textePublic, jsonPublic } = require('../pipeline/textePublic');
+  const ancien = "34,5 km à vol d'oiseau — au-delà de ~12 km, le routeur peut improviser un chemin plausible mais faux " +
+    'entre les deux (trouvaille Tour 1992 étape 10 : détour par Nidervisse/Porcelette, jamais empruntés par la course). Envisager…';
+  const t = textePublic(ancien);
+  assert.doesNotMatch(t, /trouvaille|Nidervisse|1992/);
+  assert.match(t, /entre les deux\. Envisager/);
+  assert.strictEqual(textePublic('parcours curés (pipeline/data/historic_routes.json), d’après Wikipédia'), 'parcours curés (historic_routes.json), d’après Wikipédia');
+  assert.strictEqual(textePublic('Distance générée'), 'Distance reconstituée');
+  assert.strictEqual(textePublic('Col du Galibier (2642 m)'), 'Col du Galibier (2642 m)', 'parenthèses ordinaires gardées');
+  assert.deepStrictEqual(JSON.parse(jsonPublic({ a: [{ label: 'Distance générée', n: 3 }] })), { a: [{ label: 'Distance reconstituée', n: 3 }] });
+  assert.match(lire('scripts/build-site.js'), /const writeJson = \(rel, obj\) => write\(rel, jsonPublic\(obj\)\)/);
 });

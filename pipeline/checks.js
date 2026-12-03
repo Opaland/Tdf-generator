@@ -216,10 +216,10 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
           `${first.label} et ${last.label} sont deux communes distinctes mais proches ` +
           `(${fr1(straightM / 1000)} km à vol d'oiseau), pas un circuit : sans point de passage ` +
           `intermédiaire curé, le routeur trace un aller direct au lieu du tracé réel — vérifier s'il ` +
-          `manque des points de passage, voir pipeline/data/historic_routes.json`
+          `manque des points de passage dans le parcours curé`
         : `reconstitution quasi nulle (${fr1(kmGen)} km pour ${frDec(target)} km officiels) — ` +
           `probablement une étape en circuit (départ = arrivée) sans aucun point de passage curé : ` +
-          `impossible de reconstruire un tracé réel sans via, voir pipeline/data/historic_routes.json`,
+          `impossible de reconstruire un tracé réel sans point de passage`,
     });
   } else {
     items.push({

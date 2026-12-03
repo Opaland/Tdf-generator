@@ -4410,9 +4410,13 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     tuiles « explorées », `npm run demo:2027`) ; bandeau public sans commande
     d'installation ; « reconstituée » au lieu de « générée » ; « Contrôles
     de cohérence » au lieu de « Audits qualité (checks) » ; routeur non
-    nommé sur la fiche publique ; pied de page public sans noms de routeurs
-    (`ATTRIBUTIONS_PUBLIQUES`), lien « sources et licences » vers
-    `NOTICE.md` ; messages des contrôles sans anecdote de curation (test) ;
+    nommé sur la fiche publique ; lien « sources et licences » vers
+    `NOTICE.md` dans le pied de page, qui garde l'attribution complète
+    (routeurs compris : la politique d'usage d'OSRM demande d'afficher la
+    source des routes — question juridique laissée à Cédric, seul écart au
+    critère « ni osrm ni brouter ») ; messages des contrôles sans anecdote
+    de curation (test), textes déjà stockés nettoyés à la publication
+    (`pipeline/textePublic.js`) ;
     « Export JSON » public devenu un téléchargement « Données (JSON) » ;
     Archives : détail d'une édition chargé à son ouverture (requêtes de
     données constantes, une par édition avant : 113 au catalogue).
