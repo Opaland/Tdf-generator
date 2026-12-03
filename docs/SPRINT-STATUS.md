@@ -4183,6 +4183,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `perimes` (mot seul, toujours manuel, essai à blanc par défaut) ; le
     nombre de récits périmés du dépôt est rapporté par `npm test`
     (diagnostic). Aucun lancement automatique : décision de Cédric.
+  - [x] 41.9f « 1er » pour le premier jour du mois dans les récits (issue
+    #675). Critères : `dateText` écrit « 1er juillet 1978 », les autres jours
+    inchangés ; un récit « Le 1er juillet… » passe la vérification ; le récit
+    1978/2, périmé par ce changement, est régénéré par `recits.yml` (≤ 1 $)
+    et à jour dans la même PR. Fait : run 47067258735 (2 demandes,
+    0,055 $ ; première rédaction rejetée pour le nom « Juste »).
   - [x] 41.9e Récits sur le site public (issue #671). Critères : le
     récit à jour d'une étape curée est publié dans son propre fichier
     (`data/recit-<id>.json`, mêmes conditions que la route du serveur), et

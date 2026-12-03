@@ -311,3 +311,14 @@ test('fichier des récits du dépôt : nombre de récits périmés rapporté (#6
   t.diagnostic(`récits périmés : ${stale.length}${stale.length ? ` (${stale.map((s) => s.join('/')).join(', ')})` : ''}`);
   assert.ok(Array.isArray(stale));
 });
+
+// Issue #675 : le premier jour du mois s'écrit « 1er », dans les faits comme
+// dans le récit, et la vérification l'accepte (le 1 est un fait de date).
+test('stageFacts : « 1er juillet » pour un premier du mois, accepté par la vérification (#675)', () => {
+  const f = recits.stageFacts(1978, '2');
+  assert.strictEqual(f.date_texte, '1er juillet 1978');
+  assert.strictEqual(recits.stageFacts(1978, '14').date_texte, '14 juillet 1978', 'autres jours inchangés');
+  const v = recits.verifyNarrative(`Le 1er juillet 1978, l'étape part de ${f.depart}.`, f);
+  assert.deepStrictEqual(v.nombres, []);
+  assert.ok(v.ok, JSON.stringify(v));
+});
