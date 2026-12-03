@@ -342,8 +342,13 @@ test('garde : trois processus qui débitent ensemble ne plantent jamais', async 
     p.stderr.on('data', (d) => { err += d; });
     p.on('close', (code) => (code === 0 ? ok() : ko(new Error(`débit en échec : ${err}`))));
   })));
-  const total = Object.values(JSON.parse(fs.readFileSync(registre, 'utf8'))).reduce((x, y) => x + y, 0);
+  // Le registre reste un JSON lisible, d'un seul jour, sans fichier temporaire oublié.
+  const doc = JSON.parse(fs.readFileSync(registre, 'utf8'));
+  assert.deepStrictEqual(Object.keys(doc).length, 1);
+  assert.deepStrictEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.tmp')), []);
   // Sans verrou entre processus, des débits simultanés peuvent se recouvrir
-  // (limite documentée dans pipeline/claude.js) ; aucun ne doit planter.
-  assert.ok(total >= 2 - 1e-9 && total <= 6 + 1e-9, `total ${total}`);
+  // (limite documentée dans pipeline/claude.js), et n'importe lequel des
+  // trois peut y perdre : le total est seulement positif et borné (issue #715).
+  const total = Object.values(doc)[0];
+  assert.ok(total > 0 && total <= 6 + 1e-9, `total ${total}`);
 });
