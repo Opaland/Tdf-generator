@@ -4310,6 +4310,42 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcription partielle qui ne parlait que des « absents » → par année,
     « nouveau » si la précédente est partielle, « absent » si la courante
     l'est ; nombres échappés.
+  - [ ] 41.9n « Le Tour chez moi », texte par commune (issue #679).
+    Critères (déclarés le 03/12/2026, avant le code) : type `commune`
+    dans `pipeline/textes.js` — identifiant de lieu stable (nom en ASCII,
+    position au centième de degré pour les homonymes) ; villes (ni cols,
+    ni côtes, ni lieux-dits) traversées par au moins 3 éditions
+    transcrites ; faits tirés de l'index des passages seulement (éditions,
+    étapes, rôle — ville de départ, d'arrivée ou traversée —, km imprimé
+    d'une traversée, décennies, cols curés à moins de 10 km) ; consigne
+    sans coureur, département ni anecdote ; vérification générique et
+    formules d'exhaustivité refusées (« première fois », « jamais ») ;
+    `commune_narratives.json` avec empreinte ; `generate-recits.js --type
+    commune` et `recits.yml` ; lecture par `/api/passages/recits` (index
+    des communes qui ont un texte à jour) et `/api/passages/recit/:id`,
+    `data/recits-communes.json` et `data/recit-commune-<id>.json` (décrits
+    dans `data/SCHEMA.md`) ; affichage dans le bloc du lieu sur
+    `passages.html`, texte seul, « rédigé par Claude ». Échantillon réel de
+    10 communes (plafond 1 $), relu à la main, avant tout lot.
+    Relecture adverse : lecture d'un texte à ~60 ms (index des passages et
+    faits recalculés à chaque lecture : ~2 min par chargement de
+    passages.html avec 1848 textes) → index et faits mémorisés, 50 textes
+    lus en moins de 1,5 s (testé) ; formules d'exhaustivité incomplètes
+    (« toujours », « chaque édition », « record ») → ajoutées ; requêtes de
+    textes sans plafond ni cache côté page → 30 au plus par affichage,
+    cache, nouvel essai après échec ; étape qui part et arrive dans la
+    commune comptée deux passages → un passage par étape ; suffixe
+    d'identifiant qui remplaçait un nombre du nom → ajouté au nom entier.
+    Échantillon réel (run 47130060784, plafond 1 $) : les 10 communes les
+    plus traversées, 8 textes vérifiés, 2 écartés (Pau, Luz-Saint-Sauveur :
+    numéros d'étape énumérés « 17 et 18 », « deux »), 0,55 $ ; 129 à 151
+    mots ; relus à la main contre les faits (rôles, km, départs et
+    arrivées de Laruns, Albertville, Bordeaux) : rien d'inventé ; deux
+    imprécisions de style (« dès le lendemain », déduit ; « la caravane »
+    pour le peloton) et des décimales à point → consigne précisée pour les
+    prochains textes. Donnée curée à revoir, hors de cette story : 2026,
+    étape 21, « Paris Champs-Élysées » en ville de départ. Lot des autres
+    communes (1838) : en attente de décision (≈ 100 $ au coût mesuré).
   - [ ] 41.9o Comparaison d'une édition à la précédente, partie 2 : texte
     rédigé par Claude (issue #680). Critères (déclarés le 03/12/2026, avant
     le code) : type `comparaison` dans `pipeline/textes.js` — faits tirés
