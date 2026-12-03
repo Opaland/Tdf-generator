@@ -4385,6 +4385,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     mot coupé en plein milieu dans les tableaux, à toutes les largeurs
     (contrôle e2e ; avant : « Hautacam » dans `tour.html` à 375 px).
 
+  - [x] 41.11c Focus visible, lien d'évitement, landmarks (issue #709).
+    Critères : anneau de focus `--focus` à 9,4:1 sur `--fond`, 10,1:1 sur
+    `--carte`, 7,2:1 sur `--sable` (jaune avant : 1,35:1 et 1,03:1), jaune
+    sur la barre noire (test `contrast.test.js`) ; lien « Aller au contenu »
+    au premier Tab de chaque page, vers le `<main>` (recherche de passages
+    au 2ᵉ Tab, 9 avant) ; bandeaux (démo, nouveautés) dans `<main>` ;
+    en-têtes de colonne vides nommés ; e2e : 0 violation axe, toutes
+    gravités, sur les pages publiques à 1440 et 375 px.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
