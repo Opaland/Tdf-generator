@@ -115492,7 +115492,7 @@
        "km": 12,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "360 m imprimés ; imprimé CARREFOUR SPA - LIEGE ; aucun km imprimé (graduation 10) ; trait mesuré vers 12,1 ; non placé : km approché (règle 4)"
+       "note": "360 m imprimés ; imprimé CARREFOUR SPA - LIEGE ; aucun km imprimé (graduation 10) ; trait mesuré vers 12,1 ; colonne remesurée ≈ 12,2 au zoom, à 2,2 km de la graduation 10 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Spa (panneau entrée)",
@@ -115605,8 +115605,11 @@
        "label": "Jauche",
        "km": 40,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé JAUCHE ; aucun km imprimé (graduation 40) ; aucune altitude imprimée ; non placé : km approché (règle 4)"
+       "note": "imprimé JAUCHE ; aucun km imprimé (graduation 40) ; aucune altitude imprimée ; colonne remesurée ≈ 40,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 50.68161,
+       "lon": 4.95521,
+       "how": "nominatim",
+       "confidence": "ambigu"
       },
       {
        "label": "Côte de Jodoigne",
@@ -115633,8 +115636,11 @@
        "label": "Wavre",
        "km": 70,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé WAVRE ; aucun km imprimé (graduation 70) ; aucune altitude imprimée ; non placé : km approché (règle 4)"
+       "note": "imprimé WAVRE ; aucun km imprimé (graduation 70) ; aucune altitude imprimée ; colonne remesurée ≈ 70,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 50.71697,
+       "lon": 4.61042,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Ways",
@@ -115738,7 +115744,7 @@
        "km": 150,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "imprimé POMMEROEUL ; aucun km imprimé (graduation 150) ; aucune altitude imprimée ; non placé : km approché (règle 4)"
+       "note": "imprimé POMMEROEUL ; aucun km imprimé (graduation 150) ; aucune altitude imprimée ; colonne remesurée ≈ 150,9 au zoom, à 0,9 km de la graduation 150 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Péruwelz",
@@ -115749,10 +115755,13 @@
       },
       {
        "label": "Péronnes",
-       "km": 179.5,
+       "km": 180,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé PERONNES ; profil : aucun km imprimé (graduation 180) ; schéma pavés 5b : nom entre les traits 183 et 178,5, au plus près de 178,5 (km 179,5 mesuré) ; secteur pavé 178–178,5 (schéma 5b) ; Péronnes-lez-Antoing vraisemblablement ; non placé : km approché (règle 4)"
+       "note": "imprimé PERONNES ; profil : aucun km imprimé (graduation 180) ; schéma pavés 5b : nom entre les traits 183 et 178,5, au plus près de 178,5 (km 179,5 mesuré) ; secteur pavé 178–178,5 (schéma 5b) ; Péronnes-lez-Antoing vraisemblablement ; colonne remesurée ≈ 180,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 50.55186,
+       "lon": 3.45381,
+       "how": "nominatim",
+       "confidence": "ambigu"
       },
       {
        "label": "Blehariès",
@@ -115869,15 +115878,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Profil (80_5a.jpg) et schéma des secteurs pavés (80_5b.jpg, dessiné depuis Lille mais gradué depuis Liège : Lille y vaut 236,500 km) : les lieux du seul schéma sont repris au km imprimé sur le schéma ; deux secteurs sans nom (183–186 et 190–192) ne sont pas des points. Lille - Jardin botanique au km 231, arrivée au km 236,5 (règle 19 : pas de circuit). Départ : Liège → Hannut 35,1 km à vol d'oiseau pour 31 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (−8,2 %) mais pas en voiture (+2,2 %, 210,0 km pour 205,5) : le routeur vélo coupe au plus court. Tronçons suspects (règle 11) : Genappe → Nivelles 9,1 km à vol d'oiseau pour 7,5, Braine-le-Comte → Soignies 5,9 pour 4,5 et Lens → Baudour 12,5 pour 10 (villes placées, km du profil vraisemblablement arrondis ou décalés, hypothèse) ; Blehariès → Lesdain 3,5 km routés pour 7, deux secteurs pavés sans nom entre eux, détour non situé. Longueur : 236,5 km au profil et au schéma des pavés, 249 dans stage_towns.",
+     "note": "Profil (80_5a.jpg) et schéma des secteurs pavés (80_5b.jpg, dessiné depuis Lille mais gradué depuis Liège : Lille y vaut 236,500 km) : les lieux du seul schéma sont repris au km imprimé sur le schéma ; deux secteurs sans nom (183–186 et 190–192) ne sont pas des points. Lille - Jardin botanique au km 231, arrivée au km 236,5 (règle 19 : pas de circuit). Départ : Liège → Hannut 35,1 km à vol d'oiseau pour 31 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance à vélo (−2,5 %) depuis que Jauche, Wavre et Péronnes sont placés à leur graduation (contrôle du 03/12/2026, règle 4 précisée rejouée) ; auparavant −8,2 % à vélo, +2,2 % en voiture. Tronçons suspects (règle 11) : Genappe → Nivelles 9,1 km à vol d'oiseau pour 7,5, Braine-le-Comte → Soignies 5,9 pour 4,5 et Lens → Baudour 12,5 pour 10 (villes placées, km du profil vraisemblablement arrondis ou décalés, hypothèse) ; Blehariès → Lesdain 3,5 km routés pour 7, deux secteurs pavés sans nom entre eux, détour non situé. Longueur : 236,5 km au profil et au schéma des pavés, 249 dans stage_towns.",
      "route_check": {
-      "routed_km": 188.7,
+      "routed_km": 200.4,
       "profile_km": 205.5,
-      "delta_pct": -8.2,
+      "delta_pct": -2.5,
       "tolerance_pct": 5,
       "coverage_pct": 83,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 22,
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -116679,8 +116688,11 @@
        "label": "Saint-André-de-Cubzac",
        "km": 140,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "30 m imprimés ; imprimé « ST-ANDRE-DE-CUBZAC » ; aucun km imprimé (graduation 140) ; non placé : km approché (règle 4)"
+       "note": "30 m imprimés ; imprimé « ST-ANDRE-DE-CUBZAC » ; aucun km imprimé (graduation 140) ; colonne remesurée ≈ 140,1 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 44.99542,
+       "lon": -0.4441,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Les Places (Sainte-Eulalie)",
@@ -116712,13 +116724,13 @@
      ],
      "note": "Départ imprimé ROCHEFORT-SUR-MER ; arrivée à Bordeaux (Le Lac).",
      "route_check": {
-      "routed_km": 145.4,
+      "routed_km": 146.9,
       "profile_km": 146,
-      "delta_pct": -0.4,
+      "delta_pct": 0.6,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 16,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -116842,8 +116854,11 @@
        "label": "Saumont",
        "km": 45,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "129 m imprimés ; aucun km imprimé (graduation 45) ; non placé : km approché (règle 4)"
+       "note": "129 m imprimés ; aucun km imprimé (graduation 45) ; colonne remesurée ≈ 45,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; contre-la-montre gradué tous les 5 km : ses graduations de 5 comptent",
+       "lat": 44.12178,
+       "lon": 0.458,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Laplume",
@@ -116864,7 +116879,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -117329,8 +117344,11 @@
        "label": "Bordères-Louron",
        "km": 170,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "850 m imprimés ; imprimé « BORDERES-LOURON » ; aucun km imprimé (graduation 170) ; altitude peu lisible (850 ou 860) ; non placé : km approché (règle 4)"
+       "note": "850 m imprimés ; imprimé « BORDERES-LOURON » ; aucun km imprimé (graduation 170) ; altitude peu lisible (850 ou 860) ; colonne remesurée ≈ 170,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 42.87204,
+       "lon": 0.3952,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Anéran",
@@ -117375,13 +117393,13 @@
      ],
      "note": "Esquièze-Saint-Sauveur imprimé (commune : Esquièze-Sère). Entre Arreau et Luchon, cinq km pour six noms : Bordères-Louron sans km (graduation 170), km tranchés à l'échelle.",
      "route_check": {
-      "routed_km": 187.5,
+      "routed_km": 187.6,
       "profile_km": 188.5,
       "delta_pct": -0.5,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -117444,8 +117462,11 @@
        "label": "Montels",
        "km": 30,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 30) ; aucune altitude imprimée ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 30) ; aucune altitude imprimée ; colonne remesurée ≈ 30,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 43.2951,
+       "lon": 3.0296,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Maureilhan",
@@ -117501,8 +117522,11 @@
        "label": "Col du Buis",
        "km": 90,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "392 m imprimés ; aucun km imprimé (graduation 90) ; pas de catégorie visible ; non placé : km approché (règle 4)"
+       "note": "392 m imprimés ; aucun km imprimé (graduation 90) ; pas de catégorie visible ; colonne remesurée ≈ 89,9 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 43.59055,
+       "lon": 3.18228,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Bédarieux",
@@ -117516,10 +117540,13 @@
       },
       {
        "label": "La Tour-sur-Orb",
-       "km": 101,
+       "km": 100,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "198 m imprimés ; aucun km imprimé (graduation 100) ; non placé : km approché (règle 4)"
+       "note": "198 m imprimés ; aucun km imprimé (graduation 100) ; colonne remesurée ≈ 100,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 43.65565,
+       "lon": 3.14919,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Lunas",
@@ -117546,7 +117573,7 @@
        "km": 123,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "167 m imprimés ; imprimé « LODEVE » ; aucun km imprimé (graduation 120) ; non placé : km approché (règle 4)"
+       "note": "167 m imprimés ; imprimé « LODEVE » ; aucun km imprimé (graduation 120) ; colonne remesurée ≈ 123,6 au zoom, à 3,6 km de la graduation 120 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Côte de Soumont",
@@ -117636,15 +117663,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Arrivée à Montpellier au km 189,5 (189,5 ou 189,6) ; « La Paillade, carrefour Z.U.P. » au km 185,5 (point de passage). Hors tolérance (+9,1 % ; +11,8 % en voiture, 205,2 km pour 183,5) : Saint-Privat → Montpeyroux 20,7 km routés pour 10 (9,4 à vol d'oiseau), côte des Salces non placée (le hameau des Salces est à 0,8 km de Saint-Privat pour 7 au profil), route réelle vraisemblablement plus directe que celle du routeur (hypothèse) ; La Boissière → Montarnaud 10,1 routés pour 6,5 (4,7 à vol d'oiseau, centres de commune). Montpeyroux → Saint-Jean-de-Fos 3,9 km routés pour 7,5 : km relus sur l'image, détour non situé. La Paillade → Montpellier 5,0 km à vol d'oiseau pour 4 : arrivée au centre (ancre stage_towns), lieu exact de l'arrivée non situé.",
+     "note": "Arrivée à Montpellier au km 189,5 (189,5 ou 189,6) ; « La Paillade, carrefour Z.U.P. » au km 185,5 (point de passage). Hors tolérance (+10,8 % (contrôle du 03/12/2026, règle 4 précisée rejouée), +9,1 % avant ; +11,8 % en voiture, 205,2 km pour 183,5) : Saint-Privat → Montpeyroux 20,7 km routés pour 10 (9,4 à vol d'oiseau), côte des Salces non placée (le hameau des Salces est à 0,8 km de Saint-Privat pour 7 au profil), route réelle vraisemblablement plus directe que celle du routeur (hypothèse) ; La Boissière → Montarnaud 10,1 routés pour 6,5 (4,7 à vol d'oiseau, centres de commune). Montpeyroux → Saint-Jean-de-Fos 3,9 km routés pour 7,5 : km relus sur l'image, détour non situé. La Paillade → Montpellier 5,0 km à vol d'oiseau pour 4 : arrivée au centre (ancre stage_towns), lieu exact de l'arrivée non situé.",
      "route_check": {
-      "routed_km": 200.2,
+      "routed_km": 203.3,
       "profile_km": 183.5,
-      "delta_pct": 9.1,
+      "delta_pct": 10.8,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 22,
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -117750,15 +117777,18 @@
        "label": "Carrefour D.5/N.113",
        "km": 110,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "45 m imprimés ; aucun km imprimé (graduation 110) ; non placé : km approché (règle 4)"
+       "note": "45 m imprimés ; aucun km imprimé (graduation 110) ; colonne remesurée ≈ 110,2 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; non placé : aucun croisement des deux numéros entre les voisins placés dans la BD TOPO, numéros actuels essayés (règle 21, 03/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Miramas",
        "km": 120,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "49 m imprimés ; aucun km imprimé (graduation 120) ; non placé : km approché (règle 4)"
+       "note": "49 m imprimés ; aucun km imprimé (graduation 120) ; colonne remesurée ≈ 120,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 43.58273,
+       "lon": 5.00258,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Côte de l'Au-delà",
@@ -117801,13 +117831,13 @@
      "circuit_km": 148,
      "note": "Circuit final de Martigues : 1er passage au km 148 (circuit_km, règle 19), 2e passage au km 153 non repris, arrivée au km 158. Départ : Montpellier → Palavas-les-Flots 10,3 km à vol d'oiseau pour 7,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 136.1,
+      "routed_km": 140.4,
       "profile_km": 140.5,
-      "delta_pct": -3.1,
+      "delta_pct": -0.1,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -117918,7 +117948,7 @@
        "km": 70.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "528 m imprimés ; aucun km imprimé (graduation 70) ; non placé : km approché (règle 4)"
+       "note": "528 m imprimés ; aucun km imprimé (graduation 70) ; colonne remesurée ≈ 71,4 au zoom, à 1,4 km de la graduation 70 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Puimoisson",
@@ -117969,10 +117999,13 @@
       },
       {
        "label": "Châteauredon",
-       "km": 100.5,
+       "km": 100,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "625 m imprimés ; aucun km imprimé (graduation 100) ; imprimé CHATEAUREDON ; non placé : km approché (règle 4)"
+       "note": "625 m imprimés ; aucun km imprimé (graduation 100) ; imprimé CHATEAUREDON ; colonne remesurée ≈ 99,9 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 44.01448,
+       "lon": 6.21455,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Digne",
@@ -118006,10 +118039,13 @@
       },
       {
        "label": "Beaujeu",
-       "km": 129.5,
+       "km": 130,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "897 m imprimés ; aucun km imprimé (graduation 130) ; non placé : km approché (règle 4)"
+       "note": "897 m imprimés ; aucun km imprimé (graduation 130) ; colonne remesurée ≈ 130,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 44.203,
+       "lon": 6.37155,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Col du Labouret",
@@ -118131,13 +118167,13 @@
      ],
      "note": "Arrivée en montée à Pra-Loup (207,5 km imprimés). Départ : Trets → Pourrières 7,4 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 200.4,
+      "routed_km": 200.9,
       "profile_km": 200.5,
-      "delta_pct": -0.1,
+      "delta_pct": 0.2,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -118657,10 +118693,10 @@
       },
       {
        "label": "Allevard (sortie)",
-       "km": 170.5,
+       "km": 170,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 170) ; doute : le 168 pourrait être celui de la sortie ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 170) ; doute : le 168 pourrait être celui de la sortie ; colonne remesurée ≈ 169,9 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; non placé : la sortie d'Allevard n'est pas un lieu localisable, l'entrée d'Allevard porte le km 168 (règle 5, 03/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Col de Barioz",
@@ -118766,10 +118802,13 @@
       },
       {
        "label": "Apprieu",
-       "km": 21,
+       "km": 20,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "428 m imprimés ; aucun km imprimé (graduation 20) ; non placé : km approché (règle 4)"
+       "note": "428 m imprimés ; aucun km imprimé (graduation 20) ; colonne remesurée ≈ 20,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 45.39926,
+       "lon": 5.50249,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Hilaire-de-la-Côte",
@@ -118930,10 +118969,13 @@
       },
       {
        "label": "Saint-Étienne (rue du Docteur-Destre)",
-       "km": 129.5,
+       "km": 130,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "488 m imprimés ; aucun km imprimé (graduation 130) ; imprimé SAINT-ÉTIENNE (Rue du Dr-Destre) ; non placé : km approché (règle 4)"
+       "note": "488 m imprimés ; aucun km imprimé (graduation 130) ; imprimé SAINT-ÉTIENNE (Rue du Dr-Destre) ; colonne remesurée ≈ 130,3 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; placé rue du Docteur-Destre (Saint-Étienne), 504 m au MNT pour 488 imprimés, voisins compatibles (03/12/2026)",
+       "lat": 45.451041,
+       "lon": 4.4506323,
+       "how": "nominatim-manuel",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Étienne",
@@ -118946,16 +118988,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Arrivée à Saint-Étienne au km 136,5 ; « rue du Docteur-Destre » vers le km 129,5 (aucun km imprimé). Départ : Voreppe → La Buisse 4,7 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Rochetaillée → Saint-Étienne 7,5 km routés pour 13 : la rue du Docteur-Destre (km approché) n'est pas située, détour d'arrivée non situé. Longueur : 136,5 km au profil, 140 dans stage_towns.",
+     "note": "Arrivée à Saint-Étienne au km 136,5 ; « rue du Docteur-Destre » vers le km 129,5 (aucun km imprimé). Départ : Voreppe → La Buisse 4,7 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). La rue du Docteur-Destre est placée à sa graduation (km 130) (contrôle du 03/12/2026, règle 4 précisée rejouée) ; l'étape passe de −3,2 % à +2,7 %. Longueur : 136,5 km au profil, 140 dans stage_towns.",
      "route_check": {
-      "routed_km": 127.8,
+      "routed_km": 135.6,
       "profile_km": 132,
-      "delta_pct": -3.2,
+      "delta_pct": 2.7,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 1,
+      "legs": 19,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -119014,8 +119056,8 @@
        "label": "Carrefour D.23/D.11",
        "km": 15,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "631 m imprimés ; aucun km imprimé (graduation 15) ; non placé : km approché (règle 4)"
+       "note": "631 m imprimés ; aucun km imprimé (graduation 15) ; colonne remesurée ≈ 15,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; contre-la-montre gradué tous les 5 km : ses graduations de 5 comptent ; non placé : aucun croisement des deux numéros entre les voisins placés dans la BD TOPO, numéros actuels essayés (règle 21, 03/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Héand",
@@ -119237,8 +119279,11 @@
        "label": "Fontaine-le-Port",
        "km": 130,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "54 m imprimés ; aucun km imprimé (graduation 130) ; non placé : km approché (règle 4)"
+       "note": "54 m imprimés ; aucun km imprimé (graduation 130) ; colonne remesurée ≈ 130,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 48.48672,
+       "lon": 2.75703,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Melun",
@@ -119291,7 +119336,7 @@
        "km": 192.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "50 m imprimés ; aucun km imprimé (graduation 190) ; altitude peu lisible (50 ou 60) ; sprint ; non placé : km approché (règle 4)"
+       "note": "50 m imprimés ; aucun km imprimé (graduation 190) ; altitude peu lisible (50 ou 60) ; sprint ; colonne remesurée ≈ 192,3 au zoom, à 2,3 km de la graduation 190 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Nogent-sur-Marne (côte de Baltard)",
@@ -119327,13 +119372,13 @@
      "circuit_km": 200,
      "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 200, 2e vers 203,5 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,6 % ; −3,4 % en voiture, 180,6 km pour 187) : Montereau → Melun 32,6 km routés pour 47, côte de Champagne non placée, Le Châtelet-en-Brie et Fontaine-le-Port au km approché, détour non situé ; Malnoue → Noisy-le-Grand 5,2 routés pour 2 ; Melun → Coubert 16,0 pour 13,5. Malnoue → Noisy-le-Grand et Melun → Coubert : km relus sur l'image, points au lieu-dit et au centre de commune, passages réels non situés.",
      "route_check": {
-      "routed_km": 171,
+      "routed_km": 171.2,
       "profile_km": 187,
-      "delta_pct": -8.6,
+      "delta_pct": -8.4,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 16,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -119665,8 +119710,11 @@
        "label": "Francfort-Fechenheim",
        "km": 40,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "99 m imprimés ; imprimé FRANCFURT-FECHENHEIM ; aucun km imprimé (graduation 40) ; non placé : km approché (règle 4)"
+       "note": "99 m imprimés ; imprimé FRANCFURT-FECHENHEIM ; aucun km imprimé (graduation 40) ; colonne remesurée ≈ 40,1 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 50.12302,
+       "lon": 8.76939,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Côte de Klingenweg",
@@ -119757,7 +119805,7 @@
        "km": 127,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "236 m imprimés ; imprimé WIESBADEN - FRAUENSTEIN ; aucun km imprimé (graduation 130) ; trait mesuré vers 127 ; non placé : km approché (règle 4)"
+       "note": "236 m imprimés ; imprimé WIESBADEN - FRAUENSTEIN ; aucun km imprimé (graduation 130) ; trait mesuré vers 127 ; colonne remesurée ≈ 127,0 au zoom, à 3,0 km de la graduation 130 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Wiesbaden-Schierstein",
@@ -119770,16 +119818,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−19,6 % ; −12,9 % en voiture, 105,4 km pour 121) : Offenbach → Francfort-Bonames 13,0 km routés pour 22 (Fechenheim au km approché, côte de Klingenweg non placée) et Wiesbaden → Wiesbaden-Schierstein 6,7 pour 15 (Frauenstein non placé), détours non situés ; Dietzenbach-Steinberg → Offenbach 8,8 km à vol d'oiseau pour 6 ; Kronberg → Schwalbach 6,4 routés pour 9,5. Dietzenbach-Steinberg → Offenbach : la mairie est au même point, km relus sur l'image ; passage vraisemblablement par le sud d'Offenbach plutôt que par son centre (hypothèse).",
+     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−17,0 % (contrôle du 03/12/2026, règle 4 précisée rejouée), −19,6 % avant ; −12,9 % en voiture, 105,4 km pour 121) : Offenbach → Francfort-Bonames 13,0 km routés pour 22 (Fechenheim désormais placé à sa graduation, côte de Klingenweg non placée) et Wiesbaden → Wiesbaden-Schierstein 6,7 pour 15 (Frauenstein non placé), détours non situés ; Dietzenbach-Steinberg → Offenbach 8,8 km à vol d'oiseau pour 6 ; Kronberg → Schwalbach 6,4 routés pour 9,5. Dietzenbach-Steinberg → Offenbach : la mairie est au même point, km relus sur l'image ; passage vraisemblablement par le sud d'Offenbach plutôt que par son centre (hypothèse).",
      "route_check": {
-      "routed_km": 97.3,
+      "routed_km": 100.4,
       "profile_km": 121,
-      "delta_pct": -19.6,
+      "delta_pct": -17,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 12,
-      "suspect_legs": 4,
+      "legs": 13,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -119842,7 +119890,7 @@
        "km": 20.8,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "146 m imprimés ; imprimé MASSENHEIM ; aucun km imprimé (graduation 20) ; trait mesuré vers 20,8 ; non placé : km approché (règle 4)"
+       "note": "146 m imprimés ; imprimé MASSENHEIM ; aucun km imprimé (graduation 20) ; trait mesuré vers 20,8 ; colonne remesurée ≈ 20,8 au zoom, à 0,8 km de la graduation 20 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Wicker",
@@ -119868,8 +119916,11 @@
        "label": "Hattersheim",
        "km": 30,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "103 m imprimés ; imprimé HATTERSHEIN (sic) ; aucun km imprimé (graduation 30) ; non placé : km approché (règle 4)"
+       "note": "103 m imprimés ; imprimé HATTERSHEIN (sic) ; aucun km imprimé (graduation 30) ; colonne remesurée ≈ 30,1 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 50.056,
+       "lon": 8.4819,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Sindlingen",
@@ -119905,8 +119956,8 @@
        "label": "Griesheim",
        "km": 40,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "96 m imprimés ; imprimé GRIESHEIM ; aucun km imprimé (graduation 40) ; non placé : km approché (règle 4)"
+       "note": "96 m imprimés ; imprimé GRIESHEIM ; aucun km imprimé (graduation 40) ; colonne remesurée ≈ 40,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; non placé : au point du quartier de Griesheim, la ligne droite vers Nied fait 2,7 km pour 1 au profil (règle 7) ; aucun point du quartier compatible relevé (03/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Francfort",
@@ -119926,15 +119977,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre par équipes Wiesbaden-Schierstein → Francfort, arrivée à la Kongresshalle (45,8 km imprimés). Hors tolérance (+8,9 % ; +18,5 % en voiture, 50,7 km pour 42,8) : contre-la-montre par équipes en ville ; Biebrich → Wiesbaden 5,4 km routés pour 3,8, point de Wiesbaden (centre) vraisemblablement plus loin que le passage réel (hypothèse) ; Massenheim, Hattersheim et Griesheim au km approché.",
+     "note": "Contre-la-montre par équipes Wiesbaden-Schierstein → Francfort, arrivée à la Kongresshalle (45,8 km imprimés). Hors tolérance (+14,1 % (contrôle du 03/12/2026, règle 4 précisée rejouée), +8,9 % avant ; Hattersheim placé à sa graduation : Hattersheim → Sindlingen 5 km routés pour 3 ; +18,5 % en voiture, 50,7 km pour 42,8) : contre-la-montre par équipes en ville ; Biebrich → Wiesbaden 5,4 km routés pour 3,8, point de Wiesbaden (centre) vraisemblablement plus loin que le passage réel (hypothèse) ; Massenheim (à 0,8 km de la graduation) et Griesheim (incompatible avec Nied au centre du quartier) restent non placés.",
      "route_check": {
-      "routed_km": 46.6,
+      "routed_km": 48.8,
       "profile_km": 42.8,
-      "delta_pct": 8.9,
+      "delta_pct": 14.1,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -120047,8 +120098,11 @@
        "label": "Nourard-le-Franc",
        "km": 40,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "168 m imprimés ; imprimé NOURARD-LE-FRANC ; aucun km imprimé (graduation 40) ; non placé : km approché (règle 4)"
+       "note": "168 m imprimés ; imprimé NOURARD-LE-FRANC ; aucun km imprimé (graduation 40) ; colonne remesurée ≈ 40,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 49.49939,
+       "lon": 2.37347,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Hatton",
@@ -120109,7 +120163,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 14,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -120143,7 +120197,7 @@
        "km": 15,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "152 m imprimés ; imprimé VILLEMBRAY ; aucun km imprimé (graduation 15) ; trait pointillé mesuré vers 15,1 ; non placé : km approché (règle 4)"
+       "note": "152 m imprimés ; imprimé VILLEMBRAY ; aucun km imprimé (graduation 15) ; trait pointillé mesuré vers 15,1 ; colonne remesurée ≈ 15,6 au zoom, à 0,6 km de la graduation 15 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Villers-sur-Auchy",
@@ -120177,7 +120231,7 @@
        "km": 40,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "imprimé BEZU-LA-FORET ; aucun km imprimé (graduation 40) ; aucune altitude imprimée ; colonne confondue avec la limite Seine-Maritime/Eure ; non placé : km approché (règle 4)"
+       "note": "imprimé BEZU-LA-FORET ; aucun km imprimé (graduation 40) ; aucune altitude imprimée ; colonne confondue avec la limite Seine-Maritime/Eure ; colonne remesurée ≈ 39,2 au zoom, à 0,8 km de la graduation 40 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
        "label": "Fleury-la-Forêt",
@@ -120218,10 +120272,13 @@
       },
       {
        "label": "Fresne-le-Plan",
-       "km": 69.7,
+       "km": 70,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "164 m imprimés ; imprimé FRESNE-LE-PLAN ; aucun km imprimé (graduation 70) ; trait mesuré vers 69,7 ; non placé : km approché (règle 4)"
+       "note": "164 m imprimés ; imprimé FRESNE-LE-PLAN ; aucun km imprimé (graduation 70) ; trait mesuré vers 69,7 ; colonne remesurée ≈ 70,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "lat": 49.41188,
+       "lon": 1.296,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Aubin",
@@ -120263,13 +120320,13 @@
      ],
      "note": "Demi-étape Beauvais → Rouen (92 km imprimés). Départ : Beauvais → Lhéraule 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,5 % ; −5,9 % en voiture, 76,2 km pour 81) : Saint-Léger-du-Bourg-Denis → Rouen 6,2 km routés pour 11, arrivée au centre de Rouen (stage_towns), arrivée réelle non située ; côtes Blanche, de Lyons et de Repainville non placées.",
      "route_check": {
-      "routed_km": 74.1,
+      "routed_km": 74.3,
       "profile_km": 81,
-      "delta_pct": -8.5,
+      "delta_pct": -8.2,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
