@@ -9,6 +9,9 @@ const { stageLabels } = require('../../pipeline/placeSearch');
 const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
 const { texteCourant } = require('../../pipeline/textes');
 
+/** Identifiant de fiche de col (col.html?id=…) : lettres, chiffres, tirets. */
+const COL_ID_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
+
 /** Année et libellé (« 14 », « 12a ») d'une étape historique importée
  * d'une édition masculine, ou null. Une édition créée à la main (sans
  * `source`, même numérotée comme une année du Tour) n'en a pas ; et la date
@@ -45,7 +48,17 @@ function recitsEtEdition(year) {
   return { recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)) };
 }
 
+/** Histoire d'un col (issue #678), à jour seulement — la forme lue par
+ * col.html, en local comme en statique. */
+function recitCol(id) {
+  return { recit: COL_ID_RE.test(String(id)) ? texteCourant('col', String(id)) : null };
+}
+
 module.exports = function registerRecits(app) {
+  app.get('/api/cols-history/:id/recit', (req, res) => {
+    if (!COL_ID_RE.test(req.params.id)) return res.status(400).json({ error: 'identifiant de col invalide' });
+    res.json(recitCol(req.params.id));
+  });
   app.get('/api/recits/:year', (req, res) => {
     if (!/^\d{4}$/.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     res.json(recitsEtEdition(Number(req.params.year)));
@@ -61,3 +74,4 @@ module.exports = function registerRecits(app) {
 module.exports.stageKey = stageKey;
 module.exports.recitsDeLAnnee = recitsDeLAnnee;
 module.exports.recitsEtEdition = recitsEtEdition;
+module.exports.recitCol = recitCol;

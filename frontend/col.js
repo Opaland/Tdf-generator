@@ -6,6 +6,28 @@
 
 const EFCol = {
   MAX_ROWS: 300,
+  /** Passages minimum pour qu'un col ait une histoire (pipeline/textes.js,
+   * PASSAGES_MIN_COL ; test/recitsCol.test.js vérifie l'égalité). */
+  PASSAGES_MIN_HISTOIRE: 3,
+
+  /** Histoire du col (issue #678) : texte seul (jamais innerHTML pour un
+   * texte produit par un modèle), avertissement, section masquée sans texte
+   * à jour. `doc` injectable pour les tests. */
+  remplirHistoire(doc, n) {
+    const box = doc.getElementById('col-histoire');
+    if (!box) return;
+    if (!n || typeof n.text !== 'string' || !n.text.trim()) { box.hidden = true; return; }
+    const paras = n.text.split(/\n\s*\n/).filter((x) => x.trim()).map((para) => {
+      const pe = doc.createElement('p');
+      pe.textContent = para.trim();
+      return pe;
+    });
+    doc.getElementById('col-histoire-texte').replaceChildren(...paras);
+    doc.getElementById('col-histoire-meta').textContent =
+      `Rédigé par Claude (${n.model}) à partir des seuls passages transcrits du col (éditions, étapes, altitudes et catégories imprimées). ` +
+      'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais passage.';
+    box.hidden = false;
+  },
 
   fold(s) {
     return String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -139,6 +161,13 @@ if (typeof document !== 'undefined') {
       `${col.kind === 'côte' ? 'Côte' : 'Col'} — altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'} ; ` +
       `${col.passages.length} passage${col.passages.length > 1 ? 's' : ''} dans les étapes curées, de ${Math.min(...ys)} à ${Math.max(...ys)}.`;
     document.getElementById('frise-summary').textContent = EFCol.summary(col, idx);
+    EFCol.remplirHistoire(document, null);
+    if (col.passages.length >= EFCol.PASSAGES_MIN_HISTOIRE) {
+      // Sans texte ou fichier absent : la section reste masquée.
+      EF.api(`/api/cols-history/${encodeURIComponent(col.id)}/recit`)
+        .then((r) => EFCol.remplirHistoire(document, r && r.recit))
+        .catch(() => {});
+    }
     document.getElementById('frise').innerHTML = EFCol.friseHtml(EFCol.frise(col, idx));
     document.querySelector('#col-passages tbody').innerHTML = col.passages.map(EFCol.passageHtml).join('');
     EF.labelCells(document.getElementById('col-passages')); // colonnes .num (issue #706)

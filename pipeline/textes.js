@@ -6,14 +6,16 @@
 // harnais que les récits d'étape (pipeline/claude.js, règle 17) ; le serveur
 // et le site ne font que lire les fichiers.
 //
-// Types : « etape » (pipeline/recits.js, inchangé) et « edition » (récit de
-// l'édition en tête de edition.html). Les types « col », « commune » et
-// « comparaison » (#678, #679, #680) s'ajoutent ici.
+// Types : « etape » (pipeline/recits.js, inchangé), « edition » (récit de
+// l'édition en tête de edition.html) et « col » (histoire d'un col sur
+// col.html, #678). Les types « commune » et « comparaison » (#679, #680)
+// s'ajoutent ici.
 
 const fs = require('fs');
 const path = require('path');
 const recits = require('./recits');
 const { stageLabels } = require('./placeSearch');
+const editionPages = require('./editionPages');
 
 const { numberKind, NUMBER_WORDS, COMMON, fold, dateText, printedAltitude, printedCategory } = recits;
 
@@ -75,7 +77,10 @@ const COMMUN_EDITION = new Set(('edition editions grand boucle nouvelles nouveau
   + 'aucun aucune neanmoins toutefois cependant selon autres autre comme chez malgre pourtant dont aussi egalement '
   + 'surtout aujourd hui transcrit transcrits transcrite transcrites donnees prologue cote sommets cette ces lui '
   + 'au-dela outre premiers premieres derniers dernieres demi-etapes demi-etape troisieme deuxieme second seconde '
-  + 'via ainsi trace traces paris-roubaix').split(' '));
+  + 'via ainsi trace traces paris-roubaix '
+  // Textes de col (#678).
+  + 'col cols sommet altitude altitudes categorie categories passage passages decennie decennies annees '
+  + 'apparition apparitions entre sur depuis classe classee franchi franchie situe situee').split(' '));
 
 /** Vérifie un texte contre ses faits : mêmes garanties et limites que
  * recits.verifyNarrative (nombre de même nature qu'un fait, aucun nombre en
@@ -233,11 +238,111 @@ function requeteEdition(facts, { model = recits.DEFAULT_MODEL, effort = 'medium'
   };
 }
 
+// --- Type « col » (#678) ---------------------------------------------------
+
+/** Passages curés minimum pour qu'un col ait un texte (issue #678). */
+const PASSAGES_MIN_COL = 3;
+
+/** Catégorie de l'index des cols (« 1 », « HC ») en toutes lettres. */
+function categorieCol(c) {
+  if (c === 'HC') return 'hors catégorie';
+  return /^[1-4]$/.test(String(c)) ? `${c}${c === '1' || c === 1 ? 're' : 'e'} catégorie` : null;
+}
+
+/** Faits d'un col de l'index des itinéraires curés (story 41.8), assemblés
+ * par le code seul : passages (édition, étape, altitude et catégorie
+ * imprimées), premier et dernier passages transcrits, décompte par
+ * décennie, altitudes et catégories imprimées. Les éditions transcrites ne
+ * sont pas toutes les éditions : l'étendue est donnée, pour que le texte
+ * ne parle pas de « première apparition » dans le Tour. null sous
+ * PASSAGES_MIN_COL passages. */
+function colFacts(id, idx = editionPages.colsIndex()) {
+  const col = idx.cols.find((c) => c.id === id);
+  if (!col || col.passages.length < PASSAGES_MIN_COL) return null;
+  const P = [...col.passages].sort((a, b) => a.year - b.year);
+  const passage = (p) => {
+    const o = { edition: p.year, etape: String(p.stage) };
+    if (Number.isFinite(p.altitude_m)) o.altitude_m = p.altitude_m;
+    const cat = categorieCol(p.category);
+    if (cat) o.categorie = cat;
+    return o;
+  };
+  const decennies = new Map();
+  for (const p of P) { const d = Math.floor(p.year / 10) * 10; decennies.set(d, (decennies.get(d) || 0) + 1); }
+  const altitudes = new Map();
+  for (const p of P) {
+    if (!Number.isFinite(p.altitude_m)) continue;
+    const a = altitudes.get(p.altitude_m) || { altitude_m: p.altitude_m, premiere_edition: p.year, derniere_edition: p.year, passages: 0 };
+    a.derniere_edition = p.year;
+    a.passages++;
+    altitudes.set(p.altitude_m, a);
+  }
+  const cats = new Map();
+  for (const p of P) {
+    const c = categorieCol(p.category);
+    if (!c) continue;
+    const x = cats.get(c) || { categorie: c, premiere_edition: p.year, derniere_edition: p.year, passages: 0 };
+    x.derniere_edition = p.year;
+    x.passages++;
+    cats.set(c, x);
+  }
+  const years = idx.years.map(Number).filter(Number.isFinite);
+  return {
+    nom: col.name,
+    nature: col.kind === 'côte' ? 'côte' : 'col',
+    editions_transcrites: { nombre: years.length, premiere: Math.min(...years), derniere: Math.max(...years) },
+    passages_transcrits: P.length,
+    editions_avec_passage: new Set(P.map((p) => p.year)).size,
+    premier_passage_transcrit: passage(P[0]),
+    dernier_passage_transcrit: passage(P[P.length - 1]),
+    passages_par_decennie: [...decennies].map(([d, n]) => ({ decennie: d, passages: n })),
+    altitudes_imprimees: [...altitudes.values()],
+    passages_sans_altitude_imprimee: P.filter((p) => !Number.isFinite(p.altitude_m)).length,
+    categories_imprimees: [...cats.values()],
+    passages_sans_categorie_imprimee: P.filter((p) => !categorieCol(p.category)).length,
+    passages: P.map(passage),
+  };
+}
+
+/** Cols qui ont un texte : PASSAGES_MIN_COL passages ou plus, du plus
+ * franchi au moins franchi (l'échantillon de 10 prend les plus franchis). */
+function colsEligibles(idx = editionPages.colsIndex()) {
+  return idx.cols.filter((c) => c.passages.length >= PASSAGES_MIN_COL)
+    .sort((a, b) => b.passages.length - a.passages.length || (a.id < b.id ? -1 : 1))
+    .map((c) => c.id);
+}
+
+const SYSTEM_COL = `Tu rédiges, en français, l'histoire d'un col ou d'une côte du Tour de France pour sa fiche sur un site d'histoire du Tour.
+Tu reçois les FAITS du col en JSON : ce sont les seules informations dont tu disposes.
+Règles strictes :
+- N'écris aucun nom de lieu, de personne ou d'équipe qui ne figure pas dans les faits. N'écris aucun nom de massif, de région ni de pays.
+- N'écris aucun nombre (année, numéro d'étape, altitude, catégorie, nombre de passages) qui ne figure pas dans les faits, et recopie-le tel quel. N'arrondis pas, ne calcule rien (ni écart entre deux années, ni moyenne), n'écris aucun nombre en lettres.
+- Ne cite ni vainqueur, ni coureur, ni anecdote, ni pente, ni longueur de montée, ni météo : tu ne les connais pas par les faits.
+- Les faits ne couvrent que les éditions transcrites (editions_transcrites), pas toutes les éditions du Tour : écris « dans les éditions transcrites », jamais « première apparition dans le Tour » ni « absent de telle année à telle année ».
+- Si les altitudes ou catégories imprimées diffèrent d'un passage à l'autre, dis-le sans l'expliquer. Un passage sans altitude ou sans catégorie imprimée n'en a pas sur le profil : n'en déduis rien.
+- 100 à 200 mots, un ou deux paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
+
+function requeteCol(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
+  return {
+    params: {
+      model, max_tokens: 16000, system: SYSTEM_COL, output_config: { effort },
+      betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+    },
+    messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
+    verifier: (text) => {
+      const v = verifier(text, facts);
+      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
+    },
+    relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris l'histoire du col entière sans eux, en respectant toutes les règles.`,
+  };
+}
+
 // --- Registre et stockage --------------------------------------------------
 
 const FICHIERS = {
   etape: recits.NARRATIVES_FILE,
   edition: path.join(recits.DATA_DIR, 'edition_narratives.json'),
+  col: path.join(recits.DATA_DIR, 'col_narratives.json'),
 };
 
 /** Un type de texte : cibles (clés), faits, requête, libellé. Clé d'une
@@ -268,6 +373,20 @@ const TYPES = {
     clesStockees: (doc) => Object.keys(doc.narratives).filter((y) => /^\d{4}$/.test(y)),
     annees: (doc) => Object.keys(doc.narratives).filter((y) => /^\d{4}$/.test(y)),
   },
+  // Clé d'un col : son identifiant de fiche (col.html?id=…). Cible :
+  // l'identifiant, ou « cols » pour tous les cols éligibles, du plus franchi
+  // au moins franchi.
+  col: {
+    nom: 'histoire de col',
+    cles: (cible) => (cible === 'cols' ? colsEligibles() : (colFacts(String(cible)) ? [String(cible)] : [])),
+    faits: (cle) => colFacts(cle),
+    requete: requeteCol,
+    resume: (facts) => `${facts.passages_transcrits} passages`,
+    lire: (doc, cle) => (Object.prototype.hasOwnProperty.call(doc.narratives, cle) ? doc.narratives[cle] : undefined),
+    ecrire: (doc, cle, v) => { doc.narratives[cle] = v; },
+    clesStockees: (doc) => Object.keys(doc.narratives),
+    annees: (doc) => Object.keys(doc.narratives),
+  },
 };
 
 function lireDoc(type, file = FICHIERS[type]) {
@@ -296,4 +415,4 @@ function texteCourant(type, cle, doc = lireDoc(type)) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
-module.exports = { TYPES, FICHIERS, SYSTEM_EDITION, editionFacts, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
+module.exports = { TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };

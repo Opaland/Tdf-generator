@@ -4260,6 +4260,22 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     factuels, transcriptions partielles signalées, rien d'inventé repéré ;
     199 à 255 mots. Lot complet : en attente de décision (67 éditions,
     ≈ 5 $ au coût mesuré).
+  - [ ] 41.9l Histoire de chaque col (issue #678). Critères (déclarés le
+    03/12/2026, avant le code) : type `col` dans `pipeline/textes.js` —
+    faits tirés de l'index des cols (`cols-history`) seulement, pour les
+    cols d'au moins 3 passages (éditions et étapes des passages, premier et
+    dernier passages transcrits, décompte par décennie, altitudes et
+    catégories imprimées avec leurs éditions, étendue des éditions
+    transcrites pour ne jamais parler de « première apparition dans le
+    Tour ») ; consigne : rien sur les vainqueurs, coureurs, pentes ni
+    massifs, aucun calcul ; même vérification générique ; stockage
+    `col_narratives.json` avec empreinte ; `generate-recits.js --type col`
+    (identifiants de fiche, ou `cols` : du plus franchi au moins franchi) et
+    `recits.yml` (type `col`, cibles validées, fichier poussé) ; lecture par
+    `/api/cols-history/:id/recit` et `data/recit-col-<id>.json` (décrit dans
+    `data/SCHEMA.md`) ; affichage sur `col.html`, texte seul, « rédigé par
+    Claude », masqué sans texte à jour ; tests sans réseau. Échantillon
+    réel de 10 cols (plafond 1 $), relu à la main, avant tout lot.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

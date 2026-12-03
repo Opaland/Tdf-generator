@@ -7,9 +7,14 @@
 //   node scripts/generate-recits.js --perimes [1978 …] [--dry-run] …
 //   node scripts/generate-recits.js 1978 --batch [--limit 50] …
 //   node scripts/generate-recits.js --type edition 1978 1977 [--dry-run] …
+//   node scripts/generate-recits.js --type col cols [--limit 10] [--dry-run] …
 //
 // - --type : « etape » (par défaut) ou « edition » (récit d'une édition en
-//   tête de edition.html, issue #677 ; fichier edition_narratives.json).
+//   tête de edition.html, issue #677 ; fichier edition_narratives.json) ou
+//   « col » (histoire d'un col sur col.html, issue #678 ; fichier
+//   col_narratives.json ; cible : identifiant de fiche, ex. col-galibier,
+//   ou « cols » : tous les cols d'au moins 3 passages, du plus franchi au
+//   moins franchi).
 // - Une année = toutes ses étapes curées ; « année/étape » = une seule.
 // - --limit N : au plus N rédactions par lancement (10 par défaut : l'échantillon
 //   de l'étude, docs/ETUDE-NETATMO-SITE-TOUR.md § 4, avant tout lancement complet).
@@ -60,11 +65,13 @@ function parseArgs(argv) {
     } else if (a === '--plafond') {
       out.plafond = Number(argv[++i]);
       if (!(out.plafond > 0 && out.plafond <= PLAFOND_MAX)) throw new Error(`--plafond attend un montant en dollars, de plus de 0 à ${PLAFOND_MAX}`);
-    } else if (/^\d{4}(\/\w+)?$/.test(a)) out.targets.push(a);
+    } else if (/^\d{4}(\/\w+)?$/.test(a) || /^[a-z0-9][a-z0-9-]{0,79}$/.test(a)) out.targets.push(a);
     else throw new Error(`argument inconnu : ${a}`);
   }
-  if (!out.targets.length && !out.perimes) throw new Error('indiquer au moins une année ou année/étape (ex. 1978, 1978/14), ou --perimes');
-  if (out.type === 'edition' && out.targets.some((t) => t.includes('/'))) throw new Error('--type edition attend des années (ex. 1978)');
+  if (!out.targets.length && !out.perimes) throw new Error('indiquer au moins une année ou année/étape (ex. 1978, 1978/14), un col (ex. col-galibier, ou cols), ou --perimes');
+  if (out.type === 'edition' && out.targets.some((t) => !/^\d{4}$/.test(t))) throw new Error('--type edition attend des années (ex. 1978)');
+  if (out.type === 'etape' && out.targets.some((t) => !/^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type etape attend des années ou année/étape (ex. 1978, 1978/14)');
+  if (out.type === 'col' && out.targets.some((t) => /^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type col attend des identifiants de col (ex. col-galibier) ou « cols »');
   if (out.perimes && out.force) throw new Error('--perimes et --force sont incompatibles');
   return out;
 }
@@ -74,7 +81,7 @@ function expand(targets, type = 'etape') {
   const list = [];
   for (const t of targets) {
     const keys = textes.TYPES[type].cles(t);
-    if (!keys.length) console.error(`${t} : aucune étape curée`);
+    if (!keys.length) console.error(type === 'col' ? `${t} : col absent de l'index ou de moins de ${textes.PASSAGES_MIN_COL} passages` : `${t} : aucune étape curée`);
     list.push(...keys);
   }
   return list;

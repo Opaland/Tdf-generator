@@ -42,6 +42,12 @@ const FICHIERS = [
     cles: { racine: ['recits', 'edition'] },
   },
   {
+    nom: 'recit-col-<id>.json', motif: /^recit-col-[a-z0-9][a-z0-9-]*\.json$/,
+    role: 'Histoire d’un col d’au moins 3 passages transcrits (`<id>` : identifiant de cols-history.json), même origine et même contrôle que recits-<année>.json.',
+    champs: '`{ recit: { text, model, generated_at } | null }` — null sans texte, ou si les passages du col ont changé depuis la rédaction (issue #678).',
+    cles: { racine: ['recit'] },
+  },
+  {
     nom: 'recit-<id>.json', motif: /^recit-\d+\.json$/, facultatif: true,
     role: 'Récit d’une étape reconstituée (même origine et même contrôle que recits-<année>.json).',
     champs: '`{ narrative: { text, model, generated_at } }`.',
