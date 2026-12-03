@@ -456,6 +456,9 @@ code, a.url { overflow-wrap: anywhere; }
 .frise-cell.uncurated { background: var(--sable); }
 .frise-cell.no-tour { color: var(--texte2); border-style: dashed; }
 
+/* Ligne dépliable du catalogue des cols (issue #705 : plus de style en ligne). */
+#cols-table .col-row { cursor: pointer; }
+
 /* Cartes (issue #704) : fonds actuels (Plan IGN, OSM) désaturés, le tracé
    domine ; les fonds historiques gardent leurs couleurs d'origine. */
 .leaflet-layer.fond-actuel { filter: saturate(.35); }

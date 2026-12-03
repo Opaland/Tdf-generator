@@ -4486,6 +4486,26 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     le détail d'étape d'`edition.html` (texte seul, avertissement), lu dans
     `data/recits-<année>.json` en statique et `GET /api/recits/:année` en
     local — seulement les récits à jour.
+  - [x] 41.11l Catalogue des cols paginé (issue #705). Critères : 200
+    lignes rendues, « Afficher N de plus » (focus sur la première ligne
+    ajoutée), un filtre ou un tri repart de la première tranche ; l'index
+    publié `data/climbs.json` est en colonnes (lignes en tableaux, noms
+    d'étape et d'édition en dictionnaires, relu par `EF.climbsIndex`),
+    les profils vont dans `data/climbs-stage-<id>.json`, lus au dépliage
+    (route locale `GET /api/climbs/stage/:id`) ; curseur en classe CSS (plus
+    de style en ligne par ligne). Vérifié : e2e sur 450 côtes à 375 px
+    (200 → 400 → 450, bouton masqué en fin de liste, < 500 éléments
+    `[style]`, profil chargé au dépliage, filtre) ; test de construction
+    (index sans `km_blocks`, profil par étape) ; tri et filtres inchangés.
+    Relecture adverse : dépliages concurrents (le plus ancien écrasait le
+    dernier, aria-expanded faux) → jeton de demande, un second clic
+    referme même pendant le chargement ; « Afficher plus » ajoute les
+    lignes sans refermer le profil ouvert ; panne de chargement annoncée ;
+    compteur `aria-live` hors du bloc masqué ; test du filtre rendu
+    discriminant (e2e : 4 échecs sur la version précédente). Index : ≈ 1,4 Mo en
+    objets → ≈ 0,56 Mo en colonnes (estimé sur 5 597 lignes synthétiques).
+    Temps en Slow 4G non mesuré ici (6 côtes en base locale) : à relever
+    sur le site publié.
   - [x] 41.11m Cartes et page col lisibles (issue #704). Critères : fonds
     actuels (Plan IGN, OSM : classe `fond-actuel`) désaturés en CSS, les
     fonds historiques gardent leurs couleurs ; tracés du Tour, de

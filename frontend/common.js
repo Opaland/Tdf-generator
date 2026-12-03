@@ -97,6 +97,8 @@ const EF = {
     else if ((m = p.match(/^api\/editions\/(\d+)\/mapdata$/))) file = `data/mapdata-${m[1]}.json`;
     else if ((m = p.match(/^api\/editions\/(\d+)$/))) file = `data/edition-${m[1]}.json`;
     else if (p === 'api/climbs') file = 'data/climbs.json';
+    // Profils des côtes d'une étape, lus au dépliage du catalogue (#705).
+    else if ((m = p.match(/^api\/climbs\/stage\/(\d+)$/))) file = `data/climbs-stage-${m[1]}.json`;
     else if (p === 'api/itineraries') file = 'data/itineraries.json';
     // Récits d'une édition (issue #712), par clé d'étape.
     else if ((m = p.match(/^api\/recits\/(\d{4})$/))) file = `data/recits-${m[1]}.json`;
@@ -109,6 +111,22 @@ const EF = {
     // d'étape inexistante, stage.js) d'une panne — sur la démo statique aussi.
     if (!res.ok) throw Object.assign(new Error(`Donnée statique manquante (${file})`), { status: res.status });
     return res.json();
+  },
+
+  /** Catalogue des côtes : liste d'objets (serveur local) ou index en
+   * colonnes du site statique (issue #705, scripts/build-site.js). */
+  climbsIndex(data) {
+    if (Array.isArray(data)) return data;
+    if (!data || !Array.isArray(data.colonnes) || !Array.isArray(data.lignes)) return [];
+    const etapes = data.etapes || {};
+    const editions = data.editions || {};
+    return data.lignes.map((l) => {
+      const c = {};
+      data.colonnes.forEach((k, i) => { c[k] = l[i]; });
+      c.stage_name = etapes[c.stage_id] ?? null;
+      c.edition_name = c.edition_id != null ? editions[c.edition_id] ?? null : null;
+      return c;
+    });
   },
 
   // Nombre affiché à la française : virgule décimale (revue globale du
