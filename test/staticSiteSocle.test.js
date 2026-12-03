@@ -248,3 +248,26 @@ test('llms.txt et data/SCHEMA.md : chaque fichier de données décrit, et récip
     assert.ok(schema.includes(`## ${d.nom}`), `${d.nom} absent du schéma`);
   }
 });
+
+// Relecture adverse #686 : le test précédent passait avec des descriptions
+// remplacées par « FAUX ». Les clés annoncées existent dans les fichiers
+// publiés ; deux affirmations précises sont vérifiées sur les données.
+test('SCHEMA.md : les clés annoncées existent dans les fichiers publiés', () => {
+  const { FICHIERS, llmsTxt } = require('../pipeline/siteDocs');
+  const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => f.endsWith('.json'));
+  for (const d of FICHIERS.filter((x) => x.cles)) {
+    for (const f of publies.filter((x) => d.motif.test(x))) {
+      const v = JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8'));
+      for (const k of d.cles.racine || []) assert.ok(k in v, `${f} : clé ${k} annoncée, absente`);
+      const el = Array.isArray(v) ? v[0] : v && Array.isArray(v.stages) ? v.stages[0] : null;
+      if (el) for (const k of d.cles.element || []) assert.ok(k in el, `${f} : clé ${k} d’élément annoncée, absente`);
+    }
+  }
+  // fromM des profils de côte : depuis le départ de l'étape, comme start_km.
+  const stage = JSON.parse(fs.readFileSync(path.join(DIST, 'data', publies.find((f) => /^stage-\d+\.json$/.test(f) && JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8')).climbs.length) || publies.find((f) => /^stage-/.test(f))), 'utf8'));
+  for (const c of stage.climbs || []) if (c.km_blocks && c.km_blocks.length && Number.isFinite(c.km_blocks[0].fromM)) assert.ok(Math.abs(c.km_blocks[0].fromM - c.start_km * 1000) < 1000, 'fromM compté depuis le pied ?');
+  // Années de transcription lues dans les données, URL absolues.
+  const txt = llmsTxt('a', { premiere: 1959, derniere: 2026 });
+  assert.match(txt, /village par village de 1959 à 2026/);
+  assert.match(txt, /\(https:\/\/[^)]+data\/stages\.json\): /);
+});
