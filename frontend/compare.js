@@ -274,27 +274,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   // A : l'étape du lien, sinon la première de l'édition la plus récente.
   const recente = [...stages].filter((s) => s.edition_id != null).sort((x, y) => (Number(y.edition_year) || 0) - (Number(x.edition_year) || 0) || x.stage_order - y.stage_order)[0];
   const idA = existe(qsA) ? qsA : (recente || stages[0] || {}).id;
-  // B : l'étape du lien, sinon la plus proche de A (issue #710).
-  let idB = existe(qsB) && String(qsB) !== String(idA) ? qsB : null;
-  if (idB == null && idA != null) {
+  // Dernier choix valable de chaque côté : un filtre sans résultat ne le
+  // perd pas, et l'effacer le retrouve (relecture adverse #710).
+  const choix = { a: idA, b: existe(qsB) && String(qsB) !== String(idA) ? qsB : null };
+  /** Remplit un sélecteur selon sa recherche ; true si l'étape choisie a
+   * changé (elle est sortie du filtre : la première restante la remplace). */
+  const remplir = (cote) => {
+    const sel = document.getElementById(`sel-${cote}`);
+    sel.innerHTML = stageOptionsHtml(stages, document.getElementById(`q-${cote}`).value);
+    if (choix[cote] != null && [...sel.options].some((o) => o.value === String(choix[cote]))) {
+      sel.value = String(choix[cote]);
+      return false;
+    }
+    if (!sel.value) return false; // aucun résultat : la paire affichée reste la dernière choisie
+    choix[cote] = sel.value;
+    return true;
+  };
+  remplir('a');
+  if (choix.b == null) {
+    // B le plus proche de A (issue #710) : sélecteurs remplis d'abord, A
+    // connu pendant le chargement de son tracé.
+    remplir('b');
+    document.getElementById('overlay-box').innerHTML = '<p class="meta-line">Recherche de l’étape la plus proche…</p>';
     let ref = null;
     try { ref = extremites(await loadFull(idA)); } catch { /* étape A illisible : repli */ }
     const proche = etapeProche(stages, ref, idA);
-    idB = proche ? proche.id : (stages.find((s) => String(s.id) !== String(idA)) || {}).id;
+    choix.b = proche ? proche.id : (stages.find((s) => String(s.id) !== String(idA)) || {}).id;
   }
-  const remplir = (cote, valeur) => {
-    const sel = document.getElementById(`sel-${cote}`);
-    const garde = sel.value || valeur;
-    sel.innerHTML = stageOptionsHtml(stages, document.getElementById(`q-${cote}`).value);
-    if ([...sel.options].some((o) => o.value === String(garde))) sel.value = String(garde);
-    return sel.value !== String(garde);
-  };
-  remplir('a', idA);
-  remplir('b', idB);
-  // Recherche par nom : la liste se réduit ; si l'étape choisie en sort, la
-  // première restante est comparée.
+  remplir('b');
   for (const cote of ['a', 'b']) {
-    document.getElementById(`q-${cote}`).addEventListener('input', () => { if (remplir(cote) && document.getElementById(`sel-${cote}`).value) update(); });
+    document.getElementById(`q-${cote}`).addEventListener('input', () => { if (remplir(cote)) update(); });
+    document.getElementById(`sel-${cote}`).addEventListener('change', (e) => { choix[cote] = e.target.value; });
   }
   for (const id of ['sel-a', 'sel-b', 'sel-axis', 'align-start']) document.getElementById(id).addEventListener('change', update);
   if (stages.length >= 2) update();

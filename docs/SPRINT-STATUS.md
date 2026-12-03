@@ -4570,7 +4570,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     première étape de l'édition la plus récente (plus 1903 étapes 1 et 2).
     Tests des fonctions pures (groupes, filtre, échappement, proximité,
     extrémités) ; vérifié dans le navigateur à 375 px (une trace près de
-    Pau n'a plus « Lyon → Marseille » en B).
+    Pau n'a plus « Lyon → Marseille » en B). Relecture adverse : un filtre
+    sans résultat puis effacé changeait l'étape choisie → dernier choix
+    gardé par côté ; sélecteurs remplis avant le chargement du tracé de A
+    (« Recherche de l'étape la plus proche… ») ; coordonnées jamais
+    données pour une trace importée, même avec des points de passage
+    (domicile possible, test d'API).
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
