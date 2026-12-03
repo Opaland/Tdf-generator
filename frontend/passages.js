@@ -63,6 +63,52 @@ const EFPassages = {
     return out;
   },
 
+  /** Un groupe par lieu, passages du plus récent au plus ancien (issue
+   * #696 : « Pau » répété 157 fois, de l'ancien au récent, dans un tableau
+   * plus large que l'écran d'un téléphone). */
+  groups(matches, names = {}) {
+    return matches.map((m) => {
+      const [label, , , kind, passages] = m.place;
+      return {
+        label, kind, distance: m.distance,
+        passages: [...passages].sort((a, b) => b[0] - a[0] || String(a[1]).localeCompare(String(b[1]), 'fr', { numeric: true }))
+          .map(([year, stage, km, printed]) => ({ year, stage, km, printed: !!printed, route: names[`${year}/${stage}`] || null })),
+      };
+    });
+  },
+
+  /** Bloc d'un lieu : nom, nature, distance si connue (recherche autour de
+   * soi), puis une ligne par passage vers le détail de l'étape. */
+  groupHtml(g) {
+    const n = g.passages.length;
+    const dist = g.distance == null ? '' : ` · à ${String(Math.round(g.distance * 10) / 10).replace('.', ',')} km`;
+    const nature = g.kind && g.kind !== 'ville' ? ` (${EF.esc(g.kind)})` : '';
+    const items = g.passages.map((p) => {
+      const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
+      const km = `${p.printed ? '' : '≈ '}${EF.dec(p.km)}`;
+      return `<li><a href="${EF.esc(href)}"><b>${EF.esc(p.year)}</b> — étape ${EF.esc(p.stage)}</a>` +
+        `${p.route ? ` <span class="meta-line">${EF.esc(p.route)}</span>` : ''} · km ${EF.esc(km)}</li>`;
+    }).join('');
+    return `<section class="passage-lieu"><h3>${EF.esc(g.label)}${nature}</h3>` +
+      `<p class="meta-line">${n} passage${n > 1 ? 's' : ''}${dist}</p><ul>${items}</ul></section>`;
+  },
+
+  /** Années de [from, to] absentes de `years`, en intervalles « 1903–1958 ». */
+  nonCouvertes(years, from, to) {
+    const have = new Set(years.map(Number));
+    const out = [];
+    let start = null;
+    for (let y = from; y <= to + 1; y++) {
+      const manque = y <= to && !have.has(y);
+      if (manque && start == null) start = y;
+      if (!manque && start != null) {
+        out.push(start === y - 1 ? String(start) : `${start}–${y - 1}`);
+        start = null;
+      }
+    }
+    return out;
+  },
+
   rowHtml(r) {
     const dist = r.distance == null ? '—' : `${String(Math.round(r.distance * 10) / 10).replace('.', ',')} km`;
     const km = `${r.printed ? '' : '≈ '}${EF.dec(r.km)}`;
@@ -81,18 +127,35 @@ if (typeof document !== 'undefined') {
 
   const status = (t) => { document.getElementById('passages-status').textContent = t; };
 
+  // Lieux affichés d'abord (au-delà, bouton) : un lieu par bloc.
+  const MAX_LIEUX = 30;
+
   function show(matches, what, all = false) {
-    const rows = EFPassages.rows(matches, index.stage_names);
-    const shown = all ? rows : rows.slice(0, EFPassages.MAX_ROWS);
-    document.querySelector('#passages-table tbody').innerHTML = shown.map(EFPassages.rowHtml).join('');
-    if (!rows.length) {
-      status(`Aucun passage trouvé ${what} dans les étapes curées — ce n'est pas la preuve qu'aucun Tour n'y est passé.`);
+    const groups = EFPassages.groups(matches, index.stage_names);
+    const shown = all ? groups : groups.slice(0, MAX_LIEUX);
+    const n = groups.reduce((t, g) => t + g.passages.length, 0);
+    document.getElementById('passages-results').innerHTML = shown.map(EFPassages.groupHtml).join('');
+    const vide = document.getElementById('passages-vide');
+    if (!groups.length) {
+      // État vide utile (issue #696) : ce qui n'est pas couvert, et quoi faire.
+      const y = index.years;
+      const manque = EFPassages.nonCouvertes(y, 1903, y[y.length - 1]);
+      status(`Aucun passage trouvé ${what} dans les étapes transcrites village par village.`);
+      vide.innerHTML = `<p>Ce n'est pas la preuve qu'aucun Tour n'y est passé : ` +
+        `${manque.length ? `les éditions ${EF.esc(manque.join(', '))} ne sont pas encore transcrites ici, ` : ''}` +
+        'et seuls les lieux imprimés sur les profils officiels sont recensés.</p>' +
+        '<p><button type="button" class="secondary" id="btn-vide-here">Chercher autour de ma position</button> ' +
+        '<a class="btn secondary" href="/archives.html">Voir les Archives depuis 1903</a></p>';
+      vide.style.display = '';
+      document.getElementById('btn-vide-here').addEventListener('click', () => document.getElementById('btn-here').click());
     } else {
-      status(`${rows.length} passage${rows.length > 1 ? 's' : ''} ${what}${rows.length > shown.length ? ` (${shown.length} premiers affichés)` : ''}.`);
+      vide.style.display = 'none';
+      status(`${n} passage${n > 1 ? 's' : ''} ${what}, en ${groups.length} lieu${groups.length > 1 ? 'x' : ''}` +
+        `${groups.length > shown.length ? ` (${shown.length} premiers affichés)` : ''}.`);
     }
     const more = document.getElementById('btn-more');
     // style.display, pas l'attribut hidden : le style des boutons l'emporte.
-    more.style.display = rows.length > shown.length ? '' : 'none';
+    more.style.display = groups.length > shown.length ? '' : 'none';
     more.onclick = () => show(matches, what, true);
   }
 

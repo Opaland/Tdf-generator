@@ -221,7 +221,14 @@ if (typeof document !== 'undefined') {
     EF.labelCells(document.getElementById('stage-points'));
     renderMap(s);
     showRecit(s.key);
-    if (scroll) document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
+    if (scroll) {
+      // Lien vers une étape (?etape=, issue #696) : le détail est sous le
+      // tableau ; on y va et on y place le focus (lecteurs d'écran, clavier).
+      const titre = document.getElementById('stage-title');
+      titre.setAttribute('tabindex', '-1');
+      document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
+      titre.focus({ preventScroll: true });
+    }
   }
 
   // Récits de l'édition affichée, chargés une fois par année (issue #712).
@@ -263,7 +270,7 @@ if (typeof document !== 'undefined') {
     // Récit chargé sans bloquer l'affichage (relecture adverse) : bonus.
     const annee = page.year;
     chargerRecits(annee).then(() => { if (page.year === annee) showRecit(sel.value); });
-    showStage(sel.value, false);
+    showStage(sel.value, !!(key && sel.value === key));
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
