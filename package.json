@@ -12,6 +12,7 @@
     "generate": "node pipeline/cli.js",
     "import": "node pipeline/cli.js --import",
     "demo": "node scripts/demo.js",
+    "mcp": "node scripts/mcp-server.js",
     "demo:online": "node scripts/demo.js --online",
     "demo:2027": "node scripts/demo-2027.js --online",
     "parity": "node scripts/parity-check.js",
