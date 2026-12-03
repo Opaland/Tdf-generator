@@ -14,7 +14,7 @@ process.env.ETAPEFORGE_OFFLINE = '1';
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 const recits = require('../pipeline/recits');
-const { main } = require('../scripts/generate-recits');
+const { main, parseArgs } = require('../scripts/generate-recits');
 
 const { fauxClient: fakeClient } = require('./helpers/fauxClaude');
 const reply = (text, extra = {}) => ({
@@ -283,7 +283,13 @@ test('script : --perimes ne rédige que les récits périmés ; le bilan sépare
     const logs = [];
     await main(['1978', '--dry-run', '--limit', '50'], { file, log: (l) => logs.push(l) });
     const total = recits.curatedKeys(1978).length;
-    assert.ok(logs.some((l) => l === `Bilan : 1 périmé(s), ${total - 2} absent(s), 1 à jour.`), logs.slice(-2).join(' | '));
+    const attendu = `Bilan avant lancement : 1 périmé(s), ${total - 2} absent(s), 1 à jour.`;
+    assert.ok(logs.includes(attendu), logs.slice(-2).join(' | '));
+    // --perimes sans cible : même bilan, sur les années du fichier (relecture adverse).
+    const logs2 = [];
+    await main(['--perimes', '--dry-run'], { file, log: (l) => logs2.push(l) });
+    assert.ok(logs2.includes(attendu), logs2.slice(-2).join(' | '));
+    assert.throws(() => parseArgs(['--perimes', '--force']), /incompatibles/);
     // --perimes sans cible : seul 1978/14 est rédigé.
     const client = fakeClient([reply(GOOD_14)]);
     const r = await main(['--perimes'], { file, client, log: () => {} });

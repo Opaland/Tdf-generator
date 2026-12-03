@@ -94,11 +94,14 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   let done = 0;
   let spent = 0;
   let estimated = 0;
-  // Bilan (#672), établi avant toute rédaction, sur l'ensemble des cibles.
-  const all = args.targets.length ? expand(args.targets) : recits.staleNarratives(doc);
+  // Bilan (#672), établi avant toute rédaction, sur l'ensemble des cibles ;
+  // sans cible (--perimes seul), sur toutes les étapes curées des années du
+  // fichier — sinon absents et à jour seraient nuls par construction
+  // (relecture adverse).
+  const all = args.targets.length ? expand(args.targets) : expand(Object.keys(doc.narratives).filter((y) => /^\d{4}$/.test(y)));
   const states = all.map(([year, key]) => recits.narrativeState(year, key, doc));
   const count = (st) => states.filter((x) => x === st).length;
-  const bilan = `Bilan : ${count('perime')} périmé(s), ${count('absent')} absent(s), ${count('a_jour')} à jour.`;
+  const bilan = `Bilan avant lancement : ${count('perime')} périmé(s), ${count('absent')} absent(s), ${count('a_jour')} à jour.`;
   const list = args.perimes ? all.filter((_, i) => states[i] === 'perime') : all;
   for (const [year, key] of list) {
     if (done >= args.limit) {
