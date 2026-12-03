@@ -49,6 +49,9 @@ test('vérification : texte fidèle accepté ; calcul, nom ou formule rejetés',
   }
   for (const w of ['Comparé', 'Désormais', 'Contrairement', 'Hormis']) assert.ok(textes.verifierComparaison(`${w} 1978, transcription partielle.`, F).ok, w);
   assert.ok(textes.verifierComparaison('La transcription historique partielle.', F).ok, '« historique » accepté');
+  // Échantillon réel : « les deux éditions » accepté, « deux villes » non.
+  assert.ok(textes.verifierComparaison('Transcription partielle : les deux éditions et des deux parcours.', F).ok);
+  assert.ok(!textes.verifierComparaison('Transcription partielle : deux villes nouvelles.', F).ok);
   assert.match(textes.SYSTEM_COMPARAISON, /transcriptions partielles/);
   assert.match(textes.SYSTEM_COMPARAISON, /100 à 180 mots/);
 });

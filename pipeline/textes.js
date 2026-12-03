@@ -313,8 +313,12 @@ const FORMULES_COMPARAISON = /\b(pour la premi[eè]re fois|jamais|in[ée]dite?s?
  * moins », ou précédé d'« écart », « hausse », « baisse »… */
 const CALCUL_COMPARAISON = /\d[\d\s,.]*\s*(?:\p{L}+[\s-]+){0,2}?(de plus|de moins|en plus|en moins)\b|(?<!\p{L})(écart|hausse|baisse|diminution|augmentation|perte|gain|soit)\s+(de\s+|d'\s*)?\d/iu;
 
+/** « Les deux éditions » : seul nombre en lettres légitime d'une
+ * comparaison (échantillon réel : 8 textes sur 10 rejetés pour lui). */
+const DEUX_EDITIONS = /\b(les|des|aux|ces)\s+deux\s+(éditions?|parcours|transcriptions?|années|tours|côtés)\b/gi;
+
 function verifierComparaison(text, facts) {
-  const v = verifier(text, facts);
+  const v = verifier(text.replace(DEUX_EDITIONS, '$1 $2'), facts);
   const formules = [];
   const m = FORMULES_COMPARAISON.exec(text);
   if (m) formules.push(m[0]);
