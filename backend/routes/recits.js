@@ -7,7 +7,7 @@
 const { getDb } = require('../db');
 const { stageLabels } = require('../../pipeline/placeSearch');
 const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
-const { texteCourant } = require('../../pipeline/textes');
+const { texteCourant, comparaison } = require('../../pipeline/textes');
 
 /** Identifiant de fiche de col (col.html?id=…) : lettres, chiffres, tirets. */
 const COL_ID_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
@@ -45,7 +45,8 @@ function recitsDeLAnnee(year) {
 /** Récits d'étape de l'année et récit de l'édition (issue #677), à jour
  * seulement — la forme lue par edition.html, en local comme en statique. */
 function recitsEtEdition(year) {
-  return { recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)) };
+  // Différences calculées avec l'édition précédente curée (issue #680).
+  return { recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)), comparaison: comparaison(year) };
 }
 
 /** Histoire d'un col (issue #678), à jour seulement — la forme lue par
