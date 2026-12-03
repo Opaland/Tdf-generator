@@ -4441,6 +4441,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     69 Ko et 2,8 s en Slow 4G, CPU ×4 (342 Ko et 8,9 s avant ; mesure unique) ; axe : 0
     violation. Test `accueilPublic.test.js` sur le site construit.
 
+  - [x] 41.11h « Passé chez moi ? » lisible sur téléphone, état vide utile
+    (issue #696). Critères : résultats groupés par lieu (un bloc par lieu,
+    nombre de passages, distance seulement en recherche autour de soi),
+    passages du plus récent au plus ancien, sans tableau ni défilement
+    horizontal à 390 px ; état vide qui nomme les éditions non transcrites
+    (« 1903–1958 ») et propose la recherche autour de sa position et les
+    Archives ; un lien `?etape=` fait défiler `edition.html` jusqu'au détail
+    de l'étape et y place le focus (avant : haut de page, détail à 5 000 px).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

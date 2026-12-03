@@ -32,13 +32,9 @@
   <p class="meta-line">La position de l'appareil sert seulement au calcul fait dans ce navigateur : elle n'est envoyée
     nulle part.</p>
   <div id="passages-status" role="status" aria-live="polite"></div>
-  <div class="card scrollx" tabindex="0" role="region" aria-label="Passages trouvés (tableau défilant)">
-    <table class="stats aligne" id="passages-table">
-      <thead><tr><th>Lieu</th><th>Distance</th><th>Édition</th><th>Étape</th><th>km de passage</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <p><button type="button" class="secondary" id="btn-more" style="display:none">Afficher tous les passages</button></p>
+  <div id="passages-results"></div>
+  <div class="note" id="passages-vide" style="display:none"></div>
+  <p><button type="button" class="secondary" id="btn-more" style="display:none">Afficher tous les lieux</button></p>
 </main>
 <script src="/common.js"></script>
 <script src="/passages.js"></script>

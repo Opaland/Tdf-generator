@@ -147,6 +147,15 @@ entrée : on la marque « absorbée par … ».
     variable affectée dans la même commande ; le message du hook nomme
     l'arbre testé, le relire.
 
+31. **Retirer un sélecteur d'une liste CSS, c'est aussi refermer la liste**
+   (03/12/2026, #696). La dernière ligne d'une liste de sélecteurs a été
+   supprimée avec sa règle ; la virgule restée sur la ligne d'avant a soudé
+   la liste à la règle suivante (`.passage-lieu`) : six tableaux publics ont
+   perdu leur alignement et pris le style d'une carte, sans qu'aucun test ni
+   l'e2e ne le voie (trouvé en relecture adverse). Après toute suppression
+   dans une liste de sélecteurs, relire la ligne précédente, et tester la
+   règle fermée (`test/passagesPage.test.js`).
+
 ## Données et curation (renvois)
 
 10. **Un remplacement mécanique de texte casse les notes** (08/11/2026).
