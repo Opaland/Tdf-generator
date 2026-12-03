@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const recits = require('./recits');
+const { stageLabels } = require('./placeSearch');
 
 const { numberKind, NUMBER_WORDS, COMMON, fold, dateText, printedAltitude, printedCategory } = recits;
 
@@ -23,14 +24,29 @@ const { numberKind, NUMBER_WORDS, COMMON, fold, dateText, printedAltitude, print
 function natureCle(cle) {
   if (/_km$/.test(cle) || cle === 'km') return 'km';
   if (/altitude/.test(cle)) return 'alt';
+  // Numéro d'étape : nature à part (relecture adverse : « le 14 juillet »
+  // passait grâce au numéro d'une étape).
+  if (cle === 'etape') return 'etape';
   return 'plain';
+}
+
+/** Nature d'un nombre du texte : celle de recits.numberKind, plus
+ * « étape » (« 11e étape », « étape 11 ») et une catégorie énumérée
+ * (« 1re et 2e catégories »). */
+function natureTexte(avant, apres) {
+  const a = fold(apres);
+  // Ordinal (« 11e étape ») ou « étape 11 » : un numéro. « 22 étapes » est
+  // un compte (nombre simple).
+  if (/^\s*(re|e|er|eme|ere|ᵉ)\s*etape\b/.test(a) || /\betape\s*(n°\s*)?$/.test(fold(avant))) return 'etape';
+  if (/^\s*(re|e|er|eme|ere)\b[^.;]{0,25}\bcategor/.test(a)) return 'cat';
+  return numberKind(avant, apres);
 }
 
 /** Corpus des faits, parcourus récursivement : nombres rangés par nature,
  * mots des chaînes (noms propres), nombres écrits dans les chaînes (dates)
  * comme nombres simples, catégories imprimées. */
 function corpus(facts) {
-  const c = { km: new Set(), alt: new Set(), cat: new Set(), plain: new Set(), pct: new Set(), words: new Set() };
+  const c = { km: new Set(), alt: new Set(), cat: new Set(), plain: new Set(), etape: new Set(), pct: new Set(), words: new Set() };
   const mots = (v) => { for (const w of fold(v).split(/[^a-z0-9]+/)) if (w) c.words.add(w); };
   const visite = (v, cle) => {
     if (v == null) return;
@@ -39,6 +55,7 @@ function corpus(facts) {
     if (typeof v === 'number') { if (Number.isFinite(v)) c[natureCle(cle || '')].add(v); return; }
     if (typeof v === 'string') {
       mots(v);
+      if (cle === 'etape') { for (const n of recits.numbersIn(v)) c.etape.add(n); return; }
       for (const n of recits.numbersIn(v)) (cle === 'categorie' ? c.cat : c.plain).add(n);
       if (cle === 'categorie' && v === 'hors catégorie') c.words.add('hc');
     }
@@ -48,8 +65,17 @@ function corpus(facts) {
 }
 
 /** Mots à majuscule propres aux textes d'édition, tolérés hors des faits. */
+// Mots qui ouvrent couramment une phrase de présentation (relecture
+// adverse : sept textes plausibles sur huit rejetés pour « Parmi »,
+// « Chaque », « Seules »…). Les noms géographiques (massifs, pays) n'y sont
+// pas : ils ne sont pas dans les faits, la consigne les interdit.
 const COMMUN_EDITION = new Set(('edition editions grand boucle nouvelles nouveaux nouveautes precedente '
-  + 'annee etapes chemin programme menu juillet juin aout wikipedia').split(' '));
+  + 'annee etapes chemin programme menu juillet juin aout wikipedia '
+  + 'parmi chaque seules seuls seule seul plusieurs voici certains certaines quelques autour meme memes pendant durant '
+  + 'aucun aucune neanmoins toutefois cependant selon autres autre comme chez malgre pourtant dont aussi egalement '
+  + 'surtout aujourd hui transcrit transcrits transcrite transcrites donnees prologue cote sommets cette ces lui '
+  + 'au-dela outre premiers premieres derniers dernieres demi-etapes demi-etape troisieme deuxieme second seconde '
+  + 'via ainsi trace traces paris-roubaix').split(' '));
 
 /** Vérifie un texte contre ses faits : mêmes garanties et limites que
  * recits.verifyNarrative (nombre de même nature qu'un fait, aucun nombre en
@@ -61,7 +87,7 @@ function verifier(text, facts) {
   let m;
   while ((m = re.exec(text))) {
     const n = Number(m[0].replace(/[ \u00a0\u202f]/g, '').replace(',', '.'));
-    const kind = numberKind(text.slice(Math.max(0, m.index - 4), m.index), text.slice(re.lastIndex, re.lastIndex + 12));
+    const kind = natureTexte(text.slice(Math.max(0, m.index - 10), m.index), text.slice(re.lastIndex, re.lastIndex + 30));
     if (!c[kind].has(n)) nombres.push(kind === 'plain' ? m[0] : `${m[0]} (${kind})`);
   }
   const w = NUMBER_WORDS.exec(text);
@@ -87,7 +113,7 @@ function villesEtapes(year) {
   const out = [];
   for (const k of recits.curatedKeys(year)) {
     const pts = ed.stages[k].towns || [];
-    for (const v of [pts[0], pts[pts.length - 1]]) if (v && !out.includes(v.label)) out.push(v.label);
+    for (const v of [pts[0], pts[pts.length - 1]]) if (v && !out.some((o) => base(o) === base(v.label))) out.push(v.label);
   }
   return out;
 }
@@ -112,48 +138,66 @@ function colsEdition(year) {
 
 const RANG_CAT = { 'hors catégorie': 5, '1re catégorie': 4, '2e catégorie': 3, '3e catégorie': 2, '4e catégorie': 1 };
 
+/** Libellé sans précision entre parenthèses (« Bruxelles (Heysel) » →
+ * « Bruxelles ») : pour dédoublonner et comparer, jamais pour afficher. */
+const base = (v) => fold(String(v).replace(/\s*\(.*?\)\s*/g, ' ').trim());
+
+/** Étapes numérotées du programme Wikipédia (demi-étapes comptées une
+ * fois, prologue à part) et de la transcription. */
+function decompte(year) {
+  const towns = (recits.sources().towns[String(year)] || {}).stages || [];
+  const num = new Set(towns.map((t) => t.number).filter((n) => Number(n) > 0));
+  const trans = new Set(recits.curatedKeys(year).map((k) => parseInt(k, 10)).filter((n) => n > 0));
+  return { programme: num.size, prologue: towns.some((t) => Number(t.number) === 0), transcrites: trans.size, towns };
+}
+
 /** Faits d'une édition curée, assemblés par le code seul ; null si aucune
- * étape de l'édition n'est curée. Les distances viennent de Wikipédia
- * (stage_towns.json) et sont nommées ainsi ; rien des notes de curation. */
+ * étape de l'édition n'est curée. Rien des notes de curation (texte libre :
+ * un contre-la-montre « de l'après-midi » cité dans la note d'une autre
+ * étape était compté, relecture adverse). */
 function editionFacts(year) {
   const y = String(year);
   const keys = recits.curatedKeys(y);
   if (!keys.length) return null;
   const ed = recits.sources().itineraries[y];
-  const towns = (recits.sources().towns[y] || {}).stages || [];
-  const premier = ed.stages[keys[0]].towns || [];
-  const dernier = ed.stages[keys[keys.length - 1]].towns || [];
-  const dates = towns.map((s) => s.date).filter(Boolean).sort();
-  const total = towns.reduce((a, s) => a + (Number.isFinite(s.distanceKm) ? s.distanceKm : 0), 0);
-  const clm = keys.filter((k) => /contre-la-montre/i.test(ed.stages[k].note || '')).length;
-  // Cols marquants : les plus durs (catégorie, puis altitude), une fois chacun.
+  const d = decompte(y);
+  const labels = stageLabels(d.towns.map((t) => t.number));
+  const dates = d.towns.map((t) => t.date).filter(Boolean).sort();
+  // Première et dernière villes seulement si la première et la dernière
+  // étapes du programme sont transcrites (1975 : la 22 manquait, et
+  // « Senlis » passait pour l'arrivée finale).
+  const premierProg = labels[0] === '0' ? labels[1] : labels[0];
+  const dernierProg = labels[labels.length - 1];
   const vus = new Set();
   const cols = colsEdition(y)
     .sort((a, b) => (RANG_CAT[b.categorie] || 0) - (RANG_CAT[a.categorie] || 0) || (b.altitude_m || 0) - (a.altitude_m || 0))
-    .filter((c) => (vus.has(fold(c.nom)) ? false : vus.add(fold(c.nom))))
+    .filter((c) => (vus.has(base(c.nom)) ? false : vus.add(base(c.nom))))
     .slice(0, 8);
   const facts = {
     edition: Number(y),
-    etapes_au_programme: towns.length || null,
-    etapes_transcrites: keys.length,
+    etapes_numerotees_au_programme: d.programme || null,
+    prologue_au_programme: d.prologue || undefined,
+    etapes_numerotees_transcrites: d.transcrites,
     date_debut_texte: dateText(dates[0]),
     date_fin_texte: dateText(dates[dates.length - 1]),
-    premiere_ville_transcrite: premier.length ? premier[0].label : null,
-    derniere_ville_transcrite: dernier.length ? dernier[dernier.length - 1].label : null,
-    distance_totale_wikipedia_km: total ? Math.round(total * 10) / 10 : null,
-    etapes_contre_la_montre_transcrites: clm || undefined,
+    depart_premiere_etape: keys[0] === premierProg ? ((ed.stages[keys[0]].towns || [])[0] || {}).label : undefined,
+    arrivee_derniere_etape: keys[keys.length - 1] === dernierProg ? ((ed.stages[dernierProg].towns || []).slice(-1)[0] || {}).label : undefined,
     villes_etapes: villesEtapes(y),
     cols_marquants: cols,
   };
-  // Comparaison factuelle avec l'édition précédente, si elle est curée.
+  // Comparaison factuelle avec l'édition précédente, si elle est curée : ce
+  // qui n'était pas dans SA transcription, dont l'étendue est donnée.
   const prec = String(Number(y) - 1);
   if (recits.curatedKeys(prec).length) {
-    const avant = new Set(villesEtapes(prec).map(fold));
-    const colsAvant = new Set(colsEdition(prec).map((c) => fold(c.nom)));
+    const dp = decompte(prec);
+    const avant = new Set(villesEtapes(prec).map(base));
+    const colsAvant = new Set(colsEdition(prec).map((c) => base(c.nom)));
     facts.par_rapport_a = {
       edition: Number(prec),
-      villes_etapes_absentes_l_annee_precedente: facts.villes_etapes.filter((v) => !avant.has(fold(v))).slice(0, 8),
-      cols_absents_l_annee_precedente: [...new Set(colsEdition(y).map((c) => c.nom))].filter((n) => !colsAvant.has(fold(n))).slice(0, 6),
+      etapes_numerotees_transcrites: dp.transcrites,
+      etapes_numerotees_au_programme: dp.programme,
+      villes_etapes_absentes_de_sa_transcription: facts.villes_etapes.filter((v) => !avant.has(base(v))).slice(0, 8),
+      cols_absents_de_sa_transcription: [...new Set(colsEdition(y).map((c) => c.nom))].filter((n) => !colsAvant.has(base(n))).slice(0, 6),
     };
   }
   for (const k of Object.keys(facts)) if (facts[k] == null) delete facts[k];
@@ -166,9 +210,12 @@ Règles strictes :
 - N'écris aucun nom de lieu, de personne ou d'équipe qui ne figure pas dans les faits.
 - N'écris aucun nombre (km, altitude, date, catégorie, nombre d'étapes) qui ne figure pas dans les faits, et recopie-le tel quel. N'arrondis pas, ne calcule rien, n'écris aucun nombre en lettres.
 - Ne cite ni vainqueur, ni coureur, ni météo, ni anecdote, ni enjeu sportif, ni le sens de la boucle : tu ne les connais pas par les faits.
-- Seules les étapes « transcrites » sont détaillées : si etapes_transcrites est inférieur à etapes_au_programme, ne présente pas la liste des villes ou des cols comme complète.
-- distance_totale_wikipedia_km vient de Wikipédia : ne la présente pas comme officielle.
-- par_rapport_a (s'il existe) liste ce qui n'était pas au programme transcrit de l'édition précédente : présente-le comme tel, sans conclure au-delà.
+- N'écris aucun nom de massif, de région ni de pays : ils ne sont pas dans les faits.
+- Seules les étapes « transcrites » sont détaillées : si etapes_numerotees_transcrites est inférieur à etapes_numerotees_au_programme, ne présente pas la liste des villes ou des cols comme complète. Les demi-étapes comptent pour une étape numérotée ; le prologue est à part.
+- depart_premiere_etape (première étape numérotée, après un éventuel prologue) et arrivee_derniere_etape ne sont données que si ces étapes sont transcrites : sinon, ne nomme ni départ ni arrivée. date_debut_texte et date_fin_texte sont les premier et dernier jours du programme, prologue compris.
+- Ne donne aucune distance totale ni aucun nombre de contre-la-montre : ils ne sont pas dans les faits.
+- cols_marquants : cols et côtes classés par catégorie imprimée puis par altitude, quand elles sont connues ; ne dis pas qu'ils sont « les plus difficiles ».
+- par_rapport_a (s'il existe) liste ce qui ne figurait pas dans la transcription de l'édition précédente, elle-même partielle si ses étapes transcrites sont moins nombreuses que celles de son programme : présente-le comme tel, sans conclure au-delà.
 - 150 à 250 mots, deux ou trois paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
 
 function requeteEdition(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
@@ -215,7 +262,7 @@ const TYPES = {
     cles: (cible) => (/^\d{4}$/.test(String(cible)) ? [String(cible)] : []),
     faits: (cle) => editionFacts(cle),
     requete: requeteEdition,
-    resume: (facts) => `${facts.etapes_transcrites} étapes transcrites, ${facts.cols_marquants.length} cols marquants`,
+    resume: (facts) => `${facts.etapes_numerotees_transcrites} étapes transcrites, ${facts.cols_marquants.length} cols marquants`,
     lire: (doc, cle) => doc.narratives[cle],
     ecrire: (doc, cle, v) => { doc.narratives[cle] = v; },
     clesStockees: (doc) => Object.keys(doc.narratives).filter((y) => /^\d{4}$/.test(y)),
@@ -237,7 +284,7 @@ function etat(type, cle, doc = lireDoc(type)) {
   const T = TYPES[type];
   const n = T.lire(doc, cle);
   const facts = T.faits(cle);
-  if (!facts) return n ? 'sans_faits' : 'sans_faits';
+  if (!facts) return 'sans_faits';
   if (!n || typeof n.text !== 'string') return 'absent';
   return recits.factsHash(facts) === n.facts_hash ? 'a_jour' : 'perime';
 }

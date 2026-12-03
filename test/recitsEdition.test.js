@@ -17,27 +17,63 @@ const F78 = textes.editionFacts(1978);
 
 test('faits de 1978 : tirés des données curées, sans notes de curation', () => {
   assert.strictEqual(F78.edition, 1978);
-  assert.strictEqual(F78.etapes_transcrites, recits.curatedKeys(1978).length);
+  assert.strictEqual(F78.etapes_numerotees_au_programme, 22, 'demi-étapes comptées une fois, prologue à part');
+  assert.strictEqual(F78.prologue_au_programme, true);
+  assert.strictEqual(F78.etapes_numerotees_transcrites, 22);
   assert.strictEqual(F78.date_debut_texte, '29 juin 1978');
-  assert.ok(F78.villes_etapes.includes('Saint-Étienne') && F78.villes_etapes.includes('Paris Champs-Élysées'));
+  assert.strictEqual(F78.depart_premiere_etape, 'Leiden');
+  assert.strictEqual(F78.arrivee_derniere_etape, 'Paris Champs-Élysées');
+  assert.ok(F78.villes_etapes.includes('Saint-Étienne'));
+  // « Bruxelles (Heysel) » et « Bruxelles » : une seule ville.
+  assert.strictEqual(F78.villes_etapes.filter((v) => /^Bruxelles/.test(v)).length, 1);
   assert.strictEqual(F78.cols_marquants[0].nom, 'Col du Tourmalet');
-  assert.ok(F78.cols_marquants.length <= 8);
-  // Cols triés par catégorie puis altitude, une fois chacun.
   assert.strictEqual(new Set(F78.cols_marquants.map((c) => c.nom)).size, F78.cols_marquants.length);
-  assert.strictEqual(F78.par_rapport_a.edition, 1977);
-  assert.doesNotMatch(JSON.stringify(F78), /imprimés|hypoth|note/i, 'note de curation dans les faits');
+  assert.deepStrictEqual([F78.par_rapport_a.edition, F78.par_rapport_a.etapes_numerotees_transcrites], [1977, 21]);
+  // Ni distance totale ni contre-la-montre : pas des faits vérifiés.
+  assert.ok(!('distance_totale_wikipedia_km' in F78) && !Object.keys(F78).some((k) => /montre/.test(k)));
   assert.strictEqual(textes.editionFacts(1903), null, 'édition non curée');
+});
+
+test('aucune édition curée ne fuit de note de curation dans ses faits', () => {
+  for (const y of Object.keys(recits.sources().itineraries)) {
+    const f = JSON.stringify(textes.editionFacts(y));
+    assert.doesNotMatch(f, /imprim|hypoth|règle|vol d.oiseau|non repris|graduation|mesur/i, y);
+  }
+});
+
+test('1975 : dernière étape non transcrite → aucune arrivée finale donnée', () => {
+  const f = textes.editionFacts(1975);
+  assert.ok(!('arrivee_derniere_etape' in f), `arrivée ${f.arrivee_derniere_etape}`);
+  assert.strictEqual(f.date_fin_texte, '20 juillet 1975');
 });
 
 test('vérification : nombres de même nature, noms des faits, aucun nombre en lettres', () => {
   const ok = 'Le Tour 1978 part de Leiden le 29 juin 1978 et rejoint Paris Champs-Élysées le 23 juillet 1978. '
-    + 'Le Col du Tourmalet culmine à 2113 m, en 1re catégorie, et Wikipédia donne 4078 km au total.';
+    + 'Le Col du Tourmalet culmine à 2113 m, en 1re catégorie, lors de la 11e étape.';
   assert.deepStrictEqual(textes.verifier(ok, F78), { ok: true, nombres: [], noms: [] });
-  // 2113 est une altitude, pas une distance.
   assert.ok(textes.verifier('Une étape de 2113 km.', F78).nombres.includes('2113 (km)'));
   assert.ok(textes.verifier('Bernard Hinault gagne.', F78).noms.includes('Bernard'));
   assert.ok(textes.verifier('Vingt-deux étapes.', F78).nombres.length);
-  assert.ok(!textes.verifier('Le Tour compte 25 étapes au programme.', F78).nombres.length, 'nombre d’étapes, fait simple');
+  // Relecture adverse : une date fabriquée avec un numéro d'étape.
+  assert.ok(!textes.verifier('Le 14 juillet 1978, le peloton roule.', F78).ok);
+  assert.ok(textes.verifier('La 14e étape mène au Puy de Dôme.', F78).ok);
+  assert.ok(!textes.verifier('La 5e étape est plate.', F78).ok, 'étape sans fait');
+  // Catégories énumérées.
+  assert.ok(textes.verifier('Des cols de 1re et de 2e catégories.', F78).ok);
+  // Pas de massif ni de pays (absents des faits).
+  assert.ok(textes.verifier('Les Pyrénées puis les Alpes.', F78).noms.length);
+});
+
+test('textes plausibles : acceptés (mots courants en tête de phrase)', () => {
+  const textesOk = [
+    'Parmi les cols, le Col du Tourmalet domine avec 2113 m.',
+    'Chaque étape transcrite part d’une ville du programme.',
+    'Seules 22 étapes numérotées sont transcrites sur 22.',
+    'Plusieurs cols de 1re catégorie jalonnent le parcours, dont le Puy de Dôme à 1415 m.',
+    'Voici le Tour 1978, du 29 juin 1978 au 23 juillet 1978.',
+    'Par rapport à 1977, Leiden et Saint-Étienne ne figuraient pas dans sa transcription.',
+  ];
+  for (const t of textesOk) assert.deepStrictEqual(textes.verifier(t, F78), { ok: true, nombres: [], noms: [] }, t);
 });
 
 test('état et texte courant : absent, à jour, périmé', () => {

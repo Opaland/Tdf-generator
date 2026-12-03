@@ -4243,8 +4243,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `recits.yml` (choix du type, fichiers poussés par type, étape testée
     dans un dépôt temporaire) ; lecture par `/api/recits/:année` et
     `data/recits-<année>.json` ; affichage en tête de `edition.html`, texte
-    seul, « rédigé par Claude ». Reste : échantillon réel de 10 éditions
-    (≈ 0,05 $ l'une, plafond 1 $), relu avant tout lot.
+    seul, « rédigé par Claude ». Relecture adverse (avant tout appel
+    payant) : vérification qui rejetait 7 textes plausibles sur 8 (mots
+    courants en tête de phrase), date fabriquée avec un numéro d'étape
+    acceptée, « 1re et 2e catégories » refusé → nature « étape » à part,
+    catégories énumérées, mots courants élargis ; arrivée finale fausse
+    quand la dernière étape n'est pas transcrite (1975), contre-la-montre
+    tiré d'une note libre, « étapes au programme » comptant des lignes
+    Wikipédia, distance totale non vérifiée → faits retirés ou corrigés ;
+    villes dédoublonnées ; comparaison avec une édition précédente
+    partielle signalée par son étendue ; course de requêtes au changement
+    d'année. Reste : échantillon réel de 10 éditions (≈ 0,05 $ l'une,
+    plafond 1 $), relu avant tout lot.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

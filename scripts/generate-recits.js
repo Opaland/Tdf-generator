@@ -243,7 +243,11 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   const total = estimated.inconnu
     ? `? $ (modèle ${model} absent de la table des tarifs)`
     : `≈ ${estimated.attendu.toFixed(2)} $ (de ${estimated.bas.toFixed(2)} à ${estimated.haut.toFixed(2)} $)`;
-  log(args.dryRun ? `Estimation : ${total} pour ${done} étape(s) à rédiger, réflexion et secondes demandes comprises (calibrée sur les récits de 1978)${args.batch ? ', au tarif des lots (moitié prix)' : ''}.` : `Dépense : ${spent.toFixed(4)} $ pour ${done} étape(s).`);
+  // Type autre qu'« etape » : l'estimation reste calibrée sur les récits
+  // d'étape de 1978, le dire (relecture adverse #677).
+  const unite = args.type === 'etape' ? 'étape(s)' : 'texte(s)';
+  const calib = args.type === 'etape' ? 'calibrée sur les récits de 1978' : 'calibrée sur les récits d’étape de 1978, pas sur ce type de texte';
+  log(args.dryRun ? `Estimation : ${total} pour ${done} ${unite} à rédiger, réflexion et secondes demandes comprises (${calib})${args.batch ? ', au tarif des lots (moitié prix)' : ''}.` : `Dépense : ${spent.toFixed(4)} $ pour ${done} ${unite}.`);
   return { done, spent };
 }
 

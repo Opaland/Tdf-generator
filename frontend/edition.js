@@ -265,11 +265,14 @@ if (typeof document !== 'undefined') {
   let recits = { year: null, map: {} };
   async function chargerRecits(year) {
     if (recits.year === year) return;
-    recits = { year, map: {}, edition: null };
+    // Objet propre à cette année : une réponse tardive d'une autre année
+    // ne peut pas s'y écrire (relecture adverse #677).
+    const courant = { year, map: {}, edition: null };
+    recits = courant;
     try {
       const r = await EF.api(`/api/recits/${encodeURIComponent(year)}`);
-      recits.map = r.recits || {};
-      recits.edition = r.edition || null;
+      courant.map = r.recits || {};
+      courant.edition = r.edition || null;
     } catch {
       // Sans récit, la section reste masquée ; nouvel essai au prochain
       // chargement de l'année (pas d'échec mis en cache).
@@ -288,6 +291,8 @@ if (typeof document !== 'undefined') {
   }
 
   async function loadYear(year, key) {
+    // Le récit de l'année précédente ne reste pas sous la nouvelle année.
+    EFEdition.remplirPresentation(document, null);
     try {
       page = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
     } catch (err) {
