@@ -4334,6 +4334,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   stdio complète dans un processus au réseau interdit ; installation
   documentée dans le README (Claude Code, Claude Desktop) ; rien publié
   sur un registre.
+  Relecture adverse : réponses de 47 à 187 ko (texte indenté en double
+  du contenu structuré, passages sans plafond) → JSON compact, 60
+  passages au plus par lieu avec le total et `passages_tronques`,
+  `tronque` au-delà de 20 lieux ; recherche par préfixe (« Pau » trouvait
+  Paulhac) → mots entiers ; champs en trop, nom d'outil non textuel,
+  identifiant de requête null ou objet, plage d'années inversée → refusés.
 - [ ] 41.3 Reprises sans décision produit, applicables dans tous les cas
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget

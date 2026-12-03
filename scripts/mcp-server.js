@@ -22,6 +22,9 @@ const SOURCE = 'ÉtapeForge, itinéraires transcrits village par village depuis 
   + '(pipeline/data/stage_itineraries.json, https://github.com/Opaland/Tdf-generator) ; seules les éditions '
   + 'transcrites sont couvertes.';
 const MAX_RESULTATS = 20;
+/** Passages rendus au plus par lieu ou par col (relecture adverse : « Pau »
+ * pesait 47 ko) ; au-delà, `passages_tronques`. */
+const MAX_PASSAGES = 60;
 
 class ErreurEntree extends Error {}
 
@@ -42,14 +45,26 @@ function annee(args, cle, facultatif = false) {
   return v;
 }
 
+/** Passages plafonnés, le total toujours donné. */
+function plafond(passages) {
+  return { passages_total: passages.length, passages: passages.slice(0, MAX_PASSAGES), passages_tronques: passages.length > MAX_PASSAGES };
+}
+
+/** Arguments limités aux propriétés déclarées (additionalProperties). */
+function controlerArguments(outil, args) {
+  for (const k of Object.keys(args)) {
+    if (!Object.prototype.hasOwnProperty.call(outil.inputSchema.properties, k)) throw new ErreurEntree(`argument inconnu : « ${k.slice(0, 30)} »`);
+  }
+}
+
 const fold = (s) => ep.foldName(s).replace(/(^| )st(?= |$)/g, '$1saint').replace(/(^| )ste(?= |$)/g, '$1sainte');
 
-/** Correspondance de nom : mots entiers en tête (« galibier » trouve
- * « Col du Galibier »), nom identique d'abord. */
+/** Correspondance de nom : mots entiers (« galibier » trouve « Col du
+ * Galibier », « pau » ne trouve pas « Paulhac »), nom identique d'abord. */
 function rang(nom, q) {
   const n = fold(nom);
   const f = fold(q);
-  const i = ` ${n} `.indexOf(` ${f}`);
+  const i = ` ${n} `.indexOf(` ${f} `);
   if (!f || i < 0) return null;
   return n === f ? 0 : i === 0 ? 1 : 2;
 }
@@ -69,10 +84,11 @@ const OUTILS = [
         lieux_trouves: trouves.length,
         lieux: trouves.slice(0, MAX_RESULTATS).map(({ p }) => ({
           nom: p[0], nature: p[3], lat: p[1], lon: p[2],
-          passages: [...p[4]].sort((a, b) => a[0] - b[0]).map(([y, k, km, imprime]) => ({
+          ...plafond([...p[4]].sort((a, b) => a[0] - b[0]).map(([y, k, km, imprime]) => ({
             edition: y, etape: k, etape_de: idx.stage_names[`${y}/${k}`] || null, km, km_imprime_sur_le_profil: !!imprime,
-          })),
+          }))),
         })),
+        tronque: trouves.length > MAX_RESULTATS,
         editions_transcrites: idx.years,
       };
     },
@@ -111,6 +127,7 @@ const OUTILS = [
       const q = texte(args, 'nom');
       const de = annee(args, 'de', true);
       const a = annee(args, 'a', true);
+      if (de != null && a != null && de > a) throw new ErreurEntree('« de » doit précéder « a »');
       const idx = ep.colsIndex();
       const trouves = idx.cols.map((c) => ({ c, r: rang(c.name, q) })).filter((x) => x.r != null)
         .sort((x, y) => x.r - y.r || y.c.passages.length - x.c.passages.length);
@@ -119,11 +136,12 @@ const OUTILS = [
         cols_trouves: trouves.length,
         cols: trouves.slice(0, MAX_RESULTATS).map(({ c }) => ({
           id: c.id, nom: c.name, nature: c.kind, lat: c.lat ?? null, lon: c.lon ?? null,
-          passages: c.passages.filter((p) => (de == null || p.year >= de) && (a == null || p.year <= a)).map((p) => ({
+          ...plafond(c.passages.filter((p) => (de == null || p.year >= de) && (a == null || p.year <= a)).map((p) => ({
             edition: p.year, etape: p.stage, km: p.km, km_imprime_sur_le_profil: p.km_printed,
             altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category,
-          })),
+          }))),
         })),
+        tronque: trouves.length > MAX_RESULTATS,
         editions_transcrites: idx.years,
       };
     },
@@ -171,6 +189,8 @@ function traiter(msg) {
   const { id, method } = msg;
   const params = msg.params && typeof msg.params === 'object' ? msg.params : {};
   if (notification) return null;
+  // Identifiant de requête : chaîne ou entier (ni null ni objet).
+  if (typeof id !== 'string' && !Number.isInteger(id)) return erreur(null, -32600, 'identifiant de requête invalide');
   switch (method) {
     case 'initialize': {
       const demande = params.protocolVersion;
@@ -186,12 +206,15 @@ function traiter(msg) {
     case 'tools/list':
       return resultat(id, { tools: OUTILS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) });
     case 'tools/call': {
-      const outil = OUTILS.find((o) => o.name === params.name);
-      if (!outil) return erreur(id, -32602, `outil inconnu : ${String(params.name).slice(0, 50)}`);
+      const outil = typeof params.name === 'string' && OUTILS.find((o) => o.name === params.name);
+      if (!outil) return erreur(id, -32602, `outil inconnu : ${typeof params.name === 'string' ? params.name.slice(0, 50) : typeof params.name}`);
       const args = params.arguments && typeof params.arguments === 'object' && !Array.isArray(params.arguments) ? params.arguments : {};
       try {
+        controlerArguments(outil, args);
         const out = { ...outil.run(args), source: SOURCE };
-        return resultat(id, { content: [{ type: 'text', text: JSON.stringify(out, null, 1) }], structuredContent: out, isError: false });
+        // JSON compact : le texte double le contenu structuré (compatibilité
+        // des clients qui ne lisent que le texte).
+        return resultat(id, { content: [{ type: 'text', text: JSON.stringify(out) }], structuredContent: out, isError: false });
       } catch (e) {
         if (!(e instanceof ErreurEntree)) throw e;
         return resultat(id, { content: [{ type: 'text', text: e.message }], isError: true });

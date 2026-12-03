@@ -37,6 +37,13 @@ test('chercher_commune : passages avec étape et source', () => {
   assert.match(o.source, /stage_itineraries\.json/);
   assert.deepStrictEqual(r.result.structuredContent, o);
   assert.strictEqual(json(appel('chercher_commune', { nom: 'Zzzzqqq' })).lieux_trouves, 0);
+  // Relecture adverse : mots entiers, passages plafonnés, troncature dite.
+  assert.ok(!o.lieux.some((l) => /^Paul/.test(l.nom)), 'Pau ne trouve pas Paulhac');
+  assert.ok(o.lieux[0].passages.length <= 60 && o.lieux[0].passages_total >= o.lieux[0].passages.length);
+  assert.strictEqual(o.lieux[0].passages_tronques, o.lieux[0].passages_total > 60);
+  const large = json(appel('chercher_commune', { nom: 'Saint' }));
+  assert.strictEqual(large.tronque, large.lieux_trouves > 20);
+  assert.ok(appel('chercher_commune', { nom: 'Saint' }).result.content[0].text.length < 150000);
 });
 
 test('etapes_edition et fiche_etape : 1978, et une édition non transcrite', () => {
@@ -63,7 +70,7 @@ test('entrées invalides : erreur d’outil, jamais d’exception', () => {
     ['chercher_commune', {}], ['chercher_commune', { nom: 42 }], ['chercher_commune', { nom: 'x' }], ['chercher_commune', { nom: 'a'.repeat(101) }],
     ['chercher_commune', { nom: ['Pau'] }], ['chercher_commune', { nom: 'Pau\n' }],
     ['etapes_edition', { annee: '1978' }], ['etapes_edition', { annee: 1978.5 }], ['etapes_edition', { annee: 1800 }],
-    ['passages_col', { nom: 'Galibier', de: 'x' }], ['fiche_etape', { annee: 1978, etape: 10 }], ['fiche_etape', { annee: 1978, etape: '../x' }],
+    ['passages_col', { nom: 'Galibier', de: 'x' }], ['passages_col', { nom: 'Galibier', de: 1970, a: 1960 }], ['chercher_commune', { nom: 'Pau', extra: 1 }], ['fiche_etape', { annee: 1978, etape: 10 }], ['fiche_etape', { annee: 1978, etape: '../x' }],
   ]) {
     const r = appel(n, a);
     assert.strictEqual(r.result.isError, true, `${n} ${JSON.stringify(a)}`);
@@ -71,6 +78,9 @@ test('entrées invalides : erreur d’outil, jamais d’exception', () => {
   assert.strictEqual(traiter({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'ecrire' } }).error.code, -32602);
   assert.strictEqual(traiter({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'fiche_etape', arguments: [1] } }).result.isError, true);
   assert.strictEqual(traiter({ jsonrpc: '2.0', id: 1, method: 'resources/list' }).error.code, -32601);
+  assert.strictEqual(traiter({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: { toString: 1 } } }).error.code, -32602);
+  assert.strictEqual(traiter({ jsonrpc: '2.0', id: null, method: 'ping' }).error.code, -32600);
+  assert.strictEqual(traiter({ jsonrpc: '2.0', id: { a: 1 }, method: 'ping' }).error.code, -32600);
   assert.strictEqual(traiter({ id: 1, method: 'ping' }).error.code, -32600);
   assert.strictEqual(traiter(null).error.code, -32600);
   assert.strictEqual(JSON.parse(ligne('{pas du json')).error.code, -32700);
