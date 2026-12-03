@@ -4176,6 +4176,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     - Deux mutants survivaient.
     9 mutations rejouées, toutes tuées. Limite documentée : deux débits
     strictement simultanés de deux processus peuvent se recouvrir.
+  - [x] 41.9j Mode lot (API Message Batches, moitié prix) pour les récits
+    (issue #674). Critères : `claude.redigerLot` dans la passerelle
+    (soumission, suivi, récupération, délai maximal avec annulation) ; même
+    vérificateur que l'appel direct, rejet renvoyé avec ses écarts dans un
+    second lot ; plafond vérifié avant chaque lot sur son coût maximal,
+    dépense débitée à moitié prix ; `generate-recits.js --batch` (essai à
+    blanc au tarif des lots) ; case « lot » dans `recits.yml`, décochée par
+    défaut ; tests avec un double de lots, aucune attente réelle. Aucun
+    lancement réel : le lot complet (41.9c) attend la décision de Cédric.
   - [x] 41.9i Agent de curation par la passerelle (issue #676). Critères :
     `scripts/agent-curate-stage.js` appelle Claude par `pipeline/claude.js`
     (plus de `fetch` brut ; délai d'abandon, accord explicite, `--plafond`,

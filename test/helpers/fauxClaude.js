@@ -32,4 +32,41 @@ const reponse = (text, extra = {}) => ({
   ...extra,
 });
 
-module.exports = { fauxClient, reponse };
+/** Client de l'API Message Batches (#674) : `tours[i]` donne, pour le lot
+ * i, la réponse de chaque custom_id — une réponse du SDK (succeeded) ou
+ * { type: 'errored' | 'expired' | 'canceled' }. Un lot est « in_progress »
+ * au premier suivi, puis « ended ». Garde les lots créés et les annulations. */
+function fauxClientLot(tours) {
+  const lots = [];
+  const annules = [];
+  const suivis = {};
+  return {
+    lots,
+    annules,
+    messages: {
+      batches: {
+        create: async ({ requests }) => {
+          lots.push(JSON.parse(JSON.stringify(requests)));
+          if (!tours[lots.length - 1]) throw new Error('lot inattendu au double Claude');
+          return { id: `lot_${lots.length}`, processing_status: 'in_progress' };
+        },
+        retrieve: async (id) => {
+          suivis[id] = (suivis[id] || 0) + 1;
+          return { id, processing_status: suivis[id] > 1 ? 'ended' : 'in_progress' };
+        },
+        cancel: async (id) => { annules.push(id); return { id, processing_status: 'canceling' }; },
+        results: async (id) => {
+          const n = Number(id.slice(4)) - 1;
+          const tour = tours[n];
+          const out = lots[n].filter((r) => r.custom_id in tour).map((r) => {
+            const v = tour[r.custom_id];
+            return v.type && !v.content ? { custom_id: r.custom_id, result: { type: v.type } } : { custom_id: r.custom_id, result: { type: 'succeeded', message: v } };
+          });
+          return (async function* lire() { yield* out; })();
+        },
+      },
+    },
+  };
+}
+
+module.exports = { fauxClient, fauxClientLot, reponse };
