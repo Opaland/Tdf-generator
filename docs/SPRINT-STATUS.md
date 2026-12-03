@@ -4185,6 +4185,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     blanc au tarif des lots) ; case « lot » dans `recits.yml`, décochée par
     défaut ; tests avec un double de lots, aucune attente réelle. Aucun
     lancement réel : le lot complet (41.9c) attend la décision de Cédric.
+  - [x] 41.9i Agent de curation par la passerelle (issue #676). Critères :
+    `scripts/agent-curate-stage.js` appelle Claude par `pipeline/claude.js`
+    (plus de `fetch` brut ; délai d'abandon, accord explicite, `--plafond`,
+    vérificateur JSON avec seconde demande), modèle par défaut aligné sur
+    les récits ; son exception du harnais est retirée ; workflow manuel
+    `agent-curation.yml` (entrées validées, essai à blanc par défaut,
+    secret confiné à une étape, lecture seule, proposition dans le résumé
+    du job) ; jamais d'écriture dans `historic_routes.json` ; tests avec
+    un client injecté.
   - [x] 41.9g Récits périmés repérés et régénérés (issue #672). Critères :
     `generate-recits.js --perimes` ne rédige que les récits stockés dont les
     faits ont changé (sans cible : tout le fichier) ; chaque lancement finit

@@ -34,14 +34,22 @@ sommaire, à partir de ce que le modèle sait du parcours historique réel.
 
 ## Flux
 
-1. `node scripts/agent-curate-stage.js --year 1992 --stage 13`
+1. Workflow manuel **Agent de curation** (`.github/workflows/agent-curation.yml`,
+   onglet Actions : année, étape, plafond, essai à blanc par défaut) — la
+   clé du projet ne vit que dans les secrets Actions. En local, avec sa
+   propre clé : `ETAPEFORGE_CLAUDE_REEL=1 ANTHROPIC_API_KEY=… node
+   scripts/agent-curate-stage.js --year 1992 --stage 13 [--plafond 1]`
+   (`--dry-run` : consigne seule, aucun appel).
 2. Le script lit l'état actuel de l'étape dans `historic_routes.json`
    (start/finish/distance officielle/vias déjà présents).
-3. Si `ANTHROPIC_API_KEY` n'est pas défini : message clair, sortie non
-   nulle, aucun appel réseau. Jamais de repli silencieux.
-4. Appel à l'API Anthropic (fetch brut, pas de nouvelle dépendance —
-   cohérent avec `pipeline/http.js`) : demande une liste de vias plausibles
-   avec leur justification et leur niveau de confiance.
+3. Sans accord explicite (`ETAPEFORGE_CLAUDE_REEL=1`) ou sans clé : message
+   clair, sortie non nulle, aucun appel, avant même l'import de l'étape.
+   Jamais de repli silencieux.
+4. Appel à Claude par la passerelle (`pipeline/claude.js`, AGENTS.md
+   règle 17, issue #676) : SDK, délai d'abandon, plafond de dépense, et
+   vérificateur — seul un tableau JSON de lieux bien formés est retenu,
+   sinon seconde demande avec les écarts, puis rejet. Modèle par défaut :
+   celui des récits (`ETAPEFORGE_AGENT_MODEL` pour un autre).
 5. Chaque via proposé est géocodé et injecté dans une **copie temporaire**
    de l'étape, puis régénéré par le vrai pipeline (réseau réel ou cache) :
    distance reconstruite, écart %, avertissements `checks.items` — les

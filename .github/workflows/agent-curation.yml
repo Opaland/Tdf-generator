@@ -1,0 +1,99 @@
+name: Agent de curation (lancement manuel)
+
+# Issue #676 : fait tourner scripts/agent-curate-stage.js avec la clé du
+# dépôt, que seul ce workflow voit (et recits.yml). Lancement à la main
+# uniquement, depuis l'onglet Actions : l'appel réel est payant.
+#
+# - Essai à blanc par défaut : l'étape est importée et régénérée, la consigne
+#   qui serait envoyée est affichée, aucun appel, aucun secret.
+# - Job en lecture seule, sans jeton persisté : l'outil n'écrit jamais dans
+#   le dépôt ni dans historic_routes.json. La proposition, rejouée par le
+#   vrai pipeline, s'affiche dans le résumé du job : à vérifier, sourcer et
+#   reporter à la main dans une PR de curation.
+# - Les entrées passent par l'environnement et sont validées avant tout
+#   appel : jamais d'interpolation d'entrée dans un script (injection).
+
+on:
+  workflow_dispatch:
+    inputs:
+      annee:
+        description: 'Année de l’édition (ex. 1992)'
+        required: true
+      etape:
+        description: 'Numéro de l’étape (ex. 13 ou 1a)'
+        required: true
+      plafond:
+        description: 'Dépense maximale, en dollars (plus de 0, 5 au plus)'
+        required: true
+        default: '1'
+      essai_a_blanc:
+        description: 'Essai à blanc (aucun appel facturé)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-curation
+  cancel-in-progress: false
+
+defaults:
+  run:
+    # bash explicite : -o pipefail, sinon « | tee » masque l'échec du script.
+    shell: bash
+
+jobs:
+  proposer:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      ANNEE: ${{ inputs.annee }}
+      ETAPE: ${{ inputs.etape }}
+      PLAFOND: ${{ inputs.plafond }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer
+        run: npm ci
+      - name: Valider les entrées
+        run: |
+          # [[ =~ ]] porte sur la chaîne entière.
+          if ! [[ "$ANNEE" =~ ^(19|20)[0-9]{2}$ ]]; then
+            echo "::error::année invalide (quatre chiffres)"; exit 1
+          fi
+          if ! [[ "$ETAPE" =~ ^[0-9]{1,2}[a-z]?$ ]]; then
+            echo "::error::étape invalide (ex. 13 ou 1a)"; exit 1
+          fi
+          if ! [[ "$PLAFOND" =~ ^[0-9](\.[0-9]{1,2})?$ ]] || [ "$(echo "$PLAFOND" | awk '{print ($1 > 0 && $1 <= 5)}')" != 1 ]; then
+            echo "::error::plafond invalide (dollars, de plus de 0 à 5)"; exit 1
+          fi
+      - name: Essai à blanc
+        if: ${{ inputs.essai_a_blanc }}
+        run: node scripts/agent-curate-stage.js --year "$ANNEE" --stage "$ETAPE" --plafond "$PLAFOND" --dry-run 2>&1 | tee journal.txt
+      - name: Lancement réel (payant)
+        if: ${{ !inputs.essai_a_blanc }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Accord explicite d'appel payant, exigé par pipeline/claude.js.
+          ETAPEFORGE_CLAUDE_REEL: '1'
+        run: node scripts/agent-curate-stage.js --year "$ANNEE" --stage "$ETAPE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
+      - name: Résumé
+        if: ${{ always() }}
+        run: |
+          {
+            echo '## Agent de curation'
+            echo
+            echo 'Proposition rejouée par le pipeline réel, à vérifier et sourcer avant toute PR de curation.'
+            echo
+            echo '```'
+            # Sortie du modèle : une clôture de bloc ne doit pas en sortir.
+            sed 's/```/ʼʼʼ/g' journal.txt 2>/dev/null || echo '(pas de journal)'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
