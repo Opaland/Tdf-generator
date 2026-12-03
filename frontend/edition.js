@@ -62,6 +62,24 @@ const EFEdition = {
     box.style.display = '';
   },
 
+  /** Récit de l'édition (issue #677), même règle que celui d'une étape :
+   * texte seul, avertissement, section masquée sans récit à jour. */
+  remplirPresentation(doc, n) {
+    const box = doc.getElementById('edition-presentation');
+    if (!box) return;
+    if (!n || typeof n.text !== 'string') { box.style.display = 'none'; return; }
+    const paras = n.text.split(/\n\s*\n/).filter((x) => x.trim()).map((para) => {
+      const pe = doc.createElement('p');
+      pe.textContent = para.trim();
+      return pe;
+    });
+    doc.getElementById('edition-presentation-texte').replaceChildren(...paras);
+    doc.getElementById('edition-presentation-meta').textContent =
+      `Rédigé par Claude (${n.model}) à partir des seuls faits transcrits de l'édition (villes-étapes, cols imprimés, dates du programme). ` +
+      'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+    box.style.display = '';
+  },
+
   /** Éditions transcrites les plus proches d'une année (issue #712). */
   prochesDe(year, index, n = 3) {
     const y = Number(year);
@@ -247,9 +265,14 @@ if (typeof document !== 'undefined') {
   let recits = { year: null, map: {} };
   async function chargerRecits(year) {
     if (recits.year === year) return;
-    recits = { year, map: {} };
+    // Objet propre à cette année : une réponse tardive d'une autre année
+    // ne peut pas s'y écrire (relecture adverse #677).
+    const courant = { year, map: {}, edition: null };
+    recits = courant;
     try {
-      recits.map = (await EF.api(`/api/recits/${encodeURIComponent(year)}`)).recits || {};
+      const r = await EF.api(`/api/recits/${encodeURIComponent(year)}`);
+      courant.map = r.recits || {};
+      courant.edition = r.edition || null;
     } catch {
       // Sans récit, la section reste masquée ; nouvel essai au prochain
       // chargement de l'année (pas d'échec mis en cache).
@@ -268,6 +291,8 @@ if (typeof document !== 'undefined') {
   }
 
   async function loadYear(year, key) {
+    // Le récit de l'année précédente ne reste pas sous la nouvelle année.
+    EFEdition.remplirPresentation(document, null);
     try {
       page = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
     } catch (err) {
@@ -281,7 +306,12 @@ if (typeof document !== 'undefined') {
     renderStages(page);
     // Récit chargé sans bloquer l'affichage (relecture adverse) : bonus.
     const annee = page.year;
-    chargerRecits(annee).then(() => { if (page.year === annee) showRecit(sel.value); });
+    EFEdition.remplirPresentation(document, null);
+    chargerRecits(annee).then(() => {
+      if (page.year !== annee) return;
+      showRecit(sel.value);
+      EFEdition.remplirPresentation(document, recits.edition);
+    });
     showStage(sel.value, !!(key && sel.value === key));
   }
 

@@ -37,9 +37,9 @@ const FICHIERS = [
   },
   {
     nom: 'recits-<année>.json', motif: /^recits-\d{4}\.json$/,
-    role: 'Récits d’étape d’une édition rédigés par Claude, un modèle d’IA, à partir des seuls faits transcrits, avec un contrôle automatique aux limites documentées (chaque nombre doit être un fait de même nature, chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu).',
-    champs: '`{ recits: { "<étape>": { text, model, generated_at } } }` — seulement les récits dont les faits n’ont pas changé depuis la rédaction ; `{}` pour une édition sans récit.',
-    cles: { racine: ['recits'] },
+    role: 'Récits d’étape et présentation d’une édition rédigés par Claude, un modèle d’IA, à partir des seuls faits transcrits, avec un contrôle automatique aux limites documentées (chaque nombre doit être un fait de même nature, chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu).',
+    champs: '`{ recits: { "<étape>": { text, model, generated_at } }, edition: { text, model, generated_at } | null }` — `edition` : présentation de l’édition (issue #677), même origine et même contrôle ; seulement les textes dont les faits n’ont pas changé depuis la rédaction ; `{}` et null sans texte.',
+    cles: { racine: ['recits', 'edition'] },
   },
   {
     nom: 'recit-<id>.json', motif: /^recit-\d+\.json$/, facultatif: true,
