@@ -4560,6 +4560,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     !important, test ; outil élargi (éléments masqués, ::before, bordures
     latérales, min-width, overflow-x, contrôle de page en erreur) ; test
     des colonnes .num identiques aux anciennes nth-child.
+  - [x] 41.11p Suggestions de lieux distinguables dans l'éditeur (issue
+    #711). Critères : chaque suggestion affiche son nom, sa commune quand
+    elle diffère, son département (table INSEE `pipeline/departements.js`)
+    et son type (commune, bourg, lieu-dit, col, sommet, rue, catégorie POI) ;
+    une commune n'est proposée qu'une fois, à son bourg (POI « lieu-dit
+    habité » du nom de la commune) plutôt qu'au centre du territoire
+    communal ; jamais deux libellés identiques (coordonnées ajoutées en
+    dernier recours) ; libellé enregistré sur le point inchangé. Tests sur
+    les réponses réelles de la Géoplateforme (« Laruns », « Pau »,
+    « Tourmalet », fixtures) : pour « Laruns », le village (42,986 /
+    −0,422) en premier, plus le centre communal (42,8957 / −0,4161).
+    Relecture adverse : clé de cache versionnée (le cache de 180 jours
+    resservait les anciennes suggestions) ; collectivités d'outre-mer
+    (975, 977, 978, 98x) ; catégorie IGN avant le nom (« Alpe d'Huez
+    Tourisme » n'est plus un col) ; « administratif » remplacé par la
+    catégorie suivante ; tests rendus discriminants. Vérifié dans l'éditeur
+    local (Playwright) : six suggestions distinctes pour « Laruns ».
   - [x] 41.11q Comparateur : choisir une étape sans liste de 2423 options
     (issue #710). Critères : chaque sélecteur est groupé par édition
     (`optgroup`, éditions récentes d'abord, traces personnelles en tête) et
@@ -4576,7 +4593,6 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (« Recherche de l'étape la plus proche… ») ; coordonnées jamais
     données pour une trace importée, même avec des points de passage
     (domicile possible, test d'API).
-
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
