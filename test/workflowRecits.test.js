@@ -105,10 +105,16 @@ test('validation : refuse ce qui n\'est pas année ou année/étape, limite de 1
     }
   };
   assert.strictEqual(essai('1978', '10'), true);
-  // Type de texte (#677) : etape ou edition, rien d'autre.
+  // Type de texte (#677, #678) : etape, edition ou col, rien d'autre.
   assert.strictEqual(essai('1978', '10', '2', 'edition'), true);
-  assert.strictEqual(essai('1978', '10', '2', 'col'), false);
   assert.strictEqual(essai('1978', '10', '2', 'edition;id'), false);
+  // Col (#678) : identifiants de fiche ou « cols », jamais une année.
+  assert.strictEqual(essai('col-galibier cols', '10', '2', 'col'), true);
+  assert.strictEqual(essai('17-tournants', '10', '2', 'col'), true, 'identifiant qui commence par un chiffre');
+  assert.strictEqual(essai('col-galibier;id', '10', '2', 'col'), false);
+  assert.strictEqual(essai('col-galibier\nid', '10', '2', 'col'), false);
+  assert.strictEqual(essai('Col', '10', '2', 'col'), false);
+  assert.strictEqual(essai('col-galibier', '10', '2', 'etape'), false);
   assert.strictEqual(essai('1978/1a 1979/22', '50'), true);
   // Récits périmés (#672) : le mot seul, rien d'autre.
   assert.strictEqual(essai('perimes', '10'), true);
@@ -167,9 +173,10 @@ test('récits payés conservés même sur échec, puis poussés sur une branche 
   const p = etape(job('pousser'), 'Pousser les récits');
   assert.match(p, /branche="recits\/lancement-\$\{GITHUB_RUN_ID\}-\$\{GITHUB_RUN_ATTEMPT\}"/);
   // Un fichier par type de texte (#677), seuls ceux qui ont changé.
-  assert.match(p, /for f in stage_narratives\.json edition_narratives\.json; do/);
+  assert.match(p, /for f in stage_narratives\.json edition_narratives\.json col_narratives\.json; do/);
   assert.match(p, /\n {10}git add "\$\{changes\[@\]\}"\n/);
   assert.match(garde, /edition_narratives\.json/);
+  assert.match(garde, /col_narratives\.json/);
   assert.match(p, /\n {10}git push origin "\$branche"\n/);
   assert.strictEqual(CODE.match(/git (add|push)/g).length, 2, 'un seul add, un seul push');
   assert.doesNotMatch(CODE, /--force|\+refs|\bmain\b/);

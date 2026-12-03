@@ -42,7 +42,8 @@ function climbsIndex(climbs) {
 }
 const { jsonPublic } = require('../pipeline/textePublic');
 const { choisirVitrine } = require('../pipeline/vitrine');
-const { stageKey, recitsEtEdition } = require('../backend/routes/recits');
+const { stageKey, recitsEtEdition, recitCol } = require('../backend/routes/recits');
+const { colsEligibles } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
 
 const ROOT = path.join(__dirname, '..');
@@ -252,6 +253,9 @@ function main() {
   // Fiches de cols et frise (story 41.8).
   const colsHistory = colsIndex();
   writeJson('data/cols-history.json', colsHistory);
+  // Histoire de chaque col d'au moins 3 passages (#678), à jour seulement :
+  // un fichier par col, { recit: null } sans texte.
+  for (const id of colsEligibles(colsHistory)) writeJson(`data/recit-col-${id}.json`, recitCol(id));
   console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage, ${colsHistory.cols.length} cols`);
 
   // --- 2. Frontend copié avec chemins réécrits ---------------------------------

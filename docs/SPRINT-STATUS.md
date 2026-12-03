@@ -4260,6 +4260,37 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     factuels, transcriptions partielles signalées, rien d'inventé repéré ;
     199 à 255 mots. Lot complet : en attente de décision (67 éditions,
     ≈ 5 $ au coût mesuré).
+  - [ ] 41.9l Histoire de chaque col (issue #678). Critères (déclarés le
+    03/12/2026, avant le code) : type `col` dans `pipeline/textes.js` —
+    faits tirés de l'index des cols (`cols-history`) seulement, pour les
+    cols d'au moins 3 passages (éditions et étapes des passages, premier et
+    dernier passages transcrits, décompte par décennie, altitudes et
+    catégories imprimées avec leurs éditions, étendue des éditions
+    transcrites pour ne jamais parler de « première apparition dans le
+    Tour ») ; consigne : rien sur les vainqueurs, coureurs, pentes ni
+    massifs, aucun calcul ; même vérification générique ; stockage
+    `col_narratives.json` avec empreinte ; `generate-recits.js --type col`
+    (identifiants de fiche, ou `cols` : du plus franchi au moins franchi) et
+    `recits.yml` (type `col`, cibles validées, fichier poussé) ; lecture par
+    `/api/cols-history/:id/recit` et `data/recit-col-<id>.json` (décrit dans
+    `data/SCHEMA.md`) ; affichage sur `col.html`, texte seul, « rédigé par
+    Claude », masqué sans texte à jour ; tests sans réseau. Échantillon
+    réel de 10 cols (plafond 1 $), relu à la main, avant tout lot.
+    Relecture adverse (avant l'appel payant) : ouvreurs de phrase courants
+    rejetés à tort (« Culmine », « Souvent »…) → ajoutés ; étendue des
+    éditions transcrites dans les faits, qui aurait périmé les 242 textes à
+    chaque édition transcrite → retirée ; « première apparition » non
+    contrôlée → formules d'exhaustivité rejetées par la vérification.
+    Échantillon réel (run 47124402277, plafond 1 $) : les 10 cols les plus
+    franchis, 9 textes vérifiés, 1 écarté (Lautaret : « Remarque », après
+    des années fabriquées par calcul en première demande), 0,62 $ ; 8 sur
+    10 ont demandé une seconde demande (« cent », « deux », numéros
+    d'étape énumérés) ; 159 à 197 mots ; relus à la main contre les faits
+    (décennies, altitudes, années sans altitude, étapes doubles) : rien
+    d'inventé repéré. Une donnée curée à revoir, hors de cette story :
+    1670 m imprimés pour le Télégraphe de 1964 à 1974 (1570 m ailleurs).
+    Lot des 232 autres cols : en attente de décision (≈ 15 $ au coût
+    mesuré, ≈ 7,5 $ par lot).
   - [ ] 41.9m Comparaison d'une édition à la précédente, partie 1 sans LLM
     (issue #680). Critères (déclarés le 03/12/2026, avant le code) :
     `comparaison(année)` dans `pipeline/textes.js` — édition précédente du
