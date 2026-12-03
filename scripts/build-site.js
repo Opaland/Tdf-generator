@@ -133,6 +133,13 @@ function main() {
     counts: {},
     attributions: ATTRIBUTIONS,
   });
+  // Données lisibles par les assistants (issue #686) : llms.txt et schéma.
+  const { llmsTxt, schemaMd } = require('../pipeline/siteDocs');
+  // Années transcrites lues dans les données (pas « depuis 1903 » : la
+  // transcription village par village commence plus tard).
+  const transcrites = editionIndex().map((e) => e.year);
+  write('llms.txt', llmsTxt(ATTRIBUTIONS, { premiere: Math.min(...transcrites), derniere: Math.max(...transcrites), site: process.env.ETAPEFORGE_SITE_URL || undefined }));
+  write('data/SCHEMA.md', schemaMd());
 
   const stages = db
     .prepare(
