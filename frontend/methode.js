@@ -13,8 +13,12 @@ const EFMethode = {
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('glossaire').innerHTML = EFMethode.html(EF.GLOSSAIRE);
-    // L'ancre visée existe maintenant : y aller (le navigateur l'a cherchée trop tôt).
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    // L'ancre visée existe maintenant : y aller (le navigateur l'a cherchée
+    // trop tôt). Ancre mal formée (lien tronqué) : ignorée, la page reste
+    // entière (relecture adverse : URIError avant initChrome, sans menu).
+    try {
+      if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    } catch { /* ancre illisible */ }
     await EF.initChrome('methode');
   });
 }

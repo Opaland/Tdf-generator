@@ -11,7 +11,7 @@ const EFMethode = require('../frontend/methode.js');
 
 const FRONT = path.join(__dirname, '..', 'frontend');
 const lire = (f) => fs.readFileSync(path.join(FRONT, f), 'utf8');
-const TERMES = ['sources', 'reconstitution', 'itineraire', 'ecart', 'couverture', 'approx', 'place', 'categories', 'score', 'fiets', 'recits'];
+const TERMES = ['sources', 'reconstitution', 'itineraire', 'ecart', 'couverture', 'approx', 'place', 'categorie-imprimee', 'categories', 'score', 'fiets', 'recits'];
 
 test('le glossaire couvre les termes demandés, sans doublon', () => {
   const ids = EF.GLOSSAIRE.map((g) => g.id);
@@ -53,13 +53,31 @@ test('bouton « ? » : bouton accessible, bulle liée, lien vers la page, texte 
 test('chaque terme est lié depuis une page qui l’emploie', () => {
   const sources = fs.readdirSync(FRONT).filter((f) => /\.(html|js)$/.test(f) && f !== 'common.js' && !f.startsWith('methode'))
     .map((f) => lire(f)).join('\n');
-  for (const id of TERMES.filter((t) => t !== 'sources' || true)) {
+  for (const id of TERMES) {
     assert.ok(sources.includes(`data-aide="${id}"`) || sources.includes(`EF.aide('${id}')`), `aucun bouton « ? » pour ${id}`);
   }
   assert.doesNotMatch(lire('stage.js'), /title="H² \//, 'FIETS encore en title seul');
   // Pas dans un en-tête de tableau : masqué en vue empilée, et son texte
   // finirait dans les data-label des cellules (EF.labelCells).
   for (const f of ['edition.html', 'col.html', 'cols.html']) assert.doesNotMatch(lire(f), /<th[^>]*>[^<]*<span data-aide/, f);
+});
+
+// Relecture adverse : un data-aide mal orthographié rendait un bouton vide
+// sans rien signaler.
+test('chaque bouton « ? » du frontend vise un terme du glossaire', () => {
+  const ids = new Set(EF.GLOSSAIRE.map((g) => g.id));
+  // common.js définit EF.aide et n'en pose aucun (son commentaire cite un exemple).
+  const src = fs.readdirSync(FRONT).filter((f) => /\.(html|js)$/.test(f) && f !== 'common.js').map((f) => lire(f)).join('\n');
+  const vus = [...src.matchAll(/data-aide="([^"]+)"|EF\.aide\('([^']+)'\)/g)].map((m) => m[1] || m[2]);
+  assert.ok(vus.length >= 15, `${vus.length} boutons trouvés`);
+  for (const id of vus) assert.ok(ids.has(id), `terme inconnu : ${id}`);
+});
+
+// La colonne « Catégorie » de col.html est celle du profil imprimé, pas la
+// catégorie calculée (seuils de score) : relecture adverse.
+test('col.html : la catégorie imprimée a sa propre définition', () => {
+  assert.match(lire('col.html'), /data-aide="categorie-imprimee"/);
+  assert.doesNotMatch(lire('col.html'), /data-aide="categories"/);
 });
 
 test('pied de page : lien vers la méthode, en public comme en local', () => {

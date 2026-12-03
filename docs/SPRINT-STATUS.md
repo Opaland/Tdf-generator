@@ -4536,8 +4536,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     seul pour FIETS ; une seule définition de l'écart, (mesuré − référence)
     ÷ référence, la référence nommée. Boutons hors des en-têtes de tableau
     (masqués en vue empilée). Tests : seuils de catégorie et tolérance du
-    glossaire = ceux du pipeline ; e2e : page, bulle au toucher et au
-    clavier à 375 px, axe bulle ouverte.
+    glossaire = ceux du pipeline ; chaque bouton vise un terme existant ;
+    e2e : page, ancre mal formée, bulle au toucher et au clavier à 375 px,
+    axe bulle ouverte. Relecture adverse : ancre mal formée qui supprimait
+    menu et pied de page ; colonne « Catégorie » de col.html (catégorie
+    imprimée) expliquée par la catégorie calculée → terme distinct ;
+    définitions de « placé » et de la couverture alignées sur le code.
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

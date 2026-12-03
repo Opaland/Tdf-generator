@@ -126,6 +126,8 @@ async function main() {
       // Nom long : l'étiquette permanente reste dans la carte (relecture #704).
       '/col.html?id=montee-saint-nizier-moucherotte',
       '/methode.html#ecart',
+      // Ancre mal formée : la page reste entière (relecture adverse #702).
+      '/methode.html#%E0%A4%A',
     ];
 
     // E2E_CHROMIUM : navigateur déjà installé dont la version ne correspond pas
