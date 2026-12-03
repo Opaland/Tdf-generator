@@ -25,6 +25,10 @@ test('verifierSuggestions : tableau JSON de lieux bien formés seulement', () =>
     [JSON.stringify([{ label: 'x', kind: 'ville', confidence: 'sourced' }]), /kind/],
     [JSON.stringify([{ label: 'x', kind: 'via', confidence: 'sûr' }]), /confidence/],
     [JSON.stringify(['x']), /objet/],
+    // Relecture adverse : une ligne « ::commande:: » dans le journal du job.
+    [JSON.stringify([{ label: 'x\n::add-mask::1992', kind: 'via', confidence: 'sourced' }]), /une seule ligne/],
+    [JSON.stringify([{ label: 'x', kind: 'via', confidence: 'sourced', rationale: 'a\r::error::b' }]), /une seule ligne/],
+    [JSON.stringify([{ label: 'x', kind: 'via', confidence: 'sourced', rationale: 'y'.repeat(301) }]), /300/],
   ]) {
     const v = agent.verifierSuggestions(raw);
     assert.strictEqual(v.ok, false, raw);
@@ -59,7 +63,7 @@ test('main : sous les tests, aucun vrai client, refusé avant tout import ou app
 
 test('main : entrées validées (année, étape, plafond)', async () => {
   for (const argv of [['--year', '92', '--stage', '13'], ['--year', '1992'], ['--year', '1992', '--stage', '13;id'], ['--year', '1992', '--stage', '13', '--plafond', '50']]) {
-    await assert.rejects(agent.main(argv), /Usage|--plafond/, argv.join(' '));
+    await assert.rejects(agent.main(argv), (e) => e.code === 'USAGE', argv.join(' '));
   }
   assert.strictEqual(agent.parsePlafond(undefined), 1);
 });

@@ -79,6 +79,15 @@ function verifierSuggestions(raw) {
   list.forEach((s, i) => {
     if (!s || typeof s !== 'object') { ecarts.push(`élément ${i + 1} : pas un objet`); return; }
     if (typeof s.label !== 'string' || !s.label.trim() || s.label.length > 120) ecarts.push(`élément ${i + 1} : label absent ou trop long`);
+    // Texte du modèle journalisé tel quel (journal du job Actions) : aucun
+    // retour à la ligne ni caractère de contrôle, sinon une ligne
+    // « ::commande:: » pourrait être interprétée par le runner (relecture
+    // adverse #676).
+    for (const k of ['label', 'rationale']) {
+      // eslint-disable-next-line no-control-regex -- détecter les caractères de contrôle est le but
+      if (typeof s[k] === 'string' && /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(s[k])) ecarts.push(`élément ${i + 1} : ${k} sur une seule ligne, sans caractère de contrôle`);
+    }
+    if (s.rationale !== undefined && (typeof s.rationale !== 'string' || s.rationale.length > 300)) ecarts.push(`élément ${i + 1} : rationale doit être un texte de 300 caractères au plus`);
     if (!KINDS.has(s.kind)) ecarts.push(`élément ${i + 1} : kind doit valoir via ou col`);
     if (!CONFIDENCES.has(s.confidence)) ecarts.push(`élément ${i + 1} : confidence doit valoir sourced, plausible ou uncertain`);
   });
@@ -108,7 +117,7 @@ async function proposer(client, prompt, { model = recits.DEFAULT_MODEL, budget =
 function parsePlafond(v) {
   if (v === undefined) return PLAFOND_DEFAUT;
   const n = Number(v);
-  if (!(n > 0 && n <= PLAFOND_MAX)) throw new Error(`--plafond attend un montant en dollars, de plus de 0 à ${PLAFOND_MAX}`);
+  if (!(n > 0 && n <= PLAFOND_MAX)) throw Object.assign(new Error(`--plafond attend un montant en dollars, de plus de 0 à ${PLAFOND_MAX}`), { code: 'USAGE' });
   return n;
 }
 
@@ -117,7 +126,7 @@ async function main(argv = process.argv.slice(2), { client: injected } = {}) {
   const year = flags.year;
   const stageNumber = flags.stage;
   if (!/^\d{4}$/.test(String(year || '')) || !/^\d{1,2}[a-z]?$/.test(String(stageNumber || ''))) {
-    throw new Error('Usage : node scripts/agent-curate-stage.js --year <année> --stage <numéro> [--plafond 1] [--dry-run]');
+    throw Object.assign(new Error('Usage : node scripts/agent-curate-stage.js --year <année> --stage <numéro> [--plafond 1] [--dry-run]'), { code: 'USAGE' });
   }
   const plafond = parsePlafond(flags.plafond);
   const dryRun = flags['dry-run'] === true;
@@ -229,7 +238,7 @@ Réponds UNIQUEMENT avec un tableau JSON, sans texte autour, format :
 
 if (require.main === module) {
   main().catch((e) => {
-    console.error(e.code === 'SANS_CLE' || e.code === 'HARNAIS' ? e.message : (e.stack || e.message));
+    console.error(['SANS_CLE', 'HARNAIS', 'USAGE'].includes(e.code) ? e.message : (e.stack || e.message));
     process.exit(1);
   });
 }
