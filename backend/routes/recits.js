@@ -7,6 +7,7 @@
 const { getDb } = require('../db');
 const { stageLabels } = require('../../pipeline/placeSearch');
 const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
+const { texteCourant } = require('../../pipeline/textes');
 
 /** Année et libellé (« 14 », « 12a ») d'une étape historique importée
  * d'une édition masculine, ou null. Une édition créée à la main (sans
@@ -38,10 +39,16 @@ function recitsDeLAnnee(year) {
   return out;
 }
 
+/** Récits d'étape de l'année et récit de l'édition (issue #677), à jour
+ * seulement — la forme lue par edition.html, en local comme en statique. */
+function recitsEtEdition(year) {
+  return { recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)) };
+}
+
 module.exports = function registerRecits(app) {
   app.get('/api/recits/:year', (req, res) => {
     if (!/^\d{4}$/.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
-    res.json({ recits: recitsDeLAnnee(Number(req.params.year)) });
+    res.json(recitsEtEdition(Number(req.params.year)));
   });
   app.get('/api/stages/:id/recit', (req, res) => {
     const id = Number(req.params.id);
@@ -53,3 +60,4 @@ module.exports = function registerRecits(app) {
 
 module.exports.stageKey = stageKey;
 module.exports.recitsDeLAnnee = recitsDeLAnnee;
+module.exports.recitsEtEdition = recitsEtEdition;

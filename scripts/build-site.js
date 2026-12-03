@@ -40,7 +40,7 @@ function climbsIndex(climbs) {
 }
 const { jsonPublic } = require('../pipeline/textePublic');
 const { choisirVitrine } = require('../pipeline/vitrine');
-const { stageKey, recitsDeLAnnee } = require('../backend/routes/recits');
+const { stageKey, recitsEtEdition } = require('../backend/routes/recits');
 const { currentNarrative } = require('../pipeline/recits');
 
 const ROOT = path.join(__dirname, '..');
@@ -227,7 +227,8 @@ function main() {
   for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, editionPage(e.year));
   // Récits à jour par édition (issue #712) : un fichier par édition curée,
   // vide sans récit, lu par le détail d'étape d'edition.html.
-  for (const e of itineraries) writeJson(`data/recits-${e.year}.json`, { recits: recitsDeLAnnee(e.year) });
+  // Récits d'étape et récit de l'édition (#677), à jour seulement.
+  for (const e of itineraries) writeJson(`data/recits-${e.year}.json`, recitsEtEdition(e.year));
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
   // Fiches de cols et frise (story 41.8).

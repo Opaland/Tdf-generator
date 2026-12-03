@@ -4230,6 +4230,21 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `loadRecit` actif en mode statique ; captures à 375 et 1280 px. Relecture
     adverse : récit d'abord joint à la fiche, donc exporté sans son
     avertissement → fichier à part.
+  - [ ] 41.9k Récit de chaque édition, socle des textes Claude (issue
+    #677). Critères : `pipeline/textes.js` — registre de types de texte
+    (`etape` inchangé, `edition` nouveau ; `col`, `commune`, `comparaison`
+    à venir), faits assemblés par le code seul (villes-étapes, cols
+    marquants par catégorie puis altitude, dates, distance totale
+    Wikipédia nommée comme telle, étapes transcrites sur étapes au
+    programme, différences avec l'édition précédente curée), vérification
+    générique (nature du nombre d'après sa clé, noms des faits, aucun
+    nombre en lettres), stockage `edition_narratives.json` avec empreinte
+    (un texte périmé n'est pas affiché) ; `generate-recits.js --type` et
+    `recits.yml` (choix du type, fichiers poussés par type, étape testée
+    dans un dépôt temporaire) ; lecture par `/api/recits/:année` et
+    `data/recits-<année>.json` ; affichage en tête de `edition.html`, texte
+    seul, « rédigé par Claude ». Reste : échantillon réel de 10 éditions
+    (≈ 0,05 $ l'une, plafond 1 $), relu avant tout lot.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

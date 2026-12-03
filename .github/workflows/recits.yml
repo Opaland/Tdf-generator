@@ -18,6 +18,11 @@ name: Récits Claude (lancement manuel)
 on:
   workflow_dispatch:
     inputs:
+      type:
+        description: "Type de texte : etape (récit d'étape) ou edition (récit d'une édition, issue #677)"
+        type: choice
+        options: [etape, edition]
+        default: etape
       cibles:
         description: "Années ou année/étape, séparées par des espaces (ex. 1978 ou 1978/1a 1978/2), ou « perimes » : seulement les récits dont les faits ont changé"
         required: true
@@ -60,6 +65,7 @@ jobs:
     permissions:
       contents: read
     env:
+      TYPE: ${{ inputs.type }}
       CIBLES: ${{ inputs.cibles }}
       LIMITE: ${{ inputs.limite }}
       PLAFOND: ${{ inputs.plafond }}
@@ -82,6 +88,9 @@ jobs:
           if [ "$CIBLES" != perimes ] && ! [[ "$CIBLES" =~ $motif ]]; then
             echo "::error::cibles invalides (années ou année/étape séparées par des espaces, ou perimes)"; exit 1
           fi
+          if [ "$TYPE" != etape ] && [ "$TYPE" != edition ]; then
+            echo "::error::type invalide (etape ou edition)"; exit 1
+          fi
           if ! [[ "$LIMITE" =~ ^[1-9][0-9]?$ ]] || (( LIMITE > 50 )); then
             echo "::error::limite invalide (entier de 1 à 50)"; exit 1
           fi
@@ -98,7 +107,7 @@ jobs:
           if [ "$CIBLES" = perimes ]; then set -- --perimes; else set -- $CIBLES; fi
           # Lot (#674) : booléen du formulaire, « true » ou « false ».
           if [ "$LOT" = true ]; then set -- "$@" --batch; fi
-          node scripts/generate-recits.js "$@" --limit "$LIMITE" --plafond "$PLAFOND" --dry-run | tee journal.txt
+          node scripts/generate-recits.js --type "$TYPE" "$@" --limit "$LIMITE" --plafond "$PLAFOND" --dry-run | tee journal.txt
       - name: Lancement réel (payant)
         if: ${{ !inputs.essai_a_blanc }}
         env:
@@ -111,7 +120,7 @@ jobs:
           if [ "$CIBLES" = perimes ]; then set -- --perimes; else set -- $CIBLES; fi
           # Lot (#674) : booléen du formulaire, « true » ou « false ».
           if [ "$LOT" = true ]; then set -- "$@" --batch; fi
-          node scripts/generate-recits.js "$@" --limit "$LIMITE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
+          node scripts/generate-recits.js --type "$TYPE" "$@" --limit "$LIMITE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
       - name: Conserver les récits rédigés
         if: ${{ always() && !inputs.essai_a_blanc }}
         uses: actions/upload-artifact@v4
@@ -119,6 +128,7 @@ jobs:
           name: recits
           path: |
             pipeline/data/stage_narratives.json
+            pipeline/data/edition_narratives.json
             journal.txt
           if-no-files-found: ignore
       - name: Résumé
@@ -140,6 +150,7 @@ jobs:
     permissions:
       contents: write
     env:
+      TYPE: ${{ inputs.type }}
       CIBLES: ${{ inputs.cibles }}
       LIMITE: ${{ inputs.limite }}
     steps:
@@ -153,11 +164,16 @@ jobs:
           path: artefact
       - name: Pousser les récits sur une branche de travail
         run: |
-          if [ ! -f artefact/pipeline/data/stage_narratives.json ]; then
-            echo "Aucun fichier de récits."; exit 0
-          fi
-          cp artefact/pipeline/data/stage_narratives.json pipeline/data/stage_narratives.json
-          if git diff --quiet -- pipeline/data/stage_narratives.json; then
+          # Un fichier par type de texte (issue #677) : seuls ceux qui ont
+          # changé sont poussés.
+          changes=()
+          for f in stage_narratives.json edition_narratives.json; do
+            if [ -f "artefact/pipeline/data/$f" ]; then
+              cp "artefact/pipeline/data/$f" "pipeline/data/$f"
+              if [ -n "$(git status --porcelain -- "pipeline/data/$f")" ]; then changes+=("pipeline/data/$f"); fi
+            fi
+          done
+          if [ ${#changes[@]} -eq 0 ]; then
             echo "Aucun récit nouveau."; exit 0
           fi
           # L'essai fait partie du nom : un « Re-run » garde le même GITHUB_RUN_ID.
@@ -165,7 +181,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$branche"
-          git add pipeline/data/stage_narratives.json
-          git commit -m "Récits Claude : lancement ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} (${CIBLES}, limite ${LIMITE})"
+          git add "${changes[@]}"
+          git commit -m "Récits Claude (${TYPE}) : lancement ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} (${CIBLES}, limite ${LIMITE})"
           git push origin "$branche"
           echo "Branche poussée : $branche" >> "$GITHUB_STEP_SUMMARY"
