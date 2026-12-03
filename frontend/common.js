@@ -130,24 +130,34 @@ const EF = {
     const s = String(v);
     const m = /^(-?\d+)\.(\d+)$/.exec(s);
     if (m && m[2].length > max) {
-      const f = 10 ** max;
       const n = Number(s);
-      // Arrondi symétrique : −0,125 → −0,13 comme 0,125 → 0,13.
-      return String((Math.sign(n) * Math.round(Math.abs(n) * f)) / f).replace('.', ',');
+      // Arrondi symétrique (−0,125 → −0,13 comme 0,125 → 0,13), décalage en
+      // notation exponentielle : 1,005 × 100 vaut 100,4999… en flottant
+      // (relecture adverse).
+      const r = Number(`${Math.round(Number(`${Math.abs(n)}e${max}`))}e-${max}`);
+      return String(Math.sign(n) * r || 0).replace('.', ',');
     }
     return s.replace('.', ',');
   },
 
   /** Intitulé de colonne sur chaque cellule (data-label), pour la vue
    * empilée des tableaux sur téléphone (issue #695). Une cellule fusionnée
-   * (colspan) n'est pas étiquetée ; les suivantes gardent leur colonne. */
+   * (colspan) n'est pas étiquetée ; les suivantes gardent leur colonne.
+   * Rôles ARIA explicites : la vue empilée (display: block) retire sinon la
+   * sémantique de tableau aux lecteurs d'écran (relecture adverse). */
   labelCells(table) {
     if (!table) return;
-    const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
-    for (const tr of table.querySelectorAll('tbody tr, tfoot tr')) {
+    const ths = [...table.querySelectorAll('thead th')];
+    const heads = ths.map((th) => th.textContent.trim());
+    if (table.setAttribute) table.setAttribute('role', 'table');
+    for (const th of ths) if (th.setAttribute) th.setAttribute('role', 'columnheader');
+    for (const tr of table.querySelectorAll('thead tr, tbody tr, tfoot tr')) {
+      if (tr.setAttribute) tr.setAttribute('role', 'row');
+      if (tr.parentNode && tr.parentNode.tagName === 'THEAD') continue;
       let col = 0;
       for (const td of tr.children) {
         const span = td.colSpan || 1;
+        if (td.setAttribute) td.setAttribute('role', 'cell');
         if (span === 1 && heads[col]) td.dataset.label = heads[col];
         col += span;
       }

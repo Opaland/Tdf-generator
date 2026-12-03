@@ -288,7 +288,11 @@ table.stats.aligne th, table.stats.aligne td { text-align: left; }
    de 333 px), et les points de passage, deviennent une pile de blocs : chaque valeur avec son intitulé
    (data-label, posé par EF.labelCells), comme le comparateur. */
 @media (max-width: 640px) {
-  #edition-stages thead, #tour-stages thead, #stage-points thead { display: none; }
+  #edition-stages thead, #stage-points thead { display: none; }
+  /* tour.html : les en-têtes portent le tri — gardés, en pastilles
+     (relecture adverse : le tri disparaissait sur téléphone). */
+  #tour-stages thead, #tour-stages thead tr { display: flex; flex-wrap: wrap; gap: 6px; }
+  #tour-stages thead th { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 1px solid var(--bord); border-radius: var(--radius-md); text-align: left !important; }
   #edition-stages, #edition-stages :is(tbody, tfoot, tr, td),
   #tour-stages, #tour-stages :is(tbody, tfoot, tr, td),
   #stage-points, #stage-points :is(tbody, tr, td) { display: block; width: 100%; }

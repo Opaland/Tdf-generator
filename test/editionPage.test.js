@@ -111,3 +111,12 @@ test('EF.labelCells : intitulé de colonne sur chaque cellule, colspan compris (
   assert.deepStrictEqual(row1.map((c) => c.dataset.label), ['#', 'Étape', 'Km']);
   assert.deepStrictEqual(row2.map((c) => c.dataset.label), [undefined, 'Km']);
 });
+
+test('EF.dec : arrondi exact (1,005 → 1,01) ; coordonnées gardées à 6 décimales (relecture adverse #695)', () => {
+  assert.strictEqual(EF.dec(1.005), '1,01');
+  assert.strictEqual(EF.dec(-0.004), '0');
+  assert.strictEqual(EF.dec(48.856614, 6), '48,856614');
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'traces.js'), 'utf8');
+  assert.match(src, /EF\.dec\(z\.lat, 6\)/);
+  assert.match(src, /EF\.dec\(z\.lon, 6\)/);
+});
