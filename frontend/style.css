@@ -365,6 +365,9 @@ table.stats.aligne .txt { text-align: left; }
 .passage-lieu { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg); padding: 10px 14px; margin: 10px 0; }
 .passage-lieu h3 { margin: 0 0 2px; font-size: 1.05em; }
 .passage-lieu ul { margin: 6px 0 0; padding-left: 18px; }
+.passage-recit { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--bord); }
+.passage-recit h4 { margin: 0 0 4px; font-size: 1em; }
+.passage-recit p { margin: 4px 0; }
 .passage-lieu li { margin: 3px 0; }
 /* Sous 640 px, les tableaux d'étapes (838 et 995 px de large dans une carte
    de 333 px), et les points de passage, deviennent une pile de blocs : chaque valeur avec son intitulé

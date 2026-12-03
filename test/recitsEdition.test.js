@@ -110,7 +110,7 @@ test('script --type edition : vérifié puis stocké ; écarté sinon ; essai à
 });
 
 test('script : --type inconnu ou étape avec le type edition refusés', async () => {
-  await assert.rejects(main(['--type', 'commune', '1978', '--dry-run'], { log: () => {} }), /--type attend/);
+  await assert.rejects(main(['--type', 'inconnu', '1978', '--dry-run'], { log: () => {} }), /--type attend/);
   await assert.rejects(main(['--type', 'edition', '1978/14', '--dry-run'], { log: () => {} }), /attend des années/);
 });
 

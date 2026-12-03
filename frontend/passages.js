@@ -109,6 +109,42 @@ const EFPassages = {
     return out;
   },
 
+  /** Clé d'un lieu de l'index (nom et position), pour retrouver son texte
+   * « le Tour chez moi » (issue #679). */
+  cleLieu(place) {
+    return `${place[0]}|${place[1]}|${place[2]}`;
+  },
+
+  /** Index des textes à jour ({ id: [nom, lat, lon] }) → Map clé → id. */
+  recitIds(idx) {
+    const m = new Map();
+    for (const [id, p] of Object.entries(idx || {})) {
+      if (Array.isArray(p) && p.length === 3) m.set(EFPassages.cleLieu(p), id);
+    }
+    return m;
+  },
+
+  /** Bloc du texte d'une commune : texte seul (jamais innerHTML pour un
+   * texte produit par un modèle), avertissement ; null sans texte. */
+  recitNode(doc, nom, n) {
+    if (!n || typeof n.text !== 'string' || !n.text.trim()) return null;
+    const box = doc.createElement('div');
+    box.className = 'passage-recit';
+    const h = doc.createElement('h4');
+    h.textContent = `Le Tour à ${nom}`;
+    const paras = n.text.split(/\n\s*\n/).filter((x) => x.trim()).map((para) => {
+      const pe = doc.createElement('p');
+      pe.textContent = para.trim();
+      return pe;
+    });
+    const meta = doc.createElement('p');
+    meta.className = 'meta-line';
+    meta.textContent = `Rédigé par Claude (${n.model}) à partir des seuls passages transcrits (éditions, étapes, rôle de la commune, km imprimés). ` +
+      'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais passage.';
+    box.replaceChildren(h, ...paras, meta);
+    return box;
+  },
+
   rowHtml(r) {
     const dist = r.distance == null ? '—' : `${String(Math.round(r.distance * 10) / 10).replace('.', ',')} km`;
     const km = `${r.printed ? '' : '≈ '}${EF.dec(r.km)}`;
@@ -129,12 +165,47 @@ if (typeof document !== 'undefined') {
 
   // Lieux affichés d'abord (au-delà, bouton) : un lieu par bloc.
   const MAX_LIEUX = 30;
+  // Textes « le Tour chez moi » (#679) : index chargé une fois ; un texte
+  // n'est demandé que s'il existe. Jeton : une recherche plus récente
+  // ignore les réponses de la précédente.
+  let recitsIdx = null;
+  let jeton = 0;
+  // Textes déjà demandés (relecture adverse : chaque recherche et « afficher
+  // plus » redemandaient tout) ; au plus MAX_RECITS demandes par affichage.
+  const textes = new Map();
+  const MAX_RECITS = 30;
+  function chargerRecitsIdx() {
+    if (!recitsIdx) {
+      recitsIdx = EF.api('/api/passages/recits').then(EFPassages.recitIds).catch(() => {
+        recitsIdx = null; // nouvel essai à la prochaine recherche
+        return new Map();
+      });
+    }
+    return recitsIdx;
+  }
+  async function ajouterRecits(shown, matches, t) {
+    const ids = await chargerRecitsIdx();
+    if (t !== jeton) return;
+    const blocs = document.querySelectorAll('#passages-results .passage-lieu');
+    let n = 0;
+    shown.forEach((g, i) => {
+      const id = ids.get(EFPassages.cleLieu(matches[i].place));
+      if (!id || !blocs[i] || n++ >= MAX_RECITS) return;
+      if (!textes.has(id)) textes.set(id, EF.api(`/api/passages/recit/${encodeURIComponent(id)}`).catch((e) => { textes.delete(id); throw e; }));
+      textes.get(id).then((r) => {
+        if (t !== jeton) return;
+        const node = EFPassages.recitNode(document, g.label, r && r.recit);
+        if (node) blocs[i].querySelector('p.meta-line').after(node);
+      }).catch(() => {});
+    });
+  }
 
   function show(matches, what, all = false) {
     const groups = EFPassages.groups(matches, index.stage_names);
     const shown = all ? groups : groups.slice(0, MAX_LIEUX);
     const n = groups.reduce((t, g) => t + g.passages.length, 0);
     document.getElementById('passages-results').innerHTML = shown.map(EFPassages.groupHtml).join('');
+    ajouterRecits(shown, matches, ++jeton);
     const vide = document.getElementById('passages-vide');
     if (!groups.length) {
       // État vide utile (issue #696) : ce qui n'est pas couvert, et quoi faire.
