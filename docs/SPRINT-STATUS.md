@@ -4192,6 +4192,19 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `perimes` (mot seul, toujours manuel, essai à blanc par défaut) ; le
     nombre de récits périmés du dépôt est rapporté par `npm test`
     (diagnostic). Aucun lancement automatique : décision de Cédric.
+  - [x] 41.9h Estimation calibrée et motifs de rejet journalisés (issue
+    #673). Critères : l'essai à blanc rend une fourchette (une demande / deux
+    demandes) et un attendu pondéré, calibrés sur les récits de 1978 stockés
+    (9 récits, 15 demandes : ≈ 1,9 caractère par jeton, ≈ 970 jetons de
+    sortie par demande, 6 récits sur 9 en seconde demande, entrée de la
+    seconde ≈ 1,6 fois la première) ; un test recalcule chaque constante sur
+    ce fichier et échoue si elle s'en écarte (calibration et contrôle sur les
+    mêmes récits : la fourchette n'est pas une promesse) ; un modèle sans
+    tarif donne un total « ? », jamais 0 $ ; les motifs de rejet de chaque
+    demande sont journalisés, récit retenu ou écarté (stockés dans `rejets`
+    depuis #689). Mesure : les 24 étapes curées de 1978, dont 9 déjà
+    rédigées, ≈ 1,2 $ — contre 0,14 $ pour 10 étapes avec l'ancienne
+    estimation, pour 0,50 $ réellement dépensés.
   - [x] 41.9f « 1er » pour le premier jour du mois dans les récits (issue
     #675). Critères : `dateText` écrit « 1er juillet 1978 », les autres jours
     inchangés ; un récit « Le 1er juillet… » passe la vérification ; le récit
