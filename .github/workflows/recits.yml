@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       cibles:
-        description: "Années ou année/étape, séparées par des espaces (ex. 1978 ou 1978/1a 1978/2)"
+        description: "Années ou année/étape, séparées par des espaces (ex. 1978 ou 1978/1a 1978/2), ou « perimes » : seulement les récits dont les faits ont changé"
         required: true
         default: '1978'
       limite:
@@ -71,8 +71,8 @@ jobs:
           # [[ =~ ]] porte sur la chaîne entière (grep, lui, accepterait
           # une première ligne valide suivie d'une seconde quelconque).
           motif='^[0-9]{4}(/[0-9A-Za-z]{1,4})?( [0-9]{4}(/[0-9A-Za-z]{1,4})?){0,29}$'
-          if ! [[ "$CIBLES" =~ $motif ]]; then
-            echo "::error::cibles invalides (années ou année/étape séparées par des espaces)"; exit 1
+          if [ "$CIBLES" != perimes ] && ! [[ "$CIBLES" =~ $motif ]]; then
+            echo "::error::cibles invalides (années ou année/étape séparées par des espaces, ou perimes)"; exit 1
           fi
           if ! [[ "$LIMITE" =~ ^[1-9][0-9]?$ ]] || (( LIMITE > 50 )); then
             echo "::error::limite invalide (entier de 1 à 50)"; exit 1
@@ -85,8 +85,10 @@ jobs:
       - name: Essai à blanc
         if: ${{ inputs.essai_a_blanc }}
         run: |
+          # « perimes » : récits dont les faits ont changé (#672).
           # shellcheck disable=SC2086 # découpage voulu : une cible par mot
-          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" --plafond "$PLAFOND" --dry-run | tee journal.txt
+          if [ "$CIBLES" = perimes ]; then set -- --perimes; else set -- $CIBLES; fi
+          node scripts/generate-recits.js "$@" --limit "$LIMITE" --plafond "$PLAFOND" --dry-run | tee journal.txt
       - name: Lancement réel (payant)
         if: ${{ !inputs.essai_a_blanc }}
         env:
@@ -94,8 +96,10 @@ jobs:
           # Accord explicite d'appel payant, exigé par pipeline/claude.js.
           ETAPEFORGE_CLAUDE_REEL: '1'
         run: |
+          # « perimes » : récits dont les faits ont changé (#672).
           # shellcheck disable=SC2086 # découpage voulu : une cible par mot
-          node scripts/generate-recits.js $CIBLES --limit "$LIMITE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
+          if [ "$CIBLES" = perimes ]; then set -- --perimes; else set -- $CIBLES; fi
+          node scripts/generate-recits.js "$@" --limit "$LIMITE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
       - name: Conserver les récits rédigés
         if: ${{ always() && !inputs.essai_a_blanc }}
         uses: actions/upload-artifact@v4

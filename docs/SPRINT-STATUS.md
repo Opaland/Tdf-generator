@@ -4176,6 +4176,13 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     - Deux mutants survivaient.
     9 mutations rejouées, toutes tuées. Limite documentée : deux débits
     strictement simultanés de deux processus peuvent se recouvrir.
+  - [x] 41.9g Récits périmés repérés et régénérés (issue #672). Critères :
+    `generate-recits.js --perimes` ne rédige que les récits stockés dont les
+    faits ont changé (sans cible : tout le fichier) ; chaque lancement finit
+    par un bilan périmés / absents / à jour ; `recits.yml` accepte la cible
+    `perimes` (mot seul, toujours manuel, essai à blanc par défaut) ; le
+    nombre de récits périmés du dépôt est rapporté par `npm test`
+    (diagnostic). Aucun lancement automatique : décision de Cédric.
   - [x] 41.9f « 1er » pour le premier jour du mois dans les récits (issue
     #675). Critères : `dateText` écrit « 1er juillet 1978 », les autres jours
     inchangés ; un récit « Le 1er juillet… » passe la vérification ; le récit

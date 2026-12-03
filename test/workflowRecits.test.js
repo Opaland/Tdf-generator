@@ -106,6 +106,11 @@ test('validation : refuse ce qui n\'est pas année ou année/étape, limite de 1
   };
   assert.strictEqual(essai('1978', '10'), true);
   assert.strictEqual(essai('1978/1a 1979/22', '50'), true);
+  // Récits périmés (#672) : le mot seul, rien d'autre.
+  assert.strictEqual(essai('perimes', '10'), true);
+  assert.strictEqual(essai('perimes 1978', '10'), false);
+  assert.strictEqual(essai('perimes;id', '10'), false);
+  assert.strictEqual(essai('perimes\nid', '10'), false);
   assert.strictEqual(essai('1978\necho x', '10'), false, 'seconde ligne');
   assert.strictEqual(essai('1978;id', '10'), false);
   assert.strictEqual(essai('*', '10'), false);
@@ -119,6 +124,16 @@ test('validation : refuse ce qui n\'est pas année ou année/étape, limite de 1
   assert.strictEqual(essai('1978', '10', '0'), false);
   assert.strictEqual(essai('1978', '10', '2;id'), false);
   assert.strictEqual(essai('1978', '10', '2\n3'), false);
+});
+
+test('cible « perimes » traduite en --perimes, les autres passées telles quelles, dans les deux lancements (#672)', () => {
+  for (const nom of ['Essai à blanc', 'Lancement réel (payant)']) {
+    const run = etape(job('rediger'), nom).split(/\n {8}run: \|\n/)[1].replace(/^ {10}/gm, '');
+    const cmd = run.replace(/node scripts\/generate-recits\.js "\$@"[^\n]*/, 'printf "%s|" "$@"');
+    const out = (CIBLES) => execFileSync('bash', ['-c', cmd], { env: { PATH: process.env.PATH, CIBLES }, encoding: 'utf8' });
+    assert.strictEqual(out('perimes'), '--perimes|', nom);
+    assert.strictEqual(out('1978 1979/5'), '1978|1979/5|', nom);
+  }
 });
 
 test('le plafond de dépense est passé aux deux lancements', () => {
