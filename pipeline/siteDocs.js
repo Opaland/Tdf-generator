@@ -48,6 +48,17 @@ const FICHIERS = [
     cles: { racine: ['recit'] },
   },
   {
+    nom: 'recits-communes.json', motif: /^recits-communes\.json$/,
+    role: 'Communes qui ont un texte « le Tour chez moi » à jour (issue #679), pour les retrouver dans passages.json.',
+    champs: '`{ "<id>": [nom, lat, lon] }` — nom et position du lieu, identiques à ceux de `passages.json` ; `{}` sans texte.',
+  },
+  {
+    nom: 'recit-commune-<id>.json', motif: /^recit-commune-[a-z0-9][a-z0-9-]*\.json$/, facultatif: true,
+    role: 'Texte « le Tour chez moi » d’une commune traversée par au moins 3 éditions transcrites, même origine et même contrôle que recits-<année>.json.',
+    champs: '`{ recit: { text, model, generated_at } }`.',
+    cles: { racine: ['recit'] },
+  },
+  {
     nom: 'recit-<id>.json', motif: /^recit-\d+\.json$/, facultatif: true,
     role: 'Récit d’une étape reconstituée (même origine et même contrôle que recits-<année>.json).',
     champs: '`{ narrative: { text, model, generated_at } }`.',

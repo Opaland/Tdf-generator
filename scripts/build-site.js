@@ -42,8 +42,8 @@ function climbsIndex(climbs) {
 }
 const { jsonPublic } = require('../pipeline/textePublic');
 const { choisirVitrine } = require('../pipeline/vitrine');
-const { stageKey, recitsEtEdition, recitCol } = require('../backend/routes/recits');
-const { colsEligibles } = require('../pipeline/textes');
+const { stageKey, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
 
 const ROOT = path.join(__dirname, '..');
@@ -256,6 +256,11 @@ function main() {
   // Histoire de chaque col d'au moins 3 passages (#678), à jour seulement :
   // un fichier par col, { recit: null } sans texte.
   for (const id of colsEligibles(colsHistory)) writeJson(`data/recit-col-${id}.json`, recitCol(id));
+  // « Le Tour chez moi » (#679) : index des communes qui ont un texte à
+  // jour, et un fichier par texte (rien pour les autres communes).
+  const communesTextes = communesAvecTexte(undefined, passages);
+  writeJson('data/recits-communes.json', communesTextes);
+  for (const id of Object.keys(communesTextes)) writeJson(`data/recit-commune-${id}.json`, recitCommune(id));
   console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage, ${colsHistory.cols.length} cols`);
 
   // --- 2. Frontend copié avec chemins réécrits ---------------------------------

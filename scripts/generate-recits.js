@@ -8,13 +8,17 @@
 //   node scripts/generate-recits.js 1978 --batch [--limit 50] …
 //   node scripts/generate-recits.js --type edition 1978 1977 [--dry-run] …
 //   node scripts/generate-recits.js --type col cols [--limit 10] [--dry-run] …
+//   node scripts/generate-recits.js --type commune communes [--limit 10] [--dry-run] …
 //
 // - --type : « etape » (par défaut) ou « edition » (récit d'une édition en
 //   tête de edition.html, issue #677 ; fichier edition_narratives.json) ou
 //   « col » (histoire d'un col sur col.html, issue #678 ; fichier
 //   col_narratives.json ; cible : identifiant de fiche, ex. col-galibier,
 //   ou « cols » : tous les cols d'au moins 3 passages, du plus franchi au
-//   moins franchi).
+//   moins franchi) ou « commune » (« le Tour chez moi » sur passages.html,
+//   issue #679 ; fichier commune_narratives.json ; cible : identifiant, ex.
+//   pau, ou « communes » : toutes les villes traversées par au moins 3
+//   éditions, de la plus traversée à la moins traversée).
 // - Une année = toutes ses étapes curées ; « année/étape » = une seule.
 // - --limit N : au plus N rédactions par lancement (10 par défaut : l'échantillon
 //   de l'étude, docs/ETUDE-NETATMO-SITE-TOUR.md § 4, avant tout lancement complet).
@@ -72,6 +76,7 @@ function parseArgs(argv) {
   if (out.type === 'edition' && out.targets.some((t) => !/^\d{4}$/.test(t))) throw new Error('--type edition attend des années (ex. 1978)');
   if (out.type === 'etape' && out.targets.some((t) => !/^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type etape attend des années ou année/étape (ex. 1978, 1978/14)');
   if (out.type === 'col' && out.targets.some((t) => /^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type col attend des identifiants de col (ex. col-galibier) ou « cols »');
+  if (out.type === 'commune' && out.targets.some((t) => /^\d{4}(\/\w+)?$/.test(t))) throw new Error('--type commune attend des identifiants de commune (ex. pau) ou « communes »');
   if (out.perimes && out.force) throw new Error('--perimes et --force sont incompatibles');
   return out;
 }
@@ -81,7 +86,11 @@ function expand(targets, type = 'etape') {
   const list = [];
   for (const t of targets) {
     const keys = textes.TYPES[type].cles(t);
-    if (!keys.length) console.error(type === 'col' ? `${t} : col absent de l'index ou de moins de ${textes.PASSAGES_MIN_COL} passages` : `${t} : aucune étape curée`);
+    if (!keys.length) {
+      console.error(type === 'col' ? `${t} : col absent de l'index ou de moins de ${textes.PASSAGES_MIN_COL} passages`
+        : type === 'commune' ? `${t} : commune absente de l'index ou traversée par moins de ${textes.EDITIONS_MIN_COMMUNE} éditions`
+          : `${t} : aucune étape curée`);
+    }
     list.push(...keys);
   }
   return list;

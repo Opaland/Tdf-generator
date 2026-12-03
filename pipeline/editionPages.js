@@ -185,7 +185,16 @@ const MERGE_KM = 1;
  *   places = [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …]
  *   stages = { "année/étape": "départ → arrivée" } (pour distinguer les
  *   homonymes dans les résultats). */
+// Mis en cache par objet d'éditions (readEditions le garde tant que le
+// fichier ne change pas) : relecture adverse #679, l'index était recalculé
+// (~30 ms) pour chaque texte de commune lu par le serveur.
+const passagesCache = new WeakMap();
 function passagesIndex(editions = readEditions()) {
+  if (!passagesCache.has(editions)) passagesCache.set(editions, passagesCompute(editions));
+  return passagesCache.get(editions);
+}
+
+function passagesCompute(editions) {
   const years = Object.keys(editions).filter((y) => YEAR_RE.test(y)).sort();
   const byLabel = new Map();
   const places = [];
