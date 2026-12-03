@@ -80,7 +80,11 @@ const COMMUN_EDITION = new Set(('edition editions grand boucle nouvelles nouveau
   + 'via ainsi trace traces paris-roubaix '
   // Textes de col (#678).
   + 'col cols sommet altitude altitudes categorie categories passage passages decennie decennies annees '
-  + 'apparition apparitions entre sur depuis classe classee franchi franchie situe situee').split(' '));
+  + 'apparition apparitions entre sur depuis classe classee franchi franchie situe situee '
+  // Ouvreurs de phrase rejetés à tort (relecture adverse #678).
+  + 'culmine figure apparait revient reste souvent toujours parfois rarement regulierement ailleurs finalement '
+  + 'imprimee imprime imprimees imprimes profil profils passe mention mentions releve releves constat variation '
+  + 'variations ecart evolution frequence present presente absent absente chacun chacune nous notons').split(' '));
 
 /** Vérifie un texte contre ses faits : mêmes garanties et limites que
  * recits.verifyNarrative (nombre de même nature qu'un fait, aucun nombre en
@@ -253,8 +257,10 @@ function categorieCol(c) {
  * par le code seul : passages (édition, étape, altitude et catégorie
  * imprimées), premier et dernier passages transcrits, décompte par
  * décennie, altitudes et catégories imprimées. Les éditions transcrites ne
- * sont pas toutes les éditions : l'étendue est donnée, pour que le texte
- * ne parle pas de « première apparition » dans le Tour. null sous
+ * sont pas toutes les éditions ; leur étendue n'est pas dans les faits
+ * (relecture adverse : chaque édition transcrite aurait périmé tous les
+ * textes de col), la consigne et la vérification interdisent « première
+ * apparition ». null sous
  * PASSAGES_MIN_COL passages. */
 function colFacts(id, idx = editionPages.colsIndex()) {
   const col = idx.cols.find((c) => c.id === id);
@@ -286,11 +292,9 @@ function colFacts(id, idx = editionPages.colsIndex()) {
     x.passages++;
     cats.set(c, x);
   }
-  const years = idx.years.map(Number).filter(Number.isFinite);
   return {
     nom: col.name,
     nature: col.kind === 'côte' ? 'côte' : 'col',
-    editions_transcrites: { nombre: years.length, premiere: Math.min(...years), derniere: Math.max(...years) },
     passages_transcrits: P.length,
     editions_avec_passage: new Set(P.map((p) => p.year)).size,
     premier_passage_transcrit: passage(P[0]),
@@ -318,9 +322,20 @@ Règles strictes :
 - N'écris aucun nom de lieu, de personne ou d'équipe qui ne figure pas dans les faits. N'écris aucun nom de massif, de région ni de pays.
 - N'écris aucun nombre (année, numéro d'étape, altitude, catégorie, nombre de passages) qui ne figure pas dans les faits, et recopie-le tel quel. N'arrondis pas, ne calcule rien (ni écart entre deux années, ni moyenne), n'écris aucun nombre en lettres.
 - Ne cite ni vainqueur, ni coureur, ni anecdote, ni pente, ni longueur de montée, ni météo : tu ne les connais pas par les faits.
-- Les faits ne couvrent que les éditions transcrites (editions_transcrites), pas toutes les éditions du Tour : écris « dans les éditions transcrites », jamais « première apparition dans le Tour » ni « absent de telle année à telle année ».
+- Les faits ne couvrent que les éditions transcrites, pas toutes les éditions du Tour : écris « dans les éditions transcrites », jamais « première apparition dans le Tour » ni « absent de telle année à telle année ».
 - Si les altitudes ou catégories imprimées diffèrent d'un passage à l'autre, dis-le sans l'expliquer. Un passage sans altitude ou sans catégorie imprimée n'en a pas sur le profil : n'en déduis rien.
 - 100 à 200 mots, un ou deux paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
+
+/** Formules qu'un texte de col ne peut pas tenir : les faits ne couvrent
+ * que les éditions transcrites (relecture adverse #678). */
+const FORMULES_COL = /premi[eè]re (apparition|fois)|fait son apparition|appara[iî]t pour la premi|jamais (franchi|emprunt)|depuis sa cr[ée]ation|sans interruption/i;
+
+function verifierCol(text, facts) {
+  const v = verifier(text, facts);
+  const m = FORMULES_COL.exec(text);
+  const formules = m ? [m[0]] : [];
+  return { ...v, ok: v.ok && !formules.length, formules };
+}
 
 function requeteCol(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
   return {
@@ -330,8 +345,8 @@ function requeteCol(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } =
     },
     messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
     verifier: (text) => {
-      const v = verifier(text, facts);
-      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
+      const v = verifierCol(text, facts);
+      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms, ...v.formules] };
     },
     relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris l'histoire du col entière sans eux, en respectant toutes les règles.`,
   };
@@ -415,4 +430,4 @@ function texteCourant(type, cle, doc = lireDoc(type)) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
-module.exports = { TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
+module.exports = { TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };

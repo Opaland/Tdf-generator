@@ -19,12 +19,14 @@ const IDX = editionPages.colsIndex();
 const GAL = IDX.cols.find((c) => c.id === 'col-galibier');
 const F = textes.colFacts('col-galibier');
 
-test('faits du Galibier : tirés de l’index des cols, étendue des éditions transcrites donnée', () => {
+test('faits du Galibier : tirés de l’index des cols, sans l’étendue des éditions transcrites', () => {
   assert.strictEqual(F.nom, 'Col du Galibier');
   assert.strictEqual(F.nature, 'col');
   assert.strictEqual(F.passages_transcrits, GAL.passages.length);
   assert.strictEqual(F.passages.length, GAL.passages.length);
-  assert.deepStrictEqual(F.editions_transcrites, { nombre: IDX.years.length, premiere: Math.min(...IDX.years), derniere: Math.max(...IDX.years) });
+  // Relecture adverse : l'étendue périmerait tous les textes à chaque
+  // édition transcrite.
+  assert.ok(!('editions_transcrites' in F));
   const ys = GAL.passages.map((p) => p.year);
   assert.strictEqual(F.premier_passage_transcrit.edition, Math.min(...ys));
   assert.strictEqual(F.dernier_passage_transcrit.edition, Math.max(...ys));
@@ -56,13 +58,12 @@ test('cols éligibles : 3 passages ou plus, du plus franchi au moins franchi ; m
 });
 
 test('vérification : texte fidèle accepté ; nombre, nom, calcul ou massif inventés rejetés', () => {
-  const ok = 'Dans les 68 éditions transcrites, de 1959 à 2026, le Col du Galibier compte 34 passages, répartis sur 32 éditions. '
+  const ok = 'Dans les éditions transcrites, de 1959 à 2026, le Col du Galibier compte 34 passages, répartis sur 32 éditions. '
     + 'Le premier passage transcrit date de 1959, lors de la 18e étape ; le dernier, de 2026, à la 20e étape.\n\n'
     + 'Son altitude imprimée varie : 2556 m jusqu’en 2011, 2644 m en 1976, puis 2645 m et enfin 2642 m depuis 2017. '
     + 'Classé en 1re catégorie de 1964 à 1976, il passe hors catégorie de 1979 à 2011.';
   // Les faits viennent des données curées : le test suit leurs valeurs.
-  const attendu = ok.replace('68 éditions', `${F.editions_transcrites.nombre} éditions`)
-    .replace('compte 34 passages', `compte ${F.passages_transcrits} passages`)
+  const attendu = ok.replace('compte 34 passages', `compte ${F.passages_transcrits} passages`)
     .replace('sur 32 éditions', `sur ${F.editions_avec_passage} éditions`);
   assert.deepStrictEqual(textes.verifier(attendu, F), { ok: true, nombres: [], noms: [] });
   const v = textes.verifier('Le Galibier, 2600 m, dans les Alpes, gravi par Pantani.', F);
@@ -71,6 +72,21 @@ test('vérification : texte fidèle accepté ; nombre, nom, calcul ou massif inv
   assert.ok(!textes.verifier('Un passage tous les 2 ans.', F).ok, 'calcul');
   assert.ok(!textes.verifier('Il est franchi trente fois.', F).ok, 'nombre en lettres');
   assert.ok(!textes.verifier('Lors de la 5e étape.', F).ok, 'étape sans fait');
+  // Ouvreurs de phrase courants acceptés (relecture adverse).
+  for (const w of ['Culmine', 'Figure', 'Apparaît', 'Revient', 'Souvent', 'Imprimée', 'Écart', 'Évolution', 'Chacun']) {
+    assert.ok(textes.verifier(`${w} en 1959.`, F).ok, w);
+  }
+  assert.ok(!textes.verifier('Culmine avec Merckx.', F).ok);
+});
+
+test('vérification de col : « première apparition » et formules d’exhaustivité rejetées', () => {
+  for (const t of ['Première apparition en 1959.', 'Il fait son apparition en 1959.', 'Franchi sans interruption de 1959 à 2026.']) {
+    const v = textes.verifierCol(t, F);
+    assert.ok(!v.ok && v.formules.length, t);
+  }
+  assert.ok(textes.verifierCol('Premier passage transcrit en 1959.', F).ok);
+  const d = textes.requeteCol(F);
+  assert.ok(!d.verifier('Première apparition en 1959.').ok);
 });
 
 test('consigne : étendue transcrite, aucun calcul, ni coureur ni massif', () => {
