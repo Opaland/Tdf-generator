@@ -4176,11 +4176,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     - Deux mutants survivaient.
     9 mutations rejouées, toutes tuées. Limite documentée : deux débits
     strictement simultanés de deux processus peuvent se recouvrir.
-  - [ ] 41.9f « 1er » pour le premier jour du mois dans les récits (issue
+  - [x] 41.9f « 1er » pour le premier jour du mois dans les récits (issue
     #675). Critères : `dateText` écrit « 1er juillet 1978 », les autres jours
     inchangés ; un récit « Le 1er juillet… » passe la vérification ; le récit
     1978/2, périmé par ce changement, est régénéré par `recits.yml` (≤ 1 $)
-    et à jour dans la même PR.
+    et à jour dans la même PR. Fait : run 47067258735 (2 demandes,
+    0,055 $ ; première rédaction rejetée pour le nom « Juste »).
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur
