@@ -1,0 +1,339 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.347136,
+     43.315007
+    ]
+   },
+   "properties": {
+    "name": [
+     "Pau"
+    ],
+    "toponym": "Pau",
+    "category": [
+     "administratif",
+     "commune"
+    ],
+    "postcode": [
+     "64000"
+    ],
+    "citycode": [
+     "64445"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "extrafields": {
+     "population": "80441",
+     "status": "chef-lieu de département",
+     "cleabs": "COMMUNE_0000000009761350"
+    },
+    "classification": 1,
+    "territory": "METROPOLE",
+    "score": 1,
+    "_type": "poi"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.343106,
+     43.316034
+    ]
+   },
+   "properties": {
+    "label": "Pau",
+    "score": 0.9554399999999998,
+    "id": "64445",
+    "banId": "f6da51a5-0705-4a6b-b317-33ab48de0785",
+    "type": "municipality",
+    "name": "Pau",
+    "postcode": "64000",
+    "citycode": "64445",
+    "x": 428725,
+    "y": 6252063.01,
+    "population": 80441,
+    "city": "Pau",
+    "context": "64, Pyrénées-Atlantiques, Nouvelle-Aquitaine",
+    "importance": 0.50984,
+    "depcode": "64",
+    "municipality": "Pau",
+    "_type": "address"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.365788,
+     43.296765
+    ]
+   },
+   "properties": {
+    "name": [
+     "Pau"
+    ],
+    "toponym": "Pau",
+    "category": [
+     "lieu-dit habité",
+     "zone d'habitation"
+    ],
+    "postcode": [
+     "64000"
+    ],
+    "citycode": [
+     "64445"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "city": [
+     "Pau"
+    ],
+    "extrafields": {
+     "cleabs": "PAIHABIT0000000025135137"
+    },
+    "classification": 7,
+    "territory": "METROPOLE",
+    "score": 0.9454545454545454,
+    "_type": "poi"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.172164,
+     45.561517
+    ]
+   },
+   "properties": {
+    "label": "Pau 73250 Saint-Pierre-d'Albigny",
+    "score": 0.9451918181818182,
+    "type": "locality",
+    "importance": 0.39711,
+    "id": "73270_9vbscz",
+    "banId": "78961163-4837-4c4f-9b08-5eabc3713236",
+    "name": "Pau",
+    "postcode": "73250",
+    "citycode": "73270",
+    "x": 947392.76,
+    "y": 6500749.82,
+    "city": "Saint-Pierre-d'Albigny",
+    "context": "73, Savoie, Auvergne-Rhône-Alpes",
+    "depcode": "73",
+    "locality": "Pau",
+    "_type": "address"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.456606,
+     44.787695
+    ]
+   },
+   "properties": {
+    "label": "Pau 33360 Cénac",
+    "score": 0.94407,
+    "id": "33118_l3j2ie",
+    "banId": "134018a6-d0b7-41c2-b34a-fa420c1d96a8",
+    "name": "Pau",
+    "postcode": "33360",
+    "citycode": "33118",
+    "x": 426676.68,
+    "y": 6415821.97,
+    "city": "Cénac",
+    "context": "33, Gironde, Nouvelle-Aquitaine",
+    "type": "street",
+    "importance": 0.38477,
+    "depcode": "33",
+    "street": "Pau",
+    "_type": "address"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.562924,
+     44.078896
+    ]
+   },
+   "properties": {
+    "label": "Pau 47310 Lamontjoie",
+    "score": 0.9359790909090908,
+    "id": "47133_kdszdq",
+    "banId": "1ad805ef-28cb-41a7-a3b6-024e3fa32577",
+    "name": "Pau",
+    "postcode": "47310",
+    "citycode": "47133",
+    "x": 504832.96,
+    "y": 6334111.29,
+    "city": "Lamontjoie",
+    "context": "47, Lot-et-Garonne, Nouvelle-Aquitaine",
+    "type": "street",
+    "importance": 0.29577,
+    "depcode": "47",
+    "street": "Pau",
+    "_type": "address"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.20761,
+     43.715448
+    ]
+   },
+   "properties": {
+    "label": "Pau 32190 Castillon-Debats",
+    "score": 0.9337427272727272,
+    "type": "locality",
+    "importance": 0.27117,
+    "id": "32088_n0z3f5",
+    "banId": "5cd49435-1655-4a4f-a7b0-1ab13e5e8291",
+    "name": "Pau",
+    "postcode": "32190",
+    "citycode": "32088",
+    "x": 474961.75,
+    "y": 6294692.71,
+    "city": "Castillon-Debats",
+    "context": "32, Gers, Occitanie",
+    "depcode": "32",
+    "locality": "Pau",
+    "_type": "address"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.765658,
+     46.958719
+    ]
+   },
+   "properties": {
+    "name": [
+     "Paulx"
+    ],
+    "toponym": "Paulx",
+    "category": [
+     "administratif",
+     "commune"
+    ],
+    "postcode": [
+     "44270"
+    ],
+    "citycode": [
+     "44119"
+    ],
+    "depcode": [
+     "44"
+    ],
+    "extrafields": {
+     "population": "2054",
+     "status": "",
+     "cleabs": "COMMUNE_0000000009747151"
+    },
+    "classification": 3,
+    "territory": "METROPOLE",
+    "score": 0.8909090909090909,
+    "_type": "poi"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.400425,
+     43.295472
+    ]
+   },
+   "properties": {
+    "name": [
+     "Pau Golf Club"
+    ],
+    "toponym": "Pau Golf Club",
+    "category": [
+     "golf",
+     "zone d'activité ou d'intérêt"
+    ],
+    "postcode": [
+     "64140"
+    ],
+    "citycode": [
+     "64129"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "city": [
+     "Billère"
+    ],
+    "extrafields": {
+     "cleabs": "SURFACTI0000000025032934"
+    },
+    "classification": 4,
+    "territory": "METROPOLE",
+    "score": 0.8818181818181817,
+    "_type": "poi"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.45503,
+     43.335627
+    ]
+   },
+   "properties": {
+    "name": [
+     "Pau-Euralis"
+    ],
+    "toponym": "Pau-Euralis",
+    "category": [
+     "usine",
+     "zone d'activité ou d'intérêt"
+    ],
+    "postcode": [
+     "64230"
+    ],
+    "citycode": [
+     "64335"
+    ],
+    "depcode": [
+     "64"
+    ],
+    "city": [
+     "Lescar"
+    ],
+    "extrafields": {
+     "cleabs": "SURFACTI0000000025033359"
+    },
+    "classification": 4,
+    "territory": "METROPOLE",
+    "score": 0.8818181818181817,
+    "_type": "poi"
+   }
+  }
+ ]
+}
