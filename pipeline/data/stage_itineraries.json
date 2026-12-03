@@ -115605,7 +115605,7 @@
        "label": "Jauche",
        "km": 40,
        "kind": "ville",
-       "note": "imprimé JAUCHE ; aucun km imprimé (graduation 40) ; aucune altitude imprimée ; colonne remesurée ≈ 40,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "note": "imprimé JAUCHE ; aucun km imprimé (graduation 40) ; aucune altitude imprimée ; colonne remesurée ≈ 40,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; point relu par géocodage inverse (audit Mireille du 03/12/2026) : bonne commune",
        "lat": 50.68161,
        "lon": 4.95521,
        "how": "nominatim",
@@ -115757,7 +115757,7 @@
        "label": "Péronnes",
        "km": 180,
        "kind": "ville",
-       "note": "imprimé PERONNES ; profil : aucun km imprimé (graduation 180) ; schéma pavés 5b : nom entre les traits 183 et 178,5, au plus près de 178,5 (km 179,5 mesuré) ; secteur pavé 178–178,5 (schéma 5b) ; Péronnes-lez-Antoing vraisemblablement ; colonne remesurée ≈ 180,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
+       "note": "imprimé PERONNES ; profil : aucun km imprimé (graduation 180) ; schéma pavés 5b : nom entre les traits 183 et 178,5, au plus près de 178,5 (km 179,5 mesuré) ; secteur pavé 178–178,5 (schéma 5b) ; Péronnes-lez-Antoing vraisemblablement ; colonne remesurée ≈ 180,0 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; point relu par géocodage inverse (audit Mireille du 03/12/2026) : bonne commune",
        "lat": 50.55186,
        "lon": 3.45381,
        "how": "nominatim",
@@ -117522,10 +117522,10 @@
        "label": "Col du Buis",
        "km": 90,
        "kind": "col",
-       "note": "392 m imprimés ; aucun km imprimé (graduation 90) ; pas de catégorie visible ; colonne remesurée ≈ 89,9 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
-       "lat": 43.59055,
-       "lon": 3.18228,
-       "how": "nominatim",
+       "note": "392 m imprimés ; aucun km imprimé (graduation 90) ; pas de catégorie visible ; colonne remesurée ≈ 89,9 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; placé sur l'objet « Col du Buis » natural=saddle (378 m au MNT pour 392 imprimés), pas sur la locality homonyme de Soumartre (340 m) ; aucun objet mountain_pass de ce nom (règle 21, audit Mireille du 03/12/2026)",
+       "lat": 43.59193,
+       "lon": 3.17324,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -117663,11 +117663,11 @@
        "confidence": "ok"
       }
      ],
-     "note": "Arrivée à Montpellier au km 189,5 (189,5 ou 189,6) ; « La Paillade, carrefour Z.U.P. » au km 185,5 (point de passage). Hors tolérance (+10,8 % (contrôle du 03/12/2026, règle 4 précisée rejouée), +9,1 % avant ; +11,8 % en voiture, 205,2 km pour 183,5) : Saint-Privat → Montpeyroux 20,7 km routés pour 10 (9,4 à vol d'oiseau), côte des Salces non placée (le hameau des Salces est à 0,8 km de Saint-Privat pour 7 au profil), route réelle vraisemblablement plus directe que celle du routeur (hypothèse) ; La Boissière → Montarnaud 10,1 routés pour 6,5 (4,7 à vol d'oiseau, centres de commune). Montpeyroux → Saint-Jean-de-Fos 3,9 km routés pour 7,5 : km relus sur l'image, détour non situé. La Paillade → Montpellier 5,0 km à vol d'oiseau pour 4 : arrivée au centre (ancre stage_towns), lieu exact de l'arrivée non situé.",
+     "note": "Arrivée à Montpellier au km 189,5 (189,5 ou 189,6) ; « La Paillade, carrefour Z.U.P. » au km 185,5 (point de passage). Hors tolérance (+9,6 % (contrôle du 03/12/2026, règle 4 précisée rejouée), +9,1 % avant : Montels, le col du Buis et La Tour-sur-Orb, désormais placés, allongent le tracé de 0,9 km ; +11,8 % en voiture, 205,2 km pour 183,5) : Saint-Privat → Montpeyroux 20,7 km routés pour 10 (9,4 à vol d'oiseau), côte des Salces non placée (le hameau des Salces est à 0,8 km de Saint-Privat pour 7 au profil), route réelle vraisemblablement plus directe que celle du routeur (hypothèse) ; La Boissière → Montarnaud 10,1 routés pour 6,5 (4,7 à vol d'oiseau, centres de commune). Montpeyroux → Saint-Jean-de-Fos 3,9 km routés pour 7,5 : km relus sur l'image, détour non situé. La Paillade → Montpellier 5,0 km à vol d'oiseau pour 4 : arrivée au centre (ancre stage_towns), lieu exact de l'arrivée non situé.",
      "route_check": {
-      "routed_km": 203.3,
+      "routed_km": 201.2,
       "profile_km": 183.5,
-      "delta_pct": 10.8,
+      "delta_pct": 9.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
@@ -117777,8 +117777,11 @@
        "label": "Carrefour D.5/N.113",
        "km": 110,
        "kind": "lieu-dit",
-       "note": "45 m imprimés ; aucun km imprimé (graduation 110) ; colonne remesurée ≈ 110,2 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; non placé : aucun croisement des deux numéros entre les voisins placés dans la BD TOPO, numéros actuels essayés (règle 21, 03/12/2026)",
-       "confidence": "non-place"
+       "note": "45 m imprimés ; aucun km imprimé (graduation 110) ; colonne remesurée ≈ 110,2 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; placé au croisement D 5 × D 113 (BD TOPO), 46 m au MNT pour 45 imprimés, Mouriès et Miramas compatibles ; la N 113 de 1980 est vraisemblablement devenue la D 113 (hypothèse, audit Mireille du 03/12/2026)",
+       "confidence": "ok",
+       "lat": 43.639697,
+       "lon": 4.914742,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Miramas",
@@ -117831,13 +117834,13 @@
      "circuit_km": 148,
      "note": "Circuit final de Martigues : 1er passage au km 148 (circuit_km, règle 19), 2e passage au km 153 non repris, arrivée au km 158. Départ : Montpellier → Palavas-les-Flots 10,3 km à vol d'oiseau pour 7,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 140.4,
+      "routed_km": 140.6,
       "profile_km": 140.5,
-      "delta_pct": -0.1,
+      "delta_pct": 0.1,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -118695,7 +118698,7 @@
        "label": "Allevard (sortie)",
        "km": 170,
        "kind": "ville",
-       "note": "aucun km imprimé (graduation 170) ; doute : le 168 pourrait être celui de la sortie ; colonne remesurée ≈ 169,9 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; non placé : la sortie d'Allevard n'est pas un lieu localisable, l'entrée d'Allevard porte le km 168 (règle 5, 03/12/2026)",
+       "note": "aucun km imprimé (graduation 170) ; colonne remesurée ≈ 169,9 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; non placé : la sortie d'Allevard n'est pas un lieu localisable, l'entrée d'Allevard porte le km 168 (règle 5, 03/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -118988,7 +118991,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Arrivée à Saint-Étienne au km 136,5 ; « rue du Docteur-Destre » vers le km 129,5 (aucun km imprimé). Départ : Voreppe → La Buisse 4,7 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). La rue du Docteur-Destre est placée à sa graduation (km 130) (contrôle du 03/12/2026, règle 4 précisée rejouée) ; l'étape passe de −3,2 % à +2,7 %. Longueur : 136,5 km au profil, 140 dans stage_towns.",
+     "note": "Arrivée à Saint-Étienne au km 136,5 ; « rue du Docteur-Destre » sans km imprimé, posée sur la graduation 130. Départ : Voreppe → La Buisse 4,7 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). La rue du Docteur-Destre est placée à sa graduation (km 130) (contrôle du 03/12/2026, règle 4 précisée rejouée) ; l'étape passe de −3,2 % à +2,7 %. Longueur : 136,5 km au profil, 140 dans stage_towns.",
      "route_check": {
       "routed_km": 135.6,
       "profile_km": 132,
@@ -119370,7 +119373,7 @@
       }
      ],
      "circuit_km": 200,
-     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 200, 2e vers 203,5 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,6 % ; −3,4 % en voiture, 180,6 km pour 187) : Montereau → Melun 32,6 km routés pour 47, côte de Champagne non placée, Le Châtelet-en-Brie et Fontaine-le-Port au km approché, détour non situé ; Malnoue → Noisy-le-Grand 5,2 routés pour 2 ; Melun → Coubert 16,0 pour 13,5. Malnoue → Noisy-le-Grand et Melun → Coubert : km relus sur l'image, points au lieu-dit et au centre de commune, passages réels non situés.",
+     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 200, 2e vers 203,5 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,4 % (contrôle du 03/12/2026, règle 4 précisée rejouée) ; −3,4 % en voiture avant la reprise, 180,6 km pour 187) : Montereau → Fontaine-le-Port 21,7 km routés pour 32,5 (18,5 à vol d'oiseau), côte de Champagne et Le Châtelet-en-Brie non placés, détour non situé ; Malnoue → Noisy-le-Grand 5,2 routés pour 2 ; Melun → Coubert 16,0 pour 13,5. Malnoue → Noisy-le-Grand et Melun → Coubert : km relus sur l'image, points au lieu-dit et au centre de commune, passages réels non situés.",
      "route_check": {
       "routed_km": 171.2,
       "profile_km": 187,
@@ -119818,7 +119821,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−17,0 % (contrôle du 03/12/2026, règle 4 précisée rejouée), −19,6 % avant ; −12,9 % en voiture, 105,4 km pour 121) : Offenbach → Francfort-Bonames 13,0 km routés pour 22 (Fechenheim désormais placé à sa graduation, côte de Klingenweg non placée) et Wiesbaden → Wiesbaden-Schierstein 6,7 pour 15 (Frauenstein non placé), détours non situés ; Dietzenbach-Steinberg → Offenbach 8,8 km à vol d'oiseau pour 6 ; Kronberg → Schwalbach 6,4 routés pour 9,5. Dietzenbach-Steinberg → Offenbach : la mairie est au même point, km relus sur l'image ; passage vraisemblablement par le sud d'Offenbach plutôt que par son centre (hypothèse).",
+     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−17,0 % (contrôle du 03/12/2026, règle 4 précisée rejouée), −19,6 % avant, quand Fechenheim n'était pas placé ; −12,9 % en voiture avant la reprise, 105,4 km pour 121) : Wiesbaden → Wiesbaden-Schierstein 6,7 pour 15 (Frauenstein non placé), détours non situés ; Dietzenbach-Steinberg → Offenbach 8,8 km à vol d'oiseau pour 6 ; Kronberg → Schwalbach 6,4 routés pour 9,5. Dietzenbach-Steinberg → Offenbach : la mairie est au même point, km relus sur l'image ; passage vraisemblablement par le sud d'Offenbach plutôt que par son centre (hypothèse).",
      "route_check": {
       "routed_km": 100.4,
       "profile_km": 121,
@@ -119916,10 +119919,10 @@
        "label": "Hattersheim",
        "km": 30,
        "kind": "ville",
-       "note": "103 m imprimés ; imprimé HATTERSHEIN (sic) ; aucun km imprimé (graduation 30) ; colonne remesurée ≈ 30,1 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601)",
-       "lat": 50.056,
-       "lon": 8.4819,
-       "how": "nominatim",
+       "note": "103 m imprimés ; imprimé HATTERSHEIN (sic) ; aucun km imprimé (graduation 30) ; colonne remesurée ≈ 30,1 au zoom, aucun km imprimé dessous (03/12/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série de la règle 4 précisée (issue #601) ; placé au bourg de Hattersheim (Mainzer Landstraße, objet town du cache Nominatim), 102 m à EU-DEM pour 103 imprimés ; le premier placement tombait sur la relation de la municipalité, dans le quartier d'Okriftel (règles 6 et 17, audit Mireille du 03/12/2026)",
+       "lat": 50.07233,
+       "lon": 8.48583,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -119977,11 +119980,11 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre par équipes Wiesbaden-Schierstein → Francfort, arrivée à la Kongresshalle (45,8 km imprimés). Hors tolérance (+14,1 % (contrôle du 03/12/2026, règle 4 précisée rejouée), +8,9 % avant ; Hattersheim placé à sa graduation : Hattersheim → Sindlingen 5 km routés pour 3 ; +18,5 % en voiture, 50,7 km pour 42,8) : contre-la-montre par équipes en ville ; Biebrich → Wiesbaden 5,4 km routés pour 3,8, point de Wiesbaden (centre) vraisemblablement plus loin que le passage réel (hypothèse) ; Massenheim (à 0,8 km de la graduation) et Griesheim (incompatible avec Nied au centre du quartier) restent non placés.",
+     "note": "Contre-la-montre par équipes Wiesbaden-Schierstein → Francfort, arrivée à la Kongresshalle (45,8 km imprimés). Hors tolérance (+9,3 % (contrôle du 03/12/2026, règle 4 précisée rejouée), +8,9 % avant ; Hattersheim placé à sa graduation, au bourg ; +18,5 % en voiture, 50,7 km pour 42,8) : contre-la-montre par équipes en ville ; Biebrich → Wiesbaden 5,4 km routés pour 3,8, point de Wiesbaden (centre) vraisemblablement plus loin que le passage réel (hypothèse) ; Massenheim (à 0,8 km de la graduation) et Griesheim (incompatible avec Nied au centre du quartier) restent non placés.",
      "route_check": {
-      "routed_km": 48.8,
+      "routed_km": 46.8,
       "profile_km": 42.8,
-      "delta_pct": 14.1,
+      "delta_pct": 9.3,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
@@ -120318,7 +120321,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Beauvais → Rouen (92 km imprimés). Départ : Beauvais → Lhéraule 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,5 % ; −5,9 % en voiture, 76,2 km pour 81) : Saint-Léger-du-Bourg-Denis → Rouen 6,2 km routés pour 11, arrivée au centre de Rouen (stage_towns), arrivée réelle non située ; côtes Blanche, de Lyons et de Repainville non placées.",
+     "note": "Demi-étape Beauvais → Rouen (92 km imprimés). Départ : Beauvais → Lhéraule 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,2 % (contrôle du 03/12/2026, règle 4 précisée rejouée) ; −5,9 % en voiture, 76,2 km pour 81) : Saint-Léger-du-Bourg-Denis → Rouen 6,2 km routés pour 11, arrivée au centre de Rouen (stage_towns), arrivée réelle non située ; côtes Blanche, de Lyons et de Repainville non placées.",
      "route_check": {
       "routed_km": 74.3,
       "profile_km": 81,

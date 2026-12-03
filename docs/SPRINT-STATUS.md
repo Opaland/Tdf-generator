@@ -2116,15 +2116,19 @@ et côtes traversées avec leur kilomètre.
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
     [ ] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
   - 1980 (03/12) : 32 noms repris, colonnes remesurées au zoom ; 23 sur
-    leur graduation (0 à 0,3 km), dont 19 placés (5 graduations de 5 km
-    des contre-la-montre 11 et 20 comprises) ; non placés avec motif :
-    Griesheim (1b, incompatible avec Nied au centre du quartier), la
-    sortie d'Allevard (18, lieu non localisable) et deux carrefours sans
-    croisement dans la BD TOPO (15, 20) ; 9 noms « près » d'une graduation
-    (0,6 à 3,6 km) restent non placés. Contrôle BRouter sans aller-retour
-    nouveau : 1980/5 rentre dans la tolérance (−8,2 % → −2,5 %), 1980/19 et
-    1980/15 se resserrent, 1980/1b (+8,9 % → +14,1 %) et 1980/14 (+9,1 % →
-    +10,8 %) s'éloignent, cause notée.
+    leur graduation (0 à 0,3 km), dont 20 placés (les 2 graduations de 5 km
+    des contre-la-montre 11 et 20 comprises : Saumont placé, carrefour
+    D.23/D.11 non placé) ; non placés avec motif : Griesheim (1b,
+    incompatible avec Nied au centre du quartier), la sortie d'Allevard (18,
+    lieu non localisable) et le carrefour D.23/D.11 (20, aucune D 23 entre
+    les voisins dans la BD TOPO) ; 9 noms « près » d'une graduation (0,6 à
+    3,6 km) restent non placés. Contrôle BRouter sans aller-retour nouveau :
+    1980/5 rentre dans la tolérance (−8,2 % → −2,5 %), 1980/19, 1980/15 et
+    1980/1a se resserrent, 1980/1b (+8,9 % → +9,3 %) et 1980/14 (+9,1 % →
+    +9,6 %) s'éloignent un peu, cause notée. Audit Mireille : 4 bloquants
+    corrigés (Hattersheim au bourg, carrefour D 5 × D 113 placé, col du Buis
+    sur le col, note de 21) et 7 non bloquants corrigés (notes de 1a, 7b,
+    14, 19, Allevard, Jauche et Péronnes, compte des graduations de 5 km).
   - 1979 (02/12) : 50 noms repris (49 après fusion des étiquettes sur deux
     lignes Loucrup et carrefour D 114 / D 26), 12 placés (dont trois
     carrefours trouvés dans la BD TOPO), plus les deux étiquettes fusionnées
