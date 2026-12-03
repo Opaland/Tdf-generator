@@ -4577,6 +4577,17 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Tourisme » n'est plus un col) ; « administratif » remplacé par la
     catégorie suivante ; tests rendus discriminants. Vérifié dans l'éditeur
     local (Playwright) : six suggestions distinctes pour « Laruns ».
+  - [x] 41.11r Données lisibles par les assistants (issue #686).
+    Critères : `build-site` publie `llms.txt` (ce qu'est le site, licence
+    et attributions d'après NOTICE.md, mention ASO, liste des fichiers de
+    données et de leur rôle, lien vers la méthode) et `data/SCHEMA.md`
+    (champs et unités de chaque fichier, km du profil distingués des km
+    reconstitués, catégorie imprimée distincte de la catégorie calculée),
+    tous deux tirés d'une seule description (`pipeline/siteDocs.js`) ;
+    aucune donnée nouvelle. Test sur le site construit : chaque fichier
+    publié dans `data/` est décrit, et chaque description (hors
+    facultative) a au moins un fichier.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

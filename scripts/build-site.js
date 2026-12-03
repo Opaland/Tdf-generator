@@ -133,6 +133,10 @@ function main() {
     counts: {},
     attributions: ATTRIBUTIONS,
   });
+  // Données lisibles par les assistants (issue #686) : llms.txt et schéma.
+  const { llmsTxt, schemaMd } = require('../pipeline/siteDocs');
+  write('llms.txt', llmsTxt(ATTRIBUTIONS));
+  write('data/SCHEMA.md', schemaMd());
 
   const stages = db
     .prepare(

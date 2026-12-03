@@ -230,3 +230,21 @@ test('404.html : base du site, navigation publique relative, aucun script', () =
   // Récits publiés par édition curée.
   assert.ok(fs.existsSync(path.join(DIST, 'data/recits-1978.json')));
 });
+
+// Issue #686 : llms.txt et data/SCHEMA.md décrivent exactement les fichiers
+// publiés — chacun décrit, chaque description suivie d'un fichier.
+test('llms.txt et data/SCHEMA.md : chaque fichier de données décrit, et réciproquement', () => {
+  const { FICHIERS } = require('../pipeline/siteDocs');
+  const llms = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
+  const schema = fs.readFileSync(path.join(DIST, 'data/SCHEMA.md'), 'utf8');
+  assert.match(llms, /^# ÉtapeForge/);
+  assert.match(llms, /NOTICE\.md/);
+  assert.match(llms, /non affilié à ASO/);
+  const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => f.endsWith('.json'));
+  for (const f of publies) assert.ok(FICHIERS.some((d) => d.motif.test(f)), `${f} publié sans description`);
+  for (const d of FICHIERS) {
+    if (!d.facultatif) assert.ok(publies.some((f) => d.motif.test(f)), `${d.nom} décrit mais absent du site`);
+    assert.ok(llms.includes(`data/${d.nom}`), `${d.nom} absent de llms.txt`);
+    assert.ok(schema.includes(`## ${d.nom}`), `${d.nom} absent du schéma`);
+  }
+});
