@@ -70,7 +70,10 @@ function curatedKeys(year) {
 function dateText(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   if (!m) return null;
-  return `${Number(m[3])} ${MOIS[Number(m[2]) - 1]} ${m[1]}`;
+  // « 1er » pour le premier du mois (#675) : le modèle reprend la forme des
+  // faits, et « Le 1 juillet » n'est pas du français.
+  const jour = Number(m[3]) === 1 ? '1er' : String(Number(m[3]));
+  return `${jour} ${MOIS[Number(m[2]) - 1]} ${m[1]}`;
 }
 
 /** Altitude et catégorie imprimées, lues dans la note du point (format de
@@ -314,9 +317,31 @@ function currentNarrative(year, key, doc = readNarratives()) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
+/** État du récit d'une étape (#672) : 'absent' (jamais rédigé), 'a_jour',
+ * 'perime' (faits changés depuis la rédaction : plus affiché) ou
+ * 'non_curee' (récit stocké d'une étape qui n'a plus de faits). */
+function narrativeState(year, key, doc = readNarratives()) {
+  const n = doc.narratives[String(year)] && doc.narratives[String(year)][String(key)];
+  const facts = stageFacts(year, key);
+  if (!n || typeof n.text !== 'string') return facts ? 'absent' : 'non_curee';
+  if (!facts) return 'non_curee';
+  return factsHash(facts) === n.facts_hash ? 'a_jour' : 'perime';
+}
+
+/** Récits stockés périmés et régénérables : [[année, étape], …]. */
+function staleNarratives(doc = readNarratives()) {
+  const out = [];
+  for (const [year, stages] of Object.entries(doc.narratives)) {
+    for (const key of Object.keys(stages || {})) {
+      if (narrativeState(year, key, doc) === 'perime') out.push([year, key]);
+    }
+  }
+  return out;
+}
+
 module.exports = {
   DEFAULT_MODEL, NARRATIVES_FILE, PRICES, SYSTEM,
   curatedKeys, stageFacts, stageDate, factsHash, numbersIn, verifyNarrative,
-  writeNarrative, costUsd, readNarratives, currentNarrative,
+  writeNarrative, costUsd, readNarratives, currentNarrative, narrativeState, staleNarratives,
   _resetCache: () => { cache = null; },
 };
