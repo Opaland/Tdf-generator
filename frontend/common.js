@@ -401,8 +401,12 @@ const EF = {
     if (!nav) return;
     header.classList.remove('nav-compact');
     const trop = nav.scrollWidth > nav.clientWidth + 1 || header.scrollWidth > header.clientWidth + 1;
+    // Sous 720 px, la nav reste un menu (media query) : ne jamais y fermer
+    // un menu ouvert (relecture adverse : la barre d'adresse mobile, qui
+    // déclenche un resize, refermait le menu tout seul).
+    const menuCss = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 720px)').matches;
     if (trop) header.classList.add('nav-compact');
-    else if (header.classList.contains('nav-open')) {
+    else if (!menuCss && header.classList.contains('nav-open')) {
       header.classList.remove('nav-open');
       header.querySelector('#nav-toggle').setAttribute('aria-expanded', 'false');
     }
@@ -436,8 +440,12 @@ const EF = {
     });
     EF.fitNav(header);
     let pending = false;
+    let largeur = window.innerWidth;
     window.addEventListener('resize', () => {
-      if (pending) return;
+      // Seule la largeur compte : un changement de hauteur (clavier virtuel,
+      // barre d'adresse) ne remet pas la nav en cause.
+      if (window.innerWidth === largeur || pending) return;
+      largeur = window.innerWidth;
       pending = true;
       requestAnimationFrame(() => { pending = false; EF.fitNav(header); });
     });
