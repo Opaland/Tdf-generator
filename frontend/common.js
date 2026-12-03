@@ -91,6 +91,8 @@ const EF = {
     if (p === 'api/status') file = 'data/status.json';
     else if (p === 'api/stages') file = 'data/stages.json';
     else if ((m = p.match(/^api\/stages\/(\d+)(\/export\.json)?$/))) file = `data/stage-${m[1]}.json`;
+    // Récit (#671) : fichier à part, écrit par build-site seulement s'il existe.
+    else if ((m = p.match(/^api\/stages\/(\d+)\/recit$/))) file = `data/recit-${m[1]}.json`;
     else if (p === 'api/editions') file = 'data/editions.json';
     else if ((m = p.match(/^api\/editions\/(\d+)\/mapdata$/))) file = `data/mapdata-${m[1]}.json`;
     else if ((m = p.match(/^api\/editions\/(\d+)$/))) file = `data/edition-${m[1]}.json`;
