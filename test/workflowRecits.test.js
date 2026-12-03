@@ -130,10 +130,19 @@ test('cible « perimes » traduite en --perimes, les autres passées telles quel
   for (const nom of ['Essai à blanc', 'Lancement réel (payant)']) {
     const run = etape(job('rediger'), nom).split(/\n {8}run: \|\n/)[1].replace(/^ {10}/gm, '');
     const cmd = run.replace(/node scripts\/generate-recits\.js "\$@"[^\n]*/, 'printf "%s|" "$@"');
-    const out = (CIBLES) => execFileSync('bash', ['-c', cmd], { env: { PATH: process.env.PATH, CIBLES }, encoding: 'utf8' });
+    const out = (CIBLES, LOT = 'false') => execFileSync('bash', ['-c', cmd], { env: { PATH: process.env.PATH, CIBLES, LOT }, encoding: 'utf8' });
     assert.strictEqual(out('perimes'), '--perimes|', nom);
     assert.strictEqual(out('1978 1979/5'), '1978|1979/5|', nom);
+    // Lot (#674) : --batch seulement si la case est cochée.
+    assert.strictEqual(out('1978', 'true'), '1978|--batch|', nom);
+    assert.strictEqual(out('perimes', 'true'), '--perimes|--batch|', nom);
+    assert.strictEqual(out('1978', 'vrai'), '1978|', nom);
   }
+});
+
+test('lot : case à cocher, décochée par défaut, passée par l’environnement (#674)', () => {
+  assert.match(CODE, /\n {6}lot:\n {8}description: [^\n]*\n {8}type: boolean\n {8}default: false\n/);
+  assert.match(job('rediger'), /\n {6}LOT: \$\{\{ inputs\.lot \}\}\n/);
 });
 
 test('le plafond de dépense est passé aux deux lancements', () => {

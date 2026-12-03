@@ -167,6 +167,124 @@ async function rediger(client, { params, messages, verifier, relance, cout = () 
 
 // --- Garde contre l'abus --------------------------------------------------
 
+/** Remise de l'API Message Batches : moitié prix (#674). */
+const REMISE_LOT = 0.5;
+/** Paramètres refusés dans une demande de lot (fallbacks, stream) ou
+ * propres au client beta (betas) : retirés. */
+const HORS_LOT = ['fallbacks', 'betas', 'stream'];
+
+/**
+ * Rédige des textes vérifiés par l'API Message Batches (#674) : moitié prix,
+ * même vérification que rediger(). Un texte rejeté repart, avec ses écarts,
+ * dans le lot suivant (`tours` lots au plus, 2 par défaut).
+ * @param client  client du SDK (ou double) exposant messages.batches
+ * @param o.demandes  [{ id, messages, verifier }] — un vérificateur par demande
+ * @param o.params    paramètres communs, sans `messages`
+ * @param o.relance   (ecarts) => texte de la seconde demande
+ * @param o.cout      (usage) => dollars au tarif standard (la remise est appliquée ici)
+ * @param o.budget    Budget facultatif, vérifié avant chaque lot sur son coût maximal
+ * Rend { [id]: { ok: true, text, model, usage, cost_usd, attempts, rejets }
+ *            | { ok: false, code, motif, usage, cost_usd, attempts, rejets } }.
+ * code : UNVERIFIED, REFUSAL, BUDGET, DELAI, absent, errored, expired, canceled.
+ */
+async function redigerLot(client, {
+  demandes, params, relance, cout = () => null, budget = null, tours = 2,
+  intervalleMs = 60 * 1000, delaiMaxMs = 5 * 60 * 60 * 1000,
+  attendre = (ms) => new Promise((r) => setTimeout(r, ms)), maintenant = () => Date.now(),
+} = {}) {
+  if (!Array.isArray(demandes) || demandes.some((d) => !d || typeof d.verifier !== 'function')) {
+    throw erreur('HARNAIS', 'harnais : redigerLot() exige un vérificateur par demande');
+  }
+  if (typeof relance !== 'function') throw erreur('HARNAIS', 'harnais : redigerLot() exige une relance');
+  const api = client && client.messages && client.messages.batches;
+  if (!api || ['create', 'retrieve', 'results', 'cancel'].some((f) => typeof api[f] !== 'function')) {
+    throw erreur('HARNAIS', 'harnais : client Claude sans API de lots');
+  }
+  const p = { ...params };
+  for (const k of HORS_LOT) delete p[k];
+  const coutLot = (u) => {
+    const c = cout(u);
+    return c == null ? null : Math.round(c * REMISE_LOT * 1e5) / 1e5;
+  };
+  const etats = demandes.map((d) => ({ d, fil: d.messages.slice(), usage: { input_tokens: 0, output_tokens: 0 }, rejets: [], attempts: 0 }));
+  const res = {};
+  const finir = (e, extra) => {
+    res[e.d.id] = { ...extra, usage: e.usage, cost_usd: coutLot(e.usage), attempts: e.attempts, rejets: e.rejets };
+  };
+  for (let tour = 1; tour <= tours; tour++) {
+    const lot = etats.filter((e) => !(e.d.id in res));
+    if (!lot.length) break;
+    if (budget) {
+      try {
+        budget.verifier(lot.reduce((t, e) => t + coutLot({ input_tokens: jetonsEstimes(p, e.fil), output_tokens: p.max_tokens || 0 }), 0));
+      } catch (err) {
+        for (const e of lot) finir(e, { ok: false, code: 'BUDGET', motif: err.message });
+        break;
+      }
+    }
+    // custom_id : l'API n'accepte que [a-zA-Z0-9_-] — l'index, pas l'id.
+    const parId = new Map(lot.map((e, i) => [`r${i}`, e]));
+    const cree = await api.create({ requests: [...parId].map(([cid, e]) => ({ custom_id: cid, params: { ...p, messages: e.fil } })) });
+    for (const e of lot) e.attempts++;
+    const debut = maintenant();
+    let fini = false;
+    for (;;) {
+      const b = await api.retrieve(cree.id);
+      if (b.processing_status === 'ended') { fini = true; break; }
+      if (maintenant() - debut > delaiMaxMs) break;
+      await attendre(intervalleMs);
+    }
+    if (!fini) {
+      await api.cancel(cree.id);
+      for (const e of lot) finir(e, { ok: false, code: 'DELAI', motif: `lot ${cree.id} non terminé après ${Math.round(delaiMaxMs / 60000)} min : annulé` });
+      break;
+    }
+    const vus = new Set();
+    for await (const r of await api.results(cree.id)) {
+      const e = parId.get(r.custom_id);
+      if (!e) continue;
+      vus.add(r.custom_id);
+      const type = r.result && r.result.type;
+      if (type !== 'succeeded') {
+        finir(e, { ok: false, code: type || 'errored', motif: `demande ${type || 'en erreur'} dans le lot` });
+        continue;
+      }
+      const m = r.result.message;
+      const u = { input_tokens: (m.usage && m.usage.input_tokens) || 0, output_tokens: (m.usage && m.usage.output_tokens) || 0 };
+      e.usage.input_tokens += u.input_tokens;
+      e.usage.output_tokens += u.output_tokens;
+      if (budget) {
+        try { budget.debiter(coutLot(u)); } catch { /* coût inconnu : refusé avant le lot par verifier() */ }
+      }
+      if (m.stop_reason === 'refusal') {
+        finir(e, { ok: false, code: 'REFUSAL', motif: 'refus du modèle' });
+        continue;
+      }
+      const text = texteDe(m.content);
+      const v = e.d.verifier(text) || { ok: false, ecarts: ['vérificateur sans verdict'] };
+      if (v.ok === true && text && m.stop_reason !== 'max_tokens') {
+        finir(e, { ok: true, text, model: m.model || p.model });
+        continue;
+      }
+      const ecarts = Array.isArray(v.ecarts) && v.ecarts.length ? v.ecarts : [m.stop_reason === 'max_tokens' ? 'texte tronqué' : 'texte vide'];
+      e.rejets.push(ecarts);
+      if (tour === tours) {
+        finir(e, { ok: false, code: 'UNVERIFIED', motif: `texte non vérifié après ${tours} demandes : ${ecarts.join(', ')}` });
+      } else {
+        e.fil.push({ role: 'assistant', content: m.content });
+        e.fil.push({ role: 'user', content: relance(ecarts) });
+      }
+    }
+    for (const [cid, e] of parId) {
+      if (!vus.has(cid)) finir(e, { ok: false, code: 'absent', motif: 'demande absente des résultats du lot' });
+    }
+  }
+  // Ordre de sortie : celui des demandes.
+  const out = {};
+  for (const d of demandes) out[d.id] = res[d.id];
+  return out;
+}
+
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -320,4 +438,4 @@ class Garde {
   }
 }
 
-module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, Budget, Garde, clientReel, rediger, sousTest, texteDe };
+module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, Budget, Garde, clientReel, rediger, redigerLot, REMISE_LOT, sousTest, texteDe };

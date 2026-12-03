@@ -266,30 +266,36 @@ function costUsd(model, usage) {
  * double de test exposant beta.messages.create). Rend { text, model,
  * usage, cost_usd, attempts } si le texte passe la vérification, sinon
  * lève une erreur `code: 'UNVERIFIED'` (ou 'REFUSAL'). */
+/** Demande de récit d'une étape, commune à l'appel direct et au lot (#674) :
+ * paramètres, message des faits, vérificateur et relance. */
+function narrativeRequest(facts, { model = DEFAULT_MODEL, effort = 'medium' } = {}) {
+  return {
+    params: {
+      model,
+      max_tokens: 16000,
+      system: SYSTEM,
+      output_config: { effort },
+      // Repli côté serveur sur un refus de classifieur (sinon la demande
+      // s'arrête) : forme « default », sans liste de modèles à entretenir.
+      // Retiré par la passerelle dans un lot, qui ne l'accepte pas.
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+    },
+    messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
+    verifier: (text) => {
+      const v = verifyNarrative(text, facts);
+      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
+    },
+    relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris le récit entier sans eux, en respectant toutes les règles.`,
+  };
+}
+
 async function writeNarrative(client, facts, { model = DEFAULT_MODEL, effort = 'medium', budget = null } = {}) {
   // Passerelle unique (harnais, AGENTS.md règle 17) : vérification
   // obligatoire, seconde demande avec les écarts, motifs de rejet rendus.
+  const d = narrativeRequest(facts, { model, effort });
   try {
-    return await claude.rediger(client, {
-      params: {
-        model,
-        max_tokens: 16000,
-        system: SYSTEM,
-        output_config: { effort },
-        // Repli côté serveur sur un refus de classifieur (sinon la demande
-        // s'arrête) : forme « default », sans liste de modèles à entretenir.
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
-      },
-      messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
-      verifier: (text) => {
-        const v = verifyNarrative(text, facts);
-        return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
-      },
-      relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris le récit entier sans eux, en respectant toutes les règles.`,
-      cout: (usage) => costUsd(model, usage),
-      budget,
-    });
+    return await claude.rediger(client, { ...d, cout: (usage) => costUsd(model, usage), budget });
   } catch (err) {
     if (err.code === 'UNVERIFIED') err.message = err.message.replace('texte non vérifié', 'récit non vérifié');
     throw err;
@@ -342,6 +348,6 @@ function staleNarratives(doc = readNarratives()) {
 module.exports = {
   DEFAULT_MODEL, NARRATIVES_FILE, PRICES, SYSTEM,
   curatedKeys, stageFacts, stageDate, factsHash, numbersIn, verifyNarrative,
-  writeNarrative, costUsd, readNarratives, currentNarrative, narrativeState, staleNarratives,
+  narrativeRequest, writeNarrative, costUsd, readNarratives, currentNarrative, narrativeState, staleNarratives,
   _resetCache: () => { cache = null; },
 };

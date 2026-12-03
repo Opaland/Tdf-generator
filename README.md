@@ -218,6 +218,7 @@ faits :
 ```bash
 node scripts/generate-recits.js 1978 --dry-run      # faits et coût estimé (fourchette calibrée sur 1978), aucun appel
 node scripts/generate-recits.js --perimes --dry-run   # bilan : périmés, absents, à jour ; seulement les périmés
+node scripts/generate-recits.js 1978 --batch --dry-run  # estimation au tarif des lots (API Message Batches, moitié prix)
 ETAPEFORGE_CLAUDE_REEL=1 ANTHROPIC_API_KEY=… node scripts/generate-recits.js 1978/14 --limit 10 --plafond 2
 ```
 

@@ -4176,6 +4176,15 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     - Deux mutants survivaient.
     9 mutations rejouées, toutes tuées. Limite documentée : deux débits
     strictement simultanés de deux processus peuvent se recouvrir.
+  - [x] 41.9j Mode lot (API Message Batches, moitié prix) pour les récits
+    (issue #674). Critères : `claude.redigerLot` dans la passerelle
+    (soumission, suivi, récupération, délai maximal avec annulation) ; même
+    vérificateur que l'appel direct, rejet renvoyé avec ses écarts dans un
+    second lot ; plafond vérifié avant chaque lot sur son coût maximal,
+    dépense débitée à moitié prix ; `generate-recits.js --batch` (essai à
+    blanc au tarif des lots) ; case « lot » dans `recits.yml`, décochée par
+    défaut ; tests avec un double de lots, aucune attente réelle. Aucun
+    lancement réel : le lot complet (41.9c) attend la décision de Cédric.
   - [x] 41.9g Récits périmés repérés et régénérés (issue #672). Critères :
     `generate-recits.js --perimes` ne rédige que les récits stockés dont les
     faits ont changé (sans cible : tout le fichier) ; chaque lancement finit
