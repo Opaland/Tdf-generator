@@ -4291,6 +4291,25 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     1670 m imprimés pour le Télégraphe de 1964 à 1974 (1570 m ailleurs).
     Lot des 232 autres cols : en attente de décision (≈ 15 $ au coût
     mesuré, ≈ 7,5 $ par lot).
+  - [ ] 41.9m Comparaison d'une édition à la précédente, partie 1 sans LLM
+    (issue #680). Critères (déclarés le 03/12/2026, avant le code) :
+    `comparaison(année)` dans `pipeline/textes.js` — édition précédente du
+    Tour (années sans Tour sautées), les deux curées, sinon null ;
+    villes-étapes et cols (noms sans précision entre parenthèses) nouveaux,
+    absents et communs, décomptes ; étendue de chaque transcription
+    (étapes transcrites sur étapes au programme) ; servie avec les récits
+    (`/api/recits/:année`, `data/recits-<année>.json`, décrite dans
+    `data/SCHEMA.md`) ; section « Par rapport à <année> » sur
+    `edition.html`, HTML échappé, transcription partielle signalée. La
+    partie 2 (texte rédigé par Claude à partir de ces seules différences)
+    suit, avec son échantillon de 10 paires. Relecture adverse : variantes
+    de graphie d'un même lieu (« Col du Soulor » / « Col de Soulor »,
+    « Alpe d'Huez » / « L'Alpe d'Huez » : au moins 19 paires) comptées
+    nouvelles et absentes → clé de comparaison sans articles ni
+    ponctuation, testée sur toutes les éditions ; avertissement de
+    transcription partielle qui ne parlait que des « absents » → par année,
+    « nouveau » si la précédente est partielle, « absent » si la courante
+    l'est ; nombres échappés.
   - [ ] 41.9n « Le Tour chez moi », texte par commune (issue #679).
     Critères (déclarés le 03/12/2026, avant le code) : type `commune`
     dans `pipeline/textes.js` — identifiant de lieu stable (nom en ASCII,
@@ -4359,6 +4378,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   accepté par le lien (refusé, testé) ; attributions communes à toutes
   les pages (dit dans NOTICE) ; test d'image contournable (remplacé par
   la liste blanche) ; commentaire déplacé.
+- [ ] 41.12 Serveur MCP local (issue #687). Critères (déclarés le
+  03/12/2026, avant le code) : `scripts/mcp-server.js`, `npm run mcp`,
+  JSON-RPC 2.0 sur stdio sans dépendance (initialize, ping, tools/list,
+  tools/call ; notification sans réponse ; erreurs -32700/-32600/-32601/
+  -32602) ; outils `chercher_commune`, `etapes_edition`, `passages_col`
+  (filtre par années), `fiche_etape`, en lecture seule des itinéraires
+  curés, chaque réponse avec sa source ; entrées validées, erreur d'outil
+  et jamais d'exception (règle 8) ; test de chaque outil et d'une session
+  stdio complète dans un processus au réseau interdit ; installation
+  documentée dans le README (Claude Code, Claude Desktop) ; rien publié
+  sur un registre.
+  Relecture adverse : réponses de 47 à 187 ko (texte indenté en double
+  du contenu structuré, passages sans plafond) → JSON compact, 60
+  passages au plus par lieu avec le total et `passages_tronques`,
+  `tronque` au-delà de 20 lieux ; recherche par préfixe (« Pau » trouvait
+  Paulhac) → mots entiers ; champs en trop, nom d'outil non textuel,
+  identifiant de requête null ou objet, plage d'années inversée → refusés.
 - [ ] 41.3 Reprises sans décision produit, applicables dans tous les cas
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget

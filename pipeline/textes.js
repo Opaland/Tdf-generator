@@ -216,6 +216,60 @@ function editionFacts(year) {
   return facts;
 }
 
+// --- Comparaison avec l'édition précédente (#680, partie 1 : sans LLM) ----
+
+/** Édition du Tour qui précède `year` (les années sans Tour sautées). */
+function editionPrecedente(year) {
+  let y = Number(year) - 1;
+  while (editionPagesNoTour.has(y)) y--;
+  return y;
+}
+const editionPagesNoTour = new Set(require('./editionPages').NO_TOUR);
+
+/** Clé de comparaison d'un lieu : celle de `base`, ponctuation en espaces,
+ * articles et prépositions ignorés (relecture adverse : « Col du Soulor »
+ * et « Col de Soulor », « Alpe d'Huez » et « L'Alpe d'Huez » passaient pour
+ * deux lieux). `base` reste inchangée : elle entre dans les faits hachés
+ * des récits d'édition. */
+const MOTS_VIDES_LIEU = new Set(['de', 'du', 'des', 'd', 'la', 'le', 'les', 'l']);
+const cleLieu = (v) => base(v).split(/[^a-z0-9]+/).filter((w) => w && !MOTS_VIDES_LIEU.has(w)).join(' ');
+
+/** Différences calculées entre une édition curée et la précédente, si elle
+ * est curée aussi : villes-étapes et cols (noms sans précision entre
+ * parenthèses), décomptes. Chaque côté porte l'étendue de sa transcription
+ * (étapes transcrites sur étapes au programme) : une ville « absente » peut
+ * être dans une étape non transcrite. null sinon. */
+function comparaison(year) {
+  const y = String(year);
+  const prec = String(editionPrecedente(y));
+  if (!recits.curatedKeys(y).length || !recits.curatedKeys(prec).length) return null;
+  const cote = (yy) => {
+    const d = decompte(yy);
+    const villes = [...new Map(villesEtapes(yy).reverse().map((v) => [cleLieu(v), v])).values()].reverse();
+    const cols = [...new Map(colsEdition(yy).reverse().map((c) => [cleLieu(c.nom), c.nom])).values()].reverse();
+    return {
+      edition: Number(yy),
+      etapes_numerotees_transcrites: d.transcrites,
+      etapes_numerotees_au_programme: d.programme || null,
+      transcription_complete: !!d.programme && d.transcrites >= d.programme,
+      villes, cols,
+    };
+  };
+  const a = cote(prec);
+  const b = cote(y);
+  const moins = (x, ySet) => { const s = new Set(ySet.map(cleLieu)); return x.filter((v) => !s.has(cleLieu(v))); };
+  return {
+    edition: b.edition,
+    precedente: a.edition,
+    transcriptions: {
+      [a.edition]: { etapes_numerotees_transcrites: a.etapes_numerotees_transcrites, etapes_numerotees_au_programme: a.etapes_numerotees_au_programme, complete: a.transcription_complete },
+      [b.edition]: { etapes_numerotees_transcrites: b.etapes_numerotees_transcrites, etapes_numerotees_au_programme: b.etapes_numerotees_au_programme, complete: b.transcription_complete },
+    },
+    villes_etapes: { nombre: b.villes.length, nombre_precedente: a.villes.length, nouvelles: moins(b.villes, a.villes), absentes: moins(a.villes, b.villes), communes: b.villes.length - moins(b.villes, a.villes).length },
+    cols: { nombre: b.cols.length, nombre_precedente: a.cols.length, nouveaux: moins(b.cols, a.cols), absents: moins(a.cols, b.cols), communs: b.cols.length - moins(b.cols, a.cols).length },
+  };
+}
+
 const SYSTEM_EDITION = `Tu rédiges, en français, la présentation d'une édition du Tour de France pour un site d'histoire du Tour.
 Tu reçois les FAITS de l'édition en JSON : ce sont les seules informations dont tu disposes.
 Règles strictes :
@@ -616,4 +670,4 @@ function texteCourant(type, cle, doc = lireDoc(type)) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
-module.exports = { communes, communesEligibles, communeFacts, communesAvecTexte, requeteCommune, verifierCommune, SYSTEM_COMMUNE, EDITIONS_MIN_COMMUNE, TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
+module.exports = { comparaison, editionPrecedente, cleLieu, communes, communesEligibles, communeFacts, communesAvecTexte, requeteCommune, verifierCommune, SYSTEM_COMMUNE, EDITIONS_MIN_COMMUNE, TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
