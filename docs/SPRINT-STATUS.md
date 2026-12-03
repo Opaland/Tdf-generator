@@ -4593,6 +4593,19 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     (« Recherche de l'étape la plus proche… ») ; coordonnées jamais
     données pour une trace importée, même avec des points de passage
     (domicile possible, test d'API).
+  - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
+    #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
+    étape publiée, depuis le même export masqué que sa fiche (zones de
+    confidentialité : aucun point dans une zone, testé) ; tracé simplifié
+    par Douglas-Peucker à 10 m (écart au tracé routé ≤ 10 m, testé), le
+    nombre de points gardés et la variation de longueur écrits dans les
+    métadonnées, avec l'édition, la source de la liste des étapes et
+    l'écart à la distance officielle (« reconstitution, pas le parcours
+    d'époque ») ; la fiche statique affiche « Télécharger le GPX ». Export
+    local inchangé hors métadonnées. Taille : ≈ 45 Ko par étape sur la
+    démo hors ligne (7 étapes, 291 Ko) ; budget du site complet à relever
+    au prochain déploiement « full » (`du -sh dist` de pages.yml).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

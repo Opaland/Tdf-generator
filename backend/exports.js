@@ -149,8 +149,53 @@ function gpxTrackPoints(full) {
   return out;
 }
 
-/** GPX 1.1 du tracé routé (altitude interpolée sur l'altimétrie brute). */
-function stageToGpx(full) {
+/**
+ * Simplification de Douglas-Peucker (issue #684, GPX du site public) :
+ * garde les points qui s'écartent de plus de `tolM` mètres de la corde,
+ * en projection locale équirectangulaire. Écart horizontal au tracé
+ * d'origine ≤ tolM par construction ; premier et dernier points gardés.
+ */
+function simplifier(points, tolM) {
+  if (!(tolM > 0) || points.length < 3) return points.slice();
+  const lat0 = (points[0].lat * Math.PI) / 180;
+  // Même rayon terrestre que haversine (6371 km) : l'écart garanti se
+  // mesure dans la même unité que les distances du pipeline.
+  const mDeg = (Math.PI / 180) * 6371000;
+  const xy = points.map((p) => [p.lon * mDeg * Math.cos(lat0), p.lat * mDeg]);
+  const garde = new Uint8Array(points.length);
+  garde[0] = 1;
+  garde[points.length - 1] = 1;
+  const pile = [[0, points.length - 1]];
+  while (pile.length) {
+    const [a, b] = pile.pop();
+    const [ax, ay] = xy[a];
+    const [bx, by] = xy[b];
+    const dx = bx - ax;
+    const dy = by - ay;
+    const l2 = dx * dx + dy * dy;
+    let max = -1;
+    let k = -1;
+    for (let i = a + 1; i < b; i++) {
+      const t = l2 > 0 ? Math.max(0, Math.min(1, ((xy[i][0] - ax) * dx + (xy[i][1] - ay) * dy) / l2)) : 0;
+      const d = Math.hypot(xy[i][0] - (ax + t * dx), xy[i][1] - (ay + t * dy));
+      if (d > max) { max = d; k = i; }
+    }
+    if (max > tolM) { garde[k] = 1; pile.push([a, k], [k, b]); }
+  }
+  return points.filter((_, i) => garde[i]);
+}
+
+/** Longueur d'une suite de points {lat, lon}, en mètres. */
+function longueurM(points) {
+  let m = 0;
+  for (let i = 1; i < points.length; i++) m += haversine(points[i - 1], points[i]);
+  return m;
+}
+
+/** GPX 1.1 du tracé routé (altitude interpolée sur l'altimétrie brute).
+ * `opts.simplifierM` : tracé simplifié (site public, issue #684), l'écart
+ * introduit écrit dans les métadonnées. */
+function stageToGpx(full, opts = {}) {
   const { stage, samples, waypoints, climbs } = full;
   // Sommets des côtes détectées inclus comme waypoints nommés (catégorie + pente).
   const climbWpts = (climbs || [])
@@ -181,7 +226,26 @@ function stageToGpx(full) {
     })
     .concat(climbWpts ? [climbWpts] : [])
     .join('\n');
-  const pts = gpxTrackPoints(full)
+  const tous = gpxTrackPoints(full);
+  const gardes = opts.simplifierM ? simplifier(tous, opts.simplifierM) : tous;
+  // Métadonnées (issue #684) : édition, étape, source, écart à la distance
+  // officielle ; reconstitution, pas le parcours d'époque.
+  const ed = full.edition || {};
+  const delta = Number(stage.official_distance_km) > 0 && Number(stage.generated_distance_km) > 0
+    ? ((stage.generated_distance_km - stage.official_distance_km) / stage.official_distance_km) * 100 : null;
+  const fr = (n, d = 1) => Number(n).toFixed(d).replace('.', ',');
+  const lignes = [];
+  if (ed.name) lignes.push(`Édition : ${ed.name}${ed.year ? ` (${ed.year})` : ''}.`);
+  lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque) : ${fr(stage.generated_distance_km || 0)} km${delta != null ? `, écart à la distance officielle (${fr(stage.official_distance_km)} km) : ${delta >= 0 ? '+' : ''}${fr(delta)} %` : ''}.`);
+  if (gardes.length !== tous.length) {
+    const l0 = longueurM(tous);
+    const l1 = longueurM(gardes);
+    lignes.push(`Tracé simplifié pour le téléchargement : ${gardes.length} points sur ${tous.length}, écart au tracé routé de ${opts.simplifierM} m au plus, longueur ${l0 > 0 ? `${fr(((l1 - l0) / l0) * 100, 2)} %` : 'inchangée'}.`);
+  }
+  let src = ed.source;
+  try { if (typeof src === 'string') src = JSON.parse(src); } catch { src = null; }
+  if (src && typeof src.liste_etapes === 'string') lignes.push(`Liste des étapes : ${src.liste_etapes}.`);
+  const pts = gardes
     .map(
       (p) =>
         // <ele> omis sur un trou de couverture altimétrique (règle 10) : un
@@ -193,7 +257,7 @@ function stageToGpx(full) {
 <gpx version="1.1" creator="ÉtapeForge" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
     <name>${esc(stage.name)}</name>
-    <desc>Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</desc>
+    <desc>${esc(lignes.join(' '))} Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</desc>
   </metadata>
 ${wpts}
   <trk>
@@ -883,4 +947,4 @@ function standaloneCsp(html) {
   ].join('; ');
 }
 
-module.exports = { standaloneCsp, loadExportable, esc, stageToGpx, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS };
+module.exports = { standaloneCsp, loadExportable, esc, stageToGpx, simplifier, longueurM, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS };
