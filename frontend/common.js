@@ -165,6 +165,17 @@ const EF = {
     }
   },
 
+  /** Records du catalogue des cols (issue #699) : une montée de plus de
+   * 20 % de moyenne sur plus de 3 km est une erreur d'altimétrie (« Côte de
+   * Chamonix-Mont-Blanc » à 3756 m, 30,6 %) — exclue des records, comptée. */
+  recordsCols(rows) {
+    const aberrante = (c) => c.avg_gradient > 20 && c.length_km > 3;
+    const exclues = rows.filter(aberrante);
+    const ok = rows.filter((c) => !aberrante(c));
+    const max = (k) => (ok.length ? ok.reduce((a, c) => (c[k] > a[k] ? c : a)) : null);
+    return { highest: max('summit_ele_m'), steepest: max('avg_gradient'), longest: max('length_km'), exclues };
+  },
+
   esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

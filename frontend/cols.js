@@ -21,9 +21,7 @@ function filtered() {
 function renderStats(rows) {
   const byCat = {};
   for (const c of rows) byCat[c.category] = (byCat[c.category] || 0) + 1;
-  const highest = rows[0] ? rows.reduce((a, c) => (c.summit_ele_m > a.summit_ele_m ? c : a)) : null;
-  const steepest = rows[0] ? rows.reduce((a, c) => (c.avg_gradient > a.avg_gradient ? c : a)) : null;
-  const longest = rows[0] ? rows.reduce((a, c) => (c.length_km > a.length_km ? c : a)) : null;
+  const { highest, steepest, longest, exclues } = EF.recordsCols(rows);
   const tiles = [
     { v: rows.length, l: 'côtes détectées' },
     {
@@ -36,7 +34,11 @@ function renderStats(rows) {
   ];
   document.getElementById('cols-stats').innerHTML = tiles
     .map((t) => `<div class="stat"><div class="v">${t.v}</div><div class="l">${EF.esc(t.l)}</div></div>`)
-    .join('');
+    .join('') +
+    (exclues.length
+      ? `<p class="meta-line">Records calculés sans ${exclues.length} montée${exclues.length > 1 ? 's' : ''} à l'altimétrie douteuse ` +
+        `(plus de 20 % de moyenne sur plus de 3 km : ${exclues.slice(0, 3).map((c) => EF.esc(c.name)).join(', ')}${exclues.length > 3 ? '…' : ''}).</p>`
+      : '');
 }
 
 function render() {

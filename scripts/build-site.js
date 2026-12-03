@@ -20,6 +20,7 @@ const { copyDir, removeSync } = require('../pipeline/fsPortable');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
 const { jsonPublic } = require('../pipeline/textePublic');
+const { choisirVitrine } = require('../pipeline/vitrine');
 const { stageKey } = require('../backend/routes/recits');
 const { currentNarrative } = require('../pipeline/recits');
 
@@ -242,7 +243,10 @@ function main() {
   copyDir(path.join(ROOT, 'docs', 'captures'), path.join(DIST, 'captures'));
 
   // --- 3. Page d'accueil (hub de la démo) --------------------------------------
-  const demoStage = stages.find((s) => /hautacam/i.test(s.name)) || stages[0];
+  // Vitrine (issue #699) : seulement une étape dont le tracé arrive au lieu
+  // nommé ; sinon, pas de vitrine plutôt qu'une fausse.
+  const vitrine = choisirVitrine(stages.map((s) => exportOf(s.id)), /hautacam/i);
+  const demoStage = vitrine ? vitrine.stage : null;
   const captures = fs.readdirSync(path.join(DIST, 'captures')).sort();
   // Amorces en fichiers, pas en scripts en ligne : la CSP du site les
   // refuserait (story 42.4).
