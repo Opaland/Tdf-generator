@@ -7,7 +7,7 @@
 const { getDb } = require('../db');
 const { stageLabels } = require('../../pipeline/placeSearch');
 const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
-const { texteCourant } = require('../../pipeline/textes');
+const { texteCourant, comparaison } = require('../../pipeline/textes');
 
 /** Année et libellé (« 14 », « 12a ») d'une étape historique importée
  * d'une édition masculine, ou null. Une édition créée à la main (sans
@@ -42,7 +42,8 @@ function recitsDeLAnnee(year) {
 /** Récits d'étape de l'année et récit de l'édition (issue #677), à jour
  * seulement — la forme lue par edition.html, en local comme en statique. */
 function recitsEtEdition(year) {
-  return { recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)) };
+  // Différences calculées avec l'édition précédente curée (issue #680).
+  return { recits: recitsDeLAnnee(year), edition: texteCourant('edition', String(year)), comparaison: comparaison(year) };
 }
 
 module.exports = function registerRecits(app) {

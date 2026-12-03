@@ -38,8 +38,8 @@ const FICHIERS = [
   {
     nom: 'recits-<année>.json', motif: /^recits-\d{4}\.json$/,
     role: 'Récits d’étape et présentation d’une édition rédigés par Claude, un modèle d’IA, à partir des seuls faits transcrits, avec un contrôle automatique aux limites documentées (chaque nombre doit être un fait de même nature, chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu).',
-    champs: '`{ recits: { "<étape>": { text, model, generated_at } }, edition: { text, model, generated_at } | null }` — `edition` : présentation de l’édition (issue #677), même origine et même contrôle ; seulement les textes dont les faits n’ont pas changé depuis la rédaction ; `{}` et null sans texte.',
-    cles: { racine: ['recits', 'edition'] },
+    champs: '`{ recits: { "<étape>": { text, model, generated_at } }, edition: { text, model, generated_at } | null }` — `edition` : présentation de l’édition (issue #677), même origine et même contrôle ; seulement les textes dont les faits n’ont pas changé depuis la rédaction ; `{}` et null sans texte ; `comparaison` : différences calculées (sans rédaction) avec l’édition précédente si elle est transcrite (issue #680) — `{ edition, precedente, transcriptions: { "<année>": { etapes_numerotees_transcrites, etapes_numerotees_au_programme, complete } }, villes_etapes: { nombre, nombre_precedente, nouvelles, absentes, communes }, cols: { nombre, nombre_precedente, nouveaux, absents, communs } } | null`.',
+    cles: { racine: ['recits', 'edition', 'comparaison'] },
   },
   {
     nom: 'recit-<id>.json', motif: /^recit-\d+\.json$/, facultatif: true,

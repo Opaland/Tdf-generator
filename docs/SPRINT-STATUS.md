@@ -4260,6 +4260,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     factuels, transcriptions partielles signalées, rien d'inventé repéré ;
     199 à 255 mots. Lot complet : en attente de décision (67 éditions,
     ≈ 5 $ au coût mesuré).
+  - [ ] 41.9m Comparaison d'une édition à la précédente, partie 1 sans LLM
+    (issue #680). Critères (déclarés le 03/12/2026, avant le code) :
+    `comparaison(année)` dans `pipeline/textes.js` — édition précédente du
+    Tour (années sans Tour sautées), les deux curées, sinon null ;
+    villes-étapes et cols (noms sans précision entre parenthèses) nouveaux,
+    absents et communs, décomptes ; étendue de chaque transcription
+    (étapes transcrites sur étapes au programme) ; servie avec les récits
+    (`/api/recits/:année`, `data/recits-<année>.json`, décrite dans
+    `data/SCHEMA.md`) ; section « Par rapport à <année> » sur
+    `edition.html`, HTML échappé, transcription partielle signalée. La
+    partie 2 (texte rédigé par Claude à partir de ces seules différences)
+    suit, avec son échantillon de 10 paires.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

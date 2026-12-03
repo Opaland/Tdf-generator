@@ -64,6 +64,30 @@ const EFEdition = {
 
   /** Récit de l'édition (issue #677), même règle que celui d'une étape :
    * texte seul, avertissement, section masquée sans récit à jour. */
+  /** Différences calculées avec l'édition précédente (issue #680) : HTML
+   * échappé ; null sans comparaison (édition précédente non curée). Une
+   * transcription partielle est signalée : une ville « absente » peut être
+   * dans une étape non transcrite. */
+  comparaisonHtml(c) {
+    if (!c || !c.villes_etapes || !c.cols) return null;
+    const a = c.precedente;
+    const t = c.transcriptions || {};
+    const partielles = [a, c.edition].filter((y) => t[y] && !t[y].complete)
+      .map((y) => `${y} : ${t[y].etapes_numerotees_transcrites} étapes transcrites sur ${t[y].etapes_numerotees_au_programme ?? '?'}`);
+    const liste = (titre, xs, aucun) => (xs.length
+      ? `<details><summary>${EF.esc(titre)} (${xs.length})</summary><p>${xs.map((x) => EF.esc(x)).join(', ')}</p></details>`
+      : `<p class="meta-line">${EF.esc(titre)} : ${aucun}.</p>`);
+    const v = c.villes_etapes;
+    const k = c.cols;
+    return `<h2>Par rapport à <a href="edition.html?annee=${EF.esc(String(a))}">${EF.esc(String(a))}</a></h2>` +
+      '<p class="meta-line">Différences calculées entre les deux transcriptions, sans rédaction.' +
+      (partielles.length ? ` Transcription partielle (${EF.esc(partielles.join(' ; '))}) : un lieu « absent » peut figurer dans une étape non transcrite.` : '') + '</p>' +
+      `<p><b>Villes-étapes</b> : ${v.nombre} (${v.nombre_precedente} en ${EF.esc(String(a))}), dont ${v.communes} déjà présentes.</p>` +
+      liste('Nouvelles villes-étapes', v.nouvelles, 'aucune') + liste(`Villes-étapes de ${a} absentes`, v.absentes, 'aucune') +
+      `<p><b>Cols et côtes imprimés</b> : ${k.nombre} (${k.nombre_precedente} en ${EF.esc(String(a))}), dont ${k.communs} déjà franchis.</p>` +
+      liste('Nouveaux cols et côtes', k.nouveaux, 'aucun') + liste(`Cols et côtes de ${a} absents`, k.absents, 'aucun');
+  },
+
   remplirPresentation(doc, n) {
     const box = doc.getElementById('edition-presentation');
     if (!box) return;
@@ -267,17 +291,25 @@ if (typeof document !== 'undefined') {
     if (recits.year === year) return;
     // Objet propre à cette année : une réponse tardive d'une autre année
     // ne peut pas s'y écrire (relecture adverse #677).
-    const courant = { year, map: {}, edition: null };
+    const courant = { year, map: {}, edition: null, comparaison: null };
     recits = courant;
     try {
       const r = await EF.api(`/api/recits/${encodeURIComponent(year)}`);
       courant.map = r.recits || {};
       courant.edition = r.edition || null;
+      courant.comparaison = r.comparaison || null;
     } catch {
       // Sans récit, la section reste masquée ; nouvel essai au prochain
       // chargement de l'année (pas d'échec mis en cache).
       if (recits.year === year) recits.year = null;
     }
+  }
+
+  function afficherComparaison(c) {
+    const box = document.getElementById('edition-comparaison');
+    const html = EFEdition.comparaisonHtml(c);
+    box.innerHTML = html || '';
+    box.hidden = !html;
   }
 
   /** Récit de l'étape : texte seul (jamais innerHTML pour un texte produit
@@ -293,6 +325,7 @@ if (typeof document !== 'undefined') {
   async function loadYear(year, key) {
     // Le récit de l'année précédente ne reste pas sous la nouvelle année.
     EFEdition.remplirPresentation(document, null);
+    afficherComparaison(null);
     try {
       page = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
     } catch (err) {
@@ -311,6 +344,7 @@ if (typeof document !== 'undefined') {
       if (page.year !== annee) return;
       showRecit(sel.value);
       EFEdition.remplirPresentation(document, recits.edition);
+      afficherComparaison(recits.comparaison);
     });
     showStage(sel.value, !!(key && sel.value === key));
   }
