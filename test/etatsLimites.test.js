@@ -49,13 +49,27 @@ test('récits d’une édition : route serveur et fichier publié, seulement les
   assert.match(lire('scripts/build-site.js'), /writeJson\(`data\/recits-\$\{e\.year\}\.json`/);
 });
 
-test('edition.html : emplacement « Récit de l’étape », texte seul, avertissement', () => {
+test('edition.html : « Récit de l’étape » rempli en texte seul, avec avertissement ; masqué sans récit', () => {
   assert.match(lire('frontend/edition.html'), /id="edition-recit"/);
+  // Faux document : toute affectation d'innerHTML échoue (relecture adverse).
+  const el = () => {
+    const o = { style: {}, children: [], textContent: '' };
+    Object.defineProperty(o, 'innerHTML', { set() { throw new Error('innerHTML interdit'); }, get() { return ''; } });
+    o.replaceChildren = (...c) => { o.children = c; };
+    return o;
+  };
+  const els = { 'edition-recit': el(), 'edition-recit-texte': el(), 'edition-recit-meta': el() };
+  const doc = { getElementById: (id) => els[id], createElement: () => el() };
+  E.remplirRecit(doc, { text: 'Premier <img src=x onerror=1>.\n\nSecond.', model: 'm' });
+  assert.strictEqual(els['edition-recit'].style.display, '');
+  assert.deepStrictEqual(els['edition-recit-texte'].children.map((c) => c.textContent), ['Premier <img src=x onerror=1>.', 'Second.']);
+  assert.match(els['edition-recit-meta'].textContent, /Rédigé par Claude \(m\)/);
+  E.remplirRecit(doc, null);
+  assert.strictEqual(els['edition-recit'].style.display, 'none');
+});
+
+test('edition.html : le récit ne bloque pas l’affichage de l’édition', () => {
   const src = lire('frontend/edition.js');
-  const i = src.indexOf('function showRecit');
-  assert.ok(i > 0);
-  const corps = src.slice(i, i + 1200);
-  assert.match(corps, /textContent/);
-  assert.doesNotMatch(corps, /innerHTML\s*=\s*[^'`]*narr/);
-  assert.match(corps, /Rédigé par Claude/);
+  assert.doesNotMatch(src, /await chargerRecits/);
+  assert.match(src, /chargerRecits\(annee\)\.then\(/);
 });

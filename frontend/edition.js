@@ -44,6 +44,24 @@ const EFEdition = {
       ' (image non reprise ici, ouverte sur le site source).';
   },
 
+  /** Récit de l'étape dans le détail (issue #712) : texte seul, jamais
+   * innerHTML pour un texte produit par un modèle, avec son avertissement ;
+   * section masquée sans récit. `doc` injectable pour les tests. */
+  remplirRecit(doc, n) {
+    const box = doc.getElementById('edition-recit');
+    if (!n || typeof n.text !== 'string') { box.style.display = 'none'; return; }
+    const paras = n.text.split(/\n\s*\n/).map((para) => {
+      const pe = doc.createElement('p');
+      pe.textContent = para.trim();
+      return pe;
+    });
+    doc.getElementById('edition-recit-texte').replaceChildren(...paras);
+    doc.getElementById('edition-recit-meta').textContent =
+      `Rédigé par Claude (${n.model}) à partir des faits du profil de l'étape. Contrôle automatique : chaque nombre doit être ` +
+      'un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+    box.style.display = '';
+  },
+
   /** Éditions transcrites les plus proches d'une année (issue #712). */
   prochesDe(year, index, n = 3) {
     const y = Number(year);
@@ -214,26 +232,16 @@ if (typeof document !== 'undefined') {
     try {
       recits.map = (await EF.api(`/api/recits/${encodeURIComponent(year)}`)).recits || {};
     } catch {
-      // Sans récit, la section reste masquée.
+      // Sans récit, la section reste masquée ; nouvel essai au prochain
+      // chargement de l'année (pas d'échec mis en cache).
+      if (recits.year === year) recits.year = null;
     }
   }
 
   /** Récit de l'étape : texte seul (jamais innerHTML pour un texte produit
    * par un modèle), avec son avertissement, comme sur la fiche d'étape. */
   function showRecit(key) {
-    const box = document.getElementById('edition-recit');
-    const n = recits.map[key];
-    if (!n || typeof n.text !== 'string') { box.style.display = 'none'; return; }
-    const texte = document.getElementById('edition-recit-texte');
-    texte.replaceChildren(...n.text.split(/\n\s*\n/).map((para) => {
-      const pe = document.createElement('p');
-      pe.textContent = para.trim();
-      return pe;
-    }));
-    document.getElementById('edition-recit-meta').textContent =
-      `Rédigé par Claude (${n.model}) à partir des faits du profil de l'étape. Contrôle automatique : chaque nombre doit être ` +
-      'un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
-    box.style.display = '';
+    EFEdition.remplirRecit(document, recits.map[key]);
   }
 
   function showError(err) {
@@ -250,9 +258,11 @@ if (typeof document !== 'undefined') {
     const sel = document.getElementById('sel-stage');
     sel.innerHTML = page.stages.map((s) => `<option value="${EF.esc(s.key)}">${EF.esc(stageLabel(s))}</option>`).join('');
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;
-    await chargerRecits(page.year);
     renderStats(page);
     renderStages(page);
+    // Récit chargé sans bloquer l'affichage (relecture adverse) : bonus.
+    const annee = page.year;
+    chargerRecits(annee).then(() => { if (page.year === annee) showRecit(sel.value); });
     showStage(sel.value, false);
   }
 
