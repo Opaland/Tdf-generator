@@ -4276,6 +4276,21 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `data/SCHEMA.md`) ; affichage sur `col.html`, texte seul, « rédigé par
     Claude », masqué sans texte à jour ; tests sans réseau. Échantillon
     réel de 10 cols (plafond 1 $), relu à la main, avant tout lot.
+    Relecture adverse (avant l'appel payant) : ouvreurs de phrase courants
+    rejetés à tort (« Culmine », « Souvent »…) → ajoutés ; étendue des
+    éditions transcrites dans les faits, qui aurait périmé les 242 textes à
+    chaque édition transcrite → retirée ; « première apparition » non
+    contrôlée → formules d'exhaustivité rejetées par la vérification.
+    Échantillon réel (run 47124402277, plafond 1 $) : les 10 cols les plus
+    franchis, 9 textes vérifiés, 1 écarté (Lautaret : « Remarque », après
+    des années fabriquées par calcul en première demande), 0,62 $ ; 8 sur
+    10 ont demandé une seconde demande (« cent », « deux », numéros
+    d'étape énumérés) ; 159 à 197 mots ; relus à la main contre les faits
+    (décennies, altitudes, années sans altitude, étapes doubles) : rien
+    d'inventé repéré. Une donnée curée à revoir, hors de cette story :
+    1670 m imprimés pour le Télégraphe de 1964 à 1974 (1570 m ailleurs).
+    Lot des 232 autres cols : en attente de décision (≈ 15 $ au coût
+    mesuré, ≈ 7,5 $ par lot).
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur
