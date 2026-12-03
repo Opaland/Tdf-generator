@@ -38,4 +38,27 @@ module.exports = function register(app) {
       });
     res.json(rows);
   });
+
+  // Profils (km_blocks) des côtes d'une étape terminée, par id de côte : ce
+  // que le site statique lit au dépliage du catalogue (issue #705).
+  app.get('/api/climbs/stage/:id', (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'identifiant d\'étape invalide' });
+    res.json(climbBlocksByStage(getDb(), id));
+  });
 };
+
+/** { [id de côte]: km_blocks } pour une étape terminée ({} sinon). */
+function climbBlocksByStage(db, stageId) {
+  const out = {};
+  const rows = db
+    .prepare(`SELECT c.id, c.km_blocks FROM climbs c JOIN stages s ON s.id = c.stage_id WHERE c.stage_id = ? AND s.state = 'done'`)
+    .all(stageId);
+  for (const r of rows) {
+    let b = [];
+    try { b = r.km_blocks ? JSON.parse(r.km_blocks) : []; } catch { /* profil corrompu : vide */ }
+    out[r.id] = Array.isArray(b) ? b : [];
+  }
+  return out;
+}
+module.exports.climbBlocksByStage = climbBlocksByStage;

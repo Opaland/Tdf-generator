@@ -130,7 +130,7 @@ test('trace masquée : communes traversées et pénibilité retirées, site stat
   const edFile = fs.readdirSync(path.join(dist, 'data')).find((f) => /^edition-\d+\.json$/.test(f));
   const ed = JSON.parse(fs.readFileSync(path.join(dist, 'data', edFile), 'utf8'));
   assert.strictEqual(ed.stages.find((x) => x.id === traceId).city_hint, null);
-  const climbs = JSON.parse(fs.readFileSync(path.join(dist, 'data', 'climbs.json'), 'utf8'));
+  const climbs = require('../frontend/common.js').climbsIndex(JSON.parse(fs.readFileSync(path.join(dist, 'data', 'climbs.json'), 'utf8')));
   assert.deepStrictEqual(climbs.filter((c) => c.stage_id === traceId).map((c) => c.name), ['Côte du bout']);
   for (const f of fs.readdirSync(path.join(dist, 'data'))) {
     const txt = fs.readFileSync(path.join(dist, 'data', f), 'utf8');
