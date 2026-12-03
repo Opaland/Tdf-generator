@@ -62,10 +62,13 @@ header.topbar {
 }
 header.topbar .logo { font-weight: 800; font-size: 1.15em; letter-spacing: 0.5px; }
 header.topbar .logo span { color: #fff; }
-header.topbar nav { display: flex; gap: var(--space-1); height: 100%; }
+header.topbar nav { display: flex; gap: var(--space-1); height: 100%; min-width: 0; }
+/* Un lien de nav ne se coupe jamais (« Accu/eil », « Compare/r », issue
+   #692) : quand ils ne tiennent plus, la nav passe en menu (EF.fitNav). */
 header.topbar nav a {
   color: #eee; text-decoration: none; padding: 0 14px;
   display: flex; align-items: center; font-size: var(--fs-md);
+  white-space: nowrap; overflow-wrap: normal;
 }
 header.topbar nav a:hover { background: #2a2a2a; }
 header.topbar nav a.active { background: var(--jaune); color: var(--noir); font-weight: 600; }
@@ -76,9 +79,12 @@ header.topbar .offline-badge {
 header.topbar .user-badge { margin-left: auto; font-size: 0.82em; color: #ccc; white-space: nowrap; }
 header.topbar .user-badge a { color: var(--jaune); text-decoration: none; }
 header.topbar .user-badge a:hover { text-decoration: underline; }
+/* ☰ à droite, cible de 44×44 px (issue #692 ; 31×29 avant). */
 header.topbar .nav-toggle {
   display: none; background: none; border: none; color: var(--jaune);
-  font-size: 1.3em; line-height: 1; padding: var(--space-1) 6px; cursor: pointer;
+  font-size: 1.3em; line-height: 1; cursor: pointer;
+  min-width: 44px; min-height: 44px; padding: 0; margin-left: auto; order: 10;
+  align-items: center; justify-content: center;
 }
 /* Nav qui déborde d'un viewport étroit (pas de flex-wrap) : au lieu de laisser
    toute la page défiler horizontalement (les liens au-delà de "Cols" devenaient
@@ -86,8 +92,12 @@ header.topbar .nav-toggle {
    un bouton ☰ en dessous de 720px. */
 @media (max-width: 720px) {
   header.topbar { gap: 10px; }
+  /* Logo à gauche ; badge et ☰ groupés à droite (un seul ressort). */
+  header.topbar .logo { margin-right: auto; }
+  header.topbar .offline-badge, header.topbar .user-badge { margin-left: 0; order: 9; }
+  header.topbar .nav-toggle { margin-left: 0; }
   header.topbar nav { display: none; }
-  header.topbar .nav-toggle { display: inline-block; }
+  header.topbar .nav-toggle { display: inline-flex; }
   header.topbar.nav-open nav {
     display: flex; flex-direction: column; position: absolute;
     top: 52px; left: 0; right: 0; height: auto; background: var(--noir);
@@ -102,6 +112,29 @@ header.topbar .nav-toggle {
      19/10/2026) ; le texte complet reste dans le title. */
   header.topbar .offline-badge .long { display: none; }
 }
+/* Même menu dès que les liens ne tiennent plus sur une ligne, quelle que soit
+   la largeur (9 liens dans l'éditeur local, 7 sur le site public) : classe
+   posée par EF.fitNav, mesurée et non devinée par un seuil (issue #692). */
+header.topbar.nav-compact { gap: 10px; }
+/* Logo à gauche ; badge et ☰ groupés à droite (un seul ressort). */
+header.topbar.nav-compact .logo { margin-right: auto; }
+header.topbar.nav-compact .offline-badge, header.topbar.nav-compact .user-badge { margin-left: 0; order: 9; }
+header.topbar.nav-compact .nav-toggle { margin-left: 0; }
+header.topbar.nav-compact nav { display: none; }
+header.topbar.nav-compact .nav-toggle { display: inline-flex; }
+header.topbar.nav-compact.nav-open nav {
+  display: flex; flex-direction: column; position: absolute;
+  top: 52px; left: 0; right: 0; height: auto; background: var(--noir);
+  z-index: 1000; padding: 6px 0; box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+header.topbar.nav-compact.nav-open nav a { padding: var(--space-3) 20px; }
+header.topbar.nav-compact .offline-badge, header.topbar.nav-compact .user-badge {
+  font-size: 0.68em; max-width: 108px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+/* « hors-ligne » seul plutôt que « mode hors-li… » coupé (revue globale du
+   19/10/2026) ; le texte complet reste dans le title. */
+header.topbar.nav-compact .offline-badge .long { display: none; }
 main { max-width: 1160px; margin: 0 auto; padding: 18px 20px 60px; }
 h1 { font-size: 1.45em; margin: var(--space-3) 0; }
 h2 { font-size: 1.12em; margin: 22px 0 10px; border-bottom: 2px solid var(--jaune); padding-bottom: var(--space-1); }
@@ -337,7 +370,9 @@ table.stats tfoot td { font-weight: 700; background: #f3ecd9; }
 /* Texte agrandi à 200 % (WCAG 1.4.4, story 42.3) : un mot long ou une URL
    se coupe plutôt que d'élargir la page. */
 html { overflow-wrap: break-word; }
-code, a { overflow-wrap: anywhere; }
+/* « anywhere » réduit la largeur minimale et coupait les noms dans les
+   tableaux (« Toulo/use », issue #692) : réservé au code et aux URL longues. */
+code, a.url { overflow-wrap: anywhere; }
 /* Nom de côte dépliable (catalogue des cols) : un vrai bouton, d'aspect texte. */
 .row-toggle { all: unset; cursor: pointer; font: inherit; color: inherit; }
 /* Pas le fond sombre du survol global des boutons : le texte resterait foncé dessus. */

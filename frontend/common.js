@@ -394,6 +394,20 @@ const EF = {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   },
 
+  /** Menu ☰ dès que les liens de la nav ne tiennent plus sur une ligne
+   * (issue #692) : mesuré à l'affichage et à chaque redimensionnement. */
+  fitNav(header) {
+    const nav = header && header.querySelector('nav');
+    if (!nav) return;
+    header.classList.remove('nav-compact');
+    const trop = nav.scrollWidth > nav.clientWidth + 1 || header.scrollWidth > header.clientWidth + 1;
+    if (trop) header.classList.add('nav-compact');
+    else if (header.classList.contains('nav-open')) {
+      header.classList.remove('nav-open');
+      header.querySelector('#nav-toggle').setAttribute('aria-expanded', 'false');
+    }
+  },
+
   async initChrome(active) {
     EF.registerServiceWorker();
     // La nav ne dépend d'aucun appel réseau (les liens sont statiques) — on
@@ -407,8 +421,8 @@ const EF = {
     header.className = 'topbar';
     header.innerHTML =
       `<div class="logo">Étape<span>Forge</span></div>
-       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
-       <nav>
+       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">☰</button>
+       <nav id="site-nav" aria-label="Navigation principale">
          ${EF.navLinks(!!window.EF_STATIC).map((l) => `<a href="${l.href}" data-nav="${l.nav}">${l.label}</a>`).join('\n         ')}
        </nav>
        <span class="offline-badge" id="offline-badge" title="mode hors-ligne — données simulées">hors-ligne<span class="long"> — données simulées</span></span>`;
@@ -419,6 +433,13 @@ const EF = {
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', String(open));
+    });
+    EF.fitNav(header);
+    let pending = false;
+    window.addEventListener('resize', () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; EF.fitNav(header); });
     });
 
     const footer = document.createElement('footer');
@@ -434,6 +455,7 @@ const EF = {
       badge.title = user.email;
       badge.innerHTML = `${EF.esc(user.email)} · <a href="#" id="logout-link">déconnexion</a>`;
       header.appendChild(badge);
+      EF.fitNav(header);
       badge.querySelector('#logout-link').addEventListener('click', async (e) => {
         e.preventDefault();
         await fetch('/api/auth/logout', { method: 'POST' });
@@ -456,7 +478,7 @@ const EF = {
         header.after(note);
       }
       footer.innerHTML = EF.footerHtml(st, !!window.EF_STATIC);
-      if (st.offline) document.getElementById('offline-badge').style.display = 'inline-block';
+      if (st.offline) { document.getElementById('offline-badge').style.display = 'inline-block'; EF.fitNav(header); }
       EF.status = st;
       EF.checkReleaseNotes(header, st.version);
     } catch {
