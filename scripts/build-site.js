@@ -138,8 +138,11 @@ function main() {
   // donc jamais sans l'avertissement qui l'accompagne à l'écran. Sans récit,
   // pas de fichier : la fiche ne montre rien (404 avalé par loadRecit).
   for (const s of stages) {
-    writeJson(`data/stage-${s.id}.json`, fullWithoutHr(exportOf(s.id)));
     const k = stageKey(db, s.id);
+    // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
+    const fiche = fullWithoutHr(exportOf(s.id));
+    if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
+    writeJson(`data/stage-${s.id}.json`, fiche);
     const narrative = k ? currentNarrative(k.year, k.key) : null;
     if (narrative) writeJson(`data/recit-${s.id}.json`, { narrative });
   }

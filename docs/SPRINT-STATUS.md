@@ -4450,6 +4450,16 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Archives ; un lien `?etape=` fait défiler `edition.html` jusqu'au détail
     de l'étape et y place le focus (avant : haut de page, détail à 5 000 px).
 
+  - [x] 41.11i Maillage entre étape, col et reconstitution (issue #697).
+    Critères : chaque col ou côte d'une étape curée porte l'identifiant de
+    sa fiche (`col_id`, même index que `col.html` — test sur 1965, 1978,
+    2024) et en est un lien dans « Village par village » ; chaque case
+    franchie de la frise d'un col mène à l'étape (cases portées à 24×24 px,
+    axe `target-size`) ; la fiche de reconstitution renvoie à l'itinéraire
+    curé et à l'histoire de ses cols curés ; parcours édition 1978 → étape
+    16 → col du Luitel en 2 clics depuis l'édition (Playwright, 1280 et
+    375 px ; 6 à 8 actions avant, dont une saisie).
+
   - [x] 41.11j États limites, page 404 et récits dans edition.html (issue
     #712). Critères : une année non transcrite (`edition.html?annee=1950`)
     est annoncée avec les trois éditions les plus proches et les Archives

@@ -75,6 +75,14 @@ const EFEdition = {
       'Toutes les éditions depuis 1903 restent dans les <a href="archives.html">Archives</a>.';
   },
 
+  /** Nom d'un point ; un col ou une côte curé mène à sa fiche (issue #697). */
+  labelHtml(p) {
+    if ((p.kind === 'col' || p.kind === 'côte') && p.col_id) {
+      return `<a href="col.html?id=${EF.esc(encodeURIComponent(p.col_id))}">${EF.esc(p.label)}</a>`;
+    }
+    return EF.esc(p.label);
+  },
+
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
   checkText(c) {
     if (!c) return 'non contrôlée';
@@ -216,7 +224,7 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-note').textContent = s.note ? `Note de curation : ${s.note}` : '';
     document.getElementById('stage-profile').innerHTML = EFEdition.profileSvg(s.points);
     document.querySelector('#stage-points tbody').innerHTML = s.points.map((p) => `<tr${p.placed ? '' : ' style="color:var(--texte2)"'}>
-        <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EF.esc(p.label)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
+        <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EFEdition.labelHtml(p)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
     EF.labelCells(document.getElementById('stage-points'));
     renderMap(s);

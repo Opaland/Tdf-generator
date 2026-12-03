@@ -76,8 +76,14 @@ const EFCol = {
   cellHtml(c) {
     const extra = c.passages.length ? ` (étape ${c.passages.map((p) => `${p.stage}, km ${EFCol.kmText(p)}`).join(' ; étape ')})` : '';
     const label = `${c.year} : ${EFCol.STATE_TEXT[c.state]}${extra}`;
-    return `<li class="frise-cell ${c.state}" title="${EF.esc(label)}"><span aria-hidden="true">${EFCol.STATE_GLYPH[c.state]}</span>` +
-      `<span class="sr-only">${EF.esc(label)}</span></li>`;
+    const inner = `<span aria-hidden="true">${EFCol.STATE_GLYPH[c.state]}</span><span class="sr-only">${EF.esc(label)}</span>`;
+    // Une case franchie mène à l'étape (la première si plusieurs) — issue #697.
+    if (c.state === 'crossed' && c.passages.length) {
+      const p = c.passages[0];
+      const href = `edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
+      return `<li class="frise-cell ${c.state}" title="${EF.esc(label)}"><a href="${EF.esc(href)}">${inner}</a></li>`;
+    }
+    return `<li class="frise-cell ${c.state}" title="${EF.esc(label)}">${inner}</li>`;
   },
 
   /** Frise par décennie, chacune précédée de son année de début. */
