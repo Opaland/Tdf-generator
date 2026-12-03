@@ -4469,6 +4469,19 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     le détail d'étape d'`edition.html` (texte seul, avertissement), lu dans
     `data/recits-<année>.json` en statique et `GET /api/recits/:année` en
     local — seulement les récits à jour.
+  - [x] 41.11m Cartes et page col lisibles (issue #704). Critères : tuiles
+    désaturées (`.leaflet-tile-pane { filter: saturate(.35) }`) ; tracés
+    du Tour, de l'édition et de l'étape bordés d'un liseré #141414 ;
+    pastille du col nommée en permanence ; frise à glyphes `--fs-sm`, une
+    décennie par ligne sous 640 px (cases déjà à 24 px, légende en texte
+    depuis 41.11i). Mesuré sur capture avec les vraies tuiles OSM (tour de
+    démo à 1280 px) : couleur moyenne des tuiles #d3d9cc ; contraste du
+    liseré 12,8:1. La désaturation seule ne change presque rien au
+    contraste de luminance (plaine 2,95 → 2,94, accidentée 1,98) : l'orange
+    #e67e22 n'atteint pas 3:1 même sur du blanc, d'où le liseré plutôt
+    qu'un changement des couleurs de type. Contrôles e2e : tuiles
+    désaturées, liseré présent, col nommé, décennies sur des lignes
+    distinctes à 375 px.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

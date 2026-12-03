@@ -164,9 +164,24 @@ async function main() {
             .filter((r) => r.width > 0 && (r.width < 23.5 || r.height < 23.5)).length,
           larges: [...document.querySelectorAll('#edition-stages, #tour-stages, #stage-points')]
             .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
+          // Issue #704 : tuiles désaturées, tracés bordés, col nommé, frise.
+          tuiles: [...document.querySelectorAll('.leaflet-tile-pane')].filter((t) => !/saturate/.test(getComputedStyle(t).filter)).length,
+          traces: (() => {
+            const paths = [...document.querySelectorAll('.leaflet-overlay-pane path')];
+            const lisere = paths.filter((x) => x.getAttribute('stroke') === '#141414').length;
+            const pleins = paths.filter((x) => !x.getAttribute('stroke-dasharray') && x.getAttribute('stroke') !== '#141414').length;
+            return { lisere, pleins };
+          })(),
+          colNomme: document.querySelector('#map .leaflet-marker-pane, #map .leaflet-overlay-pane') && document.querySelector('#col-main')
+            ? (document.querySelector('.col-etiquette')?.textContent || '').trim() : null,
+          decennies: [...document.querySelectorAll('.frise-decade')].map((d) => Math.round(d.getBoundingClientRect().top)),
         }));
         /* eslint-enable no-undef */
         if (lisible.decimales.length) errs.push(`nombre à plus de 2 décimales : ${lisible.decimales.join(', ')}`);
+        if (lisible.tuiles) errs.push('tuiles de carte non désaturées');
+        if (lisible.traces.pleins && !lisible.traces.lisere) errs.push(`tracé sans liseré (${lisible.traces.pleins} tracé(s))`);
+        if (lisible.colNomme === '') errs.push('pastille du col sans nom');
+        if (vp.width < 500 && lisible.decennies.length > 1 && new Set(lisible.decennies).size !== lisible.decennies.length) errs.push('frise : plusieurs décennies sur une même ligne');
         if (lisible.petits) errs.push(`${lisible.petits} bouton(s) de ligne de moins de 24×24 px`);
         if (vp.width < 500 && lisible.larges.length) errs.push(`tableau plus large que sa carte : ${lisible.larges.join(', ')}`);
         // Les marqueurs de carte se chevauchent selon le zoom (cible « partiellement
