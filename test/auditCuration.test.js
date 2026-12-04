@@ -46,10 +46,12 @@ test('auditer : point non placé sans motif écrit, placé ou motivé ignoré', 
     { label: 'A', km: 0, ...nord(0) },
     { label: 'Sans motif', km: 3 },
     { label: 'Motivé', km: 4, note: 'non placé : introuvable' },
+    { label: 'Note libre', km: 5, note: 'introuvable sur Nominatim, même en recherche bornée' },
+    { label: 'Note muette', km: 6, note: '120 m imprimés' },
     { label: 'B', km: 10, ...nord(10) },
   ];
   const { constats } = auditer(doc({ 1: { towns, route_check: controle(0) } }), null, 2000, 2000);
-  assert.deepStrictEqual(constats.map((c) => c.message), ['km 3 Sans motif']);
+  assert.deepStrictEqual(constats.map((c) => c.message), ['km 3 Sans motif', 'km 6 Note muette']);
 });
 
 test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus précis ou départ réel noté', () => {
@@ -60,6 +62,7 @@ test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus p
         stages: [
           { number: 1, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Paris', ...nord(10) } },
           { number: 2, start: { label: 'Bourg', ...nord(0) }, finish: { label: 'Cité', ...nord(10) } },
+          { number: 3, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Paris', ...nord(10) } },
         ],
       },
     },
@@ -67,11 +70,13 @@ test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus p
   const { constats } = auditer(doc({
     // Départ à 6 km de l'ancre : signalé ; arrivée « Paris Champs-Élysées » : attendue.
     1: { towns: towns({ label: 'Ville', km: 0, ...nord(-6) }, { label: 'Paris Champs-Élysées', km: 20, ...nord(14) }), route_check: controle(0) },
-    // Départ réel noté (règle 25) : ignoré ; arrivée à 4 km : signalée.
-    2: { towns: towns({ label: 'Bourg', km: 0, ...nord(-6), note: 'départ réel hors de la ville (règle 25)' }, { label: 'Cité', km: 20, ...nord(14) }), route_check: controle(0) },
+    // Départ réel noté (règle 25) : ignoré ; arrivée « Cité (arrivée) » à 4 km : signalée.
+    2: { towns: towns({ label: 'Bourg', km: 0, ...nord(-6), note: 'départ réel hors de la ville (règle 25)' }, { label: 'Cité (arrivée)', km: 20, ...nord(14) }), route_check: controle(0) },
+    // Lieu plus précis, mais à 12 km : signalé quand même.
+    3: { towns: towns({ label: 'Ville', km: 0, ...nord(0) }, { label: 'Paris Orly', km: 20, ...nord(22) }), route_check: controle(0) },
   }), st, 2000, 2000);
   const ancres = constats.filter((c) => c.regle === 'ancre').map((c) => `${c.etape} ${c.message.split(' à ')[0]}`);
-  assert.deepStrictEqual(ancres, ['2000/1 départ Ville', '2000/2 arrivée Cité']);
+  assert.deepStrictEqual(ancres, ['2000/1 départ Ville', '2000/2 arrivée Cité (arrivée)', '2000/3 arrivée Paris Orly']);
 });
 
 test('auditer : seules les années de la plage sont lues', () => {
@@ -83,6 +88,9 @@ test('altitudeImprimee : lit « N m imprimés » en tête ou après « ; », sin
   assert.strictEqual(altitudeImprimee('1569 m imprimés ; 1re catégorie'), 1569);
   assert.strictEqual(altitudeImprimee('imprimé « X » ; 1 055 m imprimés'), 1055);
   assert.strictEqual(altitudeImprimee('hameau à 33.12 m'), null);
+  assert.strictEqual(altitudeImprimee('9.5 m imprimés'), 9.5);
+  assert.strictEqual(altitudeImprimee('627,5 m imprimés'), 627.5);
+  assert.strictEqual(altitudeImprimee('trait 19.5 m imprimés'), null);
   assert.strictEqual(altitudeImprimee(undefined), null);
 });
 
@@ -98,9 +106,11 @@ test('auditerAltitudes : écart de plus de 100 m signalé, hors couverture et no
       ],
     },
   });
-  const mnt = { Bas: 99, Haut: 450, Tranché: 450, Étranger: null, Juste: 300 };
+  const mnt = { Bas: 99, Haut: 450, Tranché: 450, Étranger: null, Juste: { erreur: 'HTTP 429' } };
   const pts = pointsAvecAltitude(d, 2000, 2000);
-  const res = await auditerAltitudes(pts, async (p) => mnt[p.label]);
+  const { constats: res, nonVerifies } = await auditerAltitudes(pts, async (p) => mnt[p.label]);
+  // Une panne réseau est comptée, jamais confondue avec « hors couverture ».
+  assert.deepStrictEqual(nonVerifies, { horsCouverture: 1, reseau: 1 });
   assert.deepStrictEqual(res.map((r) => r.message), [
     'km 0 Bas : 200 m imprimés, 99 m au MNT (-101)',
     'km 5 Haut : 200 m imprimés, 450 m au MNT (+250)',

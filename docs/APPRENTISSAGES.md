@@ -249,8 +249,10 @@ entrée : on la marque « absorbée par … ».
 24. **Un appel par lots à une API se vérifie sur quelques points pris un
     par un** (04/12/2026). Pour l'audit de 1990 à 2025, j'ai demandé au
     MNT de la Géoplateforme les altitudes par lots de 100 points. Sur 74
-    écarts de plus de 100 m, 13 étaient faux : Calvi à −737 m et Cancale à
-    −626 m (18 et 50 m un par un), Usson-les-Bains à 914 m (779 m). Et
+    écarts de plus de 100 m relevés dans ces lots, 13 ne tenaient plus
+    point par point : Calvi à −737 m et Cancale à −626 m (18 et 50 m un par
+    un), Usson-les-Bains à 914 m (779 m). La cause n'est pas établie (un lot
+    de deux points, rejoué par la relecture adverse, était juste). Et
     j'avais annoncé « Calvi posé en mer » avant de vérifier. Un même appel
     hors de la couverture renvoie 0 (Luxembourg), pas une erreur. Le
     script versionné (`scripts/audit-curation.js --alti`) interroge un point

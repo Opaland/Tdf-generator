@@ -4871,7 +4871,11 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   le témoin d'altitude (règle 14, `--alti`, un point à la fois) sur une
   plage d'années, en lecture seule. Critères : tests synthétiques, chaque
   garde-fou discriminant (le test échoue sans lui) ; sortie par règle et par
-  étape ; premier passage sur 1990-2025 consigné dans l'issue.
+  étape ; un échec réseau du témoin d'altitude est compté à part, jamais lu
+  comme « aucun écart » ; premier passage sur 1990-2025 consigné dans
+  l'issue #761 (fait le 04/12 : 110 non placés sans motif, 19 « ok » avec
+  aller-retour, 8 étapes avec tronçons en voiture, 25 ancres lointaines,
+  190 lignes droites au-delà du km + 1).
 - [ ] 43.2 Reprise de curation 1990-2025 par lots (issues #762 à #765) :
   tronçons en voiture, « ok » avec aller-retour, non placés sans motif,
   ancres lointaines, écarts d'altitude ; une PR par lot, audit Mireille sur
