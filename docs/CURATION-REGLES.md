@@ -64,7 +64,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1959** (1960 d'abord, 1959 ajoutée le 03/12/2026) : sur les 506 km imprimés de
+   non placé. **La série commence en 1958** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -84,10 +84,12 @@ dans la même PR que son correctif.
    multiples de 5 (02/12/2026) ; en 1959, 3 sur 224, trois arrivées posées sur la
    dernière graduation (Rouen, La Rochelle, Saint-Gaudens), et 43 multiples de 5
    (03/12/2026 ; 56 % des noms n'y ont pas de km, souvent loin de toute
-   graduation : seuls les noms à 0,5 km ou moins d'une graduation la prennent) — le motif
-   est le même, la règle s'y applique (la série commence donc en 1959). **Sauf sur un profil qui n'imprime aucun km sous ses
+   graduation : seuls les noms à 0,5 km ou moins d'une graduation la prennent) ; en 1958,
+   2 sur 266, une arrivée posée sur la dernière graduation (Brest) et un km imprimé sur le
+   trait d'une limite de départements (La Chaussée), et 58 multiples de 5 (04/12/2026) — le motif
+   est le même, la règle s'y applique (la série commence donc en 1958). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
-   1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961) : l'absence de km n'y signale pas une graduation, ses noms restent
+   1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
    autre édition, refaire ce compte.
    **Un km imprimé mais illisible n'est pas un nom sans km** : il reste
