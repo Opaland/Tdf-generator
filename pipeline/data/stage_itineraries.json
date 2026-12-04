@@ -147211,11 +147211,11 @@
        "label": "Côte des Dix-Sept Tournants",
        "km": 107.5,
        "kind": "côte",
-       "note": "170 m imprimés ; 4e catégorie (symbole) ; lieu-dit les Sept Tournants (Lévis-Saint-Nom), index POI de la Géoplateforme, MNT 135 m",
+       "note": "170 m imprimés ; 4e catégorie (symbole) ; lieu-dit les Sept Tournants (Lévis-Saint-Nom), index POI de la Géoplateforme, MNT 135 m ; sommet de la Route des 17 Tournants (D 91, Saint-Forget, Nominatim), 162 m au MNT ; le lieu-dit « les Sept Tournants » (Lévis-Saint-Nom) n’était pas le lieu cherché (règles 6 et 21, audit Mireille du 04/12/2026, issue #764)",
        "confidence": "ok",
-       "lat": 48.72729,
-       "lon": 1.95672,
-       "how": "ign"
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Côte de la Madeleine",
@@ -147321,14 +147321,14 @@
      "circuit_km": 157.1,
      "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 153,5, 1er passage sur la ligne au km 157,1 (circuit_km, règle 19), passages suivants aux km 163,4, 169,7, 176, 182,3 et 188,6, arrivée au km 195 ; seuls l'entrée et le 1er passage sont repris. Départ : Alfortville → Saint-Maur-des-Fossés 4,8 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11) : Saint-Maur-des-Fossés → Côte d'Ormesson-sur-Marne 5,6 km routés, 4,5 à vol d'oiseau, pour 9 (5,8 en voiture), détour non situé ; Côte des Dix-Sept Tournants → Côte de la Madeleine 9,5 km routés, 6,5 à vol d'oiseau, pour 6 (10,3 en voiture).",
      "route_check": {
-      "routed_km": 151.6,
+      "routed_km": 145.7,
       "profile_km": 153.1,
-      "delta_pct": -1,
+      "delta_pct": -4.8,
       "tolerance_pct": 5,
       "coverage_pct": 79,
       "car_legs": 0,
       "legs": 25,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -186273,7 +186273,8 @@
        "label": "Alto de Orio",
        "km": 19,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Aguinaga (11) et Zarautz (22.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Orio », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Zarautz",
@@ -186398,7 +186399,11 @@
        "label": "Alto de Gurutze",
        "km": 168.5,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 43.3083972,
+       "lon": -1.8459189,
+       "how": "nominatim-borne",
+       "note": "« Gurutze » (Nominatim mountain_pass/yes, recherche bornée) ; 5.7 km de Irun et 8.7 km de Astigarraga à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Astigarraga",
@@ -186428,13 +186433,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 180.4,
+      "routed_km": 180.9,
       "profile_km": 183.5,
-      "delta_pct": -1.7,
+      "delta_pct": -1.4,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 16,
       "suspect_legs": 1,
       "backtracks": 1,
       "backtracks_uncertain": 0
@@ -186477,7 +186482,8 @@
        "label": "Alto de Agina",
        "km": 37,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Oiartzun (20) et Oronoz-Mugaire (72) : seuls des objets d’une autre nature tiennent entre les voisins (« Agina », place/locality ; « Agina », place/locality), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Oronoz-Mugaire",
@@ -186794,7 +186800,11 @@
        "km": 173.5,
        "kind": "ville",
        "geocodeAs": "Cabanac-et-Villagrains",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 44.56966,
+       "lon": -0.59406,
+       "how": "nominatim",
+       "note": "point de 1973/16a, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Saucats",
@@ -186845,13 +186855,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 207,
+      "routed_km": 206.2,
       "profile_km": 201.5,
-      "delta_pct": 2.8,
+      "delta_pct": 2.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 16,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -187908,7 +187918,8 @@
        "label": "Côte de Buckwald",
        "km": 72,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Eblange (63) et Longeville-lès-Saint-Avold (83.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Longeville-lès-Saint-Avold",
@@ -188822,7 +188833,11 @@
        "label": "La Brévière",
        "km": 111.5,
        "kind": "lieu-dit",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.2257362,
+       "lon": 6.3102873,
+       "how": "nominatim",
+       "note": "point de 1989/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Saint-Jean-d'Arves",
@@ -188903,18 +188918,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 182.6,
+      "routed_km": 182.1,
       "profile_km": 179,
-      "delta_pct": 2,
+      "delta_pct": 1.8,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 1,
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Règle 24 : le « ok » (+2,0 %) compte un aller-retour du routeur de 1,6 km à La Garde ; sans lui (au plus deux fois 1,6 km retirés, estimation), l'étape reste dans la tolérance, vers +0,2 %."
+     "note": "Règle 24 : le « ok » (+1,8 %) compte un aller-retour du routeur de 1,6 km à La Garde ; sans lui (au plus deux fois 1,6 km retirés, estimation), l'étape reste dans la tolérance, vers −0,1 %."
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1992/92_15.jpg",
@@ -189062,7 +189077,8 @@
        "label": "Côte de Barges",
        "km": 146.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Le Creux-de-la-Thine (137.5) et Saint-Marcel-lès-Annonay (157.5) : « Côte De Combette » (place/locality) existe mais ne tient pas entre les voisins (4,5 km et 12,5 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Saint-Marcel-lès-Annonay",
@@ -189087,7 +189103,11 @@
        "label": "Col de la Croix de Chaubouret",
        "km": 180,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.3679354,
+       "lon": 4.5282222,
+       "how": "nominatim",
+       "note": "point de 1986/19, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Rochetaillée",
@@ -189109,13 +189129,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 198.6,
+      "routed_km": 198.5,
       "profile_km": 185.5,
       "delta_pct": 7,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -189276,7 +189296,11 @@
        "label": "Saillant",
        "km": 171.5,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.5730296,
+       "lon": 3.0151435,
+       "how": "nominatim-borne",
+       "note": "« Saillant » (Nominatim place/hamlet, recherche bornée), 636 m au MNT ; 8.6 km de Champeix et 9.2 km de Lac Chambon à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Lac Chambon",
@@ -189323,7 +189347,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -189345,7 +189369,11 @@
        "label": "Côte de Méjanesse",
        "km": 6,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.5919451,
+       "lon": 2.6621926,
+       "how": "nominatim-borne",
+       "note": "« Mejanesse » (Nominatim place/hamlet, recherche bornée), 939 m au MNT ; 6.1 km de La Bourboule et 4.2 km de Tauves à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Tauves",
@@ -189360,7 +189388,11 @@
        "label": "La Guinguette",
        "km": 19.5,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.5545691,
+       "lon": 2.545999,
+       "how": "nominatim-borne",
+       "note": "« La Guinguette » (Nominatim place/hamlet, recherche bornée), 640 m au MNT ; 6.5 km de Tauves et 4.1 km de Côte de Confolent-Port-Dieu à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte de Confolent-Port-Dieu",
@@ -189449,7 +189481,8 @@
        "label": "Besse-Matheu",
        "km": 133,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Angly (122.5) et Côte d'Évaux-les-Bains (145.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Côte d'Évaux-les-Bains",
@@ -189500,13 +189533,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 176.7,
-      "profile_km": 179,
-      "delta_pct": -1.3,
+      "routed_km": 182.5,
+      "profile_km": 183,
+      "delta_pct": -0.3,
       "tolerance_pct": 5,
-      "coverage_pct": 95,
+      "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 14,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -189584,13 +189617,21 @@
        "label": "Côte d'Ars",
        "km": 59,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "note": "« Ars » (Nominatim place/locality, recherche bornée), 232 m au MNT ; 2,8 km de La Châtre (57) et 20,4 km de Ardentes (79.5) à vol d’oiseau (reprise du 04/12/2026, issue #764)",
+       "lat": 46.6036435,
+       "lon": 2.004358,
+       "how": "nominatim-borne"
       },
       {
        "label": "Côte de Corlay",
        "km": 68.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "note": "« Corlay » (Nominatim place/isolated_dwelling, recherche bornée), 252 m au MNT ; 11 km de La Châtre (57) et 10,6 km de Ardentes (79.5) à vol d’oiseau (reprise du 04/12/2026, issue #764)",
+       "lat": 46.6690727,
+       "lon": 1.9197064,
+       "how": "nominatim-borne"
       },
       {
        "label": "Ardentes",
@@ -190774,7 +190815,8 @@
        "label": "Refuveille",
        "km": 17,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Avranches (0) et Saint-Barthélemy (29.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Saint-Barthélemy",
@@ -190799,7 +190841,8 @@
        "label": "Côte du Mont-Crespin",
        "km": 58.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Côte de Sourdeval (41) et Flers (68) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Flers",
@@ -190879,7 +190922,8 @@
        "label": "Côte de Gisolles",
        "km": 214,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Breteuil-sur-Iton (192) et Évreux (225.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Évreux",
@@ -190920,7 +190964,8 @@
        "label": "Côte du Mesnil",
        "km": 3,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Évreux (0) et Saint-Vigor (9) : « Côte du Pipet » (highway/unclassified) existe mais ne tient pas entre les voisins (19,4 km et 10,7 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Saint-Vigor",
@@ -191125,7 +191170,11 @@
        "label": "Fresnoy-le-Petit",
        "km": 27,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "note": "« Fresnoy le Petit » (Nominatim historic/castle, recherche bornée), 114 m au MNT ; 10,6 km de Templeux-le-Guérard (14) et 6 km de Saint-Quentin (33.5) à vol d’oiseau (reprise du 04/12/2026, issue #764)",
+       "lat": 49.885481,
+       "lon": 3.2289022,
+       "how": "nominatim-borne"
       },
       {
        "label": "Saint-Quentin",
@@ -191176,13 +191225,18 @@
        "label": "Côte de la Montagne Couronnée",
        "km": 82.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Crécy-sur-Serre (65) et Côte de Montbérault (92.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Côte de Montbérault",
        "km": 92.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 49.49853,
+       "lon": 3.66814,
+       "how": "ign",
+       "note": "point de 1985/6, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte de Cerny-en-Laonnois",
@@ -191289,13 +191343,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 193.3,
+      "routed_km": 193.7,
       "profile_km": 191.5,
-      "delta_pct": 0.9,
+      "delta_pct": 1.1,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 16,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -191786,18 +191840,21 @@
        "label": "Serre Chevalier",
        "km": 204,
        "kind": "lieu-dit",
-       "geocodeAs": "Saint-Chaffrey",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 44.94796,
+       "lon": 6.55995,
+       "how": "nominatim",
+       "note": "point de 2017/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       }
      ],
      "route_check": {
-      "routed_km": 180.7,
-      "profile_km": 180,
-      "delta_pct": 0.4,
+      "routed_km": 199.3,
+      "profile_km": 198,
+      "delta_pct": 0.7,
       "tolerance_pct": 5,
-      "coverage_pct": 89,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 15,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -191903,7 +191960,11 @@
        "label": "Col de la Bonette-Restefond",
        "km": 123.5,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 44.32157,
+       "lon": 6.80682,
+       "how": "nominatim",
+       "note": "point de 2008/16 (Cime de la Bonette) ; tient entre Jausiers et Saint-Étienne-de-Tinée (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Saint-Étienne-de-Tinée",
@@ -191935,13 +191996,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 171.8,
+      "routed_km": 174.7,
       "profile_km": 176,
-      "delta_pct": -2.4,
+      "delta_pct": -0.8,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -192204,7 +192265,8 @@
        "km": 0,
        "kind": "ville",
        "geocodeAs": "Septèmes-les-Vallons",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre le départ et Calas (9) : seuls des objets d’une autre nature tiennent entre les voisins (« Aix-Marseille-Provence », boundary/local_authority ; « Vitrolles Aéroport Marseille Provence », railway/station), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Calas",
@@ -192524,7 +192586,8 @@
        "km": 143,
        "kind": "côte",
        "geocodeAs": "Villerouge-Termenès",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Lézignan-Corbières (130.5) et Col d'Extrême (174) : seuls des objets d’une autre nature tiennent entre les voisins (« Villerouge la Crémade », place/village ; « Église Saint-Étienne de Villerouge-la-Crémade », amenity/place_of_worship), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Col d'Extrême",
@@ -192637,7 +192700,8 @@
        "label": "Col de Moulis",
        "km": 83.5,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "« Col des Moulis » (Nominatim mountain_pass/yes, recherche bornée), 1099 m au MNT ; non placé : 1 256 m imprimés ; le « Col des Moulis » d’OSM est à 1 099 m au MNT, 157 m sous la cote, et le relief atteint 1 262 m au col du Garavel, à 18 km du col de Jau par la route comme au profil : le passage imprimé est vraisemblablement le Garavel, sous un autre nom, non sourcé (règles 14 et 21, audit Mireille du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte de Puyvalador",
@@ -192744,13 +192808,17 @@
        "km": 231.5,
        "kind": "lieu-dit",
        "geocodeAs": "La Massana",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 42.535,
+       "lon": 1.469,
+       "how": "nominatim-manuel",
+       "note": "« Pal » (Nominatim place/village, recherche bornée), 1562 m au MNT ; arrivée « Montée de Pal » (1 870 m imprimés) posée à la station, sur la CG-4 vers 1 870 m (BRouter depuis La Massana : 10,5 à 11 km pour 11 au profil) ; le village de Pal est à 1 577 m, 300 m sous la cote (règle 14, audit Mireille du 04/12/2026, issue #764)"
       }
      ],
      "route_check": {
-      "routed_km": 205.8,
+      "routed_km": 205.4,
       "profile_km": 208,
-      "delta_pct": -1,
+      "delta_pct": -1.2,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
@@ -192796,7 +192864,8 @@
        "label": "Collado del Canto",
        "km": 44.5,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Avellanet (29.5) et Sort (63.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Carretera vella del Port del Cantó », highway/track ; « Carretera de Guils del Cantó », highway/unclassified), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Sort",
@@ -193120,7 +193189,8 @@
        "label": "Côte de Sarret",
        "km": 24.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Castelnau-Chalosse (20) et Tartas (41) : seuls des objets d’une autre nature tiennent entre les voisins (« Cap de Sarret », place/hamlet ; « Haut Sarret », place/locality), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Tartas",
@@ -193356,7 +193426,8 @@
        "label": "Côte de l'Escargot",
        "km": 42.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Janvry (33) et Montlhéry (48) : seuls des objets d’une autre nature tiennent entre les voisins (« Avenue de Nozay », highway/tertiary ; « Avenue de Nozay », highway/tertiary), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Montlhéry",
@@ -193490,7 +193561,11 @@
        "label": "Côte des 17 Tournants",
        "km": 104.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "nominatim-manuel",
+       "note": "côte des Dix-Sept Tournants, point de 1983/22 ; sommet de la Route des 17 Tournants (D 91, Saint-Forget, Nominatim), 162 m au MNT ; le lieu-dit « les Sept Tournants » (Lévis-Saint-Nom) n’était pas le lieu cherché (règles 6 et 21, audit Mireille du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
@@ -193552,13 +193627,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 130.5,
+      "routed_km": 131.5,
       "profile_km": 136.5,
-      "delta_pct": -4.4,
+      "delta_pct": -3.7,
       "tolerance_pct": 5,
       "coverage_pct": 69,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 11,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -193792,7 +193867,8 @@
        "label": "Mont Rouge",
        "km": 41.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Ypres (30.5) et Mont des Cats (51) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Mont des Cats",
@@ -194824,7 +194900,11 @@
        "label": "Côte de Chez Yonnet",
        "km": 146,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.5034026,
+       "lon": 0.6564849,
+       "how": "nominatim-borne",
+       "note": "« Chez Yonnet » (Nominatim place/hamlet, recherche bornée), 230 m au MNT ; 14.2 km de Pluviers et 14.6 km de Brantôme à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Brantôme",
@@ -194840,7 +194920,8 @@
        "label": "Côte de la Chapelle Notre-Dame",
        "km": 174,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Brantôme (163) et Sorges (186.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Chapelle Notre-Dame », amenity/place_of_worship), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Sorges",
@@ -194872,13 +194953,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 204.1,
+      "routed_km": 200.2,
       "profile_km": 206.5,
-      "delta_pct": -1.2,
+      "delta_pct": -3,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 11,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -195007,7 +195088,8 @@
        "label": "Côte de Castang",
        "km": 26.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Port-de-Couze (13.5) et Le Bugue (41.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Mauzac-et-Grand-Castang », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Le Bugue",
@@ -195219,7 +195301,8 @@
        "label": "Côte de Broquens",
        "km": 134,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Lavardens (118.5) et Belmont (147) : seuls des objets d’une autre nature tiennent entre les voisins (« Chemin de Broquens », highway/unclassified), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Belmont",
@@ -195557,7 +195640,11 @@
        "label": "Rebirechioulet",
        "km": 56.5,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 43.2649,
+       "lon": 0.71295,
+       "how": "nominatim",
+       "note": "point de 1985/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "L'Isle-en-Dodon",
@@ -195656,7 +195743,8 @@
        "label": "Côte de Puech Armand",
        "km": 213,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Gaillac (199.5) et Albi (223) : « Route de Puech Armand » (highway/tertiary) existe mais ne tient pas entre les voisins (14,6 km et 6,4 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Albi",
@@ -195675,7 +195763,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -195699,13 +195787,15 @@
        "label": "Côte de la Fontasse",
        "km": 9,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Castres (0) et Barrage de la Raviège (33.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Côte de Combespinasse",
        "km": 24,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Castres (0) et Barrage de la Raviège (33.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Barrage de la Raviège",
@@ -195766,7 +195856,11 @@
        "label": "Côte de Monredon",
        "km": 108,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 43.6230871,
+       "lon": 3.2116878,
+       "how": "nominatim-borne",
+       "note": "« Monredon » (Nominatim place/isolated_dwelling, recherche bornée), 317 m au MNT ; 8.4 km de Hérépian et 17.6 km de Clermont-l'Hérault à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Clermont-l'Hérault",
@@ -195832,18 +195926,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 144.8,
+      "routed_km": 145.5,
       "profile_km": 155.5,
-      "delta_pct": -6.9,
+      "delta_pct": -6.4,
       "tolerance_pct": 5,
       "coverage_pct": 77,
       "car_legs": 0,
-      "legs": 9,
-      "suspect_legs": 1,
+      "legs": 10,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Hors tolérance (−6,9 %) : Castelnau-le-Lez → Montpellier fait 13 km au profil pour 5 routés (boucle dans Montpellier non transcrite) ; côtes de la Fontasse, de Combespinasse et de Monredon non placées."
+     "note": "Hors tolérance (−6,4 %) : Castelnau-le-Lez → Montpellier fait 13 km au profil pour 5 routés (boucle dans Montpellier non transcrite) ; côtes de la Fontasse et de Combespinasse non placées, côte de Monredon placée le 04/12/2026 (−6,9 % avant)."
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1994/1994_15a.jpg",
@@ -196277,7 +196371,11 @@
        "km": 149,
        "kind": "lieu-dit",
        "geocodeAs": "Les Belleville",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.29721,
+       "lon": 6.57718,
+       "how": "stage_towns",
+       "note": "point de 2019/20, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       }
      ],
      "route_check": {
@@ -196521,7 +196619,11 @@
        "km": 47.5,
        "kind": "lieu-dit",
        "geocodeAs": "Morzine",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 46.19291,
+       "lon": 6.77227,
+       "how": "stage_towns",
+       "note": "point de 1979/15, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       }
      ]
     },
@@ -196756,7 +196858,8 @@
        "label": "Côte de Le Gay",
        "km": 74.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Montlhéry (67) et Gometz-la-Ville (81) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Gometz-la-Ville",
@@ -197392,7 +197495,11 @@
        "label": "Côte de la Croix de Médavy",
        "km": 12.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 48.55036,
+       "lon": 0.04843,
+       "how": "nominatim",
+       "note": "point de 1984/6, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Mortrée",
@@ -197473,7 +197580,8 @@
        "label": "Côte du Pôt-Blanc",
        "km": 78.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Livarot (72.5) et Saint-Martin-de-la-Lieue (87) : seuls des objets d’une autre nature tiennent entre les voisins (« Pot Blanc », highway/bus_stop), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Saint-Martin-de-la-Lieue",
@@ -197528,7 +197636,8 @@
        "km": 149.5,
        "kind": "côte",
        "geocodeAs": "Le Havre",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Gonfreville-l'Orcher (146) et Sainte-Adresse (157) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Sainte-Adresse",
@@ -197552,18 +197661,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 144.8,
-      "profile_km": 137.5,
-      "delta_pct": 5.3,
+      "routed_km": 157.7,
+      "profile_km": 149.5,
+      "delta_pct": 5.5,
       "tolerance_pct": 5,
-      "coverage_pct": 85,
+      "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 2
      },
-     "note": "Hors tolérance (+5,3 %) : Pont de Normandie → Gonfreville-l’Orcher fait 19 km en vélo pour 11 au profil et 11,4 en voiture — détour du routeur vélo."
+     "note": "Hors tolérance (+5,5 %) : Pont de Normandie → Gonfreville-l’Orcher fait 19 km en vélo pour 11 au profil et 11,4 en voiture — détour du routeur vélo. Départ : Alençon → Côte de la Croix de Médavy 13,6 km à vol d’oiseau pour 12,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1995/95_5a.jpg",
@@ -197776,7 +197885,8 @@
        "label": "Ieper",
        "km": 50.5,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Lo-Reninge (Reninge) (40.5) et Zonnebeke (Geluveld) (60.5) : « Ieper » (boundary/administrative) existe mais ne tient pas entre les voisins (12,5 km et 8 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Zonnebeke (Geluveld)",
@@ -197872,7 +197982,8 @@
        "label": "Mons",
        "km": 147,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Saint-Ghislain (Hautrage) (139) et Mons (Saint-Symphorien) (159.5) : « Mons » (boundary/administrative) existe mais ne tient pas entre les voisins (13,7 km et 4,8 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Mons (Saint-Symphorien)",
@@ -198077,7 +198188,8 @@
        "km": 109,
        "kind": "côte",
        "geocodeAs": "Ferrières",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre My (101.5) et Côte de Basse-Bodeux (122) : « Ferrières » (boundary/administrative) existe mais ne tient pas entre les voisins (2 km et 17,2 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Côte de Basse-Bodeux",
@@ -198111,13 +198223,21 @@
        "label": "Côte de la Haute-Levée",
        "km": 139.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 50.42315,
+       "lon": 5.93153,
+       "how": "nominatim",
+       "note": "point de 2006/3, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte du Rosier",
        "km": 152.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 50.45103,
+       "lon": 5.88058,
+       "how": "nominatim",
+       "note": "col du Rosier (mountain_pass), point de 2010/2 ; tient entre Côte de la Haute-Levée et Spa (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Spa",
@@ -198165,7 +198285,11 @@
        "label": "Côte des Forges",
        "km": 187.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 50.54392,
+       "lon": 5.68365,
+       "how": "nominatim",
+       "note": "point de 1969/2, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Liège",
@@ -198178,18 +198302,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 181.3,
+      "routed_km": 182.2,
       "profile_km": 194.5,
-      "delta_pct": -6.8,
+      "delta_pct": -6.3,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 16,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−6,8 %) : côtes des Ardennes non placées ou rattachées à leur village (Haute-Levée, Rosier, la Reid, Forges) — la mesure sous-estime l’étape."
+     "note": "Hors tolérance (−6,3 %) : la côte de la Reid reste non placée ; côtes de la Haute-Levée, du Rosier et des Forges placées le 04/12/2026 (−6,8 % avant) — la mesure sous-estime encore l’étape."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1995/95_8a.jpg",
@@ -198217,7 +198341,8 @@
        "label": "Côte du Pont de Bonne",
        "km": 13,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "« Pont de Bonne » (Nominatim place/hamlet, recherche bornée) ; non placé : le hameau du Pont de Bonne est au pied de la côte, à 187 m pour 250 imprimés ; le haut de la route de Modave n’a pas de nom connu, il ne se place pas (règles 14 et 21, audit Mireille du 04/12/2026, issue #764)"
       },
       {
        "label": "R.P. Terwagne",
@@ -198293,7 +198418,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−6,8 %) : contre-la-montre dont la côte du Pont de Bonne et le rond-point Terwagne ne sont pas placés."
+     "note": "Hors tolérance (−6,8 %) : contre-la-montre dont la côte du Pont de Bonne (hameau au pied, sommet sans nom) et le rond-point Terwagne ne sont pas placés."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1995/95_9a.jpg",
@@ -198717,7 +198842,11 @@
        "label": "Côte de la Cage",
        "km": 115,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.4226987,
+       "lon": 5.0994209,
+       "how": "nominatim-borne",
+       "note": "« La Cage » (Nominatim place/locality, recherche bornée), 499 m au MNT ; 8 km de Penol et 7.7 km de Cour-et-Buis à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Cour-et-Buis",
@@ -198775,7 +198904,11 @@
        "label": "Col de la Croix de Chaubouret",
        "km": 181,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.3679354,
+       "lon": 4.5282222,
+       "how": "nominatim",
+       "note": "point de 1986/19, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Rochetaillée",
@@ -198798,13 +198931,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 183.6,
+      "routed_km": 183.7,
       "profile_km": 177.5,
       "delta_pct": 3.5,
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 16,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -198863,7 +198996,11 @@
        "label": "Côte de Malaveille",
        "km": 55.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.34318,
+       "lon": 3.87447,
+       "how": "nominatim",
+       "note": "point de 2005/19, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Chomelix",
@@ -198896,7 +199033,11 @@
        "label": "Côte des Baraques",
        "km": 104,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 44.9912917,
+       "lon": 3.8637584,
+       "how": "nominatim-borne",
+       "note": "« Les Baraques » (Nominatim place/hamlet, recherche bornée), 902 m au MNT ; 6.3 km de Le Puy-en-Velay et 10.8 km de Costaros à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Costaros",
@@ -198929,7 +199070,8 @@
        "label": "Côte de Charpal",
        "km": 185.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "« Col de Charpal » (Nominatim mountain_pass/yes, recherche bornée), 1424 m au MNT ; 17.9 km de Auroux et 14.1 km de Montée du Causse à vol d'oiseau (reprise du 04/12/2026, issue #764) ; non placé : le col de Charpal (Nominatim mountain_pass, 1 424 m au MNT) tient entre ses voisins à vol d’oiseau, mais le routeur y fait un aller-retour de 4,6 km depuis Auroux, ce qui rendrait le « ok » non probant (règle 24) ; la route de 1995 vers le col reste à établir (issue #764)"
       },
       {
        "label": "Montée du Causse",
@@ -198946,17 +199088,18 @@
        "km": 222.5,
        "kind": "lieu-dit",
        "geocodeAs": "Aérodrome de Mende-Brenoux",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Montée du Causse (220) et l’arrivée : « Aérodrome de Mende-Brenoux » (aeroway/aerodrome) existe mais ne tient pas entre les voisins (4,6 km et – km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       }
      ],
      "route_check": {
-      "routed_km": 144,
+      "routed_km": 146.8,
       "profile_km": 150,
-      "delta_pct": -4,
+      "delta_pct": -2.1,
       "tolerance_pct": 5,
       "coverage_pct": 67,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -199009,7 +199152,8 @@
        "label": "Côte de Raujolles",
        "km": 87,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "« Raujolles » (Nominatim place/locality, recherche bornée), 362 m au MNT ; non placé : le lieu-dit Raujolles est au pied de la côte, à 362 m au MNT pour 500 imprimés ; le sommet (vers 498 m, route de Millau) n’a pas de nom connu, il ne se place pas (règles 14 et 21, audit Mireille du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte de Tiergues",
@@ -199062,7 +199206,8 @@
        "label": "Côte de Bel-Air",
        "km": 180.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Brassac (174.5) et Castres (198) : « Bel Air » (place/hamlet) existe mais ne tient pas entre les voisins (25,3 km et 7,3 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Castres",
@@ -199161,7 +199306,11 @@
        "label": "Côte de Nougarède",
        "km": 39.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 43.3154871,
+       "lon": 1.6868305,
+       "how": "nominatim-borne",
+       "note": "« Nougarede » (Nominatim place/isolated_dwelling, recherche bornée), 312 m au MNT ; 8.5 km de Gardouch et 7.3 km de Mazères à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Mazères",
@@ -199295,13 +199444,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 145.6,
+      "routed_km": 146,
       "profile_km": 147.5,
-      "delta_pct": -1.3,
+      "delta_pct": -1,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -199523,7 +199672,8 @@
        "label": "Côte de Miramontès",
        "km": 9.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Tarbes (0) et Bénéjacq (23.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Bénéjacq",
@@ -199960,7 +200110,11 @@
        "label": "Côte de Villeneuve",
        "km": 137.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.7743911,
+       "lon": 1.0313077,
+       "how": "nominatim",
+       "note": "point de 1987/11, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Séreilhac",
@@ -199993,13 +200147,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 150.5,
+      "routed_km": 152.3,
       "profile_km": 155,
-      "delta_pct": -2.9,
+      "delta_pct": -1.8,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -200327,7 +200481,8 @@
        "label": "Kronenburg",
        "km": 168,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre 's-Hertogenbosch (1er passage) (134) et Drunen (195.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Drunen",
@@ -200471,7 +200626,8 @@
        "km": 155.5,
        "kind": "ville",
        "geocodeAs": "Gent",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Sint-Niklaas (129.5) et Deinze (174.5) : « Gent » (boundary/administrative) existe mais ne tient pas entre les voisins (31,5 km et 15,9 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Deinze",
@@ -200977,7 +201133,8 @@
        "label": "Côte de la Carrière",
        "km": 41,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Commercy (29.5) et Vaucouleurs (48.5) : « Carrière Novacarb » (landuse/quarry) existe mais ne tient pas entre les voisins (14,4 km et 9,5 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Vaucouleurs",
@@ -201227,7 +201384,8 @@
        "label": "Côte de Châtel-de-Joux",
        "km": 77,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Clairvaux-les-Lacs (67) et Saint-Claude (104) : seuls des objets d’une autre nature tiennent entre les voisins (« Châtel-de-Joux », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Saint-Claude",
@@ -201813,7 +201971,8 @@
        "label": "Montagne de Malatra",
        "km": 142.5,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Col de la Chaux (125.5) et Col de la Bataille (152) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Col de la Bataille",
@@ -201888,7 +202047,8 @@
        "label": "Côte du Pin",
        "km": 9.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Valence (0) et Alboussière (15) : seuls des objets d’une autre nature tiennent entre les voisins (« Le Pin », place/isolated_dwelling ; « Le Pin De Barjac », place/isolated_dwelling), ni bourg ni col du nom imprimé (issue #764)"
       },
       {
        "label": "Alboussière",
@@ -201966,7 +202126,11 @@
        "label": "Gerbier de Jonc",
        "km": 92.5,
        "kind": "col",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 44.84071,
+       "lon": 4.22448,
+       "how": "nominatim",
+       "note": "col du Gerbier de Jonc, point de 2010/12 ; tient entre Lachamp-Raphaël et Côte du Béage (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte du Béage",
@@ -202013,7 +202177,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 11,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -202145,7 +202309,11 @@
        "label": "Côte du Faux",
        "km": 171.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.5077664,
+       "lon": 2.9218238,
+       "how": "nominatim-borne",
+       "note": "« Le Faux » (Nominatim place/quarter, recherche bornée), 1121 m au MNT ; 1.1 km de Besse et 0.4 km de Côte de Superbesse à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Côte de Superbesse",
@@ -202174,7 +202342,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -202225,7 +202393,11 @@
        "label": "Côte de Méjanesse",
        "km": 43.5,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.5919451,
+       "lon": 2.6621926,
+       "how": "nominatim-borne",
+       "note": "« Mejanesse » (Nominatim place/hamlet, recherche bornée), 939 m au MNT ; 6.1 km de La Bourboule et 19.9 km de Lanobre à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "Lanobre",
@@ -202259,13 +202431,21 @@
        "label": "Côte des Aubazines",
        "km": 80,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "lat": 45.4112648,
+       "lon": 2.4826926,
+       "how": "nominatim-borne",
+       "note": "« Les Aubazines » (Nominatim place/hamlet, recherche bornée), 631 m au MNT ; 1.7 km de Bort-les-Orgues et 16.8 km de Neuvic à vol d'oiseau (reprise du 04/12/2026, issue #764)"
       },
       {
        "label": "La Serre",
        "km": 98.5,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "ok",
+       "note": "« La Serre » (Nominatim place/locality, recherche bornée), 682 m au MNT ; 16,6 km de Côte des Aubazines (80) et 12,8 km de Neuvic (111) à vol d’oiseau (reprise du 04/12/2026, issue #764)",
+       "lat": 45.4953435,
+       "lon": 2.3070296,
+       "how": "nominatim-borne"
       },
       {
        "label": "Neuvic",
@@ -202325,18 +202505,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 166.7,
+      "routed_km": 172.2,
       "profile_km": 175.5,
-      "delta_pct": -5,
+      "delta_pct": -1.9,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "À −5,0 %, à la limite de la tolérance (−5,01 % avant arrondi) : verdict fragile."
+     "note": "Dans la tolérance (−1,9 %) depuis que les côtes de Méjanesse et des Aubazines et La Serre sont placées (04/12/2026) ; −5,0 % avant."
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1996/96_15a.jpg",
@@ -202374,7 +202554,8 @@
        "label": "Côte de Jouhan",
        "km": 38,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Les Quatre-Routes (21) et Côte d'Alvignac-les-Eaux (48) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Côte d'Alvignac-les-Eaux",
@@ -202766,7 +202947,8 @@
        "label": "Côte de Jarrieta",
        "km": 181,
        "kind": "côte",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Ochagavía (174) et Aurizberri-Espinal (211.5) : aucun lieu de ce nom (issue #764)"
       },
       {
        "label": "Alto de Garralda",
@@ -203114,19 +203296,22 @@
        "label": "Mios",
        "km": 179.5,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Biscarrosse (159) et Bordeaux (226.5) : « Mios » (boundary/administrative) existe mais ne tient pas entre les voisins (29,8 km et 39,2 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Pessac",
        "km": 211,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Biscarrosse (159) et Bordeaux (226.5) : « Pessac » (boundary/administrative) existe mais ne tient pas entre les voisins (62,4 km et 6,4 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Talence",
        "km": 218.5,
        "kind": "ville",
-       "confidence": "non-place"
+       "confidence": "non-place",
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Biscarrosse (159) et Bordeaux (226.5) : « Talence » (boundary/administrative) existe mais ne tient pas entre les voisins (65 km et 4,2 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)"
       },
       {
        "label": "Bordeaux",
@@ -274335,7 +274520,7 @@
        "label": "Bruxelles (entrée)",
        "km": 186.5,
        "kind": "ville",
-       "note": "83 m imprimés ; imprimé « Brussel / Bruxelles (entrée) »",
+       "note": "83 m imprimés ; imprimé « Brussel / Bruxelles (entrée) » ; non placé : recherche bornée Nominatim du 04/12/2026 entre Woluwe-Saint-Pierre (181.5) et Bruxelles (arrivée) (194.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Avenue de la Joyeuse Entrée - Blijde Inkomstlaan », highway/residential ; « Entree Waterloo - Waterloo Ingang », information/board), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -274964,7 +275149,7 @@
        "label": "Côte de Maron",
        "km": 198.5,
        "kind": "côte",
-       "note": "392 m imprimés ; 3,2 km à 5 %",
+       "note": "392 m imprimés ; 3,2 km à 5 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Maron (194.5) et Vandœuvre-lès-Nancy (209.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Rue de Nancy », highway/secondary ; « D 92 », highway/secondary), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -275656,7 +275841,7 @@
        "label": "Côte de Nans-sous-Sainte-Anne",
        "km": 119.5,
        "kind": "côte",
-       "note": "565 m imprimés ; 3,5 km à 5,7 %",
+       "note": "565 m imprimés ; 3,5 km à 5,7 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Nans-sous-Sainte-Anne (115.5) et Salins-les-Bains (127.5) : « Nans-sous-Sainte-Anne » (boundary/administrative) existe mais ne tient pas entre les voisins (0 km et 10 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -276156,7 +276341,7 @@
        "label": "Mur d'Aurec-sur-Loire",
        "km": 36.5,
        "kind": "côte",
-       "note": "802 m imprimés ; 3,2 km à 11 %",
+       "note": "802 m imprimés ; 3,2 km à 11 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Aurec-sur-Loire (31) et Rozier-Côtes-d'Aurec (près) (44.5) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -276300,7 +276485,7 @@
        "label": "Côte de Saint-Just",
        "km": 157.5,
        "kind": "côte",
-       "note": "731 m imprimés ; 3,6 km à 7,2 %",
+       "note": "731 m imprimés ; 3,6 km à 7,2 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre La Vialette (154) et Saint-Just-près-Brioude (161.5) : « Saint-Just-près-Brioude » (boundary/administrative) existe mais ne tient pas entre les voisins (4,7 km et 0 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -276375,7 +276560,7 @@
        "label": "Côte de Mallet",
        "km": 22,
        "kind": "côte",
-       "note": "907 m imprimés ; 2,2 km à 5,2 %",
+       "note": "907 m imprimés ; 2,2 km à 5,2 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Faverolles (12) et Bellevue (27) : seuls des objets d’une autre nature tiennent entre les voisins (« Plage de Mallet », natural/beach), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -276402,7 +276587,7 @@
        "label": "Côte de Chaudes-Aigues",
        "km": 40.5,
        "kind": "côte",
-       "note": "974 m imprimés ; 3 km à 6,6 %",
+       "note": "974 m imprimés ; 3 km à 6,6 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Chaudes-Aigues (36.5) et Lacalm (54) : seuls des objets d’une autre nature tiennent entre les voisins (« La Côte de Prunières », highway/residential), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -276449,7 +276634,7 @@
        "label": "Côte d'Espalion",
        "km": 95.5,
        "kind": "côte",
-       "note": "603 m imprimés ; 5,2 km à 4,9 %",
+       "note": "603 m imprimés ; 5,2 km à 4,9 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Espalion (89) et Bozouls (98.5) : « Espalion » (boundary/administrative) existe mais ne tient pas entre les voisins (0 km et 6,5 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -277902,7 +278087,7 @@
        "label": "Nîmes (entrée)",
        "km": 169.5,
        "kind": "ville",
-       "note": "110 m imprimés ; imprimé « Nîmes (entrée) »",
+       "note": "110 m imprimés ; imprimé « Nîmes (entrée) » ; non placé : recherche bornée Nominatim du 04/12/2026 entre Pont Saint-Nicolas (158.5) et Nîmes (arrivée) (177) : seuls des objets d’une autre nature tiennent entre les voisins (« Nîmes », boundary/administrative ; « Nîmes », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -278108,7 +278293,7 @@
        "label": "Gorges de la Méouge",
        "km": 137,
        "kind": "lieu-dit",
-       "note": "645 m imprimés",
+       "note": "645 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Barret-sur-Méouge (134.5) et Châteauneuf-de-Chabre (143.5) : « Gorges de la Méouge » (highway/path) existe mais ne tient pas entre les voisins (4,5 km et 2,1 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -278726,7 +278911,7 @@
        "label": "Carrefour D915-D96",
        "km": 26,
        "kind": "lieu-dit",
-       "note": "522 m imprimés ; km imprimé 96,5 au profil prévu",
+       "note": "522 m imprimés ; km imprimé 96,5 au profil prévu ; non placé : recherche bornée Nominatim du 04/12/2026 entre Moûtiers (23.5) et Saint-Laurent-de-la-Côte (34) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -278871,7 +279056,7 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 34,
        "kind": "côte",
-       "note": "153 m imprimés ; 1,3 km à 6,1 %",
+       "note": "153 m imprimés ; 1,3 km à 6,1 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Saint-Rémy-lès-Chevreuse (32) et Côte de Châteaufort (38) : seuls des objets d’une autre nature tiennent entre les voisins (« Allée du Côteau », highway/bus_stop ; « Saint-Rémy-lès-Chevreuse », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -278968,8 +279153,11 @@
        "label": "Paris (entrée)",
        "km": 62,
        "kind": "lieu-dit",
-       "note": "33 m imprimés ; imprimé « Paris (entrée) »",
-       "confidence": "non-place"
+       "note": "33 m imprimés ; imprimé « Paris (entrée) » ; point de 2023/21, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)",
+       "confidence": "ok",
+       "lat": 48.83475,
+       "lon": 2.26638,
+       "how": "nominatim"
       },
       {
        "label": "Porte de Châtillon",
@@ -278995,7 +279183,7 @@
        "label": "Entrée du circuit",
        "km": 72,
        "kind": "lieu-dit",
-       "note": "38 m imprimés",
+       "note": "38 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Jardin du Luxembourg (69.5) et Champs-Élysées (73.5) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -280857,7 +281045,7 @@
        "label": "Côte d'Artiguelouve",
        "km": 9.5,
        "kind": "côte",
-       "note": "273 m imprimés ; 2,3 km à 4,5 %",
+       "note": "273 m imprimés ; 2,3 km à 4,5 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Pau (0) et Lacommande (12.5) : « Artiguelouve » (boundary/administrative) existe mais ne tient pas entre les voisins (8,8 km et 5,6 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -281004,7 +281192,7 @@
        "label": "Bilhères-en-Ossau",
        "km": 142,
        "kind": "ville",
-       "note": "757 m imprimés",
+       "note": "757 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Col de Marie-Blanque (135) et Bielle (145) : seule la commune est connue (Nominatim boundary, centre à 664 m au MNT pour 757 imprimés, 4,9 km et 1,4 km des voisins) ; le bourg n’y est pas distingué et un centre de commune ne se place pas (règle 6) (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -281460,7 +281648,7 @@
        "label": "Poitiers (entrée)",
        "km": 159,
        "kind": "ville",
-       "note": "80 m imprimés ; imprimé « Poitiers (entrée) »",
+       "note": "80 m imprimés ; imprimé « Poitiers (entrée) » ; non placé : recherche bornée Nominatim du 04/12/2026 entre Biard (156.5) et Poitiers (arrivée) (167.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Poitiers », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -282605,7 +282793,7 @@
        "label": "Côte de Virieu",
        "km": 12.5,
        "kind": "côte",
-       "note": "562 m imprimés ; 2,3 km à 6,8 %",
+       "note": "562 m imprimés ; 2,3 km à 6,8 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Virieu (10) et Charavines (19) : seuls des objets d’une autre nature tiennent entre les voisins (« Virieu », boundary/administrative ; « Val-de-Virieu », place/village), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -284369,7 +284557,7 @@
        "label": "Côte de Saint-Brieuc",
        "km": 115.2,
        "kind": "côte",
-       "note": "96 m imprimés ; 1 km à 8 %",
+       "note": "96 m imprimés ; 1 km à 8 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Plérin (112.3) et Plédran (123.7) : seuls des objets d’une autre nature tiennent entre les voisins (« Saint-Brieuc », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -284436,7 +284624,7 @@
        "label": "Entrée de circuit",
        "km": 166.2,
        "kind": "lieu-dit",
-       "note": "152 m imprimés",
+       "note": "152 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Côte du village de Mûr-de-Bretagne (165.2) et Mûr-de-Bretagne (1er passage) (168.2) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -285483,7 +285671,7 @@
        "label": "Le Pont Charrot",
        "km": 165.2,
        "kind": "lieu-dit",
-       "note": "404 m imprimés",
+       "note": "404 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Dommartin (153.2) et Côte de Glux-en-Glenne (178.2) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -285738,7 +285926,7 @@
        "label": "Côte de Copponex",
        "km": 61.9,
        "kind": "côte",
-       "note": "731 m imprimés ; 6,5 km à 4,4 %",
+       "note": "731 m imprimés ; 6,5 km à 4,4 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Bonlieu (50.5) et Cruseilles (63.7) : « Chemin de la Cote » (highway/unclassified) existe mais ne tient pas entre les voisins (4,5 km et 5,6 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23) (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -285924,7 +286112,7 @@
        "label": "Côte de Domancy",
        "km": 19.6,
        "kind": "côte",
-       "note": "810 m imprimés ; 2,5 km à 9,4 %",
+       "note": "810 m imprimés ; 2,5 km à 9,4 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Magland (2.9) et Combloux (21.5) : seuls des objets d’une autre nature tiennent entre les voisins (« Domancy », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -286088,8 +286276,11 @@
        "label": "Montée de Tignes",
        "km": 143,
        "kind": "côte",
-       "note": "2089 m imprimés ; 21 km à 5,6 %",
-       "confidence": "non-place"
+       "note": "2089 m imprimés ; 21 km à 5,6 % ; point de 2007/8, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)",
+       "confidence": "ok",
+       "lat": 45.47018,
+       "lon": 6.91015,
+       "how": "nominatim"
       },
       {
        "label": "Tignes",
@@ -286103,13 +286294,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 136.4,
+      "routed_km": 136.8,
       "profile_km": 142,
-      "delta_pct": -4,
+      "delta_pct": -3.7,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -286290,7 +286481,7 @@
        "label": "Les Chaumets",
        "km": 154.8,
        "kind": "lieu-dit",
-       "note": "433 m imprimés",
+       "note": "433 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Hostun (149.2) et Rochefort-Samson (158.6) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -286777,7 +286968,7 @@
        "label": "Nîmes (entrée)",
        "km": 153.6,
        "kind": "ville",
-       "note": "92 m imprimés ; imprimé « Nîmes (entrée) »",
+       "note": "92 m imprimés ; imprimé « Nîmes (entrée) » ; non placé : recherche bornée Nominatim du 04/12/2026 entre Pont Saint-Nicolas (142.7) et Nîmes (arrivée) (159.4) : seuls des objets d’une autre nature tiennent entre les voisins (« Nîmes », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -286872,7 +287063,7 @@
        "label": "Côte du Pic Saint-Loup",
        "km": 51.5,
        "kind": "côte",
-       "note": "303 m imprimés ; 5,5 km à 3,6 %",
+       "note": "303 m imprimés ; 5,5 km à 3,6 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Saint-Jean-de-Cuculles (45.8) et Viols-le-Fort (61.8) : seuls des objets d’une autre nature tiennent entre les voisins (« Pic Saint-Loup », natural/peak), ni bourg ni col du nom imprimé (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -287217,7 +287408,7 @@
        "label": "Pied de col",
        "km": 124,
        "kind": "lieu-dit",
-       "note": "749 m imprimés",
+       "note": "749 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Espezel (119.4) et Côte de Galinagues (126.3) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
@@ -287532,7 +287723,7 @@
        "label": "La Croisade",
        "km": 135.9,
        "kind": "lieu-dit",
-       "note": "1776 m imprimés",
+       "note": "1776 m imprimés ; non placé : recherche bornée Nominatim du 04/12/2026 entre Col de Puymorens (133.1) et Pas de la Case (141.6) : aucun lieu de ce nom (issue #764)",
        "confidence": "non-place"
       },
       {
