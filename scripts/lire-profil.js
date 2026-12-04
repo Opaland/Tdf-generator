@@ -55,9 +55,14 @@ function fold(s) {
   // Préfixe « col de la », « côte du »… retiré en entier, jamais au milieu
   // d'un nom (« Col de Larche » → « larche », pas « rche »). Une côte peut
   // alors s'apparier à la ville du même nom : l'ordre des noms départage.
-  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  // Abréviations des profils dépliées (« ST-MAURICE », « N.-D.-DE-COURSON »,
+  // « Car. N117/D120 ») et numéros de route collés (« N 117 » = « N117 ») :
+  // mesure de 1958 (issue #759), une centaine de « manqués » n'étaient que ça.
+  const t = ` ${String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/^(col|cote)\s+(de\s+la\s+|de\s+l'|du\s+|des\s+|de\s+|d')?/, '')
-    .replace(/[^a-z0-9]+/g, ' ').trim();
+    .replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  return t.replace(/ n d /g, ' notre dame ').replace(/ ste /g, ' sainte ').replace(/ st /g, ' saint ')
+    .replace(/ (car|carr) /g, ' carrefour ').replace(/ ([nd]) (\d)/g, ' $1$2').trim();
 }
 
 /** Extrait l'objet JSON d'une réponse (tolère un bloc ```json). */
