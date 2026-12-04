@@ -352,3 +352,13 @@ test('garde : trois processus qui débitent ensemble ne plantent jamais', async 
   const total = Object.values(doc)[0];
   assert.ok(total > 0 && total <= 6 + 1e-9, `total ${total}`);
 });
+
+test('jetonsEstimes : une image compte IMAGE_JETONS, pas la longueur de son base64', () => {
+  const image = (n) => [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'A'.repeat(n) } }, { type: 'text', text: 'lis' }] }];
+  const petite = claude.jetonsEstimes({}, image(10));
+  const grosse = claude.jetonsEstimes({}, image(3000000));
+  assert.strictEqual(grosse, petite);
+  assert.ok(petite >= claude.IMAGE_JETONS && petite < claude.IMAGE_JETONS + 100, String(petite));
+  // Le texte, lui, compte toujours.
+  assert.ok(claude.jetonsEstimes({ system: 'x'.repeat(3000) }, image(10)) >= petite + 1000);
+});

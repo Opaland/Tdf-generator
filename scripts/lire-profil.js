@@ -34,6 +34,7 @@ const PLAFOND_MAX = 20;
 const NATURES = new Set(['ville', 'col', 'côte', 'lieu-dit', 'autre']);
 const ECART_KM = 0.5;
 const ECART_ALT_M = 10;
+const MAX_JETONS = 8000;
 
 const CONSIGNE = `Tu lis le profil officiel d'une étape du Tour de France (image jointe).
 Transcris, de gauche à droite, CHAQUE nom imprimé le long du profil, sans en omettre ni en inventer :
@@ -51,7 +52,12 @@ const CONSIGNE_B = `${CONSIGNE}
 Méthode imposée pour cette lecture : relève d'abord toutes les altitudes et tous les km de la rangée des chiffres, puis rattache chaque nom à sa colonne ; rends la liste dans l'ordre des km.`;
 
 function fold(s) {
-  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^(col|cote|côte)\s+(de\s+la|de\s+l'|du|des|de|d')\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // Préfixe « col de la », « côte du »… retiré en entier, jamais au milieu
+  // d'un nom (« Col de Larche » → « larche », pas « rche »). Une côte peut
+  // alors s'apparier à la ville du même nom : l'ordre des noms départage.
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/^(col|cote)\s+(de\s+la\s+|de\s+l'|du\s+|des\s+|de\s+|d')?/, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 /** Extrait l'objet JSON d'une réponse (tolère un bloc ```json). */
@@ -70,6 +76,9 @@ function verifierLecture(texte) {
   let dernier = -Infinity;
   j.points.forEach((p, i) => {
     if (!p || typeof p.label !== 'string' || !p.label.trim()) ecarts.push(`point ${i + 1} : label manquant`);
+    // Un saut de ligne dans un libellé ferait passer du texte du modèle pour
+    // une commande du journal des Actions (« ::error:: »).
+    else if ([...p.label].some((ch) => ch.charCodeAt(0) < 32 || ch.charCodeAt(0) === 127)) ecarts.push(`point ${i + 1} : caractère de contrôle dans le label`);
     if (p && p.km !== null && !(typeof p.km === 'number' && p.km >= 0)) ecarts.push(`point ${i + 1} : km nombre ≥ 0 ou null`);
     if (p && p.alt !== null && p.alt !== undefined && !(typeof p.alt === 'number')) ecarts.push(`point ${i + 1} : alt nombre ou null`);
     if (p && !NATURES.has(p.kind)) ecarts.push(`point ${i + 1} : kind parmi ${[...NATURES].join(', ')}`);
@@ -164,6 +173,8 @@ function sources(D, annee, cles, modele = null) {
   const ed = D.editions && D.editions[annee];
   const liste = cles.length ? cles : Object.keys((ed && ed.stages) || {});
   return liste.map((cle) => {
+    // La clé devient un nom de fichier dans le workflow (img/<clé>.png).
+    if (!/^\d{1,2}[a-z]?$/.test(cle)) throw Object.assign(new Error(`clé d'étape invalide : ${JSON.stringify(cle)}`), { code: 'USAGE' });
     const url = modele ? modele.replace('{n}', cle) : ed && ed.stages && ed.stages[cle] && ed.stages[cle].source_url;
     if (!url) throw Object.assign(new Error(`${annee}/${cle} : aucune source (étape non curée : donner un modèle d'URL)`), { code: 'USAGE' });
     let u;
@@ -186,7 +197,9 @@ function typeImage(fichier) {
 /** Une lecture vérifiée par la passerelle. */
 async function lire(client, image, consigne, { model, budget }) {
   const r = await claude.rediger(client, {
-    params: { model, max_tokens: 16000, output_config: { effort: 'high' } },
+    // 8 000 jetons de sortie, réflexion comprise : une lecture de 40 noms en
+    // demande moins de 3 000 ; le plafond prévu par demande reste ≈ 0,17 $.
+    params: { model, max_tokens: MAX_JETONS, output_config: { effort: 'high' } },
     messages: [{
       role: 'user',
       content: [
@@ -230,6 +243,7 @@ async function main(argv = process.argv.slice(2), { client: injecte, donnees } =
     const cles = String(o.etapes || '').split(/\s+/).filter(Boolean);
     if (cles.some((c) => !/^\d{1,2}[a-z]?$/.test(c))) throw Object.assign(new Error('--etapes : clés comme « 13 » ou « 1a »'), { code: 'USAGE' });
     const l = sources(lireDonnees(), String(o.lister), cles, o.modele || null);
+    if (!l.length) throw Object.assign(new Error(`${o.lister} : aucune étape à lire`), { code: 'USAGE' });
     for (const x of l) console.log(`${x.cle} ${x.url}`);
     return l;
   }
@@ -252,8 +266,29 @@ async function main(argv = process.argv.slice(2), { client: injecte, donnees } =
   // les tests, la passerelle refuse tout de suite.
   const client = injecte || claude.clientReel();
   const budget = new claude.Budget(plafond);
-  const A = await lire(client, image, CONSIGNE, { model, budget });
-  const B = await lire(client, image, CONSIGNE_B, { model, budget });
+  const coutErreur = (e) => (e && e.usage ? recits.costUsd(model, e.usage) || 0 : 0);
+  const ecrire = (res) => {
+    if (!o.sortie) return;
+    fs.mkdirSync(o.sortie, { recursive: true });
+    fs.writeFileSync(path.join(o.sortie, `${o.year}-${o.stage}.json`), `${JSON.stringify(res, null, 1)}\n`);
+  };
+  let A;
+  try {
+    A = await lire(client, image, CONSIGNE, { model, budget });
+  } catch (e) {
+    console.error(`lecture A refusée : ${e.message} (${coutErreur(e).toFixed(4)} $ dépensés)`);
+    throw e;
+  }
+  let B;
+  try {
+    B = await lire(client, image, CONSIGNE_B, { model, budget });
+  } catch (e) {
+    // La lecture A est payée : elle est gardée, avec la cause de l'échec de B.
+    const cout = Math.round(((A.cost_usd || 0) + coutErreur(e)) * 1e4) / 1e4;
+    ecrire({ year: o.year, stage: o.stage, model, cost_usd: cout, lectures: [A.lecture, null], erreur_b: { code: e.code || null, message: e.message } });
+    console.error(`lecture B refusée : ${e.message} ; lecture A gardée (${cout} $ dépensés)`);
+    throw e;
+  }
   const res = {
     year: o.year,
     stage: o.stage,
@@ -265,13 +300,11 @@ async function main(argv = process.argv.slice(2), { client: injecte, donnees } =
   const D = lireDonnees();
   const cure = D.editions && D.editions[o.year] && D.editions[o.year].stages && D.editions[o.year].stages[o.stage];
   if (cure) res.confrontation = [confronter(A.lecture, cure.towns || []), confronter(B.lecture, cure.towns || [])];
-  if (o.sortie) {
-    fs.mkdirSync(o.sortie, { recursive: true });
-    fs.writeFileSync(path.join(o.sortie, `${o.year}-${o.stage}.json`), `${JSON.stringify(res, null, 1)}\n`);
-  }
+  ecrire(res);
   const c = res.comparaison;
   console.log(`${o.year}/${o.stage} : ${A.lecture.points.length} et ${B.lecture.points.length} noms lus, ${c.accords} en accord, ${c.desaccords.length} désaccord(s), ${res.cost_usd} $.`);
-  for (const x of c.desaccords) console.log(`  ${x.type} : ${x.label || ''} ${JSON.stringify(x.a ?? null)} / ${JSON.stringify(x.b ?? null)}`);
+  // Libellés en JSON : du texte venu du modèle ne s'imprime jamais brut.
+  for (const x of c.desaccords) console.log(`  ${x.type} : ${JSON.stringify(x.label || '')} ${JSON.stringify(x.a ?? null)} / ${JSON.stringify(x.b ?? null)}`);
   if (res.confrontation) {
     res.confrontation.forEach((f, i) => console.log(`  lecture ${i ? 'B' : 'A'} contre la curation : ${f.trouves} trouvés, ${f.manques.length} manqués, ${f.enTrop.length} en trop, ${f.kmDiff.length} km et ${f.altDiff.length} altitudes différents`));
   }
@@ -285,4 +318,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { main, sources, verifierLecture, comparer, confronter, apparier, extraire, fold, parsePlafond, CONSIGNE };
+module.exports = { main, sources, MAX_JETONS, verifierLecture, comparer, confronter, apparier, extraire, fold, parsePlafond, CONSIGNE };

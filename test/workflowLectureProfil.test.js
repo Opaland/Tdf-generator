@@ -62,13 +62,59 @@ test('validation : année, étapes, modèle d\'URL des profils, plafond de 0 à 
   assert.strictEqual(essai('1958', '', 'https://www.ledicodutour.com/$(id)/57_{n}.jpg'), false);
   assert.strictEqual(essai('1958', '', '', '20.01'), false);
   assert.strictEqual(essai('1958', '', '', '0'), false);
+  assert.strictEqual(essai('1958', Array.from({ length: 30 }, (_, i) => String(i + 1)).join(' ')), true);
+  assert.strictEqual(essai('1958', Array.from({ length: 31 }, (_, i) => String(i + 1)).join(' ')), false);
 });
 
-test('le lancement réel garde la boucle hors d\'un tube : un échec de lecture fait échouer l\'étape', () => {
-  const s = script('Lancement réel (payant)');
-  assert.match(s, /exec > >\(tee journal\.txt\) 2>&1/);
-  assert.match(s, /exit "\$echec"/);
-  assert.doesNotMatch(s, /done < sources\.txt[^\n]*\|/);
+// Exécute le script du lancement réel avec un faux `node` : rend le code de
+// sortie et les plafonds passés à chaque étape.
+function lancer({ etapes, plafond, echoue = [] }) {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'lecture-lancement-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'bin'));
+    fs.writeFileSync(path.join(dir, 'bin', 'node'), `#!/bin/bash
+echo "$@" >> appels.txt
+for e in ${echoue.join(' ')}; do [ "$5" = "$e" ] && exit 1; done
+exit 0
+`, { mode: 0o755 });
+    fs.writeFileSync(path.join(dir, 'sources.txt'), etapes.map((c) => `${c} https://www.ledicodutour.com/${c}.jpg\n`).join(''));
+    let code = 0;
+    try {
+      execFileSync('bash', ['-c', script('Lancement réel (payant)')], { cwd: dir, env: { PATH: `${path.join(dir, 'bin')}:${process.env.PATH}`, PLAFOND: plafond, ANNEE: '1958' }, stdio: 'pipe' });
+    } catch (e) {
+      code = e.status;
+    }
+    const appels = fs.existsSync(path.join(dir, 'appels.txt')) ? fs.readFileSync(path.join(dir, 'appels.txt'), 'utf8').trim().split('\n') : [];
+    return { code, appels };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('lancement réel : un échec de lecture fait échouer l\'étape, les autres étapes sont lues quand même', () => {
+  const ok = lancer({ etapes: ['1', '2'], plafond: '2' });
+  assert.strictEqual(ok.code, 0);
+  assert.strictEqual(ok.appels.length, 2);
+  assert.match(ok.appels[0], /--plafond 1\.00 /);
+  const ko = lancer({ etapes: ['1', '2', '3'], plafond: '3', echoue: ['2'] });
+  assert.notStrictEqual(ko.code, 0);
+  assert.strictEqual(ko.appels.length, 3);
+});
+
+test('lancement réel : un plafond sous 0,70 $ par étape est refusé avant toute lecture', () => {
+  const r = lancer({ etapes: ['1', '2', '3'], plafond: '2' });
+  assert.notStrictEqual(r.code, 0);
+  assert.strictEqual(r.appels.length, 0);
+});
+
+test('poussée : nom de branche avec l\'essai (un « Re-run » ne réécrit pas la branche), job seul à écrire', () => {
+  assert.match(script('Pousser les lectures sur une branche de travail'), /lectures\/lancement-\$\{GITHUB_RUN_ID\}-\$\{GITHUB_RUN_ATTEMPT\}/);
+  const pousser = jobs.find((j) => j.startsWith('pousser:'));
+  const lire = jobs.find((j) => j.startsWith('lire:'));
+  assert.match(pousser, /\n {4}permissions:\n {6}contents: write\n/);
+  assert.match(lire, /\n {4}permissions:\n {6}contents: read\n/);
+  assert.match(CODE, /\n {2}run:\n {4}shell: bash\n/);
+  assert.match(CODE, /cancel-in-progress: false/);
 });
 
 test('le résumé neutralise une clôture de bloc venue du modèle', () => {

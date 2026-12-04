@@ -8,7 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { fauxClient, reponse } = require('./helpers/fauxClaude');
-const { main, verifierLecture, comparer, confronter, sources, extraire } = require('../scripts/lire-profil');
+const { main, verifierLecture, comparer, confronter, sources, extraire, fold } = require('../scripts/lire-profil');
 
 const P = (label, km, alt = null, kind = 'ville') => ({ label, km, alt, kind });
 const lecture = (points, total = null) => JSON.stringify({ total_km: total, points, doutes: [] });
@@ -109,4 +109,42 @@ test('main : essai à blanc sans aucun appel ; plafond et usage validés', async
 
 test('extraire : null sur JSON invalide', () => {
   assert.strictEqual(extraire('{ pas du json }'), null);
+});
+
+test('fold : préfixe de col retiré en entier, jamais au milieu d\'un nom', () => {
+  assert.strictEqual(fold('Col de Larche'), 'larche');
+  assert.strictEqual(fold('Côte de Laruns'), 'laruns');
+  assert.strictEqual(fold('Col de la Croix'), 'croix');
+  assert.strictEqual(fold("Col de l'Iseran"), 'iseran');
+  assert.strictEqual(fold('Col du Lautaret'), 'lautaret');
+  assert.strictEqual(fold('Lautaret'), 'lautaret');
+});
+
+test('verifierLecture : un caractère de contrôle dans un libellé est refusé', () => {
+  const r = verifierLecture(lecture([P('A\n::error::x', 0)]));
+  assert.strictEqual(r.ok, false);
+  assert.ok(r.ecarts.some((e) => /caractère de contrôle/.test(e)));
+});
+
+test('main : B refusée deux fois, la lecture A payée est écrite avec la cause', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lire-profil-'));
+  try {
+    const img = path.join(dir, 'p.png');
+    fs.writeFileSync(img, 'x');
+    const client = fauxClient([reponse(lecture([P('Brest', 0)])), reponse('non'), reponse('toujours non')]);
+    const sortie = path.join(dir, 'out');
+    await assert.rejects(main(['--year', '1958', '--stage', '9', '--image', img, '--sortie', sortie], { client, donnees: { editions: {} } }), (e) => e.code === 'UNVERIFIED');
+    const res = JSON.parse(fs.readFileSync(path.join(sortie, '1958-9.json'), 'utf8'));
+    assert.strictEqual(res.lectures[0].points[0].label, 'Brest');
+    assert.strictEqual(res.lectures[1], null);
+    assert.strictEqual(res.erreur_b.code, 'UNVERIFIED');
+    assert.ok(res.cost_usd > 0);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('sources et --lister : clé hors motif refusée, édition sans étape refusée', async () => {
+  assert.throws(() => sources({ editions: { 1958: { stages: { '1/../x': { source_url: 'https://www.ledicodutour.com/a.jpg' } } } } }, '1958', []), /clé d'étape invalide/);
+  await assert.rejects(main(['--lister', '1958'], { donnees: { editions: {} } }), /aucune étape/);
 });

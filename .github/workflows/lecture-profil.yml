@@ -93,12 +93,16 @@ jobs:
           pip install --quiet pillow
           mkdir -p img
           while read -r cle url; do
-            curl -fsSL -A 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)' -o "img/$cle.src" "$url"
-            # ×3 : les chiffres des profils font 2 à 3 px de haut.
+            # Aucune redirection suivie : l'hôte vérifié est celui qui répond.
+            curl -fsS --proto '=https' --max-redirs 0 --max-time 60 --max-filesize 10000000 \
+              -A 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)' -o "img/$cle.src" "$url"
+            # ×3 (les chiffres des profils font 2 à 3 px de haut), borné à
+            # 1 568 px de large, au-delà de quoi l'API réduit l'image.
             python3 -c 'import sys
           from PIL import Image
           im = Image.open(sys.argv[1]).convert("RGB")
-          im.resize((im.width * 3, im.height * 3), Image.LANCZOS).save(sys.argv[2])' "img/$cle.src" "img/$cle.png"
+          k = min(3, 1568 / im.width)
+          im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(sys.argv[2])' "img/$cle.src" "img/$cle.png"
             sleep 1
           done < sources.txt
           wc -l < sources.txt
@@ -116,8 +120,13 @@ jobs:
           ETAPEFORGE_CLAUDE_REEL: '1'
         run: |
           n=$(wc -l < sources.txt)
-          # Plafond du lancement réparti entre les étapes (au centime inférieur).
-          par=$(awk -v p="$PLAFOND" -v n="$n" 'BEGIN { v = int(p * 100 / n) / 100; if (v < 0.01) v = 0.01; printf "%.2f", v }')
+          # Plafond du lancement réparti entre les étapes, au centime inférieur.
+          # Deux lectures et leurs relances prévoient jusqu'à 0,70 $ par étape :
+          # en dessous, chaque étape échouerait sans rien lire.
+          par=$(awk -v p="$PLAFOND" -v n="$n" 'BEGIN { printf "%.2f", int(p * 100 / n) / 100 }')
+          if [ "$(awk -v v="$par" 'BEGIN { print (v >= 0.7) }')" != 1 ]; then
+            echo "::error::plafond trop bas : $par \$ par étape pour $n étapes (0,70 \$ au moins ; plafond total ≥ $(awk -v n="$n" 'BEGIN { printf "%.2f", n * 0.7 }') \$)"; exit 1
+          fi
           echo "Plafond par étape : $par \$ ($n étapes)"
           # Journal sans tube : la boucle reste dans ce shell, et son échec compte.
           exec > >(tee journal.txt) 2>&1
