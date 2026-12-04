@@ -2121,14 +2121,17 @@ et côtes traversées avec leur kilomètre.
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
     [x] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
   - 1981 (04/12) : 31 noms repris, colonnes remesurées au zoom ; 18 sur
-    leur graduation (13 placés, dont Le Fayet au hameau de Valencin ; 5
-    carrefours et côtes non localisés, motif écrit), 13 restent non placés
-    avec leur mesure (Port-de-Bouc, km 0 déjà pris par le départ ;
-    Issy-les-Moulineaux, sans trait visible ; 11 « près »). 1981/20 se
-    resserre fortement (−23,5 % → −6,7 %), 1981/21 (−10,3 % → −8,5 %),
-    1981/22 (−8,4 % → −6,9 %) et 1981/12b (−11,5 % → −7,0 %, avec un
-    aller-retour de 2,6 km au circuit de Zolder, noté) aussi ; 1981/8 reste
-    dans la tolérance (+0,1 %). 0 tronçon en voiture.
+    leur graduation (12 placés, dont Le Fayet au hameau de Valencin et
+    Courcouronnes au quartier historique ; Zolder Circuit et 5 carrefours
+    ou côtes non localisés, motif écrit), 13 restent non placés avec leur
+    mesure (Port-de-Bouc, départ réel probable de 1981/3 selon la règle 25,
+    à reprendre ; Issy-les-Moulineaux, sans trait visible ; 11 « près »).
+    1981/20 se resserre fortement (−23,5 % → −6,7 %, avec un aller-retour
+    incertain de 1,7 km noté), 1981/21 aussi (−10,3 % → −8,5 %) ; 1981/22
+    (−8,4 %) et 1981/12b (−11,5 %) inchangées ; 1981/8 reste dans la
+    tolérance (+0,1 %). 0 tronçon en voiture. Audit Mireille : 4 bloquants
+    corrigés ou reportés (Courcouronnes, Zolder Circuit, tronçons notés en
+    20 et 21 ; départ de 3 en issue #756).
   - 1980 (03/12) : 32 noms repris, colonnes remesurées au zoom ; 23 sur
     leur graduation (0 à 0,3 km), dont 20 placés (les 2 graduations de 5 km
     des contre-la-montre 11 et 20 comprises : Saumont placé, carrefour

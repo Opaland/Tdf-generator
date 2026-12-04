@@ -125763,7 +125763,7 @@
        "km": 0.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 0) ; colonne remesurée sur le km 0, déjà occupé par le départ (Martigues) : deux noms ne peuvent pas avoir le même km (règle 5), reste non placé (règle 4 précisée, 04/12/2026) ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 0) ; colonne remesurée sur le km 0, déjà occupé par le départ (Martigues) : deux noms ne peuvent pas avoir le même km (règle 5), reste non placé (règle 4 précisée, 04/12/2026) ; non placé : km approché (règle 4) ; à reprendre : MARTIGUES est imprimé en titre et « 0 m PORT-DE-BOUC » sur la colonne du km 0, où commence la courbe — le départ réel serait Port-de-Bouc (règle 25, comme 1973/8), audit Mireille du 04/12/2026"
       },
       {
        "label": "Fos-sur-Mer",
@@ -126717,7 +126717,7 @@
        "label": "Saint-Jean-d'Illac",
        "km": 200,
        "kind": "ville",
-       "note": "45 m imprimés ; imprimé SAINT-JEAN-D'ILLAC ; aucun km imprimé ; altitude peu lisible (45 ou 65) ; km de la graduation : colonne remesurée sur la graduation 200 (≈ 199,7), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée)",
+       "note": "45 m imprimés ; imprimé SAINT-JEAN-D'ILLAC ; aucun km imprimé ; altitude peu lisible (45 ou 65 ; 45 m au MNT) ; km de la graduation : colonne remesurée sur la graduation 200 (≈ 199,7), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée)",
        "lat": 44.81019,
        "lon": -0.78153,
        "how": "commune-ign",
@@ -128878,7 +128878,7 @@
        "label": "Arâches",
        "km": 30,
        "kind": "ville",
-       "note": "965 m imprimés ; imprimé ARACHES ; aucun km imprimé ; un seul chiffre (28) pour La Frasse et Arâches ; km de la graduation : colonne remesurée sur la graduation 30 (≈ 30,0), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée)",
+       "note": "955 ou 965 m imprimés (cote peu lisible ; 955 m au MNT) ; imprimé ARACHES ; aucun km imprimé ; un seul chiffre (28) pour La Frasse et Arâches ; km de la graduation : colonne remesurée sur la graduation 30 (≈ 30,0), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée)",
        "lat": 46.04332,
        "lon": 6.63179,
        "how": "nominatim",
@@ -129664,7 +129664,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en boucle à Saint-Priest (46,5 km imprimés). Hors tolérance : −6,7 % à vélo depuis que Le Fayet (hameau de Valencin) et Villette-de-Vienne sont placés à leur graduation (règle 4 précisée ; −23,5 % avant) : La Fayette et plusieurs carrefours restent non placés ; écart affiché, cause : points intermédiaires non placés.",
+     "note": "Contre-la-montre individuel en boucle à Saint-Priest (46,5 km imprimés). Hors tolérance : −6,7 % à vélo depuis que Le Fayet (hameau de Valencin) et Villette-de-Vienne sont placés à leur graduation (règle 4 précisée ; −23,5 % avant) : La Fayette et plusieurs carrefours restent non placés ; écart affiché, cause : points intermédiaires non placés. Aller-retour incertain de 1,7 km à Le Fayet vers Saint-Just-Chaleyssin : le point sauté est La Fayette (non placé), le routeur revient par la route de Valencin ; le −6,7 % compte donc ces km et n’est pas garanti (règle 24).",
      "route_check": {
       "routed_km": 39.6,
       "profile_km": 42.5,
@@ -129903,7 +129903,7 @@
       }
      ],
      "circuit_km": 199.5,
-     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 199,5, 2e vers 203 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, km 0 réel non situé (règle 25). Hors tolérance : −8,5 % à vélo depuis que Fontaine-le-Port est placé à sa graduation (règle 4 précisée ; −10,3 % avant, −7,5 % en voiture, règle 20) : détours de la vallée de la Seine non transcrits (Montereau → Le Châtelet-en-Brie 17,9 km à vol d'oiseau pour 30,5, Le Châtelet → Melun 10,5 pour 16,5). Tronçons suspects (règle 11, à vélo) : Melun → Coubert 15,0 km pour 13,5 et Malnoue → Noisy-le-Grand 4,1 pour 2 (Malnoue → Nogent-sur-Marne 7,9 pour 10,5) : mairies essayées : Melun, Coubert et Noisy-le-Grand y sont déjà (moins de 100 m), km vraisemblablement aux entrées de ville (hypothèse). Le 1er passage de Fontenay n'a pas de km imprimé : placé au point de l'arrivée et gardé pour la mesure du circuit (exception de mesure à la règle 4, audit Mireille).",
+     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 199,5, 2e vers 203 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, km 0 réel non situé (règle 25). Hors tolérance : −8,5 % à vélo depuis que Fontaine-le-Port est placé à sa graduation (règle 4 précisée ; −10,3 % avant, −7,5 % en voiture, règle 20) : détours de la vallée de la Seine non transcrits (Montereau → Le Châtelet-en-Brie 17,9 km à vol d'oiseau pour 30,5, Le Châtelet → Melun 10,5 pour 16,5). Tronçons suspects (règle 11, à vélo) : Le Châtelet-en-Brie → Fontaine-le-Port 3,3 km à vol d’oiseau pour 2 (Le Châtelet imprimé 128, son pointillé vers 126 à l’échelle ; Fontaine-le-Port cohérent avec Melun) ; Melun → Coubert 15,0 km pour 13,5 et Malnoue → Noisy-le-Grand 4,1 pour 2 (Malnoue → Nogent-sur-Marne 7,9 pour 10,5) : mairies essayées : Melun, Coubert et Noisy-le-Grand y sont déjà (moins de 100 m), km vraisemblablement aux entrées de ville (hypothèse). Le 1er passage de Fontenay n'a pas de km imprimé : placé au point de l'arrivée et gardé pour la mesure du circuit (exception de mesure à la règle 4, audit Mireille).",
      "route_check": {
       "routed_km": 170.6,
       "profile_km": 186.5,
@@ -129984,10 +129984,10 @@
        "label": "Courcouronnes",
        "km": 40,
        "kind": "ville",
-       "note": "80 m imprimés ; aucun km imprimé ; km de la graduation : colonne remesurée sur la graduation 40 (≈ 39,9), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée)",
-       "lat": 48.62997,
-       "lon": 2.43818,
-       "how": "nominatim",
+       "note": "80 m imprimés ; aucun km imprimé ; km de la graduation : colonne remesurée sur la graduation 40 (≈ 39,9), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée) ; placé au quartier historique de Courcouronnes (OSM place/suburb, 87 m au MNT), pas au centre de la commune nouvelle Évry-Courcouronnes (règle 15, audit Mireille)",
+       "lat": 48.61762,
+       "lon": 2.40872,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -130166,16 +130166,16 @@
       }
      ],
      "circuit_km": 150.5,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et 180,7, arrivée au km 186,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −6,9 % à vélo depuis que Courcouronnes est placé à sa graduation (règle 4 précisée ; −8,4 % avant, −6,8 % en voiture, règle 20) : vallée de Chevreuse (Les Dix-Sept-Tournants non placés) ; Côte de la Belle-Image → Côte de Bièvres 8,0 km à vol d'oiseau pour 14,5 ; Côte de Bièvres → Le Pavé-des-Gardes 5,7 pour 5 (Bièvres au bourg, côte routée au bourg).",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et 180,7, arrivée au km 186,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −8,4 % à vélo (−6,8 % en voiture, règle 20 ; Courcouronnes placé à sa graduation, au quartier historique, ne change pas l’écart) : vallée de Chevreuse (Les Dix-Sept-Tournants non placés) ; Côte de la Belle-Image → Côte de Bièvres 8,0 km à vol d'oiseau pour 14,5 ; Côte de Bièvres → Le Pavé-des-Gardes 5,7 pour 5 (Bièvres au bourg, côte routée au bourg).",
      "route_check": {
-      "routed_km": 129.5,
+      "routed_km": 127.3,
       "profile_km": 139,
-      "delta_pct": -6.9,
+      "delta_pct": -8.4,
       "tolerance_pct": 5,
       "coverage_pct": 74,
       "car_legs": 0,
       "legs": 20,
-      "suspect_legs": 4,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -130591,11 +130591,8 @@
        "label": "Zolder Circuit",
        "km": 100,
        "kind": "lieu-dit",
-       "note": "58 m imprimés ; aucun km imprimé ; colonne sur la graduation 100 ; km de la graduation : colonne remesurée sur la graduation 100 (≈ 100,0), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée)",
-       "lat": 50.99024,
-       "lon": 5.25767,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "58 m imprimés ; aucun km imprimé ; colonne sur la graduation 100 ; km de la graduation : colonne remesurée sur la graduation 100 (≈ 100,0), l'éditeur n'imprimant pas ce km dans la série 1958-1985 (règle 4 précisée) ; non placé : le seul point trouvé est le centre du circuit (cul-de-sac du paddock), qui créait un aller-retour artificiel de 2,6 km ; la route Beringen → Hasselt longe le circuit sans y entrer (audit Mireille)",
+       "confidence": "non-place"
       },
       {
        "label": "Hasselt Kuringersteepweg",
@@ -130636,17 +130633,17 @@
       }
      ],
      "circuit_km": 129.5,
-     "note": "Demi-étape Bruxelles → Zolder ; circuit final de Zolder : 1er passage au km 129,5 (circuit_km, règle 19), arrivée au km 133,8. Départ : Bruxelles → Tervuren 11,6 km à vol d'oiseau pour 7,5 au profil, km 0 réel non situé (règle 25). Hors tolérance à vélo (−7,0 % depuis que Zolder Circuit est placé à sa graduation, règle 4 précisée ; −11,5 % avant, −1,4 % en voiture, règle 20). Bertem placé au village (audit Mireille : le premier point était à Leefdaal) : Tervuren → Bertem 9,4 km pour 10, Bertem → Louvain 5,2 pour 6. Tronçons suspects (règle 11, à vélo) : Hasselt (Kuringersteenweg) → Zolder (1er passage) 7,0 pour 18,5, boucle autour du circuit de Zolder non transcrite (Zolder « plaque jaune » non placé) ; aller-retour incertain de 4 km vers Zolder, même cause. Longueur imprimée 133,8 km, stage_towns.json : 138. Aller-retour de 2,6 km au circuit (km 100) vers Hasselt : le profil passe au circuit avant d’aller à Hasselt puis d’y revenir pour la boucle finale (hypothèse) ; sans lui, l’écart serait d’environ −9 %, le « −7,0 % » n’est donc pas garanti (règle 24).",
+     "note": "Demi-étape Bruxelles → Zolder ; circuit final de Zolder : 1er passage au km 129,5 (circuit_km, règle 19), arrivée au km 133,8. Départ : Bruxelles → Tervuren 11,6 km à vol d'oiseau pour 7,5 au profil, km 0 réel non situé (règle 25). Hors tolérance à vélo (−11,5 %), dans la tolérance en voiture (−1,4 %, règle 20). Bertem placé au village (audit Mireille : le premier point était à Leefdaal) : Tervuren → Bertem 9,4 km pour 10, Bertem → Louvain 5,2 pour 6. Tronçons suspects (règle 11, à vélo) : Hasselt (Kuringersteenweg) → Zolder (1er passage) 7,0 pour 18,5, boucle autour du circuit de Zolder non transcrite (Zolder Circuit, km de la graduation, et Zolder « plaque jaune » non placés) ; aller-retour incertain de 4 km vers Zolder, même cause. Longueur imprimée 133,8 km, stage_towns.json : 138.",
      "route_check": {
-      "routed_km": 113.5,
+      "routed_km": 107.9,
       "profile_km": 122,
-      "delta_pct": -7,
+      "delta_pct": -11.5,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 9,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 1
      }
     }
