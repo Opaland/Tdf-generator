@@ -19,13 +19,17 @@ test('auditer : voiture, ok avec aller-retour, hors tolérance sans cause, étap
   const { compte, constats } = auditer(doc({
     1: { towns, route_check: controle(1, { car_legs: 2 }) },
     2: { towns, route_check: controle(-2, { backtracks: 1 }) },
-    // « ok » avec aller-retour, mais la note dit ce qu'il vaut sans (règle 24) : traité.
+    // « ok » avec aller-retour, mais la note chiffre l'écart sans lui (règle 24) : traité.
     6: { towns, route_check: controle(-1, { backtracks: 1 }), note: 'Règle 24 : sans lui, vers −1,8 %.' },
+    7: { towns, route_check: controle(1, { backtracks: 1 }), note: 'sans l\'aller-retour l\'étape reste dans la tolérance (vers +0,3 %).' },
+    // Citer la règle ou écrire « non probant » sans chiffrer : encore signalé.
+    8: { towns, route_check: controle(-2, { backtracks: 1 }), note: 'Aller-retour non résolu : l\'« ok » ne vaut pas validation (règle 24), non probant.' },
     3: { towns, route_check: controle(8, { backtracks: 1 }), note: 'Hors tolérance (+8 %) : cause écrite' },
     4: { towns, route_check: controle(-9) },
     5: { towns },
   }), null, 2000, 2000);
-  assert.deepStrictEqual(compte, { voiture: 1, okAllerRetour: 1, allerRetour: 1, horsSansNote: 1, sansControle: 1 });
+  assert.deepStrictEqual(compte, { voiture: 1, okAllerRetour: 2, allerRetour: 1, horsSansNote: 1, sansControle: 1 });
+  assert.deepStrictEqual(constats.filter((c) => c.regle === 'okAllerRetour').map((c) => c.etape), ['2000/2', '2000/8']);
   assert.strictEqual(constats.find((c) => c.regle === 'okAllerRetour').etape, '2000/2');
   assert.strictEqual(constats.find((c) => c.regle === 'horsSansNote').etape, '2000/4');
 });
@@ -66,6 +70,8 @@ test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus p
           { number: 2, start: { label: 'Bourg', ...nord(0) }, finish: { label: 'Cité', ...nord(10) } },
           { number: 3, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Paris', ...nord(10) } },
           { number: 4, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Bourg', ...nord(10) } },
+          { number: 5, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Bourg', ...nord(10) } },
+          { number: 9, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Bourg', ...nord(10) } },
         ],
       },
     },
@@ -77,11 +83,15 @@ test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus p
     2: { towns: towns({ label: 'Bourg', km: 0, ...nord(-6), note: 'départ réel hors de la ville (règle 25)' }, { label: 'Cité (arrivée)', km: 20, ...nord(14) }), route_check: controle(0) },
     // Lieu plus précis, mais à 12 km : signalé quand même.
     3: { towns: towns({ label: 'Ville', km: 0, ...nord(0) }, { label: 'Paris Orly', km: 20, ...nord(22) }), route_check: controle(0) },
-    // Arrivée posée à dessein au lieu imprimé (« arrivée placée au sommet ») : ignorée.
-    4: { towns: towns({ label: 'Ville', km: 0, ...nord(0) }, { label: 'Station', km: 20, ...nord(22), note: 'arrivée placée au sommet de la station' }), route_check: controle(0) },
+    // Lieux imprimés posés à dessein, à moins de 10 km : ignorés.
+    4: { towns: towns({ label: 'Ville', km: 0, ...nord(-6), note: 'départ au stade (Nominatim)' }, { label: 'Station', km: 20, ...nord(17), note: 'arrivée placée au sommet de la station' }), route_check: controle(0) },
+    // « départ placé » à 4 km : ignoré ; arrivée « point de 1999/3 » à 6 km : signalée (ne dit pas pourquoi).
+    5: { towns: towns({ label: 'Ville', km: 0, ...nord(-4), note: 'départ placé à la main au vélodrome' }, { label: 'Bourg', km: 20, ...nord(16), note: 'point de 1999/3' }), route_check: controle(0) },
+    // Arrivée « placée au sommet » mais à 15 km : au-delà de 10 km, signalée.
+    9: { towns: towns({ label: 'Ville', km: 0, ...nord(0) }, { label: 'Bourg', km: 20, ...nord(25), note: 'arrivée placée au sommet' }), route_check: controle(0) },
   }), st, 2000, 2000);
   const ancres = constats.filter((c) => c.regle === 'ancre').map((c) => `${c.etape} ${c.message.split(' à ')[0]}`);
-  assert.deepStrictEqual(ancres, ['2000/1 départ Ville', '2000/2 arrivée Cité (arrivée)', '2000/3 arrivée Paris Orly']);
+  assert.deepStrictEqual(ancres, ['2000/1 départ Ville', '2000/2 arrivée Cité (arrivée)', '2000/3 arrivée Paris Orly', '2000/5 arrivée Bourg', '2000/9 arrivée Bourg']);
 });
 
 test('auditer : seules les années de la plage sont lues', () => {

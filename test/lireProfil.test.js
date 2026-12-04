@@ -154,5 +154,6 @@ test('fold : abréviations des profils dépliées, numéros de route collés', (
   assert.strictEqual(fold('Ste-Colombe'), fold('Sainte-Colombe'));
   assert.strictEqual(fold('N.-D.-DE-COURSON'), fold('Notre-Dame-de-Courson'));
   assert.strictEqual(fold('Car. N117/D120'), fold('Carrefour N 117-D 120'));
-  assert.notStrictEqual(fold('Stavelot'), fold('Saint avelot'));
+  assert.strictEqual(fold('Stavelot'), 'stavelot');
+  assert.strictEqual(fold('Pont-St-Esprit'), 'pont saint esprit');
 });
