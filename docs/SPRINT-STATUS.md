@@ -4857,6 +4857,38 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     → segment coupé ; trace importée non présentée comme reconstitution ;
     texte libre borné et sans caractère de contrôle ; lien masqué sans
     fichier.
+## Epic 43 — Apport du LLM : curation assistée et éditeur en langage naturel (04/12/2026)
+
+Décision de Cédric du 04/12/2026 (« ça me va ») sur la réflexion du même jour :
+le LLM vaut d'abord en amont (fabriquer et vérifier la donnée), puis dans
+l'éditeur local ; les récits restent en petit volume, sur faits sourcés ; pas
+d'appel à Claude sur le site public (règle 17). Principe : **le LLM propose,
+le pipeline vérifie**. Budget accordé : 100 $ d'API sur la session, 300 $
+avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
+
+- [ ] 43.1 Audit mécanique versionné des éditions curées (issue #761) :
+  `scripts/audit-curation.js` rejoue les règles 9, 11, 13, 16, 21, 22, 24 et
+  le témoin d'altitude (règle 14, `--alti`, un point à la fois) sur une
+  plage d'années, en lecture seule. Critères : tests synthétiques, chaque
+  garde-fou discriminant (le test échoue sans lui) ; sortie par règle et par
+  étape ; un échec réseau du témoin d'altitude est compté à part, jamais lu
+  comme « aucun écart » ; premier passage sur 1990-2025 consigné dans
+  l'issue #761 (fait le 04/12 : 110 non placés sans motif, 19 « ok » avec
+  aller-retour, 8 étapes avec tronçons en voiture, 25 ancres lointaines,
+  190 lignes droites au-delà du km + 1).
+- [ ] 43.2 Reprise de curation 1990-2025 par lots (issues #762 à #765) :
+  tronçons en voiture, « ok » avec aller-retour, non placés sans motif,
+  ancres lointaines, écarts d'altitude ; une PR par lot, audit Mireille sur
+  les points touchés.
+- [ ] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
+  Claude par la passerelle (`pipeline/claude.js`) depuis une Action manuelle,
+  lançable par l'agent (`gh api … dispatches`), plafond par lancement, essai
+  à blanc par défaut, sortie sur une branche, jamais sur `main`.
+- [ ] 43.4 Double lecture indépendante des profils (issue #759), mesurée
+  d'abord sur 1958 contre l'audit Mireille existant.
+- [ ] 43.5 Éditeur local « décris ton étape » (issue #760) — en attente de
+  43.4 ; vérification Playwright avant/après.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

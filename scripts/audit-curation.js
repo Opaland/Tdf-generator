@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+'use strict';
+// Audit mécanique des itinéraires curés (issue #761) contre les règles de
+// docs/CURATION-REGLES.md, sur une plage d'années. Lecture seule : rien n'est
+// écrit dans pipeline/data/. Le script trie, Mireille juge : chaque point
+// signalé reste à vérifier sur le profil avant toute correction.
+//
+// Contrôles hors ligne (sur le fichier tel quel) :
+//   voiture      règle 16 : route_check compté avec des tronçons en voiture
+//   okAllerRetour règle 24 : étape « ok » avec un aller-retour stocké
+//   allerRetour  règle 9  : étape hors tolérance avec un aller-retour stocké
+//   horsSansNote règle 13 : étape hors tolérance sans cause écrite
+//   ligneDroite  règle 11 : ligne droite plus longue que le km du profil
+//                           + marge (10 km depuis le départ)
+//   sansMotif    règle 21 : point non placé sans aucune note qui dise
+//                           pourquoi (note vide ou sans motif reconnu)
+//   ancre        règle 22 : départ ou arrivée loin de l'ancre stage_towns,
+//                           sans note de départ réel (règle 25)
+//   sansControle           : étape sans route_check
+// Contrôle réseau (option --alti, France seulement) :
+//   altitude     règle 14 : MNT de la Géoplateforme au point contre l'altitude
+//                           imprimée (« N m imprimés »), écart > 100 m. Un
+//                           point à la fois : l'appel par lots a donné des
+//                           valeurs fausses (Calvi à −737 m, 04/12/2026).
+//
+// Usage : node scripts/audit-curation.js <année min> [année max] [--alti] [--json]
+
+const fs = require('fs');
+const path = require('path');
+const { haversine } = require('../pipeline/geo');
+const { townsStageFor } = require('../pipeline/placeSearch');
+
+const DATA = path.join(__dirname, '..', 'pipeline', 'data');
+const ALTI_ECART_M = 100;
+const ANCRE_KM = 3;
+const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
+
+// Une note de point non placé dit pourquoi sous des formes variées (« non
+// placé : … », « non placée », « introuvable », « circuit_km », une règle
+// citée, « retiré : … ») : seule une note muette sur la raison est signalée.
+const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|candidat|ne connaît|règle|circuit|km approché|graduation|homonyme|rattach/i;
+const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
+const distKm = (a, b) => haversine(a, b) / 1000;
+
+/** Altitude imprimée lue dans la note (« 1569 m imprimés »), sinon null. */
+function altitudeImprimee(note) {
+  const m = String(note || '').match(/(?:^|; )(\d[\d   ]*(?:[.,]\d+)?) m imprimés/);
+  if (!m) return null;
+  const v = Number(m[1].replace(/[   ]/g, '').replace(',', '.'));
+  return Number.isFinite(v) ? v : null;
+}
+
+/** Étape de stage_towns.json pour une clé d'itinéraire (« 7 », « 1a »). */
+function ancreEtape(stageTowns, annee, cle) {
+  const ed = stageTowns && stageTowns.editions && stageTowns.editions[annee];
+  return townsStageFor((ed && ed.stages) || [], cle) || null;
+}
+
+/**
+ * Contrôles hors ligne d'une plage d'années. Rend { compte, constats } où
+ * constats est une liste { regle, etape, message }.
+ */
+function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
+  const constats = [];
+  const ajoute = (regle, etape, message) => constats.push({ regle, etape, message });
+  for (const annee of Object.keys(itineraires.editions || {}).sort()) {
+    if (annee < String(de) || annee > String(a)) continue;
+    for (const [cle, etape] of Object.entries(itineraires.editions[annee].stages || {})) {
+      const id = `${annee}/${cle}`;
+      const towns = etape.towns || [];
+      const c = etape.route_check;
+      if (!c) ajoute('sansControle', id, 'aucun route_check');
+      else {
+        const ok = Math.abs(c.delta_pct) <= c.tolerance_pct;
+        if (c.car_legs > 0) ajoute('voiture', id, `${c.car_legs} tronçon(s) en voiture, ${c.delta_pct} %`);
+        if (c.backtracks > 0) ajoute(ok ? 'okAllerRetour' : 'allerRetour', id, `${c.backtracks} aller-retour, ${c.delta_pct} %`);
+        if (!ok && !/tolérance|écart|%/.test(etape.note || '')) ajoute('horsSansNote', id, `${c.delta_pct} %`);
+      }
+      let prec = null;
+      for (const t of towns) {
+        if (!placed(t)) {
+          if (!MOTIF.test(t.note || '')) ajoute('sansMotif', id, `km ${t.km} ${t.label}`);
+          continue;
+        }
+        if (prec) {
+          const d = distKm(prec, t);
+          const dk = t.km - prec.km;
+          const marge = prec.km === 0 ? 10 : margeLigne;
+          if (d > dk + marge) ajoute('ligneDroite', id, `${prec.label} (${prec.km}) → ${t.label} (${t.km}) : ${d.toFixed(1)} km à vol d'oiseau pour ${dk.toFixed(1)}`);
+        }
+        prec = t;
+      }
+      const ancre = ancreEtape(stageTowns, annee, cle);
+      if (ancre) {
+        const bouts = [['départ', towns[0], ancre.start], ['arrivée', towns[towns.length - 1], ancre.finish]];
+        for (const [role, t, ref] of bouts) {
+          if (!t || !placed(t) || !ref || !placed(ref)) continue;
+          if (/règle 2[25]|départ réel|départ fictif|circuit/i.test(`${t.note || ''} ${t.label}`)) continue;
+          const d = distKm(t, ref);
+          if (d <= ANCRE_KM) continue;
+          // Lieu imprimé plus précis que la ville de l'ancre (« Paris
+          // Champs-Élysées », « Mende (aérodrome) ») : écart attendu jusqu'à
+          // 10 km ; un simple « (arrivée) » ou « (départ) » n'est pas un lieu.
+          const precision = t.label.startsWith(ref.label) ? t.label.slice(ref.label.length).trim() : '';
+          const plusPrecis = precision && !/^\((arrivée|départ)\)$/i.test(precision) && d <= 10;
+          if (plusPrecis) continue;
+          ajoute('ancre', id, `${role} ${t.label} à ${d.toFixed(1)} km de l'ancre stage_towns (${ref.label})`);
+        }
+      }
+    }
+  }
+  const compte = {};
+  for (const x of constats) compte[x.regle] = (compte[x.regle] || 0) + 1;
+  return { compte, constats };
+}
+
+/** Points placés portant une altitude imprimée, dans la plage. */
+function pointsAvecAltitude(itineraires, de, a) {
+  const pts = [];
+  for (const annee of Object.keys(itineraires.editions || {}).sort()) {
+    if (annee < String(de) || annee > String(a)) continue;
+    for (const [cle, etape] of Object.entries(itineraires.editions[annee].stages || {})) {
+      for (const t of etape.towns || []) {
+        const imp = altitudeImprimee(t.note);
+        if (placed(t) && imp != null) pts.push({ etape: `${annee}/${cle}`, label: t.label, km: t.km, lat: t.lat, lon: t.lon, imp, note: t.note || '' });
+      }
+    }
+  }
+  return pts;
+}
+
+/**
+ * Témoin d'altitude (règle 14). `mnt(point)` rend l'altitude au point ou
+ * null (hors couverture) ; injecté en test. Un point déjà tranché par sa note
+ * (MNT, relief, source qui dévie) n'est pas resignalé.
+ */
+async function auditerAltitudes(points, mnt) {
+  const constats = [];
+  const nonVerifies = { horsCouverture: 0, reseau: 0 };
+  for (const p of points) {
+    const r = await mnt(p);
+    // mnt rend une altitude, null (hors couverture) ou { erreur } (réseau) :
+    // une panne ne doit jamais passer pour « aucun écart ».
+    if (r && typeof r === 'object') { nonVerifies.reseau++; continue; }
+    const z = r;
+    if (z == null) { nonVerifies.horsCouverture++; continue; }
+    const ecart = Math.round(z - p.imp);
+    if (Math.abs(ecart) <= ALTI_ECART_M) continue;
+    if (/MNT|relief|source dévie|au-dessus/.test(p.note)) continue;
+    constats.push({ regle: 'altitude', etape: p.etape, message: `km ${p.km} ${p.label} : ${p.imp} m imprimés, ${Math.round(z)} m au MNT (${ecart > 0 ? '+' : ''}${ecart})` });
+  }
+  return { constats, nonVerifies };
+}
+
+/** Valeur du MNT IGN exploitable : hors de la couverture (Luxembourg, mer),
+ * la réponse vaut 0 exact ou une sentinelle très négative (04/12/2026). */
+function altitudeValide(z) {
+  return Number.isFinite(z) && z > -1000 && z !== 0 ? z : null;
+}
+
+/** MNT de la Géoplateforme, un point par requête, trois essais (429, 5xx,
+ * délai). Rend l'altitude, null hors couverture, ou { erreur } après trois
+ * échecs. */
+function mntGeoplateforme({ pauseMs = 300 } = {}) {
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  return async (p) => {
+    let derniere = 'inconnue';
+    for (let essai = 0; essai < 3; essai++) {
+      await pause(essai ? pauseMs * 10 * essai : pauseMs);
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 20000);
+      try {
+        const url = `https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=${p.lon}&lat=${p.lat}&resource=ign_rge_alti_wld&zonly=true`;
+        const r = await fetch(url, { headers: { 'User-Agent': UA }, signal: ctl.signal });
+        if (!r.ok) { derniere = `HTTP ${r.status}`; continue; }
+        const z = ((await r.json()).elevations || [])[0];
+        return altitudeValide(z);
+      } catch (e) {
+        derniere = e.name === 'AbortError' ? 'délai dépassé' : e.message;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return { erreur: derniere };
+  };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const annees = args.filter((x) => /^\d{4}$/.test(x));
+  if (!annees.length) {
+    console.error('Usage : node scripts/audit-curation.js <année min> [année max] [--alti] [--json]');
+    process.exit(2);
+  }
+  const [de, a = annees[0]] = annees;
+  if (de > a) {
+    console.error(`Plage inversée : ${de} > ${a}`);
+    process.exit(2);
+  }
+  const itineraires = JSON.parse(fs.readFileSync(path.join(DATA, 'stage_itineraries.json'), 'utf8'));
+  const stageTowns = JSON.parse(fs.readFileSync(path.join(DATA, 'stage_towns.json'), 'utf8'));
+  const res = auditer(itineraires, stageTowns, de, a);
+  if (args.includes('--alti')) {
+    const pts = pointsAvecAltitude(itineraires, de, a);
+    const alt = await auditerAltitudes(pts, mntGeoplateforme());
+    res.constats.push(...alt.constats);
+    res.compte.altitude = alt.constats.length;
+    res.nonVerifies = alt.nonVerifies;
+    console.error(`Altitude : ${pts.length} points, ${alt.nonVerifies.horsCouverture} hors couverture IGN, ${alt.nonVerifies.reseau} en échec réseau.`);
+    // Plus de 5 % d'échecs réseau : le compte d'écarts ne vaut pas preuve.
+    if (alt.nonVerifies.reseau > pts.length * 0.05) process.exitCode = 1;
+  }
+  if (args.includes('--json')) {
+    console.log(JSON.stringify(res, null, 1));
+    return;
+  }
+  console.log(`Audit de curation ${de}-${a} : ${JSON.stringify(res.compte)}`);
+  for (const x of res.constats) console.log(`${x.regle}\t${x.etape}\t${x.message}`);
+}
+
+if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
+
+module.exports = { altitudeValide, auditer, auditerAltitudes, pointsAvecAltitude, altitudeImprimee, ancreEtape, ALTI_ECART_M };
