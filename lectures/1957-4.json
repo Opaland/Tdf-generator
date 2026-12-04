@@ -1,0 +1,662 @@
+{
+ "year": "1957",
+ "stage": "4",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2319,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ROUEN",
+     "km": 0,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "QUINCAMPOIX",
+     "km": 8,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MARTIN-OMONVILLE",
+     "km": 23,
+     "alt": 122,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHATEL-EN-BRAY",
+     "km": 42,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "Carr. N.28-N.29",
+     "km": null,
+     "alt": 229,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VATIERVILLE",
+     "km": null,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ESSARTS-VARIMPRÉ",
+     "km": null,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "FOUCARMONT",
+     "km": null,
+     "alt": 122,
+     "kind": "ville"
+    },
+    {
+     "label": "FALLENCOURT",
+     "km": 63,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "BLANGY-S.-BRESLE",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "LE TRANSLAY",
+     "km": 76,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MAXENT",
+     "km": 82,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS-S.-MAREUIL",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ABBEVILLE",
+     "km": 94,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-RIQUIER",
+     "km": 104,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "COULONVILLERS",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGVILLERS",
+     "km": null,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ",
+     "km": null,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAVILLE",
+     "km": 118,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "FIENVILLERS",
+     "km": 125,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM-HARDINVAL",
+     "km": null,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "DOULLENS",
+     "km": null,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "BALLOY",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARBRET",
+     "km": 153,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUMETZ-LES-LOGES",
+     "km": 161,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRAS",
+     "km": 172,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUCHEZ",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÉVIN",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LENS",
+     "km": null,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "CARVIN",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SECLIN",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDEVILLE",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "ASCQ",
+     "km": null,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "FOREST",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUBAIX",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale lisible. La graduation de l'échelle est tronquée à droite (« 230 » visible) et ne peut pas servir de total imprimé.",
+    "ROUEN : le « 0 » est celui de l'échelle, qui coïncide avec le départ.",
+    "Points cotés sans nom (186 m. vers km 22, 218 m. vers km 34, 175 m. vers km 74, 152 m. vers km 139, 123 m. vers km 180, 23 m. vers km 195) : non retenus comme noms.",
+    "Carr. N.28-N.29, VATIERVILLE, LES ESSARTS-VARIMPRÉ, FOUCARMONT : petits chiffres kilométriques présents (52 ? 54 ?), mais leur rattachement à un nom précis est incertain.",
+    "BLANGY-S.-BRESLE, VILLERS-S.-MAREUIL, COULONVILLERS, LONGVILLERS, BEAUMETZ : aucun km imprimé lisible sous le nom.",
+    "HEM-HARDINVAL / DOULLENS : un « 133 » imprimé se trouve entre les deux noms, rattachement incertain.",
+    "BALLOY : lecture incertaine du nom (peut-être BARLY, village voisin de L'Arbret). Le km imprimé est illisible (145 ?).",
+    "SOUCHEZ, LIÉVIN, LENS : un « 183 » est imprimé dans cette zone, rattachement incertain.",
+    "CARVIN, SECLIN, VENDEVILLE, ASCQ, FOREST, HEM, ROUBAIX : petits chiffres (196, 205, 216/218 ?) décalés par rapport aux noms, rattachement impossible à établir avec certitude.",
+    "Les altitudes en petits caractères (notamment 53/56 m., 30/38 m., 23/26 m.) sont lues sur une image de faible résolution et peuvent comporter des erreurs d'un chiffre."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ROUEN",
+     "km": 0,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "QUINCAMPOIX",
+     "km": 8,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "186 m.",
+     "km": null,
+     "alt": 186,
+     "kind": "autre"
+    },
+    {
+     "label": "ST-MARTIN-OSMONVILLE",
+     "km": 23,
+     "alt": 122,
+     "kind": "ville"
+    },
+    {
+     "label": "218 m.",
+     "km": 34,
+     "alt": 218,
+     "kind": "autre"
+    },
+    {
+     "label": "NEUFCHÂTEL-EN-BRAY",
+     "km": 42,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "Carr. N.28-N.29",
+     "km": 48,
+     "alt": 229,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VATIERVILLE",
+     "km": null,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ESSARTS-VARIMPRÉ",
+     "km": 54,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "FOUCARMONT",
+     "km": null,
+     "alt": 122,
+     "kind": "ville"
+    },
+    {
+     "label": "FALLENCOURT",
+     "km": 63,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "BLANGY-S.-BRESLE",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "173 m.",
+     "km": null,
+     "alt": 173,
+     "kind": "autre"
+    },
+    {
+     "label": "LE TRANSLAY",
+     "km": 76,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MAXENT",
+     "km": 82,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS-S.-MAREUIL",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ABBEVILLE",
+     "km": 94,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-RIQUIER",
+     "km": 104,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "COULONVILLERS",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGVILLERS",
+     "km": null,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ",
+     "km": 118,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAVILLE",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "FIENVILLERS",
+     "km": 125,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM-HARDINVAL",
+     "km": null,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "DOULLENS",
+     "km": 133,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "152 m.",
+     "km": null,
+     "alt": 152,
+     "kind": "autre"
+    },
+    {
+     "label": "BALLOY",
+     "km": 147,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ARBRET",
+     "km": 153,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUMETZ-LES-LOGES",
+     "km": 161,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRAS",
+     "km": 172,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "123 m.",
+     "km": null,
+     "alt": 123,
+     "kind": "autre"
+    },
+    {
+     "label": "SOUCHEZ",
+     "km": 183,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÉVIN",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LENS",
+     "km": null,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "23 m.",
+     "km": null,
+     "alt": 23,
+     "kind": "autre"
+    },
+    {
+     "label": "CARVIN",
+     "km": 196,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SECLIN",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDEVILLE",
+     "km": 205,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "ASCQ",
+     "km": null,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "FOREST",
+     "km": 216,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUBAIX",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Points sans nom (186 m., 218 m., 173 m., 152 m., 123 m., 23 m.) : seule une altitude est imprimée. Ils sont transcrits tels quels avec le label « xxx m. » et le type « autre ».",
+    "ST-MARTIN-OSMONVILLE : l'impression est floue et peut se lire « ONNONVILLE ». La lecture retenue est Osmonville, la commune réelle.",
+    "218 m. : le km imprimé (34) est peu net.",
+    "FALLENCOURT : le km 63 est imprimé entre Foucarmont et Fallencourt. Son rattachement à Fallencourt est incertain.",
+    "BALLOY : le km imprimé peut se lire 147 ou 117. La lecture 147 est retenue d'après l'ordre des colonnes.",
+    "SOUCHEZ : le km 183 est imprimé entre le point 123 m. et Souchez. Le rattachement et la lecture sont incertains.",
+    "VENDEVILLE : le km 205 est peu lisible et son rattachement entre Seclin et Vendeville est incertain.",
+    "FOREST : le km 216 est peu lisible et son rattachement entre Ascq, Forest et Hem est incertain.",
+    "DOULLENS : le km 133 est imprimé près de Hem-Hardinval et de Doullens. Son rattachement à Doullens est incertain.",
+    "total_km : aucune longueur totale lisible n'est imprimée. L'échelle s'arrête vers 230, mais elle ne remplace pas une longueur imprimée.",
+    "Résolution de l'image faible : les noms sans km (null) peuvent avoir un km imprimé devenu illisible."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 35,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ST-MARTIN-OMONVILLE",
+    "a": {
+     "label": "ST-MARTIN-OMONVILLE",
+     "km": 23,
+     "alt": 122,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "186 m.",
+    "b": {
+     "label": "186 m.",
+     "km": null,
+     "alt": 186,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "ST-MARTIN-OSMONVILLE",
+    "b": {
+     "label": "ST-MARTIN-OSMONVILLE",
+     "km": 23,
+     "alt": 122,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "218 m.",
+    "b": {
+     "label": "218 m.",
+     "km": 34,
+     "alt": 218,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "173 m.",
+    "b": {
+     "label": "173 m.",
+     "km": null,
+     "alt": 173,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "152 m.",
+    "b": {
+     "label": "152 m.",
+     "km": null,
+     "alt": 152,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "123 m.",
+    "b": {
+     "label": "123 m.",
+     "km": null,
+     "alt": 123,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "23 m.",
+    "b": {
+     "label": "23 m.",
+     "km": null,
+     "alt": 23,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "Carr. N.28-N.29",
+    "a": null,
+    "b": 48
+   },
+   {
+    "type": "km",
+    "label": "LES ESSARTS-VARIMPRÉ",
+    "a": null,
+    "b": 54
+   },
+   {
+    "type": "km",
+    "label": "BEAUMETZ",
+    "a": null,
+    "b": 118
+   },
+   {
+    "type": "km",
+    "label": "BERNAVILLE",
+    "a": 118,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "DOULLENS",
+    "a": null,
+    "b": 133
+   },
+   {
+    "type": "km",
+    "label": "BALLOY",
+    "a": null,
+    "b": 147
+   },
+   {
+    "type": "km",
+    "label": "SOUCHEZ",
+    "a": null,
+    "b": 183
+   },
+   {
+    "type": "altitude",
+    "label": "SOUCHEZ",
+    "a": 90,
+    "b": 50
+   },
+   {
+    "type": "km",
+    "label": "CARVIN",
+    "a": null,
+    "b": 196
+   },
+   {
+    "type": "km",
+    "label": "VENDEVILLE",
+    "a": null,
+    "b": 205
+   },
+   {
+    "type": "km",
+    "label": "FOREST",
+    "a": null,
+    "b": 216
+   }
+  ]
+ }
+}

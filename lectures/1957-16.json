@@ -1,0 +1,373 @@
+{
+ "year": "1957",
+ "stage": "16",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1844,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BARCELONE",
+     "km": 0,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LA LLAGOSTA",
+     "km": 8,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "MOLLET",
+     "km": 13,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANOLLERS",
+     "km": 22,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GARRIGA",
+     "km": null,
+     "alt": 207,
+     "kind": "ville"
+    },
+    {
+     "label": "AIGUAFREDA",
+     "km": 42,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "HOSTALETS",
+     "km": null,
+     "alt": 545,
+     "kind": "ville"
+    },
+    {
+     "label": "TONA",
+     "km": 53,
+     "alt": 507,
+     "kind": "ville"
+    },
+    {
+     "label": "VICH",
+     "km": 61,
+     "alt": 496,
+     "kind": "ville"
+    },
+    {
+     "label": "RIPOLL",
+     "km": 98,
+     "alt": 705,
+     "kind": "ville"
+    },
+    {
+     "label": "RIBAS DE FRESSER",
+     "km": 114,
+     "alt": 920,
+     "kind": "ville"
+    },
+    {
+     "label": "PLANOLAS",
+     "km": null,
+     "alt": 1230,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE TOSAS",
+     "km": 139,
+     "alt": 1865,
+     "kind": "col"
+    },
+    {
+     "label": "près URTG",
+     "km": null,
+     "alt": 1200,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PUIGCERDA",
+     "km": null,
+     "alt": 1220,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-MADAME",
+     "km": null,
+     "alt": 1155,
+     "kind": "ville"
+    },
+    {
+     "label": "UR",
+     "km": null,
+     "alt": 1153,
+     "kind": "ville"
+    },
+    {
+     "label": "ENVEITG",
+     "km": null,
+     "alt": 1267,
+     "kind": "ville"
+    },
+    {
+     "label": "LATOUR-DE-CAROL",
+     "km": null,
+     "alt": 1271,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PUYMORENS",
+     "km": null,
+     "alt": 1915,
+     "kind": "col"
+    },
+    {
+     "label": "L'HOSPITALET près L'ANDORRE",
+     "km": 202,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MERENS-LES-VALS",
+     "km": 212,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AX-LES-THERMES",
+     "km": null,
+     "alt": 718,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Kilométrages des points : les petits chiffres en italique sous l'échelle sont très flous. Les valeurs données (8, 13, 22, 42, 53, 61, 98, 114, 139, 202, 212) sont des lectures probables mais incertaines.",
+    "MOLLET : le nom imprimé ressemble à « NOLLET » à cause de la faible résolution. Lecture retenue : Mollet.",
+    "LA GARRIGA : l'impression ressemble à « LA CARRIGA ». Le km imprimé est illisible.",
+    "HOSTALETS : km imprimé illisible ou absent.",
+    "VICH : km imprimé lu « 61 » avec incertitude.",
+    "PLANOLAS : km imprimé illisible.",
+    "près URTG : la mention précédant « URTG » est peu lisible (« pnt » ou « près »). Km illisible.",
+    "PUIGCERDA : la mention précédant le nom est illisible (« BTM » ?). Km illisible.",
+    "BOURG-MADAME, UR, ENVEITG, LATOUR-DE-CAROL : les km sont serrés et illisibles (un « 164 » est visible dans la zone sans attribution certaine).",
+    "COL DE PUYMORENS : km imprimé illisible (peut-être 193). Le chiffre 1.915 m est également peu net.",
+    "L'HOSPITALET près L'ANDORRE et MERENS-LES-VALS : aucune altitude lisible.",
+    "AX-LES-THERMES : km imprimé non visible, l'image est rognée à droite.",
+    "total_km : l'échelle est coupée à droite (« 22… »), la longueur totale n'est donc pas lisible avec certitude.",
+    "Altitudes imprimées sans nom associé, non retenues comme points : 305 m (vers km 35), 472 m, 576 m, 1.506 m (vers km 182)."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BARCELONE",
+     "km": 0,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LA LLAGOSTA",
+     "km": 8,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "MOLLET",
+     "km": 13,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANOLLERS",
+     "km": 22,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GARRIGA",
+     "km": null,
+     "alt": 207,
+     "kind": "ville"
+    },
+    {
+     "label": "AIGUAFREDA",
+     "km": 42,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "HOSTALETS",
+     "km": null,
+     "alt": 545,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TONA",
+     "km": 53,
+     "alt": 507,
+     "kind": "ville"
+    },
+    {
+     "label": "VICH",
+     "km": null,
+     "alt": 496,
+     "kind": "ville"
+    },
+    {
+     "label": "RIPOLL",
+     "km": 98,
+     "alt": 705,
+     "kind": "ville"
+    },
+    {
+     "label": "RIBAS DE FRESSER",
+     "km": 114,
+     "alt": 920,
+     "kind": "ville"
+    },
+    {
+     "label": "PLANOLAS",
+     "km": null,
+     "alt": 1230,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE TOSAS",
+     "km": 139,
+     "alt": 1865,
+     "kind": "col"
+    },
+    {
+     "label": "près URG",
+     "km": null,
+     "alt": 1200,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PUIGCERDA",
+     "km": 164,
+     "alt": 1220,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-MADAME",
+     "km": null,
+     "alt": 1135,
+     "kind": "ville"
+    },
+    {
+     "label": "UR",
+     "km": null,
+     "alt": 1153,
+     "kind": "ville"
+    },
+    {
+     "label": "ENVEITG",
+     "km": null,
+     "alt": 1267,
+     "kind": "ville"
+    },
+    {
+     "label": "LATOUR-DE-CAROL",
+     "km": null,
+     "alt": 1271,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PUYMORENS",
+     "km": 192,
+     "alt": 1915,
+     "kind": "col"
+    },
+    {
+     "label": "L'HOSPITALET près L'ANDORRE",
+     "km": 202,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MERENS-LES-VALS",
+     "km": 212,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AX-LES-THERMES",
+     "km": null,
+     "alt": 718,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : l'échelle est coupée au bord droit (« 22… »). Aucune longueur totale lisible n'est imprimée.",
+    "Rangée des km sous l'échelle : les chiffres sont très petits et flous. Les valeurs retenues (8, 13, 22, 42, 53, 98, 114, 139, 164, 192, 202, 212) sont des lectures probables, et leur rattachement à chaque colonne reste incertain.",
+    "LA GARRIGA : km illisible (33 ou 35 ?).",
+    "HOSTALETS, VICH, PLANOLAS : km illisibles.",
+    "MOLLET : la première lettre peut aussi se lire « N » (« NOLLET »).",
+    "PLANOLAS : la première lettre peut aussi se lire « B » (« BLANOLAS »).",
+    "près URG : l'abréviation précédant « URG » est peu lisible (« pres » ?) et le km est illisible.",
+    "PUIGCERDA : un fragment illisible (« BOR » ?) précède le nom. Le km 164 est incertain.",
+    "BOURG-MADAME, UR, ENVEITG, LATOUR-DE-CAROL : altitudes serrées et peu nettes (1.135 / 1.153 / 1.267 / 1.271 à confirmer), km illisibles.",
+    "L'HOSPITALET près L'ANDORRE, MERENS-LES-VALS : aucune altitude imprimée lisible.",
+    "AX-LES-THERMES : le km d'arrivée est coupé, donc illisible.",
+    "Altitudes imprimées sans nom, non reprises comme points : 305 m (près de La Garriga), 472 m et 576 m (entre Vich et Ripoll), 1.506 m (montée du Puymorens)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 22,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "près URTG",
+    "a": {
+     "label": "près URTG",
+     "km": null,
+     "alt": 1200,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "près URG",
+    "b": {
+     "label": "près URG",
+     "km": null,
+     "alt": 1200,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "VICH",
+    "a": 61,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "PUIGCERDA",
+    "a": null,
+    "b": 164
+   },
+   {
+    "type": "altitude",
+    "label": "BOURG-MADAME",
+    "a": 1155,
+    "b": 1135
+   },
+   {
+    "type": "km",
+    "label": "COL DE PUYMORENS",
+    "a": null,
+    "b": 192
+   }
+  ]
+ }
+}

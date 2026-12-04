@@ -1,0 +1,546 @@
+{
+ "year": "1957",
+ "stage": "14",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2663,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Alès",
+     "km": 0,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "Bagard",
+     "km": 6,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "Anduze",
+     "km": 11,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Roman",
+     "km": 16,
+     "alt": 122,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.35/D.8",
+     "km": 22,
+     "alt": 143,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Quissac",
+     "km": null,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "Corconne",
+     "km": 37,
+     "alt": 139,
+     "kind": "ville"
+    },
+    {
+     "label": "Trèves",
+     "km": 51,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "Prades-le-Lez",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "Montpellier",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "Mireval",
+     "km": 84,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "Frontignan",
+     "km": 93,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Sète",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Agde",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Vias",
+     "km": 127,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour près Villeneuve",
+     "km": 139,
+     "alt": 19,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Béziers",
+     "km": 144,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "Nissan",
+     "km": 156,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Coursan",
+     "km": 168,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "Narbonne",
+     "km": 172,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "Prats de Cest",
+     "km": null,
+     "alt": 13,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Sigean",
+     "km": 195,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Cabanes de Lapalme",
+     "km": null,
+     "alt": 13,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Les Cabanes de Fitou",
+     "km": 206,
+     "alt": 5,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Salses",
+     "km": 218,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Hippolyte",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Torreilles",
+     "km": 224,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Marie",
+     "km": null,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "Canet-Village",
+     "km": 237,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Perpignan",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Montpellier : un petit kilomètre est imprimé à proximité (vers 70-76), mais il est illisible et son rattachement est incertain ; km mis à null.",
+    "Agde : deux altitudes sont imprimées à proximité (17 m et 4 m) et il est impossible de déterminer avec certitude laquelle se rapporte à Agde ; alt mise à null. L'autre valeur correspond peut-être à un point sans nom.",
+    "Coursan / Narbonne : les kilomètres 168 et 172 sont imprimés entre les deux noms ; leur attribution respective est incertaine.",
+    "Sigean : le km 195 est imprimé entre Sigean et le sommet voisin ; son rattachement à Sigean est incertain.",
+    "Saint-Roman et Anduze : les petits chiffres (16 et 11) sont peu lisibles.",
+    "Canet-Village : le km 237 est peu lisible et légèrement décalé par rapport au nom.",
+    "Altitudes sans nom (104 m, 40 m, 90 m) imprimées après Sigean, au niveau de la bosse du profil : elles ne sont pas reprises comme points, faute de nom imprimé.",
+    "Prats de Cest : l'orthographe est lue « PRATS DE CEST » sur le profil ; la lecture est incertaine.",
+    "Longueur totale : aucun kilomètre n'est imprimé sous Perpignan ; total_km mis à null."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ALÈS",
+     "km": 0,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGARD",
+     "km": 6,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "ANDUZE",
+     "km": 11,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ROMAN",
+     "km": null,
+     "alt": 122,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.35/D.8",
+     "km": null,
+     "alt": 143,
+     "kind": "autre"
+    },
+    {
+     "label": "QUISSAC",
+     "km": null,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "CORCONNE",
+     "km": 37,
+     "alt": 139,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÈVIERS",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "PRADES-le-LEZ",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPELLIER",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "MIREVAL",
+     "km": 84,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIGNAN",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "SÈTE",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "AGDE",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "VIAS",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour près VILLENEUVE",
+     "km": null,
+     "alt": 19,
+     "kind": "autre"
+    },
+    {
+     "label": "BÉZIERS",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "NISSAN",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "COURSAN",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "NARBONNE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "PRATS DE CEST",
+     "km": null,
+     "alt": 13,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SIGEAN",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CABANES DE LAPALME",
+     "km": null,
+     "alt": 13,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES CABANES DE FITOU",
+     "km": null,
+     "alt": 5,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SALSES",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "St-HYPPOLYTE",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "TORREILLES",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MARIE",
+     "km": null,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "CANET-VILLAGE",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "PERPIGNAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Rangée des km imprimés (petits chiffres en italique sous l'échelle) : seuls 6, 11, 37 et 84 sont lus avec une confiance suffisante et rattachés sans ambiguïté à une colonne. Les autres chiffres de cette rangée sont flous à cette résolution. Lectures candidates : ~18, ~22/26, ~51, ~71/74, ~93, ~127, ~139, ~144/148, ~154, ~166/168, ~172, 195, ~206, ~216/218, 224, ~229/237. Leur rattachement aux noms est incertain, d'où km = null.",
+    "SAINT-ROMAN : un chiffre (18 ?) semble imprimé dessous, mais il est décalé par rapport à la colonne du nom.",
+    "Carrefour D.35/D.8 : chiffre en dessous illisible (22 ou 26 ?).",
+    "TRÈVIERS : chiffre en dessous lu « 51 » sans certitude.",
+    "MONTPELLIER : chiffre en dessous illisible (71 ou 74 ?).",
+    "FRONTIGNAN : chiffre en dessous lu « 93 » sans certitude, possiblement décalé.",
+    "AGDE : une mention « 17 m. » est imprimée juste avant « 4 m. AGDE ». Il n'est pas clair si elle correspond à un point sans nom ou à une autre altitude d'Agde. J'ai retenu 4 m.",
+    "AGDE / VIAS : le chiffre « 127 » (?) sous l'échelle ne peut pas être attribué avec certitude à l'un ou l'autre.",
+    "Carrefour près VILLENEUVE / BÉZIERS / NISSAN : les chiffres en dessous (139 ?, 144/148 ?, 154 ?) sont illisibles ou mal alignés.",
+    "COURSAN / NARBONNE : les chiffres en dessous (166/168 ? et 172 ?) sont illisibles ou mal alignés.",
+    "SIGEAN : trois altitudes sans nom sont imprimées juste après (104 m., 40 m., 90 m.). La plus haute (104 m.) correspond à la bosse du profil, vers le km 195 imprimé. Elles ne sont pas listées comme points, faute de nom imprimé.",
+    "LES CABANES DE FITOU, SALSES, St-HYPPOLYTE, TORREILLES, SAINT-MARIE, CANET-VILLAGE : les chiffres en dessous (206 ?, 216/218 ?, 224, 229/237 ?) ne sont pas rattachables avec certitude.",
+    "PERPIGNAN : altitude imprimée illisible (20 m. ou 30 m.) ; km d'arrivée non lisible.",
+    "total_km : aucune longueur totale lisible n'est imprimée. L'échelle se termine peu après 240, mais elle n'a pas été utilisée pour déduire un total, conformément à la consigne."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "Trèves",
+    "a": {
+     "label": "Trèves",
+     "km": 51,
+     "alt": 87,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "St-Hippolyte",
+    "a": {
+     "label": "St-Hippolyte",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "TRÈVIERS",
+    "b": {
+     "label": "TRÈVIERS",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "St-HYPPOLYTE",
+    "b": {
+     "label": "St-HYPPOLYTE",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "Saint-Roman",
+    "a": 16,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Carrefour D.35/D.8",
+    "a": 22,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Frontignan",
+    "a": 93,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Agde",
+    "a": null,
+    "b": 4
+   },
+   {
+    "type": "km",
+    "label": "Vias",
+    "a": 127,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Carrefour près Villeneuve",
+    "a": 139,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Béziers",
+    "a": 144,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Nissan",
+    "a": 156,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Coursan",
+    "a": 168,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Narbonne",
+    "a": 172,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Sigean",
+    "a": 195,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Les Cabanes de Fitou",
+    "a": 206,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Salses",
+    "a": 218,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Torreilles",
+    "a": 224,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Canet-Village",
+    "a": 237,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Perpignan",
+    "a": 20,
+    "b": null
+   }
+  ]
+ }
+}

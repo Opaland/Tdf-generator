@@ -1,0 +1,601 @@
+{
+ "year": "1957",
+ "stage": "6",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1781,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CHARLEROI",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "SONZEE",
+     "km": null,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "LANEFFE",
+     "km": null,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "FRAIRE",
+     "km": null,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "YVES-GOMEZÉE",
+     "km": null,
+     "alt": 275,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIEMBOURG",
+     "km": null,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "COUVIN",
+     "km": null,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "BRULY",
+     "km": null,
+     "alt": 335,
+     "kind": "ville"
+    },
+    {
+     "label": "frontière belge",
+     "km": null,
+     "alt": 375,
+     "kind": "autre"
+    },
+    {
+     "label": "ROCROI",
+     "km": null,
+     "alt": 386,
+     "kind": "ville"
+    },
+    {
+     "label": "LONNY",
+     "km": null,
+     "alt": 184,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURNES",
+     "km": null,
+     "alt": 184,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉZIÈRES",
+     "km": null,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "FLIZE",
+     "km": null,
+     "alt": 162,
+     "kind": "ville"
+    },
+    {
+     "label": "DONCHERY",
+     "km": null,
+     "alt": 153,
+     "kind": "ville"
+    },
+    {
+     "label": "SEDAN",
+     "km": null,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZEILLES",
+     "km": null,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUZY",
+     "km": null,
+     "alt": 162,
+     "kind": "ville"
+    },
+    {
+     "label": "SACHY",
+     "km": null,
+     "alt": 164,
+     "kind": "ville"
+    },
+    {
+     "label": "CARIGNAN",
+     "km": null,
+     "alt": 169,
+     "kind": "ville"
+    },
+    {
+     "label": "MARGUT",
+     "km": null,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "THONNE",
+     "km": null,
+     "alt": 275,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTMÉDY",
+     "km": null,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "IRE-le-SEC",
+     "km": null,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "MARVILLE",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "NOERS",
+     "km": null,
+     "alt": 255,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGUYON",
+     "km": null,
+     "alt": 216,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREPONT",
+     "km": null,
+     "alt": 234,
+     "kind": "ville"
+    },
+    {
+     "label": "BOISMONT",
+     "km": null,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "XIVRY",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "MAINVILLE",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIEY",
+     "km": null,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBOUÉ",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIE-aux-CHÊNES",
+     "km": null,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "St PRIVAT",
+     "km": null,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN",
+     "km": null,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGEVILLE",
+     "km": null,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "METZ",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les km : de petits nombres en italique sont imprimés sous l'échelle (environ 34, 47, 67, 76, 87, 96, 104, 117, 124, 145, 153, 167, 178, 198, 216, 225, 234). Ils ne sont pas placés sous un nom précis et leur lecture est incertaine en basse résolution. Ils ne sont donc attribués à aucun point (km = null).",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête vers 240-245 km, mais cette valeur n'est pas reportée car elle serait déduite de l'échelle.",
+    "SONZEE : lecture incertaine entre « SONZEE » et « SOMZÉE » (nom réel probable : Somzée).",
+    "MARIE-aux-CHÊNES : le début du nom (« Ste- ») semble absent ou coupé sur l'image ; transcrit tel que lisible.",
+    "AUBOUÉ : accent rétabli, l'impression montre « AUBOUE ».",
+    "IRE-le-SEC : lecture du nom incertaine en basse résolution.",
+    "Altitudes imprimées sans nom (290 m, 280 m, 293 m, 230 m) : non incluses, car ce ne sont pas des noms."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CHARLEROI",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "SONZÉE",
+     "km": null,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "LANEFFE",
+     "km": null,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "FRAIRE",
+     "km": null,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "YVES-GOMEZÉE",
+     "km": null,
+     "alt": 275,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIEMBOURG",
+     "km": 34,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "COUVIN",
+     "km": null,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "BRULY",
+     "km": 47,
+     "alt": 335,
+     "kind": "ville"
+    },
+    {
+     "label": "frontière belge",
+     "km": null,
+     "alt": 375,
+     "kind": "autre"
+    },
+    {
+     "label": "ROCROI",
+     "km": null,
+     "alt": 386,
+     "kind": "ville"
+    },
+    {
+     "label": "LONNY",
+     "km": 76,
+     "alt": 184,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURNES",
+     "km": null,
+     "alt": 184,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉZIÈRES",
+     "km": 87,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "FLIZE",
+     "km": 96,
+     "alt": 162,
+     "kind": "ville"
+    },
+    {
+     "label": "DONCHERY",
+     "km": 104,
+     "alt": 153,
+     "kind": "ville"
+    },
+    {
+     "label": "SEDAN",
+     "km": null,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZEILLES",
+     "km": null,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUZY",
+     "km": 117,
+     "alt": 162,
+     "kind": "ville"
+    },
+    {
+     "label": "SACHY",
+     "km": null,
+     "alt": 164,
+     "kind": "ville"
+    },
+    {
+     "label": "CARIGNAN",
+     "km": 124,
+     "alt": 169,
+     "kind": "ville"
+    },
+    {
+     "label": "MARGUT",
+     "km": null,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "THONNE",
+     "km": 145,
+     "alt": 275,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTMÉDY",
+     "km": 153,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "IRÉ-le-SEC",
+     "km": null,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "MARVILLE",
+     "km": 167,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "NOERS",
+     "km": 173,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGUYON",
+     "km": null,
+     "alt": 216,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREPONT",
+     "km": null,
+     "alt": 234,
+     "kind": "ville"
+    },
+    {
+     "label": "BOISMONT",
+     "km": null,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "XIVRY",
+     "km": 198,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "MAINVILLE",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIEY",
+     "km": 214,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBOUÉ",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIE-aux-CHÊNES",
+     "km": 225,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "St PRIVAT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN",
+     "km": null,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGEVILLE",
+     "km": null,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "METZ",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale lisible ; l'échelle s'arrête vers 240.",
+    "Méthode : les petits km en italique (34, 47, 67, 76, 87, 96, 104, 117, 124, 145, 153, 167, 173, 198, 214, 225, 234) sont rattachés aux noms par leur position horizontale. Ces rattachements restent approximatifs vu la résolution de l'image.",
+    "Points sans nom imprimés en altitude seule (250 m après Yves-Gomezée, 280 m après Rocroi, 293 m avant Thonne, 230 m après St Privat) : ils ne figurent pas dans la liste, faute de nom.",
+    "Km 67 : il semble placé sous le point sans nom de 280 m plutôt que sous ROCROI ; Rocroi est donc laissé à null.",
+    "Km 234 : il est situé entre le point sans nom de 230 m et MOULIN ; je ne l'ai attribué à aucun nom.",
+    "NOERS : l'altitude se lit 255 ou 235 m, chiffre incertain.",
+    "St PRIVAT : l'altitude semble être 340 m mais reste peu lisible.",
+    "SEDAN : je ne lis aucun km imprimé en dessous, malgré son importance.",
+    "Échelle : le premier repère imprimé « 10 » paraît incohérent avec l'espacement (il vaudrait plutôt 20) ; cela n'a pas été utilisé pour déduire des km."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 38,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "MARIEMBOURG",
+    "a": null,
+    "b": 34
+   },
+   {
+    "type": "km",
+    "label": "BRULY",
+    "a": null,
+    "b": 47
+   },
+   {
+    "type": "km",
+    "label": "LONNY",
+    "a": null,
+    "b": 76
+   },
+   {
+    "type": "km",
+    "label": "MÉZIÈRES",
+    "a": null,
+    "b": 87
+   },
+   {
+    "type": "km",
+    "label": "FLIZE",
+    "a": null,
+    "b": 96
+   },
+   {
+    "type": "km",
+    "label": "DONCHERY",
+    "a": null,
+    "b": 104
+   },
+   {
+    "type": "km",
+    "label": "DOUZY",
+    "a": null,
+    "b": 117
+   },
+   {
+    "type": "km",
+    "label": "CARIGNAN",
+    "a": null,
+    "b": 124
+   },
+   {
+    "type": "km",
+    "label": "THONNE",
+    "a": null,
+    "b": 145
+   },
+   {
+    "type": "km",
+    "label": "MONTMÉDY",
+    "a": null,
+    "b": 153
+   },
+   {
+    "type": "km",
+    "label": "MARVILLE",
+    "a": null,
+    "b": 167
+   },
+   {
+    "type": "km",
+    "label": "NOERS",
+    "a": null,
+    "b": 173
+   },
+   {
+    "type": "altitude",
+    "label": "NOERS",
+    "a": 255,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "XIVRY",
+    "a": null,
+    "b": 198
+   },
+   {
+    "type": "km",
+    "label": "BRIEY",
+    "a": null,
+    "b": 214
+   },
+   {
+    "type": "km",
+    "label": "MARIE-aux-CHÊNES",
+    "a": null,
+    "b": 225
+   },
+   {
+    "type": "altitude",
+    "label": "St PRIVAT",
+    "a": 340,
+    "b": null
+   }
+  ]
+ }
+}

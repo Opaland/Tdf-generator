@@ -1,0 +1,480 @@
+{
+ "year": "1957",
+ "stage": "1",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2772,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "NANTES",
+     "km": 0,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LA POSTE",
+     "km": null,
+     "alt": 2,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAUNAY",
+     "km": 13,
+     "alt": 54,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.137/D.16",
+     "km": null,
+     "alt": 30,
+     "kind": "autre"
+    },
+    {
+     "label": "Carrefour N.137/N.164",
+     "km": 24,
+     "alt": 29,
+     "kind": "autre"
+    },
+    {
+     "label": "NOZAY",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURNEBRULE",
+     "km": null,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DERVAL",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137/CC.56",
+     "km": 54,
+     "alt": 24,
+     "kind": "autre"
+    },
+    {
+     "label": "LA BELLE ÉTOILE",
+     "km": null,
+     "alt": 61,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA FOSSARDAIS",
+     "km": null,
+     "alt": 86,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAIN DE BRETAGNE",
+     "km": null,
+     "alt": 103,
+     "kind": "ville"
+    },
+    {
+     "label": "POLIGNÉ",
+     "km": 77,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137/D.48",
+     "km": null,
+     "alt": 60,
+     "kind": "autre"
+    },
+    {
+     "label": "LE PONT PÉAN",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RENNES",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BETTON",
+     "km": 108,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "près CHEVAIGNÉ",
+     "km": null,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-AUBIN",
+     "km": null,
+     "alt": 117,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.776, D.92",
+     "km": null,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "ROMASY",
+     "km": null,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "TREMBLAY",
+     "km": null,
+     "alt": 98,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTRAIN",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-OUEN-LA-ROUERIE",
+     "km": 153,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTANEL",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CROIX-AVRANCHAIN",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA BUVETTE",
+     "km": null,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTAUBAULT",
+     "km": 173,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "AVRANCHES",
+     "km": null,
+     "alt": 107,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.173/D.41 E",
+     "km": null,
+     "alt": 13,
+     "kind": "autre"
+    },
+    {
+     "label": "SARTILLY",
+     "km": null,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-PIERRE-LANGERS",
+     "km": 194,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANVILLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "NANTES : le km 0 est celui du début de l'échelle graduée, pas un km imprimé spécifiquement sous le nom.",
+    "NOZAY : le km imprimé 35 se trouve entre le point non nommé de 81 m et NOZAY. L'attribution est incertaine, donc null.",
+    "LA FOSSARDAIS / BAIN DE BRETAGNE : le km imprimé 72 se trouve entre les deux noms. L'attribution est incertaine, donc null pour les deux.",
+    "près CHEVAIGNÉ / St-AUBIN : le km imprimé 116 se trouve entre les deux noms. L'attribution est incertaine, donc null pour les deux.",
+    "TREMBLAY / ANTRAIN : le km imprimé 145 semble être sous ANTRAIN, mais il est proche de TREMBLAY. L'attribution est incertaine, donc null.",
+    "Carrefour N.173/D.41 E / SARTILLY : le km imprimé 186 se trouve entre les deux. L'attribution est incertaine, donc null pour les deux.",
+    "Les points d'altitude sans nom (81 m, 79 m, 106 m, 90 m, 46 m) ne figurent pas dans la liste. Les km imprimés 86 et 124 semblent correspondre aux points non nommés de 106 m et 90 m.",
+    "GRANVILLE : aucune altitude n'est imprimée avec le nom. Le « 46 m. » juste avant correspond à un point non nommé ; il pourrait s'agir de l'arrivée, mais c'est incertain.",
+    "La longueur totale n'est pas imprimée : l'échelle s'arrête vers 200 km sans valeur explicite."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "NANTES",
+     "km": 0,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LA POSTE",
+     "km": null,
+     "alt": 2,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAUNAY",
+     "km": 13,
+     "alt": 54,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.137/D.16",
+     "km": null,
+     "alt": 30,
+     "kind": "autre"
+    },
+    {
+     "label": "Carrefour N.137/N.164",
+     "km": 24,
+     "alt": 29,
+     "kind": "autre"
+    },
+    {
+     "label": "NOZAY",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURNEBRULE",
+     "km": null,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DERVAL",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137/CC.56",
+     "km": 54,
+     "alt": 24,
+     "kind": "autre"
+    },
+    {
+     "label": "LA BELLE ÉTOILE",
+     "km": null,
+     "alt": 61,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA FOSSARDAIS",
+     "km": null,
+     "alt": 86,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAIN DE BRETAGNE",
+     "km": 72,
+     "alt": 103,
+     "kind": "ville"
+    },
+    {
+     "label": "POLIGNÉ",
+     "km": 77,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137/D.48",
+     "km": null,
+     "alt": 60,
+     "kind": "autre"
+    },
+    {
+     "label": "LE PONT PÉAN",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RENNES",
+     "km": 108,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BETTON",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "près CHEVAIGNÉ",
+     "km": 116,
+     "alt": 50,
+     "kind": "autre"
+    },
+    {
+     "label": "St-AUBIN",
+     "km": null,
+     "alt": 117,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.776/D.92",
+     "km": null,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "ROMASY",
+     "km": null,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "TREMBLAY",
+     "km": 145,
+     "alt": 98,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTRAIN",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-OUEN-LA-ROUERIE",
+     "km": 153,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTANEL",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CROIX-AVRANCHAIN",
+     "km": null,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BUVETTE",
+     "km": null,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTAUBAULT",
+     "km": 173,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "AVRANCHES",
+     "km": null,
+     "alt": 107,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.173/D.41 E",
+     "km": 186,
+     "alt": 13,
+     "kind": "autre"
+    },
+    {
+     "label": "SARTILLY",
+     "km": null,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-PIERRE-LANGERS",
+     "km": 194,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANVILLE",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LAUNAY : le km 13 est imprimé entre LA POSTE et LAUNAY ; il est rattaché à LAUNAY (colonne la plus proche), mais il pourrait appartenir à LA POSTE.",
+    "Carrefour N.137/N.164 : le km 24 est imprimé nettement à droite des deux carrefours. Son rattachement à ce nom est incertain.",
+    "LA POSTE : l'altitude se lit « 2 m. », mais le chiffre est très petit et pourrait être incomplet.",
+    "GRANVILLE : l'altitude « 46 m. » est imprimée juste à gauche du nom, sans km. Son rattachement à GRANVILLE est probable mais pas certain.",
+    "Plusieurs altitudes sont imprimées sans nom et ne sont donc pas listées : « 81 m. » (avec le km 35), « 79 m. » (entre NOZAY et TOURNEBRULE), « 106 m. » (avec le km 86) et « 90 m. » (avec le km 126).",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle se prolonge au-delà de 200 sans chiffre final."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 33,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "BAIN DE BRETAGNE",
+    "a": null,
+    "b": 72
+   },
+   {
+    "type": "km",
+    "label": "RENNES",
+    "a": null,
+    "b": 108
+   },
+   {
+    "type": "km",
+    "label": "BETTON",
+    "a": 108,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "près CHEVAIGNÉ",
+    "a": null,
+    "b": 116
+   },
+   {
+    "type": "km",
+    "label": "TREMBLAY",
+    "a": null,
+    "b": 145
+   },
+   {
+    "type": "km",
+    "label": "Carrefour N.173/D.41 E",
+    "a": null,
+    "b": 186
+   },
+   {
+    "type": "altitude",
+    "label": "GRANVILLE",
+    "a": null,
+    "b": 46
+   }
+  ]
+ }
+}

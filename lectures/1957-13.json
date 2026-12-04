@@ -1,0 +1,354 @@
+{
+ "year": "1957",
+ "stage": "13",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1911,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "MARSEILLE",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PENNES-MIRABEAU",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "GIGNAC-LA-NERTHE",
+     "km": 14,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour BRICARD",
+     "km": null,
+     "alt": 10,
+     "kind": "autre"
+    },
+    {
+     "label": "LES TOURELLES",
+     "km": null,
+     "alt": 18,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARTIGUES",
+     "km": null,
+     "alt": 1,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MITRE",
+     "km": 34,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.5/D.51",
+     "km": null,
+     "alt": 45,
+     "kind": "autre"
+    },
+    {
+     "label": "ISTRES",
+     "km": 43,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTRESSEN",
+     "km": 54,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SAMATANE",
+     "km": null,
+     "alt": 45,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D.5/D.17",
+     "km": 65,
+     "alt": 70,
+     "kind": "autre"
+    },
+    {
+     "label": "MOURIÈS",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.17/D.33 A",
+     "km": null,
+     "alt": 45,
+     "kind": "autre"
+    },
+    {
+     "label": "TARASCON",
+     "km": 92,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUCAIRE",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour MONTFRIN",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "REMOULINS",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour VERS",
+     "km": 115,
+     "alt": 59,
+     "kind": "autre"
+    },
+    {
+     "label": "UZÈS",
+     "km": 126,
+     "alt": 138,
+     "kind": "ville"
+    },
+    {
+     "label": "SERVIERS",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "Côte 167",
+     "km": null,
+     "alt": 167,
+     "kind": "côte"
+    },
+    {
+     "label": "MEZANNE-les-ALÈS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ALÈS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MARSEILLE : aucun km en italique imprimé sous le nom (seul le 0 de l'échelle), donc null.",
+    "LES PENNES-MIRABEAU : le petit chiffre italique sous le nom est illisible (probablement 6, peut-être 8).",
+    "MOURIÈS : le km 73 est imprimé un peu à droite, sous une altitude « 30 m. » sans nom. Il n'est pas certain qu'il se rapporte à Mouriès.",
+    "Altitude « 30 m. » imprimée sans nom entre MOURIÈS et Carrefour D.17/D.33 A (au-dessus du km 73) : elle n'a pas été comptée comme un point.",
+    "MEZANNE-les-ALÈS / ALÈS : une altitude « 140 m. » et un km 151 sont imprimés entre ces deux noms, sans rattachement clair. Ils pourraient appartenir à l'un ou l'autre, ou à un point non nommé.",
+    "Longueur totale de l'étape non imprimée."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "MARSEILLE",
+     "km": 0,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PENNES-MIRABEAU",
+     "km": 6,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "GIGNAC-LA-NERTHE",
+     "km": 14,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour BRICARD",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES TOURELLES",
+     "km": null,
+     "alt": 18,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARTIGUES",
+     "km": null,
+     "alt": 1,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MITRE",
+     "km": 34,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.5/D.51",
+     "km": null,
+     "alt": 45,
+     "kind": "autre"
+    },
+    {
+     "label": "ISTRES",
+     "km": 43,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTRESSEN",
+     "km": 54,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SAMATANE",
+     "km": null,
+     "alt": 45,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D.5/D.17",
+     "km": 65,
+     "alt": 70,
+     "kind": "autre"
+    },
+    {
+     "label": "MOURIÈS",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.17/D.33 A",
+     "km": null,
+     "alt": 45,
+     "kind": "autre"
+    },
+    {
+     "label": "TARASCON",
+     "km": 92,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUCAIRE",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour MONTFRIN",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "REMOULINS",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour VERS",
+     "km": 115,
+     "alt": 59,
+     "kind": "autre"
+    },
+    {
+     "label": "UZÈS",
+     "km": 126,
+     "alt": 138,
+     "kind": "ville"
+    },
+    {
+     "label": "SERVIERS",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "Côte 167",
+     "km": null,
+     "alt": 167,
+     "kind": "côte"
+    },
+    {
+     "label": "MEZANNE-les-ALÈS",
+     "km": 151,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ALÈS",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MARSEILLE : le km 0 est celui de l'origine de la graduation, aucun km en italique n'est imprimé séparément sous le nom.",
+    "GIGNAC-LA-NERTHE : le « 14 » en italique est placé entre GIGNAC-LA-NERTHE et Carrefour BRICARD. Le rattachement à GIGNAC est incertain.",
+    "ENTRESSEN : le « 54 » est placé entre ENTRESSEN et LA SAMATANE. Le rattachement est incertain.",
+    "Carrefour D.5/D.17 : le « 65 » est placé entre ce carrefour et MOURIÈS. Le rattachement est incertain.",
+    "Altitude « 30 m. » imprimée seule, sans nom, après MOURIÈS. Le « 73 » en italique se trouve dessous. Ce point n'a pas été listé faute de nom.",
+    "TARASCON : le « 92 » est situé entre TARASCON et BEAUCAIRE, près de la limite des départements. Le rattachement à TARASCON est incertain.",
+    "MEZANNE-les-ALÈS : le « 151 » est situé entre MEZANNE-les-ALÈS et la colonne « 140 m. ». Le rattachement est incertain.",
+    "ALÈS : l'altitude « 140 m. » est imprimée dans une colonne distincte, juste avant le nom. Je l'ai attribuée à ALÈS par analogie avec « MARSEILLE 60 m. ».",
+    "total_km : aucune longueur totale n'est imprimée. La graduation s'arrête à 150, sans km d'arrivée."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "MARSEILLE",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "LES PENNES-MIRABEAU",
+    "a": null,
+    "b": 6
+   },
+   {
+    "type": "km",
+    "label": "MEZANNE-les-ALÈS",
+    "a": null,
+    "b": 151
+   },
+   {
+    "type": "altitude",
+    "label": "ALÈS",
+    "a": null,
+    "b": 140
+   }
+  ]
+ }
+}

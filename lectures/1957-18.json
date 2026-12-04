@@ -1,0 +1,436 @@
+{
+ "year": "1957",
+ "stage": "18",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3832,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "SAINT-GAUDENS",
+     "km": 0,
+     "alt": 495,
+     "kind": "ville"
+    },
+    {
+     "label": "près Villeneuve-de-Rivière",
+     "km": 5,
+     "alt": 485,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONTRÉJEAU",
+     "km": 13,
+     "alt": 535,
+     "kind": "ville"
+    },
+    {
+     "label": "PINAS",
+     "km": 23,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPVERN",
+     "km": 35,
+     "alt": 617,
+     "kind": "ville"
+    },
+    {
+     "label": "MAUVEZIN",
+     "km": null,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "ESCALADIEU",
+     "km": 43,
+     "alt": 340,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOSSE DU HAILLO",
+     "km": null,
+     "alt": 721,
+     "kind": "côte"
+    },
+    {
+     "label": "BAGNÈRES-DE-BIGORRE",
+     "km": 56,
+     "alt": 558,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAN",
+     "km": null,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-MARIE-DE-CAMPAN",
+     "km": 67,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "GRIPP",
+     "km": null,
+     "alt": 1004,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 84,
+     "alt": 2113,
+     "kind": "col"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 92,
+     "alt": 1432,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ-SAINT-SAUVEUR",
+     "km": 104,
+     "alt": 669,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": null,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": 129,
+     "alt": 863,
+     "kind": "ville"
+    },
+    {
+     "label": "MARSOUS",
+     "km": null,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": 145,
+     "alt": 1443,
+     "kind": "col"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": 154,
+     "alt": 1710,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 162,
+     "alt": 763,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": null,
+     "alt": 529,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": 176,
+     "alt": 492,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIS-JUZON",
+     "km": null,
+     "alt": 417,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉVIGNACQ",
+     "km": 183,
+     "alt": 468,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉBÉNACQ",
+     "km": null,
+     "alt": 288,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": 197,
+     "alt": 199,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SAINT-GAUDENS : le seul « 0 » visible sous ce nom est la graduation de l'échelle ; il n'y a pas de km en italique propre au point.",
+    "Trois altitudes sont imprimées sans nom : 638 m (entre Pinas et Capvern), 1.373 m (entre Soulor et Aubisque) et 1.402 m (entre Aubisque et Eaux-Bonnes). Elles sont exclues de la liste, faute de nom.",
+    "Km 129 : il est attribué à AUCUN, mais il pourrait correspondre à MARSOUS, car les deux noms sont très rapprochés.",
+    "Km 145 et km 154 : ils sont attribués au COL DE SOULOR et au COL D'AUBISQUE. L'alignement est approximatif, et le 145 pourrait correspondre au point non nommé à 1.373 m.",
+    "Km 162 : il est attribué à EAUX-BONNES, mais il pourrait correspondre à LARUNS.",
+    "Km 176 et km 183 : ils sont attribués à BIELLE et SÉVIGNACQ. Les noms BIELLE, LOUVIS-JUZON, SÉVIGNACQ et RÉBÉNACQ sont serrés, donc l'alignement est incertain.",
+    "Le nom est imprimé « LOUVIS-JUZON » (la commune réelle est Louvie-Juzon). Il est conservé tel qu'imprimé.",
+    "Les altitudes imprimées d'ESCALADIEU (340 m) et de LUZ-SAINT-SAUVEUR (669 m) sont lisibles mais peu nettes. Elles sont reprises telles qu'elles apparaissent.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle dépasse 200 sans valeur finale, et aucun km n'est imprimé sous PAU."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "SAINT-GAUDENS",
+     "km": 0,
+     "alt": 495,
+     "kind": "ville"
+    },
+    {
+     "label": "près Villeneuve-de-Rivière",
+     "km": 5,
+     "alt": 485,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONTRÉJEAU",
+     "km": 13,
+     "alt": 535,
+     "kind": "ville"
+    },
+    {
+     "label": "PINAS",
+     "km": 23,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPVERN",
+     "km": 35,
+     "alt": 617,
+     "kind": "ville"
+    },
+    {
+     "label": "MAUVEZIN",
+     "km": null,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "ESCALADIEU",
+     "km": 43,
+     "alt": 340,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOSSE DU HAILLO",
+     "km": null,
+     "alt": 721,
+     "kind": "côte"
+    },
+    {
+     "label": "BAGNÈRES-DE-BIGORRE",
+     "km": 56,
+     "alt": 558,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAN",
+     "km": null,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-MARIE-DE-CAMPAN",
+     "km": 67,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "GRIPP",
+     "km": null,
+     "alt": 1004,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 84,
+     "alt": 2113,
+     "kind": "col"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 92,
+     "alt": 1432,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ-SAINT-SAUVEUR",
+     "km": 106,
+     "alt": 669,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": null,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": 129,
+     "alt": 863,
+     "kind": "ville"
+    },
+    {
+     "label": "MARSOUS",
+     "km": null,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": null,
+     "alt": 1443,
+     "kind": "col"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": null,
+     "alt": 1710,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 162,
+     "alt": 763,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": null,
+     "alt": 529,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": null,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIE-JUZON",
+     "km": 176,
+     "alt": 417,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉVIGNACQ",
+     "km": 183,
+     "alt": 468,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉBÉNACQ",
+     "km": null,
+     "alt": 238,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": 197,
+     "alt": 199,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SAINT-GAUDENS : km 0 = origine de l'échelle, pas de km distinct imprimé sous le nom.",
+    "AUCUN / MARSOUS : un seul km imprimé (129) pour deux noms serrés ; rattaché à AUCUN, pourrait être MARSOUS.",
+    "COL DE SOULOR : km null ; le 145 imprimé semble aligné sur l'altitude sans nom 1.373 m plutôt que sur le col.",
+    "COL D'AUBISQUE : km null ; le 154 imprimé semble aligné sur l'altitude sans nom 1.402 m plutôt que sur le col.",
+    "Altitudes imprimées sans nom, non listées comme points : 638 m (entre PINAS et CAPVERN), 1.373 m et 1.402 m (autour de l'AUBISQUE).",
+    "RÉBÉNACQ : altitude lue 238 m, pourrait être 288 m.",
+    "LOUVIE-JUZON : l'impression ressemble à LOUVIS-JUZON.",
+    "total_km : aucune longueur totale imprimée."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LOUVIS-JUZON",
+    "a": {
+     "label": "LOUVIS-JUZON",
+     "km": null,
+     "alt": 417,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LOUVIE-JUZON",
+    "b": {
+     "label": "LOUVIE-JUZON",
+     "km": 176,
+     "alt": 417,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "LUZ-SAINT-SAUVEUR",
+    "a": 104,
+    "b": 106
+   },
+   {
+    "type": "km",
+    "label": "COL DE SOULOR",
+    "a": 145,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "COL D'AUBISQUE",
+    "a": 154,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "BIELLE",
+    "a": 176,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BIELLE",
+    "a": 492,
+    "b": 452
+   },
+   {
+    "type": "altitude",
+    "label": "RÉBÉNACQ",
+    "a": 288,
+    "b": 238
+   }
+  ]
+ }
+}

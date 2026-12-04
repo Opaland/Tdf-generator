@@ -1,0 +1,538 @@
+{
+ "year": "1957",
+ "stage": "22",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4031,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "TOURS",
+     "km": 0,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.76/N.10",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MONNAIE",
+     "km": 11,
+     "alt": 101,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GRANDE-VALLÉE",
+     "km": null,
+     "alt": 78,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTEAU-RENAULT",
+     "km": 25,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.71/N.10",
+     "km": null,
+     "alt": 118,
+     "kind": "autre"
+    },
+    {
+     "label": "LES BRÉVIAIRES",
+     "km": 43,
+     "alt": 123,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VENDÔME",
+     "km": 55,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.111/N.10",
+     "km": null,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "PEZOU",
+     "km": 61,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAINE",
+     "km": 68,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.136/N.10",
+     "km": null,
+     "alt": 136,
+     "kind": "autre"
+    },
+    {
+     "label": "CLOYES",
+     "km": 77,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUDUN",
+     "km": 92,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MARBOUÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNEVAL",
+     "km": 107,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "VITRAY-EN-BEAUCE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.12/N.10",
+     "km": 121,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "THIVARS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHARTRES",
+     "km": null,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.10/N.306",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MAINTENON",
+     "km": 157,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "HANCHES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPERNON",
+     "km": 167,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-HILARION",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GAZERAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMBOUILLET",
+     "km": 175,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "CERNAY-LA-VILLE",
+     "km": 191,
+     "alt": 136,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVREUSE",
+     "km": null,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RÉMY-lès-CHEVREUSE",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "COURCELLES",
+     "km": 204,
+     "alt": 73,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CHRIST-DE-SACLAY",
+     "km": null,
+     "alt": 157,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BIÈVRES",
+     "km": 213,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PETIT-CLAMART",
+     "km": null,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRUYÈRES-DE-SÈVRES",
+     "km": null,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PARIS (Parc des Princes)",
+     "km": null,
+     "alt": 38,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TOURS : le 0 est l'origine de l'échelle graduée, pas un kilométrage imprimé en italique sous le nom.",
+    "CHÂTEAU-RENAULT : le km italique 25 est décalé vers la gauche du nom ; attribution incertaine (pourrait concerner LA GRANDE-VALLÉE).",
+    "Carrefour D.71/N.10 / LES BRÉVIAIRES : deux km italiques (36 et 43) figurent dans cette zone ; 43 attribué aux BRÉVIAIRES, 36 non attribué avec certitude (peut-être le Carrefour D.71/N.10).",
+    "Carrefour D.12/N.10 : le km 121 pourrait correspondre à VITRAY-EN-BEAUCE, les deux noms étant très proches.",
+    "COURCELLES : le km 204 pourrait correspondre à St-RÉMY-lès-CHEVREUSE ou au CHRIST-DE-SACLAY, les noms étant serrés.",
+    "BIÈVRES : le km 213 pourrait correspondre au CHRIST-DE-SACLAY, alignement imprécis.",
+    "PARIS (Parc des Princes) : aucun km final imprimé n'est lisible ; total_km laissé à null.",
+    "Les noms de départements (INDRE-ET-LOIRE, EURE-ET-LOIR, SEINE-ET-OISE, SEINE), imprimés sous l'échelle, ne sont pas repris comme points."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "TOURS",
+     "km": 0,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.76/N.10",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MONNAIE",
+     "km": 11,
+     "alt": 101,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GRANDE-VALLÉE",
+     "km": null,
+     "alt": 78,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTEAU-RENAULT",
+     "km": 25,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.71/N.10",
+     "km": 36,
+     "alt": 118,
+     "kind": "autre"
+    },
+    {
+     "label": "LES BRÉVIAIRES",
+     "km": 43,
+     "alt": 123,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VENDÔME",
+     "km": 53,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.111/N.10",
+     "km": null,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "PEZOU",
+     "km": 61,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAINE",
+     "km": 68,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D.136/N.10",
+     "km": 77,
+     "alt": 136,
+     "kind": "autre"
+    },
+    {
+     "label": "CLOYES",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUDUN",
+     "km": 92,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MARBOUÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNEVAL",
+     "km": 107,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "VITRAY-EN-BEAUCE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.12/N.10",
+     "km": 121,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "THIVARS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHARTRES",
+     "km": null,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.10/N.306",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MAINTENON",
+     "km": 157,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "HANCHES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPERNON",
+     "km": 167,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-HILARION",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GAZERAN",
+     "km": 175,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMBOUILLET",
+     "km": null,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "CERNAY-LA-VILLE",
+     "km": 191,
+     "alt": 136,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVREUSE",
+     "km": null,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RÉMY-lès-CHEVREUSE",
+     "km": 204,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "COURCELLES",
+     "km": null,
+     "alt": 73,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CHRIST-DE-SACLAY",
+     "km": 213,
+     "alt": 157,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BIÈVRES",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PETIT-CLAMART",
+     "km": null,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRUYÈRES-DE-SÈVRES",
+     "km": null,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PARIS (Parc des Princes)",
+     "km": null,
+     "alt": 38,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TOURS : le 0 est celui de l'échelle graduée, aucun km en italique n'est imprimé sous le nom ; retenu comme départ.",
+    "CHÂTEAU-RENAULT / LA GRANDE-VALLÉE : le km 25 en italique tombe entre les deux colonnes ; il est rattaché à Château-Renault.",
+    "Carrefour D.71/N.10 / LES BRÉVIAIRES : le km 36 est rattaché au carrefour et le km 43 aux Bréviaires ; le décalage des colonnes rend ce rattachement incertain.",
+    "PEZOU / Carrefour D.111/N.10 : le km 61 est rattaché à Pezou, mais il pourrait concerner le carrefour.",
+    "FONTAINE : le km 68 est légèrement décalé à droite de la colonne.",
+    "Carrefour D.136/N.10 / CLOYES : le km 77 est placé entre les deux colonnes.",
+    "VITRAY-EN-BEAUCE / Carrefour D.12/N.10 : les deux noms sont très rapprochés ; le km 121 pourrait concerner l'un ou l'autre.",
+    "SAINT-HILARION / GAZERAN / RAMBOUILLET : le km 175 est rattaché à Gazeran par sa position, mais l'attribution est incertaine.",
+    "CHEVREUSE / St-RÉMY-lès-CHEVREUSE : le km 204 pourrait concerner Chevreuse.",
+    "LE CHRIST-DE-SACLAY / COURCELLES : le km 213 est rattaché au Christ-de-Saclay, mais il pourrait concerner Courcelles.",
+    "PARIS : l'altitude « 38 m. » est imprimée à côté du nom, sans km ; aucune longueur totale n'est imprimée (l'échelle s'arrête après 220)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 36,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "Carrefour D.71/N.10",
+    "a": null,
+    "b": 36
+   },
+   {
+    "type": "km",
+    "label": "VENDÔME",
+    "a": 55,
+    "b": 53
+   },
+   {
+    "type": "km",
+    "label": "Carrefour D.136/N.10",
+    "a": null,
+    "b": 77
+   },
+   {
+    "type": "km",
+    "label": "CLOYES",
+    "a": 77,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "GAZERAN",
+    "a": null,
+    "b": 175
+   },
+   {
+    "type": "km",
+    "label": "RAMBOUILLET",
+    "a": 175,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "St-RÉMY-lès-CHEVREUSE",
+    "a": null,
+    "b": 204
+   },
+   {
+    "type": "km",
+    "label": "COURCELLES",
+    "a": 204,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LE CHRIST-DE-SACLAY",
+    "a": null,
+    "b": 213
+   },
+   {
+    "type": "km",
+    "label": "BIÈVRES",
+    "a": 213,
+    "b": null
+   }
+  ]
+ }
+}

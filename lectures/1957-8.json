@@ -1,0 +1,499 @@
+{
+ "year": "1957",
+ "stage": "8",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2653,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "COLMAR",
+     "km": null,
+     "alt": 193,
+     "kind": "ville"
+    },
+    {
+     "label": "EST DE HATTSTATT",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROUFFACH",
+     "km": null,
+     "alt": 204,
+     "kind": "ville"
+    },
+    {
+     "label": "ISSENHEIM",
+     "km": 21,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CERNAY",
+     "km": 34,
+     "alt": 275,
+     "kind": "ville"
+    },
+    {
+     "label": "ASPACH-LE-BAS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SOPP-LE-BAS",
+     "km": 47,
+     "alt": 392,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAPELLE",
+     "km": 55,
+     "alt": 402,
+     "kind": "ville"
+    },
+    {
+     "label": "ROPPE",
+     "km": 63,
+     "alt": 388,
+     "kind": "ville"
+    },
+    {
+     "label": "BELFORT",
+     "km": 69,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "TRETUDANS",
+     "km": 76,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "NOMMAY",
+     "km": null,
+     "alt": 339,
+     "kind": "ville"
+    },
+    {
+     "label": "SOCHAUX",
+     "km": 83,
+     "alt": 319,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDINCOURT",
+     "km": null,
+     "alt": 321,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGUIGNON",
+     "km": 98,
+     "alt": 347,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-ROIDE",
+     "km": null,
+     "alt": 351,
+     "kind": "ville"
+    },
+    {
+     "label": "DAMBELIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GLAINANS",
+     "km": null,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "CLERVEL",
+     "km": 127,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "BRANNE",
+     "km": null,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "HYEVRE-",
+     "km": 135,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "BAUME-LES-DAMES",
+     "km": 142,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "SECHIN",
+     "km": 153,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "ROULANS",
+     "km": null,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "MONCEY",
+     "km": null,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.108/N.57",
+     "km": 186,
+     "alt": 330,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BESANÇON",
+     "km": null,
+     "alt": 280,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "COLMAR : aucun km imprimé dans la ligne des kilomètres en italique. Seul le « 0 » de l'échelle figure sous le nom, d'où null. L'altitude 193 m est imprimée dans une colonne séparée, juste à côté du nom.",
+    "EST DE HATTSTATT et ROUFFACH : les deux premiers km en italique (lus « 17 » et « 18 ») sont peu lisibles et incohérents avec leur position, qui correspond plutôt à des valeurs inférieures. Mis à null.",
+    "BOURGUIGNON / PONT-DE-ROIDE : le km « 98 » est imprimé entre les deux noms. Je l'ai attribué à BOURGUIGNON, mais l'attribution reste incertaine.",
+    "Altitude « 330 m. » imprimée sans nom entre AUDINCOURT et BOURGUIGNON, avec le km « 92 » dessous. Non transcrite comme point.",
+    "GLAINANS : le sommet du profil porte « 528 m. » sans nom distinct, et « 462 m. » semble se rattacher à GLAINANS. Le km imprimé sous le sommet ressemble à « 105 », alors que sa position évoque 115. Illisible, donc non attribué.",
+    "BRANNE / HYEVRE- : le km « 135 » est attribué à HYEVRE-, mais il pourrait se rapporter à BRANNE. « HYEVRE- » est tronqué tel qu'imprimé.",
+    "Altitudes imprimées sans nom entre ROULANS et BESANÇON : « 280 m. », « 500 m. » (pic), « 240 m. », « 310 m. ». Non transcrites comme points.",
+    "MONCEY : le km « 163 » est imprimé sous le pic « 500 m. » et non clairement sous MONCEY, d'où null. Le km « 174 » est sous le « 240 m. » sans nom.",
+    "BESANÇON : l'altitude « 280 m. » est imprimée dans une colonne voisine du nom ; l'attribution est probable mais pas certaine.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête à 190, mais cette valeur n'est pas une distance d'étape imprimée."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Colmar",
+     "km": null,
+     "alt": 193,
+     "kind": "ville"
+    },
+    {
+     "label": "Est de Hattstatt",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Rouffach",
+     "km": null,
+     "alt": 204,
+     "kind": "ville"
+    },
+    {
+     "label": "Issenheim",
+     "km": 21,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Cernay",
+     "km": 34,
+     "alt": 275,
+     "kind": "ville"
+    },
+    {
+     "label": "Aspach-le-Bas",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Sopp-le-Bas",
+     "km": 47,
+     "alt": 392,
+     "kind": "ville"
+    },
+    {
+     "label": "La Chapelle",
+     "km": 55,
+     "alt": 402,
+     "kind": "ville"
+    },
+    {
+     "label": "Roppe",
+     "km": 63,
+     "alt": 388,
+     "kind": "ville"
+    },
+    {
+     "label": "Belfort",
+     "km": 69,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "Trétudans",
+     "km": 74,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "Nommay",
+     "km": null,
+     "alt": 339,
+     "kind": "ville"
+    },
+    {
+     "label": "Sochaux",
+     "km": 83,
+     "alt": 319,
+     "kind": "ville"
+    },
+    {
+     "label": "Audincourt",
+     "km": null,
+     "alt": 321,
+     "kind": "ville"
+    },
+    {
+     "label": "330 m.",
+     "km": 92,
+     "alt": 330,
+     "kind": "autre"
+    },
+    {
+     "label": "Bourguignon",
+     "km": 98,
+     "alt": 347,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-de-Roide",
+     "km": null,
+     "alt": 351,
+     "kind": "ville"
+    },
+    {
+     "label": "Dambelin",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "528 m.",
+     "km": null,
+     "alt": 528,
+     "kind": "autre"
+    },
+    {
+     "label": "Glainans",
+     "km": null,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "Clervel",
+     "km": 127,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "Branne",
+     "km": null,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "Hyèvre-",
+     "km": 135,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "Baume-les-Dames",
+     "km": 142,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "Séchin",
+     "km": 153,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "Roulans",
+     "km": null,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "280 m.",
+     "km": 163,
+     "alt": 280,
+     "kind": "autre"
+    },
+    {
+     "label": "500 m.",
+     "km": null,
+     "alt": 500,
+     "kind": "autre"
+    },
+    {
+     "label": "Moncey",
+     "km": null,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "240 m.",
+     "km": 174,
+     "alt": 240,
+     "kind": "autre"
+    },
+    {
+     "label": "310 m.",
+     "km": null,
+     "alt": 310,
+     "kind": "autre"
+    },
+    {
+     "label": "Carrefour D.108/N.57",
+     "km": 184,
+     "alt": 330,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "280 m.",
+     "km": null,
+     "alt": 280,
+     "kind": "autre"
+    },
+    {
+     "label": "Besançon",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Est de Hattstatt : le km imprimé en italique ressemble à « 17 », mais il est peu lisible et incohérent avec sa position (≈ 8-10 km). Il est mis à null.",
+    "Rouffach : le km imprimé ressemble à « 18 », mais il est peu lisible (« 16 » est possible). Il est mis à null.",
+    "528 m. : le km imprimé sous ce point se lit « 105 » ou « 115 ». Il est illisible avec certitude et mis à null.",
+    "Séchin / Roulans : le km 153 est imprimé entre les deux colonnes. Son rattachement à Séchin est incertain.",
+    "280 m. / 500 m. (vers km 163) : le km 163 est imprimé entre ces deux colonnes. Son rattachement au point 280 m. est incertain.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête à 190, mais ce n'est pas une distance imprimée de l'étape.",
+    "Clervel : le nom est transcrit tel qu'imprimé (probablement Clerval).",
+    "Hyèvre- : le nom est imprimé tronqué (probablement Hyèvre-Paroisse ou Hyèvre-Magny)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de A",
+    "label": "330 m.",
+    "b": {
+     "label": "330 m.",
+     "km": 92,
+     "alt": 330,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "528 m.",
+    "b": {
+     "label": "528 m.",
+     "km": null,
+     "alt": 528,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "280 m.",
+    "b": {
+     "label": "280 m.",
+     "km": 163,
+     "alt": 280,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "500 m.",
+    "b": {
+     "label": "500 m.",
+     "km": null,
+     "alt": 500,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "240 m.",
+    "b": {
+     "label": "240 m.",
+     "km": 174,
+     "alt": 240,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "310 m.",
+    "b": {
+     "label": "310 m.",
+     "km": null,
+     "alt": 310,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "280 m.",
+    "b": {
+     "label": "280 m.",
+     "km": null,
+     "alt": 280,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "TRETUDANS",
+    "a": 76,
+    "b": 74
+   },
+   {
+    "type": "km",
+    "label": "Carrefour D.108/N.57",
+    "a": 186,
+    "b": 184
+   },
+   {
+    "type": "altitude",
+    "label": "BESANÇON",
+    "a": 280,
+    "b": null
+   }
+  ]
+ }
+}

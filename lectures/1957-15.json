@@ -1,0 +1,343 @@
+{
+ "year": "1957",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2255,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "PERPIGNAN",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "près POLLESTRES",
+     "km": 6,
+     "alt": 44,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BOULOU",
+     "km": null,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ÉCLUSE",
+     "km": 26,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PERTHUS",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "LA JUNQUERA",
+     "km": 37,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE MOLINS",
+     "km": 49,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "FIGUERAS",
+     "km": 56,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BASCARA",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "MEDINA",
+     "km": 83,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRIA DE TER",
+     "km": null,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "GERONA",
+     "km": 91,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "PALAU",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "STA SUSANA",
+     "km": 137,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "CALELLA",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-POL DE MAR",
+     "km": 146,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ARENYS DE MAR",
+     "km": 152,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "MATARO",
+     "km": 163,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "PREMIA DE MAR",
+     "km": 171,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "MONCAT",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "BADALONA",
+     "km": 182,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ST ADRIAN",
+     "km": 188,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONE",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PALAU : le km imprimé dessous est illisible (« 9? », peut-être 94 ou 95).",
+    "BARCELONE : aucun km d'arrivée n'est imprimé, donc la longueur totale reste inconnue (total_km = null).",
+    "MONCAT / BADALONA / ST ADRIAN : les noms sont très serrés. L'attribution de 182 à Badalona et de 188 à St Adrian se fait par position et reste incertaine.",
+    "SARRIA DE TER / GERONA / PALAU : les noms sont serrés. L'attribution de 91 à Gerona se fait par position.",
+    "Sans nom, donc non listés : altitudes isolées 101 m (km 13), 110 m (km 64), 100 m, 115 m (km 107), 70 m (km 119) et 155 m (km 125), ainsi que le km 76 imprimé sans nom ni altitude."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "PERPIGNAN",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "près POLLESTRES",
+     "km": 6,
+     "alt": 44,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BOULOU",
+     "km": null,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ÉCLUSE",
+     "km": 26,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PERTHUS",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "LA JUNQUERA",
+     "km": 37,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE MOLINS",
+     "km": 49,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "FIGUERAS",
+     "km": 56,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BASCARA",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "MEDINA",
+     "km": 83,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRIA DE TER",
+     "km": null,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "GERONA",
+     "km": 91,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "PALAU",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "STA SUSANA",
+     "km": 137,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "CALELLA",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "ST POL DE MAR",
+     "km": 146,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ARENYS DE MAR",
+     "km": 152,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "MATARO",
+     "km": 163,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "PREMIA DE MAR",
+     "km": 171,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "MONGAT",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "BADALONA",
+     "km": 182,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ST ADRIAN",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONE",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Rangée des km imprimés relevée : 6, 13, 26, 37, 49, 56, 64, 76, 83, 91, 9? (dernier chiffre illisible), 107, 119, 125, 137, 146, 152, 163, 171, 182, 188.",
+    "Rangée des altitudes relevée : 46, 44, 101, 84, 137, 270, 112, 46, 30, 110, 65, 60, 64, 73, 86, 100, 115, 70, 155, 8, 15, 30, 20, 30, 20, 15, 10, 5, 35.",
+    "Points cotés sans nom imprimé, donc non listés comme noms : 101 m (sous km 13), 110 m (sous km 64), 100 m (sous le km 9? illisible), 115 m (sous km 107), 70 m (sous km 119) et 155 m (sous km 125).",
+    "LE BOULOU, LE PERTHUS, BASCARA, SARRIA DE TER, PALAU, CALELLA et MONGAT : aucun km imprimé lisible dans leur colonne ; km laissé à null.",
+    "Km 76 : imprimé dans la rangée, mais sous aucun nom (vers le sommet entre BASCARA et MEDINA) ; non rattaché.",
+    "GERONA et PALAU : noms très serrés au-dessus du km 91 ; rattachement de 91 à GERONA incertain.",
+    "BADALONA / ST ADRIAN : noms serrés ; rattachement du km 182 à BADALONA incertain. Le km 188 n'est aligné sur aucun nom (peut-être ST ADRIAN) ; non attribué.",
+    "BARCELONE : aucun km imprimé sous l'arrivée (l'échelle dépasse 190). total_km laissé à null, car aucune longueur totale n'est imprimée.",
+    "PERPIGNAN : aucun km imprimé (départ à 0 sur l'échelle, mais pas de chiffre propre au nom)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 22,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "MONCAT",
+    "a": {
+     "label": "MONCAT",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MONGAT",
+    "b": {
+     "label": "MONGAT",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "ST ADRIAN",
+    "a": 188,
+    "b": null
+   }
+  ]
+ }
+}
