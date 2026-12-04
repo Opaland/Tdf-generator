@@ -1,0 +1,666 @@
+{
+ "year": "1958",
+ "stage": "10",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2087,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "SAINT-NAZAIRE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-BRÉVIN",
+     "km": 6,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "PORNIC",
+     "km": 13,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BERNERIE",
+     "km": null,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "FRESNAY",
+     "km": 36,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "MACHECOUL",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "PAULX",
+     "km": 47,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUVOIS",
+     "km": 56,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "LA RAMBAUDURE",
+     "km": null,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-ÉTIENNE",
+     "km": 64,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POIRÉ",
+     "km": 77,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUILLERON",
+     "km": 81,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE-SUR-YON",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-FLORENT",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "MAREUIL",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "LUÇON",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LES 4-CHEMINS",
+     "km": 127,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MOREILLES",
+     "km": 133,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAILLÉ",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SABLEAU",
+     "km": 143,
+     "alt": 2,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARANS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "près SÉRIGNY",
+     "km": 152,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOIRÉ",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTPADOUE",
+     "km": 167,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIGREFEUILLE",
+     "km": 174,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "LE THOU",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BREUIL",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "ROCHEFORT",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "TRIZAY",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT L'ABBÉ",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCRAS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRÉ",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUJON",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉDIS",
+     "km": 237,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "ROYAN",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SAINT-NAZAIRE : l'altitude au pied du nom est illisible (peut-être « 1 m. »). Le « 0 » placé dessous est une graduation de l'échelle, pas un km imprimé propre au lieu.",
+    "ROYAN : le « 250 » placé dessous est une graduation de l'échelle, pas un km imprimé propre au lieu. Aucune longueur totale n'est imprimée distinctement, d'où total_km = null.",
+    "près SÉRIGNY : la lecture du libellé est incertaine (« près »/« puy »). Le km 152 est peu net et pourrait être 155.",
+    "MÉDIS : le km 237 est peu lisible (233 ou 237 possibles). Son attribution à MÉDIS plutôt qu'à SAUJON est incertaine.",
+    "LUÇON / LES 4-CHEMINS : le km 127 est attribué aux 4-Chemins selon sa position, mais il pourrait concerner Luçon.",
+    "FONTPADOUE : la lecture du nom est incertaine (petits caractères)."
+   ]
+  },
+  {
+   "total_km": 250,
+   "points": [
+    {
+     "label": "SAINT-NAZAIRE",
+     "km": 0,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-BREVIN",
+     "km": 6,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORNIC",
+     "km": 13,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BERNERIE",
+     "km": null,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "FRESNAY",
+     "km": 36,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "MACHECOUL",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "PAULX",
+     "km": 47,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUVOIS",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "LA RAMBAUDURE",
+     "km": 56,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-ÉTIENNE",
+     "km": 64,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POIRÉ",
+     "km": 77,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUILLERON",
+     "km": 81,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE-SUR-YON",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-FLORENT",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "MAREUIL",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "LUÇON",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LES 4-CHEMINS",
+     "km": 127,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MOREILLES",
+     "km": 133,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAILLÉ",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SABLEAU",
+     "km": 143,
+     "alt": 2,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARANS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "près SÉRIGNY",
+     "km": 152,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOIRE",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTPADOUE",
+     "km": 167,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIGREFEUILLE",
+     "km": 174,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "LE THON",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BREUIL",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "ROCHEFORT",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "TRIZAY",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT L'ABBÉ",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCRAS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRÉ",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUJON",
+     "km": 237,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉDIS",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "ROYAN",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SAINT-BREVIN : aucune altitude lisible dans sa colonne ; le « 9 m. » en tête semble appartenir à SAINT-NAZAIRE.",
+    "SAINT-NAZAIRE : le km 0 est celui du début de la graduation, sans chiffre en italique propre.",
+    "LA RAMBAUDURE : le km 56 imprimé tombe entre les colonnes de TOUVOIS et de LA RAMBAUDURE. Il est rattaché à LA RAMBAUDURE, plus proche, mais le rattachement est incertain.",
+    "près SÉRIGNY : le km 152 imprimé est voisin à la fois de MARANS et de la colonne « près SÉRIGNY ». Il est rattaché à SÉRIGNY, mais le rattachement est incertain.",
+    "PONT L'ABBÉ : le nom est partiellement lisible (« PONT L'ABI… »). La graphie « L'ABBÉ » est restituée.",
+    "SAUJON : le km 237 est peu lisible (« 2?7 »). La lecture « 237 » est probable mais non certaine.",
+    "total_km : 250 correspond à la dernière graduation de l'échelle, alignée sur ROYAN. Aucun total explicite n'est imprimé ailleurs. Pour la même raison, aucun km n'est attribué à ROYAN."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 34,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LE THOU",
+    "a": {
+     "label": "LE THOU",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LE THON",
+    "b": {
+     "label": "LE THON",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "SAINT-NAZAIRE",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "altitude",
+    "label": "SAINT-NAZAIRE",
+    "a": null,
+    "b": 9
+   },
+   {
+    "type": "altitude",
+    "label": "SAINT-BRÉVIN",
+    "a": 9,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "PORNIC",
+    "a": 34,
+    "b": 14
+   },
+   {
+    "type": "km",
+    "label": "TOUVOIS",
+    "a": 56,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA RAMBAUDURE",
+    "a": null,
+    "b": 56
+   },
+   {
+    "type": "km",
+    "label": "SAUJON",
+    "a": null,
+    "b": 237
+   },
+   {
+    "type": "km",
+    "label": "MÉDIS",
+    "a": 237,
+    "b": null
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 250
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 32,
+   "manques": [
+    "La Rameaudure",
+    "Les Quatre-Chemins",
+    "Fontpadour"
+   ],
+   "enTrop": [
+    "LA RAMBAUDURE",
+    "LES 4-CHEMINS",
+    "FONTPADOUE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Saint-Nazaire",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Fresnay",
+     "cure": 34,
+     "lu": 36
+    },
+    {
+     "label": "Saint-Étienne",
+     "cure": 66,
+     "lu": 64
+    },
+    {
+     "label": "Mouilleron",
+     "cure": 84,
+     "lu": 81
+    },
+    {
+     "label": "Près Sérigny",
+     "cure": 155,
+     "lu": 152
+    },
+    {
+     "label": "Saujon",
+     "cure": 237,
+     "lu": null
+    },
+    {
+     "label": "Royan",
+     "cure": 250,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Saint-Nazaire",
+     "cure": 9,
+     "lu": null
+    },
+    {
+     "label": "Le Poiré",
+     "cure": 90,
+     "lu": 70
+    },
+    {
+     "label": "Saint-Florent",
+     "cure": 90,
+     "lu": 50
+    }
+   ]
+  },
+  {
+   "trouves": 31,
+   "manques": [
+    "La Rameaudure",
+    "Les Quatre-Chemins",
+    "Fontpadour",
+    "Le Thou"
+   ],
+   "enTrop": [
+    "LA RAMBAUDURE",
+    "LES 4-CHEMINS",
+    "FONTPADOUE",
+    "LE THON"
+   ],
+   "kmDiff": [
+    {
+     "label": "Fresnay",
+     "cure": 34,
+     "lu": 36
+    },
+    {
+     "label": "Touvois",
+     "cure": 56,
+     "lu": null
+    },
+    {
+     "label": "Saint-Étienne",
+     "cure": 66,
+     "lu": 64
+    },
+    {
+     "label": "Mouilleron",
+     "cure": 84,
+     "lu": 81
+    },
+    {
+     "label": "Près Sérigny",
+     "cure": 155,
+     "lu": 152
+    },
+    {
+     "label": "Royan",
+     "cure": 250,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Pornic",
+     "cure": 34,
+     "lu": 14
+    },
+    {
+     "label": "Le Poiré",
+     "cure": 90,
+     "lu": 70
+    },
+    {
+     "label": "Saint-Florent",
+     "cure": 90,
+     "lu": 50
+    }
+   ]
+  }
+ ]
+}

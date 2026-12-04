@@ -1,0 +1,487 @@
+{
+ "year": "1958",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2292,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LUCHON",
+     "km": null,
+     "alt": 629,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIGNAC",
+     "km": 3,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE CAZAUX",
+     "km": null,
+     "alt": 576,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CIERP",
+     "km": 14,
+     "alt": 485,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE CHAUM",
+     "km": 17,
+     "alt": 480,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DES ARES",
+     "km": 27,
+     "alt": 976,
+     "kind": "col"
+    },
+    {
+     "label": "CAZAUNOUS",
+     "km": 33,
+     "alt": 486,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BURET",
+     "km": null,
+     "alt": 600,
+     "kind": "col"
+    },
+    {
+     "label": "COL DU PORTET-d'ASPET",
+     "km": null,
+     "alt": 1069,
+     "kind": "col"
+    },
+    {
+     "label": "SAINT-LARY",
+     "km": 53,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "ORGIBET",
+     "km": null,
+     "alt": 627,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGEIN",
+     "km": 64,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDRESSEIN",
+     "km": null,
+     "alt": 504,
+     "kind": "ville"
+    },
+    {
+     "label": "ENGOMER",
+     "km": null,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIS",
+     "km": 75,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GIRONS",
+     "km": null,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "CLERMONT",
+     "km": 96,
+     "alt": 356,
+     "kind": "ville"
+    },
+    {
+     "label": "MAURY",
+     "km": null,
+     "alt": 332,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE MAS D'AZIL",
+     "km": 103,
+     "alt": 287,
+     "kind": "ville"
+    },
+    {
+     "label": "SABARAT",
+     "km": null,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAGNE",
+     "km": 114,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FOSSAT",
+     "km": 124,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "LÉZAT",
+     "km": 137,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SULPICE",
+     "km": 143,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNOLLES",
+     "km": null,
+     "alt": 203,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUGE",
+     "km": 154,
+     "alt": 179,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PINSAGUEL",
+     "km": 166,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "TOULOUSE",
+     "km": null,
+     "alt": 146,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LUCHON : aucun km en italique n'est imprimé sous le nom. Seul le 0 de l'échelle graduée coïncide avec le départ, donc km laissé à null.",
+    "total_km : aucune distance totale n'est imprimée. L'échelle s'arrête à 170 et le profil se prolonge légèrement au-delà, mais la longueur n'est pas déduite.",
+    "Altitude « 541 m. » (vers km 38) : elle est imprimée sans nom associé et n'a donc pas été retenue comme point. Le km 38 en italique semble s'y rapporter.",
+    "Altitude « 479 m. » (sommet entre SAINT-GIRONS et CLERMONT) : elle est imprimée sans nom et n'a pas été retenue comme point.",
+    "Altitude « 399 m. » (sommet entre CAMPAGNE et LE FOSSAT) : elle est imprimée sans nom et n'a pas été retenue comme point.",
+    "COL DU PORTET-d'ASPET : le nom est imprimé sur deux colonnes (« COL DU » / « PORTET-d'ASPET »). Il est interprété comme un seul col à 1 069 m.",
+    "SAINT-LARY : le km 53 est imprimé sur le trait marquant la limite Haute-Garonne/Ariège. Son attribution à SAINT-LARY est incertaine.",
+    "ARGEIN / AUDRESSEIN : le km 64 se trouve entre les deux noms. Il est attribué à ARGEIN, sous réserve.",
+    "MOULIS / SAINT-GIRONS : le km 75 est aligné sur MOULIS plutôt que sur SAINT-GIRONS. L'attribution est incertaine.",
+    "MAURY / LE MAS D'AZIL : le km 103 est attribué à LE MAS D'AZIL, sous réserve.",
+    "ENGOMER : la deuxième lettre est peu lisible et pourrait se lire « ENCOMER ». La graphie de la commune réelle a été retenue.",
+    "Les mentions « 3C » (Col des Ares) et « 2C » (Col du Portet-d'Aspet) sont des catégories de cols et non des noms. Elles n'ont pas été transcrites comme points."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LUCHON",
+     "km": 0,
+     "alt": 629,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIGNAC",
+     "km": 3,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE CAZAUX",
+     "km": null,
+     "alt": 576,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CIERP",
+     "km": 14,
+     "alt": 485,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE CHAUM",
+     "km": 17,
+     "alt": 480,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DES ARES",
+     "km": 27,
+     "alt": 976,
+     "kind": "col"
+    },
+    {
+     "label": "CAZAUNOUS",
+     "km": 33,
+     "alt": 486,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BURET",
+     "km": 38,
+     "alt": 600,
+     "kind": "col"
+    },
+    {
+     "label": "COL DU PORTET-d'ASPET",
+     "km": null,
+     "alt": 1069,
+     "kind": "col"
+    },
+    {
+     "label": "SAINT-LARY",
+     "km": 53,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "ORGIBET",
+     "km": null,
+     "alt": 627,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGEIN",
+     "km": 64,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDRESSEIN",
+     "km": null,
+     "alt": 504,
+     "kind": "ville"
+    },
+    {
+     "label": "ENGOMER",
+     "km": null,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIS",
+     "km": 75,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GIRONS",
+     "km": null,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "CLERMONT",
+     "km": 96,
+     "alt": 356,
+     "kind": "ville"
+    },
+    {
+     "label": "MAURY",
+     "km": null,
+     "alt": 332,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MAS D'AZIL",
+     "km": 103,
+     "alt": 287,
+     "kind": "ville"
+    },
+    {
+     "label": "SABARAT",
+     "km": null,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAGNE",
+     "km": 114,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FOSSAT",
+     "km": 124,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "LEZAT",
+     "km": 137,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SULPICE",
+     "km": 142,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNOLLES",
+     "km": null,
+     "alt": 203,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCE",
+     "km": 154,
+     "alt": 179,
+     "kind": "ville"
+    },
+    {
+     "label": "PINSAGUEL",
+     "km": 166,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "TOULOUSE",
+     "km": null,
+     "alt": 146,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitudes imprimées sans nom associé, donc non transcrites comme points : 541 m (creux après le col de Buret), 479 m (sommet entre Saint-Girons et Clermont), 399 m (sommet entre Campagne et Le Fossat).",
+    "MOULIS / SAINT-GIRONS : le km 75 se trouve sous la colonne de Moulis, mais son rattachement à Moulis plutôt qu'à Saint-Girons est incertain.",
+    "SAINT-SULPICE : le km imprimé se lit 142 ou 143 ; le dernier chiffre est peu net.",
+    "AUCE : le nom est peut-être tronqué ou mal reproduit ; transcrit tel qu'il apparaît.",
+    "COL DU PORTET-d'ASPET : le km 53 imprimé est décalé à droite du sommet. Il est rattaché à Saint-Lary, et le col reste sans km.",
+    "total_km : aucune longueur totale n'est imprimée (l'échelle s'arrête après 170) ; le km de l'arrivée à Toulouse n'est pas imprimé."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "AUGE",
+    "a": {
+     "label": "AUGE",
+     "km": 154,
+     "alt": 179,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "AUCE",
+    "b": {
+     "label": "AUCE",
+     "km": 154,
+     "alt": 179,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "LUCHON",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "COL DE BURET",
+    "a": null,
+    "b": 38
+   },
+   {
+    "type": "km",
+    "label": "SAINT-SULPICE",
+    "a": 143,
+    "b": 142
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 26,
+   "manques": [
+    "Encomer",
+    "Auce"
+   ],
+   "enTrop": [
+    "ENGOMER",
+    "AUGE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Luchon",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Saint-Lary",
+     "cure": 55,
+     "lu": 53
+    },
+    {
+     "label": "Pinsaguel",
+     "cure": 165,
+     "lu": 166
+    },
+    {
+     "label": "Toulouse",
+     "cure": 176,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 27,
+   "manques": [
+    "Encomer"
+   ],
+   "enTrop": [
+    "ENGOMER"
+   ],
+   "kmDiff": [
+    {
+     "label": "Saint-Lary",
+     "cure": 55,
+     "lu": 53
+    },
+    {
+     "label": "Saint-Sulpice",
+     "cure": 143,
+     "lu": 142
+    },
+    {
+     "label": "Pinsaguel",
+     "cure": 165,
+     "lu": 166
+    },
+    {
+     "label": "Toulouse",
+     "cure": 176,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

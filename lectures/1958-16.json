@@ -1,0 +1,437 @@
+{
+ "year": "1958",
+ "stage": "16",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1358,
+ "lectures": [
+  {
+   "total_km": 187,
+   "points": [
+    {
+     "label": "TOULOUSE",
+     "km": 0,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMONVILLE",
+     "km": 5,
+     "alt": 164,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTANET",
+     "km": null,
+     "alt": 161,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTGISCARD",
+     "km": 17,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZIÈGE",
+     "km": null,
+     "alt": 162,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENOUVELLE",
+     "km": 26,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEFRANCHE",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "AVIGNONET",
+     "km": null,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "LABASTIDE",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTELNAUDARY",
+     "km": 54,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEPINTE",
+     "km": 68,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "ALZONNE",
+     "km": 74,
+     "alt": 135,
+     "kind": "ville"
+    },
+    {
+     "label": "PEZENS",
+     "km": null,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "CARCASSONNE",
+     "km": null,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CAPUCINS",
+     "km": null,
+     "alt": 36,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEILLETTE",
+     "km": 107,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "PUICHÉRIC",
+     "km": 115,
+     "alt": 57,
+     "kind": "ville"
+    },
+    {
+     "label": "LA REDOUTE",
+     "km": null,
+     "alt": 56,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AZILLE",
+     "km": 124,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "OLONZAC",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUFORT",
+     "km": 134,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "AGEL",
+     "km": 145,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEPASSANS",
+     "km": 153,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉBAZAN",
+     "km": null,
+     "alt": 256,
+     "kind": "ville"
+    },
+    {
+     "label": "PUISSERGUIER",
+     "km": 165,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPESTANG",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTADY",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉZIERS",
+     "km": 187,
+     "alt": 18,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MONTGISCARD : à basse résolution, le G peut se lire comme un C (« MONTCISCARD ») ; le nom réel de la commune est Montgiscard.",
+    "LES CAPUCINS : l'altitude se lit « 36 m », mais un « 86 m » est possible (confusion 3/8). 86 m serait plus cohérent avec les altitudes voisines (Carcassonne 106 m, Marseillette 91 m).",
+    "CASTANET, BAZIÈGE, VILLEFRANCHE, AVIGNONET, LABASTIDE, PEZENS, CARCASSONNE, LA REDOUTE, OLONZAC, CÉBAZAN, CAPESTANG, MONTADY : aucun km en italique n'est imprimé sous ces noms. Certains s'alignent sur une graduation de l'échelle (10, 20, 30, 40, 90, 120, 170, 180), mais ce sont des graduations et non des km de passage : km mis à null.",
+    "TOULOUSE : le « 0 » est à la fois l'origine de l'échelle et le départ ; il a été retenu comme km 0."
+   ]
+  },
+  {
+   "total_km": 187,
+   "points": [
+    {
+     "label": "Toulouse",
+     "km": 0,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "Ramonville",
+     "km": 5,
+     "alt": 164,
+     "kind": "ville"
+    },
+    {
+     "label": "Castanet",
+     "km": null,
+     "alt": 161,
+     "kind": "ville"
+    },
+    {
+     "label": "Montgiscard",
+     "km": 17,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "Baziège",
+     "km": null,
+     "alt": 162,
+     "kind": "ville"
+    },
+    {
+     "label": "Villenouvelle",
+     "km": 26,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "Villefranche",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "Avignonet",
+     "km": null,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "Labastide",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "Castelnaudary",
+     "km": 54,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "Villepinte",
+     "km": 68,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "Alzonne",
+     "km": 74,
+     "alt": 135,
+     "kind": "ville"
+    },
+    {
+     "label": "Pezens",
+     "km": null,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "Carcassonne",
+     "km": null,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Capucins",
+     "km": null,
+     "alt": 36,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Marseillette",
+     "km": 107,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "Puichéric",
+     "km": 115,
+     "alt": 57,
+     "kind": "ville"
+    },
+    {
+     "label": "La Redoute",
+     "km": 124,
+     "alt": 56,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Azille",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "Olonzac",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaufort",
+     "km": 134,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "Agel",
+     "km": 145,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Villepassans",
+     "km": 153,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "Cébazan",
+     "km": null,
+     "alt": 256,
+     "kind": "ville"
+    },
+    {
+     "label": "Puisserguier",
+     "km": 165,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "Capestang",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Montady",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "Béziers",
+     "km": 187,
+     "alt": 18,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Les Capucins : altitude lue « 36 m. », peu cohérente avec Carcassonne (106 m) et Marseillette (91 m) ; possible « 96 m. » mal imprimé ou mal lu",
+    "Toulouse : km 0 correspond à l'origine imprimée de l'échelle, pas à un km en italique propre au nom",
+    "Carcassonne et Avignonet : les chiffres 90 et 40 situés sous ces noms sont des graduations de l'échelle, non des km imprimés pour ces localités, d'où km null",
+    "La Redoute / Azille : le km 124 est rattaché à La Redoute d'après sa position, mais il est proche d'Azille",
+    "Ramonville / Castanet : le km 5 est rattaché à Ramonville d'après sa position, mais il est proche de Castanet"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "LA REDOUTE",
+    "a": null,
+    "b": 124
+   },
+   {
+    "type": "km",
+    "label": "AZILLE",
+    "a": 124,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 27,
+   "manques": [
+    "Villespassans"
+   ],
+   "enTrop": [
+    "VILLEPASSANS"
+   ],
+   "kmDiff": [
+    {
+     "label": "Villepinte",
+     "cure": 66,
+     "lu": 68
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Les Capucins",
+     "cure": 86,
+     "lu": 36
+    }
+   ]
+  },
+  {
+   "trouves": 27,
+   "manques": [
+    "Villespassans"
+   ],
+   "enTrop": [
+    "Villepassans"
+   ],
+   "kmDiff": [
+    {
+     "label": "Villepinte",
+     "cure": 66,
+     "lu": 68
+    },
+    {
+     "label": "Azille",
+     "cure": 124,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Les Capucins",
+     "cure": 86,
+     "lu": 36
+    }
+   ]
+  }
+ ]
+}

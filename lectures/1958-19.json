@@ -1,0 +1,435 @@
+{
+ "year": "1958",
+ "stage": "19",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1943,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CARPENTRAS",
+     "km": 0,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBIGNAN",
+     "km": 5,
+     "alt": 71,
+     "kind": "ville"
+    },
+    {
+     "label": "VACQUEYRAS",
+     "km": null,
+     "alt": 117,
+     "kind": "ville"
+    },
+    {
+     "label": "SABLET",
+     "km": 18,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "ROAIX",
+     "km": 23,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "VAISON",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTRECHAUX",
+     "km": 37,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERRELONGUE",
+     "km": 44,
+     "alt": 335,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BUIS",
+     "km": null,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINTE-EUPHÉMIE",
+     "km": 62,
+     "alt": 554,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTGUERS",
+     "km": null,
+     "alt": 650,
+     "kind": "ville"
+    },
+    {
+     "label": "LA COMBE",
+     "km": null,
+     "alt": 698,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RUISSAS",
+     "km": 77,
+     "alt": 842,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de PERTY",
+     "km": 86,
+     "alt": 1303,
+     "kind": "col"
+    },
+    {
+     "label": "LABOREL",
+     "km": 94,
+     "alt": 830,
+     "kind": "ville"
+    },
+    {
+     "label": "DEPIERRE",
+     "km": 103,
+     "alt": 682,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "EYGMANS",
+     "km": null,
+     "alt": 596,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LARAGNE",
+     "km": null,
+     "alt": 573,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIVAS",
+     "km": 133,
+     "alt": 570,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LARDIER",
+     "km": null,
+     "alt": 828,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de FOREYSSASSE",
+     "km": 144,
+     "alt": 1040,
+     "kind": "col"
+    },
+    {
+     "label": "FOUILLAUSE",
+     "km": null,
+     "alt": 804,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TALLARD",
+     "km": 154,
+     "alt": 602,
+     "kind": "ville"
+    },
+    {
+     "label": "VALSERRES",
+     "km": null,
+     "alt": 670,
+     "kind": "ville"
+    },
+    {
+     "label": "JARJAYES",
+     "km": 165,
+     "alt": 935,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la SENTINELLE",
+     "km": null,
+     "alt": 980,
+     "kind": "col"
+    },
+    {
+     "label": "GAP",
+     "km": null,
+     "alt": 735,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale imprimée explicitement. L'échelle se termine à 180, mais ce chiffre n'a pas été repris (consigne : pas de km déduit de l'échelle).",
+    "CARPENTRAS : le 0 retenu est celui du début de l'échelle, aucun km spécifique n'est imprimé.",
+    "GAP : aucun km propre n'est imprimé, seul le 180 de l'échelle figure sous ce nom.",
+    "LARAGNE : l'impression semble lire « LARACNE » ; « LARAGNE » est retenu comme lecture probable (G mal imprimé).",
+    "Km 125 imprimé sous l'axe : il correspond à un point haut coté 664 m, sans nom. Il n'a pas été rattaché à LARAGNE ni à EYGMANS.",
+    "Altitudes imprimées sans nom (327 m vers la limite Vaucluse/Drôme, 754 m après Laborel, 664 m entre Laragne et Le Vivas) : non transcrites comme points, faute de nom.",
+    "Attribution des km 62 (SAINTE-EUPHÉMIE) et 94 (LABOREL) : l'alignement entre chiffre et nom est approximatif sur l'image."
+   ]
+  },
+  {
+   "total_km": 180,
+   "points": [
+    {
+     "label": "Carpentras",
+     "km": 0,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "Aubignan",
+     "km": 5,
+     "alt": 71,
+     "kind": "ville"
+    },
+    {
+     "label": "Vacqueyras",
+     "km": null,
+     "alt": 117,
+     "kind": "ville"
+    },
+    {
+     "label": "Sablet",
+     "km": 16,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "Roaix",
+     "km": 23,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "Vaison",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "Entrechaux",
+     "km": 37,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "Pierrelongue",
+     "km": 44,
+     "alt": 335,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Buis",
+     "km": null,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "Sainte-Euphémie",
+     "km": 62,
+     "alt": 554,
+     "kind": "ville"
+    },
+    {
+     "label": "Montguers",
+     "km": null,
+     "alt": 650,
+     "kind": "ville"
+    },
+    {
+     "label": "La Combe",
+     "km": null,
+     "alt": 698,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ruissas",
+     "km": 77,
+     "alt": 842,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de Perty",
+     "km": 86,
+     "alt": 1303,
+     "kind": "col"
+    },
+    {
+     "label": "Laborel",
+     "km": 94,
+     "alt": 830,
+     "kind": "ville"
+    },
+    {
+     "label": "Dépierre",
+     "km": 103,
+     "alt": 682,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Eyguians",
+     "km": null,
+     "alt": 596,
+     "kind": "ville"
+    },
+    {
+     "label": "Laragne",
+     "km": null,
+     "alt": 573,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Vivas",
+     "km": 133,
+     "alt": 570,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Lardier",
+     "km": null,
+     "alt": 828,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Foreyssasse",
+     "km": 144,
+     "alt": 1040,
+     "kind": "col"
+    },
+    {
+     "label": "Fouillause",
+     "km": null,
+     "alt": 804,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Tallard",
+     "km": 154,
+     "alt": 602,
+     "kind": "ville"
+    },
+    {
+     "label": "Valserres",
+     "km": null,
+     "alt": 670,
+     "kind": "ville"
+    },
+    {
+     "label": "Jarjayes",
+     "km": 165,
+     "alt": 935,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Sentinelle",
+     "km": null,
+     "alt": 980,
+     "kind": "col"
+    },
+    {
+     "label": "Gap",
+     "km": 180,
+     "alt": 735,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Aubignan : le km imprimé en petits caractères italiques est peu lisible (lu comme 5).",
+    "Sainte-Euphémie : le km 62 est imprimé entre Sainte-Euphémie et Montguers ; il est rattaché à Sainte-Euphémie, mais Montguers reste possible.",
+    "Eyguians : l'impression ressemble à « EYGMANS » ; la lecture « Eyguians » est probable mais pas certaine.",
+    "Laragne : l'impression ressemble à « LARACNE » ; « Laragne » est probable.",
+    "Dépierre : le nom est mal lisible sur l'impression.",
+    "Carpentras, Gap et total_km : 0 et 180 sont les extrémités de la graduation, sans km italique propre au point. Ils sont retenus parce qu'ils correspondent au départ et à l'arrivée, mais ils proviennent de l'échelle.",
+    "Altitudes imprimées sans nom (non listées comme points) : 327 m (vers km 37-44, limite Vaucluse/Drôme), 754 m (après Laborel) et 664 m (au km imprimé 125).",
+    "Noms de départements imprimés sous l'échelle (Vaucluse, Drôme, Hautes-Alpes) : non retenus comme points du profil."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "EYGMANS",
+    "a": {
+     "label": "EYGMANS",
+     "km": null,
+     "alt": 596,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Eyguians",
+    "b": {
+     "label": "Eyguians",
+     "km": null,
+     "alt": 596,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "SABLET",
+    "a": 18,
+    "b": 16
+   },
+   {
+    "type": "km",
+    "label": "GAP",
+    "a": null,
+    "b": 180
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 180
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [
+    "Eyguians",
+    "Fouillouse"
+   ],
+   "enTrop": [
+    "EYGMANS",
+    "FOUILLAUSE"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "Fouillouse"
+   ],
+   "enTrop": [
+    "Fouillause"
+   ],
+   "kmDiff": [
+    {
+     "label": "Sablet",
+     "cure": 18,
+     "lu": 16
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

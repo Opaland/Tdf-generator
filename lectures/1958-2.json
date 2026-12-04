@@ -1,0 +1,489 @@
+{
+ "year": "1958",
+ "stage": "2",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1726,
+ "lectures": [
+  {
+   "total_km": 198,
+   "points": [
+    {
+     "label": "GAND",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "EAKLO",
+     "km": 17,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "MALDEGAM",
+     "km": 26,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ELDE",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SLUIS",
+     "km": 42,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANNE",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "KNOKKE",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "HEIST",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "BLANKENBERGE",
+     "km": 62,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUGES",
+     "km": 75,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "WAARDAMME",
+     "km": 87,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "WINGENE",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "TIELT",
+     "km": 107,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "MEULEBEKE",
+     "km": 113,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "IZEGEM",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "ROULERS",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "STADEN",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "ZARREN",
+     "km": 145,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "DIXMUDE",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "PERVIJZE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "FURNES",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "ADINKERKE",
+     "km": 175,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE",
+     "km": null,
+     "alt": 6,
+     "kind": "autre"
+    },
+    {
+     "label": "ZUY D'COOTE",
+     "km": 185,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LEFFRINCKOUCKE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "MALO-LES-BAINS",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "DUNKERQUE",
+     "km": 198,
+     "alt": 4,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SLUIS : le km 42 est imprimé entre SLUIS et SAINT-ANNE ; son rattachement à SLUIS est incertain.",
+    "ZARREN : le km 145 est imprimé sous ZARREN mais reste proche de DIXMUDE ; son attribution est incertaine.",
+    "DUNKERQUE : le km d'arrivée est peu lisible (198 ou 195). Aucune longueur totale n'est imprimée séparément : total_km reprend ce km d'arrivée.",
+    "WINGENE / IZEGEM : le G est peu net à l'impression (il pourrait se lire WINCENE / IZECEM)."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "GAND",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "EEKLO",
+     "km": 17,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "MALDEGAM",
+     "km": 26,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ELDE",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SLUIS",
+     "km": 42,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANNE",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "KNOKKE",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "HEIST",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "BLANKENBERGE",
+     "km": 62,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUGES",
+     "km": 75,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "WAARDAMME",
+     "km": 87,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "WINGENE",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "TIELT",
+     "km": 107,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "MEULEBEKE",
+     "km": 113,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "IZEGEM",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "ROULERS",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "STADEN",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "ZARREN",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "DIXMUDE",
+     "km": 145,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "PERVIJZE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "FURNES",
+     "km": 175,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "ADINKERKE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE",
+     "km": null,
+     "alt": 6,
+     "kind": "autre"
+    },
+    {
+     "label": "ZUY D'COOTE",
+     "km": 185,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LEFFRINCKOUCKE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "MALO-LES-BAINS",
+     "km": 195,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "DUNKERQUE",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GAND : le km 0 est celui du début de l'échelle. Aucun chiffre en italique n'est imprimé sous le nom.",
+    "SLUIS : le 42 en italique est imprimé entre SLUIS et SAINT-ANNE. Il est rattaché à SLUIS, mais il pourrait correspondre à SAINT-ANNE.",
+    "ELDE : la lecture du nom est incertaine (possiblement EEDE). Aucun km n'est imprimé, seulement un trait vertical.",
+    "MALO-LES-BAINS : le 195 en italique est imprimé entre MALO-LES-BAINS et DUNKERQUE. Il pourrait correspondre à DUNKERQUE.",
+    "total_km : la longueur totale n'est pas lisible. Le dernier chiffre de l'échelle est coupé au bord droit de l'image (« 2… »)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "EAKLO",
+    "a": {
+     "label": "EAKLO",
+     "km": 17,
+     "alt": 10,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "EEKLO",
+    "b": {
+     "label": "EEKLO",
+     "km": 17,
+     "alt": 10,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "GAND",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "ZARREN",
+    "a": 145,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "DIXMUDE",
+    "a": null,
+    "b": 145
+   },
+   {
+    "type": "km",
+    "label": "FURNES",
+    "a": null,
+    "b": 175
+   },
+   {
+    "type": "km",
+    "label": "ADINKERKE",
+    "a": 175,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MALO-LES-BAINS",
+    "a": null,
+    "b": 195
+   },
+   {
+    "type": "km",
+    "label": "DUNKERQUE",
+    "a": 198,
+    "b": null
+   },
+   {
+    "type": "total",
+    "a": 198,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 24,
+   "manques": [
+    "Eeklo",
+    "Maldegem",
+    "Zuydcoote"
+   ],
+   "enTrop": [
+    "EAKLO",
+    "MALDEGAM",
+    "ZUY D'COOTE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Gand",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Saint-Anne",
+     "cure": 42,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 25,
+   "manques": [
+    "Maldegem",
+    "Zuydcoote"
+   ],
+   "enTrop": [
+    "MALDEGAM",
+    "ZUY D'COOTE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Saint-Anne",
+     "cure": 42,
+     "lu": null
+    },
+    {
+     "label": "Zarren",
+     "cure": 145,
+     "lu": null
+    },
+    {
+     "label": "Adinkerke",
+     "cure": 175,
+     "lu": null
+    },
+    {
+     "label": "Dunkerque",
+     "cure": 198,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

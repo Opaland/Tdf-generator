@@ -1,0 +1,405 @@
+{
+ "year": "1958",
+ "stage": "1",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.161,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BRUXELLES",
+     "km": 0,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "GROENDAEL",
+     "km": 5,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OVERYSE",
+     "km": 12,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "TOMBECK",
+     "km": 15,
+     "alt": 45,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "WAVRE",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "DOICEAU",
+     "km": null,
+     "alt": 60,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "HAMME-MILLE",
+     "km": 36,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVAIN",
+     "km": 45,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "MONT-CÉSAR",
+     "km": null,
+     "alt": 45,
+     "kind": "côte"
+    },
+    {
+     "label": "BUKEN",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "MALINES",
+     "km": 67,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "WILLEBROEK",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "LIPPELO",
+     "km": 89,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "BAASRODE",
+     "km": 96,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "TERMONDE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "ALOST",
+     "km": 115,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "WELLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "VOORDE",
+     "km": 134,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "OPHASSELT",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "GAPENBERG",
+     "km": null,
+     "alt": 90,
+     "kind": "côte"
+    },
+    {
+     "label": "WOLVENHOEK",
+     "km": 144.5,
+     "alt": 90,
+     "kind": "côte"
+    },
+    {
+     "label": "SOTTEGEM",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "ZWARTENBROEK",
+     "km": null,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAAIGEM",
+     "km": 163,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "BOTTELARE",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "STER",
+     "km": 177,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GAND",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BRUXELLES : le km 0 est la graduation de départ de l'échelle, pas un kilométrage imprimé en italique comme les autres points.",
+    "MALINES : deux mentions « 7 m. » apparaissent près de ce nom, dont une sans nom associé. Une seule altitude a été retenue.",
+    "VOORDE : le km imprimé est peu lisible (134 ou 136). Il pourrait aussi se rapporter à OPHASSELT.",
+    "WOLVENHOEK : le km 144.5 est imprimé entre GAPENBERG, WOLVENHOEK et SOTTEGEM. Son rattachement à WOLVENHOEK est incertain.",
+    "GAND : aucun km d'arrivée ni aucune longueur totale ne sont imprimés. L'échelle s'arrête à la graduation 180, donc total_km = null."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BRUXELLES",
+     "km": 0,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "GROENDAEL",
+     "km": 5,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OVERYSE",
+     "km": 12,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "TOMBECK",
+     "km": 15,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "WAVRE",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "DOICEAU",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "HAMME-MILLE",
+     "km": 36,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVAIN",
+     "km": 45,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "MONT-CÉSAR",
+     "km": null,
+     "alt": 45,
+     "kind": "côte"
+    },
+    {
+     "label": "BUKEN",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "MALINES",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "WILLEBROEK",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "LIPPELO",
+     "km": 89,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "BAASRODE",
+     "km": 96,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "TERMONDE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "ALOST",
+     "km": 115,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "WELLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "VOORDE",
+     "km": 134,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "OPHASSELT",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "GAPENBERG",
+     "km": null,
+     "alt": 90,
+     "kind": "côte"
+    },
+    {
+     "label": "WOLVENHOEK",
+     "km": 144.5,
+     "alt": 90,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SOTTEGEM",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "ZWARTENBROEK",
+     "km": null,
+     "alt": 50,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAAIGEM",
+     "km": 163,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "BOTTELARE",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "STER",
+     "km": 177,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GAND",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Entre BUKEN et MALINES : une altitude « 7 m. » et un km « 67 » sont imprimés dans une colonne sans nom lisible au-dessus. Le point n'est pas ajouté pour ne pas inventer de nom.",
+    "BRUXELLES : le « 0 » relevé sous le nom fait aussi partie de la graduation de l'échelle. Il est retenu comme km de départ, mais il ne s'agit pas d'un km en italique distinct.",
+    "LOUVAIN / MONT-CÉSAR : le km « 45 » est rattaché à LOUVAIN d'après sa position, mais il est proche des deux colonnes.",
+    "VOORDE / OPHASSELT : le km « 134 » est rattaché à VOORDE d'après sa position, mais il est proche des deux colonnes.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle se prolonge au-delà de 180 jusqu'à GAND, sans chiffre."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "MALINES",
+    "a": 67,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 27,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Tombeck",
+     "cure": 16,
+     "lu": 15
+    },
+    {
+     "label": "Gand",
+     "cure": 184,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 27,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Tombeck",
+     "cure": 16,
+     "lu": 15
+    },
+    {
+     "label": "Gand",
+     "cure": 184,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

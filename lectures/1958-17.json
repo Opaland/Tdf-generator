@@ -1,0 +1,372 @@
+{
+ "year": "1958",
+ "stage": "17",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2292,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BÉZIERS",
+     "km": 0,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "VALROS",
+     "km": 15,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉZENAS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉLARGA",
+     "km": 33,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "GIGNAC",
+     "km": null,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "LAGAMAS",
+     "km": null,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPEYROUX",
+     "km": 53,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBORAS",
+     "km": null,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU VENT",
+     "km": 66,
+     "alt": 620,
+     "kind": "col"
+    },
+    {
+     "label": "LA VACQUERIE",
+     "km": null,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MAURICE",
+     "km": null,
+     "alt": 588,
+     "kind": "ville"
+    },
+    {
+     "label": "MADIÈRES",
+     "km": 87,
+     "alt": 225,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE ROGUES",
+     "km": null,
+     "alt": 589,
+     "kind": "col"
+    },
+    {
+     "label": "AVÈZE",
+     "km": 104,
+     "alt": 265,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIGAN",
+     "km": null,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "GANGES",
+     "km": 124,
+     "alt": 183,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-HIPPOLYTE",
+     "km": 137,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUVE",
+     "km": 146,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "QUISSAC",
+     "km": null,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "VIC-LE-FESQ.",
+     "km": 163,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "NÎMES",
+     "km": null,
+     "alt": 56,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BÉLARGA : sur le scan, le nom ressemble à « BELAIGA ». Il s'agit très probablement de Bélarga (Hérault), avec un R mal imprimé ou abîmé.",
+    "MONTPEYROUX : le km 53 est placé entre LAGAMAS et MONTPEYROUX. Je l'ai attribué à MONTPEYROUX, plus proche, mais l'attribution reste incertaine.",
+    "COL DU VENT : le km 66 est placé entre COL DU VENT (620 m) et un sommet sans nom à 700 m. L'attribution est incertaine.",
+    "AVÈZE : le km 104 est placé entre AVÈZE et LE VIGAN. Je l'ai attribué à AVÈZE, plus proche, mais l'attribution reste incertaine.",
+    "NÎMES / total_km : le kilomètre final est coupé au bord de l'image (seuls « 1 » et « 18… » sont visibles). Il est donc illisible.",
+    "Altitudes imprimées sans nom, non retenues comme points : 37 m (km 3), 61 m, 70 m, 700 m, 566 m (km 75), 153 m, 165 m (km 176)."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BÉZIERS",
+     "km": 0,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "VALROS",
+     "km": 15,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉZENAS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "BELARGA",
+     "km": 33,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "GIGNAC",
+     "km": null,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "LAGAMAS",
+     "km": null,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPEYROUX",
+     "km": 53,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBORAS",
+     "km": null,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU VENT",
+     "km": null,
+     "alt": 620,
+     "kind": "col"
+    },
+    {
+     "label": "LA VACQUERIE",
+     "km": 72,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MAURICE",
+     "km": null,
+     "alt": 588,
+     "kind": "ville"
+    },
+    {
+     "label": "MADIÈRES",
+     "km": 87,
+     "alt": 225,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE ROGUES",
+     "km": null,
+     "alt": 589,
+     "kind": "col"
+    },
+    {
+     "label": "AVÈZE",
+     "km": null,
+     "alt": 265,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIGAN",
+     "km": 104,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "GANGES",
+     "km": 124,
+     "alt": 183,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-HIPPOLYTE",
+     "km": 137,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUVE",
+     "km": 148,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "QUISSAC",
+     "km": null,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "VIC-LE-FESQ",
+     "km": 163,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "NÎMES",
+     "km": null,
+     "alt": 56,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : le chiffre final de l'échelle est coupé au bord droit de l'image (seul un « 1 » est visible), donc la longueur totale est illisible.",
+    "BELARGA : la lettre centrale est peu lisible et ressemble à « BELAIGA ». J'ai retenu BELARGA, à vérifier.",
+    "COL DU VENT : l'altitude imprimée sous le nom est 620 m. Le sommet du profil (« 700 m. », marqué 3C) est une colonne distincte au km 66, sans nom. Le km 66 n'a donc pas été attribué au col.",
+    "LA VACQUERIE : le km italique 72 se trouve entre LA VACQUERIE et la cote « 564 m. ». Le rattachement est incertain.",
+    "LE VIGAN : le km italique 104 se trouve entre AVÈZE et LE VIGAN. Le rattachement est incertain.",
+    "SAUVE : le km italique imprimé (148, éventuellement 146) se trouve entre SAUVE et QUISSAC. Le rattachement et le dernier chiffre sont incertains.",
+    "Altitudes imprimées sans nom, donc non listées comme points : 37 m (km 3), 61 m, 70 m, 700 m (km 66), 564 m, 153 m, 165 m (km 176)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 21,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "COL DU VENT",
+    "a": 66,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA VACQUERIE",
+    "a": null,
+    "b": 72
+   },
+   {
+    "type": "km",
+    "label": "AVÈZE",
+    "a": 104,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LE VIGAN",
+    "a": null,
+    "b": 104
+   },
+   {
+    "type": "km",
+    "label": "SAUVE",
+    "a": 146,
+    "b": 148
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 19,
+   "manques": [
+    "Saint-Maurice",
+    "Saint-Hippolyte"
+   ],
+   "enTrop": [
+    "ST-MAURICE",
+    "ST-HIPPOLYTE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Lagamas",
+     "cure": 53,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 19,
+   "manques": [
+    "Saint-Maurice",
+    "Saint-Hippolyte"
+   ],
+   "enTrop": [
+    "ST-MAURICE",
+    "ST-HIPPOLYTE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Lagamas",
+     "cure": 53,
+     "lu": null
+    },
+    {
+     "label": "Avèze",
+     "cure": 104,
+     "lu": null
+    },
+    {
+     "label": "Sauve",
+     "cure": 146,
+     "lu": 148
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

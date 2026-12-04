@@ -1,0 +1,299 @@
+{
+ "year": "1958",
+ "stage": "20",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2968,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "GAP",
+     "km": 0,
+     "alt": 743,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BÂTIE",
+     "km": null,
+     "alt": 858,
+     "kind": "ville"
+    },
+    {
+     "label": "CHORGES",
+     "km": 16,
+     "alt": 865,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND-PRÉ",
+     "km": null,
+     "alt": 705,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "UBAYE",
+     "km": null,
+     "alt": 770,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LAUZET",
+     "km": null,
+     "alt": 901,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FRESQUIÈRE",
+     "km": null,
+     "alt": 972,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES THUILES",
+     "km": 54,
+     "alt": 1108,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONNETTE",
+     "km": null,
+     "alt": 1132,
+     "kind": "ville"
+    },
+    {
+     "label": "JAUSIERS",
+     "km": 67,
+     "alt": 1309,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-PAUL",
+     "km": 83,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VARS",
+     "km": 91,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "VARS",
+     "km": null,
+     "alt": 1639,
+     "kind": "ville"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MAISON",
+     "km": 115,
+     "alt": 1047,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARVIEUX",
+     "km": null,
+     "alt": 1544,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'IZOARD",
+     "km": null,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "CERVIÈRES",
+     "km": null,
+     "alt": 1609,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": null,
+     "alt": 1321,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GAP : le « 0 » est celui de la graduation de l'échelle, placé sous le départ. Il est retenu comme km de départ.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête à 160 et le profil se prolonge un peu au-delà.",
+    "JAUSIERS : le km 67 est imprimé entre l'altitude isolée « 1.214 m. » et JAUSIERS. Son attribution à JAUSIERS est probable mais pas certaine.",
+    "GRAND-PRÉ : le km 26 (limite Hautes-Alpes / Basses-Alpes) semble aligné sur l'altitude isolée « 682 m. » plutôt que sur GRAND-PRÉ. Il n'est donc pas attribué.",
+    "GUILLESTRE : le km 107 semble aligné sur l'altitude isolée « 1.225 m. », juste avant GUILLESTRE. Il n'est donc pas attribué.",
+    "ARVIEUX : les km 126 et 133 encadrent ARVIEUX. Ils semblent alignés sur les altitudes isolées « 1.466 m. » et « 1.755 m. ». Aucun n'est attribué.",
+    "Les altitudes imprimées sans nom (682, 1.214, 1.310, 1.286, 1.658, 1.225, 1.215, 1.466, 1.755, 1.745 et 1.204 m.) ne sont pas listées comme points, faute de nom. Les km 26, 74, 107, 126 et 133 paraissent s'y rattacher."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "GAP",
+     "km": 0,
+     "alt": 743,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BÂTIE",
+     "km": null,
+     "alt": 858,
+     "kind": "ville"
+    },
+    {
+     "label": "CHORGES",
+     "km": 16,
+     "alt": 865,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND-PRÉ",
+     "km": null,
+     "alt": 705,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "UBAYE",
+     "km": null,
+     "alt": 770,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LAUZET",
+     "km": null,
+     "alt": 901,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FRESQUIÈRE",
+     "km": null,
+     "alt": 972,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES THUILES",
+     "km": 54,
+     "alt": 1108,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONNETTE",
+     "km": null,
+     "alt": 1132,
+     "kind": "ville"
+    },
+    {
+     "label": "JAUSIERS",
+     "km": null,
+     "alt": 1309,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-PAUL",
+     "km": 83,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VARS",
+     "km": 91,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "VARS",
+     "km": null,
+     "alt": 1639,
+     "kind": "ville"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MAISON",
+     "km": 115,
+     "alt": 1047,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARVIEUX",
+     "km": null,
+     "alt": 1544,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'IZOARD",
+     "km": null,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "CERVIÈRES",
+     "km": null,
+     "alt": 1609,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": null,
+     "alt": 1321,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GAP : le « 0 » sous Gap fait partie de la graduation de l'échelle et non de la rangée des km en italique ; il est conservé parce qu'il est imprimé sous le nom.",
+    "JAUSIERS : le km 67 est imprimé entre la colonne « 1.214 m. » (sans nom) et celle de Jausiers, son rattachement est incertain, donc km = null.",
+    "GUILLESTRE : le km 107 est imprimé entre la colonne « 1.225 m. » (sans nom) et celle de Guillestre, son rattachement est incertain, donc km = null.",
+    "ARVIEUX : les km 126 et 133 sont imprimés près des colonnes « 1.466 m. » et « 1.755 m. » (sans nom), de part et d'autre d'Arvieux. Aucun n'est clairement sous Arvieux, donc km = null.",
+    "COL D'IZOARD : aucun km en italique n'est imprimé sous le col. Le « 140 » voisin appartient à l'échelle, donc km = null.",
+    "BRIANÇON / total_km : aucune distance totale n'est imprimée (l'échelle s'arrête à 160), donc km et total_km = null.",
+    "Altitudes imprimées sans nom, non retenues comme points : 682 m. (au km 26, limite Hautes-Alpes/Basses-Alpes), 1.214 m., 1.310 m. (probablement le km 74), 1.286 m., 1.658 m., 1.225 m., 1.215 m., 1.466 m., 1.755 m., 1.745 m., 1.204 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 19,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "JAUSIERS",
+    "a": 67,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 18,
+   "manques": [
+    "Saint-Paul"
+   ],
+   "enTrop": [
+    "ST-PAUL"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  },
+  {
+   "trouves": 18,
+   "manques": [
+    "Saint-Paul"
+   ],
+   "enTrop": [
+    "ST-PAUL"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  }
+ ]
+}

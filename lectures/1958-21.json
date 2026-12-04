@@ -1,0 +1,449 @@
+{
+ "year": "1958",
+ "stage": "21",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2016,
+ "lectures": [
+  {
+   "total_km": 220,
+   "points": [
+    {
+     "label": "BRIANÇON",
+     "km": 0,
+     "alt": 1326,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-CHAFFREY",
+     "km": 3,
+     "alt": 1328,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE-LA-SALLE",
+     "km": null,
+     "alt": 1380,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MONÊTIER",
+     "km": 13,
+     "alt": 1501,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU LAUTARET",
+     "km": 27,
+     "alt": 2043,
+     "kind": "col"
+    },
+    {
+     "label": "LE GRAVE",
+     "km": null,
+     "alt": 1896,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FRENEY",
+     "km": 56,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-D'OISANS",
+     "km": 65,
+     "alt": 726,
+     "kind": "ville"
+    },
+    {
+     "label": "ROCHETAILLÉE",
+     "km": null,
+     "alt": 709,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIVET-GAVET",
+     "km": null,
+     "alt": 680,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉCHILIENNE",
+     "km": null,
+     "alt": 364,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU LUITEL-CHAMROUSSE",
+     "km": 107,
+     "alt": 1720,
+     "kind": "col"
+    },
+    {
+     "label": "LES SEIGLIÈRES",
+     "km": null,
+     "alt": 1065,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-MARTIN-D'URIAGE",
+     "km": 126,
+     "alt": 590,
+     "kind": "ville"
+    },
+    {
+     "label": "GIÈRES",
+     "km": 136,
+     "alt": 217,
+     "kind": "ville"
+    },
+    {
+     "label": "GRENOBLE",
+     "km": null,
+     "alt": 214,
+     "kind": "ville"
+    },
+    {
+     "label": "CORENC",
+     "km": 144,
+     "alt": 470,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SAPPEY",
+     "km": null,
+     "alt": 1010,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PORTE",
+     "km": 157,
+     "alt": 1325,
+     "kind": "col"
+    },
+    {
+     "label": "ST-PIERRE-DE-CHARTREUSE",
+     "km": 165,
+     "alt": 794,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU CUCHERON",
+     "km": null,
+     "alt": 1140,
+     "kind": "col"
+    },
+    {
+     "label": "ST-PIERRE-D'ENTREMONT",
+     "km": null,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTREMONT",
+     "km": 184,
+     "alt": 816,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GRANIER",
+     "km": null,
+     "alt": 1134,
+     "kind": "col"
+    },
+    {
+     "label": "CHAMBÉRY",
+     "km": 204,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "AIX-LES-BAINS",
+     "km": 220,
+     "alt": 235,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE GRAVE : nom imprimé tel quel (probablement La Grave) ; l'attribution de l'altitude 1.896 m. à ce nom est incertaine, les étiquettes voisines 1.896 m. et 1.460 m. étant serrées",
+    "LE FRENEY : le km imprimé en italique sous le nom (lu 56) est peu net",
+    "ENTREMONT : l'attribution du km 184 à Entremont plutôt qu'à St-Pierre-d'Entremont est incertaine, l'étiquette tombant entre les deux noms",
+    "SÉCHILIENNE et CORENC : les noms sont mal imprimés (lus SECHILIERME et COREUC) ; graphie rétablie",
+    "AIX-LES-BAINS et total_km : 220 est le dernier chiffre de la graduation, sans km en italique distinct imprimé sous le nom",
+    "Altitudes imprimées sans nom, non retenues comme points : 1.460 m., 1.175 m. et 1.132 m. (descente du Lautaret), 1.267 m. (montée du Luitel), 243 m. (avant Aix-les-Bains) ; le km 48 imprimé sous l'une de ces cotes non nommées n'est pas attribué"
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BRIANÇON",
+     "km": 0,
+     "alt": 1326,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-CHAFFREY",
+     "km": 3,
+     "alt": 1328,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE-LA-SALLE",
+     "km": null,
+     "alt": 1380,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MONETIER",
+     "km": 13,
+     "alt": 1501,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU LAUTARET",
+     "km": 27,
+     "alt": 2043,
+     "kind": "col"
+    },
+    {
+     "label": "LE GRAVE",
+     "km": null,
+     "alt": 1460,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FRENEY",
+     "km": 56,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-D'OISANS",
+     "km": 65,
+     "alt": 726,
+     "kind": "ville"
+    },
+    {
+     "label": "ROCHETAILLÉE",
+     "km": null,
+     "alt": 709,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIVET-GAVET",
+     "km": null,
+     "alt": 680,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉCHILIENNE",
+     "km": null,
+     "alt": 364,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU LUITEL-CHAMROUSSE",
+     "km": 107,
+     "alt": 1720,
+     "kind": "col"
+    },
+    {
+     "label": "LES SEIGLIÈRES",
+     "km": null,
+     "alt": 1065,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-MARTIN-D'URIAGE",
+     "km": 126,
+     "alt": 580,
+     "kind": "ville"
+    },
+    {
+     "label": "GIÈRES",
+     "km": null,
+     "alt": 217,
+     "kind": "ville"
+    },
+    {
+     "label": "GRENOBLE",
+     "km": 136,
+     "alt": 214,
+     "kind": "ville"
+    },
+    {
+     "label": "CORENC",
+     "km": 144,
+     "alt": 470,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SAPPEY",
+     "km": null,
+     "alt": 1010,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PORTE",
+     "km": 157,
+     "alt": 1325,
+     "kind": "col"
+    },
+    {
+     "label": "ST-PIERRE-DE-CHARTREUSE",
+     "km": 165,
+     "alt": 905,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU CUCHERON",
+     "km": null,
+     "alt": 1140,
+     "kind": "col"
+    },
+    {
+     "label": "ST-PIERRE-D'ENTREMONT",
+     "km": null,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTREMONT",
+     "km": 184,
+     "alt": 816,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GRANIER",
+     "km": null,
+     "alt": 1134,
+     "kind": "col"
+    },
+    {
+     "label": "CHAMBÉRY",
+     "km": 204,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "AIX-LES-BAINS",
+     "km": null,
+     "alt": 235,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE GRAVE : le km imprimé en italique dans cette zone (lu « 48 », mais sa position correspond plutôt à ~38) est illisible et ne se trouve pas clairement sous ce nom. Il pourrait aussi se rapporter au point « 1.175 m. », qui n'a pas de nom. Valeur mise à null.",
+    "LE FRENEY : le km imprimé est peu lisible (« 56 » ou « 36 »). « 56 » a été retenu parce que c'est la valeur cohérente avec sa position.",
+    "GIÈRES / GRENOBLE : le km « 136 » est imprimé entre les deux colonnes. Il a été rattaché à GRENOBLE, mais il pourrait appartenir à GIÈRES.",
+    "CORENC : le nom imprimé ressemble à « COREUC ». La graphie « CORENC » a été retenue, l'impression étant de mauvaise qualité.",
+    "AIX-LES-BAINS : l'altitude « 235 m. » est imprimée à part, juste avant le nom en gros caractères. Son rattachement à ce nom est probable, mais pas certain.",
+    "Plusieurs altitudes sont imprimées sans aucun nom : 1.896 m., 1.175 m., 1.132 m., 1.267 m., 704 m. et 243 m. Elles ne figurent pas dans les points.",
+    "total_km : aucune longueur totale n'est imprimée. Le « 220 » en bout d'axe n'est qu'une graduation de l'échelle, d'où la valeur null."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "LE GRAVE",
+    "a": 1896,
+    "b": 1460
+   },
+   {
+    "type": "km",
+    "label": "GIÈRES",
+    "a": 136,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "GRENOBLE",
+    "a": null,
+    "b": 136
+   },
+   {
+    "type": "altitude",
+    "label": "ST-PIERRE-DE-CHARTREUSE",
+    "a": 794,
+    "b": 905
+   },
+   {
+    "type": "km",
+    "label": "AIX-LES-BAINS",
+    "a": 220,
+    "b": null
+   },
+   {
+    "type": "total",
+    "a": 220,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 21,
+   "manques": [
+    "Saint-Chaffrey",
+    "La Grave",
+    "Saint-Martin-d'Uriage",
+    "Saint-Pierre-de-Chartreuse",
+    "Saint-Pierre-d'Entremont"
+   ],
+   "enTrop": [
+    "ST-CHAFFREY",
+    "LE GRAVE",
+    "ST-MARTIN-D'URIAGE",
+    "ST-PIERRE-DE-CHARTREUSE",
+    "ST-PIERRE-D'ENTREMONT"
+   ],
+   "kmDiff": [
+    {
+     "label": "Le Freney",
+     "cure": 54,
+     "lu": 56
+    },
+    {
+     "label": "Gières",
+     "cure": 134,
+     "lu": 136
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 21,
+   "manques": [
+    "Saint-Chaffrey",
+    "La Grave",
+    "Saint-Martin-d'Uriage",
+    "Saint-Pierre-de-Chartreuse",
+    "Saint-Pierre-d'Entremont"
+   ],
+   "enTrop": [
+    "ST-CHAFFREY",
+    "LE GRAVE",
+    "ST-MARTIN-D'URIAGE",
+    "ST-PIERRE-DE-CHARTREUSE",
+    "ST-PIERRE-D'ENTREMONT"
+   ],
+   "kmDiff": [
+    {
+     "label": "Le Freney",
+     "cure": 54,
+     "lu": 56
+    },
+    {
+     "label": "Gières",
+     "cure": 134,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

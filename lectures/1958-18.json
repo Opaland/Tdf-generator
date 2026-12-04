@@ -1,0 +1,221 @@
+{
+ "year": "1958",
+ "stage": "18",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.0981,
+ "lectures": [
+  {
+   "total_km": 21.3,
+   "points": [
+    {
+     "label": "Bédoin",
+     "km": null,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "vers Flassan",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Ste Colombe",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Estève",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maison cantonnière",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maison cantonnière de la Grave",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Observatoire",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   ],
+   "doutes": [
+    "Bédoin : le nom figure deux fois (sur le tracé et au départ du profil, avec « Altitude : 296m »). Aucun km n'est imprimé sous le nom ; le « 0 » appartient à l'échelle kilométrique.",
+    "Observatoire : aucun km ni altitude n'est imprimé sous le nom. La dernière colonne du tableau indique environ « 21.300 » et « 1895 m », mais ces valeurs viennent de l'échelle et du tableau, pas du libellé.",
+    "total_km : la dernière graduation est petite et peu nette. Elle semble se lire « 21.300 », d'où 21,3, à confirmer.",
+    "vers Flassan : il s'agit d'une indication de direction sur le tracé, pas d'un point de passage. Elle est incluse car elle est imprimée le long du parcours."
+   ]
+  },
+  {
+   "total_km": 21.5,
+   "points": [
+    {
+     "label": "Bédoin",
+     "km": 0,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "vers Flassan",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Ste Colombe",
+     "km": 4,
+     "alt": 459,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Estève",
+     "km": 6,
+     "alt": 555,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maison cantonnière",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maison cantonnière de la Grave",
+     "km": 17,
+     "alt": 1515,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Observatoire",
+     "km": 21.5,
+     "alt": 1895,
+     "kind": "lieu-dit"
+    }
+   ],
+   "doutes": [
+    "total_km : la dernière graduation est peu nette ; elle est lue « 21k500 », mais « 21k300 » n'est pas exclu.",
+    "Observatoire : le km (21,5) et l'altitude (1895) de la dernière colonne sont peu nets, à confirmer.",
+    "Maison cantonnière : le repère tombe entre les colonnes 10 et 11, sans tireté propre ; aucun km ni aucune altitude ne lui sont rattachés.",
+    "vers Flassan : indication de direction sur l'embranchement, sans colonne propre ; aucun km ni aucune altitude ne lui sont rattachés.",
+    "Bédoin : le nom figure deux fois (sur le plan et sur le profil) ; il n'est relevé qu'une fois."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 7,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "Bédoin",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "Ste Colombe",
+    "a": null,
+    "b": 4
+   },
+   {
+    "type": "altitude",
+    "label": "Ste Colombe",
+    "a": null,
+    "b": 459
+   },
+   {
+    "type": "km",
+    "label": "St-Estève",
+    "a": null,
+    "b": 6
+   },
+   {
+    "type": "altitude",
+    "label": "St-Estève",
+    "a": null,
+    "b": 555
+   },
+   {
+    "type": "km",
+    "label": "Maison cantonnière de la Grave",
+    "a": null,
+    "b": 17
+   },
+   {
+    "type": "altitude",
+    "label": "Maison cantonnière de la Grave",
+    "a": null,
+    "b": 1515
+   },
+   {
+    "type": "km",
+    "label": "Observatoire",
+    "a": null,
+    "b": 21.5
+   },
+   {
+    "type": "altitude",
+    "label": "Observatoire",
+    "a": null,
+    "b": 1895
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 4,
+   "manques": [
+    "Sainte-Colombe",
+    "Saint-Estève"
+   ],
+   "enTrop": [
+    "vers Flassan",
+    "Ste Colombe",
+    "St-Estève"
+   ],
+   "kmDiff": [
+    {
+     "label": "Bédoin",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Observatoire",
+     "cure": 21.6,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Observatoire",
+     "cure": 1895,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 4,
+   "manques": [
+    "Sainte-Colombe",
+    "Saint-Estève"
+   ],
+   "enTrop": [
+    "vers Flassan",
+    "Ste Colombe",
+    "St-Estève"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  }
+ ]
+}

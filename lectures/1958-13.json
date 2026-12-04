@@ -1,0 +1,517 @@
+{
+ "year": "1958",
+ "stage": "13",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2765,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "DAX",
+     "km": 0,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "NAROSSE",
+     "km": 8,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTIBAUX",
+     "km": 17,
+     "alt": 75,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "THIL",
+     "km": 25,
+     "alt": 131,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARGAGNON",
+     "km": 47,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "LACQ",
+     "km": 55,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "ABAS",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "TARSACQ",
+     "km": 64,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "JURANÇON",
+     "km": null,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "GELOS",
+     "km": null,
+     "alt": 181,
+     "kind": "ville"
+    },
+    {
+     "label": "NARCASTET",
+     "km": 86,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "PARDIES",
+     "km": null,
+     "alt": 222,
+     "kind": "ville"
+    },
+    {
+     "label": "NAY",
+     "km": 96,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉNÉJACQ",
+     "km": null,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": null,
+     "alt": 312,
+     "kind": "ville"
+    },
+    {
+     "label": "BENDELLES",
+     "km": null,
+     "alt": 462,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OSSUN",
+     "km": 123,
+     "alt": 361,
+     "kind": "ville"
+    },
+    {
+     "label": "ADÉ",
+     "km": null,
+     "alt": 414,
+     "kind": "ville"
+    },
+    {
+     "label": "près LOURDES",
+     "km": null,
+     "alt": 416,
+     "kind": "autre"
+    },
+    {
+     "label": "AGOS/VIDALOS",
+     "km": null,
+     "alt": 405,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": 143,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": null,
+     "alt": 863,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRENS",
+     "km": 155,
+     "alt": 877,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": 163,
+     "alt": 1445,
+     "kind": "col"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": 173,
+     "alt": 1710,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 185,
+     "alt": 733,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": null,
+     "alt": 511,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": null,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIE-JUZON",
+     "km": null,
+     "alt": 414,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉVIGNACQ",
+     "km": 206,
+     "alt": 468,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": null,
+     "alt": 199,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale n'est imprimée en tant que telle ; seule l'échelle graduée se termine à 230 sous PAU, valeur non reprise conformément à la consigne.",
+    "Altitudes imprimées sans nom, non transcrites comme points : 185 m (vers km 30), 120 m (vers km 37), 400 m (entre PONTACQ et BENDELLES), 440 m (avant ARGELÈS-GAZOST), 1.375 m (entre le COL DE SOULOR et le COL D'AUBISQUE), 288 m (entre SÉVIGNACQ et GAN).",
+    "OSSUN / ADÉ : le km 123 est imprimé entre ces deux noms. Il est attribué à OSSUN, sans certitude.",
+    "ARGELÈS-GAZOST : le km 143 est imprimé entre l'altitude non nommée « 440 m » et ARGELÈS-GAZOST. Il est attribué à ARGELÈS-GAZOST, sans certitude.",
+    "ARRENS / AUCUN : le km 155 est imprimé entre ces deux noms. Il est attribué à ARRENS, sans certitude.",
+    "ABAS / TARSACQ : le km 64 est imprimé sous ces deux noms rapprochés. Il est attribué à TARSACQ. La lecture « ABAS » est elle-même incertaine (peut-être « ABOS »).",
+    "NAY / BÉNÉJACQ : le km 96 est imprimé entre ces deux noms. Il est attribué à NAY, sans certitude.",
+    "PONTACQ : l'altitude est lue 312 m, mais le premier chiffre pourrait être un 5 (512 m).",
+    "BENDELLES : la lecture du nom est incertaine en raison de la faible résolution."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "DAX",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "NAROSSE",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTIBAUX",
+     "km": 17,
+     "alt": 75,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "THIL",
+     "km": 25,
+     "alt": 131,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARGAGNON",
+     "km": 47,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "LACQ",
+     "km": 55,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "ABAS",
+     "km": null,
+     "alt": 110,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TARSACQ",
+     "km": 64,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "JURANÇON",
+     "km": null,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "GELOS",
+     "km": null,
+     "alt": 181,
+     "kind": "ville"
+    },
+    {
+     "label": "NARCASTET",
+     "km": 86,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "PARDIES",
+     "km": null,
+     "alt": 222,
+     "kind": "ville"
+    },
+    {
+     "label": "NAY",
+     "km": 96,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉNÉJACQ",
+     "km": null,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": null,
+     "alt": 312,
+     "kind": "ville"
+    },
+    {
+     "label": "BENDELLES",
+     "km": null,
+     "alt": 462,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OSSUN",
+     "km": null,
+     "alt": 361,
+     "kind": "ville"
+    },
+    {
+     "label": "ADÉ",
+     "km": 123,
+     "alt": 414,
+     "kind": "ville"
+    },
+    {
+     "label": "près LOURDES",
+     "km": null,
+     "alt": 416,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AGOS/VIDALOS",
+     "km": null,
+     "alt": 405,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": 143,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": null,
+     "alt": 863,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRENS",
+     "km": 155,
+     "alt": 877,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": 163,
+     "alt": 1445,
+     "kind": "col"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": 173,
+     "alt": 1710,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 185,
+     "alt": 733,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": null,
+     "alt": 511,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": null,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIE-JUZON",
+     "km": null,
+     "alt": 414,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉVIGNACQ",
+     "km": 206,
+     "alt": 468,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": null,
+     "alt": 199,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "DAX : aucun km en italique n'est imprimé sous le nom. Seul le 0 de l'échelle graduée figure à cet endroit, donc km laissé à null.",
+    "NAROSSE : un petit chiffre italique semble figurer près de ce nom (x≈38), mais il est illisible. km mis à null.",
+    "PAU / total_km : seule la graduation 230 de l'échelle apparaît en fin de profil. Aucune longueur totale ni km propre à Pau n'est imprimé, donc null.",
+    "THIL : le km 25 imprimé est légèrement décalé à droite du nom. Le rattachement est probable mais pas certain.",
+    "ARGAGNON : le km 47 imprimé est décalé à gauche du nom. Le rattachement est probable.",
+    "ABAS / TARSACQ : un seul km imprimé (64) pour deux noms voisins. Il est rattaché à TARSACQ, situé au-dessus, et ABAS reste à null. La lecture « ABAS » est elle-même incertaine.",
+    "JURANÇON / GELOS / NARCASTET : un seul km imprimé (86). Il est rattaché à NARCASTET, le plus proche.",
+    "OSSUN / ADÉ : le km 123 est rattaché à ADÉ, le plus proche horizontalement. Ce choix reste incertain.",
+    "440 m. / ARGELÈS-GAZOST : le km 143 se trouve entre l'altitude sans nom de 440 m et ARGELÈS-GAZOST. Il est rattaché à ARGELÈS-GAZOST.",
+    "BENDELLES : l'altitude 462 m est retenue. Une altitude de 400 m sans nom est imprimée juste à gauche, et l'attribution entre les deux reste incertaine.",
+    "LOUVIE-JUZON / SÉVIGNACQ : le km 206 est rattaché à SÉVIGNACQ, le plus proche.",
+    "Altitudes imprimées sans nom, non retenues comme points : 185 m (vers le km 30), 120 m (vers le km 37), 400 m (vers le km 111), 440 m (vers le km 141), 1.375 m (entre Soulor et Aubisque) et 288 m (vers le km 212).",
+    "Mentions non retenues car ce ne sont pas des points du parcours : les noms de départements (LANDES, BASSES-PYRÉNÉES, HAUTES-PYRÉNÉES) et le sigle « PC » imprimé dans l'Aubisque."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 32,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "DAX",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "NAROSSE",
+    "a": 8,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "OSSUN",
+    "a": 123,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ADÉ",
+    "a": null,
+    "b": 123
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 30,
+   "manques": [
+    "Narrosse",
+    "Abos"
+   ],
+   "enTrop": [
+    "NAROSSE",
+    "ABAS"
+   ],
+   "kmDiff": [
+    {
+     "label": "Lacq",
+     "cure": 54,
+     "lu": 55
+    },
+    {
+     "label": "Adé",
+     "cure": 123,
+     "lu": null
+    },
+    {
+     "label": "Pau",
+     "cure": 230,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 30,
+   "manques": [
+    "Narrosse",
+    "Abos"
+   ],
+   "enTrop": [
+    "NAROSSE",
+    "ABAS"
+   ],
+   "kmDiff": [
+    {
+     "label": "Dax",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Lacq",
+     "cure": 54,
+     "lu": 55
+    },
+    {
+     "label": "Pau",
+     "cure": 230,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}
