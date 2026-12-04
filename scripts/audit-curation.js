@@ -73,7 +73,11 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
       else {
         const ok = Math.abs(c.delta_pct) <= c.tolerance_pct;
         if (c.car_legs > 0) ajoute('voiture', id, `${c.car_legs} tronçon(s) en voiture, ${c.delta_pct} %`);
-        if (c.backtracks > 0) ajoute(ok ? 'okAllerRetour' : 'allerRetour', id, `${c.backtracks} aller-retour, ${c.delta_pct} %`);
+        // Une étape dont la note chiffre déjà l'écart sans l'aller-retour
+        // (règle 24 : « sans lui, … vers +0,9 % ») est traitée. Citer la règle
+        // ou écrire « non probant » ne suffit pas : l'écart reste à établir.
+        const r24 = /sans (lui|cet aller-retour|l'aller-retour|ces allers-retours)[^.]*?vers [+−-]?\d/i.test(etape.note || '');
+        if (c.backtracks > 0 && !(ok && r24)) ajoute(ok ? 'okAllerRetour' : 'allerRetour', id, `${c.backtracks} aller-retour, ${c.delta_pct} %`);
         if (!ok && !/tolérance|écart|%/.test(etape.note || '')) ajoute('horsSansNote', id, `${c.delta_pct} %`);
       }
       let prec = null;
@@ -95,7 +99,8 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         const bouts = [['départ', towns[0], ancre.start], ['arrivée', towns[towns.length - 1], ancre.finish]];
         for (const [role, t, ref] of bouts) {
           if (!t || !placed(t) || !ref || !placed(ref)) continue;
-          if (/règle 2[25]|départ réel|départ fictif|circuit/i.test(`${t.note || ''} ${t.label}`)) continue;
+          // Départ réel noté (règles 22 et 25) : écart justifié par la note.
+          if (/règles? 2[25]|départ réel|départ fictif|circuit/i.test(`${t.note || ''} ${t.label}`)) continue;
           const d = distKm(t, ref);
           if (d <= ANCRE_KM) continue;
           // Lieu imprimé plus précis que la ville de l'ancre (« Paris
@@ -104,6 +109,11 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
           const precision = t.label.startsWith(ref.label) ? t.label.slice(ref.label.length).trim() : '';
           const plusPrecis = precision && !/^\((arrivée|départ)\)$/i.test(precision) && d <= 10;
           if (plusPrecis) continue;
+          // Lieu imprimé posé à dessein (« arrivée placée au sommet », « départ
+          // au stade ») : attendu jusqu'à 10 km. Un « point de AAAA/n » repris
+          // d'une autre édition ne dit pas pourquoi l'ancre est loin (1964/7,
+          // Champagnole à 55 km de Besançon) : il reste signalé.
+          if (d <= 10 && /arrivée placée|départ placé|(arrivée|départ) (au|à la|à l')/i.test(t.note || '')) continue;
           ajoute('ancre', id, `${role} ${t.label} à ${d.toFixed(1)} km de l'ancre stage_towns (${ref.label})`);
         }
       }
