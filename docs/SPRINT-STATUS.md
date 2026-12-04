@@ -4866,7 +4866,7 @@ d'appel à Claude sur le site public (règle 17). Principe : **le LLM propose,
 le pipeline vérifie**. Budget accordé : 100 $ d'API sur la session, 300 $
 avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
 
-- [ ] 43.1 Audit mécanique versionné des éditions curées (issue #761) :
+- [x] 43.1 Audit mécanique versionné des éditions curées (issue #761) :
   `scripts/audit-curation.js` rejoue les règles 9, 11, 13, 16, 21, 22, 24 et
   le témoin d'altitude (règle 14, `--alti`, un point à la fois) sur une
   plage d'années, en lecture seule. Critères : tests synthétiques, chaque
@@ -4875,17 +4875,34 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   comme « aucun écart » ; premier passage sur 1990-2025 consigné dans
   l'issue #761 (fait le 04/12 : 110 non placés sans motif, 19 « ok » avec
   aller-retour, 8 étapes avec tronçons en voiture, 25 ancres lointaines,
-  190 lignes droites au-delà du km + 1).
+  190 lignes droites au-delà du km + 1). Fait : PR #766, ajustée par #788
+  (motifs de note de la règle 24 et des lieux imprimés, abréviations) ;
+  premier passage `--alti` complet : 13 écarts de plus de 100 m (issue #789).
 - [ ] 43.2 Reprise de curation 1990-2025 par lots (issues #762 à #765) :
   tronçons en voiture, « ok » avec aller-retour, non placés sans motif,
   ancres lointaines, écarts d'altitude ; une PR par lot, audit Mireille sur
-  les points touchés.
-- [ ] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
+  les points touchés. Avancement au 04/12 : #762 (PR #783 : 6 étapes à 0
+  tronçon en voiture, 2 replis inévitables notés), #763 (PR #785 : règle
+  24 écrite pour 12 étapes, 1992/11 et 2018/10 non probantes), #765 (PR
+  #786 : 7 départs réels notés), #764 (PR #790 : 40 points placés, 70
+  motifs tirés d'une recherche journalisée, audit Mireille corrigé, 1996/14
+  rentre dans la tolérance) ; reste #789 (13 écarts d'altitude), repris par
+  la routine de curation (étape 3 ter).
+- [x] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
   Claude par la passerelle (`pipeline/claude.js`) depuis une Action manuelle,
   lançable par l'agent (`gh api … dispatches`), plafond par lancement, essai
-  à blanc par défaut, sortie sur une branche, jamais sur `main`.
-- [ ] 43.4 Double lecture indépendante des profils (issue #759), mesurée
-  d'abord sur 1958 contre l'audit Mireille existant.
+  à blanc par défaut, sortie sur une branche, jamais sur `main`. Fait :
+  `lecture-profil.yml` et `scripts/lire-profil.js`, PR #784 (relecture
+  adverse : 3 MEDIUM corrigés, dont le coût d'une image compté sur son
+  base64 dans `jetonsEstimes`).
+- [x] 43.4 Double lecture indépendante des profils (issue #759), mesurée
+  d'abord sur 1958 contre l'audit Mireille existant. Fait le 04/12 : 24
+  étapes pour 5,18 $ (≈ 0,22 $ par étape) ; 1 198 noms curés retrouvés sur
+  ≈ 1 260 après repli des abréviations ; 16 km lus à l'identique par les
+  deux lectures et différents de la curation, et des noms illisibles
+  complétés (« FRANOIS », « GERMIGNY ») : vérification en issue #787. Ne
+  remplace pas la mesure à l'échelle (Pinsaguel lu à l'étiquette). 1957 lue
+  d'avance pour la routine du 05/12.
 - [ ] 43.5 Éditeur local « décris ton étape » (issue #760) — en attente de
   43.4 ; vérification Playwright avant/après.
 
