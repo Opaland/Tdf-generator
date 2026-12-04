@@ -4889,6 +4889,45 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
 - [ ] 43.5 Éditeur local « décris ton étape » (issue #760) — en attente de
   43.4 ; vérification Playwright avant/après.
 
+## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
+
+Demande de Cédric du 04/12/2026 : regarder ce que font les projets comparables
+(open source pour la plupart) et créer les issues de ce qui manque, dans la
+direction prise (site statique d'histoire du Tour, curation sourcée, éditeur
+local ; Epic 41). Veille web du même jour : Dico du Tour, ProCyclingStats et
+FirstCycling (lecture refusée, constats tirés des résultats de recherche),
+BikeRaceInfo, LeTourDataSet, Wikidata (requêtes SPARQL), Wikipédia, Commons,
+Velowire, CyclingCols, Altimetrías, BRouter-web. Règle commune : **Wikidata
+(CC0) et Wikipédia (CC BY-SA, attribuée) seulement** ; ProCyclingStats et
+FirstCycling en liens, jamais en données ; rien de Velowire, CyclingCols ni
+Altimetrías (reproduction interdite) ; pas de données de LeTourDataSet ou de
+letour.fr (story 34.12 en attente). Planifié dans la routine « Backlog
+autonome », après les priorités (a) à (e).
+
+Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
+- [ ] 44.1 Liens externes de chaque édition (issue #774).
+- [ ] 44.2 Frise des « premières fois », sourcée (issue #776).
+- [ ] 44.3 Palmarès sourcé, podium et maillots, Wikidata (issue #767 ; avec #688).
+- [ ] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3).
+
+Sprint 44-B, vues d'ensemble :
+- [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
+- [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
+- [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
+- [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
+
+Sprint 44-C, cartes et réutilisation :
+- [ ] 44.9 Carte des départements réglable dans le temps (issue #769 ;
+  licence des contours vérifiée avant usage).
+- [ ] 44.10 Carte cumulée de toutes les éditions (issue #772).
+- [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
+- [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
+- [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
+
+En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
+- [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
+- [ ] 44.15 Pages coureur limitées aux vainqueurs : périmètre (issue #781).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
