@@ -44,9 +44,9 @@ const INTERDITS = [
 ];
 // Fichiers autorisés à charger la passerelle (consommateurs revus) ; un
 // nouveau consommateur s'ajoute ici, en connaissance de cause, dans sa PR.
-const CONSOMMATEURS = new Set(['pipeline/recits.js', 'scripts/generate-recits.js', 'scripts/agent-curate-stage.js']);
+const CONSOMMATEURS = new Set(['pipeline/recits.js', 'scripts/generate-recits.js', 'scripts/agent-curate-stage.js', 'scripts/lire-profil.js']);
 // Les tests du harnais eux-mêmes, qui citent les motifs pour les contrôler.
-const SOI = new Set(['test/harnaisClaude.test.js', 'test/helpers/fauxClaude.js', 'test/workflowRecits.test.js', 'test/workflowAgentCuration.test.js']);
+const SOI = new Set(['test/harnaisClaude.test.js', 'test/helpers/fauxClaude.js', 'test/workflowRecits.test.js', 'test/workflowAgentCuration.test.js', 'test/workflowLectureProfil.test.js']);
 const estJs = (f) => /\.(c|m)?js$/.test(f);
 const CODE = [
   ...['pipeline', 'scripts', 'backend', 'frontend', 'test', '.claude/hooks'].flatMap((d) => fichiers(d, estJs)),
@@ -131,7 +131,7 @@ test('tout workflow qui reçoit un secret Anthropic est confiné', () => {
     const t = sansCommentairesYaml(lire(f));
     return /\bsecrets\b/.test(t) && /anthropic|claude/i.test(t);
   });
-  for (const w of ['recits.yml', 'agent-curation.yml']) assert.ok(concernes.includes(`.github/workflows/${w}`), `${w} attendu parmi les workflows concernés`);
+  for (const w of ['recits.yml', 'agent-curation.yml', 'lecture-profil.yml']) assert.ok(concernes.includes(`.github/workflows/${w}`), `${w} attendu parmi les workflows concernés`);
   for (const f of concernes) {
     const wf = sansCommentairesYaml(lire(f));
     const on = wf.slice(wf.indexOf('\non:'), wf.search(/\n(permissions|concurrency|defaults|jobs|env):/));
