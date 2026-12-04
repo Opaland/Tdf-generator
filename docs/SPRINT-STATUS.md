@@ -2231,6 +2231,23 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [ ] Édition 1958 (routine quotidienne du 04/12/2026, tentative 1/10) :
+  aucune étape de 1958 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1958/58_<N>.jpg`) ; 24 fichiers, un par
+  étape (`58_N` = étape N, 1 à 24), md5 distincts ; même modèle que 1959
+  (468 px de large, km en italique sous l'axe), sauf 8 (contre-la-montre de
+  Châteaulin) et 18 (contre-la-montre du Mont Ventoux), d'un autre modèle :
+  axe gradué au km, aucun km imprimé sous les noms ; 23 (contre-la-montre
+  Besançon → Dijon) à 375 px.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1959 ; la
+  règle 4 précisée ne s'étend à 1958 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; les noms de 8 et 18 restent
+  non placés (profil sans km sous les noms), départs et arrivées placés ;
+  clés d'étape vérifiées contre `stage_towns.json` (24 étapes numérotées de
+  1 à 24) ; source_url vérifiée contre l'image transcrite (md5) ; contrôle
+  BRouter public, 0 tronçon en voiture, cause notée pour chaque étape hors
+  tolérance ; `npm test` lancé dans le worktree avant chaque commit ; audit
+  Mireille avant la PR, écarts restants en issue.
 - [x] Édition 1959 (routine quotidienne du 03/12/2026, tentative 1/10) :
   aucune étape de 1959 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1959/59_<N>.jpg`) ; 22 fichiers, un par
