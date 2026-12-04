@@ -258,3 +258,17 @@ entrée : on la marque « absorbée par … ».
     script versionné (`scripts/audit-curation.js --alti`) interroge un point
     à la fois et ignore le 0 exact ; tout constat tiré d'un appel par lots
     se rejoue point par point avant d'être écrit.
+25. **Une liste vide passée à un script en ligne de commande le lance sur
+    tout** (04/12/2026). Pour le contrôle des étapes touchées par #764,
+    la liste calculée par un `node -e` en sous-commande est sortie vide
+    (sortie de `git show` trop grosse pour le tampon) : `check-itineraries`
+    est parti sur toutes les éditions, arrêté à temps (lecture seule,
+    `--legs` sans `--write`). Écrire la liste dans un fichier, vérifier
+    qu'elle n'est pas vide (`test -n`) avant de lancer.
+26. **Un script de recherche dit ce qu'il n'a pas pu chercher**
+    (04/12/2026). Mon premier script de recherche bornée rendait `null` sur
+    un refus de Nominatim et jetait sans trace les candidats écartés pour
+    leur position : 7 motifs sur 10 sondés par l'audit étaient faux (« sans
+    aucun lieu de ce nom » pour Ieper, Gand, Bilhères…). Un outil de
+    curation journalise ses échecs et ses rejets (→ CURATION-REGLES, règle
+    21).

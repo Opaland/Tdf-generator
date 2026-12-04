@@ -416,6 +416,16 @@ dans la même PR que son correctif.
     numéro départemental (réforme de 1972) ; le dire dans la note, et
     garder le carrefour non placé quand aucun croisement des deux
     numéros n'existe plus.
+    **Une recherche bornée a trois issues, le motif dit laquelle** :
+    requête échouée (refus 429 ou 629 de Nominatim, délai : à refaire,
+    jamais « aucun lieu ») ; lieu du nom existant mais incompatible avec
+    les voisins (citer les distances : lecture du nom ou du km à refaire,
+    règle 23) ; aucun lieu de ce nom. Reprise 1990-2025 (issue #764) : 7
+    motifs sur 10 sondés par l'audit Mireille mélangeaient ces cas.
+    **Le hameau éponyme d'une côte n'est pas la côte quand il est au
+    pied** : Raujolles (1995/13, 362 m pour 500 imprimés), Pont de Bonne
+    (1995/8, 187 m pour 250) ; un sommet sans nom ne se place pas (règle
+    14), la côte reste non placée avec cette mesure.
 
 22. **Vérifier le départ et l'arrivée de chaque étape avant le reste.**
     Une ville-étape devenue commune déléguée n'est plus dans l'index IGN
