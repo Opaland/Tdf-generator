@@ -97,9 +97,21 @@ class Budget {
   }
 }
 
-/** Jetons d'entrée estimés d'une demande, par excès (≈ 3 caractères par jeton). */
+/** Jetons comptés pour une image, par excès : l'API la ramène à environ
+ * 1,15 mégapixel, soit environ 1 600 jetons au plus (relecture adverse de la
+ * story 43.3 : compter son base64 comme du texte prévoyait 2 $ pour une image
+ * de 1 Mo qui en coûte moins d'un centime). */
+const IMAGE_JETONS = 1600;
+
+/** Jetons d'entrée estimés d'une demande, par excès (≈ 3 caractères par
+ * jeton pour le texte, IMAGE_JETONS par image). */
 function jetonsEstimes(params, fil) {
-  return Math.ceil((JSON.stringify(params.system || '').length + JSON.stringify(fil).length) / 3);
+  let images = 0;
+  const texte = JSON.stringify(fil, (k, v) => {
+    if (v && typeof v === 'object' && v.type === 'image') { images++; return null; }
+    return v;
+  });
+  return Math.ceil((JSON.stringify(params.system || '').length + texte.length) / 3) + images * IMAGE_JETONS;
 }
 
 function texteDe(content) {
@@ -474,4 +486,4 @@ class Garde {
   }
 }
 
-module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, Budget, Garde, clientReel, rediger, redigerLot, REMISE_LOT, sousTest, texteDe };
+module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, IMAGE_JETONS, Budget, Garde, clientReel, jetonsEstimes, rediger, redigerLot, REMISE_LOT, sousTest, texteDe };
