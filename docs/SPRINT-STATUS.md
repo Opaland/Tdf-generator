@@ -2119,7 +2119,16 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [ ] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+  - 1981 (04/12) : 31 noms repris, colonnes remesurées au zoom ; 18 sur
+    leur graduation (13 placés, dont Le Fayet au hameau de Valencin ; 5
+    carrefours et côtes non localisés, motif écrit), 13 restent non placés
+    avec leur mesure (Port-de-Bouc, km 0 déjà pris par le départ ;
+    Issy-les-Moulineaux, sans trait visible ; 11 « près »). 1981/20 se
+    resserre fortement (−23,5 % → −6,7 %), 1981/21 (−10,3 % → −8,5 %),
+    1981/22 (−8,4 % → −6,9 %) et 1981/12b (−11,5 % → −7,0 %, avec un
+    aller-retour de 2,6 km au circuit de Zolder, noté) aussi ; 1981/8 reste
+    dans la tolérance (+0,1 %). 0 tronçon en voiture.
   - 1980 (03/12) : 32 noms repris, colonnes remesurées au zoom ; 23 sur
     leur graduation (0 à 0,3 km), dont 20 placés (les 2 graduations de 5 km
     des contre-la-montre 11 et 20 comprises : Saumont placé, carrefour
