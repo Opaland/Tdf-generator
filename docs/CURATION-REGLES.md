@@ -85,8 +85,10 @@ dans la même PR que son correctif.
    dernière graduation (Rouen, La Rochelle, Saint-Gaudens), et 43 multiples de 5
    (03/12/2026 ; 56 % des noms n'y ont pas de km, souvent loin de toute
    graduation : seuls les noms à 0,5 km ou moins d'une graduation la prennent) ; en 1958,
-   2 sur 266, une arrivée posée sur la dernière graduation (Brest) et un km imprimé sur le
-   trait d'une limite de départements (La Chaussée), et 58 multiples de 5 (04/12/2026) — le motif
+   2 sur 268, une arrivée posée sur la dernière graduation (Brest) et un km imprimé sur le
+   trait d'une limite de départements (La Chaussée), et 57 multiples de 5 (04/12/2026,
+   recompte de l'audit Mireille ; le seuil de 0,5 km est inclusif : Malo-les-Bains,
+   Blaye, Sainte-Marie-de-Campan et huit autres le prennent) — le motif
    est le même, la règle s'y applique (la série commence donc en 1958). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958) : l'absence de km n'y signale pas une graduation, ses noms restent
@@ -447,6 +449,15 @@ dans la même PR que son correctif.
     L'altitude imprimée aide à placer un sommet : 1 060 m au Ballon
     d'Alsace désignaient la jonction sous le col (1 082 m), pas le col
     (1 171 m) ; 2 004 m à Courchevel, l'altiport, pas le centre.
+    **Ni un « ok » obtenu par compensation** : en 1958/20, un détour
+    moderne (Chorges → Le Lauzet, +13 km autour de la retenue de
+    Serre-Ponçon) compensait l'Izoard sauté (−20 km) et l'étape passait à
+    −4,7 % ; Izoard placé, elle sort à +6,2 %, cause notée. Lire les
+    tronçons suspects d'une étape « ok », pas seulement son total.
+    **Un point corrigé rouvre les rejets de ses voisins** : un homonyme
+    (Épinay-sous-Sénart pour Épinay-sur-Orge, 1958/24) avait fait rejeter
+    Bièvres, juste, par la recherche bornée ; après la correction, relancer
+    le géocodage des voisins rejetés (audit Mireille du 04/12/2026).
 25. **Le départ (km 0) n'est jamais contrôlé : le vérifier à la main.**
     `check-itineraries --legs` ne mesure pas le premier tronçon (départ
     fictif, zone neutralisée) et le géocodeur laisse 10 km de marge au
