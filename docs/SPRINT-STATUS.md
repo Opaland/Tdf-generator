@@ -410,6 +410,11 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 04/12 : **1958 verte** à la tentative 1/10 (14 bloquants de
+      l'audit corrigés ; écarts restants en issue #754 ; règle 4 précisée
+      étendue à 1958) ; règle 4 précisée sur 1981 en PR séparée. Édition
+      prévue le 05/12 : **1957**, tentative 1/10 (source
+      `1957_1966/1957/`) ; règle 4 : 1982.
     - État au 03/12 : **1959 verte** à la tentative 1/10 (12 bloquants de
       l'audit corrigés ; écarts restants en issue #713 ; règle 4 précisée
       étendue à 1959) ; règle 4 précisée sur 1980 en PR séparée. Édition
@@ -2231,6 +2236,35 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [x] Édition 1958 (routine quotidienne du 04/12/2026, tentative 1/10) :
+  aucune étape de 1958 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1958/58_<N>.jpg`) ; 24 fichiers, un par
+  étape (`58_N` = étape N, 1 à 24), md5 distincts ; même modèle que 1959
+  (468 px de large, km en italique sous l'axe), sauf 8 (contre-la-montre de
+  Châteaulin) et 18 (contre-la-montre du Mont Ventoux), d'un autre modèle :
+  axe gradué au km, aucun km imprimé sous les noms ; 23 (contre-la-montre
+  Besançon → Dijon) à 375 px.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1959 ; la
+  règle 4 précisée ne s'étend à 1958 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; les noms de 8 et 18 restent
+  non placés (profil sans km sous les noms), départs et arrivées placés ;
+  clés d'étape vérifiées contre `stage_towns.json` (24 étapes numérotées de
+  1 à 24) ; source_url vérifiée contre l'image transcrite (md5) ; contrôle
+  BRouter public, 0 tronçon en voiture, cause notée pour chaque étape hors
+  tolérance ; `npm test` lancé dans le worktree avant chaque commit ; audit
+  Mireille avant la PR, écarts restants en issue.
+  Fait : 24 étapes, 629 points dont 348 placés. Règle 4 précisée étendue à
+  1958 (2 km imprimés multiples de 10 sur 268, 57 multiples de 5 ; seuil de
+  0,5 km inclusif) ; noms de 8 et 18 non placés. Contrôle BRouter, 0
+  tronçon en voiture : 15 étapes dans la tolérance, 7 hors tolérance (1, 2,
+  3, 6, 15, 20, 23) avec leur cause notée, 2 non contrôlables (8, 18).
+  Audit Mireille : 14 bloquants corrigés (Épinay-sur-Orge et non
+  Épinay-sous-Sénart, Bièvres placé ensuite ; Montfort, Berck et Lamballe
+  aux mairies ; Béliet au village ; col de Foreyssasse et Izoard placés ;
+  Ossun, Aucun, Damville et Louvain retirés ; Pinsaguel au km 165 ; arrivée
+  de 3 et départ de 4 au Tréport et non à Mers-les-Bains ; causes de 1,
+  10, 19, 20 et 23 réécrites) ; compensation et rejets en chaîne ajoutés à
+  la règle 24 ; restes en issue #754.
 - [x] Édition 1959 (routine quotidienne du 03/12/2026, tentative 1/10) :
   aucune étape de 1959 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1959/59_<N>.jpg`) ; 22 fichiers, un par
