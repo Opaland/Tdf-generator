@@ -73,7 +73,10 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
       else {
         const ok = Math.abs(c.delta_pct) <= c.tolerance_pct;
         if (c.car_legs > 0) ajoute('voiture', id, `${c.car_legs} tronçon(s) en voiture, ${c.delta_pct} %`);
-        if (c.backtracks > 0) ajoute(ok ? 'okAllerRetour' : 'allerRetour', id, `${c.backtracks} aller-retour, ${c.delta_pct} %`);
+        // Une étape dont la note dit déjà ce que vaut l'écart sans l'aller-retour
+        // (règle 24) est traitée : seule celle qui ne le dit pas est signalée.
+        const r24 = /règle 24|probant|sans (lui|cet aller-retour|l'aller-retour|ces allers-retours)/i.test(etape.note || '');
+        if (c.backtracks > 0 && !(ok && r24)) ajoute(ok ? 'okAllerRetour' : 'allerRetour', id, `${c.backtracks} aller-retour, ${c.delta_pct} %`);
         if (!ok && !/tolérance|écart|%/.test(etape.note || '')) ajoute('horsSansNote', id, `${c.delta_pct} %`);
       }
       let prec = null;
@@ -95,7 +98,9 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         const bouts = [['départ', towns[0], ancre.start], ['arrivée', towns[towns.length - 1], ancre.finish]];
         for (const [role, t, ref] of bouts) {
           if (!t || !placed(t) || !ref || !placed(ref)) continue;
-          if (/règle 2[25]|départ réel|départ fictif|circuit/i.test(`${t.note || ''} ${t.label}`)) continue;
+          // Départ réel noté, ou lieu imprimé posé à dessein (« arrivée placée
+          // au sommet », « départ au stade », point repris d'une autre édition).
+          if (/règle 2[25]|départ réel|départ fictif|circuit|arrivée placée|départ placé|(arrivée|départ) (au|à la|à l')|point de \d{4}\//i.test(`${t.note || ''} ${t.label}`)) continue;
           const d = distKm(t, ref);
           if (d <= ANCRE_KM) continue;
           // Lieu imprimé plus précis que la ville de l'ancre (« Paris

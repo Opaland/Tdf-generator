@@ -148,3 +148,11 @@ test('sources et --lister : clé hors motif refusée, édition sans étape refus
   assert.throws(() => sources({ editions: { 1958: { stages: { '1/../x': { source_url: 'https://www.ledicodutour.com/a.jpg' } } } } }, '1958', []), /clé d'étape invalide/);
   await assert.rejects(main(['--lister', '1958'], { donnees: { editions: {} } }), /aucune étape/);
 });
+
+test('fold : abréviations des profils dépliées, numéros de route collés', () => {
+  assert.strictEqual(fold('ST-MAURICE'), fold('Saint-Maurice'));
+  assert.strictEqual(fold('Ste-Colombe'), fold('Sainte-Colombe'));
+  assert.strictEqual(fold('N.-D.-DE-COURSON'), fold('Notre-Dame-de-Courson'));
+  assert.strictEqual(fold('Car. N117/D120'), fold('Carrefour N 117-D 120'));
+  assert.notStrictEqual(fold('Stavelot'), fold('Saint avelot'));
+});

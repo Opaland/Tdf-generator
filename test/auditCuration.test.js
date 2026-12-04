@@ -19,6 +19,8 @@ test('auditer : voiture, ok avec aller-retour, hors tolérance sans cause, étap
   const { compte, constats } = auditer(doc({
     1: { towns, route_check: controle(1, { car_legs: 2 }) },
     2: { towns, route_check: controle(-2, { backtracks: 1 }) },
+    // « ok » avec aller-retour, mais la note dit ce qu'il vaut sans (règle 24) : traité.
+    6: { towns, route_check: controle(-1, { backtracks: 1 }), note: 'Règle 24 : sans lui, vers −1,8 %.' },
     3: { towns, route_check: controle(8, { backtracks: 1 }), note: 'Hors tolérance (+8 %) : cause écrite' },
     4: { towns, route_check: controle(-9) },
     5: { towns },
@@ -63,6 +65,7 @@ test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus p
           { number: 1, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Paris', ...nord(10) } },
           { number: 2, start: { label: 'Bourg', ...nord(0) }, finish: { label: 'Cité', ...nord(10) } },
           { number: 3, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Paris', ...nord(10) } },
+          { number: 4, start: { label: 'Ville', ...nord(0) }, finish: { label: 'Bourg', ...nord(10) } },
         ],
       },
     },
@@ -74,6 +77,8 @@ test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus p
     2: { towns: towns({ label: 'Bourg', km: 0, ...nord(-6), note: 'départ réel hors de la ville (règle 25)' }, { label: 'Cité (arrivée)', km: 20, ...nord(14) }), route_check: controle(0) },
     // Lieu plus précis, mais à 12 km : signalé quand même.
     3: { towns: towns({ label: 'Ville', km: 0, ...nord(0) }, { label: 'Paris Orly', km: 20, ...nord(22) }), route_check: controle(0) },
+    // Arrivée posée à dessein au lieu imprimé (« arrivée placée au sommet ») : ignorée.
+    4: { towns: towns({ label: 'Ville', km: 0, ...nord(0) }, { label: 'Station', km: 20, ...nord(22), note: 'arrivée placée au sommet de la station' }), route_check: controle(0) },
   }), st, 2000, 2000);
   const ancres = constats.filter((c) => c.regle === 'ancre').map((c) => `${c.etape} ${c.message.split(' à ')[0]}`);
   assert.deepStrictEqual(ancres, ['2000/1 départ Ville', '2000/2 arrivée Cité (arrivée)', '2000/3 arrivée Paris Orly']);
