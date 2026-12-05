@@ -2248,6 +2248,24 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [ ] Édition 1957 (routine quotidienne du 05/12/2026, tentative 1/10) :
+  aucune étape de 1957 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1957_1966/1957/57_<N>.jpg`) ; 22 fichiers, md5
+  distincts ; `57_N` = étape N sauf `57_3` = 3b (Caen → Rouen) et `57_15` =
+  15a (Perpignan → Barcelone) ; 3a (circuit de la Prairie, Caen) et 15b
+  (circuit de Montjuïc) sans profil, non transcrites ; même modèle que 1958
+  (468 px de large, km en italique sous l'axe ; 20, contre-la-montre
+  Bordeaux → Libourne, à 375 px).
+  Critères d'acceptation (déclarés avant les données) : ceux de 1958 ; la
+  règle 4 précisée ne s'étend à 1957 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; clés d'étape vérifiées
+  contre `stage_towns.json` (3b et 15a) ; source_url vérifiée contre l'image
+  transcrite (md5) ; double lecture de Claude (lancement 47368549732, issue
+  #759) confrontée aux transcriptions des agents, chaque désaccord tranché sur
+  l'image ; contrôle BRouter public, 0 tronçon en voiture, cause notée pour
+  chaque étape hors tolérance ; `node scripts/audit-curation.js 1957 --alti`
+  tranché ; `npm test` avant chaque commit ; audit Mireille avant la PR,
+  écarts restants en issue.
 - [x] Édition 1958 (routine quotidienne du 04/12/2026, tentative 1/10) :
   aucune étape de 1958 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1958/58_<N>.jpg`) ; 24 fichiers, un par
