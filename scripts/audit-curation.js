@@ -42,6 +42,9 @@ const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|candidat|ne c
 const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
 const distKm = (a, b) => haversine(a, b) / 1000;
 
+// « départ réel … non situé », « … n'est pas situé », « non située (règle 25) ».
+const DEPART_NON_SITUE = /départ réel[^.;]*(non située?|n['’]est pas située?)|non située? \(règle 25\)/i;
+
 /** Altitude imprimée lue dans la note (« 1569 m imprimés »), sinon null. */
 function altitudeImprimee(note) {
   const m = String(note || '').match(/(?:^|; )(\d[\d   ]*(?:[.,]\d+)?) m imprimés/);
@@ -130,10 +133,13 @@ function pointsAvecAltitude(itineraires, de, a) {
   for (const annee of Object.keys(itineraires.editions || {}).sort()) {
     if (annee < String(de) || annee > String(a)) continue;
     for (const [cle, etape] of Object.entries(itineraires.editions[annee].stages || {})) {
-      for (const t of etape.towns || []) {
+      (etape.towns || []).forEach((t, i) => {
         const imp = altitudeImprimee(t.note);
-        if (placed(t) && imp != null) pts.push({ etape: `${annee}/${cle}`, label: t.label, km: t.km, lat: t.lat, lon: t.lon, imp, note: t.note || '' });
-      }
+        // Un point rattaché (geocodeAs) est posé sur un autre lieu que celui
+        // imprimé : son altitude ne dit rien du lieu (1997/17, issue #789).
+        if (!placed(t) || imp == null || t.geocodeAs) return;
+        pts.push({ etape: `${annee}/${cle}`, label: t.label, km: t.km, lat: t.lat, lon: t.lon, imp, note: t.note || '', depart: i === 0, noteEtape: etape.note || '' });
+      });
     }
   }
   return pts;
@@ -157,6 +163,10 @@ async function auditerAltitudes(points, mnt) {
     const ecart = Math.round(z - p.imp);
     if (Math.abs(ecart) <= ALTI_ECART_M) continue;
     if (/MNT|relief|source dévie|au-dessus/.test(p.note)) continue;
+    // Départ resté au centre de la ville, départ réel écrit non situé dans la
+    // note du point ou de l'étape (règle 25) : l'altitude imprimée est celle
+    // du départ réel, l'écart est déjà expliqué (issue #789).
+    if (p.depart && DEPART_NON_SITUE.test(`${p.note} ${p.noteEtape || ''}`)) continue;
     constats.push({ regle: 'altitude', etape: p.etape, message: `km ${p.km} ${p.label} : ${p.imp} m imprimés, ${Math.round(z)} m au MNT (${ecart > 0 ? '+' : ''}${ecart})` });
   }
   return { constats, nonVerifies };

@@ -4902,7 +4902,15 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   #786 : 7 départs réels notés), #764 (PR #790 : 40 points placés, 70
   motifs tirés d'une recherche journalisée, audit Mireille corrigé, 1996/14
   rentre dans la tolérance) ; reste #789 (13 écarts d'altitude), repris par
-  la routine de curation (étape 3 ter).
+  la routine de curation (étape 3 ter). Lot 1 de #789 (05/12) : les dix
+  départs relevés ont déjà leur départ réel noté non situé (règle 25) dans
+  la note du point ou de l'étape, et le point rattaché de Develier
+  (`geocodeAs`) n'est pas posé sur la côte : le témoin ne lisait ni l'une
+  ni l'autre. Critères : le témoin ignore un départ (premier point) dont la
+  note du point ou de l'étape écrit le départ réel non situé, et un point
+  rattaché ; un point intermédiaire reste signalé même avec cette note ;
+  test discriminant ; `--alti` sur 1990-2025 ne relève plus que La
+  Roche-sur-Foron (2018/10) et Cherbourg-en-Cotentin (2016/2).
 - [x] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
   Claude par la passerelle (`pipeline/claude.js`) depuis une Action manuelle,
   lançable par l'agent (`gh api … dispatches`), plafond par lancement, essai
