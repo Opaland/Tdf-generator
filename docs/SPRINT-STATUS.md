@@ -2124,7 +2124,16 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+  - 1982 (05/12) : 45 noms repris, colonnes remesurées au zoom ; 23 sur
+    leur graduation (19 placés, dont La Giettaz au bourg pour lever un
+    aller-retour de 2,7 km ; 4 côtes et carrefours non localisés, motif
+    écrit) ; 22 restent non placés avec leur mesure, dont les 5 noms des
+    contre-la-montre 14 et 19, gradués tous les 2 km (la règle ne compte
+    que les graduations de 5 km, non étendue par analogie : proposition en
+    issue RAF), Bordeaux (entrée), Givet et la Côte de la Paquelais. 1982/4
+    se resserre (−6,4 % → −5,6 %) ; 1982/11 sort de la tolérance (+3,3 % →
+    +10,0 %, cause non établie, notée). 0 tronçon en voiture.
   - 1981 (04/12) : 31 noms repris, colonnes remesurées au zoom ; 18 sur
     leur graduation (12 placés, dont Le Fayet au hameau de Valencin et
     Courcouronnes au quartier historique ; Zolder Circuit et 5 carrefours
