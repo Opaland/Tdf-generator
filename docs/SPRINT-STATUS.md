@@ -4907,8 +4907,11 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   la note du point ou de l'étape, et le point rattaché de Develier
   (`geocodeAs`) n'est pas posé sur la côte : le témoin ne lisait ni l'une
   ni l'autre. Critères : le témoin ignore un départ (premier point) dont la
-  note du point ou de l'étape écrit le départ réel non situé, et un point
-  rattaché ; un point intermédiaire reste signalé même avec cette note ;
+  note du point écrit le départ réel non situé, ou dont la phrase « Départ »
+  de la note d'étape le dit en chiffrant l'altitude (la phrase standard de
+  la règle 25 ne parle que de distance), et un point rattaché hors ville
+  (un lieu « cherché sous » un autre nom reste contrôlé) ; un point
+  intermédiaire reste signalé même avec cette note ;
   test discriminant ; `--alti` sur 1990-2025 ne relève plus que La
   Roche-sur-Foron (2018/10) et Cherbourg-en-Cotentin (2016/2).
 - [x] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
