@@ -132,6 +132,36 @@ test('auditerAltitudes : écart de plus de 100 m signalé, hors couverture et no
   ]);
 });
 
+test('auditerAltitudes : départ réel non situé dont l’altitude est expliquée, et point rattaché, ignorés (issue #789, PR #794)', async () => {
+  const etape = (note, town) => ({ note, towns: [town] });
+  const d = doc({
+    // Phrase d'étape qui chiffre l'altitude du départ : ignoré.
+    1: etape('Départ : km 0 imprimé à 141 m, centre à 15 m au MNT : départ réel hors du centre, non situé (règle 25).', { label: 'Chiffré', km: 0, ...nord(0), note: '200 m imprimés' }),
+    // Phrase d'étape standard (distance seule) : toujours contrôlé.
+    2: etape('Départ : A → B 14,2 km à vol d’oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25).', { label: 'Distance', km: 0, ...nord(10), note: '200 m imprimés' }),
+    // « à revoir » : jamais tranché.
+    3: etape('Départ : 450 m au MNT, km du profil ou premier point à revoir, non situé (règle 25).', { label: 'Revoir', km: 0, ...nord(20), note: '200 m imprimés' }),
+    // Note du point seule, deux formes.
+    4: etape('', { label: 'Rampe', km: 0, ...nord(30), note: '579 m imprimés ; la rampe de départ est en contrebas, non située (règle 25)' }),
+    5: etape('', { label: 'Mairie', km: 0, ...nord(40), note: '648 m imprimés ; départ à la mairie, le départ réel imprimé à 648 m n’est pas situé' }),
+    6: {
+      note: '',
+      towns: [
+        { label: 'Départ', km: 0, ...nord(50), note: '100 m imprimés' },
+        // Même note qu'un départ, mais point intermédiaire : contrôlé.
+        { label: 'Haut', km: 5, ...nord(55), note: '200 m imprimés ; départ réel non situé' },
+        { label: 'Rattaché', km: 8, ...nord(58), kind: 'col', note: '875 m imprimés ; rattachée au village', geocodeAs: 'Village' },
+        { label: 'Ville', km: 9, ...nord(59), kind: 'ville', note: '170 m imprimés', geocodeAs: 'Ville, Seine-Maritime' },
+        { label: 'Cherché', km: 10, ...nord(60), kind: 'col', note: '1161 m imprimés ; cherché sous Col de la République', geocodeAs: 'Col de la République' },
+      ],
+    },
+  });
+  const pts = pointsAvecAltitude(d, 2000, 2000);
+  assert.ok(!pts.some((p) => p.label === 'Rattaché'));
+  const { constats: res } = await auditerAltitudes(pts, async (p) => (p.label === 'Départ' ? p.imp : p.imp + 450));
+  assert.deepStrictEqual(res.map((r) => r.message.split(' :')[0]), ['km 0 Distance', 'km 0 Revoir', 'km 5 Haut', 'km 9 Ville', 'km 10 Cherché']);
+});
+
 test('altitudeValide : 0 exact et sentinelle hors couverture écartés, vraie valeur gardée', () => {
   assert.strictEqual(altitudeValide(0), null);
   assert.strictEqual(altitudeValide(-99999), null);
