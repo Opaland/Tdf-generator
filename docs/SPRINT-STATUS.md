@@ -2124,7 +2124,22 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+  - 1982 (05/12) : 45 noms repris, colonnes remesurées au zoom ; après
+    l'audit Mireille, 21 sur leur graduation (17 placés, dont La Giettaz
+    au bourg pour lever un aller-retour de 2,7 km, la côte de Saint-Laurent
+    au haut de sa voie et le carrefour N446/D117 au croisement BD TOPO ; 4
+    côtes non localisées, motif écrit) ; 24 restent non placés avec leur
+    mesure : Cast et Tencin (colonne à plus de 0,5 km selon la mesure au
+    zoom), Castelsarrasin (sur sa graduation mais à 3,5 km de Saint-Aignan
+    pour 2,5, règle 7), les 5 noms des contre-la-montre 14 et 19 gradués
+    tous les 2 km (la règle ne compte que les graduations de 5 km, non
+    étendue par analogie : proposition en issue RAF), Bordeaux (entrée),
+    Givet, la Côte de la Paquelais et 11 noms loin de toute graduation.
+    1982/4 se resserre (−6,4 % → −5,6 %), 1982/21 aussi (−11,3 % → −10,1 %) ;
+    1982/11 sort de la tolérance (+3,3 % → +6,8 %) : l'ancien « ok »
+    compensait l'excès Saint-Aignan → Moissac par un raccourci que Fourquet
+    corrige (règle 24). 0 tronçon en voiture.
   - 1981 (04/12) : 31 noms repris, colonnes remesurées au zoom ; 18 sur
     leur graduation (12 placés, dont Le Fayet au hameau de Valencin et
     Courcouronnes au quartier historique ; Zolder Circuit et 5 carrefours
