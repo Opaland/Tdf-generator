@@ -314,6 +314,20 @@ const MIGRATIONS = [
       }
     },
   },
+  {
+    version: 11,
+    description: 'récits des étapes de l’utilisateur rédigés par Claude, avec l’empreinte de leurs faits (issue #682)',
+    up(database) {
+      database.exec(`CREATE TABLE IF NOT EXISTS user_stage_narratives (
+        stage_id INTEGER PRIMARY KEY REFERENCES stages(id) ON DELETE CASCADE,
+        facts_hash TEXT NOT NULL,
+        text TEXT NOT NULL,
+        model TEXT,
+        cost_usd REAL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )`);
+    },
+  },
 ];
 const SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version;
 

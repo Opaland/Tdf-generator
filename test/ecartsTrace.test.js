@@ -148,6 +148,9 @@ test('route : interrupteur posé → 503 sans appel, et état faux', async () =>
     client = fauxClient([]);
     assert.deepStrictEqual(await (await fetch(`${base}/api/claude/etat`)).json(), { disponible: false });
     assert.strictEqual((await post('/api/stages/1/ecarts/2')).status, 503);
+    // Sans clé, une entrée invalide reste un 400 (ordre de B1, revue du 07/12).
+    assert.strictEqual((await post('/api/stages/abc/ecarts/2')).status, 400);
+    assert.strictEqual((await post('/api/stages/1/ecarts/1')).status, 400);
     assert.strictEqual(client.calls.length, 0);
   } finally { delete env.ETAPEFORGE_CLAUDE_COUPE; }
 });
@@ -208,5 +211,5 @@ test('route : un registre de dépense qui casse au débit ne fait pas tomber le 
 
 test('serveur : la route n’est pas montée sur un serveur public à comptes', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'backend', 'server.js'), 'utf8');
-  assert.match(src, /if \(!AUTH_REQUIRED\) require\('\.\/routes\/ecarts'\)\(app\);/);
+  assert.match(src, /if \(!AUTH_REQUIRED\) \{[^}]*require\('\.\/routes\/ecarts'\)\(app, \{ socle \}\);[^}]*require\('\.\/routes\/recitPerso'\)\(app, \{ socle \}\);/);
 });

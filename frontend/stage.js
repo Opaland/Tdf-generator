@@ -60,7 +60,7 @@ async function poll() {
   } catch (err) { pollRetryAfterNetworkError(err); return; }
   poll.failures = 0;
   const st = full.stage;
-  if (st.state === 'done') { FULL = full; renderFiche(); loadSimilarStages(); loadRecit(); return; }
+  if (st.state === 'done') { FULL = full; renderFiche(); loadSimilarStages(); loadRecit(); loadRecitPerso(); return; }
   if (st.state === 'error') {
     document.getElementById('pg-title').textContent = 'Échec de la génération';
     document.getElementById('pg-detail').textContent = st.error || 'erreur inconnue';
@@ -786,6 +786,56 @@ async function loadRecit() {
   } catch {
     // Non essentiel : la fiche reste complète sans le récit.
   }
+}
+
+/** Paragraphes d'un texte de modèle, posés en textContent (jamais d'HTML). */
+function poserParagraphes(box, texte) {
+  box.textContent = '';
+  for (const para of String(texte).split(/\n\s*\n/)) {
+    if (!para.trim()) continue;
+    const p = document.createElement('p');
+    p.textContent = para.trim();
+    box.appendChild(p);
+  }
+}
+
+// Récit de mon étape (issue #682) : éditeur local seulement, étape de
+// l'utilisateur seulement ; le bouton n'apparaît que si l'éditeur a une clé.
+async function loadRecitPerso() {
+  if (window.EF_STATIC) return;
+  let etat;
+  try { etat = await EF.api(`/api/stages/${stageId}/recit-perso`); } catch { return; }
+  if (!etat || !etat.eligible) return;
+  const section = document.getElementById('recit-perso-section');
+  const box = document.getElementById('recit-perso-text');
+  const meta = document.getElementById('recit-perso-meta');
+  const action = document.getElementById('recit-perso-action');
+  const btn = document.getElementById('btn-recit-perso');
+  if (etat.recit) {
+    poserParagraphes(box, etat.recit.texte);
+    meta.textContent = `Rédigé par Claude (${etat.recit.model || 'modèle inconnu'}) à partir des faits de l’étape générée ; contrôle automatique des nombres et des noms.`;
+  } else if (etat.perime) {
+    meta.textContent = 'L’étape a changé depuis le dernier récit : il n’est plus affiché.';
+  }
+  if (!etat.recit && !etat.perime && !etat.disponible) return;
+  section.hidden = false;
+  if (!etat.disponible) return;
+  action.hidden = false;
+  btn.textContent = etat.recit ? 'Rédiger à nouveau' : 'Rédiger le récit';
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    meta.textContent = 'Rédaction en cours…';
+    try {
+      const r = await EF.api(`/api/stages/${stageId}/recit-perso`, { method: 'POST', timeoutMs: 180000 });
+      poserParagraphes(box, r.texte);
+      meta.textContent = `Rédigé par Claude (${r.model || 'modèle inconnu'}) à partir des faits de l’étape générée ; contrôle automatique des nombres et des noms.`;
+      btn.textContent = 'Rédiger à nouveau';
+    } catch (e) {
+      meta.textContent = `Récit impossible : ${e.message || e}`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
 }
 
 async function loadSimilarStages() {

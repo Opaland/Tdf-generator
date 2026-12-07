@@ -59,8 +59,11 @@ module.exports = function register(app) {
   // référence /api/profile) : sur une nouvelle instance, la FC max est à
   // ressaisir — la fiche la redemande d'elle-même.
   // `gear` avant `stages` : stages.gear_id y fait référence (migration 7) ;
-  // la suppression parcourt la liste à l'envers.
-  const BACKUP_TABLES = ['editions', 'gear', 'stages', 'waypoints', 'tracks', 'elevation_samples', 'climbs', 'descents', 'km_analysis'];
+  // la suppression parcourt la liste à l'envers. `user_stage_narratives`
+  // (récits payés de l'utilisateur, #682) après `stages`, qu'elle référence :
+  // sans elle, une restauration JSON les supprimait en cascade sans les
+  // réimporter (relecture adverse).
+  const BACKUP_TABLES = ['editions', 'gear', 'stages', 'user_stage_narratives', 'waypoints', 'tracks', 'elevation_samples', 'climbs', 'descents', 'km_analysis'];
 
   // Règles des routes d'écriture (revue globale du 19/10/2026) appliquées à
   // la sauvegarde réimportée, sans refuser ce que l'appli a elle-même pu
