@@ -410,6 +410,12 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 07/12, second lancement (demande de Cédric) : **1956 non
+      commencée**, ledicodutour.com répond 403 à toute requête, même aux
+      images déjà transcrites (issue #802) ; la règle 4 sur 1983 attend
+      aussi l'accès. Lot de reprise du jour : non placés sans motif de 1958
+      et 1964 (RAF #801, 37 points : 2 placés, 35 motifs journalisés).
+      Édition prévue : **1956**, tentative 1/10, dès que la source répond.
     - État au 07/12 : **1957 verte** à la tentative 2/10 (tentative 1/10
       du 05/12 interrompue avant la PR, session coupée le 05-06/12 ; 8
       bloquants de l'audit Mireille corrigés, écarts restants en issue
