@@ -110,9 +110,14 @@ require('./routes/climbs')(app);
 require('./routes/editions')(app);
 require('./routes/search')(app);
 require('./routes/recits')(app);
-// Explication des écarts par Claude (issue #681) : éditeur local seulement,
-// jamais sur un serveur public à comptes (la clé serait celle de l'hôte).
-if (!AUTH_REQUIRED) require('./routes/ecarts')(app);
+// Usages B de Claude (écarts #681, récit de mon étape #682) : éditeur local
+// seulement, jamais sur un serveur public à comptes (la clé serait celle de
+// l'hôte). Socle unique : une seule Garde, un seul plafond par jour.
+if (!AUTH_REQUIRED) {
+  const socle = require('./claudeLocal').creerSocle();
+  require('./routes/ecarts')(app, { socle });
+  require('./routes/recitPerso')(app, { socle });
+}
 require('./routes/itineraries')(app);
 require('./routes/exports')(app);
 

@@ -4495,6 +4495,20 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     texte posé en `textContent`. README : l'option et son coût. Tests avec
     le double fauxClaude ; relecture adverse sécurité (fuite de clé,
     injection par un nom de trace).
+  - [ ] 41.9q Récit de mon étape, éditeur local (issue #682, usage B2).
+    Critères (déclarés le 07/12/2026, avant le code) : socle B factorisé
+    dans `backend/claudeLocal.js` (une Garde pour toutes les routes B,
+    boucle locale, page de l'éditeur, débit même en échec), B1 le
+    réutilise sans changer de comportement ; `pipeline/recitPerso.js`
+    tire les faits de l'étape générée de l'utilisateur seulement (pas
+    d'une étape historique importée) : départ, arrivée, villes avec leur
+    km, cols détectés avec km du sommet, altitude et catégorie, distance ;
+    vérification de `recits.verifyNarrative` ; récit stocké en base
+    (migration, table dédiée) avec l'empreinte des faits, rendu seulement
+    si l'empreinte égale celle des faits actuels ; `GET` sans clé (lecture
+    seule), `POST` par le socle ; fiche d'étape : bouton « Rédiger le
+    récit » affiché seulement si disponible, texte en `textContent`.
+    Tests avec le double fauxClaude ; relecture adverse.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

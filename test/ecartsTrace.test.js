@@ -208,5 +208,5 @@ test('route : un registre de dépense qui casse au débit ne fait pas tomber le 
 
 test('serveur : la route n’est pas montée sur un serveur public à comptes', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'backend', 'server.js'), 'utf8');
-  assert.match(src, /if \(!AUTH_REQUIRED\) require\('\.\/routes\/ecarts'\)\(app\);/);
+  assert.match(src, /if \(!AUTH_REQUIRED\) \{[^}]*require\('\.\/routes\/ecarts'\)\(app, \{ socle \}\);[^}]*require\('\.\/routes\/recitPerso'\)\(app, \{ socle \}\);/);
 });
