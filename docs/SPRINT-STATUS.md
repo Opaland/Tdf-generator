@@ -2124,7 +2124,22 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [ ] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+  - 1982 (05/12) : 45 noms repris, colonnes remesurées au zoom ; après
+    l'audit Mireille, 21 sur leur graduation (17 placés, dont La Giettaz
+    au bourg pour lever un aller-retour de 2,7 km, la côte de Saint-Laurent
+    au haut de sa voie et le carrefour N446/D117 au croisement BD TOPO ; 4
+    côtes non localisées, motif écrit) ; 24 restent non placés avec leur
+    mesure : Cast et Tencin (colonne à plus de 0,5 km selon la mesure au
+    zoom), Castelsarrasin (sur sa graduation mais à 3,5 km de Saint-Aignan
+    pour 2,5, règle 7), les 5 noms des contre-la-montre 14 et 19 gradués
+    tous les 2 km (la règle ne compte que les graduations de 5 km, non
+    étendue par analogie : proposition en issue RAF), Bordeaux (entrée),
+    Givet, la Côte de la Paquelais et 11 noms loin de toute graduation.
+    1982/4 se resserre (−6,4 % → −5,6 %), 1982/21 aussi (−11,3 % → −10,1 %) ;
+    1982/11 sort de la tolérance (+3,3 % → +6,8 %) : l'ancien « ok »
+    compensait l'excès Saint-Aignan → Moissac par un raccourci que Fourquet
+    corrige (règle 24). 0 tronçon en voiture.
   - 1981 (04/12) : 31 noms repris, colonnes remesurées au zoom ; 18 sur
     leur graduation (12 placés, dont Le Fayet au hameau de Valencin et
     Courcouronnes au quartier historique ; Zolder Circuit et 5 carrefours
@@ -4905,7 +4920,18 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   #786 : 7 départs réels notés), #764 (PR #790 : 40 points placés, 70
   motifs tirés d'une recherche journalisée, audit Mireille corrigé, 1996/14
   rentre dans la tolérance) ; reste #789 (13 écarts d'altitude), repris par
-  la routine de curation (étape 3 ter).
+  la routine de curation (étape 3 ter). Lot 1 de #789 (05/12) : les dix
+  départs relevés ont déjà leur départ réel noté non situé (règle 25) dans
+  la note du point ou de l'étape, et le point rattaché de Develier
+  (`geocodeAs`) n'est pas posé sur la côte : le témoin ne lisait ni l'une
+  ni l'autre. Critères : le témoin ignore un départ (premier point) dont la
+  note du point écrit le départ réel non situé, ou dont la phrase « Départ »
+  de la note d'étape le dit en chiffrant l'altitude (la phrase standard de
+  la règle 25 ne parle que de distance), et un point rattaché hors ville
+  (un lieu « cherché sous » un autre nom reste contrôlé) ; un point
+  intermédiaire reste signalé même avec cette note ;
+  test discriminant ; `--alti` sur 1990-2025 ne relève plus que La
+  Roche-sur-Foron (2018/10) et Cherbourg-en-Cotentin (2016/2).
 - [x] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
   Claude par la passerelle (`pipeline/claude.js`) depuis une Action manuelle,
   lançable par l'agent (`gh api … dispatches`), plafond par lancement, essai
