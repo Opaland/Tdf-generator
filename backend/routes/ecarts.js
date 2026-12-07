@@ -23,10 +23,16 @@ function estBoucleLocale(adresse) {
   return typeof adresse === 'string' && /^(127\.\d+\.\d+\.\d+|::1|::ffff:127\.\d+\.\d+\.\d+)$/.test(adresse);
 }
 
+const HOTE_LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])(:\d+)?$/i;
+
 /** Requête venue de la page de l'éditeur : origine absente ou égale à
  * l'hôte, et corps déclaré JSON (une page tierce ne peut poser ce type sans
  * prévol CORS, que le serveur ne lui accorde pas). */
 function memeOrigine(req) {
+  // Hôte local exigé : sans lui, une page dont le DNS bascule vers
+  // 127.0.0.1 (rebinding) serait de même origine que l'éditeur (revue de
+  // fin de routine du 07/12/2026).
+  if (!HOTE_LOCAL.test(String(req.get('Host') || ''))) return false;
   const origine = req.get('Origin');
   if (origine) {
     try {
@@ -99,8 +105,10 @@ function ecartsRoutes(app, o = {}) {
       else echec = httpError(502, 'appel à Claude en échec (clé, réseau ou service : voir le journal du serveur)');
     } finally {
       // Dépense réelle débitée même en échec ; la réservation est libérée.
-      // Un registre illisible ne fait pas tomber l'éditeur après la réponse
-      // (relecture adverse) : la Garde refusera les appels suivants.
+      // Un registre en échec ne fait pas tomber l'éditeur après la réponse
+      // (relecture adverse). Illisible, la Garde refusera les appels
+      // suivants ; impossible à écrire (disque plein), cette dépense est
+      // perdue pour le plafond du jour, et seul le journal le dit.
       try {
         garde.debiter(costUsd(model, usage) || 0, { prevision });
       } catch (e) {
@@ -114,3 +122,4 @@ function ecartsRoutes(app, o = {}) {
 
 module.exports = ecartsRoutes;
 module.exports.estBoucleLocale = estBoucleLocale;
+module.exports.HOTE_LOCAL = HOTE_LOCAL;
