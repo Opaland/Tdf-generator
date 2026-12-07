@@ -84,6 +84,7 @@ function ecartsFacts(trace, parcours) {
     trace: { nom: String(trace.stage.name || ''), distance_km: km(a), ...(dA != null ? { denivele_positif_m: dA } : {}) },
     parcours: { nom: String(parcours.stage.name || ''), distance_km: km(b), ...(dB != null ? { denivele_positif_m: dB } : {}) },
     difference_distance_km: arrondi(km(a) - km(b)),
+    sens_distance: km(a) > km(b) ? 'trace plus longue que le parcours' : km(a) < km(b) ? 'trace plus courte que le parcours' : 'même longueur',
     ...(dA != null && dB != null ? { difference_denivele_m: dA - dB } : {}),
     seuil_ecart_m: SEUIL_M,
     sorties_du_parcours: sorties.slice(0, SORTIES_MAX).map((t) => ({
@@ -104,6 +105,19 @@ Règles :
 - S'il n'y a aucune sortie, dis que la trace suit le parcours au seuil près.
 - 60 à 150 mots, texte brut, sans titre ni liste.`;
 
+/** Sens de l'écart de distance contredit par le texte (relecture adverse :
+ * la valeur absolue de la différence laissait passer « plus courte » pour
+ * une trace plus longue). */
+function sensContredit(text, facts) {
+  const d = facts.difference_distance_km;
+  const t = String(text).toLowerCase();
+  const courte = /plus courte|km de moins|moins long/.test(t);
+  const longue = /plus longue|km de plus|plus long\b/.test(t);
+  if (courte && !(d < 0)) return ['sens de l’écart de distance (la trace n’est pas plus courte)'];
+  if (longue && !(d > 0)) return ['sens de l’écart de distance (la trace n’est pas plus longue)'];
+  return [];
+}
+
 /** Faits vus par le vérificateur : le texte écrit « 300 m » (nature
  * altitude pour `verifier`) et « 6,2 km de moins » (valeur absolue) ; les
  * valeurs en mètres et les différences y sont donc ajoutées sous ces formes,
@@ -115,8 +129,9 @@ function faitsVerifies(facts) {
     if (Array.isArray(v)) return v.forEach((x) => visite(x, cle));
     if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => visite(x, k));
     if (typeof v !== 'number' || !Number.isFinite(v)) return;
-    if (/_m$/.test(cle)) metres.push(Math.abs(v));
-    if (/_km$/.test(cle)) kms.push(Math.abs(v));
+    // Valeur absolue pour les seules différences : le sens est vérifié à part.
+    if (/_m$/.test(cle)) metres.push(/^difference_/.test(cle) ? Math.abs(v) : v);
+    if (/^difference_.*_km$/.test(cle)) kms.push(Math.abs(v));
   };
   visite(facts, '');
   return { ...facts, verification_altitude_metres: metres, verification_distances_km: kms };
@@ -129,10 +144,11 @@ function requeteEcarts(facts, { model, effort = 'low' } = {}) {
     messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
     verifier: (text) => {
       const v = textes.verifier(text, vf);
-      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
+      const sens = sensContredit(text, facts);
+      return { ok: v.ok && !sens.length, ecarts: [...v.nombres, ...v.noms, ...sens] };
     },
     relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris l'explication entière sans eux, en respectant toutes les règles.`,
   };
 }
 
-module.exports = { faitsVerifies, SEUIL_M, LONGUEUR_MIN_KM, SYSTEM_ECARTS, ecartsFacts, requeteEcarts, distancePolyligne, denivele };
+module.exports = { sensContredit, faitsVerifies, SEUIL_M, LONGUEUR_MIN_KM, SYSTEM_ECARTS, ecartsFacts, requeteEcarts, distancePolyligne, denivele };

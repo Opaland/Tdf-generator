@@ -248,8 +248,11 @@ contre ces chiffres. Le bouton n'apparaît que si le serveur est lancé avec
 `ANTHROPIC_API_KEY` et `ETAPEFORGE_CLAUDE_REEL=1`. Coût : quelques centimes
 par explication, 0,50 $ au plus, 5 $ par jour au plus. La clé reste dans le
 serveur : elle n'est jamais envoyée au navigateur, ni journalisée, ni
-écrite. Sans clé, l'éditeur est inchangé. La route n'existe pas sur un
-serveur public à comptes (`ETAPEFORGE_PUBLIC=1`) ni sur le site statique.
+écrite. Sans clé, l'éditeur est inchangé. La route ne répond qu'à la
+machine où tourne l'éditeur (boucle locale) et à sa propre page : un poste
+du réseau local (kit Docker/Synology) ou une page d'un autre site ne peut
+pas dépenser votre clé. Elle n'existe pas sur un serveur public à comptes
+(`ETAPEFORGE_PUBLIC=1`) ni sur le site statique.
 
 En plus de la limite de dépense de la console Anthropic, le code impose
 d'autres protections :

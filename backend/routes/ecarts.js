@@ -17,6 +17,25 @@ const ID_RE = /^[1-9]\d{0,9}$/;
 /** Plafond de dépense d'une explication, en dollars. */
 const PLAFOND_USD = 0.5;
 
+/** Adresse de boucle locale : l'éditeur ne répond qu'à la machine où il
+ * tourne (un poste du réseau local ne dépense pas la clé de l'hôte). */
+function estBoucleLocale(adresse) {
+  return typeof adresse === 'string' && /^(127\.\d+\.\d+\.\d+|::1|::ffff:127\.\d+\.\d+\.\d+)$/.test(adresse);
+}
+
+/** Requête venue de la page de l'éditeur : origine absente ou égale à
+ * l'hôte, et corps déclaré JSON (une page tierce ne peut poser ce type sans
+ * prévol CORS, que le serveur ne lui accorde pas). */
+function memeOrigine(req) {
+  const origine = req.get('Origin');
+  if (origine) {
+    try {
+      if (new URL(origine).host !== req.get('Host')) return false;
+    } catch { return false; }
+  }
+  return req.is('application/json') === 'application/json';
+}
+
 function idDe(v, champ) {
   if (typeof v !== 'string' || !ID_RE.test(v)) throw httpError(400, `${champ} invalide`);
   return Number(v);
@@ -28,9 +47,10 @@ function idDe(v, champ) {
  * @param o.charger   (id) => étape complète (tests : sans base)
  * @param o.garde     Garde anti-abus (tests : en mémoire)
  */
-module.exports = function ecartsRoutes(app, o = {}) {
+function ecartsRoutes(app, o = {}) {
   const env = o.env || process.env;
   const dispo = () => (o.client ? env.ETAPEFORGE_CLAUDE_COUPE !== '1' : claude.disponible(env));
+  const adresse = o.adresse || ((req) => req.socket.remoteAddress);
   const client = o.client || (() => claude.clientReel({ env }));
   const charger = o.charger || ((id) => require('../../pipeline/generate').loadStageFull(id));
   const garde = o.garde || new claude.Garde({
@@ -38,9 +58,11 @@ module.exports = function ecartsRoutes(app, o = {}) {
   });
 
   // Un booléen seulement : ni la clé, ni sa forme, ni sa présence partielle.
-  app.get('/api/claude/etat', (req, res) => res.json({ disponible: dispo() }));
+  app.get('/api/claude/etat', (req, res) => res.json({ disponible: dispo() && estBoucleLocale(adresse(req)) }));
 
   app.post('/api/stages/:id/ecarts/:ref', wrap(async (req, res) => {
+    if (!estBoucleLocale(adresse(req))) throw httpError(403, 'explication réservée à l’éditeur local (même machine)');
+    if (!memeOrigine(req)) throw httpError(403, 'requête refusée : elle ne vient pas de la page de l’éditeur');
     const id = idDe(req.params.id, 'trace');
     const ref = idDe(req.params.ref, 'parcours');
     if (id === ref) throw httpError(400, 'la trace et le parcours doivent différer');
@@ -59,21 +81,36 @@ module.exports = function ecartsRoutes(app, o = {}) {
       throw httpError(e.status || 503, e.message);
     }
     let usage = { input_tokens: 0, output_tokens: 0 };
+    let resultat = null;
+    let echec = null;
     try {
       const r = await claude.rediger(client(), {
         ...d, cout: (u) => costUsd(model, u), budget: new claude.Budget(PLAFOND_USD),
       });
       usage = r.usage;
-      res.json({ texte: r.text, faits: facts, cout_usd: r.cost_usd });
+      resultat = { texte: r.text, faits: facts, cout_usd: r.cost_usd };
     } catch (e) {
       if (e.usage) usage = e.usage;
-      if (e.code === 'UNVERIFIED') throw httpError(502, 'explication non vérifiée contre les écarts calculés : réessayer plus tard');
-      if (e.code === 'REFUSAL') throw httpError(502, 'Claude a refusé de rédiger cette explication');
-      if (e.code === 'BUDGET') throw httpError(503, 'plafond de dépense de l’explication atteint');
-      throw httpError(502, 'appel à Claude en échec');
+      // Code seulement : le message d'une erreur du SDK n'est pas relayé.
+      console.error(`explication des écarts : échec ${e.code || e.status || 'inconnu'}`);
+      if (e.code === 'UNVERIFIED') echec = httpError(502, 'explication non vérifiée contre les écarts calculés : réessayer plus tard');
+      else if (e.code === 'REFUSAL') echec = httpError(502, 'Claude a refusé de rédiger cette explication');
+      else if (e.code === 'BUDGET') echec = httpError(503, 'plafond de dépense de l’explication atteint');
+      else echec = httpError(502, 'appel à Claude en échec (clé, réseau ou service : voir le journal du serveur)');
     } finally {
       // Dépense réelle débitée même en échec ; la réservation est libérée.
-      garde.debiter(costUsd(model, usage) || 0, { prevision });
+      // Un registre illisible ne fait pas tomber l'éditeur après la réponse
+      // (relecture adverse) : la Garde refusera les appels suivants.
+      try {
+        garde.debiter(costUsd(model, usage) || 0, { prevision });
+      } catch (e) {
+        console.error(`explication des écarts : dépense non enregistrée (${e.code || 'erreur'})`);
+      }
     }
+    if (echec) throw echec;
+    res.json(resultat);
   }));
-};
+}
+
+module.exports = ecartsRoutes;
+module.exports.estBoucleLocale = estBoucleLocale;
