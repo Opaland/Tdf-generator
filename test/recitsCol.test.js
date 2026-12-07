@@ -69,7 +69,13 @@ test('vérification : texte fidèle accepté ; nombre, nom, calcul ou massif inv
   const v = textes.verifier('Le Galibier, 2600 m, dans les Alpes, gravi par Pantani.', F);
   assert.ok(v.nombres.includes('2600 (alt)'));
   assert.ok(v.noms.includes('Alpes') && v.noms.includes('Pantani'));
-  assert.ok(!textes.verifier('Un passage tous les 2 ans.', F).ok, 'calcul');
+  // Un nombre absent des faits : « 2 » y entre dès qu'une décennie compte
+  // deux passages (1957 et 1959 pour le Galibier), le test ne doit pas
+  // dépendre des éditions transcrites.
+  const presents = new Set(JSON.stringify(F).match(/\d+/g));
+  let k = 2;
+  while (presents.has(String(k))) k++;
+  assert.ok(!textes.verifier(`Un passage tous les ${k} ans.`, F).ok, 'calcul');
   assert.ok(!textes.verifier('Il est franchi trente fois.', F).ok, 'nombre en lettres');
   assert.ok(!textes.verifier('Lors de la 5e étape.', F).ok, 'étape sans fait');
   // Ouvreurs de phrase courants acceptés (relecture adverse).
