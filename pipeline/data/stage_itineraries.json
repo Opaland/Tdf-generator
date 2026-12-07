@@ -6140,7 +6140,7 @@
        "label": "Groendael",
        "km": 5,
        "kind": "lieu-dit",
-       "note": "50 m imprimés ; imprimé « GROENDAEL » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Bruxelles (0) et Overyse (12) : aucun lieu de ce nom",
+       "note": "50 m imprimés ; imprimé « GROENDAEL » ; non placé : Groenendael existe, placé en 1964/4 et 1978/2 (50,768 ; 4,441), mais ne tient pas : 10,7 km de Bruxelles pour 5 au profil (6,6 km d’Overyse pour 7) ; km 0 vraisemblablement hors de la ville (règle 25) ou km à relire sur l’image (règles 21 et 23) (audit Mireille du 07/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -6157,8 +6157,11 @@
        "label": "Tombeck",
        "km": 16,
        "kind": "lieu-dit",
-       "note": "45 m imprimés ; imprimé « TOMBECK » ; km lu 16 (ou 18), tranché à l'échelle (mesuré ≈ 15,5-16) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Overyse (12) et Hamme-Mille (36) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "45 m imprimés ; imprimé « TOMBECK » ; km lu 16 (ou 18), tranché à l'échelle (mesuré ≈ 15,5-16) ; « Tombeek » (Nominatim place/village, Overijse), forme néerlandaise du nom imprimé (règle 21), 45,6 m pour 45 imprimés ; 2,9 km de Overyse (12) et 11,1 km de Hamme-Mille (36) à vol d’oiseau (audit Mireille du 07/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 50.75391,
+       "lon": 4.56741,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Wavre",
@@ -6291,7 +6294,7 @@
        "label": "Wolvenhoek",
        "km": 144.5,
        "kind": "lieu-dit",
-       "note": "90 m imprimés ; non placé : recherche bornée du 07/12/2026, issue #801, entre Voorde (134) et Baaigem (163) : « Wolvenhoek » (highway/unclassified) existe mais ne tient pas entre les voisins (12,4 km et 9,4 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
+       "note": "90 m imprimés ; non placé : seules deux voies (« Wolvenhoek », highway) portent ce nom : à Gand, 12,4 et 9,4 km à vol d’oiseau ; à Nieuwenhove, 5,2 km pour 10,5 mais 24 km pour 18,5 ; aucun lieu habité de ce nom ne tient (audit Mireille du 07/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -6329,7 +6332,7 @@
        "label": "Ster",
        "km": 177,
        "kind": "lieu-dit",
-       "note": "10 m imprimés ; non placé : recherche bornée du 07/12/2026, issue #801, entre Baaigem (163) et Gand (184) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« Noordelijke Leie », waterway/river ; « Oude Leie », waterway/river), aucun lieu du nom imprimé",
+       "note": "10 m imprimés ; non placé : seuls des cours d’eau du nom de la Leie tiennent ; le lieu-dit « De Sterre » (Gand, 51,026 ; 3,711, 10,3 m pour 10) tient (10,6 et 3,2 km) mais son nom diffère de l’imprimé : relecture sur l’image à faire (issue #802, règle 23) (audit Mireille du 07/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -6344,18 +6347,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 153.4,
+      "routed_km": 154,
       "profile_km": 172,
-      "delta_pct": -10.8,
+      "delta_pct": -10.5,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 7,
+      "legs": 8,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Hors tolérance (−10,8 %) : 17 noms sur 27 n'ont pas de km propre et restent non placés (règle 4 : Groendael, Wavre, Malines, Termonde…) ; le tracé coupe vraisemblablement au plus court entre les points placés (hypothèse). Louvain est retiré : ses km sont justes à l'échelle, mais le centre de la ville est trop loin d'Hamme-Mille, le passage du km 45 était vraisemblablement à l'entrée sud (à sourcer). Départ au centre de Bruxelles, km 0 réel au sud de la ville (note du départ)."
+     "note": "Hors tolérance (−10,5 %) : 17 noms sur 27 n'ont pas de km propre et restent non placés (règle 4 : Groendael, Wavre, Malines, Termonde…) ; le tracé coupe vraisemblablement au plus court entre les points placés (hypothèse). Louvain est retiré : ses km sont justes à l'échelle, mais le centre de la ville est trop loin d'Hamme-Mille, le passage du km 45 était vraisemblablement à l'entrée sud (à sourcer). Départ au centre de Bruxelles, km 0 réel au sud de la ville (note du départ)."
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1958/58_2.jpg",
@@ -6408,8 +6411,11 @@
        "label": "Saint-Anne",
        "km": 42,
        "kind": "ville",
-       "note": "10 m imprimés ; imprimé « SAINT-ANNE » ; km sur le trait de la limite Hollande / Flandre-Occidentale (frontière) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Maldegem (26) et Knokke (50) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "10 m imprimés ; imprimé « SAINT-ANNE » ; km sur le trait de la limite Hollande / Flandre-Occidentale (frontière) ; « Sint Anna ter Muiden » (Nominatim place/hamlet, Sluis), forme néerlandaise du nom imprimé, sur la frontière (règle 21), 4,1 m pour 10 imprimés ; 13,1 km de Maldegem (26) et 6,1 km de Knokke (50) à vol d’oiseau (audit Mireille du 07/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 51.31469,
+       "lon": 3.36382,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Knokke",
@@ -6602,18 +6608,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 171,
+      "routed_km": 171.7,
       "profile_km": 181,
-      "delta_pct": -5.5,
+      "delta_pct": -5.2,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 16,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−5,5 %) : 11 noms sur 27 non placés (règle 4) ; le tracé coupe vraisemblablement au plus court entre les points placés (hypothèse, cause non établie au-delà)."
+     "note": "Hors tolérance (−5,2 %) : 11 noms sur 27 non placés (règle 4) ; le tracé coupe vraisemblablement au plus court entre les points placés (hypothèse, cause non établie au-delà)."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1958/58_3.jpg",
@@ -6717,8 +6723,11 @@
        "label": "Wacquinghem",
        "km": 65,
        "kind": "lieu-dit",
-       "note": "65 m imprimés ; imprimé « WACQUINGHEM » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Marquise (60) et Boulogne-sur-Mer (73) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "65 m imprimés ; imprimé « WACQUINGHEM » ; point de Wacquinghen de 1966/4, même lieu, nom imprimé « Wacquinghem » (règle 21), 59 m pour 65 imprimés ; 4,0 km de Marquise (60) et 7,4 km de Boulogne-sur-Mer (73) à vol d’oiseau (audit Mireille du 07/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 50.78307,
+       "lon": 1.66726,
+       "how": "adoption"
       },
       {
        "label": "Wimille",
@@ -6854,18 +6863,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 182.9,
+      "routed_km": 182.3,
       "profile_km": 171,
-      "delta_pct": 6.9,
+      "delta_pct": 6.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 14,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+6,9 %) : Grande-Synthe → Les Huttes fait 14,4 km routés pour 11 au profil (11,7 km à vol d'oiseau) et Cucq (105) → Berck (113, à la mairie) 9,0 km à vol d'oiseau pour 8 ; le trait de Berck tombe à 113,9 (étiquette « 113 » gardée) ; 12 noms non placés (règle 4). Arrivée posée au Tréport."
+     "note": "Hors tolérance (+6,6 %) : Grande-Synthe → Les Huttes fait 14,4 km routés pour 11 au profil (11,7 km à vol d'oiseau) et Cucq (105) → Berck (113, à la mairie) 9,0 km à vol d'oiseau pour 8 ; le trait de Berck tombe à 113,9 (étiquette « 113 » gardée) ; 12 noms non placés (règle 4). Arrivée posée au Tréport."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1958/58_4.jpg",
@@ -6962,7 +6971,7 @@
        "label": "Carrefour N 15-D 156",
        "km": 73,
        "kind": "lieu-dit",
-       "note": "113 m imprimés ; imprimé « Carr. N.15-D.156 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Forges (62) et Neuf-Marché (90) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« D 156 », highway/secondary), aucun lieu du nom imprimé",
+       "note": "113 m imprimés ; imprimé « Carr. N.15-D.156 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Forges (62) et Neuf-Marché (90) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« D 156 », highway/secondary), aucun lieu du nom imprimé ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -6993,8 +7002,11 @@
        "label": "Talmontier",
        "km": 95,
        "kind": "ville",
-       "note": "78 m imprimés ; km peu lisible (lu 95, 96 ou 98 ; trait mesuré ≈ 95) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Neuf-Marché (90) et Sérifontaine (100) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "78 m imprimés ; km peu lisible (lu 95, 96 ou 98 ; trait mesuré ≈ 95) ; « Talmontiers » (Nominatim, commune de l’Oise, point de la commune), orthographe du nom imprimé sans s final (règle 21), 85 m pour 78 imprimés ; 4,3 km de Neuf-Marché (90) et 4,2 km de Sérifontaine (100) à vol d’oiseau (audit Mireille du 07/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 49.3869364,
+       "lon": 1.737547,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Sérifontaine",
@@ -7177,7 +7189,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -8422,7 +8434,7 @@
        "label": "Saint-Étienne",
        "km": 66,
        "kind": "ville",
-       "note": "60 m imprimés ; imprimé « SAINT-ETIENNE » (vraisemblablement Saint-Étienne-du-Bois, à confirmer) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Touvois (56) et Le Poiré (77) : « Saint-Étienne » (place/hamlet) existe mais ne tient pas entre les voisins (10,5 km et 22,7 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
+       "note": "60 m imprimés ; imprimé « SAINT-ETIENNE » (vraisemblablement Saint-Étienne-du-Bois, à confirmer) ; non placé : le hameau « Saint-Étienne » ne tient pas (10,5 et 22,7 km à vol d’oiseau) ; Saint-Étienne-du-Bois, que la note donne vraisemblable, tient au point de la commune (10,4 km pour 10 et 10,2 pour 11) : à placer au bourg, non fait (Nominatim indisponible le 07/12/2026) (audit Mireille du 07/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -8544,8 +8556,11 @@
        "label": "Fontpadour",
        "km": 167,
        "kind": "lieu-dit",
-       "note": "10 m imprimés ; imprimé « FONTPADOUR » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Près Sérigny (155) et Aigrefeuille (174) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "10 m imprimés ; imprimé « FONTPADOUR » ; « Fontpatour » (Nominatim place/village, Vérines), variante d’orthographe du nom imprimé (règle 21), 15,9 m pour 10 imprimés ; 10,0 km de Près Sérigny (155) et 6,7 km de Aigrefeuille (174) à vol d’oiseau (audit Mireille du 07/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 46.17989,
+       "lon": -0.9571,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Aigrefeuille",
@@ -8635,13 +8650,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 230,
+      "routed_km": 230.2,
       "profile_km": 237,
       "delta_pct": -2.9,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 16,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -8685,8 +8700,11 @@
        "label": "Saint-Seurin",
        "km": 23,
        "kind": "ville",
-       "note": "37 m imprimés ; imprimé « SAINT-SEURIN » (Saint-Seurin-d'Uzet) ; km peu lisible (23 ou 29), trait mesuré ≈ 23.1 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Talmont (16) et Saint-Fort (35) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« Chenac-Saint-Seurin-d'Uzet », boundary/administrative), aucun lieu du nom imprimé",
-       "confidence": "non-place"
+       "note": "37 m imprimés ; imprimé « SAINT-SEURIN » (Saint-Seurin-d'Uzet) ; km peu lisible (23 ou 29), trait mesuré ≈ 23.1 ; « Saint-Seurin-d’Uzet » (Nominatim place/village, commune nouvelle de Chenac-Saint-Seurin-d’Uzet) : le village, pas la commune fusionnée (règle 15), 3,4 m pour 37 imprimés ; 6,8 km de Talmont (16) et 9,8 km de Saint-Fort (35) à vol d’oiseau (audit Mireille du 07/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 45.50234,
+       "lon": -0.83354,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Mortagne",
@@ -8842,13 +8860,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 124.4,
+      "routed_km": 124.5,
       "profile_km": 127,
-      "delta_pct": -2.1,
+      "delta_pct": -2,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -9111,8 +9129,11 @@
        "label": "Estibaux",
        "km": 17,
        "kind": "lieu-dit",
-       "note": "75 m imprimés ; imprimé « ESTIBAUX » ; trait mesuré ≈ 17.6 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Narrosse (3) et Thil (25) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "75 m imprimés ; imprimé « ESTIBAUX » ; trait mesuré ≈ 17.6 ; « Estibeaux » (Nominatim, commune des Landes, point de la commune), variante d’orthographe (règle 21), 92 m au point de la commune pour 75 imprimés, à remesurer au bourg (règle 6) ; 13,2 km de Narrosse (3) et 6,7 km de Thil (25) à vol d’oiseau (audit Mireille du 07/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 43.6007789,
+       "lon": -0.90823,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Thil",
@@ -9373,13 +9394,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 236.2,
+      "routed_km": 236.3,
       "profile_km": 227,
       "delta_pct": 4.1,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 19,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -10816,7 +10837,7 @@
        "label": "La Maison",
        "km": 115,
        "kind": "lieu-dit",
-       "note": "1047 m imprimés ; imprimé « LA MAISON » ; « 1.215 m. » (sans nom) vers le km 121,5 (aucun km imprimé) ; « 1.466 m. » (sans nom) imprimé au km 126 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Guillestre (110) et Col d'Izoard (141.5) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« Retenue du Barrage de la Maison du Roy », water/reservoir ; « Barrage de la Maison du Roy », waterway/dam), aucun lieu du nom imprimé",
+       "note": "1047 m imprimés ; imprimé « LA MAISON » ; « 1.215 m. » (sans nom) vers le km 121,5 (aucun km imprimé) ; « 1.466 m. » (sans nom) imprimé au km 126 ; non placé : le hameau de Maison du Roy, placé en 1960/16, 1962/18 et 1972/13 (44,677 ; 6,693, 1 057 m pour 1 047 imprimés), tient entre les voisins (3,9 et 16,2 km) : à placer après relecture du nom « LA MAISON » sur l’image, inaccessible le 07/12/2026 (issue #802, règle 23) (audit Mireille du 07/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -37409,7 +37430,7 @@
        "label": "Carrefour D 124-N 138",
        "km": 54,
        "kind": "lieu-dit",
-       "note": "115 m imprimés ; imprimé « CAR. D 124-N.138 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Pont-Authou (43.5) et Saint-Ouen-du-Tilleul (65.5) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« Grande Rue », highway/secondary ; « Place de la Mairie », highway/secondary), aucun lieu du nom imprimé",
+       "note": "115 m imprimés ; imprimé « CAR. D 124-N.138 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Pont-Authou (43.5) et Saint-Ouen-du-Tilleul (65.5) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« Grande Rue », highway/secondary ; « Place de la Mairie », highway/secondary), aucun lieu du nom imprimé ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -37436,7 +37457,7 @@
        "label": "Carrefour D 92-N 13 bis",
        "km": 82.5,
        "kind": "lieu-dit",
-       "note": "15 m imprimés ; imprimé « CAR. D 92-N.13 bis » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Elbeuf (70.5) et Pont-Saint-Pierre (91.5) : aucun lieu de ce nom",
+       "note": "15 m imprimés ; imprimé « CAR. D 92-N.13 bis » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Elbeuf (70.5) et Pont-Saint-Pierre (91.5) : aucun lieu de ce nom ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -37627,7 +37648,7 @@
        "label": "Carrefour N 4-N 42-N 49",
        "km": 89.5,
        "kind": "lieu-dit",
-       "note": "288 m imprimés ; imprimé lu « CAR. N. 4-N. 42-N. 49 » (numéros et altitude peu lisibles : 42 ou 43, 49 ou 48 ; 288 ou 258) ; colonne mesurée ≈ 89,1 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Namur (65) et Ciney (95.5) : aucun lieu de ce nom",
+       "note": "288 m imprimés ; imprimé lu « CAR. N. 4-N. 42-N. 49 » (numéros et altitude peu lisibles : 42 ou 43, 49 ou 48 ; 288 ou 258) ; colonne mesurée ≈ 89,1 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Namur (65) et Ciney (95.5) : aucun lieu de ce nom ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -37835,14 +37856,14 @@
        "label": "Carrefour N 59-N 424",
        "km": 36,
        "kind": "lieu-dit",
-       "note": "303 m imprimés ; imprimé « CAR. N. 59 - N. 424 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Baccarat (23) et Wisembach (62) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins)",
+       "note": "303 m imprimés ; imprimé « CAR. N. 59 - N. 424 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Baccarat (23) et Wisembach (62) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins) ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
        "label": "Carrefour N 59-N 420",
        "km": 52,
        "kind": "lieu-dit",
-       "note": "357 m imprimés ; imprimé « CAR. N. 59-N. 420 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Baccarat (23) et Wisembach (62) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins)",
+       "note": "357 m imprimés ; imprimé « CAR. N. 59-N. 420 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Baccarat (23) et Wisembach (62) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins) ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -37899,7 +37920,7 @@
        "label": "Carrefour D 11-D 415",
        "km": 96.5,
        "kind": "lieu-dit",
-       "note": "360 m imprimés ; imprimé « CAR. D. 11-D. 415 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Aubure (86.5) et Kaysersberg (100.5) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins)",
+       "note": "360 m imprimés ; imprimé « CAR. D. 11-D. 415 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Aubure (86.5) et Kaysersberg (100.5) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins) ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -38171,7 +38192,7 @@
        "label": "Carrefour D 108-N 57",
        "km": 192,
        "kind": "lieu-dit",
-       "note": "330 m imprimés ; imprimé « CAR. D. 108 N. 57 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Voray-sur-l'Ognon (184) et Besançon (200) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« N 57 », highway/trunk ; « D 108 », highway/tertiary), aucun lieu du nom imprimé",
+       "note": "330 m imprimés ; imprimé « CAR. D. 108 N. 57 » ; non placé : recherche bornée du 07/12/2026, issue #801, entre Voray-sur-l'Ognon (184) et Besançon (200) : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« N 57 », highway/trunk ; « D 108 », highway/tertiary), aucun lieu du nom imprimé ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -39155,7 +39176,7 @@
        "label": "Carrefour D 10-D 21b",
        "km": 115,
        "kind": "lieu-dit",
-       "note": "33 m imprimés ; imprimé « CAR. D.10-D.21 B » ; km peu lisible (115 ou 116 ; mesuré ≈ 115,8) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Moulin du Pont (106) et Miramas (131) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins)",
+       "note": "33 m imprimés ; imprimé « CAR. D.10-D.21 B » ; km peu lisible (115 ou 116 ; mesuré ≈ 115,8) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Moulin du Pont (106) et Miramas (131) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins) ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -39816,7 +39837,7 @@
        "label": "Carrefour N 628-D 11",
        "km": 116,
        "kind": "lieu-dit",
-       "note": "421 m imprimés ; imprimé « CAR. N. 628-D. 11 » ; km peu lisible (116 ou 115 ; mesuré ≈ 115,1) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Saint-Jean-de-Verges (109) et Pailhès (127.5) : aucun lieu de ce nom",
+       "note": "421 m imprimés ; imprimé « CAR. N. 628-D. 11 » ; km peu lisible (116 ou 115 ; mesuré ≈ 115,1) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Saint-Jean-de-Verges (109) et Pailhès (127.5) : aucun lieu de ce nom ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -39873,7 +39894,7 @@
        "label": "Carrefour D 4-N 20",
        "km": 173.5,
        "kind": "lieu-dit",
-       "note": "153 m imprimés ; imprimé « CAR. D. 4-N. 20 » ; mesuré ≈ 172,5 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Carrefour Auge (165.5) et Toulouse (186) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins)",
+       "note": "153 m imprimés ; imprimé « CAR. D. 4-N. 20 » ; mesuré ≈ 172,5 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Carrefour Auge (165.5) et Toulouse (186) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins) ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -41347,7 +41368,7 @@
        "label": "Carrefour N 153-N 7..",
        "km": 186,
        "kind": "lieu-dit",
-       "note": "imprimé « CAR. N. 153-N. 7.. » (fin peu lisible) ; km imprimé illisible (mesuré ≈ 185,8) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Le Brethon (134.5) et Orléans (311) : aucun lieu de ce nom",
+       "note": "imprimé « CAR. N. 153-N. 7.. » (fin peu lisible) ; km imprimé illisible (mesuré ≈ 185,8) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Le Brethon (134.5) et Orléans (311) : aucun lieu de ce nom ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -41368,7 +41389,7 @@
        "label": "Carrefour D 18-N 7..",
        "km": 229.5,
        "kind": "lieu-dit",
-       "note": "247 m imprimés ; imprimé « CAR. D. 18-N. 7.. » (fin peu lisible) ; altitude peu lisible ; km imprimé illisible (mesuré ≈ 229,3) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Le Brethon (134.5) et Orléans (311) : aucun lieu de ce nom",
+       "note": "247 m imprimés ; imprimé « CAR. D. 18-N. 7.. » (fin peu lisible) ; altitude peu lisible ; km imprimé illisible (mesuré ≈ 229,3) ; non placé : recherche bornée du 07/12/2026, issue #801, entre Le Brethon (134.5) et Orléans (311) : aucun lieu de ce nom ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
@@ -41461,7 +41482,7 @@
        "label": "Carrefour N 29-D 23",
        "km": 14.5,
        "kind": "lieu-dit",
-       "note": "100 m imprimés ; imprimé « CAR. N. 29-D. 23 » ; km peu lisible (14½ ou 16½), colonne mesurée ≈ 14,7 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Amiens (0) et Albert (25.5) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins)",
+       "note": "100 m imprimés ; imprimé « CAR. N. 29-D. 23 » ; km peu lisible (14½ ou 16½), colonne mesurée ≈ 14,7 ; non placé : recherche bornée du 07/12/2026, issue #801, entre Amiens (0) et Albert (25.5) : aucun lieu de ce nom (seuls des objets d’autres noms, hors des voisins) ; le croisement des deux routes n’a pas été cherché dans la BD TOPO (règle 21, à faire)",
        "confidence": "non-place"
       },
       {
