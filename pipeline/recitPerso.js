@@ -21,7 +21,10 @@ function dateTexte(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
   if (!m) return null;
   const mois = MOIS[Number(m[2]) - 1];
-  return mois ? `${Number(m[3])} ${mois} ${m[1]}` : null;
+  // Jour existant dans ce mois (« 31 février » refusé).
+  const jours = new Date(Date.UTC(Number(m[1]), Number(m[2]), 0)).getUTCDate();
+  if (!mois || Number(m[3]) < 1 || Number(m[3]) > jours) return null;
+  return `${Number(m[3])} ${mois} ${m[1]}`;
 }
 
 /** Km le long du tracé du point d'échantillon le plus proche. */
@@ -46,8 +49,13 @@ function estHistorique(full) {
 function recitPersoFacts(full) {
   if (!full || !full.stage || estHistorique(full)) return null;
   const samples = Array.isArray(full.samples) ? full.samples : [];
-  const wps = (full.waypoints || []).filter((w) => w && typeof w.label === 'string' && w.label.trim());
-  if (samples.length < 2 || wps.length < 2) return null;
+  const tous = full.waypoints || [];
+  const nomme = (w) => w && typeof w.label === 'string' && w.label.trim();
+  // Départ et arrivée : premier et dernier points eux-mêmes, nommés ; un
+  // libellé blanc ne décale plus le départ sur le point suivant (relecture
+  // adverse) : l'étape n'est alors pas éligible.
+  if (samples.length < 2 || tous.length < 2 || !nomme(tous[0]) || !nomme(tous[tous.length - 1])) return null;
+  const wps = [tous[0], ...tous.slice(1, -1).filter(nomme), tous[tous.length - 1]];
   const distance = Number.isFinite(full.stage.generated_distance_km) ? arrondi(full.stage.generated_distance_km)
     : arrondi(samples[samples.length - 1].dist_m / 1000);
   const points = [];
@@ -96,7 +104,13 @@ function requetePerso(facts, { effort = 'low' } = {}) {
       // Le nom de l'étape est un fait aussi (verifyNarrative ne lit que
       // départ, arrivée, date et points) : ajouté comme point sans km.
       const v = verifyNarrative(text, { ...facts, points: [...facts.points, { nom: facts.nom_etape }] });
-      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
+      // Les nombres des noms (« Étape 7 », « Col 2000 ») sont des faits :
+      // sans eux, un récit qui recopie le nom échouait à chaque demande
+      // payée (relecture adverse). Seuls les nombres simples sont admis.
+      const dansNoms = new Set([facts.nom_etape, facts.depart, facts.arrivee, ...facts.points.map((p) => p.nom)]
+        .flatMap((n) => String(n || '').match(/\d+(?:[,.]\d+)?/g) || []).map((x) => x.replace(',', '.')));
+      const nombres = v.nombres.filter((n) => !dansNoms.has(String(n).replace(',', '.')));
+      return { ok: !nombres.length && !v.noms.length, ecarts: [...nombres, ...v.noms] };
     },
     relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris le récit entier sans eux, en respectant toutes les règles.`,
   };

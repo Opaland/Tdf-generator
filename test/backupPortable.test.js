@@ -263,3 +263,16 @@ test('POST /api/backup/import : lignes aux colonnes incohérentes entre elles da
   assert.strictEqual(res.status, 400);
   assert.match((await res.json()).error, /colonnes incohérentes/);
 });
+
+test('round-trip : les récits de l’utilisateur (#682) survivent à une restauration JSON', async () => {
+  const editionId = await createEdition('Édition des récits', 2021);
+  const stageId = await createStage('Étape racontée', editionId);
+  getDb().prepare("INSERT INTO user_stage_narratives (stage_id, facts_hash, text, model, cost_usd) VALUES (?, 'h', 'Un récit payé.', 'm', 0.02)").run(stageId);
+  const dump = await exportBackup();
+  assert.strictEqual(dump.tables.user_stage_narratives.length, 1);
+  const res = await importBackup({ confirm: true, tables: dump.tables });
+  assert.strictEqual(res.status, 200);
+  const r = getDb().prepare('SELECT * FROM user_stage_narratives WHERE stage_id = ?').get(stageId);
+  assert.ok(r, 'récit perdu à la restauration');
+  assert.strictEqual(r.text, 'Un récit payé.');
+});

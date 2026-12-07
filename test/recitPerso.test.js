@@ -35,6 +35,23 @@ test('faits : départ, arrivée, villes avec km, col avec sommet, altitude et ca
   });
   assert.strictEqual(dateTexte('2025-13-01'), null);
   assert.strictEqual(dateTexte('12/07/2025'), null);
+  assert.strictEqual(dateTexte('2025-02-31'), null);
+  assert.strictEqual(dateTexte('2024-02-29'), '29 février 2024');
+});
+
+test('faits : un départ ou une arrivée sans nom rend l’étape non éligible, sans décaler (relecture adverse)', () => {
+  const wps = etape().waypoints;
+  assert.strictEqual(recitPersoFacts(etape({ waypoints: [{ ...wps[0], label: '  ' }, wps[1], wps[2]] })), null);
+  assert.strictEqual(recitPersoFacts(etape({ waypoints: [wps[0], wps[1], { ...wps[2], label: '' }] })), null);
+  // Un point intermédiaire sans nom est seulement omis.
+  assert.deepStrictEqual(recitPersoFacts(etape({ waypoints: [wps[0], { ...wps[1], label: ' ' }, wps[2]] })).points.map((p) => p.nom), ['Col de Luitel']);
+});
+
+test('vérification : un nombre d’un nom (étape, col) est un fait (relecture adverse)', () => {
+  const f = recitPersoFacts(etape({ stage: { id: 1, name: 'Étape 7 du 14', date: '2025-07-12', generated_distance_km: 40 }, climbs: [{ name: 'Col 2000', end_km: 30.2, summit_ele_m: 1262, category: '2' }] }));
+  const d = requetePerso(f);
+  assert.ok(d.verifier('Cette Étape 7 du 14 part de Grenoble et passe le Col 2000.').ok);
+  assert.ok(!d.verifier('Cette Étape 8 part de Grenoble.').ok);
 });
 
 test('faits : rien pour une étape historique importée ou non générée', () => {

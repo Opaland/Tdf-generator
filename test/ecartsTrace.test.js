@@ -148,6 +148,9 @@ test('route : interrupteur posé → 503 sans appel, et état faux', async () =>
     client = fauxClient([]);
     assert.deepStrictEqual(await (await fetch(`${base}/api/claude/etat`)).json(), { disponible: false });
     assert.strictEqual((await post('/api/stages/1/ecarts/2')).status, 503);
+    // Sans clé, une entrée invalide reste un 400 (ordre de B1, revue du 07/12).
+    assert.strictEqual((await post('/api/stages/abc/ecarts/2')).status, 400);
+    assert.strictEqual((await post('/api/stages/1/ecarts/1')).status, 400);
     assert.strictEqual(client.calls.length, 0);
   } finally { delete env.ETAPEFORGE_CLAUDE_COUPE; }
 });

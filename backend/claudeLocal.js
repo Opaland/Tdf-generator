@@ -63,6 +63,10 @@ function creerSocle(o = {}) {
     verifierAppelant(req) {
       if (!estBoucleLocale(adresse(req))) throw httpError(403, 'réservé à l’éditeur local (même machine)');
       if (!memeOrigine(req)) throw httpError(403, 'requête refusée : elle ne vient pas de la page de l’éditeur');
+    },
+
+    /** Sans clé : 503, après la validation des entrées (400 et 404 d'abord). */
+    exigerDisponible() {
       if (!dispo()) throw httpError(503, 'Claude n’est pas configuré dans cet éditeur local (voir le README)');
     },
 
@@ -73,6 +77,7 @@ function creerSocle(o = {}) {
      * impossible à écrire, cette dépense est perdue pour le plafond du jour,
      * et seul le journal le dit). */
     async executer(req, requete, { plafondUsd = 0.5, model = DEFAULT_MODEL } = {}) {
+      this.exigerDisponible();
       const params = { ...requete.params, model };
       const prevision = costUsd(model, { input_tokens: claude.jetonsEstimes(params, requete.messages), output_tokens: params.max_tokens });
       try {
