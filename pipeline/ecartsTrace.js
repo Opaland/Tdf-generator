@@ -84,6 +84,7 @@ function ecartsFacts(trace, parcours) {
     trace: { nom: String(trace.stage.name || ''), distance_km: km(a), ...(dA != null ? { denivele_positif_m: dA } : {}) },
     parcours: { nom: String(parcours.stage.name || ''), distance_km: km(b), ...(dB != null ? { denivele_positif_m: dB } : {}) },
     difference_distance_km: arrondi(km(a) - km(b)),
+    ...(dA != null && dB != null ? { sens_denivele: dA > dB ? 'trace avec plus de dénivelé positif' : dA < dB ? 'trace avec moins de dénivelé positif' : 'même dénivelé' } : {}),
     sens_distance: km(a) > km(b) ? 'trace plus longue que le parcours' : km(a) < km(b) ? 'trace plus courte que le parcours' : 'même longueur',
     ...(dA != null && dB != null ? { difference_denivele_m: dA - dB } : {}),
     seuil_ecart_m: SEUIL_M,
@@ -113,9 +114,16 @@ function sensContredit(text, facts) {
   const t = String(text).toLowerCase();
   const courte = /plus courte|km de moins|moins long/.test(t);
   const longue = /plus longue|km de plus|plus long\b/.test(t);
-  if (courte && !(d < 0)) return ['sens de l’écart de distance (la trace n’est pas plus courte)'];
-  if (longue && !(d > 0)) return ['sens de l’écart de distance (la trace n’est pas plus longue)'];
-  return [];
+  const out = [];
+  if (courte && !(d < 0)) out.push('sens de l’écart de distance (la trace n’est pas plus courte)');
+  if (longue && !(d > 0)) out.push('sens de l’écart de distance (la trace n’est pas plus longue)');
+  // Même contrôle pour le dénivelé (revue de fin de routine du 07/12/2026).
+  const z = facts.difference_denivele_m;
+  const zMoins = /m(?:ètres)? de d[ée]nivel[ée][^.]{0,20}\b(de |en )?moins|moins de d[ée]nivel[ée]|d[ée]nivel[ée][^.]{0,30}\b(en |de )moins/.test(t);
+  const zPlus = /m(?:ètres)? de d[ée]nivel[ée][^.]{0,20}\b(de |en )plus|plus de d[ée]nivel[ée]|d[ée]nivel[ée][^.]{0,30}\b(en |de )plus/.test(t);
+  if (zMoins && !(z < 0)) out.push('sens de l’écart de dénivelé (la trace n’en a pas moins)');
+  if (zPlus && !(z > 0)) out.push('sens de l’écart de dénivelé (la trace n’en a pas plus)');
+  return out;
 }
 
 /** Faits vus par le vérificateur : le texte écrit « 300 m » (nature
