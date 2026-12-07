@@ -286,3 +286,12 @@ entrée : on la marque « absorbée par … ».
     impossibles Valognes, Carentan, Tarascon, Uzès ou Corconne derrière
     eux. Quand une suite de villes connues reste non placée, chercher
     d'abord le point placé juste avant elles.
+29. **Une recherche au libellé exact écrit des motifs faux** (07/12/2026).
+    Pour les non placés de 1958 et 1964, mon script de recherche bornée
+    cherchait le libellé imprimé tel quel, et l'adoption ne comparait que
+    des libellés identiques. L'audit Mireille a trouvé 10 motifs faux sur
+    13 : formes néerlandaises (Tombeek, Sint Anna ter Muiden), une lettre
+    d'écart (Talmontiers, Fontpatour, Estibeaux, Wacquinghen déjà placé en
+    1966), village d'une commune fusionnée (Saint-Seurin-d'Uzet). Avant
+    d'écrire « aucun lieu de ce nom », essayer les variantes que la règle 21
+    énumère et les libellés proches déjà placés dans tout le fichier.
