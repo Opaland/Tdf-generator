@@ -211,7 +211,7 @@
        "label": "La Buvette",
        "km": 170,
        "kind": "lieu-dit",
-       "note": "64 m imprimés ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "64 m imprimés ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -278,7 +278,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+9,3 %, 65 % de l'étape couverte), cause notée : la plupart des points intermédiaires sont non placés (km approchés, règle 4 ; Nozay, Derval, Betton, Antrain, Avranches), les tronçons restants sont longs et le routage n'y suit pas forcément la route du profil ; en voiture aussi, St-Ouen-la-Rouërie → Pontaubault fait 29,2 km pour 20 et Rennes → Tremblay 45,4 pour 42."
+     "note": "Hors tolérance (+9,3 %, 65 % de l'étape couverte), cause non tranchée : la plupart des points intermédiaires sont non placés (km approchés, règle 4 ; Nozay, Derval, Betton, Antrain, Avranches). Le profil est lui-même court entre les points placés : en voiture, St-Ouen-la-Rouërie → Pontaubault fait 29,2 km pour 20 et Rennes → Tremblay 45,4 pour 42 ; un km ou une position y est vraisemblablement faux."
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_2.jpg",
@@ -327,7 +327,7 @@
        "label": "Hienville",
        "km": 20,
        "kind": "ville",
-       "note": "10 m imprimés ; imprimé « HIENVILLE » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "10 m imprimés ; imprimé « HIENVILLE » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -447,14 +447,20 @@
        "km": 130,
        "kind": "ville",
        "note": "imprimé « MONTBOURG » ; altitude illisible ; aucun km propre : colonne sur la graduation 130 (mesuré ≈ 130,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
-       "confidence": "non-place"
+       "lat": 49.4989,
+       "lon": -1.38594,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Ste-Mère-l'Église",
-       "km": 141,
+       "km": 140,
        "kind": "ville",
-       "note": "15 m imprimés ; imprimé « STE-MERE-L'EGLISE » ; km peu lisible (lu 141, colonne ≈ 140-140,5) ; non placé : la commune de Sainte-Mère-Église (Nominatim, 49,409 ; −1,317) est à 13,2 km de Carentan (153) à vol d’oiseau pour 12 au profil, hors de la marge de 1 km : km lu ou point de Carentan à revoir (règle 23, recherche du 05/12/2026)",
-       "confidence": "non-place"
+       "note": "15 m imprimés ; imprimé « STE-MERE-L'EGLISE » ; km peu lisible (lu 141, colonne ≈ 140-140,5) ; km de la graduation : colonne mesurée ≈ 140-140,5, sur la graduation 140, l’éditeur n’imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée, audit Mireille du 07/12/2026) ; « Sainte-Mère-Église » (Nominatim, commune), 13,2 km de Carentan (153) à vol d’oiseau pour 13",
+       "confidence": "ok",
+       "lat": 49.408516,
+       "lon": -1.3172598,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Carentan",
@@ -570,18 +576,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 198,
+      "routed_km": 200.3,
       "profile_km": 218,
-      "delta_pct": -9.2,
+      "delta_pct": -8.1,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 16,
-      "suspect_legs": 2,
+      "legs": 18,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−9,2 %), cause notée : la boucle de Cherbourg (Rauville, Octeville, Cherbourg, Le Pont : km approchés ou homonyme retiré) n'est pas placée ; Bricquebec → Valognes est routé 13,1 km (13,1 aussi en voiture) pour 43 au profil, soit −29,9 km à lui seul."
+     "note": "Hors tolérance (−8,1 %), cause notée : la boucle de Cherbourg (Rauville, Octeville, Cherbourg, Le Pont : km approchés ou homonyme retiré) n'est pas placée ; Bricquebec → Valognes est routé 13,1 km (13,1 aussi en voiture) pour 43 au profil. Départ : Granville → Bréhal 9,1 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Montebourg (130) → Carentan (153) 24,3 km pour 23 ; Formigny (180) → Tour-en-Bessin (190) 11,2 km pour 10."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_4.jpg",
@@ -905,7 +911,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+7,1 %), cause notée : Souchez → Vendeville routé 35,2 km (41,3 en voiture) pour 32 au profil, Liévin, Lens, Carvin et Seclin étant non placés (km approchés, règle 4) ; Rouen → Quincampoix fait 10,7 km à vol d'oiseau (15,1 en voiture) pour 8 : départ réel vraisemblablement hors du centre de Rouen, non situé (règle 25)."
+     "note": "Hors tolérance (+7,1 %), cause non tranchée : Souchez → Vendeville fait déjà 31,4 km à vol d'oiseau pour 32 au profil (35,2 routés, 41,3 en voiture) ; un km ou une position y est vraisemblablement faux (règle 11). Le tronçon de départ, non mesuré, n'entre pas dans l'écart."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_5.jpg",
@@ -1178,7 +1184,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−7,9 %, 88 % de l'étape couverte), cause vraisemblable : Mouscron, Waregem, Audenarde, Grammont et Deux-Acren sont non placés (km approchés, règle 4) ; entre les points placés, le routage prend vraisemblablement plus court que la route du profil. Non tranché tronçon par tronçon."
+     "note": "Hors tolérance (−7,9 %, 88 % de l'étape couverte), cause non tranchée : Mouscron, Waregem, Audenarde, Grammont et Deux-Acren sont non placés (km approchés, règle 4) ; entre les points placés, le routage prend vraisemblablement plus court que la route du profil. En voiture, Courtrai → Vive-St-Éloi fait 21,1 km pour 14 et Roubaix → Courtrai 23,0 pour 19. Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Ghislenghien (100) → Soignies (115) 16,1 km pour 15."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_6.jpg",
@@ -1242,11 +1248,11 @@
        "label": "Bruly",
        "km": 47,
        "kind": "ville",
-       "note": "335 m imprimés ; imprimé « BRULY »",
-       "lat": 49.96959,
-       "lon": 4.52968,
-       "how": "nominatim",
-       "confidence": "ambigu"
+       "note": "335 m imprimés ; imprimé « BRULY » ; Brûly-de-Pesche (Nominatim, section de Couvin), 332 m (EU-DEM) pour 335 imprimés ; le point précédent, Brûly, était à 9,5 km de Couvin pour 7 au profil (audit Mireille du 07/12/2026)",
+       "lat": 50.0009202,
+       "lon": 4.4602842,
+       "how": "nominatim-manuel",
+       "confidence": "ok"
       },
       {
        "label": "Frontière belge",
@@ -1502,17 +1508,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 208.5,
+      "routed_km": 211.7,
       "profile_km": 208,
-      "delta_pct": 0.2,
+      "delta_pct": 1.8,
       "tolerance_pct": 5,
       "coverage_pct": 84,
       "car_legs": 0,
       "legs": 15,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Sedan (110) → Douzy (117) 8,2 km pour 7."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_7.jpg",
@@ -1741,7 +1748,7 @@
        "label": "Le Collet",
        "km": 170,
        "kind": "lieu-dit",
-       "note": "1109 m imprimés ; imprimé « 1.109 m. LE COLLET » ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,8 ; position peu sûre, nom serré contre le suivant) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "1109 m imprimés ; imprimé « 1.109 m. LE COLLET » ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,8 ; position peu sûre, nom serré contre le suivant) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -1827,7 +1834,8 @@
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Metz → Jouy-aux-Arches 9,6 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Magnières (106) → Roville-aux-Chênes (112) 7,2 km pour 6."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_8.jpg",
@@ -2001,11 +2009,11 @@
        "label": "Clerval",
        "km": 127,
        "kind": "ville",
-       "note": "280 m imprimés ; imprimé « CLERVEL » (lecture peu nette)",
-       "lat": 47.36768,
-       "lon": 6.481,
-       "how": "nominatim",
-       "confidence": "ambigu"
+       "note": "280 m imprimés ; imprimé « CLERVEL » (lecture peu nette) ; Clerval (Nominatim, commune du Doubs) ; le point précédent était Roche-lès-Clerval, à 3,7 km (audit Mireille du 07/12/2026)",
+       "lat": 47.4010231,
+       "lon": 6.484802,
+       "how": "nominatim-manuel",
+       "confidence": "ok"
       },
       {
        "label": "Branne",
@@ -2077,18 +2085,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 164.6,
+      "routed_km": 170,
       "profile_km": 178,
-      "delta_pct": -7.5,
+      "delta_pct": -4.5,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
       "legs": 16,
-      "suspect_legs": 3,
+      "suspect_legs": 2,
       "backtracks": 0,
-      "backtracks_uncertain": 0
+      "backtracks_uncertain": 1
      },
-     "note": "Hors tolérance (−7,5 %), cause notée : Roulans → Besançon fait 39 km au profil pour 19,9 en voiture (17,9 à vol d'oiseau) : le détour du profil avant Besançon n'a aucun point placé ; Clerval → Hyèvre- (8 km au profil, 4,0 en voiture) va dans le même sens."
+     "note": "Dans la tolérance (−4,5 %) par compensation (règle 24) : Roulans → Besançon est routé 19,4 km (19,9 en voiture, 17,9 à vol d'oiseau) pour 39 au profil, détour imprimé sans point placé, et Belfort → Trétudans 8,6 km pour 5 ; sans ces deux tronçons, le reste de l'étape passe vers +6,0 % (142,0 routés pour 134) : hors tolérance, non tranché. Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Belfort (69) → Trétudans (74) 7,3 km pour 5."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_9.jpg",
@@ -2127,7 +2135,7 @@
        "label": "Carrefour N.83/N.467",
        "km": 30,
        "kind": "lieu-dit",
-       "note": "253 m imprimés ; imprimé « Carrefour N.83/N.467 » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "253 m imprimés ; imprimé « Carrefour N.83/N.467 » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -2270,7 +2278,7 @@
        "label": "Asnières",
        "km": 167,
        "kind": "ville",
-       "note": "435 m imprimés ; imprimé « ASNIERES » ; colonne sur le trait de la limite Suisse / Haute-Savoie (mesuré ≈ 166,3) ; le « 167 » est imprimé un peu à droite, sous la graduation 170",
+       "note": "435 m imprimés ; imprimé « ASNIERES » ; colonne sur le trait de la limite Suisse / Haute-Savoie (mesuré ≈ 166,3) ; le « 167 » est imprimé un peu à droite, sous la graduation 170 ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -2567,11 +2575,8 @@
        "label": "Saint-Michel-de-Maurienne",
        "km": 186,
        "kind": "ville",
-       "note": "715 m imprimés ; imprimé « St-MICHEL-de-MAURIENNE » ; colonne ≈ 185,9 ; le nom est posé au-dessus du pied de la montée (graduation 180), le trait le plus proche portant un km est celui du km 186",
-       "lat": 45.21788,
-       "lon": 6.47508,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "715 m imprimés ; imprimé « St-MICHEL-de-MAURIENNE » ; colonne ≈ 185,9 ; le nom est posé au-dessus du pied de la montée (graduation 180), le trait le plus proche portant un km est celui du km 186 ; non placé : le nom est posé vers le km 178-179, le « 186 » appartient à un autre trait (règle 2) ; colonne à remesurer avant de le replacer (audit Mireille du 07/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Col du Télégraphe",
@@ -2621,7 +2626,7 @@
        "label": "Villeneuve",
        "km": 240,
        "kind": "ville",
-       "note": "1380 m imprimés ; imprimé « VILLENEUVE » ; aucun km propre : colonne sur la graduation 240 (mesuré ≈ 239,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "1380 m imprimés ; imprimé « VILLENEUVE » ; aucun km propre : colonne sur la graduation 240 (mesuré ≈ 239,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -2646,14 +2651,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 220,
+      "routed_km": 219.3,
       "profile_km": 217,
-      "delta_pct": 1.4,
+      "delta_pct": 1,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 2,
+      "legs": 16,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -2695,7 +2700,7 @@
        "label": "La Roche",
        "km": 20,
        "kind": "ville",
-       "note": "960 m imprimés ; imprimé « LA ROCHE » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; un autre trait sans nom vers ≈ 17,8 (attribution incertaine) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "960 m imprimés ; imprimé « LA ROCHE » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; un autre trait sans nom vers ≈ 17,8 (attribution incertaine) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -2813,7 +2818,7 @@
        "label": "Près La Mure",
        "km": 150,
        "kind": "lieu-dit",
-       "note": "908 m imprimés ; imprimé « 908 m. près LA MURE » ; aucun km propre : colonne sur la graduation 150 (mesuré ≈ 150,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "908 m imprimés ; imprimé « 908 m. près LA MURE » ; aucun km propre : colonne sur la graduation 150 (mesuré ≈ 150,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -2864,7 +2869,7 @@
        "label": "Le Logis du Pin",
        "km": 190,
        "kind": "lieu-dit",
-       "note": "960 m imprimés ; imprimé « 960 m. LE LOGIS DU PIN » ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,1), qui porte aussi la limite Basses-Alpes / Var ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "960 m imprimés ; imprimé « 960 m. LE LOGIS DU PIN » ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,1), qui porte aussi la limite Basses-Alpes / Var ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -2978,7 +2983,8 @@
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Briançon → Prelles 7,0 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Colmars (127) → Beauvezer (131) 5,1 km pour 4."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_12.jpg",
@@ -3034,11 +3040,8 @@
        "label": "Val d'Esquières",
        "km": 47,
        "kind": "lieu-dit",
-       "note": "imprimé « VAL D'ESQUIERES »",
-       "lat": 43.35312,
-       "lon": 6.67814,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "imprimé « VAL D'ESQUIERES » ; non placé : le point de Val d’Esquières faisait faire un aller-retour de 1,8 km au routage (règle 9) ; le passage sur la route côtière n’est pas situé (audit Mireille du 07/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Sainte-Maxime",
@@ -3105,7 +3108,7 @@
        "label": "Carrefour des 4-Chemins",
        "km": 120,
        "kind": "lieu-dit",
-       "note": "imprimé « Carr. des 4-CHEMINS » ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 119,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "imprimé « Carr. des 4-CHEMINS » ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 119,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -3163,7 +3166,7 @@
        "label": "Sainte-Anne-du-Camp.",
        "km": 170,
        "kind": "lieu-dit",
-       "note": "397 m imprimés ; imprimé « STE-ANNE-DU-CAMP. » (abrégé) ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,6), qui porte aussi la limite Var / Bouches-du-Rhône ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "397 m imprimés ; imprimé « STE-ANNE-DU-CAMP. » (abrégé) ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,6), qui porte aussi la limite Var / Bouches-du-Rhône ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -3252,18 +3255,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 224.2,
+      "routed_km": 220.6,
       "profile_km": 233,
-      "delta_pct": -3.8,
+      "delta_pct": -5.3,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 2,
-      "backtracks": 1,
+      "legs": 16,
+      "suspect_legs": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 1,8 km à Val d’Esquières (point vraisemblablement posé à l’écart de la route côtière) : sans cet aller-retour, l’étape passe vers −5,3 %, hors tolérance (règle 24) ; cause : La Valette-du-Var → Toulon fait 22 km au profil pour 5,8 routés (4,5 à vol d’oiseau), le détour imprimé avant Toulon n’ayant aucun point placé."
+     "note": "Hors tolérance (−5,3 %), cause notée : La Valette-du-Var → Toulon fait 22 km au profil pour 5,8 routés (4,5 à vol d'oiseau), le détour imprimé avant Toulon n'ayant aucun point placé ; Val d'Esquières, qui imposait un aller-retour de 1,8 km, est retiré (règle 9)."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_13.jpg",
@@ -3381,7 +3384,7 @@
        "label": "Carrefour D.17/D.33 A",
        "km": 80,
        "kind": "lieu-dit",
-       "note": "45 m imprimés ; imprimé « Carrefour D.17/D.33 A » ; aucun km propre : colonne sur la graduation 80 (mesuré ≈ 79,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "45 m imprimés ; imprimé « Carrefour D.17/D.33 A » ; aucun km propre : colonne sur la graduation 80 (mesuré ≈ 79,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -3389,14 +3392,20 @@
        "km": 90,
        "kind": "ville",
        "note": "7 m imprimés ; imprimé « TARASCON » ; creux ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,3) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
-       "confidence": "non-place"
+       "lat": 43.80537,
+       "lon": 4.65851,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Beaucaire",
        "km": 92,
        "kind": "ville",
        "note": "18 m imprimés ; imprimé « BEAUCAIRE » ; colonne ≈ 92,4 ; km imprimé décalé à gauche, sous la graduation 90 ; le trait descend jusqu'en bas : limite Bouches-du-Rhône / Gard",
-       "confidence": "non-place"
+       "lat": 43.80854,
+       "lon": 4.63926,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour Montfrin",
@@ -3440,14 +3449,14 @@
        "label": "Côte 167",
        "km": 140,
        "kind": "côte",
-       "note": "167 m imprimés ; imprimé « 167 m. Côte 167 » ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 139,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "167 m imprimés ; imprimé « 167 m. Côte 167 » ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 139,8) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
        "label": "Mézanne-les-Alès",
        "km": 152,
        "kind": "ville",
-       "note": "imprimé « MEZANNE-les-ALES » ; trait ≈ 152,2 (creux juste après la bosse de ≈ 150) ; km imprimé décalé à gauche, sous la graduation 150",
+       "note": "imprimé « MEZANNE-les-ALES » ; trait ≈ 152,2 (creux juste après la bosse de ≈ 150) ; km imprimé décalé à gauche, sous la graduation 150 ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -3462,17 +3471,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 154.3,
+      "routed_km": 154.6,
       "profile_km": 153,
-      "delta_pct": 0.8,
+      "delta_pct": 1.1,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 6,
+      "legs": 8,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Marseille → Les Pennes-Mirabeau 13,8 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_14.jpg",
@@ -3666,7 +3676,7 @@
        "label": "Prats de Cest",
        "km": 180,
        "kind": "lieu-dit",
-       "note": "13 m imprimés ; imprimé lu « PRATS DE CETS » / « PRATS DE CEST » ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 180,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "13 m imprimés ; imprimé lu « PRATS DE CETS » / « PRATS DE CEST » ; aucun km propre : colonne sur la graduation 180 (mesuré ≈ 180,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -3762,7 +3772,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Alès → Bagard 6,5 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_16.jpg",
@@ -3872,7 +3883,7 @@
        "label": "Planolas",
        "km": 120,
        "kind": "ville",
-       "note": "1230 m imprimés ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 119,8) ; imprimé peu lisible « BLANOLAS » ou « PLANOLAS » (Planoles) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "1230 m imprimés ; aucun km propre : colonne sur la graduation 120 (mesuré ≈ 119,8) ; imprimé peu lisible « BLANOLAS » ou « PLANOLAS » (Planoles) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -3986,7 +3997,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+13,9 %), cause notée : Vich → Ripoll est routé 62,7 km à vélo pour 36 au profil, contre 38,3 en voiture : la route directe est vraisemblablement interdite aux vélos aujourd'hui (voie rapide), et BRouter fait un détour ; Barcelone → La Llagosta fait 20,0 km en voiture pour 8 : départ réel vraisemblablement hors du centre de Barcelone, non situé (règle 25). En voiture, l'étape fait 237,2 km pour 212 (+11,9 %)."
+     "note": "Hors tolérance (+13,9 %), cause notée : Vich → Ripoll est routé 62,7 km à vélo pour 36 au profil, contre 38,3 en voiture : la route directe est vraisemblablement fermée aux vélos aujourd'hui, et BRouter fait un détour. En voiture, l'écart reste de +11,9 % sur l'étape entière (237,2 km pour 212), dont Barcelone → La Llagosta (20,0 km pour 8), tronçon de départ non mesuré : le reste de l'écart en voiture n'est pas expliqué. Départ : Barcelone → La Llagosta 14,6 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_17.jpg",
@@ -4230,11 +4241,8 @@
        "label": "Antignac",
        "km": 158,
        "kind": "ville",
-       "note": "600 m imprimés ; aucun km imprimé (mesuré ≈ 158) « ANTICHAC » ; non placé : km approché (règle 4) ; « ANTIGNAC » lu par les deux lectures du 04/12/2026, commune entre Cierp et Bagnères-de-Luchon ; « Antichac » n’existe pas",
-       "lat": 42.8257,
-       "lon": 0.6002,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "600 m imprimés ; aucun km imprimé (mesuré ≈ 158) « ANTICHAC » ; non placé : km approché (règle 4) ; « ANTIGNAC » lu par les deux lectures du 04/12/2026, commune entre Cierp et Bagnères-de-Luchon ; « Antichac » n’existe pas ; reste non placé : km approché, 158 n'est pas une graduation (règle 4, audit Mireille du 07/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Bagnères",
@@ -4351,17 +4359,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 235.1,
+      "routed_km": 234.4,
       "profile_km": 232,
-      "delta_pct": 1.3,
+      "delta_pct": 1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 16,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Savignac (4) → Luzenac (8) 6,1 km pour 4."
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_18.jpg",
@@ -4488,11 +4497,8 @@
        "label": "Barèges",
        "km": 92,
        "kind": "ville",
-       "note": "1412 m imprimés ; imprimé « BAREGES » ; village de Barèges à 1 214 m au MNT pour 1 412 imprimés, sur la route du Tourmalet sans autre passage possible : la cote imprimée dévie (règle 14, 07/12/2026)",
-       "lat": 42.89588,
-       "lon": 0.06224,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "1412 m imprimés ; imprimé « BAREGES » ; non placé : village de Barèges à 1 214 m au MNT pour 1 412 imprimés ; la route du Tourmalet atteint 1 442 m vers 42,896 / 0,075, au-dessus du village : le passage imprimé n’est pas au village (règle 14) (audit Mireille du 07/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Luz-Saint-Sauveur",
@@ -4535,7 +4541,7 @@
        "label": "Col de Soulor",
        "km": 140,
        "kind": "col",
-       "note": "1443 m imprimés ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140, sommet de la courbe) ; imprimé « COL DE SOULOR » ; « 1.373 m. » (sans nom) imprimé au km 143 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "1443 m imprimés ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140, sommet de la courbe) ; imprimé « COL DE SOULOR » ; « 1.373 m. » (sans nom) imprimé au km 143 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -4627,11 +4633,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 3,
+      "legs": 16,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Montréjeau (13) → Pinas (23) 11,3 km pour 10."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_19.jpg",
@@ -4859,7 +4866,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,3 %), cause notée : Navailles-Angos → Boueilho fait 14,6 km à vol d'oiseau (17,9 en voiture) pour 13 au profil (km 26 de Boueilho mesuré sur l'image le 05/12/2026, la double lecture lisant 24) : un des deux points, au centre de sa commune, n'est pas sur la route de 1957 ; Le Bouscaut → Bordeaux fait 15,5 km en voiture pour 11,5 (arrivée réelle non située)."
+     "note": "Hors tolérance (+5,3 %), cause non tranchée : Navailles-Angos (point à sa mairie) → Boueilho fait 14,6 km à vol d'oiseau (17,9 en voiture) pour 13 au profil, km 26 de Boueilho mesuré sur l'image le 05/12/2026 (la double lecture lit 24) ; le point de Boueilho, dans la commune fusionnée de Boueilh-Boueilho-Lasque, n'est pas vérifié au village. Le Bouscaut → Bordeaux fait 15,5 km en voiture pour 11,5 (arrivée réelle non située). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Navailles-Angos (13) → Boueilho (26) 14,6 km pour 13 ; Aire-sur-l'Adour (48) → Saint-Gein (62) 15,3 km pour 14 ; Langon (146) → Preignac (150) 5,4 km pour 4."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_20.jpg",
@@ -5005,7 +5012,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Bordeaux → Pompignac 11,3 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_21.jpg",
@@ -5108,7 +5116,7 @@
        "label": "Tourriers",
        "km": 110,
        "kind": "lieu-dit",
-       "note": "75 m imprimés ; aucun km imprimé (mesuré ≈ 110) ; non placé : km approché (règle 4) ; « TOURRIERS » lu par les deux lectures du 04/12/2026, commune entre Angoulême et Mansle",
+       "note": "75 m imprimés ; aucun km imprimé (mesuré ≈ 110) ; « TOURRIERS » lu par les deux lectures du 04/12/2026, commune entre Angoulême et Mansle ; km de la graduation : colonne mesurée ≈ 110, sur la graduation 110, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée, audit Mireille du 07/12/2026)",
        "lat": 45.79646,
        "lon": 0.19164,
        "how": "nominatim",
@@ -5580,14 +5588,14 @@
        "label": "Le Christ-de-Saclay",
        "km": 210,
        "kind": "lieu-dit",
-       "note": "157 m imprimés ; aucun km propre : colonne sur la graduation 210 (mesuré ≈ 210,3) ; imprimé « LE CHRIST-DE-SACLAY » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée)",
+       "note": "157 m imprimés ; aucun km propre : colonne sur la graduation 210 (mesuré ≈ 210,3) ; imprimé « LE CHRIST-DE-SACLAY » ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
        "label": "Bièvres",
        "km": 213,
        "kind": "ville",
-       "note": "90 m imprimés ; imprimé « BIEVRES » ; non placé : recherche bornée du 05/12/2026 entre Saint-Rémy-lès-Chevreuse (204) et Paris (Parc des Princes) (228) : « Bièvres » (boundary/administrative) existe mais ne tient pas entre les voisins (12 km et 14,6 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
+       "note": "90 m imprimés ; imprimé « BIEVRES » ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
        "confidence": "non-place"
       },
       {
@@ -5608,25 +5616,26 @@
        "label": "Paris (Parc des Princes)",
        "km": 228,
        "kind": "ville",
-       "note": "arrivée ; km de fin d'axe mesuré et non lu ; imprimé « PARIS (Parc des Princes) » ; aucun km imprimé (graduation 228) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)",
-       "lat": 48.8535,
-       "lon": 2.34839,
-       "how": "stage_towns",
+       "note": "arrivée ; km de fin d'axe mesuré et non lu ; imprimé « PARIS (Parc des Princes) » ; aucun km imprimé (graduation 228) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; arrivée posée au Parc des Princes (Nominatim leisure/stadium, stade actuel, vraisemblablement sur le site du vélodrome de 1957) au lieu de l'ancre « Paris » de stage_towns, au parvis Notre-Dame (règle 22, audit Mireille du 07/12/2026)",
+       "lat": 48.8413634,
+       "lon": 2.2530693,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 225.3,
+      "routed_km": 217.9,
       "profile_km": 217,
-      "delta_pct": 3.8,
+      "delta_pct": 0.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
       "legs": 16,
-      "suspect_legs": 3,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Tours → Monnaie 14,2 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Château-Renault (30) → Vendôme (53) 25,5 km pour 23 ; Épernon (167) → Saint-Hilarion (170) 4,3 km pour 3."
     },
     "3b": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_3.jpg",
@@ -5884,7 +5893,8 @@
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Caen → Mondeville 3,2 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Giberville (5) → Troarn (11) 7,4 km pour 6 ; Pont-l'Évêque (42) → Beuzeville (54) 13,4 km pour 12."
     },
     "15a": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_15.jpg",

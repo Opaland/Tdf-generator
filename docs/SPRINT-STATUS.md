@@ -410,6 +410,13 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 07/12 : **1957 verte** à la tentative 2/10 (tentative 1/10
+      du 05/12 interrompue avant la PR, session coupée le 05-06/12 ; 8
+      bloquants de l'audit Mireille corrigés, écarts restants en issue
+      #798 ; règle 4 précisée étendue à 1957) ; règle 4 précisée sur 1982
+      fusionnée le 05/12 (#793) ; reprise 1990-2025 : #789 lots 1 et 2
+      (#794, #795), reste 2018/10. Édition prévue le 08/12 : **1956**,
+      tentative 1/10 ; règle 4 : 1983.
     - État au 04/12 : **1958 verte** à la tentative 1/10 (14 bloquants de
       l'audit corrigés ; écarts restants en issue #754 ; règle 4 précisée
       étendue à 1958) ; règle 4 précisée sur 1981 en PR séparée. Édition
@@ -2263,7 +2270,7 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
-- [ ] Édition 1957 (routine quotidienne du 05/12/2026, tentative 1/10) :
+- [x] Édition 1957 (routine quotidienne du 05/12/2026, tentative 1/10 ; finie le 07/12, tentative 2/10) :
   aucune étape de 1957 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1957/57_<N>.jpg`) ; 22 fichiers, md5
   distincts ; `57_N` = étape N sauf `57_3` = 3b (Caen → Rouen) et `57_15` =
@@ -2281,6 +2288,19 @@ et côtes traversées avec leur kilomètre.
   chaque étape hors tolérance ; `node scripts/audit-curation.js 1957 --alti`
   tranché ; `npm test` avant chaque commit ; audit Mireille avant la PR,
   écarts restants en issue.
+  Fait : 22 étapes, 671 points dont 342 placés. Règle 4 précisée étendue à
+  1957 (0 km multiple de 10 sur 334 imprimés, 52 multiples de 5). Double
+  lecture confrontée : 4 noms repris (Antignac, Les Églisottes, Tourriers,
+  Carrefour D 71-N 10), ses écarts de km mesurés à tort sur l'image
+  (Boueilho, Pezou). Trois points d'appui homonymes retirés (2/Le Pont,
+  13/Carrefour D.5/D.17, 14/Saint-Roman). Contrôle BRouter public, 0
+  tronçon en voiture : 15 étapes dans la tolérance, 7 hors tolérance (1,
+  2, 4, 5, 12, 16, 19) avec cause notée d'après une comparaison en voiture,
+  8 notée « ok » par compensation (règle 24). Témoin d'altitude : 7 écarts
+  tranchés. Audit Mireille : 8 bloquants corrigés (règle 4 écrite pour
+  1957, Antignac, arrivée au Parc des Princes, Val d'Esquières, Clerval,
+  Bruly, Saint-Michel-de-Maurienne et Barèges, motifs, notes de cause,
+  départs) ; écarts restants : issue #798.
 - [x] Édition 1958 (routine quotidienne du 04/12/2026, tentative 1/10) :
   aucune étape de 1958 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1958/58_<N>.jpg`) ; 24 fichiers, un par
