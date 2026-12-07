@@ -4495,7 +4495,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     texte posé en `textContent`. README : l'option et son coût. Tests avec
     le double fauxClaude ; relecture adverse sécurité (fuite de clé,
     injection par un nom de trace).
-  - [ ] 41.9q Récit de mon étape, éditeur local (issue #682, usage B2).
+  - [x] 41.9q Récit de mon étape, éditeur local (issue #682, PR #807, usage B2).
     Critères (déclarés le 07/12/2026, avant le code) : socle B factorisé
     dans `backend/claudeLocal.js` (une Garde pour toutes les routes B,
     boucle locale, page de l'éditeur, débit même en échec), B1 le
