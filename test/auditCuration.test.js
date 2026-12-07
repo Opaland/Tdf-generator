@@ -34,6 +34,17 @@ test('auditer : voiture, ok avec aller-retour, hors tolérance sans cause, étap
   assert.strictEqual(constats.find((c) => c.regle === 'horsSansNote').etape, '2000/4');
 });
 
+test('auditer : une note qui ne décrit que la mesure (« graduation ») n’est pas un motif de non-placement (revue du 07/12)', () => {
+  const towns = [
+    { label: 'Départ', km: 0, ...nord(0) },
+    { label: 'Mesuré', km: 52, note: 'km 52 imprimé dans la rangée des graduations', confidence: 'non-place' },
+    { label: 'Motivé', km: 60, note: 'non placé : aucun lieu de ce nom', confidence: 'non-place' },
+    { label: 'Arrivée', km: 70, ...nord(70) },
+  ];
+  const { constats } = auditer(doc({ 1: { towns, route_check: controle(0) } }), null, 2000, 2000);
+  assert.deepStrictEqual(constats.filter((c) => c.regle === 'sansMotif').map((c) => c.message), ['km 52 Mesuré']);
+});
+
 test('auditer : ligne droite au-delà du km + 1, marge de 10 km depuis le départ seulement', () => {
   const towns = [
     { label: 'Départ', km: 0, ...nord(0) },
@@ -142,7 +153,9 @@ test('auditerAltitudes : départ réel non situé dont l’altitude est expliqu�
     // « à revoir » : jamais tranché.
     3: etape('Départ : 450 m au MNT, km du profil ou premier point à revoir, non situé (règle 25).', { label: 'Revoir', km: 0, ...nord(20), note: '200 m imprimés' }),
     // Note du point seule, deux formes.
-    4: etape('', { label: 'Rampe', km: 0, ...nord(30), note: '579 m imprimés ; la rampe de départ est en contrebas, non située (règle 25)' }),
+    4: etape('', { label: 'Rampe', km: 0, ...nord(30), note: '579 m imprimés ; centre à 700 m au MNT, la rampe de départ est en contrebas, non située (règle 25)' }),
+    // Note de point sans altitude chiffrée : toujours contrôlé (revue du 07/12).
+    7: etape('', { label: 'Générique', km: 0, ...nord(70), note: '88 m imprimés ; départ réel hors du site, non situé (règle 25)' }),
     5: etape('', { label: 'Mairie', km: 0, ...nord(40), note: '648 m imprimés ; départ à la mairie, le départ réel imprimé à 648 m n’est pas situé' }),
     6: {
       note: '',
@@ -159,7 +172,7 @@ test('auditerAltitudes : départ réel non situé dont l’altitude est expliqu�
   const pts = pointsAvecAltitude(d, 2000, 2000);
   assert.ok(!pts.some((p) => p.label === 'Rattaché'));
   const { constats: res } = await auditerAltitudes(pts, async (p) => (p.label === 'Départ' ? p.imp : p.imp + 450));
-  assert.deepStrictEqual(res.map((r) => r.message.split(' :')[0]), ['km 0 Distance', 'km 0 Revoir', 'km 5 Haut', 'km 9 Ville', 'km 10 Cherché']);
+  assert.deepStrictEqual(res.map((r) => r.message.split(' :')[0]), ['km 0 Distance', 'km 0 Revoir', 'km 5 Haut', 'km 9 Ville', 'km 10 Cherché', 'km 0 Générique']);
 });
 
 test('altitudeValide : 0 exact et sentinelle hors couverture écartés, vraie valeur gardée', () => {
