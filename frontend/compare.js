@@ -308,7 +308,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   for (const id of ['sel-a', 'sel-b', 'sel-axis', 'align-start']) document.getElementById(id).addEventListener('change', update);
   if (stages.length >= 2) update();
+  brancherEcarts();
 });
+
+/** Bouton « Expliquer les écarts » (issue #681) : affiché seulement si
+ * l'éditeur local a une clé Claude ; jamais sur le site public statique.
+ * Le texte rendu est posé en textContent (aucun HTML interprété). */
+async function brancherEcarts() {
+  if (window.EF_STATIC) return;
+  let etat;
+  try { etat = await EF.api('/api/claude/etat'); } catch { return; }
+  if (!etat || etat.disponible !== true) return;
+  const box = document.getElementById('ecarts-box');
+  const btn = document.getElementById('btn-ecarts');
+  const out = document.getElementById('ecarts-texte');
+  box.hidden = false;
+  btn.addEventListener('click', async () => {
+    const a = document.getElementById('sel-a').value;
+    const b = document.getElementById('sel-b').value;
+    if (!a || !b || a === b) { out.textContent = 'Choisissez deux étapes différentes.'; return; }
+    btn.disabled = true;
+    out.textContent = 'Rédaction en cours…';
+    try {
+      const r = await EF.api(`/api/stages/${encodeURIComponent(a)}/ecarts/${encodeURIComponent(b)}`, { method: 'POST', timeoutMs: 180000 });
+      out.textContent = r.texte;
+    } catch (e) {
+      out.textContent = `Explication impossible : ${e.message || e}`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
 }
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { overlaySVG, metricRows, hasComparableProfile, stageOptionsHtml, etapeProche, extremites, kmEntre };

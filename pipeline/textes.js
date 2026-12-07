@@ -89,7 +89,9 @@ const COMMUN_EDITION = new Set(('edition editions grand boucle nouvelles nouveau
   + 'ville villes commune depart departs arrivee arrivees traversee traversees accueille accueilli '
   + 'kilometre kilometres sert servi voit vu passe '
   // Textes de comparaison (#680).
-  + 'compare comparee compares comparees desormais contrairement beaucoup hormis autrement transcription transcriptions partielle partielles').split(' '));
+  + 'compare comparee compares comparees desormais contrairement beaucoup hormis autrement transcription transcriptions partielle partielles '
+  // Explication des écarts d'une trace (#681).
+  + 'vous votre vos sortie sorties seuil ecart ecarts suit suivi suivie quitte quittez rejoint rejoignez enregistree enregistre denivele').split(' '));
 
 /** Vérifie un texte contre ses faits : mêmes garanties et limites que
  * recits.verifyNarrative (nombre de même nature qu'un fait, aucun nombre en

@@ -240,6 +240,17 @@ dans une PR avant d'entrer.
 Tout appel à Claude passe par `pipeline/claude.js` (règle 17 d'`AGENTS.md`,
 vérifiée par `test/harnaisClaude.test.js`).
 
+**Dans l'éditeur local (`npm start`), avec votre clé** : la page « Comparer »
+propose « Expliquer les écarts » entre votre trace (étape A) et un parcours
+(étape B). ÉtapeForge calcule les écarts (distances, dénivelés, sorties du
+parcours à plus de 300 m) ; Claude les met en mots, et son texte est vérifié
+contre ces chiffres. Le bouton n'apparaît que si le serveur est lancé avec
+`ANTHROPIC_API_KEY` et `ETAPEFORGE_CLAUDE_REEL=1`. Coût : quelques centimes
+par explication, 0,50 $ au plus, 5 $ par jour au plus. La clé reste dans le
+serveur : elle n'est jamais envoyée au navigateur, ni journalisée, ni
+écrite. Sans clé, l'éditeur est inchangé. La route n'existe pas sur un
+serveur public à comptes (`ETAPEFORGE_PUBLIC=1`) ni sur le site statique.
+
 En plus de la limite de dépense de la console Anthropic, le code impose
 d'autres protections :
 - un plafond par lancement (`--plafond`, 2 $ par défaut) ;

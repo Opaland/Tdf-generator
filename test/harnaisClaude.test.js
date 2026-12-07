@@ -215,6 +215,17 @@ test('Budget : refuse la demande qui dépasserait le plafond, compte la dépense
   assert.throws(() => new claude.Budget(0), (e) => e.code === 'HARNAIS');
 });
 
+test('disponible : clé et accord explicite exigés, interrupteur et tests l’éteignent', () => {
+  const ok = { ANTHROPIC_API_KEY: 'x', ETAPEFORGE_CLAUDE_REEL: '1' };
+  assert.strictEqual(claude.disponible(ok), true);
+  assert.strictEqual(claude.disponible({ ETAPEFORGE_CLAUDE_REEL: '1' }), false);
+  assert.strictEqual(claude.disponible({ ANTHROPIC_API_KEY: 'x' }), false);
+  assert.strictEqual(claude.disponible({ ...ok, ETAPEFORGE_CLAUDE_COUPE: '1' }), false);
+  assert.strictEqual(claude.disponible({ ...ok, NODE_TEST_CONTEXT: 'child' }), false);
+  // Sous node --test (cet environnement) : jamais disponible.
+  assert.strictEqual(claude.disponible(), false);
+});
+
 // --- Garde anti-abus -------------------------------------------------------
 
 function garde(reglages = {}, env = {}) {

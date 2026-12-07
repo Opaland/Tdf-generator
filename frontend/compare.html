@@ -46,6 +46,12 @@
   <div class="card scrollx" tabindex="0" role="region" aria-label="Comparaison des deux étapes (tableau défilant)">
     <table class="stats" id="cmp-table"><thead></thead><tbody></tbody></table>
   </div>
+  <section class="card" id="ecarts-box" hidden aria-labelledby="ecarts-titre">
+    <h2 id="ecarts-titre">Expliquer les écarts</h2>
+    <p class="meta-line">L’étape A est votre trace, l’étape B le parcours. Les écarts sont calculés par ÉtapeForge ; Claude les met en mots avec votre clé (appel payant, quelques centimes).</p>
+    <p><button type="button" class="btn" id="btn-ecarts">Expliquer les écarts</button></p>
+    <p id="ecarts-texte" class="u-prewrap" aria-live="polite"></p>
+  </section>
 </main>
 <script src="/common.js"></script>
 <script src="/profile.js"></script>
