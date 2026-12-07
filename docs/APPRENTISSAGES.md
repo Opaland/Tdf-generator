@@ -272,3 +272,17 @@ entrée : on la marque « absorbée par … ».
     aucun lieu de ce nom » pour Ieper, Gand, Bilhères…). Un outil de
     curation journalise ses échecs et ses rejets (→ CURATION-REGLES, règle
     21).
+27. **Un `git add -A` dans un worktree versionne le lien `node_modules`**
+    (07/12/2026). Mes worktrees reçoivent `node_modules` par un lien
+    symbolique ; `.gitignore` ne portait que `node_modules/`, motif qui ne
+    vise qu'un dossier, pas un lien. Le commit de la PR #794 (`git add -A`)
+    a versionné le lien sur `main`, repéré seulement à la fusion suivante.
+    `.gitignore` porte désormais `node_modules` sans barre finale ; et
+    dans un worktree, j'ajoute les fichiers par leur nom, jamais par
+    `git add -A`.
+28. **Un point d'appui mal placé fige ses suivants** (07/12/2026). En 1957,
+    trois points posés sur un homonyme (2/Le Pont, 13/Carrefour D.5/D.17,
+    14/Saint-Roman) tenaient eux-mêmes en ligne droite, mais rendaient
+    impossibles Valognes, Carentan, Tarascon, Uzès ou Corconne derrière
+    eux. Quand une suite de villes connues reste non placée, chercher
+    d'abord le point placé juste avant elles.
