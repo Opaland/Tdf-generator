@@ -110,6 +110,9 @@ require('./routes/climbs')(app);
 require('./routes/editions')(app);
 require('./routes/search')(app);
 require('./routes/recits')(app);
+// Explication des écarts par Claude (issue #681) : éditeur local seulement,
+// jamais sur un serveur public à comptes (la clé serait celle de l'hôte).
+if (!AUTH_REQUIRED) require('./routes/ecarts')(app);
 require('./routes/itineraries')(app);
 require('./routes/exports')(app);
 

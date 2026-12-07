@@ -4478,6 +4478,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Second essai sur 4 paires (≈ 0,40 $) refusé par la permission de la
     session : en attente de l'accord de Cédric, comme le lot (66 paires,
     ≈ 4 $).
+  - [x] 41.9p Expliquer les écarts de ma trace, éditeur local (issue #681, PR #804,
+    usage B1, socle B). Critères (déclarés le 07/12/2026, avant le code) :
+    `pipeline/ecartsTrace.js` calcule les faits sans Claude — distances et
+    dénivelés des deux tracés, sorties de la trace à plus de 300 m du
+    parcours sur au moins 0,5 km (km de début et de fin, longueur, écart
+    maximal), part du parcours non suivie ; le nom des tracés n'entre
+    qu'en donnée. Socle B : `claude.disponible(env)` (clé de l'utilisateur
+    et accord ETAPEFORGE_CLAUDE_REEL=1, sans ETAPEFORGE_CLAUDE_COUPE) dans
+    la passerelle, seul endroit qui lit la clé ; `GET /api/claude/etat`
+    ne rend qu'un booléen ; `POST /api/stages/:id/ecarts/:ref` valide
+    les deux identifiants (règle 8), passe par la Garde (registre dans le
+    dossier de données) avant la demande et débite la dépense réelle même
+    en échec, `rediger` avec la vérification générique ; sans clé : 503
+    et bouton absent. Bouton « Expliquer les écarts » dans `compare.html`,
+    texte posé en `textContent`. README : l'option et son coût. Tests avec
+    le double fauxClaude ; relecture adverse sécurité (fuite de clé,
+    injection par un nom de trace).
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur

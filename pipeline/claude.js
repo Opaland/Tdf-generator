@@ -74,6 +74,16 @@ function clientReel({ env = process.env, Sdk = null, enTest = sousTest(env) } = 
   return new Ctor({ timeout: DELAI_MS, maxRetries: REPRISES });
 }
 
+/** Vrai si un appel réel est possible : clé de l'utilisateur présente,
+ * accord explicite ETAPEFORGE_CLAUDE_REEL=1, interrupteur non posé, hors
+ * tests. Ne rend qu'un booléen : la clé ne sort jamais de ce module
+ * (usages B de l'éditeur local, issue #681). */
+function disponible(env = process.env) {
+  if (sousTest(env)) return false;
+  return env.ETAPEFORGE_CLAUDE_COUPE !== '1' && env.ETAPEFORGE_CLAUDE_REEL === '1'
+    && Boolean(env.ANTHROPIC_API_KEY || env.ANTHROPIC_AUTH_TOKEN);
+}
+
 /** Plafond de dépense d'un lancement, en dollars. `verifier(prevision)`
  * refuse une demande dont le coût maximal prévu (entrée estimée + sortie
  * plafonnée par max_tokens) dépasserait le plafond : une seule demande ne
@@ -486,4 +496,4 @@ class Garde {
   }
 }
 
-module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, IMAGE_JETONS, Budget, Garde, clientReel, jetonsEstimes, rediger, redigerLot, REMISE_LOT, sousTest, texteDe };
+module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, disponible, IMAGE_JETONS, Budget, Garde, clientReel, jetonsEstimes, rediger, redigerLot, REMISE_LOT, sousTest, texteDe };
