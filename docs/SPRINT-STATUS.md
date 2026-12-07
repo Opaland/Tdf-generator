@@ -4478,7 +4478,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Second essai sur 4 paires (≈ 0,40 $) refusé par la permission de la
     session : en attente de l'accord de Cédric, comme le lot (66 paires,
     ≈ 4 $).
-  - [ ] 41.9p Expliquer les écarts de ma trace, éditeur local (issue #681,
+  - [x] 41.9p Expliquer les écarts de ma trace, éditeur local (issue #681, PR #804,
     usage B1, socle B). Critères (déclarés le 07/12/2026, avant le code) :
     `pipeline/ecartsTrace.js` calcule les faits sans Claude — distances et
     dénivelés des deux tracés, sorties de la trace à plus de 300 m du
