@@ -38,7 +38,7 @@ const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
 // Une note de point non placé dit pourquoi sous des formes variées (« non
 // placé : … », « non placée », « introuvable », « circuit_km », une règle
 // citée, « retiré : … ») : seule une note muette sur la raison est signalée.
-const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|candidat|ne connaît|règle|circuit|km approché|graduation|homonyme|rattach/i;
+const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|candidat|ne connaît|règle|circuit|km approché|homonyme|rattach/i;
 const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
 const distKm = (a, b) => haversine(a, b) / 1000;
 
@@ -49,8 +49,12 @@ const distKm = (a, b) => haversine(a, b) / 1000;
 // « imprimé à N m ») — relecture adverse de la PR #794.
 const DEPART_NON_SITUE = /départ réel[^.;]*(non située?|n['’]est pas située?)|non située? \(règle 25\)/i;
 const ALTI_CHIFFREE = /MNT|imprimé à \d|\d m imprimés/;
+// Note du point : en plus du « N m imprimés » de tête, une altitude chiffrée
+// (MNT, « est à N m », « imprimé à N ») — même exigence que pour la note
+// d'étape (revue de fin de routine du 07/12/2026).
+const ALTI_POINT = /MNT|\bà \d[\d\u00a0\u202f ]* m\b|imprimé à \d/;
 function departExplique(p) {
-  if (DEPART_NON_SITUE.test(p.note)) return true;
+  if (DEPART_NON_SITUE.test(p.note) && ALTI_POINT.test(p.note)) return true;
   return String(p.noteEtape || '').split(/\.\s/).some((ph) => /Départ/.test(ph) && /non située?/.test(ph)
     && !/à revoir/.test(ph) && ALTI_CHIFFREE.test(ph));
 }
