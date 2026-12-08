@@ -295,3 +295,10 @@ entrée : on la marque « absorbée par … ».
     1966), village d'une commune fusionnée (Saint-Seurin-d'Uzet). Avant
     d'écrire « aucun lieu de ce nom », essayer les variantes que la règle 21
     énumère et les libellés proches déjà placés dans tout le fichier.
+30. **Une liste « sans motif » tirée d'un outil hérite de ses trous**
+    (08/12/2026). Le lot 1965-1966 venait de `audit-curation.js`, dont le
+    motif ignorait « km imprimé illisible », motif même de la règle 4. Les
+    sept points de 1965/20 y passaient pour « sans motif » : j'en ai placé
+    deux et j'ai réécrit les autres. Mireille l'a rattrapé. Avant de
+    traiter une liste produite par un outil, relire trois de ses notes à la
+    main, et appliquer la règle 4 avant toute recherche bornée.

@@ -39,6 +39,7 @@ test('auditer : une note qui ne décrit que la mesure (« graduation ») n’est
     { label: 'Départ', km: 0, ...nord(0) },
     { label: 'Mesuré', km: 52, note: 'km 52 imprimé dans la rangée des graduations', confidence: 'non-place' },
     { label: 'Motivé', km: 60, note: 'non placé : aucun lieu de ce nom', confidence: 'non-place' },
+    { label: 'Illisible', km: 65, note: '413 m imprimés ; km imprimé illisible (mesuré ≈ 64,6)', confidence: 'non-place' },
     { label: 'Arrivée', km: 70, ...nord(70) },
   ];
   const { constats } = auditer(doc({ 1: { towns, route_check: controle(0) } }), null, 2000, 2000);
