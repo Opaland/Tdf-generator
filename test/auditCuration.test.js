@@ -39,11 +39,14 @@ test('auditer : une note qui ne décrit que la mesure (« graduation ») n’est
     { label: 'Départ', km: 0, ...nord(0) },
     { label: 'Mesuré', km: 52, note: 'km 52 imprimé dans la rangée des graduations', confidence: 'non-place' },
     { label: 'Motivé', km: 60, note: 'non placé : aucun lieu de ce nom', confidence: 'non-place' },
+    // Une mesure seule n'est pas un motif, même « illisible » (revue du 08/12) ;
+    // la même note avec la règle 4 en est un.
     { label: 'Illisible', km: 65, note: '413 m imprimés ; km imprimé illisible (mesuré ≈ 64,6)', confidence: 'non-place' },
+    { label: 'Règle 4', km: 66, note: '413 m imprimés ; km imprimé illisible (mesuré ≈ 65,6) ; non placé : km imprimé illisible (règle 4)', confidence: 'non-place' },
     { label: 'Arrivée', km: 70, ...nord(70) },
   ];
   const { constats } = auditer(doc({ 1: { towns, route_check: controle(0) } }), null, 2000, 2000);
-  assert.deepStrictEqual(constats.filter((c) => c.regle === 'sansMotif').map((c) => c.message), ['km 52 Mesuré']);
+  assert.deepStrictEqual(constats.filter((c) => c.regle === 'sansMotif').map((c) => c.message), ['km 52 Mesuré', 'km 65 Illisible']);
 });
 
 test('auditer : ligne droite au-delà du km + 1, marge de 10 km depuis le départ seulement', () => {
