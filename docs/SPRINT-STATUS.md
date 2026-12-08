@@ -4515,7 +4515,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     seule), `POST` par le socle ; fiche d'étape : bouton « Rédiger le
     récit » affiché seulement si disponible, texte en `textContent`.
     Tests avec le double fauxClaude ; relecture adverse.
-  - [ ] 41.9r Proposer des points de passage, éditeur local (issue #683,
+  - [x] 41.9r Proposer des points de passage, éditeur local (issue #683, PR #812,
     usage B3). Critères (déclarés le 08/12/2026, avant le code) :
     `pipeline/viasProposees.js` — faits d'une étape générée hors
     tolérance (départ, arrivée, distances officielle et générée, écart,
