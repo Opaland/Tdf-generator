@@ -71,16 +71,19 @@ test('vérification : lieux géocodés puis routage départ → vias → arrivé
 
 // --- Route --------------------------------------------------------------
 
-let srv; let base; let client; let courante;
+let srv; let base; let client; let courante; let routeur; let geo; let horsLigne = false;
 before(async () => {
   courante = etape();
   const app = express();
   app.use(express.json());
   require('../backend/routes/viasProposees')(app, {
     env: {}, client: () => client, garde: new claude.Garde({ env: {} }), charger: (id) => (id === 1 ? courante : null),
-    geocoder: async (s) => (s.label === 'Lieu imaginaire' ? null : { lat: 45, lon: 6 }),
-    router: async () => ({ distanceM: 199000 }),
+    geocoder: (s) => geo(s),
+    router: (pts, profile) => routeur(pts, profile),
+    horsLigne: () => horsLigne,
   });
+  geo = async (s) => (s.label === 'Lieu imaginaire' ? null : { lat: 45, lon: 6 });
+  routeur = async () => ({ distanceM: 199000 });
   await new Promise((r) => { srv = app.listen(0, '127.0.0.1', r); });
   base = `http://127.0.0.1:${srv.address().port}/api/stages`;
 });
@@ -113,6 +116,39 @@ test('route : réponse mal formée deux fois → 502 ; étape dans la tolérance
   assert.strictEqual((await post('abc')).status, 400);
   assert.strictEqual((await post(9)).status, 404);
   assert.strictEqual(client.calls.length, 0);
+});
+
+test('vérification : écart négatif, hors tolérance des deux côtés (mutations de la relecture adverse)', async () => {
+  const v = (m) => verifierProposition(JSON.parse(PROPOSITION), etape(), { geocoder: async () => ({ lat: 45, lon: 6 }), router: async () => ({ distanceM: m }) });
+  assert.deepStrictEqual(await v(194000).then((r) => [r.ecart_pct, r.dans_tolerance]), [-3, true]);
+  assert.deepStrictEqual(await v(184000).then((r) => [r.ecart_pct, r.dans_tolerance]), [-8, false]);
+  assert.deepStrictEqual(await v(216000).then((r) => [r.ecart_pct, r.dans_tolerance]), [8, false]);
+  await assert.rejects(() => v(NaN), /routage sans distance/);
+  // Panne du géocodeur : comptée à part, pas « introuvable » seulement.
+  const p = await verifierProposition(JSON.parse(PROPOSITION), etape(), { geocoder: async () => { throw new Error('réseau'); }, router: async () => ({ distanceM: 1 }) });
+  assert.strictEqual(p.pannes, 3);
+  assert.strictEqual(p.distance_km, null);
+});
+
+test('route : routeur en échec → 502 ; géocodage en panne → 502 ; hors ligne → 503 ; profil de l’étape transmis', async () => {
+  client = fauxClient([reponse(PROPOSITION)]);
+  routeur = async () => { throw new Error('BRouter 403'); };
+  assert.strictEqual((await post(1)).status, 502);
+  routeur = async () => ({ distanceM: 199000 });
+  client = fauxClient([reponse(PROPOSITION)]);
+  geo = async () => { throw new Error('réseau'); };
+  assert.strictEqual((await post(1)).status, 502);
+  geo = async () => ({ lat: 45, lon: 6 });
+  horsLigne = true;
+  client = fauxClient([]);
+  try { assert.strictEqual((await post(1)).status, 503); } finally { horsLigne = false; }
+  assert.strictEqual(client.calls.length, 0);
+  let vu;
+  routeur = async (pts, profile) => { vu = profile; return { distanceM: 199000 }; };
+  courante = etape({ stage: { routing_profile: 'shortest' } });
+  client = fauxClient([reponse(PROPOSITION)]);
+  try { assert.strictEqual((await post(1)).status, 200); } finally { courante = etape(); routeur = async () => ({ distanceM: 199000 }); }
+  assert.strictEqual(vu, 'shortest');
 });
 
 test('serveur : la route est montée avec le socle partagé, hors serveur public', () => {

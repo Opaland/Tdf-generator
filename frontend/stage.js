@@ -871,7 +871,8 @@ async function loadVias() {
       if (proposition.distance_km == null) {
         info.textContent = 'Aucun lieu proposé n’a pu être géocodé : rien à appliquer.';
       } else {
-        info.textContent = `Distance obtenue par le routage avec ces points : ${EF.dec(proposition.distance_km)} km pour ${EF.dec(proposition.faits.distance_officielle_km)} km officiels (${proposition.ecart_pct > 0 ? '+' : ''}${EF.dec(proposition.ecart_pct)} %), ${proposition.dans_tolerance ? 'dans la tolérance' : 'toujours hors tolérance'}. À vérifier avant d’appliquer : un lieu plausible n’est pas un lieu sourcé.`;
+        const remplaces = proposition.faits.vias_actuels;
+        info.textContent = `Distance obtenue par le routage avec ces points : ${EF.dec(proposition.distance_km)} km pour ${EF.dec(proposition.faits.distance_officielle_km)} km officiels (${proposition.ecart_pct > 0 ? '+' : ''}${EF.dec(proposition.ecart_pct)} %), ${proposition.dans_tolerance ? 'dans la tolérance' : 'toujours hors tolérance'}. À vérifier avant d’appliquer : un lieu plausible n’est pas un lieu sourcé. Appliquer remplace ${remplaces.length ? `les points intermédiaires actuels (${remplaces.join(', ')})` : 'aucun point intermédiaire (il n’y en a pas)'} ; le départ et l’arrivée restent.`;
         ligne.hidden = false;
       }
     } catch (e) {
@@ -889,21 +890,47 @@ async function loadVias() {
     if (!proposition || !FULL) return;
     const vias = proposition.vias.filter((v) => !v.introuvable);
     if (!vias.length) return;
-    const garde = (w) => ({
+    const garde = (w, source = w.source) => ({
       label: w.label, kind: w.kind, lat: w.lat, lon: w.lon, altitude_hint_m: w.altitude_hint_m,
       bonus_sec: (() => { try { return w.bonus_sec ? JSON.parse(w.bonus_sec) : undefined; } catch { return undefined; } })(),
-      source: w.source, country_hint: w.country_hint, region_hint: w.region_hint,
+      source, country_hint: w.country_hint, region_hint: w.region_hint,
     });
     const wps = FULL.waypoints;
-    const waypoints = [garde(wps[0]), ...vias.map((v) => ({ label: v.label, kind: v.kind === 'col' ? 'col' : 'via', lat: v.lat, lon: v.lon, source: 'proposé par Claude, vérifié par routage' })), garde(wps[wps.length - 1])];
+    const anciens = wps.map((w) => garde(w));
+    // Le départ et l'arrivée ne disent plus « parcours curé » : l'étape n'est
+    // plus le parcours curé d'origine (relecture adverse, M2).
+    const provenance = (w) => (w.source === 'parcours curé' ? 'parcours curé, vias proposés par Claude' : w.source);
+    // Un via reproposé sous le même nom garde ses attributs (relecture
+    // adverse, M3).
+    const existant = (label) => wps.slice(1, -1).find((w) => String(w.label).trim().toLowerCase() === label.trim().toLowerCase());
+    const waypoints = [
+      garde(wps[0], provenance(wps[0])),
+      ...vias.map((v) => {
+        const e = existant(v.label);
+        return e ? garde(e) : { label: v.label, kind: v.kind === 'col' ? 'col' : 'via', lat: v.lat, lon: v.lon, source: 'proposé par Claude, vérifié par routage' };
+      }),
+      garde(wps[wps.length - 1], provenance(wps[wps.length - 1])),
+    ];
     appliquer.disabled = true;
     try {
       await EF.api(`/api/stages/${stageId}`, { method: 'PUT', body: { waypoints } });
+    } catch (e) {
+      info.textContent = `Application impossible, rien n’a été modifié : ${e.message || e}`;
+      appliquer.disabled = false;
+      return;
+    }
+    try {
       await EF.api(`/api/stages/${stageId}/generate`, { method: 'POST' });
       info.textContent = 'Points de passage appliqués : regénération en cours, la page va se recharger.';
       setTimeout(() => window.location.reload(), 1500);
     } catch (e) {
-      info.textContent = `Application impossible : ${e.message || e}`;
+      // La regénération n'a pas démarré : les anciens points sont rétablis.
+      try {
+        await EF.api(`/api/stages/${stageId}`, { method: 'PUT', body: { waypoints: anciens } });
+        info.textContent = `Regénération impossible (${e.message || e}) : les anciens points de passage ont été rétablis.`;
+      } catch (e2) {
+        info.textContent = `Regénération impossible (${e.message || e}) et rétablissement en échec (${e2.message || e2}) : les nouveaux points sont enregistrés, l’étape est à regénérer.`;
+      }
       appliquer.disabled = false;
     }
     },

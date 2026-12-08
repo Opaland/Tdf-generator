@@ -25,7 +25,9 @@ function viasRoutes(app, o = {}) {
     const near = depart && Number.isFinite(depart.lat) ? { lat: depart.lat, lon: depart.lon } : null;
     return s.kind === 'col' || isColQuery(s.label) ? geocodeCol(s.label, { near }) : geocode(s.label, { near });
   });
-  const router = o.router || ((points) => require('../../pipeline/routing').routeStage(points));
+  // Même profil de routage que la regénération (relecture adverse, M1).
+  const router = o.router || ((points, profile) => require('../../pipeline/routing').routeStage(points, { profile }));
+  const horsLigne = o.horsLigne || (() => require('../../pipeline/http').isOffline());
 
   app.get('/api/stages/:id/vias-proposees', (req, res) => {
     let id;
@@ -37,6 +39,9 @@ function viasRoutes(app, o = {}) {
 
   app.post('/api/stages/:id/vias-proposees', wrap(async (req, res) => {
     socle.verifierAppelant(req);
+    // Hors ligne, le géocodeur simule tout lieu : une distance « vérifiée »
+    // serait fausse (relecture adverse, L2).
+    if (horsLigne()) throw httpError(503, 'éditeur hors ligne : la proposition ne peut pas être géocodée ni routée');
     const id = idDe(req.params.id, 'étape');
     const full = charger(id);
     if (!full) throw httpError(404, 'Étape introuvable');
@@ -47,11 +52,15 @@ function viasRoutes(app, o = {}) {
     const depart = full.waypoints[0];
     let verif;
     try {
-      verif = await verifierProposition(suggestions, full, { geocoder: (s) => geocoder(s, depart), router });
+      verif = await verifierProposition(suggestions, full, {
+        geocoder: (s) => geocoder(s, depart),
+        router: (points) => router(points, full.stage.routing_profile || undefined),
+      });
     } catch (e) {
       console.error(`points de passage proposés : routage en échec (${e.code || 'erreur'})`);
       throw httpError(502, 'proposition reçue, mais le routage de vérification a échoué : réessayer plus tard');
     }
+    if (verif.distance_km == null && verif.pannes) throw httpError(502, 'proposition reçue, mais le géocodage est en panne : réessayer plus tard');
     res.json({ faits, ...verif, cout_usd: r.cost_usd });
   }));
 }

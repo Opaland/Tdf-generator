@@ -114,19 +114,23 @@ async function verifierProposition(suggestions, full, { geocoder, router }) {
   const vias = [];
   for (const s of suggestions) {
     let r;
-    try { r = await geocoder(s); } catch { r = null; }
-    vias.push(pointOk(r)
-      ? { label: s.label.trim(), kind: s.kind, confidence: s.confidence, rationale: s.rationale || '', lat: r.lat, lon: r.lon }
-      : { label: s.label.trim(), kind: s.kind, confidence: s.confidence, rationale: s.rationale || '', introuvable: true });
+    let panne = false;
+    // Une panne du géocodeur n'est pas « introuvable » : elle est comptée à
+    // part (relecture adverse, L1).
+    try { r = await geocoder(s); } catch { r = null; panne = true; }
+    const base = { label: s.label.trim(), kind: s.kind, confidence: s.confidence, rationale: s.rationale || '' };
+    vias.push(pointOk(r) ? { ...base, lat: r.lat, lon: r.lon } : { ...base, introuvable: true, ...(panne ? { panne: true } : {}) });
   }
   const places = vias.filter((v) => !v.introuvable);
-  if (!places.length) return { vias, distance_km: null, ecart_pct: null, dans_tolerance: false };
+  const pannes = vias.filter((v) => v.panne).length;
+  if (!places.length) return { vias, pannes, distance_km: null, ecart_pct: null, dans_tolerance: false };
   const points = [wps[0], ...places, wps[wps.length - 1]].map((w) => ({ label: w.label, kind: w.kind || 'via', lat: w.lat, lon: w.lon }));
   const route = await router(points);
+  if (!route || !Number.isFinite(route.distanceM)) throw new Error('routage sans distance');
   const km = arrondi(route.distanceM / 1000);
   const off = full.stage.official_distance_km;
   const ecart = arrondi(((km - off) / off) * 100);
-  return { vias, distance_km: km, ecart_pct: ecart, dans_tolerance: Math.abs(ecart) <= DIST_TOLERANCE_PCT };
+  return { vias, pannes, distance_km: km, ecart_pct: ecart, dans_tolerance: Math.abs(ecart) <= DIST_TOLERANCE_PCT };
 }
 
 module.exports = { faitsVias, requeteVias, verifierProposition, verifierSuggestions, parseSuggestions, SYSTEM_VIAS, VIAS_MAX, KINDS, CONFIDENCES };
