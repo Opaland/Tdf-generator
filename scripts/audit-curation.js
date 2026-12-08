@@ -35,10 +35,12 @@ const ALTI_ECART_M = 100;
 const ANCRE_KM = 3;
 const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
 
+// « km imprimé illisible » est le motif même de la règle 4 (relecture
+// Mireille du 08/12/2026 : 1965/20 relevé à tort comme sans motif).
 // Une note de point non placé dit pourquoi sous des formes variées (« non
 // placé : … », « non placée », « introuvable », « circuit_km », une règle
 // citée, « retiré : … ») : seule une note muette sur la raison est signalée.
-const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|candidat|ne connaît|règle|circuit|km approché|homonyme|rattach/i;
+const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|candidat|ne connaît|règle|circuit|km approché|km imprimé illisible|homonyme|rattach/i;
 const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
 const distKm = (a, b) => haversine(a, b) / 1000;
 
