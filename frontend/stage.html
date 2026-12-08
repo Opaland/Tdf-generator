@@ -30,6 +30,15 @@
       <p class="meta-line" id="recit-meta"></p><p class="meta-line">Méthode des récits <span data-aide="recits"></span></p>
     </section>
 
+    <section id="vias-section" hidden aria-labelledby="vias-titre">
+      <h2 id="vias-titre">Points de passage proposés</h2>
+      <p class="meta-line">L’étape s’écarte de sa distance officielle. Claude peut proposer des villes ou des cols de passage (avec votre clé, appel payant, quelques centimes) ; ÉtapeForge les géocode et route l’étape avec eux avant de vous montrer la distance obtenue. Rien n’est modifié sans votre accord.</p>
+      <p><button type="button" class="btn" id="btn-vias">Proposer des points de passage</button></p>
+      <p id="vias-etat" class="meta-line" aria-live="polite"></p>
+      <ol id="vias-liste"></ol>
+      <p id="vias-appliquer-ligne" hidden><button type="button" class="btn" id="btn-vias-appliquer">Appliquer ces points de passage et regénérer</button></p>
+    </section>
+
     <section id="recit-perso-section" hidden aria-labelledby="recit-perso-titre">
       <h2 id="recit-perso-titre">Récit de mon étape</h2>
       <div id="recit-perso-text"></div>

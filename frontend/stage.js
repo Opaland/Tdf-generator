@@ -60,7 +60,7 @@ async function poll() {
   } catch (err) { pollRetryAfterNetworkError(err); return; }
   poll.failures = 0;
   const st = full.stage;
-  if (st.state === 'done') { FULL = full; renderFiche(); loadSimilarStages(); loadRecit(); loadRecitPerso(); return; }
+  if (st.state === 'done') { FULL = full; renderFiche(); loadSimilarStages(); loadRecit(); loadRecitPerso(); loadVias(); return; }
   if (st.state === 'error') {
     document.getElementById('pg-title').textContent = 'Échec de la génération';
     document.getElementById('pg-detail').textContent = st.error || 'erreur inconnue';
@@ -836,6 +836,105 @@ async function loadRecitPerso() {
       btn.disabled = false;
     }
   });
+}
+
+// Points de passage proposés (issue #683) : éditeur local seulement, étape
+// hors tolérance seulement. La proposition est géocodée et routée par le
+// serveur ; rien n'est écrit sans le geste de l'utilisateur (PUT existant).
+const CONFIANCE = { sourced: 'sourcé', plausible: 'plausible', uncertain: 'incertain' };
+async function loadVias() {
+  if (window.EF_STATIC) return;
+  let etat;
+  try { etat = await EF.api(`/api/stages/${stageId}/vias-proposees`); } catch { return; }
+  if (!etat || !etat.eligible || !etat.disponible) return;
+  const section = document.getElementById('vias-section');
+  const btn = document.getElementById('btn-vias');
+  const info = document.getElementById('vias-etat');
+  const liste = document.getElementById('vias-liste');
+  const ligne = document.getElementById('vias-appliquer-ligne');
+  const appliquer = document.getElementById('btn-vias-appliquer');
+  section.hidden = false;
+  let proposition = null;
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    ligne.hidden = true;
+    liste.textContent = '';
+    info.textContent = 'Proposition et vérification en cours (géocodage puis routage)…';
+    try {
+      proposition = await EF.api(`/api/stages/${stageId}/vias-proposees`, { method: 'POST', timeoutMs: 300000 });
+      for (const v of proposition.vias) {
+        const li = document.createElement('li');
+        const conf = CONFIANCE[v.confidence] || v.confidence;
+        li.textContent = `${v.label} (${v.kind === 'col' ? 'col' : 'ville'}, ${conf})${v.introuvable ? ' — introuvable au géocodage, ignoré' : ''}${v.rationale ? ` : ${v.rationale}` : ''}`;
+        liste.appendChild(li);
+      }
+      if (proposition.distance_km == null) {
+        info.textContent = 'Aucun lieu proposé n’a pu être géocodé : rien à appliquer.';
+      } else {
+        const remplaces = proposition.faits.vias_actuels;
+        info.textContent = `Distance obtenue par le routage avec ces points : ${EF.dec(proposition.distance_km)} km pour ${EF.dec(proposition.faits.distance_officielle_km)} km officiels (${proposition.ecart_pct > 0 ? '+' : ''}${EF.dec(proposition.ecart_pct)} %), ${proposition.dans_tolerance ? 'dans la tolérance' : 'toujours hors tolérance'}. À vérifier avant d’appliquer : un lieu plausible n’est pas un lieu sourcé. Appliquer remplace ${remplaces.length ? `les points intermédiaires actuels (${remplaces.join(', ')})` : 'aucun point intermédiaire (il n’y en a pas)'} ; le départ et l’arrivée restent.`;
+        ligne.hidden = false;
+      }
+    } catch (e) {
+      info.textContent = `Proposition impossible : ${e.message || e}`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  // Confirmation par double clic (EF.confirmClick), pas de dialogue natif.
+  appliquer.addEventListener('click', EF.confirmClick(appliquer, {
+    confirmText: 'Remplacer les points intermédiaires et regénérer ? Cliquer à nouveau pour confirmer',
+    confirmTitle: 'Remplace les points de passage intermédiaires de l’étape par ces lieux, puis la regénère',
+    armedMs: 6000,
+    onConfirm: async () => {
+    if (!proposition || !FULL) return;
+    const vias = proposition.vias.filter((v) => !v.introuvable);
+    if (!vias.length) return;
+    const garde = (w, source = w.source) => ({
+      label: w.label, kind: w.kind, lat: w.lat, lon: w.lon, altitude_hint_m: w.altitude_hint_m,
+      bonus_sec: (() => { try { return w.bonus_sec ? JSON.parse(w.bonus_sec) : undefined; } catch { return undefined; } })(),
+      source, country_hint: w.country_hint, region_hint: w.region_hint,
+    });
+    const wps = FULL.waypoints;
+    const anciens = wps.map((w) => garde(w));
+    // Le départ et l'arrivée ne disent plus « parcours curé » : l'étape n'est
+    // plus le parcours curé d'origine (relecture adverse, M2).
+    const provenance = (w) => (w.source === 'parcours curé' ? 'parcours curé, vias proposés par Claude' : w.source);
+    // Un via reproposé sous le même nom garde ses attributs (relecture
+    // adverse, M3).
+    const existant = (label) => wps.slice(1, -1).find((w) => String(w.label).trim().toLowerCase() === label.trim().toLowerCase());
+    const waypoints = [
+      garde(wps[0], provenance(wps[0])),
+      ...vias.map((v) => {
+        const e = existant(v.label);
+        return e ? garde(e) : { label: v.label, kind: v.kind === 'col' ? 'col' : 'via', lat: v.lat, lon: v.lon, source: 'proposé par Claude, vérifié par routage' };
+      }),
+      garde(wps[wps.length - 1], provenance(wps[wps.length - 1])),
+    ];
+    appliquer.disabled = true;
+    try {
+      await EF.api(`/api/stages/${stageId}`, { method: 'PUT', body: { waypoints } });
+    } catch (e) {
+      info.textContent = `Application impossible, rien n’a été modifié : ${e.message || e}`;
+      appliquer.disabled = false;
+      return;
+    }
+    try {
+      await EF.api(`/api/stages/${stageId}/generate`, { method: 'POST' });
+      info.textContent = 'Points de passage appliqués : regénération en cours, la page va se recharger.';
+      setTimeout(() => window.location.reload(), 1500);
+    } catch (e) {
+      // La regénération n'a pas démarré : les anciens points sont rétablis.
+      try {
+        await EF.api(`/api/stages/${stageId}`, { method: 'PUT', body: { waypoints: anciens } });
+        info.textContent = `Regénération impossible (${e.message || e}) : les anciens points de passage ont été rétablis.`;
+      } catch (e2) {
+        info.textContent = `Regénération impossible (${e.message || e}) et rétablissement en échec (${e2.message || e2}) : les nouveaux points sont enregistrés, l’étape est à regénérer.`;
+      }
+      appliquer.disabled = false;
+    }
+    },
+  }));
 }
 
 async function loadSimilarStages() {

@@ -47,52 +47,8 @@ const recits = require('../pipeline/recits');
 
 const PLAFOND_DEFAUT = 1;
 const PLAFOND_MAX = 5;
-const KINDS = new Set(['via', 'col']);
-const CONFIDENCES = new Set(['sourced', 'plausible', 'uncertain']);
-
-// Le modèle répond parfois avec un bloc ```json ... ``` malgré l'instruction
-// contraire — on l'accepte plutôt que de rejeter un format par ailleurs
-// correct.
-function parseSuggestions(raw) {
-  const stripped = String(raw).replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
-  let parsed;
-  try {
-    parsed = JSON.parse(stripped);
-  } catch (e) {
-    throw new Error(`Réponse du modèle non-JSON, impossible de continuer :\n${raw}`, { cause: e });
-  }
-  if (!Array.isArray(parsed)) throw new Error('Réponse du modèle : attendu un tableau JSON.');
-  return parsed;
-}
-
-/** Vérificateur de la passerelle : { ok, ecarts } — un tableau JSON non
- * vide de lieux { label, kind, confidence, rationale } bien formés. */
-function verifierSuggestions(raw) {
-  let list;
-  try {
-    list = parseSuggestions(raw);
-  } catch {
-    return { ok: false, ecarts: ['réponse qui n\'est pas un tableau JSON seul'] };
-  }
-  const ecarts = [];
-  if (!list.length) ecarts.push('tableau vide');
-  list.forEach((s, i) => {
-    if (!s || typeof s !== 'object') { ecarts.push(`élément ${i + 1} : pas un objet`); return; }
-    if (typeof s.label !== 'string' || !s.label.trim() || s.label.length > 120) ecarts.push(`élément ${i + 1} : label absent ou trop long`);
-    // Texte du modèle journalisé tel quel (journal du job Actions) : aucun
-    // retour à la ligne ni caractère de contrôle, sinon une ligne
-    // « ::commande:: » pourrait être interprétée par le runner (relecture
-    // adverse #676).
-    for (const k of ['label', 'rationale']) {
-      // eslint-disable-next-line no-control-regex -- détecter les caractères de contrôle est le but
-      if (typeof s[k] === 'string' && /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(s[k])) ecarts.push(`élément ${i + 1} : ${k} sur une seule ligne, sans caractère de contrôle`);
-    }
-    if (s.rationale !== undefined && (typeof s.rationale !== 'string' || s.rationale.length > 300)) ecarts.push(`élément ${i + 1} : rationale doit être un texte de 300 caractères au plus`);
-    if (!KINDS.has(s.kind)) ecarts.push(`élément ${i + 1} : kind doit valoir via ou col`);
-    if (!CONFIDENCES.has(s.confidence)) ecarts.push(`élément ${i + 1} : confidence doit valoir sourced, plausible ou uncertain`);
-  });
-  return { ok: !ecarts.length, ecarts };
-}
+// Format et vérificateur partagés avec l'éditeur local (issue #683).
+const { parseSuggestions, verifierSuggestions } = require('../pipeline/viasProposees');
 
 /** Demande la proposition par la passerelle. Rend { suggestions, usage,
  * cost_usd, attempts, rejets } ; lève UNVERIFIED, REFUSAL ou BUDGET. */
