@@ -46388,15 +46388,18 @@
        "label": "Le Gravier",
        "km": 43,
        "kind": "lieu-dit",
-       "note": "nom peu lisible (« LE GRAVIER ») ; km imprimé illisible (mesuré ≈ 42,8)",
+       "note": "nom peu lisible (« LE GRAVIER ») ; km imprimé illisible (mesuré ≈ 42,8) ; non placé : recherche bornée du 08/12/2026, issue #801, entre Lyon (Charbonnières-les-Bains) (0) et Auxerre (298.5) : deux hameaux « Le Gravier » tiennent entre les voisins (406 m et 171 m au MNT) et aucune altitude n’est imprimée : homonyme non tranché (règle 21)",
        "confidence": "non-place"
       },
       {
        "label": "Côte des Écharmeaux",
        "km": 54.5,
        "kind": "côte",
-       "note": "4e cat. ; nom peu lisible (« COTE DES ECHARMEAUX ») ; km imprimé illisible (mesuré ≈ 54,6)",
-       "confidence": "non-place"
+       "note": "4e cat. ; nom peu lisible (« COTE DES ECHARMEAUX ») ; km imprimé illisible (mesuré ≈ 54,6) ; point de 1962/21, même côte, 712 m au MNT (aucune altitude imprimée) ; 49,2 km de Lyon (Charbonnières-les-Bains) (0) et 192,8 km de Auxerre (298.5) à vol d’oiseau (recherche bornée du 08/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 46.1673,
+       "lon": 4.44137,
+       "how": "nominatim"
       },
       {
        "label": "Chauffailles",
@@ -46423,7 +46426,7 @@
        "label": "Le Gurdon",
        "km": 93.5,
        "kind": "lieu-dit",
-       "note": "nom peu lisible (« LE G?RDON » / « LE GUEDON ») ; km imprimé illisible (mesuré ≈ 93,7)",
+       "note": "nom peu lisible (« LE G?RDON » / « LE GUEDON ») ; km imprimé illisible (mesuré ≈ 93,7) ; non placé : recherche bornée du 08/12/2026, issue #801, entre Lyon (Charbonnières-les-Bains) (0) et Auxerre (298.5) : aucun lieu de ce nom ; « Le Guidon », placé en 1961/8, tient entre les voisins mais porte un autre nom : relecture du nom sur l’image à faire, image inaccessible le 08/12/2026 (issue #802, règle 23)",
        "confidence": "non-place"
       },
       {
@@ -46465,8 +46468,11 @@
        "label": "Côte des Montarons",
        "km": 170.5,
        "kind": "côte",
-       "note": "413 m imprimés ; 4e cat. ; nom peu lisible (« COTE DES MONTARONS ») ; km imprimé illisible, colonne tout près de la graduation 170 (mesuré ≈ 170,4) ; altitude peu lisible",
-       "confidence": "non-place"
+       "note": "413 m imprimés ; 4e cat. ; nom peu lisible (« COTE DES MONTARONS ») ; km imprimé illisible, colonne tout près de la graduation 170 (mesuré ≈ 170,4) ; altitude peu lisible ; point de 2010/6, même côte, 405 m au MNT pour 413 imprimés ; 89,6 km de Côte des Écharmeaux (54.5) et 105,6 km de Auxerre (298.5) à vol d’oiseau (recherche bornée du 08/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 46.86763,
+       "lon": 3.86197,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Honoré-les-Bains",
@@ -46493,14 +46499,14 @@
        "label": "Château-Gaillard",
        "km": 213.5,
        "kind": "lieu-dit",
-       "note": "290 m imprimés ; nom peu lisible (« CHATEAU GAILLARD ») ; km imprimé illisible (mesuré ≈ 213,6) ; altitude peu lisible",
+       "note": "290 m imprimés ; nom peu lisible (« CHATEAU GAILLARD ») ; km imprimé illisible (mesuré ≈ 213,6) ; altitude peu lisible ; non placé : recherche bornée du 08/12/2026, issue #801, entre Lyon (Charbonnières-les-Bains) (0) et Auxerre (298.5) : « Château Gaillard » (place/hamlet) existe mais ne tient pas entre les voisins (38,1 km et 208,1 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
        "confidence": "non-place"
       },
       {
        "label": "Mar…ay",
        "km": 220.5,
        "kind": "ville",
-       "note": "330 m imprimés ; nom peu lisible (« MAR?(C/G)?AY ») ; km imprimé illisible (mesuré ≈ 220,4) ; altitude peu lisible",
+       "note": "330 m imprimés ; nom peu lisible (« MAR?(C/G)?AY ») ; km imprimé illisible (mesuré ≈ 220,4) ; altitude peu lisible ; non placé : nom imprimé incomplet, illisible en partie : il ne se cherche pas (règle 23 ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -46556,7 +46562,7 @@
        "label": "…-l'Évêque",
        "km": 288.5,
        "kind": "ville",
-       "note": "163 m imprimés ; nom peu lisible (« G? L'EVEQUE ») ; km imprimé illisible (mesuré ≈ 288,4) ; altitude peu lisible (163 ou 165)",
+       "note": "163 m imprimés ; nom peu lisible (« G? L'EVEQUE ») ; km imprimé illisible (mesuré ≈ 288,4) ; altitude peu lisible (163 ou 165) ; non placé : nom imprimé incomplet, illisible en partie : il ne se cherche pas (règle 23 ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -46570,7 +46576,19 @@
        "confidence": "ok"
       }
      ],
-     "note": "Profil aux km imprimés tous illisibles au-delà du départ : ses points restent non placés (règle 4), l'étape n'est pas contrôlable (issue #638)."
+     "note": "Profil aux km imprimés tous illisibles au-delà du départ : ses points restent non placés (règle 4), l'étape n'est pas contrôlable (issue #638).",
+     "route_check": {
+      "routed_km": 237.6,
+      "profile_km": 244,
+      "delta_pct": -2.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 82,
+      "car_legs": 0,
+      "legs": 2,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1965/65_21.jpg",
@@ -47599,7 +47617,7 @@
        "label": "Carrefour N 52 bis-N 381",
        "km": 88,
        "kind": "lieu-dit",
-       "note": "imprimé « CAR. N. 52 bis - N. 381 » ; km peu lisible (88 ou 88½ ; mesuré ≈ 87,8)",
+       "note": "imprimé « CAR. N. 52 bis - N. 381 » ; km peu lisible (88 ou 88½ ; mesuré ≈ 87,8) ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -47938,7 +47956,7 @@
        "label": "Carrefour N 6",
        "km": 102,
        "kind": "lieu-dit",
-       "note": "193 m imprimés ; imprimé « CAR. N. 6 »",
+       "note": "193 m imprimés ; imprimé « CAR. N. 6 » ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -48269,7 +48287,7 @@
        "label": "Carrefour N 338-D 940",
        "km": 137.5,
        "kind": "lieu-dit",
-       "note": "imprimé « CAR. N. 338 D. 940 » (numéros peu lisibles)",
+       "note": "imprimé « CAR. N. 338 D. 940 » (numéros peu lisibles) ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -48296,7 +48314,7 @@
        "label": "Carrefour N 40-D 19",
        "km": 166.5,
        "kind": "lieu-dit",
-       "note": "86 m imprimés ; imprimé « CAR. N. 40 D. 19 »",
+       "note": "86 m imprimés ; imprimé « CAR. N. 40 D. 19 » ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -48437,7 +48455,7 @@
        "label": "Côte de la Porte-Rouge",
        "km": 47,
        "kind": "côte",
-       "note": "4e cat. ; km en petite étiquette surélevée près de la graduation 50 ; imprimé « CÔTE DE LA PORTE-ROUGE »",
+       "note": "4e cat. ; km en petite étiquette surélevée près de la graduation 50 ; imprimé « CÔTE DE LA PORTE-ROUGE » ; non placé : recherche bornée du 08/12/2026, issue #801, entre Cany-Barville (44) et Ourville-en-Caux (50) : aucun lieu de ce nom, ni libellé proche déjà placé dans le fichier",
        "confidence": "non-place"
       },
       {
@@ -49164,7 +49182,7 @@
        "label": "Souhet",
        "km": 168.5,
        "kind": "lieu-dit",
-       "note": "13 m imprimés ; imprimé lu « SOUHET » (peu lisible)",
+       "note": "13 m imprimés ; imprimé lu « SOUHET » (peu lisible) ; non placé : recherche bornée du 08/12/2026, issue #801, entre Benon (162) et Carrefour près Montherault (214) : aucun lieu de ce nom ; Vouhé et Bouhet, placés en 1970/1, tiennent entre les voisins mais portent un autre nom : relecture sur l’image à faire (issue #802, règle 23)",
        "confidence": "non-place"
       },
       {
@@ -49253,7 +49271,7 @@
        "label": "Sernon",
        "km": 248.5,
        "kind": "lieu-dit",
-       "note": "28 m imprimés ; imprimé lu « SERNON » (peu lisible) ; km peu lisible",
+       "note": "28 m imprimés ; imprimé lu « SERNON » (peu lisible) ; km peu lisible ; non placé : recherche bornée du 08/12/2026, issue #801, entre Fontbedeau (241.5) et Royan (252.5) : aucun lieu de ce nom ; « Bernon », placé en 1968/8, tient entre les voisins mais porte un autre nom : relecture sur l’image à faire (issue #802, règle 23)",
        "confidence": "non-place"
       },
       {
@@ -49614,7 +49632,7 @@
        "label": "Carrefour N 647-VO",
        "km": 123,
        "kind": "lieu-dit",
-       "note": "74 m imprimés ; imprimé « CAR' N. 647-VO »",
+       "note": "74 m imprimés ; imprimé « CAR' N. 647-VO » ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -49661,14 +49679,14 @@
        "label": "Carrefour D 19-N 636",
        "km": 168,
        "kind": "lieu-dit",
-       "note": "imprimé « CAR' D. 19-N. 636 »",
+       "note": "imprimé « CAR' D. 19-N. 636 » ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
        "label": "Côte de Bidache",
        "km": 173,
        "kind": "côte",
-       "note": "4e cat. ; imprimé « COTE DE BIDACHE »",
+       "note": "4e cat. ; imprimé « COTE DE BIDACHE » ; non placé : recherche bornée du 08/12/2026, issue #801, entre Peyrehorade (159) et Carrefour N 636-D 10 (178) : « Bidache » (boundary/administrative) existe mais ne tient pas entre les voisins (7,3 km et 8,9 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
        "confidence": "non-place"
       },
       {
@@ -50520,7 +50538,7 @@
        "label": "Carrefour N 20-N 626",
        "km": 142,
        "kind": "lieu-dit",
-       "note": "imprimé « CAR. N. 20-N. 626 » ; km peu lisible (142 ou 142.5 ; colonne mesurée ≈ 141,8)",
+       "note": "imprimé « CAR. N. 20-N. 626 » ; km peu lisible (142 ou 142.5 ; colonne mesurée ≈ 141,8) ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -50807,7 +50825,7 @@
        "label": "Carrefour N 608-D 8E",
        "km": 139,
        "kind": "lieu-dit",
-       "note": "274 m imprimés ; imprimé « CAR. N. 608 D. 8E » (fin peu lisible) ; km imprimé « 139 k »",
+       "note": "274 m imprimés ; imprimé « CAR. N. 608 D. 8E » (fin peu lisible) ; km imprimé « 139 k » ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -51264,7 +51282,7 @@
        "label": "Le Chambon",
        "km": 46.5,
        "kind": "lieu-dit",
-       "note": "1495 m imprimés ; imprimé « LE CHAMBON » ; km imprimé « 46 k 5 »",
+       "note": "1495 m imprimés ; imprimé « LE CHAMBON » ; km imprimé « 46 k 5 » ; non placé : recherche bornée du 08/12/2026, issue #801, entre Col de la Croix-de-Fer (36) et Saint-Jean-de-Maurienne (66.5) : aucun lieu de ce nom, ni libellé proche déjà placé dans le fichier",
        "confidence": "non-place"
       },
       {
@@ -51590,7 +51608,7 @@
        "label": "Saint-Vincent",
        "km": 35.5,
        "kind": "ville",
-       "note": "575 m imprimés ; imprimé « St-VINCENT » ; « 35½ » relu au zoom : Saint-Vincent est à 9,7 km de Près Verrès pour 4,5 et à 1,9 km de Châtillon pour 10,5 ; la lecture est juste, la source dévie (aller-retour incertain vers Châtillon, audit Mireille)",
+       "note": "575 m imprimés ; imprimé « St-VINCENT » ; « 35½ » relu au zoom : Saint-Vincent est à 9,7 km de Près Verrès pour 4,5 et à 1,9 km de Châtillon pour 10,5 ; la lecture est juste, la source dévie (aller-retour incertain vers Châtillon, audit Mireille) ; non placé : recherche bornée du 08/12/2026, issue #801, entre Près Verrès (31) et Châtillon (46) : « Saint-Vincent » (boundary/administrative) existe mais ne tient pas entre les voisins (10,3 km et 3,9 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
        "confidence": "non-place"
       },
       {
@@ -51825,7 +51843,7 @@
        "label": "Carrefour N 5?6-D 4",
        "km": 61,
        "kind": "lieu-dit",
-       "note": "300 m imprimés ; imprimé « CAR. N. 5?6-D4 », numéros peu lisibles (538 ou 536 ?) ; km peu lisible (mesuré ≈ 61,3)",
+       "note": "300 m imprimés ; imprimé « CAR. N. 5?6-D4 », numéros peu lisibles (538 ou 536 ?) ; km peu lisible (mesuré ≈ 61,3) ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -52582,8 +52600,11 @@
        "label": "Vouzon",
        "km": 205.5,
        "kind": "ville",
-       "note": "km peu lisible (lu « 205½ », mesuré ≈ 205,6)",
-       "confidence": "non-place"
+       "note": "km peu lisible (lu « 205½ », mesuré ≈ 205,6) ; « Vouzon » (Nominatim, point de la commune), 138 m au MNT (aucune altitude imprimée) ; 4,9 km de Lamotte-Beuvron (194) à vol d’oiseau (recherche bornée du 08/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 47.6442067,
+       "lon": 2.0579359,
+       "how": "nominatim-borne"
       },
       {
        "label": "Ménestreau-en-Villette",
@@ -52596,7 +52617,7 @@
        "label": "Marcilly-en-Villette",
        "km": 219.5,
        "kind": "ville",
-       "note": "117 m imprimés ; km peu lisible (lu « 219½ », mesuré ≈ 219,2)",
+       "note": "117 m imprimés ; km peu lisible (lu « 219½ », mesuré ≈ 219,2) ; non placé : recherche bornée du 08/12/2026, issue #801, entre Lamotte-Beuvron (194) et l’arrivée : seuls des objets d’un autre nom ou d’une autre nature tiennent entre les voisins (« Route de Marcilly », highway/secondary ; « Route de Marcilly », highway/secondary), aucun lieu du nom imprimé",
        "confidence": "non-place"
       },
       {
@@ -52616,14 +52637,14 @@
      ],
      "note": "Départ : km 0 réel hors de Montluçon (La Chapelaude au km 2,5 est à 12,2 km de la mairie), non situé (règle 25). Arrivée d'Orléans non placée (lieu de 1966 non sourcé) : la fin de l'étape après Lamotte-Beuvron n'est pas contrôlée.",
      "route_check": {
-      "routed_km": 188.4,
-      "profile_km": 191.5,
-      "delta_pct": -1.6,
+      "routed_km": 193.7,
+      "profile_km": 203,
+      "delta_pct": -4.6,
       "tolerance_pct": 5,
-      "coverage_pct": 83,
+      "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 11,
-      "suspect_legs": 0,
+      "legs": 12,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -53230,8 +53251,11 @@
        "label": "Les 17 Tournants",
        "km": 18,
        "kind": "lieu-dit",
-       "note": "170 m imprimés ; imprimé « LES 17 TOURNANTS »",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; imprimé « LES 17 TOURNANTS » ; sommet de la Route des 17 Tournants, point de 1983/22 et 1993/20 (audit Mireille du 04/12/2026), 162 m au MNT pour 170 imprimés ; 2,4 km de Dampierre (16) et 1,2 km de Carrefour D 91-D 13 (19) à vol d’oiseau (recherche bornée du 08/12/2026, issue #801)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Carrefour D 91-D 13",
@@ -53284,7 +53308,7 @@
        "label": "Carrefour près La Minière",
        "km": 29,
        "kind": "lieu-dit",
-       "note": "165 m imprimés ; imprimé « CAR. PRÈS LA MINIÈRE »",
+       "note": "165 m imprimés ; imprimé « CAR. PRÈS LA MINIÈRE » ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -53311,7 +53335,7 @@
        "label": "Carrefour D 53-Allée Noire",
        "km": 40.5,
        "kind": "lieu-dit",
-       "note": "127 m imprimés ; imprimé « CAR. D. 53-ALLÉE NOIRE »",
+       "note": "127 m imprimés ; imprimé « CAR. D. 53-ALLÉE NOIRE » ; non placé : carrefour de routes : le croisement n’a pas été cherché dans la BD TOPO (règle 21, à faire ; recherche bornée du 08/12/2026, issue #801)",
        "confidence": "non-place"
       },
       {
@@ -53360,7 +53384,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
