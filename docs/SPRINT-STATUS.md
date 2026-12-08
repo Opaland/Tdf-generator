@@ -4515,6 +4515,22 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     seule), `POST` par le socle ; fiche d'étape : bouton « Rédiger le
     récit » affiché seulement si disponible, texte en `textContent`.
     Tests avec le double fauxClaude ; relecture adverse.
+  - [ ] 41.9r Proposer des points de passage, éditeur local (issue #683,
+    usage B3). Critères (déclarés le 08/12/2026, avant le code) :
+    `pipeline/viasProposees.js` — faits d'une étape générée hors
+    tolérance (départ, arrivée, distances officielle et générée, écart,
+    vias actuels ; le nom n'entre qu'en donnée), consigne « des noms de
+    lieux seulement », vérificateur de format partagé avec
+    `scripts/agent-curate-stage.js` (déplacé, pas dupliqué) ; chaque lieu
+    proposé est géocodé puis l'étape est routée avec ces vias, sans rien
+    écrire, et la page reçoit la distance obtenue et l'écart ; route POST
+    par le socle B (boucle locale, Garde, débit) ; l'application passe
+    par `PUT /api/stages/:id` existant, au geste de l'utilisateur et après
+    confirmation, puis la regénération ; jamais d'écriture dans les
+    données curées. Fiche d'étape : bouton affiché seulement si l'étape
+    est hors tolérance et Claude disponible ; textes du modèle en
+    `textContent`. Tests avec double fauxClaude, géocodeur et routeur
+    injectés ; relecture adverse.
   - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
     1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
     attente de décision (montant 3,6 fois supérieur à l'estimation sur
