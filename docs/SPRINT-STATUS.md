@@ -410,6 +410,12 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 08/12 : **1956 non commencée**, ledicodutour.com répond
+      toujours 403 (issue #802, en attente de Cédric) ; règle 4 sur 1983
+      bloquée de même. Lot de reprise du jour : non placés sans motif de
+      1965 et 1966 (RAF #801, PR #808 et #809 : 5 placés, motifs écrits,
+      1965/20 laissée à la règle 4). Édition prévue : **1956**, tentative
+      1/10, dès que la source répond.
     - État au 07/12, second lancement (demande de Cédric) : **1956 non
       commencée**, ledicodutour.com répond 403 à toute requête, même aux
       images déjà transcrites (issue #802) ; la règle 4 sur 1983 attend
