@@ -29,7 +29,12 @@ const QUERY = `SELECT ?ed ?l ?map ?commons ?pcs ?fc ?fr ?en WHERE {
   OPTIONAL { ?en schema:about ?ed; schema:isPartOf <https://en.wikipedia.org/> }
 }`;
 
-const apres = (url, prefixe) => (typeof url === 'string' && url.startsWith(prefixe) ? decodeURIComponent(url.slice(prefixe.length)) : null);
+/** Partie d'une URL après son préfixe, décodée ; null si absente ou mal
+ * encodée (signalée par le motif, jamais une exception qui arrête tout). */
+function apres(url, prefixe) {
+  if (typeof url !== 'string' || !url.startsWith(prefixe)) return null;
+  try { return decodeURIComponent(url.slice(prefixe.length)); } catch { return url.slice(prefixe.length); }
+}
 
 /** Lignes SPARQL → { année: entrée }, rejets signalés. Plusieurs valeurs
  * pour un champ : la plus petite (ordre stable), les autres signalées. */

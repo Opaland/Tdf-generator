@@ -216,7 +216,9 @@ const EFEdition = {
   liensHtml(l) {
     const liens = (l && Array.isArray(l.liens) ? l.liens : [])
       .filter((x) => x && typeof x.url === 'string' && /^https:\/\/[^/\s"'<>]+\//.test(x.url) && typeof x.libelle === 'string');
-    if (!l || !l.qid || !liens.length) return '<p class="meta-line">Sans correspondance Wikidata pour cette édition.</p>';
+    // Pas de champ `liens` (fichier d'avant #774) : rien, pas d'affirmation.
+    if (!l || typeof l !== 'object' || !('qid' in l)) return '';
+    if (!l.qid || !liens.length) return '<p class="meta-line">Sans correspondance Wikidata pour cette édition.</p>';
     const items = liens.map((x) => `<li><a href="${EF.esc(x.url)}" rel="noopener">${EF.esc(x.libelle)}</a>` +
       `${typeof x.note === 'string' && x.note ? ` <span class="meta-line">(${EF.esc(x.note)})</span>` : ''}</li>`).join('');
     return `<ul class="liens-edition">${items}</ul><p class="meta-line">Liens tirés de Wikidata (CC0) ; ces pages ne sont pas sur ÉtapeForge.</p>`;
@@ -357,6 +359,12 @@ if (typeof document !== 'undefined') {
     EFEdition.remplirRecit(document, recits.map[key]);
   }
 
+  function afficherLiens(l) {
+    const html = l ? EFEdition.liensHtml(l) : '';
+    document.getElementById('edition-liens-contenu').innerHTML = html;
+    document.getElementById('edition-liens').hidden = !html;
+  }
+
   function showError(err) {
     document.getElementById('stage-check').textContent = `Données indisponibles : ${err.message}`;
   }
@@ -365,6 +373,8 @@ if (typeof document !== 'undefined') {
     // Le récit de l'année précédente ne reste pas sous la nouvelle année.
     EFEdition.remplirPresentation(document, null);
     afficherComparaison(null);
+    // Les liens de l'année précédente non plus (relecture adverse, #774).
+    afficherLiens(null);
     try {
       page = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
     } catch (err) {
@@ -376,7 +386,7 @@ if (typeof document !== 'undefined') {
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;
     renderStats(page);
     renderStages(page);
-    document.getElementById('edition-liens-contenu').innerHTML = EFEdition.liensHtml(page.liens);
+    afficherLiens(page.liens);
     // Récit chargé sans bloquer l'affichage (relecture adverse) : bonus.
     const annee = page.year;
     EFEdition.remplirPresentation(document, null);

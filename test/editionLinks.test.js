@@ -77,5 +77,19 @@ test('liensHtml : échappement, https seulement, mention sans correspondance', (
   assert.match(h, /&lt;b&gt;x&lt;\/b&gt;/);
   assert.doesNotMatch(h, /javascript:|http:\/\/|"onmouseover/);
   assert.match(EFEdition.liensHtml({ qid: null, liens: [] }), /Sans correspondance Wikidata/);
-  assert.match(EFEdition.liensHtml(undefined), /Sans correspondance Wikidata/);
+  assert.strictEqual(EFEdition.liensHtml(undefined), '', 'sans champ liens : rien');
+});
+
+test('carte liée seulement si son nom porte l\'année de l\'édition (1908 : carte de 1907)', () => {
+  const cartes = (y) => L.liensEdition(y).liens.filter((x) => /File:/.test(x.url));
+  assert.strictEqual(cartes(1908).length, 0);
+  assert.strictEqual(cartes(1978).length, 1);
+  for (const y of Object.keys(require('../pipeline/data/edition_links.json').editions)) {
+    for (const c of cartes(y)) assert.ok(decodeURIComponent(c.url).includes(y), c.url);
+  }
+});
+
+test('versEditions : une URL mal encodée est écartée, sans arrêter la construction', () => {
+  const r = versEditions([{ ed: { value: 'http://www.wikidata.org/entity/Q1' }, l: { value: '1999 Tour de France' }, fr: { value: 'https://fr.wikipedia.org/wiki/%E0%A4%A' } }]);
+  assert.ok(r.editions['1999']);
 });
