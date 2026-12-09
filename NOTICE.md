@@ -32,6 +32,16 @@ licence, distincte du code qui les traite.
   [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) — attribution
   et partage dans les mêmes conditions.
 
+## Données sous CC0 (Wikidata)
+
+- **`pipeline/data/edition_links.json`** : pour chaque édition, son
+  identifiant Wikidata et les identifiants de ses pages ailleurs (articles
+  Wikipédia, catégorie et carte Wikimedia Commons, ProCyclingStats,
+  FirstCycling), lus dans Wikidata (CC0) par `scripts/build-edition-links.js`
+  (issue #774). Ce ne sont que des liens : aucune donnée de ProCyclingStats
+  ni de FirstCycling n'est reprise, et la carte n'est pas copiée (sa page
+  Commons porte sa licence et ses auteurs).
+
 ## Autres données tierces (appelées à l'exécution)
 
 Géocodage/routage/altimétrie ne sont pas versionnés dans ce dépôt — ils sont

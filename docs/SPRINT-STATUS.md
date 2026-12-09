@@ -5072,7 +5072,20 @@ letour.fr (story 34.12 en attente). Planifié dans la routine « Backlog
 autonome », après les priorités (a) à (e).
 
 Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
-- [ ] 44.1 Liens externes de chaque édition (issue #774).
+- [ ] 44.1 Liens externes de chaque édition (issue #774). Critères :
+  `scripts/build-edition-links.js` interroge Wikidata (CC0, une requête,
+  User-Agent du projet) et écrit `pipeline/data/edition_links.json` (Q-id,
+  articles Wikipédia FR et EN, catégorie Commons, fichier de carte, et
+  identifiants ProCyclingStats et FirstCycling — aucune autre donnée),
+  chaque valeur validée par un motif ; `pipeline/editionLinks.js` en tire
+  des liens https seulement ; la page par édition (`editionPage`, donc
+  `data/itinerary-<année>.json` et `edition.html`) affiche « Pour aller
+  plus loin » en liens, la carte en lien vers sa page Commons (licence et
+  auteurs y sont), PCS et FirstCycling « en lien seulement » ; une édition
+  sans Q-id dit « sans correspondance Wikidata » ; tests : chaque édition
+  curée a un Q-id ou la mention, toute URL est https et d'un hôte attendu,
+  une valeur malformée est refusée, échappement ; captures Playwright
+  1280 et 375 px avant/après.
 - [ ] 44.2 Frise des « premières fois », sourcée (issue #776).
 - [ ] 44.3 Palmarès sourcé, podium et maillots, Wikidata (issue #767 ; avec #688).
 - [ ] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3).

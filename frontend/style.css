@@ -548,3 +548,6 @@ code, a.url { overflow-wrap: anywhere; }
 .u-jc-center { justify-content: center !important; }
 .u-curseur { cursor: pointer !important; }
 .u-blanc { color: #fff !important; }
+
+/* Pour aller plus loin (issue #774) : liens espacés, cible tactile ≥ 32 px. */
+.liens-edition li { padding: 6px 0; }

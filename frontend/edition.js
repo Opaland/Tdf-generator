@@ -209,6 +209,20 @@ const EFEdition = {
       `<text x="${W - pad.r}" y="${H - 8}" text-anchor="end" font-size="11" fill="#6b6b6b">${EF.dec(kmMax)} km</text>` +
       `<path d="${line}" fill="none" stroke="#c0392b" stroke-width="2"/>${dots}</svg>`;
   },
+
+  /** « Pour aller plus loin » (issue #774) : pages de l'édition ailleurs,
+   * en liens seulement (https vérifié ici aussi : le JSON peut venir d'une
+   * copie modifiée du site). Sans Q-id : « sans correspondance Wikidata ». */
+  liensHtml(l) {
+    const liens = (l && Array.isArray(l.liens) ? l.liens : [])
+      .filter((x) => x && typeof x.url === 'string' && /^https:\/\/[^/\s"'<>]+\//.test(x.url) && typeof x.libelle === 'string');
+    // Pas de champ `liens` (fichier d'avant #774) : rien, pas d'affirmation.
+    if (!l || typeof l !== 'object' || !('qid' in l)) return '';
+    if (!l.qid || !liens.length) return '<p class="meta-line">Sans correspondance Wikidata pour cette édition.</p>';
+    const items = liens.map((x) => `<li><a href="${EF.esc(x.url)}" rel="noopener">${EF.esc(x.libelle)}</a>` +
+      `${typeof x.note === 'string' && x.note ? ` <span class="meta-line">(${EF.esc(x.note)})</span>` : ''}</li>`).join('');
+    return `<ul class="liens-edition">${items}</ul><p class="meta-line">Liens tirés de Wikidata (CC0) ; ces pages ne sont pas sur ÉtapeForge.</p>`;
+  },
 };
 
 if (typeof module !== 'undefined') module.exports = EFEdition;
@@ -345,6 +359,12 @@ if (typeof document !== 'undefined') {
     EFEdition.remplirRecit(document, recits.map[key]);
   }
 
+  function afficherLiens(l) {
+    const html = l ? EFEdition.liensHtml(l) : '';
+    document.getElementById('edition-liens-contenu').innerHTML = html;
+    document.getElementById('edition-liens').hidden = !html;
+  }
+
   function showError(err) {
     document.getElementById('stage-check').textContent = `Données indisponibles : ${err.message}`;
   }
@@ -353,6 +373,8 @@ if (typeof document !== 'undefined') {
     // Le récit de l'année précédente ne reste pas sous la nouvelle année.
     EFEdition.remplirPresentation(document, null);
     afficherComparaison(null);
+    // Les liens de l'année précédente non plus (relecture adverse, #774).
+    afficherLiens(null);
     try {
       page = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
     } catch (err) {
@@ -364,6 +386,7 @@ if (typeof document !== 'undefined') {
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;
     renderStats(page);
     renderStages(page);
+    afficherLiens(page.liens);
     // Récit chargé sans bloquer l'affichage (relecture adverse) : bonus.
     const annee = page.year;
     EFEdition.remplirPresentation(document, null);
