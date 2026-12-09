@@ -155,6 +155,13 @@ entrée : on la marque « absorbée par … ».
    l'e2e ne le voie (trouvé en relecture adverse). Après toute suppression
    dans une liste de sélecteurs, relire la ligne précédente, et tester la
    règle fermée (`test/passagesPage.test.js`).
+32. **Un contexte de navigateur ajouté à l'e2e coupe le réseau comme les
+   autres** (09/12/2026). Deux contextes de `scripts/e2e-smoke.js`
+   (rotation de la fiche d'étape, bouton « ? ») chargeaient les tuiles
+   externes : le jour où l'hôte a ralenti, `networkidle` a dépassé 30 s et
+   l'e2e de toutes les PR est passé au rouge, docs comprises. Tout
+   `newContext` de l'e2e pose le même `page.route` hors réseau que la
+   boucle principale.
 
 ## Données et curation (renvois)
 
