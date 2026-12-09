@@ -551,3 +551,6 @@ code, a.url { overflow-wrap: anywhere; }
 
 /* Pour aller plus loin (issue #774) : liens espacés, cible tactile ≥ 32 px. */
 .liens-edition li { padding: 6px 0; }
+
+/* Palmarès (issue #767) : noms alignés à gauche, libellés en ligne. */
+.palmares td { text-align: left; }

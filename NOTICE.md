@@ -42,6 +42,11 @@ licence, distincte du code qui les traite.
   ni de FirstCycling n'est reprise, et la carte n'est pas copiée (sa page
   Commons porte sa licence et ses auteurs).
 
+- **`pipeline/data/palmares.json`** : palmarès de chaque édition
+  (vainqueur, 2e, 3e, meilleur grimpeur, classement par points, meilleur
+  jeune), avec le Q-id de chaque coureur, lu dans Wikidata (CC0) par
+  `scripts/wikidata-palmares.js` (issue #767).
+
 ## Autres données tierces (appelées à l'exécution)
 
 Géocodage/routage/altimétrie ne sont pas versionnés dans ce dépôt — ils sont
