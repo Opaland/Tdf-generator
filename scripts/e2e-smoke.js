@@ -398,6 +398,9 @@ async function main() {
     {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
       const page = await ctx.newPage();
+      // Hors réseau comme les autres contextes : un hôte externe lent (tuiles)
+      // bloquait « networkidle » jusqu'au délai de 30 s (CI du 09/12/2026).
+      await page.route('**/*', (route) => (route.request().url().startsWith(BASE) || route.request().url().startsWith('data:') ? route.continue() : route.abort()));
       await page.goto(`${BASE}/stage.html?id=${done.id}`, { waitUntil: 'networkidle' });
       await page.waitForSelector('#climbs svg', { state: 'attached', timeout: 5000 }).catch(() => {});
       await page.setViewportSize({ width: 375, height: 800 });
@@ -418,6 +421,9 @@ async function main() {
     {
       const ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage();
+      // Hors réseau comme les autres contextes : un hôte externe lent (tuiles)
+      // bloquait « networkidle » jusqu'au délai de 30 s (CI du 09/12/2026).
+      await page.route('**/*', (route) => (route.request().url().startsWith(BASE) || route.request().url().startsWith('data:') ? route.continue() : route.abort()));
       const errs = [];
       await page.goto(`${BASE}/stage.html?id=${done.id}`, { waitUntil: 'networkidle' });
       await page.waitForSelector('.aide', { state: 'attached', timeout: 5000 }).catch(() => errs.push('aucun bouton « ? » sur la fiche d’étape'));
