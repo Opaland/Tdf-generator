@@ -9,11 +9,9 @@
 // Usage : node scripts/wikidata-palmares.js   (réseau requis, une requête)
 // La construction du site lit le fichier versionné, sans réseau.
 
-const fs = require('fs');
 const { CLASSEMENTS, QID, NOM, FILE } = require('../pipeline/palmares');
 
-const ENDPOINT = 'https://query.wikidata.org/sparql';
-const USER_AGENT = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
+const { sparql, ecrireSansRegression } = require('./lib/wikidata');
 const VACANT = 'Q45123627';
 
 const QUERY = `SELECT ?l ?ed ?w ?wfr ?wen ?res ?fin WHERE {
@@ -57,12 +55,7 @@ function versPalmares(bindings) {
 }
 
 async function main() {
-  const res = await fetch(`${ENDPOINT}?query=${encodeURIComponent(QUERY)}`, {
-    headers: { Accept: 'application/sparql-results+json', 'User-Agent': USER_AGENT },
-    signal: AbortSignal.timeout(90000),
-  });
-  if (!res.ok) throw new Error(`Wikidata ${res.status}`);
-  const { editions, rejets } = versPalmares((await res.json()).results.bindings);
+  const { editions, rejets } = versPalmares(await sparql(QUERY));
   const ordre = (e) => Object.fromEntries(['qid', ...CLASSEMENTS.map(([c]) => c)].filter((k) => k in e).map((k) => [k, e[k]]));
   const doc = {
     _notes: 'Palmarès de chaque édition masculine (issue #767), lu dans Wikidata (CC0) par scripts/wikidata-palmares.js : vainqueur, 2e, 3e, '
@@ -72,7 +65,7 @@ async function main() {
     generatedAt: new Date().toISOString().slice(0, 10),
     editions: Object.fromEntries(Object.keys(editions).sort().map((y) => [y, ordre(editions[y])])),
   };
-  fs.writeFileSync(FILE, JSON.stringify(doc, null, 1) + '\n');
+  ecrireSansRegression(FILE, doc);
   console.log(`${Object.keys(editions).length} éditions → ${FILE}`);
   if (rejets.length) console.log(`Écartés : ${rejets.join(' ; ')}`);
 }

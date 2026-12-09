@@ -10,11 +10,9 @@
 //
 // Usage : node scripts/build-edition-links.js   (réseau requis, une requête)
 
-const fs = require('fs');
 const { MOTIFS, FILE } = require('../pipeline/editionLinks');
 
-const ENDPOINT = 'https://query.wikidata.org/sparql';
-const USER_AGENT = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
+const { sparql, ecrireSansRegression } = require('./lib/wikidata');
 
 // Éditions masculines : instance de « Tour de France » (Q33881), libellé
 // anglais « AAAA Tour de France » (le Tour Femmes a un autre libellé).
@@ -69,12 +67,7 @@ function versEditions(bindings) {
 }
 
 async function main() {
-  const res = await fetch(`${ENDPOINT}?query=${encodeURIComponent(QUERY)}`, {
-    headers: { Accept: 'application/sparql-results+json', 'User-Agent': USER_AGENT },
-    signal: AbortSignal.timeout(90000),
-  });
-  if (!res.ok) throw new Error(`Wikidata ${res.status}`);
-  const { editions, rejets, multiples } = versEditions((await res.json()).results.bindings);
+  const { editions, rejets, multiples } = versEditions(await sparql(QUERY));
   const sorted = Object.fromEntries(Object.keys(editions).sort().map((y) => [y, editions[y]]));
   const doc = {
     _notes: 'Liens externes de chaque édition masculine (issue #774) : identifiants seulement, lus dans Wikidata (CC0) par scripts/build-edition-links.js. '
@@ -84,7 +77,7 @@ async function main() {
     generatedAt: new Date().toISOString().slice(0, 10),
     editions: sorted,
   };
-  fs.writeFileSync(FILE, JSON.stringify(doc, null, 1) + '\n');
+  ecrireSansRegression(FILE, doc);
   console.log(`${Object.keys(sorted).length} éditions → ${FILE}`);
   if (multiples.length) console.log(`Plusieurs valeurs (la plus petite gardée) : ${multiples.join(' ; ')}`);
   if (rejets.length) console.log(`Valeurs écartées (motif) : ${rejets.join(' ; ')}`);

@@ -409,6 +409,8 @@ if (typeof document !== 'undefined') {
       if (String(year) !== String(document.getElementById('sel-year').value || year)) return;
       page = reponse;
     } catch (err) {
+      // Même garde pour une erreur périmée (revue de fin de routine du 09/12).
+      if (String(year) !== String(document.getElementById('sel-year').value || year)) return;
       showError(err);
       return;
     }
