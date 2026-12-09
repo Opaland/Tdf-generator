@@ -112920,8 +112920,11 @@
        "label": "Les 17 Tournants",
        "km": 128.5,
        "kind": "côte",
-       "note": "170 m imprimés ; imprimé LES 17 TOURNANTS ; 4e cat. ; recherche bornée : seul « les Sept Tournants » (Lévis-Saint-Nom, IGN, 135 m) répond, nom différent : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; imprimé LES 17 TOURNANTS ; 4e cat. ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20 (repris en 1966/22b), 162 m au MNT ; distances aux voisins placés compatibles (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de Port-Royal",
@@ -112962,7 +112965,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -118563,8 +118566,11 @@
        "label": "Côte des 17 Tournants",
        "km": 111.5,
        "kind": "côte",
-       "note": "170 m imprimés ; imprimé LES 17 TOURNANTS ; 4e cat. ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; imprimé LES 17 TOURNANTS ; 4e cat. ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20 (repris en 1966/22b), 162 m au MNT ; distances aux voisins placés compatibles (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de la Madeleine",
@@ -118625,13 +118631,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 128.5,
+      "routed_km": 131,
       "profile_km": 131,
-      "delta_pct": -1.9,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -125211,8 +125217,11 @@
        "label": "Les 17 Tournants",
        "km": 78.5,
        "kind": "côte",
-       "note": "170 m imprimés ; imprimé LES 17 TOURNANTS ; 4e cat. ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; imprimé LES 17 TOURNANTS ; 4e cat. ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20 (repris en 1966/22b), 162 m au MNT ; distances aux voisins placés compatibles (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Chevreuse",
@@ -125356,15 +125365,15 @@
       }
      ],
      "circuit_km": 125.5,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 123, 1er passage au km 125,5 (circuit_km, règle 19), passages suivants imprimés aux km 131,5, 137,6, 143,6, 149,7 et 155,7 (non repris), arrivée au km 161,8. Départ : Saint-Germain-en-Laye (hôtel de ville) → Saint-Nom-la-Bretèche 6,6 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo avant le rejeu de la règle 4 (−5,2 %), dans la tolérance depuis (−4,3 %, 01/12/2026, noms posés sur leur graduation placés) ; en voiture, avant le rejeu : (+4,0 %, 125,8 km pour 121) : 75 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 123, 1er passage au km 125,5 (circuit_km, règle 19), passages suivants imprimés aux km 131,5, 137,6, 143,6, 149,7 et 155,7 (non repris), arrivée au km 161,8. Départ : Saint-Germain-en-Laye (hôtel de ville) → Saint-Nom-la-Bretèche 6,6 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo avant le rejeu de la règle 4 (−5,2 %), dans la tolérance depuis (−4,3 % le 01/12/2026, noms posés sur leur graduation placés ; −2,2 % depuis le placement des 17 Tournants le 09/12/2026) ; en voiture, avant le rejeu : (+4,0 %, 125,8 km pour 121) : 75 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court.",
      "route_check": {
-      "routed_km": 115.8,
+      "routed_km": 118.4,
       "profile_km": 121,
-      "delta_pct": -4.3,
+      "delta_pct": -2.2,
       "tolerance_pct": 5,
       "coverage_pct": 75,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -132028,8 +132037,11 @@
        "label": "Les 17 Tournants",
        "km": 96.5,
        "kind": "côte",
-       "note": "170 m imprimés ; km peu lisible (95,5, 96,5 ou 98,5 ; position ≈ 95) ; 4e catégorie ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; km peu lisible (95,5, 96,5 ou 98,5 ; position ≈ 95) ; 4e catégorie ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20 (repris en 1966/22b), 162 m au MNT ; distances aux voisins placés compatibles (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de la Madeleine",
@@ -132139,16 +132151,16 @@
       }
      ],
      "circuit_km": 145,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−7,0 %) mais pas en voiture (−0,8 %, 132,4 km pour 133,5) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court ; Dampierre-en-Yvelines → Côte de la Madeleine 5,1 km routés pour 8,5 (Les 17 Tournants non placés).",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−5,2 % ; −7,0 % avant le placement des 17 Tournants le 09/12/2026) mais pas en voiture avant le placement (−0,8 %, 132,4 km pour 133,5) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court.",
      "route_check": {
-      "routed_km": 124.2,
+      "routed_km": 126.6,
       "profile_km": 133.5,
-      "delta_pct": -7,
+      "delta_pct": -5.2,
       "tolerance_pct": 5,
       "coverage_pct": 74,
       "car_legs": 0,
-      "legs": 21,
-      "suspect_legs": 1,
+      "legs": 22,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -136660,15 +136672,21 @@
        "label": "Les 17 Tournants",
        "km": 95.5,
        "kind": "côte",
-       "note": "170 m imprimés ; 3e cat. ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; 3e cat. ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20 (repris en 1966/22b), 162 m au MNT ; distances aux voisins placés compatibles (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Hautvilliers (côte de la Madeleine)",
        "km": 102,
        "kind": "côte",
-       "note": "202 m imprimés ; 2e cat. ; imprimé HAUTVILLIERS (CÔTE DE LA MADELEINE) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "202 m imprimés ; 2e cat. ; imprimé HAUTVILLIERS (CÔTE DE LA MADELEINE) ; point de la Côte de la Madeleine de 1979/24 et 1985/22, même imprimé ; 3,0 km des 17 Tournants pour 6,5 au profil, 3,7 km de Cressely pour 8,5, à vol d’oiseau (règle 24, lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.71011,
+       "lon": 2.04212,
+       "how": "adoption"
       },
       {
        "label": "Cressely",
@@ -136762,16 +136780,16 @@
       }
      ],
      "circuit_km": 147,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 143,5, 1er passage au km 147 (circuit_km, règle 19), passages suivants imprimés aux km 153, 159,1, 165,15, 171,2 et 177,25 (non repris), arrivée au km 183,3 (total coupé au bord de l'image). Départ : Fontenay-sous-Bois → Saint-Maur-des-Fossés 5,1 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−11,3 % ; −7,7 % en voiture, 131,5 km pour 142,5) : 77 % de l'étape mesurable (circuit des Champs-Élysées) ; Bruyères-le-Châtel → Angervilliers 10,8 km routés pour 16,5 (côte de Saint-Cyr-sous-Dourdan non placée) et Senlisse → Cressely 12,6 pour 19,5 (Les 17 Tournants et Hautvilliers non placés), détours de la vallée de Chevreuse non situés.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 143,5, 1er passage au km 147 (circuit_km, règle 19), passages suivants imprimés aux km 153, 159,1, 165,15, 171,2 et 177,25 (non repris), arrivée au km 183,3 (total coupé au bord de l'image). Départ : Fontenay-sous-Bois → Saint-Maur-des-Fossés 5,1 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−9,2 %, −11,3 % avant le placement des 17 Tournants et de Hautvilliers le 09/12/2026 ; −7,7 % en voiture avant le placement, 131,5 km pour 142,5) : 77 % de l'étape mesurable (circuit des Champs-Élysées) ; Bruyères-le-Châtel → Angervilliers 10,8 km routés pour 16,5 (côte de Saint-Cyr-sous-Dourdan non placée) et, dans la vallée de Chevreuse, Les 17 Tournants → Hautvilliers 3,0 km à vol d’oiseau pour 6,5 et Hautvilliers → Cressely 3,7 pour 8,5 (points placés le 09/12/2026, l’écart demeure), détours de la vallée de Chevreuse non situés.",
      "route_check": {
-      "routed_km": 126.4,
+      "routed_km": 129.4,
       "profile_km": 142.5,
-      "delta_pct": -11.3,
+      "delta_pct": -9.2,
       "tolerance_pct": 5,
       "coverage_pct": 77,
       "car_legs": 0,
-      "legs": 19,
-      "suspect_legs": 2,
+      "legs": 21,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -142079,8 +142097,11 @@
        "label": "Les Dix-Sept-Tournants",
        "km": 96.5,
        "kind": "côte",
-       "note": "170 m imprimés ; 4c ; imprimé LES DIX-SEPT-TOURNANTS ; km 96,5 imprimé dans la rangée des graduations ; non placé : seul candidat : « les Sept Tournants » (Lévis-Saint-Nom), autre nom que les Dix-Sept-Tournants (règle 21)",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; 4c ; imprimé LES DIX-SEPT-TOURNANTS ; km 96,5 imprimé dans la rangée des graduations ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20, 162 m au MNT ; 2,4 km de Dampierre (93,5) pour 3 au profil, 3,0 km de la Côte de la Madeleine pour 5,5, à vol d’oiseau (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de la Madeleine",
@@ -142171,15 +142192,15 @@
       }
      ],
      "circuit_km": 150.5,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et 180,7, arrivée au km 186,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −8,4 % à vélo (−6,8 % en voiture, règle 20 ; Courcouronnes placé à sa graduation, au quartier historique, ne change pas l’écart) : vallée de Chevreuse (Les Dix-Sept-Tournants non placés) ; Côte de la Belle-Image → Côte de Bièvres 8,0 km à vol d'oiseau pour 14,5 ; Côte de Bièvres → Le Pavé-des-Gardes 5,7 pour 5 (Bièvres au bourg, côte routée au bourg).",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et 180,7, arrivée au km 186,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −6,6 % à vélo (−8,4 % avant le placement des Dix-Sept-Tournants le 09/12/2026 ; −6,8 % en voiture avant ce placement, règle 20 ; Courcouronnes placé à sa graduation, au quartier historique, ne change pas l’écart) : vallée de Chevreuse ; Côte de la Belle-Image → Côte de Bièvres 8,0 km à vol d'oiseau pour 14,5 ; Côte de Bièvres → Le Pavé-des-Gardes 5,7 pour 5 (Bièvres au bourg, côte routée au bourg).",
      "route_check": {
-      "routed_km": 127.3,
+      "routed_km": 129.8,
       "profile_km": 139,
-      "delta_pct": -8.4,
+      "delta_pct": -6.6,
       "tolerance_pct": 5,
       "coverage_pct": 74,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -147459,8 +147480,11 @@
        "label": "Les 17 Tournants",
        "km": 95.5,
        "kind": "côte",
-       "note": "165 m imprimés ; 4e catégorie ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI de la Géoplateforme, règle 21)",
-       "confidence": "non-place"
+       "note": "165 m imprimés ; 4e catégorie ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1966/22b, 1983/22 et 1993/20, 162 m au MNT ; 2,4 km de Dampierre à vol d’oiseau pour 2 au profil (dans la marge de la règle 7), 3,0 km de la Côte de la Madeleine pour 6,5 (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de la Madeleine",
@@ -147571,15 +147595,15 @@
       }
      ],
      "circuit_km": 150.5,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et vers 180,6 (illisible), arrivée au km 185,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −10,1 % (−11,3 % avant la reprise de la règle 4) à vélo, −7,3 % en voiture : détours de la vallée de Chevreuse non transcrits (Le Marais → Angervilliers 3,2 km à vol d'oiseau pour 8,5 au profil ; Les 17 Tournants non placés), le circuit des Champs-Élysées est hors mesure (circuit_km). Carrefour N446/D117 placé au croisement D 446 / D 117 le 05/12/2026 : Côte de la Belle-Image → carrefour 6,5 km à vol d’oiseau pour 5,5, à la limite de la règle 11.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et vers 180,6 (illisible), arrivée au km 185,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −8,4 % (−10,1 % avant le placement des 17 Tournants le 09/12/2026, −11,3 % avant la reprise de la règle 4) à vélo, −7,3 % en voiture avant le placement : détours de la vallée de Chevreuse non transcrits (Le Marais → Angervilliers 3,2 km à vol d'oiseau pour 8,5 au profil), le circuit des Champs-Élysées est hors mesure (circuit_km). Carrefour N446/D117 placé au croisement D 446 / D 117 le 05/12/2026 : Côte de la Belle-Image → carrefour 6,5 km à vol d’oiseau pour 5,5, à la limite de la règle 11.",
      "route_check": {
-      "routed_km": 127.6,
+      "routed_km": 130.1,
       "profile_km": 142,
-      "delta_pct": -10.1,
+      "delta_pct": -8.4,
       "tolerance_pct": 5,
       "coverage_pct": 76,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -159452,8 +159476,11 @@
        "label": "Les 17-Tournants",
        "km": 109,
        "kind": "côte",
-       "note": "170 m imprimés ; 4e catégorie ; non placé : introuvable ou incompatible avec les voisins (Nominatim borné, altitude contrôlée)",
-       "confidence": "non-place"
+       "note": "170 m imprimés ; 4e catégorie ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20, 162 m au MNT ; 2,8 km de Senlisse pour 4 au profil, 4,2 km de la Côte de Romainville pour 9, à vol d’oiseau (lot du 09/12/2026, issue #811)",
+       "confidence": "ok",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de la Madeleine",
@@ -159553,13 +159580,13 @@
      "circuit_km": 155,
      "note": "Départ : Pantin → Rosny-sous-Bois 6,8 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25). Circuit (règle 19) : entrée au pont de la Concorde au km 155 (circuit_km), arrivée au km 196,5. Aller-retour incertain de 1,4 km à la côte de Romainville, le point voisin n'étant pas placé.",
      "route_check": {
-      "routed_km": 151.3,
+      "routed_km": 151.1,
       "profile_km": 148.5,
-      "delta_pct": 1.9,
+      "delta_pct": 1.7,
       "tolerance_pct": 5,
       "coverage_pct": 75,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -164940,7 +164967,7 @@
        "label": "Les Dix-Sept-Tournants",
        "km": 110,
        "kind": "côte",
-       "note": "170 m imprimés ; 4e catégorie ; aucun km imprimé (trait sur la graduation 110), non placé (règle 4) ; relevé à l'audit Mireille",
+       "note": "170 m imprimés ; 4e catégorie ; aucun km imprimé (trait sur la graduation 110), non placé (règle 4) ; relevé à l'audit Mireille ; même lieu que les 17 Tournants placés le 09/12/2026 dans les éditions voisines (48.70904, 2.00156) : à placer si la colonne mesurée tombe à 0,5 km de la graduation, mesure en attente de la source (#802)",
        "confidence": "non-place"
       },
       {
@@ -187944,8 +187971,11 @@
        "label": "Les 17 Tournants",
        "km": 91,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "introuvable sur Nominatim (33.12)"
+       "confidence": "ok",
+       "note": "sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20 (repris en 1966/22b), 162 m au MNT ; distances aux voisins placés compatibles (lot du 09/12/2026, issue #811)",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de Saint-Rémy",
@@ -188020,7 +188050,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 59,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -192360,8 +192390,11 @@
        "label": "Côte des 17 Tournants",
        "km": 85.5,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "imprimé « Les 17 Tournants » ; introuvable sur Nominatim (33.12)"
+       "confidence": "ok",
+       "note": "imprimé « Les 17 Tournants » ; sommet de la Route des 17 Tournants (D 91, Saint-Forget), point de 1983/22 et 1993/20 (repris en 1966/22b), 162 m au MNT ; distances aux voisins placés compatibles (lot du 09/12/2026, issue #811)",
+       "lat": 48.70904,
+       "lon": 2.00156,
+       "how": "adoption"
       },
       {
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
@@ -192438,13 +192471,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 112.3,
+      "routed_km": 112.5,
       "profile_km": 118,
-      "delta_pct": -4.9,
+      "delta_pct": -4.7,
       "tolerance_pct": 5,
       "coverage_pct": 66,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
