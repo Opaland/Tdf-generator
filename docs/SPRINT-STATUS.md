@@ -4970,7 +4970,8 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     Livré le 09/12/2026 : les vainqueurs dans `stage_towns.json` (2 467
     étapes, aucune édition sautée, positions inchangées, vérifié), le mode
     `--vainqueurs` et ses tests. En attente : le vainqueur dans les faits.
-    Il rend périmés 8 des 9 récits de 1978, dont 1978/2, que
+    Mesuré avec ce correctif (`currentNarrative`), il rend périmés 8 des
+    9 récits de 1978, dont 1978/2, que
     `test/staticSiteSocle.test.js` exige à jour. Le hook de commit refuse
     donc ce changement tant que les récits ne sont pas régénérés, et
     `recits.yml` ne les régénère qu'à partir d'une branche poussée, donc
