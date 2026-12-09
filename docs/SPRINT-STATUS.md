@@ -4955,6 +4955,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     ne le contient pas ; l'y ajouter demande de régénérer ce fichier depuis
     Wikipédia (import réseau, `scripts/build-stage-towns.js`), puis de
     régénérer les récits dont l'empreinte change (#672).
+    Partie 2 (09/12/2026), critères : `build-stage-towns.js --vainqueurs`
+    relit les pages Wikipédia (en) des éditions et n'ajoute que le champ
+    `winner` aux étapes déjà présentes, sans regéocoder (une édition dont
+    les étapes ne correspondent plus, en nombre et en numéros, est sautée et
+    signalée) ; la construction complète l'écrit aussi ; `stageFacts` donne
+    `vainqueur` (le nom, sans le code pays) et `source_vainqueur` (URL de la
+    page) seulement pour un coureur « Nom (PAYS) » — rien pour une équipe,
+    « no winner » ou une cellule vide ; le vérificateur accepte ce nom et
+    lui seul ; la consigne autorise à nommer le vainqueur des faits et
+    interdit tout autre coureur, écart ou temps ; tests : vainqueur présent,
+    absent, équipe, et refus d'un autre coureur ; les récits 1978 dont
+    l'empreinte change sont régénérés (≤ 1 $).
 
   - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
     #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
