@@ -5,6 +5,7 @@
 // du Tour et pas seulement les étapes curées.
 //
 // Usage : node scripts/build-stage-towns.js   (réseau requis, ~10-15 min)
+//         node scripts/build-stage-towns.js --vainqueurs   (relit les pages, n'ajoute que le vainqueur, #688)
 //
 // Géocodage : une commune française est cherchée dans l'index des communes
 // de l'IGN (nom exact ; département Wikipédia s'il est donné ; sinon la plus
@@ -369,7 +370,62 @@ async function crossCheck(editions, candidatesFor = nominatimCandidates, log = c
   }
 }
 
+/** Cellule « vainqueur » de Wikipédia, nettoyée : chaîne non vide d'au plus
+ * 120 caractères, ou null. Le tri coureur / équipe / « no winner » se fait à
+ * la lecture (recits.stageFacts, frontend/stage.js), pas ici. */
+function winnerCell(v) {
+  const t = typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().replace(/[}\]]+$/, '').trim() : '';
+  return t && t.length <= 120 ? t : null;
+}
+
+/** Ajoute `winner` aux étapes déjà présentes d'une édition (issue #688), sans
+ * toucher aux positions. `parsed` : étapes relues (après corrections). Une
+ * édition dont les étapes ne correspondent plus (nombre ou numéros) n'est
+ * pas modifiée : rend false. */
+function mergeWinners(stages, parsed) {
+  if (!Array.isArray(stages) || !Array.isArray(parsed) || stages.length !== parsed.length) return false;
+  if (stages.some((s, i) => String(s.number) !== String(parsed[i].number))) return false;
+  stages.forEach((s, i) => {
+    const w = winnerCell(parsed[i].winner);
+    if (w) s.winner = w;
+    else delete s.winner;
+  });
+  return true;
+}
+
+/** Relit les pages des éditions et n'y ajoute que le vainqueur (#688). */
+async function addWinners() {
+  const doc = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  const skipped = [];
+  let n = 0;
+  for (const [key, ed] of Object.entries(doc.editions)) {
+    const year = parseInt(key, 10);
+    let stages;
+    try {
+      stages = parseStagesFromHtml(await fetchEditionHtml(year, ed.category), year);
+    } catch (err) {
+      skipped.push(`${key} (${String(err.message || err).slice(0, 80)})`);
+      continue;
+    }
+    const counts = new Map();
+    for (const st of stages) counts.set(st.number, (counts.get(st.number) || 0) + 1);
+    const seen = new Map();
+    const corrected = stages.map((raw) => {
+      const occ = seen.get(raw.number) || 0;
+      seen.set(raw.number, occ + 1);
+      return correctStage(raw, `${key}/${stageCurationKey(raw.number, occ, counts.get(raw.number))}`).stage;
+    });
+    if (!mergeWinners(ed.stages, corrected)) { skipped.push(`${key} (étapes différentes)`); continue; }
+    n += ed.stages.filter((s) => s.winner).length;
+  }
+  if (!doc._notes.includes('issue #688')) doc._notes = doc._notes.replace('Points seulement', 'winner : cellule « vainqueur » de la même page (coureur « Nom (PAYS) », équipe, « no winner »…), issue #688. Points seulement');
+  // Seule écriture : writeStageTowns (réapplique les positions vérifiées).
+  writeStageTowns(doc);
+  console.log(`${n} vainqueur(s) ajouté(s) ; ${skipped.length} édition(s) sautée(s)${skipped.length ? ` : ${skipped.join(' ; ')}` : ''}`);
+}
+
 async function main() {
+  if (process.argv.includes('--vainqueurs')) return addWinners();
   if (process.argv.includes('--verify-only')) {
     const doc = JSON.parse(fs.readFileSync(OUT, 'utf8'));
     console.log('Contre-vérification Nominatim…');
@@ -411,6 +467,7 @@ async function main() {
         number: s.number, prologue: !!s.isPrologue, date: s.dateIso || null, distanceKm: s.distanceKm ?? null,
         start: { label: s.start, ...(start && !start.error ? start : {}) },
         finish: { label: s.finish, ...(finish && !finish.error ? finish : {}) },
+        ...(winnerCell(s.winner) ? { winner: winnerCell(s.winner) } : {}),
       });
     }
     editions[key] = { category, stages: out };
@@ -430,6 +487,7 @@ async function main() {
       "Vérification par la longueur des étapes : elle ne détecte une position fausse que si une étape voisine la contredit (une étape longue laisse beaucoup de marge). " +
       "unverifiedStages : étapes encore contradictoires entre deux villes jugées fiables (distance Wikipédia probablement mal lue, ou l'une des deux fausse). " +
       "Sources : Wikipédia anglais (CC BY-SA), IGN/Géoplateforme, Nominatim/OpenStreetMap (ODbL) — voir NOTICE.md. " +
+      'winner : cellule « vainqueur » de la même page (coureur « Nom (PAYS) », équipe, « no winner »…), issue #688. ' +
       'Points seulement : le parcours entre les deux villes n\'est pas connu ici.',
     generatedAt: new Date().toISOString().slice(0, 10),
     editions,
@@ -443,4 +501,4 @@ async function main() {
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { snapCommuneAnchors, verify, crossCheck, maxCrowM, nominatimCandidates, applyOverrides, writeStageTowns, readOverrides };
+module.exports = { mergeWinners, winnerCell, snapCommuneAnchors, verify, crossCheck, maxCrowM, nominatimCandidates, applyOverrides, writeStageTowns, readOverrides };

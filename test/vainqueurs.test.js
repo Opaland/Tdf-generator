@@ -67,3 +67,11 @@ test('contre-la-montre par équipes : « Équipe victorieuse » ; une équipe ai
   assert.strictEqual(vainqueurHtml({ vainqueur: 'Molteni' }, { ...ED, year: 1971 }, 'plaine'), '');
   assert.strictEqual(vainqueurHtml({ vainqueur: '—' }, { ...ED, year: 1971 }, 'clm par équipes'), '');
 });
+
+// Relecture adverse du 09/12 (#688) : cinq cellules de Wikipédia portent deux
+// coureurs (1907/2, 1924/3, 1934/5, 1937/17, 1938/21) ; ce n'est pas un
+// vainqueur unique.
+test('vainqueurHtml : une cellule à deux coureurs n\'affiche rien', () => {
+  assert.strictEqual(vainqueurHtml({ vainqueur: 'Emile Georget (FRA) Louis Trousselier (FRA)' }, ED), '');
+  assert.notStrictEqual(vainqueurHtml({ vainqueur: 'Emile Georget (FRA)' }, ED), '');
+});
