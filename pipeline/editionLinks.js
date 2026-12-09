@@ -50,7 +50,10 @@ function liensEdition(year, doc = lire()) {
   const liens = [];
   if (e.wikipedia_fr) liens.push({ libelle: 'Wikipédia (fr)', url: `https://fr.wikipedia.org/wiki/${titre(e.wikipedia_fr)}` });
   if (e.wikipedia_en) liens.push({ libelle: 'Wikipédia (en)', url: `https://en.wikipedia.org/wiki/${titre(e.wikipedia_en)}` });
-  if (e.carte) liens.push({ libelle: 'Carte du parcours (Wikimedia Commons)', url: `https://commons.wikimedia.org/wiki/File:${titre(e.carte)}`, note: 'licence et auteurs sur sa page' });
+  // Relecture adverse : 1908, 1909, 1912 et 1923 pointaient la carte d'une
+  // autre année (« Tour_de_France_1907_map-fr.svg » pour 1908). Une carte
+  // n'est liée que si son nom porte l'année de l'édition.
+  if (e.carte && e.carte.includes(String(year))) liens.push({ libelle: 'Carte du parcours (Wikimedia Commons)', url: `https://commons.wikimedia.org/wiki/File:${titre(e.carte)}`, note: 'licence et auteurs sur sa page' });
   if (e.commons) liens.push({ libelle: 'Images (Wikimedia Commons)', url: `https://commons.wikimedia.org/wiki/Category:${titre(e.commons)}` });
   liens.push({ libelle: 'Wikidata', url: `https://www.wikidata.org/wiki/${e.qid}` });
   if (e.procyclingstats) liens.push({ libelle: 'ProCyclingStats', url: `https://www.procyclingstats.com/race.php?id=${e.procyclingstats}`, note: 'lien seulement' });
