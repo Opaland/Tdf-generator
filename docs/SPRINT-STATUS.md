@@ -4955,6 +4955,27 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     ne le contient pas ; l'y ajouter demande de régénérer ce fichier depuis
     Wikipédia (import réseau, `scripts/build-stage-towns.js`), puis de
     régénérer les récits dont l'empreinte change (#672).
+    Partie 2 (09/12/2026), critères : `build-stage-towns.js --vainqueurs`
+    relit les pages Wikipédia (en) des éditions et n'ajoute que le champ
+    `winner` aux étapes déjà présentes, sans regéocoder (une édition dont
+    les étapes ne correspondent plus, en nombre et en numéros, est sautée et
+    signalée) ; la construction complète l'écrit aussi ; `stageFacts` donne
+    `vainqueur` (le nom, sans le code pays) et `source_vainqueur` (URL de la
+    page) seulement pour un coureur « Nom (PAYS) » — rien pour une équipe,
+    « no winner » ou une cellule vide ; le vérificateur accepte ce nom et
+    lui seul ; la consigne autorise à nommer le vainqueur des faits et
+    interdit tout autre coureur, écart ou temps ; tests : vainqueur présent,
+    absent, équipe, et refus d'un autre coureur ; les récits 1978 dont
+    l'empreinte change sont régénérés (≤ 1 $).
+    Livré le 09/12/2026 : les vainqueurs dans `stage_towns.json` (2 467
+    étapes, aucune édition sautée, positions inchangées, vérifié), le mode
+    `--vainqueurs` et ses tests. En attente : le vainqueur dans les faits.
+    Mesuré avec ce correctif (`currentNarrative`), il rend périmés 8 des
+    9 récits de 1978, dont 1978/2, que
+    `test/staticSiteSocle.test.js` exige à jour. Le hook de commit refuse
+    donc ce changement tant que les récits ne sont pas régénérés, et
+    `recits.yml` ne les régénère qu'à partir d'une branche poussée, donc
+    committée. Options écrites dans l'issue #688.
 
   - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
     #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
