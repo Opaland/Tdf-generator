@@ -210,6 +210,26 @@ const EFEdition = {
       `<path d="${line}" fill="none" stroke="#c0392b" stroke-width="2"/>${dots}</svg>`;
   },
 
+  /** Palmarès (issue #767) : nom en texte échappé, lien Wikidata du coureur ;
+   * une place vacante le dit, jamais comblée. '' sans donnée (pas de section). */
+  palmaresHtml(p) {
+    const lignes = p && Array.isArray(p.lignes) ? p.lignes : [];
+    const wd = (u) => typeof u === 'string' && /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(u);
+    const rows = lignes.filter((l) => l && typeof l.libelle === 'string').map((l) => {
+      const qui = l.vacant === true ? '<em>place déclarée vacante</em>'
+        : l.coureur && typeof l.coureur.nom === 'string' && wd(l.coureur.url) ? `<a href="${EF.esc(l.coureur.url)}" rel="noopener">${EF.esc(l.coureur.nom)}</a>` : null;
+      return qui ? `<tr><th scope="row">${EF.esc(l.libelle)}</th><td>${qui}</td></tr>` : '';
+    }).join('');
+    if (!rows || !wd(p.source)) return '';
+    // Conteneur défilant comme les autres tableaux : à 375 px et texte à 200 %,
+    // les noms longs débordaient (e2e).
+    return `<div class="card scrollx" tabindex="0" role="region" aria-label="Palmarès (tableau défilant)"><table class="stats aligne palmares"><tbody>${rows}</tbody></table></div>` +
+      `<p class="meta-line">Source : <a href="${EF.esc(p.source)}" rel="noopener">Wikidata</a> (CC0).` +
+      // Relecture adverse : la note ne vaut que là où Wikidata déclare une
+      // place vacante (2006 ou 2010 y ont un suivant promu).
+      `${lignes.some((l) => l && l.vacant === true) ? ' Place déclarée vacante par Wikidata après un déclassement : elle n’est pas attribuée au suivant.' : ''}</p>`;
+  },
+
   /** « Pour aller plus loin » (issue #774) : pages de l'édition ailleurs,
    * en liens seulement (https vérifié ici aussi : le JSON peut venir d'une
    * copie modifiée du site). Sans Q-id : « sans correspondance Wikidata ». */
@@ -359,6 +379,12 @@ if (typeof document !== 'undefined') {
     EFEdition.remplirRecit(document, recits.map[key]);
   }
 
+  function afficherPalmares(p) {
+    const html = p ? EFEdition.palmaresHtml(p) : '';
+    document.getElementById('edition-palmares-contenu').innerHTML = html;
+    document.getElementById('edition-palmares').hidden = !html;
+  }
+
   function afficherLiens(l) {
     const html = l ? EFEdition.liensHtml(l) : '';
     document.getElementById('edition-liens-contenu').innerHTML = html;
@@ -375,8 +401,13 @@ if (typeof document !== 'undefined') {
     afficherComparaison(null);
     // Les liens de l'année précédente non plus (relecture adverse, #774).
     afficherLiens(null);
+    afficherPalmares(null);
     try {
-      page = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
+      const reponse = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
+      // Changement d'année rapide : une réponse arrivée après une demande
+      // plus récente n'écrase pas l'affichage (relecture adverse, #767).
+      if (String(year) !== String(document.getElementById('sel-year').value || year)) return;
+      page = reponse;
     } catch (err) {
       showError(err);
       return;
@@ -387,6 +418,7 @@ if (typeof document !== 'undefined') {
     renderStats(page);
     renderStages(page);
     afficherLiens(page.liens);
+    afficherPalmares(page.palmares);
     // Récit chargé sans bloquer l'affichage (relecture adverse) : bonus.
     const annee = page.year;
     EFEdition.remplirPresentation(document, null);

@@ -10,6 +10,7 @@
 
 const fs = require('fs');
 const { liensEdition } = require('./editionLinks');
+const { palmaresEdition } = require('./palmares');
 const path = require('path');
 
 const DATA_FILE = path.join(__dirname, 'data', 'stage_itineraries.json');
@@ -145,7 +146,8 @@ function editionPage(year, editions = readEditions()) {
   const ids = colIds(editions);
   // Liens externes de l'édition (issue #774) : Wikidata (CC0), https
   // seulement ; { qid: null, liens: [] } sans correspondance.
-  return { year: Number(y), liens: liensEdition(y), stages: stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k], ids, Number(y))) };
+  // Palmarès (issue #767) : Wikidata (CC0), null sans donnée.
+  return { year: Number(y), liens: liensEdition(y), palmares: palmaresEdition(y), stages: stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k], ids, Number(y))) };
 }
 
 /** Index des éditions curées : année, étapes, points, points placés,
