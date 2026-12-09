@@ -410,6 +410,12 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 09/12 : **1956 non commencée**, ledicodutour.com répond
+      toujours 403 (issue #802, en attente de Cédric). Lot de reprise du
+      jour : les 17 Tournants placés dans dix étapes de 1976 à 1991 et
+      Hautvilliers 1980 (RAF #811, PR #813 ; 1985/22 attend l'image,
+      Dampierre à Fourcherolles : #814). Édition prévue : **1956**,
+      tentative 1/10, dès que la source répond.
     - État au 08/12 : **1956 non commencée**, ledicodutour.com répond
       toujours 403 (issue #802, en attente de Cédric) ; règle 4 sur 1983
       bloquée de même. Lot de reprise du jour : non placés sans motif de
