@@ -9,6 +9,7 @@
 // (AGENTS.md règle 12) ; une étape sans contrôle le dit.
 
 const fs = require('fs');
+const { liensEdition } = require('./editionLinks');
 const path = require('path');
 
 const DATA_FILE = path.join(__dirname, 'data', 'stage_itineraries.json');
@@ -142,7 +143,9 @@ function editionPage(year, editions = readEditions()) {
   if (!YEAR_RE.test(y) || !editions[y]) return null;
   const stages = editions[y].stages || {};
   const ids = colIds(editions);
-  return { year: Number(y), stages: stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k], ids, Number(y))) };
+  // Liens externes de l'édition (issue #774) : Wikidata (CC0), https
+  // seulement ; { qid: null, liens: [] } sans correspondance.
+  return { year: Number(y), liens: liensEdition(y), stages: stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k], ids, Number(y))) };
 }
 
 /** Index des éditions curées : année, étapes, points, points placés,
