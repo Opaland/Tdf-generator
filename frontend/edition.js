@@ -221,7 +221,9 @@ const EFEdition = {
       return qui ? `<tr><th scope="row">${EF.esc(l.libelle)}</th><td>${qui}</td></tr>` : '';
     }).join('');
     if (!rows || !wd(p.source)) return '';
-    return `<table class="stats aligne palmares"><tbody>${rows}</tbody></table>` +
+    // Conteneur défilant comme les autres tableaux : à 375 px et texte à 200 %,
+    // les noms longs débordaient (e2e).
+    return `<div class="card scrollx" tabindex="0" role="region" aria-label="Palmarès (tableau défilant)"><table class="stats aligne palmares"><tbody>${rows}</tbody></table></div>` +
       `<p class="meta-line">Source : <a href="${EF.esc(p.source)}" rel="noopener">Wikidata</a> (CC0).` +
       // Relecture adverse : la note ne vaut que là où Wikidata déclare une
       // place vacante (2006 ou 2010 y ont un suivant promu).
