@@ -5067,6 +5067,18 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   1280 et 375 px avant/après.
 - [ ] 44.2 Frise des « premières fois », sourcée (issue #776).
 - [ ] 44.3 Palmarès sourcé, podium et maillots, Wikidata (issue #767 ; avec #688).
+  Critères : `scripts/wikidata-palmares.js` (une requête, réseau) écrit
+  `pipeline/data/palmares.json` : par édition, son Q-id, puis vainqueur,
+  2e, 3e, meilleur grimpeur, classement par points et meilleur jeune,
+  chacun avec le Q-id du coureur (lien Wikidata) et son nom (libellé
+  français, sinon anglais) ; une place « déclarée vacante » reste vacante
+  et s'affiche comme telle, jamais comblée par le suivant ; classements par
+  équipes non repris (le libellé Wikidata d'une équipe est son nom actuel,
+  anachronique) ; `editionPage` porte `palmares` (null sans donnée, pas de
+  section) ; construction du site sans réseau, depuis le fichier versionné ;
+  `edition.html` affiche « Palmarès » avec sa source ; SCHEMA.md et
+  llms.txt à jour ; tests sur 1903, 1910, 1999 (place vacante) et une
+  édition sans donnée ; captures 1280 et 375 px. Empilée sur 44.1 (#774).
 - [ ] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3).
 
 Sprint 44-B, vues d'ensemble :
