@@ -4967,6 +4967,14 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     interdit tout autre coureur, écart ou temps ; tests : vainqueur présent,
     absent, équipe, et refus d'un autre coureur ; les récits 1978 dont
     l'empreinte change sont régénérés (≤ 1 $).
+    Livré le 09/12/2026 : les vainqueurs dans `stage_towns.json` (2 467
+    étapes, aucune édition sautée, positions inchangées, vérifié), le mode
+    `--vainqueurs` et ses tests. En attente : le vainqueur dans les faits.
+    Il rend périmés 8 des 9 récits de 1978, dont 1978/2, que
+    `test/staticSiteSocle.test.js` exige à jour. Le hook de commit refuse
+    donc ce changement tant que les récits ne sont pas régénérés, et
+    `recits.yml` ne les régénère qu'à partir d'une branche poussée, donc
+    committée. Options écrites dans l'issue #688.
 
   - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
     #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
