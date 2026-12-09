@@ -129,6 +129,7 @@ const LICENCE = 'Code : licence MIT. Données : chacune sous sa propre licence, 
   + '(attribution et partage dans les mêmes conditions). Coordonnées : IGN/Géoplateforme et © OpenStreetMap '
   + 'contributors (ODbL ; portée exacte des obligations à confirmer). Villages et km transcrits des profils publiés '
   + 'par le Dico du Tour (faits seuls, profil cité par lien ; statut de cette compilation à confirmer avec la source). '
+  + 'Palmarès et liens externes des éditions : Wikidata (CC0). '
   + 'Récits : textes générés par Claude à partir de ces faits. Site indépendant, non affilié à ASO ni au Tour de France.';
 
 /** llms.txt (format llmstxt.org : titre, résumé, sections de liens). */

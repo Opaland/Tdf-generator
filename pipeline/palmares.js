@@ -11,14 +11,16 @@ const path = require('path');
 
 const FILE = path.join(__dirname, 'data', 'palmares.json');
 
-/** Classements repris, dans l'ordre d'affichage : clé → [résultat Wikidata, libellé]. */
+/** Classements repris, dans l'ordre d'affichage : clé → [résultat(s) Wikidata, libellé]. */
 const CLASSEMENTS = [
   ['vainqueur', 'Q20882667', 'Vainqueur'],
   ['deuxieme', 'Q20882668', '2e du classement général'],
   ['troisieme', 'Q20882669', '3e du classement général'],
   ['montagne', 'Q20883212', 'Meilleur grimpeur'],
   ['points', 'Q20883007', 'Classement par points'],
-  ['jeune', 'Q20883139', 'Meilleur jeune'],
+  // 1985 : Wikidata range le maillot blanc (Fabio Parra) sous « rookie
+  // classification » (Q28092831) ; même classement (relecture adverse).
+  ['jeune', ['Q20883139', 'Q28092831'], 'Meilleur jeune'],
 ];
 
 const QID = /^Q[1-9]\d{0,9}$/;

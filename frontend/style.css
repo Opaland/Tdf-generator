@@ -553,4 +553,4 @@ code, a.url { overflow-wrap: anywhere; }
 .liens-edition li { padding: 6px 0; }
 
 /* Palmarès (issue #767) : noms alignés à gauche, libellés en ligne. */
-.palmares td { text-align: left; }
+table.stats.palmares th, table.stats.palmares td { text-align: left; cursor: auto; }

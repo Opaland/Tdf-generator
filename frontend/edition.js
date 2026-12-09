@@ -221,8 +221,11 @@ const EFEdition = {
       return qui ? `<tr><th scope="row">${EF.esc(l.libelle)}</th><td>${qui}</td></tr>` : '';
     }).join('');
     if (!rows || !wd(p.source)) return '';
-    return `<table class="stats palmares"><tbody>${rows}</tbody></table>` +
-      `<p class="meta-line">Source : <a href="${EF.esc(p.source)}" rel="noopener">Wikidata</a> (CC0). Une place vacante l’est restée après un déclassement : elle n’est pas attribuée au suivant.</p>`;
+    return `<table class="stats aligne palmares"><tbody>${rows}</tbody></table>` +
+      `<p class="meta-line">Source : <a href="${EF.esc(p.source)}" rel="noopener">Wikidata</a> (CC0).` +
+      // Relecture adverse : la note ne vaut que là où Wikidata déclare une
+      // place vacante (2006 ou 2010 y ont un suivant promu).
+      `${lignes.some((l) => l && l.vacant === true) ? ' Place déclarée vacante par Wikidata après un déclassement : elle n’est pas attribuée au suivant.' : ''}</p>`;
   },
 
   /** « Pour aller plus loin » (issue #774) : pages de l'édition ailleurs,
@@ -398,7 +401,11 @@ if (typeof document !== 'undefined') {
     afficherLiens(null);
     afficherPalmares(null);
     try {
-      page = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
+      const reponse = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
+      // Changement d'année rapide : une réponse arrivée après une demande
+      // plus récente n'écrase pas l'affichage (relecture adverse, #767).
+      if (String(year) !== String(document.getElementById('sel-year').value || year)) return;
+      page = reponse;
     } catch (err) {
       showError(err);
       return;

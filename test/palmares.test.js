@@ -67,3 +67,12 @@ test('palmaresHtml : échappement, liens Wikidata seulement', () => {
   assert.doesNotMatch(h, /javascript:/);
   assert.strictEqual(EFEdition.palmaresHtml({ source: 'https://evil.example/', lignes: [{ libelle: 'V', vacant: true }] }), '');
 });
+
+test('1985 : meilleur jeune rangé sous « rookie » dans Wikidata, repris (relecture adverse)', () => {
+  assert.strictEqual(noms(1985).jeune, 'Fabio Parra');
+});
+
+test('note de place vacante seulement là où une place est vacante', () => {
+  assert.match(EFEdition.palmaresHtml(P.palmaresEdition(1999)), /Place déclarée vacante par Wikidata/);
+  assert.doesNotMatch(EFEdition.palmaresHtml(P.palmaresEdition(1978)), /vacante/);
+});

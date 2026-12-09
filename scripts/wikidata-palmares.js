@@ -20,7 +20,7 @@ const QUERY = `SELECT ?l ?ed ?w ?wfr ?wen ?res ?fin WHERE {
   ?ed wdt:P31 wd:Q33881; rdfs:label ?l .
   FILTER(LANG(?l) = "en" && REGEX(?l, "^[0-9]{4} Tour de France$"))
   ?ed p:P1346 ?st . ?st ps:P1346 ?w; pq:P2501 ?res .
-  VALUES ?res { ${CLASSEMENTS.map(([, q]) => `wd:${q}`).join(' ')} }
+  VALUES ?res { ${CLASSEMENTS.flatMap(([, q]) => [].concat(q)).map((q) => `wd:${q}`).join(' ')} }
   OPTIONAL { ?st pq:P1534 ?fin }
   OPTIONAL { ?w rdfs:label ?wfr FILTER(LANG(?wfr) = "fr") }
   OPTIONAL { ?w rdfs:label ?wen FILTER(LANG(?wen) = "en") }
@@ -32,7 +32,7 @@ const id = (v) => (typeof v === 'string' ? v.replace('http://www.wikidata.org/en
  * Deux titulaires pour un même classement (ex aequo ou donnée en double) :
  * la ligne est écartée et signalée, jamais choisie au hasard. */
 function versPalmares(bindings) {
-  const parRes = Object.fromEntries(CLASSEMENTS.map(([cle, q]) => [q, cle]));
+  const parRes = Object.fromEntries(CLASSEMENTS.flatMap(([cle, q]) => [].concat(q).map((x) => [x, cle])));
   const editions = {};
   const rejets = [];
   const vus = {};
