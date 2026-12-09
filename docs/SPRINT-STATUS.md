@@ -5087,7 +5087,7 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   une valeur malformée est refusée, échappement ; captures Playwright
   1280 et 375 px avant/après.
 - [ ] 44.2 Frise des « premières fois », sourcée (issue #776).
-- [ ] 44.3 Palmarès sourcé, podium et maillots, Wikidata (issue #767 ; avec #688).
+- [x] 44.3 Palmarès sourcé, podium et maillots, Wikidata (issue #767 ; avec #688 ; PR #820).
   Critères : `scripts/wikidata-palmares.js` (une requête, réseau) écrit
   `pipeline/data/palmares.json` : par édition, son Q-id, puis vainqueur,
   2e, 3e, meilleur grimpeur, classement par points et meilleur jeune,

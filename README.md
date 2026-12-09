@@ -182,6 +182,17 @@ npm run generate -- --import 1903       # import seul
   UNSURE, level: haute/moyenne/basse, detail?}]` par étape) plutôt que noyée
   dans le texte libre `note` — exposée par `stageConfidence(year, stageNumber)`
   (`pipeline/wikipedia.js`).
+- **Vainqueurs, palmarès et liens (Wikipédia, Wikidata)** : le vainqueur de
+  chaque étape est lu dans la même page Wikipédia (`stage_towns.json`,
+  `node scripts/build-stage-towns.js --vainqueurs`, issue #688) ; le
+  palmarès de chaque édition (`pipeline/data/palmares.json`,
+  `node scripts/wikidata-palmares.js`, issue #767) et ses liens externes
+  (`pipeline/data/edition_links.json`, `node scripts/build-edition-links.js`,
+  issue #774) viennent de Wikidata (CC0). Ces deux scripts passent par
+  `scripts/lib/wikidata.js`, qui refuse d'écraser le fichier versionné sur
+  une réponse vide ou tronquée. ProCyclingStats et FirstCycling : liens
+  seulement, aucune donnée reprise. Le site se construit sans réseau, depuis
+  ces fichiers.
 - **Reconstruction** : pipeline standard sur le réseau routier actuel — la fiche
   affiche « tracé reconstitué sur le réseau routier actuel — distance officielle
   *année* : X km / reconstitution : Y km (écart %) ».
