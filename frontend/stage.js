@@ -211,7 +211,9 @@ function vainqueurHtml(source, edition, stageType) {
   // la-montre par équipes). Un coureur s'écrit « Nom (PAYS) » ; une équipe
   // n'est nommée que pour un contre-la-montre par équipes ; sinon, rien.
   let libelle;
-  if (/\([A-Z]{3}\)$/.test(v) && !/^no winner/i.test(v)) libelle = 'Vainqueur de l\'étape';
+  // Un seul « (PAYS) » : une cellule à deux coureurs (« Georget (FRA)
+  // Trousselier (FRA) », arrivée partagée) n'est pas un vainqueur unique.
+  if (/\([A-Z]{3}\)$/.test(v) && (v.match(/\([A-Z]{3}\)/g) || []).length === 1 && !/^no winner/i.test(v)) libelle = 'Vainqueur de l\'étape';
   else if (stageType === 'clm par équipes' && /\p{L}/u.test(v) && !/^(no winner|none|cancel|annul)/i.test(v)) libelle = 'Équipe victorieuse';
   else return '';
   const url = `https://en.wikipedia.org/wiki/${edition.year}_Tour_de_France`;
