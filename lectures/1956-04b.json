@@ -1,0 +1,324 @@
+{
+ "year": "1956",
+ "stage": "04b",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1801,
+ "lectures": [
+  {
+   "total_km": 125,
+   "points": [
+    {
+     "label": "ROUEN",
+     "km": 0,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND-COURONNE",
+     "km": 7,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-OUEN-DE-THOUBERVILLE",
+     "km": 18,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-ACHARD",
+     "km": 23,
+     "alt": 135,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUTOT",
+     "km": 34,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURNEVILLE",
+     "km": 39,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "FOURMETOT",
+     "km": 43,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AUDEMER",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUTAINVILLE",
+     "km": 53,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MACLOU",
+     "km": 57,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "BEUZEVILLE",
+     "km": 63,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-BENOÎT-D'HÉBERTOT",
+     "km": 69,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-L'ÉVÊQUE",
+     "km": 77,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HAIE-TONDUE",
+     "km": 84,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANNEBAULT",
+     "km": 88,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOURG",
+     "km": 92,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DOZULÉ",
+     "km": 96,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "GOUSTRANVILLE",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SAMSON",
+     "km": 105,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "TROARN",
+     "km": 108,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "SANNERVILLE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "GIBERVILLE",
+     "km": 115,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "MONDEVILLE",
+     "km": 117,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN",
+     "km": 125,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ROUEN : aucun kilomètre en italique n'est imprimé sous le nom. Le 0 retenu est celui du départ, en tête de l'échelle.",
+    "PONT-AUDEMER : aucun kilomètre n'est imprimé sous le nom (la série passe de 43 à 53).",
+    "GOUSTRANVILLE / SAINT-SAMSON : le seul kilomètre imprimé dans cette zone est 105. Il est placé plus près de SAINT-SAMSON, mais l'attribution reste incertaine.",
+    "SANNERVILLE : aucun kilomètre n'est imprimé sous le nom (la série passe de 108 à 115).",
+    "Points d'altitude sans nom, non inclus dans la liste : 124 m (avant ST-OUEN-DE-THOUBERVILLE), 120 m (après BEUZEVILLE, à la limite Eure/Calvados) et 20 m (entre MONDEVILLE et CAEN)."
+   ]
+  },
+  {
+   "total_km": 125,
+   "points": [
+    {
+     "label": "ROUEN",
+     "km": 0,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND-COURONNE",
+     "km": 7,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-OUEN-DE-THOUBERVILLE",
+     "km": 18,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-ACHARD",
+     "km": 23,
+     "alt": 135,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUTOT",
+     "km": 34,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURNEVILLE",
+     "km": 39,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "FOURMETOT",
+     "km": 43,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AUDEMER",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUTAINVILLE",
+     "km": 53,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MACLOU",
+     "km": 57,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "BEUZEVILLE",
+     "km": 63,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BENOÎT-D'HÉBERTOT",
+     "km": 69,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-L'ÉVÊQUE",
+     "km": 77,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HAIE-TONDUE",
+     "km": 84,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANNEBAULT",
+     "km": 88,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOURG",
+     "km": 92,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DOZULÉ",
+     "km": 96,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "GOUSTRANVILLE",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SAMSON",
+     "km": 105,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "TROARN",
+     "km": 108,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "SANNERVILLE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "GIBERVILLE",
+     "km": 115,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "MONDEVILLE",
+     "km": 117,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN",
+     "km": 125,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ROUEN : le 0 est celui imprimé à l'origine de la graduation, sous le nom ; la rangée des km en italique commence à 7.",
+    "PONT-AUDEMER : aucun km imprimé dans sa colonne (la rangée passe de 43 à 53).",
+    "GOUSTRANVILLE : aucun km imprimé dans sa colonne ; le 105 voisin est rattaché à SAINT-SAMSON, la colonne la plus proche et la plus cohérente.",
+    "SANNERVILLE : aucun km imprimé dans sa colonne ; le 115 est rattaché à GIBERVILLE. Ce rattachement par alignement est incertain.",
+    "Altitudes imprimées sans nom, non retenues comme points : 124 m (vers le km 15), 120 m (vers le km 65, limite Eure/Calvados), 20 m (vers le km 122)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": []
+ }
+}

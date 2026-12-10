@@ -1,0 +1,488 @@
+{
+ "year": "1956",
+ "stage": "06",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2557,
+ "lectures": [
+  {
+   "total_km": 192,
+   "points": [
+    {
+     "label": "SAINT-MALO",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-JOUAN",
+     "km": 6,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUNEUF-D'ILLE-ET-VILAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CROIX-DU-FRÊNE",
+     "km": 23,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DINAN",
+     "km": null,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "YVIGNAC",
+     "km": 42,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "BROONS",
+     "km": 53,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LAUNEUC",
+     "km": 68,
+     "alt": 107,
+     "kind": "ville"
+    },
+    {
+     "label": "MERDRIGNAC",
+     "km": 74,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUSOLEIL",
+     "km": 79,
+     "alt": 182,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE MANIO",
+     "km": 83,
+     "alt": 197,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLÉMET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BISLIAC",
+     "km": 96,
+     "alt": 149,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "HAUT-BREIL",
+     "km": null,
+     "alt": 176,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOUDÉAC",
+     "km": 102,
+     "alt": 161,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GONNERY",
+     "km": 111,
+     "alt": 156,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTIVY",
+     "km": 124,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SOURN",
+     "km": 128,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "KERGOFF",
+     "km": 138,
+     "alt": 61,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MELRAND",
+     "km": 143,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "BUBRY",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-YVIMAN",
+     "km": 148,
+     "alt": 130,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "POUSGROIX",
+     "km": null,
+     "alt": 115,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUAY",
+     "km": 164,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SÉVERIN",
+     "km": 167,
+     "alt": 80,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT-SCORFF",
+     "km": 176,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "QUÉVEN",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "LORIENT",
+     "km": 192,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "YVIGNAC : deux km imprimés à proximité (42 et 46). Je lui ai attribué 42 sans certitude, et le 46 reste non attribué. L'altitude de 116 m pourrait aussi correspondre à un point sans nom.",
+    "Altitudes imprimées sans nom (7 m et 27 m vers les km 17-20, 206 m vers le km 80, 162 m près de Loudéac, 118 m vers le km 119, 184 m près du Sourn, 113 m/55 m/117 m entre Kergoff et Bubry, 100 m entre Plouay et Saint-Séverin, 11 m à Lorient) : non transcrites comme points faute de nom. Les km imprimés 17 et 119 ne sont rattachés à aucun nom.",
+    "LE MANIO : lecture incertaine du nom (Manio/Manéo) et de l'altitude (197 m ou 206 m).",
+    "BISLIAC : lecture du nom incertaine.",
+    "LOUDÉAC : altitude 161 m ou 162 m, deux valeurs voisines lisibles.",
+    "LE SOURN : altitude 146 m ou 144 m, illisible avec certitude.",
+    "KERGOFF : lecture du nom et de l'altitude (61 m) incertaine.",
+    "MELRAND et BUBRY : attribution des km 143 et 148 ambiguë entre Melrand, Bubry et Saint-Yviman. Les altitudes de Melrand (70 m) et de Bubry (50 m) sont peu lisibles.",
+    "POUSGROIX : lecture du nom très incertaine, km non imprimé ou illisible.",
+    "SAINT-SÉVERIN : altitude (80 m) peu lisible.",
+    "LORIENT : altitude 10 m ou 11 m, deux valeurs superposées.",
+    "CHÂTEAUNEUF-D'ILLE-ET-VILAINE : aucune altitude lisible."
+   ]
+  },
+  {
+   "total_km": 192,
+   "points": [
+    {
+     "label": "SAINT-MALO",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-JOUAN",
+     "km": 6,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "CHATEAUNEUF-D'ILLE-ET-VILAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CROIX-DU-FRÊNE",
+     "km": 23,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DINAN",
+     "km": null,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "YVIGNAC",
+     "km": 46,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BROONS",
+     "km": 53,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LAUNEUC",
+     "km": 68,
+     "alt": 187,
+     "kind": "ville"
+    },
+    {
+     "label": "MERDRIGNAC",
+     "km": 74,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUSOLEIL",
+     "km": null,
+     "alt": 192,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE MANRO",
+     "km": 83,
+     "alt": 197,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLÉMET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BISLIAC",
+     "km": 96,
+     "alt": 149,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "HAUT-BREIL",
+     "km": null,
+     "alt": 174,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOUDÉAC",
+     "km": 102,
+     "alt": 161,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GONNERY",
+     "km": 111,
+     "alt": 156,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTIVY",
+     "km": 124,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SOURN",
+     "km": 128,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "KERGOFF",
+     "km": 138,
+     "alt": 61,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MELRAND",
+     "km": 143,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "BUBRY",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-YVES",
+     "km": 148,
+     "alt": 130,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "POULCROIX",
+     "km": null,
+     "alt": 115,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUAY",
+     "km": 164,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SÉVERIN",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT-SCORFF",
+     "km": 176,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "QUÉVEN",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "LORIENT",
+     "km": 192,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitudes imprimées sans nom, non transcrites comme points : 7 m (vers km 17), 27 m (vers km 20), 116 m (km 42), 206 m (km 79), 122 m (près de Loudéac), 118 m (km 119), 180 m (après Le Sourn), 111 m, 55 m et 131 m (secteur Kergoff–Bubry), 100 m (km 167) et 58 m (avant Saint-Séverin).",
+    "CHATEAUNEUF-D'ILLE-ET-VILAINE : aucun km ni aucune altitude n'est lisible. Le km 17 imprimé semble rattaché à la cote « 7 m » sans nom.",
+    "YVIGNAC : la cote 116 m et le km 42 paraissent appartenir à une colonne distincte. Le km 46 est rattaché à Yvignac, mais avec incertitude.",
+    "BEAUSOLEIL / LE MANRO : le rattachement des km 79 et 83 est incertain. La lecture « LE MANRO » est elle aussi incertaine.",
+    "BISLIAC : le nom est peu lisible.",
+    "LOUDÉAC : on lit deux cotes, 122 m et 161 m. C'est 161 m qui a été retenue.",
+    "BUBRY / SAINT-YVES : le km 148 se trouve entre les deux colonnes. La lecture « SAINT-YVES » est incertaine.",
+    "POULCROIX : l'orthographe est incertaine.",
+    "PLOUAY : l'altitude lue est 16 m, mais pourrait être 36 m.",
+    "KERGOFF : l'orthographe est incertaine. Le km 138 pourrait aussi se lire 130.",
+    "LORIENT : on lit deux cotes, 10 m et 11 m, sans pouvoir les départager. L'altitude est donc mise à null."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LE MANIO",
+    "a": {
+     "label": "LE MANIO",
+     "km": 83,
+     "alt": 197,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "SAINT-YVIMAN",
+    "a": {
+     "label": "SAINT-YVIMAN",
+     "km": 148,
+     "alt": 130,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "POUSGROIX",
+    "a": {
+     "label": "POUSGROIX",
+     "km": null,
+     "alt": 115,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LE MANRO",
+    "b": {
+     "label": "LE MANRO",
+     "km": 83,
+     "alt": 197,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "SAINT-YVES",
+    "b": {
+     "label": "SAINT-YVES",
+     "km": 148,
+     "alt": 130,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "POULCROIX",
+    "b": {
+     "label": "POULCROIX",
+     "km": null,
+     "alt": 115,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "YVIGNAC",
+    "a": 42,
+    "b": 46
+   },
+   {
+    "type": "altitude",
+    "label": "YVIGNAC",
+    "a": 116,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SAINT-LAUNEUC",
+    "a": 107,
+    "b": 187
+   },
+   {
+    "type": "km",
+    "label": "BEAUSOLEIL",
+    "a": 79,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "PLOUAY",
+    "a": 116,
+    "b": 16
+   },
+   {
+    "type": "km",
+    "label": "SAINT-SÉVERIN",
+    "a": 167,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LORIENT",
+    "a": 10,
+    "b": null
+   }
+  ]
+ }
+}
