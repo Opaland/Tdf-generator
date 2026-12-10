@@ -1,0 +1,371 @@
+{
+ "year": "1956",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1853,
+ "lectures": [
+  {
+   "total_km": 204,
+   "points": [
+    {
+     "label": "Montpellier",
+     "km": 0,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "Vendargues",
+     "km": 9,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "Lunel-Viel",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "Aymargues",
+     "km": 32,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Vauvert",
+     "km": 37,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Gilles-du-Gard",
+     "km": 56,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "Bellegarde",
+     "km": 68,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaucaire",
+     "km": 78,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Tarascon",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Rémy-de-Provence",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Vayède",
+     "km": null,
+     "alt": 238,
+     "kind": "col"
+    },
+    {
+     "label": "Les Baux",
+     "km": null,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "Maussane",
+     "km": 108,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Massane",
+     "km": 116,
+     "alt": 11,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Les Tuileries",
+     "km": 134,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Les Guigones",
+     "km": 151,
+     "alt": 51,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Moulin du Pin",
+     "km": 159,
+     "alt": 61,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D. 65 - N. 543",
+     "km": 167,
+     "alt": 142,
+     "kind": "autre"
+    },
+    {
+     "label": "Gardanne",
+     "km": 186,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "Aix-en-Provence",
+     "km": 204,
+     "alt": 200,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Aymargues : altitude peu lisible (25 m ?)",
+    "Vauvert : altitude peu lisible (20 ou 70 m ?)",
+    "Bellegarde : altitude peu lisible (6 m ?)",
+    "St-Rémy-de-Provence : altitude peu lisible (47 m ?)",
+    "Les Baux : altitude lue 200 m, lecture incertaine",
+    "Massane : nom peu lisible, orthographe incertaine",
+    "Les Guigones : nom peu lisible ; l'altitude 51 m est imprimée juste à côté, son rattachement à ce nom est incertain",
+    "Carrefour D. 65 - N. 543 : numéros de routes peu lisibles",
+    "Beaucaire / Tarascon : un seul km imprimé (78), rattaché à Beaucaire d'après sa position",
+    "Aix-en-Provence : altitude 200 m lue à l'extrémité droite, rattachement supposé",
+    "Altitudes imprimées sans nom, non retenues comme points : 16 m (km 91), 70 m (km 118), 6 m (km 125), 167 m (km 171), 222 m (km 177), 247 m, 159 m (km 197), 240 m, 178 m"
+   ]
+  },
+  {
+   "total_km": 204,
+   "points": [
+    {
+     "label": "MONTPELLIER",
+     "km": 0,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDARGUES",
+     "km": 9,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LUNEL-VIEL",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "AYMARGUES",
+     "km": 32,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "VAUVERT",
+     "km": 37,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GILLES-DU-GARD",
+     "km": 56,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLEGARDE",
+     "km": 68,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUCAIRE",
+     "km": 78,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TARASCON",
+     "km": 78,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RÉMY-DE-PROVENCE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA VAYÈDE",
+     "km": null,
+     "alt": 228,
+     "kind": "col"
+    },
+    {
+     "label": "LES BAUX",
+     "km": 108,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "MAUSSANE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MASSANE",
+     "km": 116,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "LES TUILERIES",
+     "km": 134,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES GUIGONNES",
+     "km": 151,
+     "alt": 51,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MOULIN DU PIN",
+     "km": 159,
+     "alt": 61,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR D. 45-N. 543",
+     "km": 167,
+     "alt": 142,
+     "kind": "autre"
+    },
+    {
+     "label": "GARDANNE",
+     "km": 186,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": 204,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MONTPELLIER : le km 0 est celui de l'échelle graduée, qui est le seul chiffre imprimé sous ce nom ; aucun km n'apparaît dans la rangée en italique.",
+    "AYMARGUES : l'altitude se lit 28 m, mais le deuxième chiffre est peu net (25 possible).",
+    "VAUVERT : l'altitude se lit 20 m, mais la lecture est incertaine.",
+    "BEAUCAIRE / TARASCON : un seul km imprimé (78) se trouve sous les deux noms ; il est attribué aux deux.",
+    "St-RÉMY-DE-PROVENCE : l'altitude imprimée est illisible (87 ou 57 m), et aucun km imprimé n'est clairement rattaché à ce nom.",
+    "COL DE LA VAYÈDE : aucun km imprimé dessous ; la mention « 5C » portée près du sommet est probablement la catégorie du col.",
+    "LES BAUX : le km 108 est imprimé entre LES BAUX et MAUSSANE ; il est rattaché à LES BAUX, la colonne la plus proche.",
+    "MASSANE : le nom est lu tel quel mais reste incertain (il pourrait s'agir d'une autre localité, Mouriès par exemple).",
+    "LES GUIGONNES : la lecture du nom est incertaine (orthographe peu lisible).",
+    "AIX-EN-PROVENCE : une altitude « 190 m » est imprimée près du bord droit, mais son rattachement à l'arrivée est incertain.",
+    "Altitudes imprimées sans nom, non retenues comme points : 18 m (km 91), 70 m (km 118), 6 m (km 125), 157 m (km 171), 222 m (km 177), 241 m (sans km), 189 m (km 197), 240 m et 174 m (sans km)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 18,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "Les Guigones",
+    "a": {
+     "label": "Les Guigones",
+     "km": 151,
+     "alt": 51,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Carrefour D. 65 - N. 543",
+    "a": {
+     "label": "Carrefour D. 65 - N. 543",
+     "km": 167,
+     "alt": 142,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LES GUIGONNES",
+    "b": {
+     "label": "LES GUIGONNES",
+     "km": 151,
+     "alt": 51,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CARREFOUR D. 45-N. 543",
+    "b": {
+     "label": "CARREFOUR D. 45-N. 543",
+     "km": 167,
+     "alt": 142,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "Aymargues",
+    "a": null,
+    "b": 28
+   },
+   {
+    "type": "altitude",
+    "label": "Vauvert",
+    "a": null,
+    "b": 20
+   },
+   {
+    "type": "altitude",
+    "label": "Bellegarde",
+    "a": null,
+    "b": 6
+   },
+   {
+    "type": "km",
+    "label": "Tarascon",
+    "a": null,
+    "b": 78
+   },
+   {
+    "type": "km",
+    "label": "Les Baux",
+    "a": null,
+    "b": 108
+   },
+   {
+    "type": "km",
+    "label": "Maussane",
+    "a": 108,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Aix-en-Provence",
+    "a": 200,
+    "b": null
+   }
+  ]
+ }
+}

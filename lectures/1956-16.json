@@ -1,0 +1,560 @@
+{
+ "year": "1956",
+ "stage": "16",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2818,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": 0,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "LES FIGONS",
+     "km": 6,
+     "alt": 326,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES LOGIS",
+     "km": 9,
+     "alt": 382,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BARRY, carref. N. 96-N. 556",
+     "km": null,
+     "alt": 211,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PERTUIS",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLELAURE",
+     "km": 26,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "CADENET",
+     "km": 32,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURMARIN",
+     "km": 36,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR N. 543 D. 36",
+     "km": 43,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LE POINTU",
+     "km": 47,
+     "alt": 499,
+     "kind": "côte"
+    },
+    {
+     "label": "APT",
+     "km": 55,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "St-SATURNIN d'APT",
+     "km": 64,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR N. 543 D. 60",
+     "km": 72,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St-JEAN",
+     "km": 85,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAULT",
+     "km": 92,
+     "alt": 765,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR N. 550 D. 1",
+     "km": 96,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "FERRASSIÈRES",
+     "km": null,
+     "alt": 910,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA CROIX-DE-L'HOMME-MORT",
+     "km": 106,
+     "alt": 1210,
+     "kind": "col"
+    },
+    {
+     "label": "COL DE MACUÈGNE",
+     "km": 111,
+     "alt": 1070,
+     "kind": "col"
+    },
+    {
+     "label": "CARREFOUR N. 542 N. 546",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "SÉDERON",
+     "km": 115,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "Pas LACHAU",
+     "km": 126,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BARRET-LE-BAS",
+     "km": 137,
+     "alt": 643,
+     "kind": "ville"
+    },
+    {
+     "label": "LARAGNE",
+     "km": 153,
+     "alt": 573,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 542-N. 85",
+     "km": 166,
+     "alt": 556,
+     "kind": "autre"
+    },
+    {
+     "label": "LE VIVAS",
+     "km": 169,
+     "alt": 530,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA SAULCE",
+     "km": null,
+     "alt": 550,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 85-N. 542",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "TALLARD",
+     "km": null,
+     "alt": 602,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR N. 85 N. 542 A",
+     "km": 185,
+     "alt": 640,
+     "kind": "autre"
+    },
+    {
+     "label": "VALSERRES",
+     "km": 189,
+     "alt": 690,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SENTINELLE",
+     "km": 196,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "GAP",
+     "km": null,
+     "alt": 735,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : le chiffre imprimé sous GAP en bout d'échelle est illisible (« 2,00 »). Il pourrait s'agir de 200, 204 ou 205.",
+    "GAP : le km imprimé est illisible, donc null. L'altitude 735 m est lue en bout de profil.",
+    "LES FIGONS : le nom est peu lisible (« LES F…GONS »). La lecture est proposée d'après la toponymie locale (Venelles).",
+    "BARRY, carref. N. 96-N. 556 : le nom et les numéros de route sont peu lisibles. Aucun km n'est clairement imprimé sous ce point.",
+    "Point « 194 m. » sans nom, entre Barry et Pertuis : omis car aucun nom n'est imprimé. Le km imprimé à proximité (« 15 » ou « 17 ») est illisible.",
+    "PERTUIS : aucun km distinct n'est lisible. Il se confond peut-être avec la graduation 20 de l'échelle, que je n'ai pas reprise.",
+    "CARREFOUR N. 543 D. 60 : le numéro de la départementale est peu lisible.",
+    "FERRASSIÈRES : aucun km lisible, la graduation 100 de l'échelle est proche mais non retenue.",
+    "COL DE MACUÈGNE : l'orthographe est incertaine sur l'image (« MOCUÈGNE » ?).",
+    "CARREFOUR N. 542 N. 546 / SÉDERON : les km 111 et 115 sont serrés. L'attribution de 115 à Séderon plutôt qu'au carrefour est incertaine.",
+    "Pas LACHAU : la lecture du mot « Pas » (ou « Pt » ?) est incertaine.",
+    "Points « 680 m. » (vers km 130), « 590 m. » (km 147) et « 664 m. » (km 159) : altitudes imprimées sans nom, donc omises de la liste.",
+    "LE VIVAS / LA SAULCE / Carrefour N. 85-N. 542 / TALLARD : les étiquettes sont très serrées et peu lisibles. L'attribution du km 169 au Vivas est incertaine. Le nom imprimé « LE SAULCE » est probablement « LA SAULCE »."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Aix-en-Provence",
+     "km": 0,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Logissons",
+     "km": 6,
+     "alt": 328,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Les Goirs",
+     "km": 9,
+     "alt": 382,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Barry, carref. N.96-N.556",
+     "km": 15,
+     "alt": 211,
+     "kind": "autre"
+    },
+    {
+     "label": "Pertuis",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "Villelaure",
+     "km": 26,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "Cadenet",
+     "km": 32,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "Lourmarin",
+     "km": 36,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.543-D.36",
+     "km": 43,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Le Pointu",
+     "km": 47,
+     "alt": 499,
+     "kind": "col"
+    },
+    {
+     "label": "Apt",
+     "km": 55,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Saturnin-d'Apt",
+     "km": 64,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.543-D.60",
+     "km": 72,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St-Jean",
+     "km": 85,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Sault",
+     "km": 92,
+     "alt": 765,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.550-D.1",
+     "km": 96,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Ferrassières",
+     "km": null,
+     "alt": 910,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Croix-de-l'Homme-Mort",
+     "km": 106,
+     "alt": 1210,
+     "kind": "col"
+    },
+    {
+     "label": "Col de Macuègne",
+     "km": 111,
+     "alt": 1070,
+     "kind": "col"
+    },
+    {
+     "label": "Carrefour N.542-N.546",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Séderon",
+     "km": 115,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont Lachau",
+     "km": 126,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Barret-le-Bas",
+     "km": 137,
+     "alt": 643,
+     "kind": "ville"
+    },
+    {
+     "label": "Laragne",
+     "km": 153,
+     "alt": 573,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.542-N.85",
+     "km": 166,
+     "alt": 564,
+     "kind": "autre"
+    },
+    {
+     "label": "Le Vivas",
+     "km": 169,
+     "alt": 530,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Le Saulce",
+     "km": null,
+     "alt": 590,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.85-N.542",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Tallard",
+     "km": null,
+     "alt": 602,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.542-N.542 A",
+     "km": 185,
+     "alt": 640,
+     "kind": "autre"
+    },
+    {
+     "label": "Valserres",
+     "km": 189,
+     "alt": 690,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Sentinelle",
+     "km": 196,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "Gap",
+     "km": null,
+     "alt": 735,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : le dernier nombre de la rangée des km (sous Gap) est illisible (« 2.00 » / « 204 » ?), donc mis à null ; le km de Gap est mis à null pour la même raison.",
+    "Les Goirs : le nom est mal lisible (« Les Goges » ? « Les Goirs » ?).",
+    "Pertuis, Ferrassières, Carrefour N.542-N.546, Le Saulce, Carrefour N.85-N.542, Tallard : je ne distingue aucun km imprimé sous ces noms, donc km = null.",
+    "Col de Macuègne / Carrefour N.542-N.546 / Séderon : trois noms pour seulement deux km lisibles (111 et 115). Le rattachement de ces km aux colonnes est incertain.",
+    "Col de Macuègne : l'altitude se lit 1070 ou 1010.",
+    "Le Vivas : la lecture du nom est incertaine, et son altitude se lit 530 ou 570.",
+    "Le Saulce : le nom est imprimé de façon peu nette (« Le Saulec » ?).",
+    "Barry, carref. N.96-N.556 : le numéro de route N.556 est incertain.",
+    "Col de la Sentinelle : le km se lit 196 ou 186. La position sur l'échelle suggère 196.",
+    "Pont Lachau : l'altitude « 680 m. » imprimée juste à côté n'a pas été rattachée à ce nom avec certitude.",
+    "Altitudes imprimées sans nom, non listées comme points : 194 m (vers km 17, limite Bouches-du-Rhône/Vaucluse), 680 m (vers km 130, limite Drôme/Hautes-Alpes), 540 m (km 147), 664 m (km 159).",
+    "Catégories : les sommets marqués « 3C » sur le profil sont Le Pointu, la Croix-de-l'Homme-Mort et la Sentinelle."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LES FIGONS",
+    "a": {
+     "label": "LES FIGONS",
+     "km": 6,
+     "alt": 326,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LES LOGIS",
+    "a": {
+     "label": "LES LOGIS",
+     "km": 9,
+     "alt": 382,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Pas LACHAU",
+    "a": {
+     "label": "Pas LACHAU",
+     "km": 126,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LA SAULCE",
+    "a": {
+     "label": "LA SAULCE",
+     "km": null,
+     "alt": 550,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CARREFOUR N. 85 N. 542 A",
+    "a": {
+     "label": "CARREFOUR N. 85 N. 542 A",
+     "km": 185,
+     "alt": 640,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Les Logissons",
+    "b": {
+     "label": "Les Logissons",
+     "km": 6,
+     "alt": 328,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Les Goirs",
+    "b": {
+     "label": "Les Goirs",
+     "km": 9,
+     "alt": 382,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Pont Lachau",
+    "b": {
+     "label": "Pont Lachau",
+     "km": 126,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Le Saulce",
+    "b": {
+     "label": "Le Saulce",
+     "km": null,
+     "alt": 590,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N.542-N.542 A",
+    "b": {
+     "label": "Carrefour N.542-N.542 A",
+     "km": 185,
+     "alt": 640,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "BARRY, carref. N. 96-N. 556",
+    "a": null,
+    "b": 15
+   },
+   {
+    "type": "altitude",
+    "label": "VILLELAURE",
+    "a": 160,
+    "b": 180
+   }
+  ]
+ }
+}

@@ -1,0 +1,316 @@
+{
+ "year": "1956",
+ "stage": "20",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2089,
+ "lectures": [
+  {
+   "total_km": 73,
+   "points": [
+    {
+     "label": "SAINT-ÉTIENNE",
+     "km": 0,
+     "alt": 517,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TALAUDIÈRE",
+     "km": 5,
+     "alt": 507,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND-QUARTIER",
+     "km": 8,
+     "alt": 534,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE GACHET",
+     "km": 15,
+     "alt": 748,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-CHRISTO",
+     "km": 18,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "BUT-D'ARPIN",
+     "km": null,
+     "alt": 910,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'AUBÉPINE",
+     "km": 26,
+     "alt": 829,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D.63-D 2",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "RIVERIE",
+     "km": 32,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-DIDIER-SOUS-RIVIÈRE",
+     "km": 35,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MAURICE",
+     "km": 38,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLEVUE",
+     "km": null,
+     "alt": 355,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-ANDÉOL",
+     "km": 44,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PYRAMIDE",
+     "km": 46,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT-DE-GIVORS",
+     "km": null,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FLEVIEU",
+     "km": 54,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FEYZINS",
+     "km": 62,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "OUEST de SAINT-FONS",
+     "km": 68,
+     "alt": 204,
+     "kind": "autre"
+    },
+    {
+     "label": "LYON",
+     "km": 73,
+     "alt": 169,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SAINT-ÉTIENNE : le 0 sous ce nom est aussi la graduation de l'échelle. Il est retenu car c'est le départ.",
+    "Trois altitudes sont imprimées sans nom (557 m, 674 m et 770 m, entre GRAND-QUARTIER et SAINT-CHRISTO). Elles ne sont pas incluses comme points.",
+    "LE GACHET : les km imprimés 14 et 15 sont très rapprochés et se partagent entre la colonne « 674 m. » (sans nom) et « 748 m. LE GACHET ». Le km 15 est attribué à LE GACHET par position, sans certitude.",
+    "SAINT-CHRISTO : nom probablement tronqué à l'impression (Saint-Christo-en-Jarez). Il est transcrit tel qu'imprimé.",
+    "SAINT-CHRISTO / 770 m : le km 18 est attribué à SAINT-CHRISTO (850 m) plutôt qu'à l'altitude 770 m voisine. L'attribution est déduite de la position.",
+    "BUT-D'ARPIN, Carrefour D.63-D 2, BELLEVUE, PONT-DE-GIVORS : aucun km imprimé sous ces noms (seules les graduations de l'échelle sont proches), donc null."
+   ]
+  },
+  {
+   "total_km": 73,
+   "points": [
+    {
+     "label": "Saint-Étienne",
+     "km": 0,
+     "alt": 517,
+     "kind": "ville"
+    },
+    {
+     "label": "La Talaudière",
+     "km": 5,
+     "alt": 507,
+     "kind": "ville"
+    },
+    {
+     "label": "Grand-Quartier",
+     "km": 8,
+     "alt": 534,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "557 m.",
+     "km": null,
+     "alt": 557,
+     "kind": "autre"
+    },
+    {
+     "label": "674 m.",
+     "km": 14,
+     "alt": 674,
+     "kind": "autre"
+    },
+    {
+     "label": "Le Gachet",
+     "km": 15,
+     "alt": 748,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "770 m.",
+     "km": null,
+     "alt": 770,
+     "kind": "autre"
+    },
+    {
+     "label": "Saint-Christo",
+     "km": 18,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "But-d'Arpin",
+     "km": null,
+     "alt": 910,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'Aubépine",
+     "km": 26,
+     "alt": 829,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D.63-D2",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Riverie",
+     "km": 32,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Didier-sous-Rivière",
+     "km": 35,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Maurice",
+     "km": 38,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "Bellevue",
+     "km": null,
+     "alt": 355,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-Andéol",
+     "km": 44,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "La Pyramide",
+     "km": 46,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Pont-de-Givors",
+     "km": null,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Flevieu",
+     "km": 54,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Feyzins",
+     "km": 62,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Ouest de Saint-Fons",
+     "km": 68,
+     "alt": 204,
+     "kind": "autre"
+    },
+    {
+     "label": "Lyon",
+     "km": 73,
+     "alt": 169,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "557 m., 674 m., 770 m. : altitudes imprimées sans nom. Le libellé reprend la mention imprimée telle quelle.",
+    "Le Gachet : le nom est imprimé entre les colonnes « 674 m. » et « 748 m. ». Il est rattaché à 748 m. / km 15, mais il pourrait correspondre à 674 m. / km 14.",
+    "674 m. / km 14 : le chiffre 14 est imprimé entre les colonnes 557 m. et 674 m. Il est rattaché à 674 m. par position, mais le rattachement reste incertain.",
+    "Saint-Christo / km 18 : le chiffre 18 est imprimé entre les colonnes 770 m. et 850 m. Il est rattaché à Saint-Christo (850 m.), avec une légère incertitude.",
+    "Bellevue / Saint-Andéol : le km 44 est imprimé entre ces deux colonnes. Il est rattaché à Saint-Andéol, plus proche, et Bellevue reste sans km.",
+    "Pont-de-Givors : aucun km n'est imprimé sous ce nom. Le chiffre 54 est rattaché à Flevieu.",
+    "But-d'Arpin : aucun km n'est imprimé sous ce nom (sommet de l'étape)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 19,
+  "desaccords": [
+   {
+    "type": "absent de A",
+    "label": "557 m.",
+    "b": {
+     "label": "557 m.",
+     "km": null,
+     "alt": 557,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "674 m.",
+    "b": {
+     "label": "674 m.",
+     "km": 14,
+     "alt": 674,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "770 m.",
+    "b": {
+     "label": "770 m.",
+     "km": null,
+     "alt": 770,
+     "kind": "autre"
+    }
+   }
+  ]
+ }
+}

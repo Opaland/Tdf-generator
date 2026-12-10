@@ -1,0 +1,734 @@
+{
+ "year": "1956",
+ "stage": "18",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2646,
+ "lectures": [
+  {
+   "total_km": 250,
+   "points": [
+    {
+     "label": "Turin",
+     "km": null,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "Tamou (?)",
+     "km": 8,
+     "alt": 345,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Avigliana",
+     "km": 12,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Bussoleno",
+     "km": null,
+     "alt": 445,
+     "kind": "ville"
+    },
+    {
+     "label": "Susa",
+     "km": 48,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "Giaglione (?)",
+     "km": 53,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ferrera (?)",
+     "km": null,
+     "alt": 1175,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Hospice du Mont-Cenis",
+     "km": 71,
+     "alt": 1980,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col du Mont-Cenis",
+     "km": 76,
+     "alt": 2083,
+     "kind": "col"
+    },
+    {
+     "label": "Lanslebourg",
+     "km": 86,
+     "alt": 1400,
+     "kind": "ville"
+    },
+    {
+     "label": "Termignon",
+     "km": 92,
+     "alt": 1290,
+     "kind": "ville"
+    },
+    {
+     "label": "Chantier près Bramans (?)",
+     "km": 99,
+     "alt": 1155,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Modane",
+     "km": null,
+     "alt": 1060,
+     "kind": "ville"
+    },
+    {
+     "label": "Freney",
+     "km": null,
+     "alt": 1015,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Lapraz",
+     "km": 112,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-Michel-de-Maurienne",
+     "km": 126,
+     "alt": 790,
+     "kind": "ville"
+    },
+    {
+     "label": "(nom illisible)",
+     "km": null,
+     "alt": 581,
+     "kind": "autre"
+    },
+    {
+     "label": "Saint-Jean-de-Maurienne",
+     "km": 138,
+     "alt": 545,
+     "kind": "ville"
+    },
+    {
+     "label": "(nom illisible)",
+     "km": 144,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "(nom illisible)",
+     "km": null,
+     "alt": 1795,
+     "kind": "autre"
+    },
+    {
+     "label": "Entraigues",
+     "km": 152,
+     "alt": 1270,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Le Chambon",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-Sorlin-d'Arves",
+     "km": 163,
+     "alt": 1512,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Croix de Fer",
+     "km": 171,
+     "alt": 2067,
+     "kind": "col"
+    },
+    {
+     "label": "Col du Glandon",
+     "km": 173,
+     "alt": 1956,
+     "kind": "col"
+    },
+    {
+     "label": "Le Rivier",
+     "km": 187,
+     "alt": 1240,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Allemond",
+     "km": 198,
+     "alt": 740,
+     "kind": "ville"
+    },
+    {
+     "label": "Rochetaillée",
+     "km": null,
+     "alt": 741,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Livet",
+     "km": 207,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "Séchilienne",
+     "km": 217,
+     "alt": 365,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Luitel",
+     "km": 228,
+     "alt": 1245,
+     "kind": "col"
+    },
+    {
+     "label": "Uriage",
+     "km": 233,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "Gières",
+     "km": 237,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "Grenoble",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution très faible : la plupart des noms verticaux et des altitudes sont lus avec incertitude.",
+    "Tamou (?) : nom illisible, lecture approximative.",
+    "Giaglione (?) : nom à peine lisible, lecture probable.",
+    "Ferrera (?) : nom illisible, seule l'altitude 1175 m semble lisible.",
+    "Chantier près Bramans (?) : libellé partiellement illisible.",
+    "Modane / Freney : les petits chiffres en italique entre 100 et 112 (≈102, 110) sont illisibles, km non attribué.",
+    "Trois libellés autour de Saint-Jean-de-Maurienne et de la montée (581 m, km 144, 1795 m) : noms illisibles.",
+    "Rochetaillée : aucun km imprimé lisible.",
+    "Les km en italique sous l'échelle (8, 12, 48… 237) ne correspondent pas toujours à la position sur l'échelle et le dernier (237) est inférieur au total de 250 : leur attribution aux noms reste incertaine.",
+    "Grenoble : aucun km lisible sous le nom ; seule la longueur totale de 250 figure sur l'échelle.",
+    "Col du Luitel : l'altitude (1245 ?) est peu lisible."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "TURIN",
+     "km": null,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "Rivoli",
+     "km": 8,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Avigliana",
+     "km": 22,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Bussoleno",
+     "km": null,
+     "alt": 445,
+     "kind": "ville"
+    },
+    {
+     "label": "Suse-Susa",
+     "km": 48,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "Cousiglione",
+     "km": 53,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Rose",
+     "km": null,
+     "alt": 1175,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Hosp. Cenis",
+     "km": 71,
+     "alt": 1960,
+     "kind": "autre"
+    },
+    {
+     "label": "Col du Mont-Cenis",
+     "km": 76,
+     "alt": 2083,
+     "kind": "col"
+    },
+    {
+     "label": "Lanslebourg",
+     "km": 86,
+     "alt": 1400,
+     "kind": "ville"
+    },
+    {
+     "label": "Termignon",
+     "km": 92,
+     "alt": 1295,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour pont Bramans",
+     "km": 99,
+     "alt": 1195,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Modane",
+     "km": 109,
+     "alt": 1060,
+     "kind": "ville"
+    },
+    {
+     "label": "Freney",
+     "km": 113,
+     "alt": 1055,
+     "kind": "ville"
+    },
+    {
+     "label": "La Praz",
+     "km": 117,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Michel-de-Maurienne",
+     "km": 126,
+     "alt": 710,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Jean-de-Maurienne",
+     "km": 138,
+     "alt": 561,
+     "kind": "ville"
+    },
+    {
+     "label": "Entraigues",
+     "km": 152,
+     "alt": 1170,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Le Chambon",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-Sorlin-d'Arves",
+     "km": 163,
+     "alt": 1525,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Croix de Fer",
+     "km": 171,
+     "alt": 2068,
+     "kind": "col"
+    },
+    {
+     "label": "Col du Glandon",
+     "km": 173,
+     "alt": 1924,
+     "kind": "col"
+    },
+    {
+     "label": "Le Rivier",
+     "km": 187,
+     "alt": 1285,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Allemont",
+     "km": 198,
+     "alt": 720,
+     "kind": "ville"
+    },
+    {
+     "label": "Rochetaillée",
+     "km": null,
+     "alt": 711,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Livet",
+     "km": 207,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "Séchilienne",
+     "km": 217,
+     "alt": 315,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Luitel",
+     "km": 228,
+     "alt": 1262,
+     "kind": "col"
+    },
+    {
+     "label": "Uriage",
+     "km": 239,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "Gières",
+     "km": null,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "GRENOBLE",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TURIN : aucun km imprimé dans la rangée des chiffres (le 0 appartient à l'échelle) ; altitude 245 lue en très petit, incertaine.",
+    "Rivoli : nom très peu lisible (ressemble à « TAROU ») ; altitude illisible.",
+    "Avigliana : km lu « 22 » mais pourrait être « 12 » ; altitude illisible.",
+    "Bussoleno : aucun km imprimé visible sous ce nom.",
+    "Suse-Susa / Cousiglione : libellés partiellement illisibles, orthographe incertaine ; altitude de Cousiglione illisible.",
+    "Rose : nom à 1175 m (près de la frontière Italie/Savoie) illisible, transcription incertaine ; pas de km imprimé.",
+    "Modane / Freney / La Praz : chiffres de la rangée serrés et peu nets (109, 113, 117), attribution incertaine ; altitude de Freney (1055 ou 1075) incertaine ; altitude de La Praz illisible.",
+    "St-Jean-de-Maurienne : deux altitudes proches (561 m et 545 m) imprimées dans ce secteur, rattachement incertain.",
+    "Deux points sans nom lisible vers km 144 (environ 962 m et 817 m) non retenus, faute de libellé.",
+    "Entraigues : altitude 1170 ou 1295 m, rattachement incertain.",
+    "Le Chambon : ni km ni altitude lisibles.",
+    "Rochetaillée : aucun km imprimé visible.",
+    "Col du Luitel : altitude peu lisible (1262 ou 1245).",
+    "Gières : le chiffre imprimé (lu « 237 ») est incohérent avec Uriage (239), donc mis à null.",
+    "GRENOBLE et total_km : aucun km d'arrivée ni longueur totale imprimés lisiblement (seul le 250 de l'échelle est visible, non retenu)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 23,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "Tamou (?)",
+    "a": {
+     "label": "Tamou (?)",
+     "km": 8,
+     "alt": 345,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Susa",
+    "a": {
+     "label": "Susa",
+     "km": 48,
+     "alt": 500,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Giaglione (?)",
+    "a": {
+     "label": "Giaglione (?)",
+     "km": 53,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Ferrera (?)",
+    "a": {
+     "label": "Ferrera (?)",
+     "km": null,
+     "alt": 1175,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Hospice du Mont-Cenis",
+    "a": {
+     "label": "Hospice du Mont-Cenis",
+     "km": 71,
+     "alt": 1980,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Chantier près Bramans (?)",
+    "a": {
+     "label": "Chantier près Bramans (?)",
+     "km": 99,
+     "alt": 1155,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Lapraz",
+    "a": {
+     "label": "Lapraz",
+     "km": 112,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "(nom illisible)",
+    "a": {
+     "label": "(nom illisible)",
+     "km": null,
+     "alt": 581,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "(nom illisible)",
+    "a": {
+     "label": "(nom illisible)",
+     "km": 144,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "(nom illisible)",
+    "a": {
+     "label": "(nom illisible)",
+     "km": null,
+     "alt": 1795,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Allemond",
+    "a": {
+     "label": "Allemond",
+     "km": 198,
+     "alt": 740,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Rivoli",
+    "b": {
+     "label": "Rivoli",
+     "km": 8,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Suse-Susa",
+    "b": {
+     "label": "Suse-Susa",
+     "km": 48,
+     "alt": 500,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Cousiglione",
+    "b": {
+     "label": "Cousiglione",
+     "km": 53,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Rose",
+    "b": {
+     "label": "Rose",
+     "km": null,
+     "alt": 1175,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Hosp. Cenis",
+    "b": {
+     "label": "Hosp. Cenis",
+     "km": 71,
+     "alt": 1960,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour pont Bramans",
+    "b": {
+     "label": "Carrefour pont Bramans",
+     "km": 99,
+     "alt": 1195,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "La Praz",
+    "b": {
+     "label": "La Praz",
+     "km": 117,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Allemont",
+    "b": {
+     "label": "Allemont",
+     "km": 198,
+     "alt": 720,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "Avigliana",
+    "a": 12,
+    "b": 22
+   },
+   {
+    "type": "km",
+    "label": "Modane",
+    "a": null,
+    "b": 109
+   },
+   {
+    "type": "km",
+    "label": "Freney",
+    "a": null,
+    "b": 113
+   },
+   {
+    "type": "altitude",
+    "label": "Freney",
+    "a": 1015,
+    "b": 1055
+   },
+   {
+    "type": "altitude",
+    "label": "Saint-Michel-de-Maurienne",
+    "a": 790,
+    "b": 710
+   },
+   {
+    "type": "altitude",
+    "label": "Saint-Jean-de-Maurienne",
+    "a": 545,
+    "b": 561
+   },
+   {
+    "type": "altitude",
+    "label": "Entraigues",
+    "a": 1270,
+    "b": 1170
+   },
+   {
+    "type": "altitude",
+    "label": "Saint-Sorlin-d'Arves",
+    "a": 1512,
+    "b": 1525
+   },
+   {
+    "type": "altitude",
+    "label": "Col du Glandon",
+    "a": 1956,
+    "b": 1924
+   },
+   {
+    "type": "altitude",
+    "label": "Le Rivier",
+    "a": 1240,
+    "b": 1285
+   },
+   {
+    "type": "altitude",
+    "label": "Rochetaillée",
+    "a": 741,
+    "b": 711
+   },
+   {
+    "type": "altitude",
+    "label": "Livet",
+    "a": 620,
+    "b": 420
+   },
+   {
+    "type": "altitude",
+    "label": "Séchilienne",
+    "a": 365,
+    "b": 315
+   },
+   {
+    "type": "altitude",
+    "label": "Col du Luitel",
+    "a": 1245,
+    "b": 1262
+   },
+   {
+    "type": "km",
+    "label": "Uriage",
+    "a": 233,
+    "b": 239
+   },
+   {
+    "type": "km",
+    "label": "Gières",
+    "a": 237,
+    "b": null
+   },
+   {
+    "type": "total",
+    "a": 250,
+    "b": null
+   }
+  ]
+ }
+}
