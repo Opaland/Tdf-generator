@@ -1,0 +1,465 @@
+{
+ "year": "1956",
+ "stage": "12",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2753,
+ "lectures": [
+  {
+   "total_km": 124,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "IDRON",
+     "km": 3,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "OUSSE",
+     "km": 5,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUMOULOU",
+     "km": 13,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPOEY",
+     "km": 18,
+     "alt": 299,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVRON",
+     "km": null,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": 24,
+     "alt": 360,
+     "kind": "ville"
+    },
+    {
+     "label": "BENDELLES",
+     "km": 29,
+     "alt": 467,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OSSUN",
+     "km": 32,
+     "alt": 363,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.16-N.21",
+     "km": null,
+     "alt": 374,
+     "kind": "autre"
+    },
+    {
+     "label": "LANNE",
+     "km": 38,
+     "alt": 348,
+     "kind": "ville"
+    },
+    {
+     "label": "ORINCLES",
+     "km": 43,
+     "alt": 372,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUCRUP",
+     "km": 45,
+     "alt": 504,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.367-N.135",
+     "km": null,
+     "alt": 452,
+     "kind": "autre"
+    },
+    {
+     "label": "TRÉBONS",
+     "km": null,
+     "alt": 468,
+     "kind": "ville"
+    },
+    {
+     "label": "POUZAC",
+     "km": 53,
+     "alt": 503,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES-DE-BIGORRE",
+     "km": 55,
+     "alt": 530,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUDAN",
+     "km": null,
+     "alt": 600,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAMPAN",
+     "km": 61,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-MARIE-DE-CAMPAN",
+     "km": 67,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SÉOUBE",
+     "km": null,
+     "alt": 960,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PAYOLIE",
+     "km": 75,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 81,
+     "alt": 1480,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 93,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES-LOURON",
+     "km": 98,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.618-D.25",
+     "km": null,
+     "alt": 905,
+     "kind": "autre"
+    },
+    {
+     "label": "ANÉRAN-CAMORS",
+     "km": 104,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTARVIELLE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de PEYRESOURDE",
+     "km": 111,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "GARIN",
+     "km": 119,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZEAUX",
+     "km": null,
+     "alt": 1011,
+     "kind": "ville"
+    },
+    {
+     "label": "LUCHON",
+     "km": 124,
+     "alt": 628,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitude « 333 m. » imprimée entre LIVRON et PONTACQ sans nom associé : non transcrite comme point, faute de nom à reprendre.",
+    "Altitude « 403 m. » imprimée entre PONTACQ et BENDELLES sans nom associé : non transcrite comme point, faute de nom à reprendre.",
+    "ESPOEY / LIVRON : le km 18 est imprimé entre les deux noms. Il est attribué à ESPOEY, le plus proche ; LIVRON est laissé à null.",
+    "ORINCLES / LOUCRUP : les km 43 et 45 sont imprimés sur l'échelle sous ces deux noms, sans alignement net. L'attribution est faite par proximité.",
+    "TRÉBONS / POUZAC / BAGNÈRES-DE-BIGORRE : les km 53 et 55 sont attribués par proximité à POUZAC et BAGNÈRES-DE-BIGORRE ; TRÉBONS est laissé à null.",
+    "Les km figurent sur l'échelle graduée et non directement sous chaque nom. Les correspondances nom/km reposent donc sur l'alignement horizontal."
+   ]
+  },
+  {
+   "total_km": 124,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "IDRON",
+     "km": 3,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "OUSSE",
+     "km": 5,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUMOULOU",
+     "km": 13,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPOEY",
+     "km": null,
+     "alt": 299,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVRON",
+     "km": 18,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": 24,
+     "alt": 360,
+     "kind": "ville"
+    },
+    {
+     "label": "BENDELLES",
+     "km": 29,
+     "alt": 467,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OSSUN",
+     "km": 32,
+     "alt": 363,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.16-N.21",
+     "km": null,
+     "alt": 374,
+     "kind": "autre"
+    },
+    {
+     "label": "LANNE",
+     "km": 38,
+     "alt": 348,
+     "kind": "ville"
+    },
+    {
+     "label": "ORINCLES",
+     "km": 43,
+     "alt": 372,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUCRUP",
+     "km": 45,
+     "alt": 504,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.367-N.135",
+     "km": null,
+     "alt": 452,
+     "kind": "autre"
+    },
+    {
+     "label": "TRÉBONS",
+     "km": null,
+     "alt": 468,
+     "kind": "ville"
+    },
+    {
+     "label": "POUZAC",
+     "km": 53,
+     "alt": 503,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES-DE-BIGORRE",
+     "km": 55,
+     "alt": 530,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUDAN",
+     "km": null,
+     "alt": 600,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAMPAN",
+     "km": 61,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-MARIE-DE-CAMPAN",
+     "km": 67,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SÉOUBE",
+     "km": null,
+     "alt": 960,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PAYOLLE",
+     "km": 75,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 81,
+     "alt": 1480,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 93,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES-LOURON",
+     "km": 98,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.618-D.25",
+     "km": null,
+     "alt": 905,
+     "kind": "autre"
+    },
+    {
+     "label": "ANÉRAN-CAMORS",
+     "km": 104,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTARVIELLE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de PEYRESOURDE",
+     "km": 111,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "GARIN",
+     "km": null,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZEAUX",
+     "km": 119,
+     "alt": 1011,
+     "kind": "ville"
+    },
+    {
+     "label": "LUCHON",
+     "km": 124,
+     "alt": 628,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ESPOEY / LIVRON : le km 18 imprimé tombe entre les deux colonnes. Je l'ai rattaché à LIVRON, la colonne la plus proche de la position 18 sur l'échelle. ESPOEY reste sans km.",
+    "Altitudes imprimées sans nom associé : « 333 m. », entre LIVRON et PONTACQ, et « 403 m. », entre PONTACQ et BENDELLES. Elles ne figurent pas dans la liste, faute de nom.",
+    "PAYOLLE : lu « PAYOLIE » sur l'image. Il s'agit très probablement de PAYOLLE, avec un second L peu lisible.",
+    "ORINCLES : le km 43 imprimé est légèrement décalé entre ORINCLES et LOUCRUP. Je l'ai attribué à ORINCLES, le 45 allant à LOUCRUP."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 31,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "PAYOLIE",
+    "a": {
+     "label": "PAYOLIE",
+     "km": 75,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "PAYOLLE",
+    "b": {
+     "label": "PAYOLLE",
+     "km": 75,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "ESPOEY",
+    "a": 18,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LIVRON",
+    "a": null,
+    "b": 18
+   },
+   {
+    "type": "km",
+    "label": "GARIN",
+    "a": 119,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CAZEAUX",
+    "a": null,
+    "b": 119
+   }
+  ]
+ }
+}

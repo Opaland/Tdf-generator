@@ -1,0 +1,717 @@
+{
+ "year": "1956",
+ "stage": "11",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.239,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Bayonne",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Pierre-d'Irube",
+     "km": 4,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Hasparren",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Lestelle-Bétharram",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Pé-de-Bigorre",
+     "km": 148,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Lourdes",
+     "km": 158,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Argelès-Gazost",
+     "km": 176,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Arrens",
+     "km": 183,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Soulor",
+     "km": null,
+     "alt": 1474,
+     "kind": "col"
+    },
+    {
+     "label": "Col d'Aubisque",
+     "km": 201,
+     "alt": 1710,
+     "kind": "col"
+    },
+    {
+     "label": "Eaux-Bonnes",
+     "km": 213,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Laruns",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Louvie-Juzon",
+     "km": 227,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Gan",
+     "km": 248,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Pau",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution insuffisante : la plupart des légendes verticales sont trop petites pour être lues de façon fiable. Environ vingt noms imprimés (notamment entre les km 10 et 140, et autour des km 166, 188 et 230-245) n'ont pas été transcrits plutôt que d'être devinés. La liste est donc incomplète.",
+    "total_km : le nombre imprimé sous « Pau » est illisible (250 ou 258 ?).",
+    "Bayonne : aucun km en italique n'est lisible sous le nom (seule la graduation 0 de l'échelle).",
+    "Saint-Pierre-d'Irube : le nom est incertain, l'altitude est illisible ; le km 4 est lisible.",
+    "Hasparren : le nom est incertain, l'altitude est illisible (126 ?). Le km imprimé dessous ressemble à « 21 », mais sa position correspond plutôt à 29 : km mis à null.",
+    "Lestelle-Bétharram, Saint-Pé-de-Bigorre, Lourdes, Argelès-Gazost, Arrens : les noms sont lus avec incertitude, les altitudes sont illisibles. Les km (143, 148, 158, 176, 183) sont associés d'après l'alignement vertical.",
+    "Col du Soulor : aucun km imprimé n'est lisible sous ce nom. Une autre légende voisine (≈1375 m ?) est illisible.",
+    "Col d'Aubisque : l'altitude 1710 est lue avec une confiance raisonnable. Le km 201 est associé par alignement.",
+    "Eaux-Bonnes, Laruns, Louvie-Juzon, Gan : les noms et altitudes sont incertains. Les km (213, 227, 248) sont associés par alignement.",
+    "Kilomètres lisibles mais non rattachés avec certitude à un nom : 41, 46, 55, 67, 76, 112, 119, 125, 138, 166."
+   ]
+  },
+  {
+   "total_km": 258,
+   "points": [
+    {
+     "label": "Bayonne",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Pierre-d'Irube",
+     "km": 4,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 636",
+     "km": null,
+     "alt": 27,
+     "kind": "autre"
+    },
+    {
+     "label": "Hasparren",
+     "km": 29,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "Bidache",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "Came",
+     "km": 41,
+     "alt": 57,
+     "kind": "ville"
+    },
+    {
+     "label": "Puyoô",
+     "km": 46,
+     "alt": 47,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 133",
+     "km": 55,
+     "alt": 81,
+     "kind": "autre"
+    },
+    {
+     "label": "Araujuzon",
+     "km": 67,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 636",
+     "km": 76,
+     "alt": 143,
+     "kind": "autre"
+    },
+    {
+     "label": "Navarrenx",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "Bérenx",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "Sauvelade",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Lagor",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Oloron-Sainte-Marie",
+     "km": null,
+     "alt": 227,
+     "kind": "ville"
+    },
+    {
+     "label": "Herrère-de-Bos",
+     "km": null,
+     "alt": 296,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ogeu-les-Bains",
+     "km": 112,
+     "alt": 312,
+     "kind": "ville"
+    },
+    {
+     "label": "Buzy",
+     "km": null,
+     "alt": 283,
+     "kind": "ville"
+    },
+    {
+     "label": "Louvie-Juzon",
+     "km": 119,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "Mifaget",
+     "km": 125,
+     "alt": 315,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D. 937",
+     "km": 138,
+     "alt": 352,
+     "kind": "autre"
+    },
+    {
+     "label": "Lestelle-Bétharram",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Pé-de-Bigorre",
+     "km": 148,
+     "alt": 330,
+     "kind": "ville"
+    },
+    {
+     "label": "Lourdes",
+     "km": 158,
+     "alt": 403,
+     "kind": "ville"
+    },
+    {
+     "label": "Agos-Vidalos",
+     "km": 166,
+     "alt": 415,
+     "kind": "ville"
+    },
+    {
+     "label": "Ayzac-Ost",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Argelès-Gazost",
+     "km": null,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "Arras",
+     "km": 176,
+     "alt": 602,
+     "kind": "ville"
+    },
+    {
+     "label": "Aucun",
+     "km": null,
+     "alt": 871,
+     "kind": "ville"
+    },
+    {
+     "label": "Arrens",
+     "km": 183,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Soulor",
+     "km": null,
+     "alt": 1474,
+     "kind": "col"
+    },
+    {
+     "label": "Col d'Aubisque",
+     "km": 201,
+     "alt": 1710,
+     "kind": "col"
+    },
+    {
+     "label": "Eaux-Bonnes",
+     "km": 213,
+     "alt": 750,
+     "kind": "ville"
+    },
+    {
+     "label": "Laruns",
+     "km": null,
+     "alt": 523,
+     "kind": "ville"
+    },
+    {
+     "label": "Mielle",
+     "km": 227,
+     "alt": 457,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Louvie-Juzon",
+     "km": null,
+     "alt": 411,
+     "kind": "ville"
+    },
+    {
+     "label": "Sévignacq-Meyracq",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Rébénacq",
+     "km": null,
+     "alt": 286,
+     "kind": "ville"
+    },
+    {
+     "label": "Gan",
+     "km": 248,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "Pau",
+     "km": 258,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution trop faible : la plupart des noms verticaux et des altitudes sont à peine lisibles ; les libellés ci-dessus sont des lectures incertaines, à vérifier sur un original de meilleure qualité.",
+    "Bayonne : aucun km imprimé dans la rangée en italique (seul le 0 de l'échelle) — km laissé à null.",
+    "Saint-Pierre-d'Irube, Carrefour N. 636 (1er), Hasparren, Bidache, Came, Puyoô : noms et altitudes très incertains.",
+    "Navarrenx, Bérenx, Sauvelade, Lagor, Oloron-Sainte-Marie : noms et altitudes illisibles ou douteux ; Sauvelade et Lagor sans altitude lisible.",
+    "Herrère-de-Bos, Ogeu-les-Bains, Buzy, Mifaget, Carrefour D. 937 : rattachement nom/km incertain.",
+    "Louvie-Juzon apparaît deux fois dans ma lecture (vers km 119 et après Mielle) : l'une des deux lectures est probablement erronée.",
+    "Lestelle-Bétharram : la colonne 138/143 est chevauchée par la limite départementale ; rattachement du km 143 incertain, altitude illisible.",
+    "Ayzac-Ost, Sévignacq-Meyracq : altitudes illisibles.",
+    "Col du Soulor : altitude lue 1474 m, aucun km imprimé lisible sous ce nom.",
+    "Mielle : nom douteux.",
+    "Pau / total_km : le dernier nombre de la rangée en italique est chevauché (lu 248 puis 258) ; 258 retenu sous réserve, altitude de Pau illisible."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 15,
+  "desaccords": [
+   {
+    "type": "absent de A",
+    "label": "Carrefour N. 636",
+    "b": {
+     "label": "Carrefour N. 636",
+     "km": null,
+     "alt": 27,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Bidache",
+    "b": {
+     "label": "Bidache",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Came",
+    "b": {
+     "label": "Came",
+     "km": 41,
+     "alt": 57,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Puyoô",
+    "b": {
+     "label": "Puyoô",
+     "km": 46,
+     "alt": 47,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N. 133",
+    "b": {
+     "label": "Carrefour N. 133",
+     "km": 55,
+     "alt": 81,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Araujuzon",
+    "b": {
+     "label": "Araujuzon",
+     "km": 67,
+     "alt": 110,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N. 636",
+    "b": {
+     "label": "Carrefour N. 636",
+     "km": 76,
+     "alt": 143,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Navarrenx",
+    "b": {
+     "label": "Navarrenx",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Bérenx",
+    "b": {
+     "label": "Bérenx",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Sauvelade",
+    "b": {
+     "label": "Sauvelade",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Lagor",
+    "b": {
+     "label": "Lagor",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Oloron-Sainte-Marie",
+    "b": {
+     "label": "Oloron-Sainte-Marie",
+     "km": null,
+     "alt": 227,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Herrère-de-Bos",
+    "b": {
+     "label": "Herrère-de-Bos",
+     "km": null,
+     "alt": 296,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Ogeu-les-Bains",
+    "b": {
+     "label": "Ogeu-les-Bains",
+     "km": 112,
+     "alt": 312,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Buzy",
+    "b": {
+     "label": "Buzy",
+     "km": null,
+     "alt": 283,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Louvie-Juzon",
+    "b": {
+     "label": "Louvie-Juzon",
+     "km": 119,
+     "alt": 430,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Mifaget",
+    "b": {
+     "label": "Mifaget",
+     "km": 125,
+     "alt": 315,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour D. 937",
+    "b": {
+     "label": "Carrefour D. 937",
+     "km": 138,
+     "alt": 352,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Agos-Vidalos",
+    "b": {
+     "label": "Agos-Vidalos",
+     "km": 166,
+     "alt": 415,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Ayzac-Ost",
+    "b": {
+     "label": "Ayzac-Ost",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Arras",
+    "b": {
+     "label": "Arras",
+     "km": 176,
+     "alt": 602,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Aucun",
+    "b": {
+     "label": "Aucun",
+     "km": null,
+     "alt": 871,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Mielle",
+    "b": {
+     "label": "Mielle",
+     "km": 227,
+     "alt": 457,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Sévignacq-Meyracq",
+    "b": {
+     "label": "Sévignacq-Meyracq",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Rébénacq",
+    "b": {
+     "label": "Rébénacq",
+     "km": null,
+     "alt": 286,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "Saint-Pierre-d'Irube",
+    "a": null,
+    "b": 43
+   },
+   {
+    "type": "km",
+    "label": "Hasparren",
+    "a": null,
+    "b": 29
+   },
+   {
+    "type": "altitude",
+    "label": "Hasparren",
+    "a": null,
+    "b": 120
+   },
+   {
+    "type": "altitude",
+    "label": "Saint-Pé-de-Bigorre",
+    "a": null,
+    "b": 330
+   },
+   {
+    "type": "altitude",
+    "label": "Lourdes",
+    "a": null,
+    "b": 403
+   },
+   {
+    "type": "km",
+    "label": "Argelès-Gazost",
+    "a": 176,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Argelès-Gazost",
+    "a": null,
+    "b": 462
+   },
+   {
+    "type": "altitude",
+    "label": "Arrens",
+    "a": null,
+    "b": 960
+   },
+   {
+    "type": "altitude",
+    "label": "Eaux-Bonnes",
+    "a": null,
+    "b": 750
+   },
+   {
+    "type": "altitude",
+    "label": "Laruns",
+    "a": null,
+    "b": 523
+   },
+   {
+    "type": "km",
+    "label": "Louvie-Juzon",
+    "a": 227,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Louvie-Juzon",
+    "a": null,
+    "b": 411
+   },
+   {
+    "type": "altitude",
+    "label": "Gan",
+    "a": null,
+    "b": 190
+   },
+   {
+    "type": "km",
+    "label": "Pau",
+    "a": null,
+    "b": 258
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 258
+   }
+  ]
+ }
+}
