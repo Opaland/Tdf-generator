@@ -1,0 +1,742 @@
+{
+ "year": "1956",
+ "stage": "01",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2998,
+ "lectures": [
+  {
+   "total_km": 223,
+   "points": [
+    {
+     "label": "Reims",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "[illisible]",
+     "km": 2,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Witry-les-Reims",
+     "km": 7,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "[illisible]",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Isles-sur-Suippes",
+     "km": null,
+     "alt": 107,
+     "kind": "ville"
+    },
+    {
+     "label": "[illisible]",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Bazancourt",
+     "km": 23,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Tagnon",
+     "km": 26,
+     "alt": 121,
+     "kind": "ville"
+    },
+    {
+     "label": "Rethel",
+     "km": 36,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Paradis",
+     "km": 42,
+     "alt": 118,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Novion-Porcien",
+     "km": 48,
+     "alt": 161,
+     "kind": "ville"
+    },
+    {
+     "label": "Wagnon",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Signy-l'Abbaye",
+     "km": 63,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "Lépron-les-Vallées",
+     "km": 67,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "Rouvroy-sur-Audry",
+     "km": 72,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "Tremblois-lès-Rocroi",
+     "km": 82,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "Rocroi",
+     "km": 89,
+     "alt": 385,
+     "kind": "ville"
+    },
+    {
+     "label": "Fumay",
+     "km": 106,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "[illisible]",
+     "km": 113,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "Montigny-sur-Meuse",
+     "km": 115,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Vireux-Molhain",
+     "km": 126,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "Givet",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Heer-sur-Meuse",
+     "km": 134,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Falmignoul",
+     "km": 142,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "Dinant",
+     "km": null,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "Sorinnes",
+     "km": 156,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Achêne",
+     "km": null,
+     "alt": 295,
+     "kind": "ville"
+    },
+    {
+     "label": "Ciney",
+     "km": 163,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "Emptinne",
+     "km": 173,
+     "alt": 268,
+     "kind": "ville"
+    },
+    {
+     "label": "Hamois",
+     "km": 177,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "Miécret",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Havelange",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Pailhe",
+     "km": 192,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Modave",
+     "km": 194,
+     "alt": 189,
+     "kind": "ville"
+    },
+    {
+     "label": "Strée",
+     "km": 201,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Séverin",
+     "km": null,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Gonhis",
+     "km": 213,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Angleur",
+     "km": null,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "Liège",
+     "km": 223,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Image très basse résolution : la plupart des noms verticaux et des altitudes sont reconstitués avec une fiabilité limitée ; toutes les valeurs doivent être vérifiées sur un original plus net.",
+    "Reims : le « 0 » sous la ville appartient à l'échelle graduée et non à la ligne des km imprimés, donc km mis à null.",
+    "Km 2 : aucun nom lisible au-dessus ; libellé illisible.",
+    "Noms illisibles entre Witry-les-Reims et Bazancourt (deux libellés, dont un probablement voisin d'Isles-sur-Suippes) ; Isles-sur-Suippes : km non lisible.",
+    "Wagnon : un repère imprimé sous ce nom (probablement 53) est illisible ; km mis à null.",
+    "Km 113 : le nom entre Fumay et Montigny-sur-Meuse est illisible (peut-être Fépin ou Haybes).",
+    "Altitudes isolées sans nom lisible (vers km 70, entre Tremblois et Rocroi, après Rocroi, après la frontière ~273 m) : non retenues comme points, car aucun nom n'est déchiffrable.",
+    "Givet, Dinant, Achêne, Miécret, Saint-Séverin, Angleur : aucun km imprimé clairement associé.",
+    "Partie belge (km 156 à 213) : l'attribution des km imprimés aux noms est incertaine en raison du serrage des libellés ; plusieurs altitudes (Sorinnes, Miécret, Havelange, Pailhe) sont illisibles.",
+    "Strée et Les Gonhis : lecture du nom incertaine.",
+    "Plusieurs altitudes lues (Signy-l'Abbaye 231, Lépron 240, Rocroi 385, Heer 100, Ciney 240, Saint-Séverin 260) sont incertaines au chiffre près."
+   ]
+  },
+  {
+   "total_km": 223,
+   "points": [
+    {
+     "label": "REIMS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "WITRY-LÈS-REIMS",
+     "km": 7,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ISLES-SUR-SUIPPE",
+     "km": null,
+     "alt": 107,
+     "kind": "ville"
+    },
+    {
+     "label": "BERGNICOURT",
+     "km": 23,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TAGNON",
+     "km": 26,
+     "alt": 121,
+     "kind": "ville"
+    },
+    {
+     "label": "RETHEL",
+     "km": 36,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PARADIS",
+     "km": 42,
+     "alt": 116,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NOVION-PORCIEN",
+     "km": 48,
+     "alt": 147,
+     "kind": "ville"
+    },
+    {
+     "label": "WAGNON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SIGNY-L'ABBAYE",
+     "km": 63,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "LÉPRON-LES-VALLÉES",
+     "km": 67,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUVROY-SUR-AUDRY",
+     "km": 72,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TREMBLOIS-LÈS-ROCROI",
+     "km": 82,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "ROCROI",
+     "km": 89,
+     "alt": 383,
+     "kind": "ville"
+    },
+    {
+     "label": "FUMAY",
+     "km": 106,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "HAYBES",
+     "km": 113,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTIGNY-SUR-MEUSE",
+     "km": 115,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VIREUX-MOLHAIN",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "GIVET",
+     "km": 126,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HEER-SUR-MEUSE",
+     "km": 134,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FALMIGNOUL",
+     "km": 142,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "DINANT",
+     "km": null,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "SORINNES",
+     "km": 156,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "ACHÊNE",
+     "km": null,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "CINEY",
+     "km": 165,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "EMPTINNE",
+     "km": 173,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "HAMOIS",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "HAVELANGE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FAIRON",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MODAVE",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "STRÉE",
+     "km": 192,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SÉVERIN",
+     "km": 201,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES GONHIS",
+     "km": 213,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANGLEUR",
+     "km": null,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÈGE",
+     "km": 223,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Lecture globale : l'image est de très basse résolution. Beaucoup de noms verticaux et de chiffres sont à peine lisibles. Le rattachement nom → colonne km est incertain sur tout le parcours.",
+    "REIMS : altitude illisible (« 1?3 m » ou « 145 m » en marge gauche). Aucun km imprimé sous le nom, le « 0 » appartient à l'échelle. Le km imprimé « 2 » ne se rattache à aucun nom lisible.",
+    "WITRY-LÈS-REIMS : altitude illisible (« 1?0 m »).",
+    "ISLES-SUR-SUIPPE : aucun km imprimé dans la rangée entre 7 et 23. Lecture du nom incertaine.",
+    "Altitudes sans nom lisible (98 m près du km 7, 109 m, 181 m vers le km 72, 373 m, 393 m vers le km 96, 173 m vers le km 134) : non retenues comme points.",
+    "WAGNON : aucun km lisible, seul un signe « * » figure dans la rangée vers 50. Altitude illisible.",
+    "SIGNY-L'ABBAYE : km lu « 63 », mais cela pourrait être « 60 ».",
+    "LÉPRON-LES-VALLÉES : début du nom peu lisible.",
+    "ROUVROY-SUR-AUDRY : altitude illisible (160 m ou 181 m).",
+    "TREMBLOIS-LÈS-ROCROI : rattachement au km 82 incertain.",
+    "HAYBES : nom lu avec doute (pourrait être REVIN). Altitude illisible (« 1?0 m »).",
+    "MONTIGNY-SUR-MEUSE : rattachement au km 115 incertain. Altitude illisible.",
+    "VIREUX-MOLHAIN : il y a 6 noms pour 5 km imprimés entre 106 et 134. Le km de Vireux est donc laissé à null.",
+    "GIVET : altitude illisible (105 ou 106 m).",
+    "HEER-SUR-MEUSE : nom partiellement lisible. Altitude illisible (« 1?0 m »).",
+    "DINANT : aucun km imprimé identifiable sous ce nom.",
+    "ACHÊNE : aucun km imprimé identifiable.",
+    "HAMOIS : km imprimé illisible (« 172 » ou « 177 »).",
+    "HAVELANGE : km et altitude illisibles. Un autre nom illisible (« MOHIVILLE » ou « MISCRET » ?, 217 m) figure juste avant et n'est pas retenu.",
+    "FAIRON : nom et rattachement au km 185 incertains.",
+    "MODAVE : nom incertain. Les km 192 et 194 sont tous deux imprimés dans cette zone, rattachement incertain.",
+    "STRÉE : nom incertain. Altitude illisible (270 ou 280 m).",
+    "SAINT-SÉVERIN : altitude illisible (« 2?3 m »).",
+    "LES GONHIS : nom très peu lisible.",
+    "ANGLEUR : aucun km imprimé identifiable.",
+    "LIÈGE : altitude illisible (« 56 » possible en marge droite). Le km 223 est lu en fin de rangée et retenu comme distance totale."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 31,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "[illisible]",
+    "a": {
+     "label": "[illisible]",
+     "km": 2,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "[illisible]",
+    "a": {
+     "label": "[illisible]",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Isles-sur-Suippes",
+    "a": {
+     "label": "Isles-sur-Suippes",
+     "km": null,
+     "alt": 107,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "[illisible]",
+    "a": {
+     "label": "[illisible]",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Bazancourt",
+    "a": {
+     "label": "Bazancourt",
+     "km": 23,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "[illisible]",
+    "a": {
+     "label": "[illisible]",
+     "km": 113,
+     "alt": 120,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Miécret",
+    "a": {
+     "label": "Miécret",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Pailhe",
+    "a": {
+     "label": "Pailhe",
+     "km": 192,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "ISLES-SUR-SUIPPE",
+    "b": {
+     "label": "ISLES-SUR-SUIPPE",
+     "km": null,
+     "alt": 107,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "BERGNICOURT",
+    "b": {
+     "label": "BERGNICOURT",
+     "km": 23,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "HAYBES",
+    "b": {
+     "label": "HAYBES",
+     "km": 113,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "FAIRON",
+    "b": {
+     "label": "FAIRON",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "Witry-les-Reims",
+    "a": 120,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Novion-Porcien",
+    "a": 161,
+    "b": 147
+   },
+   {
+    "type": "altitude",
+    "label": "Lépron-les-Vallées",
+    "a": 240,
+    "b": 210
+   },
+   {
+    "type": "altitude",
+    "label": "Rouvroy-sur-Audry",
+    "a": 150,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Tremblois-lès-Rocroi",
+    "a": 290,
+    "b": 240
+   },
+   {
+    "type": "km",
+    "label": "Vireux-Molhain",
+    "a": 126,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Givet",
+    "a": null,
+    "b": 126
+   },
+   {
+    "type": "altitude",
+    "label": "Heer-sur-Meuse",
+    "a": 100,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Falmignoul",
+    "a": 175,
+    "b": 190
+   },
+   {
+    "type": "altitude",
+    "label": "Sorinnes",
+    "a": null,
+    "b": 240
+   },
+   {
+    "type": "altitude",
+    "label": "Achêne",
+    "a": 295,
+    "b": 250
+   },
+   {
+    "type": "km",
+    "label": "Ciney",
+    "a": 163,
+    "b": 165
+   },
+   {
+    "type": "km",
+    "label": "Hamois",
+    "a": 177,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Havelange",
+    "a": 185,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Modave",
+    "a": 194,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Strée",
+    "a": 201,
+    "b": 192
+   },
+   {
+    "type": "altitude",
+    "label": "Strée",
+    "a": 270,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Saint-Séverin",
+    "a": null,
+    "b": 201
+   },
+   {
+    "type": "altitude",
+    "label": "Saint-Séverin",
+    "a": 260,
+    "b": null
+   }
+  ]
+ }
+}
