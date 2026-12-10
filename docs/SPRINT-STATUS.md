@@ -2288,6 +2288,25 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [ ] Édition 1956 (routine quotidienne du 10/12/2026, tentative 1/10) :
+  aucune étape de 1956 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1956/56_<NN>.jpg`, de nouveau lisibles
+  le 10/12 après le 403 de #802) ; 23 fichiers, md5 distincts ; `56_NN` =
+  étape NN, sauf `56_04a` = 4a (contre-la-montre sur le circuit de
+  Rouen-les-Essarts) et `56_04b` = 4b (Rouen → Caen) ; même modèle que 1957
+  (468 px de large, km en italique sous l'axe ; 20, contre-la-montre
+  Saint-Étienne → Lyon, à 400 px).
+  Critères d'acceptation (déclarés avant les données) : ceux de 1957 ; la
+  règle 4 précisée ne s'étend à 1956 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; clés d'étape vérifiées
+  contre `stage_towns.json` (4a et 4b) ; source_url vérifiée contre l'image
+  transcrite (md5) ; double lecture de Claude (deux lancements de
+  `lecture-profil.yml`, plafond 5 $ chacun, issue #759) confrontée aux
+  transcriptions des agents, chaque désaccord tranché sur l'image ; contrôle
+  BRouter public, 0 tronçon en voiture, cause notée pour chaque étape hors
+  tolérance ; `node scripts/audit-curation.js 1956 --alti` tranché ;
+  `npm test` avant chaque commit ; audit Mireille avant la PR, écarts
+  restants en issue.
 - [x] Édition 1957 (routine quotidienne du 05/12/2026, tentative 1/10 ; finie le 07/12, tentative 2/10) :
   aucune étape de 1957 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1957_1966/1957/57_<N>.jpg`) ; 22 fichiers, md5
