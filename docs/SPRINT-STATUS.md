@@ -410,6 +410,13 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 11/12 : **1956, tentative 2/10, non verte**. Double lecture
+      de Claude des 23 profils confrontée (6,30 $ au total, #759) ; noms et
+      km relus sur l'image (Nuncq, Hannut, Fépin, Montaudran, Vallesvilles,
+      Cambon, Bidache, Bardos, Saint-Amans…) ; 426 points placés sur 689,
+      15 étapes dans la tolérance, 7 hors tolérance avec leur cause. Second
+      audit Mireille : il reste des désaccords de la double lecture à
+      trancher sur l'image (#823), repris le 12/12 en tentative 3/10.
     - État au 10/12 : **1956, tentative 1/10, non verte**. ledicodutour.com
       répond de nouveau (#802 fermée). 23 profils transcrits (689 noms),
       400 placés, contrôle BRouter sans tronçon en voiture : 13 étapes dans
