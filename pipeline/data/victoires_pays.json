@@ -1,0 +1,2110 @@
+{
+ "_notes": "Victoires d'étape par pays et par année (issue #777), lues dans Wikidata (CC0) par scripts/wikidata-victoires-pays.js. Nationalité : « pays pour le sport » (P1532), sinon nationalité (P27), à la date de lecture ; rang déprécié exclu ; déclaration bornée (P580/P582) valable aux dates couvertes, comparées à la date de l’étape (P585, sinon le 1er juillet) ; rang préféré prioritaire ; plusieurs pays restants : victoire listée dans `ambigues`, jamais attribuée. Royaume des Pays-Bas (Q29999) compté avec les Pays-Bas (Q55). Contre-la-montre par équipes gagnés par une équipe : `equipes`, à part. Victoire déchue (rang déprécié ou cause de fin P1534) et étape annulée ou neutralisée : `exclues`. Ex aequo : chaque vainqueur compte. `ex_aequo` : étapes à plusieurs vainqueurs comptés. `recoupement` : tableau « Stage wins per country » de la Wikipédia anglaise (CC BY-SA), années où les deux sources diffèrent, avec la cause vraisemblable tirée de ces seules données (ambigue, clm-equipes : contre-la-montre par équipes gagné cette année-là par une équipe de ce pays (P17 dans `equipes.pays`), que Wikipédia attribue vraisemblablement au pays de l’équipe, ex-aequo), null si aucune.",
+ "source": "Wikidata (CC0), query.wikidata.org",
+ "generatedAt": "2026-12-11",
+ "pays": {
+  "Q1206012": {
+   "nom": "Reich allemand",
+   "annees": {
+    "1937": 3
+   }
+  },
+  "Q142": {
+   "nom": "France",
+   "annees": {
+    "1903": 5,
+    "1904": 5,
+    "1905": 11,
+    "1906": 13,
+    "1907": 14,
+    "1908": 10,
+    "1909": 7,
+    "1910": 11,
+    "1911": 12,
+    "1912": 8,
+    "1913": 2,
+    "1914": 7,
+    "1919": 11,
+    "1920": 3,
+    "1921": 5,
+    "1922": 6,
+    "1923": 12,
+    "1924": 4,
+    "1925": 1,
+    "1927": 6,
+    "1928": 13,
+    "1929": 10,
+    "1930": 13,
+    "1931": 8,
+    "1932": 7,
+    "1933": 9,
+    "1934": 21,
+    "1935": 13,
+    "1936": 13,
+    "1937": 8,
+    "1938": 7,
+    "1939": 17,
+    "1947": 12,
+    "1948": 6,
+    "1949": 8,
+    "1950": 9,
+    "1951": 6,
+    "1952": 9,
+    "1953": 10,
+    "1954": 15,
+    "1955": 9,
+    "1956": 8,
+    "1957": 16,
+    "1958": 9,
+    "1959": 12,
+    "1960": 10,
+    "1961": 12,
+    "1962": 7,
+    "1963": 7,
+    "1964": 8,
+    "1965": 2,
+    "1966": 2,
+    "1967": 8,
+    "1968": 10,
+    "1969": 3,
+    "1970": 5,
+    "1971": 4,
+    "1972": 7,
+    "1973": 6,
+    "1974": 7,
+    "1975": 3,
+    "1976": 3,
+    "1977": 8,
+    "1978": 7,
+    "1979": 10,
+    "1980": 7,
+    "1981": 6,
+    "1982": 6,
+    "1983": 8,
+    "1984": 11,
+    "1985": 5,
+    "1986": 5,
+    "1987": 7,
+    "1988": 2,
+    "1989": 3,
+    "1990": 3,
+    "1991": 5,
+    "1992": 6,
+    "1993": 1,
+    "1994": 4,
+    "1995": 3,
+    "1996": 4,
+    "1997": 6,
+    "1998": 1,
+    "2000": 2,
+    "2001": 3,
+    "2002": 2,
+    "2003": 2,
+    "2004": 3,
+    "2005": 1,
+    "2006": 3,
+    "2007": 2,
+    "2008": 3,
+    "2009": 4,
+    "2010": 6,
+    "2011": 1,
+    "2012": 5,
+    "2013": 1,
+    "2014": 2,
+    "2015": 3,
+    "2016": 1,
+    "2017": 5,
+    "2018": 3,
+    "2019": 3,
+    "2020": 2,
+    "2021": 1,
+    "2022": 1,
+    "2023": 1,
+    "2024": 3,
+    "2025": 1
+   }
+  },
+  "Q145": {
+   "nom": "Royaume-Uni",
+   "annees": {
+    "1958": 1,
+    "1959": 1,
+    "1965": 1,
+    "1967": 2,
+    "1968": 1,
+    "1969": 2,
+    "1973": 3,
+    "1974": 1,
+    "1975": 1,
+    "1983": 1,
+    "1984": 1,
+    "1988": 1,
+    "1989": 1,
+    "1994": 1,
+    "1995": 1,
+    "1997": 1,
+    "1998": 1,
+    "2000": 1,
+    "2002": 1,
+    "2003": 1,
+    "2008": 4,
+    "2009": 6,
+    "2010": 5,
+    "2011": 5,
+    "2012": 7,
+    "2013": 5,
+    "2015": 3,
+    "2016": 7,
+    "2019": 2,
+    "2021": 4,
+    "2022": 1,
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   }
+  },
+  "Q15180": {
+   "nom": "Union soviétique",
+   "annees": {
+    "1990": 1,
+    "1991": 5
+   }
+  },
+  "Q155": {
+   "nom": "Brésil",
+   "annees": {
+    "1991": 1
+   }
+  },
+  "Q159": {
+   "nom": "Russie",
+   "annees": {
+    "1994": 2,
+    "1999": 1,
+    "2001": 1,
+    "2006": 1,
+    "2008": 1,
+    "2009": 1,
+    "2016": 1
+   }
+  },
+  "Q16": {
+   "nom": "Canada",
+   "annees": {
+    "1988": 1,
+    "2022": 1,
+    "2023": 1
+   }
+  },
+  "Q16957": {
+   "nom": "République démocratique allemande",
+   "annees": {
+    "1990": 1
+   }
+  },
+  "Q183": {
+   "nom": "Allemagne",
+   "annees": {
+    "1932": 1,
+    "1937": 1,
+    "1938": 1,
+    "1962": 3,
+    "1964": 1,
+    "1966": 3,
+    "1967": 1,
+    "1969": 1,
+    "1970": 1,
+    "1977": 6,
+    "1978": 1,
+    "1979": 1,
+    "1987": 1,
+    "1988": 1,
+    "1992": 1,
+    "1993": 1,
+    "1995": 2,
+    "1996": 3,
+    "1997": 5,
+    "1998": 4,
+    "2000": 2,
+    "2001": 4,
+    "2002": 1,
+    "2003": 1,
+    "2006": 2,
+    "2007": 1,
+    "2008": 1,
+    "2009": 1,
+    "2011": 2,
+    "2012": 3,
+    "2013": 6,
+    "2014": 7,
+    "2015": 6,
+    "2016": 2,
+    "2017": 5,
+    "2018": 1,
+    "2020": 1,
+    "2021": 1
+   }
+  },
+  "Q191": {
+   "nom": "Estonie",
+   "annees": {
+    "1999": 1,
+    "2001": 1,
+    "2002": 1,
+    "2004": 1
+   }
+  },
+  "Q20": {
+   "nom": "Norvège",
+   "annees": {
+    "1987": 1,
+    "2002": 1,
+    "2004": 1,
+    "2006": 2,
+    "2007": 1,
+    "2008": 2,
+    "2009": 1,
+    "2010": 1,
+    "2011": 4,
+    "2014": 2,
+    "2017": 1,
+    "2018": 1,
+    "2020": 1,
+    "2025": 1,
+    "2026": 1
+   }
+  },
+  "Q212": {
+   "nom": "Ukraine",
+   "annees": {
+    "1995": 1,
+    "2006": 3
+   }
+  },
+  "Q213": {
+   "nom": "Tchéquie",
+   "annees": {
+    "1998": 1,
+    "2001": 1,
+    "2015": 1
+   }
+  },
+  "Q214": {
+   "nom": "Slovaquie",
+   "annees": {
+    "1994": 1,
+    "2012": 3,
+    "2013": 1,
+    "2016": 3,
+    "2017": 1,
+    "2018": 3,
+    "2019": 1
+   }
+  },
+  "Q215": {
+   "nom": "Slovénie",
+   "annees": {
+    "2017": 1,
+    "2018": 1,
+    "2020": 4,
+    "2021": 5,
+    "2022": 3,
+    "2023": 3,
+    "2024": 6,
+    "2025": 4,
+    "2026": 5
+   }
+  },
+  "Q232": {
+   "nom": "Kazakhstan",
+   "annees": {
+    "2003": 1,
+    "2005": 2,
+    "2010": 1,
+    "2020": 1
+   }
+  },
+  "Q258": {
+   "nom": "Afrique du Sud",
+   "annees": {
+    "2007": 1,
+    "2019": 1
+   }
+  },
+  "Q265": {
+   "nom": "Ouzbékistan",
+   "annees": {
+    "1993": 3,
+    "1994": 2,
+    "1995": 1,
+    "1996": 1
+   }
+  },
+  "Q27": {
+   "nom": "Irlande",
+   "annees": {
+    "1963": 1,
+    "1978": 1,
+    "1980": 2,
+    "1981": 1,
+    "1982": 1,
+    "1985": 1,
+    "1987": 1,
+    "1989": 1,
+    "1992": 1,
+    "2013": 1,
+    "2018": 1,
+    "2020": 2,
+    "2025": 1
+   }
+  },
+  "Q29": {
+   "nom": "Espagne",
+   "annees": {
+    "1929": 1,
+    "1936": 1,
+    "1937": 2,
+    "1951": 2,
+    "1953": 1,
+    "1955": 2,
+    "1956": 2,
+    "1958": 2,
+    "1959": 1,
+    "1960": 1,
+    "1962": 1,
+    "1963": 2,
+    "1964": 4,
+    "1965": 4,
+    "1966": 2,
+    "1967": 2,
+    "1968": 1,
+    "1969": 1,
+    "1970": 2,
+    "1971": 4,
+    "1973": 8,
+    "1974": 1,
+    "1975": 1,
+    "1976": 2,
+    "1977": 1,
+    "1978": 1,
+    "1983": 1,
+    "1984": 1,
+    "1985": 2,
+    "1986": 5,
+    "1987": 4,
+    "1988": 3,
+    "1989": 1,
+    "1990": 3,
+    "1991": 2,
+    "1992": 4,
+    "1993": 2,
+    "1994": 2,
+    "1995": 2,
+    "1997": 1,
+    "1999": 3,
+    "2000": 2,
+    "2001": 1,
+    "2002": 1,
+    "2003": 4,
+    "2004": 2,
+    "2005": 3,
+    "2006": 4,
+    "2007": 1,
+    "2008": 6,
+    "2009": 4,
+    "2010": 1,
+    "2011": 2,
+    "2012": 2,
+    "2015": 3,
+    "2016": 1,
+    "2018": 1,
+    "2023": 3
+   }
+  },
+  "Q30": {
+   "nom": "États-Unis",
+   "annees": {
+    "1985": 1,
+    "1986": 2,
+    "1987": 2,
+    "1989": 3,
+    "1992": 1,
+    "1993": 1,
+    "1995": 1,
+    "2003": 1,
+    "2011": 1,
+    "2021": 1
+   }
+  },
+  "Q31": {
+   "nom": "Belgique",
+   "annees": {
+    "1909": 1,
+    "1911": 1,
+    "1912": 5,
+    "1913": 10,
+    "1914": 4,
+    "1919": 2,
+    "1920": 12,
+    "1921": 9,
+    "1922": 8,
+    "1923": 2,
+    "1924": 5,
+    "1925": 8,
+    "1926": 12,
+    "1927": 15,
+    "1928": 4,
+    "1929": 9,
+    "1930": 3,
+    "1931": 6,
+    "1932": 6,
+    "1933": 9,
+    "1934": 1,
+    "1935": 8,
+    "1936": 9,
+    "1937": 10,
+    "1938": 12,
+    "1939": 7,
+    "1947": 2,
+    "1948": 4,
+    "1949": 5,
+    "1950": 2,
+    "1951": 4,
+    "1952": 3,
+    "1953": 1,
+    "1954": 4,
+    "1955": 3,
+    "1956": 4,
+    "1957": 1,
+    "1958": 2,
+    "1959": 1,
+    "1960": 5,
+    "1961": 6,
+    "1962": 7,
+    "1963": 10,
+    "1964": 7,
+    "1965": 7,
+    "1966": 8,
+    "1967": 5,
+    "1968": 9,
+    "1969": 13,
+    "1970": 13,
+    "1971": 10,
+    "1972": 14,
+    "1973": 6,
+    "1974": 14,
+    "1975": 11,
+    "1976": 12,
+    "1977": 5,
+    "1978": 5,
+    "1979": 4,
+    "1980": 5,
+    "1981": 10,
+    "1982": 5,
+    "1983": 3,
+    "1984": 7,
+    "1985": 6,
+    "1986": 5,
+    "1987": 2,
+    "1989": 1,
+    "1990": 2,
+    "1991": 1,
+    "1992": 2,
+    "1993": 2,
+    "1995": 1,
+    "1998": 4,
+    "1999": 4,
+    "2000": 2,
+    "2001": 3,
+    "2004": 2,
+    "2005": 2,
+    "2007": 3,
+    "2008": 1,
+    "2011": 2,
+    "2013": 1,
+    "2015": 1,
+    "2016": 2,
+    "2019": 3,
+    "2020": 2,
+    "2021": 5,
+    "2022": 6,
+    "2023": 5,
+    "2024": 5,
+    "2025": 6,
+    "2026": 6
+   }
+  },
+  "Q32": {
+   "nom": "Luxembourg",
+   "annees": {
+    "1924": 2,
+    "1925": 4,
+    "1926": 4,
+    "1927": 3,
+    "1928": 5,
+    "1929": 2,
+    "1936": 2,
+    "1937": 1,
+    "1938": 1,
+    "1939": 2,
+    "1949": 1,
+    "1950": 2,
+    "1951": 1,
+    "1952": 1,
+    "1955": 3,
+    "1956": 3,
+    "1958": 4,
+    "1959": 1,
+    "1961": 1,
+    "1966": 1,
+    "2006": 1,
+    "2007": 1,
+    "2008": 1,
+    "2009": 1,
+    "2010": 2,
+    "2011": 1,
+    "2022": 1
+   }
+  },
+  "Q34": {
+   "nom": "Suède",
+   "annees": {
+    "1998": 1
+   }
+  },
+  "Q35": {
+   "nom": "Danemark",
+   "annees": {
+    "1970": 1,
+    "1983": 1,
+    "1985": 1,
+    "1988": 1,
+    "1993": 2,
+    "1994": 3,
+    "1996": 3,
+    "2003": 1,
+    "2005": 1,
+    "2006": 1,
+    "2007": 2,
+    "2009": 1,
+    "2018": 1,
+    "2020": 2,
+    "2022": 4,
+    "2023": 3,
+    "2024": 1,
+    "2026": 1
+   }
+  },
+  "Q36": {
+   "nom": "Pologne",
+   "annees": {
+    "1993": 1,
+    "2014": 2,
+    "2015": 1,
+    "2017": 1,
+    "2020": 1,
+    "2023": 1
+   }
+  },
+  "Q37": {
+   "nom": "Lituanie",
+   "annees": {
+    "2014": 1
+   }
+  },
+  "Q38": {
+   "nom": "Italie",
+   "annees": {
+    "1910": 1,
+    "1912": 2,
+    "1913": 1,
+    "1919": 2,
+    "1921": 1,
+    "1922": 1,
+    "1923": 1,
+    "1924": 5,
+    "1925": 5,
+    "1926": 1,
+    "1930": 5,
+    "1931": 7,
+    "1932": 7,
+    "1933": 5,
+    "1934": 3,
+    "1935": 6,
+    "1937": 4,
+    "1938": 6,
+    "1947": 4,
+    "1948": 11,
+    "1949": 6,
+    "1950": 6,
+    "1951": 4,
+    "1952": 7,
+    "1953": 3,
+    "1955": 2,
+    "1956": 6,
+    "1957": 6,
+    "1958": 5,
+    "1959": 4,
+    "1960": 4,
+    "1961": 3,
+    "1962": 4,
+    "1963": 1,
+    "1965": 5,
+    "1966": 4,
+    "1967": 4,
+    "1968": 2,
+    "1969": 3,
+    "1970": 5,
+    "1971": 3,
+    "1972": 1,
+    "1974": 1,
+    "1975": 4,
+    "1976": 3,
+    "1977": 1,
+    "1979": 1,
+    "1983": 1,
+    "1986": 3,
+    "1988": 4,
+    "1989": 2,
+    "1990": 5,
+    "1991": 5,
+    "1992": 3,
+    "1993": 3,
+    "1994": 4,
+    "1995": 5,
+    "1996": 3,
+    "1997": 7,
+    "1998": 6,
+    "1999": 7,
+    "2000": 5,
+    "2002": 1,
+    "2003": 5,
+    "2004": 2,
+    "2005": 3,
+    "2006": 1,
+    "2007": 3,
+    "2010": 2,
+    "2013": 1,
+    "2014": 5,
+    "2015": 1,
+    "2017": 1,
+    "2019": 3,
+    "2025": 2
+   }
+  },
+  "Q39": {
+   "nom": "Suisse",
+   "annees": {
+    "1903": 1,
+    "1904": 1,
+    "1914": 2,
+    "1936": 1,
+    "1937": 3,
+    "1939": 1,
+    "1947": 3,
+    "1949": 1,
+    "1950": 3,
+    "1951": 6,
+    "1952": 1,
+    "1953": 2,
+    "1954": 2,
+    "1959": 2,
+    "1960": 2,
+    "1967": 1,
+    "1981": 1,
+    "1982": 3,
+    "1983": 2,
+    "1986": 2,
+    "1989": 1,
+    "1992": 1,
+    "1993": 3,
+    "1995": 1,
+    "1996": 3,
+    "2002": 1,
+    "2004": 1,
+    "2007": 2,
+    "2008": 1,
+    "2009": 1,
+    "2010": 2,
+    "2012": 1,
+    "2020": 1,
+    "2026": 1
+   }
+  },
+  "Q40": {
+   "nom": "Autriche",
+   "annees": {
+    "1931": 3,
+    "2005": 1,
+    "2021": 1,
+    "2023": 1
+   }
+  },
+  "Q408": {
+   "nom": "Australie",
+   "annees": {
+    "1982": 1,
+    "1991": 1,
+    "1997": 1,
+    "1998": 1,
+    "1999": 1,
+    "2002": 3,
+    "2003": 2,
+    "2004": 3,
+    "2005": 3,
+    "2006": 3,
+    "2007": 2,
+    "2008": 1,
+    "2011": 1,
+    "2013": 1,
+    "2014": 1,
+    "2015": 1,
+    "2016": 1,
+    "2017": 2,
+    "2019": 3,
+    "2020": 2,
+    "2021": 1,
+    "2022": 2,
+    "2023": 1,
+    "2025": 2
+   }
+  },
+  "Q45": {
+   "nom": "Portugal",
+   "annees": {
+    "1969": 2,
+    "1973": 1,
+    "1979": 1,
+    "1984": 1,
+    "1987": 1,
+    "1988": 1,
+    "1989": 1,
+    "2010": 1,
+    "2011": 1,
+    "2013": 2
+   }
+  },
+  "Q55": {
+   "nom": "Pays-Bas",
+   "annees": {
+    "1936": 1,
+    "1938": 3,
+    "1939": 1,
+    "1951": 1,
+    "1952": 2,
+    "1953": 5,
+    "1954": 3,
+    "1955": 3,
+    "1958": 1,
+    "1962": 1,
+    "1963": 1,
+    "1964": 4,
+    "1965": 4,
+    "1966": 4,
+    "1967": 1,
+    "1968": 2,
+    "1970": 1,
+    "1971": 3,
+    "1972": 2,
+    "1973": 2,
+    "1974": 2,
+    "1975": 5,
+    "1976": 6,
+    "1977": 5,
+    "1978": 8,
+    "1979": 6,
+    "1980": 9,
+    "1981": 5,
+    "1982": 5,
+    "1983": 5,
+    "1984": 1,
+    "1985": 4,
+    "1986": 1,
+    "1987": 6,
+    "1988": 7,
+    "1989": 6,
+    "1990": 5,
+    "1991": 2,
+    "1992": 2,
+    "1994": 1,
+    "1995": 1,
+    "1996": 3,
+    "1997": 1,
+    "1998": 2,
+    "2000": 4,
+    "2001": 1,
+    "2002": 2,
+    "2003": 1,
+    "2005": 1,
+    "2014": 1,
+    "2016": 2,
+    "2017": 2,
+    "2018": 3,
+    "2019": 2,
+    "2021": 2,
+    "2022": 2,
+    "2023": 1,
+    "2024": 1,
+    "2025": 3,
+    "2026": 3
+   }
+  },
+  "Q736": {
+   "nom": "Équateur",
+   "annees": {
+    "2024": 1,
+    "2026": 2
+   }
+  },
+  "Q739": {
+   "nom": "Colombie",
+   "annees": {
+    "1984": 1,
+    "1985": 3,
+    "1988": 1,
+    "1993": 1,
+    "1994": 1,
+    "1996": 1,
+    "2000": 1,
+    "2001": 1,
+    "2002": 2,
+    "2007": 1,
+    "2013": 1,
+    "2016": 1,
+    "2017": 1,
+    "2018": 3,
+    "2019": 1,
+    "2020": 2
+   }
+  },
+  "Q96": {
+   "nom": "Mexique",
+   "annees": {
+    "1989": 1,
+    "1990": 1,
+    "2026": 1
+   }
+  },
+  "Q986": {
+   "nom": "Érythrée",
+   "annees": {
+    "2024": 3
+   }
+  }
+ },
+ "equipes": {
+  "annees": {
+   "1954": 1,
+   "1955": 1,
+   "1957": 1,
+   "1962": 1,
+   "1963": 1,
+   "1964": 1,
+   "1965": 1,
+   "1966": 1,
+   "1967": 1,
+   "1968": 1,
+   "1969": 1,
+   "1970": 1,
+   "1971": 1,
+   "1972": 1,
+   "1973": 1,
+   "1974": 1,
+   "1976": 1,
+   "1977": 1,
+   "1978": 1,
+   "1979": 2,
+   "1980": 2,
+   "1981": 2,
+   "1982": 2,
+   "1983": 1,
+   "1984": 1,
+   "1985": 1,
+   "1986": 1,
+   "1987": 1,
+   "1988": 1,
+   "1989": 1,
+   "1990": 1,
+   "1991": 1,
+   "1992": 1,
+   "1993": 1,
+   "1994": 1,
+   "1995": 1,
+   "2000": 1,
+   "2001": 1,
+   "2002": 1,
+   "2003": 1,
+   "2004": 1,
+   "2005": 1,
+   "2009": 1,
+   "2011": 1,
+   "2013": 1,
+   "2015": 1,
+   "2018": 1,
+   "2019": 1,
+   "2026": 1
+  },
+  "pays": {
+   "Q142": {
+    "1957": 1,
+    "1963": 1,
+    "1965": 1,
+    "1983": 1,
+    "1984": 1,
+    "1985": 1,
+    "1986": 1,
+    "1989": 1,
+    "2001": 1
+   },
+   "Q232": {
+    "2009": 1
+   },
+   "Q29": {
+    "1964": 1,
+    "2000": 1,
+    "2002": 1
+   },
+   "Q30": {
+    "2003": 1,
+    "2004": 1,
+    "2005": 1,
+    "2011": 1,
+    "2015": 1,
+    "2018": 1
+   },
+   "Q31": {
+    "1962": 1,
+    "1967": 1,
+    "1968": 1,
+    "1969": 1,
+    "1971": 1,
+    "1972": 1,
+    "1973": 1,
+    "1974": 1,
+    "1977": 1
+   },
+   "Q38": {
+    "1970": 1,
+    "1987": 1,
+    "1991": 1,
+    "1993": 1,
+    "1994": 1,
+    "1995": 1
+   },
+   "Q39": {
+    "1954": 1
+   },
+   "Q408": {
+    "2013": 1
+   },
+   "Q55": {
+    "1955": 1,
+    "1966": 1,
+    "1976": 1,
+    "1978": 1,
+    "1979": 2,
+    "1980": 2,
+    "1981": 2,
+    "1982": 1,
+    "1988": 1,
+    "1990": 1,
+    "1992": 1,
+    "2019": 1,
+    "2026": 1
+   }
+  }
+ },
+ "ambigues": [
+  {
+   "annee": 1908,
+   "etape": "étape 3",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1908,
+   "etape": "étape 4",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1908,
+   "etape": "étape 8",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1908,
+   "etape": "étape 12",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1909,
+   "etape": "étape 2",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1909,
+   "etape": "étape 3",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1909,
+   "etape": "étape 4",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1909,
+   "etape": "étape 5",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1909,
+   "etape": "étape 6",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1909,
+   "etape": "étape 10",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1910,
+   "etape": "étape 2",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1910,
+   "etape": "étape 4",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1910,
+   "etape": "étape 7",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1911,
+   "etape": "étape 3",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1911,
+   "etape": "étape 6",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1913,
+   "etape": "étape 10",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1913,
+   "etape": "étape 13",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1914,
+   "etape": "étape 13",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1914,
+   "etape": "étape 14",
+   "coureur": {
+    "qid": "Q267607",
+    "nom": "François Faber"
+   },
+   "pays": [
+    {
+     "qid": "Q32",
+     "nom": "Luxembourg"
+    },
+    {
+     "qid": "Q142",
+     "nom": "France"
+    }
+   ]
+  },
+  {
+   "annee": 1996,
+   "etape": "étape 8",
+   "coureur": {
+    "qid": "Q464972",
+    "nom": "Evgueni Berzin"
+   },
+   "pays": [
+    {
+     "qid": "Q159",
+     "nom": "Russie"
+    },
+    {
+     "qid": "Q15180",
+     "nom": "Union soviétique"
+    }
+   ]
+  },
+  {
+   "annee": 2017,
+   "etape": "étape 1",
+   "coureur": {
+    "qid": "Q356327",
+    "nom": "Geraint Thomas"
+   },
+   "pays": [
+    {
+     "qid": "Q25",
+     "nom": "pays de Galles"
+    },
+    {
+     "qid": "Q145",
+     "nom": "Royaume-Uni"
+    }
+   ]
+  },
+  {
+   "annee": 2018,
+   "etape": "étape 11",
+   "coureur": {
+    "qid": "Q356327",
+    "nom": "Geraint Thomas"
+   },
+   "pays": [
+    {
+     "qid": "Q25",
+     "nom": "pays de Galles"
+    },
+    {
+     "qid": "Q145",
+     "nom": "Royaume-Uni"
+    }
+   ]
+  },
+  {
+   "annee": 2018,
+   "etape": "étape 12",
+   "coureur": {
+    "qid": "Q356327",
+    "nom": "Geraint Thomas"
+   },
+   "pays": [
+    {
+     "qid": "Q25",
+     "nom": "pays de Galles"
+    },
+    {
+     "qid": "Q145",
+     "nom": "Royaume-Uni"
+    }
+   ]
+  }
+ ],
+ "exclues": [
+  {
+   "annee": 1977,
+   "etape": "étape 18",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q919122",
+    "nom": "Joaquim Agostinho"
+   }
+  },
+  {
+   "annee": 1978,
+   "etape": "étape 12a",
+   "motif": "sans-vainqueur",
+   "coureur": null
+  },
+  {
+   "annee": 1995,
+   "etape": "étape 16",
+   "motif": "sans-vainqueur",
+   "coureur": null
+  },
+  {
+   "annee": 1998,
+   "etape": "étape 17",
+   "motif": "sans-vainqueur",
+   "coureur": null
+  },
+  {
+   "annee": 1999,
+   "etape": "étape 8",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 1999,
+   "etape": "étape 9",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 1999,
+   "etape": "étape 19",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 1999,
+   "etape": "prologue",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2000,
+   "etape": "étape 19",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2001,
+   "etape": "étape 10",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2001,
+   "etape": "étape 11",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2001,
+   "etape": "étape 13",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2001,
+   "etape": "étape 18",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2002,
+   "etape": "étape 11",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2002,
+   "etape": "étape 12",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2002,
+   "etape": "étape 19",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2002,
+   "etape": "prologue",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2003,
+   "etape": "étape 15",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2004,
+   "etape": "étape 13",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2004,
+   "etape": "étape 15",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2004,
+   "etape": "étape 16",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2004,
+   "etape": "étape 17",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2004,
+   "etape": "étape 19",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2005,
+   "etape": "étape 1",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q376051",
+    "nom": "David Zabriskie"
+   }
+  },
+  {
+   "annee": 2005,
+   "etape": "étape 15",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q267142",
+    "nom": "George Hincapie"
+   }
+  },
+  {
+   "annee": 2005,
+   "etape": "étape 20",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q2172",
+    "nom": "Lance Armstrong"
+   }
+  },
+  {
+   "annee": 2006,
+   "etape": "étape 17",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q220791",
+    "nom": "Floyd Landis"
+   }
+  },
+  {
+   "annee": 2007,
+   "etape": "étape 13",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q295991",
+    "nom": "Alexandre Vinokourov"
+   }
+  },
+  {
+   "annee": 2007,
+   "etape": "étape 19",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q316904",
+    "nom": "Levi Leipheimer"
+   }
+  },
+  {
+   "annee": 2008,
+   "etape": "étape 4",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q60857",
+    "nom": "Stefan Schumacher"
+   }
+  },
+  {
+   "annee": 2008,
+   "etape": "étape 6",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q358263",
+    "nom": "Riccardo Riccò"
+   }
+  },
+  {
+   "annee": 2008,
+   "etape": "étape 9",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q358263",
+    "nom": "Riccardo Riccò"
+   }
+  },
+  {
+   "annee": 2008,
+   "etape": "étape 10",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q447087",
+    "nom": "Leonardo Piepoli"
+   }
+  },
+  {
+   "annee": 2009,
+   "etape": "étape 16",
+   "motif": "dechue",
+   "coureur": {
+    "qid": "Q357332",
+    "nom": "Mikel Astarloza"
+   }
+  },
+  {
+   "annee": 2019,
+   "etape": "étape 19",
+   "motif": "sans-vainqueur",
+   "coureur": null
+  }
+ ],
+ "ex_aequo": [
+  {
+   "annee": 1924,
+   "etape": "étape 3",
+   "vainqueurs": [
+    {
+     "qid": "Q324961",
+     "nom": "Philippe Thys",
+     "pays": "Q31"
+    },
+    {
+     "qid": "Q605294",
+     "nom": "Théophile Beeckman",
+     "pays": "Q31"
+    }
+   ]
+  },
+  {
+   "annee": 1934,
+   "etape": "étape 5",
+   "vainqueurs": [
+    {
+     "qid": "Q129011",
+     "nom": "René Le Grevès",
+     "pays": "Q142"
+    },
+    {
+     "qid": "Q559250",
+     "nom": "Georges Speicher",
+     "pays": "Q142"
+    }
+   ]
+  },
+  {
+   "annee": 1937,
+   "etape": "étape 17b",
+   "vainqueurs": [
+    {
+     "qid": "Q71999",
+     "nom": "Heinz Wengler",
+     "pays": "Q1206012"
+    },
+    {
+     "qid": "Q365676",
+     "nom": "Adolf Braeckeveldt",
+     "pays": "Q31"
+    }
+   ]
+  },
+  {
+   "annee": 1938,
+   "etape": "étape 21",
+   "vainqueurs": [
+    {
+     "qid": "Q503630",
+     "nom": "André Leducq",
+     "pays": "Q142"
+    },
+    {
+     "qid": "Q454969",
+     "nom": "Antonin Magne",
+     "pays": "Q142"
+    }
+   ]
+  }
+ ],
+ "recoupement": {
+  "source": "https://en.wikipedia.org/w/index.php?oldid=1378568024",
+  "lu": "2026-12-11",
+  "pays": [
+   {
+    "code": "FRA",
+    "qid": "Q142",
+    "nom": "France",
+    "wikipedia": 717,
+    "wikidata": 707,
+    "annees": [
+     {
+      "annee": 1934,
+      "wikipedia": 20,
+      "wikidata": 21,
+      "cause": "ex-aequo"
+     },
+     {
+      "annee": 1937,
+      "wikipedia": 9,
+      "wikidata": 8,
+      "cause": null
+     },
+     {
+      "annee": 1938,
+      "wikipedia": 8,
+      "wikidata": 7,
+      "cause": null
+     },
+     {
+      "annee": 1957,
+      "wikipedia": 17,
+      "wikidata": 16,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1963,
+      "wikipedia": 8,
+      "wikidata": 7,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1965,
+      "wikipedia": 3,
+      "wikidata": 2,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1983,
+      "wikipedia": 9,
+      "wikidata": 8,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1984,
+      "wikipedia": 12,
+      "wikidata": 11,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1985,
+      "wikipedia": 6,
+      "wikidata": 5,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1986,
+      "wikipedia": 6,
+      "wikidata": 5,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1989,
+      "wikipedia": 4,
+      "wikidata": 3,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 2001,
+      "wikipedia": 4,
+      "wikidata": 3,
+      "cause": "clm-equipes"
+     }
+    ]
+   },
+   {
+    "code": "BEL",
+    "qid": "Q31",
+    "nom": "Belgique",
+    "wikipedia": 509,
+    "wikidata": 502,
+    "annees": [
+     {
+      "annee": 1924,
+      "wikipedia": 4,
+      "wikidata": 5,
+      "cause": "ex-aequo"
+     },
+     {
+      "annee": 1938,
+      "wikipedia": 11,
+      "wikidata": 12,
+      "cause": null
+     },
+     {
+      "annee": 1962,
+      "wikipedia": 8,
+      "wikidata": 7,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1967,
+      "wikipedia": 6,
+      "wikidata": 5,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1968,
+      "wikipedia": 10,
+      "wikidata": 9,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1969,
+      "wikipedia": 14,
+      "wikidata": 13,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1970,
+      "wikipedia": 14,
+      "wikidata": 13,
+      "cause": null
+     },
+     {
+      "annee": 1971,
+      "wikipedia": 11,
+      "wikidata": 10,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1972,
+      "wikipedia": 15,
+      "wikidata": 14,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1973,
+      "wikipedia": 7,
+      "wikidata": 6,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1974,
+      "wikipedia": 15,
+      "wikidata": 14,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1977,
+      "wikipedia": 6,
+      "wikidata": 5,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1980,
+      "wikipedia": 4,
+      "wikidata": 5,
+      "cause": null
+     }
+    ]
+   },
+   {
+    "code": "NED",
+    "qid": "Q55",
+    "nom": "Pays-Bas",
+    "wikipedia": 190,
+    "wikidata": 174,
+    "annees": [
+     {
+      "annee": 1955,
+      "wikipedia": 4,
+      "wikidata": 3,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1966,
+      "wikipedia": 5,
+      "wikidata": 4,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1976,
+      "wikipedia": 7,
+      "wikidata": 6,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1978,
+      "wikipedia": 9,
+      "wikidata": 8,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1979,
+      "wikipedia": 8,
+      "wikidata": 6,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1980,
+      "wikipedia": 11,
+      "wikidata": 9,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1981,
+      "wikipedia": 7,
+      "wikidata": 5,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1982,
+      "wikipedia": 6,
+      "wikidata": 5,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1988,
+      "wikipedia": 8,
+      "wikidata": 7,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1990,
+      "wikipedia": 6,
+      "wikidata": 5,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 1992,
+      "wikipedia": 3,
+      "wikidata": 2,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 2019,
+      "wikipedia": 3,
+      "wikidata": 2,
+      "cause": "clm-equipes"
+     },
+     {
+      "annee": 2026,
+      "wikipedia": 4,
+      "wikidata": 3,
+      "cause": "clm-equipes"
+     }
+    ]
+   },
+   {
+    "code": "LUX",
+    "qid": "Q32",
+    "nom": "Luxembourg",
+    "wikipedia": 71,
+    "wikidata": 52,
+    "annees": [
+     {
+      "annee": 1908,
+      "wikipedia": 4,
+      "wikidata": 0,
+      "cause": "ambigue"
+     },
+     {
+      "annee": 1909,
+      "wikipedia": 6,
+      "wikidata": 0,
+      "cause": "ambigue"
+     },
+     {
+      "annee": 1910,
+      "wikipedia": 3,
+      "wikidata": 0,
+      "cause": "ambigue"
+     },
+     {
+      "annee": 1911,
+      "wikipedia": 2,
+      "wikidata": 0,
+      "cause": "ambigue"
+     },
+     {
+      "annee": 1913,
+      "wikipedia": 2,
+      "wikidata": 0,
+      "cause": "ambigue"
+     },
+     {
+      "annee": 1914,
+      "wikipedia": 2,
+      "wikidata": 0,
+      "cause": "ambigue"
+     }
+    ]
+   }
+  ]
+ }
+}

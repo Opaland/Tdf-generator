@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Victoires d'étape par pays</title>
+  <meta name="description" content="Les victoires d'étape du Tour de France par pays et par décennie, depuis 1903, lues dans Wikidata et recoupées avec Wikipédia.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Victoires d'étape par pays</h1>
+  <p class="meta-line" id="victoires-source">Chargement…</p>
+  <section id="victoires-podium" hidden>
+    <h2>Les pays les plus victorieux</h2>
+    <ol class="barres" id="victoires-barres"></ol>
+  </section>
+  <section id="victoires-decennies" hidden>
+    <h2>Par décennie</h2>
+    <p class="meta-line">Une case plus foncée : plus de victoires dans la décennie. Les contre-la-montre par
+      équipes gagnés par une équipe sont comptés à part, sur la dernière ligne.</p>
+    <div class="card scrollx" tabindex="0" role="region" aria-label="Victoires par pays et par décennie (tableau défilant)">
+      <table class="stats aligne decennies" id="victoires-table"></table>
+    </div>
+  </section>
+  <section id="victoires-ecarts" hidden>
+    <h2>Ce que ce décompte laisse de côté</h2>
+    <div id="victoires-a-part"></div>
+    <h3>Recoupement avec Wikipédia</h3>
+    <div id="victoires-recoupement"></div>
+  </section>
+</main>
+<script src="/common.js"></script>
+<script src="/victoires.js"></script>
+</body>
+</html>

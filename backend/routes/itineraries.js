@@ -5,6 +5,7 @@
 // statique (scripts/build-site.js).
 
 const { editionIndex, editionPage, passagesIndex, colsIndex, YEAR_RE } = require('../../pipeline/editionPages');
+const { victoiresPays } = require('../../pipeline/victoiresPays');
 
 module.exports = function registerItineraries(app) {
   app.get('/api/itineraries', (req, res) => {
@@ -19,6 +20,13 @@ module.exports = function registerItineraries(app) {
   // data/cols-history.json du site statique.
   app.get('/api/cols-history', (req, res) => {
     res.json(colsIndex());
+  });
+  // Victoires d'étape par pays et par décennie (issue #777) : même vue que
+  // data/victoires-pays.json du site statique.
+  app.get('/api/victoires-pays', (req, res) => {
+    const v = victoiresPays();
+    if (!v) return res.status(404).json({ error: 'données des victoires absentes' });
+    res.json(v);
   });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
