@@ -4,7 +4,9 @@
 // lue (`source_url`, `lu`) ; le titre et la phrase sont rédigés par nous,
 // jamais repris du Dico du Tour (AGENTS.md règle 9 : aucune « première »
 // sans source). Un lien n'est publié que s'il mène à une page existante :
-// édition curée (et étape présente), fiche de col.
+// édition curée (et étape présente), fiche de col. Liens relatifs : le site
+// public est servi sous un sous-chemin, et les fichiers data/ ne sont pas
+// réécrits par scripts/build-site.js (relecture adverse #776).
 
 const fs = require('fs');
 const path = require('path');
@@ -29,7 +31,8 @@ function lire() {
 function sourceAdmise(u) {
   try {
     const url = new URL(u);
-    return url.protocol === 'https:' && HOTES.includes(url.hostname) && !/[<>"\s]/.test(u) ? url.href : null;
+    return url.protocol === 'https:' && HOTES.includes(url.hostname) && !url.username && !url.password && !url.port
+      && !/[<>"\s]/.test(u) ? url.href : null;
   } catch { return null; }
 }
 
@@ -42,10 +45,10 @@ function liensExistants(e, idx = {}) {
     const page = editionPage(e.annee);
     const etape = e.etape && page && page.stages.some((s) => s.key === e.etape) ? e.etape : null;
     out.push({ libelle: etape ? `Étape ${etape === 'P' ? 'prologue' : etape} de ${e.annee}` : `Édition ${e.annee}`,
-      href: `/edition.html?annee=${e.annee}${etape ? `&etape=${encodeURIComponent(etape)}` : ''}` });
+      href: `edition.html?annee=${e.annee}${etape ? `&etape=${encodeURIComponent(etape)}` : ''}` });
   }
   for (const c of e.cols || []) {
-    if (ID.test(c.id || '') && cols.has(c.id) && TEXTE.test(c.nom || '')) out.push({ libelle: c.nom, href: `/col.html?id=${encodeURIComponent(c.id)}` });
+    if (ID.test(c.id || '') && cols.has(c.id) && TEXTE.test(c.nom || '')) out.push({ libelle: c.nom, href: `col.html?id=${encodeURIComponent(c.id)}` });
   }
   return out;
 }

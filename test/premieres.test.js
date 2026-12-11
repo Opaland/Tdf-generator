@@ -34,7 +34,9 @@ test('chaque lien publié mène à une page existante (édition curée, étape t
   for (const e of P.premieres().entrees) {
     for (const l of e.liens) {
       n++;
-      const u = new URL(l.href, 'http://x');
+      // Relatif : le site public est servi sous un sous-chemin, data/ n'est pas réécrit.
+      assert.ok(!/^\/|^[a-z]+:/i.test(l.href), `lien relatif attendu : ${l.href}`);
+      const u = new URL(l.href, 'http://x/');
       if (u.pathname === '/edition.html') {
         const y = Number(u.searchParams.get('annee'));
         assert.ok(annees.has(y), l.href);
@@ -65,17 +67,20 @@ test('entrée sans source admise, doublon ou champ malformé : omise ; lien vers
     { ...base, id: 'b', source_url: 'http://fr.wikipedia.org/wiki/X' },
     { ...base, id: 'c', source_url: 'javascript:alert(1)' },
     { ...base, id: 'd', source_url: 'https://www.ledicodutour.com/x' },
+    { ...base, id: 'd2', source_url: 'https://user:p@fr.wikipedia.org/wiki/X' },
+    { ...base, id: 'd3', source_url: 'https://fr.wikipedia.org:444/wiki/X' },
+    { ...base, id: 'd4', source_url: 'https://fr.wikipedia.org.evil.example/wiki/X' },
     { ...base, id: 'e', lu: undefined },
     { ...base, id: 'f', texte: '<b>x</b>' },
     { ...base, id: 'g', annee: 1961, cols: [{ id: 'col-x', nom: 'Col X' }, { id: 'col-absent', nom: 'Absent' }] },
   ] }, idx);
   assert.deepStrictEqual(f.entrees.map((e) => e.id), ['a', 'g']);
-  assert.deepStrictEqual(f.entrees[1].liens, [{ libelle: 'Col X', href: '/col.html?id=col-x' }], 'édition 1961 non curée, col absent : pas de lien');
+  assert.deepStrictEqual(f.entrees[1].liens, [{ libelle: 'Col X', href: 'col.html?id=col-x' }], 'édition 1961 non curée, col absent : pas de lien');
 });
 
 test('étape absente de l’édition curée : lien vers l’édition seule', () => {
   const l = P.liensExistants({ annee: 1975, etape: '99' });
-  assert.deepStrictEqual(l, [{ libelle: 'Édition 1975', href: '/edition.html?annee=1975' }]);
+  assert.deepStrictEqual(l, [{ libelle: 'Édition 1975', href: 'edition.html?annee=1975' }]);
 });
 
 test('page : chaque champ échappé, source et date de lecture affichées', () => {

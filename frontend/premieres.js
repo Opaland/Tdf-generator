@@ -25,6 +25,7 @@ if (typeof document !== 'undefined') {
     try {
       const d = await EF.api('/api/premieres');
       document.getElementById('premieres-frise').innerHTML = EFPremieres.html(d);
+      if (!d.entrees.length) throw Object.assign(new Error('frise vide'), { status: 404 });
       intro.textContent = `${d.entrees.length} premières, de ${d.entrees[0].annee} à ${d.entrees[d.entrees.length - 1].annee}. `
         + 'Chacune renvoie à la source lue qui l’affirme ; les textes sont les nôtres.';
     } catch (e) {

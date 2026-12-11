@@ -5102,7 +5102,7 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   curée a un Q-id ou la mention, toute URL est https et d'un hôte attendu,
   une valeur malformée est refusée, échappement ; captures Playwright
   1280 et 375 px avant/après.
-- [ ] 44.2 Frise des « premières fois », sourcée (issue #776).
+- [x] 44.2 Frise des « premières fois », sourcée (issue #776 ; PR à venir).
   Critères : `pipeline/data/premieres.json`, une entrée par « première »
   (année, étape si connue, titre et phrase rédigés par nous, jamais repris
   du Dico du Tour), chacune avec `source_url` https lue et une date de
