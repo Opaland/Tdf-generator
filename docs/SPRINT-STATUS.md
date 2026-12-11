@@ -5117,6 +5117,25 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   llms.txt à jour ; tests sur 1903, 1910, 1999 (place vacante) et une
   édition sans donnée ; captures 1280 et 375 px. Empilée sur 44.1 (#774).
 - [ ] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3).
+  Critères : `scripts/wikidata-victoires-pays.js` (réseau, deux requêtes)
+  écrit `pipeline/data/victoires_pays.json` : victoires d'étape (résultat
+  « stage winner », Q20882747) de chaque édition masculine, comptées par pays
+  et par décennie ; nationalité lue dans Wikidata — « pays pour le sport »
+  (P1532), sinon nationalité (P27), rang déprécié exclu, bornes de dates
+  (P580/P582) appliquées à l'année de l'étape — avec la date de lecture
+  (`generatedAt`) ; plusieurs pays possibles après ces règles : victoire
+  « nationalité ambiguë », listée nommément, jamais attribuée au hasard ;
+  contre-la-montre par équipes gagnés par une équipe comptés à part, par
+  décennie ; victoire déclarée déchue (rang déprécié ou cause de fin P1534)
+  et étape annulée ou neutralisée exclues et listées ; ex aequo : chaque
+  vainqueur compte ; garde `ecrireSansRegression` ; page publique
+  `victoires.html` (tableau pays × décennie et graphique des premiers pays),
+  servie par `GET /api/victoires-pays` et `data/victoires-pays.json`, sans
+  réseau à la construction, liée depuis l'accueil du site et la page
+  d'édition, sans toucher la barre de navigation (décision #693) ;
+  recoupement avec Wikipédia pour 3 pays, écarts écrits dans le fichier de
+  données et sur la page ; tests (TTT à part, ambiguïté, bornes de dates,
+  déchéance, échappement, garde de régression) ; captures 1280 et 375 px.
 
 Sprint 44-B, vues d'ensemble :
 - [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
