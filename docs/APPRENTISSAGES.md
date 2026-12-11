@@ -194,7 +194,7 @@ entrée : on la marque « absorbée par … ».
     (09/11/2026). L'audit a trouvé 5 faux négatifs sur 6 sondés : la note
     « non placé » nomme ce qui a été essayé (→ règle 21).
 
-31. **Un km se départage par des voisins sûrs, pas par le premier voisin
+33. **Un km se départage par des voisins sûrs, pas par le premier voisin
     placé** (11/12/2026). Pour trancher les désaccords de la double lecture
     de 1956, j'ai testé chaque km contre les voisins placés : la géographie
     donnait raison à l'agent pour Saint-Amans (98 contre 94). Mais le
