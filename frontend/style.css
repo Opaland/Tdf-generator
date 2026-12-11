@@ -565,3 +565,11 @@ ol.barres li { display: grid; grid-template-columns: minmax(6.5em, 10em) 1fr 3.5
 .barre-val { text-align: right; font-variant-numeric: tabular-nums; }
 table.decennies td.vide { color: var(--texte2); }
 table.decennies tfoot th { text-align: left; background: var(--ligne-total); }
+
+/* Frise des premières fois (issue #776) : année en marge, trait vertical. */
+ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
+.frise-entree { display: grid; grid-template-columns: 4em 1fr; gap: 12px; padding: 0 0 14px; }
+.frise-annee { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; padding-top: 2px; }
+.frise-corps { border-left: 3px solid var(--jaune); padding-left: 12px; }
+.frise-titre { font-size: var(--fs-lg); margin: 0 0 4px; }
+.frise-corps p { margin: 0 0 4px; }

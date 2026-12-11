@@ -54,6 +54,11 @@ licence, distincte du code qui les traite.
   (CC BY-SA 4.0, contributeurs de Wikipédia ; révision citée par lien dans
   le fichier et sur la page `victoires.html`).
 
+- **`pipeline/data/premieres.json`** : frise des « premières fois » du Tour
+  (issue #776). Titres et phrases rédigés par ÉtapeForge ; chaque entrée cite
+  par lien la source lue qui affirme la première (Wikipédia, CC BY-SA, pour
+  la plupart), sans en reprendre le texte.
+
 ## Autres données tierces (appelées à l'exécution)
 
 Géocodage/routage/altimétrie ne sont pas versionnés dans ce dépôt — ils sont

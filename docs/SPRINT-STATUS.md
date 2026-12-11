@@ -5102,7 +5102,20 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   curée a un Q-id ou la mention, toute URL est https et d'un hôte attendu,
   une valeur malformée est refusée, échappement ; captures Playwright
   1280 et 375 px avant/après.
-- [ ] 44.2 Frise des « premières fois », sourcée (issue #776).
+- [x] 44.2 Frise des « premières fois », sourcée (issue #776 ; PR #829).
+  Critères : `pipeline/data/premieres.json`, une entrée par « première »
+  (année, étape si connue, titre et phrase rédigés par nous, jamais repris
+  du Dico du Tour), chacune avec `source_url` https lue et une date de
+  lecture ; aucune entrée sans source (test) ; une « première » qu'aucune
+  source lue n'affirme n'entre pas, une source qui la nuance est dite dans
+  la phrase ; `pipeline/premieres.js` valide le fichier et ne garde que les
+  liens qui mènent à une page existante (édition curée de
+  `stage_itineraries.json`, étape présente dans cette édition, fiche de
+  col de `colsIndex`) — test sur chaque lien ; page publique
+  `premieres.html` (frise chronologique), servie par `GET /api/premieres`
+  et `data/premieres.json`, liée depuis l'accueil et la page Archives, sans
+  toucher la barre de navigation (#693) ; échappement de chaque champ ;
+  SCHEMA.md, llms.txt et NOTICE à jour ; captures 1280 et 375 px.
 - [x] 44.3 Palmarès sourcé, podium et maillots, Wikidata (issue #767 ; avec #688 ; PR #820).
   Critères : `scripts/wikidata-palmares.js` (une requête, réseau) écrit
   `pipeline/data/palmares.json` : par édition, son Q-id, puis vainqueur,

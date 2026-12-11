@@ -6,6 +6,7 @@
 
 const { editionIndex, editionPage, passagesIndex, colsIndex, YEAR_RE } = require('../../pipeline/editionPages');
 const { victoiresPays } = require('../../pipeline/victoiresPays');
+const { premieres } = require('../../pipeline/premieres');
 
 module.exports = function registerItineraries(app) {
   app.get('/api/itineraries', (req, res) => {
@@ -27,6 +28,12 @@ module.exports = function registerItineraries(app) {
     const v = victoiresPays();
     if (!v) return res.status(404).json({ error: 'données des victoires absentes' });
     res.json(v);
+  });
+  // Frise des premières fois (issue #776) : même vue que data/premieres.json.
+  app.get('/api/premieres', (req, res) => {
+    const p = premieres();
+    if (!p) return res.status(404).json({ error: 'frise absente' });
+    res.json(p);
   });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });

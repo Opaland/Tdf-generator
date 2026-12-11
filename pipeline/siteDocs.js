@@ -30,6 +30,12 @@ const FICHIERS = [
     cles: { racine: ['source', 'lu', 'decennies', 'pays', 'total', 'equipes', 'ambigues', 'exclues', 'recoupement'] },
   },
   {
+    nom: 'premieres.json', motif: /^premieres\.json$/,
+    role: 'Frise des « premières fois » du Tour, chacune avec la source lue qui l’affirme (texte rédigé par ÉtapeForge).',
+    champs: '`{ entrees: [{ id, annee, etape, titre, texte, source, lu, liens: [{ libelle, href }] }] }` — `source` : URL https de la source lue (Wikipédia surtout), `lu` : date de lecture ; `etape` : clé d’étape ou null ; `liens` : pages du site qui existent (édition curée, étape transcrite, fiche de col).',
+    cles: { racine: ['entrees'], element: ['id', 'annee', 'etape', 'titre', 'texte', 'source', 'lu', 'liens'] },
+  },
+  {
     nom: 'passages.json', motif: /^passages\.json$/,
     role: 'Index des lieux de passage du Tour (recherche « passé chez moi »).',
     champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon.',

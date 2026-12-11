@@ -23,6 +23,7 @@ const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
 const { victoiresPays } = require('../pipeline/victoiresPays');
+const { premieres } = require('../pipeline/premieres');
 // Tolérance de simplification des GPX publiés (issue #684), en mètres.
 const GPX_SIMPLIFIER_M = 10;
 
@@ -78,6 +79,7 @@ const TOKENS = [
   ['/col.html', 'col.html'],
   ['/methode.html', 'methode.html'],
   ['/victoires.html', 'victoires.html'],
+  ['/premieres.html', 'premieres.html'],
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];
@@ -253,6 +255,9 @@ function main() {
   // Victoires d'étape par pays (#777) : fichier versionné, sans réseau.
   const victoires = victoiresPays();
   if (victoires) writeJson('data/victoires-pays.json', victoires);
+  // Frise des premières fois (#776) : liens vérifiés contre les pages publiées.
+  const frise = premieres();
+  if (frise) writeJson('data/premieres.json', frise);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
   // Fiches de cols et frise (story 41.8).
@@ -381,6 +386,8 @@ function main() {
       <div class="d">Deux étapes superposées, métriques côte à côte</div></a>
     <a class="tile" href="archives.html"><div class="t">Archives 1903→</div>
       <div class="d">Distances officielles et reconstituées, sources de chaque édition</div></a>
+    <a class="tile" href="premieres.html"><div class="t">Les premières fois</div>
+      <div class="d">Premiers cols, premier maillot jaune, premières arrivées en altitude — chacune sourcée</div></a>
     <a class="tile" href="victoires.html"><div class="t">Victoires d'étape par pays</div>
       <div class="d">Chaque pays, décennie par décennie, depuis 1903 — Wikidata recoupé avec Wikipédia</div></a>
   </div>
