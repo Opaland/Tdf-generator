@@ -241,7 +241,7 @@
        "label": "Emptinne",
        "km": 170,
        "kind": "ville",
-       "note": "2?? m imprimés ; aucun km propre : colonne à 0,5 km de la graduation 170 (mesuré ≈ 169,5) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée, seuil inclusif) ; non placé : km approché (règle 4)",
+       "note": "2?? m imprimés ; aucun km propre : colonne à 0,5 km de la graduation 170 (mesuré ≈ 169,5) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée, seuil inclusif)",
        "lat": 50.32539,
        "lon": 5.12125,
        "how": "nominatim",
@@ -473,18 +473,21 @@
        "label": "Overijse",
        "km": 86,
        "kind": "ville",
-       "note": "110 m imprimés ; imprimé « OVERYSCHE » (Overijse)",
-       "lat": 50.76805,
-       "lon": 4.55716,
-       "how": "nominatim",
+       "note": "110 m imprimés ; imprimé « OVERYSCHE » (Overijse) ; placé au passage de la N 4 à Jezus-Eik (Overijse, Nominatim) : le village d'Overijse, à l'écart de la route de Bruxelles, mettait Auderghem à 10,7 km pour 4 (audit Mireille)",
+       "lat": 50.7932,
+       "lon": 4.484,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
        "label": "Auderghem",
        "km": 90,
        "kind": "ville",
-       "note": "65 m imprimés ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,4) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : seul « Auderghem - Oudergem » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (10,7 km de Overijse pour 4 ; 9,7 km de Anderlecht pour 16, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "65 m imprimés ; aucun km propre : colonne sur la graduation 90 (mesuré ≈ 90,4) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée)",
+       "lat": 50.8084,
+       "lon": 4.43833,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Bruxelles",
@@ -554,8 +557,10 @@
        "label": "Lierde-Sainte-Marie",
        "km": 138,
        "kind": "ville",
-       "note": "35 m imprimés ; imprimé « LIERDE-STE-MARIE » ; non placé : seul « Sint-Martens-Lierde Holderbeke » (highway/bus_stop) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (10,5 km de Voorde pour 7 ; 2,5 km de Nederbrakel pour 6, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "35 m imprimés ; imprimé « LIERDE-STE-MARIE » ; Sint-Maria-Lierde (Nominatim), 6,9 km pour 7 et 6,1 pour 6 (audit Mireille : le motif citait Sint-Martens-Lierde)",
+       "lat": 50.8212,
+       "lon": 3.8469,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Nederbrakel",
@@ -571,8 +576,10 @@
        "label": "Mont de la Houppe",
        "km": 150,
        "kind": "côte",
-       "note": "1?1 m imprimés ; aucun km propre : colonne sur la graduation 150 (mesuré ≈ 150,3) ; altitude peu lisible ; aucune catégorie lisible ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 11/12, libellé, nom sans article et variantes proches déjà placées dans le fichier)",
-       "confidence": "non-place"
+       "note": "1?1 m imprimés ; aucun km propre : colonne sur la graduation 150 (mesuré ≈ 150,3) ; altitude peu lisible ; aucune catégorie lisible ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; sommet « La Houppe - Hoppeberg » (Nominatim, natural=peak), 5,7 km de son voisin pour 6 et 7,6 pour 8 (audit Mireille : faux négatif)",
+       "lat": 50.767,
+       "lon": 3.7062,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Renaix",
@@ -655,18 +662,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 194.3,
+      "routed_km": 195.7,
       "profile_km": 184,
-      "delta_pct": 5.6,
+      "delta_pct": 6.3,
       "tolerance_pct": 5,
       "coverage_pct": 85,
       "car_legs": 0,
-      "legs": 20,
-      "suspect_legs": 2,
+      "legs": 23,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,6 % à vélo ; en voiture 266 km) : Overijse → Anderlecht, 23,3 km routés pour 20, traverse Bruxelles sans point placé (Auderghem et Bruxelles non placés) ; Jemeppe et Faimes non placés au départ de Liège ; « Waremme » relu Hannut le 11/12 (l'étape était à +10,9 %) ; 85 % de l'étape mesurable. Départ vraisemblablement fictif : Hannut (km 33) est à 35,1 km à vol d'oiseau de Liège, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Hors tolérance (+6,3 % à vélo ; en voiture 266 km avant le déplacement d'Overijse) : Overijse placé au passage de la N 4 (Jezus-Eik) le 11/12, Auderghem placé ; Bruxelles reste non placé ; Jemeppe et Faimes non placés au départ de Liège ; « Waremme » relu Hannut le 11/12 (l'étape était à +10,9 %) ; 85 % de l'étape mesurable. Départ vraisemblablement fictif : Hannut (km 33) est à 35,1 km à vol d'oiseau de Liège, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_03.jpg",
@@ -2609,8 +2616,10 @@
        "label": "Bourg-sur-Gironde",
        "km": 176,
        "kind": "ville",
-       "note": "16 m imprimés ; imprimé « BOURG-SUR-GIRONDE » ; non placé : seul « Route des Cotes de Bourg » (highway/secondary) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (4,0 km de Villeneuve pour 8 ; 13,8 km de Saint-André-de-Cubzac pour 9, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "16 m imprimés ; imprimé « BOURG-SUR-GIRONDE » ; commune de Bourg (Nominatim), 7,3 km pour 8 et 10,3 pour 9 : tronçon suivant plus long que le profil, noté ; un lieu qui existe se place (règle 21, audit Mireille)",
+       "lat": 45.0395,
+       "lon": -0.5596,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Perpignan",
@@ -2684,14 +2693,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 195.5,
+      "routed_km": 196.1,
       "profile_km": 192,
-      "delta_pct": 1.8,
+      "delta_pct": 2.1,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 2,
+      "legs": 18,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 1
      }
@@ -2900,9 +2909,9 @@
       },
       {
        "label": "Bidache",
-       "km": 170,
+       "km": 173,
        "kind": "ville",
-       "note": "20 m imprimés ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 170,5) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée)",
+       "note": "20 m imprimés ; km 173 imprimé sous sa colonne (relu au zoom ×8, et lu par les deux lectures de Claude ; d'abord pris pour la graduation 170, audit Mireille)",
        "lat": 43.48399,
        "lon": -1.14089,
        "how": "commune-ign",
@@ -2910,9 +2919,9 @@
       },
       {
        "label": "Bardos",
-       "km": 173,
+       "km": 177,
        "kind": "ville",
-       "note": "154 m imprimés ; tronçon plus long que le profil depuis Bidache : 5,2 km à vol d'oiseau pour 3, les deux points à leur mairie ou à leur bourg ; cause non établie (km imprimé de l'éditeur, ou passage hors du bourg), à reprendre (règle 11, #823)",
+       "note": "154 m imprimés ; km 177 imprimé sous sa colonne (relu au zoom ×8, et lu par les deux lectures de Claude ; d'abord 173, la série était décalée d'un cran)",
        "lat": 43.47522,
        "lon": -1.20378,
        "how": "commune-ign",
@@ -2920,12 +2929,10 @@
       },
       {
        "label": "Carrefour N 636-D 10",
-       "km": 177,
+       "km": 179,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N. 636 D. 10 » (un signe en exposant peu lisible sur le D) ; point de 1964/17",
-       "lat": 43.46236,
-       "lon": -1.24656,
-       "how": "adoption"
+       "note": "imprimé « CARREFOUR N. 636 D. 10 » ; aucun km lisible sous sa colonne (entre le 177 de Bardos et la graduation 180 ; mesuré ≈ 179) ; non placé : km approché (règle 4) ; l'adoption du point de 1964/17 est retirée",
+       "confidence": "non-place"
       },
       {
        "label": "Carrefour N 636-D 123",
@@ -2976,8 +2983,8 @@
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 14,
-      "suspect_legs": 1,
+      "legs": 13,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -3221,7 +3228,7 @@
        "label": "Arras",
        "km": 174,
        "kind": "ville",
-       "note": "435 m imprimés ; nom peu lisible (lu « ARRAS ») ; km peu lisible (lu 176 ou 174), colonne mesurée ≈ 174,2 ; altitude peu lisible ; altitude imprimée peu lisible (lue 435 ; 602 par une lecture de Claude) pour 686 m au MNT : relecture de la cote à faire (règle 14)",
+       "note": "6?0 m imprimés ; nom peu lisible (lu « ARRAS ») ; km peu lisible (lu 176 ou 174), colonne mesurée ≈ 174,2 ; altitude peu lisible ; cote relue au zoom ×10 : « 6?0 m » (lue 435 d'abord ; 602 par une lecture de Claude), 686 m au MNT, écart sous 100 m (règle 14)",
        "lat": 42.99193,
        "lon": -0.12668,
        "how": "nominatim",
@@ -3933,22 +3940,22 @@
        "confidence": "ok"
       },
       {
-       "label": "Pompertuzat",
+       "label": "Montaudran",
        "km": 6,
        "kind": "ville",
-       "note": "150 m imprimés ; nom très peu lisible (lu « ?OMPERTUZAT ») ; « 241 m. » (sans nom) imprimé vers le km 10, sans km",
-       "lat": 43.48925,
-       "lon": 1.51441,
-       "how": "commune-ign",
+       "note": "150 m imprimés ; imprimé « ?ON?A?D?AN » (lu « Pompertuzat » d'abord) : Montaudran, lu par une des deux lectures de Claude (l'autre : « FONSEGRIVES »), relu au zoom ×9",
+       "lat": 43.57362,
+       "lon": 1.48862,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
-       "label": "Préserville",
+       "label": "Vallesvilles",
        "km": 17,
        "kind": "ville",
-       "note": "215 m imprimés ; nom peu lisible (lu « PRESERVILLE »)",
-       "lat": 43.5227,
-       "lon": 1.6249,
+       "note": "215 m imprimés ; imprimé « ?ALLESVILLES » (lu « Préserville » d'abord) : Vallesvilles, lu par les deux lectures de Claude, relu au zoom ×9",
+       "lat": 43.59227,
+       "lon": 1.6445,
        "how": "commune-ign",
        "confidence": "ok"
       },
@@ -3956,53 +3963,68 @@
        "label": "Saussens",
        "km": 24,
        "kind": "ville",
-       "note": "247 m imprimés ; nom peu lisible (lu « SAUSSENS ») ; non placé : seul « Saussens » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (10,6 km de Préserville pour 7 ; 7,0 km de Caraman pour 13, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "247 m imprimés ; nom peu lisible (lu « SAUSSENS »)",
+       "lat": 43.58758,
+       "lon": 1.72181,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
-       "label": "Les Quatre Coins",
+       "label": "Les Quatre Chemins",
        "km": 27,
        "kind": "lieu-dit",
-       "note": "210 m imprimés ; nom peu lisible (lu « LES QUATRE COINS ») ; limite Haute-Garonne / Tarn ≈ 30 ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 11/12, libellé, nom sans article et variantes proches déjà placées dans le fichier)",
+       "note": "210 m imprimés ; imprimé « LES QUATRE CHEM… » (lu « Les Quatre Coins » d'abord), lu par les deux lectures de Claude ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
-       "label": "Caraman",
+       "label": "Cambon",
        "km": 37,
        "kind": "ville",
-       "note": "185 m imprimés ; nom peu lisible (lu « CARAM… ») ; « 185 m » imprimés pour 296 m au MNT au village : cote à relire (« 285 » ?) avant de trancher (règle 14)",
-       "lat": 43.53002,
-       "lon": 1.75731,
-       "how": "commune-ign",
+       "note": "185 m imprimés ; imprimé « C?B?N » (lu « Caraman » d'abord, mais Caraman est en Haute-Garonne et la limite du Tarn est imprimée au km 30) : Cambon, une des deux lectures de Claude (l'autre : « CUQ »), relu au zoom ×9",
+       "lat": 43.59055,
+       "lon": 1.84912,
+       "how": "commune-ign-prefixe",
        "confidence": "ok"
       },
       {
        "label": "Puylaurens",
        "km": 48,
        "kind": "ville",
-       "note": "253 m imprimés ; nom peu lisible ; altitude peu lisible ; non placé : seul « Puylaurens » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (21,2 km de Caraman pour 11 ; 39,7 km de Saint-Amans-Soult pour 50, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "253 m imprimés ; nom peu lisible ; altitude peu lisible",
+       "lat": 43.57261,
+       "lon": 2.0134,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Soual",
        "km": 57,
        "kind": "ville",
-       "note": "178 m imprimés ; non placé : seul « Soual » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (28,9 km de Caraman pour 20 ; 31,3 km de Saint-Amans-Soult pour 41, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "178 m imprimés",
+       "lat": 43.5545,
+       "lon": 2.11488,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Viviers-lès-Montagnes",
        "km": 62,
        "kind": "ville",
-       "note": "179 m imprimés ; imprimé « VIVIERS-LES-MONTAGNES » ; non placé : seul « Viviers-lès-Montagnes » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (33,8 km de Caraman pour 25 ; 26,7 km de Saint-Amans-Soult pour 36, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "179 m imprimés ; imprimé « VIVIERS-LES-MONTAGNES »",
+       "lat": 43.5546,
+       "lon": 2.17475,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Labruguière",
        "km": 70,
        "kind": "ville",
-       "note": "165 m imprimés ; imprimé « LABRUGUIERE » ; aucun km propre : colonne sur la graduation 70 (mesuré ≈ 70) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : seul « Labruguière » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (40,8 km de Caraman pour 33 ; 19,4 km de Saint-Amans-Soult pour 28, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "165 m imprimés ; imprimé « LABRUGUIERE » ; aucun km propre : colonne sur la graduation 70 (mesuré ≈ 70) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée)",
+       "lat": 43.5403,
+       "lon": 2.26342,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Alby",
@@ -4020,9 +4042,9 @@
       },
       {
        "label": "Saint-Amans-Soult",
-       "km": 98,
+       "km": 94,
        "kind": "ville",
-       "note": "274 m imprimés ; imprimé « St-AMANS » ; km peu lisible (97 à 99), colonne mesurée ≈ 97,5 ; altitude peu lisible ; Saint-Amans-Soult, sur l'ancienne N 112 de Mazamet à Saint-Pons (Nominatim) : le géocodeur avait pris le centre de Saint-Amans-Valtoret (règle 6, audit Mireille)",
+       "note": "274 m imprimés ; imprimé « St-AMANS » ; km 94 imprimé sous sa colonne (relu au zoom ×8, lu aussi par les deux lectures de Claude ; d'abord lu 97 à 99, audit Mireille) ; altitude peu lisible ; Saint-Amans-Soult, sur l'ancienne N 112 de Mazamet à Saint-Pons (Nominatim) : le géocodeur avait pris le centre de Saint-Amans-Valtoret (règle 6, audit Mireille)",
        "lat": 43.478,
        "lon": 2.48869,
        "how": "nominatim-manuel"
@@ -4041,14 +4063,14 @@
        "label": "Col de Fenille",
        "km": 107,
        "kind": "col",
-       "note": "380 m imprimés ; nom peu lisible (lu « COL DE FENILLE ») ; km peu lisible, colonne au sommet ≈ 107 ; limite Tarn / Hérault ≈ 105 ; altitude peu lisible ; non placé : seul « Col de la Fénille » (mountain_pass/yes) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (7,5 km de Lacabarède pour 4 ; 7,2 km de Saint-Pons pour 8, à vol d'oiseau)",
+       "note": "380 m imprimés ; nom peu lisible (lu « COL DE FENILLE ») ; km peu lisible, colonne au sommet ≈ 107 ; limite Tarn / Hérault ≈ 105 ; altitude peu lisible ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
        "label": "Courniou",
        "km": 110,
        "kind": "ville",
-       "note": "351 m imprimés ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 109,5) ; altitude peu lisible ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : seul « Courniou » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (10,6 km de Lacabarède pour 7 ; 4,2 km de Saint-Pons pour 5, à vol d'oiseau)",
+       "note": "351 m imprimés ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 109,5) ; altitude peu lisible ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -4183,7 +4205,7 @@
        "label": "Bel-Air",
        "km": 218,
        "kind": "lieu-dit",
-       "note": "nom peu lisible (lu « BEL-AIR ») ; non placé : seul « Bel-Air » (place/hamlet) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (6,1 km de Saint-Paul-et-Valmalle pour 6 ; 7,0 km de Celleneuve pour 6, à vol d'oiseau)",
+       "note": "nom peu lisible (lu « BEL-AIR ») ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -4208,16 +4230,16 @@
       }
      ],
      "route_check": {
-      "routed_km": 235.7,
+      "routed_km": 232.1,
       "profile_km": 225,
-      "delta_pct": 4.7,
+      "delta_pct": 3.1,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 16,
-      "suspect_legs": 2,
+      "legs": 21,
+      "suspect_legs": 3,
       "backtracks": 0,
-      "backtracks_uncertain": 0
+      "backtracks_uncertain": 1
      },
      "note": "Départ vraisemblablement fictif : Pompertuzat (km 6) est à 14 km à vol d'oiseau de Toulouse, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
     },
@@ -5609,7 +5631,7 @@
        "label": "Le Gachet",
        "km": 15,
        "kind": "lieu-dit",
-       "note": "748 m imprimés ; « 674 m. » (sans nom) imprimé à ≈ 12,5, le « 14 » imprimé au plus près de sa colonne ; « 770 m. » (sans nom) à ≈ 16, sans km ; non placé : seul « Route de la Gachet » (highway/secondary) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (5,1 km de Grand-Quartier pour 7 ; 2,1 km de Saint-Christo pour 3, à vol d'oiseau)",
+       "note": "748 m imprimés ; « 674 m. » (sans nom) imprimé à ≈ 12,5, le « 14 » imprimé au plus près de sa colonne ; « 770 m. » (sans nom) à ≈ 16, sans km ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5633,7 +5655,7 @@
        "label": "L'Aubépine",
        "km": 26,
        "kind": "lieu-dit",
-       "note": "829 m imprimés ; imprimé « L'AUBEPINE » ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 11/12, libellé, nom sans article et variantes proches déjà placées dans le fichier)",
+       "note": "829 m imprimés ; imprimé « L'AUBEPINE » ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5674,28 +5696,26 @@
       },
       {
        "label": "Bellevue",
-       "km": 44,
+       "km": 41,
        "kind": "lieu-dit",
-       "note": "355 m imprimés ; colonne mesurée ≈ 41 contre les graduations (écart du dessin, voir Doutes) ; hameau de Bellevue (Nominatim, recherche bornée), 360 m au MNT pour 355 imprimés",
-       "lat": 45.58884,
-       "lon": 4.66559,
-       "how": "nominatim-manuel"
+       "note": "355 m imprimés ; aucun km imprimé (colonne mesurée ≈ 41 contre les graduations) ; le 44 imprimé est sous Saint-Andéol (audit Mireille) ; non placé : km approché (règle 4)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Andéol",
-       "km": 46,
+       "km": 44,
        "kind": "ville",
-       "note": "imprimé « SAINT-ANDEOL » ; colonne mesurée ≈ 43,5 ; Saint-Andéol-le-Château (Nominatim, recherche bornée), 313 m au MNT",
+       "note": "imprimé « SAINT-ANDEOL » ; km 44 imprimé sous sa colonne (mesurée ≈ 43,5), lu aussi par les deux lectures de Claude ; Saint-Andéol-le-Château (Nominatim, recherche bornée), 313 m au MNT",
        "lat": 45.58428,
        "lon": 4.69585,
        "how": "nominatim-manuel"
       },
       {
        "label": "La Pyramide",
-       "km": 47,
+       "km": 46,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (mesuré ≈ 46,8) ; non placé : km approché (règle 4)"
+       "note": "km 46 imprimé sous sa colonne (mesurée ≈ 46,8), lu aussi par les deux lectures de Claude (audit Mireille) ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "confidence": "non-place"
       },
       {
        "label": "Pont-de-Givors",
@@ -5708,7 +5728,7 @@
        "label": "Flévieu",
        "km": 54,
        "kind": "lieu-dit",
-       "note": "imprimé « FLEVIEU » ; non placé : seul « Route de Flevieu » (highway/tertiary) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (6,9 km de Saint-Andéol pour 8 ; 11,4 km de Feyzin pour 8, à vol d'oiseau)",
+       "note": "imprimé « FLEVIEU » ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5725,7 +5745,7 @@
        "label": "Ouest de Saint-Fons",
        "km": 68,
        "kind": "lieu-dit",
-       "note": "204 m imprimés ; imprimé « OUEST de SAINT-FONS » ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 11/12, libellé, nom sans article et variantes proches déjà placées dans le fichier)",
+       "note": "204 m imprimés ; imprimé « OUEST de SAINT-FONS » ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5746,7 +5766,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 8,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -5908,10 +5928,13 @@
       },
       {
        "label": "Crémeaux",
-       "km": 84,
+       "km": 88,
        "kind": "ville",
-       "note": "imprimé « CREMEAUX » ; km peu lisible (84 ou 86 ; colonne mesurée ≈ 84,4) ; non placé : seul « Cremeaux » (boundary/administrative) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (10,7 km de Saint-Germain-Laval pour 6 ; 6,4 km de Saint-Just-en-Chevalet pour 12, à vol d'oiseau)",
-       "confidence": "non-place"
+       "note": "imprimé « CREMEAUX » ; km peu lisible (84 ou 86 ; colonne mesurée ≈ 84,4) ; km 88 lu par les deux lectures de Claude (l'agent hésitait entre 84 et 86) : à 88, Crémeaux tient entre ses voisins (audit Mireille)",
+       "lat": 45.90778,
+       "lon": 3.92809,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Just-en-Chevalet",
@@ -6088,18 +6111,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 239.9,
+      "routed_km": 246.6,
       "profile_km": 231,
-      "delta_pct": 3.8,
+      "delta_pct": 6.8,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 23,
-      "suspect_legs": 0,
+      "legs": 24,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Craponne (km 6) est à 8,6 km à vol d'oiseau de Lyon, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Hors tolérance (+6,8 % à vélo ; +3,8 % avant le placement de Crémeaux, au km 88 lu par les deux lectures de Claude) : Crémeaux → Saint-Just-en-Chevalet, 12,2 km routés pour 8 (6,4 à vol d'oiseau), et Saint-Priest-la-Prugne → L'Ardoisière, 34,6 km routés pour 28 ; cause non établie ; 97 % de l'étape mesurable. Départ vraisemblablement fictif : Craponne (km 6) est à 8,6 km à vol d'oiseau de Lyon, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
     },
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_22.jpg",
