@@ -410,6 +410,15 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 10/12 : **1956, tentative 1/10, non verte**. ledicodutour.com
+      répond de nouveau (#802 fermée). 23 profils transcrits (689 noms),
+      400 placés, contrôle BRouter sans tronçon en voiture : 13 étapes dans
+      la tolérance, 8 hors tolérance, 4a et 22 non contrôlables. Branche
+      `claude/edition-1956`, sans PR. L'audit Mireille donne 7 groupes de
+      corrections bloquantes (#823), repris le 11/12 en tentative 2/10.
+      Double lecture de Claude arrêtée : la limite d'usage de la console
+      est atteinte jusqu'au 01/01/2027 (#759). Pas de lot de reprise ce
+      jour-là.
     - État au 09/12 : **1956 non commencée**, ledicodutour.com répond
       toujours 403 (issue #802, en attente de Cédric). Lot de reprise du
       jour : les 17 Tournants placés dans dix étapes de 1976 à 1991 et
