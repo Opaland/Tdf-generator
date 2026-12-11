@@ -5116,7 +5116,7 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   `edition.html` affiche « Palmarès » avec sa source ; SCHEMA.md et
   llms.txt à jour ; tests sur 1903, 1910, 1999 (place vacante) et une
   édition sans donnée ; captures 1280 et 375 px. Empilée sur 44.1 (#774).
-- [ ] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3).
+- [x] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3 ; PR #828).
   Critères : `scripts/wikidata-victoires-pays.js` (réseau, deux requêtes)
   écrit `pipeline/data/victoires_pays.json` : victoires d'étape (résultat
   « stage winner », Q20882747) de chaque édition masculine, comptées par pays
