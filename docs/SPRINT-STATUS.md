@@ -5122,19 +5122,20 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   « stage winner », Q20882747) de chaque édition masculine, comptées par pays
   et par décennie ; nationalité lue dans Wikidata — « pays pour le sport »
   (P1532), sinon nationalité (P27), rang déprécié exclu, bornes de dates
-  (P580/P582) appliquées à l'année de l'étape — avec la date de lecture
+  (P580/P582) comparées à la date de l'étape, P585, sinon le 1er juillet — avec la date de lecture
   (`generatedAt`) ; plusieurs pays possibles après ces règles : victoire
   « nationalité ambiguë », listée nommément, jamais attribuée au hasard ;
   contre-la-montre par équipes gagnés par une équipe comptés à part, par
   décennie ; victoire déclarée déchue (rang déprécié ou cause de fin P1534)
   et étape annulée ou neutralisée exclues et listées ; ex aequo : chaque
-  vainqueur compte ; garde `ecrireSansRegression` ; page publique
+  vainqueur compte ; garde `ecrireSansRecul` (jamais moins de 90 % des victoires en place) ; page publique
   `victoires.html` (tableau pays × décennie et graphique des premiers pays),
   servie par `GET /api/victoires-pays` et `data/victoires-pays.json`, sans
   réseau à la construction, liée depuis l'accueil du site et la page
   d'édition, sans toucher la barre de navigation (décision #693) ;
-  recoupement avec Wikipédia pour 3 pays, écarts écrits dans le fichier de
-  données et sur la page ; tests (TTT à part, ambiguïté, bornes de dates,
+  recoupement avec Wikipédia pour 4 pays (France, Belgique, Pays-Bas,
+  Luxembourg), écarts écrits par année avec leur cause vraisemblable, dans
+  le fichier de données et sur la page ; tests (TTT à part, ambiguïté, bornes de dates,
   déchéance, échappement, garde de régression) ; captures 1280 et 375 px.
 
 Sprint 44-B, vues d'ensemble :

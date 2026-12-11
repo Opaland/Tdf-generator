@@ -6,8 +6,9 @@
 //
 // Règles (écrites aussi dans `_notes`) :
 // - nationalité : « pays pour le sport » (P1532), sinon nationalité (P27) ;
-//   rang déprécié exclu ; une déclaration bornée (P580/P582) ne vaut que pour
-//   les années qu'elle couvre ; le rang préféré l'emporte ; plusieurs pays
+//   rang déprécié exclu ; une déclaration bornée (P580/P582) ne vaut qu'aux
+//   dates qu'elle couvre, comparées à la date de l'étape (P585, sinon le
+//   1er juillet) ; le rang préféré l'emporte ; plusieurs pays
 //   restants : victoire « ambiguë », listée nommément, jamais attribuée ;
 // - Royaume des Pays-Bas (Q29999) compté avec les Pays-Bas (Q55) : deux
 //   éléments Wikidata pour le même pays sportif ;
@@ -36,7 +37,7 @@ const PAGE_WP = 'Tour_de_France_records_and_statistics';
 // Pays recoupés : code du tableau Wikipédia → Q-id Wikidata.
 const RECOUPES = [['FRA', 'Q142'], ['BEL', 'Q31'], ['NED', 'Q55'], ['LUX', 'Q32']];
 
-const ETAPES = `SELECT ?l ?s ?sl ?w ?wfr ?wen ?hum ?ttt ?rk ?cause WHERE {
+const ETAPES = `SELECT ?l ?s ?sl ?d ?w ?wfr ?wen ?hum ?ttt ?tp ?rk ?cause WHERE {
   ?ed wdt:P31 wd:Q33881; rdfs:label ?l .
   FILTER(LANG(?l) = "en" && REGEX(?l, "^[0-9]{4} Tour de France$"))
   ?s wdt:P361 ?ed; p:P1346 ?st . ?st ps:P1346 ?w; pq:P2501 wd:Q20882747; wikibase:rank ?rk .
@@ -46,6 +47,8 @@ const ETAPES = `SELECT ?l ?s ?sl ?w ?wfr ?wen ?hum ?ttt ?rk ?cause WHERE {
   OPTIONAL { ?w rdfs:label ?wen FILTER(LANG(?wen) = "en") }
   OPTIONAL { ?w wdt:P31 wd:Q5 . BIND(1 AS ?hum) }
   OPTIONAL { ?s wdt:P31 wd:Q2348250 . BIND(1 AS ?ttt) }
+  OPTIONAL { ?s wdt:P585 ?d }
+  OPTIONAL { ?w wdt:P17 ?tp }
 }`;
 
 const nationalites = (P) => `SELECT ?w ?c ?cfr ?rk ?deb ?fin WHERE {
@@ -68,6 +71,15 @@ function libelleEtape(label, annee) {
   return l.replace(/[^\p{L}\d .'’-]/gu, '').slice(0, 40) || 'étape';
 }
 
+/** Date Wikidata → « AAAA-MM-JJ » ; null si absente ou illisible. Une borne
+ * de fin au 1er janvier est une date à l'année près (Wikidata la range au
+ * 1er janvier) : elle vaut jusqu'au 31 décembre de cette année. */
+function jour(v, fin = false) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(v || '');
+  if (!m || m[1] < '1800') return null;
+  return fin && m[2] === '01' && m[3] === '01' ? `${m[1]}-12-31` : m[0];
+}
+
 /** Lignes des deux requêtes de nationalité → { coureur: [{ prop, c, nom, rk, deb, fin }] }. */
 function indexNationalites(parProp) {
   const out = {};
@@ -78,7 +90,7 @@ function indexNationalites(parProp) {
       const c = alias ? alias[0] : id(val(b, 'c'));
       if (!QID.test(w || '') || !QID.test(c || '')) continue;
       const e = { prop, c, nom: alias ? alias[1] : (val(b, 'cfr') || '').trim(), rk: (val(b, 'rk') || '').split('#')[1] || '',
-        deb: Number((val(b, 'deb') || '').slice(0, 4)) || null, fin: Number((val(b, 'fin') || '').slice(0, 4)) || null };
+        deb: jour(val(b, 'deb')), fin: jour(val(b, 'fin'), true) };
       const l = out[w] || (out[w] = []);
       if (!l.some((x) => JSON.stringify(x) === JSON.stringify(e))) l.push(e);
     }
@@ -86,11 +98,12 @@ function indexNationalites(parProp) {
   return out;
 }
 
-/** Pays d'un coureur l'année `annee` : { c, nom } | { ambigu: [{ c, nom }] } | null. */
-function paysDe(decl, annee) {
+/** Pays d'un coureur le jour `quand` (« AAAA-MM-JJ ») : { c, nom } |
+ * { ambigu: [{ c, nom }] } | null. */
+function paysDe(decl, quand) {
   for (const prop of ['P1532', 'P27']) {
     let a = (decl || []).filter((x) => x.prop === prop && x.rk !== 'DeprecatedRank');
-    a = a.filter((x) => (!x.deb || x.deb <= annee) && (!x.fin || x.fin >= annee));
+    a = a.filter((x) => (!x.deb || x.deb <= quand) && (!x.fin || x.fin >= quand));
     if (!a.length) continue;
     const pref = a.filter((x) => x.rk === 'PreferredRank');
     if (pref.length) a = pref;
@@ -103,7 +116,7 @@ function paysDe(decl, annee) {
 /** Lignes SPARQL → { pays, equipes, ambigues, exclues, rejets }. */
 function versVictoires(etapes, decl) {
   const pays = {};
-  const equipes = { annees: {} };
+  const equipes = { annees: {}, pays: {} };
   const ambigues = [];
   const exclues = [];
   const rejets = [];
@@ -115,7 +128,9 @@ function versVictoires(etapes, decl) {
     const s = id(val(b, 's'));
     const w = id(val(b, 'w'));
     if (!annee || !QID.test(s || '') || !QID.test(w || '')) continue;
-    const cle = `${s}/${w}`;
+    // Une ligne normale et une ligne dépréciée pour le même couple : les deux
+    // sont gardées (l'une compte, l'autre est listée), sans dépendre de l'ordre.
+    const cle = `${s}/${w}/${(val(b, 'rk') || '').endsWith('DeprecatedRank') || !!val(b, 'cause')}`;
     if (vus.has(cle)) continue;
     vus.add(cle);
     const etape = libelleEtape(val(b, 'sl'), annee);
@@ -126,13 +141,19 @@ function versVictoires(etapes, decl) {
       continue;
     }
     if (!val(b, 'hum')) {
-      if (val(b, 'ttt')) plus(equipes.annees, annee);
+      if (val(b, 'ttt')) {
+        plus(equipes.annees, annee);
+        // Pays de l'équipe (P17), pour la seule cause des écarts de recoupement.
+        const tp = id(val(b, 'tp'));
+        if (QID.test(tp || '')) plus(equipes.pays[ALIAS[tp] ? ALIAS[tp][0] : tp] || (equipes.pays[ALIAS[tp] ? ALIAS[tp][0] : tp] = {}), annee);
+      }
       else exclues.push({ annee, etape, motif: 'sans-vainqueur', coureur: null });
       continue;
     }
     // Sans libellé (élément vidé de ses noms dans Wikidata) : la victoire
     // compte pour son pays, le nom n'est simplement pas affichable.
-    const p = paysDe(decl[w], annee);
+    // Date de l'étape (P585) ; à défaut le 1er juillet, cœur de chaque Tour.
+    const p = paysDe(decl[w], jour(val(b, 'd')) || `${annee}-07-01`);
     if (!p) { rejets.push(`${annee} ${etape} : ${nom || w} sans nationalité dans Wikidata`); continue; }
     if (p.ambigu && !coureur) { rejets.push(`${annee} ${etape} : ${w} sans nom et de nationalité ambiguë`); continue; }
     if (p.ambigu) {
@@ -178,7 +199,7 @@ function lireTableauWikipedia(wikitext) {
 function causeEcart(qid, annee, ecart, v) {
   const n = (l) => l.filter((x) => x.annee === annee).length;
   if (ecart > 0 && ecart <= n(v.ambigues.filter((x) => x.pays.some((p) => p.qid === qid)))) return 'ambigue';
-  if (ecart > 0 && ecart <= ((v.equipes.annees || {})[annee] || 0)) return 'clm-equipes';
+  if (ecart > 0 && ecart <= (((v.equipes.pays || {})[qid] || {})[annee] || 0)) return 'clm-equipes';
   if (ecart < 0 && -ecart <= v.exAequo.filter((e) => e.annee === annee)
     .reduce((t, e) => t + Math.max(0, e.vainqueurs.filter((x) => x.pays === qid).length - 1), 0)) return 'ex-aequo';
   return null;
@@ -239,17 +260,20 @@ async function main() {
   const doc = {
     _notes: "Victoires d'étape par pays et par année (issue #777), lues dans Wikidata (CC0) par scripts/wikidata-victoires-pays.js. "
       + 'Nationalité : « pays pour le sport » (P1532), sinon nationalité (P27), à la date de lecture ; rang déprécié exclu ; '
-      + "déclaration bornée (P580/P582) valable pour les années couvertes ; rang préféré prioritaire ; plusieurs pays restants : "
+      + "déclaration bornée (P580/P582) valable aux dates couvertes, comparées à la date de l’étape (P585, sinon le 1er juillet) ; rang préféré prioritaire ; plusieurs pays restants : "
       + 'victoire listée dans `ambigues`, jamais attribuée. Royaume des Pays-Bas (Q29999) compté avec les Pays-Bas (Q55). '
       + 'Contre-la-montre par équipes gagnés par une équipe : `equipes`, à part. Victoire déchue (rang déprécié ou cause de fin P1534) '
       + 'et étape annulée ou neutralisée : `exclues`. Ex aequo : chaque vainqueur compte. '
       + '`ex_aequo` : étapes à plusieurs vainqueurs comptés. `recoupement` : tableau « Stage wins per country » de la Wikipédia anglaise (CC BY-SA), années où les deux sources diffèrent, avec la cause vraisemblable tirée de ces seules données '
-      + '(ambigue, clm-equipes : contre-la-montre par équipes que Wikipédia attribue vraisemblablement au pays de l’équipe, ex-aequo), null si aucune.',
+      + '(ambigue, clm-equipes : contre-la-montre par équipes gagné cette année-là par une équipe de ce pays (P17 dans `equipes.pays`), que Wikipédia attribue vraisemblablement au pays de l’équipe, ex-aequo), null si aucune.',
     source: 'Wikidata (CC0), query.wikidata.org',
     generatedAt: date,
     pays: Object.fromEntries(Object.entries(v.pays).sort(([a], [b]) => a.localeCompare(b))
       .map(([q, p]) => [q, { nom: p.nom, annees: Object.fromEntries(Object.entries(p.annees).sort()) }])),
-    equipes: { annees: Object.fromEntries(Object.entries(v.equipes.annees).sort()) },
+    equipes: {
+      annees: Object.fromEntries(Object.entries(v.equipes.annees).sort()),
+      pays: Object.fromEntries(Object.entries(v.equipes.pays).sort(([a], [b]) => a.localeCompare(b))),
+    },
     ambigues: v.ambigues,
     exclues: v.exclues,
     ex_aequo: v.exAequo,

@@ -8,7 +8,7 @@ const EFVictoires = {
   BARRES: 12,
   CAUSES: {
     ambigue: 'nationalité ambiguë dans Wikidata (victoire listée plus haut, non attribuée)',
-    'clm-equipes': "contre-la-montre par équipes : compté à part ici, attribué par Wikipédia au pays de l'équipe, vraisemblablement",
+    'clm-equipes': "contre-la-montre par équipes gagné par une équipe de ce pays : compté à part ici, attribué par Wikipédia au pays de l'équipe, vraisemblablement",
     'ex-aequo': 'arrivée ex aequo : chaque vainqueur compte ici, un seul vraisemblablement chez Wikipédia',
   },
   /** « 2026-12-11 » → « 11/12/2026 ». */
@@ -18,7 +18,8 @@ const EFVictoires = {
   lien: (qid, texte) => `<a href="https://www.wikidata.org/wiki/${EF.esc(qid)}">${EF.esc(texte)}</a>`,
 
   sourceHtml(v) {
-    return `${EFVictoires.pluriel(v.total, "victoire d'étape", "victoires d'étape")} de ${EFVictoires.pluriel(v.pays.length, 'pays', 'pays')}, `
+    return `${EFVictoires.pluriel(v.total, "victoire d'étape", "victoires d'étape")} de ${EFVictoires.nb(v.pays.length)} pays ou États tels que Wikidata les nomme, `
+      + 'États disparus compris (Union soviétique, Reich allemand…, non fusionnés avec leurs successeurs), '
       + `éditions masculines depuis 1903. Nationalité : celle que donne Wikidata (CC0), lue le ${EF.esc(EFVictoires.dateFr(v.lu))} `
       + '— « pays pour le sport », sinon nationalité, à la date de la victoire.';
   },

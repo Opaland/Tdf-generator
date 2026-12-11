@@ -32,10 +32,11 @@ const nat = (w, c, nom, { rk = 'NormalRank', deb, fin } = {}) => ({
 test("contre-la-montre par équipes gagné par une équipe : compté à part ; coureur d'une étape par équipes : compté pour son pays", () => {
   const decl = S.indexNationalites({ P1532: [], P27: [nat('Q10', 'Q142', 'France')] });
   const v = S.versVictoires([
-    etape(1980, 'Q1', 'Q900', { hum: false, ttt: true, nom: 'TI-Raleigh' }),
+    { ...etape(1980, 'Q1', 'Q900', { hum: false, ttt: true, nom: 'TI-Raleigh' }), tp: lit(`${E}Q29999`) },
     etape(1928, 'Q2', 'Q10', { ttt: true }),
   ], decl);
   assert.deepStrictEqual(v.equipes.annees, { 1980: 1 });
+  assert.deepStrictEqual(v.equipes.pays, { Q55: { 1980: 1 } }, 'pays de l’équipe, alias compris');
   assert.deepStrictEqual(v.pays.Q142.annees, { 1928: 1 });
 });
 
@@ -45,11 +46,28 @@ test('nationalité : pays pour le sport avant P27, rang déprécié exclu, borne
     P27: [nat('Q11', 'Q142', 'France'), nat('Q13', 'Q31', 'Belgique', { rk: 'DeprecatedRank' }), nat('Q13', 'Q32', 'Luxembourg'),
       nat('Q14', 'Q145', 'Royaume-Uni', { rk: 'PreferredRank' }), nat('Q14', 'Q25', 'pays de Galles')],
   });
-  assert.strictEqual(S.paysDe(decl.Q11, 1950).c, 'Q38');
-  assert.strictEqual(S.paysDe(decl.Q12, 1990).c, 'Q15180');
-  assert.strictEqual(S.paysDe(decl.Q12, 1993).c, 'Q159');
-  assert.strictEqual(S.paysDe(decl.Q13, 1960).c, 'Q32');
-  assert.strictEqual(S.paysDe(decl.Q14, 2018).c, 'Q145');
+  assert.strictEqual(S.paysDe(decl.Q11, '1950-07-10').c, 'Q38');
+  // Borne à l'année près (1er janvier) : valable toute l'année 1991.
+  assert.strictEqual(S.paysDe(decl.Q12, '1991-07-20').c, 'Q15180');
+  assert.strictEqual(S.paysDe(decl.Q12, '1993-07-10').c, 'Q159');
+  assert.strictEqual(S.paysDe(decl.Q13, '1960-07-10').c, 'Q32');
+  assert.strictEqual(S.paysDe(decl.Q14, '2018-07-10').c, 'Q145');
+});
+
+test('bornes à la date près : Tour de juillet 1991 avant la fin de l’URSS (24/12/1991), sinon ambiguë', () => {
+  const decl = S.indexNationalites({ P1532: [], P27: [nat('Q15', 'Q15180', 'Union soviétique'), nat('Q15', 'Q159', 'Russie')] });
+  decl.Q15[0].fin = '1991-12-24';
+  decl.Q15[1].deb = '1991-12-25';
+  assert.strictEqual(S.paysDe(decl.Q15, '1991-07-20').c, 'Q15180');
+  assert.strictEqual(S.paysDe(decl.Q15, '1992-07-20').c, 'Q159');
+  // Mêmes bornes à l'année seule : les deux pays couvrent 1991, victoire ambiguë.
+  decl.Q15[0].fin = '1991-12-31';
+  decl.Q15[1].deb = '1991-01-01';
+  assert.deepStrictEqual(S.paysDe(decl.Q15, '1991-07-20').ambigu.map((p) => p.c), ['Q15180', 'Q159']);
+  // Date de l'étape (P585) lue dans la ligne SPARQL.
+  const v = S.versVictoires([{ ...etape(1991, 'Q9', 'Q16', { nom: 'Djamolidine Abdoujaparov' }), d: lit('1991-07-20T00:00:00Z') }],
+    S.indexNationalites({ P1532: [], P27: [nat('Q16', 'Q15180', 'Union soviétique', { fin: 1991 }), nat('Q16', 'Q265', 'Ouzbékistan', { deb: 1991 })] }));
+  assert.strictEqual(v.ambigues.length, 1, 'bornes à l’année près des deux côtés : ambiguë');
 });
 
 test('plusieurs pays possibles : victoire ambiguë, listée, jamais attribuée', () => {
@@ -108,7 +126,7 @@ test('tableau Wikipédia : lignes « || » et lignes à une cellule par ligne ; 
   assert.deepStrictEqual(t, { FRA: { 1909: 7, 1980: 4 }, LUX: { 1909: 6 }, NED: { 1980: 11 } });
   const v = {
     pays: { Q142: { nom: 'France', annees: { 1909: 7, 1980: 3 } }, Q55: { nom: 'Pays-Bas', annees: { 1980: 9 } } },
-    equipes: { annees: { 1980: 2 } },
+    equipes: { annees: { 1980: 3 }, pays: { Q55: { 1980: 2 }, Q31: { 1980: 1 } } },
     ambigues: Array.from({ length: 6 }, () => ({ annee: 1909, pays: [{ qid: 'Q32', nom: 'Luxembourg' }, { qid: 'Q142', nom: 'France' }] })),
     exAequo: [],
   };
@@ -116,8 +134,10 @@ test('tableau Wikipédia : lignes « || » et lignes à une cellule par ligne ; 
   assert.deepStrictEqual(r.LUX.annees, [{ annee: 1909, wikipedia: 6, wikidata: 0, cause: 'ambigue' }]);
   assert.deepStrictEqual(r.NED.annees, [{ annee: 1980, wikipedia: 11, wikidata: 9, cause: 'clm-equipes' }]);
   assert.strictEqual(r.LUX.nom, 'Luxembourg');
-  // Écart plus grand que ce que les contre-la-montre par équipes expliquent : non expliqué.
+  // Écart plus grand que les contre-la-montre gagnés par une équipe du pays : non expliqué.
   assert.strictEqual(S.causeEcart('Q55', 1980, 3, v), null);
+  // Contre-la-montre gagné par une équipe d'un autre pays : n'explique rien.
+  assert.strictEqual(S.causeEcart('Q142', 1980, 1, v), null);
   assert.strictEqual(S.causeEcart('Q142', 1938, -1, { ...v, exAequo: [{ annee: 1938, vainqueurs: [{ pays: 'Q142' }, { pays: 'Q142' }] }] }), 'ex-aequo');
 });
 
@@ -166,8 +186,15 @@ test('fichier versionné : France en tête, Faber ambigu, Armstrong 1999-2005 ex
   assert.ok(v.ambigues.some((x) => x.coureur.nom === 'François Faber'));
   const armstrong = v.exclues.filter((x) => x.coureur && x.coureur.nom === 'Lance Armstrong');
   assert.ok(armstrong.length >= 20 && armstrong.every((x) => x.annee >= 1999 && x.annee <= 2005));
-  assert.ok(v.recoupement.pays.length >= 3);
+  assert.deepStrictEqual(v.recoupement.pays.map((p) => p.code), ['FRA', 'BEL', 'NED', 'LUX']);
+  for (const p of v.recoupement.pays) {
+    const wd = v.pays.find((x) => x.qid === p.qid);
+    assert.strictEqual(p.wikidata, wd ? wd.total : 0, `${p.code} : total recoupé = total publié`);
+  }
+  assert.strictEqual(v.total, v.pays.reduce((t, p) => t + p.total, 0));
   assert.ok(v.equipes.total > 0);
+  // Tour de juillet 1990-1991 : plus aucune victoire soviétique ou est-allemande ambiguë.
+  assert.ok(!v.ambigues.some((x) => x.annee === 1990 || x.annee === 1991));
 });
 
 test('page : noms échappés, valeur écrite à côté de chaque barre, cause ou « non expliqué » par écart', () => {
@@ -176,12 +203,12 @@ test('page : noms échappés, valeur écrite à côté de chaque barre, cause ou
     pays: [{ qid: 'Q1', nom: '<img src=x onerror=alert(1)>', total: 3, decennies: { 1900: 3 } }],
     equipes: { total: 0, decennies: {} },
     ambigues: [{ annee: 1909, etape: 'étape 3', coureur: { qid: 'Q2', nom: '<script>x</script>' }, pays: [{ qid: 'Q3', nom: 'A' }, { qid: 'Q4', nom: 'B' }] }],
-    exclues: [],
-    recoupement: { source: 'https://en.wikipedia.org/w/index.php?oldid=1', lu: '2026-12-11', pays: [{ code: 'FRA', qid: 'Q142', nom: 'France', wikipedia: 4, wikidata: 3,
+    exclues: [{ annee: 2004, etape: '<i>13</i>', motif: 'dechue', coureur: { qid: 'Q5', nom: 'A' } }],
+    recoupement: { source: 'https://en.wikipedia.org/w/index.php?oldid=1', lu: '2026-12-11', pays: [{ code: 'FRA', qid: 'Q142', nom: '<svg onload=x>', wikipedia: 4, wikidata: 3,
       annees: [{ annee: 1937, wikipedia: 2, wikidata: 1, cause: null }, { annee: 1957, wikipedia: 2, wikidata: 2, cause: 'clm-equipes' }] }] },
   };
   const html = EFVictoires.barresHtml(v) + EFVictoires.tableHtml(v) + EFVictoires.aPartHtml(v) + EFVictoires.recoupementHtml(v.recoupement);
-  assert.ok(!html.includes('<img') && !html.includes('<script>'));
+  assert.ok(!html.includes('<img') && !html.includes('<script>') && !html.includes('<svg') && !html.includes('<i>'));
   assert.match(EFVictoires.barresHtml(v), /barre-val">3</);
   assert.match(EFVictoires.recoupementHtml(v.recoupement), /écart non expliqué/);
   assert.match(EFVictoires.recoupementHtml(v.recoupement), /contre-la-montre par équipes/);

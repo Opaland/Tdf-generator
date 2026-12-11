@@ -1,5 +1,5 @@
 {
- "_notes": "Victoires d'étape par pays et par année (issue #777), lues dans Wikidata (CC0) par scripts/wikidata-victoires-pays.js. Nationalité : « pays pour le sport » (P1532), sinon nationalité (P27), à la date de lecture ; rang déprécié exclu ; déclaration bornée (P580/P582) valable pour les années couvertes ; rang préféré prioritaire ; plusieurs pays restants : victoire listée dans `ambigues`, jamais attribuée. Royaume des Pays-Bas (Q29999) compté avec les Pays-Bas (Q55). Contre-la-montre par équipes gagnés par une équipe : `equipes`, à part. Victoire déchue (rang déprécié ou cause de fin P1534) et étape annulée ou neutralisée : `exclues`. Ex aequo : chaque vainqueur compte. `ex_aequo` : étapes à plusieurs vainqueurs comptés. `recoupement` : tableau « Stage wins per country » de la Wikipédia anglaise (CC BY-SA), années où les deux sources diffèrent, avec la cause vraisemblable tirée de ces seules données (ambigue, clm-equipes : contre-la-montre par équipes que Wikipédia attribue vraisemblablement au pays de l’équipe, ex-aequo), null si aucune.",
+ "_notes": "Victoires d'étape par pays et par année (issue #777), lues dans Wikidata (CC0) par scripts/wikidata-victoires-pays.js. Nationalité : « pays pour le sport » (P1532), sinon nationalité (P27), à la date de lecture ; rang déprécié exclu ; déclaration bornée (P580/P582) valable aux dates couvertes, comparées à la date de l’étape (P585, sinon le 1er juillet) ; rang préféré prioritaire ; plusieurs pays restants : victoire listée dans `ambigues`, jamais attribuée. Royaume des Pays-Bas (Q29999) compté avec les Pays-Bas (Q55). Contre-la-montre par équipes gagnés par une équipe : `equipes`, à part. Victoire déchue (rang déprécié ou cause de fin P1534) et étape annulée ou neutralisée : `exclues`. Ex aequo : chaque vainqueur compte. `ex_aequo` : étapes à plusieurs vainqueurs comptés. `recoupement` : tableau « Stage wins per country » de la Wikipédia anglaise (CC BY-SA), années où les deux sources diffèrent, avec la cause vraisemblable tirée de ces seules données (ambigue, clm-equipes : contre-la-montre par équipes gagné cette année-là par une équipe de ce pays (P17 dans `equipes.pays`), que Wikipédia attribue vraisemblablement au pays de l’équipe, ex-aequo), null si aucune.",
  "source": "Wikidata (CC0), query.wikidata.org",
  "generatedAt": "2026-12-11",
  "pays": {
@@ -47,7 +47,7 @@
     "1947": 12,
     "1948": 6,
     "1949": 8,
-    "1950": 8,
+    "1950": 9,
     "1951": 6,
     "1952": 9,
     "1953": 10,
@@ -141,6 +141,7 @@
     "1988": 1,
     "1989": 1,
     "1994": 1,
+    "1995": 1,
     "1997": 1,
     "1998": 1,
     "2000": 1,
@@ -165,7 +166,8 @@
   "Q15180": {
    "nom": "Union soviétique",
    "annees": {
-    "1990": 1
+    "1990": 1,
+    "1991": 5
    }
   },
   "Q155": {
@@ -178,7 +180,6 @@
    "nom": "Russie",
    "annees": {
     "1994": 2,
-    "1996": 1,
     "1999": 1,
     "2001": 1,
     "2006": 1,
@@ -193,6 +194,12 @@
     "1988": 1,
     "2022": 1,
     "2023": 1
+   }
+  },
+  "Q16957": {
+   "nom": "République démocratique allemande",
+   "annees": {
+    "1990": 1
    }
   },
   "Q183": {
@@ -936,6 +943,75 @@
    "2018": 1,
    "2019": 1,
    "2026": 1
+  },
+  "pays": {
+   "Q142": {
+    "1957": 1,
+    "1963": 1,
+    "1965": 1,
+    "1983": 1,
+    "1984": 1,
+    "1985": 1,
+    "1986": 1,
+    "1989": 1,
+    "2001": 1
+   },
+   "Q232": {
+    "2009": 1
+   },
+   "Q29": {
+    "1964": 1,
+    "2000": 1,
+    "2002": 1
+   },
+   "Q30": {
+    "2003": 1,
+    "2004": 1,
+    "2005": 1,
+    "2011": 1,
+    "2015": 1,
+    "2018": 1
+   },
+   "Q31": {
+    "1962": 1,
+    "1967": 1,
+    "1968": 1,
+    "1969": 1,
+    "1971": 1,
+    "1972": 1,
+    "1973": 1,
+    "1974": 1,
+    "1977": 1
+   },
+   "Q38": {
+    "1970": 1,
+    "1987": 1,
+    "1991": 1,
+    "1993": 1,
+    "1994": 1,
+    "1995": 1
+   },
+   "Q39": {
+    "1954": 1
+   },
+   "Q408": {
+    "2013": 1
+   },
+   "Q55": {
+    "1955": 1,
+    "1966": 1,
+    "1976": 1,
+    "1978": 1,
+    "1979": 2,
+    "1980": 2,
+    "1981": 2,
+    "1982": 1,
+    "1988": 1,
+    "1990": 1,
+    "1992": 1,
+    "2019": 1,
+    "2026": 1
+   }
   }
  },
  "ambigues": [
@@ -1282,83 +1358,11 @@
    ]
   },
   {
-   "annee": 1950,
-   "etape": "étape 21",
-   "coureur": {
-    "qid": "Q2352660",
-    "nom": "Gino Sciardis"
-   },
-   "pays": [
-    {
-     "qid": "Q38",
-     "nom": "Italie"
-    },
-    {
-     "qid": "Q142",
-     "nom": "France"
-    }
-   ]
-  },
-  {
-   "annee": 1990,
+   "annee": 1996,
    "etape": "étape 8",
    "coureur": {
-    "qid": "Q213590",
-    "nom": "Olaf Ludwig"
-   },
-   "pays": [
-    {
-     "qid": "Q183",
-     "nom": "Allemagne"
-    },
-    {
-     "qid": "Q16957",
-     "nom": "République démocratique allemande"
-    }
-   ]
-  },
-  {
-   "annee": 1991,
-   "etape": "étape 1",
-   "coureur": {
-    "qid": "Q454564",
-    "nom": "Djamolidine Abdoujaparov"
-   },
-   "pays": [
-    {
-     "qid": "Q265",
-     "nom": "Ouzbékistan"
-    },
-    {
-     "qid": "Q15180",
-     "nom": "Union soviétique"
-    }
-   ]
-  },
-  {
-   "annee": 1991,
-   "etape": "étape 4",
-   "coureur": {
-    "qid": "Q454564",
-    "nom": "Djamolidine Abdoujaparov"
-   },
-   "pays": [
-    {
-     "qid": "Q265",
-     "nom": "Ouzbékistan"
-    },
-    {
-     "qid": "Q15180",
-     "nom": "Union soviétique"
-    }
-   ]
-  },
-  {
-   "annee": 1991,
-   "etape": "étape 19",
-   "coureur": {
-    "qid": "Q712506",
-    "nom": "Dimitri Konyshev"
+    "qid": "Q464972",
+    "nom": "Evgueni Berzin"
    },
    "pays": [
     {
@@ -1368,60 +1372,6 @@
     {
      "qid": "Q15180",
      "nom": "Union soviétique"
-    }
-   ]
-  },
-  {
-   "annee": 1991,
-   "etape": "étape 20",
-   "coureur": {
-    "qid": "Q505731",
-    "nom": "Viatcheslav Ekimov"
-   },
-   "pays": [
-    {
-     "qid": "Q159",
-     "nom": "Russie"
-    },
-    {
-     "qid": "Q15180",
-     "nom": "Union soviétique"
-    }
-   ]
-  },
-  {
-   "annee": 1991,
-   "etape": "étape 22",
-   "coureur": {
-    "qid": "Q712506",
-    "nom": "Dimitri Konyshev"
-   },
-   "pays": [
-    {
-     "qid": "Q159",
-     "nom": "Russie"
-    },
-    {
-     "qid": "Q15180",
-     "nom": "Union soviétique"
-    }
-   ]
-  },
-  {
-   "annee": 1995,
-   "etape": "étape 11",
-   "coureur": {
-    "qid": "Q712971",
-    "nom": "Maximilian Sciandri"
-   },
-   "pays": [
-    {
-     "qid": "Q38",
-     "nom": "Italie"
-    },
-    {
-     "qid": "Q145",
-     "nom": "Royaume-Uni"
     }
    ]
   },
@@ -1791,13 +1741,13 @@
    "etape": "étape 3",
    "vainqueurs": [
     {
-     "qid": "Q605294",
-     "nom": "Théophile Beeckman",
+     "qid": "Q324961",
+     "nom": "Philippe Thys",
      "pays": "Q31"
     },
     {
-     "qid": "Q324961",
-     "nom": "Philippe Thys",
+     "qid": "Q605294",
+     "nom": "Théophile Beeckman",
      "pays": "Q31"
     }
    ]
@@ -1807,13 +1757,13 @@
    "etape": "étape 5",
    "vainqueurs": [
     {
-     "qid": "Q559250",
-     "nom": "Georges Speicher",
+     "qid": "Q129011",
+     "nom": "René Le Grevès",
      "pays": "Q142"
     },
     {
-     "qid": "Q129011",
-     "nom": "René Le Grevès",
+     "qid": "Q559250",
+     "nom": "Georges Speicher",
      "pays": "Q142"
     }
    ]
@@ -1823,14 +1773,14 @@
    "etape": "étape 17b",
    "vainqueurs": [
     {
-     "qid": "Q365676",
-     "nom": "Adolf Braeckeveldt",
-     "pays": "Q31"
-    },
-    {
      "qid": "Q71999",
      "nom": "Heinz Wengler",
      "pays": "Q1206012"
+    },
+    {
+     "qid": "Q365676",
+     "nom": "Adolf Braeckeveldt",
+     "pays": "Q31"
     }
    ]
   },
@@ -1860,7 +1810,7 @@
     "qid": "Q142",
     "nom": "France",
     "wikipedia": 717,
-    "wikidata": 706,
+    "wikidata": 707,
     "annees": [
      {
       "annee": 1934,
@@ -1879,12 +1829,6 @@
       "wikipedia": 8,
       "wikidata": 7,
       "cause": null
-     },
-     {
-      "annee": 1950,
-      "wikipedia": 9,
-      "wikidata": 8,
-      "cause": "ambigue"
      },
      {
       "annee": 1957,
@@ -1989,7 +1933,7 @@
       "annee": 1970,
       "wikipedia": 14,
       "wikidata": 13,
-      "cause": "clm-equipes"
+      "cause": null
      },
      {
       "annee": 1971,
