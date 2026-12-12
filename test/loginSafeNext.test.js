@@ -86,6 +86,16 @@ test('safeNext() : tabulation/CR/LF au début du chemin -> "/" (contournement d\
   assert.strictEqual(safeNext('/\r/evil.example'), '/');
 });
 
+// Revue globale du 12/12/2026 (issue #835) : même origine, mais chemin
+// normalisé « //evil.example » — relatif au protocole une fois réassigné.
+test('safeNext() : chemin qui se normalise en « //hôte » -> "/"', () => {
+  for (const v of ['/.//evil.example', '/a/..//evil.example', '/%2e//evil.example', '/./\\evil.example']) {
+    assert.strictEqual(safeNext(v), '/', v);
+  }
+  // Un chemin ordinaire qui contient « // » plus loin reste accepté.
+  assert.strictEqual(safeNext('/stage.html?r=//x'), '/stage.html?r=//x');
+});
+
 test('safeNext() : requête/fragment d\'un chemin same-origin préservés', () => {
   assert.strictEqual(safeNext('/stage.html?id=3#profil'), '/stage.html?id=3#profil');
 });
