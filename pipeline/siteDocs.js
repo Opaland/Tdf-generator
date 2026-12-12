@@ -24,6 +24,18 @@ const FICHIERS = [
     cles: { racine: ['year', 'liens', 'palmares', 'stages'], element: ['key', 'depart', 'arrivee', 'distance_km', 'source_url', 'check', 'points', 'placed'] },
   },
   {
+    nom: 'victoires-pays.json', motif: /^victoires-pays\.json$/,
+    role: 'Victoires d’étape par pays et par décennie, éditions masculines depuis 1903, lues dans Wikidata (CC0) et recoupées avec la Wikipédia anglaise (CC BY-SA).',
+    champs: '`{ source, lu, decennies, pays: [{ qid, nom, total, decennies: { "1900": n } }], total, equipes: { total, decennies }, ambigues: [{ annee, etape, coureur: { qid, nom }, pays: [{ qid, nom }] }], exclues: [{ annee, etape, motif, coureur }], recoupement: { source, lu, pays: [{ code, qid, nom, wikipedia, wikidata, annees: [{ annee, wikipedia, wikidata, cause }] }] } }` — nationalité : « pays pour le sport » (P1532), sinon nationalité (P27), à la date de la victoire, telle que Wikidata la donne le jour `lu` ; `ambigues` : plusieurs pays possibles, victoire non attribuée ; `equipes` : contre-la-montre par équipes gagnés par une équipe, comptés à part ; `exclues` : `motif` « dechue » (déclassement inscrit dans Wikidata) ou « sans-vainqueur » (étape annulée ou neutralisée) ; ex aequo : chaque vainqueur compte ; `cause` d’un écart de recoupement : « ambigue », « clm-equipes », « ex-aequo », ou null si aucune ne l’explique.',
+    cles: { racine: ['source', 'lu', 'decennies', 'pays', 'total', 'equipes', 'ambigues', 'exclues', 'recoupement'] },
+  },
+  {
+    nom: 'premieres.json', motif: /^premieres\.json$/,
+    role: 'Frise des « premières fois » du Tour, chacune avec la source lue qui l’affirme (texte rédigé par ÉtapeForge).',
+    champs: '`{ entrees: [{ id, annee, etape, titre, texte, source, lu, liens: [{ libelle, href }] }] }` — `source` : URL https de la source lue (Wikipédia surtout), `lu` : date de lecture ; `etape` : clé d’étape ou null ; `liens` : pages du site qui existent (édition curée, étape transcrite, fiche de col).',
+    cles: { racine: ['entrees'], element: ['id', 'annee', 'etape', 'titre', 'texte', 'source', 'lu', 'liens'] },
+  },
+  {
     nom: 'passages.json', motif: /^passages\.json$/,
     role: 'Index des lieux de passage du Tour (recherche « passé chez moi »).',
     champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon.',
@@ -129,7 +141,7 @@ const LICENCE = 'Code : licence MIT. Données : chacune sous sa propre licence, 
   + '(attribution et partage dans les mêmes conditions). Coordonnées : IGN/Géoplateforme et © OpenStreetMap '
   + 'contributors (ODbL ; portée exacte des obligations à confirmer). Villages et km transcrits des profils publiés '
   + 'par le Dico du Tour (faits seuls, profil cité par lien ; statut de cette compilation à confirmer avec la source). '
-  + 'Palmarès et liens externes des éditions : Wikidata (CC0). '
+  + 'Palmarès et liens externes des éditions : Wikidata (CC0). Victoires d’étape par pays : Wikidata (CC0), recoupées avec la Wikipédia anglaise (CC BY-SA). '
   + 'Récits : textes générés par Claude à partir de ces faits. Site indépendant, non affilié à ASO ni au Tour de France.';
 
 /** llms.txt (format llmstxt.org : titre, résumé, sections de liens). */

@@ -46,6 +46,18 @@ licence, distincte du code qui les traite.
   (vainqueur, 2e, 3e, meilleur grimpeur, classement par points, meilleur
   jeune), avec le Q-id de chaque coureur, lu dans Wikidata (CC0) par
   `scripts/wikidata-palmares.js` (issue #767).
+- **`pipeline/data/victoires_pays.json`** : victoires d'étape par pays et par
+  année, lues dans Wikidata (CC0) par `scripts/wikidata-victoires-pays.js`
+  (issue #777). Son champ `recoupement` reprend, pour quatre pays, le nombre
+  de victoires par année du tableau « Stage wins per country » de l'article
+  « Tour de France records and statistics » de la Wikipédia anglaise
+  (CC BY-SA 4.0, contributeurs de Wikipédia ; révision citée par lien dans
+  le fichier et sur la page `victoires.html`).
+
+- **`pipeline/data/premieres.json`** : frise des « premières fois » du Tour
+  (issue #776). Titres et phrases rédigés par ÉtapeForge ; chaque entrée cite
+  par lien la source lue qui affirme la première (Wikipédia, CC BY-SA, pour
+  la plupart), sans en reprendre le texte.
 
 ## Autres données tierces (appelées à l'exécution)
 

@@ -1,0 +1,227 @@
+{
+ "_notes": "Frise des « premières fois » (issue #776). Une entrée = une première affirmée en toutes lettres par la source citée (`source_url`), lue le `lu` ; titre et texte rédigés par ÉtapeForge. Sources réunies par l'agent historien (Henri) le 11/12/2026 ; nuances reprises de ces sources (caravane « officielle » en 1930, classement de la montagne antérieur au maillot à pois). `etape` : numéro d'étape quand la source le donne ou le permet ; `cols` : fiches de col liées si elles existent sur le site.",
+ "entrees": [
+  {
+   "id": "premier-tour",
+   "annee": 1903,
+   "etape": "1",
+   "titre": "Le premier Tour de France",
+   "texte": "Le 1er juillet 1903, les coureurs du premier Tour de France se réunissent à Montgeron, au sud-est de Paris, pour la première étape, vers Lyon.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1903",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "premier-col",
+   "annee": 1903,
+   "etape": "1",
+   "titre": "Le premier col : le Pin-Bouchain",
+   "texte": "Entre Roanne et Lyon, la toute première étape franchit le col du Pin-Bouchain : le premier col de l'histoire du Tour.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1903",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "premier-col-1000",
+   "annee": 1903,
+   "etape": "2",
+   "titre": "Premier col à plus de 1 000 m",
+   "texte": "À l'étape suivante, vers Marseille, la course passe le col de la République, à la sortie de Saint-Étienne : le premier col à plus de 1 000 m franchi par le Tour.",
+   "source_url": "https://fr.wikipedia.org/wiki/Col_de_la_R%C3%A9publique_(Massif_central)",
+   "cols": [
+    {
+     "id": "col-republique",
+     "nom": "Col de la République"
+    }
+   ],
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "ballon-alsace",
+   "annee": 1905,
+   "etape": "2",
+   "titre": "Première grande ascension : le Ballon d'Alsace",
+   "texte": "Sur l'étape Nancy–Besançon, le Tour aborde sa première grande montée, le Ballon d'Alsace.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1905",
+   "cols": [
+    {
+     "id": "ballon-alsace",
+     "nom": "Ballon d'Alsace"
+    }
+   ],
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "pyrenees",
+   "annee": 1910,
+   "etape": "9",
+   "titre": "Le Tour entre dans les Pyrénées",
+   "texte": "Pour la première fois, la course traverse les Pyrénées : la montagne commence sur l'étape Perpignan–Luchon, puis le Tourmalet et l'Aubisque sont franchis entre Luchon et Bayonne.",
+   "source_url": "https://en.wikipedia.org/wiki/1910_Tour_de_France",
+   "cols": [
+    {
+     "id": "col-tourmalet",
+     "nom": "Col du Tourmalet"
+    }
+   ],
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "galibier",
+   "annee": 1911,
+   "etape": "5",
+   "titre": "Première ascension du Galibier",
+   "texte": "Le 10 juillet 1911, le col du Galibier est gravi pour la première fois par le Tour ; Émile Georget est le seul à le passer sans mettre pied à terre.",
+   "source_url": "https://fr.wikipedia.org/wiki/Col_du_Galibier",
+   "cols": [
+    {
+     "id": "col-galibier",
+     "nom": "Col du Galibier"
+    }
+   ],
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "maillot-jaune",
+   "annee": 1919,
+   "etape": "11",
+   "titre": "Le premier maillot jaune",
+   "texte": "À Grenoble, au départ de la onzième étape le 19 juillet 1919, Eugène Christophe, leader du classement général, porte le premier maillot jaune.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1919",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "izoard",
+   "annee": 1922,
+   "titre": "L'Izoard au parcours",
+   "texte": "Les cols de Vars et de l'Izoard apparaissent pour la première fois au parcours du Tour.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1922",
+   "cols": [
+    {
+     "id": "col-izoard",
+     "nom": "Col d'Izoard"
+    }
+   ],
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "equipes-nationales",
+   "annee": 1930,
+   "titre": "Équipes nationales et première caravane officielle",
+   "texte": "Les équipes nationales remplacent les équipes de marques, et la caravane publicitaire suit la course pour la première fois de façon officielle, après des essais à la fin des années 1920.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1930",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "clm-individuel",
+   "annee": 1934,
+   "etape": "21",
+   "titre": "Le premier contre-la-montre individuel",
+   "texte": "Le 27 juillet 1934, la seconde partie de l'étape 21, de La Roche-sur-Yon à Nantes (90 km), est le premier contre-la-montre individuel du Tour.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1934",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "ventoux",
+   "annee": 1951,
+   "etape": "17",
+   "titre": "Le mont Ventoux pour la première fois",
+   "texte": "Le 22 juillet 1951, entre Montpellier et Avignon, le peloton monte le Ventoux pour la première fois ; l'arrivée est jugée en plaine, à Avignon.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1951",
+   "cols": [
+    {
+     "id": "mont-ventoux",
+     "nom": "Mont Ventoux"
+    }
+   ],
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "arrivees-altitude",
+   "annee": 1952,
+   "etape": "10",
+   "titre": "Les premières arrivées en altitude",
+   "texte": "Le Tour 1952 juge pour la première fois des arrivées en altitude : à l'Alpe d'Huez, à Sestrières et au sommet du Puy de Dôme.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1952",
+   "cols": [
+    {
+     "id": "alpe-huez",
+     "nom": "L'Alpe d'Huez"
+    },
+    {
+     "id": "sestrieres",
+     "nom": "Sestrières"
+    },
+    {
+     "id": "puy-dome",
+     "nom": "Puy de Dôme"
+    }
+   ],
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "maillot-vert",
+   "annee": 1953,
+   "titre": "Le premier maillot vert",
+   "texte": "Un maillot vert est créé pour le leader du classement par points ; il apparaît pour la première fois en 1953.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1953",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "depart-etranger",
+   "annee": 1954,
+   "etape": "1",
+   "titre": "Premier départ à l'étranger : Amsterdam",
+   "texte": "Le 8 juillet 1954, le Tour part d'Amsterdam : c'est la première fois que la course s'élance hors de France.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1954",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "prologue",
+   "annee": 1967,
+   "titre": "Le premier prologue",
+   "texte": "Le Tour 1967 commence par un court contre-la-montre de 5,775 km à Angers, le 29 juin : le premier prologue de son histoire.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1967",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "angleterre",
+   "annee": 1974,
+   "etape": "2",
+   "titre": "Premier passage en Angleterre",
+   "texte": "Le 29 juin 1974, la deuxième étape est une boucle autour de Plymouth : le Tour passe pour la première fois en Angleterre.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1974",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "champs-elysees",
+   "annee": 1975,
+   "etape": "22",
+   "titre": "Première arrivée sur les Champs-Élysées",
+   "texte": "Le 20 juillet 1975, la dernière étape se termine pour la première fois sur les Champs-Élysées, à Paris.",
+   "source_url": "https://fr.wikipedia.org/wiki/Tour_de_France_1975",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "maillot-pois",
+   "annee": 1975,
+   "titre": "Le premier maillot à pois",
+   "texte": "Le meilleur grimpeur reçoit pour la première fois un maillot à pois ; le classement de la montagne, lui, existe depuis 1933.",
+   "source_url": "https://en.wikipedia.org/wiki/Mountains_classification_in_the_Tour_de_France",
+   "lu": "2026-12-11"
+  },
+  {
+   "id": "col-loze",
+   "annee": 2020,
+   "etape": "17",
+   "titre": "Le col de la Loze, inédit",
+   "texte": "Le 16 septembre 2020, la dix-septième étape arrive pour la première fois au sommet du col de la Loze, au-dessus de Méribel.",
+   "source_url": "https://fr.wikipedia.org/wiki/Col_de_la_Loze",
+   "cols": [
+    {
+     "id": "col-loze",
+     "nom": "Col de la Loze"
+    }
+   ],
+   "lu": "2026-12-11"
+  }
+ ]
+}

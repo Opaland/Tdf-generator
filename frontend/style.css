@@ -554,3 +554,22 @@ code, a.url { overflow-wrap: anywhere; }
 
 /* Palmarès (issue #767) : noms alignés à gauche, libellés en ligne. */
 table.stats.palmares th, table.stats.palmares td { text-align: left; cursor: auto; white-space: normal; }
+
+/* Victoires d'étape par pays (issue #777) : barres horizontales, valeur
+   écrite à côté de chaque barre ; tableau pays × décennie teinté. */
+ol.barres { list-style: none; padding: 0; margin: 8px 0 16px; max-width: 46em; }
+ol.barres li { display: grid; grid-template-columns: minmax(6.5em, 10em) 1fr 3.5em; gap: 8px; align-items: center; padding: 3px 0; }
+.barre-nom { overflow-wrap: anywhere; }
+.barre-piste { display: block; height: 14px; }
+.barre { display: block; height: 100%; background: var(--gris-fonce); border-radius: 0 4px 4px 0; min-width: 2px; }
+.barre-val { text-align: right; font-variant-numeric: tabular-nums; }
+table.decennies td.vide { color: var(--texte2); }
+table.decennies tfoot th { text-align: left; background: var(--ligne-total); }
+
+/* Frise des premières fois (issue #776) : année en marge, trait vertical. */
+ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
+.frise-entree { display: grid; grid-template-columns: 4em 1fr; gap: 12px; padding: 0 0 14px; }
+.frise-annee { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; padding-top: 2px; }
+.frise-corps { border-left: 3px solid var(--jaune); padding-left: 12px; }
+.frise-titre { font-size: var(--fs-lg); margin: 0 0 4px; }
+.frise-corps p { margin: 0 0 4px; }

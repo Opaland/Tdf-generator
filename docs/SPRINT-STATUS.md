@@ -410,6 +410,13 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 11/12 : **1956, tentative 2/10, non verte**. Double lecture
+      de Claude des 23 profils confrontée (6,30 $ au total, #759) ; noms et
+      km relus sur l'image (Nuncq, Hannut, Fépin, Montaudran, Vallesvilles,
+      Cambon, Bidache, Bardos, Saint-Amans…) ; 426 points placés sur 689,
+      15 étapes dans la tolérance, 7 hors tolérance avec leur cause. Second
+      audit Mireille : il reste des désaccords de la double lecture à
+      trancher sur l'image (#823), repris le 12/12 en tentative 3/10.
     - État au 10/12 : **1956, tentative 1/10, non verte**. ledicodutour.com
       répond de nouveau (#802 fermée). 23 profils transcrits (689 noms),
       400 placés, contrôle BRouter sans tronçon en voiture : 13 étapes dans
@@ -5114,7 +5121,20 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   curée a un Q-id ou la mention, toute URL est https et d'un hôte attendu,
   une valeur malformée est refusée, échappement ; captures Playwright
   1280 et 375 px avant/après.
-- [ ] 44.2 Frise des « premières fois », sourcée (issue #776).
+- [x] 44.2 Frise des « premières fois », sourcée (issue #776 ; PR #829).
+  Critères : `pipeline/data/premieres.json`, une entrée par « première »
+  (année, étape si connue, titre et phrase rédigés par nous, jamais repris
+  du Dico du Tour), chacune avec `source_url` https lue et une date de
+  lecture ; aucune entrée sans source (test) ; une « première » qu'aucune
+  source lue n'affirme n'entre pas, une source qui la nuance est dite dans
+  la phrase ; `pipeline/premieres.js` valide le fichier et ne garde que les
+  liens qui mènent à une page existante (édition curée de
+  `stage_itineraries.json`, étape présente dans cette édition, fiche de
+  col de `colsIndex`) — test sur chaque lien ; page publique
+  `premieres.html` (frise chronologique), servie par `GET /api/premieres`
+  et `data/premieres.json`, liée depuis l'accueil et la page Archives, sans
+  toucher la barre de navigation (#693) ; échappement de chaque champ ;
+  SCHEMA.md, llms.txt et NOTICE à jour ; captures 1280 et 375 px.
 - [x] 44.3 Palmarès sourcé, podium et maillots, Wikidata (issue #767 ; avec #688 ; PR #820).
   Critères : `scripts/wikidata-palmares.js` (une requête, réseau) écrit
   `pipeline/data/palmares.json` : par édition, son Q-id, puis vainqueur,
@@ -5128,7 +5148,27 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   `edition.html` affiche « Palmarès » avec sa source ; SCHEMA.md et
   llms.txt à jour ; tests sur 1903, 1910, 1999 (place vacante) et une
   édition sans donnée ; captures 1280 et 375 px. Empilée sur 44.1 (#774).
-- [ ] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3).
+- [x] 44.4 Victoires d'étape par pays et par décennie (issue #777, après 44.3 ; PR #828).
+  Critères : `scripts/wikidata-victoires-pays.js` (réseau, deux requêtes)
+  écrit `pipeline/data/victoires_pays.json` : victoires d'étape (résultat
+  « stage winner », Q20882747) de chaque édition masculine, comptées par pays
+  et par décennie ; nationalité lue dans Wikidata — « pays pour le sport »
+  (P1532), sinon nationalité (P27), rang déprécié exclu, bornes de dates
+  (P580/P582) comparées à la date de l'étape, P585, sinon le 1er juillet — avec la date de lecture
+  (`generatedAt`) ; plusieurs pays possibles après ces règles : victoire
+  « nationalité ambiguë », listée nommément, jamais attribuée au hasard ;
+  contre-la-montre par équipes gagnés par une équipe comptés à part, par
+  décennie ; victoire déclarée déchue (rang déprécié ou cause de fin P1534)
+  et étape annulée ou neutralisée exclues et listées ; ex aequo : chaque
+  vainqueur compte ; garde `ecrireSansRecul` (jamais moins de 90 % des victoires en place) ; page publique
+  `victoires.html` (tableau pays × décennie et graphique des premiers pays),
+  servie par `GET /api/victoires-pays` et `data/victoires-pays.json`, sans
+  réseau à la construction, liée depuis l'accueil du site et la page
+  d'édition, sans toucher la barre de navigation (décision #693) ;
+  recoupement avec Wikipédia pour 4 pays (France, Belgique, Pays-Bas,
+  Luxembourg), écarts écrits par année avec leur cause vraisemblable, dans
+  le fichier de données et sur la page ; tests (TTT à part, ambiguïté, bornes de dates,
+  déchéance, échappement, garde de régression) ; captures 1280 et 375 px.
 
 Sprint 44-B, vues d'ensemble :
 - [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
