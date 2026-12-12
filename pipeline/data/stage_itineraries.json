@@ -147905,8 +147905,11 @@
        "label": "Limeil-Brévannes",
        "km": 30,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "90 m imprimés ; aucun km imprimé (graduation 30) ; non placé : km approché (règle 4)"
+       "note": "90 m imprimés ; aucun km imprimé (graduation 30) ; km de la graduation : colonne mesurée sur la graduation 30 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.74899,
+       "lon": 2.48091,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Villeneuve-Saint-Georges",
@@ -147932,8 +147935,10 @@
        "label": "Orly-Ville",
        "km": 40,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "75 m imprimés ; aucun km imprimé (graduation 40) ; non placé : km approché (règle 4)"
+       "note": "75 m imprimés ; aucun km imprimé (graduation 40) ; km de la graduation : colonne mesurée sur la graduation 40 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie d'Orly (amenity=townhall, Nominatim, 12/12) : « Orly-Ville », la ville par opposition à l'aéroport ; la gare d'Orly-Ville est à 300 m",
+       "lat": 48.7431005,
+       "lon": 2.4006158,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Rungis",
@@ -147979,8 +147984,11 @@
        "label": "L'Haÿ-les-Roses",
        "km": 60,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "100 m imprimés ; aucun km imprimé (graduation 60) ; non placé : km approché (règle 4)"
+       "note": "100 m imprimés ; aucun km imprimé (graduation 60) ; km de la graduation : colonne mesurée sur la graduation 60 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.77905,
+       "lon": 2.3373,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour Colonel Fabien",
@@ -148043,8 +148051,11 @@
        "label": "Créteil",
        "km": 90,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "55 m imprimés ; aucun km imprimé (graduation 90) ; non placé : km approché (règle 4)"
+       "note": "55 m imprimés ; aucun km imprimé (graduation 90) ; km de la graduation : colonne mesurée sur la graduation 90 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.77715,
+       "lon": 2.45307,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Bonneuil-sur-Marne",
@@ -148060,8 +148071,11 @@
        "label": "Villeneuve-Saint-Georges",
        "km": 100,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "40 m imprimés ; aucun km imprimé (graduation 100) ; non placé : km approché (règle 4)"
+       "note": "40 m imprimés ; aucun km imprimé (graduation 100) ; km de la graduation : colonne mesurée sur la graduation 100 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.73053,
+       "lon": 2.44782,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Villeneuve-le-Roi",
@@ -148148,7 +148162,7 @@
        "km": 140,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "50 m imprimés ; aucun km imprimé (graduation 140) ; non placé : km approché (règle 4)"
+       "note": "50 m imprimés ; aucun km imprimé (graduation 140) ; colonne mesurée sur la graduation 140 le 12/12 ; non placé : même nom que le Vitry-sur-Seine du km 134, posé au même point il ferait un tronçon de 0 km pour 6 au profil (règle 5)"
       },
       {
        "label": "Ivry-sur-Seine",
@@ -148191,15 +148205,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Boucles dans le Val-de-Marne : plusieurs communes sont traversées deux ou trois fois. Hors tolérance (−18,4 % ; −12,6 % en voiture, 134,6 km pour 154) : boucles dans le Val-de-Marne, communes traversées deux ou trois fois que des points ne peuvent pas décrire (Vitry-sur-Seine → Vitry-sur-Seine 0 km routés pour 6). Tronçons suspects (règle 11) : Le Kremlin-Bicêtre → Vitry-sur-Seine 4,5 km routés, 3,8 à vol d'oiseau, pour 12,5 (5 en voiture), détour non situé ; Vitry-sur-Seine → Vitry-sur-Seine 0 km routés, 0 à vol d'oiseau, pour 6 (0 en voiture), détour non situé ; Charenton → Maisons-Alfort 2,5 km routés, 2,3 à vol d'oiseau, pour 6 (2,7 en voiture), détour non situé ; Vitry-sur-Seine → Ivry-sur-Seine 3,5 km routés, 2,8 à vol d'oiseau, pour 10 (3,9 en voiture), détour non situé ; Charenton → Maisons-Alfort 2,5 km routés, 2,3 à vol d'oiseau, pour 6,5 (2,7 en voiture), détour non situé.",
+     "note": "Boucles dans le Val-de-Marne : plusieurs communes sont traversées deux ou trois fois. Hors tolérance (−18,4 % ; −12,6 % en voiture, 134,6 km pour 154) : boucles dans le Val-de-Marne, communes traversées deux ou trois fois que des points ne peuvent pas décrire (Vitry-sur-Seine → Vitry-sur-Seine 0 km routés pour 6). Tronçons suspects (règle 11) : Le Kremlin-Bicêtre → Vitry-sur-Seine 4,5 km routés, 3,8 à vol d'oiseau, pour 12,5 (5 en voiture), détour non situé ; Vitry-sur-Seine → Vitry-sur-Seine 0 km routés, 0 à vol d'oiseau, pour 6 (0 en voiture), détour non situé ; Charenton → Maisons-Alfort 2,5 km routés, 2,3 à vol d'oiseau, pour 6 (2,7 en voiture), détour non situé ; Vitry-sur-Seine → Ivry-sur-Seine 3,5 km routés, 2,8 à vol d'oiseau, pour 10 (3,9 en voiture), détour non situé ; Charenton → Maisons-Alfort 2,5 km routés, 2,3 à vol d'oiseau, pour 6,5 (2,7 en voiture), détour non situé. Reprise de la règle 4 (12/12) : cinq villes placées sur leur graduation, l'étape passe de −18,4 % à −13,8 %.",
      "route_check": {
-      "routed_km": 125.7,
+      "routed_km": 132.8,
       "profile_km": 154,
-      "delta_pct": -18.4,
+      "delta_pct": -13.8,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 33,
       "suspect_legs": 5,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -148289,8 +148303,11 @@
        "label": "Achery",
        "km": 40,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "40 m imprimés ; aucun km imprimé (graduation 40) ; non placé : km approché (règle 4)"
+       "note": "40 m imprimés ; aucun km imprimé (graduation 40) ; km de la graduation : colonne mesurée sur la graduation 40 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 49.69132,
+       "lon": 3.38983,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Brissy-Hamégicourt",
@@ -148381,13 +148398,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 88.8,
+      "routed_km": 88.9,
       "profile_km": 85,
-      "delta_pct": 4.5,
+      "delta_pct": 4.6,
       "tolerance_pct": 5,
       "coverage_pct": 85,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 14,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -148745,8 +148762,11 @@
        "label": "Hiermont",
        "km": 110,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "100 m imprimés ; aucun km imprimé (graduation 110) ; altitude peu lisible ; non placé : km approché (règle 4)"
+       "note": "100 m imprimés ; aucun km imprimé (graduation 110) ; altitude peu lisible ; km de la graduation : colonne mesurée sur la graduation 110 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 50.19451,
+       "lon": 2.07535,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Riquier",
@@ -148812,8 +148832,11 @@
        "label": "Sept-Meules",
        "km": 170,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 170) ; altitude illisible (55 ?) ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 170) ; altitude illisible (55 ?) ; km de la graduation : colonne mesurée sur la graduation 170 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 49.95522,
+       "lon": 1.42168,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Bailly-en-Rivière",
@@ -148909,8 +148932,11 @@
        "label": "Fauville-en-Caux",
        "km": 250,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "150 m imprimés ; aucun km imprimé (graduation 250) ; altitude peu lisible ; non placé : km approché (règle 4)"
+       "note": "150 m imprimés ; aucun km imprimé (graduation 250) ; altitude peu lisible ; km de la graduation : colonne mesurée sur la graduation 250 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 49.65281,
+       "lon": 0.59152,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Bolbec",
@@ -148953,13 +148979,13 @@
      "circuit_km": 292,
      "note": "Circuit final au Havre : 1er passage sur la ligne vers le km 292 (km illisible, circuit_km, règle 19), arrivée au km 300. Départ : Roubaix → Wambrechies 8,6 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance : +5,1 % à vélo depuis la reprise #551 (+5,3 % avant ; +9,1 % en voiture avant la reprise, 294,5 km pour 270) : écart réparti dans le bassin minier et le pays de Caux, où les centres de commune restent plus loin que le profil ne le permet. Tronçons suspects (règle 11) : Divion → Gare de Brias 10,3 km routés, 9,7 à vol d'oiseau, pour 8 (10,3 en voiture) : km 62,5 confirmé à l'échelle, gare à l'altitude imprimée (159,5 m pour 160), mairie de Brias plus loin encore (11,3 km) ; le profil est vraisemblablement plus court que la route (hypothèse) (reprise #551) ; Côte d'Arques-la-Bataille → Anneville-sur-Scie 9,5 km routés, 6,1 à vol d'oiseau, pour 6 (9,9 en voiture), détour de la vallée non situé. Plus suspects depuis la reprise #551 (mairies, règle 17) : Béthune → Bruay-en-Artois 8,3 km à vol d'oiseau pour 7,5 (Bruay à l'arrêt « Hôtel de Ville ») et Saint-Laurent-en-Caux → Doudeville 7,4 pour 6,5, encore plus longs que le profil ; Bruay-en-Artois → Divion 2,9 km à vol d'oiseau pour 6,5, détour non situé.",
      "route_check": {
-      "routed_km": 283.8,
+      "routed_km": 284.1,
       "profile_km": 270,
-      "delta_pct": 5.1,
+      "delta_pct": 5.2,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 32,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -149029,8 +149055,8 @@
        "label": "Côte de Bernat",
        "km": 50,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "110 m imprimés ; aucun km imprimé (graduation 50) ; libellé en partie masqué par un symbole (« COTE DE BERNAT… ») ; non placé : km approché (règle 4)"
+       "note": "110 m imprimés ; aucun km imprimé (graduation 50) ; libellé en partie masqué par un symbole (« COTE DE BERNAT… ») ; km de la graduation : colonne mesurée sur la graduation 50 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : aucun lieu « Bernat » ni « Côte de Bernat » (recherche bornée Nominatim du 12/12, libellé et variantes déjà placées dans le fichier)",
+       "confidence": "non-place"
       },
       {
        "label": "La Poterie-Mathieu",
@@ -149067,7 +149093,7 @@
        "km": 70,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "180 m imprimés ; aucun km imprimé (graduation 70) ; non placé : km approché (règle 4)"
+       "note": "180 m imprimés ; aucun km imprimé (graduation 70) ; colonne remesurée le 12/12 vers 71, à plus de 0,5 km de la graduation : non placé, km approché (règle 4)"
       },
       {
        "label": "Le Planquay",
@@ -149177,8 +149203,11 @@
        "label": "Boucé",
        "km": 150,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "180 m imprimés ; aucun km imprimé (graduation 150) ; non placé : km approché (règle 4)"
+       "note": "180 m imprimés ; aucun km imprimé (graduation 150) ; km de la graduation : colonne mesurée sur la graduation 150 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.64567,
+       "lon": -0.08958,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Le Ménil-Scelleur",
@@ -149194,15 +149223,21 @@
        "label": "Carrouges",
        "km": 160,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "320 m imprimés ; aucun km imprimé (graduation 160) ; altitude peu lisible (320 ou 220) ; non placé : km approché (règle 4)"
+       "note": "320 m imprimés ; aucun km imprimé (graduation 160) ; altitude peu lisible (320 ou 220) ; km de la graduation : colonne mesurée sur la graduation 160 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.56704,
+       "lon": -0.14485,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Ciral",
        "km": 170,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "250 m imprimés ; aucun km imprimé (graduation 170) ; altitude peu lisible ; non placé : km approché (règle 4)"
+       "note": "250 m imprimés ; aucun km imprimé (graduation 170) ; altitude peu lisible ; km de la graduation : colonne mesurée sur la graduation 170 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.49458,
+       "lon": -0.13777,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Sainte-Anne",
@@ -149218,8 +149253,11 @@
        "label": "Saint-Pierre-des-Nids",
        "km": 180,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "180 m imprimés ; aucun km imprimé (graduation 180) ; altitude peu lisible ; non placé : km approché (règle 4)"
+       "note": "180 m imprimés ; aucun km imprimé (graduation 180) ; altitude peu lisible ; km de la graduation : colonne mesurée sur la graduation 180 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.39872,
+       "lon": -0.09762,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Céneri-le-Gérei",
@@ -149253,7 +149291,7 @@
        "km": 200,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "105 m imprimés ; aucun km imprimé (graduation 200) ; non placé : km approché (règle 4)"
+       "note": "105 m imprimés ; aucun km imprimé (graduation 200) ; colonne remesurée le 12/12 vers 197,3, à plus de 0,5 km de la graduation : non placé, km approché (règle 4)"
       },
       {
        "label": "Fresnay-sur-Sarthe",
@@ -149269,8 +149307,11 @@
        "label": "Saint-Christophe-du-Jambet",
        "km": 210,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "115 m imprimés ; aucun km imprimé (graduation 210) ; non placé : km approché (règle 4)"
+       "note": "115 m imprimés ; aucun km imprimé (graduation 210) ; km de la graduation : colonne mesurée sur la graduation 210 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 48.23174,
+       "lon": 0.03649,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Ségrie",
@@ -149331,13 +149372,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 247.5,
+      "routed_km": 248,
       "profile_km": 248.5,
-      "delta_pct": -0.4,
+      "delta_pct": -0.2,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 30,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -149368,8 +149409,11 @@
        "label": "Moisdon-la-Rivière",
        "km": 10,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "55 m imprimés ; aucun km imprimé (graduation 10) ; non placé : km approché (règle 4)"
+       "note": "55 m imprimés ; aucun km imprimé (graduation 10) ; km de la graduation : colonne mesurée sur la graduation 10 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 47.62111,
+       "lon": -1.37281,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "La Meilleraye-de-Bretagne",
@@ -149451,13 +149495,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 39.2,
-      "profile_km": 39.5,
-      "delta_pct": -0.8,
+      "routed_km": 46.6,
+      "profile_km": 48.5,
+      "delta_pct": -4,
       "tolerance_pct": 5,
-      "coverage_pct": 68,
+      "coverage_pct": 84,
       "car_legs": 0,
-      "legs": 4,
+      "legs": 5,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -149640,8 +149684,11 @@
        "label": "Brouage",
        "km": 180,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "0 m imprimés ; aucun km imprimé (graduation 180) ; non placé : km approché (règle 4)"
+       "note": "0 m imprimés ; aucun km imprimé (graduation 180) ; km de la graduation : colonne mesurée sur la graduation 180 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; Brouage (place=village, Nominatim, recherche bornée du 12/12), le géocodage inverse ne rendant qu'une habitation voisine",
+       "lat": 45.86638,
+       "lon": -1.07008,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Pont d'Oléron (péage)",
@@ -149691,7 +149738,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -150130,8 +150177,11 @@
        "label": "Captieux",
        "km": 70,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "90 m imprimés ; aucun km imprimé (graduation 70) ; non placé : km approché (règle 4)"
+       "note": "90 m imprimés ; aucun km imprimé (graduation 70) ; km de la graduation : colonne mesurée sur la graduation 70 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; tronçon depuis Préchac plus long que le profil (13,9 km à vol d'oiseau, 14,5 en voiture, pour 12) : cause non établie, village et graduation vérifiés (règle 20, 12/12)",
+       "lat": 44.29205,
+       "lon": -0.26148,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Roquefort",
@@ -150224,8 +150274,11 @@
        "label": "Lembeye",
        "km": 170,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "300 m imprimés ; aucun km imprimé (graduation 170) ; non placé : km approché (règle 4)"
+       "note": "300 m imprimés ; aucun km imprimé (graduation 170) ; km de la graduation : colonne mesurée sur la graduation 170 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; tronçon depuis la côte de Cadillon plus long que le profil (9,1 km à vol d'oiseau, 10,3 en voiture, pour 7,3) : cause non établie, point à la mairie (règle 20, 12/12)",
+       "lat": 43.44902,
+       "lon": -0.11207,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Côte de Simacourbe",
@@ -150297,14 +150350,14 @@
      ],
      "note": "Entrée dans Pau au km 203 et arrivée au km 204,5 : 1,5 km, pas un circuit final (règle 19, audit Mireille). Départ : Bordeaux → Léognan 12,5 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). Tronçon suspect (règle 11) : Le Vignau → Aire-sur-l'Adour 9,7 km routés, 8,9 à vol d'oiseau, pour 7,5 (9,7 en voiture) : chiffres relus à l'échelle, mairies essayées (9,0 km), passage vraisemblablement par la N124 à l'est du bourg du Vignau (hypothèse) (reprise #551).",
      "route_check": {
-      "routed_km": 198.4,
+      "routed_km": 203.5,
       "profile_km": 197.5,
-      "delta_pct": 0.5,
+      "delta_pct": 3,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 21,
-      "suspect_legs": 1,
+      "legs": 23,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -150556,8 +150609,11 @@
        "label": "Bordères-Louron",
        "km": 170,
        "kind": "ville",
-       "note": "850 m imprimés ; imprimé « BORDERES-LOURON » ; aucun km imprimé sous le libellé (trait vers 170) (audit Mireille : chiffres décalés d'un cran à la 1re lecture) ; non placé : km approché (règle 4)",
-       "confidence": "non-place"
+       "note": "850 m imprimés ; imprimé « BORDERES-LOURON » ; aucun km imprimé sous le libellé (trait vers 170) (audit Mireille : chiffres décalés d'un cran à la 1re lecture) ; km de la graduation : colonne mesurée sur la graduation 170 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 42.87204,
+       "lon": 0.3952,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Estarvielle",
@@ -150611,13 +150667,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 189.2,
+      "routed_km": 189.4,
       "profile_km": 188.5,
-      "delta_pct": 0.4,
+      "delta_pct": 0.5,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -150724,8 +150780,10 @@
        "label": "Côte d'Escala",
        "km": 50,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "540 m imprimés ; 4e catégorie (symbole) ; aucun km imprimé (graduation 50) ; non placé : km approché (règle 4)"
+       "note": "540 m imprimés ; 4e catégorie (symbole) ; aucun km imprimé (graduation 50) ; km de la graduation : colonne mesurée sur la graduation 50 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; côte placée au village d'Escala, au sommet de la montée (point de 1966/11), 564 m au MNT pour 540 imprimés",
+       "lat": 43.0828,
+       "lon": 0.40471,
+       "how": "nominatim-manuel"
       },
       {
        "label": "La Barthe-de-Neste",
@@ -150741,14 +150799,17 @@
        "label": "Lannemezan",
        "km": 60,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "585 m imprimés ; aucun km imprimé (graduation 60) ; non placé : km approché (règle 4)"
+       "note": "585 m imprimés ; aucun km imprimé (graduation 60) ; km de la graduation : colonne mesurée sur la graduation 60 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 43.12523,
+       "lon": 0.38424,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Galan",
        "km": 69.5,
        "kind": "ville",
-       "note": "350 m imprimés",
+       "note": "350 m imprimés ; tronçon depuis Lannemezan plus long que le profil (10,8 km à vol d'oiseau, 11,4 en voiture, pour 9,5) : cause non établie, Lannemezan à sa mairie (règle 20, 12/12)",
        "lat": 43.22044,
        "lon": 0.40856,
        "how": "commune-ign",
@@ -150859,14 +150920,14 @@
      "circuit_km": 166,
      "note": "Circuit final de Fleurance : entrée allée Aristide-Briand au km 163, 1er passage sur la ligne au km 166 (circuit_km, règle 19), passages au km 171 et arrivée au km 176. Départ : Bagnères-de-Luchon → Cazaux-Layrisse 9,2 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 162.5,
+      "routed_km": 162.8,
       "profile_km": 157,
-      "delta_pct": 3.5,
+      "delta_pct": 3.7,
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 16,
-      "suspect_legs": 0,
+      "legs": 18,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -151093,8 +151154,11 @@
        "label": "Monestiés",
        "km": 150,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "185 m imprimés ; aucun km imprimé (graduation 150) ; imprimé « MONESTIES » ; non placé : km approché (règle 4)"
+       "note": "185 m imprimés ; aucun km imprimé (graduation 150) ; imprimé « MONESTIES » ; km de la graduation : colonne mesurée sur la graduation 150 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 44.07171,
+       "lon": 2.09648,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Benoît-de-Carmaux",
@@ -151148,7 +151212,7 @@
        "km": 190,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 190) ; altitude non imprimée ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 190) ; altitude non imprimée ; colonne remesurée le 12/12 vers 186, à plus de 0,5 km de la graduation : non placé, km approché (règle 4)"
       },
       {
        "label": "Réquista",
@@ -151246,18 +151310,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 255.1,
+      "routed_km": 256.2,
       "profile_km": 243.5,
-      "delta_pct": 4.7,
+      "delta_pct": 5.2,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 29,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Longueur : le profil imprime 254 km, stage_towns.json et Wikipédia 261 ; écart non tranché, affiché (règle 12). Aller-retour incertain de 1,0 km à Brousse-le-Château, le point voisin n'étant pas placé."
+     "note": "Longueur : le profil imprime 254 km, stage_towns.json et Wikipédia 261 ; écart non tranché, affiché (règle 12). Aller-retour incertain de 1,0 km à Brousse-le-Château, le point voisin n'étant pas placé. Reprise de la règle 4 (12/12) : Monestiés placé sur sa graduation 150, l'étape passe de +4,7 % à +5,2 %, au-delà de la tolérance ; cause vraisemblable, la longueur imprimée (254 km pour 261 officiels), non établie."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1983/83_13.jpg",
@@ -152684,8 +152748,11 @@
        "label": "Col de la Colombière",
        "km": 180,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "1613 m imprimés ; aucun km imprimé (graduation 180) ; non placé : km approché (règle 4)"
+       "note": "1613 m imprimés ; aucun km imprimé (graduation 180) ; km de la graduation : colonne mesurée sur la graduation 180 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 45.99223,
+       "lon": 6.47569,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Le Reposoir",
@@ -152813,7 +152880,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 31,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -152926,8 +152993,11 @@
        "label": "Reignier",
        "km": 50,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 50) ; altitude illisible ; non placé : km approché (règle 4)"
+       "note": "aucun km imprimé (graduation 50) ; altitude illisible ; km de la graduation : colonne mesurée sur la graduation 50 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 46.13591,
+       "lon": 6.26908,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Étrembières",
@@ -153090,8 +153160,11 @@
        "label": "Bletterans",
        "km": 200,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "200 m imprimés ; altitude peu lisible, relue à l'agrandissement ×5 ; aucun km imprimé (graduation 200) ; non placé : km approché (règle 4)"
+       "note": "200 m imprimés ; altitude peu lisible, relue à l'agrandissement ×5 ; aucun km imprimé (graduation 200) ; km de la graduation : colonne mesurée sur la graduation 200 (à 0,5 km près, contre les graduations voisines, reprise du 12/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée)",
+       "lat": 46.74619,
+       "lon": 5.45371,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Chaumergy",
@@ -153182,18 +153255,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 282.1,
+      "routed_km": 288.2,
       "profile_km": 275,
-      "delta_pct": 2.6,
+      "delta_pct": 4.8,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 29,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Altitudes relues à l'agrandissement ×5 (reprise de la routine) : seules celles lues sans hésiter sur le chiffre sont reprises, les autres restent vides. Longueur : le profil imprime 282 km (échelle jusqu'au-delà de 280), stage_towns.json et Wikipédia 291 ; écart non tranché, affiché (règle 12). Tronçons suspects (règle 11) : Côte de Longeray → Bellegarde 8,7 km routés, 4,5 à vol d'oiseau, pour 5,5 (8,7 en voiture) ; Saint-Germain-de-Joux → Côte de la Pallud-Échallon 6,3 km routés, 3,7 à vol d'oiseau, pour 10 (6,3 en voiture), détour non situé ; Côte de la Pallud-Échallon → Oyonnax 12,3 km routés, 8 à vol d'oiseau, pour 8 (12,4 en voiture)."
+     "note": "Altitudes relues à l'agrandissement ×5 (reprise de la routine) : seules celles lues sans hésiter sur le chiffre sont reprises, les autres restent vides. Longueur : le profil imprime 282 km (échelle jusqu'au-delà de 280), stage_towns.json et Wikipédia 291 ; écart non tranché, affiché (règle 12). Tronçons suspects (règle 11) : Côte de Longeray → Bellegarde 8,7 km routés, 4,5 à vol d'oiseau, pour 5,5 (8,7 en voiture) ; Saint-Germain-de-Joux → Côte de la Pallud-Échallon 6,3 km routés, 3,7 à vol d'oiseau, pour 10 (6,3 en voiture), détour non situé ; Côte de la Pallud-Échallon → Oyonnax 12,3 km routés, 8 à vol d'oiseau, pour 8 (12,4 en voiture). Reprise de la règle 4 (12/12) : Reignier et Bletterans placés sur leur graduation, l'étape passe de +2,6 % à +4,8 %, dans la tolérance."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1983/83_21.jpg",
