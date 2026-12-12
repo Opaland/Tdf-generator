@@ -2165,7 +2165,20 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [x] 1982 · [ ] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [x] 1983 · [ ] 1984 · [ ] 1985
+  - 1983 (12/12) : 30 noms posés vers une graduation (multiple de 10, sans
+    km imprimé) remesurés au trait de rappel ; après l'audit Mireille, 28
+    sur leur graduation, dont 26 placés (Orly-Ville à la mairie d'Orly, la
+    côte d'Escala au village, Thiberville et Saint-Jean-Delnous — ce
+    dernier d'abord mesuré sur la limite Tarn / Aveyron), la côte de Bernat
+    introuvable et le second Vitry-sur-Seine (140, doublon du km 134, règle
+    5) non placés ; 2 hors de leur graduation, non placés : Ciral (≈ 169,2)
+    et Sougé-le-Ganelon (≈ 197,5).
+    1983/1 se resserre (−18,4 % → −13,8 %) ; 1983/12 sort de la tolérance
+    (+4,7 % → +5,2 %, détour par Monestiés, cause notée) ; 1983/20 passe de
+    +2,6 % à +4,8 %. Trois tronçons plus longs que le profil (Préchac →
+    Captieux, Cadillon → Lembeye, Lannemezan → Galan) notés « écart de la
+    source », lieux et km vérifiés. 0 tronçon en voiture.
   - 1982 (05/12) : 45 noms repris, colonnes remesurées au zoom ; après
     l'audit Mireille, 21 sur leur graduation (17 placés, dont La Giettaz
     au bourg pour lever un aller-retour de 2,7 km, la côte de Saint-Laurent
