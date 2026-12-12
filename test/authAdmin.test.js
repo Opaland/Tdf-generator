@@ -67,6 +67,8 @@ const call = (method, route, cookie, body) => fetch(`${base}${route}`, {
 const ADMIN_ONLY = [
   ['POST', '/api/offline', { offline: true }],
   ['POST', '/api/backup/import', {}],
+  // Toute la base, traces importées comprises, sans zones de confidentialité (issue #837).
+  ['GET', '/api/backup/export', undefined],
   ['POST', '/api/editions/import', { year: 1903 }],
   ['POST', '/api/editions/import-all', {}],
   ['DELETE', '/api/stages/999999', undefined],

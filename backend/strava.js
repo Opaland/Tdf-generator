@@ -54,9 +54,12 @@ const STRAVA_TIMEOUT_MS = parseInt(process.env.STRAVA_TIMEOUT_MS || '15000', 10)
 // « vos sorties » pour une partie d'entre elles sans le dire.
 const SCOPE = 'activity:read_all';
 
-function optionalString(v, field) {
+function optionalString(v, field, maxLen = 500) {
   if (v == null || v === '') return null;
   if (typeof v !== 'string') throw Object.assign(new Error(`${field} doit être une chaîne (ou absent)`), { status: 400 });
+  // Longueur bornée (issue #837) : seul le plafond global de 20 Mo du corps
+  // limitait ces champs, stockés tels quels dans la base.
+  if (v.length > maxLen) throw Object.assign(new Error(`${field} : ${maxLen} caractères au plus`), { status: 400 });
   return v;
 }
 
