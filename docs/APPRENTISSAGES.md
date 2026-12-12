@@ -194,6 +194,18 @@ entrée : on la marque « absorbée par … ».
     (09/11/2026). L'audit a trouvé 5 faux négatifs sur 6 sondés : la note
     « non placé » nomme ce qui a été essayé (→ règle 21).
 
+33. **Un km se départage par des voisins sûrs, pas par le premier voisin
+    placé** (11/12/2026). Pour trancher les désaccords de la double lecture
+    de 1956, j'ai testé chaque km contre les voisins placés : la géographie
+    donnait raison à l'agent pour Saint-Amans (98 contre 94). Mais le
+    voisin, Caraman, était lui-même un nom mal lu (Cambon, au-delà de la
+    limite du Tarn imprimée au km 30) : avec le bon voisin, c'est 94 qui
+    tient. L'audit Mireille l'a trouvé. Avant de faire trancher un km par
+    ses voisins, vérifier que ces voisins ne sont pas eux-mêmes contestés
+    (double lecture, note « peu lisible », tronçon suspect) ; et confronter
+    la double lecture **par km** aussi, pas seulement par nom : un même km
+    peut porter deux noms différents (Préserville / Vallesvilles).
+
 ## Enchaînement de la routine
 
 16. **Un audit persona trouve presque toujours quelque chose** (07–09/11).

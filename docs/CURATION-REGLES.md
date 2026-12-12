@@ -64,7 +64,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1957** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026) : sur les 506 km imprimés de
+   non placé. **La série commence en 1956** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -90,10 +90,12 @@ dans la même PR que son correctif.
    recompte de l'audit Mireille ; le seuil de 0,5 km est inclusif : Malo-les-Bains,
    Blaye, Sainte-Marie-de-Campan et huit autres le prennent) ; en 1957, 0 sur
    334, et 52 multiples de 5 (05/12/2026 ; recompte approché de l'audit
-   Mireille du 07/12 : 0 sur ≈ 314 lisibles, ≈ 45 multiples de 5) — le motif
-   est le même, la règle s'y applique (la série commence donc en 1957). **Sauf sur un profil qui n'imprime aucun km sous ses
+   Mireille du 07/12 : 0 sur ≈ 314 lisibles, ≈ 45 multiples de 5) ; en 1956, 0 sur
+   445, et 55 multiples de 5 (10/12/2026 ; recompte de l'audit Mireille : 0 sur
+   445, 54 multiples de 5) — le motif est le même, la règle s'y applique (la
+   série commence donc en 1956). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
-   1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958) : l'absence de km n'y signale pas une graduation, ses noms restent
+   1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958, du circuit de Rouen-les-Essarts en 1956) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
    autre édition, refaire ce compte.
    **Un km imprimé mais illisible n'est pas un nom sans km** : il reste
@@ -377,7 +379,14 @@ dans la même PR que son correctif.
     contrôlée. **Relire les vias curées de `historic_routes.json` pour l'étape**
     avant de conclure « introuvable » ou « non sourcé » : en 2002, les Bois
     de Serves, la Badourade et l'arrivée de La Plagne y étaient déjà
-    placés et sourcés (Epic 28.7). Le nom alternatif OSM (`alt_name`) d'une voie peut porter le nom de la côte : « Côte de Bohissau » (2015/3) était l'`alt_name` de la voie Bousalle, notée « nom non confirmé » avant l'audit. Et un tronçon suspect ne fait pas refuser un lieu qui
+    placés et sourcés (Epic 28.7). **« Un tronçon suspect ne fait pas
+    refuser un lieu » vaut dans la marge du test d'invariant** (ligne droite
+    au plus le profil + 3 km, `test/placeSearch.test.js`) : au-delà, le lieu
+    existant reste non placé, sa note cite la distance et la cause établie
+    (1956/14 : col de la Fénille à 7,5 km de Lacabarède pour 4, Courniou à
+    10,6 pour 7, la source répartissant mal ses km — 16,5 km en voiture
+    pour 12 de Lacabarède à Saint-Pons ; audit Mireille du 12/12/2026).
+    Le nom alternatif OSM (`alt_name`) d'une voie peut porter le nom de la côte : « Côte de Bohissau » (2015/3) était l'`alt_name` de la voie Bousalle, notée « nom non confirmé » avant l'audit. Et un tronçon suspect ne fait pas refuser un lieu qui
     existe : il se note (règle 11 ; Bray, Berdorf 1989).
 
     **Une passe de placement automatique ne prouve pas le nom** — celle de
