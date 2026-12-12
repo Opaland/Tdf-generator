@@ -784,11 +784,11 @@
        "confidence": "ok"
       },
       {
-       "label": "Houdain",
+       "label": "Ourton",
        "km": 49,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "96 m imprimés ; imprimé peu lisible « HO?DAIN » ; aucun km imprimé (mesuré ≈ 48,8) ; non placé : km approché (règle 4)"
+       "note": "96 m imprimés ; imprimé peu lisible, lu « HO?DAIN » par l'agent et « OURTON » par les deux lectures de Claude ; Ourton retenu : entre Divion (46) et Diéval (52) sur la route, Houdain étant avant Divion en venant de Bruay (12/12) ; aucun km imprimé (mesuré ≈ 48,8) ; non placé : km approché (règle 4)"
       },
       {
        "label": "Diéval",
@@ -866,7 +866,7 @@
        "label": "Vacquerie-le-Boucq",
        "km": 82,
        "kind": "ville",
-       "note": "129 m imprimés ; imprimé « VAQUERIE-LE-BOUQ » (peu lisible) ; « 127 m. » (sans nom) au km ≈ 86,8, sans km imprimé",
+       "note": "129 m imprimés ; imprimé « VAQUERIE-LE-BOUQ » (peu lisible) ; « 127 m. » (sans nom) au km ≈ 86,8, sans km imprimé ; double lecture de Claude : 84 ; tranché 82 à l'échelle (colonne mesurée ≈ 81,7 entre les graduations 70, 80 et 90, chiffres de 3-4 px illisibles, 12/12)",
        "lat": 50.26965,
        "lon": 2.2185,
        "how": "commune-ign",
@@ -1126,7 +1126,7 @@
        "label": "La Bretagne",
        "km": 218,
        "kind": "lieu-dit",
-       "note": "15? m imprimés ; imprimé « LA BRETAGNE » (peu lisible) ; non placé : seul « Square de la Bretagne » (highway/residential) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (15,0 km de Fontaine-le-Bourg pour 14 ; 2,7 km de Rouen pour 7, à vol d'oiseau)",
+       "note": "15? m imprimés ; imprimé « LA BRETAGNE » (peu lisible) ; non placé : seul « Square de la Bretagne » (highway/residential) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (15,0 km de Fontaine-le-Bourg pour 14 ; 2,7 km de Rouen pour 7, à vol d'oiseau) ; double lecture de Claude : 214 ; tranché 218 à l'échelle (colonne mesurée ≈ 217,3 ; le « 215 » imprimé plus bas est celui du carrefour voisin, 12/12)",
        "confidence": "non-place"
       },
       {
@@ -2258,10 +2258,10 @@
        "confidence": "ok"
       },
       {
-       "label": "La Charpe",
+       "label": "La Charpe (ou La Chappe)",
        "km": 116,
        "kind": "lieu-dit",
-       "note": "82 m imprimés ; imprimé « LA CHARPE » ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 11/12, libellé, nom sans article et variantes proches déjà placées dans le fichier)",
+       "note": "82 m imprimés (92 pour une des lectures de Claude) ; imprimé « LA CHA?PE » : « LA CHARPE » pour l'agent, « LA CHAPPE » pour les deux lectures de Claude ; non placé : aucun lieu de ce nom, sous aucune des deux formes (recherches bornées Nominatim du 11/12 et du 12/12 entre Chantonnay et Sainte-Hermine, libellé, nom sans article et variantes déjà placées dans le fichier)",
        "confidence": "non-place"
       },
       {
@@ -2539,11 +2539,11 @@
        "note": "imprimé « LA BASTILLE » ; aucun km imprimé (mesuré ≈ 104) ; « 23 m. » (sans nom) imprimé au km 106, « 56 m. » (sans nom) au km imprimé peu lisible (114 ou 116, mesuré ≈ 113,5) ; non placé : km approché (règle 4)"
       },
       {
-       "label": "Gémozac",
+       "label": "Lorignac",
        "km": 118,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "21 m imprimés ; nom peu lisible (lu « GEMOZAC ») ; aucun km imprimé (mesuré ≈ 118) ; non placé : km approché (règle 4)"
+       "note": "21 m imprimés ; nom peu lisible, lu « GEMOZAC » par l'agent et « LORIGNAC » par les deux lectures de Claude ; Lorignac retenu : à 7 km de Saint-Ciers-du-Taillon (km 124), Gémozac à 15 km et hors de la route (12/12) ; aucun km imprimé (mesuré ≈ 118) ; non placé : km approché (règle 4)"
       },
       {
        "label": "Saint-Ciers-du-Taillon",
@@ -2685,7 +2685,7 @@
        "label": "Bordeaux",
        "km": 219,
        "kind": "ville",
-       "note": "3 m imprimés ; arrivée",
+       "note": "3 m imprimés ; arrivée ; double lecture de Claude : 220 ; tranché 219 à l'échelle (fin d'axe mesurée ≈ 218,9, sous « 2?9 » imprimé, 12/12)",
        "lat": 44.84123,
        "lon": -0.58004,
        "how": "stage_towns",
@@ -3973,7 +3973,7 @@
        "label": "Les Quatre Chemins",
        "km": 27,
        "kind": "lieu-dit",
-       "note": "210 m imprimés ; imprimé « LES QUATRE CHEM… » (lu « Les Quatre Coins » d'abord), lu par les deux lectures de Claude ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "210 m imprimés ; imprimé « LES QUATRE CHEM… » (lu « Les Quatre Coins » d'abord), lu par les deux lectures de Claude ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 12/12 entre Saussens et Cambon, libellé et nom sans article)",
        "confidence": "non-place"
       },
       {
@@ -4044,7 +4044,7 @@
        "label": "Saint-Amans-Soult",
        "km": 94,
        "kind": "ville",
-       "note": "274 m imprimés ; imprimé « St-AMANS » ; km 94 imprimé sous sa colonne (relu au zoom ×8, lu aussi par les deux lectures de Claude ; d'abord lu 97 à 99, audit Mireille) ; altitude peu lisible ; Saint-Amans-Soult, sur l'ancienne N 112 de Mazamet à Saint-Pons (Nominatim) : le géocodeur avait pris le centre de Saint-Amans-Valtoret (règle 6, audit Mireille)",
+       "note": "274 m imprimés ; imprimé « St-AMANS » ; km 94 imprimé sous sa colonne (relu au zoom ×8, lu aussi par les deux lectures de Claude ; d'abord lu 97 à 99, audit Mireille) ; altitude peu lisible ; Saint-Amans-Soult, sur l'ancienne N 112 de Mazamet à Saint-Pons (Nominatim) : le géocodeur avait pris le centre de Saint-Amans-Valtoret (règle 6, audit Mireille) ; colonne remesurée ≈ 97 le 12/12 (graduations 90 et 100), chiffre « 9? » illisible ; 94 gardé : en voiture, Saint-Amans → Lacabarède fait 7,8 km pour 9 au profil (règle 20)",
        "lat": 43.478,
        "lon": 2.48869,
        "how": "nominatim-manuel"
@@ -4053,7 +4053,7 @@
        "label": "Lacabarède",
        "km": 103,
        "kind": "ville",
-       "note": "341 m imprimés ; imprimé « LACABAREDE » ; km peu lisible (103 ou 104) ; altitude peu lisible ; tronçon plus long que le profil depuis Saint-Amans-Soult : 7,5 km à vol d'oiseau pour 5, les deux points à leur mairie ou à leur bourg ; cause non établie (km imprimé de l'éditeur, ou passage hors du bourg), à reprendre (règle 11, #823)",
+       "note": "341 m imprimés ; imprimé « LACABAREDE » ; km peu lisible (103 ou 104) ; altitude peu lisible ; tronçon plus long que le profil depuis Saint-Amans-Soult : 7,5 km à vol d'oiseau pour 5, les deux points à leur mairie ou à leur bourg ; cause : répartition des km de la source — de Labruguière (70) à Saint-Pons (115), 45,4 km en voiture pour 45 au profil, mais 7,8 de Saint-Amans à Lacabarède pour 9 et 16,5 de Lacabarède à Saint-Pons pour 12 ; colonnes de Lacabarède (≈ 103,2), du col (≈ 107) et de Saint-Pons (≈ 115,0) mesurées conformes aux km imprimés (règle 20, 12/12)",
        "lat": 43.4703,
        "lon": 2.58096,
        "how": "commune-ign",
@@ -4063,21 +4063,21 @@
        "label": "Col de Fenille",
        "km": 107,
        "kind": "col",
-       "note": "380 m imprimés ; nom peu lisible (lu « COL DE FENILLE ») ; km peu lisible, colonne au sommet ≈ 107 ; limite Tarn / Hérault ≈ 105 ; altitude peu lisible ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "380 m imprimés ; nom peu lisible (lu « COL DE FENILLE ») ; km peu lisible, colonne au sommet ≈ 107 ; limite Tarn / Hérault ≈ 105 ; altitude peu lisible ; non placé : le Col de la Fénille existe (mountain_pass, Nominatim, recherche bornée du 12/12 ; 460 m au MNT pour 380 imprimés) mais il est à 7,5 km à vol d'oiseau de Lacabarède pour 4 au profil, au-delà de la marge de 3 km : incompatible avec le voisin ; cause vraisemblable, la répartition des km de la source entre Lacabarède et Saint-Pons (16,5 km en voiture pour 12, voir Lacabarède)",
        "confidence": "non-place"
       },
       {
        "label": "Courniou",
        "km": 110,
        "kind": "ville",
-       "note": "351 m imprimés ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 109,5) ; altitude peu lisible ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "351 m imprimés ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 109,5) ; altitude peu lisible ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : la mairie de Courniou (amenity=townhall, au village, 362 m au MNT pour 351 imprimés, Nominatim du 12/12) est à 10,6 km à vol d'oiseau de Lacabarède pour 7 au profil, au-delà de la marge de 3 km : incompatible avec le voisin, même cause (répartition des km de la source, voir Lacabarède)",
        "confidence": "non-place"
       },
       {
        "label": "Saint-Pons",
        "km": 115,
        "kind": "ville",
-       "note": "304 m imprimés ; imprimé « St-PONS » ; km peu lisible (115 ou 118), colonne mesurée ≈ 115 ; tronçon plus long que le profil depuis Lacabarède : 14,7 km à vol d'oiseau pour 12, les deux points à leur mairie ou à leur bourg ; cause non établie (km imprimé de l'éditeur, ou passage hors du bourg), à reprendre (règle 11, #823)",
+       "note": "304 m imprimés ; imprimé « St-PONS » ; km peu lisible (115 ou 118), colonne mesurée ≈ 115 ; tronçon plus long que le profil depuis Lacabarède : 14,7 km à vol d'oiseau pour 12, les deux points à leur mairie ou à leur bourg ; cause : répartition des km de la source — de Labruguière (70) à Saint-Pons (115), 45,4 km en voiture pour 45 au profil, mais 7,8 de Saint-Amans à Lacabarède pour 9 et 16,5 de Lacabarède à Saint-Pons pour 12 ; colonnes de Lacabarède (≈ 103,2), du col (≈ 107) et de Saint-Pons (≈ 115,0) mesurées conformes aux km imprimés (règle 20, 12/12)",
        "lat": 43.48664,
        "lon": 2.76172,
        "how": "commune-ign-prefixe",
@@ -4205,8 +4205,10 @@
        "label": "Bel-Air",
        "km": 218,
        "kind": "lieu-dit",
-       "note": "nom peu lisible (lu « BEL-AIR ») ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
-       "confidence": "non-place"
+       "note": "nom peu lisible (lu « BEL-AIR ») ; Bel-Air (place=hamlet, Nominatim, recherche bornée du 12/12) : 6,1 km de Saint-Paul-et-Valmalle pour 6 au profil, 7 km de Celleneuve pour 6 ; 160 m au MNT, altitude non imprimée",
+       "lat": 43.638641,
+       "lon": 3.7494044,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Celleneuve",
@@ -4232,11 +4234,11 @@
      "route_check": {
       "routed_km": 232.1,
       "profile_km": 225,
-      "delta_pct": 3.1,
+      "delta_pct": 3.2,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -4299,7 +4301,7 @@
        "label": "Saint-Gilles-du-Gard",
        "km": 54,
        "kind": "ville",
-       "note": "7 m imprimés ; imprimé « St-GILLES DU GARD » ; église abbatiale de Saint-Gilles (Nominatim, recherche bornée ; règle 6, église), 10 m au MNT pour 7 imprimés",
+       "note": "7 m imprimés ; imprimé « St-GILLES DU GARD » ; église abbatiale de Saint-Gilles (Nominatim, recherche bornée ; règle 6, église), 10 m au MNT pour 7 imprimés ; double lecture de Claude : 56 ; tranché 54 à l'échelle (colonne mesurée ≈ 54,1, 12/12)",
        "lat": 43.67678,
        "lon": 4.43223,
        "how": "nominatim-manuel"
@@ -5631,7 +5633,7 @@
        "label": "Le Gachet",
        "km": 15,
        "kind": "lieu-dit",
-       "note": "748 m imprimés ; « 674 m. » (sans nom) imprimé à ≈ 12,5, le « 14 » imprimé au plus près de sa colonne ; « 770 m. » (sans nom) à ≈ 16, sans km ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "748 m imprimés ; « 674 m. » (sans nom) imprimé à ≈ 12,5, le « 14 » imprimé au plus près de sa colonne ; « 770 m. » (sans nom) à ≈ 16, sans km ; non placé : aucun lieu « Le Gachet » ; seule la voie « Route de la Gachet » (highway, Nominatim, recherche bornée du 12/12) tient entre les voisins, nom différent (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5655,7 +5657,7 @@
        "label": "L'Aubépine",
        "km": 26,
        "kind": "lieu-dit",
-       "note": "829 m imprimés ; imprimé « L'AUBEPINE » ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "829 m imprimés ; imprimé « L'AUBEPINE » ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 12/12, libellé et nom sans article)",
        "confidence": "non-place"
       },
       {
@@ -5714,7 +5716,7 @@
        "label": "La Pyramide",
        "km": 46,
        "kind": "lieu-dit",
-       "note": "km 46 imprimé sous sa colonne (mesurée ≈ 46,8), lu aussi par les deux lectures de Claude (audit Mireille) ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "km 46 imprimé sous sa colonne (mesurée ≈ 46,8), lu aussi par les deux lectures de Claude (audit Mireille) ; non placé : le seul lieu du nom, la Pyramide de Vienne, est à 15,4 km de Saint-Andéol pour 2 au profil : incompatible avec les voisins (recherche bornée Nominatim du 12/12 ; lecture du nom à refaire, règle 23)",
        "confidence": "non-place"
       },
       {
@@ -5728,7 +5730,7 @@
        "label": "Flévieu",
        "km": 54,
        "kind": "lieu-dit",
-       "note": "imprimé « FLEVIEU » ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "imprimé « FLEVIEU » ; non placé : Flévieu-le-Haut (école, Nominatim, recherche bornée du 12/12) est à 9,8 km de Feyzin pour 8 au profil : incompatible avec le voisin (km à relire, règle 23)",
        "confidence": "non-place"
       },
       {
@@ -5745,7 +5747,7 @@
        "label": "Ouest de Saint-Fons",
        "km": 68,
        "kind": "lieu-dit",
-       "note": "204 m imprimés ; imprimé « OUEST de SAINT-FONS » ; non placé : rejeté par le géocodeur après les corrections du 11/12 (voisins changés), recherche bornée à refaire (règle 21)",
+       "note": "204 m imprimés ; imprimé « OUEST de SAINT-FONS » ; non placé : repère relatif imprimé « OUEST de SAINT-FONS », sans lieu propre à chercher",
        "confidence": "non-place"
       },
       {
