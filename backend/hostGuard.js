@@ -76,7 +76,7 @@ function gardeHote({ actif = true, env = process.env } = {}) {
       return res.status(403).json({ error: 'hôte refusé : en usage local, ouvrez l’éditeur par localhost, par l’adresse IP ou le nom de la machine, ou déclarez ce nom dans ETAPEFORGE_HOSTS' });
     }
     if (ECRITURES.has(req.method) && !memeOrigine(req)) {
-      return res.status(403).json({ error: 'requête refusée : elle ne vient pas d’une page de cet éditeur' });
+      return res.status(403).json({ error: 'requête refusée : son origine (en-tête Origin) n’est pas celle de cet éditeur — derrière un proxy local, il doit transmettre l’hôte d’origine (en-tête Host)' });
     }
     return next();
   };
