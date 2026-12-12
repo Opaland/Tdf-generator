@@ -410,6 +410,18 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 12/12 : **1956, tentative 3/10, verte si la PR fusionne**.
+      Désaccords de la double lecture tranchés à l'échelle ou en voiture
+      (Vacquerie 82, La Bretagne 218, Bordeaux 219, Saint-Gilles 54,
+      Saint-Amans 94 ; Ourton et Lorignac retenus par la géographie), neuf
+      recherches bornées refaites (Bel-Air placé), Cambon à sa mairie,
+      causes écrites avec la distance en voiture (règle 20) ; 427 points
+      placés sur 689, 14 étapes dans la tolérance, 7 hors tolérance avec
+      leur cause (1, 2, 8, 10, 12, 15, 21), 4a et 22 non contrôlables,
+      0 tronçon en voiture. Troisième audit Mireille : corrections faites ;
+      le non bloquant est dans #831. Règle 4 sur 1983 reprise le même jour,
+      dans sa propre PR. Édition prévue demain : **1955** si la PR de 1956
+      fusionne, sinon 1956 tentative 4/10.
     - État au 11/12 : **1956, tentative 2/10, non verte**. Double lecture
       de Claude des 23 profils confrontée (6,30 $ au total, #759) ; noms et
       km relus sur l'image (Nuncq, Hannut, Fépin, Montaudran, Vallesvilles,
@@ -2304,7 +2316,7 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
-- [ ] Édition 1956 (routine quotidienne du 10/12/2026, tentative 1/10) :
+- [x] Édition 1956 (routine quotidienne du 10/12/2026, tentative 1/10 ; finie le 12/12, tentative 3/10, suivi non bloquant #831) :
   aucune étape de 1956 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1956/56_<NN>.jpg`, de nouveau lisibles
   le 10/12 après le 403 de #802) ; 23 fichiers, md5 distincts ; `56_NN` =
