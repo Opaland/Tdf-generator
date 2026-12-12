@@ -24,13 +24,19 @@ EF.registerServiceWorker();
 // CLAUDE.md règle 1 : corriger le vecteur trouvé (`//`, `/\`) ne ferme pas
 // la classe de bug (n'importe quelle autre normalisation du parseur). Fixé
 // en utilisant CE MÊME parseur pour la vérification — `new URL()` applique
-// exactement la normalisation que la navigation appliquera ensuite, donc
-// aucun vecteur qui passe par cette normalisation ne peut être manqué.
+// exactement la normalisation que la navigation appliquera ensuite.
+// Mais l'origine ne suffit pas (revue globale du 12/12/2026, issue #835) :
+// « /.//evil.example » ou « /a/..//evil.example » ont la bonne origine, et
+// leur chemin normalisé « //evil.example », réassigné à location.href, est
+// une URL relative au protocole vers un autre site. Le chemin rendu doit
+// donc commencer par une seule barre, suivie d'autre chose qu'une barre ou
+// une contre-barre.
 function safeNext(raw) {
   if (typeof raw !== 'string' || !raw) return '/';
   try {
     const url = new URL(raw, location.origin);
     if (url.origin !== location.origin) return '/';
+    if (!/^\/(?![/\\])/.test(url.pathname)) return '/';
     return url.pathname + url.search + url.hash;
   } catch {
     return '/';

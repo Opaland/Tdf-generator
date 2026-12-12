@@ -5213,6 +5213,44 @@ En attente de décision (proposition écrite dans l'issue, rien d'implémenté) 
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [ ] 44.15 Pages coureur limitées aux vainqueurs : périmètre (issue #781).
 
+## Epic 45 — Revue globale du 12/12/2026
+
+Revue globale de `main` 51a0cc6 (demande de Cédric du 12/12) : deux
+relectures adverses dédiées, l'une sur les points d'injection HTML, l'autre
+sur les 30 routes d'écriture (sondées sur un serveur local et en mode
+public). Mesuré sans défaut : CI de `main` verte, déploiement compris ;
+aucune XSS exploitable sur les 141 `innerHTML` du frontend ni dans les
+gabarits serveur (mini-sites, roadbook, site statique) ; validation de type
+des 30 routes d'écriture (aucun 500 sur un type inattendu) ; SSRF de
+l'import par lien fermé ; routes Claude derrière la `Garde` et absentes en
+mode public ; workflows qui reçoivent la clé conformes à la règle 17 ;
+backlog #10 : 6 ouverts, 47 faits, inchangé ; 5 dépendances directes et 8
+en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
+`node-html-parser`), non exploitables ici (sélecteurs littéraux).
+
+- [x] 45.1 Redirection ouverte après connexion (issue #835, PR à venir) — critères :
+  `safeNext()` refuse tout chemin normalisé qui commence par `//` ou `/\`
+  (`/.//hôte`, `/a/..//hôte`, `/%2e//hôte`) ; test qui échoue sans le
+  correctif ; un chemin ordinaire contenant `//` plus loin reste accepté.
+- [ ] 45.2 Écritures locales sans contrôle d'origine, CSRF et DNS rebinding
+  (issue #836) — critères : hors mode public, toute requête dont `Host`
+  n'est ni une boucle locale, ni une adresse IP, ni un nom de réseau local
+  (sans point, `.local`, `.lan`, `.home.arpa`, `.internal`), ni un hôte de
+  `ETAPEFORGE_HOSTS`, est refusée (403) ; toute écriture dont l'`Origin`
+  diffère de l'hôte est refusée (403) ; le kit Synology (accès par IP ou par
+  nom du NAS) n'est pas cassé ; tests de chaque cas ; doc à jour.
+- [ ] 45.3 Routes : `backup/export` réservé à l'administrateur en mode
+  public, sauvegarde mal formée refusée, identifiants stricts, longueurs
+  bornées, `X-Powered-By` retiré (issue #837) — critères : un test par
+  point de l'issue, qui échoue sans le correctif.
+- [ ] 45.4 README : appels à Claude depuis l'éditeur local (issue #838) —
+  critères : plus aucune phrase « le serveur n'appelle jamais l'API » ; les
+  routes de l'éditeur local, leur clé, leur boucle locale et leur `Garde`
+  décrites.
+- [ ] 45.5 `node-html-parser` à jour (avis `css-what`) — critères :
+  `npm audit --omit=dev` à 0, seul `package-lock.json` (et la version
+  minimale de `package.json`) changent, tests et démo verts.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
