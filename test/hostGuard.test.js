@@ -70,6 +70,17 @@ test('CSRF : import GPX en text/plain depuis une autre origine → 403, aucune �
   assert.strictEqual(JSON.parse((await brut('GET', '/api/stages')).body).length, avant);
 });
 
+test('inscription et connexion protégées aussi, et un corps n\'est pas lu pour un hôte refusé (relecture adverse)', async () => {
+  const corps = JSON.stringify({ email: 'a@b.fr', password: 'motdepasse12345' });
+  for (const route of ['/api/auth/register', '/api/auth/login']) {
+    const r = await brut('POST', route, { 'Content-Type': 'application/json', Origin: 'http://evil.example' }, corps);
+    assert.strictEqual(r.status, 403, route);
+    assert.strictEqual((await brut('POST', route, { Host: 'evil.example', 'Content-Type': 'application/json' }, corps)).status, 403, route);
+  }
+  // JSON malformé depuis un hôte refusé : 403 (garde), pas 400 (lecteur de corps).
+  assert.strictEqual((await brut('POST', '/api/stages', { Host: 'evil.example', 'Content-Type': 'application/json' }, '{bad')).status, 403);
+});
+
 test('DNS rebinding : hôte étranger → 403, en lecture comme en écriture', async () => {
   const h = { Host: `rebind.evil.example:${port}` };
   assert.strictEqual((await brut('GET', '/api/backup/export', h)).status, 403);

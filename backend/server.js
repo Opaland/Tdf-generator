@@ -14,6 +14,11 @@ const PORT = parseInt(process.env.PORT || '4567', 10);
 const app = express();
 // Pas d'en-tête X-Powered-By (revue globale du 12/12/2026, issue #837).
 app.disable('x-powered-by');
+// Garde d'hôte et d'origine du mode local (CSRF, DNS rebinding ; issue #836),
+// avant tout le reste de l'API : avant les lecteurs de corps (un hôte refusé
+// ne fait plus lire 30 Mo) et avant /api/auth, monté plus bas (relecture
+// adverse : inscription et connexion restaient ouvertes à toute origine).
+app.use('/api', require('./hostGuard').gardeHote({ actif: !AUTH_REQUIRED }));
 // Derrière un reverse proxy (déploiement public), fait foi de X-Forwarded-For
 // pour que req.ip (utilisé par le limiteur de tentatives login/register)
 // reflète l'IP réelle du client plutôt que celle du proxy.
@@ -65,9 +70,6 @@ app.use('/vendor/leaflet', express.static(path.join(__dirname, '..', 'node_modul
 
 // Routes de l'API, dans l'ordre d'enregistrement historique (l'ordre compte :
 // /api/status reste accessible sans compte, tout le reste passe par requireAuth).
-// Garde d'hôte et d'origine du mode local (CSRF, DNS rebinding ; issue #836),
-// avant toute route de l'API, /api/status compris.
-app.use('/api', require('./hostGuard').gardeHote({ actif: !AUTH_REQUIRED }));
 require('./routes/status')(app);
 
 // Tout ce qui suit nécessite une session valide quand ETAPEFORGE_PUBLIC=1
