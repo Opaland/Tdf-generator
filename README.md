@@ -4,7 +4,8 @@
 
 **Générateur d'étapes du Tour de France** — application web 100 % locale : Node.js + SQLite +
 Leaflet/SVG. Aucun compte par défaut, aucune dépendance cloud propriétaire au fonctionnement
-(récits d'étapes par Claude en option, générés hors serveur ; un mur d'accès
+(récits d'étapes par Claude en option, générés hors serveur pour le site ;
+dans l'éditeur local, trois aides rédigées par Claude avec votre propre clé ; un mur d'accès
 email/mot de passe optionnel existe pour qui veut exposer son instance publiquement, voir
 [docs/DEPLOY-PUBLIC.md](docs/DEPLOY-PUBLIC.md)).
 
@@ -220,7 +221,7 @@ coût et l'empreinte des faits, et la fiche d'étape les affiche (marqués
 « rédigé par Claude »). Un récit dont les faits ont changé n'est plus
 affiché.
 
-Le serveur n'appelle jamais l'API : la génération est un script, payant,
+Pour les récits du site, le serveur n'appelle jamais l'API : la génération est un script, payant,
 lancé à la main avec la clé du propriétaire (le SDK `@anthropic-ai/sdk` est
 une dépendance de développement, absente de l'image Docker). Le récit ne
 s'affiche que sur l'étape historique importée dont la date correspond aux
@@ -255,7 +256,11 @@ vérifiée par `test/harnaisClaude.test.js`).
 propose « Expliquer les écarts » entre votre trace (étape A) et un parcours
 (étape B). ÉtapeForge calcule les écarts (distances, dénivelés, sorties du
 parcours à plus de 300 m) ; Claude les met en mots, et son texte est vérifié
-contre ces chiffres. Le bouton n'apparaît que si le serveur est lancé avec
+contre ces chiffres. La fiche d'étape propose de même « Récit de mon étape »
+(votre sortie racontée à partir de ses chiffres) et « Points de passage
+proposés » (issues #681 à #683, `backend/claudeLocal.js`, routes
+`ecarts`, `recit-perso` et `vias-proposees`) : ce sont les seuls appels à
+Claude que fait le serveur, dans le même cadre que ci-dessous. Le bouton n'apparaît que si le serveur est lancé avec
 `ANTHROPIC_API_KEY` et `ETAPEFORGE_CLAUDE_REEL=1`. Coût : quelques centimes
 par explication, 0,50 $ au plus, 5 $ par jour au plus. La clé reste dans le
 serveur : elle n'est jamais envoyée au navigateur, ni journalisée, ni

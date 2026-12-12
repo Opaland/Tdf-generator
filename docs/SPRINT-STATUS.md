@@ -5243,7 +5243,7 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   public, sauvegarde mal formée refusée, identifiants stricts, longueurs
   bornées, `X-Powered-By` retiré (issue #837) — critères : un test par
   point de l'issue, qui échoue sans le correctif.
-- [ ] 45.4 README : appels à Claude depuis l'éditeur local (issue #838) —
+- [x] 45.4 (PR à venir) README : appels à Claude depuis l'éditeur local (issue #838) —
   critères : plus aucune phrase « le serveur n'appelle jamais l'API » ; les
   routes de l'éditeur local, leur clé, leur boucle locale et leur `Garde`
   décrites.
