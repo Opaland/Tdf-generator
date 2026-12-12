@@ -5232,10 +5232,10 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   `safeNext()` refuse tout chemin normalisé qui commence par `//` ou `/\`
   (`/.//hôte`, `/a/..//hôte`, `/%2e//hôte`) ; test qui échoue sans le
   correctif ; un chemin ordinaire contenant `//` plus loin reste accepté.
-- [ ] 45.2 Écritures locales sans contrôle d'origine, CSRF et DNS rebinding
+- [x] 45.2 (PR à venir) Écritures locales sans contrôle d'origine, CSRF et DNS rebinding
   (issue #836) — critères : hors mode public, toute requête dont `Host`
   n'est ni une boucle locale, ni une adresse IP, ni un nom de réseau local
-  (sans point, `.local`, `.lan`, `.home.arpa`, `.internal`), ni un hôte de
+  (sans point, `.localhost`, `.local`, `.lan`, `.home.arpa`, `.internal`, `.ts.net`), ni un hôte de
   `ETAPEFORGE_HOSTS`, est refusée (403) ; toute écriture dont l'`Origin`
   diffère de l'hôte est refusée (403) ; le kit Synology (accès par IP ou par
   nom du NAS) n'est pas cassé ; tests de chaque cas ; doc à jour.

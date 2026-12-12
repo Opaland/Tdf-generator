@@ -65,6 +65,9 @@ app.use('/vendor/leaflet', express.static(path.join(__dirname, '..', 'node_modul
 
 // Routes de l'API, dans l'ordre d'enregistrement historique (l'ordre compte :
 // /api/status reste accessible sans compte, tout le reste passe par requireAuth).
+// Garde d'hôte et d'origine du mode local (CSRF, DNS rebinding ; issue #836),
+// avant toute route de l'API, /api/status compris.
+app.use('/api', require('./hostGuard').gardeHote({ actif: !AUTH_REQUIRED }));
 require('./routes/status')(app);
 
 // Tout ce qui suit nécessite une session valide quand ETAPEFORGE_PUBLIC=1

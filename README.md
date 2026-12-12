@@ -373,6 +373,18 @@ accès distant recommandé via Tailscale, **sans exposer de port sur Internet**.
 **Guide pas-à-pas : [docs/SYNOLOGY.md](docs/SYNOLOGY.md)**. L'image est
 construite et smoke-testée en CI à chaque push.
 
+### Protection de l'éditeur local (sans compte)
+
+Sans compte, l'API ne répond qu'aux noms que seul votre réseau résout :
+`localhost`, une adresse IP, un nom court de machine (`diskstation`), un nom
+en `.local`, `.lan`, `.home.arpa`, `.internal` ou `.ts.net` (Tailscale).
+Un nom de domaine public est refusé (protection contre le *DNS rebinding*),
+et une écriture envoyée par une autre page web que l'éditeur aussi (CSRF).
+Si vous ouvrez l'éditeur par un autre nom, déclarez-le :
+`ETAPEFORGE_HOSTS=etapeforge.maison.fr` (plusieurs noms séparés par des
+virgules). En mode public, ce contrôle ne s'applique pas : les comptes et
+le cookie de session prennent le relais.
+
 ## Mode public (comptes email/mot de passe)
 
 Par défaut, ÉtapeForge n'a **aucun compte** — c'est l'usage prévu en local ou
