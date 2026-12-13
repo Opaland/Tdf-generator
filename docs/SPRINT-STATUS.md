@@ -2177,7 +2177,22 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [x] 1982 · [x] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [x] 1983 · [x] 1984 · [ ] 1985
+  - 1984 (13/12) : 39 noms notés « trait sur la graduation » remesurés au
+    trait de rappel contre les graduations voisines ; après l'audit
+    Mireille, 33 sur leur graduation, dont 29 placés (mairie, bourg, col ou
+    hameau, Nominatim ; Saint-Denis, 1er passage, au point de l'arrivée,
+    règle 19 ; Anglefort et Aigueblanche au bourg) ; non placés :
+    Tremblay-lès-Gonesse (Vieux-Pays déjà au km 15,5), Pau (entrée, sans
+    lieu précis), la côte de Laguépie (bourg au pied) et La Garde
+    (aller-retour de 1,7 km vers Huez) ; 6 hors de leur graduation, non
+    placés : Montgé-en-Goële (≈ 27,6), Noisy-le-Grand (≈ 39,5, 0,54 km de
+    la graduation), Orville (≈ 58,6), Mondreville (≈ 50,6, douteux),
+    Fronsac (≈ 118,2), Le Pavé-des-Gardes (≈ 142,2).
+    1984/1 se resserre (−24,4 % → −22,3 %) ; 1984/8 (−6,9 % → −3,4 %) et
+    1984/22 (−6,7 % → +1,0 %) entrent dans la tolérance ; 1984/3 passe de
+    +11,4 % à +13,7 % (Le Quesnoy, cause notée). 0 tronçon en voiture ;
+    `audit-curation.js 1984 --alti` : 0 écart d'altitude.
   - 1983 (12/12) : 30 noms posés vers une graduation (multiple de 10, sans
     km imprimé) remesurés au trait de rappel ; après l'audit Mireille, 28
     sur leur graduation, dont 26 placés (Orly-Ville à la mairie d'Orly, la

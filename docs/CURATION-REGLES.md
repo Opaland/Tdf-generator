@@ -386,6 +386,12 @@ dans la même PR que son correctif.
     (1956/14 : col de la Fénille à 7,5 km de Lacabarède pour 4, Courniou à
     10,6 pour 7, la source répartissant mal ses km — 16,5 km en voiture
     pour 12 de Lacabarède à Saint-Pons ; audit Mireille du 12/12/2026).
+    **La marge se calcule contre le voisin que retient le test**, pas contre
+    le voisin imprimé : `test/placeSearch.test.js` ignore une côte
+    rattachée à sa commune (`geocodeAs`) ; Anglefort (1984/21) avait été
+    écarté pour 5,7 km depuis la côte de Seyssel « pour 2 », alors que la
+    côte est posée sur Seyssel (km 194) : 5,7 km pour 6, le bourg tient
+    (audit Mireille du 13/12/2026).
     Le nom alternatif OSM (`alt_name`) d'une voie peut porter le nom de la côte : « Côte de Bohissau » (2015/3) était l'`alt_name` de la voie Bousalle, notée « nom non confirmé » avant l'audit. Et un tronçon suspect ne fait pas refuser un lieu qui
     existe : il se note (règle 11 ; Bray, Berdorf 1989).
 
