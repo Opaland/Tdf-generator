@@ -5228,22 +5228,22 @@ backlog #10 : 6 ouverts, 47 faits, inchangé ; 5 dépendances directes et 8
 en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
 `node-html-parser`), non exploitables ici (sélecteurs littéraux).
 
-- [x] 45.1 Redirection ouverte après connexion (issue #835, PR à venir) — critères :
+- [x] 45.1 Redirection ouverte après connexion (issue #835, PR #839) — critères :
   `safeNext()` refuse tout chemin normalisé qui commence par `//` ou `/\`
   (`/.//hôte`, `/a/..//hôte`, `/%2e//hôte`) ; test qui échoue sans le
   correctif ; un chemin ordinaire contenant `//` plus loin reste accepté.
-- [x] 45.2 (PR à venir) Écritures locales sans contrôle d'origine, CSRF et DNS rebinding
+- [x] 45.2 (PR #841) Écritures locales sans contrôle d'origine, CSRF et DNS rebinding
   (issue #836) — critères : hors mode public, toute requête dont `Host`
   n'est ni une boucle locale, ni une adresse IP, ni un nom de réseau local
   (sans point, `.localhost`, `.local`, `.lan`, `.home.arpa`, `.internal`, `.ts.net`), ni un hôte de
   `ETAPEFORGE_HOSTS`, est refusée (403) ; toute écriture dont l'`Origin`
   diffère de l'hôte est refusée (403) ; le kit Synology (accès par IP ou par
   nom du NAS) n'est pas cassé ; tests de chaque cas ; doc à jour.
-- [x] 45.3 (PR à venir) Routes : `backup/export` réservé à l'administrateur en mode
+- [x] 45.3 (PR #840) Routes : `backup/export` réservé à l'administrateur en mode
   public, sauvegarde mal formée refusée, identifiants stricts, longueurs
   bornées, `X-Powered-By` retiré (issue #837) — critères : un test par
   point de l'issue, qui échoue sans le correctif.
-- [x] 45.4 (PR à venir) README : appels à Claude depuis l'éditeur local (issue #838) —
+- [x] 45.4 (PR #842) README : appels à Claude depuis l'éditeur local (issue #838) —
   critères : plus aucune phrase « le serveur n'appelle jamais l'API » ; les
   routes de l'éditeur local, leur clé, leur boucle locale et leur `Garde`
   décrites.
