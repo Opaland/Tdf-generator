@@ -60,6 +60,10 @@ sudo docker compose up -d --build
 3. Depuis n'importe où : `http://NOM-DU-NAS:4567` (le nom apparaît dans la
    console Tailscale) — le trafic est chiffré de bout en bout, rien ne transite
    par une IP publique.
+4. Le nom long de MagicDNS (`nom-du-nas.votre-tailnet.ts.net`) est accepté
+   aussi. Un autre nom (par exemple un nom de votre domaine) se déclare dans
+   le compose : `- ETAPEFORGE_HOSTS=etapeforge.maison.fr` ; sinon l'API
+   répond « hôte refusé » (protection contre le DNS rebinding, issue #836).
 
 > N'activez **pas** de redirection du port 4567 dans votre box, et n'exposez
 > pas ce port via QuickConnect/portail Synology : par défaut l'application n'a

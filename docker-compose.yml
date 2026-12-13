@@ -26,6 +26,7 @@ services:
     environment:
       - PORT=4567
       # - ETAPEFORGE_OFFLINE=1   # décommenter pour forcer le simulateur (démo)
+      # - ETAPEFORGE_HOSTS=etapeforge.maison.fr  # nom d'accès autre que l'IP, le nom court du NAS ou *.ts.net (issue #836)
       # - ETAPEFORGE_BACKUP_DIR=/backup          # active la sauvegarde automatique périodique
       # - ETAPEFORGE_BACKUP_INTERVAL_HOURS=24    # par défaut : une fois par jour
       # - ETAPEFORGE_BACKUP_KEEP=7                # par défaut : conserve les 7 dernières
