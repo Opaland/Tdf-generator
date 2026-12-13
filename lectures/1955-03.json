@@ -1,0 +1,550 @@
+{
+ "year": "1955",
+ "stage": "03",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2125,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ROUBAIX",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "FOREST",
+     "km": 3,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "LESQUIN",
+     "km": 11,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "FRETIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FAUMONT",
+     "km": null,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "ROCHES",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUAI",
+     "km": 37,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "DECHY",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBERCHICOURT",
+     "km": 48,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "ABSCON",
+     "km": 55,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "DENAIN",
+     "km": 62,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUVIGNIES",
+     "km": 65,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENCIENNES",
+     "km": 72,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "CURGIES",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "JEANLAIN",
+     "km": 81,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-WAST-LA-VALLÉE",
+     "km": 92,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "BAVAY",
+     "km": null,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE BELGE",
+     "km": 103,
+     "alt": 151,
+     "kind": "autre"
+    },
+    {
+     "label": "GENLY",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "WASMES",
+     "km": 116,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "HORNU",
+     "km": null,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "JEMMAPPES",
+     "km": 125,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "MONS",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SYMPHORIEN",
+     "km": 135,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAY",
+     "km": 141,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BINCHE",
+     "km": 146,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "ANDERLERES",
+     "km": 153,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAINE-L'ÉVÊQUE",
+     "km": null,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "CHARLEROI",
+     "km": 166,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "CHATELET",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-LOUP",
+     "km": 174,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "MOIGNELIE",
+     "km": null,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "TAMINES",
+     "km": 183,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LAURENT",
+     "km": 194,
+     "alt": 210,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BUZET",
+     "km": null,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "MALONNE",
+     "km": 206,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PAIRELLE",
+     "km": null,
+     "alt": 87,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NAMUR (citadelle)",
+     "km": null,
+     "alt": 189,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune distance totale n'est imprimée, l'axe gradué s'arrête à 210 mais il s'agit de l'échelle, pas d'un km imprimé sous NAMUR.",
+    "ROUBAIX : km null car le 0 appartient à l'échelle et n'est pas un km imprimé sous le nom ; l'altitude 22 est imprimée juste à côté du nom.",
+    "FRETIN : aucune altitude lisible à côté du nom.",
+    "ROCHES : nom transcrit tel qu'imprimé ; il s'agit probablement de Raches.",
+    "JEANLAIN : nom transcrit tel qu'imprimé ; il s'agit probablement de Jenlain.",
+    "ANDERLERES : nom transcrit tel qu'imprimé ; il s'agit probablement d'Anderlues, et la lecture du libellé est incertaine.",
+    "Altitudes imprimées sans nom, non retenues comme points : 39 (entre AUBERCHICOURT et ABSCON), 134 (avant SAINT-WAST-LA-VALLÉE), 130 (entre BINCHE et ANDERLERES), 190 et 160 (avant SAINT-LAURENT), 140 (avant BUZET). L'attribution des altitudes voisines (ABSCON 56, SAINT-WAST 100, ANDERLERES 165, SAINT-LAURENT 210) est donc à vérifier.",
+    "LA PAIRELLE : l'altitude 87 paraît faible par rapport au profil, mais elle est transcrite telle qu'imprimée."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Roubaix",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "Forest",
+     "km": 3,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "Lesquin",
+     "km": 11,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "Fretin",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Faumont",
+     "km": null,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "Roches",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "Douai",
+     "km": 37.5,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "Dechy",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Auberchicourt",
+     "km": 48,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "Abscon",
+     "km": 55,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "Denain",
+     "km": 62.5,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "Rouvignies",
+     "km": 65,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "Valenciennes",
+     "km": 72,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "Curgies",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "Jeanlain",
+     "km": 81,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Wast-la-Vallée",
+     "km": 92,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Bavay",
+     "km": null,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "Frontière belge",
+     "km": 103,
+     "alt": 151,
+     "kind": "autre"
+    },
+    {
+     "label": "Genly",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "Wasmes",
+     "km": 116,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "Hornu",
+     "km": null,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "Jemmapes",
+     "km": 125,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Mons",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Symphorien",
+     "km": 135,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "Bray",
+     "km": 141,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "Binche",
+     "km": 146,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "Anderlues",
+     "km": 153,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "Fontaine-l'Évêque",
+     "km": null,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "Charleroi",
+     "km": 166,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "Châtelet",
+     "km": 174,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-de-Loup",
+     "km": null,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "Moignelie",
+     "km": null,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "Tamines",
+     "km": 183,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Laurent",
+     "km": 194,
+     "alt": 210,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Buzet",
+     "km": null,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "Malonne",
+     "km": 206,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "La Pairelle",
+     "km": null,
+     "alt": 87,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Namur (citadelle)",
+     "km": null,
+     "alt": 189,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Roubaix : aucun km en italique n'est imprimé sous le nom. Seul le 0 de l'échelle y figure, donc km laissé à null.",
+    "Namur (citadelle) : aucun km imprimé à l'arrivée. Le dernier km lu est 206 (Malonne), et l'échelle s'arrête vers 210 sans total imprimé, d'où total_km à null.",
+    "Douai : l'altitude 24 est partiellement masquée par le trait vertical, lecture probable.",
+    "Anderlues : le nom imprimé ressemble à 'ANDERLERES' (probable coquille pour Anderlues). Le km 153 est placé entre Anderlues et Fontaine-l'Évêque ; son rattachement à Anderlues est incertain.",
+    "Fretin : aucune altitude lisible ; le 46 m semble appartenir à Lesquin.",
+    "Altitudes imprimées sans nom associé, non retenues comme points : 39 (entre Auberchicourt et Abscon), 134 (avant Saint-Wast-la-Vallée), 130 (entre Binche et Anderlues), 190 et 160 (entre Tamines et Saint-Laurent), 140 (entre Saint-Laurent et Buzet).",
+    "Roches et Jeanlain sont transcrits tels qu'imprimés (probablement Râches et Jenlain)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 36,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "JEMMAPPES",
+    "a": {
+     "label": "JEMMAPPES",
+     "km": 125,
+     "alt": 30,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "ANDERLERES",
+    "a": {
+     "label": "ANDERLERES",
+     "km": 153,
+     "alt": 165,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Jemmapes",
+    "b": {
+     "label": "Jemmapes",
+     "km": 125,
+     "alt": 30,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Anderlues",
+    "b": {
+     "label": "Anderlues",
+     "km": 153,
+     "alt": 165,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "CHATELET",
+    "a": null,
+    "b": 174
+   },
+   {
+    "type": "km",
+    "label": "PONT-DE-LOUP",
+    "a": 174,
+    "b": null
+   }
+  ]
+ }
+}

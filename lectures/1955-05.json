@@ -1,0 +1,468 @@
+{
+ "year": "1955",
+ "stage": "05",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2035,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "CORNY-SUR-MOSELLE",
+     "km": 12,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPEY",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-À-MOUSSON",
+     "km": 27,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "BLÉNOD-LÈS-PT-À-MOUSSON",
+     "km": 31,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEULOUARD",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLEVILLE",
+     "km": 39,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "MARBACHE",
+     "km": null,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "POMPEY",
+     "km": 46,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPIGNEULLES",
+     "km": 51,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCY",
+     "km": 56,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "LANEUVILLE",
+     "km": 62,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "DOMBASLE",
+     "km": 71,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "VITRIMONT",
+     "km": null,
+     "alt": 262,
+     "kind": "ville"
+    },
+    {
+     "label": "MONCEL",
+     "km": 86,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-CLÉMENT",
+     "km": 93,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "CHENEVIÈRES",
+     "km": null,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "AZERAILLES",
+     "km": 103,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "BACCARAT",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "BERTRICHAMP",
+     "km": 113,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "RAON-L'ÉTAPE",
+     "km": null,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "MOYENMOUTIER",
+     "km": 125,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "SENONES",
+     "km": null,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU HANTZ",
+     "km": 137,
+     "alt": 638,
+     "kind": "col"
+    },
+    {
+     "label": "SAINT BLAISE",
+     "km": 147,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "FONDAY",
+     "km": null,
+     "alt": 400,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA CHARBONNIÈRE",
+     "km": 158,
+     "alt": 962,
+     "kind": "col"
+    },
+    {
+     "label": "BREITENBACK",
+     "km": 164,
+     "alt": 346,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MAURICE",
+     "km": null,
+     "alt": 238,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTENOIS",
+     "km": 178,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-HIPPOLYTE",
+     "km": 185,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "RIBEAUVILLÉ",
+     "km": 193,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "MITTELWIHR",
+     "km": null,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "KAISERSBERG",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "INGERSHEIM",
+     "km": 213,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "COLMAR",
+     "km": null,
+     "alt": 190,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "METZ : le km 0 est celui de l'origine de l'axe gradué, aucun km en italique n'est imprimé sous le nom.",
+    "BLÉNOD-LÈS-PT-À-MOUSSON / DIEULOUARD : un seul km en italique (lu « 31 », éventuellement « 34 ») figure entre les deux noms. Je l'ai attribué à Blénod d'après sa position, mais il pourrait appartenir à Dieulouard.",
+    "SAINT BLAISE / FONDAY : un seul km (147) figure sous ces deux noms très rapprochés. Je l'ai attribué à Saint Blaise, mais l'attribution est incertaine.",
+    "COLMAR / total_km : l'échelle est tronquée à droite (« 22… » illisible). Aucune longueur totale ni km d'arrivée n'est lisible.",
+    "Deux altitudes sont imprimées sans nom (180 m vers le km 7 et 461 m avant le Col du Hantz). Je ne les ai pas transcrites comme points.",
+    "COL DE LA CHARBONNIÈRE : la mention « 3ᵉC » (3ᵉ catégorie) est imprimée dans le profil. Ce n'est pas un nom, je ne l'ai donc pas transcrite."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Metz",
+     "km": 0,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "Corny-sur-Moselle",
+     "km": 12,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "Champey",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-à-Mousson",
+     "km": 27,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "Blénod-lès-Pt-à-Mousson",
+     "km": 31,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "Dieulouard",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "Belleville",
+     "km": 39,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "Marbache",
+     "km": null,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "Pompey",
+     "km": 46,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "Champigneulles",
+     "km": 51,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "Nancy",
+     "km": 56,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "Laneuville",
+     "km": 62,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "Dombasle",
+     "km": 71,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "Vitrimont",
+     "km": null,
+     "alt": 262,
+     "kind": "ville"
+    },
+    {
+     "label": "Moncel",
+     "km": 86,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Clément",
+     "km": 93,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "Chenevières",
+     "km": null,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "Azerailles",
+     "km": 103,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "Baccarat",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "Bertrichamp",
+     "km": 113,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "Raon-l'Étape",
+     "km": null,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "Moyenmoutier",
+     "km": 125,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "Senones",
+     "km": null,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Hantz",
+     "km": 137,
+     "alt": 638,
+     "kind": "col"
+    },
+    {
+     "label": "Saint Blaise",
+     "km": 147,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "Fonday",
+     "km": null,
+     "alt": 400,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de la Charbonnière",
+     "km": 158,
+     "alt": 962,
+     "kind": "col"
+    },
+    {
+     "label": "Breitenback",
+     "km": 164,
+     "alt": 346,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Maurice",
+     "km": null,
+     "alt": 238,
+     "kind": "ville"
+    },
+    {
+     "label": "Châtenois",
+     "km": 178,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Hippolyte",
+     "km": 185,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "Ribeauvillé",
+     "km": 193,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "Mittelwihr",
+     "km": null,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "Kaisersberg",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "Ingersheim",
+     "km": 213,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "Colmar",
+     "km": null,
+     "alt": 190,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Colmar : le km d'arrivée et la longueur totale sont coupés au bord droit de l'image (seul « 22… » est visible sur l'échelle), donc km et total_km mis à null.",
+    "Metz : le « 0 » est celui de l'échelle graduée (origine du parcours) et non un km en italique comme pour les autres points.",
+    "Blénod-lès-Pt-à-Mousson : le km imprimé se lit 31, mais une lecture 34 n'est pas exclue vu la qualité de l'impression.",
+    "Deux altitudes sont imprimées sans nom associé, elles ne figurent donc pas dans la liste : 180 m (au km 7, km imprimé) et 461 m (dans la montée du Col du Hantz, sans km imprimé)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 36,
+  "desaccords": []
+ }
+}

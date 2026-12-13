@@ -1,0 +1,705 @@
+{
+ "year": "1955",
+ "stage": "04",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.5477,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "NAMUR",
+     "km": 0,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "ERPENT",
+     "km": 5,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "WIERDE",
+     "km": 7,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "SART BERNARD",
+     "km": 13,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "ASSESSE",
+     "km": 16,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "NATOYE",
+     "km": 22,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "EMPTINNE",
+     "km": 27,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "PESSOUX",
+     "km": 33,
+     "alt": 335,
+     "kind": "ville"
+    },
+    {
+     "label": "SINSIN",
+     "km": 37,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "HOGNE",
+     "km": 41,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "MARCHE",
+     "km": 47,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "WAHA",
+     "km": null,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "HARSIN",
+     "km": 55,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPLON",
+     "km": 66,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "TENNEVILLE",
+     "km": 72,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "FLAMIERGE",
+     "km": null,
+     "alt": 495,
+     "kind": "ville"
+    },
+    {
+     "label": "BASTOGNE",
+     "km": null,
+     "alt": 515,
+     "kind": "ville"
+    },
+    {
+     "label": "HOMPRÉ",
+     "km": 97,
+     "alt": 465,
+     "kind": "ville"
+    },
+    {
+     "label": "HOLLANGE",
+     "km": 101,
+     "alt": 475,
+     "kind": "ville"
+    },
+    {
+     "label": "MARTELANGE",
+     "km": 111,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "NOLHOMB",
+     "km": 119,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "TONTELANGE",
+     "km": null,
+     "alt": 360,
+     "kind": "ville"
+    },
+    {
+     "label": "ARLON",
+     "km": 128,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "WOLKRANGE",
+     "km": 136,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "MESSANEY",
+     "km": null,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBANGE",
+     "km": 142,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉTRANGE",
+     "km": null,
+     "alt": 283,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEFFERDANCE",
+     "km": 155,
+     "alt": 298,
+     "kind": "ville"
+    },
+    {
+     "label": "SOLEUVRE",
+     "km": 159,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "ESCH",
+     "km": 164,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "DUDELANGE",
+     "km": null,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "HELLANGE",
+     "km": 176,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "EVRANGE",
+     "km": null,
+     "alt": 256,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUSSI-LE-VILLAGE",
+     "km": 186,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "HETTRANGE-LA-GRANDE",
+     "km": null,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "THIONVILLE",
+     "km": 198,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "UCKANGE",
+     "km": 203,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "HAGONDANGE",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉZIÈRES-LÈS-METZ",
+     "km": 214,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "METZ",
+     "km": null,
+     "alt": 165,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "NAMUR : km 0 lu sur la graduation de l'axe, aucun km propre imprimé sous le nom",
+    "ERPENT : le km 2 imprimé n'est clairement rattaché à aucun nom ; ERPENT pourrait être au km 2 et non 5, ce qui décalerait les km jusqu'à MARCHE",
+    "HARSIN : une altitude 315 sans nom est imprimée juste après ; le km 55 pourrait correspondre à ce point plutôt qu'à HARSIN",
+    "MARTELANGE / NOLHOMB : une altitude 480 m sans nom est imprimée entre les deux ; le km 114 imprimé semble lui correspondre et n'a pas été attribué",
+    "MESSANEY / AUBANGE : le km 142 est placé entre les deux noms ; attribué à AUBANGE sans certitude",
+    "AUBANGE : altitude peu lisible (280 ou 200)",
+    "DIEFFERDANCE : graphie imprimée incertaine (probablement DIFFERDANGE)",
+    "DUDELANGE : graphie imprimée incertaine (DUDELANCE ?)",
+    "METZ : altitude 165 m imprimée sans nom à côté, attribuée à METZ par position",
+    "total_km : aucune longueur totale imprimée lisible"
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "NAMUR",
+     "km": null,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "ERPENT",
+     "km": 2,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "WIERDE",
+     "km": 5,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "SART BERNARD",
+     "km": 7,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "ASSESSE",
+     "km": 13,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "NATOYE",
+     "km": 16,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "EMPTINNE",
+     "km": 22,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "PESSOUX",
+     "km": 27,
+     "alt": 335,
+     "kind": "ville"
+    },
+    {
+     "label": "SINSIN",
+     "km": 33,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "HOGNE",
+     "km": 37,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "MARCHE",
+     "km": 41,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "WAHA",
+     "km": 47,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "HARSIN",
+     "km": 55,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPLON",
+     "km": 66,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "TENNEVILLE",
+     "km": 72,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "FLAMIERGE",
+     "km": null,
+     "alt": 495,
+     "kind": "ville"
+    },
+    {
+     "label": "BASTOGNE",
+     "km": null,
+     "alt": 515,
+     "kind": "ville"
+    },
+    {
+     "label": "HOMPRE",
+     "km": 97,
+     "alt": 465,
+     "kind": "ville"
+    },
+    {
+     "label": "HOLLANGE",
+     "km": 101,
+     "alt": 475,
+     "kind": "ville"
+    },
+    {
+     "label": "MARTELANGE",
+     "km": 111,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "NOLHOMB",
+     "km": 119,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "TONTELANGE",
+     "km": null,
+     "alt": 360,
+     "kind": "ville"
+    },
+    {
+     "label": "ARLON",
+     "km": 128,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "WOLKRANGE",
+     "km": 136,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "MESSANCY",
+     "km": 142,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBANGE",
+     "km": null,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "PETRANGE",
+     "km": null,
+     "alt": 283,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEFFERDANGE",
+     "km": 155,
+     "alt": 298,
+     "kind": "ville"
+    },
+    {
+     "label": "SOLEUVRE",
+     "km": 159,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "ESCH",
+     "km": 164,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "DUDELANGE",
+     "km": null,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "HELLANGE",
+     "km": null,
+     "alt": 256,
+     "kind": "ville"
+    },
+    {
+     "label": "EVRANGE",
+     "km": 176,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUSSI-LE-VILLAGE",
+     "km": 186,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "HETTRANGE-LA-GRANDE",
+     "km": null,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "THIONVILLE",
+     "km": 198,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "UCKANGE",
+     "km": 203,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "HAGONDANGE",
+     "km": null,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉZIÈRES-LES-METZ",
+     "km": 214,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "METZ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "NAMUR : le 0 appartient à l'échelle et n'est pas un km imprimé sous le nom, donc km null.",
+    "METZ : aucun km ni aucune altitude ne sont imprimés sous le nom.",
+    "total_km : aucune longueur totale n'est imprimée sur le profil.",
+    "NOLHOMB : orthographe incertaine. Le nom ressemble à NOTHOMB, mais il est transcrit tel que lu.",
+    "MESSANCY : la lettre C pourrait se lire E (MESSANEY) à l'impression.",
+    "AUBANGE : l'altitude se lit 280 m, mais 230 m n'est pas exclu.",
+    "PETRANGE et DIEFFERDANGE : orthographes transcrites telles que lues, avec une lecture incertaine de certaines lettres.",
+    "ARLON / TONTELANGE : le km 128 est rattaché à ARLON par position, ce rattachement est incertain.",
+    "HAGONDANGE / MÉZIÈRES-LES-METZ : le km 214 est rattaché à MÉZIÈRES-LES-METZ par position, ce rattachement est incertain.",
+    "Altitudes imprimées sans nom, non listées comme points : 315 m (après HARSIN), 480 m (au km 114, entre MARTELANGE et NOLHOMB), 340 m (entre ESCH et DUDELANGE)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 38,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "MESSANEY",
+    "a": {
+     "label": "MESSANEY",
+     "km": null,
+     "alt": 280,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "DIEFFERDANCE",
+    "a": {
+     "label": "DIEFFERDANCE",
+     "km": 155,
+     "alt": 298,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MESSANCY",
+    "b": {
+     "label": "MESSANCY",
+     "km": 142,
+     "alt": 280,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "DIEFFERDANGE",
+    "b": {
+     "label": "DIEFFERDANGE",
+     "km": 155,
+     "alt": 298,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "NAMUR",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ERPENT",
+    "a": 5,
+    "b": 2
+   },
+   {
+    "type": "km",
+    "label": "WIERDE",
+    "a": 7,
+    "b": 5
+   },
+   {
+    "type": "km",
+    "label": "SART BERNARD",
+    "a": 13,
+    "b": 7
+   },
+   {
+    "type": "km",
+    "label": "ASSESSE",
+    "a": 16,
+    "b": 13
+   },
+   {
+    "type": "km",
+    "label": "NATOYE",
+    "a": 22,
+    "b": 16
+   },
+   {
+    "type": "km",
+    "label": "EMPTINNE",
+    "a": 27,
+    "b": 22
+   },
+   {
+    "type": "km",
+    "label": "PESSOUX",
+    "a": 33,
+    "b": 27
+   },
+   {
+    "type": "km",
+    "label": "SINSIN",
+    "a": 37,
+    "b": 33
+   },
+   {
+    "type": "km",
+    "label": "HOGNE",
+    "a": 41,
+    "b": 37
+   },
+   {
+    "type": "km",
+    "label": "MARCHE",
+    "a": 47,
+    "b": 41
+   },
+   {
+    "type": "km",
+    "label": "WAHA",
+    "a": null,
+    "b": 47
+   },
+   {
+    "type": "km",
+    "label": "AUBANGE",
+    "a": 142,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "DUDELANGE",
+    "a": 340,
+    "b": 280
+   },
+   {
+    "type": "km",
+    "label": "HELLANGE",
+    "a": 176,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "HELLANGE",
+    "a": 280,
+    "b": 256
+   },
+   {
+    "type": "km",
+    "label": "EVRANGE",
+    "a": null,
+    "b": 176
+   },
+   {
+    "type": "altitude",
+    "label": "EVRANGE",
+    "a": 256,
+    "b": 280
+   },
+   {
+    "type": "altitude",
+    "label": "ROUSSI-LE-VILLAGE",
+    "a": 280,
+    "b": 213
+   },
+   {
+    "type": "altitude",
+    "label": "HETTRANGE-LA-GRANDE",
+    "a": 213,
+    "b": 178
+   },
+   {
+    "type": "altitude",
+    "label": "THIONVILLE",
+    "a": 178,
+    "b": 155
+   },
+   {
+    "type": "altitude",
+    "label": "HAGONDANGE",
+    "a": 150,
+    "b": 175
+   },
+   {
+    "type": "altitude",
+    "label": "METZ",
+    "a": 165,
+    "b": null
+   }
+  ]
+ }
+}
