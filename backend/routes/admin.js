@@ -228,6 +228,14 @@ module.exports = function register(app) {
     if (!body.tables || typeof body.tables !== 'object' || Array.isArray(body.tables)) {
       return res.status(400).json({ error: 'tables (objet) requis' });
     }
+    // Une table inconnue (faute de frappe) ou une table connue qui n'est pas
+    // une liste vidait la table en silence (issue #837). Une table absente
+    // reste permise : une sauvegarde plus ancienne n'a pas les tables récentes.
+    const inconnues = Object.keys(body.tables).filter((t) => !BACKUP_TABLES.includes(t));
+    if (inconnues.length) return res.status(400).json({ error: `table(s) inconnue(s) : ${inconnues.slice(0, 5).join(', ')} (attendues : ${BACKUP_TABLES.join(', ')})` });
+    const pasListe = BACKUP_TABLES.filter((t) => t in body.tables && !Array.isArray(body.tables[t]));
+    if (pasListe.length) return res.status(400).json({ error: `${pasListe[0]} : liste de lignes attendue` });
+    if (!BACKUP_TABLES.some((t) => t in body.tables)) return res.status(400).json({ error: 'aucune table connue dans la sauvegarde' });
     const db = getDb();
     const perTable = {};
     let truncatedFields = 0;

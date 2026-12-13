@@ -36,9 +36,12 @@ const SUUNTO_TIMEOUT_MS = parseInt(process.env.SUUNTO_TIMEOUT_MS || '15000', 10)
 // dédié). .status : propagé par Express (throw synchrone dans un handler
 // de route) jusqu'au middleware d'erreur global de backend/server.js, qui
 // renvoie ce code plutôt que 500.
-function optionalString(v, field) {
+function optionalString(v, field, maxLen = 500) {
   if (v == null || v === '') return null;
   if (typeof v !== 'string') throw Object.assign(new Error(`${field} doit être une chaîne (ou absent)`), { status: 400 });
+  // Longueur bornée (issue #837) : seul le plafond global de 20 Mo du corps
+  // limitait ces champs, stockés tels quels dans la base.
+  if (v.length > maxLen) throw Object.assign(new Error(`${field} : ${maxLen} caractères au plus`), { status: 400 });
   return v;
 }
 

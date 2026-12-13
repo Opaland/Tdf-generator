@@ -20,6 +20,7 @@ const { communesAlong } = require('../../pipeline/communes');
  * modifier le nom d'une étape curée depuis l'éditeur effaçait ces données et
  * la provenance « parcours curé » (revue globale du 19/10/2026). */
 function parseWaypoints(list) {
+  if (list.length > MAX_WAYPOINTS) throw httpError(400, `waypoints : ${MAX_WAYPOINTS} points au plus`);
   const waypoints = list.map((w, i) => {
     const f = `waypoints[${i}]`;
     const bonus = w?.bonus_sec;
@@ -41,6 +42,19 @@ function parseWaypoints(list) {
   assertLatLonPaired(waypoints, 'waypoints');
   return waypoints;
 }
+
+/** Identifiant d'URL : entier strictement positif, sinon 404 — jamais un
+ * `parseInt('1e3')` qui viserait silencieusement l'étape 1 (issue #837,
+ * même garde que backend/routes/gear.js). */
+function stageId(raw) {
+  if (!/^[1-9]\d{0,15}$/.test(String(raw))) throw httpError(404, 'Étape introuvable');
+  return Number(raw);
+}
+
+// Plafond de points par étape (issue #837) : un POST de 60 000 points était
+// accepté, autant d'appels de géocodage à la génération. Les parcours curés
+// les plus longs comptent moins de 200 points.
+const MAX_WAYPOINTS = 2000;
 
 function waypointKind(v, field) {
   const kind = optionalString(v, field) || 'via';
@@ -129,9 +143,9 @@ module.exports = function register(app) {
     res.json({ id });
   });
 
-  app.put('/api/stages/:id', (req, res) => {
+  app.put('/api/stages/:id', wrap(async (req, res) => {
     const db = getDb();
-    const id = parseInt(req.params.id, 10);
+    const id = stageId(req.params.id);
     const stage = db.prepare('SELECT id FROM stages WHERE id = ?').get(id);
     if (!stage) return res.status(404).json({ error: 'Étape introuvable' });
     // Un PUT pendant la génération était écrasé à la fin (l'étape repassait
@@ -164,7 +178,7 @@ module.exports = function register(app) {
       }
     })();
     res.json({ ok: true });
-  });
+  }));
 
   app.delete('/api/stages/:id', (req, res) => {
     const db = getDb();
@@ -191,7 +205,7 @@ module.exports = function register(app) {
   // Synchrone (≈ 45 s pour 170 km), une seule à la fois par étape.
   const communesRunning = new Set();
   app.post('/api/stages/:id/communes', wrap(async (req, res) => {
-    const id = parseInt(req.params.id, 10);
+    const id = stageId(req.params.id);
     if (isOffline()) {
       throw Object.assign(new Error('Calcul des communes traversées indisponible hors ligne (geo.api.gouv.fr requis)'), { status: 503 });
     }
@@ -223,7 +237,10 @@ module.exports = function register(app) {
   }));
 
   app.post('/api/stages/:id/generate', wrap(async (req, res) => {
-    const id = parseInt(req.params.id, 10);
+    const id = stageId(req.params.id);
+    // Étape inexistante : 404, pas un 202 suivi d'un échec qui notifiait le
+    // webhook à volonté (issue #837).
+    if (!getDb().prepare('SELECT 1 FROM stages WHERE id = ?').get(id)) return res.status(404).json({ error: 'Étape introuvable' });
     if (running.has(id)) return res.status(202).json({ running: true });
     const p = generateStage(id)
       .catch((err) => {

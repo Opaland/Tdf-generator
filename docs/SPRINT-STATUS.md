@@ -5228,7 +5228,7 @@ backlog #10 : 6 ouverts, 47 faits, inchangé ; 5 dépendances directes et 8
 en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
 `node-html-parser`), non exploitables ici (sélecteurs littéraux).
 
-- [x] 45.1 Redirection ouverte après connexion (issue #835, PR à venir) — critères :
+- [x] 45.1 Redirection ouverte après connexion (issue #835, PR #839) — critères :
   `safeNext()` refuse tout chemin normalisé qui commence par `//` ou `/\`
   (`/.//hôte`, `/a/..//hôte`, `/%2e//hôte`) ; test qui échoue sans le
   correctif ; un chemin ordinaire contenant `//` plus loin reste accepté.
@@ -5239,7 +5239,7 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   `ETAPEFORGE_HOSTS`, est refusée (403) ; toute écriture dont l'`Origin`
   diffère de l'hôte est refusée (403) ; le kit Synology (accès par IP ou par
   nom du NAS) n'est pas cassé ; tests de chaque cas ; doc à jour.
-- [ ] 45.3 Routes : `backup/export` réservé à l'administrateur en mode
+- [x] 45.3 (PR #840) Routes : `backup/export` réservé à l'administrateur en mode
   public, sauvegarde mal formée refusée, identifiants stricts, longueurs
   bornées, `X-Powered-By` retiré (issue #837) — critères : un test par
   point de l'issue, qui échoue sans le correctif.

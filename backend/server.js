@@ -12,6 +12,8 @@ const { startScheduledBackups } = require('./backup');
 
 const PORT = parseInt(process.env.PORT || '4567', 10);
 const app = express();
+// Pas d'en-tête X-Powered-By (revue globale du 12/12/2026, issue #837).
+app.disable('x-powered-by');
 // Derrière un reverse proxy (déploiement public), fait foi de X-Forwarded-For
 // pour que req.ip (utilisé par le limiteur de tentatives login/register)
 // reflète l'IP réelle du client plutôt que celle du proxy.
@@ -75,6 +77,10 @@ app.use('/api', requireAuth);
 const ADMIN_ROUTES = [
   ['post', '/api/offline'],
   ['post', '/api/backup/import'],
+  // Toute la base, traces importées comprises et sans les zones de
+  // confidentialité (seuls les exports passent par maskStage) : réservée à
+  // l'administrateur comme son pendant d'import (issue #837).
+  ['get', '/api/backup/export'],
   ['post', '/api/editions/import'],
   ['post', '/api/editions/import-all'],
   ['delete', '/api/stages/:id'],
