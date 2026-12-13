@@ -1,0 +1,470 @@
+{
+ "year": "1955",
+ "stage": "17",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2632,
+ "lectures": [
+  {
+   "total_km": 249,
+   "points": [
+    {
+     "label": "TOULOUSE",
+     "km": null,
+     "alt": 134,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURNEFEUILLE",
+     "km": null,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "PLAISANCE-DU-TOUCH",
+     "km": null,
+     "alt": 156,
+     "kind": "ville"
+    },
+    {
+     "label": "FONSORBES",
+     "km": null,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LYS",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-FOY-DE-PEYROLLIÈRES",
+     "km": 29,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAGAYRAC",
+     "km": 37,
+     "alt": 291,
+     "kind": "ville"
+    },
+    {
+     "label": "MONA",
+     "km": 45,
+     "alt": 230,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOMBEZ",
+     "km": null,
+     "alt": 262,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULOGNE-SUR-GESSE",
+     "km": 81,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAJAN",
+     "km": null,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "NIZAN-GESSE",
+     "km": null,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUDRAC",
+     "km": 97,
+     "alt": 508,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D. 24 N. 17",
+     "km": 109,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LANNEMEZAN",
+     "km": null,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPVERN",
+     "km": 119,
+     "alt": 617,
+     "kind": "ville"
+    },
+    {
+     "label": "MAUVEZIN",
+     "km": null,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "LESCALADIEU",
+     "km": 126,
+     "alt": 340,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOSSE-DU-HAILLA",
+     "km": 132,
+     "alt": 721,
+     "kind": "côte"
+    },
+    {
+     "label": "BAGNÈRES-DE-BIGORRE",
+     "km": 137,
+     "alt": 558,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAN",
+     "km": null,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-MARIE-DE-CAMPAN",
+     "km": 155,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 164,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 176,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES-LOURON",
+     "km": null,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTAVIELLE",
+     "km": 187,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": 195,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "SAINT-AVENTIN",
+     "km": 203,
+     "alt": 915,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES-DE-LUCHON",
+     "km": 209,
+     "alt": 528,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUSTAJOU",
+     "km": null,
+     "alt": 608,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAZAUX",
+     "km": 219,
+     "alt": 587,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUM",
+     "km": 228,
+     "alt": 474,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BOUCHET",
+     "km": 235,
+     "alt": 698,
+     "kind": "col"
+    },
+    {
+     "label": "CEYSSET",
+     "km": null,
+     "alt": 546,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-GAUDENS (circuit)",
+     "km": 249,
+     "alt": 377,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TOURNEFEUILLE / PLAISANCE-DU-TOUCH : le km 9 imprimé se situe entre les deux noms, attribution incertaine ; une altitude « 150 m. » est aussi imprimée dans cette zone sans qu'on puisse la rattacher avec certitude à l'un des deux noms.",
+    "Carrefour D. 24 N. 17 : aucune altitude clairement rattachée ; le « 550 m. » voisin semble correspondre au km 103, sans nom.",
+    "Altitudes et km imprimés sans nom associé, non transcrits comme points : 314 m. (km 34), 200 m. et 323 m. (vers le km 59), 306 m. et 230 m. (km 68 et 73), 550 m. (km 103), 1031 m. (entre le col d'Aspin et Arreau).",
+    "LANNEMEZAN : aucun km imprimé directement sous le nom ; le km 109 semble se rapporter au Carrefour D. 24 N. 17."
+   ]
+  },
+  {
+   "total_km": 249,
+   "points": [
+    {
+     "label": "TOULOUSE",
+     "km": 0,
+     "alt": 134,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURNEFEUILLE",
+     "km": 9,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "PLAISANCE-DU-TOUCH",
+     "km": null,
+     "alt": 156,
+     "kind": "ville"
+    },
+    {
+     "label": "FONSORBES",
+     "km": null,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LYS",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-FOY-DE-PEYROLLIÈRES",
+     "km": 29,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAGAYRAC",
+     "km": 37,
+     "alt": 291,
+     "kind": "ville"
+    },
+    {
+     "label": "MONA",
+     "km": 45,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "LOMBEZ",
+     "km": null,
+     "alt": 262,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULOGNE-SUR-GESSE",
+     "km": 81,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAJAN",
+     "km": null,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "NIZAN-GESSE",
+     "km": null,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUDRAC",
+     "km": 97,
+     "alt": 508,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D. 24 N. 17",
+     "km": 109,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LANNEMEZAN",
+     "km": null,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPVERN",
+     "km": 119,
+     "alt": 617,
+     "kind": "ville"
+    },
+    {
+     "label": "MAUVEZIN",
+     "km": null,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "LESCALADIEU",
+     "km": 126,
+     "alt": 340,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOSSE-DU-HAILLA",
+     "km": 132,
+     "alt": 721,
+     "kind": "côte"
+    },
+    {
+     "label": "BAGNÈRES-DE-BIGORRE",
+     "km": 137,
+     "alt": 558,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAN",
+     "km": null,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-MARIE-DE-CAMPAN",
+     "km": 155,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 164,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 176,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES-LOURON",
+     "km": null,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTAVIELLE",
+     "km": 187,
+     "alt": 1000,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": 195,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "SAINT-AVENTIN",
+     "km": 203,
+     "alt": 915,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES-DE-LUCHON",
+     "km": 209,
+     "alt": 528,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUSTAJOU",
+     "km": null,
+     "alt": 608,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAZAUX",
+     "km": 219,
+     "alt": 587,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUM",
+     "km": 228,
+     "alt": 474,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BOUCHET",
+     "km": 235,
+     "alt": 698,
+     "kind": "col"
+    },
+    {
+     "label": "CEYSSET",
+     "km": null,
+     "alt": 546,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-GAUDENS (circuit)",
+     "km": 249,
+     "alt": 377,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitudes et km imprimés sans nom associé, non retenus comme points : 149 m (près du départ), 314 m (km 34), 200 m, 323 m (km 59), 306 m (km 68), 230 m (km 73), 550 m (km 103).",
+    "Carrefour D. 24 N. 17 : aucune altitude lisible rattachée ; le km 109 est attribué par alignement de colonne, le 620 m semblant appartenir à LANNEMEZAN.",
+    "LANNEMEZAN : rattachement au km 109 possible, mais celui-ci semble plutôt aligné sur le carrefour ; km laissé à null.",
+    "Ste-FOY-DE-PEYROLLIÈRES / SAINT-LYS : le km 29 est attribué à Ste-Foy par alignement ; Saint-Lys pourrait aussi y correspondre.",
+    "BRAGAYRAC : rattachement au km 37 (et non au km 34) incertain, colonnes très serrées.",
+    "MONA : nom lu tel qu'imprimé, lecture du libellé incertaine.",
+    "Kilomètres 9 à 249 lus sur une rangée de petits chiffres ; leur rattachement aux colonnes est approximatif dans les zones denses."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 35,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "TOULOUSE",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "TOURNEFEUILLE",
+    "a": null,
+    "b": 9
+   }
+  ]
+ }
+}
