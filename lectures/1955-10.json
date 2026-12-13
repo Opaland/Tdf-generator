@@ -1,0 +1,396 @@
+{
+ "year": "1955",
+ "stage": "10",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3875,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "MONACO",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "CAP D'AIL",
+     "km": 4,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULIEU-SUR-MER",
+     "km": 11,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "NICE",
+     "km": 21,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CROS DE CAGNES",
+     "km": 34,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIBES",
+     "km": 42,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "CANNES",
+     "km": 53,
+     "alt": 2,
+     "kind": "ville"
+    },
+    {
+     "label": "LES THERMES DE MANDELIEU",
+     "km": 61,
+     "alt": 15,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE L'ESTÉREL",
+     "km": 75,
+     "alt": 314,
+     "kind": "col"
+    },
+    {
+     "label": "FRÉJUS",
+     "km": 89,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-AYGULF",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VAL D'ESQUIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINTE-MAXIME",
+     "km": null,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "COGOLIN",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MOLE",
+     "km": 132,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GRATTELOUP",
+     "km": 144,
+     "alt": 200,
+     "kind": "col"
+    },
+    {
+     "label": "LA LONDE LES MAURES",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "HYÈRES",
+     "km": 164,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GARDE",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "TOULON",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "OLLIOULES",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BEAUSSET",
+     "km": null,
+     "alt": 167,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CAMP",
+     "km": 205,
+     "alt": 416,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CUGES-LES-PINS",
+     "km": null,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE L'ANGE",
+     "km": 218,
+     "alt": 217,
+     "kind": "col"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": null,
+     "alt": 109,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARASSE",
+     "km": null,
+     "alt": 57,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEILLE (vélodrome)",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale lisible, la graduation finale est coupée (« 25… ») et ne constitue pas une distance imprimée.",
+    "BEAULIEU-SUR-MER : deux kilométrages sont imprimés côte à côte (11 et 14). Le 11 est attribué à Beaulieu ; le 14 ne correspond à aucun nom imprimé.",
+    "CANNES : deux kilométrages sont imprimés à proximité (48 et 53). Le 53 est attribué à Cannes ; le 48 ne correspond à aucun nom imprimé.",
+    "LA MOLE : l'altitude « 57 m. » est imprimée décalée par rapport au nom. Rattachement incertain, alt mise à null.",
+    "Altitudes imprimées sans nom associé : 46 m (après le col du Grattaloup), 397 m (entre Le Camp et Cuges-les-Pins), 125 m (entre le col de l'Ange et Aubagne). Elles ne sont pas incluses comme points.",
+    "LE CAMP : rattachement des altitudes 416 m et 397 m incertain, de même que l'attribution du km 205 (imprimé sous le sommet de 416 m)."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Monaco",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "Cap d'Ail",
+     "km": 4,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaulieu-sur-Mer",
+     "km": 11,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Nice",
+     "km": 21,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Cros de Cagnes",
+     "km": 31,
+     "alt": 9,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Antibes",
+     "km": 42,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "Cannes",
+     "km": 53,
+     "alt": 2,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Thermes de Mandelieu",
+     "km": 61,
+     "alt": 15,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de l'Esterel",
+     "km": 75,
+     "alt": 314,
+     "kind": "col"
+    },
+    {
+     "label": "Fréjus",
+     "km": 89,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Aygulf",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Val d'Esquières",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Sainte-Maxime",
+     "km": null,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "Cogolin",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "La Mole",
+     "km": 132,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Gratteloup",
+     "km": 144,
+     "alt": 200,
+     "kind": "col"
+    },
+    {
+     "label": "La Londe les Maures",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "Hyères",
+     "km": 164,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "La Garde",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "Toulon",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Ollioules",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Beausset",
+     "km": null,
+     "alt": 167,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Camp",
+     "km": null,
+     "alt": 397,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Cuges-les-Pins",
+     "km": null,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de l'Ange",
+     "km": 218,
+     "alt": 217,
+     "kind": "col"
+    },
+    {
+     "label": "Aubagne",
+     "km": null,
+     "alt": 109,
+     "kind": "ville"
+    },
+    {
+     "label": "La Barasse",
+     "km": null,
+     "alt": 57,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Marseille (vélodrome)",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale imprimée lisible ; l'échelle est coupée à droite (« 25… »), valeur non déduite",
+    "Monaco : seul le « 0 » de l'échelle figure sous le nom, aucun km imprimé dans la rangée des kilomètres",
+    "Marseille (vélodrome) : aucun km imprimé sous le nom (échelle tronquée)",
+    "km 14 imprimé sous une bosse sans nom entre Beaulieu-sur-Mer et Nice : non rattaché",
+    "km 48 imprimé entre Antibes et Cannes sans nom au-dessus : non rattaché",
+    "La Mole : km 132 imprimé entre la colonne « La Mole » et l'altitude isolée « 57 m. » ; rattachement probable mais incertain. L'altitude « 57 m. » est imprimée seule, à droite du nom, et n'a pas été attribuée",
+    "Altitude « 46 m. » imprimée seule après le Col du Gratteloup (bas de descente), sans nom : non rattachée",
+    "Altitude « 416 m. » et km 205 imprimés sous le sommet sans nom situé entre Le Beausset et Le Camp : non rattachés à un nom",
+    "Altitude « 125 m. » imprimée seule entre le Col de l'Ange et Aubagne : non rattachée"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "LE CROS DE CAGNES",
+    "a": 34,
+    "b": 31
+   },
+   {
+    "type": "km",
+    "label": "LE CAMP",
+    "a": 205,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LE CAMP",
+    "a": 416,
+    "b": 397
+   }
+  ]
+ }
+}

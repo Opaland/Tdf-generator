@@ -1,0 +1,430 @@
+{
+ "year": "1955",
+ "stage": "13",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.5406,
+ "lectures": [
+  {
+   "total_km": 210,
+   "points": [
+    {
+     "label": "Millau",
+     "km": 0,
+     "alt": 373,
+     "kind": "ville"
+    },
+    {
+     "label": "Aguessac",
+     "km": 6,
+     "alt": 373,
+     "kind": "ville"
+    },
+    {
+     "label": "Lasparets",
+     "km": 17,
+     "alt": 620,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "La Baraque",
+     "km": 22,
+     "alt": 820,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Sévérac",
+     "km": 32,
+     "alt": 724,
+     "kind": "ville"
+    },
+    {
+     "label": "La Garde",
+     "km": 39,
+     "alt": 819,
+     "kind": "côte"
+    },
+    {
+     "label": "Saint-Saturnin",
+     "km": 47,
+     "alt": 634,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Geniez",
+     "km": 55,
+     "alt": 428,
+     "kind": "ville"
+    },
+    {
+     "label": "La Quille",
+     "km": 64,
+     "alt": 639,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Lassout",
+     "km": 69,
+     "alt": 652,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-Côme",
+     "km": 77,
+     "alt": 364,
+     "kind": "ville"
+    },
+    {
+     "label": "Espalion",
+     "km": 82,
+     "alt": 337,
+     "kind": "ville"
+    },
+    {
+     "label": "La Rotonde",
+     "km": 93,
+     "alt": 557,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Curlande",
+     "km": 98,
+     "alt": 601,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'Auterne",
+     "km": 111,
+     "alt": 522,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Rodez",
+     "km": 115,
+     "alt": 618,
+     "kind": "ville"
+    },
+    {
+     "label": "La Primaube",
+     "km": 122,
+     "alt": 699,
+     "kind": "ville"
+    },
+    {
+     "label": "Bonnecombe",
+     "km": 129,
+     "alt": 509,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Cassagnes",
+     "km": 142,
+     "alt": 534,
+     "kind": "ville"
+    },
+    {
+     "label": "Bégon",
+     "km": 145,
+     "alt": 666,
+     "kind": "ville"
+    },
+    {
+     "label": "Réquista",
+     "km": 154,
+     "alt": 598,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Giffou",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-Jean-Delnous",
+     "km": 167,
+     "alt": 515,
+     "kind": "ville"
+    },
+    {
+     "label": "Valence-d'Albigeois",
+     "km": 178,
+     "alt": 490,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Argue",
+     "km": 184,
+     "alt": 428,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ambialet",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "Fabas",
+     "km": 193,
+     "alt": 190,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Foncouverte",
+     "km": 199,
+     "alt": 362,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Albi",
+     "km": 210,
+     "alt": 178,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Millau et Albi : km 0 et 210 lus sur les graduations extrêmes de l'échelle (début et fin d'étape), pas sur la ligne des kilomètres de passage.",
+    "La Garde : deux km imprimés (39 et 41) à proximité ; 39 retenu car aligné sur le sommet marqué 3e catégorie, 41 non attribué.",
+    "La Quille / Lassout : trois km imprimés (61, 64, 69) pour deux noms ; attribution 64 et 69 incertaine, 61 non attribué.",
+    "Réquista / Le Giffou / Saint-Jean-Delnous : altitudes 598, 609, 560, 433 et 515 m imprimées serrées pour trois noms ; attribution de 598 à Réquista et 515 à Saint-Jean-Delnous incertaine ; 609, 560 et 433 m non attribuées (433 m pourrait correspondre au fond de vallée du Giffou).",
+    "Le Giffou : aucun km imprimé lisible sous ce nom, altitude non attribuable avec certitude.",
+    "Saint-Jean-Delnous : orthographe imprimée peu lisible (DELNOUS ou DOLNOUS).",
+    "Ambialet : aucun km imprimé identifiable sous ce nom."
+   ]
+  },
+  {
+   "total_km": 210,
+   "points": [
+    {
+     "label": "MILLAU",
+     "km": null,
+     "alt": 373,
+     "kind": "ville"
+    },
+    {
+     "label": "AGUESSAC",
+     "km": 6,
+     "alt": 373,
+     "kind": "ville"
+    },
+    {
+     "label": "LASPARETS",
+     "km": 17,
+     "alt": 620,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA BARAQUE",
+     "km": 22,
+     "alt": 820,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SÉVÉRAC",
+     "km": 32,
+     "alt": 724,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GARDE",
+     "km": 39,
+     "alt": 819,
+     "kind": "col"
+    },
+    {
+     "label": "SAINT-SATURNIN",
+     "km": 47,
+     "alt": 634,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GENIEZ",
+     "km": 55,
+     "alt": 428,
+     "kind": "ville"
+    },
+    {
+     "label": "LA QUILLE",
+     "km": 64,
+     "alt": 639,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LASSOUT",
+     "km": 69,
+     "alt": 652,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-CÔME",
+     "km": 77,
+     "alt": 364,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPALION",
+     "km": 82,
+     "alt": 337,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROTONDE",
+     "km": 93,
+     "alt": 557,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CURLANDE",
+     "km": 98,
+     "alt": 601,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'AUTERNE",
+     "km": 111,
+     "alt": 522,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RODEZ",
+     "km": 115,
+     "alt": 618,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PRIMAUBE",
+     "km": 122,
+     "alt": 699,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNECOMBE",
+     "km": 129,
+     "alt": 509,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CASSAGNES",
+     "km": 142,
+     "alt": 534,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉGON",
+     "km": 145,
+     "alt": 666,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉQUISTA",
+     "km": 154,
+     "alt": 598,
+     "kind": "ville"
+    },
+    {
+     "label": "LE GIFFOU",
+     "km": null,
+     "alt": 433,
+     "kind": "autre"
+    },
+    {
+     "label": "SAINT-JEAN-DOLNOUS",
+     "km": 167,
+     "alt": 515,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENCE-D'ALBIGEOIS",
+     "km": 178,
+     "alt": 490,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ARGUE",
+     "km": 184,
+     "alt": 428,
+     "kind": "ville"
+    },
+    {
+     "label": "AMBIALET",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "FABAS",
+     "km": 193,
+     "alt": 190,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FONCOUVERTE",
+     "km": 199,
+     "alt": 362,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ALBI",
+     "km": null,
+     "alt": 178,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MILLAU : aucun km imprimé dans la rangée des km (seul le 0 de l'échelle), donc km null.",
+    "ALBI : aucun km imprimé dans la rangée des km (seul le 210 de l'échelle), donc km null. total_km = 210 est lu sur la fin de l'échelle, faute de distance totale imprimée.",
+    "LA GARDE : deux km sont imprimés à proximité (39 et 41). J'ai retenu 39, qui correspond au sommet marqué 3ºC (3e catégorie). Le km 41 reste sans nom attribuable.",
+    "LA QUILLE : le nom se situe entre les km imprimés 61 et 64. J'ai retenu 64. Le km 61 reste sans nom attribuable.",
+    "RÉQUISTA : deux altitudes voisines sont imprimées (598 et 609). J'ai retenu 598, aligné sur le km 154.",
+    "LE GIFFOU : aucun km imprimé sous ce nom. Deux altitudes voisines sont possibles (560 et 433). J'ai retenu 433, qui correspond au creux du profil.",
+    "Les altitudes 609 et 560 restent sans nom clairement rattaché, dans la zone Réquista/Le Giffou.",
+    "SAINT-JEAN-DOLNOUS : transcrit tel qu'imprimé (la commune s'écrit officiellement Saint-Jean-Delnous).",
+    "SAINT-ARGUE : transcrit tel qu'imprimé, la lecture du nom est incertaine.",
+    "AMBIALET : aucun km imprimé sous ce nom."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "Saint-Jean-Delnous",
+    "a": {
+     "label": "Saint-Jean-Delnous",
+     "km": 167,
+     "alt": 515,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "SAINT-JEAN-DOLNOUS",
+    "b": {
+     "label": "SAINT-JEAN-DOLNOUS",
+     "km": 167,
+     "alt": 515,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "Millau",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Le Giffou",
+    "a": null,
+    "b": 433
+   },
+   {
+    "type": "km",
+    "label": "Albi",
+    "a": 210,
+    "b": null
+   }
+  ]
+ }
+}
