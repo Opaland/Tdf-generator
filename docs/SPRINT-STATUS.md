@@ -5250,12 +5250,12 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
 - [x] 45.5 (PR #843) `node-html-parser` à jour (avis `css-what`) — critères :
   `npm audit --omit=dev` à 0, seul `package-lock.json` (et la version
   minimale de `package.json`) changent, tests et démo verts.
-- [x] 45.6 Suites de la revue globale (issue #844), API — critères :
+- [x] 45.6 (PR #846) Suites de la revue globale (issue #844), API — critères :
   `PUT /api/stages/:id` avec `waypoints` présent mais qui n'est pas une
   liste d'au moins deux points répond 400 sans rien écrire (absent ou
   `null` : points inchangés) ; `POST /api/import/link` refuse un port non
   standard (400, aucun appel réseau) et plafonne la réponse amont à 30 Mo,
-  lue en flux et abandonnée au dépassement (413) ; un test par cas, qui
+  lue en flux et abandonnée au dépassement (502) ; un test par cas, qui
   échoue sans le correctif.
 - [x] 45.7 Suites de la revue globale (issue #844), mini-site exporté —
   critères : le commentaire de `standaloneCsp` dit ce que protège vraiment
