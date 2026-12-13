@@ -2329,6 +2329,22 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [ ] Édition 1955 (routine quotidienne du 13/12/2026, tentative 1/10) :
+  aucune étape de 1955 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1955/55_<NN>.jpg`) ; 22 fichiers, md5
+  distincts ; `55_NN` = étape NN, sauf `55_01` = 1a (Le Havre → Dieppe) ;
+  l'étape 1b (contre-la-montre par équipes à Dieppe, 12,5 km) n'a pas de
+  profil et reste sans itinéraire. Images de 400 à 1 030 px de large, km en
+  italique sous l'axe.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1956 ; la
+  règle 4 précisée ne s'étend à 1955 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; clé `1a` vérifiée contre
+  `stage_towns.json` ; source_url vérifiée contre l'image transcrite (md5) ;
+  double lecture de Claude si la limite d'usage de la console le permet
+  (sinon dit dans l'issue #759) ; contrôle BRouter public, 0 tronçon en
+  voiture, cause notée pour chaque étape hors tolérance ;
+  `node scripts/audit-curation.js 1955 --alti` tranché ; `npm test` avant
+  chaque commit ; audit Mireille avant la PR, écarts restants en issue.
 - [x] Édition 1956 (routine quotidienne du 10/12/2026, tentative 1/10 ; finie le 12/12, tentative 3/10, suivi non bloquant #831) :
   aucune étape de 1956 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1956/56_<NN>.jpg`, de nouveau lisibles
