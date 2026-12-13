@@ -59,7 +59,9 @@ function hoteAdmis(host, declares = hotesDeclares()) {
  * Le schéma de `Origin` n'est volontairement pas comparé (#844, F3) :
  * derrière un proxy HTTPS local (Tailscale serve, proxy inversé de DSM), le
  * navigateur envoie `https://…` et le serveur reçoit du http sous le même
- * `Host`, sans `X-Forwarded-Proto` garanti. Ce qu'on laisse passer : une
+ * `Host`. Que ces proxys posent `X-Forwarded-Proto` n'est pas vérifié ici
+ * (hypothèse, à confirmer sur un NAS réel) ; même posé, le lire supposerait
+ * `trust proxy`, réservé au mode public. Ce qu'on laisse passer : une
  * page de même nom d'hôte servie sous l'autre schéma (et donc, port par
  * défaut, sur l'autre port) — elle vient d'une machine que ce nom désigne,
  * nom déjà admis par `hoteAdmis` comme propre au réseau de l'utilisateur.

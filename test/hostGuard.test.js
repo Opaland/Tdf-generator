@@ -40,7 +40,8 @@ test('écriture : même origine exigée d\'un navigateur, scripts sans Origin ac
 test('schéma de l\'Origin non comparé : éditeur derrière un proxy HTTPS local accepté (#844, F3 écarté)', () => {
   // Tailscale serve ou le proxy inversé de DSM : le navigateur envoie
   // Origin https://…, le serveur reçoit du http avec le même Host, sans
-  // X-Forwarded-Proto garanti (trust proxy n'est posé qu'en mode public).
+  // X-Forwarded-Proto vérifié (hypothèse ; trust proxy n'est posé qu'en mode
+  // public).
   // Comparer le schéma refuserait toutes les écritures de cette
   // configuration, que docs/SYNOLOGY.md recommande ; une origine de même nom
   // d'hôte vient d'une machine que ce nom (propre au réseau local) désigne.
