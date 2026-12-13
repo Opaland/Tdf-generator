@@ -121,9 +121,9 @@ test('port 443 explicite : accepté (c\'est le port par défaut)', async () => {
   assert.strictEqual(res.status, 200);
 });
 
-test('réponse amont de plus de 30 Mo : 413, lecture arrêtée en route (#844)', async () => {
+test('réponse amont de plus de 30 Mo : 502, lecture arrêtée en route (#844)', async () => {
   const res = await post({ url: 'https://api.sports-tracker.com/apiserver/v1/workouts/huge-export/x' });
-  assert.strictEqual(res.status, 413);
+  assert.strictEqual(res.status, 502);
   assert.match((await res.json()).error, /volumineuse/);
   assert.ok(hugePulls <= 40, `flux lu en entier (${hugePulls} Mo tirés)`);
 });

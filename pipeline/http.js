@@ -107,17 +107,24 @@ async function fetchWithTimeout(url, opts, timeoutMs, read) {
 }
 
 /** Lecture sous délai pour httpJson/httpText : corps lu seulement si 2xx. */
-const readIfOk = (kind) => async (res) => ({ res, body: res.ok ? await res[kind]() : null });
+const readIfOk = (kind) => async (res) => {
+  if (res.ok) return { res, body: await res[kind]() };
+  // Corps d'une redirection ou d'une erreur non lu : libéré tout de suite,
+  // sinon la connexion reste tenue jusqu'au ramasse-miettes (relecture #844).
+  await res.body?.cancel?.().catch(() => {});
+  return { res, body: null };
+};
 
 /**
  * Lecture texte plafonnée à `maxBytes` (import par lien, #844) : le flux est
  * lu morceau par morceau et abandonné dès que le plafond est dépassé, sans
  * charger tout le corps — une réponse amont sans fin ou de plusieurs Go ne
- * remplit plus la mémoire. Dépassement : erreur 413, jamais retentée.
+ * remplit plus la mémoire. Dépassement : erreur 502 (réponse amont
+ * inexploitable ; 413 désignerait la requête du client), jamais retentée.
  */
-const tooLarge = (maxBytes) => Object.assign(new Error(`Réponse trop volumineuse (plus de ${Math.round(maxBytes / 1048576)} Mo)`), { nonRetryable: true, status: 413 });
+const tooLarge = (maxBytes) => Object.assign(new Error(`Réponse trop volumineuse (plus de ${Math.round(maxBytes / 1048576)} Mo)`), { nonRetryable: true, status: 502 });
 const readTextCapped = (maxBytes) => async (res) => {
-  if (!res.ok) return { res, body: null };
+  if (!res.ok) return readIfOk('text')(res);
   const declared = Number(res.headers?.get?.('content-length'));
   if (Number.isFinite(declared) && declared > maxBytes) {
     await res.body?.cancel?.().catch(() => {});
