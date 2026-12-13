@@ -18,11 +18,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Granicourt",
+       "label": "Graincourt",
        "km": 7,
        "kind": "ville",
-       "note": "108 m imprimés ; imprimé « GRANICOURT » ; « 127 m » (sans nom) imprimé au km 11",
-       "confidence": "non-place"
+       "note": "108 m imprimés ; imprimé « GRANICOURT » ; « 127 m » (sans nom) imprimé au km 11 ; libellé lu « Granicourt », forme réelle Graincourt (relecture du 13/12, audit Mireille) ; placé : point de 1960/3, même lieu (ligne droite 7,8 km pour 7 vers Dieppe, 9,9 pour 10 vers Tocqueville-sur-Eu)",
+       "confidence": "ok",
+       "lat": 49.93731,
+       "lon": 1.18599,
+       "how": "adopte"
       },
       {
        "label": "Tocqueville-sur-Eu",
@@ -170,10 +173,10 @@
       },
       {
        "label": "Ourton",
-       "km": 129.5,
+       "km": 130,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "97 m imprimés ; aucun km imprimé (mesuré ≈ 129,5, près de la graduation 130) ; non placé : km approché (règle 4)"
+       "note": "97 m imprimés ; aucun km imprimé (mesuré ≈ 129,5, près de la graduation 130) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 130 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
       },
       {
        "label": "Bruay",
@@ -317,13 +320,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 192.8,
-      "profile_km": 203,
-      "delta_pct": -5,
+      "routed_km": 203.5,
+      "profile_km": 213,
+      "delta_pct": -4.5,
       "tolerance_pct": 5,
       "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -493,10 +496,10 @@
       },
       {
        "label": "Genly",
-       "km": 109.5,
+       "km": 110,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "110 m imprimés ; aucun km imprimé (mesuré ≈ 109,6) ; non placé : km approché (règle 4)"
+       "note": "110 m imprimés ; aucun km imprimé (mesuré ≈ 109,6) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 110 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
       },
       {
        "label": "Wasmes",
@@ -546,8 +549,11 @@
        "label": "Bray",
        "km": 141,
        "kind": "ville",
-       "note": "60 m imprimés",
-       "confidence": "non-place"
+       "note": "60 m imprimés ; placé : point de 1989/4, même lieu (ligne droite 15,2 km pour 16 vers Jemappes, 5,0 pour 5 vers Binche)",
+       "confidence": "ok",
+       "lat": 50.4299906,
+       "lon": 4.1024947,
+       "how": "adopte"
       },
       {
        "label": "Binche",
@@ -668,13 +674,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 213.2,
+      "routed_km": 213.8,
       "profile_km": 209,
-      "delta_pct": 2,
+      "delta_pct": 2.3,
       "tolerance_pct": 5,
       "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -785,8 +791,11 @@
        "label": "Marche",
        "km": 47,
        "kind": "ville",
-       "note": "215 m imprimés",
-       "confidence": "non-place"
+       "note": "215 m imprimés ; placé : point de 1959/2, même lieu (ligne droite 5,0 km pour 6 vers Hogne, 1,7 pour 3 vers Waha)",
+       "confidence": "ok",
+       "lat": 50.22709,
+       "lon": 5.34196,
+       "how": "adopte"
       },
       {
        "label": "Waha",
@@ -914,10 +923,10 @@
       },
       {
        "label": "Messaney",
-       "km": 140.5,
+       "km": 140,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "280 m imprimés ; aucun km imprimé (mesuré ≈ 140,3, près de la graduation 140) ; imprimé « MESSANEY » (vraisemblablement Messancy, à vérifier) ; km 142 imprimé sous la colonne d'un sommet sans nom ; non placé : km approché (règle 4)"
+       "note": "280 m imprimés ; aucun km imprimé (mesuré ≈ 140,3, près de la graduation 140) ; imprimé « MESSANEY » (vraisemblablement Messancy, à vérifier) ; km 142 imprimé sous la colonne d'un sommet sans nom ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 140 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
       },
       {
        "label": "Aubange",
@@ -1055,13 +1064,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 272.4,
+      "routed_km": 272.5,
       "profile_km": 218.5,
       "delta_pct": 24.7,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 29,
       "suspect_legs": 7,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -1276,10 +1285,10 @@
       },
       {
        "label": "Col du Hantz",
-       "km": 139.5,
+       "km": 140,
        "kind": "col",
        "confidence": "non-place",
-       "note": "638 m imprimés ; aucun km imprimé (mesuré ≈ 139,6, sommet, près de la graduation 140) ; limite VOSGES / BAS-RHIN sous l'axe au km 140 ; pas de catégorie lisible sur la courbe ; non placé : km approché (règle 4)"
+       "note": "638 m imprimés ; aucun km imprimé (mesuré ≈ 139,6, sommet, près de la graduation 140) ; limite VOSGES / BAS-RHIN sous l'axe au km 140 ; pas de catégorie lisible sur la courbe ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 140 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
       },
       {
        "label": "Saint-Blaise",
@@ -1819,10 +1828,10 @@
       },
       {
        "label": "Sursee",
-       "km": 50.5,
+       "km": 50,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "507 m imprimés ; aucun km imprimé (mesuré ≈ 50,4, près de la graduation 50) ; non placé : km approché (règle 4)"
+       "note": "507 m imprimés ; aucun km imprimé (mesuré ≈ 50,4, près de la graduation 50) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 50 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
       },
       {
        "label": "Kottwil",
@@ -1948,10 +1957,10 @@
       },
       {
        "label": "Mariahilf",
-       "km": 150.5,
+       "km": 150,
        "kind": "lieu-dit",
        "confidence": "non-place",
-       "note": "650 m imprimés ; aucun km imprimé (mesuré ≈ 150,5) ; non placé : km approché (règle 4)"
+       "note": "650 m imprimés ; aucun km imprimé (mesuré ≈ 150,5) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 150 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
       },
       {
        "label": "Fribourg",
@@ -2038,8 +2047,11 @@
        "label": "Villeneuve",
        "km": 226,
        "kind": "ville",
-       "note": "378 m imprimés",
-       "confidence": "non-place"
+       "note": "378 m imprimés ; placé : point de 1978/18, même lieu (ligne droite 9,5 km pour 12 vers Vevey, 5,6 pour 12 vers Le Bouveret)",
+       "confidence": "ok",
+       "lat": 46.3965712,
+       "lon": 6.9248129,
+       "how": "adopte"
       },
       {
        "label": "Noville",
@@ -2087,14 +2099,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 264.4,
+      "routed_km": 264.6,
       "profile_km": 264.5,
       "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 22,
-      "suspect_legs": 1,
+      "legs": 23,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
@@ -2191,11 +2203,8 @@
        "label": "Entremont",
        "km": 60,
        "kind": "ville",
-       "note": "805 m imprimés ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 60,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; libellé lu « Entremond » à la transcription, forme réelle Entremont (lettre mal imprimée ou mal lue ; relecture du 13/12)",
-       "lat": 45.94974,
-       "lon": 6.37498,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "805 m imprimés ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 60,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; libellé lu « Entremond » à la transcription, forme réelle Entremont (lettre mal imprimée ou mal lue ; relecture du 13/12) ; non placé : le point du géocodeur est à 979 m au MNT pour 805 imprimés (règle 14, audit Mireille du 13/12) ; village ou mairie à essayer",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Jean-de-Sixt",
@@ -2248,11 +2257,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Les Fontaines-d'Ugine",
+       "label": "Les Fontaines d'Ugine",
        "km": 108,
        "kind": "lieu-dit",
-       "note": "480 m imprimés ; imprimé « LES FONTAINES-D'UGME » (vraisemblablement d'Ugine, à vérifier)",
-       "confidence": "non-place"
+       "note": "480 m imprimés ; imprimé « LES FONTAINES-D'UGME » (vraisemblablement d'Ugine, à vérifier) ; libellé lu « Les Fontaines-d'Ugine », forme réelle Les Fontaines d'Ugine (relecture du 13/12, audit Mireille) ; placé : point de 1966/19, même lieu (ligne droite 10,5 km pour 19 vers Flumet, 8,3 pour 9 vers Albertville)",
+       "confidence": "ok",
+       "lat": 45.74714,
+       "lon": 6.4244,
+       "how": "adopte"
       },
       {
        "label": "Albertville",
@@ -2362,18 +2374,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 247.2,
+      "routed_km": 243,
       "profile_km": 242,
-      "delta_pct": 2.1,
+      "delta_pct": 0.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
       "legs": 21,
       "suspect_legs": 1,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      },
-     "note": "Aller-retour incertain de 2,1 km à Entremont vers Saint-Jean-de-Sixt, Le Petit-Bornand étant sauté (non placé) : à relire à la reprise (règle 9)."
+     "note": "Le Petit-Bornand et Entremont (village à 979 m au MNT pour 805 imprimés au point du géocodeur) restent non placés : la vallée du Borne entre Bonneville et Saint-Jean-de-Sixt n'a aucun point (à reprendre)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_09.jpg",
@@ -2442,8 +2454,11 @@
        "label": "Sainte-Marie",
        "km": 44,
        "kind": "lieu-dit",
-       "note": "1620 m imprimés ; étiquette sur deux lignes « 1.620 m. / SAINTE-MARIE », rattachée à la colonne du km 44 (voir Doutes)",
-       "confidence": "non-place"
+       "note": "1620 m imprimés ; étiquette sur deux lignes « 1.620 m. / SAINTE-MARIE », rattachée à la colonne du km 44 (voir Doutes) ; placé : point de 1986/17, même lieu (ligne droite 8,0 km pour 11 vers Guillestre, 6,2 pour 8.5 vers Col de Vars)",
+       "confidence": "ok",
+       "lat": 44.5941852,
+       "lon": 6.6906158,
+       "how": "adopte"
       },
       {
        "label": "Col de Vars",
@@ -2630,13 +2645,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 301.4,
+      "routed_km": 301.5,
       "profile_km": 267,
       "delta_pct": 12.9,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3012,10 +3027,10 @@
        "label": "Mont Ventoux",
        "km": 141,
        "kind": "col",
-       "note": "1820 m imprimés ; 1re cat. ; sommet",
-       "lat": 44.16951,
-       "lon": 5.2575,
-       "how": "nominatim",
+       "note": "1820 m imprimés ; 1re cat. ; sommet ; placé au sommet de la route (1 903 m au MNT, Géoplateforme, 13/12/2026) : le point du géocodeur était à 1 635 m pour 1 820 imprimés (règle 14, audit Mireille)",
+       "lat": 44.1741,
+       "lon": 5.2789,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -3078,18 +3093,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 143.3,
+      "routed_km": 140.9,
       "profile_km": 132,
-      "delta_pct": 8.5,
+      "delta_pct": 6.8,
       "tolerance_pct": 5,
       "coverage_pct": 67,
       "car_legs": 0,
       "legs": 9,
       "suspect_legs": 1,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+8,5 % à vélo, 143,3 km routés pour 132, 67 % de l'étape mesurée) : Malaucène → Le Pontet fait 39,0 km routés (39,2 en voiture) pour 31 au profil ; Carpentras (2e passage) et Monteux, existants, sortent de la marge du test d'invariant et restent non placés (voir ces points) : la source compte court de Carpentras à Avignon, ou un km est à relire. Aller-retour incertain de 1,2 km au Mont Ventoux (point non placé sauté)."
+     "note": "Hors tolérance (+6,8 % à vélo, 140,9 km routés pour 132, 67 % de l'étape mesurée, Mont Ventoux placé au sommet de la route) : Malaucène → Le Pontet fait 39,0 km routés (39,2 en voiture) pour 31 au profil ; Carpentras (2e passage) et Monteux, existants, sortent de la marge du test d'invariant et restent non placés (voir ces points) : km 179, 184 et 193 confirmés à l'image (audit Mireille), la source compte court de Carpentras à Avignon."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_12.jpg",
@@ -3108,11 +3123,8 @@
        "label": "La Bégude",
        "km": 15,
        "kind": "lieu-dit",
-       "note": "69 m imprimés ; imprimé « LA BEGUDE » ; km 18 imprimé sous une colonne sans nom (fin du replat) ; placé : quartier La Bégude de Rochefort-du-Gard (place=quarter, Nominatim, 13/12/2026) ; le géocodeur avait pris un homonyme à 21,4 km d'Avignon pour 15 ; vers Uzès, 25,6 km à vol d'oiseau pour 24 au profil, dans la marge du test d'invariant",
-       "lat": 43.9597284,
-       "lon": 4.7347689,
-       "how": "nominatim-manuel",
-       "confidence": "ok"
+       "note": "69 m imprimés ; imprimé « LA BEGUDE » ; km 18 imprimé sous une colonne sans nom (fin du replat) ; non placé : le quartier La Bégude de Rochefort-du-Gard est à 5,8 km d'Avignon pour 15 et à environ 14 km de Remoulins (km 22) pour 7 au profil (règle 7, audit Mireille du 13/12) ; une Bégude sur la N 100 (Saze) reste à chercher",
+       "confidence": "non-place"
       },
       {
        "label": "Remoulins",
@@ -3253,8 +3265,11 @@
        "label": "Le Truel",
        "km": 192,
        "kind": "lieu-dit",
-       "note": "518 m imprimés ; limite Aveyron / Lozère vers le km 193",
-       "confidence": "non-place"
+       "note": "518 m imprimés ; limite Aveyron / Lozère vers le km 193 ; placé : point de 1960/14, même lieu (ligne droite 14,0 km pour 16 vers Meyrueis, 10,1 pour 13 vers Rivière-sur-Tarn)",
+       "confidence": "ok",
+       "lat": 44.19935,
+       "lon": 3.25823,
+       "how": "adopte"
       },
       {
        "label": "Le Rozier",
@@ -3311,17 +3326,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 213.2,
-      "profile_km": 221,
-      "delta_pct": -3.5,
+      "routed_km": 181.2,
+      "profile_km": 197,
+      "delta_pct": -8,
       "tolerance_pct": 5,
-      "coverage_pct": 92,
+      "coverage_pct": 82,
       "car_legs": 0,
       "legs": 14,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (−8,0 % à vélo, 181,2 km routés pour 197, 82 % de l'étape mesurée) : La Bégude (km 15) retirée, le premier tronçon mesuré part d'Uzès ; Aguessac → Saint-Germain fait 7,9 km routés pour 20 au profil, Baraque-des-Pins (km 220, sur le causse) n'étant pas placé : le détour du profil n'est pas suivi. Cause non établie."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_13.jpg",
@@ -3552,11 +3568,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Saint-Argue",
+       "label": "Saint-Cirgue",
        "km": 184,
        "kind": "lieu-dit",
-       "note": "428 m imprimés ; imprimé « SAINT-ARCUE » (C/G ; les deux lectures de Claude lisent « SAINT-ARGUE »)",
-       "confidence": "non-place"
+       "note": "428 m imprimés ; imprimé « SAINT-ARCUE » (C/G ; les deux lectures de Claude lisent « SAINT-ARGUE ») ; libellé lu « Saint-Argue », forme réelle Saint-Cirgue (relecture du 13/12, audit Mireille) ; placé : point de 2010/13, même lieu (ligne droite 6,3 km pour 6 vers Valence-d'Albigeois, 6,1 pour 9 vers Fabas)",
+       "confidence": "ok",
+       "lat": 43.966,
+       "lon": 2.37347,
+       "how": "adopte"
       },
       {
        "label": "Ambialet",
@@ -3599,11 +3618,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Dans la tolérance (+0,5 %) par compensation (règle 24) : Cassagnes → Bégon 6,5 km routés pour 3 et Bégon → Réquista 15,7 pour 9 sont trop longs, Réquista → Saint-Jean-Delnous 4,2 pour 13 trop court (le profil fait un détour non nommé). Saint-Saturnin-de-Lenne remplace l'homonyme de Lozère pris par le géocodeur."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_14.jpg",
@@ -3821,8 +3841,11 @@
        "label": "Col du Paradis",
        "km": 67,
        "kind": "col",
-       "note": "622 m imprimés",
-       "confidence": "non-place"
+       "note": "622 m imprimés ; placé : point de 2005/14, même lieu (ligne droite 5,4 km pour 6 vers Pont d'Orbieu, 4,7 pour 4 vers Arques)",
+       "confidence": "ok",
+       "lat": 42.94461,
+       "lon": 2.43147,
+       "how": "adopte"
       },
       {
        "label": "Arques",
@@ -3950,11 +3973,14 @@
        "confidence": "non-place"
       },
       {
-       "label": "Col de Chioula",
+       "label": "Col du Chioula",
        "km": 144,
        "kind": "col",
-       "note": "1449 m imprimés ; 3e cat. ; imprimé « 1.449 m. / COL DE CHIOULA » (deux lignes) ; sommet de la courbe mesuré ≈ 142,8, colonne du km 144 mesurée ≈ 143,3",
-       "confidence": "non-place"
+       "note": "1449 m imprimés ; 3e cat. ; imprimé « 1.449 m. / COL DE CHIOULA » (deux lignes) ; sommet de la courbe mesuré ≈ 142,8, colonne du km 144 mesurée ≈ 143,3 ; libellé lu « Col de Chioula », forme réelle Col du Chioula (relecture du 13/12, audit Mireille) ; placé : point de 1997/11, même lieu (ligne droite 11,8 km pour 16 vers Belcaire, 4,1 pour 9 vers Ax-les-Thermes)",
+       "confidence": "ok",
+       "lat": 42.75635,
+       "lon": 1.84099,
+       "how": "adopte"
       },
       {
        "label": "Ax-les-Thermes",
@@ -3968,13 +3994,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 125.2,
+      "routed_km": 122.3,
       "profile_km": 123,
-      "delta_pct": 1.8,
+      "delta_pct": -0.6,
       "tolerance_pct": 5,
       "coverage_pct": 81,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -4332,11 +4358,8 @@
        "label": "Bosse-du-Hailla",
        "km": 132,
        "kind": "côte",
-       "note": "721 m imprimés ; 3e cat. (« 3e C » sur la courbe)",
-       "lat": 43.11405,
-       "lon": 0.20256,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "721 m imprimés ; 3e cat. (« 3e C » sur la courbe) ; non placé : le point du géocodeur est à 564 m au MNT pour 721 imprimés (règle 14, audit Mireille du 13/12) ; sommet de la côte à situer",
+       "confidence": "non-place"
       },
       {
        "label": "Bagnères-de-Bigorre",
@@ -4485,14 +4508,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 247.8,
+      "routed_km": 245.8,
       "profile_km": 240,
-      "delta_pct": 3.3,
+      "delta_pct": 2.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 21,
-      "suspect_legs": 3,
+      "legs": 20,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -4578,11 +4601,8 @@
        "label": "Bosse-du-Hailla",
        "km": 50,
        "kind": "côte",
-       "note": "721 m imprimés ; 3e cat. (« 3e C ») ; aucun km propre : colonne sur la graduation 50 (mesuré ≈ 50,1) ; fin du replat ≈ 53,2 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée)",
-       "lat": 43.11405,
-       "lon": 0.20256,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "721 m imprimés ; 3e cat. (« 3e C ») ; aucun km propre : colonne sur la graduation 50 (mesuré ≈ 50,1) ; fin du replat ≈ 53,2 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; non placé : le point du géocodeur est à 564 m au MNT pour 721 imprimés (règle 14, audit Mireille du 13/12) ; sommet de la côte à situer",
+       "confidence": "non-place"
       },
       {
        "label": "Bagnères-de-Bigorre",
@@ -4771,18 +4791,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 210.8,
+      "routed_km": 208.8,
       "profile_km": 200.5,
-      "delta_pct": 5.1,
+      "delta_pct": 4.1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 20,
-      "suspect_legs": 1,
+      "legs": 19,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,1 % à vélo, 210,8 km routés pour 200,5) : écart réparti dans les Pyrénées, à vélo comme en voiture (Bosse-du-Hailla → Bagnères-de-Bigorre 8,2 km routés, 8,1 en voiture, pour 5 ; Col du Tourmalet → Luz 21,1 en voiture pour 19 ; Luz → Aucun 31,6 en voiture pour 27) : la source compte court en montagne (hypothèse)."
+     "note": "Dans la tolérance (+4,1 % à vélo, 208,8 km routés pour 200,5) depuis le retrait de Bosse-du-Hailla (point à 564 m au MNT pour 721 imprimés) ; Col du Tourmalet → Luz 21,1 km en voiture pour 19 et Luz → Aucun 31,6 pour 27 : la source compte court en montagne (hypothèse)."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_19.jpg",
@@ -5025,8 +5045,11 @@
        "label": "Pont-de-la-Maye",
        "km": 187,
        "kind": "lieu-dit",
-       "note": "imprimé « PONT DE LA MAYE » ; aucune altitude imprimée ; libellé lu « Pont de la Maye » à la transcription, forme réelle Pont-de-la-Maye (lettre mal imprimée ou mal lue ; relecture du 13/12)",
-       "confidence": "non-place"
+       "note": "imprimé « PONT DE LA MAYE » ; aucune altitude imprimée ; libellé lu « Pont de la Maye » à la transcription, forme réelle Pont-de-la-Maye (lettre mal imprimée ou mal lue ; relecture du 13/12) ; placé : point de 1974/19a, même lieu (ligne droite 3,8 km pour 4 vers Bouscaut, 5,9 pour 8 vers Bordeaux)",
+       "confidence": "ok",
+       "lat": 44.7816,
+       "lon": -0.56524,
+       "how": "adopte"
       },
       {
        "label": "Bordeaux",
@@ -5040,13 +5063,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 189.4,
+      "routed_km": 189.5,
       "profile_km": 181,
-      "delta_pct": 4.6,
+      "delta_pct": 4.7,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 15,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -5775,11 +5798,14 @@
        "confidence": "non-place"
       },
       {
-       "label": "Le Christ-de-Saclay",
+       "label": "Le Christ de Saclay",
        "km": 209,
        "kind": "lieu-dit",
-       "note": "157 m imprimés",
-       "confidence": "non-place"
+       "note": "157 m imprimés ; libellé lu « Le Christ-de-Saclay », forme réelle Le Christ de Saclay (relecture du 13/12, audit Mireille) ; placé : point de 2008/21, même lieu (ligne droite 7,3 km pour 9 vers Saint-Rémy-lès-Chevreuse, 7,2 pour 8 vers Petit-Clamart)",
+       "confidence": "ok",
+       "lat": 48.73102,
+       "lon": 2.16294,
+       "how": "adopte"
       },
       {
        "label": "Bièvres",
@@ -5819,11 +5845,11 @@
      "route_check": {
       "routed_km": 217.1,
       "profile_km": 214,
-      "delta_pct": 1.4,
+      "delta_pct": 1.5,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0

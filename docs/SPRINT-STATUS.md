@@ -410,6 +410,18 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 13/12 : **1955, tentative 1/10, non verte**. 22 profils
+      transcrits par trois agents (618 noms), double lecture de Claude
+      confrontée (9,06 $, #759 ; trois km tranchés à l'échelle, Laneuveville
+      et La Celle-Saint-Avant relus), 35 noms mal imprimés relus, arrivées
+      posées au lieu imprimé ; contrôle BRouter public sans tronçon en
+      voiture : 13 étapes dans la tolérance, 9 hors tolérance. Règle 4
+      précisée étendue à 1955 (0 multiple de 10 sur 383 km imprimés).
+      L'audit Mireille donne 7 groupes d'écarts bloquants, en partie
+      corrigés le jour même ; le reste est dans #850 (Nominatim a refusé nos
+      requêtes, code 629). Branche `claude/edition-1955`, sans PR. Règle 4
+      reprise sur 1984 le même jour (PR #849, fusionnée). Édition prévue
+      demain : 1955, tentative 2/10.
     - État au 12/12 : **1956, tentative 3/10, verte si la PR fusionne**.
       Désaccords de la double lecture tranchés à l'échelle ou en voiture
       (Vacquerie 82, La Bretagne 218, Bordeaux 219, Saint-Gilles 54,
