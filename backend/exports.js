@@ -958,7 +958,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /**
  * Empreintes SRI (sha384) des fichiers exacts `leaflet@1.9.4/dist/` chargés
- * depuis unpkg par les mini-sites et le roadbook (#844) : un fichier modifié
+ * depuis unpkg par les deux mini-sites (étape, édition ; #844) : un fichier modifié
  * sur le CDN n'est pas exécuté. Calculées sur le paquet installé
  * (`node_modules/leaflet`, même version) et vérifiées identiques au fichier
  * servi par unpkg le 13/12/2026 ; `test/exportsSri.test.js` les recalcule.

@@ -42,8 +42,8 @@ test('schéma de l\'Origin non comparé : éditeur derrière un proxy HTTPS loca
   // Origin https://…, le serveur reçoit du http avec le même Host, sans
   // X-Forwarded-Proto garanti (trust proxy n'est posé qu'en mode public).
   // Comparer le schéma refuserait toutes les écritures de cette
-  // configuration, que docs/SYNOLOGY.md recommande ; et une origine de même
-  // hôte et de même port ne peut être servie que par cette machine.
+  // configuration, que docs/SYNOLOGY.md recommande ; une origine de même nom
+  // d'hôte vient d'une machine que ce nom (propre au réseau local) désigne.
   const req = (h) => ({ get: (k) => h[k] });
   assert.ok(G.memeOrigine(req({ Host: 'nas.tail1234.ts.net', Origin: 'https://nas.tail1234.ts.net', 'Sec-Fetch-Site': 'same-origin' })));
   assert.ok(!G.memeOrigine(req({ Host: 'nas.tail1234.ts.net', Origin: 'https://autre.tail1234.ts.net' })));

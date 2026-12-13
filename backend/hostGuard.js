@@ -59,8 +59,10 @@ function hoteAdmis(host, declares = hotesDeclares()) {
  * Le schéma de `Origin` n'est volontairement pas comparé (#844, F3) :
  * derrière un proxy HTTPS local (Tailscale serve, proxy inversé de DSM), le
  * navigateur envoie `https://…` et le serveur reçoit du http sous le même
- * `Host`, sans `X-Forwarded-Proto` garanti. Une origine de même hôte et de
- * même port ne peut de toute façon être servie que par cette machine.
+ * `Host`, sans `X-Forwarded-Proto` garanti. Ce qu'on laisse passer : une
+ * page de même nom d'hôte servie sous l'autre schéma (et donc, port par
+ * défaut, sur l'autre port) — elle vient d'une machine que ce nom désigne,
+ * nom déjà admis par `hoteAdmis` comme propre au réseau de l'utilisateur.
  */
 function memeOrigine(req) {
   const site = req.get('Sec-Fetch-Site');
