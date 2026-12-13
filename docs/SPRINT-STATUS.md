@@ -5272,15 +5272,18 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   standard (400, aucun appel réseau) et plafonne la réponse amont à 30 Mo,
   lue en flux et abandonnée au dépassement (502) ; un test par cas, qui
   échoue sans le correctif.
-- [ ] 45.7 Suites de la revue globale (issue #844), mini-site exporté —
+- [x] 45.7 (PR #847) Suites de la revue globale (issue #844), mini-site exporté —
   critères : le commentaire de `standaloneCsp` dit ce que protège vraiment
   la CSP (règle 9) ; chaque chargement de Leaflet depuis unpkg porte
   `integrity` (sha384 du fichier exact `leaflet@1.9.4`, vérifié contre le
   paquet installé) et `crossorigin` ; test sur la présence des empreintes.
-- [ ] 45.8 Suites de la revue globale (issue #844), garde d'origine —
+- [x] 45.8 (PR #847) Suites de la revue globale (issue #844), garde d'origine —
   critères : `memeOrigine` compare aussi le schéma si cela ne casse pas
   l'éditeur derrière un proxy HTTPS local ; sinon, la raison est écrite
-  dans la PR et dans #844, preuve à l'appui.
+  dans la PR et dans #844, preuve à l'appui. Écartée : derrière Tailscale
+  serve ou le proxy de DSM, le serveur reçoit du http pour une `Origin`
+  en https (`X-Forwarded-Proto` non vérifié, et non lu sans `trust proxy`) ;
+  test qui fige ce cas.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
