@@ -1,0 +1,532 @@
+{
+ "year": "1955",
+ "stage": "22",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2702,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "TOURS",
+     "km": 0,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 76/N 10",
+     "km": 9,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MONNAIE",
+     "km": 14,
+     "alt": 101,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GRANDE VALLÉE",
+     "km": null,
+     "alt": 78,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTEAU-RENAULT",
+     "km": 28,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 71/N 10",
+     "km": 36,
+     "alt": 118,
+     "kind": "autre"
+    },
+    {
+     "label": "LES BRÉVIAIRES",
+     "km": 42,
+     "alt": 123,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VENDÔME",
+     "km": 54,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 111/N 10",
+     "km": null,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "PEZOU",
+     "km": 64,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAINE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREF. D 136/N 10",
+     "km": 77,
+     "alt": 136,
+     "kind": "autre"
+    },
+    {
+     "label": "CLOYES-SUR-LE LOIR",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUDUN",
+     "km": 93,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MARBOUÉ",
+     "km": 98,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNEVAL",
+     "km": 107,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "VITRAY-EN-BEAUCE",
+     "km": 118,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 12/N 10",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "THIVARS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHARTRES",
+     "km": 138,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. N 10/N 306",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CARREF. N 106/N 306",
+     "km": 152,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MAINTENON",
+     "km": null,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "HANCHES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPERNON",
+     "km": 166,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-HILARION",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GAZERAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMBOUILLET",
+     "km": 179,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "CERNAY-LA-VILLE",
+     "km": 191,
+     "alt": 136,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVREUSE",
+     "km": null,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RÉMY-LÈS-CHEVREUSE",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "COURCELLES",
+     "km": 204,
+     "alt": 73,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CHRIST-DE-SACLAY",
+     "km": 209,
+     "alt": 157,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BIÈVRES",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "PETIT-CLAMART",
+     "km": 217,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRUYÈRES-DE-SÈVRES",
+     "km": null,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PARIS (Parc des Princes)",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TOURS : le km 0 correspond au « 0 » de la graduation placé sous le départ, et non à un kilomètre imprimé en italique sous le nom.",
+    "Les kilomètres en italique (1, 5, 9, 14, 19, 24, 28, 36, 42, 54, 64, 77, 93, 98, 107, 118, 138, 152, 166, 179, 191, 204, 209, 217) sont imprimés sous l'axe et non directement sous les noms. Leur attribution s'est faite par alignement horizontal.",
+    "Les marques 1, 5 et 19 ou 24 ne correspondent à aucun nom imprimé.",
+    "CARREF. D 76/N 10 : attribution du km 9 incertaine (5 est également possible) ; aucune altitude lisible.",
+    "LA GRANDE VALLÉE : le nom se situe entre les marques 19 et 24, attribution impossible avec certitude.",
+    "CARREF. D 136/N 10 et CLOYES-SUR-LE LOIR : une seule marque (77) pour ces deux noms. Elle est attribuée au carrefour, le plus proche.",
+    "CARREF. N 106/N 306 et MAINTENON : une seule marque (152) pour ces deux noms. Elle est attribuée au carrefour, le plus proche.",
+    "Une altitude « 38 m » est imprimée entre BRUYÈRES-DE-SÈVRES et PARIS sans nom associé : elle n'a pas été transcrite comme point.",
+    "total_km : le dernier chiffre de la graduation est coupé au bord droit de l'image (« 2… ») et la longueur totale n'est pas lisible.",
+    "VENDÔME est imprimé « VENDCME » (coquille ou défaut d'impression) ; la graphie a été rétablie."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "TOURS",
+     "km": 0,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 76/N 10",
+     "km": 9.5,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MONNAIE",
+     "km": 14.5,
+     "alt": 101,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GRANDE VALLÉE",
+     "km": 24.5,
+     "alt": 78,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTEAU-RENAULT",
+     "km": 28.5,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 71/N 10",
+     "km": 36.5,
+     "alt": 118,
+     "kind": "autre"
+    },
+    {
+     "label": "LES BRÉVIAIRES",
+     "km": 42.5,
+     "alt": 123,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VENDÔME",
+     "km": 56.5,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 111/N 10",
+     "km": null,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "PEZOU",
+     "km": 64.5,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAINE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREF. D 136/N 10",
+     "km": 77.5,
+     "alt": 136,
+     "kind": "autre"
+    },
+    {
+     "label": "CLOYES-SUR-LE LOIR",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUDUN",
+     "km": 93.5,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MARBOUÉ",
+     "km": 98.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNEVAL",
+     "km": 107.5,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "VITRAY-EN-BEAUCE",
+     "km": 118.6,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. D 12/N 10",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "THIVARS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHARTRES",
+     "km": 138.6,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. N 10/N 306",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CARREF. N 106/N 306",
+     "km": 152.8,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MAINTENON",
+     "km": null,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "HANCHES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPERNON",
+     "km": 166.8,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-HILARION",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GAZERAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMBOUILLET",
+     "km": 179.5,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "CERNAY-LA-VILLE",
+     "km": 191.8,
+     "alt": 136,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVREUSE",
+     "km": null,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RÉMY-LÈS-CHEVREUSE",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "COURCELLES",
+     "km": 204.5,
+     "alt": 73,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CHRIST-DE-SACLAY",
+     "km": 209.5,
+     "alt": 157,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BIÈVRES",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "PETIT-CLAMART",
+     "km": 217.5,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRUYÈRES-DE-SÈVRES",
+     "km": null,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PARIS (Parc des Princes)",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Décimales des km en général : les chiffres en exposant (ex. 1⁵, 5⁶, 9⁵, 118⁶, 152⁸, 166⁸, 191⁸…) sont minuscules. La lecture 5/6/8 est incertaine pour plusieurs d'entre eux.",
+    "km 1,5, 5,6 et 19,5 : ces valeurs sont imprimées dans la rangée des km, mais aucun nom n'y est clairement rattaché.",
+    "CARREF. D 76/N 10 : le km 9,5 est rattaché par position. Le nom pourrait aussi correspondre à 5,6.",
+    "LA GRANDE VALLÉE : rattachement au km 24,5 plutôt qu'à 19,5, par position. Incertain.",
+    "CARREF. D 111/N 10 : le nom est aligné sur la graduation 60 de l'échelle et non sur un km imprimé. Mis à null.",
+    "VITRAY-EN-BEAUCE / CARREF. D 12/N 10 : un seul km imprimé (118,6) pour ces deux noms voisins. Il est attribué à Vitray-en-Beauce et le carrefour est mis à null.",
+    "St-RÉMY-LÈS-CHEVREUSE / COURCELLES / LE CHRIST-DE-SACLAY : les km 204,5 et 209,5 sont collés. Leur attribution par position reste incertaine.",
+    "Avant PARIS, une mention « 38 m. » est suivie d'un nom illisible, non transcrit.",
+    "total_km : le dernier chiffre de l'échelle est coupé (« 2… »). La longueur totale n'est pas lisible."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 37,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "LA GRANDE VALLÉE",
+    "a": null,
+    "b": 24.5
+   },
+   {
+    "type": "km",
+    "label": "VENDÔME",
+    "a": 54,
+    "b": 56.5
+   },
+   {
+    "type": "km",
+    "label": "VITRAY-EN-BEAUCE",
+    "a": 118,
+    "b": 118.6
+   },
+   {
+    "type": "km",
+    "label": "CHARTRES",
+    "a": 138,
+    "b": 138.6
+   },
+   {
+    "type": "km",
+    "label": "CARREF. N 106/N 306",
+    "a": 152,
+    "b": 152.8
+   },
+   {
+    "type": "km",
+    "label": "ÉPERNON",
+    "a": 166,
+    "b": 166.8
+   },
+   {
+    "type": "km",
+    "label": "CERNAY-LA-VILLE",
+    "a": 191,
+    "b": 191.8
+   }
+  ]
+ }
+}
