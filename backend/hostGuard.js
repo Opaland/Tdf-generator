@@ -54,7 +54,14 @@ function hoteAdmis(host, declares = hotesDeclares()) {
   return /^[a-z0-9-]{1,63}$/.test(nom); // nom court du réseau local (NAS)
 }
 
-/** Vrai si une écriture vient bien de la page servie par cet hôte. */
+/**
+ * Vrai si une écriture vient bien de la page servie par cet hôte.
+ * Le schéma de `Origin` n'est volontairement pas comparé (#844, F3) :
+ * derrière un proxy HTTPS local (Tailscale serve, proxy inversé de DSM), le
+ * navigateur envoie `https://…` et le serveur reçoit du http sous le même
+ * `Host`, sans `X-Forwarded-Proto` garanti. Une origine de même hôte et de
+ * même port ne peut de toute façon être servie que par cette machine.
+ */
 function memeOrigine(req) {
   const site = req.get('Sec-Fetch-Site');
   if (site && site !== 'same-origin' && site !== 'none') return false;

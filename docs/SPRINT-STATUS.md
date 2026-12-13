@@ -5262,10 +5262,12 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   la CSP (règle 9) ; chaque chargement de Leaflet depuis unpkg porte
   `integrity` (sha384 du fichier exact `leaflet@1.9.4`, vérifié contre le
   paquet installé) et `crossorigin` ; test sur la présence des empreintes.
-- [ ] 45.8 Suites de la revue globale (issue #844), garde d'origine —
+- [x] 45.8 Suites de la revue globale (issue #844), garde d'origine —
   critères : `memeOrigine` compare aussi le schéma si cela ne casse pas
   l'éditeur derrière un proxy HTTPS local ; sinon, la raison est écrite
-  dans la PR et dans #844, preuve à l'appui.
+  dans la PR et dans #844, preuve à l'appui. Écartée : derrière Tailscale
+  serve ou le proxy de DSM, le serveur reçoit du http pour une `Origin`
+  en https, sans `X-Forwarded-Proto` garanti ; test qui fige ce cas.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
