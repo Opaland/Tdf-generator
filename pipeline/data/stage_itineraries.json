@@ -160160,7 +160160,7 @@
        "label": "Tremblay-lès-Gonesse",
        "km": 20,
        "kind": "ville",
-       "note": "70 m imprimés ; ancien nom de Tremblay-en-France ; aucun km imprimé (trait sur la graduation 20), non placé (règle 4)",
+       "note": "70 m imprimés ; ancien nom de Tremblay-en-France ; aucun km imprimé (graduation 20) ; km de la graduation : colonne mesurée sur la graduation 20 (≈ 19,9, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : le Vieux-Pays de Tremblay-en-France est déjà le point du km 15,5 ; aucun autre lieu de ce nom dans la commune (« Mairie de Tremblay-en-France » ne renvoie que des homonymes, Nominatim, 13/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -160195,8 +160195,10 @@
        "label": "Noisy-le-Grand",
        "km": 40,
        "kind": "ville",
-       "note": "85 m imprimés ; aucun km imprimé (trait sur la graduation 40), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "85 m imprimés ; aucun km imprimé (graduation 40) ; km de la graduation : colonne mesurée sur la graduation 40 (≈ 39,5, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 48.849199,
+       "lon": 2.5525303,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Neuilly-Plaisance",
@@ -160223,8 +160225,10 @@
        "label": "Clichy-sous-Bois",
        "km": 50,
        "kind": "ville",
-       "note": "105 m imprimés ; aucun km imprimé (trait sur la graduation 50), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "105 m imprimés ; aucun km imprimé (graduation 50) ; km de la graduation : colonne mesurée sur la graduation 50 (≈ 50,1, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 48.910939,
+       "lon": 2.5460722,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Livry-Gargan",
@@ -160361,8 +160365,10 @@
        "label": "Saint-Denis (1er passage)",
        "km": 120,
        "kind": "ville",
-       "note": "50 m imprimés ; aucun km imprimé (trait sur la graduation 120), non placé (règle 4) ; entrée du circuit (circuit_km 120)",
-       "confidence": "non-place"
+       "note": "50 m imprimés ; aucun km imprimé (graduation 120) ; km de la graduation : colonne mesurée sur la graduation 120 (≈ 120,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de l'arrivée, 1er passage sur la ligne (règle 19)",
+       "lat": 48.93837,
+       "lon": 2.36275,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Pierrefitte-sur-Seine",
@@ -160425,16 +160431,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Circuit (règle 19) : « Saint-Denis 1er passage » imprimé au km 120 (circuit_km) ; Épinay, L'Île-Saint-Denis, Saint-Ouen, Aubervilliers et Saint-Denis reviennent ensuite dans le même ordre : un tour répété, hors mesure. Hors tolérance (−24,4 % à vélo, 82,8 km routés pour 109,5, 73 % de l'étape mesurée ; −17,6 % en voiture, 90,2 km) : cause non résolue. Les tronçons courts sont des boucles urbaines que le profil ne nomme pas (hypothèse ; deux noms du premier tronçon sont non placés) : Montfermeil → Neuilly-Plaisance 7,5 km routés pour 14 (8,3 en voiture), Livry-Gargan → Les Pavillons-sous-Bois 2,4 pour 9, Épinay-sur-Seine → L'Île-Saint-Denis 3,4 pour 7 (3,6 en voiture). Saint-Ouen-sur-Seine → Aubervilliers 3,5 km à vol d'oiseau pour 2,5, km imprimés 114,5 et 117, le second passage donne 3 : écart de la source ou point de commune, non tranché. L'aller-retour incertain de Neuilly-Plaisance → Livry-Gargan, vu en voiture, n'existe pas à vélo (contrôle BRouter à vélo du 03/11/2026).",
+     "note": "Circuit (règle 19) : « Saint-Denis 1er passage » imprimé au km 120 (circuit_km) ; Épinay, L'Île-Saint-Denis, Saint-Ouen, Aubervilliers et Saint-Denis reviennent ensuite dans le même ordre : un tour répété, hors mesure. Hors tolérance (−17,6 % à vélo, 92,7 km routés pour 112,5, 76 % de l'étape mesurée, après la reprise de la règle 4 du 13/12 : Noisy-le-Grand et Clichy-sous-Bois placés ; −24,4 % avant) : cause non résolue. Les tronçons courts sont des boucles urbaines que le profil ne nomme pas (hypothèse) : Livry-Gargan → Les Pavillons-sous-Bois 2,4 pour 9, Épinay-sur-Seine → L'Île-Saint-Denis 3,4 pour 7 (3,6 en voiture). Saint-Ouen-sur-Seine → Aubervilliers 3,5 km à vol d'oiseau pour 2,5, km imprimés 114,5 et 117, le second passage donne 3 : écart de la source ou point de commune, non tranché. L'aller-retour incertain de Neuilly-Plaisance → Livry-Gargan, vu en voiture, n'existe pas à vélo (contrôle BRouter à vélo du 03/11/2026).",
      "route_check": {
-      "routed_km": 82.8,
-      "profile_km": 109.5,
-      "delta_pct": -24.4,
+      "routed_km": 92.7,
+      "profile_km": 112.5,
+      "delta_pct": -17.6,
       "tolerance_pct": 5,
-      "coverage_pct": 73,
+      "coverage_pct": 76,
       "car_legs": 0,
-      "legs": 16,
-      "suspect_legs": 4,
+      "legs": 19,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -160496,7 +160502,7 @@
        "label": "Montgé-en-Goële",
        "km": 30,
        "kind": "ville",
-       "note": "145 m imprimés ; aucun km imprimé (trait sur la graduation 30), non placé (règle 4)",
+       "note": "145 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 27,6 au trait de rappel, à plus de 0,5 km de la graduation 30 (reprise du 13/12) ; non placé : km approché (règle 4)",
        "confidence": "non-place"
       },
       {
@@ -160560,8 +160566,10 @@
        "label": "Silly-la-Poterie",
        "km": 70,
        "kind": "ville",
-       "note": "80 m imprimés ; aucun km imprimé (trait sur la graduation 70), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "80 m imprimés ; aucun km imprimé (graduation 70) ; km de la graduation : colonne mesurée sur la graduation 70 (≈ 69,8, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 49.194248,
+       "lon": 3.1472653,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Faverolles",
@@ -160647,8 +160655,10 @@
        "label": "Missy-sur-Aisne",
        "km": 110,
        "kind": "ville",
-       "note": "70 m imprimés ; aucun km imprimé (trait sur la graduation 110), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "70 m imprimés ; aucun km imprimé (graduation 110) ; km de la graduation : colonne mesurée sur la graduation 110 (≈ 109,7, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 49.3862795,
+       "lon": 3.4375593,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Celles-sur-Aisne",
@@ -160867,7 +160877,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 34,
+      "legs": 36,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -160960,8 +160970,10 @@
        "label": "Le Quesnoy",
        "km": 30,
        "kind": "ville",
-       "note": "115 m imprimés ; aucun km imprimé (trait sur la graduation 30), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "115 m imprimés ; aucun km imprimé (graduation 30) ; km de la graduation : colonne mesurée sur la graduation 30 (≈ 30,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; hôtel de ville (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 50.2472196,
+       "lon": 3.6387296,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Ruesnes",
@@ -161044,15 +161056,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre par équipes. Hors tolérance (+11,4 % à vélo comme en voiture, 52,9 km pour 47,5) : petits excès répartis dans les traversées et Aulnoy-lez-Valenciennes → Marly 3,4 km routés, 2,3 à vol d'oiseau, pour 0,5 au profil ; km 47,5 et 48 bien imprimés ; les deux mairies essayées donnent 3,4 et 2,2 : écart de la source.",
+     "note": "Contre-la-montre par équipes. Hors tolérance (+13,7 % à vélo, 54,0 km pour 47,5, Le Quesnoy placé à son hôtel de ville le 13/12 : +11,4 % avant ; Villereau → Le Quesnoy 2,3 km en voiture pour 1,5 et Le Quesnoy → Ruesnes 4,4 pour 3,5) : petits excès répartis dans les traversées et Aulnoy-lez-Valenciennes → Marly 3,4 km routés, 2,3 à vol d'oiseau, pour 0,5 au profil ; km 47,5 et 48 bien imprimés ; les deux mairies essayées donnent 3,4 et 2,2 : écart de la source.",
      "route_check": {
-      "routed_km": 52.9,
+      "routed_km": 54,
       "profile_km": 47.5,
-      "delta_pct": 11.4,
+      "delta_pct": 13.7,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 15,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -161249,7 +161261,7 @@
        "label": "Orville",
        "km": 60,
        "kind": "ville",
-       "note": "55 m imprimés ; aucun km imprimé (trait sur la graduation 60), non placé (règle 4)",
+       "note": "55 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 58,6 au trait de rappel, à plus de 0,5 km de la graduation 60 (reprise du 13/12) ; non placé : km approché (règle 4)",
        "confidence": "non-place"
       },
       {
@@ -161343,8 +161355,10 @@
        "label": "Houssoy-le-Farcy",
        "km": 140,
        "kind": "ville",
-       "note": "180 m imprimés ; aucun km imprimé (trait sur la graduation 140), non placé (règle 4) : relecture, quatre noms pour trois chiffres (règle 3), « 142,5 » était celui de Troissereux",
-       "confidence": "non-place"
+       "note": "180 m imprimés ; aucun km imprimé (graduation 140) ; km de la graduation : colonne mesurée sur la graduation 140 (≈ 140,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; hameau (place=hamlet, Nominatim, 13/12/2026)",
+       "lat": 49.4882889,
+       "lon": 2.0695831,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Troissereux",
@@ -161455,13 +161469,13 @@
      "circuit_km": 204.5,
      "note": "Départ : Béthune → Nœux-les-Mines 5,8 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Circuit (règle 19) : 1er passage à Cergy-Pontoise au km 204,5 (circuit_km), arrivée au km 207,2 : moins de 6 km, déclaré comme le 1er passage de 1985/5, hypothèse. Rubempré → Rainneville : 5,5 km à vol d'oiseau pour 4 au profil ; km 75 et 79 bien imprimés, mairies sans effet : écart de la source (5,8 km en voiture).",
      "route_check": {
-      "routed_km": 203.9,
+      "routed_km": 204,
       "profile_km": 199.5,
       "delta_pct": 2.2,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -161544,7 +161558,7 @@
        "label": "Mondreville",
        "km": 50,
        "kind": "ville",
-       "note": "140 m imprimés ; aucun km imprimé (trait sur la graduation 50), non placé (règle 4)",
+       "note": "140 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 50,6 au trait de rappel, à plus de 0,5 km de la graduation 50 (reprise du 13/12) ; non placé : km approché (règle 4)",
        "confidence": "non-place"
       },
       {
@@ -161591,8 +161605,10 @@
        "label": "Breteuil-sur-Iton",
        "km": 100,
        "kind": "ville",
-       "note": "160 m imprimés ; aucun km imprimé (trait sur la graduation 100), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "160 m imprimés ; aucun km imprimé (graduation 100) ; km de la graduation : colonne mesurée sur la graduation 100 (≈ 100,2, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; hôtel de ville de Breteuil (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 48.8361905,
+       "lon": 0.9131861,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Rugles",
@@ -161707,13 +161723,13 @@
      ],
      "note": "Côte d'Ivry-la-Bataille → Saint-André-de-l'Eure : 13,7 km à vol d'oiseau pour 12 au profil, km 60,5 et 72,5 bien imprimés ; la côte est au centre d'Ivry, son sommet n'est pas situé : cause vraisemblable, non prouvée.",
      "route_check": {
-      "routed_km": 197.1,
+      "routed_km": 197.2,
       "profile_km": 193.5,
       "delta_pct": 1.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -161743,8 +161759,10 @@
        "label": "Gesnes-le-Gandelin",
        "km": 10,
        "kind": "ville",
-       "note": "160 m imprimés ; aucun km imprimé (trait sur la graduation 10), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "160 m imprimés ; aucun km imprimé (graduation 10) ; km de la graduation : colonne mesurée sur la graduation 10 (≈ 10,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 48.3551788,
+       "lon": 0.0155707,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Assé-le-Boisne",
@@ -161760,8 +161778,10 @@
        "label": "Fresnay-sur-Sarthe",
        "km": 20,
        "kind": "ville",
-       "note": "80 m imprimés ; aucun km imprimé (trait sur la graduation 20), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "80 m imprimés ; aucun km imprimé (graduation 20) ; km de la graduation : colonne mesurée sur la graduation 20 (≈ 20,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 48.2807744,
+       "lon": 0.0222512,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Aubin-de-Locquenay",
@@ -161882,18 +161902,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 56.6,
-      "profile_km": 52.5,
-      "delta_pct": 7.7,
+      "routed_km": 60.7,
+      "profile_km": 57,
+      "delta_pct": 6.5,
       "tolerance_pct": 5,
-      "coverage_pct": 78,
+      "coverage_pct": 85,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contre-la-montre individuel. Hors tolérance (+7,7 % à vélo, 56,5 km pour 52,5 ; +6,7 % en voiture, 56,0) : petits excès répartis entre bourgs et La Chapelle-Saint-Aubin → Le Mans (pont Gambetta) 6,4 km routés pour 4,5 ; pont Gambetta → arrivée 2,5 pour 4,5, boucle finale dans Le Mans non située."
+     "note": "Contre-la-montre individuel. Hors tolérance (+6,5 % à vélo, 60,7 km pour 57, Gesnes-le-Gandelin et Fresnay-sur-Sarthe placés le 13/12 : +7,7 % avant) : petits excès répartis entre bourgs et La Chapelle-Saint-Aubin → Le Mans (pont Gambetta) 6,4 km routés pour 4,5 ; pont Gambetta → arrivée 2,5 pour 4,5, boucle finale dans Le Mans non située."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1984/84_8.jpg",
@@ -161938,8 +161958,10 @@
        "label": "Segré",
        "km": 100,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 100), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": " ; aucun km imprimé (graduation 100) ; km de la graduation : colonne mesurée sur la graduation 100 (≈ 100,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 47.6846685,
+       "lon": -0.8706239,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Mars-la-Jaille",
@@ -161954,8 +161976,10 @@
        "label": "La Chapelle-sur-Erdre",
        "km": 180,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 180), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": " ; aucun km imprimé (graduation 180) ; km de la graduation : colonne mesurée sur la graduation 180 (≈ 179,9, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; hôtel de ville (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 47.2994445,
+       "lon": -1.5513195,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Nantes",
@@ -161968,18 +161992,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 134.5,
+      "routed_km": 139.6,
       "profile_km": 144.5,
-      "delta_pct": -6.9,
+      "delta_pct": -3.4,
       "tolerance_pct": 5,
       "coverage_pct": 75,
       "car_legs": 0,
-      "legs": 4,
+      "legs": 6,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−6,9 % à vélo, 134,5 km pour 144,5, 75 % de l'étape mesurée ; −3,9 % en voiture, 138,9) : aucun point entre Saint-Mars-la-Jaille et Nantes, 49,3 km routés pour 60."
+     "note": "Dans la tolérance depuis la reprise de la règle 4 du 13/12 (−3,4 % à vélo, 139,6 km pour 144,5, 75 % de l'étape mesurée ; −6,9 % avant) : Segré et La Chapelle-sur-Erdre, placés, coupent les longs tronçons de Château-Gontier à Nantes."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1984/84_9.jpg",
@@ -162402,7 +162426,7 @@
        "label": "Pau (entrée)",
        "km": 190,
        "kind": "ville",
-       "note": "200 m imprimés ; imprimé « Pau » ; aucun km imprimé (trait sur la graduation 190), non placé (règle 4)",
+       "note": "200 m imprimés ; imprimé « Pau » ; aucun km imprimé (graduation 190) ; km de la graduation : colonne mesurée sur la graduation 190 (≈ 190,3, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : entrée de ville sans lieu précis ; le point de la commune de Pau est à 7,9 km de la côte de Buros pour 5,5 au profil (Nominatim, 13/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -162567,8 +162591,10 @@
        "label": "Capvern",
        "km": 80,
        "kind": "ville",
-       "note": "620 m imprimés ; imprimé « Capvern Village » ; aucun km imprimé (trait sur la graduation 80), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "620 m imprimés ; imprimé « Capvern Village » ; aucun km imprimé (graduation 80) ; km de la graduation : colonne mesurée sur la graduation 80 (≈ 80,2, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 43.1020695,
+       "lon": 0.316812,
+       "how": "nominatim-manuel"
       },
       {
        "label": "La Barthe-de-Neste",
@@ -162601,7 +162627,7 @@
        "label": "Fronsac",
        "km": 120,
        "kind": "ville",
-       "note": "470 m imprimés ; aucun km imprimé (trait sur la graduation 120), non placé (règle 4)",
+       "note": "470 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 118,2 au trait de rappel, à plus de 0,5 km de la graduation 120 (reprise du 13/12) ; non placé : km approché (règle 4)",
        "confidence": "non-place"
       },
       {
@@ -162753,7 +162779,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 27,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -163079,8 +163105,10 @@
        "label": "Nègrepelisse",
        "km": 70,
        "kind": "ville",
-       "note": "110 m imprimés ; aucun km imprimé (trait sur la graduation 70), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "110 m imprimés ; aucun km imprimé (graduation 70) ; km de la graduation : colonne mesurée sur la graduation 70 (≈ 70,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 44.0753738,
+       "lon": 1.5219364,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Antonin-Noble-Val",
@@ -163116,14 +163144,16 @@
        "label": "Varen",
        "km": 120,
        "kind": "ville",
-       "note": "120 m imprimés ; aucun km imprimé (trait sur la graduation 120), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "120 m imprimés ; aucun km imprimé (graduation 120) ; km de la graduation : colonne mesurée sur la graduation 120 (≈ 119,9, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; bourg de Varen (point de la commune, Nominatim, 13/12/2026 ; la mairie renvoyée est à Lexos)",
+       "lat": 44.1591667,
+       "lon": 1.895,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Côte de Laguépie",
        "km": 130,
        "kind": "côte",
-       "note": "260 m imprimés ; 4e catégorie ; aucun km imprimé (trait sur la graduation 130), non placé (règle 4)",
+       "note": "260 m imprimés ; 4e catégorie ; aucun km imprimé (graduation 130) ; km de la graduation : colonne mesurée sur la graduation 130 (≈ 130,3, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : côte sans sommet nommé dans OSM ; le bourg de Laguépie, au confluent, est le pied de la côte, pas son sommet à 260 m (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -163160,8 +163190,10 @@
        "label": "Villefranche-de-Rouergue",
        "km": 160,
        "kind": "ville",
-       "note": "255 m imprimés ; aucun km imprimé (trait sur la graduation 160), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "255 m imprimés ; aucun km imprimé (graduation 160) ; km de la graduation : colonne mesurée sur la graduation 160 (≈ 160,1, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 44.3517623,
+       "lon": 2.0375431,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Farrou",
@@ -163263,13 +163295,13 @@
      ],
      "note": "Départ : Blagnac → Seilh 7,7 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 204.8,
+      "routed_km": 206.9,
       "profile_km": 215,
-      "delta_pct": -4.7,
+      "delta_pct": -3.8,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -163477,8 +163509,10 @@
        "label": "Chamborigaud",
        "km": 180,
        "kind": "ville",
-       "note": "300 m imprimés ; aucun km imprimé (trait sur la graduation 180), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "300 m imprimés ; aucun km imprimé (graduation 180) ; km de la graduation : colonne mesurée sur la graduation 180 (≈ 179,9, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 44.3038483,
+       "lon": 3.9741573,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Martinet-Neuf",
@@ -163491,8 +163525,10 @@
        "label": "Peyremale",
        "km": 190,
        "kind": "ville",
-       "note": "190 m imprimés ; aucun km imprimé (trait sur la graduation 190), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "190 m imprimés ; aucun km imprimé (graduation 190) ; km de la graduation : colonne mesurée sur la graduation 190 (≈ 189,8, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 44.3008316,
+       "lon": 4.061553,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Bessèges",
@@ -163555,13 +163591,13 @@
      "circuit_km": 223.1,
      "note": "Départ : Rodez → Agen-d'Aveyron 8,3 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25). Arrivée au Domaine du Rouret : même point, village de vacances Le Rouret (Grospierres) ; nom confirmé par le Château du Rouret de Nominatim, lien avec 1984 sans source. Circuit (règle 19) : 1er passage au Domaine du Rouret au km 223,1 (circuit_km), arrivée au km 227,5 : moins de 6 km, déclaré comme le 1er passage de 1985/5, hypothèse.",
      "route_check": {
-      "routed_km": 219.6,
+      "routed_km": 220.4,
       "profile_km": 216.6,
-      "delta_pct": 1.4,
+      "delta_pct": 1.8,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 21,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -163614,8 +163650,10 @@
        "label": "Saint-Maurice-d'Ardèche",
        "km": 20,
        "kind": "ville",
-       "note": "150 m imprimés ; aucun km imprimé (trait sur la graduation 20), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "150 m imprimés ; aucun km imprimé (graduation 20) ; km de la graduation : colonne mesurée sur la graduation 20 (≈ 20,2, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 44.521642,
+       "lon": 4.3998007,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Germain",
@@ -163711,8 +163749,10 @@
        "label": "Mirabel-et-Blacons",
        "km": 100,
        "kind": "ville",
-       "note": "205 m imprimés ; aucun km imprimé (trait sur la graduation 100), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "205 m imprimés ; aucun km imprimé (graduation 100) ; km de la graduation : colonne mesurée sur la graduation 100 (≈ 100,2, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 44.7096,
+       "lon": 5.09138,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saillans",
@@ -163765,8 +163805,10 @@
        "label": "Col de Rousset",
        "km": 150,
        "kind": "col",
-       "note": "1 255 m imprimés ; 2e catégorie ; aucun km imprimé (trait sur la graduation 150), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "1 255 m imprimés ; 2e catégorie ; aucun km imprimé (graduation 150) ; km de la graduation : colonne mesurée sur la graduation 150 (≈ 150,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; col (mountain_pass, Nominatim, 13/12/2026)",
+       "lat": 44.8405711,
+       "lon": 5.4059936,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Rousset-en-Vercors",
@@ -163879,13 +163921,13 @@
      ],
      "note": "Départ : Domaine du Rouret → Grospierres-la-Gare 3,8 km à vol d'oiseau pour 2,5 au profil, départ réel hors du centre, non situé (règle 25). Départ : le Domaine du Rouret est un lieu-dit sans mairie ; point sur le village de vacances Le Rouret (Grospierres), identification par le nom, sans source de 1984.",
      "route_check": {
-      "routed_km": 234.3,
+      "routed_km": 234.6,
       "profile_km": 239,
-      "delta_pct": -2,
+      "delta_pct": -1.9,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -164200,8 +164242,10 @@
        "label": "Riouperoux",
        "km": 120,
        "kind": "ville",
-       "note": "550 m imprimés ; aucun km imprimé (trait sur la graduation 120), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "550 m imprimés ; aucun km imprimé (graduation 120) ; km de la graduation : colonne mesurée sur la graduation 120 (≈ 120,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; village (place=village, Nominatim, 13/12/2026)",
+       "lat": 45.0923388,
+       "lon": 5.9035215,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Livet",
@@ -164227,8 +164271,10 @@
        "label": "La Garde",
        "km": 140,
        "kind": "ville",
-       "note": "980 m imprimés ; aucun km imprimé (trait sur la graduation 140), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "980 m imprimés ; aucun km imprimé (graduation 140) ; km de la graduation : colonne mesurée sur la graduation 140 (≈ 140,1, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 45.0667117,
+       "lon": 6.048347,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Huez",
@@ -164253,15 +164299,15 @@
      ],
      "note": "Départ : Grenoble → Saint-Égrève 6,5 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Tronçon suspect (règle 11) : côte de Saint-Pierre-de-Chartreuse → col du Coq 8,9 km routés à vélo, 4,8 à vol d'oiseau, pour 13,5 au profil (9,4 en voiture), montée par une route non située.",
      "route_check": {
-      "routed_km": 142.6,
+      "routed_km": 145.8,
       "profile_km": 146.5,
-      "delta_pct": -2.6,
+      "delta_pct": -0.5,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 23,
       "suspect_legs": 1,
-      "backtracks": 0,
+      "backtracks": 1,
       "backtracks_uncertain": 0
      }
     },
@@ -164442,7 +164488,7 @@
        "label": "Aigueblanche",
        "km": 150,
        "kind": "ville",
-       "note": "450 m imprimés ; aucun km imprimé (trait sur la graduation 150), non placé (règle 4)",
+       "note": "450 m imprimés ; aucun km imprimé (graduation 150) ; km de la graduation : colonne mesurée sur la graduation 150 (≈ 150,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : à la mairie de Grand-Aigueblanche, au bourg d'Aigueblanche (amenity=townhall, Nominatim, 13/12/2026), il fait un aller-retour de 2,1 km vers Moûtiers (BRouter) et une ligne droite de 4,6 km pour 3 au profil (règles 9 et 24)",
        "confidence": "non-place"
       },
       {
@@ -164469,8 +164515,10 @@
        "label": "Mâcot",
        "km": 170,
        "kind": "ville",
-       "note": "800 m imprimés ; imprimé « Macot » ; aucun km imprimé (trait sur la graduation 170), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "800 m imprimés ; imprimé « Macot » ; aucun km imprimé (graduation 170) ; km de la graduation : colonne mesurée sur la graduation 170 (≈ 170,1, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; village de Mâcot-la-Plagne (place=village, Nominatim, 13/12/2026)",
+       "lat": 45.5535473,
+       "lon": 6.673685,
+       "how": "nominatim-manuel"
       },
       {
        "label": "La Plagne",
@@ -164483,15 +164531,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance (+5,3 % à vélo, 183,7 km pour 174,5 ; +14,8 % en voiture, 200,3, le détour d'OSRM vers Doucy compris) : Saint-Michel-de-Maurienne → Saint-Jean-de-Maurienne 13,6 km routés, 12,1 à vol d'oiseau, pour 11, points de commune, non corrigé ; Celliers → Doucy est résolu à vélo (voir ce point).",
+     "note": "Hors tolérance (+5,4 % à vélo, 183,8 km pour 174,5 au contrôle du 13/12 ; +14,8 % en voiture, 200,3, le détour d'OSRM vers Doucy compris) : Saint-Michel-de-Maurienne → Saint-Jean-de-Maurienne 13,6 km routés, 12,1 à vol d'oiseau, pour 11, points de commune, non corrigé ; Celliers → Doucy est résolu à vélo (voir ce point).",
      "route_check": {
-      "routed_km": 183.7,
+      "routed_km": 183.8,
       "profile_km": 174.5,
-      "delta_pct": 5.3,
+      "delta_pct": 5.4,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 19,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -164591,8 +164639,10 @@
        "label": "Notre-Dame-de-Bellecombe",
        "km": 80,
        "kind": "ville",
-       "note": "1 130 m imprimés ; aucun km imprimé (trait sur la graduation 80), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "1 130 m imprimés ; aucun km imprimé (graduation 80) ; km de la graduation : colonne mesurée sur la graduation 80 (≈ 80,2, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 45.8084045,
+       "lon": 6.5171548,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Flumet",
@@ -164798,7 +164848,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -164931,8 +164981,10 @@
        "label": "Massongex",
        "km": 60,
        "kind": "ville",
-       "note": "390 m imprimés ; aucun km imprimé (trait sur la graduation 60), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "390 m imprimés ; aucun km imprimé (graduation 60) ; km de la graduation : colonne mesurée sur la graduation 60 (≈ 60,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 13/12/2026)",
+       "lat": 46.2427711,
+       "lon": 6.9879674,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Maurice",
@@ -164948,8 +165000,10 @@
        "label": "Collonges",
        "km": 70,
        "kind": "ville",
-       "note": "450 m imprimés ; aucun km imprimé (trait sur la graduation 70), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "450 m imprimés ; aucun km imprimé (graduation 70) ; km de la graduation : colonne mesurée sur la graduation 70 (≈ 69,9, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune de Collonges (Valais) (Nominatim, 13/12/2026)",
+       "lat": 46.1714906,
+       "lon": 7.0347121,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Vernayaz",
@@ -165108,13 +165162,13 @@
      ],
      "note": "Départ : Morzine → Saint-Jean-d'Aulps 7,4 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). Tronçon suspect (règle 11, à vélo) : Granges → Sierre 6,8 km routés, 6,6 à vol d'oiseau, pour 5 : km 116 et 121 nets sur l'image agrandie ; Sierre est déjà à son hôtel de ville, Granges (rattachée à Sierre, sans mairie propre) est au lieu imprimé « Granges Gare », et le village de Granges reste à 6,7 km ; km imprimé vraisemblablement faux (écart de la source, hypothèse, règle 11).",
      "route_check": {
-      "routed_km": 134,
+      "routed_km": 135.9,
       "profile_km": 133.5,
-      "delta_pct": 0.4,
+      "delta_pct": 1.8,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 27,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -165460,7 +165514,7 @@
        "label": "Anglefort",
        "km": 200,
        "kind": "ville",
-       "note": "270 m imprimés ; sur la graduation 200, sans km imprimé, non placé (règle 4)",
+       "note": "270 m imprimés ; aucun km imprimé (graduation 200) ; km de la graduation : colonne mesurée sur la graduation 200 (≈ 200,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : le seul lieu de ce nom (point de la commune) est à 5,7 km de la côte de Seyssel pour 2 au profil, au-delà de la marge du test d'invariant (Nominatim, 13/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -165557,8 +165611,10 @@
        "label": "Saint-Maurice-de-Rémens",
        "km": 270,
        "kind": "ville",
-       "note": "230 m imprimés ; aucun km imprimé (trait sur la graduation 270), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "230 m imprimés ; aucun km imprimé (graduation 270) ; km de la graduation : colonne mesurée sur la graduation 270 (≈ 269,9, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 45.9591572,
+       "lon": 5.275431,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Côte de Gévrieux",
@@ -165656,7 +165712,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 43,
+      "legs": 44,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -165719,8 +165775,10 @@
        "label": "Régnié-Durette",
        "km": 20,
        "kind": "ville",
-       "note": "280 m imprimés ; imprimé « Regnie » ; aucun km imprimé (trait sur la graduation 20), non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "280 m imprimés ; imprimé « Regnie » ; aucun km imprimé (graduation 20) ; km de la graduation : colonne mesurée sur la graduation 20 (≈ 20,0, à 0,5 km près, contre les graduations voisines, reprise du 13/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (amenity=townhall, Nominatim, 13/12/2026)",
+       "lat": 46.1374332,
+       "lon": 4.641068,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Cercié",
@@ -165784,18 +165842,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 44.8,
+      "routed_km": 48.5,
       "profile_km": 48,
-      "delta_pct": -6.7,
+      "delta_pct": 1,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contre-la-montre individuel. Hors tolérance (−6,7 % à vélo, 44,8 km pour 48 ; +7,1 % en voiture, 51,4) : Fleurie → Chiroubles 4,0 km routés pour 6 et Villié-Morgon (passage) → Cercié 6,0 pour 8, BRouter prend des chemins de vigne que la voiture ne prend pas."
+     "note": "Contre-la-montre individuel. Dans la tolérance depuis la reprise de la règle 4 du 13/12 (+1,0 % à vélo, 48,5 km pour 48 ; −6,7 % avant) : Régnié-Durette, placé, coupe le tronçon Villié-Morgon (passage) → Cercié, qui passait auparavant par des chemins de vigne à vélo."
     },
     "23": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1984/84_23.jpg",
@@ -166050,7 +166108,7 @@
        "label": "Le Pavé-des-Gardes",
        "km": 140,
        "kind": "côte",
-       "note": "170 m imprimés ; 3e catégorie ; aucun km imprimé (trait sur la graduation 140), non placé (règle 4)",
+       "note": "170 m imprimés ; 3e catégorie ; aucun km imprimé ; colonne mesurée ≈ 142,2 au trait de rappel, à plus de 0,5 km de la graduation 140 (reprise du 13/12) ; non placé : km approché (règle 4)",
        "confidence": "non-place"
       },
       {
