@@ -777,7 +777,7 @@ function tourToStandaloneHtml(editionId) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} — ÉtapeForge</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="${LEAFLET_SRI.css}" crossorigin="">
 <style>
   :root { --sable:#ede3cc; --trait:#8a6d3b; --jaune:#ffd320; }
   body { font-family: system-ui, sans-serif; margin: 0; background:#faf7f0; color:#222; }
@@ -801,7 +801,7 @@ function tourToStandaloneHtml(editionId) {
   <div id="stages"></div>
 </main>
 <footer>${esc(ATTRIBUTIONS)} — ${INDEPENDENCE}</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="${LEAFLET_SRI.js}" crossorigin=""></script>
 <script>${profileJs}</script>
 <script>
 const TOUR = ${JSON.stringify({ edition: { id: edition.id, name: edition.name, year: edition.year }, stages: payloads }).replace(/</g, '\\u003c')};
@@ -886,7 +886,7 @@ function stageToStandaloneHtml(stageId) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} — ÉtapeForge</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="${LEAFLET_SRI.css}" crossorigin="">
 <style>
   :root { --sable:#ede3cc; --trait:#8a6d3b; --jaune:#ffd320; }
   body { font-family: system-ui, sans-serif; margin: 0; background:#faf7f0; color:#222; }
@@ -913,7 +913,7 @@ function stageToStandaloneHtml(stageId) {
   <div id="stagecard"></div>
 </main>
 <footer>${esc(ATTRIBUTIONS)} — ${INDEPENDENCE}</footer>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="${LEAFLET_SRI.js}" crossorigin=""></script>
 <script>${profileJs}</script>
 <script>
 const STAGE = ${JSON.stringify(payload).replace(/</g, '\\u003c')};
@@ -957,12 +957,32 @@ document.addEventListener('DOMContentLoaded', () => {
 }
 
 /**
+ * Empreintes SRI (sha384) des fichiers exacts `leaflet@1.9.4/dist/` chargés
+ * depuis unpkg par les deux mini-sites (étape, édition ; #844) : un fichier modifié
+ * sur le CDN n'est pas exécuté. Calculées sur le paquet installé
+ * (`node_modules/leaflet`, même version) et vérifiées identiques au fichier
+ * servi par unpkg le 13/12/2026 ; `test/exportsSri.test.js` les recalcule.
+ */
+const LEAFLET_SRI = {
+  js: 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH',
+  css: 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H',
+};
+
+/**
  * Politique de sécurité du contenu d'une page HTML générée (roadbook,
  * mini-sites ; story 42.2, issue #566) : chaque script en ligne autorisé par
  * son empreinte sha256 (calculée sur le HTML réellement envoyé, données
  * embarquées comprises), Leaflet depuis unpkg, tuiles OSM. Aucun
- * 'unsafe-inline' pour les scripts : une valeur mal échappée qui injecterait
- * un script ne correspondrait à aucune empreinte.
+ * 'unsafe-inline' pour les scripts.
+ *
+ * Ce que cette CSP ne fait pas (règle 9, #844) : les empreintes sont
+ * calculées sur le HTML final, donc un script injecté par une valeur mal
+ * échappée serait lui aussi autorisé —
+ * `standaloneCsp('<script>legit()</script><p><script>alert(1)</script>')`
+ * autorise les deux. Seul `esc()` protège la couche gabarit ; la CSP borne
+ * les sources externes (Leaflet, tuiles) et interdit tout script qui n'est
+ * pas dans la page telle qu'envoyée (attribut d'événement, `javascript:`,
+ * script chargé d'ailleurs).
  */
 function standaloneCsp(html) {
   const hashes = [];
@@ -982,4 +1002,4 @@ function standaloneCsp(html) {
   ].join('; ');
 }
 
-module.exports = { standaloneCsp, loadExportable, esc, stageToGpx, simplifier, longueurM, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS };
+module.exports = { LEAFLET_SRI, standaloneCsp, loadExportable, esc, stageToGpx, simplifier, longueurM, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS };
