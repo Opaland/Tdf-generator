@@ -5250,6 +5250,22 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
 - [x] 45.5 (PR #843) `node-html-parser` à jour (avis `css-what`) — critères :
   `npm audit --omit=dev` à 0, seul `package-lock.json` (et la version
   minimale de `package.json`) changent, tests et démo verts.
+- [ ] 45.6 Suites de la revue globale (issue #844), API — critères :
+  `PUT /api/stages/:id` avec `waypoints` présent mais qui n'est pas une
+  liste d'au moins deux points répond 400 sans rien écrire (absent ou
+  `null` : points inchangés) ; `POST /api/import/link` refuse un port non
+  standard (400, aucun appel réseau) et plafonne la réponse amont à 30 Mo,
+  lue en flux et abandonnée au dépassement (413) ; un test par cas, qui
+  échoue sans le correctif.
+- [ ] 45.7 Suites de la revue globale (issue #844), mini-site exporté —
+  critères : le commentaire de `standaloneCsp` dit ce que protège vraiment
+  la CSP (règle 9) ; chaque chargement de Leaflet depuis unpkg porte
+  `integrity` (sha384 du fichier exact `leaflet@1.9.4`, vérifié contre le
+  paquet installé) et `crossorigin` ; test sur la présence des empreintes.
+- [ ] 45.8 Suites de la revue globale (issue #844), garde d'origine —
+  critères : `memeOrigine` compare aussi le schéma si cela ne casse pas
+  l'éditeur derrière un proxy HTTPS local ; sinon, la raison est écrite
+  dans la PR et dans #844, preuve à l'appui.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
