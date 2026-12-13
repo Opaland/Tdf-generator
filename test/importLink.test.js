@@ -26,6 +26,7 @@ let appServer;
 let base;
 let realFetch;
 let fetchCalls;
+let hugePulls = 0;
 
 before(async () => {
   realFetch = global.fetch;
@@ -35,6 +36,19 @@ before(async () => {
     // les requêtes de test vers le serveur local (127.0.0.1) passent par le vrai fetch.
     if (!String(url).includes('sports-tracker.com')) return realFetch(url, opts);
     fetchCalls.push(String(url));
+    if (String(url).includes('/huge-export/')) {
+      // Flux paresseux de 1 Mo par morceau, jusqu'à 200 Mo : le serveur doit
+      // s'arrêter peu après 30 Mo sans tout lire (#844).
+      const morceau = new Uint8Array(1024 * 1024).fill(97);
+      hugePulls = 0;
+      const body = new ReadableStream({
+        pull(ctl) {
+          hugePulls++;
+          if (hugePulls > 200) ctl.close(); else ctl.enqueue(morceau);
+        },
+      });
+      return new Response(body, { status: 200 });
+    }
     if (String(url).includes('/broken-export/')) {
       return { ok: true, status: 200, text: async () => '{"not":"gpx"}' };
     }
@@ -92,4 +106,24 @@ test('lien api.sports-tracker.com valide : GPX récupéré et importé comme ét
 test('lien valide mais réponse non-GPX : 400 (pas un crash serveur)', async () => {
   const res = await post({ url: 'https://api.sports-tracker.com/broken-export/x' });
   assert.strictEqual(res.status, 400);
+});
+
+test('port non standard refusé : 400, aucun appel réseau (#844)', async () => {
+  const before = fetchCalls.length;
+  const res = await post({ url: 'https://api.sports-tracker.com:22/apiserver/v1/workouts/export/x' });
+  assert.strictEqual(res.status, 400);
+  assert.match((await res.json()).error, /port/i);
+  assert.strictEqual(fetchCalls.length, before);
+});
+
+test('port 443 explicite : accepté (c\'est le port par défaut)', async () => {
+  const res = await post({ url: 'https://api.sports-tracker.com:443/apiserver/v1/workouts/export/ok443' });
+  assert.strictEqual(res.status, 200);
+});
+
+test('réponse amont de plus de 30 Mo : 413, lecture arrêtée en route (#844)', async () => {
+  const res = await post({ url: 'https://api.sports-tracker.com/apiserver/v1/workouts/huge-export/x' });
+  assert.strictEqual(res.status, 413);
+  assert.match((await res.json()).error, /volumineuse/);
+  assert.ok(hugePulls <= 40, `flux lu en entier (${hugePulls} Mo tirés)`);
 });

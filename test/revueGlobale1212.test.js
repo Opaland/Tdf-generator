@@ -81,3 +81,22 @@ test('pas d\'en-tête X-Powered-By', async () => {
   const r = await fetch(`${base}/api/status`);
   assert.strictEqual(r.headers.get('x-powered-by'), null);
 });
+
+test('PUT : waypoints présents mais invalides → 400, points inchangés ; absents ou null → acceptés (#844, F4)', async () => {
+  const id = await creer('Points gardés');
+  const points = async () => (await (await fetch(`${base}/api/stages/${id}`)).json()).waypoints.map((w) => w.label);
+  const avant = await points();
+  assert.deepStrictEqual(avant, ['Pau', 'Tarbes']);
+  for (const waypoints of ['a', [{ lat: 'a' }], [], [{ label: 'Seul' }], { 0: { label: 'A' } }, 3]) {
+    const r = await json('PUT', `/api/stages/${id}`, { name: 'renommée ?', waypoints });
+    assert.strictEqual(r.status, 400, JSON.stringify(waypoints));
+  }
+  assert.deepStrictEqual(await points(), avant);
+  const full = await (await fetch(`${base}/api/stages/${id}`)).json();
+  assert.notStrictEqual(full.stage?.name ?? full.name, 'renommée ?', 'rien écrit avant le refus');
+  assert.strictEqual((await json('PUT', `/api/stages/${id}`, { name: 'Renommée' })).status, 200);
+  assert.strictEqual((await json('PUT', `/api/stages/${id}`, { name: 'Renommée 2', waypoints: null })).status, 200);
+  assert.deepStrictEqual(await points(), avant);
+  assert.strictEqual((await json('PUT', `/api/stages/${id}`, { waypoints: [{ label: 'Lourdes' }, { label: 'Pau' }, { label: 'Tarbes' }] })).status, 200);
+  assert.deepStrictEqual(await points(), ['Lourdes', 'Pau', 'Tarbes']);
+});

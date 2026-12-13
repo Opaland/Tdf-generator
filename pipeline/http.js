@@ -109,6 +109,41 @@ async function fetchWithTimeout(url, opts, timeoutMs, read) {
 /** Lecture sous délai pour httpJson/httpText : corps lu seulement si 2xx. */
 const readIfOk = (kind) => async (res) => ({ res, body: res.ok ? await res[kind]() : null });
 
+/**
+ * Lecture texte plafonnée à `maxBytes` (import par lien, #844) : le flux est
+ * lu morceau par morceau et abandonné dès que le plafond est dépassé, sans
+ * charger tout le corps — une réponse amont sans fin ou de plusieurs Go ne
+ * remplit plus la mémoire. Dépassement : erreur 413, jamais retentée.
+ */
+const tooLarge = (maxBytes) => Object.assign(new Error(`Réponse trop volumineuse (plus de ${Math.round(maxBytes / 1048576)} Mo)`), { nonRetryable: true, status: 413 });
+const readTextCapped = (maxBytes) => async (res) => {
+  if (!res.ok) return { res, body: null };
+  const declared = Number(res.headers?.get?.('content-length'));
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    await res.body?.cancel?.().catch(() => {});
+    throw tooLarge(maxBytes);
+  }
+  if (!res.body || typeof res.body.getReader !== 'function') {
+    const text = await res.text();
+    if (Buffer.byteLength(text) > maxBytes) throw tooLarge(maxBytes);
+    return { res, body: text };
+  }
+  const reader = res.body.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => {});
+      throw tooLarge(maxBytes);
+    }
+    chunks.push(value);
+  }
+  return { res, body: Buffer.concat(chunks.map((c) => Buffer.from(c.buffer, c.byteOffset, c.byteLength))).toString('utf8') };
+};
+
 /** Un AbortError (délai dépassé pendant la lecture) n'est jamais avalé. */
 const rethrowAbort = (fallback) => (err) => {
   if (err && err.name === 'AbortError') throw err;
@@ -164,13 +199,14 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
 
 /** GET texte (pages Wikipédia HTML). Mêmes garanties que httpJson. */
 /**
+ * `maxBytes` (facultatif) : corps plafonné, lu en flux (voir readTextCapped).
  * `allowRedirect(url)` (facultatif) : les redirections sont alors suivies à
  * la main (5 au plus), et chaque destination doit être acceptée — sans cela
  * fetch() les suit seul, et un lien d'un hôte autorisé qui redirige vers une
  * adresse interne contournait la liste blanche de l'import par lien (SSRF,
  * revue globale du 19/10/2026).
  */
-async function httpText(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, allowRedirect = null } = {}) {
+async function httpText(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, allowRedirect = null, maxBytes = null } = {}) {
   const host = new URL(url).host;
   const fetchFollowing = async () => {
     let current = url;
@@ -178,7 +214,7 @@ async function httpText(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
       const out = await fetchWithTimeout(current, {
         headers: { 'User-Agent': USER_AGENT, ...headers },
         ...(allowRedirect ? { redirect: 'manual' } : {}),
-      }, timeoutMs, readIfOk('text'));
+      }, timeoutMs, maxBytes ? readTextCapped(maxBytes) : readIfOk('text'));
       if (!allowRedirect || out.res.status < 300 || out.res.status >= 400) return out;
       const location = out.res.headers.get('location');
       if (!location) return out;
