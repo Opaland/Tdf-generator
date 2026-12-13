@@ -175,8 +175,11 @@
        "label": "Ourton",
        "km": 130,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "97 m imprimés ; aucun km imprimé (mesuré ≈ 129,5, près de la graduation 130) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 130 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
+       "confidence": "ok",
+       "note": "97 m imprimés ; aucun km imprimé (mesuré ≈ 129,5, près de la graduation 130) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 130 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : point de la commune (Nominatim, 13/12/2026)",
+       "lat": 50.4552507,
+       "lon": 2.4778666,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Bruay",
@@ -320,13 +323,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 203.5,
+      "routed_km": 203.7,
       "profile_km": 213,
-      "delta_pct": -4.5,
+      "delta_pct": -4.3,
       "tolerance_pct": 5,
       "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -498,8 +501,11 @@
        "label": "Genly",
        "km": 110,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "110 m imprimés ; aucun km imprimé (mesuré ≈ 109,6) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 110 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
+       "confidence": "ok",
+       "note": "110 m imprimés ; aucun km imprimé (mesuré ≈ 109,6) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 110 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : point de la commune (Nominatim, 13/12/2026)",
+       "lat": 50.3922864,
+       "lon": 3.9168758,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Wasmes",
@@ -674,18 +680,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 213.8,
+      "routed_km": 221.7,
       "profile_km": 209,
-      "delta_pct": 2.3,
+      "delta_pct": 6.1,
       "tolerance_pct": 5,
       "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Forest (km 3) est à 6,5 km à vol d'oiseau du point de Roubaix ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Départ vraisemblablement fictif : Forest (km 3) est à 6,5 km à vol d'oiseau du point de Roubaix ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Hors tolérance (+6,1 % à vélo, 221,7 km routés pour 209, contrôle du 13/12 après le placement de Genly et de Bray ; +2,3 % avant) : Lesquin → Douai fait 30,4 km routés pour 26 au profil (Fretin, Faumont et Roches non placés) ; cause non établie, à reprendre (#850)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_04.jpg",
@@ -922,11 +928,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Messaney",
+       "label": "Messancy",
        "km": 140,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "280 m imprimés ; aucun km imprimé (mesuré ≈ 140,3, près de la graduation 140) ; imprimé « MESSANEY » (vraisemblablement Messancy, à vérifier) ; km 142 imprimé sous la colonne d'un sommet sans nom ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 140 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
+       "confidence": "ok",
+       "note": "280 m imprimés ; aucun km imprimé (mesuré ≈ 140,3, près de la graduation 140) ; imprimé « MESSANEY » (vraisemblablement Messancy, à vérifier) ; km 142 imprimé sous la colonne d'un sommet sans nom ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 140 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; libellé imprimé « Messaney », forme réelle Messancy ; placé : point de la commune (Nominatim, 13/12/2026)",
+       "lat": 49.5949862,
+       "lon": 5.8145736,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Aubange",
@@ -1064,13 +1073,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 272.5,
+      "routed_km": 272.8,
       "profile_km": 218.5,
-      "delta_pct": 24.7,
+      "delta_pct": 24.8,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 30,
       "suspect_legs": 7,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -1830,8 +1839,11 @@
        "label": "Sursee",
        "km": 50,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "507 m imprimés ; aucun km imprimé (mesuré ≈ 50,4, près de la graduation 50) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 50 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
+       "confidence": "ok",
+       "note": "507 m imprimés ; aucun km imprimé (mesuré ≈ 50,4, près de la graduation 50) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 50 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : point de la commune (Nominatim, 13/12/2026)",
+       "lat": 47.1725301,
+       "lon": 8.1067781,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Kottwil",
@@ -1959,8 +1971,11 @@
        "label": "Mariahilf",
        "km": 150,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "650 m imprimés ; aucun km imprimé (mesuré ≈ 150,5) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 150 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
+       "confidence": "ok",
+       "note": "650 m imprimés ; aucun km imprimé (mesuré ≈ 150,5) ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 150 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : hameau de Mariahilf, Düdingen (place=hamlet, Nominatim, 13/12/2026)",
+       "lat": 46.8287039,
+       "lon": 7.2023941,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Fribourg",
@@ -2099,13 +2114,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 264.6,
+      "routed_km": 262.9,
       "profile_km": 264.5,
-      "delta_pct": 0,
+      "delta_pct": -0.6,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 25,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -2176,10 +2191,10 @@
        "label": "Contamine",
        "km": 36,
        "kind": "ville",
-       "note": "455 m imprimés ; imprimé « CONTAMINE »",
-       "lat": 46.13128,
-       "lon": 6.33799,
-       "how": "commune-ign-prefixe",
+       "note": "455 m imprimés ; imprimé « CONTAMINE » ; placé : mairie de Contamine-sur-Arve (amenity=townhall, Nominatim, 13/12/2026) ; 461 m au MNT",
+       "lat": 46.1281445,
+       "lon": 6.3416255,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -2196,8 +2211,11 @@
        "label": "Le Petit-Bornand",
        "km": 53,
        "kind": "ville",
-       "note": "790 m imprimés ; imprimé « LE PETIT-BORNAND » ; exposant peu lisible (53ᵏ ou 53⁵)",
-       "confidence": "non-place"
+       "note": "790 m imprimés ; imprimé « LE PETIT-BORNAND » ; exposant peu lisible (53ᵏ ou 53⁵) ; placé : village (place=village, Nominatim, 13/12/2026) ; 731 m au MNT",
+       "confidence": "ok",
+       "lat": 46.0003638,
+       "lon": 6.3960742,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Entremont",
@@ -2374,18 +2392,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 243,
+      "routed_km": 243.3,
       "profile_km": 242,
-      "delta_pct": 0.4,
+      "delta_pct": 0.5,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 21,
-      "suspect_legs": 1,
+      "legs": 22,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Le Petit-Bornand et Entremont (village à 979 m au MNT pour 805 imprimés au point du géocodeur) restent non placés : la vallée du Borne entre Bonneville et Saint-Jean-de-Sixt n'a aucun point (à reprendre)."
+     "note": "Contamine placé à sa mairie et Le Petit-Bornand au village le 13/12 ; Entremont reste non placé (point du géocodeur à 979 m au MNT pour 805 imprimés)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_09.jpg",
@@ -4632,11 +4650,14 @@
        "note": "851 m imprimés ; imprimé « Ste-MARIE-DE-CAMPAN » ; aucun km imprimé (mesuré ≈ 68,3) ; non placé : km approché (règle 4)"
       },
       {
-       "label": "Cripp",
+       "label": "Gripp",
        "km": 72,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "1004 m imprimés ; aucun km imprimé (mesuré ≈ 71,8) ; colonne sans nom ≈ 78,0 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "1004 m imprimés ; aucun km imprimé (mesuré ≈ 71,8) ; colonne sans nom ≈ 78,0 ; libellé imprimé « Cripp », forme réelle Gripp ; placé : hameau de Gripp, Campan (place=hamlet, Nominatim, 13/12/2026) ; 1021 m au MNT",
+       "lat": 42.9466357,
+       "lon": 0.2224018,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Col du Tourmalet",
@@ -4797,7 +4818,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -4862,10 +4883,10 @@
        "label": "Boueilho",
        "km": 27,
        "kind": "ville",
-       "note": "242 m imprimés ; Boueilh-Boueilho-Lasque vraisemblablement ; imprimé « BOUEILHO » ; « 207 m. » (sans nom) imprimé au km 32",
-       "lat": 43.5435,
-       "lon": -0.31472,
-       "how": "nominatim",
+       "note": "242 m imprimés ; Boueilh-Boueilho-Lasque vraisemblablement ; imprimé « BOUEILHO » ; « 207 m. » (sans nom) imprimé au km 32 ; placé : mairie de Boueilh-Boueilho-Lasque (amenity=townhall, Nominatim, 13/12/2026) ; 247 m au MNT",
+       "lat": 43.5411623,
+       "lon": -0.3124494,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -5063,9 +5084,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 189.5,
+      "routed_km": 189.2,
       "profile_km": 181,
-      "delta_pct": 4.7,
+      "delta_pct": 4.5,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,

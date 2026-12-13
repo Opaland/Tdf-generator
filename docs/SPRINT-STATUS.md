@@ -415,7 +415,8 @@ et côtes traversées avec leur kilomètre.
       confrontée (9,06 $, #759 ; trois km tranchés à l'échelle, Laneuveville
       et La Celle-Saint-Avant relus), 35 noms mal imprimés relus, arrivées
       posées au lieu imprimé ; contrôle BRouter public sans tronçon en
-      voiture : 13 étapes dans la tolérance, 9 hors tolérance. Règle 4
+      voiture : 431 points placés sur 618, 13 étapes dans la tolérance,
+      9 hors tolérance. Règle 4
       précisée étendue à 1955 (0 multiple de 10 sur 383 km imprimés).
       L'audit Mireille donne 7 groupes d'écarts bloquants, en partie
       corrigés le jour même ; le reste est dans #850 (Nominatim a refusé nos
