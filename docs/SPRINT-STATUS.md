@@ -5247,7 +5247,7 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   critères : plus aucune phrase « le serveur n'appelle jamais l'API » ; les
   routes de l'éditeur local, leur clé, leur boucle locale et leur `Garde`
   décrites.
-- [ ] 45.5 `node-html-parser` à jour (avis `css-what`) — critères :
+- [x] 45.5 (PR #843) `node-html-parser` à jour (avis `css-what`) — critères :
   `npm audit --omit=dev` à 0, seul `package-lock.json` (et la version
   minimale de `package.json`) changent, tests et démo verts.
 
