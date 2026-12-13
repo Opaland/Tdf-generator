@@ -5257,7 +5257,7 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   standard (400, aucun appel réseau) et plafonne la réponse amont à 30 Mo,
   lue en flux et abandonnée au dépassement (413) ; un test par cas, qui
   échoue sans le correctif.
-- [ ] 45.7 Suites de la revue globale (issue #844), mini-site exporté —
+- [x] 45.7 Suites de la revue globale (issue #844), mini-site exporté —
   critères : le commentaire de `standaloneCsp` dit ce que protège vraiment
   la CSP (règle 9) ; chaque chargement de Leaflet depuis unpkg porte
   `integrity` (sha384 du fichier exact `leaflet@1.9.4`, vérifié contre le
