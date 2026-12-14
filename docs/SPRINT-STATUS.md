@@ -410,6 +410,16 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 14/12 : **1955, tentative 2/10, non verte**. Les écarts
+      du 13/12 sont corrigés : motifs de tous les non placés, notes de
+      départ, carrefours trouvés dans BD TOPO, mairies, relecture nom par
+      nom des 14 étapes non échantillonnées (Vitrimont, Senones, Gripp,
+      Toulouse). Le troisième audit Mireille trouve 7 groupes bloquants ;
+      six sont corrigés le jour même (carrefours renumérotés en 8xx, 9xx et
+      10xx, Boueilho au hameau, Fontcouverte, Willisau, La Baraque) ; reste
+      le tri des lignes droites des étapes 4, 5, 6, 17 et 18 (B6, #850).
+      Règle 4 reprise sur 1985 (PR #858, fusionnée). Aucune dépense d'API.
+      Édition prévue demain : 1955, tentative 3/10.
     - État au 13/12 : **1955, tentative 1/10, non verte**. 22 profils
       transcrits par trois agents (618 noms), double lecture de Claude
       confrontée (9,06 $, #759 ; trois km tranchés à l'échelle, Laneuveville
