@@ -36,9 +36,11 @@ function altitudesConnues(known = lireJson(KNOWN) || {}) {
 function altitudeReferentiel(c, connues, homonymes) {
   const k = connues.get(colKey(c.name));
   if (!k) return null;
-  if ((homonymes.get(colKey(c.name)) || 0) <= 1) return k.ele;
-  const proche = Number.isFinite(c.lat) && Number.isFinite(k.lat) && distKm(c.lat, c.lon, k.lat, k.lon) <= COL_MERGE_KM;
-  return proche ? k.ele : null;
+  const situes = Number.isFinite(c.lat) && Number.isFinite(c.lon) && Number.isFinite(k.lat) && Number.isFinite(k.lon);
+  // Deux points connus : la distance tranche, homonyme ou non (relecture
+  // de fin de routine). Sans point, seul un nom unique prend l'altitude.
+  if (situes) return distKm(c.lat, c.lon, k.lat, k.lon) <= COL_MERGE_KM ? k.ele : null;
+  return (homonymes.get(colKey(c.name)) || 0) <= 1 ? k.ele : null;
 }
 
 /** Notre toit de chaque année curée : { col, col_id, altitude_m, source, etape }. */
