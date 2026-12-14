@@ -1465,7 +1465,7 @@
        "label": "Croisem. C.D. 18 b.-R.N. 422",
        "km": 13,
        "kind": "lieu-dit",
-       "note": "204 m imprimés ; imprimé « Croisem. C.D.18 b.-R.N.422 » (croisement), route imprimée comme un point ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
+       "note": "204 m imprimés ; imprimé « Croisem. C.D.18 b.-R.N.422 » (croisement), route imprimée comme un point ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -2325,7 +2325,7 @@
        "label": "Carref. R.N. 6-R.N. 525",
        "km": 133,
        "kind": "lieu-dit",
-       "note": "300 m imprimés ; imprimé « Carref. R.N.6-R.N.525 », route imprimée comme un point ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
+       "note": "300 m imprimés ; imprimé « Carref. R.N.6-R.N.525 », route imprimée comme un point ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -2968,7 +2968,7 @@
        "label": "R.N. 8-R.N. 113",
        "km": 8,
        "kind": "lieu-dit",
-       "note": "146 m imprimés ; route imprimée comme un point ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
+       "note": "146 m imprimés ; route imprimée comme un point ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -2982,7 +2982,7 @@
        "label": "C.D. 55",
        "km": 29,
        "kind": "lieu-dit",
-       "note": "4 m imprimés ; route imprimée comme un point ; km 33 imprimé sous une colonne sans nom (bosse) ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
+       "note": "4 m imprimés ; route imprimée comme un point ; km 33 imprimé sous une colonne sans nom (bosse) ; non placé : un seul numéro imprimé (C.D. 55), sans route croisée : pas de carrefour cherchable (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -3338,7 +3338,7 @@
        "label": "Baraque-des-Pins",
        "km": 220,
        "kind": "lieu-dit",
-       "note": "850 m imprimés ; imprimé « BARAQUE-DES-PINS » ; aucun km propre : colonne sur la graduation 220 (mesuré ≈ 220,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée)",
+       "note": "850 m imprimés ; imprimé « BARAQUE-DES-PINS » ; aucun km propre : colonne sur la graduation 220 (mesuré ≈ 220,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; non placé : aucun lieu « Baraque des Pins » dans OSM près d'Aguessac (recherche bornée, Nominatim, 14/12/2026 ; audit Mireille du 14/12, même résultat)",
        "confidence": "non-place"
       },
       {
@@ -3426,7 +3426,7 @@
        "label": "La Garde",
        "km": 41,
        "kind": "côte",
-       "note": "819 m imprimés ; 3e cat. ; étiquette entre les colonnes des km 39 et 41 : rattachée au km 41 (sommet le plus haut), voir Doutes",
+       "note": "819 m imprimés ; 3e cat. ; étiquette entre les colonnes des km 39 et 41 : rattachée au km 41 (sommet le plus haut), voir Doutes ; non placé : le seul « La Garde » de l'Aveyron qui réponde (Compeyre, Nominatim, 14/12/2026) est à 17 km de Sévérac pour 9 au profil, hors de la marge du test d'invariant",
        "confidence": "non-place"
       },
       {
@@ -4354,8 +4354,11 @@
        "label": "Carrefour D. 24 - N. 17",
        "km": 109,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour D. 24 - N. 17 » ; trait coudé jusqu'à la colonne ≈ 109,3 ; colonne sans nom ≈ 110,1 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
-       "confidence": "non-place"
+       "note": "imprimé « Carrefour D. 24 - N. 17 » ; trait coudé jusqu'à la colonne ≈ 109,3 ; colonne sans nom ≈ 110,1 ; placé au croisement D 24 × D 17 (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026), extrémité commune des tronçons des deux numéros la plus proche de la position attendue sur le profil",
+       "confidence": "ok",
+       "lat": 43.14464,
+       "lon": 0.45647,
+       "how": "bdtopo"
       },
       {
        "label": "Lannemezan",
@@ -4557,12 +4560,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 22,
-      "suspect_legs": 3,
+      "legs": 23,
+      "suspect_legs": 5,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; mairies pas encore essayées (règle 17), km relus à l'image par l'audit Mireille : écart de la source ou de position, à reprendre (#850)."
+     "note": "Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; mairies pas encore essayées (règle 17), km relus à l'image par l'audit Mireille : écart de la source ou de position, à reprendre (#850). Carrefour D. 24 - N. 17 → Capvern : 12,3 km à vol d'oiseau pour 10 (dans la marge du test d'invariant) ; le carrefour est placé au croisement actuel D 24 × D 17, celui de 1955 a pu être ailleurs (hypothèse)."
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_18.jpg",
@@ -4712,7 +4715,7 @@
        "label": "Coume-Escare",
        "km": 110,
        "kind": "lieu-dit",
-       "note": "611 m imprimés ; imprimé « COUME-ESCARE » ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 109,8) ; colonne sans nom ≈ 112 ; « 449 m. » (sans nom) imprimé au km 118 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée)",
+       "note": "611 m imprimés ; imprimé « COUME-ESCARE » ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 109,8) ; colonne sans nom ≈ 112 ; « 449 m. » (sans nom) imprimé au km 118 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; non placé : aucun lieu « Coume-Escare » dans OSM entre Luz et Aucun (recherche bornée, Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -4898,7 +4901,7 @@
        "label": "Carrefour N. 134 - N. 644",
        "km": 20,
        "kind": "lieu-dit",
-       "note": "236 m imprimés ; imprimé « CAR. N. 134-N. 644 » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée)",
+       "note": "236 m imprimés ; imprimé « CAR. N. 134-N. 644 » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5539,8 +5542,11 @@
        "label": "Carrefour N. 10 - D. 17",
        "km": 57,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour N. 10 - D. 17 » ; aucune altitude imprimée ; trait ≈ 57,2 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
-       "confidence": "non-place"
+       "note": "imprimé « Carrefour N. 10 - D. 17 » ; aucune altitude imprimée ; trait ≈ 57,2 ; placé au croisement D 910 (ex-N 10) × D 17 (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026), extrémité commune des tronçons des deux numéros la plus proche de la position attendue sur le profil",
+       "confidence": "ok",
+       "lat": 47.2899,
+       "lon": 0.71837,
+       "how": "bdtopo"
       },
       {
        "label": "Carrefour D. 17 - N. 50",
@@ -5567,12 +5573,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 6,
-      "suspect_legs": 0,
+      "legs": 7,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Châtellerault → Ingrandes 6,7 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25); le point de départ est à 60 m de l'hôtel de ville (audit Mireille du 14/12). Contre-la-montre. Hors tolérance (+5,1 % à vélo, 64,1 km routés pour 61, 89 % de l'étape mesurée) : Montbazon → Tours fait 12,3 km routés (14,3 en voiture) pour 11 ; La Celle-Saint-Avant et Port-de-Piles non placés. Écart de quelques km, cause non établie."
+     "note": "Départ : Châtellerault → Ingrandes 6,7 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25); le point de départ est à 60 m de l'hôtel de ville (audit Mireille du 14/12). Contre-la-montre. Hors tolérance (+5,1 % à vélo, 64,1 km routés pour 61, 89 % de l'étape mesurée) : Montbazon → Tours fait 12,3 km routés (14,3 en voiture) pour 11 ; La Celle-Saint-Avant et Port-de-Piles non placés. Écart de quelques km, cause non établie. Carrefour N. 10 - D. 17 → Tours : 11,4 km à vol d'oiseau pour 10 ; le carrefour est au croisement actuel D 910 × D 17, l'arrivée au point de la ville : écart de position de l'arrivée ou de la source, non tranché."
     },
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_22.jpg",
@@ -5591,8 +5597,11 @@
        "label": "Carrefour D 76 / N 10",
        "km": 9,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREF. D 76/N 10 » ; aucune altitude imprimée ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
-       "confidence": "non-place"
+       "note": "imprimé « CARREF. D 76/N 10 » ; aucune altitude imprimée ; placé au croisement D 76 × M 910 (ex-N 10) (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026), extrémité commune des tronçons des deux numéros la plus proche de la position attendue sur le profil",
+       "confidence": "ok",
+       "lat": 47.46363,
+       "lon": 0.74464,
+       "how": "bdtopo"
       },
       {
        "label": "Monnaie",
@@ -5625,8 +5634,11 @@
        "label": "Carrefour D 71 / N 10",
        "km": 36,
        "kind": "lieu-dit",
-       "note": "118 m imprimés ; imprimé « CARREF. D 71/N 10 » ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
-       "confidence": "non-place"
+       "note": "118 m imprimés ; imprimé « CARREF. D 71/N 10 » ; placé au croisement D 71 × N 10 (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026), extrémité commune des tronçons des deux numéros la plus proche de la position attendue sur le profil",
+       "confidence": "ok",
+       "lat": 47.64742,
+       "lon": 0.95156,
+       "how": "bdtopo"
       },
       {
        "label": "Les Bréviaires",
@@ -5651,7 +5663,7 @@
        "label": "Carrefour D 111 / N 10",
        "km": 60,
        "kind": "lieu-dit",
-       "note": "103 m imprimés ; imprimé « CARREF. D 111/N 10 » ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 60,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée)",
+       "note": "103 m imprimés ; imprimé « CARREF. D 111/N 10 » ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 60,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5675,8 +5687,11 @@
        "label": "Carrefour D 136 / N 10",
        "km": 77,
        "kind": "lieu-dit",
-       "note": "136 m imprimés ; imprimé « CARREF. D 136/N 10 » ; limite Loir-et-Cher / Eure-et-Loir ≈ 78,6 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
-       "confidence": "non-place"
+       "note": "136 m imprimés ; imprimé « CARREF. D 136/N 10 » ; limite Loir-et-Cher / Eure-et-Loir ≈ 78,6 ; placé au croisement D 136 × N 10 (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026), extrémité commune des tronçons des deux numéros la plus proche de la position attendue sur le profil",
+       "confidence": "ok",
+       "lat": 47.96237,
+       "lon": 1.2228,
+       "how": "bdtopo"
       },
       {
        "label": "Cloyes-sur-le-Loir",
@@ -5763,7 +5778,7 @@
        "label": "Carrefour N 106 / N 306",
        "km": 152,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREF. N 106/N 306 » ; aucune altitude imprimée ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
+       "note": "imprimé « CARREF. N 106/N 306 » ; aucune altitude imprimée ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -5900,13 +5915,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 219,
-      "profile_km": 214,
+      "routed_km": 224.3,
+      "profile_km": 219,
       "delta_pct": 2.4,
       "tolerance_pct": 5,
-      "coverage_pct": 93,
+      "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -6007,8 +6022,11 @@
        "label": "R.N. 25 - C.D. 55",
        "km": 91,
        "kind": "lieu-dit",
-       "note": "75 m imprimés ; route imprimée comme un point : « R.N. 25 » et « C.D. 55 » sur une seule colonne, au-dessus de « 75 m. » ; « 103 m. » (sans nom) au km 95 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
-       "confidence": "non-place"
+       "note": "75 m imprimés ; route imprimée comme un point : « R.N. 25 » et « C.D. 55 » sur une seule colonne, au-dessus de « 75 m. » ; « 103 m. » (sans nom) au km 95 ; placé au croisement D 925 (ex-R.N. 25) × D 55 (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026), extrémité commune des tronçons des deux numéros la plus proche de la position attendue sur le profil",
+       "confidence": "ok",
+       "lat": 49.89109,
+       "lon": 1.0317,
+       "how": "bdtopo"
       },
       {
        "label": "Dieppe",
@@ -6022,18 +6040,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 97,
+      "routed_km": 97.1,
       "profile_km": 96,
-      "delta_pct": 1.1,
+      "delta_pct": 1.2,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 7,
-      "suspect_legs": 1,
+      "legs": 8,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ imprimé « LE HAVRE (La Brègue) » : Montivilliers (km 5) est à 8,4 km à vol d'oiseau du point du Havre ; le km 0 réel est hors du centre, au lieu imprimé La Brègue, non situé (règle 25) ; ce premier tronçon n'est pas contrôlé. Ligne droite plus longue que le profil (règle 11) : Goderville → Épreville 6,9 km à vol d'oiseau pour 4 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km relus à l'image par l'audit Mireille : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Départ imprimé « LE HAVRE (La Brègue) » : Montivilliers (km 5) est à 8,4 km à vol d'oiseau du point du Havre ; le km 0 réel est hors du centre, au lieu imprimé La Brègue, non situé (règle 25) ; ce premier tronçon n'est pas contrôlé. Ligne droite plus longue que le profil (règle 11) : Goderville → Épreville 6,9 km à vol d'oiseau pour 4 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km relus à l'image par l'audit Mireille : la source compte court entre ces bourgs (hypothèse, la seule restante). Veules-les-Roses → carrefour R.N. 25 - C.D. 55 : 16,8 km à vol d'oiseau pour 15 ; le carrefour est au croisement actuel D 925 × D 55, celui de 1955 a pu être ailleurs (hypothèse)."
     }
    }
   },
