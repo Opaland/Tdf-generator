@@ -576,3 +576,6 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .frise-corps { border-left: 3px solid var(--jaune); padding-left: 12px; }
 .frise-titre { font-size: var(--fs-lg); margin: 0 0 4px; }
 .frise-corps p { margin: 0 0 4px; }
+/* « Décrire mon étape » (story 43.5) : zone de saisie sur toute la largeur. */
+#decris-section .field { display: block; }
+#decris-section textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
