@@ -698,7 +698,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Forest (km 3) est à 6,5 km à vol d'oiseau du point de Roubaix ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Hors tolérance (+6,3 % à vélo, 222,1 km routés pour 209, contrôle du 14/12 après le placement de Genly, Bray, Saint-Symphorien et Sart-Saint-Laurent ; +2,3 % avant) : Lesquin → Douai fait 30,4 km routés pour 26 au profil (Fretin, Faumont et Roches non placés) ; cause non établie, à reprendre (#850)."
+     "note": "Départ vraisemblablement fictif : Forest (km 3) est à 6,5 km à vol d'oiseau du point de Roubaix ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Hors tolérance (+6,3 % à vélo, 222,1 km routés pour 209, contrôle du 14/12 après le placement de Genly, Bray, Saint-Symphorien et Sart-Saint-Laurent ; +2,3 % avant) : Lesquin → Douai fait 30,4 km routés, 34,7 en voiture, pour 26 au profil (Fretin, Faumont et Roches non placés) : à vélo comme en voiture, la source compte court sur ce tronçon (règle 20) ; cause non établie plus avant."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_04.jpg",
@@ -1091,7 +1091,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+24,9 % à vélo, 272,9 km routés pour 218,5, contrôle du 14/12, Champlon à la Barrière de Champlon sur la N 4 et Wierde retiré ; 272,0 km en voiture sur les points du 13/12 : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont presque tous plus longs que le profil : Harsin → Champlon 18,4 km routés pour 11, Pessoux → Sinsin 10,4 (7,2 en voiture) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8 ; les km imprimés de la Belgique ont été relus à l'image (audit Mireille du 13/12, km 16 à 72) : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 ; mairie d'Uckange essayée le 14/12 (règle 17), pas de mairie belge dans OSM pour Pessoux et Sinsin (Nominatim, 14/12), km non relus au zoom : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Hors tolérance (+24,9 % à vélo, 272,9 km routés pour 218,5, contrôle du 14/12, Champlon à la Barrière de Champlon sur la N 4 et Wierde retiré ; 270,6 km en voiture sur les points du 14/12 : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont presque tous plus longs que le profil : Harsin → Champlon 18,4 km routés pour 11, Pessoux → Sinsin 10,4 (7,2 en voiture) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8 ; les km imprimés de la Belgique ont été relus à l'image (audit Mireille du 13/12, km 16 à 72) : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 ; mairie d'Uckange essayée le 14/12 (règle 17), pas de mairie belge dans OSM pour Pessoux et Sinsin (Nominatim, 14/12), km non relus au zoom : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_05.jpg",
@@ -2672,7 +2672,7 @@
        "label": "Monaco",
        "km": 273,
        "kind": "ville",
-       "note": "arrivée (stade Louis-II) ; aucun km imprimé : km de fin d'axe mesuré et non lu (≈ 272,9) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)",
+       "note": "arrivée (stade Louis-II) ; aucun km imprimé : km de fin d'axe mesuré et non lu (≈ 272,9) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; point laissé à la ville (ancre stage_towns, à environ 1,4 km du stade Louis-II actuel) : le stade actuel est postérieur à 1955 (règle 22), l'emplacement du stade de 1955 n'est pas sourcé",
        "lat": 43.73742,
        "lon": 7.42081,
        "how": "stage_towns",
@@ -3373,7 +3373,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−8,0 % à vélo, 181,2 km routés pour 197, 82 % de l'étape mesurée) : La Bégude (km 15) retirée, le premier tronçon mesuré part d'Uzès ; Aguessac → Saint-Germain fait 7,9 km routés pour 20 au profil, Baraque-des-Pins (km 220, sur le causse) n'étant pas placé : le détour du profil n'est pas suivi. Cause non établie."
+     "note": "Hors tolérance (−8,0 % à vélo, 181,2 km routés pour 197, 82 % de l'étape mesurée) : La Bégude (km 15) retirée, le premier tronçon mesuré part d'Uzès ; Aguessac → Saint-Germain fait 7,9 km routés pour 20 au profil, Baraque-des-Pins (km 220, sur le causse) n'étant pas placé : le détour du profil n'est pas suivi (10,9 km en voiture sur le même tronçon) ; Savignargues → Saint-Hippolyte-du-Fort fait 21,4 km en voiture pour 18. Cause non établie : le manque vient des points non placés (La Bégude, Baraque-des-Pins)."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_13.jpg",
