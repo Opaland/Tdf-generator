@@ -1877,7 +1877,7 @@
        "label": "Willisau",
        "km": 62,
        "kind": "ville",
-       "note": "560 m imprimés ; placé à l'hôtel de ville (Rathaus Willisau, amenity=townhall, Nominatim, 14/12/2026), pour l'aller-retour incertain au point de la commune (règle 17)",
+       "note": "560 m imprimés ; placé à l'hôtel de ville (Rathaus Willisau, amenity=townhall, Nominatim, 14/12/2026)",
        "lat": 47.1205339,
        "lon": 7.9911723,
        "how": "nominatim-manuel",
@@ -2143,7 +2143,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Départ vraisemblablement fictif : Dietikon (km 3) est à 10,9 km à vol d'oiseau du point de Zurich ; le km 0 réel est hors de la ville, à l'ouest (règle 25), ce premier tronçon n'est pas contrôlé. Aller-retour incertain de 1,4 km à Willisau vers Huttwil (règle 9) : il vient du point sauté, Gettnau (« GETTNAN » imprimé, km ≈ 65,4 sans chiffre, non placé par la règle 4), par lequel passait la route vers Huttwil ; Willisau placé à son hôtel de ville ne le fait pas disparaître. Expliqué, pas corrigé."
+     "note": "Départ vraisemblablement fictif : Dietikon (km 3) est à 10,9 km à vol d'oiseau du point de Zurich ; le km 0 réel est hors de la ville, à l'ouest (règle 25), ce premier tronçon n'est pas contrôlé. Aller-retour d'environ 1,4 km à Willisau (règle 9) : le tracé fait demi-tour au carrefour nord de la ville (47.1310, 7.9982), d'où partent la route de Kottwil et celle de Gettnau, pour rejoindre le point de l'hôtel de ville ; il reste avec Gettnau placé (BRouter et OSRM en voiture, audit Mireille du 14/12) : la cause est la position du point de ville sur la route, pas le point sauté. Le « ok » à −0,5 % compte donc environ 1,4 km deux fois ; sans cet aller-retour l'écart serait d'environ −1,5 % (à remesurer). Expliqué, pas corrigé."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_08.jpg",
@@ -2329,8 +2329,11 @@
        "label": "Carref. R.N. 6-R.N. 525",
        "km": 133,
        "kind": "lieu-dit",
-       "note": "300 m imprimés ; imprimé « Carref. R.N.6-R.N.525 », route imprimée comme un point ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
-       "confidence": "non-place"
+       "note": "300 m imprimés ; imprimé « Carref. R.N.6-R.N.525 », route imprimée comme un point ; placé au croisement D 1006 (ex-N 6) × D 925 (ex-N 525) (BD TOPO, troncon_de_route, Géoplateforme, audit Mireille du 14/12/2026) : 8,1 km de Sainte-Hélène pour 7, 31,7 de Saint-Jean-de-Maurienne pour 35 ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 45.5553,
+       "lon": 6.2561,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Jean-de-Maurienne",
@@ -2419,8 +2422,8 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 23,
-      "suspect_legs": 0,
+      "legs": 24,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -3413,7 +3416,7 @@
        "label": "La Baraque",
        "km": 22,
        "kind": "lieu-dit",
-       "note": "820 m imprimés ; non placé : requête « La Baraque » refusée par Nominatim (code 629, 14/12) : à refaire",
+       "note": "820 m imprimés ; non placé : aucun lieu « La Baraque » en recherche bornée entre Aguessac et Sévérac (Nominatim, audit Mireille du 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -3634,11 +3637,14 @@
        "how": "nominatim-manuel"
       },
       {
-       "label": "Foncouverte",
+       "label": "Fontcouverte",
        "km": 199,
        "kind": "lieu-dit",
-       "note": "362 m imprimés ; non placé : aucun lieu « Foncouverte » dans OSM (Nominatim, 14/12/2026)",
-       "confidence": "non-place"
+       "note": "362 m imprimés ; imprimé « FONCOUVERTE » ; forme réelle Fontcouverte, hameau de Bellegarde-Marsal (place=hamlet, Nominatim, audit Mireille du 14/12/2026), 358 m au MNT (règle 21, variante d'orthographe) ; 2,9 km de Fabas pour 6 ; ligne droite vers Albi 11,3 km pour 9,5 (dans la marge du test d'invariant)",
+       "lat": 43.91335,
+       "lon": 2.2871,
+       "how": "nominatim-manuel",
+       "confidence": "ok"
       },
       {
        "label": "Albi",
@@ -3652,14 +3658,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 203.5,
+      "routed_km": 203.9,
       "profile_km": 202.5,
-      "delta_pct": 0.5,
+      "delta_pct": 0.7,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 20,
-      "suspect_legs": 3,
+      "legs": 21,
+      "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -4358,11 +4364,11 @@
        "label": "Carrefour D. 24 - N. 17",
        "km": 109,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour D. 24 - N. 17 » ; trait coudé jusqu'à la colonne ≈ 109,3 ; colonne sans nom ≈ 110,1 ; placé au croisement D 24 × D 17 (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026), extrémité commune des tronçons des deux numéros la plus proche de la position attendue sur le profil",
-       "confidence": "ok",
-       "lat": 43.14464,
-       "lon": 0.45647,
-       "how": "bdtopo"
+       "note": "imprimé « Carrefour D. 24 - N. 17 » ; trait coudé jusqu'à la colonne ≈ 109,3 ; colonne sans nom ≈ 110,1 ; « N. 17 » vraisemblablement pour N 117 (à confirmer), aujourd'hui D 817 ; placé au croisement D 24 × D 817 (BD TOPO, troncon_de_route, Géoplateforme, audit Mireille du 14/12/2026) : 11,5 km de Boudrac pour 12, 9,1 de Capvern pour 10 ; numéro actuel déduit de la géométrie, hypothèse (règle 21). Le croisement D 24 × D 17, placé d'abord, ne tenait pas le profil",
+       "lat": 43.11731,
+       "lon": 0.42696,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Lannemezan",
@@ -4565,11 +4571,11 @@
       "coverage_pct": 96,
       "car_legs": 0,
       "legs": 23,
-      "suspect_legs": 5,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; mairies pas encore essayées (règle 17), km relus à l'image par l'audit Mireille : écart de la source ou de position, à reprendre (#850). Carrefour D. 24 - N. 17 → Capvern : 12,3 km à vol d'oiseau pour 10 (dans la marge du test d'invariant) ; le carrefour est placé au croisement actuel D 24 × D 17, celui de 1955 a pu être ailleurs (hypothèse)."
+     "note": "Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; mairies pas encore essayées (règle 17), km relus à l'image par l'audit Mireille : écart de la source ou de position, à reprendre (#850)."
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_18.jpg",
@@ -4902,8 +4908,11 @@
        "label": "Carrefour N. 134 - N. 644",
        "km": 20,
        "kind": "lieu-dit",
-       "note": "236 m imprimés ; imprimé « CAR. N. 134-N. 644 » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
-       "confidence": "non-place"
+       "note": "236 m imprimés ; imprimé « CAR. N. 134-N. 644 » ; aucun km propre : colonne sur la graduation 20 (mesuré ≈ 20,0) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; placé au croisement D 834 (ex-N 134) × D 944 (ex-N 644) (BD TOPO, troncon_de_route, Géoplateforme, audit Mireille du 14/12/2026) : 2,2 km d'Astis pour 3 ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 43.46031,
+       "lon": -0.32289,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "La Longuette",
@@ -4916,9 +4925,9 @@
        "label": "Boueilho",
        "km": 27,
        "kind": "ville",
-       "note": "242 m imprimés ; Boueilh-Boueilho-Lasque vraisemblablement ; imprimé « BOUEILHO » ; « 207 m. » (sans nom) imprimé au km 32 ; placé : mairie de Boueilh-Boueilho-Lasque (amenity=townhall, Nominatim, 13/12/2026) ; 247 m au MNT",
-       "lat": 43.5411623,
-       "lon": -0.3124494,
+       "note": "242 m imprimés ; imprimé « BOUEILHO » ; « 207 m. » (sans nom) imprimé au km 32 ; placé au hameau de Boueilho (place=hamlet, Nominatim, audit Mireille du 14/12/2026), 237 m au MNT ; la mairie de la commune fusionnée Boueilh-Boueilho-Lasque, placée d'abord, est à Boueilh, 2,1 km plus au nord (règles 6 et 15)",
+       "lat": 43.52329,
+       "lon": -0.30578,
        "how": "nominatim-manuel",
        "confidence": "ok"
       },
@@ -5120,18 +5129,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 189.1,
+      "routed_km": 186.9,
       "profile_km": 181,
-      "delta_pct": 4.5,
+      "delta_pct": 3.3,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 16,
-      "suspect_legs": 1,
+      "legs": 17,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Ligne droite plus longue que le profil (règle 11) : Astis → Boueilho 11,3 km à vol d'oiseau pour 10 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km non relus au zoom : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": ""
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_20.jpg",
@@ -5779,8 +5788,11 @@
        "label": "Carrefour N 106 / N 306",
        "km": 152,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREF. N 106/N 306 » ; aucune altitude imprimée ; non placé : aucun croisement des deux numéros (ni de leurs numéros actuels de même chiffre) dans le rectangle des voisins placés (BD TOPO, troncon_de_route, Géoplateforme, 14/12/2026) : le carrefour de 1955 n'existe plus sous ces numéros (règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé « CARREF. N 106/N 306 » ; aucune altitude imprimée ; placé au croisement D 906 × D 106.4 (BD TOPO, troncon_de_route, Géoplateforme, audit Mireille du 14/12/2026) : 12,4 km de Chartres pour 14, 11,7 d'Épernon pour 14 ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 48.54797,
+       "lon": 1.54782,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Maintenon",
@@ -5916,13 +5928,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 224.3,
+      "routed_km": 226.5,
       "profile_km": 219,
-      "delta_pct": 2.4,
+      "delta_pct": 3.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
