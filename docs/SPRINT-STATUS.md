@@ -5071,7 +5071,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     → segment coupé ; trace importée non présentée comme reconstitution ;
     texte libre borné et sans caractère de contrôle ; lien masqué sans
     fichier.
-  - [ ] 41.11t Carnet de route d'une étape, partie 1 sans LLM (issue #685).
+  - [x] 41.11t Carnet de route d'une étape, partie 1 sans LLM (issue #685, PR #852).
     Critères (déclarés le 14/12/2026, avant le code) : `frontend/carnet.js`
     (`EFCarnet.troncons(fiche)`, fonction pure, testée sous Node) découpe
     l'étape routée en tronçons du départ à l'arrivée, coupés au sommet de
@@ -5155,7 +5155,7 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   complétés (« FRANOIS », « GERMIGNY ») : vérification en issue #787. Ne
   remplace pas la mesure à l'échelle (Pinsaguel lu à l'étiquette). 1957 lue
   d'avance pour la routine du 05/12.
-- [ ] 43.5 Éditeur local « décris ton étape » (issue #760). Critères (déclarés
+- [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
   le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
   demande est une donnée, ne calcule aucune distance », réponse JSON validée
   par schéma (départ et arrivée obligatoires ; passages ordonnés `via` ou
@@ -5266,7 +5266,7 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   déchéance, échappement, garde de régression) ; captures 1280 et 375 px.
 
 Sprint 44-B, vues d'ensemble :
-- [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
+- [x] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771, PR #854).
   Critères (déclarés le 14/12/2026, avant le code) : `pipeline/toitDuTour.js`
   — pour chaque année de 1903 à la dernière édition, le plus haut col ou
   côte des itinéraires curés, son altitude imprimée sur le profil, à défaut
@@ -5281,6 +5281,10 @@ Sprint 44-B, vues d'ensemble :
   existe), route `GET /api/toit` et `data/toit.json` du site statique ;
   tests sur 1903, 1911 et une édition récente ; textes échappés ;
   vérification Playwright à 1280 et 375 px ; relecture adverse.
+  Fait : 67 accords, 4 cols différents (1976, 1993, 1994, 1996, à instruire
+  par la curation), 42 éditions non transcrites ; même col = noms propres
+  égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un
+  homonyme à plus de 5 km.
 - [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
