@@ -2180,13 +2180,14 @@ et côtes traversées avec leur kilomètre.
     [x] 1981 · [x] 1982 · [x] 1983 · [x] 1984 · [x] 1985
   - 1985 (14/12) : 19 noms notés « trait sur la graduation » remesurés au
     trait de rappel ; 18 sur leur graduation (Ornans à 0,48 km, seuil
-    inclusif), dont 14 placés (mairie, bourg ou hameau du col, Géoplateforme
-    et Nominatim, altitudes à moins de 100 m de l'imprimé) ; non placés :
-    les côtes de Marcolès et de la Quitterie et Les Dix-Sept-Tournants (pas
-    des lieux d'OSM), Royère-de-Vassivière (aller-retour de 1,5 km) ;
-    Saint-Pierre-sur-Dives hors de sa graduation (≈ 138,1). 1985/9 entre
-    dans la tolérance (−8,6 % → −4,6 %, le Champ du Feu placé) ; 0 tronçon
-    en voiture.
+    inclusif), tous placés après l'audit Mireille (mairie, bourg, village ou
+    point d'une autre édition : la côte de la Quitterie au sanctuaire de
+    Sainte-Quitterie, Les Dix-Sept-Tournants au point de 1983/22, la côte
+    de Marcolès au village, Royère-de-Vassivière au bourg, que le point de
+    la commune manquait) ; Saint-Pierre-sur-Dives hors de sa graduation
+    (≈ 138,2). 1985/9 entre dans la tolérance (−8,6 % → −4,6 %, le Champ
+    du Feu placé) ; 1985/21 en sort (+3,5 % → +8,2 %, Royère placé, cause
+    notée) ; 0 tronçon en voiture.
   - 1984 (13/12) : 39 noms notés « trait sur la graduation » remesurés au
     trait de rappel contre les graduations voisines ; après l'audit
     Mireille, 33 sur leur graduation, dont 29 placés (mairie, bourg, col ou
