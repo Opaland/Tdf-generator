@@ -5071,6 +5071,33 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     → segment coupé ; trace importée non présentée comme reconstitution ;
     texte libre borné et sans caractère de contrôle ; lien masqué sans
     fichier.
+  - [ ] 41.11t Carnet de route d'une étape, partie 1 sans LLM (issue #685).
+    Critères (déclarés le 14/12/2026, avant le code) : `frontend/carnet.js`
+    (`EFCarnet.troncons(fiche)`, fonction pure, testée sous Node) découpe
+    l'étape routée en tronçons du départ à l'arrivée, coupés au sommet de
+    chaque côte détectée ; pour chaque tronçon : km de début et de fin,
+    distance, dénivelé positif et négatif calculés sur l'altitude lissée
+    des échantillons (une altitude absente n'est jamais comptée 0, règle
+    10), et pour un tronçon qui finit à un sommet, la côte (nom, catégorie,
+    longueur, pentes moyenne et maximale du pipeline) ; les villes traversées
+    entre les deux bornes (points de passage projetés sur le tracé, dans
+    l'ordre, écartés à plus de 2 km), présentées comme « villes traversées »
+    et non comme commerces ; fiche d'étape : section « Carnet de route »
+    affichée seulement quand la fiche a des échantillons, rendue en
+    `textContent` (aucun HTML venu des données), avec l'avertissement que
+    l'itinéraire est une reconstitution et que les routes ont pu changer ;
+    `build-site` publie `carnet.js` ; tests qui échouent sans chaque
+    garde ; vérification Playwright avant/après à 1280 et 375 px ;
+    relecture adverse. La partie 2 (texte rédigé par Claude, échantillon de
+    10 étapes) viendra ensuite.
+    Fait : relecture par le skill `code-review` (niveau high), la branche
+    de routine ne pouvant pas lancer d'agent ; ses 9 retours sont corrigés :
+    projection au premier passage (boucle, aller-retour), montée finale
+    gardée à l'arrivée, paire de dénivelé comptée une fois, avertissement
+    « reconstitué » réservé aux étapes historiques, pente maximale masquée
+    sur un segment approximé, erreur du carnet isolée du reste de la fiche,
+    saut de zone retirée, ville sur une borne, tests de chaque garde (17,
+    chacun vérifié en faisant échouer sa garde).
 ## Epic 43 — Apport du LLM : curation assistée et éditeur en langage naturel (04/12/2026)
 
 Décision de Cédric du 04/12/2026 (« ça me va ») sur la réflexion du même jour :
