@@ -2177,7 +2177,16 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [x] 1982 · [x] 1983 · [x] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [x] 1983 · [x] 1984 · [x] 1985
+  - 1985 (14/12) : 19 noms notés « trait sur la graduation » remesurés au
+    trait de rappel ; 18 sur leur graduation (Ornans à 0,48 km, seuil
+    inclusif), dont 14 placés (mairie, bourg ou hameau du col, Géoplateforme
+    et Nominatim, altitudes à moins de 100 m de l'imprimé) ; non placés :
+    les côtes de Marcolès et de la Quitterie et Les Dix-Sept-Tournants (pas
+    des lieux d'OSM), Royère-de-Vassivière (aller-retour de 1,5 km) ;
+    Saint-Pierre-sur-Dives hors de sa graduation (≈ 138,1). 1985/9 entre
+    dans la tolérance (−8,6 % → −4,6 %, le Champ du Feu placé) ; 0 tronçon
+    en voiture.
   - 1984 (13/12) : 39 noms notés « trait sur la graduation » remesurés au
     trait de rappel contre les graduations voisines ; après l'audit
     Mireille, 33 sur leur graduation, dont 29 placés (mairie, bourg, col ou

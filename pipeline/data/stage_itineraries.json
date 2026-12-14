@@ -166583,8 +166583,10 @@
        "label": "Plumelec",
        "km": 70,
        "kind": "ville",
-       "note": "105 m imprimés ; aucun km imprimé (trait sur la graduation 70), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "105 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 70) ; km de la graduation : colonne mesurée sur la graduation 70 (≈ 70,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 153 m au MNT",
+       "lat": 47.837727,
+       "lon": -2.639468,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Trédion",
@@ -166740,8 +166742,10 @@
        "label": "Brie",
        "km": 190,
        "kind": "ville",
-       "note": "80 m imprimés ; aucun km imprimé (trait sur la graduation 190), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "80 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 190) ; km de la graduation : colonne mesurée sur la graduation 190 (≈ 190,2, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Nominatim, 14/12/2026)",
+       "lat": 47.9510829,
+       "lon": -1.5375662,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Piré-sur-Seiche",
@@ -166757,8 +166761,10 @@
        "label": "Louvigné-de-Bais",
        "km": 210,
        "kind": "ville",
-       "note": "90 m imprimés ; aucun km imprimé (trait sur la graduation 210), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "90 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 210) ; km de la graduation : colonne mesurée sur la graduation 210 (≈ 210,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Géoplateforme, index des lieux, 14/12/2026) ; 77 m au MNT",
+       "lat": 48.050609,
+       "lon": -1.336637,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Domagné",
@@ -166794,14 +166800,14 @@
      "circuit_km": 238.5,
      "note": "Circuit final dans Vitré : 1er passage sur la ligne au km 238,5 (circuit_km, règle 19), passages imprimés aux km 240,5 et arrivée au km 242 ; seul le 1er passage est repris. Départ : Lorient → Kervignac 9,7 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Tronçon suspect (règle 11) : Piré-sur-Seiche → Domagné 9,2 km routés pour 14,5 (9,3 en voiture), par Louvigné-de-Bais, imprimé sans km et non placé.",
      "route_check": {
-      "routed_km": 226.9,
+      "routed_km": 231.3,
       "profile_km": 233.5,
-      "delta_pct": -2.8,
+      "delta_pct": -0.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 24,
-      "suspect_legs": 1,
+      "legs": 27,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -166993,7 +166999,7 @@
        "label": "Saint-Pierre-sur-Dives",
        "km": 140,
        "kind": "ville",
-       "note": "30 m imprimés ; aucun km imprimé (trait sur la graduation 140), non placé (règle 4) ; relevé à l'audit Mireille",
+       "note": "30 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé ; colonne mesurée ≈ 138,1 (au libellé, sans trait visible ; reprise du 14/12), à plus de 0,5 km de la graduation 140 ; non placé : km approché (règle 4)",
        "confidence": "non-place"
       },
       {
@@ -167156,8 +167162,10 @@
        "label": "Richemont",
        "km": 20,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 20), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": " ; relevé à l'audit Mireille ; aucun km imprimé (graduation 20) ; km de la graduation : colonne mesurée sur la graduation 20 (≈ 20,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 217 m au MNT",
+       "lat": 49.808479,
+       "lon": 1.644925,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Vieux-Rouen-sur-Bresle",
@@ -167200,8 +167208,10 @@
        "label": "Fourdrinoy",
        "km": 60,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 60), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": " ; relevé à l'audit Mireille ; aucun km imprimé (graduation 60) ; km de la graduation : colonne mesurée sur la graduation 60 (≈ 60,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 108 m au MNT",
+       "lat": 49.917773,
+       "lon": 2.106443,
+       "how": "nominatim-manuel"
       },
       {
        "label": "La Chaussée-Tirancourt",
@@ -167334,8 +167344,10 @@
        "label": "Marquillies",
        "km": 160,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 160), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": " ; relevé à l'audit Mireille ; aucun km imprimé (graduation 160) ; km de la graduation : colonne mesurée sur la graduation 160 (≈ 160,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 29 m au MNT",
+       "lat": 50.558075,
+       "lon": 2.869037,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Wavrin",
@@ -167391,8 +167403,10 @@
        "label": "Marcq-en-Barœul",
        "km": 210,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 210), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": " ; relevé à l'audit Mireille ; aucun km imprimé (graduation 210) ; km de la graduation : colonne mesurée sur la graduation 210 (≈ 210,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; point de la commune (Géoplateforme, index des lieux, 14/12/2026) ; 20 m au MNT ; ligne droite 3,4 km pour 3,5 et 6,4 pour 3,5, dans la marge du test d'invariant",
+       "lat": 50.67486,
+       "lon": 3.103219,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Tourcoing",
@@ -167418,14 +167432,14 @@
      "circuit_km": 220.5,
      "note": "Circuit final : 1er passage sur la ligne à Roubaix au km 220,5 (circuit_km, règle 19), arrivée au km 224 ; seul le 1er passage est repris. Tronçons suspects (règle 11) : Hallennes-lez-Haubourdin → Capinghem 5,0 km routés pour 9,5, Quesnoy-sur-Deûle → Bondues 8,3 pour 15 et Tourcoing → Roubaix 4,0 pour 7 (4,8, 8,6 et 4,5 en voiture), détours de la métropole lilloise non situés.",
      "route_check": {
-      "routed_km": 204.9,
+      "routed_km": 213,
       "profile_km": 213.5,
-      "delta_pct": -4,
+      "delta_pct": -0.2,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 22,
-      "suspect_legs": 4,
+      "legs": 26,
+      "suspect_legs": 5,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -168320,8 +168334,10 @@
        "label": "Le Champ du Feu",
        "km": 60,
        "kind": "col",
-       "note": "1100 m imprimés ; 1re catégorie ; aucun km imprimé (trait sur la graduation 60), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "1100 m imprimés ; 1re catégorie ; relevé à l'audit Mireille ; aucun km imprimé (graduation 60) ; km de la graduation : colonne mesurée sur la graduation 60 (≈ 60,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; hameau du Champ du Feu, au col (place=hamlet, Nominatim, 14/12/2026) ; 1049 m au MNT",
+       "lat": 48.40282,
+       "lon": 7.264045,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Schirmeck",
@@ -168482,18 +168498,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 154.5,
+      "routed_km": 161.2,
       "profile_km": 169,
-      "delta_pct": -8.6,
+      "delta_pct": -4.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 24,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Strasbourg → Achenheim 9,9 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,6 % ; −6,6 % en voiture, 157,9 km pour 169) : le Champ du Feu (1 100 m), imprimé sans km de point (trait sur la graduation 60), n'est pas placé (règle 4) ; le routeur va droit du col du Kreuzweg à Schirmeck (29,5 km au profil). Tronçon suspect (règle 11) : Jeuxey → Épinal 5,4 km routés pour 10 (5,8 en voiture), arrivée par le parc des Expositions non située."
+     "note": "Départ : Strasbourg → Achenheim 9,9 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance depuis la reprise de la règle 4 du 14/12 (−4,6 % à vélo, 161,2 km pour 169 ; −8,6 % avant) : le Champ du Feu (1 100 m imprimés, 1 049 au MNT), sur la graduation 60, est placé au hameau du col et le tracé y passe au lieu d'aller droit du col du Kreuzweg à Schirmeck. Tronçon suspect (règle 11) : Jeuxey → Épinal 5,4 km routés pour 10 (5,8 en voiture), arrivée par le parc des Expositions non située."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1985/85_10.jpg",
@@ -168727,8 +168743,10 @@
        "label": "Ornans",
        "km": 160,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 160), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": " ; relevé à l'audit Mireille ; aucun km imprimé (graduation 160) ; km de la graduation : colonne mesurée sur la graduation 160 (≈ 159,5, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 329 m au MNT",
+       "lat": 47.105917,
+       "lon": 6.147145,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Chantrans",
@@ -168786,13 +168804,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 202.1,
+      "routed_km": 203.3,
       "profile_km": 198,
-      "delta_pct": 2.1,
+      "delta_pct": 2.7,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -169328,8 +169346,10 @@
        "label": "Saint-Jean-de-Moirans",
        "km": 200,
        "kind": "ville",
-       "note": "aucun km imprimé (trait sur la graduation 200), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": " ; relevé à l'audit Mireille ; aucun km imprimé (graduation 200) ; km de la graduation : colonne mesurée sur la graduation 200 (≈ 200,2, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 224 m au MNT",
+       "lat": 45.341605,
+       "lon": 5.582709,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Vourey",
@@ -169409,13 +169429,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 277.3,
+      "routed_km": 276.8,
       "profile_km": 265,
-      "delta_pct": 4.6,
+      "delta_pct": 4.4,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 30,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -170141,7 +170161,7 @@
        "label": "Côte de Marcolès",
        "km": 30,
        "kind": "côte",
-       "note": "aucun km imprimé (trait sur la graduation 30), non placé (règle 4) ; relevé à l'audit Mireille",
+       "note": " ; relevé à l'audit Mireille ; aucun km imprimé (graduation 30) ; km de la graduation : colonne mesurée sur la graduation 30 (≈ 29,8, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : côte sans sommet nommé dans OSM (Nominatim, 14/12/2026), seul le point de la commune de Marcolès répond (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -170752,7 +170772,7 @@
        "label": "Côte de la Quitterie",
        "km": 10,
        "kind": "côte",
-       "note": "300 m imprimés ; 4e catégorie ; aucun km imprimé (trait sur la graduation 10), non placé (règle 4) ; relevé à l'audit Mireille",
+       "note": "300 m imprimés ; 4e catégorie ; relevé à l'audit Mireille ; aucun km imprimé (graduation 10) ; km de la graduation : colonne mesurée sur la graduation 10 (≈ 10,1, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : seules des routes « de Sainte-Quitterie » (Sauvagnon, Doumy) répondent (Nominatim, 14/12/2026), la côte n'est pas un lieu d'OSM",
        "confidence": "non-place"
       },
       {
@@ -170786,8 +170806,10 @@
        "label": "Samadet",
        "km": 40,
        "kind": "ville",
-       "note": "150 m imprimés ; aucun km imprimé (trait sur la graduation 40), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "150 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 40) ; km de la graduation : colonne mesurée sur la graduation 40 (≈ 40,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 136 m au MNT",
+       "lat": 43.639687,
+       "lon": -0.487271,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Aubagnan",
@@ -170961,13 +170983,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 201.1,
+      "routed_km": 201.2,
       "profile_km": 198,
       "delta_pct": 1.6,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -171118,8 +171140,10 @@
        "label": "Dournazac",
        "km": 110,
        "kind": "ville",
-       "note": "380 m imprimés ; aucun km imprimé (trait sur la graduation 110), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "380 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 110) ; km de la graduation : colonne mesurée sur la graduation 110 (≈ 110,1, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 355 m au MNT",
+       "lat": 45.625211,
+       "lon": 0.916866,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Chanteloube",
@@ -171235,8 +171259,10 @@
        "label": "Saint-Paul",
        "km": 200,
        "kind": "ville",
-       "note": "330 m imprimés ; aucun km imprimé (trait sur la graduation 200), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "330 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 200) ; km de la graduation : colonne mesurée sur la graduation 200 (≈ 200,1, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 328 m au MNT",
+       "lat": 45.752805,
+       "lon": 1.429347,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Feytiat",
@@ -171276,7 +171302,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 27,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -171310,7 +171336,7 @@
        "label": "Royère-de-Vassivière",
        "km": 10,
        "kind": "ville",
-       "note": "720 m imprimés ; aucun km imprimé (trait sur la graduation 10), non placé (règle 4) ; relevé à l'audit Mireille",
+       "note": "720 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 10) ; km de la graduation : colonne mesurée sur la graduation 10 (≈ 10,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : au point de la commune (Géoplateforme, 14/12/2026 ; 721 m au MNT pour 720), il fait un aller-retour de 1,5 km vers Faux-la-Montagne (BRouter) et l'étape passe de +3,5 % à +17,9 % : le contre-la-montre contournait vraisemblablement le bourg (règles 9 et 24)",
        "confidence": "non-place"
       },
       {
@@ -171542,7 +171568,7 @@
        "label": "Les Dix-Sept-Tournants",
        "km": 110,
        "kind": "côte",
-       "note": "170 m imprimés ; 4e catégorie ; aucun km imprimé (trait sur la graduation 110), non placé (règle 4) ; relevé à l'audit Mireille ; même lieu que les 17 Tournants placés le 09/12/2026 dans les éditions voisines (48.70904, 2.00156) : à placer si la colonne mesurée tombe à 0,5 km de la graduation, mesure en attente de la source (#802)",
+       "note": "170 m imprimés ; 4e catégorie ; relevé à l'audit Mireille ; même lieu que les 17 Tournants placés le 09/12/2026 dans les éditions voisines (48.70904, 2.00156) : à placer si la colonne mesurée tombe à 0,5 km de la graduation, mesure en attente de la source (#802) ; aucun km imprimé (graduation 110) ; km de la graduation : colonne mesurée sur la graduation 110 (≈ 110,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; non placé : la montée n'est pas un lieu d'OSM, aucune réponse bornée (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -171762,8 +171788,10 @@
        "label": "Eaux-Bonnes",
        "km": 5,
        "kind": "ville",
-       "note": "730 m imprimés ; aucun km imprimé (trait sur la graduation 5), non placé (règle 4) ; relevé à l'audit Mireille",
-       "confidence": "non-place"
+       "note": "730 m imprimés ; relevé à l'audit Mireille ; aucun km imprimé (graduation 5) ; km de la graduation : colonne mesurée sur la graduation 5 (≈ 5,0, à 0,5 km près, contre les graduations voisines, reprise du 14/12), l'éditeur n'imprimant pas ce km dans la série 1956-1985 (règle 4 précisée) ; mairie (Géoplateforme, index des lieux, 14/12/2026) ; 738 m au MNT",
+       "lat": 42.971923,
+       "lon": -0.391258,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Gourette",
@@ -171904,13 +171932,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 72.4,
-      "profile_km": 70,
-      "delta_pct": 3.4,
+      "routed_km": 80.7,
+      "profile_km": 78.5,
+      "delta_pct": 2.8,
       "tolerance_pct": 5,
-      "coverage_pct": 84,
+      "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
