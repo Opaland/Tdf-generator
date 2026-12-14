@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Le toit du Tour, édition par édition</title>
+  <meta name="description" content="Le plus haut col de chaque édition du Tour de France depuis 1903, tiré des itinéraires transcrits et recoupé avec la liste de Wikipédia.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Le toit du Tour, édition par édition</h1>
+  <p class="meta-line" id="toit-intro">Chargement…</p>
+  <div class="card scrollx" tabindex="0" role="region" aria-label="Toit de chaque édition (tableau défilant)">
+    <table class="stats aligne" id="toit-table">
+      <thead><tr><th scope="col">Édition</th><th scope="col">Toit selon nos itinéraires</th><th scope="col">Selon Wikipédia</th><th scope="col">Recoupement</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="meta-line" id="toit-source"></p>
+</main>
+<script src="/common.js"></script>
+<script src="/toit.js"></script>
+</body>
+</html>

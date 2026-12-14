@@ -5081,7 +5081,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     → segment coupé ; trace importée non présentée comme reconstitution ;
     texte libre borné et sans caractère de contrôle ; lien masqué sans
     fichier.
-  - [ ] 41.11t Carnet de route d'une étape, partie 1 sans LLM (issue #685).
+  - [x] 41.11t Carnet de route d'une étape, partie 1 sans LLM (issue #685, PR #852).
     Critères (déclarés le 14/12/2026, avant le code) : `frontend/carnet.js`
     (`EFCarnet.troncons(fiche)`, fonction pure, testée sous Node) découpe
     l'étape routée en tronçons du départ à l'arrivée, coupés au sommet de
@@ -5165,8 +5165,36 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   complétés (« FRANOIS », « GERMIGNY ») : vérification en issue #787. Ne
   remplace pas la mesure à l'échelle (Pinsaguel lu à l'étiquette). 1957 lue
   d'avance pour la routine du 05/12.
-- [ ] 43.5 Éditeur local « décris ton étape » (issue #760) — en attente de
-  43.4 ; vérification Playwright avant/après.
+- [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
+  le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
+  demande est une donnée, ne calcule aucune distance », réponse JSON validée
+  par schéma (départ et arrivée obligatoires ; passages ordonnés `via` ou
+  `col`, au plus 12 ; distance cible 5-400 km et dénivelé maximal
+  0-10 000 m, ou null ; lieux à éviter, au plus 10 ; champ `ambigu` :
+  une demande ambiguë ou impossible rend un message clair et aucune étape) ;
+  textes d'une ligne, sans caractère de contrôle, 120 caractères au plus ;
+  demande de 3 à 500 caractères ; route `POST /api/claude/decris` par le
+  socle B (boucle locale, page de l'éditeur, Garde, débit même en échec,
+  503 sans clé) montée hors serveur public ; éditeur : zone « Décrire mon
+  étape » affichée seulement si Claude est disponible, qui remplit le nom
+  et les points de passage (libellés seulement, géocodés à la génération
+  par le générateur existant) et garde les cibles ; après la génération,
+  un bilan déterministe (`EFDecris.bilan`, testé) dit ce qui est tenu ou
+  non : distance générée contre la cible (tolérance des contrôles, 5 %),
+  dénivelé contre le maximum, cols demandés présents, lieux à éviter
+  « non pris en compte par le générateur » ; textes du modèle en
+  `textContent` ; dix demandes types rejouées en test avec le double
+  fauxClaude ; vérification Playwright avant/après sur l'éditeur (1280 et
+  375 px) ; relecture adverse.
+  Fait : relecture par le skill `code-review` (niveau high), la branche de
+  routine ne pouvant pas lancer d'agent ; ses 6 retours sont corrigés :
+  bilan calculé après la fin de la génération (202 puis sondage de
+  l'état), plus de doublon à la régénération, zone absente en mode
+  édition, écart exact comparé à la tolérance, col reconnu après
+  l'autocomplétion, `decris.js` non publié sur le site public. Playwright
+  sur la démo hors ligne (route Claude simulée) : zone cachée sans Claude,
+  remplie puis bilan après génération à 1280 px, aucune erreur, pas de
+  débordement à 375 px.
 
 ## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
 
@@ -5248,7 +5276,26 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   déchéance, échappement, garde de régression) ; captures 1280 et 375 px.
 
 Sprint 44-B, vues d'ensemble :
-- [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
+- [x] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771, PR #854).
+  Critères (déclarés le 14/12/2026, avant le code) : `pipeline/toitDuTour.js`
+  — pour chaque année de 1903 à la dernière édition, le plus haut col ou
+  côte des itinéraires curés, son altitude imprimée sur le profil, à défaut
+  celle du référentiel `known_cols.json` (la source de l'altitude est dite) ;
+  une édition non curée est « non transcrite », une édition curée sans
+  aucune altitude est « sans altitude » ; recoupement avec la liste de la
+  Wikipédia anglaise (« List of highest points reached in the Tour de
+  France », CC BY-SA, attribuée, révision citée), relevée par
+  `scripts/wikipedia-toit.js` dans `pipeline/data/toit_wikipedia.json` :
+  accord, écart d'altitude de plus de 10 m, ou col différent, signalés ;
+  page `toit.html` (frise par année, lien vers `col.html` quand la fiche
+  existe), route `GET /api/toit` et `data/toit.json` du site statique ;
+  tests sur 1903, 1911 et une édition récente ; textes échappés ;
+  vérification Playwright à 1280 et 375 px ; relecture adverse.
+  Fait : 67 accords, 4 cols différents (1976, 1993, 1994, 1996, à instruire
+  par la curation), 42 éditions non transcrites ; même col = noms propres
+  égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un col
+  situé à plus de 5 km du point du référentiel, ni à un homonyme sans
+  point (revue de fin de routine du 14/12).
 - [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
@@ -5264,6 +5311,19 @@ Sprint 44-C, cartes et réutilisation :
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [ ] 44.15 Pages coureur limitées aux vainqueurs : périmètre (issue #781).
+- [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
+  #852, #853, #854). Critères (déclarés le 14/12, avant le code) : les
+  trouvailles importantes corrigées, chacune avec un test qui échoue sans
+  elle — zone « décris ton étape » absente sur `/?id=` (l'URL est lue,
+  `editingId` n'est posé qu'après `loadEditions()`) ; une nouvelle
+  description repart d'une création, jamais d'un PUT sur l'étape générée
+  par la précédente, et le mode édition se voit (titre, bouton) ; toit :
+  la distance au point du référentiel tranche dès que les deux points sont
+  connus. Mineures corrigées : col « tenu » à mots entiers (« Col de la
+  Croix » n'est pas tenu par la Croix de Fer), intro du toit complète, date
+  de lecture du relevé conservée au rejeu. Reportées en issue RAF : ville
+  du carnet placée au premier frôlement à moins de 2 km ; relecture par
+  agent dédié des PR #852 à #854 (la branche ne pouvait pas en lancer).
 
 ## Epic 45 — Revue globale du 12/12/2026
 

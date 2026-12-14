@@ -35,6 +35,12 @@ module.exports = function registerItineraries(app) {
     if (!p) return res.status(404).json({ error: 'frise absente' });
     res.json(p);
   });
+  // Toit du Tour par édition (issue #771) : même vue que data/toit.json.
+  app.get('/api/toit', (req, res) => {
+    const t = require('../../pipeline/toitDuTour').toit();
+    if (!t) return res.status(404).json({ error: 'relevé de Wikipédia absent' });
+    res.json(t);
+  });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     const page = editionPage(req.params.year);

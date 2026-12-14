@@ -68,6 +68,21 @@
       </div>
     </div>
 
+    <section id="decris-section" hidden aria-labelledby="decris-titre">
+      <h2 id="decris-titre">Décrire mon étape</h2>
+      <p class="meta-line">Une phrase, par exemple « 180 km de Grenoble à l'Alpe d'Huez par le Galibier, moins de 4 000 m de
+        dénivelé ». Claude la traduit en points de passage avec votre clé ; le générateur calcule l'étape et un bilan
+        dit ce qui est tenu.</p>
+      <label class="field">Votre étape en une phrase
+        <textarea id="decris-texte" rows="2" maxlength="500"></textarea>
+      </label>
+      <div class="toolbar">
+        <button type="button" id="btn-decris" class="secondary">Remplir l'éditeur</button>
+        <span id="decris-msg" class="meta-line" role="status"></span>
+      </div>
+      <div id="decris-bilan"></div>
+    </section>
+
     <h2>Waypoints (ordonnés)</h2>
     <p class="meta-line">Tapez un lieu (autocomplétion par géocodage) ou cliquez sur la carte pour ajouter
       un point (géocodage inverse). Marquez les cols pour garantir leur passage et leur vérification d'altitude.</p>
@@ -92,6 +107,7 @@
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/common.js"></script>
 <script src="/onboarding.js"></script>
+<script src="/decris.js"></script>
 <script src="/editor.js"></script>
 </body>
 </html>
