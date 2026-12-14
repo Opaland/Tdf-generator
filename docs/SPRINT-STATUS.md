@@ -5283,8 +5283,9 @@ Sprint 44-B, vues d'ensemble :
   vérification Playwright à 1280 et 375 px ; relecture adverse.
   Fait : 67 accords, 4 cols différents (1976, 1993, 1994, 1996, à instruire
   par la curation), 42 éditions non transcrites ; même col = noms propres
-  égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un
-  homonyme à plus de 5 km.
+  égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un col
+  situé à plus de 5 km du point du référentiel, ni à un homonyme sans
+  point (revue de fin de routine du 14/12).
 - [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
@@ -5300,6 +5301,19 @@ Sprint 44-C, cartes et réutilisation :
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [ ] 44.15 Pages coureur limitées aux vainqueurs : périmètre (issue #781).
+- [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
+  #852, #853, #854). Critères (déclarés le 14/12, avant le code) : les
+  trouvailles importantes corrigées, chacune avec un test qui échoue sans
+  elle — zone « décris ton étape » absente sur `/?id=` (l'URL est lue,
+  `editingId` n'est posé qu'après `loadEditions()`) ; une nouvelle
+  description repart d'une création, jamais d'un PUT sur l'étape générée
+  par la précédente, et le mode édition se voit (titre, bouton) ; toit :
+  la distance au point du référentiel tranche dès que les deux points sont
+  connus. Mineures corrigées : col « tenu » à mots entiers (« Col de la
+  Croix » n'est pas tenu par la Croix de Fer), intro du toit complète, date
+  de lecture du relevé conservée au rejeu. Reportées en issue RAF : ville
+  du carnet placée au premier frôlement à moins de 2 km ; relecture par
+  agent dédié des PR #852 à #854 (la branche ne pouvait pas en lancer).
 
 ## Epic 45 — Revue globale du 12/12/2026
 

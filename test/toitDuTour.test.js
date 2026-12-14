@@ -6,7 +6,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { toit, memeCol, toitsCures, altitudesConnues, ECART_M } = require('../pipeline/toitDuTour');
-const { lireTable } = require('../scripts/wikipedia-toit');
+const { lireTable, dateLecture } = require('../scripts/wikipedia-toit');
 
 const col = (id, name, passages) => ({ id, name, kind: 'col', passages });
 const pas = (year, stage, altitude_m = null) => ({ year, stage, altitude_m });
@@ -85,7 +85,11 @@ test('homonymes : l\'altitude du référentiel ne va qu\'au col proche de son po
   assert.strictEqual(pres.get(1970).col_id, 'a');
   assert.strictEqual(pres.get(1970).altitude_m, 2001);
   const seul = toitsCures({ years: [1970], cols: [c('a', 46.5)] }, CONNUES);
-  assert.strictEqual(seul.get(1970).altitude_m, 2001, 'nom unique : référentiel pris tel quel');
+  assert.strictEqual(seul.get(1970), undefined, 'nom unique mais point à 400 km : rien de prêté');
+  const sansPoint = toitsCures({ years: [1970], cols: [{ ...c('a', null), lat: null }] }, CONNUES);
+  assert.strictEqual(sansPoint.get(1970).altitude_m, 2001, 'nom unique sans point : référentiel pris');
+  const deuxSansPoint = toitsCures({ years: [1970], cols: [{ ...c('a', null), lat: null }, { ...c('b', null), lat: null }] }, CONNUES);
+  assert.ok(!deuxSansPoint.has(1970), 'homonymes sans point : rien de prêté');
   const k = altitudesConnues({ _notes: 'x', 'Col de Pailhères': { ele: 2001, lat: 1, lon: 2 }, 'Col X': { lat: 1 } });
   assert.deepStrictEqual([...k.values()], [{ ele: 2001, lat: 1, lon: 2 }]);
 });
@@ -134,4 +138,11 @@ test('page : textes échappés, lien relatif vers la fiche du col ; site statiqu
   assert.ok(build.includes("['/toit.html', 'toit.html']") && build.includes("writeJson('data/toit.json'"));
   assert.ok(fs.readFileSync(path.join(__dirname, '../frontend/common.js'), 'utf8').includes("p === 'api/toit') file = 'data/toit.json'"));
   assert.ok(fs.readFileSync(path.join(__dirname, '../backend/routes/itineraries.js'), 'utf8').includes("app.get('/api/toit'"));
+});
+
+test('rejeu du relevé : date de lecture du fichier en place, jamais le jour du rejeu', () => {
+  const src = require('../pipeline/data/toit_wikipedia.json').source;
+  assert.strictEqual(dateLecture(src.revision, true), src.lu);
+  assert.throws(() => dateLecture(src.revision + 1, true), /date de lecture est inconnue/);
+  assert.match(dateLecture(src.revision, false), /^\d{4}-\d{2}-\d{2}$/);
 });

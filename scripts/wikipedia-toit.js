@@ -41,6 +41,17 @@ function lireTable(html) {
   return { rows, rejets };
 }
 
+/** Date de lecture : aujourd'hui pour un relevé en ligne ; en rejeu d'une
+ * réponse enregistrée (--html), celle du fichier en place si la révision est
+ * la même, jamais le jour du rejeu présenté comme jour de lecture. */
+function dateLecture(revid, rejeu) {
+  if (!rejeu) return new Date().toISOString().slice(0, 10);
+  let avant = null;
+  try { avant = JSON.parse(fs.readFileSync(FILE, 'utf8')).source; } catch { /* absent */ }
+  if (avant && avant.revision === revid && avant.lu) return avant.lu;
+  throw new Error('rejeu d\'une révision dont la date de lecture est inconnue : relever en ligne');
+}
+
 async function main() {
   const i = process.argv.indexOf('--html');
   let doc;
@@ -58,7 +69,7 @@ async function main() {
       url: `https://en.wikipedia.org/wiki/${PAGE}`,
       revision: doc.parse.revid,
       licence: 'CC BY-SA 4.0',
-      lu: new Date().toISOString().slice(0, 10),
+      lu: dateLecture(doc.parse.revid, i > 0),
     },
     toits: rows,
   };
@@ -69,4 +80,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { lireTable };
+module.exports = { lireTable, dateLecture };

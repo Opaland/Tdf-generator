@@ -88,6 +88,10 @@ test('bilan : distance, dénivelé, cols et lieux à éviter, sur les chiffres d
   // Libellé choisi à l'autocomplétion : le col reste reconnu.
   const auto = EFDecris.bilan({ cols: ['Col du Galibier'] }, { stage: {}, waypoints: [{ label: 'Col du Galibier, Valloire', lat: 45, lon: 6 }] });
   assert.strictEqual(auto[0].statut, 'tenu');
+  // Mots entiers : un col plus long qui commence pareil ne tient pas le col
+  // demandé, et un nom vide ne tient rien.
+  const croix = EFDecris.bilan({ cols: ['Col de la Croix', '…'] }, { stage: {}, waypoints: [{ label: 'Col de la Croix de Fer', lat: 45, lon: 6 }, { label: '-', lat: 45, lon: 6 }] });
+  assert.deepStrictEqual(croix.map((l) => l.statut), ['non tenu', 'non tenu']);
   // Chiffres absents : « non vérifié », jamais un 0 supposé (règle 10).
   assert.deepStrictEqual(EFDecris.bilan({ distance_km: 100, denivele_max_m: 0 }, { stage: {} }).map((l) => l.statut), ['non vérifié', 'non vérifié']);
   assert.deepStrictEqual(EFDecris.bilan({ distance_km: null, denivele_max_m: null, cols: [], eviter: [] }, full), []);
@@ -172,5 +176,10 @@ test('éditeur : zone cachée par défaut, decris.js chargé avant editor.js, te
   const gen = js.slice(js.indexOf('async function generate'), js.indexOf('/** Mode édition'));
   assert.ok(gen.indexOf('attendreGeneration(id)') > -1 && gen.indexOf('attendreGeneration(id)') < gen.indexOf('EFDecris.bilan'));
   assert.ok(gen.indexOf('editingId = id;') > -1 && gen.indexOf('editingId = id;') < gen.indexOf('attendreGeneration(id)'));
-  assert.match(bloc, /window\.EF_STATIC \|\| editingId\) return;/);
+  assert.match(bloc, /window\.EF_STATIC \|\| editingId \|\| EF\.qs\('id'\)\) return;/);
+  // Une nouvelle description repart d'une création, jamais d'un PUT sur
+  // l'étape générée par la précédente.
+  const remplir = bloc.slice(bloc.indexOf("addEventListener('click'"));
+  assert.ok(remplir.indexOf('editingId = null;') > -1 && remplir.indexOf('editingId = null;') < remplir.indexOf('waypoints = r.waypoints'));
+  assert.ok(gen.indexOf("'Mettre à jour et régénérer ▶'") > gen.indexOf('editingId = id;'), 'le mode édition se voit');
 });

@@ -30,7 +30,8 @@ async function initDecris() {
   const section = document.getElementById('decris-section');
   // En mode édition, la description remplacerait l'étape ouverte et ses
   // points sourcés : la zone ne sert qu'à créer une étape (relecture).
-  if (!section || window.EF_STATIC || editingId) return;
+  // editingId n'est posé qu'après loadEditions() : lire l'URL (relecture).
+  if (!section || window.EF_STATIC || editingId || EF.qs('id')) return;
   let etat;
   try { etat = await EF.api('/api/claude/decris'); } catch { return; }
   if (!etat || !etat.disponible) return;
@@ -50,6 +51,11 @@ async function initDecris() {
         msg.textContent = `Demande à préciser : ${r.ambigu}`;
         return;
       }
+      // Nouvelle description = nouvelle étape : ne jamais écraser celle
+      // générée par la description précédente (relecture de fin de routine).
+      editingId = null;
+      document.querySelector('main h1').textContent = 'Éditeur d\'étape';
+      document.getElementById('btn-generate').textContent = 'Générer l\'étape ▶';
       document.getElementById('f-name').value = r.nom;
       waypoints = r.waypoints.map((w) => ({ label: w.label, kind: w.kind, lat: null, lon: null }));
       decrisCibles = r.cibles;
@@ -341,6 +347,8 @@ async function generate() {
     if (decrisCibles && typeof EFDecris !== 'undefined') {
       // Plus de doublon si l'on régénère depuis le bilan : l'étape existe.
       editingId = id;
+      document.querySelector('main h1').textContent = `Modifier : ${body.name}`;
+      document.getElementById('btn-generate').textContent = 'Mettre à jour et régénérer ▶';
       loadStages();
       // La génération tourne en arrière-plan (202) : attendre son état final
       // avant le bilan, comme la fiche d'étape (relecture).

@@ -37,7 +37,9 @@ if (typeof document !== 'undefined') {
       const c = d.compte || {};
       intro.textContent = `${d.annees.length} éditions de ${d.annees[0].annee} à ${d.annees[d.annees.length - 1].annee} : `
         + `${c.accord || 0} en accord avec Wikipédia, ${(c['col différent'] || 0) + (c['altitude différente'] || 0)} en désaccord `
-        + `(col différent, ou plus de ${d.ecart_m} m d'écart), ${c['non transcrite'] || 0} pas encore transcrites.`;
+        + `(col différent, ou plus de ${d.ecart_m} m d'écart), ${c['non transcrite'] || 0} pas encore transcrites`
+        + (c['sans altitude'] ? `, ${c['sans altitude']} transcrites sans aucune altitude` : '')
+        + (c['absent de Wikipédia'] ? `, ${c['absent de Wikipédia']} absentes de la liste de Wikipédia` : '') + '.';
       const s = d.source || {};
       const src = document.getElementById('toit-source');
       src.textContent = 'Colonne « Selon Wikipédia » : ';

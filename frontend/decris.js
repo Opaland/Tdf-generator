@@ -48,8 +48,10 @@ const EFDecris = (() => {
     for (const col of (cibles && Array.isArray(cibles.cols) ? cibles.cols : [])) {
       // Libellé égal, ou contenu dans le libellé choisi à l'autocomplétion
       // (« Col du Galibier » dans « Col du Galibier, Valloire »).
+      // Mots entiers et en tête : « Col de la Croix » n'est pas tenu par
+      // « Col de la Croix de Fer » (relecture de fin de routine).
       const c = plie(col);
-      const w = wps.find((x) => x && plie(x.label) && (plie(x.label) === c || plie(x.label).includes(c)));
+      const w = c && wps.find((x) => x && plie(String(x.label || '').split(',')[0]) === c);
       const place = w && num(w.lat) != null && num(w.lon) != null;
       out.push({ critere: 'col', statut: place ? 'tenu' : 'non tenu', detail: place ? `${col} : point de passage placé (le passage du tracé au sommet n'est pas vérifié ici)` : `${col} : introuvable ou absent de l'étape` });
     }
