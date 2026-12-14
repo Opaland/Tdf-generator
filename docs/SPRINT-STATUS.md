@@ -5267,6 +5267,20 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
 
 Sprint 44-B, vues d'ensemble :
 - [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
+  Critères (déclarés le 14/12/2026, avant le code) : `pipeline/toitDuTour.js`
+  — pour chaque année de 1903 à la dernière édition, le plus haut col ou
+  côte des itinéraires curés, son altitude imprimée sur le profil, à défaut
+  celle du référentiel `known_cols.json` (la source de l'altitude est dite) ;
+  une édition non curée est « non transcrite », une édition curée sans
+  aucune altitude est « sans altitude » ; recoupement avec la liste de la
+  Wikipédia anglaise (« List of highest points reached in the Tour de
+  France », CC BY-SA, attribuée, révision citée), relevée par
+  `scripts/wikipedia-toit.js` dans `pipeline/data/toit_wikipedia.json` :
+  accord, écart d'altitude de plus de 10 m, ou col différent, signalés ;
+  page `toit.html` (frise par année, lien vers `col.html` quand la fiche
+  existe), route `GET /api/toit` et `data/toit.json` du site statique ;
+  tests sur 1903, 1911 et une édition récente ; textes échappés ;
+  vérification Playwright à 1280 et 375 px ; relecture adverse.
 - [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
