@@ -476,6 +476,14 @@ function renderFiche() {
     confList.appendChild(li);
   }
 
+  // Carnet de route (story 41.11t, issue #685) : tronçons entre les sommets.
+  const carnetSec = document.getElementById('carnet-section');
+  if (carnetSec && typeof EFCarnet !== 'undefined') {
+    const troncons = EFCarnet.troncons(FULL);
+    carnetSec.hidden = !troncons.length;
+    if (troncons.length) EFCarnet.render(document.getElementById('carnet'), troncons, (v) => EF.dec(v));
+  }
+
   // Côte par côte.
   const climbsBox = document.getElementById('climbs');
   climbsBox.innerHTML = FULL.climbs.length ? '' : '<p class="meta-line">Aucune côte détectée (seuil : ≥ 1,5 km à ≥ 3 %).</p>';
