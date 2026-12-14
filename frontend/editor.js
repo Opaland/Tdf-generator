@@ -7,6 +7,47 @@ let map;
 let markersLayer;
 let waypoints = []; // {label, kind, lat, lon}
 let editingId = null; // id de l'étape en cours de modification (mode édition)
+// Cibles de « Décris ton étape » (story 43.5) : distance, dénivelé, cols,
+// lieux à éviter, gardées jusqu'à la génération pour le bilan.
+let decrisCibles = null;
+
+/** « Décris ton étape » (story 43.5, issue #760) : zone affichée seulement
+ * si Claude est disponible dans cet éditeur local ; remplit le nom et les
+ * points de passage (libellés seulement, géocodés à la génération). */
+async function initDecris() {
+  const section = document.getElementById('decris-section');
+  if (!section || window.EF_STATIC) return;
+  let etat;
+  try { etat = await EF.api('/api/claude/decris'); } catch { return; }
+  if (!etat || !etat.disponible) return;
+  section.hidden = false;
+  const btn = document.getElementById('btn-decris');
+  const msg = document.getElementById('decris-msg');
+  btn.addEventListener('click', async () => {
+    const demande = document.getElementById('decris-texte').value.trim();
+    if (demande.length < 3) { msg.textContent = 'Décrivez l\'étape en une phrase.'; return; }
+    btn.disabled = true;
+    msg.textContent = 'Claude lit la demande…';
+    document.getElementById('decris-bilan').textContent = '';
+    try {
+      const r = await EF.api('/api/claude/decris', { method: 'POST', body: { demande }, timeoutMs: 120000 });
+      if (r.ambigu) {
+        decrisCibles = null;
+        msg.textContent = `Demande à préciser : ${r.ambigu}`;
+        return;
+      }
+      document.getElementById('f-name').value = r.nom;
+      waypoints = r.waypoints.map((w) => ({ label: w.label, kind: w.kind, lat: null, lon: null }));
+      decrisCibles = r.cibles;
+      render();
+      msg.textContent = 'Points de passage remplis : vérifiez-les, puis générez l\'étape.';
+    } catch (e) {
+      msg.textContent = `Erreur : ${e.message}`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
 
 /**
  * Défi du jour (backlog #10, section D) : suggère une édition mythique au
@@ -281,6 +322,22 @@ async function generate() {
       id = (await EF.api('/api/stages', { method: 'POST', body })).id;
     }
     await EF.api(`/api/stages/${id}/generate`, { method: 'POST' });
+    // « Décris ton étape » (story 43.5) : le bilan des contraintes avant
+    // d'ouvrir la fiche, calculé sur les chiffres du générateur.
+    if (decrisCibles && typeof EFDecris !== 'undefined') {
+      const full = await EF.api(`/api/stages/${id}`);
+      EFDecris.renderBilan(document.getElementById('decris-bilan'), EFDecris.bilan(decrisCibles, full));
+      const lien = document.createElement('a');
+      lien.className = 'btn';
+      lien.href = `/stage.html?id=${id}`;
+      lien.textContent = 'Voir l\'étape générée';
+      document.getElementById('decris-bilan').appendChild(lien);
+      decrisCibles = null;
+      msg.textContent = 'Étape générée : bilan des contraintes ci-dessus.';
+      btn.disabled = false;
+      document.getElementById('decris-section').scrollIntoView({ block: 'start' });
+      return;
+    }
     location.href = `/stage.html?id=${id}`;
   } catch (err) {
     msg.textContent = 'Erreur : ' + err.message;
@@ -350,6 +407,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('gen-msg').textContent = EF.STATIC_MSG;
   }
   loadStages();
+  initDecris();
   await loadEditions();
 
   // « + nouveau tour… » : crée un tour personnalisé (groupe d'étapes) à la volée.
