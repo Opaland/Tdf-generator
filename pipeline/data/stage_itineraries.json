@@ -834,10 +834,10 @@
        "label": "Champlon",
        "km": 66,
        "kind": "ville",
-       "note": "480 m imprimés",
-       "lat": 50.10775,
-       "lon": 5.5034,
-       "how": "nominatim",
+       "note": "480 m imprimés ; placé : Barrière de Champlon, carrefour de la N 4 (place=locality, Nominatim, 14/12/2026), 483 m au MNT (EU-DEM) pour 480 imprimés, au lieu du village (règle 6)",
+       "lat": 50.106643,
+       "lon": 5.4763073,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -1080,18 +1080,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 272.8,
+      "routed_km": 272.9,
       "profile_km": 218.5,
-      "delta_pct": 24.8,
+      "delta_pct": 24.9,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
       "legs": 30,
-      "suspect_legs": 7,
+      "suspect_legs": 6,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+24,7 % à vélo, 272,4 km routés pour 218,5, contrôle du 13/12 ; 272,0 km en voiture sur les mêmes points avant le retrait de Wierde : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont tous plus longs que le profil : Harsin → Champlon 20,2 km routés (15,9 en voiture) pour 11, Pessoux → Sinsin 10,4 (7,2) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8, alors que Champlon → Tenneville fait 2,8 pour 6 : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 (7,2 en voiture) ; point de commune, km non relu au zoom : écart de la source ou de position, non tranché (#850)."
+     "note": "Hors tolérance (+24,9 % à vélo, 272,9 km routés pour 218,5, contrôle du 14/12, Champlon à la Barrière de Champlon sur la N 4 et Wierde retiré ; 272,0 km en voiture sur les points du 13/12 : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont presque tous plus longs que le profil : Harsin → Champlon 18,4 km routés pour 11, Pessoux → Sinsin 10,4 (7,2 en voiture) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8 ; les km imprimés de la Belgique ont été relus à l'image (audit Mireille du 13/12, km 16 à 72) : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 (7,2 en voiture) ; point de commune, km non relu au zoom : écart de la source ou de position, non tranché (#850)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_05.jpg",
@@ -1303,8 +1303,11 @@
        "label": "Col du Hantz",
        "km": 140,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "638 m imprimés ; aucun km imprimé (mesuré ≈ 139,6, sommet, près de la graduation 140) ; limite VOSGES / BAS-RHIN sous l'axe au km 140 ; pas de catégorie lisible sur la courbe ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 140 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; non placé : lieu à chercher (Nominatim indisponible le 13/12)"
+       "confidence": "ok",
+       "note": "638 m imprimés ; aucun km imprimé (mesuré ≈ 139,6, sommet, près de la graduation 140) ; limite VOSGES / BAS-RHIN sous l'axe au km 140 ; pas de catégorie lisible sur la courbe ; km de la graduation : colonne mesurée à 0,5 km ou moins de la graduation 140 (seuil inclusif, audit Mireille du 13/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : col du Hantz (mountain_pass, Nominatim, 14/12/2026), 638 m au MNT pour 638 imprimés",
+       "lat": 48.4028209,
+       "lon": 7.0889196,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Blaise",
@@ -1425,7 +1428,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -2229,8 +2232,11 @@
        "label": "Entremont",
        "km": 60,
        "kind": "ville",
-       "note": "805 m imprimés ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 60,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; libellé lu « Entremond » à la transcription, forme réelle Entremont (lettre mal imprimée ou mal lue ; relecture du 13/12) ; non placé : le point du géocodeur est à 979 m au MNT pour 805 imprimés (règle 14, audit Mireille du 13/12) ; village ou mairie à essayer",
-       "confidence": "non-place"
+       "note": "805 m imprimés ; aucun km propre : colonne sur la graduation 60 (mesuré ≈ 60,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; libellé lu « Entremond » à la transcription, forme réelle Entremont (lettre mal imprimée ou mal lue ; relecture du 13/12) ; placé : village d'Entremont (place=village, Nominatim, 14/12/2026), 773 m au MNT pour 805 imprimés ; le point du géocodeur, à 979 m, a été écarté (règle 14)",
+       "confidence": "ok",
+       "lat": 45.9587324,
+       "lon": 6.3880552,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Jean-de-Sixt",
@@ -2406,12 +2412,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contamine placé à sa mairie et Le Petit-Bornand au village le 13/12 ; Entremont reste non placé (point du géocodeur à 979 m au MNT pour 805 imprimés)."
+     "note": "Contamine placé à sa mairie, Le Petit-Bornand et Entremont au village le 13-14/12 : la vallée du Borne est tracée."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_09.jpg",
@@ -4408,7 +4414,7 @@
        "label": "Sainte-Marie-de-Campan",
        "km": 155,
        "kind": "ville",
-       "note": "960 m imprimés ; imprimé « Ste-MARIE-DE-CAMPAN »",
+       "note": "960 m imprimés ; imprimé « Ste-MARIE-DE-CAMPAN » ; 848 m au MNT pour 960 imprimés : la courbe ne culmine pas au village, elle monte vers l'Aspin, et le profil de 1955/18 imprime 851 m pour le même village : c'est la source qui dévie, le point se garde (règle 14)",
        "lat": 42.98481,
        "lon": 0.22762,
        "how": "nominatim",
@@ -4475,7 +4481,7 @@
        "label": "Bagnères-de-Luchon",
        "km": 209,
        "kind": "ville",
-       "note": "528 m imprimés ; imprimé « BAGNERES-DE-LUCHON »",
+       "note": "528 m imprimés ; imprimé « BAGNERES-DE-LUCHON » ; 629 m au MNT pour 528 imprimés : la courbe est au creux de la vallée, que le relief n'abaisse pas à 528 m autour de Luchon, et Moustajou, juste après, porte 608 m : c'est la source qui dévie, le point se garde (règle 14)",
        "lat": 42.79106,
        "lon": 0.59123,
        "how": "commune-ign",
