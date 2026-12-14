@@ -36,6 +36,12 @@ const FICHIERS = [
     cles: { racine: ['entrees'], element: ['id', 'annee', 'etape', 'titre', 'texte', 'source', 'lu', 'liens'] },
   },
   {
+    nom: 'toit.json', motif: /^toit\.json$/,
+    role: 'Toit de chaque édition depuis 1903 : le plus haut col des itinéraires transcrits, recoupé avec la liste de la Wikipédia anglaise (CC BY-SA, attribuée).',
+    champs: '`{ source: { url, revision, licence, lu }, ecart_m, compte, annees: [{ annee, statut, notre: { col, col_id, altitude_m, source, etape } | null, wikipedia: { col, altitude_m, etape } | null }] }` — `statut` : « accord », « altitude différente » (plus de `ecart_m` mètres), « col différent », « sans altitude », « absent de Wikipédia » ou « non transcrite » ; `notre.source` : « profil » (altitude imprimée) ou « référentiel » (known_cols.json) ; `source` : page et révision de Wikipédia lues.',
+    cles: { racine: ['source', 'ecart_m', 'compte', 'annees'], element: ['annee', 'statut', 'notre', 'wikipedia'] },
+  },
+  {
     nom: 'passages.json', motif: /^passages\.json$/,
     role: 'Index des lieux de passage du Tour (recherche « passé chez moi »).',
     champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon.',
