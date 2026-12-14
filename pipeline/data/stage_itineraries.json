@@ -1219,10 +1219,12 @@
       },
       {
        "label": "Vitrimont",
-       "km": 79,
+       "km": 80,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "262 m imprimés ; aucun km imprimé (mesuré ≈ 79,2) ; non placé : km approché (règle 4)"
+       "note": "262 m imprimés ; aucun km imprimé (mesuré ≈ 79,2) ; km de la graduation : trait de rappel mesuré sur la graduation 80 (relecture au zoom ×12 du 14/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : mairie (Géoplateforme, index des lieux, 14/12/2026), 274 m au MNT",
+       "lat": 48.600217,
+       "lon": 6.439959,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Moncel",
@@ -1297,10 +1299,12 @@
       },
       {
        "label": "Senones",
-       "km": 129,
+       "km": 130,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "340 m imprimés ; aucun km imprimé (mesuré ≈ 129,2) ; « 461 » (sans nom) imprimé au km 137 ; non placé : km approché (règle 4)"
+       "note": "340 m imprimés ; aucun km imprimé (mesuré ≈ 129,2) ; « 461 » (sans nom) imprimé au km 137 ; km de la graduation : trait de rappel mesuré sur la graduation 130 (relecture au zoom ×12 du 14/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : mairie (Géoplateforme, index des lieux, 14/12/2026), 340 m au MNT",
+       "lat": 48.395007,
+       "lon": 6.981624,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Col du Hantz",
@@ -1425,18 +1429,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 204.9,
+      "routed_km": 205.4,
       "profile_km": 208,
-      "delta_pct": -1.5,
+      "delta_pct": -1.2,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 23,
-      "suspect_legs": 1,
+      "legs": 25,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Metz → Corny-sur-Moselle 12,7 km à vol d'oiseau pour 12 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12)."
+     "note": "Départ : Metz → Corny-sur-Moselle 12,7 km à vol d'oiseau pour 12 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Vitrimont → Moncel : 7,2 km à vol d'oiseau pour 6 (Vitrimont, sur la graduation 80, à sa mairie) : la source compte court (hypothèse)."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_06.jpg",
@@ -4206,9 +4210,9 @@
       },
       {
        "label": "Toulouse",
-       "km": 120,
+       "km": 118,
        "kind": "ville",
-       "note": "139 m imprimés ; arrivée (vélodrome) ; aucun km propre : colonne sur la graduation 120, fin d'axe (mesuré ≈ 120,0) ; total non imprimé ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)",
+       "note": "139 m imprimés ; arrivée (vélodrome) ; aucun km propre : colonne sur la graduation 120, fin d'axe (mesuré ≈ 120,0) ; total non imprimé ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; km de fin d'axe remesuré à 118,0 (relecture du 14/12 : 38,6 px pour 10 km, trait de fin d'axe à 8 km de la graduation 110 ; le « 120 » imprimé est au-delà de la fin de l'axe)",
        "lat": 43.60446,
        "lon": 1.44424,
        "how": "stage_towns",
@@ -4217,17 +4221,17 @@
      ],
      "route_check": {
       "routed_km": 129,
-      "profile_km": 118,
-      "delta_pct": 9.3,
+      "profile_km": 116,
+      "delta_pct": 11.2,
       "tolerance_pct": 5,
-      "coverage_pct": 96,
+      "coverage_pct": 94,
       "car_legs": 0,
       "legs": 12,
-      "suspect_legs": 0,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+9,3 % à vélo, 129 km routés pour 118) : Auterive → Toulouse fait 33,5 km à vélo et 38,5 en voiture pour 28 au profil (Pinsaguel, sans km imprimé, non placé) ; l'arrivée imprimée « TOULOUSE (vélodrome) » reste au point de la ville, le vélodrome de 1955 n'étant pas localisé. Cause non établie."
+     "note": "Hors tolérance (+11,2 % à vélo, 129 km routés pour 116, l'arrivée remesurée au km 118 le 14/12) : Auterive → Toulouse fait 33,5 km à vélo et 38,5 en voiture pour 26 au profil, 28,2 à vol d'oiseau (Pinsaguel, sans km imprimé, non placé) ; l'arrivée imprimée « TOULOUSE (vélodrome) » reste au point de la ville, le vélodrome de 1955 n'étant pas localisé. Cause non établie."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_17.jpg",
@@ -4685,11 +4689,8 @@
        "label": "Gripp",
        "km": 72,
        "kind": "lieu-dit",
-       "confidence": "ok",
-       "note": "1004 m imprimés ; aucun km imprimé (mesuré ≈ 71,8) ; colonne sans nom ≈ 78,0 ; libellé imprimé « Cripp », forme réelle Gripp ; placé : hameau de Gripp, Campan (place=hamlet, Nominatim, 13/12/2026) ; 1021 m au MNT",
-       "lat": 42.9466357,
-       "lon": 0.2224018,
-       "how": "nominatim-manuel"
+       "confidence": "non-place",
+       "note": "1004 m imprimés ; aucun km imprimé (mesuré ≈ 71,8) ; colonne sans nom ≈ 78,0 ; libellé imprimé « Cripp », forme réelle Gripp ; non placé : km approché, aucun km imprimé sous la colonne (règle 4 ; relecture du 14/12 : la rangée des km passe de 62 à 85) — le placement du 13/12 avait effacé ce motif à tort"
       },
       {
        "label": "Col du Tourmalet",
@@ -4850,7 +4851,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 20,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -4949,7 +4950,7 @@
        "label": "Saint-Gein",
        "km": 61,
        "kind": "ville",
-       "note": "80 m imprimés ; km 61 sous la colonne ≈ 61,0 ; l'étiquette « 80 m. SAINT-GEIN » est décalée à droite (≈ 63) et « 95 m. » (sans nom) est juste à gauche de la même colonne : attribution du 61 incertaine ; non placé : Saint-Gein (point de la commune, Nominatim, 14/12/2026) est à 15,2 km d'Aire-sur-Adour pour 12, au-delà de la marge du test d'invariant",
+       "note": "80 m imprimés ; km 61 sous la colonne ≈ 61,0 ; l'étiquette « 80 m. SAINT-GEIN » est décalée à droite (≈ 63) et « 95 m. » (sans nom) est juste à gauche de la même colonne : attribution du 61 incertaine ; non placé : Saint-Gein (point de la commune, Nominatim, 14/12/2026) est à 15,2 km d'Aire-sur-Adour pour 12, au-delà de la marge du test d'invariant ; doute de relecture (14/12) : le « 61 » imprimé revient vraisemblablement au « 95 m. » sans nom, Saint-Gein serait à ≈ 63,3 sans km imprimé",
        "confidence": "non-place"
       },
       {
