@@ -33,6 +33,7 @@ if (typeof document !== 'undefined') {
     try {
       const d = await EF.api('/api/toit');
       document.querySelector('#toit-table tbody').innerHTML = EFToit.html(d);
+      if (!d.annees || !d.annees.length) { intro.textContent = 'Aucune édition dans le relevé.'; return; }
       const c = d.compte || {};
       intro.textContent = `${d.annees.length} éditions de ${d.annees[0].annee} à ${d.annees[d.annees.length - 1].annee} : `
         + `${c.accord || 0} en accord avec Wikipédia, ${(c['col différent'] || 0) + (c['altitude différente'] || 0)} en désaccord `

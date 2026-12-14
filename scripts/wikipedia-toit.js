@@ -16,7 +16,7 @@ const { parse } = require('node-html-parser');
 const PAGE = 'List_of_highest_points_reached_in_the_Tour_de_France';
 const API = `https://en.wikipedia.org/w/api.php?action=parse&page=${PAGE}&prop=text|revid&format=json&formatversion=2`;
 const FILE = path.join(__dirname, '..', 'pipeline', 'data', 'toit_wikipedia.json');
-const UA = 'EtapeForge/1.0 (https://github.com/Opaland/Tdf-generator)';
+const { USER_AGENT } = require('../pipeline/http');
 
 /** Lignes de la table : { year, stage, col, altitude_m }. Une ligne dont
  * l'année ou l'altitude ne se lit pas est rendue à part (jamais devinée). */
@@ -28,10 +28,10 @@ function lireTable(html) {
   const rejets = [];
   for (const tr of table.querySelectorAll('tr').slice(1)) {
     const cells = tr.querySelectorAll('th,td');
-    if (cells.length < 4) continue;
     const txt = (c) => c.text.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    if (cells.length < 4) { rejets.push(txt(tr)); continue; }
     const year = Number(txt(cells[0]));
-    const stage = txt(cells[1]);
+    const stage = txt(cells[1]).replace(/[~*^]/g, '').trim();
     const col = txt(cells[2]).replace(/[~*^]/g, '').trim();
     const m = txt(cells[3]).match(/([\d,]+)\s*m\b/);
     const altitude = m ? Number(m[1].replace(/,/g, '')) : NaN;
@@ -46,7 +46,7 @@ async function main() {
   let doc;
   if (i > 0) doc = JSON.parse(fs.readFileSync(process.argv[i + 1], 'utf8'));
   else {
-    const r = await fetch(API, { headers: { 'User-Agent': UA } });
+    const r = await fetch(API, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(60000) });
     if (!r.ok) throw new Error(`Wikipédia : HTTP ${r.status}`);
     doc = await r.json();
   }

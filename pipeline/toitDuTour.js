@@ -7,7 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { colsIndex, colKey, NO_TOUR } = require('./editionPages');
+const { colsIndex, colKey, NO_TOUR, distKm, COL_MERGE_KM } = require('./editionPages');
 
 const FILE = path.join(__dirname, 'data', 'toit_wikipedia.json');
 const KNOWN = path.join(__dirname, 'data', 'known_cols.json');
@@ -19,25 +19,39 @@ function lireJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
 
-/** Altitudes du référentiel known_cols.json, par clé de nom. */
+/** Altitudes du référentiel known_cols.json, par clé de nom : { ele, lat, lon }. */
 function altitudesConnues(known = lireJson(KNOWN) || {}) {
   const out = new Map();
   for (const [nom, v] of Object.entries(known)) {
     if (nom.startsWith('_') || !v || !Number.isFinite(v.ele)) continue;
-    out.set(colKey(nom), v.ele);
+    out.set(colKey(nom), { ele: v.ele, lat: v.lat, lon: v.lon });
   }
   return out;
+}
+
+/** Altitude du référentiel pour une fiche de col, ou null. Un homonyme
+ * (plusieurs fiches de même nom) ne la prend que si le point du référentiel
+ * est à moins de COL_MERGE_KM de la fiche : le col du Calvaire des Vosges ne
+ * prend pas l'altitude de celui des Pyrénées (relecture). */
+function altitudeReferentiel(c, connues, homonymes) {
+  const k = connues.get(colKey(c.name));
+  if (!k) return null;
+  if ((homonymes.get(colKey(c.name)) || 0) <= 1) return k.ele;
+  const proche = Number.isFinite(c.lat) && Number.isFinite(k.lat) && distKm(c.lat, c.lon, k.lat, k.lon) <= COL_MERGE_KM;
+  return proche ? k.ele : null;
 }
 
 /** Notre toit de chaque année curée : { col, col_id, altitude_m, source, etape }. */
 function toitsCures(idx = colsIndex(), connues = altitudesConnues()) {
   const par = new Map();
+  const homonymes = new Map();
+  for (const c of idx.cols) homonymes.set(colKey(c.name), (homonymes.get(colKey(c.name)) || 0) + 1);
   for (const c of idx.cols) {
     for (const p of c.passages) {
       let alt = Number.isFinite(p.altitude_m) ? p.altitude_m : null;
       let source = 'profil';
       if (alt == null) {
-        const k = connues.get(colKey(c.name));
+        const k = altitudeReferentiel(c, connues, homonymes);
         if (Number.isFinite(k)) { alt = k; source = 'référentiel'; }
       }
       if (alt == null) continue;
@@ -48,13 +62,27 @@ function toitsCures(idx = colsIndex(), connues = altitudesConnues()) {
   return par;
 }
 
-/** Même col ? Les mots de la clé du nom le plus court sont tous dans
- * l'autre (« Col de la Loze » et « Courchevel Col de la Loze ») ; « port »
- * vaut « col » dans les Pyrénées (Port de Pailhères, Col de Pailhères). */
-const mots = (v) => colKey(v).split(' ').filter((w) => w && w !== 'port');
+// Mots qui disent la nature du point, pas son nom ; « port » est un col
+// dans les Pyrénées (Port de Pailhères, Col de Pailhères).
+const GENERIQUES = new Set(['col', 'port', 'cote', 'cime', 'mont', 'montee', 'pas', 'passo', 'colle']);
+// Même sommet sous deux noms (graphie ou nom de la route), vérifié sur
+// les deux sources : même altitude imprimée.
+const ALIAS = new Map([
+  ['restefond', 'bonette'],
+  ['sestrieres', 'sestriere'],
+  ['courchevel loze', 'loze'],
+]);
+function nomPropre(v) {
+  const k = colKey(v).split(' ').filter((w) => w && !GENERIQUES.has(w)).join(' ');
+  return ALIAS.get(k) || k;
+}
+/** Même col ? Les noms propres (sans « col », « port », « cime »…) sont
+ * égaux, ou alias connus ; jamais un sous-ensemble de mots (« Col de
+ * Portet » n'est pas le « Col du Portet-d'Aspet »). */
 function memeCol(a, b) {
-  const [x, y] = [mots(a), mots(b)].sort((p, q) => p.length - q.length);
-  return x.length > 0 && x.every((w) => y.includes(w));
+  const x = nomPropre(a);
+  const y = nomPropre(b);
+  return Boolean(x) && x === y;
 }
 
 /** Frise du toit de chaque année de 1903 à la dernière édition (curée ou
@@ -64,7 +92,7 @@ function toit({ idx = colsIndex(), wiki = lireJson(FILE), connues = altitudesCon
   const nos = toitsCures(idx, connues);
   const curees = new Set(idx.years);
   const parWiki = new Map(wiki.toits.map((t) => [t.year, t]));
-  const derniere = Math.max(...idx.years, ...wiki.toits.map((t) => t.year));
+  const derniere = Math.max(PREMIERE - 1, ...idx.years, ...wiki.toits.map((t) => t.year));
   const annees = [];
   for (let y = PREMIERE; y <= derniere; y++) {
     if (NO_TOUR.includes(y)) continue;
@@ -89,4 +117,4 @@ function toit({ idx = colsIndex(), wiki = lireJson(FILE), connues = altitudesCon
   return { source: wiki.source, ecart_m: ECART_M, compte, annees };
 }
 
-module.exports = { toit, toitsCures, memeCol, altitudesConnues, ECART_M };
+module.exports = { toit, toitsCures, memeCol, nomPropre, altitudesConnues, ECART_M };

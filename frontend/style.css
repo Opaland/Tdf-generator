@@ -579,3 +579,7 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 /* « Décrire mon étape » (story 43.5) : zone de saisie sur toute la largeur. */
 #decris-section .field { display: block; }
 #decris-section textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+
+/* Toit du Tour (story 44.5) : un désaccord avec Wikipédia se voit. */
+#toit-table tr.warn td { background: var(--warn-fond); }
+#toit-table tr.warn td:last-child { color: var(--warn); font-weight: 600; }
