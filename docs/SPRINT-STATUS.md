@@ -5090,6 +5090,14 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     garde ; vérification Playwright avant/après à 1280 et 375 px ;
     relecture adverse. La partie 2 (texte rédigé par Claude, échantillon de
     10 étapes) viendra ensuite.
+    Fait : relecture par le skill `code-review` (niveau high), la branche
+    de routine ne pouvant pas lancer d'agent ; ses 9 retours sont corrigés :
+    projection au premier passage (boucle, aller-retour), montée finale
+    gardée à l'arrivée, paire de dénivelé comptée une fois, avertissement
+    « reconstitué » réservé aux étapes historiques, pente maximale masquée
+    sur un segment approximé, erreur du carnet isolée du reste de la fiche,
+    saut de zone retirée, ville sur une borne, tests de chaque garde (17,
+    chacun vérifié en faisant échouer sa garde).
 ## Epic 43 — Apport du LLM : curation assistée et éditeur en langage naturel (04/12/2026)
 
 Décision de Cédric du 04/12/2026 (« ça me va ») sur la réflexion du même jour :

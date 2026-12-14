@@ -21,8 +21,8 @@ test('découpe au sommet de chaque côte, du départ à l\'arrivée', () => {
     eles: [100, 200, 300, 250, 150, 400, 500, 300, 100],
     waypoints: [pt(0, { label: 'Aville', kind: 'start' }), pt(4, { label: 'Bourg', kind: 'via' }), pt(8, { label: 'Cité', kind: 'finish' })],
     climbs: [
-      { name: 'Côte de A', category: '4', end_km: 2, length_km: 2, avg_gradient: 10, max_gradient: 12 },
-      { name: 'Col de B', category: '3', end_km: 6, length_km: 2, avg_gradient: 8.8, max_gradient: 11 },
+      { name: 'Côte de A', category: '4', start_km: 0, end_km: 2, length_km: 2, avg_gradient: 10, max_gradient: 12 },
+      { name: 'Col de B', category: '3', start_km: 4, end_km: 6, length_km: 2, avg_gradient: 8.8, max_gradient: 11 },
     ],
   });
   const t = EFCarnet.troncons(f);
@@ -70,7 +70,77 @@ test('sans échantillons, aucun carnet', () => {
 });
 
 test('une côte au-delà de l\'arrivée ou sans sommet ne coupe pas l\'étape', () => {
-  const f = fiche({ eles: [100, 200, 300], climbs: [{ name: 'X', end_km: 9 }, { name: 'Y', end_km: null }] });
+  const f = fiche({ eles: [100, 200, 300], climbs: [{ name: 'X', start_km: 8, end_km: 9 }, { name: 'Y', start_km: 0, end_km: null }] });
+  assert.strictEqual(EFCarnet.troncons(f).length, 1);
+});
+
+test('étape en boucle : le départ se projette au début, pas sur l\'arrivée', () => {
+  // Départ et arrivée au même point ; le tracé fait 4 km vers le nord et revient.
+  // Le dernier échantillon est un peu plus près du départ imprimé que le premier.
+  const lats = [45.0003, 45.009, 45.018, 45.027, 45.036, 45.027, 45.018, 45.009, 45];
+  const samples = lats.map((lat, i) => ({ dist_m: i * 1000, lat, lon: 6, ele_smooth_m: 100 }));
+  const t = EFCarnet.troncons({ samples, climbs: [], waypoints: [
+    { lat: 45, lon: 6, label: 'Aix', kind: 'start' }, { lat: 45.036, lon: 6, label: 'Nord', kind: 'via' }, { lat: 45, lon: 6, label: 'Aix', kind: 'finish' },
+  ] });
+  assert.deepStrictEqual(t[0].villes, ['Nord']);
+});
+
+test('une montée finale reste attachée à l\'arrivée, sans tronçon de 0 km', () => {
+  for (const endKm of [3.04, 2.96]) {
+    const t = EFCarnet.troncons(fiche({ eles: [100, 200, 300, 400], climbs: [{ name: 'Station', category: '1', start_km: 1, end_km: endKm, avg_gradient: 10 }] }));
+    assert.strictEqual(t.length, 1, `end_km ${endKm}`);
+    assert.strictEqual(t[0].cote.nom, 'Station');
+  }
+});
+
+test('le dénivelé d\'une paire n\'est compté que dans un seul tronçon', () => {
+  // Échantillons tous les 1 km, sommet de côte à 1,5 km (entre deux échantillons).
+  const t = EFCarnet.troncons(fiche({ eles: [100, 200, 260, 300, 300], climbs: [{ name: 'C', start_km: 0, end_km: 1.5 }] }));
+  const total = t.reduce((n, x) => n + x.dplus_m, 0);
+  assert.strictEqual(total, 200);
+});
+
+test('un saut du tracé (zone retirée) ne compte ni distance de dénivelé ni départ à 0', () => {
+  const samples = [{ dist_m: 1400, lat: 45, lon: 6, ele_smooth_m: 100 }, { dist_m: 2400, lat: 45.009, lon: 6, ele_smooth_m: 110 },
+    { dist_m: 6400, lat: 45.045, lon: 6, ele_smooth_m: 900 }, { dist_m: 7400, lat: 45.054, lon: 6, ele_smooth_m: 905 }];
+  const t = EFCarnet.troncons({ samples, waypoints: [], climbs: [] });
+  assert.strictEqual(t[0].km_debut, 1.4);
+  assert.deepStrictEqual([t[0].dplus_m, t[0].dmoins_m], [15, 0]);
+});
+
+test('un col n\'est pas une ville traversée ; deux sommets au même km ne font qu\'une borne ; un sommet au départ n\'en est pas une', () => {
+  const t = EFCarnet.troncons(fiche({
+    eles: [100, 200, 300, 200, 100],
+    waypoints: [pt(1, { label: 'Col X', kind: 'col' }), pt(3, { label: 'Ville', kind: 'via' })],
+    climbs: [{ name: 'A', start_km: 0, end_km: 2 }, { name: 'B', start_km: 1, end_km: 2 }, { name: 'Z', start_km: 0, end_km: 0 }],
+  }));
+  assert.deepStrictEqual(t.map((x) => x.a), ['A', 'Arrivée']);
+  assert.deepStrictEqual(t.flatMap((x) => x.villes), ['Ville']);
+});
+
+test('une ville projetée sur une borne reste listée, dans le tronçon qui en part', () => {
+  const t = EFCarnet.troncons(fiche({ eles: [100, 200, 300, 200, 100], waypoints: [pt(2, { label: 'Sommet-Village', kind: 'via' })], climbs: [{ name: 'C', start_km: 0, end_km: 2 }] }));
+  assert.deepStrictEqual(t.map((x) => x.villes), [[], ['Sommet-Village']]);
+});
+
+test('une côte sur un segment approximé n\'affiche pas sa pente maximale', () => {
+  const f = fiche({ eles: [100, 200, 300, 200], climbs: [{ name: 'C', start_km: 0, end_km: 2, max_gradient: 14 }] });
+  f.track = { approx_segments: [{ fromM: 500, toM: 1500, reason: 'col contourné' }] };
+  const c = EFCarnet.troncons(f)[0].cote;
+  assert.strictEqual(c.pente_max, null);
+  assert.strictEqual(c.segment_approxime, true);
+});
+
+test('l\'avertissement « reconstitué » ne vise que les étapes historiques', () => {
+  assert.strictEqual(EFCarnet.estReconstitution({ stage: { official_distance_km: 200 }, track: { router: 'brouter' } }), true);
+  assert.strictEqual(EFCarnet.estReconstitution({ stage: { official_distance_km: 200 }, track: { router: 'trace' } }), false);
+  assert.strictEqual(EFCarnet.estReconstitution({ stage: { official_distance_km: null }, track: {} }), false);
+});
+
+test('un point de passage nul ou un échantillon nul ne fait pas planter le carnet', () => {
+  const f = fiche({ eles: [100, 200, 300] });
+  f.waypoints = [null, { lat: 'x' }];
+  f.samples.push(null);
   assert.strictEqual(EFCarnet.troncons(f).length, 1);
 });
 
@@ -101,6 +171,10 @@ test('rendu en textContent, avec l\'avertissement', () => {
   EFCarnet.render(box, EFCarnet.troncons(f), (v) => String(v).replace('.', ','));
   const tout = textes(box).join('\n');
   assert.ok(tout.includes(EFCarnet.AVERTISSEMENT));
+  const box2 = doc.createElement('div');
+  EFCarnet.render(box2, EFCarnet.troncons(f), String, { reconstitution: false });
+  assert.ok(textes(box2).join('\n').includes(EFCarnet.AVERTISSEMENT_TRACE));
+  assert.ok(!textes(box2).join('\n').includes('reconstitué'));
   assert.ok(tout.includes('<img src=x onerror=alert(1)> → Arrivée'));
   assert.ok(tout.includes('Ville & Cie'));
   assert.ok(tout.includes('+200 m / −0 m'));

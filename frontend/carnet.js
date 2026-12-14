@@ -22,20 +22,29 @@ const EFCarnet = (() => {
   /** Écart maximal (km) entre un point de passage et le tracé pour qu'il
    * compte comme traversé. */
   const ECART_MAX_KM = 2;
+  /** Saut entre deux échantillons (m) au-delà duquel le tracé est coupé (zone
+   * de confidentialité retirée de l'export) : la paire n'est pas comptée. */
+  const SAUT_M = 1000;
+  /** Une côte dont le sommet est à moins de ce seuil (km) de la fin du tracé
+   * est la montée finale de l'arrivée, pas une borne de plus. */
+  const SOMMET_ARRIVEE_KM = 0.1;
 
-  /** Points de passage projetés sur le tracé, dans l'ordre : chacun prend
-   * l'échantillon le plus proche situé après le précédent ; un point à plus
-   * de ECART_MAX_KM du tracé est écarté. */
+  /** Points de passage projetés sur le tracé, dans l'ordre : chacun prend le
+   * premier passage du tracé après le précédent (minimum local à moins de
+   * ECART_MAX_KM, la recherche s'arrête quand le tracé s'éloigne de nouveau),
+   * pas le point le plus proche de tout le reste de l'étape ; un point qui
+   * n'approche jamais le tracé à ECART_MAX_KM est écarté. */
   function projeter(waypoints, samples) {
     const out = [];
     let curseur = 0;
-    for (const w of waypoints || []) {
-      if (num(w.lat) == null || num(w.lon) == null) continue;
+    for (const w of Array.isArray(waypoints) ? waypoints : []) {
+      if (!w || num(w.lat) == null || num(w.lon) == null) continue;
       let best = -1;
       let bestD = Infinity;
       for (let i = curseur; i < samples.length; i++) {
         const d = distKm(w, samples[i]);
         if (d < bestD) { bestD = d; best = i; }
+        else if (bestD <= ECART_MAX_KM && d > bestD + ECART_MAX_KM) break;
       }
       if (best < 0 || bestD > ECART_MAX_KM) continue;
       curseur = best;
@@ -44,17 +53,21 @@ const EFCarnet = (() => {
     return out;
   }
 
-  /** Dénivelés positif et négatif (m) entre deux distances (m). Une paire
-   * d'échantillons dont l'une des altitudes manque n'est pas comptée ; si
-   * aucune paire n'a d'altitude, les deux valent null. */
-  function denivele(samples, deM, aM) {
+  /** Dénivelés positif et négatif (m) entre deux distances (m). Chaque paire
+   * d'échantillons compte dans un seul tronçon, celui de son milieu (`dernier`
+   * : le tronçon garde aussi la paire qui finit pile sur sa borne). Une paire
+   * dont une altitude manque, ou séparée par un saut (zone retirée), n'est
+   * pas comptée ; si aucune paire n'a d'altitude, les deux valent null. */
+  function denivele(samples, deM, aM, dernier = true) {
     let plus = 0;
     let moins = 0;
     let vu = false;
     for (let i = 1; i < samples.length; i++) {
       const a = samples[i - 1];
       const b = samples[i];
-      if (b.dist_m <= deM || a.dist_m >= aM) continue;
+      const mid = (a.dist_m + b.dist_m) / 2;
+      if (mid < deM || mid > aM || (!dernier && mid === aM)) continue;
+      if (b.dist_m - a.dist_m > SAUT_M) continue;
       const ea = ele(a);
       const eb = ele(b);
       if (ea == null || eb == null) continue;
@@ -64,37 +77,58 @@ const EFCarnet = (() => {
     return vu ? { plus: Math.round(plus), moins: Math.round(moins) } : { plus: null, moins: null };
   }
 
+  /** La côte recouvre-t-elle un segment approximé (interpolé en ligne droite
+   * pied → sommet) ? Même règle que EFProfile.climbApproxOverlap : sa pente
+   * maximale n'est alors pas fiable. */
+  function surApproxime(c, approx) {
+    return (Array.isArray(approx) ? approx : []).some((seg) => seg && c.start_km * 1000 <= seg.toM && c.end_km * 1000 >= seg.fromM);
+  }
+
+  function coteDe(c, approx) {
+    const douteuse = surApproxime(c, approx);
+    return {
+      nom: String(c.name || ''),
+      categorie: c.category != null ? String(c.category) : null,
+      longueur_km: num(c.length_km),
+      pente_moy: num(c.avg_gradient),
+      pente_max: douteuse ? null : num(c.max_gradient),
+      segment_approxime: douteuse,
+    };
+  }
+
   /** Tronçons de l'étape, ou [] si la fiche n'a pas d'échantillons utilisables. */
   function troncons(fiche) {
     const samples = (fiche && Array.isArray(fiche.samples) ? fiche.samples : [])
-      .filter((s) => num(s.dist_m) != null && num(s.lat) != null && num(s.lon) != null);
+      .filter((s) => s && num(s.dist_m) != null && num(s.lat) != null && num(s.lon) != null);
     if (samples.length < 2) return [];
+    const debutKm = samples[0].dist_m / 1000;
     const finKm = samples[samples.length - 1].dist_m / 1000;
+    const approx = fiche.track && fiche.track.approx_segments;
     const points = projeter(fiche.waypoints, samples);
     const depart = points.find((p) => p.kind === 'start');
     const arrivee = [...points].reverse().find((p) => p.kind === 'finish');
-    const nomDepart = (depart && depart.label) || 'Départ';
-    const nomArrivee = (arrivee && arrivee.label) || 'Arrivée';
     // Bornes : le sommet de chaque côte détectée, dans l'ordre, strictement
-    // à l'intérieur de l'étape.
+    // à l'intérieur du tracé ; une côte qui finit à l'arrivée en est la
+    // montée finale.
     const cotes = (Array.isArray(fiche.climbs) ? fiche.climbs : [])
-      .filter((c) => num(c.end_km) != null && c.end_km > 0 && c.end_km < finKm)
+      .filter((c) => c && num(c.end_km) != null && num(c.start_km) != null && c.end_km > debutKm && c.end_km <= finKm + SOMMET_ARRIVEE_KM)
       .sort((a, b) => a.end_km - b.end_km);
-    const bornes = [{ km: 0, label: nomDepart, cote: null }];
+    const bornes = [{ km: debutKm, label: (depart && depart.label) || 'Départ', cote: null }];
+    let coteArrivee = null;
     for (const c of cotes) {
+      if (finKm - c.end_km < SOMMET_ARRIVEE_KM) { coteArrivee = c; continue; }
       if (c.end_km > bornes[bornes.length - 1].km) bornes.push({ km: c.end_km, label: String(c.name || 'Sommet sans nom'), cote: c });
     }
-    bornes.push({ km: finKm, label: nomArrivee, cote: null });
+    bornes.push({ km: finKm, label: (arrivee && arrivee.label) || 'Arrivée', cote: coteArrivee });
+    const villes = points.filter((p) => p.label && !['start', 'finish', 'col', 'peak'].includes(p.kind));
     const out = [];
     for (let i = 1; i < bornes.length; i++) {
       const de = bornes[i - 1];
       const a = bornes[i];
-      const d = denivele(samples, de.km * 1000, a.km * 1000);
-      const villes = points
-        .filter((p) => p.kind !== 'start' && p.kind !== 'finish' && p.kind !== 'col' && p.kind !== 'peak')
-        .filter((p) => p.km > de.km && p.km < a.km && p.label)
-        .map((p) => p.label);
-      const c = a.cote;
+      const dernier = i === bornes.length - 1;
+      const d = denivele(samples, de.km * 1000, a.km * 1000, dernier);
+      // Une ville projetée pile sur une borne appartient au tronçon qui en part.
+      const ici = villes.filter((p) => p.km >= de.km && (p.km < a.km || dernier)).map((p) => p.label);
       out.push({
         de: de.label,
         a: a.label,
@@ -103,32 +137,36 @@ const EFCarnet = (() => {
         distance_km: Math.round((a.km - de.km) * 10) / 10,
         dplus_m: d.plus,
         dmoins_m: d.moins,
-        cote: c
-          ? {
-            nom: String(c.name || ''),
-            categorie: c.category != null ? String(c.category) : null,
-            longueur_km: num(c.length_km),
-            pente_moy: num(c.avg_gradient),
-            pente_max: num(c.max_gradient),
-          }
-          : null,
-        villes: [...new Set(villes)],
+        cote: a.cote ? coteDe(a.cote, approx) : null,
+        villes: [...new Set(ici)],
       });
     }
     return out;
   }
 
+  // Une étape historique reconstituée (distance officielle connue, tracé
+  // routé et non trace importée) n'a pas le même avertissement qu'une trace
+  // enregistrée ou une étape dessinée dans l'éditeur (story 41.11s).
   const AVERTISSEMENT = 'Itinéraire reconstitué à partir des villes traversées : les routes de l\'époque ont pu changer, '
     + 'et rien ici ne renseigne sur l\'état actuel des routes, la circulation ni les commerces. '
     + 'Vérifiez votre itinéraire avant de rouler.';
+  const AVERTISSEMENT_TRACE = 'Tronçons calculés sur le tracé de cette étape ; rien ici ne renseigne sur l\'état actuel des routes, '
+    + 'la circulation ni les commerces. Vérifiez votre itinéraire avant de rouler.';
+
+  /** Le carnet est-il celui d'une étape historique reconstituée ? */
+  function estReconstitution(fiche) {
+    const st = (fiche && fiche.stage) || {};
+    const trace = fiche && fiche.track && fiche.track.router === 'trace';
+    return !trace && num(st.official_distance_km) != null;
+  }
 
   /** Rend le carnet dans `box` (élément DOM), en textContent seulement. */
-  function render(box, liste, fmt = (v) => String(v)) {
+  function render(box, liste, fmt = (v) => String(v), { reconstitution = true } = {}) {
     box.textContent = '';
     const doc = box.ownerDocument;
     const avert = doc.createElement('p');
     avert.className = 'meta-line';
-    avert.textContent = AVERTISSEMENT;
+    avert.textContent = reconstitution ? AVERTISSEMENT : AVERTISSEMENT_TRACE;
     box.appendChild(avert);
     const table = doc.createElement('table');
     table.className = 'stats aligne carnet';
@@ -145,16 +183,18 @@ const EFCarnet = (() => {
     const tbody = doc.createElement('tbody');
     for (const t of liste) {
       const tr = doc.createElement('tr');
+      const c = t.cote;
       const cellules = [
         `${t.de} → ${t.a}`,
         `${fmt(t.km_debut)} → ${fmt(t.km_fin)}`,
         `${fmt(t.distance_km)} km`,
         t.dplus_m == null ? 'altitude inconnue' : `+${t.dplus_m} m / −${t.dmoins_m} m`,
-        t.cote
-          ? [t.cote.nom, t.cote.categorie ? `cat. ${t.cote.categorie}` : null,
-            t.cote.longueur_km != null ? `${fmt(t.cote.longueur_km)} km` : null,
-            t.cote.pente_moy != null ? `${fmt(t.cote.pente_moy)} % de moyenne` : null,
-            t.cote.pente_max != null ? `${fmt(t.cote.pente_max)} % au plus` : null].filter(Boolean).join(' · ')
+        c
+          ? [c.nom, c.categorie ? `cat. ${c.categorie}` : null,
+            c.longueur_km != null ? `${fmt(c.longueur_km)} km` : null,
+            c.pente_moy != null ? `${fmt(c.pente_moy)} % de moyenne` : null,
+            c.pente_max != null ? `${fmt(c.pente_max)} % au plus` : null,
+            c.segment_approxime ? 'segment approximé, pente maximale non fiable' : null].filter(Boolean).join(' · ')
           : '—',
         t.villes.length ? t.villes.join(', ') : '—',
       ];
@@ -175,7 +215,7 @@ const EFCarnet = (() => {
     box.appendChild(wrap);
   }
 
-  return { troncons, render, projeter, denivele, AVERTISSEMENT, ECART_MAX_KM };
+  return { troncons, render, projeter, denivele, estReconstitution, AVERTISSEMENT, AVERTISSEMENT_TRACE, ECART_MAX_KM };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = EFCarnet;

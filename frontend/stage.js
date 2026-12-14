@@ -478,10 +478,18 @@ function renderFiche() {
 
   // Carnet de route (story 41.11t, issue #685) : tronçons entre les sommets.
   const carnetSec = document.getElementById('carnet-section');
+  // Une erreur du carnet ne doit pas arrêter le reste de la fiche.
   if (carnetSec && typeof EFCarnet !== 'undefined') {
-    const troncons = EFCarnet.troncons(FULL);
-    carnetSec.hidden = !troncons.length;
-    if (troncons.length) EFCarnet.render(document.getElementById('carnet'), troncons, (v) => EF.dec(v));
+    try {
+      const troncons = EFCarnet.troncons(FULL);
+      carnetSec.hidden = !troncons.length;
+      if (troncons.length) {
+        EFCarnet.render(document.getElementById('carnet'), troncons, (v) => EF.dec(v), { reconstitution: EFCarnet.estReconstitution(FULL) });
+      }
+    } catch (e) {
+      carnetSec.hidden = true;
+      console.warn('carnet de route', e);
+    }
   }
 
   // Côte par côte.
