@@ -333,7 +333,8 @@
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Lignes droites plus longues que le profil (règle 11) : Oneux → Hiermont 9,2 km à vol d'oiseau pour 8 (9,6 en voiture) ; Hiermont → Auxi-le-Château 5,1 km à vol d'oiseau pour 4 (5,6 en voiture) ; Vacquerie-le-Boucq → Frévent 5,4 km à vol d'oiseau pour 3 (6,4 en voiture) ; points de commune, km non relus au zoom : écart de la source ou de position, non tranché (#850)."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_03.jpg",
@@ -494,7 +495,7 @@
        "label": "Frontière belge",
        "km": 103,
        "kind": "lieu-dit",
-       "note": "151 m imprimés ; frontière France / Belgique (limite NORD",
+       "note": "151 m imprimés ; frontière France / Belgique (limite NORD ; non placé : frontière France / Belgique sans lieu nommé ; le poste frontière de 1955 n'est pas situé",
        "confidence": "non-place"
       },
       {
@@ -548,8 +549,11 @@
        "label": "Saint-Symphorien",
        "km": 135,
        "kind": "ville",
-       "note": "45 m imprimés",
-       "confidence": "non-place"
+       "note": "45 m imprimés ; placé : point de la commune (Nominatim, 13/12/2026) : 8,8 km de Jemappes pour 10, 6,4 de Bray pour 6",
+       "confidence": "ok",
+       "lat": 50.4366253,
+       "lon": 4.012574,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Bray",
@@ -636,11 +640,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Saint-Laurent",
+       "label": "Sart-Saint-Laurent",
        "km": 194,
        "kind": "ville",
-       "note": "210 m imprimés ; « 140 » (sans nom) imprimé vers le km 197, sans km",
-       "confidence": "non-place"
+       "note": "210 m imprimés ; « 140 » (sans nom) imprimé vers le km 197, sans km ; libellé imprimé « SAINT-LAURENT », lieu Sart-Saint-Laurent ; placé : Sart-Saint-Laurent, point de la commune (Nominatim, 14/12/2026) : 9,6 km de Tamines pour 11, 2,9 de Buzet pour 6",
+       "confidence": "ok",
+       "lat": 50.4027187,
+       "lon": 4.7411668,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Buzet",
@@ -680,18 +687,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 221.7,
+      "routed_km": 222.1,
       "profile_km": 209,
-      "delta_pct": 6.1,
+      "delta_pct": 6.3,
       "tolerance_pct": 5,
       "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Forest (km 3) est à 6,5 km à vol d'oiseau du point de Roubaix ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Hors tolérance (+6,1 % à vélo, 221,7 km routés pour 209, contrôle du 13/12 après le placement de Genly et de Bray ; +2,3 % avant) : Lesquin → Douai fait 30,4 km routés pour 26 au profil (Fretin, Faumont et Roches non placés) ; cause non établie, à reprendre (#850)."
+     "note": "Départ vraisemblablement fictif : Forest (km 3) est à 6,5 km à vol d'oiseau du point de Roubaix ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Hors tolérance (+6,3 % à vélo, 222,1 km routés pour 209, contrôle du 14/12 après le placement de Genly, Bray, Saint-Symphorien et Sart-Saint-Laurent ; +2,3 % avant) : Lesquin → Douai fait 30,4 km routés pour 26 au profil (Fretin, Faumont et Roches non placés) ; cause non établie, à reprendre (#850)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_04.jpg",
@@ -1084,7 +1091,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+24,7 % à vélo, 272,4 km routés pour 218,5, contrôle du 13/12 ; 272,0 km en voiture sur les mêmes points avant le retrait de Wierde : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont tous plus longs que le profil : Harsin → Champlon 20,2 km routés (15,9 en voiture) pour 11, Pessoux → Sinsin 10,4 (7,2) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8, alors que Champlon → Tenneville fait 2,8 pour 6 : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie."
+     "note": "Hors tolérance (+24,7 % à vélo, 272,4 km routés pour 218,5, contrôle du 13/12 ; 272,0 km en voiture sur les mêmes points avant le retrait de Wierde : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont tous plus longs que le profil : Harsin → Champlon 20,2 km routés (15,9 en voiture) pour 11, Pessoux → Sinsin 10,4 (7,2) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8, alors que Champlon → Tenneville fait 2,8 pour 6 : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 (7,2 en voiture) ; point de commune, km non relu au zoom : écart de la source ou de position, non tranché (#850)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_05.jpg",
@@ -1265,7 +1272,7 @@
        "label": "Bertrichamp",
        "km": 113,
        "kind": "ville",
-       "note": "280 m imprimés ; imprimé « BERTRICHAMP »",
+       "note": "280 m imprimés ; imprimé « BERTRICHAMP » ; non placé : la requête « Bertrichamp, Meurthe-et-Moselle » n'a rien renvoyé (Nominatim, 14/12/2026) : à refaire",
        "confidence": "non-place"
       },
       {
@@ -1422,7 +1429,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Metz → Corny-sur-Moselle 12,7 km à vol d'oiseau pour 12 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12)."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_06.jpg",
@@ -1451,7 +1459,7 @@
        "label": "Croisem. C.D. 18 b.-R.N. 422",
        "km": 13,
        "kind": "lieu-dit",
-       "note": "204 m imprimés ; imprimé « Croisem. C.D.18 b.-R.N.422 » (croisement), route imprimée comme un point",
+       "note": "204 m imprimés ; imprimé « Croisem. C.D.18 b.-R.N.422 » (croisement), route imprimée comme un point ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -1760,7 +1768,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Sainte-Croix-en-Plaine (km 6) est à 8,0 km à vol d'oiseau du point de Colmar ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Départ vraisemblablement fictif : Sainte-Croix-en-Plaine (km 6) est à 8,0 km à vol d'oiseau du point de Colmar ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil (règle 11) : Bachenbulach → Bassersdorf 9,2 km à vol d'oiseau pour 8 (12,8 en voiture) ; Dubendorf → Zurich 5,2 km à vol d'oiseau pour 4 (6,8 en voiture) ; points de commune, km non relus au zoom : écart de la source ou de position, non tranché (#850)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_07.jpg",
@@ -1947,7 +1955,7 @@
        "label": "Bümpliz",
        "km": 128,
        "kind": "ville",
-       "note": "565 m imprimés ; imprimé « BUMPLIZ » (Bümpliz) ; exposant peu lisible (128ᵏ ou 128⁵) ; libellé lu « Bumpliz » à la transcription, forme réelle Bümpliz (lettre mal imprimée ou mal lue ; relecture du 13/12)",
+       "note": "565 m imprimés ; imprimé « BUMPLIZ » (Bümpliz) ; exposant peu lisible (128ᵏ ou 128⁵) ; libellé lu « Bumpliz » à la transcription, forme réelle Bümpliz (lettre mal imprimée ou mal lue ; relecture du 13/12) ; non placé : Bümpliz (point du quartier, Nominatim, 14/12/2026) est à 13,4 km de Worb pour 10 au profil, au-delà de la marge du test d'invariant",
        "confidence": "non-place"
       },
       {
@@ -2308,7 +2316,7 @@
        "label": "Carref. R.N. 6-R.N. 525",
        "km": 133,
        "kind": "lieu-dit",
-       "note": "300 m imprimés ; imprimé « Carref. R.N.6-R.N.525 », route imprimée comme un point",
+       "note": "300 m imprimés ; imprimé « Carref. R.N.6-R.N.525 », route imprimée comme un point ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -2586,7 +2594,7 @@
        "label": "Le Moulin",
        "km": 169.4,
        "kind": "lieu-dit",
-       "note": "1251 m imprimés ; imprimé « 169,4 »",
+       "note": "1251 m imprimés ; imprimé « 169,4 » ; non placé : les lieux « Le Moulin » des Alpes-Maritimes (Nominatim, 14/12/2026) sont loin des voisins ou trop bas (Rigaud : 527 m au MNT pour 1 251 imprimés)",
        "confidence": "non-place"
       },
       {
@@ -2638,7 +2646,7 @@
        "label": "Montée du Cap d'Ail",
        "km": 255,
        "kind": "côte",
-       "note": "188 m imprimés ; altitude imprimée « 18 8 » (188 peu lisible)",
+       "note": "188 m imprimés ; altitude imprimée « 18 8 » (188 peu lisible) ; non placé : « montée » sans lieu précis ; aucun objet OSM de ce nom (recherche bornée du 13/12), le point de la commune de Cap-d'Ail ne situe pas la cote de 188 m",
        "confidence": "non-place"
       },
       {
@@ -2674,7 +2682,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+12,9 % à vélo, 301,4 km routés pour 267) : Pont de la Mescla → Nice fait 74,4 km à vélo pour 31,1 au profil, BRouter évitant la route de la vallée du Var (Touët-sur-Var → Nice : 57,0 km en voiture pour 50,4, règle 20) ; Nice → La Turbie fait 15,0 km pour 27,1, la « Montée du Cap d'Ail » (km 255, non placée) faisant passer le tracé réel par le bord de mer."
+     "note": "Départ : Briançon → Prelles 7,0 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Hors tolérance (+12,9 % à vélo, 301,4 km routés pour 267) : Pont de la Mescla → Nice fait 74,4 km à vélo pour 31,1 au profil, BRouter évitant la route de la vallée du Var (Touët-sur-Var → Nice : 57,0 km en voiture pour 50,4, règle 20) ; Nice → La Turbie fait 15,0 km pour 27,1, la « Montée du Cap d'Ail » (km 255, non placée) faisant passer le tracé réel par le bord de mer. Ligne droite plus longue que le profil (règle 11) : La Roche-de-Rame → Saint-Crépin 5,2 km à vol d'oiseau pour 4 (5,8 en voiture) ; point de commune, km non relu au zoom : écart de la source ou de position, non tranché (#850)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_10.jpg",
@@ -2752,14 +2760,14 @@
        "label": "Les Thermes de Mandelieu",
        "km": 61,
        "kind": "lieu-dit",
-       "note": "15 m imprimés ; imprimé « LES THERMES DE MANDELIEU »",
+       "note": "15 m imprimés ; imprimé « LES THERMES DE MANDELIEU » ; non placé : le lieu « Les Thermes » n'est pas situé ; seul le point de la commune de Mandelieu-la-Napoule répond (Nominatim, 14/12/2026), et un centre de commune n'est pas le lieu imprimé (règle 6)",
        "confidence": "non-place"
       },
       {
        "label": "Col de l'Esterel",
        "km": 75,
        "kind": "col",
-       "note": "314 m imprimés ; 3e cat. ; imprimé « COL DE L'ESTEREL » ; limite Alpes-Maritimes / Var",
+       "note": "314 m imprimés ; 3e cat. ; imprimé « COL DE L'ESTEREL » ; limite Alpes-Maritimes / Var ; non placé : aucun « col de l'Estérel » dans OSM (Nominatim, 14/12/2026) ; le col du Testanier, autre nom, n'est pas retenu sans source",
        "confidence": "non-place"
       },
       {
@@ -2950,21 +2958,21 @@
        "label": "R.N. 8-R.N. 113",
        "km": 8,
        "kind": "lieu-dit",
-       "note": "146 m imprimés ; route imprimée comme un point",
+       "note": "146 m imprimés ; route imprimée comme un point ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
        "label": "L'Assassin",
        "km": 14,
        "kind": "lieu-dit",
-       "note": "289 m imprimés ; km 18 imprimé sous une colonne sans nom (2e bosse)",
+       "note": "289 m imprimés ; km 18 imprimé sous une colonne sans nom (2e bosse) ; non placé : seul le « Souterrain de l'Assassin » (tunnel) porte ce nom dans OSM, à 15,2 km de Marseille pour 14 au profil ; un tunnel se mesure aux portails (règle 14), non fait",
        "confidence": "non-place"
       },
       {
        "label": "C.D. 55",
        "km": 29,
        "kind": "lieu-dit",
-       "note": "4 m imprimés ; route imprimée comme un point ; km 33 imprimé sous une colonne sans nom (bosse)",
+       "note": "4 m imprimés ; route imprimée comme un point ; km 33 imprimé sous une colonne sans nom (bosse) ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -3055,14 +3063,14 @@
        "label": "Pré-Saint-Michel",
        "km": 151,
        "kind": "lieu-dit",
-       "note": "1171 m imprimés ; imprimé « 1.171 m. / PRE-SAINT-MICHEL » (deux lignes)",
+       "note": "1171 m imprimés ; imprimé « 1.171 m. / PRE-SAINT-MICHEL » (deux lignes) ; non placé : aucun lieu « Pré-Saint-Michel » dans OSM près de Malaucène (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
        "label": "Chapelle-D-Pizud",
        "km": 157,
        "kind": "lieu-dit",
-       "note": "700 m imprimés ; imprimé « CHAPELLE-D-PIZUD » (lecture du nom incertaine)",
+       "note": "700 m imprimés ; imprimé « CHAPELLE-D-PIZUD » (lecture du nom incertaine) ; non placé : lecture du nom incertaine (« CHAPELLE-D-PIZUD »), aucun lieu de ce nom (recherche bornée du 13/12) ; à relire au zoom (règle 23)",
        "confidence": "non-place"
       },
       {
@@ -3122,7 +3130,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+6,8 % à vélo, 140,9 km routés pour 132, 67 % de l'étape mesurée, Mont Ventoux placé au sommet de la route) : Malaucène → Le Pontet fait 39,0 km routés (39,2 en voiture) pour 31 au profil ; Carpentras (2e passage) et Monteux, existants, sortent de la marge du test d'invariant et restent non placés (voir ces points) : km 179, 184 et 193 confirmés à l'image (audit Mireille), la source compte court de Carpentras à Avignon."
+     "note": "Hors tolérance (+6,8 % à vélo, 140,9 km routés pour 132, 67 % de l'étape mesurée, Mont Ventoux placé au sommet de la route) : Malaucène → Le Pontet fait 39,0 km routés (39,2 en voiture) pour 31 au profil ; Carpentras (2e passage) et Monteux, existants, sortent de la marge du test d'invariant et restent non placés (voir ces points) : km 179, 184 et 193 confirmés à l'image (audit Mireille), la source compte court de Carpentras à Avignon. Ligne droite plus longue que le profil (règle 11) : Le Pontet → Avignon 4,6 km à vol d'oiseau pour 3 (6,4 en voiture) ; km 193 et 196 relus à l'image (audit Mireille du 13/12) : écart de la source ou de position du Pontet, non tranché (#850)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_12.jpg",
@@ -3266,7 +3274,7 @@
        "label": "Col de Montjardin",
        "km": 166,
        "kind": "col",
-       "note": "1050 m imprimés ; imprimé « COL DE MONJARDIN » ; limite Gard / Aveyron vers le km 169",
+       "note": "1050 m imprimés ; imprimé « COL DE MONJARDIN » ; limite Gard / Aveyron vers le km 169 ; non placé : seul le hameau de Montjardin répond (933 m au MNT pour 1 050 imprimés, au pied du col) ; le col n'est pas dans OSM (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -3384,14 +3392,14 @@
        "label": "Lasparets",
        "km": 17,
        "kind": "lieu-dit",
-       "note": "620 m imprimés",
+       "note": "620 m imprimés ; non placé : aucun lieu « Lasparets » dans OSM (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
        "label": "La Baraque",
        "km": 22,
        "kind": "lieu-dit",
-       "note": "820 m imprimés",
+       "note": "820 m imprimés ; non placé : requête « La Baraque » refusée par Nominatim (code 629, 14/12) : à refaire",
        "confidence": "non-place"
       },
       {
@@ -3475,7 +3483,7 @@
        "label": "La Rotonde",
        "km": 93,
        "kind": "lieu-dit",
-       "note": "557 m imprimés",
+       "note": "557 m imprimés ; non placé : aucun lieu « La Rotonde » dans OSM près d'Espalion (recherche bornée du 13/12 : un chemin et un restaurant seulement)",
        "confidence": "non-place"
       },
       {
@@ -3615,7 +3623,7 @@
        "label": "Foncouverte",
        "km": 199,
        "kind": "lieu-dit",
-       "note": "362 m imprimés",
+       "note": "362 m imprimés ; non placé : aucun lieu « Foncouverte » dans OSM (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -3641,7 +3649,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Dans la tolérance (+0,5 %) par compensation (règle 24) : Cassagnes → Bégon 6,5 km routés pour 3 et Bégon → Réquista 15,7 pour 9 sont trop longs, Réquista → Saint-Jean-Delnous 4,2 pour 13 trop court (le profil fait un détour non nommé). Saint-Saturnin-de-Lenne remplace l'homonyme de Lozère pris par le géocodeur."
+     "note": "Départ : Millau → Aguessac 6,3 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25), point de la commune, mairie non retrouvée par Nominatim le 13/12. Dans la tolérance (+0,5 %) par compensation (règle 24) : Cassagnes → Bégon 6,5 km routés pour 3 et Bégon → Réquista 15,7 pour 9 sont trop longs, Réquista → Saint-Jean-Delnous 4,2 pour 13 trop court (le profil fait un détour non nommé). Saint-Saturnin-de-Lenne remplace l'homonyme de Lozère pris par le géocodeur."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_14.jpg",
@@ -3677,7 +3685,7 @@
        "label": "Col de Lafontasse",
        "km": 57,
        "kind": "col",
-       "note": "674 m imprimés ; 3e cat. (cercle lu « 3·G ») ; imprimé « 674 m. / COL DE LAFONTASSE » (deux lignes)",
+       "note": "674 m imprimés ; 3e cat. (cercle lu « 3·G ») ; imprimé « 674 m. / COL DE LAFONTASSE » (deux lignes) ; non placé : aucun col « de Lafontasse » ou « de la Fontasse » dans OSM (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -3987,7 +3995,7 @@
        "label": "Col des 7 Frères",
        "km": 133,
        "kind": "col",
-       "note": "1280 m imprimés ; imprimé « 1.280 m. / COL DES 7 FRERES » (deux lignes) ; limite Aude / Ariège vers le km 134,7 ; km 137 imprimé sous une colonne sans nom",
+       "note": "1280 m imprimés ; imprimé « 1.280 m. / COL DES 7 FRERES » (deux lignes) ; limite Aude / Ariège vers le km 134,7 ; km 137 imprimé sous une colonne sans nom ; non placé : seul un chemin « du Col des 7 Frères » répond (Nominatim, 13/12), le col lui-même n'est pas dans OSM",
        "confidence": "non-place"
       },
       {
@@ -4175,7 +4183,7 @@
        "label": "Pinsaguel",
        "km": 106,
        "kind": "ville",
-       "note": "150 m imprimés ; libellé lu « Pinsacuel » à la transcription, forme réelle Pinsaguel (lettre mal imprimée ou mal lue ; relecture du 13/12)",
+       "note": "150 m imprimés ; libellé lu « Pinsacuel » à la transcription, forme réelle Pinsaguel (lettre mal imprimée ou mal lue ; relecture du 13/12) ; non placé : Pinsaguel (point de la commune, Nominatim, 14/12/2026) est à 18,9 km d'Auterive pour 14 au profil, au-delà de la marge du test d'invariant",
        "confidence": "non-place"
       },
       {
@@ -4281,7 +4289,7 @@
        "label": "Mona",
        "km": 45,
        "kind": "lieu-dit",
-       "note": "230 m imprimés ; imprimé « MONA »",
+       "note": "230 m imprimés ; imprimé « MONA » ; non placé : ni Monès (12,2 km de Lombez pour 5) ni le lieu-dit Le Mona de Beaufort (14,8 pour 5) ne tiennent dans la marge du test d'invariant (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -4335,7 +4343,7 @@
        "label": "Carrefour D. 24 - N. 17",
        "km": 109,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour D. 24 - N. 17 » ; trait coudé jusqu'à la colonne ≈ 109,3 ; colonne sans nom ≈ 110,1",
+       "note": "imprimé « Carrefour D. 24 - N. 17 » ; trait coudé jusqu'à la colonne ≈ 109,3 ; colonne sans nom ≈ 110,1 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -4504,7 +4512,7 @@
        "label": "Col de Bouchet",
        "km": 235,
        "kind": "col",
-       "note": "698 m imprimés ; pas de catégorie imprimée",
+       "note": "698 m imprimés ; pas de catégorie imprimée ; non placé : aucun « col de Bouchet » dans OSM (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -4842,7 +4850,7 @@
        "label": "Lahitte",
        "km": 9,
        "kind": "lieu-dit",
-       "note": "180 m imprimés ; colonne mesurée ≈ 9,8",
+       "note": "180 m imprimés ; colonne mesurée ≈ 9,8 ; non placé : le lieu-dit Lahitte de Buros (Nominatim, 14/12/2026, 247 m au MNT pour 180) est à 8,0 km de Navailles-Angos pour 5, à la limite de la marge : non retenu sans autre preuve",
        "confidence": "non-place"
       },
       {
@@ -4876,7 +4884,7 @@
        "label": "La Longuette",
        "km": 25,
        "kind": "lieu-dit",
-       "note": "imprimé « LA LONCUETTE » (G lu ou imprimé C) ; aucune altitude imprimée ; colonne ≈ 24,3",
+       "note": "imprimé « LA LONCUETTE » (G lu ou imprimé C) ; aucune altitude imprimée ; colonne ≈ 24,3 ; non placé : aucun lieu « La Longuette » dans OSM (Nominatim, 14/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -4917,7 +4925,7 @@
        "label": "Saint-Gein",
        "km": 61,
        "kind": "ville",
-       "note": "80 m imprimés ; km 61 sous la colonne ≈ 61,0 ; l'étiquette « 80 m. SAINT-GEIN » est décalée à droite (≈ 63) et « 95 m. » (sans nom) est juste à gauche de la même colonne : attribution du 61 incertaine",
+       "note": "80 m imprimés ; km 61 sous la colonne ≈ 61,0 ; l'étiquette « 80 m. SAINT-GEIN » est décalée à droite (≈ 63) et « 95 m. » (sans nom) est juste à gauche de la même colonne : attribution du 61 incertaine ; non placé : Saint-Gein (point de la commune, Nominatim, 14/12/2026) est à 15,2 km d'Aire-sur-Adour pour 12, au-delà de la marge du test d'invariant",
        "confidence": "non-place"
       },
       {
@@ -4934,7 +4942,7 @@
        "label": "Pillé-l'Ardit",
        "km": 78,
        "kind": "lieu-dit",
-       "note": "92 m imprimés ; imprimé « PILLE-L'ARDIT »",
+       "note": "92 m imprimés ; imprimé « PILLE-L'ARDIT » ; non placé : seule une « route de Pillelardit » répond (Nominatim, 14/12/2026), pas de lieu de ce nom",
        "confidence": "non-place"
       },
       {
@@ -5094,7 +5102,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Ligne droite plus longue que le profil (règle 11) : Astis → Boueilho 11,1 km à vol d'oiseau pour 10 (14,1 en voiture) ; Boueilho à sa mairie, km non relu au zoom : écart de la source ou de position, non tranché (#850)."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_20.jpg",
@@ -5413,7 +5422,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+9,3 % à vélo, 267,7 km routés pour 245) : Les Églisottes → Chalais fait 25,7 km routés (23,3 en voiture) pour 18, Libourne → Les Billaux 5,3 (5,9) pour 3 ; à vélo comme en voiture, la source compte court entre ces villes. Cause non établie."
+     "note": "Départ : Bordeaux → Les 4-Pavillons 5,8 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Hors tolérance (+9,3 % à vélo, 267,7 km routés pour 245) : Les Églisottes → Chalais fait 25,7 km routés (23,3 en voiture) pour 18, Libourne → Les Billaux 5,3 (5,9) pour 3 ; à vélo comme en voiture, la source compte court entre ces villes. Cause non établie. Ligne droite plus longue que le profil (règle 11) : Aigre → Tusson 6,3 km à vol d'oiseau pour 5 (7 en voiture) ; point de commune, km non relu au zoom : écart de la source ou de position, non tranché (#850)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_21.jpg",
@@ -5506,7 +5515,7 @@
        "label": "Carrefour N. 10 - D. 17",
        "km": 57,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour N. 10 - D. 17 » ; aucune altitude imprimée ; trait ≈ 57,2",
+       "note": "imprimé « Carrefour N. 10 - D. 17 » ; aucune altitude imprimée ; trait ≈ 57,2 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -5539,7 +5548,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contre-la-montre. Hors tolérance (+5,1 % à vélo, 64,1 km routés pour 61, 89 % de l'étape mesurée) : Montbazon → Tours fait 12,3 km routés (14,3 en voiture) pour 11 ; La Celle-Saint-Avant et Port-de-Piles non placés. Écart de quelques km, cause non établie."
+     "note": "Départ : Châtellerault → Ingrandes 6,7 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25), point de la commune, mairie non retrouvée par Nominatim le 13/12. Contre-la-montre. Hors tolérance (+5,1 % à vélo, 64,1 km routés pour 61, 89 % de l'étape mesurée) : Montbazon → Tours fait 12,3 km routés (14,3 en voiture) pour 11 ; La Celle-Saint-Avant et Port-de-Piles non placés. Écart de quelques km, cause non établie."
     },
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_22.jpg",
@@ -5558,7 +5567,7 @@
        "label": "Carrefour D 76 / N 10",
        "km": 9,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREF. D 76/N 10 » ; aucune altitude imprimée",
+       "note": "imprimé « CARREF. D 76/N 10 » ; aucune altitude imprimée ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -5592,7 +5601,7 @@
        "label": "Carrefour D 71 / N 10",
        "km": 36,
        "kind": "lieu-dit",
-       "note": "118 m imprimés ; imprimé « CARREF. D 71/N 10 »",
+       "note": "118 m imprimés ; imprimé « CARREF. D 71/N 10 » ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -5642,7 +5651,7 @@
        "label": "Carrefour D 136 / N 10",
        "km": 77,
        "kind": "lieu-dit",
-       "note": "136 m imprimés ; imprimé « CARREF. D 136/N 10 » ; limite Loir-et-Cher / Eure-et-Loir ≈ 78,6",
+       "note": "136 m imprimés ; imprimé « CARREF. D 136/N 10 » ; limite Loir-et-Cher / Eure-et-Loir ≈ 78,6 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -5730,7 +5739,7 @@
        "label": "Carrefour N 106 / N 306",
        "km": 152,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREF. N 106/N 306 » ; aucune altitude imprimée",
+       "note": "imprimé « CARREF. N 106/N 306 » ; aucune altitude imprimée ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -5812,11 +5821,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Courcelles",
+       "label": "Courcelle-sur-Yvette",
        "km": 204,
        "kind": "lieu-dit",
-       "note": "73 m imprimés ; imprimé « COURCELLES »",
-       "confidence": "non-place"
+       "note": "73 m imprimés ; imprimé « COURCELLES » ; libellé imprimé « COURCELLES », lieu Courcelle-sur-Yvette ; placé : hameau de Courcelle-sur-Yvette, Gif-sur-Yvette (place=hamlet, Nominatim, 14/12/2026), 78 m au MNT pour 73 imprimés",
+       "confidence": "ok",
+       "lat": 48.6995516,
+       "lon": 2.1031332,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Le Christ de Saclay",
@@ -5864,17 +5876,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 217.1,
+      "routed_km": 219,
       "profile_km": 214,
-      "delta_pct": 1.5,
+      "delta_pct": 2.4,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 19,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Tours → Monnaie 14,2 km à vol d'oiseau pour 14 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12)."
     },
     "1a": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_01.jpg",
@@ -5970,7 +5983,7 @@
        "label": "R.N. 25 - C.D. 55",
        "km": 91,
        "kind": "lieu-dit",
-       "note": "75 m imprimés ; route imprimée comme un point : « R.N. 25 » et « C.D. 55 » sur une seule colonne, au-dessus de « 75 m. » ; « 103 m. » (sans nom) au km 95",
+       "note": "75 m imprimés ; route imprimée comme un point : « R.N. 25 » et « C.D. 55 » sur une seule colonne, au-dessus de « 75 m. » ; « 103 m. » (sans nom) au km 95 ; non placé : carrefour numéroté de 1955, pas encore cherché au croisement des routes (BD TOPO, règle 21) ; les numéros ont pu changer depuis (réforme de 1972)",
        "confidence": "non-place"
       },
       {
@@ -5996,7 +6009,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ imprimé « LE HAVRE (La Brègue) » : Montivilliers (km 5) est à 8,4 km à vol d'oiseau du point du Havre ; le km 0 réel est hors du centre, au lieu imprimé La Brègue, non situé (règle 25) ; ce premier tronçon n'est pas contrôlé."
+     "note": "Départ imprimé « LE HAVRE (La Brègue) » : Montivilliers (km 5) est à 8,4 km à vol d'oiseau du point du Havre ; le km 0 réel est hors du centre, au lieu imprimé La Brègue, non situé (règle 25) ; ce premier tronçon n'est pas contrôlé. Ligne droite plus longue que le profil (règle 11) : Goderville → Épreville 6,8 km à vol d'oiseau pour 4 (7,2 en voiture) ; point de commune, km relu à l'image par l'audit Mireille du 13/12 : écart de la source ou de position, non tranché (#850)."
     }
    }
   },
