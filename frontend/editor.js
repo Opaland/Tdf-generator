@@ -11,12 +11,26 @@ let editingId = null; // id de l'étape en cours de modification (mode édition)
 // lieux à éviter, gardées jusqu'à la génération pour le bilan.
 let decrisCibles = null;
 
+/** État final d'une génération lancée (POST …/generate répond 202) : sonde
+ * l'étape jusqu'à « done » ou « error », 10 minutes au plus. */
+async function attendreGeneration(id, { pasMs = 1500, maxMs = 600000 } = {}) {
+  const fin = Date.now() + maxMs;
+  for (;;) {
+    const full = await EF.api(`/api/stages/${id}`);
+    if (full.stage.state === 'done' || full.stage.state === 'error') return full;
+    if (Date.now() > fin) throw new Error('génération trop longue : ouvrir l\'étape plus tard');
+    await new Promise((r) => setTimeout(r, pasMs));
+  }
+}
+
 /** « Décris ton étape » (story 43.5, issue #760) : zone affichée seulement
  * si Claude est disponible dans cet éditeur local ; remplit le nom et les
  * points de passage (libellés seulement, géocodés à la génération). */
 async function initDecris() {
   const section = document.getElementById('decris-section');
-  if (!section || window.EF_STATIC) return;
+  // En mode édition, la description remplacerait l'étape ouverte et ses
+  // points sourcés : la zone ne sert qu'à créer une étape (relecture).
+  if (!section || window.EF_STATIC || editingId) return;
   let etat;
   try { etat = await EF.api('/api/claude/decris'); } catch { return; }
   if (!etat || !etat.disponible) return;
@@ -325,7 +339,14 @@ async function generate() {
     // « Décris ton étape » (story 43.5) : le bilan des contraintes avant
     // d'ouvrir la fiche, calculé sur les chiffres du générateur.
     if (decrisCibles && typeof EFDecris !== 'undefined') {
-      const full = await EF.api(`/api/stages/${id}`);
+      // Plus de doublon si l'on régénère depuis le bilan : l'étape existe.
+      editingId = id;
+      loadStages();
+      // La génération tourne en arrière-plan (202) : attendre son état final
+      // avant le bilan, comme la fiche d'étape (relecture).
+      msg.textContent = 'Génération en cours…';
+      const full = await attendreGeneration(id);
+      if (full.stage.state !== 'done') throw new Error(`génération en échec : ${full.stage.error || 'erreur inconnue'}`);
       EFDecris.renderBilan(document.getElementById('decris-bilan'), EFDecris.bilan(decrisCibles, full));
       const lien = document.createElement('a');
       lien.className = 'btn';

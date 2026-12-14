@@ -27,10 +27,13 @@ const EFDecris = (() => {
     if (cible != null) {
       if (gen == null) out.push({ critere: 'distance', statut: 'non vérifié', detail: `cible ${fr(cible)} km, étape sans distance générée` });
       else {
-        const ecart = Math.round(((gen - cible) / cible) * 1000) / 10;
+        // Comparaison sur l'écart exact, comme pipeline/checks.js ; l'arrondi
+        // ne sert qu'à l'affichage.
+        const exact = ((gen - cible) / cible) * 100;
+        const ecart = Math.round(exact * 10) / 10;
         out.push({
           critere: 'distance',
-          statut: Math.abs(ecart) <= TOLERANCE_PCT ? 'tenu' : 'non tenu',
+          statut: Math.abs(exact) <= TOLERANCE_PCT ? 'tenu' : 'non tenu',
           detail: `${fr(gen)} km générés pour ${fr(cible)} km demandés (${ecart > 0 ? '+' : ''}${fr(ecart)} %, tolérance ${TOLERANCE_PCT} %)`,
         });
       }
@@ -43,9 +46,12 @@ const EFDecris = (() => {
     }
     const wps = Array.isArray(full && full.waypoints) ? full.waypoints : [];
     for (const col of (cibles && Array.isArray(cibles.cols) ? cibles.cols : [])) {
-      const w = wps.find((x) => x && plie(x.label) === plie(col));
+      // Libellé égal, ou contenu dans le libellé choisi à l'autocomplétion
+      // (« Col du Galibier » dans « Col du Galibier, Valloire »).
+      const c = plie(col);
+      const w = wps.find((x) => x && plie(x.label) && (plie(x.label) === c || plie(x.label).includes(c)));
       const place = w && num(w.lat) != null && num(w.lon) != null;
-      out.push({ critere: 'col', statut: place ? 'tenu' : 'non tenu', detail: place ? `${col} : point de passage placé` : `${col} : introuvable ou absent de l'étape` });
+      out.push({ critere: 'col', statut: place ? 'tenu' : 'non tenu', detail: place ? `${col} : point de passage placé (le passage du tracé au sommet n'est pas vérifié ici)` : `${col} : introuvable ou absent de l'étape` });
     }
     for (const lieu of (cibles && Array.isArray(cibles.eviter) ? cibles.eviter : [])) {
       out.push({ critere: 'à éviter', statut: 'non vérifié', detail: `${lieu} : non pris en compte par le générateur` });

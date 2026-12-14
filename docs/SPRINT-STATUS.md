@@ -5176,6 +5176,15 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   `textContent` ; dix demandes types rejouées en test avec le double
   fauxClaude ; vérification Playwright avant/après sur l'éditeur (1280 et
   375 px) ; relecture adverse.
+  Fait : relecture par le skill `code-review` (niveau high), la branche de
+  routine ne pouvant pas lancer d'agent ; ses 6 retours sont corrigés :
+  bilan calculé après la fin de la génération (202 puis sondage de
+  l'état), plus de doublon à la régénération, zone absente en mode
+  édition, écart exact comparé à la tolérance, col reconnu après
+  l'autocomplétion, `decris.js` non publié sur le site public. Playwright
+  sur la démo hors ligne (route Claude simulée) : zone cachée sans Claude,
+  remplie puis bilan après génération à 1280 px, aucune erreur, pas de
+  débordement à 375 px.
 
 ## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
 

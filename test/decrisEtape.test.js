@@ -83,6 +83,11 @@ test('bilan : distance, dénivelé, cols et lieux à éviter, sur les chiffres d
   // Bornes de la tolérance : 5 % tient, 5,1 % non (écart négatif aussi).
   const d = (gen) => EFDecris.bilan({ distance_km: 100 }, { stage: { generated_distance_km: gen } })[0].statut;
   assert.deepStrictEqual([d(105), d(105.1), d(95), d(94.9)], ['tenu', 'non tenu', 'tenu', 'non tenu']);
+  // Écart exact, pas arrondi : 105,04 km pour 100 n'est pas « tenu » (checks.js).
+  assert.strictEqual(d(105.04), 'non tenu');
+  // Libellé choisi à l'autocomplétion : le col reste reconnu.
+  const auto = EFDecris.bilan({ cols: ['Col du Galibier'] }, { stage: {}, waypoints: [{ label: 'Col du Galibier, Valloire', lat: 45, lon: 6 }] });
+  assert.strictEqual(auto[0].statut, 'tenu');
   // Chiffres absents : « non vérifié », jamais un 0 supposé (règle 10).
   assert.deepStrictEqual(EFDecris.bilan({ distance_km: 100, denivele_max_m: 0 }, { stage: {} }).map((l) => l.statut), ['non vérifié', 'non vérifié']);
   assert.deepStrictEqual(EFDecris.bilan({ distance_km: null, denivele_max_m: null, cols: [], eviter: [] }, full), []);
@@ -162,4 +167,10 @@ test('éditeur : zone cachée par défaut, decris.js chargé avant editor.js, te
   assert.ok(!/innerHTML/.test(bloc), 'aucun innerHTML dans la zone « décris ton étape »');
   const src = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'decris.js'), 'utf8');
   assert.ok(!/innerHTML/.test(src));
+  // Bilan après la fin de la génération (POST …/generate répond 202), sans
+  // doublon à la régénération, et zone absente en mode édition.
+  const gen = js.slice(js.indexOf('async function generate'), js.indexOf('/** Mode édition'));
+  assert.ok(gen.indexOf('attendreGeneration(id)') > -1 && gen.indexOf('attendreGeneration(id)') < gen.indexOf('EFDecris.bilan'));
+  assert.ok(gen.indexOf('editingId = id;') > -1 && gen.indexOf('editingId = id;') < gen.indexOf('attendreGeneration(id)'));
+  assert.match(bloc, /window\.EF_STATIC \|\| editingId\) return;/);
 });
