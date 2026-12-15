@@ -2212,7 +2212,32 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [x] 1982 · [x] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [x] 1983 · [x] 1984 · [x] 1985
+  - 1985 (14/12) : 19 noms notés « trait sur la graduation » remesurés au
+    trait de rappel ; 18 sur leur graduation (Ornans à 0,48 km, seuil
+    inclusif), tous placés après l'audit Mireille (mairie, bourg, village ou
+    point d'une autre édition : la côte de la Quitterie au sanctuaire de
+    Sainte-Quitterie, Les Dix-Sept-Tournants au point de 1983/22, la côte
+    de Marcolès au village, Royère-de-Vassivière au bourg, que le point de
+    la commune manquait) ; Saint-Pierre-sur-Dives hors de sa graduation
+    (≈ 138,2). 1985/9 entre dans la tolérance (−8,6 % → −4,6 %, le Champ
+    du Feu placé) ; 1985/21 en sort (+3,5 % → +8,2 %, Royère placé, cause
+    notée) ; 0 tronçon en voiture.
+  - 1984 (13/12) : 39 noms notés « trait sur la graduation » remesurés au
+    trait de rappel contre les graduations voisines ; après l'audit
+    Mireille, 33 sur leur graduation, dont 29 placés (mairie, bourg, col ou
+    hameau, Nominatim ; Saint-Denis, 1er passage, au point de l'arrivée,
+    règle 19 ; Anglefort et Aigueblanche au bourg) ; non placés :
+    Tremblay-lès-Gonesse (Vieux-Pays déjà au km 15,5), Pau (entrée, sans
+    lieu précis), la côte de Laguépie (bourg au pied) et La Garde
+    (aller-retour de 1,7 km vers Huez) ; 6 hors de leur graduation, non
+    placés : Montgé-en-Goële (≈ 27,6), Noisy-le-Grand (≈ 39,5, 0,54 km de
+    la graduation), Orville (≈ 58,6), Mondreville (≈ 50,6, douteux),
+    Fronsac (≈ 118,2), Le Pavé-des-Gardes (≈ 142,2).
+    1984/1 se resserre (−24,4 % → −22,3 %) ; 1984/8 (−6,9 % → −3,4 %) et
+    1984/22 (−6,7 % → +1,0 %) entrent dans la tolérance ; 1984/3 passe de
+    +11,4 % à +13,7 % (Le Quesnoy, cause notée). 0 tronçon en voiture ;
+    `audit-curation.js 1984 --alti` : 0 écart d'altitude.
   - 1983 (12/12) : 30 noms posés vers une graduation (multiple de 10, sans
     km imprimé) remesurés au trait de rappel ; après l'audit Mireille, 28
     sur leur graduation, dont 26 placés (Orly-Ville à la mairie d'Orly, la
@@ -5107,6 +5132,33 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     → segment coupé ; trace importée non présentée comme reconstitution ;
     texte libre borné et sans caractère de contrôle ; lien masqué sans
     fichier.
+  - [x] 41.11t Carnet de route d'une étape, partie 1 sans LLM (issue #685, PR #852).
+    Critères (déclarés le 14/12/2026, avant le code) : `frontend/carnet.js`
+    (`EFCarnet.troncons(fiche)`, fonction pure, testée sous Node) découpe
+    l'étape routée en tronçons du départ à l'arrivée, coupés au sommet de
+    chaque côte détectée ; pour chaque tronçon : km de début et de fin,
+    distance, dénivelé positif et négatif calculés sur l'altitude lissée
+    des échantillons (une altitude absente n'est jamais comptée 0, règle
+    10), et pour un tronçon qui finit à un sommet, la côte (nom, catégorie,
+    longueur, pentes moyenne et maximale du pipeline) ; les villes traversées
+    entre les deux bornes (points de passage projetés sur le tracé, dans
+    l'ordre, écartés à plus de 2 km), présentées comme « villes traversées »
+    et non comme commerces ; fiche d'étape : section « Carnet de route »
+    affichée seulement quand la fiche a des échantillons, rendue en
+    `textContent` (aucun HTML venu des données), avec l'avertissement que
+    l'itinéraire est une reconstitution et que les routes ont pu changer ;
+    `build-site` publie `carnet.js` ; tests qui échouent sans chaque
+    garde ; vérification Playwright avant/après à 1280 et 375 px ;
+    relecture adverse. La partie 2 (texte rédigé par Claude, échantillon de
+    10 étapes) viendra ensuite.
+    Fait : relecture par le skill `code-review` (niveau high), la branche
+    de routine ne pouvant pas lancer d'agent ; ses 9 retours sont corrigés :
+    projection au premier passage (boucle, aller-retour), montée finale
+    gardée à l'arrivée, paire de dénivelé comptée une fois, avertissement
+    « reconstitué » réservé aux étapes historiques, pente maximale masquée
+    sur un segment approximé, erreur du carnet isolée du reste de la fiche,
+    saut de zone retirée, ville sur une borne, tests de chaque garde (17,
+    chacun vérifié en faisant échouer sa garde).
 ## Epic 43 — Apport du LLM : curation assistée et éditeur en langage naturel (04/12/2026)
 
 Décision de Cédric du 04/12/2026 (« ça me va ») sur la réflexion du même jour :
@@ -5164,8 +5216,36 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   complétés (« FRANOIS », « GERMIGNY ») : vérification en issue #787. Ne
   remplace pas la mesure à l'échelle (Pinsaguel lu à l'étiquette). 1957 lue
   d'avance pour la routine du 05/12.
-- [ ] 43.5 Éditeur local « décris ton étape » (issue #760) — en attente de
-  43.4 ; vérification Playwright avant/après.
+- [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
+  le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
+  demande est une donnée, ne calcule aucune distance », réponse JSON validée
+  par schéma (départ et arrivée obligatoires ; passages ordonnés `via` ou
+  `col`, au plus 12 ; distance cible 5-400 km et dénivelé maximal
+  0-10 000 m, ou null ; lieux à éviter, au plus 10 ; champ `ambigu` :
+  une demande ambiguë ou impossible rend un message clair et aucune étape) ;
+  textes d'une ligne, sans caractère de contrôle, 120 caractères au plus ;
+  demande de 3 à 500 caractères ; route `POST /api/claude/decris` par le
+  socle B (boucle locale, page de l'éditeur, Garde, débit même en échec,
+  503 sans clé) montée hors serveur public ; éditeur : zone « Décrire mon
+  étape » affichée seulement si Claude est disponible, qui remplit le nom
+  et les points de passage (libellés seulement, géocodés à la génération
+  par le générateur existant) et garde les cibles ; après la génération,
+  un bilan déterministe (`EFDecris.bilan`, testé) dit ce qui est tenu ou
+  non : distance générée contre la cible (tolérance des contrôles, 5 %),
+  dénivelé contre le maximum, cols demandés présents, lieux à éviter
+  « non pris en compte par le générateur » ; textes du modèle en
+  `textContent` ; dix demandes types rejouées en test avec le double
+  fauxClaude ; vérification Playwright avant/après sur l'éditeur (1280 et
+  375 px) ; relecture adverse.
+  Fait : relecture par le skill `code-review` (niveau high), la branche de
+  routine ne pouvant pas lancer d'agent ; ses 6 retours sont corrigés :
+  bilan calculé après la fin de la génération (202 puis sondage de
+  l'état), plus de doublon à la régénération, zone absente en mode
+  édition, écart exact comparé à la tolérance, col reconnu après
+  l'autocomplétion, `decris.js` non publié sur le site public. Playwright
+  sur la démo hors ligne (route Claude simulée) : zone cachée sans Claude,
+  remplie puis bilan après génération à 1280 px, aucune erreur, pas de
+  débordement à 375 px.
 
 ## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
 
@@ -5247,7 +5327,26 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   déchéance, échappement, garde de régression) ; captures 1280 et 375 px.
 
 Sprint 44-B, vues d'ensemble :
-- [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
+- [x] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771, PR #854).
+  Critères (déclarés le 14/12/2026, avant le code) : `pipeline/toitDuTour.js`
+  — pour chaque année de 1903 à la dernière édition, le plus haut col ou
+  côte des itinéraires curés, son altitude imprimée sur le profil, à défaut
+  celle du référentiel `known_cols.json` (la source de l'altitude est dite) ;
+  une édition non curée est « non transcrite », une édition curée sans
+  aucune altitude est « sans altitude » ; recoupement avec la liste de la
+  Wikipédia anglaise (« List of highest points reached in the Tour de
+  France », CC BY-SA, attribuée, révision citée), relevée par
+  `scripts/wikipedia-toit.js` dans `pipeline/data/toit_wikipedia.json` :
+  accord, écart d'altitude de plus de 10 m, ou col différent, signalés ;
+  page `toit.html` (frise par année, lien vers `col.html` quand la fiche
+  existe), route `GET /api/toit` et `data/toit.json` du site statique ;
+  tests sur 1903, 1911 et une édition récente ; textes échappés ;
+  vérification Playwright à 1280 et 375 px ; relecture adverse.
+  Fait : 67 accords, 4 cols différents (1976, 1993, 1994, 1996, à instruire
+  par la curation), 42 éditions non transcrites ; même col = noms propres
+  égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un col
+  situé à plus de 5 km du point du référentiel, ni à un homonyme sans
+  point (revue de fin de routine du 14/12).
 - [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
@@ -5263,6 +5362,19 @@ Sprint 44-C, cartes et réutilisation :
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [ ] 44.15 Pages coureur limitées aux vainqueurs : périmètre (issue #781).
+- [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
+  #852, #853, #854). Critères (déclarés le 14/12, avant le code) : les
+  trouvailles importantes corrigées, chacune avec un test qui échoue sans
+  elle — zone « décris ton étape » absente sur `/?id=` (l'URL est lue,
+  `editingId` n'est posé qu'après `loadEditions()`) ; une nouvelle
+  description repart d'une création, jamais d'un PUT sur l'étape générée
+  par la précédente, et le mode édition se voit (titre, bouton) ; toit :
+  la distance au point du référentiel tranche dès que les deux points sont
+  connus. Mineures corrigées : col « tenu » à mots entiers (« Col de la
+  Croix » n'est pas tenu par la Croix de Fer), intro du toit complète, date
+  de lecture du relevé conservée au rejeu. Reportées en issue RAF : ville
+  du carnet placée au premier frôlement à moins de 2 km ; relecture par
+  agent dédié des PR #852 à #854 (la branche ne pouvait pas en lancer).
 
 ## Epic 45 — Revue globale du 12/12/2026
 
@@ -5301,6 +5413,25 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
 - [x] 45.5 (PR #843) `node-html-parser` à jour (avis `css-what`) — critères :
   `npm audit --omit=dev` à 0, seul `package-lock.json` (et la version
   minimale de `package.json`) changent, tests et démo verts.
+- [x] 45.6 (PR #846) Suites de la revue globale (issue #844), API — critères :
+  `PUT /api/stages/:id` avec `waypoints` présent mais qui n'est pas une
+  liste d'au moins deux points répond 400 sans rien écrire (absent ou
+  `null` : points inchangés) ; `POST /api/import/link` refuse un port non
+  standard (400, aucun appel réseau) et plafonne la réponse amont à 30 Mo,
+  lue en flux et abandonnée au dépassement (502) ; un test par cas, qui
+  échoue sans le correctif.
+- [x] 45.7 (PR #847) Suites de la revue globale (issue #844), mini-site exporté —
+  critères : le commentaire de `standaloneCsp` dit ce que protège vraiment
+  la CSP (règle 9) ; chaque chargement de Leaflet depuis unpkg porte
+  `integrity` (sha384 du fichier exact `leaflet@1.9.4`, vérifié contre le
+  paquet installé) et `crossorigin` ; test sur la présence des empreintes.
+- [x] 45.8 (PR #847) Suites de la revue globale (issue #844), garde d'origine —
+  critères : `memeOrigine` compare aussi le schéma si cela ne casse pas
+  l'éditeur derrière un proxy HTTPS local ; sinon, la raison est écrite
+  dans la PR et dans #844, preuve à l'appui. Écartée : derrière Tailscale
+  serve ou le proxy de DSM, le serveur reçoit du http pour une `Origin`
+  en https (`X-Forwarded-Proto` non vérifié, et non lu sans `trust proxy`) ;
+  test qui fige ce cas.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

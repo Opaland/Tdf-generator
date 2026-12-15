@@ -257,6 +257,7 @@ module.exports = function register(app) {
   // place. Liste blanche d'hôtes stricte : un lien saisi par l'utilisateur ne doit
   // jamais permettre au serveur d'aller sonder une adresse interne (SSRF).
   const ALLOWED_IMPORT_LINK_HOSTS = [/(^|\.)sports-tracker\.com$/i];
+  const IMPORT_LINK_MAX_BYTES = 30 * 1024 * 1024;
 
   app.post('/api/import/link', wrap(async (req, res) => {
     const url = requireString(req.body?.url, 'url');
@@ -267,12 +268,19 @@ module.exports = function register(app) {
       throw httpError(400, 'URL invalide');
     }
     if (parsed.protocol !== 'https:') throw httpError(400, 'Seules les URL https:// sont acceptées');
-    const allowed = (u) => u.protocol === 'https:' && ALLOWED_IMPORT_LINK_HOSTS.some((re) => re.test(u.hostname));
+    // Port par défaut seulement (443) : `https://a.sports-tracker.com:22/`
+    // passait la liste blanche et finissait en 500 « fetch failed » (#844).
+    // Vaut aussi pour chaque redirection.
+    const allowed = (u) => u.protocol === 'https:' && u.port === '' && ALLOWED_IMPORT_LINK_HOSTS.some((re) => re.test(u.hostname));
+    if (parsed.protocol === 'https:' && parsed.port !== '') {
+      throw httpError(400, `Port non autorisé pour l'import par lien (${parsed.port}) : seul le port https par défaut est accepté.`);
+    }
     if (!allowed(parsed)) {
       throw httpError(400, `Domaine non autorisé pour l'import par lien (${parsed.hostname}). Domaines acceptés : sports-tracker.com (export Suunto).`);
     }
     // Chaque redirection est revérifiée contre la même liste blanche.
-    const text = await httpText(url, { retries: 1, allowRedirect: allowed });
+    // Réponse amont plafonnée comme les imports directs (30 Mo, server.js).
+    const text = await httpText(url, { retries: 1, allowRedirect: allowed, maxBytes: IMPORT_LINK_MAX_BYTES });
     const { points, name } = parseGpx(text);
     if (points.length < 2) {
       throw httpError(400, "Le lien n'a pas renvoyé un GPX exploitable — vérifie que l'export choisi (dans Suunto/Sports-Tracker) est bien au format GPX.");

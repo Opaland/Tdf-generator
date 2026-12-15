@@ -27,6 +27,11 @@ licence, distincte du code qui les traite.
   `scripts/geocode-itineraries.js`.
 - **`pipeline/fixtures/*.html`** : extraits capturés de pages Wikipédia,
   utilisés uniquement pour les tests hors-ligne (1903, 2025, 2026).
+- **`pipeline/data/toit_wikipedia.json`** : toit (col, altitude, étape) de
+  chaque édition, relevé de la page « List of highest points reached in the
+  Tour de France » de la Wikipédia anglaise (CC BY-SA 4.0, contributeurs de
+  Wikipédia ; révision citée dans le fichier et sur `toit.html`), par
+  `scripts/wikipedia-toit.js`.
 - Toute réutilisation de ces données spécifiques (pas le code qui les lit)
   doit respecter les termes de la licence
   [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) — attribution
@@ -136,7 +141,7 @@ issue #653).
 | | Licence | Redistribué par ce dépôt ? |
 |---|---|---|
 | Code (`backend/`, `pipeline/`, `frontend/`, `scripts/`, `test/`) | MIT | Oui |
-| `pipeline/data/historic_routes.json`, `pipeline/fixtures/*.html` | CC BY-SA (Wikipédia) | Oui — respecter CC BY-SA pour ce contenu précis |
+| `pipeline/data/historic_routes.json`, `pipeline/data/toit_wikipedia.json`, `pipeline/fixtures/*.html` | CC BY-SA (Wikipédia) | Oui — respecter CC BY-SA pour ce contenu précis |
 | `pipeline/data/stage_towns.json` | CC BY-SA (Wikipédia) pour les villes et étapes ; coordonnées © IGN/Géoplateforme et © OpenStreetMap contributors (ODbL) | Oui — respecter CC BY-SA et l'attribution ODbL ; portée exacte des obligations ODbL pour ces coordonnées : à confirmer |
 | `pipeline/data/stage_itineraries.json` | Faits (lieux, km) transcrits des profils du Dico du Tour, source citée par étape ; coordonnées © IGN/Géoplateforme et © OpenStreetMap contributors (ODbL) | Oui pour les faits cités ; statut d'une compilation de faits tirée d'un site tiers : à confirmer — attribution ODbL pour les coordonnées |
 | Réponses géocodage/routage/altimétrie (mises en cache) | Propriété de chaque fournisseur, voir leurs CGU | Non dans le dépôt (cache local chez l'utilisateur) ; **oui** dans la démo GitHub Pages quand elle est générée en ligne (voir ci-dessus) |

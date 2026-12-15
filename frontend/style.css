@@ -356,6 +356,9 @@ table.stats tfoot td { font-weight: 700; background: var(--ligne-total); }
    n'étaient plus alignés à droite avec les nombres). */
 table.stats { font-variant-numeric: tabular-nums; }
 table.stats.aligne th, table.stats.aligne td { text-align: left; }
+/* Carnet de route (story 41.11t) : tableau non triable, nombres sur une ligne. */
+table.stats.carnet th { cursor: auto; }
+table.stats.carnet td:nth-child(2), table.stats.carnet td:nth-child(3), table.stats.carnet td:nth-child(4) { white-space: nowrap; }
 /* Colonne numérique : classe .num posée sur l'en-tête dans le HTML, recopiée
    sur chaque cellule par EF.labelCells (issue #706 : une règle par tableau
    en nth-child, à retoucher à chaque colonne ajoutée). .txt : texte, à gauche. */
@@ -573,3 +576,10 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .frise-corps { border-left: 3px solid var(--jaune); padding-left: 12px; }
 .frise-titre { font-size: var(--fs-lg); margin: 0 0 4px; }
 .frise-corps p { margin: 0 0 4px; }
+/* « Décrire mon étape » (story 43.5) : zone de saisie sur toute la largeur. */
+#decris-section .field { display: block; }
+#decris-section textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+
+/* Toit du Tour (story 44.5) : un désaccord avec Wikipédia se voit. */
+#toit-table tr.warn td { background: var(--warn-fond); }
+#toit-table tr.warn td:last-child { color: var(--warn); font-weight: 600; }

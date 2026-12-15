@@ -16,6 +16,10 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # Leaflet est figé à 1.9.4 : les mini-sites exportés le chargent depuis
+      # unpkg avec son empreinte SRI (backend/exports.js, #844) ; une montée
+      # de version se fait à la main, empreintes recalculées.
+      - dependency-name: "leaflet"
 
   - package-ecosystem: "github-actions"
     directory: "/"

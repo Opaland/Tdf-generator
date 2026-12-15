@@ -163,7 +163,16 @@ module.exports = function register(app) {
     const stage_order = optionalNumber(body.stage_order, 'stage_order');
     // Waypoints validés AVANT toute écriture, et le tout en une transaction :
     // un waypoint invalide renvoyait 400 après avoir déjà renommé l'étape.
-    const waypoints = Array.isArray(body.waypoints) && body.waypoints.length >= 2 ? parseWaypoints(body.waypoints) : null;
+    // Absents (ou null) : l'étape garde ses points. Présents mais pas une
+    // liste d'au moins deux points : 400 — un PUT invalide répondait 200 sans
+    // rien écrire (relecture adverse de la revue globale du 12/12/2026, #844).
+    let waypoints = null;
+    if (body.waypoints !== undefined && body.waypoints !== null) {
+      if (!Array.isArray(body.waypoints) || body.waypoints.length < 2) {
+        throw httpError(400, 'waypoints : une liste d\'au moins 2 points est attendue');
+      }
+      waypoints = parseWaypoints(body.waypoints);
+    }
     db.transaction(() => {
       db.prepare(
         `UPDATE stages SET name = COALESCE(?, name), date = COALESCE(?, date),

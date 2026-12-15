@@ -19,7 +19,7 @@ const GUARD = path.join(dir, 'garde-reseau.js');
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 const PRIVATE_PAGES = ['editeur.html', 'traces.html', 'login.html', 'diag.html'];
-const PRIVATE_SCRIPTS = ['editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js'];
+const PRIVATE_SCRIPTS = ['editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js'];
 
 before(() => {
   const env = { ...process.env, ETAPEFORGE_DATA_DIR: path.join(dir, 'data'), ETAPEFORGE_OFFLINE: '1', ETAPEFORGE_DIST_DIR: DIST };

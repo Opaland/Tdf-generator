@@ -162,6 +162,15 @@ entrée : on la marque « absorbée par … ».
    l'e2e de toutes les PR est passé au rouge, docs comprises. Tout
    `newContext` de l'e2e pose le même `page.route` hors réseau que la
    boucle principale.
+33. **Un test qui lit le texte d'un garde ne prouve pas quand il s'exécute**
+   (14/12/2026). La zone « décris ton étape » (#853) devait se cacher en
+   mode édition. Le garde testait `editingId`, mais cette variable n'est
+   posée qu'après un `await` plus loin dans le démarrage, si bien que la
+   zone s'affichait sur `/?id=`. Le test cherchait le garde dans la source
+   et passait. La revue de fin de routine l'a trouvé, et Playwright l'a
+   reproduit. Un garde qui dépend d'un état du démarrage se vérifie dans le
+   navigateur, sur l'URL réelle, ou lit la source de cet état (ici
+   l'URL), jamais une variable posée plus tard.
 
 ## Données et curation (renvois)
 
