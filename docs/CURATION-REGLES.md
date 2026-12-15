@@ -187,7 +187,12 @@ dans la même PR que son correctif.
 11. `node scripts/check-itineraries.js --write --legs <année>` (ou
     `<année>/<étape>`). **Chaque tronçon suspect est trié avant la PR** :
     corrigé, ou justifié par une note. Une ligne droite plus longue que le
-    profil (+1 km) est toujours une erreur, de km ou de position.
+    profil (+1 km) est toujours une erreur, de km ou de position. Un
+    tronçon routé nettement plus court que le profil se trie aussi :
+    `audit-curation.js` ne le signale pas, il faut lire la sortie de
+    `--legs` (huit tronçons courts sans note en 1955, trouvés au
+    quatrième audit Mireille, dont La Chaussée placée à une halte
+    ferroviaire au lieu du hameau sur la route).
     Avant d'écrire « km imprimé en limite de commune » ou « mairie
     essayée sans gain », relire le chiffre contre la colonne voisine et
     l'ancre de `stage_towns.json` contre le nom imprimé : en 1983/10 toute
@@ -280,7 +285,11 @@ dans la même PR que son correctif.
 15. **Commune nouvelle : le village, pas la commune fusionnée.** Le centre
     de Salignac-Eyvigues tombait vers Eyvigues, 3,8 km du village de
     Salignac nommé par le profil (1987/12, aller-retour de 5 km) ;
-    Beynac-et-Cazenac, Aime-la-Plagne, Asasp-Arros : même piège.
+    Beynac-et-Cazenac, Aime-la-Plagne, Asasp-Arros : même piège. La
+    mairie d'une commune fusionnée aussi : celle de
+    Boueilh-Boueilho-Lasque est à Boueilh, 2,1 km du hameau de Boueilho
+    nommé par le profil (1955/19) ; la règle 17 ne s'applique qu'au lieu
+    nommé.
 16. **Trier sur un passage BRouter, pas sur le repli voiture.** Un BRouter
     auto-hébergé (`ETAPEFORGE_BROUTER=http://127.0.0.1:17777/brouter`,
     tuiles `segments4` de brouter.de, profil `fastbike` de la même
@@ -427,7 +436,14 @@ dans la même PR que son correctif.
     deux numéros) : une nationale de 1973 porte souvent aujourd'hui le
     numéro départemental (réforme de 1972) ; le dire dans la note, et
     garder le carrefour non placé quand aucun croisement des deux
-    numéros n'existe plus.
+    numéros n'existe plus. Les nationales déclassées en 2006 ont pris un
+    numéro à préfixe : 8xx, 9xx, 10xx (N 6 → D 1006, N 117 → D 817,
+    N 134 → D 834, N 644 → D 944) ou un suffixe (D 106.4). Comparer les
+    seuls chiffres, ou « 9 » + numéro, a fait écrire « n'existe plus »
+    pour trois carrefours de 1955 qui existaient (8/133, 19/20, 22/152,
+    audit Mireille du 14/12/2026) : chercher par la géométrie, toutes
+    routes numérotées croisant celle dont on est sûr, et noter le numéro
+    actuel comme déduit.
     **Une recherche bornée a trois issues, le motif dit laquelle** :
     requête échouée (refus 429 ou 629 de Nominatim, délai : à refaire,
     jamais « aucun lieu ») ; lieu du nom existant mais incompatible avec

@@ -217,6 +217,16 @@ entrée : on la marque « absorbée par … ».
     lieu introuvable), jamais un motif de la règle 4 ; après coup, chercher
     les points placés dont la note dit encore « aucun km imprimé » sans
     « km de la graduation ».
+35. **Un « n'existe plus » écrit d'après un filtre de script hérite de ses
+    trous** (15/12/2026). Mon script de carrefours (BD TOPO) n'acceptait
+    pour une nationale de 1955 que le même numéro ou « 9 » + numéro. Il a
+    fait écrire « le carrefour n'existe plus » pour 8/133, 19/20 et 22/152,
+    dont les routes portent aujourd'hui D 1006, D 834, D 944 ou D 106.4,
+    et placer 17/109 au mauvais croisement (D 17 au lieu de D 817).
+    L'audit Mireille l'a trouvé en listant toutes les routes numérotées au
+    point attendu. Avant d'écrire qu'un lieu n'existe plus, interroger
+    sans filtre de numéro autour de la position attendue et lire ce qui
+    s'y croise.
 
 ## Enchaînement de la routine
 
