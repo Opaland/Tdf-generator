@@ -1091,7 +1091,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+24,9 % à vélo, 272,9 km routés pour 218,5, contrôle du 14/12, Champlon à la Barrière de Champlon sur la N 4 et Wierde retiré ; 270,6 km en voiture sur les points du 14/12 : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont presque tous plus longs que le profil : Harsin → Champlon 18,4 km routés pour 11, Pessoux → Sinsin 10,4 (7,2 en voiture) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8 ; les km imprimés de la Belgique ont été relus à l'image (audit Mireille du 13/12, km 16 à 72) : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 ; mairie d'Uckange essayée le 14/12 (règle 17), pas de mairie belge dans OSM pour Pessoux et Sinsin (Nominatim, 14/12), km non relus au zoom : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Hors tolérance (+24,9 % à vélo, 273,0 km routés pour 218,5, contrôle du 14/12, Champlon à la Barrière de Champlon sur la N 4 et Wierde retiré ; 270,6 km en voiture sur les points du 14/12 : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont presque tous plus longs que le profil : Harsin → Champlon 18,4 km routés pour 11, Pessoux → Sinsin 10,4 (7,2 en voiture) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8 ; les km imprimés de la Belgique ont été relus à l'image (audit Mireille du 13/12, km 16 à 72) : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 ; mairies de Thionville (Géoplateforme, index des lieux, à 40 m du point) et d'Uckange essayées (règle 17), km 198 et 203 imprimés, colonnes relus au zoom ×4 le 15/12 (≈ 198,3 et 202,8) : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_05.jpg",
@@ -1221,7 +1221,7 @@
        "label": "Vitrimont",
        "km": 80,
        "kind": "ville",
-       "note": "262 m imprimés ; aucun km imprimé (mesuré ≈ 79,2) ; km de la graduation : trait de rappel mesuré sur la graduation 80 (relecture au zoom ×12 du 14/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : mairie (Géoplateforme, index des lieux, 14/12/2026), 274 m au MNT",
+       "note": "262 m imprimés ; aucun km imprimé ; km de la graduation : trait de rappel mesuré sur la graduation 80 (relecture au zoom ×12 du 14/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : mairie (Géoplateforme, index des lieux, 14/12/2026), 274 m au MNT",
        "lat": 48.600217,
        "lon": 6.439959,
        "how": "nominatim-manuel"
@@ -1230,11 +1230,11 @@
        "label": "Moncel",
        "km": 86,
        "kind": "ville",
-       "note": "220 m imprimés",
-       "lat": 48.5745,
-       "lon": 6.5296,
-       "how": "nominatim",
-       "confidence": "ambigu"
+       "note": "220 m imprimés ; Moncel-lès-Lunéville ; placé : mairie (amenity=townhall, Nominatim, 15/12/2026), à 70 m du point du géocodeur",
+       "lat": 48.57399,
+       "lon": 6.53014,
+       "how": "nominatim-manuel",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Clément",
@@ -1301,7 +1301,7 @@
        "label": "Senones",
        "km": 130,
        "kind": "ville",
-       "note": "340 m imprimés ; aucun km imprimé (mesuré ≈ 129,2) ; « 461 » (sans nom) imprimé au km 137 ; km de la graduation : trait de rappel mesuré sur la graduation 130 (relecture au zoom ×12 du 14/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : mairie (Géoplateforme, index des lieux, 14/12/2026), 340 m au MNT",
+       "note": "340 m imprimés ; aucun km imprimé ; « 461 » (sans nom) imprimé au km 137 ; km de la graduation : trait de rappel mesuré sur la graduation 130 (relecture au zoom ×12 du 14/12), l'éditeur n'imprimant pas ce km dans la série 1955-1985 (règle 4 précisée) ; placé : mairie (Géoplateforme, index des lieux, 14/12/2026), 340 m au MNT",
        "lat": 48.395007,
        "lon": 6.981624,
        "how": "nominatim-manuel"
@@ -1440,7 +1440,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Metz → Corny-sur-Moselle 12,7 km à vol d'oiseau pour 12 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Vitrimont → Moncel : 7,2 km à vol d'oiseau pour 6 (Vitrimont, sur la graduation 80, à sa mairie) : la source compte court (hypothèse)."
+     "note": "Départ : Metz → Corny-sur-Moselle 12,7 km à vol d'oiseau pour 12 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Ligne droite plus longue que le profil (règle 11) : Vitrimont → Moncel 7,2 km à vol d'oiseau pour 6 ; les deux points à leur mairie (règle 17), Vitrimont sur la graduation 80 et Moncel au km 86 imprimé (relus au zoom ×12 le 14/12) : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_06.jpg",
@@ -1778,7 +1778,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Sainte-Croix-en-Plaine (km 6) est à 8,0 km à vol d'oiseau du point de Colmar ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil (règle 11) : Bachenbulach → Bassersdorf 9,2 km à vol d'oiseau pour 8 ; Dubendorf → Zurich 5,2 km à vol d'oiseau pour 4 ; Gemeindehaus de Bassersdorf au point même de la commune, Bachenbülach sans autre point que celui de la commune (Nominatim, 14/12), Dübendorf non essayé, km non relus au zoom : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Départ vraisemblablement fictif : Sainte-Croix-en-Plaine (km 6) est à 8,0 km à vol d'oiseau du point de Colmar ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil (règle 11) : Bachenbulach → Bassersdorf 9,2 km à vol d'oiseau pour 8 ; Dubendorf → Zurich 5,2 km à vol d'oiseau pour 4 ; Gemeindehaus de Bassersdorf au point même de la commune, Bachenbülach sans autre point que celui de la commune (Nominatim, 14/12), Stadthaus de Dübendorf à 30 m du point (amenity=townhall, Nominatim, 15/12), km 170, 178 et 193 et fin d'axe relus au zoom ×4 le 15/12 (colonnes ≈ 170,0, 178,0, 192,9 et 196,9) : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_07.jpg",
@@ -2427,7 +2427,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contamine placé à sa mairie, Le Petit-Bornand et Entremont au village le 13-14/12 : la vallée du Borne est tracée."
+     "note": "Contamine placé à sa mairie, Le Petit-Bornand et Entremont au village le 13-14/12 : la vallée du Borne est tracée. Ligne droite plus longue que le profil (règle 11) : Sainte-Hélène-sur-Isère → Carref. R.N. 6-R.N. 525 8,1 km à vol d'oiseau pour 7 ; Sainte-Hélène au village (pas de mairie dans l'index des lieux de la Géoplateforme, 15/12), carrefour au croisement BD TOPO, km 126 imprimé et carrefour au km 133 imprimé : la source compte court (hypothèse, la seule restante)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_09.jpg",
@@ -2698,7 +2698,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Briançon → Prelles 7,0 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Hors tolérance (+12,9 % à vélo, 301,4 km routés pour 267) : Pont de la Mescla → Nice fait 74,4 km à vélo pour 31,1 au profil, BRouter évitant la route de la vallée du Var (Touët-sur-Var → Nice : 57,0 km en voiture pour 50,4, règle 20) ; Nice → La Turbie fait 15,0 km pour 27,1, la « Montée du Cap d'Ail » (km 255, non placée) faisant passer le tracé réel par le bord de mer. Ligne droite plus longue que le profil (règle 11) : La Roche-de-Rame → Saint-Crépin 5,3 km à vol d'oiseau pour 4 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km relus à l'image par l'audit Mireille : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Départ : Briançon → Prelles 7,0 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Hors tolérance (+12,8 % à vélo, 301,3 km routés pour 267) : Pont de la Mescla → Nice fait 74,4 km à vélo pour 31,1 au profil, BRouter évitant la route de la vallée du Var (Touët-sur-Var → Nice : 57,0 km en voiture pour 50,4, règle 20) ; Nice → La Turbie fait 15,0 km pour 27,1, la « Montée du Cap d'Ail » (km 255, non placée) faisant passer le tracé réel par le bord de mer. Ligne droite plus longue que le profil (règle 11) : La Roche-de-Rame → Saint-Crépin 5,3 km à vol d'oiseau pour 4 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km relus à l'image par l'audit Mireille : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_10.jpg",
@@ -3147,7 +3147,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+6,8 % à vélo, 140,9 km routés pour 132, 67 % de l'étape mesurée, Mont Ventoux placé au sommet de la route) : Malaucène → Le Pontet fait 39,0 km routés (39,2 en voiture) pour 31 au profil ; Carpentras (2e passage) et Monteux, existants, sortent de la marge du test d'invariant et restent non placés (voir ces points) : km 179, 184 et 193 confirmés à l'image (audit Mireille), la source compte court de Carpentras à Avignon. Ligne droite plus longue que le profil (règle 11) : Le Pontet → Avignon 4,8 km à vol d'oiseau pour 3 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km non relus au zoom : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Hors tolérance (+7,0 % à vélo, 141,3 km routés pour 132, 67 % de l'étape mesurée, Mont Ventoux placé au sommet de la route) : Malaucène → Le Pontet fait 39,0 km routés (39,2 en voiture) pour 31 au profil ; Carpentras (2e passage) et Monteux, existants, sortent de la marge du test d'invariant et restent non placés (voir ces points) : km 179, 184 et 193 confirmés à l'image (audit Mireille), la source compte court de Carpentras à Avignon. Ligne droite plus longue que le profil (règle 11) : Le Pontet → Avignon 4,8 km à vol d'oiseau pour 3 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km 193 et 196 relus à l'image le 13/12 : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_12.jpg",
@@ -3669,7 +3669,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Millau → Aguessac 6,3 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25), point de la commune, mairie non retrouvée par Nominatim le 13/12. Dans la tolérance (+0,5 %) par compensation (règle 24), qui n'est donc pas un « ok » : Cassagnes → Bégon 6,5 km routés pour 3 et Bégon → Réquista 15,7 pour 9 sont trop longs, Réquista → Saint-Jean-Delnous 4,2 pour 13 trop court (le profil fait un détour non nommé). Saint-Saturnin-de-Lenne remplace l'homonyme de Lozère pris par le géocodeur. Bégon tient dans la marge du test d'invariant ; sans lui, Cassagnes → Réquista fait 16 km à vol d'oiseau pour 12 au profil : la source compte court entre ces bourgs (règle 7, audit Mireille du 14/12)."
+     "note": "Départ : Millau → Aguessac 6,3 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25), point à la mairie de Millau (Géoplateforme, index des lieux). Dans la tolérance (+0,5 %) par compensation (règle 24), qui n'est donc pas un « ok » : Cassagnes → Bégon 6,5 km routés pour 3 et Bégon → Réquista 15,7 pour 9 sont trop longs, Réquista → Saint-Jean-Delnous 4,2 pour 13 trop court (le profil fait un détour non nommé). Saint-Saturnin-de-Lenne remplace l'homonyme de Lozère pris par le géocodeur. Bégon tient dans la marge du test d'invariant ; sans lui, Cassagnes → Réquista fait 16 km à vol d'oiseau pour 12 au profil : la source compte court entre ces bourgs (règle 7, audit Mireille du 14/12). Ligne droite plus longue que le profil (règle 11) : Fontcouverte → Albi 11,3 km à vol d'oiseau pour 9,5 ; Fontcouverte au hameau, Albi au point de la ville (arrivée au vélodrome non située, règle 22), km de fin d'axe mesuré : écart de la position d'arrivée ou de la source (hypothèse)."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_14.jpg",
@@ -4218,7 +4218,7 @@
        "label": "Toulouse",
        "km": 118,
        "kind": "ville",
-       "note": "139 m imprimés ; arrivée (vélodrome) ; aucun km propre : colonne sur la graduation 120, fin d'axe (mesuré ≈ 120,0) ; total non imprimé ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; km de fin d'axe remesuré à 118,0 (relecture du 14/12 : 38,6 px pour 10 km, trait de fin d'axe à 8 km de la graduation 110 ; le « 120 » imprimé est au-delà de la fin de l'axe)",
+       "note": "139 m imprimés ; arrivée (vélodrome) ; aucun km propre ; total non imprimé ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; km de fin d'axe remesuré à 118,0 (relecture du 14/12 : 38,6 px pour 10 km, trait de fin d'axe à 8 km de la graduation 110 ; le « 120 » imprimé est au-delà de la fin de l'axe)",
        "lat": 43.60446,
        "lon": 1.44424,
        "how": "stage_towns",
@@ -4408,7 +4408,7 @@
        "label": "Bosse-du-Hailla",
        "km": 132,
        "kind": "côte",
-       "note": "721 m imprimés ; 3e cat. (« 3e C » sur la courbe) ; non placé : le point du géocodeur est à 564 m au MNT pour 721 imprimés (règle 14, audit Mireille du 13/12) ; sommet de la côte à situer ; placé : hameau Le Hailla, Cieutat (place=hamlet, Nominatim, audit Mireille du 14/12), 575 m au MNT pour 721 imprimés : le relief sondé autour du hameau ne dépasse pas 640 m, il n'atteint pas la cote imprimée, c'est la source qui dévie (règle 14)",
+       "note": "721 m imprimés ; 3e cat. (« 3e C » sur la courbe) ; le point du géocodeur, à 564 m au MNT, a été écarté (audit Mireille du 13/12) ; placé : hameau Le Hailla, Cieutat (place=hamlet, Nominatim, audit Mireille du 14/12), 575 m au MNT pour 721 imprimés : le relief sondé autour du hameau ne dépasse pas 640 m, il n'atteint pas la cote imprimée, c'est la source qui dévie (règle 14)",
        "confidence": "ok",
        "lat": 43.10954,
        "lon": 0.20085,
@@ -4575,7 +4575,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; mairies pas encore essayées (règle 17), km relus à l'image par l'audit Mireille : écart de la source ou de position, à reprendre (#850)."
+     "note": "Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; aucune mairie de Bagnères-de-Bigorre dans OSM ni dans l'index des lieux de la Géoplateforme (15/12, règle 17), le point de la commune est au centre ; km relus à l'image (Hailla sur la graduation, Bagnères au km imprimé) : la source compte court entre ces lieux (hypothèse, la seule restante)."
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_18.jpg",
@@ -4658,7 +4658,7 @@
        "label": "Bosse-du-Hailla",
        "km": 50,
        "kind": "côte",
-       "note": "721 m imprimés ; 3e cat. (« 3e C ») ; aucun km propre : colonne sur la graduation 50 (mesuré ≈ 50,1) ; fin du replat ≈ 53,2 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; non placé : le point du géocodeur est à 564 m au MNT pour 721 imprimés (règle 14, audit Mireille du 13/12) ; sommet de la côte à situer ; placé : hameau Le Hailla, Cieutat (place=hamlet, Nominatim, audit Mireille du 14/12), 575 m au MNT pour 721 imprimés : le relief sondé autour du hameau ne dépasse pas 640 m, il n'atteint pas la cote imprimée, c'est la source qui dévie (règle 14)",
+       "note": "721 m imprimés ; 3e cat. (« 3e C ») ; aucun km propre : colonne sur la graduation 50 (mesuré ≈ 50,1) ; fin du replat ≈ 53,2 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1955 comme dans la série 1956-1985 (règle 4 précisée) ; le point du géocodeur, à 564 m au MNT, a été écarté (audit Mireille du 13/12) ; placé : hameau Le Hailla, Cieutat (place=hamlet, Nominatim, audit Mireille du 14/12), 575 m au MNT pour 721 imprimés : le relief sondé autour du hameau ne dépasse pas 640 m, il n'atteint pas la cote imprimée, c'est la source qui dévie (règle 14)",
        "confidence": "ok",
        "lat": 43.10954,
        "lon": 0.20085,
@@ -4862,7 +4862,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Dans la tolérance (+4,1 % à vélo, 208,8 km routés pour 200,5) depuis le retrait de Bosse-du-Hailla (point à 564 m au MNT pour 721 imprimés) ; Col du Tourmalet → Luz 21,1 km en voiture pour 19 et Luz → Aucun 31,6 pour 27 : la source compte court en montagne (hypothèse). Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; mairies pas encore essayées (règle 17), km non relus au zoom : écart de la source ou de position, à reprendre (#850)."
+     "note": "Dans la tolérance (+4,3 % à vélo, 209,2 km routés pour 200,5) ; Col du Tourmalet → Luz 21,1 km en voiture pour 19 et Luz → Aucun 31,6 pour 27 : la source compte court en montagne (hypothèse). Ligne droite plus longue que le profil (règle 11) : Bosse-du-Hailla → Bagnères-de-Bigorre 6,2 km à vol d'oiseau pour 5 ; aucune mairie de Bagnères-de-Bigorre dans OSM ni dans l'index des lieux de la Géoplateforme (15/12, règle 17), le point de la commune est au centre ; km relus à l'image (Hailla sur la graduation, Bagnères au km imprimé) : la source compte court entre ces lieux (hypothèse, la seule restante)."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_19.jpg",
@@ -4957,9 +4957,9 @@
       },
       {
        "label": "Saint-Gein",
-       "km": 61,
+       "km": 63,
        "kind": "ville",
-       "note": "80 m imprimés ; km 61 sous la colonne ≈ 61,0 ; l'étiquette « 80 m. SAINT-GEIN » est décalée à droite (≈ 63) et « 95 m. » (sans nom) est juste à gauche de la même colonne : attribution du 61 incertaine ; non placé : Saint-Gein (point de la commune, Nominatim, 14/12/2026) est à 15,2 km d'Aire-sur-Adour pour 12, au-delà de la marge du test d'invariant ; doute de relecture (14/12) : le « 61 » imprimé revient vraisemblablement au « 95 m. » sans nom, Saint-Gein serait à ≈ 63,3 sans km imprimé",
+       "note": "80 m imprimés ; aucun km imprimé (mesuré ≈ 62,8 le 15/12, ≈ 63,3 à l'audit Mireille) : le « 61 » imprimé est sous la colonne « 95 m. » sans nom (≈ 60,5, relu au zoom ×4 le 15/12), l'étiquette « 80 m. SAINT-GEIN » est à droite ; non placé : km approché (règle 4)",
        "confidence": "non-place"
       },
       {
@@ -5139,8 +5139,7 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     },
-     "note": ""
+     }
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_20.jpg",
@@ -5459,7 +5458,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Bordeaux → Les 4-Pavillons 5,8 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Hors tolérance (+9,3 % à vélo, 267,7 km routés pour 245) : Les Églisottes → Chalais fait 25,7 km routés (23,3 en voiture) pour 18, Libourne → Les Billaux 5,3 (5,9) pour 3 ; à vélo comme en voiture, la source compte court entre ces villes. Cause non établie. Ligne droite plus longue que le profil (règle 11) : Aigre → Tusson 6,3 km à vol d'oiseau pour 5 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km relus à l'image par l'audit Mireille : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Départ : Bordeaux → Les 4-Pavillons 5,8 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25) ; le départ est à moins de 2 km de la mairie (vérifié le 13/12). Hors tolérance (+9,1 % à vélo, 267,3 km routés pour 245) : Les Églisottes → Chalais fait 25,7 km routés (23,3 en voiture) pour 18, Libourne → Les Billaux 5,3 (5,9) pour 3 ; à vélo comme en voiture, la source compte court entre ces villes. Cause non établie. Ligne droite plus longue que le profil (règle 11) : Aigre → Tusson 6,3 km à vol d'oiseau pour 5 ; mairies essayées le 14/12 (règle 17) sans faire disparaître l'écart, km relus à l'image par l'audit Mireille : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_21.jpg",
