@@ -410,6 +410,18 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 15/12 : **1955, tentative 3/10, verte si la PR fusionne**.
+      Lignes droites triées (mairies de Thionville, Moncel, Dübendorf et
+      Bagnères essayées, km relus au zoom aux étapes 4, 6 et 19 ; Moncel à
+      sa mairie, Saint-Gein au km ≈ 63 non placé par la règle 4), notes
+      contradictoires et totaux corrigés. Le quatrième audit Mireille ne
+      laisse que La Chaussée (placée à Bartenheim-La-Chaussée) et huit
+      tronçons courts à noter, faits le jour même. 452 points placés sur
+      618 ; 13 étapes dans la tolérance, 9 hors tolérance avec leur
+      cause ; `audit-curation.js 1955 --alti` : 0 écart d'altitude.
+      Règles 11, 15 et 21 précisées, APPRENTISSAGES 35. Suivi non
+      bloquant : #860. Aucune dépense d'API. Édition prévue demain : 1954,
+      tentative 1/10, si la PR fusionne verte.
     - État au 14/12 : **1955, tentative 2/10, non verte**. Les écarts
       du 13/12 sont corrigés : motifs de tous les non placés, notes de
       départ, carrefours trouvés dans BD TOPO, mairies, relecture nom par
@@ -2352,7 +2364,7 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
-- [ ] Édition 1955 (routine quotidienne du 13/12/2026, tentative 1/10) :
+- [x] Édition 1955 (routine quotidienne du 13/12/2026, tentative 1/10 ; finie le 15/12, tentative 3/10, suivi non bloquant #860) :
   aucune étape de 1955 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1955/55_<NN>.jpg`) ; 22 fichiers, md5
   distincts ; `55_NN` = étape NN, sauf `55_01` = 1a (Le Havre → Dieppe) ;
