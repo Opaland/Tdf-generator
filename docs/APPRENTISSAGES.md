@@ -215,6 +215,28 @@ entrée : on la marque « absorbée par … ».
     la double lecture **par km** aussi, pas seulement par nom : un même km
     peut porter deux noms différents (Préserville / Vallesvilles).
 
+34. **Un script de placement ne supprime pas un motif de non-placement
+    qu'il n'a pas vérifié** (14/12/2026). Pour placer neuf points de 1955
+    après la reprise de Nominatim, mon script effaçait toute mention
+    « non placé : … » de la note avant d'écrire « placé ». Gripp (1955/18)
+    portait « non placé : km approché (règle 4) » : aucun km n'était imprimé
+    sous sa colonne, et il a été placé quand même ; la relecture nom par nom
+    du lendemain l'a trouvé. Avant de placer un point non placé, lire son
+    motif et ne retirer que celui qu'on vient de lever (requête échouée,
+    lieu introuvable), jamais un motif de la règle 4 ; après coup, chercher
+    les points placés dont la note dit encore « aucun km imprimé » sans
+    « km de la graduation ».
+35. **Un « n'existe plus » écrit d'après un filtre de script hérite de ses
+    trous** (15/12/2026). Mon script de carrefours (BD TOPO) n'acceptait
+    pour une nationale de 1955 que le même numéro ou « 9 » + numéro. Il a
+    fait écrire « le carrefour n'existe plus » pour 8/133, 19/20 et 22/152,
+    dont les routes portent aujourd'hui D 1006, D 834, D 944 ou D 106.4,
+    et placer 17/109 au mauvais croisement (D 17 au lieu de D 817).
+    L'audit Mireille l'a trouvé en listant toutes les routes numérotées au
+    point attendu. Avant d'écrire qu'un lieu n'existe plus, interroger
+    sans filtre de numéro autour de la position attendue et lire ce qui
+    s'y croise.
+
 ## Enchaînement de la routine
 
 16. **Un audit persona trouve presque toujours quelque chose** (07–09/11).

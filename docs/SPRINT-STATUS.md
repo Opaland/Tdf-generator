@@ -410,6 +410,41 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 15/12 : **1955, tentative 3/10, verte si la PR fusionne**.
+      Lignes droites triées (mairies de Thionville, Moncel, Dübendorf et
+      Bagnères essayées, km relus au zoom aux étapes 4, 6 et 19 ; Moncel à
+      sa mairie, Saint-Gein au km ≈ 63 non placé par la règle 4), notes
+      contradictoires et totaux corrigés. Le quatrième audit Mireille ne
+      laisse que La Chaussée (placée à Bartenheim-La-Chaussée) et huit
+      tronçons courts à noter, faits le jour même. 452 points placés sur
+      618 ; 13 étapes dans la tolérance, 9 hors tolérance avec leur
+      cause ; `audit-curation.js 1955 --alti` : 0 écart d'altitude.
+      Règles 11, 15 et 21 précisées, APPRENTISSAGES 35. Suivi non
+      bloquant : #860. Aucune dépense d'API. Édition prévue demain : 1954,
+      tentative 1/10, si la PR fusionne verte.
+    - État au 14/12 : **1955, tentative 2/10, non verte**. Les écarts
+      du 13/12 sont corrigés : motifs de tous les non placés, notes de
+      départ, carrefours trouvés dans BD TOPO, mairies, relecture nom par
+      nom des 14 étapes non échantillonnées (Vitrimont, Senones, Gripp,
+      Toulouse). Le troisième audit Mireille trouve 7 groupes bloquants ;
+      six sont corrigés le jour même (carrefours renumérotés en 8xx, 9xx et
+      10xx, Boueilho au hameau, Fontcouverte, Willisau, La Baraque) ; reste
+      le tri des lignes droites des étapes 4, 5, 6, 17 et 18 (B6, #850).
+      Règle 4 reprise sur 1985 (PR #858, fusionnée). Aucune dépense d'API.
+      Édition prévue demain : 1955, tentative 3/10.
+    - État au 13/12 : **1955, tentative 1/10, non verte**. 22 profils
+      transcrits par trois agents (618 noms), double lecture de Claude
+      confrontée (9,06 $, #759 ; trois km tranchés à l'échelle, Laneuveville
+      et La Celle-Saint-Avant relus), 35 noms mal imprimés relus, arrivées
+      posées au lieu imprimé ; contrôle BRouter public sans tronçon en
+      voiture : 431 points placés sur 618, 13 étapes dans la tolérance,
+      9 hors tolérance. Règle 4
+      précisée étendue à 1955 (0 multiple de 10 sur 383 km imprimés).
+      L'audit Mireille donne 7 groupes d'écarts bloquants, en partie
+      corrigés le jour même ; le reste est dans #850 (Nominatim a refusé nos
+      requêtes, code 629). Branche `claude/edition-1955`, sans PR. Règle 4
+      reprise sur 1984 le même jour (PR #849, fusionnée). Édition prévue
+      demain : 1955, tentative 2/10.
     - État au 12/12 : **1956, tentative 3/10, verte si la PR fusionne**.
       Désaccords de la double lecture tranchés à l'échelle ou en voiture
       (Vacquerie 82, La Bretagne 218, Bordeaux 219, Saint-Gilles 54,
@@ -2354,6 +2389,22 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [x] Édition 1955 (routine quotidienne du 13/12/2026, tentative 1/10 ; finie le 15/12, tentative 3/10, suivi non bloquant #860) :
+  aucune étape de 1955 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1955/55_<NN>.jpg`) ; 22 fichiers, md5
+  distincts ; `55_NN` = étape NN, sauf `55_01` = 1a (Le Havre → Dieppe) ;
+  l'étape 1b (contre-la-montre par équipes à Dieppe, 12,5 km) n'a pas de
+  profil et reste sans itinéraire. Images de 400 à 1 030 px de large, km en
+  italique sous l'axe.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1956 ; la
+  règle 4 précisée ne s'étend à 1955 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; clé `1a` vérifiée contre
+  `stage_towns.json` ; source_url vérifiée contre l'image transcrite (md5) ;
+  double lecture de Claude si la limite d'usage de la console le permet
+  (sinon dit dans l'issue #759) ; contrôle BRouter public, 0 tronçon en
+  voiture, cause notée pour chaque étape hors tolérance ;
+  `node scripts/audit-curation.js 1955 --alti` tranché ; `npm test` avant
+  chaque commit ; audit Mireille avant la PR, écarts restants en issue.
 - [x] Édition 1956 (routine quotidienne du 10/12/2026, tentative 1/10 ; finie le 12/12, tentative 3/10, suivi non bloquant #831) :
   aucune étape de 1956 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1956/56_<NN>.jpg`, de nouveau lisibles

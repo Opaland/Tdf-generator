@@ -64,7 +64,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1956** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026) : sur les 506 km imprimés de
+   non placé. **La série commence en 1955** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -92,8 +92,9 @@ dans la même PR que son correctif.
    334, et 52 multiples de 5 (05/12/2026 ; recompte approché de l'audit
    Mireille du 07/12 : 0 sur ≈ 314 lisibles, ≈ 45 multiples de 5) ; en 1956, 0 sur
    445, et 55 multiples de 5 (10/12/2026 ; recompte de l'audit Mireille : 0 sur
-   445, 54 multiples de 5) — le motif est le même, la règle s'y applique (la
-   série commence donc en 1956). **Sauf sur un profil qui n'imprime aucun km sous ses
+   445, 54 multiples de 5) ; en 1955, 0 sur 383, et 47 multiples de 5
+   (13/12/2026) — le motif est le même, la règle s'y applique (la
+   série commence donc en 1955). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958, du circuit de Rouen-les-Essarts en 1956) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
@@ -186,7 +187,12 @@ dans la même PR que son correctif.
 11. `node scripts/check-itineraries.js --write --legs <année>` (ou
     `<année>/<étape>`). **Chaque tronçon suspect est trié avant la PR** :
     corrigé, ou justifié par une note. Une ligne droite plus longue que le
-    profil (+1 km) est toujours une erreur, de km ou de position.
+    profil (+1 km) est toujours une erreur, de km ou de position. Un
+    tronçon routé nettement plus court que le profil se trie aussi :
+    `audit-curation.js` ne le signale pas, il faut lire la sortie de
+    `--legs` (huit tronçons courts sans note en 1955, trouvés au
+    quatrième audit Mireille, dont La Chaussée placée à une halte
+    ferroviaire au lieu du hameau sur la route).
     Avant d'écrire « km imprimé en limite de commune » ou « mairie
     essayée sans gain », relire le chiffre contre la colonne voisine et
     l'ancre de `stage_towns.json` contre le nom imprimé : en 1983/10 toute
@@ -279,7 +285,11 @@ dans la même PR que son correctif.
 15. **Commune nouvelle : le village, pas la commune fusionnée.** Le centre
     de Salignac-Eyvigues tombait vers Eyvigues, 3,8 km du village de
     Salignac nommé par le profil (1987/12, aller-retour de 5 km) ;
-    Beynac-et-Cazenac, Aime-la-Plagne, Asasp-Arros : même piège.
+    Beynac-et-Cazenac, Aime-la-Plagne, Asasp-Arros : même piège. La
+    mairie d'une commune fusionnée aussi : celle de
+    Boueilh-Boueilho-Lasque est à Boueilh, 2,1 km du hameau de Boueilho
+    nommé par le profil (1955/19) ; la règle 17 ne s'applique qu'au lieu
+    nommé.
 16. **Trier sur un passage BRouter, pas sur le repli voiture.** Un BRouter
     auto-hébergé (`ETAPEFORGE_BROUTER=http://127.0.0.1:17777/brouter`,
     tuiles `segments4` de brouter.de, profil `fastbike` de la même
@@ -432,7 +442,14 @@ dans la même PR que son correctif.
     deux numéros) : une nationale de 1973 porte souvent aujourd'hui le
     numéro départemental (réforme de 1972) ; le dire dans la note, et
     garder le carrefour non placé quand aucun croisement des deux
-    numéros n'existe plus.
+    numéros n'existe plus. Les nationales déclassées en 2006 ont pris un
+    numéro à préfixe : 8xx, 9xx, 10xx (N 6 → D 1006, N 117 → D 817,
+    N 134 → D 834, N 644 → D 944) ou un suffixe (D 106.4). Comparer les
+    seuls chiffres, ou « 9 » + numéro, a fait écrire « n'existe plus »
+    pour trois carrefours de 1955 qui existaient (8/133, 19/20, 22/152,
+    audit Mireille du 14/12/2026) : chercher par la géométrie, toutes
+    routes numérotées croisant celle dont on est sûr, et noter le numéro
+    actuel comme déduit.
     **Une recherche bornée a trois issues, le motif dit laquelle** :
     requête échouée (refus 429 ou 629 de Nominatim, délai : à refaire,
     jamais « aucun lieu ») ; lieu du nom existant mais incompatible avec
