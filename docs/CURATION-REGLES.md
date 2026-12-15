@@ -442,9 +442,11 @@ dans la même PR que son correctif.
     deux numéros) : une nationale de 1973 porte souvent aujourd'hui le
     numéro départemental (réforme de 1972) ; le dire dans la note, et
     garder le carrefour non placé quand aucun croisement des deux
-    numéros n'existe plus. Les nationales déclassées en 2006 ont pris un
-    numéro à préfixe : 8xx, 9xx, 10xx (N 6 → D 1006, N 117 → D 817,
-    N 134 → D 834, N 644 → D 944) ou un suffixe (D 106.4). Comparer les
+    numéros n'existe plus. Les nationales déclassées en 2006 ont souvent
+    pris un numéro à préfixe 8xx, 9xx ou 10xx, ou un suffixe (D 106.4) :
+    en 1955, les carrefours des N 6, N 117, N 134 et N 644 sont aux
+    croisements actuels des D 1006, D 817, D 834 et D 944 (correspondances
+    déduites de la géométrie, non sourcées, #860). Comparer les
     seuls chiffres, ou « 9 » + numéro, a fait écrire « n'existe plus »
     pour trois carrefours de 1955 qui existaient (8/133, 19/20, 22/152,
     audit Mireille du 14/12/2026) : chercher par la géométrie, toutes
