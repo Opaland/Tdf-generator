@@ -63,12 +63,18 @@ const EFVilles = {
   resume(v) {
     const autres = (v.noms || []).filter((n) => n !== v.nom);
     const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
-    const periode = v.premiere ? (v.premiere === v.derniere ? `, en ${v.premiere}` : `, de ${v.premiere} à ${v.derniere}`) : '';
+    // Périodes séparées : une venue du Tour Femmes ne date pas le Tour.
+    const periode = (femmes) => {
+      const a = (v.etapes || []).filter((x) => !!x.femmes === femmes).map((x) => x.annee);
+      if (!a.length) return '';
+      const [p, d] = [Math.min(...a), Math.max(...a)];
+      return p === d ? `, en ${p}` : `, de ${p} à ${d}`;
+    };
     // Ville du seul Tour Femmes : pas de « 0 accueil du Tour ».
     const tete = v.accueils
-      ? `${pl(v.accueils, 'accueil')} du Tour (${pl(v.departs, 'départ')}, ${pl(v.arrivees, 'arrivée')})${periode}`
-        + (v.accueils_femmes ? ` ; ${pl(v.accueils_femmes, 'accueil')} au Tour Femmes` : '')
-      : `${pl(v.accueils_femmes || 0, 'accueil')} au Tour Femmes seulement${periode}`;
+      ? `${pl(v.accueils, 'accueil')} du Tour (${pl(v.departs, 'départ')}, ${pl(v.arrivees, 'arrivée')})${periode(false)}`
+        + (v.accueils_femmes ? ` ; ${pl(v.accueils_femmes, 'accueil')} au Tour Femmes${periode(true)}` : '')
+      : `${pl(v.accueils_femmes || 0, 'accueil')} au Tour Femmes seulement${periode(true)}`;
     return tete
       + (autres.length ? ` ; aussi nommée ${autres.join(', ')}` : '')
       + (v.ambigu ? ' ; position géocodée ambiguë, à vérifier' : '') + '.';
@@ -103,7 +109,8 @@ if (typeof document !== 'undefined') {
       rendre();
       const c = d.compte || {};
       intro.textContent = `${c.villes || villes.length} villes ont accueilli un départ ou une arrivée d'étape. `
-        + 'Un accueil compte une arrivée et le départ du lendemain au même lieu une seule fois. '
+        + 'Un accueil compte une arrivée et le départ du lendemain au même lieu une seule fois, comme le départ et l\'arrivée d\'un circuit. '
+        + 'Première et dernière venue : Tour et Tour Femmes confondus. '
         + (c.exclus_douteux ? `${c.exclus_douteux} lieux mal situés sont écartés.` : '');
       document.querySelector('#villes-recoupement tbody').innerHTML = EFVilles.recoupementHtml(d.recoupement);
 

@@ -5373,9 +5373,11 @@ Sprint 44-B, vues d'ensemble :
   quelques exonymes anglais (Dunkirk, Geneva…) leur nom français, et deux
   noms dont l'un prolonge l'autre à moins de 5 km font une ville
   (Cherbourg-en-Cotentin, Digne-les-Bains), sauf après un mot de liaison
-  (Bourg-lès-Valence reste à part) ; première et dernière année comptent
-  le Tour Femmes (une ville du seul Tour Femmes a ses années et un résumé
-  propre) ; résultat de la route gardé en cache tant que les sources ne
+  (Bourg-lès-Valence reste à part), au point le plus proche quand deux
+  villes conviennent (Morzine et Avoriaz restent deux villes) ; « première
+  et dernière venue » du classement comptent le Tour Femmes, le résumé
+  d'une ville date à part le Tour et le Tour Femmes (une ville du seul Tour
+  Femmes a ses années et un résumé propre) ; résultat de la route gardé en cache tant que les sources ne
   changent pas.
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).

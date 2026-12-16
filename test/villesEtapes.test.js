@@ -146,7 +146,18 @@ test('ville du seul Tour Femmes : années et résumé sans « 0 accueil du Tour 
   global.EF = require('../frontend/common.js');
   const V = require('../frontend/villes.js');
   assert.strictEqual(V.resume(v), '1 accueil au Tour Femmes seulement, en 2025.');
-  assert.strictEqual(V.resume(ville(r, 'Pau')), '1 accueil du Tour (1 départ, 0 arrivée), de 1950 à 2025 ; 1 accueil au Tour Femmes.');
+  assert.strictEqual(V.resume(ville(r, 'Pau')), '1 accueil du Tour (1 départ, 0 arrivée), en 1950 ; 1 accueil au Tour Femmes, en 2025.');
+});
+
+test('variante : le point va à la ville la plus proche ; un même nom rejoint la ville d\'un libellé secondaire', () => {
+  const MORZINE = P('Morzine', 46.17996, 6.70911);
+  const AVORIAZ = P('Avoriaz', 46.1925, 6.77366);
+  const STATION = P('Morzine-Avoriaz', 46.19254, 6.77029);
+  const r = villesEtapes(opts({ 1950: ed([[MORZINE, AVORIAZ], [STATION, PAU], [P('Morzine-Avoriaz', 46.25, 6.80), PAU]]) }));
+  assert.deepStrictEqual(ville(r, 'Morzine').noms, ['Morzine']);
+  const av = r.villes.filter((v) => v.noms.includes('Morzine-Avoriaz'));
+  assert.strictEqual(av.length, 1, 'une seule ville pour Morzine-Avoriaz');
+  assert.deepStrictEqual(av[0].noms, ['Avoriaz', 'Morzine-Avoriaz']);
 });
 
 test('appel par défaut gardé en cache tant que les fichiers sources ne changent pas', () => {

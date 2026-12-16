@@ -104,12 +104,24 @@ function construire({ editions, wiki, transcrites = new Set() }) {
     const cle = cleNom(p.label);
     let v = villes.find((x) => x.points.some((q) => memePoint(p, q)));
     if (!v) {
-      v = villes.find((x) => x.cle === cle && (!situe(p) || !situe(x)
-        || distKm(p.lat, p.lon, x.lat, x.lon) <= HOMONYME_KM));
+      // Même nom qu'un des libellés de la ville (pas seulement le premier).
+      v = villes.find((x) => x.cles.some((k, i) => {
+        if (k !== cle) return false;
+        const q = situe(x.points[i]) ? x.points[i] : x;
+        return !situe(p) || !situe(q) || distKm(p.lat, p.lon, q.lat, q.lon) <= HOMONYME_KM;
+      }));
     }
     if (!v && situe(p)) {
-      v = villes.find((x) => x.points.some((q, i) => situe(q) && Math.abs(q.lat - p.lat) < 0.05 && variantes(cle, x.cles[i])
-        && distKm(p.lat, p.lon, q.lat, q.lon) <= VARIANTE_KM));
+      // Variante de nom à moins de VARIANTE_KM : la ville du point le plus
+      // proche (« Morzine-Avoriaz » à la station va à Avoriaz, pas à Morzine).
+      let best = Infinity;
+      for (const x of villes) {
+        x.points.forEach((q, i) => {
+          if (!situe(q) || Math.abs(q.lat - p.lat) > 0.05 || !variantes(cle, x.cles[i])) return;
+          const d = distKm(p.lat, p.lon, q.lat, q.lon);
+          if (d <= VARIANTE_KM && d < best) { best = d; v = x; }
+        });
+      }
     }
     if (!v) {
       v = { cle, lat: situe(p) ? p.lat : null, lon: situe(p) ? p.lon : null, dep: p.dep || null,
