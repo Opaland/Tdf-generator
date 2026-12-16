@@ -131,7 +131,7 @@ if (typeof document !== 'undefined') {
       }
 
       const s = d.source || {};
-      if (s.url) {
+      if (s.url && /^https:\/\//.test(s.url)) {
         const src = document.getElementById('villes-source');
         src.textContent = 'Colonne « Selon Wikipédia » : section « Stage towns » de ';
         const a = document.createElement('a');

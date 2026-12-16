@@ -62,7 +62,7 @@ function construire({ wikidata, towns, itineraires = {} }) {
       distance_wikidata: dw, distance_etapes: somme,
       ecart_pct: ecart !== null && Math.abs(ecart) > ECART_PCT ? ecart : null,
       // Une demi-étape (1970 : 3a et 3b, même numéro) ne compte qu'une fois.
-      etapes: e ? new Set(etapes.map((x) => `${x.prologue ? 'P' : ''}${x.number}`)).size : null,
+      etapes: e ? new Set(etapes.map((x) => String(x.number))).size : null,
       partants: w && Number.isInteger(w.partants) ? w.partants : null,
       arrivants: w && Number.isInteger(w.arrivants) ? w.arrivants : null,
       grand_depart: w && w.grand_depart ? { nom: w.grand_depart.nom, pays: w.grand_depart.pays_nom || null,
@@ -82,9 +82,11 @@ function construire({ wikidata, towns, itineraires = {} }) {
       ligne.cotes = cotes;
       // Édition transcrite en partie : nombre d'étapes transcrites et
       // d'étapes au profil incomplet, affichés à côté (règle 12).
-      ligne.etapes_transcrites = Object.keys(itineraires[y].stages || {}).length;
-      ligne.etapes_partielles = Object.values(itineraires[y].stages || {}).filter((x) => x.partial).length;
-      ligne.complete = ligne.etapes_transcrites >= etapes.length && !ligne.etapes_partielles;
+      // Même base que `etapes` : numéros distincts (4a et 4b font l'étape 4,
+      // le prologue est l'étape 0).
+      const its = itineraires[y].stages || {};
+      ligne.etapes_transcrites = new Set(Object.keys(its).map((k) => k.replace(/[a-z]$/, ''))).size;
+      ligne.etapes_partielles = Object.values(its).filter((x) => x.partial).length;
     }
     annees.push(ligne);
   }

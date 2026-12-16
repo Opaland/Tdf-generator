@@ -103,11 +103,12 @@ test('frontend : SVG, tableau sous chaque graphique, textes échappés', () => {
 
 test('demi-étapes comptées une fois, transcription partielle affichée, Grand Départ inconnu', () => {
   const t = { 1970: { stages: [{ number: 0, prologue: true, distanceKm: 7 }, { number: 3, distanceKm: 100 }, { number: 3, distanceKm: 50 }, { number: 4, distanceKm: 200 }] } };
-  const it = { 1970: { stages: { 1: { towns: [{ kind: 'col' }], partial: true }, 2: { towns: [] } } } };
+  const it = { 1970: { stages: { '3a': { towns: [{ kind: 'col' }], partial: true }, '3b': { towns: [] }, 4: { towns: [] } } } };
   const r = construire({ wikidata: { 1970: { qid: 'Q4' } }, towns: t, itineraires: it });
   const a = r.annees.at(-1);
   assert.strictEqual(a.etapes, 3, 'prologue + 3 (3a et 3b) + 4');
-  assert.deepStrictEqual([a.etapes_transcrites, a.etapes_partielles, a.complete], [2, 1, false]);
+  // 3a et 3b font une étape transcrite, comme dans `etapes`.
+  assert.deepStrictEqual([a.etapes_transcrites, a.etapes_partielles], [2, 1]);
   assert.deepStrictEqual(r.compte.grand_depart_inconnu, [1970]);
   global.EF = require('../frontend/common.js');
   const C = require('../frontend/chiffres.js');
@@ -121,4 +122,14 @@ test('Wikidata : pays disparu gardé à défaut de pays courant (Berlin-Ouest)',
     pays: { value: `http://www.wikidata.org/entity/${pays}` }, paysfr: { value: pays }, fin: { value: fin } });
   const { editions } = versChiffres([b('Q713750', '1990-10-03T00:00:00Z'), b('Q2415901', '1949-05-23T00:00:00Z')]);
   assert.deepStrictEqual(editions['1987'].grand_depart, { qid: 'Q56036', nom: 'Berlin-Ouest', pays: 'Q713750', pays_nom: 'Q713750', france: false });
+});
+
+test('Wikidata : une valeur de rang préféré l\'emporte sur une valeur de rang normal', () => {
+  const R = (x, rang) => ({ l: { value: '2023 Tour de France' }, ed: { value: 'http://www.wikidata.org/entity/Q7' },
+    dist: { value: String(x) }, unit: { value: 'http://www.wikidata.org/entity/Q828224' },
+    rang: { value: `http://wikiba.se/ontology#${rang}` } });
+  const { editions, rejets } = versChiffres([R(3405, 'PreferredRank'), R(3300, 'NormalRank')]);
+  assert.strictEqual(editions['2023'].distance_km, 3405);
+  assert.deepStrictEqual(rejets, []);
+  assert.ok(!('distance_km' in versChiffres([R(3405, 'NormalRank'), R(3300, 'NormalRank')]).editions['2023']), 'deux normales : contradiction');
 });
