@@ -7,13 +7,21 @@
 
 const fs = require('fs');
 const path = require('path');
-const { distKm, foldName } = require('./editionPages');
+const { distKm, foldName, readEditions } = require('./editionPages');
 
 const TOWNS = path.join(__dirname, 'data', 'stage_towns.json');
 const WIKI = path.join(__dirname, 'data', 'villes_wikipedia.json');
 const ITINERAIRES = path.join(__dirname, 'data', 'stage_itineraries.json');
 /** Deux points de même nom au-delà de cette distance sont deux villes (homonymes). */
 const HOMONYME_KM = 25;
+/** Deux noms dont l'un contient tous les mots de l'autre (« Cherbourg » et
+ * « Cherbourg-en-Cotentin ») sont un même lieu en deçà de cette distance. */
+const VARIANTE_KM = 5;
+/** Exonymes anglais du relevé source → nom français (un même lieu). */
+const EXONYMES = { dunkirk: 'dunkerque', geneva: 'geneve', brussels: 'bruxelles', antwerp: 'anvers',
+  ghent: 'gand', basel: 'bale' };
+/** Mots trop courants pour suffire à rapprocher deux noms. */
+const MOTS_VIDES = new Set(['saint', 'sainte', 'sur', 'en', 'les', 'de', 'du', 'des', 'la', 'le', 'et', 'aux', 'au', 'sous', 'lac', 'plage', 'ville']);
 
 function lireJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
@@ -27,8 +35,29 @@ function nomAffiche(label) {
 /** Clé de nom : sans accents, casse, ponctuation ni article élidé initial
  * (« L'Alpe d'Huez » = « Alpe d'Huez »). */
 function cleNom(label) {
-  return foldName(nomAffiche(label)).replace(/^(l|le|la|les) /, '');
+  let k = foldName(nomAffiche(label)).replace(/^(l|le|la|les) /, '')
+    .replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte');
+  const [tete, ...reste] = k.split(' ');
+  if (EXONYMES[tete]) k = [EXONYMES[tete], ...reste].join(' ');
+  return k;
 }
+
+/** Mots de liaison : « Bourg-lès-Valence » n'est pas Valence, c'est à côté. */
+const LIAISONS = new Set(['les', 'lez', 'sur', 'sous', 'de', 'du', 'des', 'd', 'en', 'pres']);
+
+/** a est une suite de mots de b, dont un mot qui compte, et n'y suit pas un
+ * mot de liaison (« Cherbourg » dans « Cherbourg en Cotentin », pas
+ * « Valence » dans « Bourg les Valence »). */
+function inclus(a, b) {
+  const ma = a.split(' ');
+  const mb = b.split(' ');
+  if (!ma.some((m) => m.length > 2 && !MOTS_VIDES.has(m))) return false;
+  for (let i = 0; i + ma.length <= mb.length; i++) {
+    if (ma.every((m, j) => mb[i + j] === m) && !(i > 0 && LIAISONS.has(mb[i - 1]))) return true;
+  }
+  return false;
+}
+const variantes = (a, b) => a !== b && (inclus(a, b) || inclus(b, a));
 
 const situe = (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon);
 /** Même point géocodé (à ~10 m) : deux libellés d'un même lieu. */
@@ -48,17 +77,25 @@ const anneeDe = (cle) => Number(String(cle).slice(0, 4));
  * @param {object} [opts.wiki] relevé de Wikipédia
  * @param {Set<number>} [opts.transcrites] années dont l'itinéraire est transcrit
  */
-function villesEtapes({ editions, wiki, transcrites } = {}) {
-  if (!editions) {
-    const doc = lireJson(TOWNS);
-    editions = doc && doc.editions;
-  }
+function villesEtapes(opts) {
+  if (opts) return construire(opts);
+  // Appel par défaut (route, construction du site) : résultat gardé tant que
+  // les trois fichiers sources n'ont pas changé (date et taille).
+  const empreinte = [TOWNS, WIKI, ITINERAIRES].map((f) => {
+    try { const st = fs.statSync(f); return `${st.mtimeMs}:${st.size}`; } catch { return '-'; }
+  }).join('|');
+  if (cache && cache.empreinte === empreinte) return cache.resultat;
+  let transcrites = new Set();
+  try { transcrites = new Set(Object.keys(readEditions(ITINERAIRES)).map(Number)); } catch { /* pas d'itinéraires */ }
+  const doc = lireJson(TOWNS);
+  const resultat = construire({ editions: doc && doc.editions, wiki: lireJson(WIKI), transcrites });
+  cache = { empreinte, resultat };
+  return resultat;
+}
+let cache = null;
+
+function construire({ editions, wiki, transcrites = new Set() }) {
   if (!editions) return null;
-  if (wiki === undefined) wiki = lireJson(WIKI);
-  if (!transcrites) {
-    const it = lireJson(ITINERAIRES);
-    transcrites = new Set(Object.keys((it && it.editions) || {}).map(Number));
-  }
 
   const villes = [];
   let exclusDouteux = 0;
@@ -69,6 +106,10 @@ function villesEtapes({ editions, wiki, transcrites } = {}) {
     if (!v) {
       v = villes.find((x) => x.cle === cle && (!situe(p) || !situe(x)
         || distKm(p.lat, p.lon, x.lat, x.lon) <= HOMONYME_KM));
+    }
+    if (!v && situe(p)) {
+      v = villes.find((x) => x.points.some((q) => situe(q) && variantes(cle, cleNom(q.label))
+        && distKm(p.lat, p.lon, q.lat, q.lon) <= VARIANTE_KM));
     }
     if (!v) {
       v = { cle, lat: situe(p) ? p.lat : null, lon: situe(p) ? p.lon : null, dep: p.dep || null,
@@ -90,17 +131,20 @@ function villesEtapes({ editions, wiki, transcrites } = {}) {
     const femmes = e.category === 'femmes';
     let arriveePrecedente = null;
     for (const s of e.stages || []) {
+      let depart = null;
       for (const role of ['start', 'finish']) {
         const p = s[role];
-        if (!p || !p.label) continue;
+        if (!p || !p.label) { if (role === 'finish') arriveePrecedente = null; continue; }
         if (p.confidence === 'douteux') { exclusDouteux++; if (role === 'finish') arriveePrecedente = null; continue; }
         const v = villeDe(p);
         // Un accueil : l'arrivée d'une étape suivie du départ de la suivante
-        // au même lieu ne compte qu'une fois (méthode de la liste de Wikipédia).
-        const accueil = !(role === 'start' && arriveePrecedente === v);
+        // au même lieu ne compte qu'une fois (méthode de la liste de Wikipédia),
+        // de même que le départ et l'arrivée d'un circuit.
+        const accueil = role === 'start' ? arriveePrecedente !== v : depart !== v;
         v.etapes.push({ annee: anneeDe(cle), etape: s.number, prologue: !!s.prologue,
           role: role === 'start' ? 'départ' : 'arrivée', femmes, accueil });
-        if (role === 'finish') arriveePrecedente = v;
+        if (role === 'start') depart = v;
+        else arriveePrecedente = v;
       }
     }
   }
@@ -114,7 +158,9 @@ function villesEtapes({ editions, wiki, transcrites } = {}) {
     if (deja) id += `-${deja + 1}`;
     const tdf = v.etapes.filter((x) => !x.femmes);
     const fem = v.etapes.filter((x) => x.femmes);
-    const annees = tdf.map((x) => x.annee);
+    // Années de toutes les venues, Tour Femmes compris (une ville du seul
+    // Tour Femmes a aussi une première et une dernière année).
+    const annees = v.etapes.map((x) => x.annee);
     return {
       id, nom, noms: [...v.noms.keys()].sort(), dep: v.dep, lat: v.lat, lon: v.lon, ambigu: v.ambigu,
       departs: tdf.filter((x) => x.role === 'départ').length,
@@ -153,4 +199,4 @@ function recoupement(villes, wiki) {
   });
 }
 
-module.exports = { villesEtapes, recoupement, cleNom, nomAffiche, HOMONYME_KM };
+module.exports = { villesEtapes, recoupement, cleNom, nomAffiche, HOMONYME_KM, VARIANTE_KM };

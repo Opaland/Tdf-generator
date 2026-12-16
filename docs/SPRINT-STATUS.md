@@ -5368,6 +5368,15 @@ Sprint 44-B, vues d'ensemble :
   textes échappés ; tests (fusion d'alias, séparation d'homonymes, douteux
   exclus, accueils, recoupement, échappement) ; e2e et axe sur la page ;
   vérification Playwright à 1280 et 375 px ; relecture adverse.
+  Après relecture (16/12) : un circuit (départ et arrivée de la même étape
+  au même lieu) compte un accueil ; « St./Ste » valent « Saint/Sainte »,
+  quelques exonymes anglais (Dunkirk, Geneva…) leur nom français, et deux
+  noms dont l'un prolonge l'autre à moins de 5 km font une ville
+  (Cherbourg-en-Cotentin, Digne-les-Bains), sauf après un mot de liaison
+  (Bourg-lès-Valence reste à part) ; première et dernière année comptent
+  le Tour Femmes (une ville du seul Tour Femmes a ses années et un résumé
+  propre) ; résultat de la route gardé en cache tant que les sources ne
+  changent pas.
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
 

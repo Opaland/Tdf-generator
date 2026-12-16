@@ -62,9 +62,14 @@ const EFVilles = {
 
   resume(v) {
     const autres = (v.noms || []).filter((n) => n !== v.nom);
-    return `${v.accueils} accueils du Tour (${v.departs} départs, ${v.arrivees} arrivées)`
-      + (v.premiere ? `, de ${v.premiere} à ${v.derniere}` : '')
-      + (v.accueils_femmes ? ` ; ${v.accueils_femmes} au Tour Femmes` : '')
+    const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+    const periode = v.premiere ? (v.premiere === v.derniere ? `, en ${v.premiere}` : `, de ${v.premiere} à ${v.derniere}`) : '';
+    // Ville du seul Tour Femmes : pas de « 0 accueil du Tour ».
+    const tete = v.accueils
+      ? `${pl(v.accueils, 'accueil')} du Tour (${pl(v.departs, 'départ')}, ${pl(v.arrivees, 'arrivée')})${periode}`
+        + (v.accueils_femmes ? ` ; ${pl(v.accueils_femmes, 'accueil')} au Tour Femmes` : '')
+      : `${pl(v.accueils_femmes || 0, 'accueil')} au Tour Femmes seulement${periode}`;
+    return tete
       + (autres.length ? ` ; aussi nommée ${autres.join(', ')}` : '')
       + (v.ambigu ? ' ; position géocodée ambiguë, à vérifier' : '') + '.';
   },

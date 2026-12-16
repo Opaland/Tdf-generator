@@ -111,3 +111,44 @@ test('frontend : textes échappés, recherche sans accents, tri', () => {
   assert.deepStrictEqual(t.map((x) => x.nom), ['C', 'B', 'A']);
   assert.deepStrictEqual(V.prochainTri({ k: 'accueils', asc: false }, 'nom'), { k: 'nom', asc: true });
 });
+
+test('circuit : départ et arrivée d\'une même étape font un seul accueil', () => {
+  // Paris–Paris, puis départ de Paris le lendemain : un seul accueil.
+  const PARIS = P('Paris', 48.8566, 2.3522, { dep: '75' });
+  const r = villesEtapes(opts({ 1950: ed([[PARIS, PARIS], [PARIS, PAU]]) }));
+  const v = ville(r, 'Paris');
+  assert.deepStrictEqual([v.departs, v.arrivees, v.accueils], [2, 1, 1]);
+});
+
+test('variantes proches : St., nom allongé, exonyme ; « lès » et homonyme lointain séparés', () => {
+  const r = villesEtapes(opts({ 1950: ed([
+    [P('Saint-Étienne', 45.4397, 4.3872), P('St. Etienne', 45.42744, 4.38142)],
+    [P('Cherbourg', 49.64317, -1.63681), P('Cherbourg-en-Cotentin', 49.64253, -1.62496)],
+    [P('Dunkerque', 51.03477, 2.37725), P('Dunkirk', 51.03032, 2.38947)],
+    [P('Valence', 44.9334, 4.8924), P('Bourg-lès-Valence', 44.9476, 4.8946)],
+    [P('Digne', 44.08829, 6.24723), P('Digne-les-Bains', 44.5, 6.5)],
+  ]) }));
+  assert.deepStrictEqual(ville(r, 'Saint-Étienne').noms, ['Saint-Étienne', 'St. Etienne']);
+  assert.strictEqual(ville(r, 'Cherbourg').noms.length, 2);
+  assert.strictEqual(ville(r, 'Dunkerque').noms.length, 2);
+  assert.ok(ville(r, 'Valence') && ville(r, 'Bourg-lès-Valence'), 'Bourg-lès-Valence n\'est pas Valence');
+  assert.ok(ville(r, 'Digne') && ville(r, 'Digne-les-Bains'), 'au-delà de 5 km, deux lieux');
+  assert.strictEqual(cleNom('St-Étienne'), 'saint etienne');
+  assert.strictEqual(cleNom('Ste-Maxime'), 'sainte maxime');
+});
+
+test('ville du seul Tour Femmes : années et résumé sans « 0 accueil du Tour »', () => {
+  const AMBERT = P('Ambert', 45.55, 3.74, { dep: '63' });
+  const r = villesEtapes(opts({ 1950: ed([[PAU, LUCHON]]), '2025-femmes': ed([[AMBERT, PAU]], 'femmes') }));
+  const v = ville(r, 'Ambert');
+  assert.deepStrictEqual([v.accueils, v.accueils_femmes, v.premiere, v.derniere], [0, 1, 2025, 2025]);
+  assert.deepStrictEqual([ville(r, 'Pau').premiere, ville(r, 'Pau').derniere], [1950, 2025]);
+  global.EF = require('../frontend/common.js');
+  const V = require('../frontend/villes.js');
+  assert.strictEqual(V.resume(v), '1 accueil au Tour Femmes seulement, en 2025.');
+  assert.strictEqual(V.resume(ville(r, 'Pau')), '1 accueil du Tour (1 départ, 0 arrivée), de 1950 à 2025 ; 1 accueil au Tour Femmes.');
+});
+
+test('appel par défaut gardé en cache tant que les fichiers sources ne changent pas', () => {
+  assert.strictEqual(villesEtapes(), villesEtapes());
+});
