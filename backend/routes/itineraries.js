@@ -41,6 +41,12 @@ module.exports = function registerItineraries(app) {
     if (!t) return res.status(404).json({ error: 'relevé de Wikipédia absent' });
     res.json(t);
   });
+  // Villes-étapes (issue #768) : même vue que data/villes-etapes.json.
+  app.get('/api/villes-etapes', (req, res) => {
+    const v = require('../../pipeline/villesEtapes').villesEtapes();
+    if (!v) return res.status(404).json({ error: 'liste des étapes absente' });
+    res.json(v);
+  });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     const page = editionPage(req.params.year);
