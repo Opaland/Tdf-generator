@@ -163,3 +163,15 @@ test('variante : le point va à la ville la plus proche ; un même nom rejoint l
 test('appel par défaut gardé en cache tant que les fichiers sources ne changent pas', () => {
   assert.strictEqual(villesEtapes(), villesEtapes());
 });
+
+test('point sans coordonnées : variante d\'une seule ville rattachée, homonymes non départagés', () => {
+  const r = villesEtapes(opts({ 1950: ed([
+    [P('Caen', 49.18, -0.37), P('Saint-Gervais', 45.89, 6.71)],
+    [P('Saint-Gervais', 44.47, 0.85), P('Circuit de la Prairie, Caen', null, null)],
+    [P('Saint-Gervais', null, null), PAU],
+  ]) }));
+  assert.deepStrictEqual(ville(r, 'Caen').noms, ['Caen', 'Circuit de la Prairie, Caen']);
+  const sg = r.villes.filter((v) => v.nom === 'Saint-Gervais');
+  assert.strictEqual(sg.length, 3, 'deux homonymes situés, plus le point sans coordonnées à part');
+  assert.ok(sg.find((v) => v.lat === null).ambigu);
+});

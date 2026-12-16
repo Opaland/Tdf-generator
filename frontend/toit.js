@@ -44,7 +44,7 @@ if (typeof document !== 'undefined') {
       const src = document.getElementById('toit-source');
       src.textContent = 'Colonne « Selon Wikipédia » : ';
       const a = document.createElement('a');
-      a.href = s.url;
+      if (/^https:\/\//.test(s.url || '')) a.href = s.url;
       a.textContent = 'List of highest points reached in the Tour de France';
       src.appendChild(a);
       src.append(` (Wikipédia en anglais, révision ${s.revision}, lue le ${String(s.lu || '').split('-').reverse().join('/')}), sous licence ${s.licence}.`);

@@ -103,13 +103,25 @@ function construire({ editions, wiki, transcrites = new Set() }) {
   function villeDe(p) {
     const cle = cleNom(p.label);
     let v = villes.find((x) => x.points.some((q) => memePoint(p, q)));
+    let ambigu = false;
     if (!v) {
       // Même nom qu'un des libellés de la ville (pas seulement le premier).
-      v = villes.find((x) => x.cles.some((k, i) => {
+      const memeNom = villes.filter((x) => x.cles.some((k, i) => {
         if (k !== cle) return false;
         const q = situe(x.points[i]) ? x.points[i] : x;
         return !situe(p) || !situe(q) || distKm(p.lat, p.lon, q.lat, q.lon) <= HOMONYME_KM;
       }));
+      // Sans coordonnées, deux homonymes conviennent : aucun n'est choisi,
+      // le point fait une ville signalée ambiguë.
+      if (memeNom.length === 1 || (memeNom.length > 1 && situe(p))) v = memeNom[0];
+      else if (memeNom.length > 1) ambigu = true;
+    }
+    if (!v && !ambigu && !situe(p)) {
+      // Sans coordonnées, variante de nom d'une seule ville (« Circuit de la
+      // Prairie, Caen », « Brest Region ») : rattaché à cette ville.
+      const proches = villes.filter((x) => x.cles.some((k) => variantes(cle, k)));
+      if (proches.length === 1) v = proches[0];
+      else if (proches.length > 1) ambigu = true;
     }
     if (!v && situe(p)) {
       // Variante de nom à moins de VARIANTE_KM : la ville du point le plus
@@ -125,7 +137,7 @@ function construire({ editions, wiki, transcrites = new Set() }) {
     }
     if (!v) {
       v = { cle, lat: situe(p) ? p.lat : null, lon: situe(p) ? p.lon : null, dep: p.dep || null,
-        points: [], cles: [], noms: new Map(), ambigu: false, etapes: [] };
+        points: [], cles: [], noms: new Map(), ambigu, etapes: [] };
       villes.push(v);
     }
     if (v.lat === null && situe(p)) { v.lat = p.lat; v.lon = p.lon; }

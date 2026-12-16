@@ -5347,7 +5347,7 @@ Sprint 44-B, vues d'ensemble :
   égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un col
   situé à plus de 5 km du point du référentiel, ni à un homonyme sans
   point (revue de fin de routine du 14/12).
-- [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
+- [x] 44.6 Villes-étapes, classement et fiche par ville (issue #768 ; PR #864).
   Critères (déclarés le 16/12/2026, avant le code) : `pipeline/villesEtapes.js`
   construit sans réseau, depuis les départs et arrivées de
   `stage_towns.json`, une ville par lieu : même libellé (sans accents ni
@@ -5379,7 +5379,7 @@ Sprint 44-B, vues d'ensemble :
   d'une ville date à part le Tour et le Tour Femmes (une ville du seul Tour
   Femmes a ses années et un résumé propre) ; résultat de la route gardé en cache tant que les sources ne
   changent pas.
-- [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
+- [x] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770 ; PR #865).
   Critères (déclarés le 16/12/2026, avant le code) : `scripts/wikidata-chiffres.js`
   (réseau, une requête, écriture refusée sur réponse incomplète) construit
   `pipeline/data/chiffres_wikidata.json` depuis Wikidata (CC0) : distance
@@ -5426,6 +5426,17 @@ En attente de décision (proposition écrite dans l'issue, rien d'implémenté) 
   de lecture du relevé conservée au rejeu. Reportées en issue RAF : ville
   du carnet placée au premier frôlement à moins de 2 km ; relecture par
   agent dédié des PR #852 à #854 (la branche ne pouvait pas en lancer).
+- [ ] 44.R2 Revue de fin de routine du 15/12/2026, passée le 16/12 (diff
+  eee11be..main : PR #864, #865). Critères (déclarés le 16/12, avant le
+  code) : trouvailles importantes corrigées, chacune avec un test — étapes
+  transcrites comptées sur la même base que les étapes de l'édition (4a et
+  4b font l'étape 4 ; « 23 / 22 » impossible) ; point sans coordonnées
+  rattaché à la seule ville dont il est une variante (« Circuit de la
+  Prairie, Caen », « Brest Region »), signalé ambigu quand deux homonymes
+  conviennent ; déclarations Wikidata « obsolètes » écartées et rang
+  « préféré » retenu avant de conclure à une contradiction. Mineure
+  corrigée : lien de source de `villes.html` et `toit.html` posé seulement
+  en `https://`.
 
 ## Epic 45 — Revue globale du 12/12/2026
 
