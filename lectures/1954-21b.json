@@ -1,0 +1,288 @@
+{
+ "year": "1954",
+ "stage": "21b",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.138,
+ "lectures": [
+  {
+   "total_km": 72,
+   "points": [
+    {
+     "label": "ÉPINAL",
+     "km": null,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "GOLBEY",
+     "km": 1,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAVELOT",
+     "km": 5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THAON-LES-VOSGES",
+     "km": 8,
+     "alt": 305,
+     "kind": "ville"
+    },
+    {
+     "label": "IGNEY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOMEXY",
+     "km": 14,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VINCEY",
+     "km": 19,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHARMES",
+     "km": 24,
+     "alt": 283,
+     "kind": "ville"
+    },
+    {
+     "label": "SOCOURT",
+     "km": 28,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAINVILLE-AUX-MIROIRS",
+     "km": 33,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROVILLE",
+     "km": 37,
+     "alt": 258,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYON",
+     "km": 39,
+     "alt": 266,
+     "kind": "ville"
+    },
+    {
+     "label": "LOREY",
+     "km": 42,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARD",
+     "km": 43,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONUMENT CÔTE 348",
+     "km": 48,
+     "alt": 348,
+     "kind": "côte"
+    },
+    {
+     "label": "SAFFAIS",
+     "km": 49,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSIÈRES-AUX-SALINES",
+     "km": 54,
+     "alt": 217,
+     "kind": "ville"
+    },
+    {
+     "label": "St-NICOLAS-DU-PORT",
+     "km": 59,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "ART-sur-MEURTHE",
+     "km": 65,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TOMBLAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCY (STADE D'ESSEY)",
+     "km": 72,
+     "alt": 212,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ÉPINAL : aucun kilomètre n'est imprimé sous le nom. L'échelle commence à 0, mais aucun « 0k » ne figure dans la ligne des kilomètres d'étape, d'où km = null.",
+    "ÉPINAL / GOLBEY : « 340 m. » est imprimé dans la même colonne que GOLBEY. Il est placé au point de départ du profil, donc attribué à Épinal ; il pourrait aussi concerner Golbey.",
+    "ROVILLE : « 258 m. » est imprimé entre ROVILLE et BAYON. L'attribution à Roville est probable, mais pas certaine.",
+    "IGNEY : aucun kilomètre n'est imprimé sous ce nom.",
+    "TOMBLAINE : aucun kilomètre n'est imprimé sous ce nom."
+   ]
+  },
+  {
+   "total_km": 72,
+   "points": [
+    {
+     "label": "ÉPINAL",
+     "km": null,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "GOLBEY",
+     "km": 1,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAVELOT",
+     "km": 5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THAON-LES-VOSGES",
+     "km": 8,
+     "alt": 305,
+     "kind": "ville"
+    },
+    {
+     "label": "IGNEY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOMEXY",
+     "km": 14,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VINCEY",
+     "km": 19,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHARMES",
+     "km": 24,
+     "alt": 283,
+     "kind": "ville"
+    },
+    {
+     "label": "SOCOURT",
+     "km": 28,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAINVILLE-AUX-MIROIRS",
+     "km": 33,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROVILLE",
+     "km": 37,
+     "alt": 258,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYON",
+     "km": 39,
+     "alt": 266,
+     "kind": "ville"
+    },
+    {
+     "label": "LOREY",
+     "km": 42,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARD",
+     "km": 43,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONUMENT CÔTE 348",
+     "km": 48,
+     "alt": 348,
+     "kind": "côte"
+    },
+    {
+     "label": "SAFFAIS",
+     "km": 49,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSIÈRES-AUX-SALINES",
+     "km": 54,
+     "alt": 217,
+     "kind": "ville"
+    },
+    {
+     "label": "St-NICOLAS-DU-PORT",
+     "km": 59,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "ART-sur-MEURTHE",
+     "km": 65,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TOMBLAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCY (STADE D'ESSEY)",
+     "km": 72,
+     "alt": 212,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ÉPINAL : aucun km imprimé dans la rangée des km (seul le 0 de l'échelle graduée), donc km laissé à null",
+    "IGNEY : aucun km imprimé dans sa colonne (la rangée passe de 8k à 14k), km laissé à null",
+    "TOMBLAINE : aucun km imprimé dans sa colonne (la rangée passe de 65k à 72 km), km laissé à null",
+    "ROVILLE : l'altitude « 258 m. » est imprimée légèrement décalée entre les colonnes de ROVILLE et de BAYON. Je l'ai rattachée à ROVILLE, car BAYON porte déjà « 266 m. »",
+    "ROVILLE / BAYON / LOREY / St-MARD : les km 37, 39, 42 et 43 sont très serrés. Leur rattachement repose sur l'ordre des colonnes"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 21,
+  "desaccords": []
+ }
+}
