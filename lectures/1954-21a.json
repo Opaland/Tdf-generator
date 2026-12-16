@@ -1,0 +1,370 @@
+{
+ "year": "1954",
+ "stage": "21a",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3787,
+ "lectures": [
+  {
+   "total_km": 134,
+   "points": [
+    {
+     "label": "BESANÇON",
+     "km": 0,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENTIN",
+     "km": 3,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VORAY-sur-L'OGNON",
+     "km": 11,
+     "alt": 221,
+     "kind": "ville"
+    },
+    {
+     "label": "SORANS",
+     "km": 18,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "RIOZ",
+     "km": 21,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MALACHÈRE",
+     "km": 24,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "HYET",
+     "km": 28,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "VELLEFAUX",
+     "km": 36,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "VESOUL",
+     "km": 45,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "COLOMBIER",
+     "km": 51,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "SAULX DE VESOUL",
+     "km": 58,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "SERVIGNEY",
+     "km": 62,
+     "alt": 291,
+     "kind": "ville"
+    },
+    {
+     "label": "BAUDONCOURT",
+     "km": 68,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "LUXEUIL-LES-BAINS",
+     "km": 74,
+     "alt": 306,
+     "kind": "ville"
+    },
+    {
+     "label": "FOUGEROLLES",
+     "km": 83,
+     "alt": 301,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VAL D'AJOL",
+     "km": 91,
+     "alt": 525,
+     "kind": "ville"
+    },
+    {
+     "label": "FAYMONT",
+     "km": 95,
+     "alt": 383,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU PEUTET",
+     "km": null,
+     "alt": 640,
+     "kind": "col"
+    },
+    {
+     "label": "REMIREMONT",
+     "km": 107,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-NABORD",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉLOYES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POUXEUX",
+     "km": 119,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "ARCHES",
+     "km": 122,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "DINOZE",
+     "km": 129,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-LAURENT",
+     "km": 131,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPINAL",
+     "km": 134,
+     "alt": 340,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "VELLEFAUX : deux altitudes imprimées encadrent le nom (380 m à gauche, 346 m à droite) ; 380 m retenu, 346 m possible",
+    "LA MALACHÈRE / HYET : les altitudes 310 m et 272 m sont décalées par rapport aux noms ; attribution déduite de leur position sur le profil",
+    "POUXEUX / ÉLOYES : l'altitude 391 m est imprimée entre les deux noms ; attribuée à Pouxeux, mais elle pourrait concerner Éloyes",
+    "Altitudes imprimées sans nom associé, non attribuées : 350 m (vers km 64), 390 m (vers km 76) et 587 m (après le Col du Peutet)",
+    "COL DU PEUTET : classé 3e catégorie (pastille « 3e C »), aucun km imprimé sous le nom"
+   ]
+  },
+  {
+   "total_km": 134,
+   "points": [
+    {
+     "label": "BESANÇON",
+     "km": 0,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENTIN",
+     "km": 3,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VORAY-sur-L'OGNON",
+     "km": 11,
+     "alt": 221,
+     "kind": "ville"
+    },
+    {
+     "label": "SORANS",
+     "km": 18,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "RIOZ",
+     "km": 21,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MALACHÈRE",
+     "km": 24,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HYET",
+     "km": 28,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "VELLEFAUX",
+     "km": 36,
+     "alt": 346,
+     "kind": "ville"
+    },
+    {
+     "label": "VESOUL",
+     "km": 45,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "COLOMBIER",
+     "km": 51,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "SAULX DE VESOUL",
+     "km": 58,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "SERVIGNEY",
+     "km": 62,
+     "alt": 291,
+     "kind": "ville"
+    },
+    {
+     "label": "BAUDONCOURT",
+     "km": 68,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "LUXEUIL-LES-BAINS",
+     "km": 74,
+     "alt": 306,
+     "kind": "ville"
+    },
+    {
+     "label": "FOUGEROLLES",
+     "km": 83,
+     "alt": 301,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VAL D'AJOL",
+     "km": 91,
+     "alt": 525,
+     "kind": "ville"
+    },
+    {
+     "label": "FAYMONT",
+     "km": 95,
+     "alt": 383,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU PEUTET",
+     "km": null,
+     "alt": 640,
+     "kind": "col"
+    },
+    {
+     "label": "REMIREMONT",
+     "km": 107,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "St-NABORD",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ELOYES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POUXEUX",
+     "km": 119,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARCHES",
+     "km": 122,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "DINOZE",
+     "km": 129,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-LAURENT",
+     "km": 131,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPINAL",
+     "km": 134,
+     "alt": 340,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BESANÇON : le '260 m.' est imprimé dans une colonne distincte de VALENTIN, au droit du km 0. Il est donc rattaché à Besançon et non à Valentin.",
+    "RIOZ : le km 21 est imprimé en petits caractères collés au '18' (« 18ᵏ²¹ᵏ »). La lecture est probable mais pas certaine.",
+    "HYET : deux altitudes encadrent le nom ('310 m.' à gauche, '272 m.' à droite). L'altitude 272 est retenue par analogie avec BAUDONCOURT ('350 m.' | nom | '264 m.'). Le '310 m.' correspond vraisemblablement à un sommet anonyme vers le km 25.",
+    "VELLEFAUX : même disposition ('380 m.' à gauche, '346 m.' à droite). L'altitude 346 est retenue par la même analogie. Le rattachement du 380 à Vellefaux n'est pas exclu.",
+    "ELOYES / POUXEUX : un '391 m.' est imprimé entre les deux noms, sans être aligné sur la colonne de l'un ou de l'autre. L'altitude est laissée à null pour les deux.",
+    "COL DU PEUTET : aucun km n'est imprimé sous ce nom (le '100' appartient à l'échelle). Le km est donc null. Le col est marqué « 3ᵉ C » (3ᵉ catégorie).",
+    "St-NABORD et ELOYES : aucun km n'est imprimé dans la rangée des chiffres (rien entre 107 et 119). Le km est donc null.",
+    "Altitudes imprimées sans nom, non transcrites comme points : 310 m (vers km 25), 380 m (vers km 34), 350 m (vers km 65), 390 m (vers km 78), 587 m (vers km 104, après le Col du Peutet) et 391 m (vers km 116)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "LA MALACHÈRE",
+    "a": 310,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "VELLEFAUX",
+    "a": 380,
+    "b": 346
+   },
+   {
+    "type": "altitude",
+    "label": "POUXEUX",
+    "a": 391,
+    "b": null
+   }
+  ]
+ }
+}

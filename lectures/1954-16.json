@@ -1,0 +1,550 @@
+{
+ "year": "1954",
+ "stage": "16",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.489,
+ "lectures": [
+  {
+   "total_km": 194,
+   "points": [
+    {
+     "label": "LE PUY",
+     "km": 0,
+     "alt": 610,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIVES-CHARENSAC",
+     "km": 2,
+     "alt": 603,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAVOZY",
+     "km": 7,
+     "alt": 700,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTOING",
+     "km": 11,
+     "alt": 825,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-HOSTIEN",
+     "km": 14,
+     "alt": 835,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU PERTUIS",
+     "km": 17,
+     "alt": 1026,
+     "kind": "col"
+    },
+    {
+     "label": "YSSINGEAUX",
+     "km": 25,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAZAC",
+     "km": 35,
+     "alt": 722,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-SIGOLÈNE",
+     "km": 46,
+     "alt": 816,
+     "kind": "ville"
+    },
+    {
+     "label": "MONISTROL-sur-L.",
+     "km": 54,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SEAUVÉ-sur-S.",
+     "km": 61,
+     "alt": 705,
+     "kind": "ville"
+    },
+    {
+     "label": "St-DIDIER-EN-VELAY",
+     "km": 64,
+     "alt": 835,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JUST",
+     "km": 71,
+     "alt": 840,
+     "kind": "ville"
+    },
+    {
+     "label": "FAYOL",
+     "km": 77,
+     "alt": 550,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FIRMINY",
+     "km": null,
+     "alt": 513,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CHAMBON-FEUGEROLLES",
+     "km": 82,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "RICAMARIE",
+     "km": 85,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA CROIX DE L'ORME",
+     "km": null,
+     "alt": 615,
+     "kind": "col"
+    },
+    {
+     "label": "St-ÉTIENNE",
+     "km": 89,
+     "alt": 542,
+     "kind": "ville"
+    },
+    {
+     "label": "PLANFOY",
+     "km": 96,
+     "alt": 977,
+     "kind": "ville"
+    },
+    {
+     "label": "LES TOURS",
+     "km": null,
+     "alt": 1043,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA RÉPUBLIQUE",
+     "km": 104,
+     "alt": 1145,
+     "kind": "col"
+    },
+    {
+     "label": "BOURG-ARGENTAL",
+     "km": 115,
+     "alt": 534,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARCEL",
+     "km": 122,
+     "alt": 449,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULIEU",
+     "km": 125,
+     "alt": 442,
+     "kind": "ville"
+    },
+    {
+     "label": "PEAUGRES",
+     "km": 134,
+     "alt": 417,
+     "kind": "ville"
+    },
+    {
+     "label": "SERRIÈRES",
+     "km": 140,
+     "alt": 139,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉAGE DE ROUSSILLON",
+     "km": 148,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBERIVES",
+     "km": 154,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "REVENTIN-VAUGRIS",
+     "km": 159,
+     "alt": 229,
+     "kind": "ville"
+    },
+    {
+     "label": "VIENNE",
+     "km": 167,
+     "alt": 158,
+     "kind": "ville"
+    },
+    {
+     "label": "St-SYMPHORIEN-D'OZON",
+     "km": null,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "FEYZIN",
+     "km": null,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "St-FONS",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "LYON",
+     "km": 194,
+     "alt": 169,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE PUY : le 0 est l'origine de l'échelle kilométrique, pas un km imprimé spécifiquement sous le nom.",
+    "MONTOING : nom et altitude (825 m) peu lisibles.",
+    "St-HOSTIEN : altitude 835 m incertaine (815 possible).",
+    "YSSINGEAUX : deux altitudes voisines (859 m et 760/860 m), attribution impossible avec certitude.",
+    "MONISTROL-sur-L. : plusieurs altitudes voisines (704, 730, 602 m), attribution incertaine.",
+    "FIRMINY : km imprimé illisible (79 avec fraction), altitude 513 m ou 473 m incertaine.",
+    "RICAMARIE / COL DE LA CROIX DE L'ORME : attribution du km 85 incertaine entre ces deux noms.",
+    "LES TOURS : lecture du nom incertaine.",
+    "COL DE LA RÉPUBLIQUE : altitude 1145 m peu lisible.",
+    "AUBERIVES : altitude 165 m ou 160 m incertaine.",
+    "St-SYMPHORIEN-D'OZON / FEYZIN : le km 184 imprimé se situe entre ces deux noms, attribution impossible.",
+    "St-FONS / FEYZIN : altitudes (205, 225, 185, 140, 146 m) très serrées, attribution incertaine."
+   ]
+  },
+  {
+   "total_km": 194,
+   "points": [
+    {
+     "label": "LE PUY",
+     "km": 0,
+     "alt": 610,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIVES-CHARENSAC",
+     "km": 2,
+     "alt": 603,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAVOZY",
+     "km": 7,
+     "alt": 700,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTOING",
+     "km": 11,
+     "alt": 835,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-HOSTIEN",
+     "km": 14,
+     "alt": 855,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU PERTUIS",
+     "km": 17,
+     "alt": 1026,
+     "kind": "col"
+    },
+    {
+     "label": "YSSINGEAUX",
+     "km": 25,
+     "alt": 860,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAZAC",
+     "km": 35,
+     "alt": 722,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-SIGOLÈNE",
+     "km": 46,
+     "alt": 816,
+     "kind": "ville"
+    },
+    {
+     "label": "MONISTROL-sur-L.",
+     "km": 54,
+     "alt": 602,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉAUVE-sur-S.",
+     "km": 61,
+     "alt": 818,
+     "kind": "ville"
+    },
+    {
+     "label": "St-DIDIER-EN-VELAY",
+     "km": 64,
+     "alt": 835,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JUST",
+     "km": 71,
+     "alt": 840,
+     "kind": "ville"
+    },
+    {
+     "label": "FAYOL",
+     "km": 77,
+     "alt": 550,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FIRMINY",
+     "km": 79.5,
+     "alt": 513,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CHAMBON-FEUGEROLLES",
+     "km": 82.5,
+     "alt": 473,
+     "kind": "ville"
+    },
+    {
+     "label": "RICAMARIE",
+     "km": 85,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA CROIX DE L'ORME",
+     "km": null,
+     "alt": 615,
+     "kind": "col"
+    },
+    {
+     "label": "St-ÉTIENNE",
+     "km": 89,
+     "alt": 542,
+     "kind": "ville"
+    },
+    {
+     "label": "PLANFOY",
+     "km": 96,
+     "alt": 977,
+     "kind": "ville"
+    },
+    {
+     "label": "LES TOURS",
+     "km": null,
+     "alt": 1043,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA RÉPUBLIQUE",
+     "km": 104,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "BOURG-ARGENTAL",
+     "km": 115,
+     "alt": 534,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARCEL",
+     "km": 122,
+     "alt": 449,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULIEU",
+     "km": 125,
+     "alt": 442,
+     "kind": "ville"
+    },
+    {
+     "label": "PEAUGRES",
+     "km": 134,
+     "alt": 417,
+     "kind": "ville"
+    },
+    {
+     "label": "SERRIÈRES",
+     "km": 140,
+     "alt": 139,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉAGE DE ROUSSILLON",
+     "km": 148,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBERIVES",
+     "km": 154,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "REVENTIN-VAUGRIS",
+     "km": 159,
+     "alt": 229,
+     "kind": "ville"
+    },
+    {
+     "label": "VIENNE",
+     "km": 167,
+     "alt": 158,
+     "kind": "ville"
+    },
+    {
+     "label": "St-SYMPHORIEN-D'OZON",
+     "km": null,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "FEYZIN",
+     "km": 184,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "St-FONS",
+     "km": null,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "LYON (STADE-VÉLODROME)",
+     "km": 194,
+     "alt": 169,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Plusieurs altitudes sont imprimées sans nom (699, 798, 573, 704, 730, 705, 855, 451, 373, 378, 160, 290, 176, 300, 146, 190, 225, 205 m) ; elles ne sont pas listées et leur rattachement aux noms voisins est incertain.",
+    "MONTOING : nom peu lisible.",
+    "Ste-SIGOLÈNE : abréviation St- ou Ste- peu nette.",
+    "MONISTROL-sur-L. : 602 m retenu plutôt que 730 ou 704 m, rattachement incertain.",
+    "SÉAUVE-sur-S. : 818 m retenu plutôt que 705 m, rattachement incertain.",
+    "St-DIDIER-EN-VELAY : 835 m retenu plutôt que 855 m, rattachement incertain.",
+    "FAYOL à St-ÉTIENNE : altitudes (550, 513, 473, 500, 615, 542 m) serrées, rattachement incertain ; km 79½ et 82½ peu lisibles ; aucun km lisible sous COL DE LA CROIX DE L'ORME.",
+    "LES TOURS : nom peu lisible, aucun km imprimé lisible.",
+    "COL DE LA RÉPUBLIQUE : altitude illisible (1145 ou 1161 m ?).",
+    "PEAUGRES : 417 m retenu parmi 451, 417, 373 et 378 m, rattachement incertain.",
+    "St-SYMPHORIEN-D'OZON et St-FONS : aucun km lisible, altitudes 250 et 215 m incertaines."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 34,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LYON",
+    "a": {
+     "label": "LYON",
+     "km": 194,
+     "alt": 169,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LYON (STADE-VÉLODROME)",
+    "b": {
+     "label": "LYON (STADE-VÉLODROME)",
+     "km": 194,
+     "alt": 169,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "St-HOSTIEN",
+    "a": 835,
+    "b": 855
+   },
+   {
+    "type": "altitude",
+    "label": "YSSINGEAUX",
+    "a": null,
+    "b": 860
+   },
+   {
+    "type": "altitude",
+    "label": "MONISTROL-sur-L.",
+    "a": null,
+    "b": 602
+   },
+   {
+    "type": "altitude",
+    "label": "SEAUVÉ-sur-S.",
+    "a": 705,
+    "b": 818
+   },
+   {
+    "type": "km",
+    "label": "FIRMINY",
+    "a": null,
+    "b": 79.5
+   },
+   {
+    "type": "altitude",
+    "label": "LE CHAMBON-FEUGEROLLES",
+    "a": 500,
+    "b": 473
+   },
+   {
+    "type": "altitude",
+    "label": "RICAMARIE",
+    "a": null,
+    "b": 500
+   },
+   {
+    "type": "altitude",
+    "label": "COL DE LA RÉPUBLIQUE",
+    "a": 1145,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "FEYZIN",
+    "a": null,
+    "b": 184
+   },
+   {
+    "type": "altitude",
+    "label": "FEYZIN",
+    "a": 185,
+    "b": 165
+   }
+  ]
+ }
+}

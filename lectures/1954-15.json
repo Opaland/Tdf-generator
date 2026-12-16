@@ -1,0 +1,427 @@
+{
+ "year": "1954",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3084,
+ "lectures": [
+  {
+   "total_km": 197,
+   "points": [
+    {
+     "label": "MILLAU",
+     "km": 0,
+     "alt": 379,
+     "kind": "ville"
+    },
+    {
+     "label": "AGUESSAC",
+     "km": 6,
+     "alt": 372,
+     "kind": "ville"
+    },
+    {
+     "label": "RIVIÈRE",
+     "km": 11,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "BOYNE",
+     "km": 15,
+     "alt": 390,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA MUSE",
+     "km": null,
+     "alt": 396,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES VIGNES",
+     "km": null,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MALÈNE",
+     "km": 42,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CAZE",
+     "km": 47,
+     "alt": 465,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-ÉNIMIE",
+     "km": 55,
+     "alt": 470,
+     "kind": "ville"
+    },
+    {
+     "label": "CAUSSE DE SAUVETERRE",
+     "km": 64,
+     "alt": 1020,
+     "kind": "côte"
+    },
+    {
+     "label": "BALSIÈGES",
+     "km": 76,
+     "alt": 683,
+     "kind": "ville"
+    },
+    {
+     "label": "MENDE",
+     "km": 83,
+     "alt": 731,
+     "kind": "ville"
+    },
+    {
+     "label": "BADAROUX",
+     "km": 89,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA TOURETTE",
+     "km": 92,
+     "alt": 835,
+     "kind": "col"
+    },
+    {
+     "label": "LAUBERT",
+     "km": 105,
+     "alt": 1200,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA PIERRE PLANTÉE",
+     "km": 106,
+     "alt": 1264,
+     "kind": "col"
+    },
+    {
+     "label": "L'HABITARELLE",
+     "km": 112,
+     "alt": 1178,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAUDEYRAC",
+     "km": null,
+     "alt": 1140,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGOGNE",
+     "km": 133,
+     "alt": 912,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTÉE DE PRADELLES",
+     "km": 141,
+     "alt": 1157,
+     "kind": "côte"
+    },
+    {
+     "label": "CAR. N. 102 A",
+     "km": 142,
+     "alt": 1219,
+     "kind": "autre"
+    },
+    {
+     "label": "St-PAUL-DE-T.",
+     "km": 146,
+     "alt": 1206,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ARCIS",
+     "km": 156,
+     "alt": 1069,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTEILS",
+     "km": 166,
+     "alt": 1050,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-VICTOR",
+     "km": null,
+     "alt": 997,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE MONASTIER",
+     "km": 176,
+     "alt": 930,
+     "kind": "ville"
+    },
+    {
+     "label": "ARSAC",
+     "km": 186,
+     "alt": 770,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIVES-CHARENSAC",
+     "km": 193,
+     "alt": 603,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PUY",
+     "km": 197,
+     "alt": 610,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MILLAU : le km 0 est celui de la graduation de l'échelle, aucun km distinct n'est imprimé sous le nom.",
+    "MONTÉE DE PRADELLES : l'altitude 1157 m est imprimée dans la même colonne, mais séparée du nom. L'attribution des km 141/142/146 entre Montée de Pradelles, Car. N. 102 A et St-Paul-de-T. repose sur l'alignement des étiquettes.",
+    "LES ARCIS, PONTEILS, LE MONASTIER : les noms sont imprimés sous la ligne du profil. Les altitudes (1069, 1050, 930 m) sont attribuées d'après l'alignement vertical, sans certitude.",
+    "COL DE LA TOURETTE : une seconde cote (1003 m) est imprimée juste à côté. 835 m retenu car accolé au nom.",
+    "LA MUSE : la cote 403 m est voisine. 396 m retenu car accolé au nom.",
+    "RIVIÈRE : le km pourrait se lire 11 ou 11,5 (impression peu nette)."
+   ]
+  },
+  {
+   "total_km": 197,
+   "points": [
+    {
+     "label": "MILLAU",
+     "km": null,
+     "alt": 379,
+     "kind": "ville"
+    },
+    {
+     "label": "AGUESSAC",
+     "km": 6,
+     "alt": 372,
+     "kind": "ville"
+    },
+    {
+     "label": "RIVIÈRE",
+     "km": 11,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "BOYNE",
+     "km": 15,
+     "alt": 390,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MUSE",
+     "km": null,
+     "alt": 396,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES VIGNES",
+     "km": null,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MALÈNE",
+     "km": 42,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CAZE",
+     "km": 47,
+     "alt": 465,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-ÉNIMIE",
+     "km": 55,
+     "alt": 470,
+     "kind": "ville"
+    },
+    {
+     "label": "CAUSSE DE SAUVETERRE",
+     "km": 64,
+     "alt": 1020,
+     "kind": "côte"
+    },
+    {
+     "label": "BALSIÈGES",
+     "km": 76,
+     "alt": 683,
+     "kind": "ville"
+    },
+    {
+     "label": "MENDE",
+     "km": 83,
+     "alt": 731,
+     "kind": "ville"
+    },
+    {
+     "label": "BADAROUX",
+     "km": 89,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA TOURETTE",
+     "km": 92,
+     "alt": 835,
+     "kind": "col"
+    },
+    {
+     "label": "LAUBERT",
+     "km": 105,
+     "alt": 1200,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA PIERRE PLANTÉE",
+     "km": 106,
+     "alt": 1264,
+     "kind": "col"
+    },
+    {
+     "label": "L'HABITARELLE",
+     "km": 112,
+     "alt": 1178,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAUDEYRAC",
+     "km": null,
+     "alt": 1140,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGOGNE",
+     "km": 133,
+     "alt": 912,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N. 102 A",
+     "km": 141,
+     "alt": 1139,
+     "kind": "autre"
+    },
+    {
+     "label": "MONTÉE DE PRADELLES",
+     "km": 142,
+     "alt": 1157,
+     "kind": "côte"
+    },
+    {
+     "label": "St-PAUL-DE-T.",
+     "km": 146,
+     "alt": 1206,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ARCIS",
+     "km": 156,
+     "alt": 1069,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTEILS",
+     "km": 166,
+     "alt": 1050,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-VICTOR",
+     "km": null,
+     "alt": 997,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MONASTIER",
+     "km": 176,
+     "alt": 930,
+     "kind": "ville"
+    },
+    {
+     "label": "ARSAC",
+     "km": 186,
+     "alt": 770,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIVES-CHARENSAC",
+     "km": 193,
+     "alt": 603,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PUY",
+     "km": 197,
+     "alt": 610,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MILLAU : aucun km imprimé sous le nom. Seul le « 0 » de l'échelle graduée figure à cet endroit, donc km mis à null.",
+    "LA MUSE : rattachement de l'altitude incertain entre 403 m et 396 m (deux cotes voisines). J'ai retenu 396 m.",
+    "COL DE LA TOURETTE : altitude incertaine entre 835 m et 1003 m (cote voisine). J'ai retenu 835 m.",
+    "CAR. N. 102 A / MONTÉE DE PRADELLES / St-PAUL-DE-T. : noms très serrés. Le rattachement des cotes 1139, 1157 et 1206 m et des km 141, 142 et 146 est incertain.",
+    "LES ARCIS : altitude incertaine entre 1069 m et 963 m (ou 763 m, lecture du premier chiffre douteuse). J'ai retenu 1069 m.",
+    "PONTEILS / St-VICTOR : rattachement du km 166 et des cotes 1050 et 997 m incertain, à cause de l'imprécision de position.",
+    "ARSAC : le km 186 est imprimé légèrement à droite du nom, donc rattachement incertain.",
+    "Plusieurs cotes imprimées sans nom (403, 415, 440, 483, 487, 850, 970, 710, 1003, 1250, 1216, 843, 865, 740, 642, 670 m) ne sont pas listées, faute de nom associé."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "MONTÉE DE PRADELLES",
+    "a": {
+     "label": "MONTÉE DE PRADELLES",
+     "km": 141,
+     "alt": 1157,
+     "kind": "côte"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MONTÉE DE PRADELLES",
+    "b": {
+     "label": "MONTÉE DE PRADELLES",
+     "km": 142,
+     "alt": 1157,
+     "kind": "côte"
+    }
+   },
+   {
+    "type": "km",
+    "label": "MILLAU",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CAR. N. 102 A",
+    "a": 142,
+    "b": 141
+   },
+   {
+    "type": "altitude",
+    "label": "CAR. N. 102 A",
+    "a": 1219,
+    "b": 1139
+   }
+  ]
+ }
+}
