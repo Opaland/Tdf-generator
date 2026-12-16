@@ -69,6 +69,7 @@ const READY = {
   '/col.html': '#col-main[data-ready="1"]',
   '/methode.html': '#glossaire .glossaire-terme',
   '/villes.html': '#villes-table tbody tr',
+  '/chiffres.html': '#chiffres-series svg',
 };
 
 /** Port libre attribué par l'OS : jamais de collision avec un serveur déjà lancé. */
@@ -128,7 +129,7 @@ async function main() {
       '/col.html?id=montee-saint-nizier-moucherotte',
       '/methode.html#ecart',
       // Villes-étapes (#768) : classement, puis fiche d'une ville.
-      '/villes.html', '/villes.html?id=paris-75',
+      '/villes.html', '/villes.html?id=paris-75', '/chiffres.html',
       // Ancre mal formée : la page reste entière (relecture adverse #702).
       '/methode.html#%E0%A4%A',
     ];

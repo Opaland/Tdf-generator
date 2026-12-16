@@ -47,6 +47,12 @@ module.exports = function registerItineraries(app) {
     if (!v) return res.status(404).json({ error: 'liste des étapes absente' });
     res.json(v);
   });
+  // Le Tour en chiffres (issue #770) : même vue que data/chiffres.json.
+  app.get('/api/chiffres', (req, res) => {
+    const c = require('../../pipeline/chiffres').chiffres();
+    if (!c) return res.status(404).json({ error: 'liste des étapes absente' });
+    res.json(c);
+  });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     const page = editionPage(req.params.year);

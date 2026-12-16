@@ -82,6 +82,7 @@ const TOKENS = [
   ['/premieres.html', 'premieres.html'],
   ['/toit.html', 'toit.html'],
   ['/villes.html', 'villes.html'],
+  ['/chiffres.html', 'chiffres.html'],
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];
@@ -265,6 +266,8 @@ function main() {
   if (toitTour) writeJson('data/toit.json', toitTour);
   const villes = require('../pipeline/villesEtapes').villesEtapes();
   if (villes) writeJson('data/villes-etapes.json', villes);
+  const lesChiffres = require('../pipeline/chiffres').chiffres();
+  if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
   // Fiches de cols et frise (story 41.8).
