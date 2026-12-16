@@ -18,7 +18,7 @@ const DEBUT = 'Q529711';
 const FIN = 'Q12769393';
 const FRANCE = 'Q142';
 
-const QUERY = `SELECT ?l ?ed ?dist ?unit ?part ?lieu ?gd ?gdfr ?gden ?pays ?paysfr WHERE {
+const QUERY = `SELECT ?l ?ed ?dist ?unit ?part ?lieu ?gd ?gdfr ?gden ?gdde ?gdnl ?gdes ?pays ?paysfr ?fin WHERE {
   ?ed wdt:P31 wd:Q33881; rdfs:label ?l .
   FILTER(LANG(?l) = "en" && REGEX(?l, "^[0-9]{4} Tour de France$"))
   { ?ed p:P3157/psv:P3157 [ wikibase:quantityAmount ?dist; wikibase:quantityUnit ?unit ] }
@@ -26,7 +26,10 @@ const QUERY = `SELECT ?l ?ed ?dist ?unit ?part ?lieu ?gd ?gdfr ?gden ?pays ?pays
   UNION { ?ed wdt:P1427 ?gd .
     OPTIONAL { ?gd rdfs:label ?gdfr FILTER(LANG(?gdfr) = "fr") }
     OPTIONAL { ?gd rdfs:label ?gden FILTER(LANG(?gden) = "en") }
-    OPTIONAL { ?gd p:P17 ?ps . ?ps ps:P17 ?pays . FILTER NOT EXISTS { ?ps pq:P582 ?fin }
+    OPTIONAL { ?gd rdfs:label ?gdde FILTER(LANG(?gdde) = "de") }
+    OPTIONAL { ?gd rdfs:label ?gdnl FILTER(LANG(?gdnl) = "nl") }
+    OPTIONAL { ?gd rdfs:label ?gdes FILTER(LANG(?gdes) = "es") }
+    OPTIONAL { ?gd p:P17 ?ps . ?ps ps:P17 ?pays . OPTIONAL { ?ps pq:P582 ?fin }
       OPTIONAL { ?pays rdfs:label ?paysfr FILTER(LANG(?paysfr) = "fr") } } }
 }`;
 
@@ -62,16 +65,29 @@ function versChiffres(bindings) {
       else if (!cle) rejets.push(`${year} participants sans « début » ni « fin » : ${n}`);
     }
     if (val('gd') !== null) {
-      const nom = (val('gdfr') || val('gden') || '').trim();
+      // Nom français, sinon anglais, allemand, néerlandais, espagnol
+      // (Charleroi n'a ni libellé français ni anglais dans Wikidata).
+      const nom = (val('gdfr') || val('gden') || val('gdde') || val('gdnl') || val('gdes') || '').trim();
       const pays = id(val('pays'));
       if (!NOM.test(nom)) { rejets.push(`${year} Grand Départ sans nom : ${id(val('gd'))}`); continue; }
       poser(year, 'grand_depart', { qid: id(val('gd')), nom, pays: pays || null,
-        pays_nom: (val('paysfr') || '').trim() || null, france: pays ? pays === FRANCE : null });
+        pays_nom: (val('paysfr') || '').trim() || null, france: pays ? pays === FRANCE : null, fin: val('fin') });
     }
   }
   for (const [k, m] of Object.entries(valeurs)) {
     const [year, cle] = k.split('/');
-    const vs = [...m.values()];
+    let vs = [...m.values()];
+    if (cle === 'grand_depart') {
+      // Pays courant (P17 sans date de fin) ; à défaut, le dernier en date
+      // (Berlin-Ouest : Allemagne de l'Ouest, disparue en 1990).
+      const courants = vs.filter((v) => !v.fin);
+      if (courants.length) vs = courants;
+      else {
+        const der = vs.map((v) => v.fin).sort().at(-1);
+        vs = vs.filter((v) => v.fin === der);
+      }
+      vs = [...new Map(vs.map((v) => { const sansFin = { ...v }; delete sansFin.fin; return [JSON.stringify(sansFin), sansFin]; })).values()];
+    }
     if (vs.length === 1) { editions[year][cle] = vs[0]; continue; }
     // Une même ville rattachée à deux pays courants (Copenhague : Danemark et
     // royaume de Danemark) : la ville est gardée, le pays seulement si
@@ -94,7 +110,7 @@ async function main() {
   const doc = {
     _notes: 'Chiffres de chaque édition masculine (issue #770), lus dans Wikidata (CC0) par scripts/wikidata-chiffres.js : '
       + 'distance (P3157, km), partants et arrivants (P1132, qualifiés « début » / « fin »), Grand Départ (P1427) et son pays '
-      + '(P17 sans date de fin). Une valeur contradictoire est écartée, jamais choisie.',
+      + '(P17 sans date de fin, sinon le dernier en date). Une valeur contradictoire est écartée, jamais choisie.',
     source: 'Wikidata (CC0), query.wikidata.org',
     generatedAt: new Date().toISOString().slice(0, 10),
     editions: Object.fromEntries(Object.keys(editions).sort().map((y) => [y, ordre(editions[y])])),

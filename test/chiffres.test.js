@@ -100,3 +100,25 @@ test('frontend : SVG, tableau sous chaque graphique, textes échappés', () => {
   assert.ok(/1920 — Wikidata : 490/.test(h));
   assert.ok(/Pas de Tour en 15 années/.test(C.intro(r)));
 });
+
+test('demi-étapes comptées une fois, transcription partielle affichée, Grand Départ inconnu', () => {
+  const t = { 1970: { stages: [{ number: 0, prologue: true, distanceKm: 7 }, { number: 3, distanceKm: 100 }, { number: 3, distanceKm: 50 }, { number: 4, distanceKm: 200 }] } };
+  const it = { 1970: { stages: { 1: { towns: [{ kind: 'col' }], partial: true }, 2: { towns: [] } } } };
+  const r = construire({ wikidata: { 1970: { qid: 'Q4' } }, towns: t, itineraires: it });
+  const a = r.annees.at(-1);
+  assert.strictEqual(a.etapes, 3, 'prologue + 3 (3a et 3b) + 4');
+  assert.deepStrictEqual([a.etapes_transcrites, a.etapes_partielles, a.complete], [2, 1, false]);
+  assert.deepStrictEqual(r.compte.grand_depart_inconnu, [1970]);
+  global.EF = require('../frontend/common.js');
+  const C = require('../frontend/chiffres.js');
+  assert.ok(/Au moins 0 Grands Départs hors de France \(lieu inconnu de Wikidata en 1970\)/.test(C.intro(r)), C.intro(r));
+  assert.ok(C.html(r).includes('2 / 3 (1 incomplètes)'));
+});
+
+test('Wikidata : pays disparu gardé à défaut de pays courant (Berlin-Ouest)', () => {
+  const b = (pays, fin) => ({ l: { value: '1987 Tour de France' }, ed: { value: 'http://www.wikidata.org/entity/Q5' },
+    gd: { value: 'http://www.wikidata.org/entity/Q56036' }, gdfr: { value: 'Berlin-Ouest' },
+    pays: { value: `http://www.wikidata.org/entity/${pays}` }, paysfr: { value: pays }, fin: { value: fin } });
+  const { editions } = versChiffres([b('Q713750', '1990-10-03T00:00:00Z'), b('Q2415901', '1949-05-23T00:00:00Z')]);
+  assert.deepStrictEqual(editions['1987'].grand_depart, { qid: 'Q56036', nom: 'Berlin-Ouest', pays: 'Q713750', pays_nom: 'Q713750', france: false });
+});

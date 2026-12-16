@@ -12,7 +12,7 @@ const EFChiffres = {
       colonnes: [['distance_wikidata', 'Wikidata (km)'], ['distance_etapes', 'Somme des étapes (km)'], ['ecart_pct', 'Écart (%)']],
       note: (d) => `Écart affiché quand la somme des étapes s'éloigne de plus de ${d.seuil_ecart_pct} % de la distance Wikidata.` },
     { id: 'etapes', titre: "Nombre d'étapes", source: ['etapes'],
-      traces: [{ k: 'etapes', nom: 'Étapes' }], colonnes: [['etapes', 'Étapes (prologue compris)']] },
+      traces: [{ k: 'etapes', nom: 'Étapes' }], colonnes: [['etapes', 'Étapes (prologue compris, demi-étapes comptées une fois)']] },
     { id: 'coureurs', titre: 'Partants et arrivants', source: ['wikidata'],
       traces: [{ k: 'partants', nom: 'Partants' }, { k: 'arrivants', nom: 'Arrivants' }],
       colonnes: [['partants', 'Partants'], ['arrivants', 'Arrivants']] },
@@ -20,7 +20,8 @@ const EFChiffres = {
       traces: [{ k: 'etranger', nom: 'Grand Départ hors de France' }], colonnes: [['gd_nom', 'Ville'], ['gd_pays', 'Pays']],
       filtre: (x) => x.etranger === 1, binaire: true },
     { id: 'cols', titre: 'Cols et côtes des éditions transcrites', source: ['itineraires'],
-      traces: [{ k: 'cols', nom: 'Cols' }, { k: 'cotes', nom: 'Côtes' }], colonnes: [['cols', 'Cols'], ['cotes', 'Côtes']],
+      traces: [{ k: 'cols', nom: 'Cols' }, { k: 'cotes', nom: 'Côtes' }], colonnes: [['cols', 'Cols'], ['cotes', 'Côtes'], ['transcription', 'Étapes transcrites']],
+      note: () => 'Une édition transcrite en partie ne donne qu’une partie de ses cols : voir la colonne « Étapes transcrites ».',
       filtre: (x) => x.transcrite },
   ],
 
@@ -29,14 +30,15 @@ const EFChiffres = {
     const gd = x.grand_depart;
     return { ...x, gd_nom: gd ? gd.nom : null, gd_pays: gd ? gd.pays : null,
       // 1 : Grand Départ hors de France ; rien sinon (pas de barre « 0 »).
-      etranger: gd && gd.france === false ? 1 : null };
+      etranger: gd && gd.france === false ? 1 : null,
+      transcription: x.transcrite ? `${x.etapes_transcrites} / ${x.etapes}${x.etapes_partielles ? ` (${x.etapes_partielles} incomplètes)` : ''}` : null };
   },
 
   /** Graphique en barres : une barre par année et par trace, années sans Tour grisées. */
   svg(annees, serie) {
     const W = 760;
-    const H = 220;
-    const g = { l: 44, r: 8, t: 10, b: 28 };
+    const H = 270;
+    const g = { l: 78, r: 8, t: 34, b: 50 };
     const n = annees.length;
     const valeurs = annees.flatMap((x) => serie.traces.map((t) => x[t.k])).filter((v) => Number.isFinite(v));
     const max = Math.max(1, ...valeurs);
@@ -53,16 +55,16 @@ const EFChiffres = {
       serie.traces.forEach((t, j) => {
         const v = x[t.k];
         if (!Number.isFinite(v)) return;
-        barres += `<rect class="barre b${j}" x="${(x0 + j * largeur).toFixed(1)}" y="${y(v).toFixed(1)}" width="${largeur.toFixed(1)}" height="${(H - g.b - y(v)).toFixed(1)}"><title>${x.annee} — ${EF.esc(t.nom)} : ${v}</title></rect>`;
+        barres += `<rect class="gbarre b${j}" x="${(x0 + j * largeur).toFixed(1)}" y="${y(v).toFixed(1)}" width="${largeur.toFixed(1)}" height="${(H - g.b - y(v)).toFixed(1)}"><title>${x.annee} — ${EF.esc(t.nom)} : ${v}</title></rect>`;
       });
     });
     let axes = `<line class="axe" x1="${g.l}" y1="${H - g.b}" x2="${W - g.r}" y2="${H - g.b}"/>`;
     if (!serie.binaire) axes += `<text x="${g.l - 4}" y="${y(max) + 4}" text-anchor="end">${max}</text><text x="${g.l - 4}" y="${H - g.b}" text-anchor="end">0</text>`;
     annees.forEach((x, i) => {
-      if ((x.annee % 20 === 0 && x.annee - annees[0].annee > 8 && annees[n - 1].annee - x.annee > 8) || i === 0 || i === n - 1) {
+      if ((x.annee % 20 === 0 && x.annee - annees[0].annee > 18 && annees[n - 1].annee - x.annee > 12) || i === 0 || i === n - 1) {
         const ancre = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
         const xt = i === 0 ? g.l : (i === n - 1 ? W - g.r : g.l + i * pas + pas / 2);
-        axes += `<text x="${xt.toFixed(1)}" y="${H - 8}" text-anchor="${ancre}">${x.annee}</text>`;
+        axes += `<text x="${xt.toFixed(1)}" y="${H - 10}" text-anchor="${ancre}">${x.annee}</text>`;
       }
     });
     const presentes = annees.filter((x) => serie.traces.some((t) => Number.isFinite(x[t.k])));
@@ -105,7 +107,8 @@ const EFChiffres = {
     const sans = c.sans_tour || [];
     return `${c.editions} éditions du Tour, de ${d.annees[0].annee} à ${d.annees[d.annees.length - 1].annee}. `
       + (sans.length ? `Pas de Tour en ${sans.length} années (guerres) : ${sans.join(', ')}. ` : '')
-      + `${c.grands_departs_etranger} Grands Départs hors de France. `
+      + `${(c.grand_depart_inconnu || []).length ? 'Au moins ' : ''}${c.grands_departs_etranger} Grands Départs hors de France`
+      + `${(c.grand_depart_inconnu || []).length ? ` (lieu inconnu de Wikidata en ${c.grand_depart_inconnu.join(', ')})` : ''}. `
       + (c.ecarts ? `${c.ecarts} éditions où la somme des étapes s'écarte de plus de ${d.seuil_ecart_pct} % de la distance Wikidata.` : '');
   },
 };

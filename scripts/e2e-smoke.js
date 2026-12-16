@@ -181,7 +181,7 @@ async function main() {
           larges: [...document.querySelectorAll('#edition-stages, #tour-stages, #stage-points')]
             .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
           // Issue #703 : texte des profils ≥ 11 px rendus, étiquettes sans chevauchement.
-          svgPetit: [...document.querySelectorAll('#profile-box svg, #climbs svg, #overlay-box svg')].flatMap((svg) => {
+          svgPetit: [...document.querySelectorAll('#profile-box svg, #climbs svg, #overlay-box svg, svg.graph-annees')].flatMap((svg) => {
             const sc = svg.getBoundingClientRect().width / ((svg.viewBox && svg.viewBox.baseVal.width) || 1);
             return [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && t.getBoundingClientRect().width > 0)
               .map((t) => parseFloat(getComputedStyle(t).fontSize) * sc).filter((px) => px < 10.9);

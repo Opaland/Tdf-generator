@@ -61,7 +61,8 @@ function construire({ wikidata, towns, itineraires = {} }) {
       annee: a, tour: true, qid: w && QID.test(w.qid || '') ? w.qid : null,
       distance_wikidata: dw, distance_etapes: somme,
       ecart_pct: ecart !== null && Math.abs(ecart) > ECART_PCT ? ecart : null,
-      etapes: e ? etapes.length : null,
+      // Une demi-étape (1970 : 3a et 3b, même numéro) ne compte qu'une fois.
+      etapes: e ? new Set(etapes.map((x) => `${x.prologue ? 'P' : ''}${x.number}`)).size : null,
       partants: w && Number.isInteger(w.partants) ? w.partants : null,
       arrivants: w && Number.isInteger(w.arrivants) ? w.arrivants : null,
       grand_depart: w && w.grand_depart ? { nom: w.grand_depart.nom, pays: w.grand_depart.pays_nom || null,
@@ -79,6 +80,11 @@ function construire({ wikidata, towns, itineraires = {} }) {
       }
       ligne.cols = cols;
       ligne.cotes = cotes;
+      // Édition transcrite en partie : nombre d'étapes transcrites et
+      // d'étapes au profil incomplet, affichés à côté (règle 12).
+      ligne.etapes_transcrites = Object.keys(itineraires[y].stages || {}).length;
+      ligne.etapes_partielles = Object.values(itineraires[y].stages || {}).filter((x) => x.partial).length;
+      ligne.complete = ligne.etapes_transcrites >= etapes.length && !ligne.etapes_partielles;
     }
     annees.push(ligne);
   }
@@ -91,6 +97,9 @@ function construire({ wikidata, towns, itineraires = {} }) {
       sans_tour: annees.filter((x) => !x.tour).map((x) => x.annee),
       ecarts: tours.filter((x) => x.ecart_pct !== null).length,
       grands_departs_etranger: tours.filter((x) => x.grand_depart && x.grand_depart.france === false).length,
+      // Années dont Wikidata ne situe pas le Grand Départ : le compte
+      // ci-dessus est alors un minimum.
+      grand_depart_inconnu: tours.filter((x) => !x.grand_depart || x.grand_depart.france === null).map((x) => x.annee),
     },
     annees,
   };
