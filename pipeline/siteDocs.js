@@ -48,6 +48,12 @@ const FICHIERS = [
     cles: { racine: ['source', 'compte', 'recoupement', 'villes'] },
   },
   {
+    nom: 'chiffres.json', motif: /^chiffres\.json$/,
+    role: 'Le Tour en chiffres, année par année depuis 1903 : distance, étapes, partants, arrivants, Grand Départ, cols des éditions transcrites ; chaque série nomme sa source (Wikidata, CC0 ; liste des étapes ; itinéraires transcrits).',
+    champs: '`{ sources: { wikidata, etapes, itineraires }, seuil_ecart_pct, compte: { editions, sans_tour, ecarts, grands_departs_etranger }, annees: [{ annee, tour } | { annee, tour, qid, distance_wikidata, distance_etapes, ecart_pct, etapes, partants, arrivants, grand_depart: { nom, pays, france } | null, transcrite, cols?, cotes? }] }` — `tour: false` pour une année sans Tour (1915-1918, 1940-1946) ; `distance_etapes` : somme des distances des étapes, null si l’une manque ; `ecart_pct` : écart à la distance Wikidata, présent seulement au-delà de `seuil_ecart_pct` (sinon null) ; `cols`/`cotes` : seulement pour une édition transcrite.',
+    cles: { racine: ['sources', 'seuil_ecart_pct', 'compte', 'annees'] },
+  },
+  {
     nom: 'passages.json', motif: /^passages\.json$/,
     role: 'Index des lieux de passage du Tour (recherche « passé chez moi »).',
     champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon.',
