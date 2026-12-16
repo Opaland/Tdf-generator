@@ -39,6 +39,8 @@ test('même nom à moins de 25 km : une seule ville', () => {
 test('les points douteux sont exclus et comptés, les ambigus signalés', () => {
   const r = villesEtapes(opts({ 1950: ed([[P('Nulle-Part', 10, 10, { confidence: 'douteux' }), P('Moûtiers', 45.48, 6.53, { confidence: 'ambigu' })]]) }));
   assert.strictEqual(r.compte.exclus_douteux, 1);
+  assert.strictEqual(r.compte.exclus_lieux, 1);
+  assert.deepStrictEqual(r.exclus, [{ nom: 'Nulle-Part', points: [{ annee: 1950, etape: 1, role: 'départ' }] }]);
   assert.ok(!r.villes.some((v) => v.nom === 'Nulle-Part'));
   assert.strictEqual(ville(r, 'Moûtiers').ambigu, true);
   assert.strictEqual(r.compte.ambigues, 1);
@@ -174,4 +176,16 @@ test('point sans coordonnées : variante d\'une seule ville rattachée, homonyme
   const sg = r.villes.filter((v) => v.nom === 'Saint-Gervais');
   assert.strictEqual(sg.length, 3, 'deux homonymes situés, plus le point sans coordonnées à part');
   assert.ok(sg.find((v) => v.lat === null).ambigu);
+});
+
+test('lieux écartés : nommés et comptés par lieu, pas seulement par point (revue du 16/12)', () => {
+  const D = (n) => P(n, 46.4, 6.59, { confidence: 'douteux' });
+  const r = villesEtapes(opts({ 1950: ed([[D('Evian'), PAU], [PAU, D('Evian')], [D('Evian'), LUCHON], [D('Pra-Loup'), PAU]]) }));
+  assert.strictEqual(r.compte.exclus_douteux, 4);
+  assert.strictEqual(r.compte.exclus_lieux, 2);
+  assert.deepStrictEqual(r.exclus.map((x) => [x.nom, x.points.length]), [['Evian', 3], ['Pra-Loup', 1]]);
+  const EFVilles = require('../frontend/villes');
+  assert.strictEqual(EFVilles.exclusTexte(r.compte, r.exclus),
+    '4 départs ou arrivées en 2 lieux mal situés, écartés du classement : Evian (3), Pra-Loup.');
+  assert.strictEqual(EFVilles.exclusTexte({ exclus_douteux: 0 }, []), '');
 });

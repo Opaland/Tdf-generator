@@ -80,6 +80,18 @@ const EFVilles = {
       + (v.ambigu ? ' ; position géocodée ambiguë, à vérifier' : '') + '.';
   },
 
+  /** Phrase des lieux écartés (texte brut, posé par textContent) : le compte
+   * de points, celui des lieux, et leurs noms, pour qu'une ville absente du
+   * classement (Evian) soit dite et non devinée. */
+  exclusTexte(c, exclus) {
+    if (!c || !c.exclus_douteux) return '';
+    const liste = (exclus || []).map((x) => (x.points.length > 1 ? `${x.nom} (${x.points.length})` : x.nom));
+    const n = c.exclus_douteux;
+    const l = c.exclus_lieux || liste.length;
+    return `${n} départ${n > 1 ? 's' : ''} ou arrivée${n > 1 ? 's' : ''} en ${l} lieu${l > 1 ? 'x' : ''} mal situé${l > 1 ? 's' : ''}, écarté${n > 1 ? 's' : ''} du classement`
+      + (liste.length ? ` : ${liste.join(', ')}.` : '.');
+  },
+
   recoupementHtml(r) {
     return (r || []).map((x) => {
       const nom = x.id ? `<a href="villes.html?id=${encodeURIComponent(x.id)}">${EF.esc(x.nom)}</a>` : EF.esc(x.nom);
@@ -111,7 +123,7 @@ if (typeof document !== 'undefined') {
       intro.textContent = `${c.villes || villes.length} villes ont accueilli un départ ou une arrivée d'étape. `
         + 'Un accueil compte une arrivée et le départ du lendemain au même lieu une seule fois, comme le départ et l\'arrivée d\'un circuit. '
         + 'Première et dernière venue : Tour et Tour Femmes confondus. '
-        + (c.exclus_douteux ? `${c.exclus_douteux} lieux mal situés sont écartés.` : '');
+        + EFVilles.exclusTexte(c, d.exclus);
       document.querySelector('#villes-recoupement tbody').innerHTML = EFVilles.recoupementHtml(d.recoupement);
 
       const id = EF.qs('id');
