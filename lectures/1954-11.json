@@ -1,0 +1,453 @@
+{
+ "year": "1954",
+ "stage": "11",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2388,
+ "lectures": [
+  {
+   "total_km": 241,
+   "points": [
+    {
+     "label": "BAYONNE",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "QUARTIER-NEUF",
+     "km": 8,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PORT DE LANNE",
+     "km": 28,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYREHORADE",
+     "km": 34,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "PUYOO",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "ORTHEZ",
+     "km": 64,
+     "alt": 62,
+     "kind": "ville"
+    },
+    {
+     "label": "LACQ",
+     "km": 79.5,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "ARTIX",
+     "km": 86,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "DENGUIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LESCAR",
+     "km": 98,
+     "alt": 194,
+     "kind": "ville"
+    },
+    {
+     "label": "LE HAMEAU (PAU)",
+     "km": 108,
+     "alt": 248,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SOUMOULOU",
+     "km": 121,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPOEY",
+     "km": 124,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVRON",
+     "km": 127,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": 130,
+     "alt": 365,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUBAJACQ",
+     "km": 138,
+     "alt": 412,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURDES",
+     "km": 144,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "AGOS-VIDALOS",
+     "km": 152,
+     "alt": 415,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": 157,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRAS",
+     "km": null,
+     "alt": 676,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": 166,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRENS",
+     "km": 169,
+     "alt": 877,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": null,
+     "alt": 1445,
+     "kind": "col"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": 187,
+     "alt": 1709,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 199,
+     "alt": 733,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": 205,
+     "alt": 508,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": 212,
+     "alt": 451,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIE-JUZON",
+     "km": 216,
+     "alt": 428,
+     "kind": "ville"
+    },
+    {
+     "label": "REBENACQ",
+     "km": 226,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": 234,
+     "alt": 199,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": 241,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km / PAU : le dernier kilométrage imprimé ressemble à « 241 km », mais il est peu lisible (240 ou 241).",
+    "BAYONNE : seul le 0 de l'échelle figure sous le nom, aucun kilométrage n'est imprimé, d'où km null.",
+    "ORTHEZ : deux altitudes sont proches (79 m. et 62 m.). J'ai retenu 62, accolée au nom. Le 79 m. pourrait correspondre à un point voisin.",
+    "Cotes non nommées omises car ce ne sont pas des noms : 102 m., 59 m., 453 m., 385 m., 405 m., ainsi que les cotes de l'Aubisque (1300, 1204, 1663, 1489, 1402, 1065 m.) et 177 m. près de Pau.",
+    "Kilométrages de SOUMOULOU, ESPOEY, LIVRON, PONTACQ et LOUBAJACQ : la série 121/124/127/130/138 est mal lisible et leur attribution aux noms est incertaine.",
+    "ARRAS : altitude lue 676 m. mais peu nette ; aucun kilométrage imprimé repéré.",
+    "COL DE SOULOR : altitude lue 1445 m. (peut-être 1474) ; aucun kilométrage imprimé lisible.",
+    "COL D'AUBISQUE : altitude lue 1709 m. mais chiffre partiellement illisible (1704 ?).",
+    "LARUNS (508 ou 502 m.), BIELLE (451 ou 452 m.), LOUVIE-JUZON (428 m.), REBENACQ (300 m.), GAN (199 m.) : altitudes peu nettes.",
+    "PAU : altitude lue 210 m. ; la valeur 177 m. figure aussi juste avant le nom."
+   ]
+  },
+  {
+   "total_km": 241,
+   "points": [
+    {
+     "label": "BAYONNE",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "QUARTIER-NEUF",
+     "km": 8,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PORT DE LANNE",
+     "km": 28,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYREHORADE",
+     "km": 34,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "PUYOO",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "ORTHEZ",
+     "km": 64,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LACQ",
+     "km": 79.5,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "ARTIX",
+     "km": 84,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "DENGUIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LESCAR",
+     "km": 98,
+     "alt": 194,
+     "kind": "ville"
+    },
+    {
+     "label": "LE HAMEAU (PAU)",
+     "km": 108,
+     "alt": 240,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SOUMOULOU",
+     "km": 121,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPOEY",
+     "km": 124,
+     "alt": 301,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVRON",
+     "km": 127,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": 130,
+     "alt": 365,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUBAJACQ",
+     "km": 138,
+     "alt": 412,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURDES",
+     "km": 144,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "AGOS-VIDALOS",
+     "km": 152,
+     "alt": 415,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": 157,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRAS",
+     "km": null,
+     "alt": 476,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": 166,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRENS",
+     "km": 169,
+     "alt": 877,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": null,
+     "alt": 1445,
+     "kind": "col"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": 187,
+     "alt": 1709,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 199,
+     "alt": 733,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": 205,
+     "alt": 508,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": 212,
+     "alt": 451,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIE-JUZON",
+     "km": 216,
+     "alt": 432,
+     "kind": "ville"
+    },
+    {
+     "label": "REBENACQ",
+     "km": 226,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": 234,
+     "alt": 299,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": 241,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BAYONNE : aucun km imprimé sous le nom dans la rangée des kilomètres (seul le 0 de l'échelle figure), donc km mis à null.",
+    "ORTHEZ : deux altitudes (79 m. et 62 m.) sont imprimées côte à côte et il est impossible de déterminer avec certitude laquelle se rattache au nom, donc alt mise à null.",
+    "ARRAS : le km sous ce nom est illisible ou absent (rangée lue : 157k, 166k, 169k), donc km mis à null. L'altitude 476 m. est peu nette.",
+    "COL DE SOULOR : aucun km lisible entre 169k et 187k, donc km mis à null. L'altitude est lue 1445 m., mais le chiffre est incertain.",
+    "COL D'AUBISQUE : l'altitude est lue 1709 m. (pourrait être 1704). Le km 187 est peu net.",
+    "EAUX-BONNES, LARUNS, BIELLE, LOUVIE-JUZON : l'image est très resserrée, donc le rattachement des altitudes (733, 508, 451, 432) et des km (199, 205, 212, 216) aux noms est incertain.",
+    "PAU / total_km : la mention finale est lue 241 km, mais elle est peu nette (pourrait être 246). Deux altitudes (172 m. et 210 m.) figurent près de PAU, et 210 a été retenue.",
+    "Altitudes imprimées sans nom associé, non retenues comme points : 79 m./62 m. (zone d'Orthez), 102 m., 59 m., 453 m., 385 m., 405 m., 1300 m., 1004 m., 1663 m., 1489 m., 1400 m., 1065 m., 502 m., 408 m., 172 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 31,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "ORTHEZ",
+    "a": 62,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ARTIX",
+    "a": 86,
+    "b": 84
+   },
+   {
+    "type": "altitude",
+    "label": "ESPOEY",
+    "a": 391,
+    "b": 301
+   },
+   {
+    "type": "altitude",
+    "label": "ARRAS",
+    "a": 676,
+    "b": 476
+   },
+   {
+    "type": "altitude",
+    "label": "REBENACQ",
+    "a": 300,
+    "b": 380
+   },
+   {
+    "type": "altitude",
+    "label": "GAN",
+    "a": 199,
+    "b": 299
+   }
+  ]
+ }
+}

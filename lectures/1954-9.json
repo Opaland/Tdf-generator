@@ -1,0 +1,538 @@
+{
+ "year": "1954",
+ "stage": "9",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1975,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ANGERS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PONTS-DE-CÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRISSAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ALLEUDS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUÉ-LA-FONTAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PUY-NOTRE-DAME",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THOUARS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-LOUP",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MAUCARRIÈRE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PARTHENAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MAIXENT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUVIGNÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUSSAIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MELLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIOUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VILLEDIEU",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AULNAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHERBONNIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MATHA",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHERVES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COGNAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SALLES-D'ANGLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARCHIAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BARBEZIEUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVANCEAUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTLIEU",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAVIGNAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-ANDRÉ-DE-CUBZAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CUBZAC-LES-PONTS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CARBON-BLANC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES QUATRE-PAVILLONS",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Général : la résolution de l'image ne permet pas de lire de façon fiable les kilomètres ni les altitudes imprimés à côté des noms. Toutes les valeurs km/alt sont donc mises à null plutôt que déduites de l'échelle.",
+    "total_km : la fin de l'échelle (après 350) est illisible, la longueur totale imprimée ne peut pas être confirmée.",
+    "Liste incomplète : plusieurs noms imprimés sont trop petits ou trop serrés pour être transcrits sans invention. Ils ont été omis. Cela concerne notamment le groupe entre LES ALLEUDS et DOUÉ-LA-FONTAINE (environ km 20-40), les noms entre LE PUY-NOTRE-DAME et THOUARS, le groupe dense entre LA MAUCARRIÈRE et PARTHENAY (environ km 85-110), ceux entre PARTHENAY et ST-MAIXENT, ceux entre MATHA et COGNAC, ceux autour d'ARCHIAC et de BARBEZIEUX, et ceux entre CAVIGNAC et ST-ANDRÉ-DE-CUBZAC.",
+    "Lecture incertaine des noms suivants (forme générale reconnue, lettres partiellement illisibles) : BRISSAC, ST-LOUP (peut-être suivi d'un complément), SOUVIGNÉ, BEAUSSAIS, CHERVES, SALLES-D'ANGLES, CHEVANCEAUX, CUBZAC-LES-PONTS.",
+    "ANGERS et BORDEAUX : une altitude et une mention sous BORDEAUX semblent imprimées, mais elles sont illisibles."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ANGERS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PONTS-DE-CÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRISSAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ALLEUDS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOTRE-DAME-D'ALLENÇON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARTIGNÉ-BRIAND",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURESSE-ROCHEMENIER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUÉ-LA-FONTAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PUY-NOTRE-DAME",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THOUARS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MAUCARRIÈRE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PARTHENAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MAIXENT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUSSAIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MELLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIOUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VILLEDIEU",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AULNAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHERBONNIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MATHA",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THORS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COGNAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SALLES-D'ANGLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARCHIAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAIGNES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVANCEAUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTLIEU",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAVIGNAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-ANDRÉ-DE-CUBZAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CUBZAC-LES-PONTS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CARBON-BLANC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES QUATRE-PAVILLONS",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Méthode : la rangée des km et les altitudes imprimées (petits chiffres sous chaque nom et sous l'axe) sont illisibles à cette résolution. Tous les km et toutes les altitudes sont donc mis à null plutôt que déduits de l'échelle.",
+    "total_km : la longueur totale imprimée en bout d'axe (à droite, près de BORDEAUX) est illisible. L'échelle dépasse 350 km, mais aucune valeur n'est retenue.",
+    "Liste probablement incomplète : plusieurs noms courts entre LE PUY-NOTRE-DAME et THOUARS, entre LUZAY et PARTHENAY (zone d'environ 85 à 120 km, très chargée), entre ST-MAIXENT et BEAUSSAIS, et entre THORS et COGNAC sont illisibles. Ils ont été omis plutôt qu'inventés.",
+    "NOTRE-DAME-D'ALLENÇON : lecture incertaine, le libellé imprimé est peut-être abrégé (N.-D.-D'ALLENÇON).",
+    "LOURESSE-ROCHEMENIER : lecture incertaine (graphie imprimée peut-être 'LA LOURESSE-ROCHEMENIER').",
+    "MARTIGNÉ-BRIAND : lecture incertaine.",
+    "LA MAUCARRIÈRE : lecture incertaine. Kind 'lieu-dit' supposé.",
+    "MATHA, THORS, SALLES-D'ANGLES : lecture incertaine. L'ordre exact de MATHA et THORS n'est pas vérifiable.",
+    "CUBZAC-LES-PONTS : lecture incertaine. L'ordre exact par rapport à ST-ANDRÉ-DE-CUBZAC n'est pas vérifiable.",
+    "Cols et côtes : aucune mention de col ou de côte n'est lisible sur le profil. Tous les points sont classés ville ou lieu-dit."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ST-LOUP",
+    "a": {
+     "label": "ST-LOUP",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "SOUVIGNÉ",
+    "a": {
+     "label": "SOUVIGNÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CHERVES",
+    "a": {
+     "label": "CHERVES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "BARBEZIEUX",
+    "a": {
+     "label": "BARBEZIEUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "NOTRE-DAME-D'ALLENÇON",
+    "b": {
+     "label": "NOTRE-DAME-D'ALLENÇON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MARTIGNÉ-BRIAND",
+    "b": {
+     "label": "MARTIGNÉ-BRIAND",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LOURESSE-ROCHEMENIER",
+    "b": {
+     "label": "LOURESSE-ROCHEMENIER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LUZAY",
+    "b": {
+     "label": "LUZAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "THORS",
+    "b": {
+     "label": "THORS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "BAIGNES",
+    "b": {
+     "label": "BAIGNES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   }
+  ]
+ }
+}

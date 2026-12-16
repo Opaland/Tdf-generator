@@ -1,0 +1,478 @@
+{
+ "year": "1954",
+ "stage": "14",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.269,
+ "lectures": [
+  {
+   "total_km": 225,
+   "points": [
+    {
+     "label": "TOULOUSE",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LASBORDES",
+     "km": 3,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FONTEGRIVES",
+     "km": 6,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VALLESVILLES",
+     "km": null,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUSSENS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CADIX",
+     "km": 37,
+     "alt": 207,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PUYLAURENS",
+     "km": 48,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUAL",
+     "km": 57,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": null,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA FONTASSE",
+     "km": 85,
+     "alt": 626,
+     "kind": "col"
+    },
+    {
+     "label": "BRASSAC",
+     "km": 91,
+     "alt": 482,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA BASSINE",
+     "km": 108,
+     "alt": 885,
+     "kind": "col"
+    },
+    {
+     "label": "LACAUNE",
+     "km": 117,
+     "alt": 794,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SIÉ",
+     "km": 120,
+     "alt": 995,
+     "kind": "col"
+    },
+    {
+     "label": "BELMONT",
+     "km": null,
+     "alt": 432,
+     "kind": "ville"
+    },
+    {
+     "label": "BUFFIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-PIERRE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VABRES",
+     "km": 161,
+     "alt": 315,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AFFRIQUE",
+     "km": 165,
+     "alt": 325,
+     "kind": "ville"
+    },
+    {
+     "label": "CÔTE DE TIERGUE",
+     "km": null,
+     "alt": 594,
+     "kind": "côte"
+    },
+    {
+     "label": "St-ROME-DE-TARN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTJAUX",
+     "km": 189,
+     "alt": 720,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE MONTJAUX",
+     "km": null,
+     "alt": 1030,
+     "kind": "col"
+    },
+    {
+     "label": "BOULOC",
+     "km": null,
+     "alt": 960,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE FALGUIÈRES",
+     "km": 199,
+     "alt": 1040,
+     "kind": "col"
+    },
+    {
+     "label": "St-BEAUZÉLY",
+     "km": 208,
+     "alt": 637,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GERMAIN",
+     "km": 219,
+     "alt": 635,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MILLAU",
+     "km": 225,
+     "alt": 379,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TOULOUSE : un « 200 m. » est imprimé à gauche, mais on ne peut pas déterminer s'il se rapporte à Toulouse ou à Lasbordes.",
+    "LASBORDES : altitude non attribuable avec certitude (voir Toulouse).",
+    "VALLESVILLES : plusieurs km sont imprimés dans cette zone (17, 21, 23) et leur rattachement à Vallesvilles ou à Saussens est ambigu.",
+    "SAUSSENS : le nom est peu lisible (lecture « LAUSSENS » possible). Les altitudes voisines (247, 180, 232 m) et le km (21 ou 23) ne sont pas attribuables avec certitude.",
+    "CASTRES : aucun km lisible sous le nom.",
+    "COL DE LA FONTASSE : les altitudes 632 m et 626 m sont toutes deux imprimées tout près ; 626 m est retenu.",
+    "BRASSAC : km lu « 91 », lecture incertaine.",
+    "BELMONT, BUFFIÈRES, St-PIERRE : les km imprimés (vers 141-149) sont trop petits pour être lus et attribués avec certitude. Les altitudes de Buffières et de St-Pierre sont ambiguës (455, 405, 432 m dans la zone).",
+    "CÔTE DE TIERGUE : aucun km lisible sous le nom.",
+    "St-ROME-DE-TARN : altitude illisible ou ambiguë (313, 330 ou 393 m) et aucun km lisible.",
+    "COL DE MONTJAUX, BOULOC : km imprimés entre 189 et 199 trop serrés pour être lus avec certitude.",
+    "COL DE FALGUIÈRES : km lu « 199 », lecture incertaine.",
+    "St-GERMAIN : deux altitudes proches (740 m et 635 m) ; 635 m est retenu."
+   ]
+  },
+  {
+   "total_km": 225,
+   "points": [
+    {
+     "label": "TOULOUSE",
+     "km": 0,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "LASBORDES",
+     "km": 3,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FONTEGRIVES",
+     "km": 6,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VALLESVILLES",
+     "km": 17,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUSSENS",
+     "km": 23,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "CADIX",
+     "km": 37,
+     "alt": 207,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PUYLAURENS",
+     "km": 48,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUAL",
+     "km": 57,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": null,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA FONTASSE",
+     "km": 85,
+     "alt": 626,
+     "kind": "col"
+    },
+    {
+     "label": "BRASSAC",
+     "km": 91,
+     "alt": 482,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA BASSINE",
+     "km": 108,
+     "alt": 885,
+     "kind": "col"
+    },
+    {
+     "label": "LACAUNE",
+     "km": 117,
+     "alt": 794,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SIE",
+     "km": 121,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "BELMONT",
+     "km": null,
+     "alt": 432,
+     "kind": "ville"
+    },
+    {
+     "label": "BUFFIÈRES",
+     "km": 147,
+     "alt": 455,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-PIERRE",
+     "km": 149,
+     "alt": 432,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VABRES",
+     "km": 161,
+     "alt": 315,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AFFRIQUE",
+     "km": 165,
+     "alt": 325,
+     "kind": "ville"
+    },
+    {
+     "label": "CÔTE DE TIERGUE",
+     "km": null,
+     "alt": 594,
+     "kind": "côte"
+    },
+    {
+     "label": "St-ROME-DE-TARN",
+     "km": null,
+     "alt": 330,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTJAUX",
+     "km": 189,
+     "alt": 720,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE MONTJAUX",
+     "km": 193,
+     "alt": 1030,
+     "kind": "col"
+    },
+    {
+     "label": "BOULOC",
+     "km": 195,
+     "alt": 960,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE FALGUIÈRES",
+     "km": 197,
+     "alt": 1040,
+     "kind": "col"
+    },
+    {
+     "label": "St-BEAUZÉLY",
+     "km": 208,
+     "alt": 637,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GERMAIN",
+     "km": 218,
+     "alt": 635,
+     "kind": "ville"
+    },
+    {
+     "label": "MILLAU",
+     "km": 225,
+     "alt": 379,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TOULOUSE / LASBORDES : l'altitude « 200 m. » se trouve entre les deux colonnes. Je l'ai rattachée à Toulouse (km 0), sans certitude.",
+    "FONTEGRIVES : graphie lue telle quelle ; il s'agit probablement de Fonsegrives.",
+    "SAUSSENS : la première lettre est peu nette (C ou S). L'altitude est à choisir entre « 180 m. » et « 232 m. », toutes deux proches ; j'ai retenu 232, qui correspond au sommet local.",
+    "CASTRES : aucun km n'est imprimé sous ce nom. L'altitude « 172 m. » peut aussi se lire « 122 m. ».",
+    "COL DE LA FONTASSE : plusieurs altitudes voisines (632, 626, 651, 639 m.) ; j'ai retenu 626, imprimé contre le nom.",
+    "COL DE SIE : chiffre illisible, lu « 995 m. » ou « 795 m. ». Le profil suggère environ 995, mais la valeur est laissée à null.",
+    "BELMONT : aucun km lisible sous le nom. Les altitudes de la colonne (562, 432, 478, 406 m.) sont serrées ; j'ai retenu 432, sous réserve.",
+    "BUFFIÈRES / St-PIERRE : les km 147 et 149 sont imprimés serrés ; leur rattachement à ces deux noms plutôt qu'à BELMONT est incertain.",
+    "CÔTE DE TIERGUE : aucun km imprimé sous ce nom.",
+    "St-ROME-DE-TARN : aucun km imprimé. L'altitude est à choisir entre « 393 m. » et « 330 m. » ; j'ai retenu 330, sous réserve.",
+    "Km 189 à 199 : cinq km imprimés serrés (189, 193, 195, 197, 199) pour quatre noms (MONTJAUX, COL DE MONTJAUX, BOULOC, COL DE FALGUIÈRES). Le km 199 reste sans nom attribué, et le décalage d'un cran est possible.",
+    "St-BEAUZÉLY / St-GERMAIN : j'ai rattaché les km 208 et 218 d'après leur position ; ce rattachement est incertain."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "TOULOUSE",
+    "a": null,
+    "b": 200
+   },
+   {
+    "type": "km",
+    "label": "VALLESVILLES",
+    "a": null,
+    "b": 17
+   },
+   {
+    "type": "km",
+    "label": "SAUSSENS",
+    "a": null,
+    "b": 23
+   },
+   {
+    "type": "altitude",
+    "label": "SAUSSENS",
+    "a": null,
+    "b": 232
+   },
+   {
+    "type": "km",
+    "label": "COL DE SIÉ",
+    "a": 120,
+    "b": 121
+   },
+   {
+    "type": "altitude",
+    "label": "COL DE SIÉ",
+    "a": 995,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "BUFFIÈRES",
+    "a": null,
+    "b": 147
+   },
+   {
+    "type": "altitude",
+    "label": "BUFFIÈRES",
+    "a": null,
+    "b": 455
+   },
+   {
+    "type": "km",
+    "label": "St-PIERRE",
+    "a": null,
+    "b": 149
+   },
+   {
+    "type": "altitude",
+    "label": "St-PIERRE",
+    "a": null,
+    "b": 432
+   },
+   {
+    "type": "altitude",
+    "label": "St-ROME-DE-TARN",
+    "a": null,
+    "b": 330
+   },
+   {
+    "type": "km",
+    "label": "COL DE MONTJAUX",
+    "a": null,
+    "b": 193
+   },
+   {
+    "type": "km",
+    "label": "BOULOC",
+    "a": null,
+    "b": 195
+   },
+   {
+    "type": "km",
+    "label": "COL DE FALGUIÈRES",
+    "a": 199,
+    "b": 197
+   },
+   {
+    "type": "km",
+    "label": "St-GERMAIN",
+    "a": 219,
+    "b": 218
+   }
+  ]
+ }
+}

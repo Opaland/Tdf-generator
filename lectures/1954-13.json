@@ -1,0 +1,479 @@
+{
+ "year": "1954",
+ "stage": "13",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2842,
+ "lectures": [
+  {
+   "total_km": 203,
+   "points": [
+    {
+     "label": "BAGNÈRES DE LUCHON",
+     "km": 0,
+     "alt": 628,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUSTAJON",
+     "km": 2,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CIERP",
+     "km": null,
+     "alt": 485,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE CHAUM",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ESTENOS",
+     "km": null,
+     "alt": 472,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGIRY",
+     "km": 21,
+     "alt": 450,
+     "kind": "ville"
+    },
+    {
+     "label": "BERTREN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURES-BAROUSSE",
+     "km": 27,
+     "alt": 444,
+     "kind": "ville"
+    },
+    {
+     "label": "LABROQUÈRE",
+     "km": 29,
+     "alt": 434,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTRÉJEAU",
+     "km": 37,
+     "alt": 470,
+     "kind": "ville"
+    },
+    {
+     "label": "PINAS",
+     "km": null,
+     "alt": 603,
+     "kind": "ville"
+    },
+    {
+     "label": "MONLONG",
+     "km": 61,
+     "alt": 503,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTELNEAU-M.",
+     "km": 72,
+     "alt": 313,
+     "kind": "ville"
+    },
+    {
+     "label": "CHELAN",
+     "km": 78,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "PANASSAC",
+     "km": 83,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "MASSEUBE",
+     "km": 88,
+     "alt": 208,
+     "kind": "ville"
+    },
+    {
+     "label": "SEISSAN",
+     "km": 95,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "ORNEZAN",
+     "km": 97,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "ORBESSAN",
+     "km": 101,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PAVIE",
+     "km": 109,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCH",
+     "km": 114,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBIET",
+     "km": 131,
+     "alt": 148,
+     "kind": "ville"
+    },
+    {
+     "label": "CAHUZAC",
+     "km": null,
+     "alt": 143,
+     "kind": "ville"
+    },
+    {
+     "label": "GIMONT",
+     "km": 139,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ISLE-JOURDAIN",
+     "km": 158,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LYS",
+     "km": 173,
+     "alt": 209,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. D. 15-D. 24",
+     "km": 191,
+     "alt": 155,
+     "kind": "autre"
+    },
+    {
+     "label": "TOULOUSE (VÉLODROME)",
+     "km": 203,
+     "alt": 146,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BAGNÈRES DE LUCHON : aucun km imprimé sous le nom ; 0 correspond au départ (graduation 0 de l'échelle). L'altitude 628 m est imprimée à l'extrême gauche, entre le titre et MOUSTAJON ; son attribution au départ est probable mais pas certaine.",
+    "CIERP, PONT DE CHAUM, ESTENOS : les petits chiffres de km imprimés sous ces trois noms (entre les graduations 10 et 20) sont trop serrés et pixelisés pour être lus avec certitude.",
+    "BERTREN : aucun km lisible individuellement ; le chiffre 27 semble se rapporter à LOURES-BAROUSSE, mais il pourrait concerner BERTREN.",
+    "LABROQUÈRE : les chiffres imprimés vers les graduations 29-30 sont confus ; 29 est la lecture la plus probable.",
+    "MONTRÉJEAU : altitude lue 470 m, mais elle pourrait être 420 m (chiffre pixelisé).",
+    "CHELAN : deux altitudes sont imprimées à proximité (354 m et 245 m) ; l'attribution de 245 m à Chelan est incertaine.",
+    "AUBIET : l'altitude 148 m est imprimée juste avant le nom, sur une colonne distincte ; son attribution est incertaine.",
+    "CAHUZAC / GIMONT : un seul km (139) est imprimé sous ce groupe de noms et l'altitude 143 m est accolée à CAHUZAC ; la répartition entre les deux noms est incertaine.",
+    "Plusieurs altitudes sont imprimées sans nom associé (560, 415, 532, 355, 309, 354, 136, 229, 193, 220, 206, 210, 158, 152, 172, 122, 228, 302 et 270 m) ; elles ne sont pas listées comme points."
+   ]
+  },
+  {
+   "total_km": 203,
+   "points": [
+    {
+     "label": "BAGNÈRES DE LUCHON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUSTAJON",
+     "km": 2,
+     "alt": 628,
+     "kind": "ville"
+    },
+    {
+     "label": "CIERP",
+     "km": 14,
+     "alt": 485,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE CHAUM",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ESTENOS",
+     "km": 19,
+     "alt": 472,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGIRY",
+     "km": 21,
+     "alt": 450,
+     "kind": "ville"
+    },
+    {
+     "label": "BERTREN",
+     "km": 27,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURES-BAROUSSE",
+     "km": 29,
+     "alt": 464,
+     "kind": "ville"
+    },
+    {
+     "label": "LABROQUÈRE",
+     "km": 33,
+     "alt": 454,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTRÉJEAU",
+     "km": 37,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "PINAS",
+     "km": null,
+     "alt": 603,
+     "kind": "ville"
+    },
+    {
+     "label": "MONLONG",
+     "km": 64,
+     "alt": 503,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTELNEAU-M.",
+     "km": 72,
+     "alt": 313,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÉLAN",
+     "km": 78,
+     "alt": 354,
+     "kind": "ville"
+    },
+    {
+     "label": "PANASSAC",
+     "km": 83,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "MASSEUBE",
+     "km": 88,
+     "alt": 208,
+     "kind": "ville"
+    },
+    {
+     "label": "SEISSAN",
+     "km": 95,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "ORNÉZAN",
+     "km": 97,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "ORBESSAN",
+     "km": 101,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PAVIE",
+     "km": 109,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCH",
+     "km": 114,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBIET",
+     "km": 131,
+     "alt": 148,
+     "kind": "ville"
+    },
+    {
+     "label": "GIMONT",
+     "km": 139,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAHUZAC",
+     "km": null,
+     "alt": 143,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ISLE-JOURDAIN",
+     "km": 158,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LYS",
+     "km": 173,
+     "alt": 209,
+     "kind": "ville"
+    },
+    {
+     "label": "CARᶠ D. 15-D. 24",
+     "km": 191,
+     "alt": 155,
+     "kind": "autre"
+    },
+    {
+     "label": "TOULOUSE (VÉLODROME)",
+     "km": 203,
+     "alt": 146,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BAGNÈRES DE LUCHON : aucun km propre n'est imprimé sous le nom. Le 0 appartient à l'échelle, donc km laissé à null. Aucune altitude n'est lisible pour la ville, le 628 m étant rattaché à MOUSTAJON.",
+    "CIERP : km lu 14, mais les petits chiffres entre 10 et 20 sont très serrés, lecture incertaine.",
+    "PONT DE CHAUM : un km est peut-être imprimé (16 ?) mais il est illisible. Aucune altitude propre n'est lisible, le 485 m pouvant lui appartenir plutôt qu'à CIERP.",
+    "ESTENOS / BAGIRY : les km 19 et 21 sont lus sur une image de faible résolution et restent incertains.",
+    "BERTREN / LOURES-BAROUSSE / LABROQUÈRE : les km 27, 29 et 33 sont peu lisibles, et leur rattachement aux colonnes est incertain.",
+    "PINAS : aucun km lisible sous le nom.",
+    "MONLONG : le 503 m est imprimé juste à gauche du nom, son rattachement est probable mais non certain.",
+    "GIMONT / CAHUZAC : les deux noms partagent la même colonne. Le 143 m pourrait concerner l'un ou l'autre, et le km 139 pourrait aussi valoir pour CAHUZAC.",
+    "Altitudes imprimées sans nom, non reprises dans la liste : 540, 415, 532, 355, 309, 245, 134, 229, 193, 220, 206, 210, 154, 192, 152, 222, 228, 302 et 270 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAHUZAC",
+    "a": {
+     "label": "CAHUZAC",
+     "km": null,
+     "alt": 143,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAHUZAC",
+    "b": {
+     "label": "CAHUZAC",
+     "km": null,
+     "alt": 143,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "BAGNÈRES DE LUCHON",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BAGNÈRES DE LUCHON",
+    "a": 628,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MOUSTAJON",
+    "a": null,
+    "b": 628
+   },
+   {
+    "type": "km",
+    "label": "CIERP",
+    "a": null,
+    "b": 14
+   },
+   {
+    "type": "km",
+    "label": "ESTENOS",
+    "a": null,
+    "b": 19
+   },
+   {
+    "type": "km",
+    "label": "BERTREN",
+    "a": null,
+    "b": 27
+   },
+   {
+    "type": "km",
+    "label": "LOURES-BAROUSSE",
+    "a": 27,
+    "b": 29
+   },
+   {
+    "type": "altitude",
+    "label": "LOURES-BAROUSSE",
+    "a": 444,
+    "b": 464
+   },
+   {
+    "type": "km",
+    "label": "LABROQUÈRE",
+    "a": 29,
+    "b": 33
+   },
+   {
+    "type": "altitude",
+    "label": "LABROQUÈRE",
+    "a": 434,
+    "b": 454
+   },
+   {
+    "type": "altitude",
+    "label": "MONTRÉJEAU",
+    "a": 470,
+    "b": 420
+   },
+   {
+    "type": "km",
+    "label": "MONLONG",
+    "a": 61,
+    "b": 64
+   },
+   {
+    "type": "altitude",
+    "label": "CHELAN",
+    "a": 245,
+    "b": 354
+   }
+  ]
+ }
+}

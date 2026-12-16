@@ -1,0 +1,385 @@
+{
+ "year": "1954",
+ "stage": "12",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2107,
+ "lectures": [
+  {
+   "total_km": 161,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "IDRON",
+     "km": 3,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "OUSSE",
+     "km": 7,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUMOULOU",
+     "km": 14,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPŒY",
+     "km": 17,
+     "alt": 301,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVRON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": 25,
+     "alt": 365,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUBAJAC",
+     "km": 31,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURDES",
+     "km": 37,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "AGOS-VIDALOS",
+     "km": 45,
+     "alt": 415,
+     "kind": "ville"
+    },
+    {
+     "label": "AYZAC",
+     "km": 48,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": null,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": 57,
+     "alt": 490,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ-St-SAUVEUR",
+     "km": 68,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 75,
+     "alt": 1238,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 86,
+     "alt": 2113,
+     "kind": "col"
+    },
+    {
+     "label": "GRIPP",
+     "km": 98,
+     "alt": 1004,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPAN",
+     "km": 103,
+     "alt": 845,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 116,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 129,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES-LOURON",
+     "km": 132,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "ANÉRAN",
+     "km": 137,
+     "alt": 905,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": 146,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "GARIN",
+     "km": 152,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZAUX",
+     "km": 154,
+     "alt": 1011,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES DE LUCHON",
+     "km": 161,
+     "alt": 628,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les km en italique (sauf 0 et 161) portent un petit chiffre en exposant (probablement une décimale), illisible à cette résolution : seule la partie entière est transcrite.",
+    "PAU : le 0 est celui de l'échelle graduée, et non un km imprimé en italique sous le nom.",
+    "AYZAC / ARGELÈS-GAZOST : le km 48 est attribué à AYZAC d'après sa position. ARGELÈS-GAZOST tombe sur la graduation 50 de l'échelle, sans km en italique propre, d'où null.",
+    "LIVRON : aucun km en italique sous le nom, seule la graduation 20 de l'échelle est présente, d'où null.",
+    "ANÉRAN : l'attribution du km 137 est incertaine, car il pourrait correspondre au point non nommé à 1138 m.",
+    "Altitudes imprimées sans nom, donc non transcrites comme points : 503, 611, 1433, 1770, 960, 1103, 1343, 1030, 970, 788, 1138 et 800 m.",
+    "Mentions de départements sous l'échelle (BASSES-PYRÉNÉES, HAUTES-PYRÉNÉES, HAUTE-GARONNE) non transcrites, car elles ne figurent pas le long du profil."
+   ]
+  },
+  {
+   "total_km": 161,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "IDRON",
+     "km": 3,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "OUSSE",
+     "km": 7,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUMOULOU",
+     "km": 14,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPOEY",
+     "km": 17,
+     "alt": 301,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVRON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTACQ",
+     "km": 25,
+     "alt": 365,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUBAJAC",
+     "km": 31,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURDES",
+     "km": 37,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "AGOS-VIDALOS",
+     "km": 45,
+     "alt": 415,
+     "kind": "ville"
+    },
+    {
+     "label": "AYZAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": 48,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": 57,
+     "alt": 490,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ-St-SAUVEUR",
+     "km": 68,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 75,
+     "alt": 1238,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 86,
+     "alt": 2113,
+     "kind": "col"
+    },
+    {
+     "label": "GRIPP",
+     "km": 98,
+     "alt": 1004,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPAN",
+     "km": 103,
+     "alt": 845,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 116,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 129,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES-LOURON",
+     "km": 132,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "ANÉRAN",
+     "km": 137,
+     "alt": 905,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": 146,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "GARIN",
+     "km": 152,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZAUX",
+     "km": 154,
+     "alt": 1011,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES DE LUCHON",
+     "km": 161,
+     "alt": 628,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LIVRON : aucun km imprimé sous ce nom. La rangée de chiffres passe de 17 à 25, et 25 correspond à Pontacq. Km laissé à null.",
+    "AYZAC : aucun km ni altitude imprimés sous ce nom. Les km 45 et 48 sont rattachés à Agos-Vidalos et à Argelès-Gazost. Km et altitude laissés à null.",
+    "ARREAU / BORDÈRES-LOURON : les cotes 788 m, 714 m et 850 m sont très serrées autour de ces deux noms. J'ai retenu 714 m pour Arreau et 850 m pour Bordères-Louron, mais ce rattachement reste incertain.",
+    "ANÉRAN : la cote 905 m est imprimée juste à côté du nom. Son rattachement à Anéran est probable mais pas certain.",
+    "Les rattachements km/nom de la partie finale (129, 132, 137, 152, 154) sont faits par colonne. Le texte est serré, une inversion locale est possible.",
+    "Cotes imprimées sans nom, donc non listées comme points : 503, 611, 1433, 1770, 960, 1103, 1343, 1030, 970, 788 (si elle n'est pas celle d'Arreau), 1138 et 800 m.",
+    "Les mentions de départements sous l'échelle (BASSES-PYRÉNÉES, HAUTES-PYRÉNÉES, HAUTE-GARONNE) et les catégories de cols (1re C., 2e C.) ne sont pas des points du parcours. Elles ne sont pas listées."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ESPŒY",
+    "a": {
+     "label": "ESPŒY",
+     "km": 17,
+     "alt": 301,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "ESPOEY",
+    "b": {
+     "label": "ESPOEY",
+     "km": 17,
+     "alt": 301,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "AYZAC",
+    "a": 48,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ARGELÈS-GAZOST",
+    "a": null,
+    "b": 48
+   }
+  ]
+ }
+}
