@@ -42,6 +42,12 @@ const FICHIERS = [
     cles: { racine: ['source', 'ecart_m', 'compte', 'annees'], element: ['annee', 'statut', 'notre', 'wikipedia'] },
   },
   {
+    nom: 'villes-etapes.json', motif: /^villes-etapes\.json$/,
+    role: 'Villes-étapes du Tour depuis 1903 : départs, arrivées et accueils de chaque ville, tirés de la liste des étapes, recoupés avec la Wikipédia anglaise (CC BY-SA, attribuée).',
+    champs: '`{ source: { titre, url, revision, lu, licence }, compte: { villes, exclus_douteux, ambigues }, recoupement: [{ nom, wikipedia, id, nous, ecart }], villes: [{ id, nom, noms, dep, lat, lon, ambigu, departs, arrivees, accueils, accueils_femmes, premiere, derniere, etapes: [{ annee, etape, role, prologue?, femmes?, transcrite? }] }] }` — booléens présents seulement quand vrais ; `accueils` : départs et arrivées du Tour masculin, une arrivée suivie du départ de l’étape suivante au même lieu comptant une fois (méthode de Wikipédia) ; `accueils_femmes` : même compte pour le Tour Femmes ; points géocodés « douteux » exclus (`compte.exclus_douteux`).',
+    cles: { racine: ['source', 'compte', 'recoupement', 'villes'] },
+  },
+  {
     nom: 'passages.json', motif: /^passages\.json$/,
     role: 'Index des lieux de passage du Tour (recherche « passé chez moi »).',
     champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon.',

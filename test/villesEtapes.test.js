@@ -1,0 +1,113 @@
+'use strict';
+// Villes-étapes (story 44.6, issue #768) : pipeline/villesEtapes.js et
+// frontend/villes.js. Données synthétiques pour chaque garde, plus un
+// recoupement sur les vraies données de stage_towns.json.
+
+const { test } = require('node:test');
+const assert = require('node:assert');
+const { villesEtapes, cleNom, recoupement } = require('../pipeline/villesEtapes');
+
+const P = (label, lat, lon, extra = {}) => ({ label, lat, lon, dep: extra.dep || null, confidence: extra.confidence || 'ok' });
+const ed = (stages, category = 'hommes') => ({ category, stages: stages.map(([s, f], i) => ({ number: i + 1, prologue: false, start: s, finish: f })) });
+const PAU = P('Pau', 43.2951, -0.3708, { dep: '64' });
+const LUCHON = P('Luchon', 42.79106, 0.59123, { dep: '31' });
+const BLUCHON = P('Bagnères-de-Luchon', 42.79106, 0.59123, { dep: '31' });
+
+const opts = (editions) => ({ editions, wiki: null, transcrites: new Set([1950]) });
+const ville = (r, nom) => r.villes.find((v) => v.nom === nom);
+
+test('deux libellés au même point font une seule ville (Luchon)', () => {
+  const r = villesEtapes(opts({ 1950: ed([[PAU, LUCHON]]), 1951: ed([[BLUCHON, PAU]]) }));
+  const l = r.villes.filter((v) => v.noms.includes('Luchon'));
+  assert.strictEqual(l.length, 1);
+  assert.deepStrictEqual(l[0].noms, ['Bagnères-de-Luchon', 'Luchon']);
+  assert.strictEqual(l[0].accueils, 2);
+});
+
+test('deux homonymes à plus de 25 km restent deux villes', () => {
+  const r = villesEtapes(opts({ 1950: ed([[P('Saint-Gervais', 45.89, 6.71, { dep: '74' }), P('Saint-Gervais', 44.47, 0.85, { dep: '47' })]]) }));
+  const sg = r.villes.filter((v) => v.nom === 'Saint-Gervais');
+  assert.strictEqual(sg.length, 2);
+  assert.notStrictEqual(sg[0].id, sg[1].id);
+});
+
+test('même nom à moins de 25 km : une seule ville', () => {
+  const r = villesEtapes(opts({ 1950: ed([[P('Pau', 43.2951, -0.3708), P('Pau', 43.30, -0.36)]]) }));
+  assert.strictEqual(r.villes.length, 1);
+});
+
+test('les points douteux sont exclus et comptés, les ambigus signalés', () => {
+  const r = villesEtapes(opts({ 1950: ed([[P('Nulle-Part', 10, 10, { confidence: 'douteux' }), P('Moûtiers', 45.48, 6.53, { confidence: 'ambigu' })]]) }));
+  assert.strictEqual(r.compte.exclus_douteux, 1);
+  assert.ok(!r.villes.some((v) => v.nom === 'Nulle-Part'));
+  assert.strictEqual(ville(r, 'Moûtiers').ambigu, true);
+  assert.strictEqual(r.compte.ambigues, 1);
+});
+
+test('accueil : arrivée puis départ du lendemain au même lieu comptent une fois', () => {
+  // Pau → Luchon, Luchon → Pau, Pau → Luchon : Luchon accueille l'arrivée 1 et
+  // le départ 2 (1 accueil) puis l'arrivée 3 (2e accueil).
+  const r = villesEtapes(opts({ 1950: ed([[PAU, LUCHON], [LUCHON, PAU], [PAU, LUCHON]]) }));
+  const l = ville(r, 'Luchon');
+  assert.strictEqual(l.departs, 1);
+  assert.strictEqual(l.arrivees, 2);
+  assert.strictEqual(l.accueils, 2);
+  const p = ville(r, 'Pau');
+  assert.strictEqual(p.accueils, 2); // départ 1, puis arrivée 2 + départ 3
+});
+
+test('le départ de la première étape d\'une édition est un accueil, même si la précédente finissait là', () => {
+  const r = villesEtapes(opts({ 1950: ed([[PAU, LUCHON]]), 1951: ed([[LUCHON, PAU]]) }));
+  assert.strictEqual(ville(r, 'Luchon').accueils, 2);
+});
+
+test('le Tour Femmes est compté à part et ses années ne sont pas liées', () => {
+  const r = villesEtapes(opts({ 1950: ed([[PAU, LUCHON]]), '1950-femmes': ed([[PAU, LUCHON]], 'femmes') }));
+  const p = ville(r, 'Pau');
+  assert.strictEqual(p.accueils, 1);
+  assert.strictEqual(p.accueils_femmes, 1);
+  assert.deepStrictEqual(p.etapes.map((e) => [!!e.transcrite, !!e.femmes]), [[true, false], [false, true]]);
+});
+
+test('année transcrite liée, les autres non', () => {
+  const r = villesEtapes(opts({ 1950: ed([[PAU, LUCHON]]), 1960: ed([[PAU, LUCHON]]) }));
+  assert.deepStrictEqual(ville(r, 'Pau').etapes.map((e) => [e.annee, !!e.transcrite]), [[1950, true], [1960, false]]);
+  assert.strictEqual(ville(r, 'Pau').premiere, 1950);
+  assert.strictEqual(ville(r, 'Pau').derniere, 1960);
+});
+
+test('recoupement : article élidé et alias retrouvés, ville absente signalée', () => {
+  assert.strictEqual(cleNom("L'Alpe d'Huez"), cleNom("Alpe d'Huez"));
+  const r = villesEtapes(opts({ 1950: ed([[PAU, BLUCHON], [LUCHON, P("Alpe d'Huez", 45.09, 6.07)]]) }));
+  const rec = recoupement(r.villes, { villes: [{ nom: 'Bagnères-de-Luchon', accueils: 3 }, { nom: "L'Alpe d'Huez", accueils: 1 }, { nom: 'Atlantis', accueils: 5 }] });
+  assert.deepStrictEqual(rec.map((x) => x.ecart), [-2, 0, null]);
+});
+
+test('vraies données : Paris recoupé avec Wikipédia, écart écrit', () => {
+  const r = villesEtapes();
+  const paris = r.recoupement.find((x) => x.nom === 'Paris');
+  assert.ok(paris && paris.id === 'paris-75');
+  assert.strictEqual(paris.ecart, paris.nous - paris.wikipedia);
+  // Les 20 villes de la liste sont retrouvées, à moins de 10 accueils près.
+  for (const x of r.recoupement) assert.ok(x.id && Math.abs(x.ecart) <= 10, `${x.nom} : ${x.ecart}`);
+  const ids = r.villes.map((v) => v.id);
+  assert.strictEqual(new Set(ids).size, ids.length, 'identifiants uniques');
+  assert.ok(r.source && /^https:\/\/en\.wikipedia\.org\//.test(r.source.url) && r.source.revision);
+});
+
+test('frontend : textes échappés, recherche sans accents, tri', () => {
+  global.EF = require('../frontend/common.js');
+  const V = require('../frontend/villes.js');
+  const v = { id: 'x"><b', nom: '<img src=x>', noms: ['<img src=x>'], dep: '<i>', accueils: 1, departs: 1, arrivees: 0,
+    accueils_femmes: 0, premiere: 1950, derniere: 1950, ambigu: false,
+    etapes: [{ annee: 1950, etape: '<s>', prologue: false, role: '<u>', femmes: false, transcrite: true }] };
+  const h = V.html([v]) + V.ficheHtml(v) + V.recoupementHtml([{ nom: '<b>', wikipedia: 2, id: '"x', nous: 1, ecart: -1 }]);
+  assert.ok(!/<img|<i>|<s>|<u>|<b>/.test(h), h);
+  assert.ok(h.includes('id=x%22%3E%3Cb'));
+  const villes = [{ nom: 'Saint-Étienne', noms: ['Saint-Étienne'] }, { nom: 'Pau', noms: ['Pau'] }];
+  assert.deepStrictEqual(V.filtrer(villes, 'saint etienne').map((x) => x.nom), ['Saint-Étienne']);
+  assert.deepStrictEqual(V.filtrer(villes, 'ÉTIENNE').map((x) => x.nom), ['Saint-Étienne']);
+  const t = V.trier([{ nom: 'B', accueils: 2 }, { nom: 'A', accueils: null }, { nom: 'C', accueils: 5 }], { k: 'accueils', asc: false });
+  assert.deepStrictEqual(t.map((x) => x.nom), ['C', 'B', 'A']);
+  assert.deepStrictEqual(V.prochainTri({ k: 'accueils', asc: false }, 'nom'), { k: 'nom', asc: true });
+});

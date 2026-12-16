@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Les villes-étapes du Tour</title>
+  <meta name="description" content="Toutes les villes de départ et d'arrivée du Tour de France depuis 1903 : nombre d'accueils, première et dernière année, étapes, recoupées avec la liste de Wikipédia.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Les villes-étapes du Tour</h1>
+  <p class="meta-line" id="villes-intro">Chargement…</p>
+  <section id="ville-fiche" class="card" hidden aria-labelledby="ville-titre">
+    <h2 id="ville-titre"></h2>
+    <p class="meta-line" id="ville-resume"></p>
+    <ul id="ville-etapes"></ul>
+  </section>
+  <p>
+    <label for="villes-q">Chercher une ville</label>
+    <input id="villes-q" type="search" autocomplete="off" placeholder="ex. Pau, Luchon">
+    <span class="meta-line" id="villes-nb" aria-live="polite"></span>
+  </p>
+  <div class="card scrollx" tabindex="0" role="region" aria-label="Classement des villes-étapes (tableau défilant)">
+    <table class="stats aligne" id="villes-table">
+      <thead><tr>
+        <th scope="col" data-k="nom">Ville</th><th scope="col" data-k="dep">Dép.</th>
+        <th scope="col" class="num" data-k="accueils">Accueils</th><th scope="col" class="num" data-k="departs">Départs</th>
+        <th scope="col" class="num" data-k="arrivees">Arrivées</th><th scope="col" class="num" data-k="accueils_femmes">Tour Femmes</th>
+        <th scope="col" class="num" data-k="premiere">Première</th><th scope="col" class="num" data-k="derniere">Dernière</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <h2>Recoupement avec Wikipédia</h2>
+  <div class="card scrollx" tabindex="0" role="region" aria-label="Recoupement avec Wikipédia (tableau défilant)">
+    <table class="stats aligne" id="villes-recoupement">
+      <thead><tr><th scope="col">Ville</th><th scope="col" class="num">Selon Wikipédia</th><th scope="col" class="num">Selon nos étapes</th><th scope="col" class="num">Écart</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="meta-line" id="villes-source"></p>
+</main>
+<script src="/common.js"></script>
+<script src="/villes.js"></script>
+</body>
+</html>

@@ -68,6 +68,7 @@ const READY = {
   '/passages.html': '#passages-results .passage-lieu',
   '/col.html': '#col-main[data-ready="1"]',
   '/methode.html': '#glossaire .glossaire-terme',
+  '/villes.html': '#villes-table tbody tr',
 };
 
 /** Port libre attribué par l'OS : jamais de collision avec un serveur déjà lancé. */
@@ -126,6 +127,8 @@ async function main() {
       // Nom long : l'étiquette permanente reste dans la carte (relecture #704).
       '/col.html?id=montee-saint-nizier-moucherotte',
       '/methode.html#ecart',
+      // Villes-étapes (#768) : classement, puis fiche d'une ville.
+      '/villes.html', '/villes.html?id=paris-75',
       // Ancre mal formée : la page reste entière (relecture adverse #702).
       '/methode.html#%E0%A4%A',
     ];
