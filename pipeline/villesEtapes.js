@@ -99,6 +99,9 @@ function construire({ editions, wiki, transcrites = new Set() }) {
 
   const villes = [];
   let exclusDouteux = 0;
+  // Lieux écartés, nommés : un lecteur doit savoir quelle ville manque
+  // (Evian, 11 départs de 1926 à 1935 ; revue de fin de routine du 16/12).
+  const exclus = new Map();
   /** Ville d'un point : même point géocodé, ou même nom à moins de HOMONYME_KM. */
   function villeDe(p) {
     const cle = cleNom(p.label);
@@ -160,7 +163,13 @@ function construire({ editions, wiki, transcrites = new Set() }) {
       for (const role of ['start', 'finish']) {
         const p = s[role];
         if (!p || !p.label) { if (role === 'finish') arriveePrecedente = null; continue; }
-        if (p.confidence === 'douteux') { exclusDouteux++; if (role === 'finish') arriveePrecedente = null; continue; }
+        if (p.confidence === 'douteux') {
+          exclusDouteux++;
+          if (!exclus.has(p.label)) exclus.set(p.label, []);
+          exclus.get(p.label).push({ annee: anneeDe(cle), etape: s.number, role: role === 'start' ? 'départ' : 'arrivée' });
+          if (role === 'finish') arriveePrecedente = null;
+          continue;
+        }
         const v = villeDe(p);
         // Un accueil : l'arrivée d'une étape suivie du départ de la suivante
         // au même lieu ne compte qu'une fois (méthode de la liste de Wikipédia),
@@ -207,7 +216,9 @@ function construire({ editions, wiki, transcrites = new Set() }) {
 
   return {
     villes: sortie,
-    compte: { villes: sortie.length, exclus_douteux: exclusDouteux, ambigues: sortie.filter((v) => v.ambigu).length },
+    exclus: [...exclus].map(([nom, points]) => ({ nom, points }))
+      .sort((a, b) => b.points.length - a.points.length || a.nom.localeCompare(b.nom, 'fr')),
+    compte: { villes: sortie.length, exclus_douteux: exclusDouteux, exclus_lieux: exclus.size, ambigues: sortie.filter((v) => v.ambigu).length },
     recoupement: recoupement(sortie, wiki),
     source: wiki && wiki.source ? wiki.source : null,
   };
