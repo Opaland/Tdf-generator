@@ -5426,7 +5426,7 @@ En attente de décision (proposition écrite dans l'issue, rien d'implémenté) 
   de lecture du relevé conservée au rejeu. Reportées en issue RAF : ville
   du carnet placée au premier frôlement à moins de 2 km ; relecture par
   agent dédié des PR #852 à #854 (la branche ne pouvait pas en lancer).
-- [ ] 44.R2 Revue de fin de routine du 15/12/2026, passée le 16/12 (diff
+- [x] 44.R2 Revue de fin de routine du 15/12/2026, passée le 16/12 (PR #866 ; diff
   eee11be..main : PR #864, #865). Critères (déclarés le 16/12, avant le
   code) : trouvailles importantes corrigées, chacune avec un test — étapes
   transcrites comptées sur la même base que les étapes de l'édition (4a et
