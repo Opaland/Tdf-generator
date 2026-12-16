@@ -1,0 +1,625 @@
+{
+ "year": "1954",
+ "stage": "2",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4016,
+ "lectures": [
+  {
+   "total_km": 255,
+   "points": [
+    {
+     "label": "ANVERS",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEVEREN-WAAS",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "St-NICOLAS",
+     "km": 9,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "LOKEREN",
+     "km": 22,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "ZEVENEEKEN",
+     "km": 26,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOOCHRISTI",
+     "km": 33,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "GAND",
+     "km": 42,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "WAARSCHOOT",
+     "km": 58,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ECKLOO",
+     "km": 62,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ADEGEM",
+     "km": 68,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MALDEGEM",
+     "km": 71,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SYSELE",
+     "km": 79,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUGES",
+     "km": 87,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BLANKENBERGE",
+     "km": 101,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "LE COQ",
+     "km": 110,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "OSTENDE",
+     "km": 122,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "MIDDELKERKE",
+     "km": 134,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "WESTENDE",
+     "km": 137,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "NIEUPORT",
+     "km": 140,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "OOST-DUYNKERKE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PANNE",
+     "km": 152,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "ADINKERKE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE FRANCO-BELGE",
+     "km": 161,
+     "alt": 7,
+     "kind": "autre"
+    },
+    {
+     "label": "GHYVELDE",
+     "km": 162,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSENDAEL",
+     "km": 169,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MALO-LES-BAINS",
+     "km": 171,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DUNKERQUE",
+     "km": 174,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "COUDEKERQUE-BRANCHE",
+     "km": 177,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BERGUES",
+     "km": 184,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "WORMHOUDT",
+     "km": 195,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "CASSEL",
+     "km": 204,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-SYLVESTRE-CAPPEL",
+     "km": 207,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FLÊTRE",
+     "km": 216,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉTEREN",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "BAILLEUL",
+     "km": 222,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "NIEPPE",
+     "km": 233,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "ARMENTIÈRES",
+     "km": 237,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "WEZ-MACQUART",
+     "km": null,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LHOMME",
+     "km": 247,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LILLE (Circuit de la Foire)",
+     "km": 255,
+     "alt": 21,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BEVEREN-WAAS : aucun kilomètre lisible sous le nom",
+    "OOST-DUYNKERKE : aucun kilomètre ni altitude lisible ; le 152 semble rattaché à LA PANNE",
+    "ADINKERKE : kilomètre imprimé au-dessus de l'axe illisible (peut-être 156)",
+    "CASSEL : plusieurs altitudes imprimées autour du nom (44 m, 86 m, 93 m ?), attribution et lecture incertaines",
+    "St-SYLVESTRE-CAPPEL : altitude illisible (49 m ou 55 m ?)",
+    "MÉTEREN : aucun kilomètre lisible ; le 222 est attribué à BAILLEUL mais pourrait concerner MÉTEREN",
+    "NIEPPE : altitude 17 m imprimée entre BAILLEUL et NIEPPE, attribution incertaine",
+    "WEZ-MACQUART : aucun kilomètre lisible",
+    "LHOMME : altitude possible 18 m imprimée à proximité, attribution incertaine",
+    "Entre BLANKENBERGE et LE COQ : une altitude 6 m est imprimée sans nom lisible, non transcrite comme point",
+    "Kilomètres et altitudes lus sur une image de faible résolution : les chiffres de BLANKENBERGE à LHOMME restent à vérifier"
+   ]
+  },
+  {
+   "total_km": 255,
+   "points": [
+    {
+     "label": "ANVERS",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEVEREN-WAAS",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "St-NICOLAS",
+     "km": 9,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "LOKEREN",
+     "km": 22,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "ZEVENEEKEN",
+     "km": 26,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOOCHRISTI",
+     "km": 33,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "GAND",
+     "km": 42,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "WAARSCHOOT",
+     "km": 58,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "EECLOO",
+     "km": 62,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ADEGEM",
+     "km": 68,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MALDEGEM",
+     "km": 71,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SYSELE",
+     "km": 79,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUGES",
+     "km": 87,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BLANKENBERGE",
+     "km": 101,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "LE COQ",
+     "km": 109,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "OSTENDE",
+     "km": 122,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "MIDDELKERKE",
+     "km": 134,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "WESTENDE",
+     "km": 137,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "NIEUPORT",
+     "km": 140,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "OOST-DUYNKERKE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PANNE",
+     "km": 151,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "ADINKERKE",
+     "km": 156,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE FRANCO-BELGE",
+     "km": 159,
+     "alt": 7,
+     "kind": "autre"
+    },
+    {
+     "label": "GHYVELDE",
+     "km": 162,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSENDAEL",
+     "km": 169,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MALO-LES-BAINS",
+     "km": 171,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DUNKERQUE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "COUDEKERQUE-BRANCHE",
+     "km": 177,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BERGUES",
+     "km": 184,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "WORMHOUDT",
+     "km": 195,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "CASSEL",
+     "km": 204,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-SYLVESTRE-CAPPEL",
+     "km": 209,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FLÊTRE",
+     "km": 216,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "METEREN",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "BAILLEUL",
+     "km": 222,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "NIEPPE",
+     "km": 233,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "ARMENTIÈRES",
+     "km": 236,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "WEZ-MACQUART",
+     "km": null,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LHOMME",
+     "km": 247,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "LILLE",
+     "km": 255,
+     "alt": 21,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ANVERS : le 0 est la graduation de départ de l'échelle. Aucun km n'est imprimé spécifiquement sous le nom.",
+    "BEVEREN-WAAS : aucun km lisible rattachable. L'altitude 33 m est en petits caractères, lecture incertaine (13 ou 33).",
+    "St-NICOLAS : le km 9 lu sous ce nom est incertain, car le chiffre est petit et décalé.",
+    "MIDDELKERKE / WESTENDE / NIEUPORT / OOST-DUYNKERKE : seulement trois km imprimés (134, 137, 140) pour quatre noms. Le rattachement est incertain et Oost-Duynkerke reste sans km.",
+    "ADINKERKE : le km 156 est imprimé dans la rangée de l'échelle, lecture incertaine (155 ou 156).",
+    "BLANKENBERGE / LE COQ : une altitude isolée « 6 m » sans nom apparaît entre les deux. Elle n'est pas transcrite.",
+    "ROSENDAEL / MALO-LES-BAINS / DUNKERQUE / COUDEKERQUE-BRANCHE : chiffres serrés (169, 171, 17?, 177), rattachement incertain. Le km de Dunkerque est illisible.",
+    "CASSEL : groupe d'altitudes superposées illisible (44 m, 80 m, 1?7 m), d'où alt null. Un second km (206) est imprimé à côté de 204, peut-être pour le sommet.",
+    "St-SYLVESTRE-CAPPEL : plusieurs altitudes serrées (42, 49, 55 m ?), illisibles avec certitude.",
+    "METEREN : aucun km lisible rattachable. Une altitude isolée « 27 m » entre Meteren et Bailleul n'est pas transcrite.",
+    "NIEPPE / ARMENTIÈRES / WEZ-MACQUART : seulement deux km (233, 236) pour trois noms, rattachement incertain.",
+    "LHOMME : le nom et l'altitude 18 m sont peu lisibles.",
+    "LILLE : la mention entre parenthèses sous le nom (« … de la Roue ») est illisible et n'est pas transcrite. Le km est celui du total imprimé (255)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 38,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ECKLOO",
+    "a": {
+     "label": "ECKLOO",
+     "km": 62,
+     "alt": 10,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LILLE (Circuit de la Foire)",
+    "a": {
+     "label": "LILLE (Circuit de la Foire)",
+     "km": 255,
+     "alt": 21,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "EECLOO",
+    "b": {
+     "label": "EECLOO",
+     "km": 62,
+     "alt": 10,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LILLE",
+    "b": {
+     "label": "LILLE",
+     "km": 255,
+     "alt": 21,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "BEVEREN-WAAS",
+    "a": 13,
+    "b": 33
+   },
+   {
+    "type": "km",
+    "label": "LE COQ",
+    "a": 110,
+    "b": 109
+   },
+   {
+    "type": "km",
+    "label": "LA PANNE",
+    "a": 152,
+    "b": 151
+   },
+   {
+    "type": "km",
+    "label": "ADINKERKE",
+    "a": null,
+    "b": 156
+   },
+   {
+    "type": "km",
+    "label": "FRONTIÈRE FRANCO-BELGE",
+    "a": 161,
+    "b": 159
+   },
+   {
+    "type": "km",
+    "label": "DUNKERQUE",
+    "a": 174,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "St-SYLVESTRE-CAPPEL",
+    "a": 207,
+    "b": 209
+   },
+   {
+    "type": "km",
+    "label": "ARMENTIÈRES",
+    "a": 237,
+    "b": 236
+   },
+   {
+    "type": "altitude",
+    "label": "LHOMME",
+    "a": null,
+    "b": 18
+   }
+  ]
+ }
+}
