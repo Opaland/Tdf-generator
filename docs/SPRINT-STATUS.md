@@ -5372,7 +5372,7 @@ Sprint 44-B, vues d'ensemble :
   égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un col
   situé à plus de 5 km du point du référentiel, ni à un homonyme sans
   point (revue de fin de routine du 14/12).
-- [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
+- [x] 44.6 Villes-étapes, classement et fiche par ville (issue #768 ; PR #864).
   Critères (déclarés le 16/12/2026, avant le code) : `pipeline/villesEtapes.js`
   construit sans réseau, depuis les départs et arrivées de
   `stage_towns.json`, une ville par lieu : même libellé (sans accents ni
@@ -5404,7 +5404,27 @@ Sprint 44-B, vues d'ensemble :
   d'une ville date à part le Tour et le Tour Femmes (une ville du seul Tour
   Femmes a ses années et un résumé propre) ; résultat de la route gardé en cache tant que les sources ne
   changent pas.
-- [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
+- [x] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770 ; PR #865).
+  Critères (déclarés le 16/12/2026, avant le code) : `scripts/wikidata-chiffres.js`
+  (réseau, une requête, écriture refusée sur réponse incomplète) construit
+  `pipeline/data/chiffres_wikidata.json` depuis Wikidata (CC0) : distance
+  (P3157, en km), partants et arrivants (P1132 qualifié « début » / « fin »
+  par P276), ville et pays du Grand Départ (P1427, pays courant P17) ;
+  `pipeline/chiffres.js` construit sans réseau une série par année, de 1903
+  à la dernière édition : distance Wikidata, somme des étapes de
+  `stage_towns.json` (nulle si une étape n'a pas de distance), écart affiché
+  au-delà de 1 % (règle 12), nombre d'étapes, partants, arrivants, Grand
+  Départ hors de France, et, pour les seules éditions transcrites, cols et
+  côtes de `stage_itineraries.json` ; les années sans Tour (1915-1918,
+  1940-1946) sont marquées ; page `chiffres.html` : un graphique SVG en JS
+  natif par série, chaque série nomme sa source, un tableau de données sous
+  chaque graphique (lecteur d'écran), années sans Tour visibles ; route
+  `GET /api/chiffres` et `data/chiffres.json` ; tests (séries, écart,
+  années sans Tour, Grand Départ, échappement, SVG) ; e2e et axe ;
+  Playwright à 1280 et 375 px ; relecture. Hors périmètre, reporté : le
+  dénivelé des éditions transcrites (il demande le profil calculé de chaque
+  étape) et le nombre d'étapes parties de l'étranger (pas de pays par
+  étape hors Grand Départ sans réseau).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
 
 Sprint 44-C, cartes et réutilisation :
@@ -5431,6 +5451,17 @@ En attente de décision (proposition écrite dans l'issue, rien d'implémenté) 
   de lecture du relevé conservée au rejeu. Reportées en issue RAF : ville
   du carnet placée au premier frôlement à moins de 2 km ; relecture par
   agent dédié des PR #852 à #854 (la branche ne pouvait pas en lancer).
+- [x] 44.R2 Revue de fin de routine du 15/12/2026, passée le 16/12 (PR #866 ; diff
+  eee11be..main : PR #864, #865). Critères (déclarés le 16/12, avant le
+  code) : trouvailles importantes corrigées, chacune avec un test — étapes
+  transcrites comptées sur la même base que les étapes de l'édition (4a et
+  4b font l'étape 4 ; « 23 / 22 » impossible) ; point sans coordonnées
+  rattaché à la seule ville dont il est une variante (« Circuit de la
+  Prairie, Caen », « Brest Region »), signalé ambigu quand deux homonymes
+  conviennent ; déclarations Wikidata « obsolètes » écartées et rang
+  « préféré » retenu avant de conclure à une contradiction. Mineure
+  corrigée : lien de source de `villes.html` et `toit.html` posé seulement
+  en `https://`.
 
 ## Epic 45 — Revue globale du 12/12/2026
 

@@ -583,3 +583,14 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 /* Toit du Tour (story 44.5) : un désaccord avec Wikipédia se voit. */
 #toit-table tr.warn td { background: var(--warn-fond); }
 #toit-table tr.warn td:last-child { color: var(--warn); font-weight: 600; }
+
+/* Le Tour en chiffres (story 44.7) : barres par année. */
+.graph-annees { width: 100%; height: auto; display: block; background: var(--chart-bg); border-radius: var(--radius-sm); }
+.graph-annees .axe { stroke: var(--chart-axis); stroke-width: 1; }
+.graph-annees text { fill: var(--chart-axis); font-size: 16px; }
+/* Le viewBox (760 de large) est réduit sur téléphone : texte agrandi pour rester ≥ 11 px rendus. */
+@media (max-width: 700px) { .graph-annees text { font-size: 30px; } }
+.graph-annees .gbarre.b0, .legende.b0 { fill: var(--chart-axis); background: var(--chart-axis); }
+.graph-annees .gbarre.b1, .legende.b1 { fill: var(--warn); background: var(--warn); }
+.graph-annees .sans-tour { fill: var(--chart-grid); }
+.legende { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: middle; }
