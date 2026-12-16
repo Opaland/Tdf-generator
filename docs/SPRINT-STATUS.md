@@ -410,6 +410,14 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 16/12 : **1954, tentative 1/10, verte si la PR fusionne**.
+      24 profils transcrits par trois agents, double lecture de Claude
+      (6,61 $, #759), désaccords tranchés sur l'image ; 735 points, dont
+      les km illisibles de l'étape 9 non placés ; 86 points placés à la
+      main (lieux-dits, mairies, carrefours BD TOPO) ; audit Mireille
+      (9 écarts bloquants, tous corrigés) ; règle 4 étendue à 1954 ;
+      15 étapes dans la tolérance, 8 hors tolérance avec leur cause, la 9
+      non contrôlable (départ et arrivée seuls placés).
     - État au 15/12 : **1955, tentative 3/10, verte si la PR fusionne**.
       Lignes droites triées (mairies de Thionville, Moncel, Dübendorf et
       Bagnères essayées, km relus au zoom aux étapes 4, 6 et 19 ; Moncel à
@@ -2389,6 +2397,23 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [x] Édition 1954 (routine quotidienne du 16/12/2026, tentative 1/10, finie le jour même, #869) :
+  aucune étape de 1954 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1954/54_<clé>.jpg`) ; 24 fichiers, md5
+  distincts ; `54_<clé>` = étape de même clé (1 à 23, 4b, 21a, 21b) ;
+  l'étape 4a (contre-la-montre par équipes de Rouen-les-Essarts, 10,4 km)
+  n'a pas de profil et reste sans itinéraire. Images de 468 px de large
+  (400 pour 21b), km en italique sous l'axe ; l'étape 9 (Angers →
+  Bordeaux, 343 km) est très serrée.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1955 ; la
+  règle 4 précisée ne s'étend à 1954 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; une étape dont les km ne
+  se lisent pas est notée illisible plutôt que devinée ; source_url
+  vérifiée contre l'image transcrite (md5) ; double lecture de Claude
+  confrontée (dépense dans #759) ; contrôle BRouter public, 0 tronçon en
+  voiture, cause notée pour chaque étape hors tolérance ;
+  `node scripts/audit-curation.js 1954 --alti` tranché ; `npm test` avant
+  chaque commit ; audit Mireille avant la PR, écarts restants en issue.
 - [x] Édition 1955 (routine quotidienne du 13/12/2026, tentative 1/10 ; finie le 15/12, tentative 3/10, suivi non bloquant #860) :
   aucune étape de 1955 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1955/55_<NN>.jpg`) ; 22 fichiers, md5
