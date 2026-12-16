@@ -108,17 +108,18 @@ function construire({ editions, wiki, transcrites = new Set() }) {
         || distKm(p.lat, p.lon, x.lat, x.lon) <= HOMONYME_KM));
     }
     if (!v && situe(p)) {
-      v = villes.find((x) => x.points.some((q) => situe(q) && variantes(cle, cleNom(q.label))
+      v = villes.find((x) => x.points.some((q, i) => situe(q) && Math.abs(q.lat - p.lat) < 0.05 && variantes(cle, x.cles[i])
         && distKm(p.lat, p.lon, q.lat, q.lon) <= VARIANTE_KM));
     }
     if (!v) {
       v = { cle, lat: situe(p) ? p.lat : null, lon: situe(p) ? p.lon : null, dep: p.dep || null,
-        points: [], noms: new Map(), ambigu: false, etapes: [] };
+        points: [], cles: [], noms: new Map(), ambigu: false, etapes: [] };
       villes.push(v);
     }
     if (v.lat === null && situe(p)) { v.lat = p.lat; v.lon = p.lon; }
     if (!v.dep && p.dep) v.dep = p.dep;
     v.points.push(p);
+    v.cles.push(cle);
     const n = nomAffiche(p.label);
     v.noms.set(n, (v.noms.get(n) || 0) + 1);
     if (p.confidence === 'ambigu') v.ambigu = true;
