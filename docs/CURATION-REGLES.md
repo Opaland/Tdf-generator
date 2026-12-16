@@ -64,7 +64,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1955** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026) : sur les 506 km imprimés de
+   non placé. **La série commence en 1954** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026, 1954 le 16/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -93,8 +93,11 @@ dans la même PR que son correctif.
    Mireille du 07/12 : 0 sur ≈ 314 lisibles, ≈ 45 multiples de 5) ; en 1956, 0 sur
    445, et 55 multiples de 5 (10/12/2026 ; recompte de l'audit Mireille : 0 sur
    445, 54 multiples de 5) ; en 1955, 0 sur 383, et 47 multiples de 5
-   (13/12/2026) — le motif est le même, la règle s'y applique (la
-   série commence donc en 1955). **Sauf sur un profil qui n'imprime aucun km sous ses
+   (13/12/2026) ; en 1954, 2 sur 591, Langueux (5, km 220, lecture à revoir) et
+   l'arrivée d'Angers posée sur la dernière graduation (8), et 66 multiples de 5
+   (16/12/2026, compte de l'audit Mireille ; l'étape 9, dont la rangée des km est
+   illisible, n'en prend aucune) — le motif est le même, la règle s'y applique (la
+   série commence donc en 1954). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958, du circuit de Rouen-les-Essarts en 1956) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
@@ -199,6 +202,12 @@ dans la même PR que son correctif.
     une série était décalée d'un cran, en 1983/7 l'arrivée de
     Saint-Pierre-d'Oléron était l'ancre « Île d'Oléron », tombée dans la
     commune voisine (audit Mireille).
+    « Le profil compte court » ne s'écrit sur une ligne droite qu'après
+    un géocodage inverse des deux points : en 1954, cinq des dix-neuf
+    lignes droites notées ainsi venaient d'un centroïde de commune
+    (La Haye, Courcouronnes), d'un homonyme (Le Hameau d'Idron pour
+    celui de Pau) ou d'une étiquette rattachée au mauvais nom
+    (Meteren pour Bailleul) — audit Mireille du 16/12/2026.
 12. **Le contrôle ne voit pas tout** : un km décalé de 1 km n'est jamais
     signalé, de 2 km une fois sur cinq. La relecture contre l'image reste
     obligatoire ; « dans la tolérance » ne prouve pas la transcription.
