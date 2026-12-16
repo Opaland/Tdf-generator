@@ -81,6 +81,7 @@ const TOKENS = [
   ['/victoires.html', 'victoires.html'],
   ['/premieres.html', 'premieres.html'],
   ['/toit.html', 'toit.html'],
+  ['/villes.html', 'villes.html'],
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];
@@ -262,6 +263,8 @@ function main() {
   // Toit du Tour par édition (issue #771).
   const toitTour = require('../pipeline/toitDuTour').toit();
   if (toitTour) writeJson('data/toit.json', toitTour);
+  const villes = require('../pipeline/villesEtapes').villesEtapes();
+  if (villes) writeJson('data/villes-etapes.json', villes);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
   // Fiches de cols et frise (story 41.8).

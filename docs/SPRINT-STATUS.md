@@ -5348,6 +5348,37 @@ Sprint 44-B, vues d'ensemble :
   situé à plus de 5 km du point du référentiel, ni à un homonyme sans
   point (revue de fin de routine du 14/12).
 - [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
+  Critères (déclarés le 16/12/2026, avant le code) : `pipeline/villesEtapes.js`
+  construit sans réseau, depuis les départs et arrivées de
+  `stage_towns.json`, une ville par lieu : même libellé (sans accents ni
+  casse) à moins de 25 km, ou même point géocodé sous deux libellés
+  (Luchon et Bagnères-de-Luchon) ; deux homonymes à plus de 25 km restent
+  deux villes ; les points `douteux` sont exclus et comptés, une ville qui a
+  un point `ambigu` est signalée ; pour chaque ville : départs, arrivées et
+  « accueils » du Tour masculin (une arrivée suivie du départ de l'étape
+  suivante au même lieu compte un accueil, comme la liste de Wikipédia),
+  accueils du Tour Femmes à part, première et dernière année, liste des
+  étapes ; recoupement avec la liste « Stage towns » de la Wikipédia
+  anglaise (« Tour de France records and statistics », CC BY-SA, révision
+  citée, `pipeline/data/villes_wikipedia.json`, NOTICE) : écart écrit pour
+  chaque ville, dont Paris ; page `villes.html` (classement triable au
+  clavier, recherche sans accents, fiche d'une ville par `?id=`, années
+  liées à `edition.html` quand l'édition est transcrite), route
+  `GET /api/villes-etapes` et `data/villes-etapes.json` du site statique ;
+  textes échappés ; tests (fusion d'alias, séparation d'homonymes, douteux
+  exclus, accueils, recoupement, échappement) ; e2e et axe sur la page ;
+  vérification Playwright à 1280 et 375 px ; relecture adverse.
+  Après relecture (16/12) : un circuit (départ et arrivée de la même étape
+  au même lieu) compte un accueil ; « St./Ste » valent « Saint/Sainte »,
+  quelques exonymes anglais (Dunkirk, Geneva…) leur nom français, et deux
+  noms dont l'un prolonge l'autre à moins de 5 km font une ville
+  (Cherbourg-en-Cotentin, Digne-les-Bains), sauf après un mot de liaison
+  (Bourg-lès-Valence reste à part), au point le plus proche quand deux
+  villes conviennent (Morzine et Avoriaz restent deux villes) ; « première
+  et dernière venue » du classement comptent le Tour Femmes, le résumé
+  d'une ville date à part le Tour et le Tour Femmes (une ville du seul Tour
+  Femmes a ses années et un résumé propre) ; résultat de la route gardé en cache tant que les sources ne
+  changent pas.
 - [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
 - [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
 
