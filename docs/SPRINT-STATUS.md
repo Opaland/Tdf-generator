@@ -5451,7 +5451,25 @@ Sprint 44-B, vues d'ensemble :
   dénivelé des éditions transcrites (il demande le profil calculé de chaque
   étape) et le nombre d'étapes parties de l'étranger (pas de pays par
   étape hors Grand Départ sans réseau).
-- [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
+- [x] 44.8 URL partageables, sitemap, OpenGraph (issue #779, PR à venir). Critères
+  (déclarés le 17/12/2026, avant le code) : `build:site` écrit une page de
+  partage par édition transcrite (`partage/edition-<année>.html`) et par
+  col (`partage/col-<id>.html`), chacune avec `og:title`,
+  `og:description` tirée des données (étapes, points, étapes contrôlées et
+  dans la tolérance pour une édition ; passages et années pour un col, sans
+  rien affirmer que les données ne disent pas), `og:url` et `canonical`
+  absolus, `og:image` (icône 512 du site, absolue), un lien visible vers la
+  page interactive (`edition.html?annee=`, `col.html?id=`) et une
+  redirection `meta refresh` vers elle, sous la CSP du site ;
+  `sitemap.xml` (XML valide, URL absolues échappées) listant les pages
+  publiques et chaque page de partage ; URL de base `ETAPEFORGE_SITE_URL`
+  ou l'adresse GitHub Pages connue ; aucune requête réseau à la
+  construction ; tests (échappement d'un nom de col hostile, sitemap
+  analysé, une page par édition et par col, garde réseau) ; relecture.
+  Hors périmètre : une image d'aperçu générée par page (reportée, écrite
+  dans la RAF) ; la soumission du sitemap à un moteur (publication hors du
+  dépôt) ; `robots.txt` (inutile sous un sous-chemin de github.io, lu
+  seulement à la racine du domaine).
 
 Sprint 44-C, cartes et réutilisation :
 - [ ] 44.9 Carte des départements réglable dans le temps (issue #769 ;

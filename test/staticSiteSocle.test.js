@@ -271,3 +271,26 @@ test('SCHEMA.md : les clés annoncées existent dans les fichiers publiés', () 
   assert.match(txt, /village par village de 1959 à 2026/);
   assert.match(txt, /\(https:\/\/[^)]+data\/stages\.json\): /);
 });
+
+// Story 44.8 (#779) : une page de partage OpenGraph par édition et par col,
+// et un sitemap qui les liste avec les pages publiques, sans réseau.
+test('partage : une page OpenGraph par édition et par col, listée dans le sitemap', () => {
+  const editions = JSON.parse(fs.readFileSync(path.join(DIST, 'data/itineraries.json'), 'utf8'));
+  const cols = JSON.parse(fs.readFileSync(path.join(DIST, 'data/cols-history.json'), 'utf8')).cols;
+  assert.ok(editions.length > 0 && cols.length > 0);
+  const xml = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
+  const locs = new Set([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]));
+  const site = 'https://opaland.github.io/Tdf-generator/';
+  assert.ok(locs.has(site) && locs.has(`${site}edition.html`) && locs.has(`${site}passages.html`));
+  for (const p of ['stage.html', 'tour.html', '404.html']) assert.ok(!locs.has(`${site}${p}`), `${p} dans le sitemap`);
+  for (const e of editions) {
+    const f = `partage/edition-${e.year}.html`;
+    const html = fs.readFileSync(path.join(DIST, f), 'utf8');
+    assert.match(html, /<meta http-equiv="Content-Security-Policy"/, f);
+    assert.match(html, new RegExp(`<meta property="og:url" content="${site.replace(/[./]/g, '\\$&')}partage/edition-${e.year}\\.html">`), f);
+    assert.match(html, /<meta property="og:description" content="Tour de France \d{4} : /, f);
+    assert.ok(locs.has(`${site}${f}`), `${f} absent du sitemap`);
+  }
+  for (const c of cols) assert.ok(fs.existsSync(path.join(DIST, `partage/col-${encodeURIComponent(c.id)}.html`)), c.id);
+  assert.strictEqual(locs.size, [...xml.matchAll(/<loc>/g)].length, 'adresse en double');
+});
