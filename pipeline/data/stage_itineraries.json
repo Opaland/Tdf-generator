@@ -275,7 +275,7 @@
        "label": "Felsberg",
        "km": 145,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; Sarrelouis → Felsberg : 4,9 km routés (BRouter) pour 8 au profil, le profil compte long sur ce tronçon ; Felsberg au point Nominatim du village (Überherrn), cause non établie (audit Mireille du 17/12)",
        "lat": 49.29321,
        "lon": 6.70167,
        "how": "nominatim",
@@ -871,9 +871,9 @@
       },
       {
        "label": "Halle-Booienhoven",
-       "km": 38.75,
+       "km": 38.5,
        "kind": "ville",
-       "note": "50 m imprimés ; lu « 38ᵏ5 » ; colonne à 0,6 km de la graduation, au-delà du seuil de 0,5 km",
+       "note": "50 m imprimés ; lu « 38ᵏ5 » ; km imprimé lu « 38ᵏ5 », retenu tel quel (règle 3, audit Mireille du 17/12)",
        "lat": 50.80981,
        "lon": 5.11233,
        "how": "nominatim",
@@ -993,11 +993,8 @@
        "label": "Halle (Hal)",
        "km": 110,
        "kind": "ville",
-       "note": "34 m imprimés ; imprimé « HALLE » ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 110,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1953 comme dans la série 1954-1985 (règle 4 précisée) ; aucun km imprimé ; colonne sur la graduation 110 (à 0,6 près)",
-       "lat": 50.73605,
-       "lon": 4.23743,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "34 m imprimés ; imprimé « HALLE » ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 110,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1953 comme dans la série 1954-1985 (règle 4 précisée) ; aucun km imprimé ; colonne sur la graduation 110 (à 0,6 près) ; non placé : colonne mesurée à 110,6, à plus de 0,5 km de la graduation (règle 4, audit Mireille du 17/12)",
+       "confidence": "non-place"
       },
       {
        "label": "Hondzocht",
@@ -1209,15 +1206,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Ans (km 1) est à 2,5 km à vol d'oiseau du point de Liège ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Hondzocht → Bierghes 6,0 km à vol d'oiseau pour 5 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Rangée des km illisible de Bury (km ≈ 164) à Ascq (km ≈ 219,5), même au zoom ×20 : ces 16 points ont un km mesuré, pas lu, et ne sont pas placés (règle 4) ; le tronçon Leuze → Lille (Foire) n'a donc aucun point intermédiaire (44,1 km routés pour 67 au profil) et l'écart de l'étape (−1,0 %) ne contrôle pas cette partie. Arrivée imprimée sur un lieu de course (Foire de Lille) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "note": "Départ vraisemblablement fictif : Ans (km 1) est à 2,5 km à vol d'oiseau du point de Liège ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Hondzocht → Bierghes 6,0 km à vol d'oiseau pour 5 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Rangée des km illisible de Bury (km ≈ 164) à Ascq (km ≈ 219,5), même au zoom ×20 : ces 16 points ont un km mesuré, pas lu, et ne sont pas placés (règle 4) ; le tronçon Leuze → Lille (Foire) n'a donc aucun point intermédiaire (44,1 km routés pour 67 au profil) et l'écart de l'étape (−1,1 %) vient d'une compensation (règle 24) : hors ce tronçon, la partie contrôlée fait 177,4 km routés pour 157 au profil (+13,0 %), comme les étapes voisines hors tolérance (2, 4, 5) ; à vélo, la source compte court sur cette partie (règle 20), cause non établie plus avant. Arrivée imprimée sur un lieu de course (Foire de Lille) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
      "route_check": {
-      "routed_km": 221.8,
+      "routed_km": 221.5,
       "profile_km": 224,
-      "delta_pct": -1,
+      "delta_pct": -1.1,
       "tolerance_pct": 5,
       "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 25,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -1745,11 +1742,8 @@
        "label": "Malaunay",
        "km": 44,
        "kind": "ville",
-       "note": "155 m imprimés ; 155 m imprimés, 38 m au MNT au centre de la commune (écart −117 m, règle 14) : Malaunay est au fond de la vallée du Cailly, la route de 1953 passait vraisemblablement par le plateau ; point laissé au centre, à revoir",
-       "lat": 49.52808,
-       "lon": 1.04031,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "155 m imprimés ; non placé : 155 m imprimés pour 38 m au MNT au centre, au fond de la vallée du Cailly (règle 14) ; aucun point de la commune n'est nommé à cette altitude sur la route (audit Mireille du 17/12)",
+       "confidence": "non-place"
       },
       {
        "label": "Le Houlme",
@@ -1976,15 +1970,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Saint-Aubin-sur-Scie (km 5) est à 5,9 km à vol d'oiseau du point de Dieppe ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Varneville-Bretteville → Butot 4,2 km à vol d'oiseau pour 3 ; Butot → Les Cambres (Anceaumeville) 5,4 km à vol d'oiseau pour 4 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Caen) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19). Hors tolérance (+9,6 % à vélo, 213,7 km routés pour 195, contrôle du 17/12) : en voiture 226,6 km pour 200 (+13,3 %) ; pires tronçons Varneville-Bretteville → Butot (5,5 km routés pour 3) et Butot → Les Cambres (6,2 pour 4), Butot étant à sa mairie (règle 17) ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "note": "Départ vraisemblablement fictif : Saint-Aubin-sur-Scie (km 5) est à 5,9 km à vol d'oiseau du point de Dieppe ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Varneville-Bretteville → Butot 4,2 km à vol d'oiseau pour 3 ; Butot → Les Cambres (Anceaumeville) 5,4 km à vol d'oiseau pour 4 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Caen) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19). Hors tolérance (+9,5 % à vélo, 213,5 km routés pour 195, contrôle du 17/12) : en voiture 226,6 km pour 200 (+13,3 %, avant le retrait de Malaunay) ; pires tronçons Varneville-Bretteville → Butot (5,5 km routés pour 3) et Butot → Les Cambres (6,2 pour 4), Butot étant à sa mairie (règle 17) ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
      "route_check": {
-      "routed_km": 213.7,
+      "routed_km": 213.5,
       "profile_km": 195,
-      "delta_pct": 9.6,
+      "delta_pct": 9.5,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 29,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -2399,11 +2393,8 @@
        "label": "La Roche (Savennières ?)",
        "km": 95,
        "kind": "lieu-dit",
-       "note": "pas d'altitude imprimée ; imprimé « LA ROCHE » ; 43 m. et 76 m. colonnes sans nom après",
-       "lat": 47.39621,
-       "lon": -0.62847,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "pas d'altitude imprimée ; imprimé « LA ROCHE » ; 43 m. et 76 m. colonnes sans nom après ; non placé : le point Nominatim est sur des rochers (Pierre Bécherelle), pas sur un lieu habité, et faisait 10,4 km à vol d'oiseau depuis Angers pour 8 au profil (règles 7 et 11) ; la Haute Roche (Saint-Léger-de-Linières), à 8,3 km d'Angers, est un candidat non confirmé (audit Mireille du 17/12)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Georges-sur-Loire",
@@ -2503,16 +2494,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Arnage (km 7) est à 7,3 km à vol d'oiseau du point de Le Mans ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Angers → La Roche (Savennières ?) 10,4 km à vol d'oiseau pour 8 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Nantes) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "note": "Départ vraisemblablement fictif : Arnage (km 7) est à 7,3 km à vol d'oiseau du point de Le Mans ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Arrivée imprimée sur un lieu de course (Nantes) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
      "route_check": {
-      "routed_km": 180.7,
+      "routed_km": 175.2,
       "profile_km": 174,
-      "delta_pct": 3.8,
+      "delta_pct": 0.7,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 19,
-      "suspect_legs": 1,
+      "legs": 18,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -3271,20 +3262,20 @@
        "label": "Arrens(-Marsous)",
        "km": 71,
        "kind": "ville",
-       "note": "877 m imprimés ; imprimé « ARRENS »",
-       "lat": 42.95958,
-       "lon": -0.20696,
-       "how": "nominatim",
+       "note": "877 m imprimés ; imprimé « ARRENS » ; placé au lieu-dit habité Arrens (Géoplateforme, index des lieux, 17/12/2026), 873 m au MNT pour 877 imprimés : le point Nominatim était celui de la commune fusionnée, partagé avec Marsous (règles 5 et 15, audit Mireille du 17/12)",
+       "lat": 42.95615,
+       "lon": -0.21416,
+       "how": "manual",
        "confidence": "ok"
       },
       {
        "label": "Marsous",
        "km": 73,
        "kind": "ville",
-       "note": "857 m imprimés",
-       "lat": 42.95958,
-       "lon": -0.20696,
-       "how": "nominatim",
+       "note": "857 m imprimés ; placé au lieu-dit habité Marsous (Géoplateforme, index des lieux, 17/12/2026), 856 m au MNT pour 857 imprimés : le point Nominatim était celui de la commune fusionnée, partagé avec Arrens (règles 5 et 15, audit Mireille du 17/12)",
+       "lat": 42.96396,
+       "lon": -0.2014,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -3342,7 +3333,7 @@
      "route_check": {
       "routed_km": 93.6,
       "profile_km": 94,
-      "delta_pct": -0.5,
+      "delta_pct": -0.4,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
@@ -3496,7 +3487,6 @@
        "confidence": "ok"
       }
      ],
-     "note": "Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Gripp → Sainte-Marie-de-Campan 6,1 km à vol d'oiseau pour 4 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie.",
      "route_check": {
       "routed_km": 104.9,
       "profile_km": 105,
@@ -3674,11 +3664,8 @@
        "label": "Poulejon ? (lecture du nom à confirmer)",
        "km": 78,
        "kind": "lieu-dit",
-       "note": "261 m imprimés ; imprimé « POULEJON » ; nom lu « POULEJON » au zoom ×11, lieu inconnu de moi ; placé sur le chemin de Poulejon (Cazères), seule trace du nom lu ; lieu-dit vraisemblable (Géoplateforme, 17/12/2026)",
-       "confidence": "ok",
-       "lat": 43.24197,
-       "lon": 1.08137,
-       "how": "manual"
+       "note": "261 m imprimés ; imprimé « POULEJON » ; nom lu « POULEJON » au zoom ×11, lieu inconnu de moi ; placé sur le chemin de Poulejon (Cazères), seule trace du nom lu ; lieu-dit vraisemblable (Géoplateforme, 17/12/2026) ; non placé : au chemin de Poulejon, le tracé fait un aller-retour de 1,2 km vers Noé (règle 9, audit Mireille du 17/12) ; aucun autre lieu de ce nom trouvé",
+       "confidence": "non-place"
       },
       {
        "label": "Noé",
@@ -3821,15 +3808,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Antignac (km 2) est à 3,9 km à vol d'oiseau du point de Bagnères-de-Luchon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Cierp(-Gaud) → Chaum 3,0 km à vol d'oiseau pour 1 ; Beaupuy → Verfeil 8,6 km à vol d'oiseau pour 7 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie.",
+     "note": "Départ vraisemblablement fictif : Antignac (km 2) est à 3,9 km à vol d'oiseau du point de Bagnères-de-Luchon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Cierp(-Gaud) → Chaum 3,0 km à vol d'oiseau pour 1 ; Beaupuy → Verfeil 8,6 km à vol d'oiseau pour 7 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Albi) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
      "route_check": {
-      "routed_km": 235.9,
+      "routed_km": 232.3,
       "profile_km": 226,
-      "delta_pct": 4.4,
+      "delta_pct": 2.8,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 27,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -4070,7 +4057,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Arrivée imprimée sur un lieu de course (Albi) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "note": "Arrivée imprimée sur un lieu de course (Béziers) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
      "route_check": {
       "routed_km": 176.5,
       "profile_km": 170,
@@ -4356,7 +4343,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Valros (km 15) est à 15,1 km à vol d'oiseau du point de Béziers ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Arrivée imprimée sur un lieu de course (Béziers) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "note": "Départ vraisemblablement fictif : Valros (km 15) est à 15,1 km à vol d'oiseau du point de Béziers ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé.",
      "route_check": {
       "routed_km": 207.6,
       "profile_km": 199,
@@ -6363,11 +6350,8 @@
        "label": "Montaigut",
        "km": 186,
        "kind": "ville",
-       "note": "500 m imprimés ; suivi d'un sommet sans nom à 560 m (km ≈ 187,6) portant une pastille « 3e C » ; 500 m imprimés, 624 m au MNT au centre du bourg, sur sa butte (règle 14) : la route passait vraisemblablement au pied ; point laissé au centre, à revoir",
-       "lat": 46.18074,
-       "lon": 2.80829,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "500 m imprimés ; suivi d'un sommet sans nom à 560 m (km ≈ 187,6) portant une pastille « 3e C » ; non placé : 500 m imprimés pour 624 m au MNT au bourg, sur sa butte (règle 14) ; aucun point de la commune à 500 m sur la route n'est nommé (audit Mireille du 17/12)",
+       "confidence": "non-place"
       },
       {
        "label": "Ars-les-Favets",
@@ -6410,16 +6394,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : La Fouillouse (km 6) est à 8,8 km à vol d'oiseau du point de Saint-Étienne ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Montaigut → Ars-les-Favets 4,3 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie.",
+     "note": "Départ vraisemblablement fictif : La Fouillouse (km 6) est à 8,8 km à vol d'oiseau du point de Saint-Étienne ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé.",
      "route_check": {
-      "routed_km": 209,
+      "routed_km": 208.9,
       "profile_km": 204,
       "delta_pct": 2.4,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 29,
-      "suspect_legs": 1,
+      "legs": 28,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }

@@ -410,6 +410,15 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 17/12 : **1953, tentative 1/10, verte si la PR fusionne**.
+      22 profils transcrits par trois agents, double lecture de Claude
+      (5,67 $, #759), désaccords tranchés sur l'image ; 686 points, dont
+      les km illisibles des étapes 8 et 22 et de la fin de la 3 non
+      placés ; points placés à la main (lieux-dits, mairies, carrefours
+      BD TOPO) ; audit Mireille (9 écarts bloquants, tous corrigés) ;
+      règle 4 étendue à 1953, règle 24 précisée (« ok » sur une partie) ;
+      14 étapes dans la tolérance, 6 hors tolérance avec leur cause
+      (Serre-Ponçon pour la 18), 8 et 22 non contrôlables.
     - État au 16/12 : **1954, tentative 1/10, verte si la PR fusionne**.
       24 profils transcrits par trois agents, double lecture de Claude
       (6,61 $, #759), désaccords tranchés sur l'image ; 735 points, dont
@@ -2397,7 +2406,7 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
-- [ ] Édition 1953 (routine quotidienne du 17/12/2026, tentative 1/10, #875) :
+- [x] Édition 1953 (routine quotidienne du 17/12/2026, tentative 1/10, finie le jour même, #875) :
   aucune étape de 1953 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1953/53_<n>.jpg`) ; 22 fichiers, md5
   distincts ; `53_n` = étape n (1 à 22, aucune demi-étape). Images de

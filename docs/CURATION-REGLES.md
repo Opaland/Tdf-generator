@@ -512,6 +512,11 @@ dans la même PR que son correctif.
     Serre-Ponçon) compensait l'Izoard sauté (−20 km) et l'étape passait à
     −4,7 % ; Izoard placé, elle sort à +6,2 %, cause notée. Lire les
     tronçons suspects d'une étape « ok », pas seulement son total.
+    **Ni un « ok » obtenu sur une partie seulement** : en 1953/3, Leuze →
+    Lille n'a aucun point intermédiaire (km illisibles, 44 km routés pour
+    67) ; l'étape sortait à −1,1 %, mais le reste fait +13,0 %. Quand un
+    long tronçon est sans point, chiffrer l'écart du reste dans la note
+    (audit Mireille du 17/12/2026).
     **Un point corrigé rouvre les rejets de ses voisins** : un homonyme
     (Épinay-sous-Sénart pour Épinay-sur-Orge, 1958/24) avait fait rejeter
     Bièvres, juste, par la recherche bornée ; après la correction, relancer
