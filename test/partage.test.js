@@ -53,3 +53,16 @@ test('sitemap : XML conforme, URL absolues et échappées', () => {
   assert.deepStrictEqual(locs, ['https://exemple.test/site/', 'https://exemple.test/site/edition.html', 'https://exemple.test/site/partage/col-a%26b.html', 'https://exemple.test/site/x.html?a=1&amp;b=2']);
   assert.doesNotMatch(xml.replace(/&amp;/g, ''), /&/);
 });
+
+test('garde réseau : générer les pages et le sitemap ne fait aucune requête', () => {
+  const vrai = global.fetch;
+  let appels = 0;
+  global.fetch = () => { appels++; throw new Error('requête réseau interdite à la construction'); };
+  try {
+    const pages = pagesPartage({ editions: [ED], cols: [HOSTILE], site: 'https://exemple.test/site' });
+    sitemapXml(pages.map((p) => p.chemin), 'https://exemple.test/site');
+  } finally {
+    global.fetch = vrai;
+  }
+  assert.strictEqual(appels, 0);
+});
