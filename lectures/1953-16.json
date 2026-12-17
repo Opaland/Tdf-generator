@@ -1,0 +1,539 @@
+{
+ "year": "1953",
+ "stage": "16",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2181,
+ "lectures": [
+  {
+   "total_km": 236,
+   "points": [
+    {
+     "label": "MARSEILLE (LA BARASSE)",
+     "km": 0,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": 6,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUCHES-DU-RHÔNE",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "COL DE L'ANGE",
+     "km": 15,
+     "alt": 218,
+     "kind": "col"
+    },
+    {
+     "label": "CUGES LES PINS",
+     "km": 19,
+     "alt": 233,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CAMP",
+     "km": 25,
+     "alt": 397,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BEAUSSET",
+     "km": 34,
+     "alt": 167,
+     "kind": "ville"
+    },
+    {
+     "label": "OLLIOULES",
+     "km": 42,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "TOULON",
+     "km": 51,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GARDE",
+     "km": 55,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "HYÈRES",
+     "km": 68,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LA LONDE-LES-MAURES",
+     "km": 79,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "VAR",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "COL DE GRATTELOUP",
+     "km": null,
+     "alt": 200,
+     "kind": "col"
+    },
+    {
+     "label": "LA MOLE",
+     "km": null,
+     "alt": 57,
+     "kind": "ville"
+    },
+    {
+     "label": "COGOLIN",
+     "km": 111,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FOUX",
+     "km": 115,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUVALLON",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-MAXIME",
+     "km": 124,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "VAL D'ESQUIÈRES",
+     "km": 132,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-AYGULF",
+     "km": 138,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRÉJUS",
+     "km": 145,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE L'ESTÉREL",
+     "km": 159,
+     "alt": 214,
+     "kind": "col"
+    },
+    {
+     "label": "AUBERGE DES ADRETS",
+     "km": 161,
+     "alt": 219,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES TERMES DE MANDELIEU",
+     "km": 173,
+     "alt": 15,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CANNES",
+     "km": null,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "GOLFE JUAN",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIBES",
+     "km": 191,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ALPES-MARITIMES",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CROS DE CAGNES",
+     "km": 202,
+     "alt": 9,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NICE",
+     "km": 212,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'ÈZE",
+     "km": 225,
+     "alt": 508,
+     "kind": "col"
+    },
+    {
+     "label": "ÈZE",
+     "km": 227,
+     "alt": 428,
+     "kind": "ville"
+    },
+    {
+     "label": "CAP D'AIL",
+     "km": null,
+     "alt": 327,
+     "kind": "ville"
+    },
+    {
+     "label": "MONACO (STADE)",
+     "km": 236,
+     "alt": 15,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MARSEILLE (LA BARASSE) : l'altitude (48 m) est imprimée en très petits caractères et sa lecture est incertaine.",
+    "LE CAMP : l'altitude peut se lire 397 ou 297 m. Une cote voisine de 416 m, sans nom, n'a pas été retenue comme point.",
+    "COL DE GRATTELOUP : aucun kilomètre lisible sous le nom.",
+    "LA MOLE : le kilomètre imprimé (100' ou 102') est illisible.",
+    "BEAUVALLON : le kilomètre imprimé est absent ou illisible. Le chiffre 124' a été attribué à Ste-Maxime, mais il pourrait correspondre à Beauvallon.",
+    "AUBERGE DES ADRETS : la lecture de l'altitude (219 m) est incertaine.",
+    "CANNES : le kilomètre est illisible ou non imprimé.",
+    "CAP D'AIL : le kilomètre est illisible ou non imprimé, et la lecture de l'altitude (327 m) est incertaine.",
+    "Plusieurs cotes d'altitude sans nom (8 m, 45 m et 46 m vers Hyères et La Londe, 330 m avant le col d'Èze) n'ont pas été transcrites comme points.",
+    "Catégories de montagne imprimées : 3e catégorie au col de l'Estérel, 2e catégorie au col d'Èze."
+   ]
+  },
+  {
+   "total_km": 236,
+   "points": [
+    {
+     "label": "Marseille (La Barasse)",
+     "km": 0,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "Aubagne",
+     "km": 6,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de l'Ange",
+     "km": 15,
+     "alt": 218,
+     "kind": "col"
+    },
+    {
+     "label": "Cuges-les-Pins",
+     "km": 19,
+     "alt": 223,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Camp",
+     "km": 25,
+     "alt": 397,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Le Beausset",
+     "km": 34,
+     "alt": 167,
+     "kind": "ville"
+    },
+    {
+     "label": "Ollioules",
+     "km": 43,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "Toulon",
+     "km": 51,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "La Garde",
+     "km": 58,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "Hyères",
+     "km": 69,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "La Londe-les-Maures",
+     "km": 79,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Gratteloup",
+     "km": null,
+     "alt": 200,
+     "kind": "col"
+    },
+    {
+     "label": "La Mole",
+     "km": 100,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Cogolin",
+     "km": 111,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "La Foux",
+     "km": 115,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Beauvallon",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-Maxime",
+     "km": 124,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "Val d'Esquières",
+     "km": 132,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Aygulf",
+     "km": 138,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Fréjus",
+     "km": 145,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de l'Esterel",
+     "km": 159,
+     "alt": 314,
+     "kind": "col"
+    },
+    {
+     "label": "Auberge des Adrets",
+     "km": 161,
+     "alt": 310,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Les Termes de Mandelieu",
+     "km": 173,
+     "alt": 15,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Cannes",
+     "km": 185,
+     "alt": 2,
+     "kind": "ville"
+    },
+    {
+     "label": "Golfe-Juan",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Antibes",
+     "km": 191,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "Cros de Cagnes",
+     "km": 202,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "Nice",
+     "km": 212,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "Col d'Èze",
+     "km": 225,
+     "alt": 508,
+     "kind": "col"
+    },
+    {
+     "label": "Èze",
+     "km": 227,
+     "alt": 428,
+     "kind": "ville"
+    },
+    {
+     "label": "Cap d'Ail",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Monaco (Stade)",
+     "km": 236,
+     "alt": 15,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Marseille (La Barasse) : altitude en bord gauche, partiellement coupée ; lue 48 m sans certitude",
+    "Col de l'Ange : premier chiffre peu net (218 ou 318) ; 218 retenu, cohérent avec la hauteur du tracé",
+    "Le Camp : premier chiffre peu net (297 ou 397) ; une altitude de 416 m est imprimée seule à côté, sans nom, rattachée à aucun point",
+    "La Garde : km lu 58, mais le chiffre pourrait être 55",
+    "Hyères : plusieurs altitudes serrées (41, 40/48, 8 m) ; rattachement de 40 m incertain",
+    "Col de Gratteloup : aucun km imprimé lisible sous la colonne",
+    "La Mole : une altitude de 57 m est imprimée dans une colonne voisine ; non rattachée",
+    "Cogolin : km lu 111, mais pourrait être 110",
+    "Col d'Èze / Èze : chiffres très petits ; 508 et 428 lus sans certitude ; une altitude de 330 m est imprimée seule à gauche du sommet",
+    "Cap d'Ail : altitude illisible (peut-être 227 m, confusion possible avec le km 227 voisin) ; aucun km propre lisible"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 32,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "BOUCHES-DU-RHÔNE",
+    "a": {
+     "label": "BOUCHES-DU-RHÔNE",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "VAR",
+    "a": {
+     "label": "VAR",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "ALPES-MARITIMES",
+    "a": {
+     "label": "ALPES-MARITIMES",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "OLLIOULES",
+    "a": 42,
+    "b": 43
+   },
+   {
+    "type": "km",
+    "label": "LA GARDE",
+    "a": 55,
+    "b": 58
+   },
+   {
+    "type": "km",
+    "label": "HYÈRES",
+    "a": 68,
+    "b": 69
+   },
+   {
+    "type": "km",
+    "label": "LA MOLE",
+    "a": null,
+    "b": 100
+   },
+   {
+    "type": "altitude",
+    "label": "LA MOLE",
+    "a": 57,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "COL DE L'ESTÉREL",
+    "a": 214,
+    "b": 314
+   },
+   {
+    "type": "altitude",
+    "label": "AUBERGE DES ADRETS",
+    "a": 219,
+    "b": 310
+   },
+   {
+    "type": "km",
+    "label": "CANNES",
+    "a": null,
+    "b": 185
+   },
+   {
+    "type": "km",
+    "label": "GOLFE JUAN",
+    "a": 185,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "CAP D'AIL",
+    "a": 327,
+    "b": null
+   }
+  ]
+ }
+}

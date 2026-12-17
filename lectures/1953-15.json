@@ -1,0 +1,383 @@
+{
+ "year": "1953",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3037,
+ "lectures": [
+  {
+   "total_km": 173,
+   "points": [
+    {
+     "label": "NÎMES",
+     "km": 0,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLEGARDE",
+     "km": 16,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "FOURQUES",
+     "km": 27,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARLES",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "RAPHÈLE",
+     "km": 38,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "St. MARTIN-DE-CRAU",
+     "km": 46,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SAMATANE",
+     "km": 55,
+     "alt": 41,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MIRAMAS",
+     "km": 65,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "St. CHAMAS",
+     "km": 69,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FARE-LES-OLIVIERS",
+     "km": 84,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN DU PONT",
+     "km": null,
+     "alt": 58,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOMPARD",
+     "km": 98,
+     "alt": 143,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": 106,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CANET",
+     "km": 114,
+     "alt": 198,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA POMME",
+     "km": 125,
+     "alt": 378,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA BOUILLADISSE",
+     "km": 128,
+     "alt": 318,
+     "kind": "ville"
+    },
+    {
+     "label": "LA DESTROUSSE",
+     "km": 131,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "ROQUEVAIRE",
+     "km": null,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE L'ÉTOILE",
+     "km": 136,
+     "alt": 137,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": 141,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BÉDOULE",
+     "km": 149,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA GINESTE",
+     "km": 162,
+     "alt": 327,
+     "kind": "col"
+    },
+    {
+     "label": "Ste-MARGUERITE",
+     "km": null,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEILLE",
+     "km": 173,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ROQUEVAIRE : le kilomètre imprimé sous ce nom est illisible (on devine entre 131 et 136 un chiffre peut-être « 134 ») ; km mis à null.",
+    "Zone LA POMME – PONT DE L'ÉTOILE : les altitudes (378, 318, 212, 173, 137 m) sont serrées. Leur attribution nom par nom est incertaine. La graphie imprimée « LA DÉTROUSSE » a été rendue par « LA DESTROUSSE ».",
+    "BOMPARD : deux altitudes voisines (150 m et 143 m) ; 143 m retenu comme la plus proche du nom.",
+    "LE CANET : l'altitude 198 m est imprimée légèrement décalée du nom ; attribution probable mais non certaine.",
+    "Ste-MARGUERITE / MARSEILLE : 20 m semble rattaché à Ste-Marguerite. Les altitudes 224 m et 36 m qui précèdent ne portent aucun nom. Aucune altitude n'est clairement imprimée pour Marseille.",
+    "FOURQUES / ARLES : un seul km (27) est imprimé pour ces deux noms ; il a été attribué à FOURQUES d'après sa position.",
+    "Altitudes imprimées sans nom (non transcrites comme points) : 15 m et 6 m après St-Chamas, où un petit signe illisible pourrait être un nom ; 127 m, 150 m, 176 m, 307 m, 269 m, 200 m, 84 m, 186 m, 260 m, 224 m et 36 m.",
+    "COL DE LA GINESTE : le profil porte la mention de catégorie « 3e C » (col de 3e catégorie).",
+    "NÎMES : le km 0 est celui de l'origine de l'échelle, imprimé sous le nom."
+   ]
+  },
+  {
+   "total_km": 173,
+   "points": [
+    {
+     "label": "NIMES",
+     "km": 0,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLEGARDE",
+     "km": 16,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "FOURQUES",
+     "km": 27,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARLES",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "RAPHÈLE",
+     "km": 38,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "St. MARTIN-DE-CRAU",
+     "km": 46,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SAMATANE",
+     "km": 55,
+     "alt": 41,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MIRAMAS",
+     "km": 65,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "St. CHAMAS",
+     "km": 69,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FARE-LES-OLIVIERS",
+     "km": 84,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN DU PONT",
+     "km": null,
+     "alt": 58,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOMPARD",
+     "km": 98,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": 106,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CANET",
+     "km": 114,
+     "alt": 198,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA POMME",
+     "km": null,
+     "alt": 378,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA BOUILLADISSE",
+     "km": 128,
+     "alt": 318,
+     "kind": "ville"
+    },
+    {
+     "label": "LA DÉTROUSSE",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "ROQUEVAIRE",
+     "km": null,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE L'ÉTOILE",
+     "km": null,
+     "alt": 137,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": 141,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BEDOULE",
+     "km": 149,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA GINESTE",
+     "km": 162,
+     "alt": 327,
+     "kind": "col"
+    },
+    {
+     "label": "Ste-MARGUERITE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEILLE",
+     "km": 173,
+     "alt": 20,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "NIMES : le 0 est l'origine de l'axe sous le nom ; aucun km en italique n'est imprimé séparément.",
+    "ARLES : le seul km proche (27) est rattaché à FOURQUES ; aucun km propre n'est lisible pour Arles.",
+    "BOMPARD : deux altitudes voisines (150 m. et 143 m.) ; le rattachement au nom est incertain, donc null.",
+    "LA POMME : le km imprimé dans cette zone serrée est illisible (125 ou 128).",
+    "LA DÉTROUSSE, ROQUEVAIRE, PONT DE L'ÉTOILE : les km imprimés (13x, 136) sont serrés ou illisibles et ne peuvent pas être rattachés de façon sûre à l'un de ces trois noms.",
+    "LA BOUILLADISSE / LA DÉTROUSSE / ROQUEVAIRE : les altitudes 318, 212 et 173 m. sont attribuées par colonne ; ces colonnes sont très serrées.",
+    "Ste-MARGUERITE : l'altitude voisine (36 m. ou 26 m.) est mal lisible et peut se rattacher à un point non nommé, donc null.",
+    "Altitudes imprimées sans nom, non retenues comme points : 16 m., 15 m. et 6 m. (après St-Chamas) ; 127 m. et 176 m. (autour de Bompard) ; 307 m. et 269 m. (avant La Pomme) ; 200 m., 84 m., 186 m. et 260 m. (entre La Bedoule et le col) ; 224 m. (descente de la Gineste).",
+    "COL DE LA GINESTE : il porte la marque cerclée « 3e C » (col de 3e catégorie)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 23,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LA DESTROUSSE",
+    "a": {
+     "label": "LA DESTROUSSE",
+     "km": 131,
+     "alt": 212,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA DÉTROUSSE",
+    "b": {
+     "label": "LA DÉTROUSSE",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "BOMPARD",
+    "a": 143,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA POMME",
+    "a": 125,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "PONT DE L'ÉTOILE",
+    "a": 136,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Ste-MARGUERITE",
+    "a": 20,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MARSEILLE",
+    "a": null,
+    "b": 20
+   }
+  ]
+ }
+}
