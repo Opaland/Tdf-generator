@@ -23,6 +23,10 @@ const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
 const { victoiresPays } = require('../pipeline/victoiresPays');
+const { pagesPartage, sitemapXml } = require('../pipeline/partage');
+const { SITE: SITE_URL } = require('../pipeline/siteDocs');
+// Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
+const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html'];
 const { premieres } = require('../pipeline/premieres');
 // Tolérance de simplification des GPX publiés (issue #684), en mètres.
 const GPX_SIMPLIFIER_M = 10;
@@ -419,6 +423,17 @@ function main() {
 </body>
 </html>`, CSP)
   );
+
+  // --- 3 bis. Pages de partage et sitemap (story 44.8, issue #779) -----------
+  // Une page par édition transcrite et par col, avec ses balises OpenGraph,
+  // puis sitemap.xml : pages publiques lisibles sans paramètre, mini-sites
+  // d'édition autonomes et pages de partage. Aucune requête réseau.
+  const site = process.env.ETAPEFORGE_SITE_URL || SITE_URL;
+  const partages = pagesPartage({ editions: itineraries, cols: colsHistory.cols, site });
+  for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));
+  const racine = fs.readdirSync(DIST).filter((f) => PAGES_SITEMAP.includes(f) || /^tour-.+\.html$/.test(f)).sort();
+  write('sitemap.xml', sitemapXml([...racine.map((f) => (f === 'index.html' ? '' : f)), ...partages.map((pg) => pg.chemin)], site));
+  console.log(`✔ partage : ${partages.length} pages, sitemap de ${racine.length + partages.length} adresses`);
 
   // --- 4. Page 404 propre au site (issue #712) ----------------------------------
   // GitHub Pages la sert pour toute adresse inconnue, à n'importe quelle

@@ -206,4 +206,4 @@ function schemaMd() {
   return l.join('\n');
 }
 
-module.exports = { FICHIERS, llmsTxt, schemaMd };
+module.exports = { FICHIERS, SITE, llmsTxt, schemaMd };
