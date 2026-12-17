@@ -188,11 +188,8 @@
        "label": "Carrefour N 61 - N 74",
        "km": 93,
        "kind": "lieu-dit",
-       "note": "256 m imprimés ; imprimé « CARR N. 61 - N. 74 » ; numéro lu « 61 » ou « 41 » (mal lisible) ; placé au croisement actuel D 661 × D 674 au sud de Sarreguemines : les N 61 et N 74 y portent aujourd'hui ces numéros, correspondance déduite de la géométrie et non sourcée (règle 21) (BD TOPO, 17/12/2026)",
-       "confidence": "ok",
-       "lat": 49.077,
-       "lon": 7.02224,
-       "how": "bdtopo-carrefour"
+       "note": "256 m imprimés ; imprimé « CARR N. 61 - N. 74 » ; numéro lu « 61 » ou « 41 » (mal lisible) ; non placé : le croisement actuel D 661 × D 674, seule correspondance trouvée (déduite de la géométrie, non sourcée, règle 21), est hors de la route Hambach → Sarreguemines et forçait un aller-retour de 1,2 km (règle 9 ; Hambach à sa mairie n'y change rien, contrôle du 17/12)",
+       "confidence": "non-place"
       },
       {
        "label": "Sarreguemines",
@@ -368,11 +365,8 @@
        "label": "Carrefour N 54 - N 3",
        "km": 188,
        "kind": "lieu-dit",
-       "note": "350 m imprimés ; imprimé « CARR N. 54 - N. 3 » ; placé au croisement actuel M 603 × M 954 à l'entrée de Metz : N 3 et N 54 devenues D 603 / M 603 et D 954 / M 954, correspondance déduite de la géométrie et non sourcée (règle 21) (BD TOPO, 17/12/2026)",
-       "confidence": "ok",
-       "lat": 49.11902,
-       "lon": 6.24758,
-       "how": "bdtopo-carrefour"
+       "note": "350 m imprimés ; imprimé « CARR N. 54 - N. 3 » ; non placé : le croisement actuel M 603 × M 954 est à 221 m au MNT pour 350 m imprimés (règle 14) ; le carrefour de 1953 était sur le plateau, avant la descente sur Metz (km 191,5 à 260 m, arrivée à 180 m), et n'est pas identifié",
+       "confidence": "non-place"
       },
       {
        "label": "Carrefour N 3 - rue du Pont Rouge (Metz)",
@@ -391,7 +385,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Ittenheim (km 9) est à 9,1 km à vol d'oiseau du point de Strasbourg (Koenigshoffen) ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé.",
+     "route_check": {
+      "routed_km": 191.7,
+      "profile_km": 186,
+      "delta_pct": 3.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 33,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_2.jpg",
@@ -724,11 +731,8 @@
        "label": "Moulin du Ruy",
        "km": 185,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; imprimé « MOULIN DE RUY » ; km lu 185 (ou 182), chiffres empâtés ; sommet 544 m. avec pastille « 3ᵉ C » (côte de 3ᵉ cat.) sur colonne sans nom vers 188",
-       "lat": 50.42448,
-       "lon": 5.88683,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "pas d'altitude imprimée ; imprimé « MOULIN DE RUY » ; km lu 185 (ou 182), chiffres empâtés ; sommet 544 m. avec pastille « 3ᵉ C » (côte de 3ᵉ cat.) sur colonne sans nom vers 188 ; non placé : le moulin trouvé par Nominatim est à 1,2 km au sud-ouest de Ruy, hors de la route vers Spa, et forçait un aller-retour de 1,4 km (règle 9) ; aucun autre lieu de ce nom trouvé (Géoplateforme, 17/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Spa",
@@ -780,7 +784,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Maizières-lès-Metz (km 9) est à 10,1 km à vol d'oiseau du point de Metz ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Colmar-Berg → Ettelbruck 4,4 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Liège) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19). Hors tolérance (+5,9 % à vélo, 230,8 km routés pour 218, contrôle du 17/12) : en voiture 264,7 km pour 227 (+16,6 %, avant le retrait du Moulin du Ruy) ; pire tronçon Colmar-Berg → Ettelbruck, 5,4 km routés et 4,4 à vol d'oiseau pour 3 au profil ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "route_check": {
+      "routed_km": 230.8,
+      "profile_km": 218,
+      "delta_pct": 5.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 34,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_3.jpg",
@@ -1191,7 +1208,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Ans (km 1) est à 2,5 km à vol d'oiseau du point de Liège ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Hondzocht → Bierghes 6,0 km à vol d'oiseau pour 5 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Rangée des km illisible de Bury (km ≈ 164) à Ascq (km ≈ 219,5), même au zoom ×20 : ces 16 points ont un km mesuré, pas lu, et ne sont pas placés (règle 4) ; le tronçon Leuze → Lille (Foire) n'a donc aucun point intermédiaire (44,1 km routés pour 67 au profil) et l'écart de l'étape (−1,0 %) ne contrôle pas cette partie. Arrivée imprimée sur un lieu de course (Foire de Lille) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "route_check": {
+      "routed_km": 221.8,
+      "profile_km": 224,
+      "delta_pct": -1,
+      "tolerance_pct": 5,
+      "coverage_pct": 100,
+      "car_legs": 0,
+      "legs": 26,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_4.jpg",
@@ -1586,7 +1616,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : L'Amiteuse (Wattignies/Templemars) (km 4) est à 6,2 km à vol d'oiseau du point de Lille ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : La Targette (Neuville-Saint-Vaast) → Arras 7,3 km à vol d'oiseau pour 6 ; Pommera → Doullens 7,4 km à vol d'oiseau pour 6 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Hors tolérance (+9,5 % à vélo, 201,5 km routés pour 184, contrôle du 17/12) : en voiture 220,4 km pour 188 (+17,2 %) ; pires tronçons La Targette → Arras (7,8 km routés pour 6, déjà relevé en 1954/3) et Pommera → Doullens (7,9 km routés pour 6) ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "route_check": {
+      "routed_km": 201.5,
+      "profile_km": 184,
+      "delta_pct": 9.5,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 37,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_5.jpg",
@@ -1702,7 +1745,7 @@
        "label": "Malaunay",
        "km": 44,
        "kind": "ville",
-       "note": "155 m imprimés",
+       "note": "155 m imprimés ; 155 m imprimés, 38 m au MNT au centre de la commune (écart −117 m, règle 14) : Malaunay est au fond de la vallée du Cailly, la route de 1953 passait vraisemblablement par le plateau ; point laissé au centre, à revoir",
        "lat": 49.52808,
        "lon": 1.04031,
        "how": "commune-ign",
@@ -1932,7 +1975,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Saint-Aubin-sur-Scie (km 5) est à 5,9 km à vol d'oiseau du point de Dieppe ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Varneville-Bretteville → Butot 4,2 km à vol d'oiseau pour 3 ; Butot → Les Cambres (Anceaumeville) 5,4 km à vol d'oiseau pour 4 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Caen) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19). Hors tolérance (+9,6 % à vélo, 213,7 km routés pour 195, contrôle du 17/12) : en voiture 226,6 km pour 200 (+13,3 %) ; pires tronçons Varneville-Bretteville → Butot (5,5 km routés pour 3) et Butot → Les Cambres (6,2 pour 4), Butot étant à sa mairie (règle 17) ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "route_check": {
+      "routed_km": 213.7,
+      "profile_km": 195,
+      "delta_pct": 9.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 30,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_6.jpg",
@@ -2197,7 +2253,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Grainville-Langannerie (km 18) est à 19,6 km à vol d'oiseau du point de Caen ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Vouvray-sur-Huisne → Connerré 5,2 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Le Mans) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "route_check": {
+      "routed_km": 196.4,
+      "profile_km": 188,
+      "delta_pct": 4.5,
+      "tolerance_pct": 5,
+      "coverage_pct": 91,
+      "car_legs": 0,
+      "legs": 24,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_7.jpg",
@@ -2433,7 +2502,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Arnage (km 7) est à 7,3 km à vol d'oiseau du point de Le Mans ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Angers → La Roche (Savennières ?) 10,4 km à vol d'oiseau pour 8 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Arrivée imprimée sur un lieu de course (Nantes) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "route_check": {
+      "routed_km": 180.7,
+      "profile_km": 174,
+      "delta_pct": 3.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 19,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_8.jpg",
@@ -2787,7 +2869,8 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Km illisibles à la résolution de la source (468 px de large pour 345 km, chiffres italiques de 2 à 3 px) : aucun km imprimé intermédiaire n'est lu ; tous les points sont non placés (règle 4) sauf le départ et l'arrivée. Le km d'arrivée (345) est mesuré à la fin de l'axe, lu « 3?5 ». Étape non contrôlable par BRouter : seuls le départ et l'arrivée sont placés."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_9.jpg",
@@ -3066,7 +3149,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Le Bouscaut (Cadaujac) (km 2) est à 10,5 km à vol d'oiseau du point de Bordeaux ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Le Poteau → Roquefort 19,5 km à vol d'oiseau pour 18 ; Mont-de-Marsan → Saint-Sever 16,0 km à vol d'oiseau pour 14 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Le profil imprime « Départ à 9 km Sud » de Bordeaux : le km 0 est hors de la ville, au sud.",
+     "route_check": {
+      "routed_km": 204.1,
+      "profile_km": 195,
+      "delta_pct": 4.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 24,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_10.jpg",
@@ -3241,7 +3337,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Gan (km 6) est à 6,7 km à vol d'oiseau du point de Pau (Jurançon) ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé.",
+     "route_check": {
+      "routed_km": 93.6,
+      "profile_km": 94,
+      "delta_pct": -0.5,
+      "tolerance_pct": 5,
+      "coverage_pct": 91,
+      "car_legs": 0,
+      "legs": 15,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_11.jpg",
@@ -3300,10 +3409,10 @@
        "label": "Gripp",
        "km": 52,
        "kind": "lieu-dit",
-       "note": "1004 m imprimés ; imprimé « GRIP »",
-       "lat": 42.93215,
-       "lon": 0.20766,
-       "how": "nominatim",
+       "note": "1004 m imprimés ; imprimé « GRIP » ; placé au lieu-dit habité Gripp, Campan (Géoplateforme, index des lieux, 17/12/2026), 1 029 m au MNT pour 1 004 imprimés : le point Nominatim, 1 150 m au MNT, était hors du hameau (règle 14), comme en 1954/12",
+       "lat": 42.94634,
+       "lon": 0.22153,
+       "how": "nominatim-manuel",
        "confidence": "ok"
       },
       {
@@ -3386,7 +3495,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Gripp → Sainte-Marie-de-Campan 6,1 km à vol d'oiseau pour 4 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie.",
+     "route_check": {
+      "routed_km": 104.9,
+      "profile_km": 105,
+      "delta_pct": -0.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 91,
+      "car_legs": 0,
+      "legs": 12,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_12.jpg",
@@ -3415,11 +3537,8 @@
        "label": "Moustajon",
        "km": 3,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; voir Antignac ; km « 3 » imprimé surélevé",
-       "lat": 42.815,
-       "lon": 0.59753,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "pas d'altitude imprimée ; voir Antignac ; km « 3 » imprimé surélevé ; non placé : imprimé au km 3, après Antignac (km 2), alors que Moustajon précède Antignac sur la route de Luchon ; placé à sa mairie, il forçait un aller-retour de 1,3 km (règle 9) ; ordre du profil contradictoire, point retiré (contrôle du 17/12)",
+       "confidence": "non-place"
       },
       {
        "label": "Le Pont de Cazaux (lieu-dit)",
@@ -3701,7 +3820,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Antignac (km 2) est à 3,9 km à vol d'oiseau du point de Bagnères-de-Luchon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Cierp(-Gaud) → Chaum 3,0 km à vol d'oiseau pour 1 ; Beaupuy → Verfeil 8,6 km à vol d'oiseau pour 7 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie.",
+     "route_check": {
+      "routed_km": 235.9,
+      "profile_km": 226,
+      "delta_pct": 4.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 28,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_13.jpg",
@@ -3937,7 +4069,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Arrivée imprimée sur un lieu de course (Albi) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "route_check": {
+      "routed_km": 176.5,
+      "profile_km": 170,
+      "delta_pct": 3.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 90,
+      "car_legs": 0,
+      "legs": 19,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_14.jpg",
@@ -4210,7 +4355,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Valros (km 15) est à 15,1 km à vol d'oiseau du point de Béziers ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Arrivée imprimée sur un lieu de course (Béziers) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "route_check": {
+      "routed_km": 207.6,
+      "profile_km": 199,
+      "delta_pct": 4.3,
+      "tolerance_pct": 5,
+      "coverage_pct": 93,
+      "car_legs": 0,
+      "legs": 22,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_15.jpg",
@@ -4413,10 +4571,10 @@
        "label": "La Bédoule (Roquefort-la-Bédoule)",
        "km": 149,
        "kind": "ville",
-       "note": "280 m imprimés ; imprimé « LA BEDOULE » ; suivi des altitudes sans nom 200 m, 86 m, 186 m, 260 m",
-       "lat": 43.24261,
-       "lon": 5.61435,
-       "how": "nominatim",
+       "note": "280 m imprimés ; imprimé « LA BEDOULE » ; suivi des altitudes sans nom 200 m, 86 m, 186 m, 260 m ; placé au lieu-dit habité de La Bédoule, chef-lieu de Roquefort-la-Bédoule (Géoplateforme, index des lieux, 17/12/2026), 272 m au MNT pour 280 imprimés : le point Nominatim, 479 m au MNT, était sur les hauteurs à l'est et forçait un aller-retour de 2,2 km (règles 9 et 14)",
+       "lat": 43.24872,
+       "lon": 5.59582,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -4449,7 +4607,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Hors tolérance (+11,0 % à vélo, 174,2 km routés pour 157, contrôle du 17/12) : en voiture 195,5 km pour 173 (+13,0 %) ; à vélo, Miramas → Saint-Chamas fait 8,1 km routés pour 4 au profil (4,5 à vol d'oiseau), et La Bédoule → Col de la Gineste 16,2 km en voiture pour 13 (passage par Cassis non nommé, quatre altitudes sans nom imprimées) ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "route_check": {
+      "routed_km": 174.2,
+      "profile_km": 157,
+      "delta_pct": 11,
+      "tolerance_pct": 5,
+      "coverage_pct": 91,
+      "car_legs": 0,
+      "legs": 20,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_16.jpg",
@@ -4628,11 +4799,8 @@
        "label": "Val d'Esquières (Roquebrune-sur-Argens)",
        "km": 132,
        "kind": "lieu-dit",
-       "note": "pas d'altitude imprimée ; imprimé « VAL D'ESQUIERES »",
-       "lat": 43.34652,
-       "lon": 6.67484,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "pas d'altitude imprimée ; imprimé « VAL D'ESQUIERES » ; non placé : au point Nominatim comme au lieu-dit habité de Val d'Esquières (Géoplateforme, 17/12/2026), le tracé fait un aller-retour de 1,1 à 1,2 km vers Saint-Aygulf (règle 9)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Aygulf (Fréjus)",
@@ -4768,7 +4936,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Aubagne (km 6) est à 7,2 km à vol d'oiseau du point de Marseille (La Barasse) ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Arrivée imprimée sur un lieu de course (Monaco) non situé : l'arrivée est au point de la ville et une éventuelle boucle finale n'est pas tracée (règle 19).",
+     "route_check": {
+      "routed_km": 236.5,
+      "profile_km": 230,
+      "delta_pct": 2.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 27,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_17.jpg",
@@ -5120,7 +5301,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Cros-de-Cagnes (Cagnes-sur-Mer) → Villeneuve-Loubet 4,0 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie.",
+     "route_check": {
+      "routed_km": 253.3,
+      "profile_km": 251,
+      "delta_pct": 0.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 32,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_18.jpg",
@@ -5183,11 +5377,8 @@
        "label": "Revel (Méolans-Revel)",
        "km": 48,
        "kind": "ville",
-       "note": "972 m imprimés ; imprimé « REVEL » ; « 972 m. » et le nom sur deux lignes voisines",
-       "lat": 44.42449,
-       "lon": 6.50851,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "972 m imprimés ; imprimé « REVEL » ; « 972 m. » et le nom sur deux lignes voisines ; non placé : 972 m imprimés, mais le point Nominatim est à 1 486 m au MNT et le village de Revel (église, école, monument aux morts) à 1 218 m (Géoplateforme, 17/12/2026) ; la route de la vallée passe sous le village, aucun lieu de ce nom n'a été trouvé à son altitude (règle 14) ; placé au village, le tronçon Le Lauzet → Revel faisait 12,7 km routés pour 8",
+       "confidence": "non-place"
       },
       {
        "label": "Les Thuiles",
@@ -5333,7 +5524,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : La Bâtie-Neuve (km 9) est à 9,0 km à vol d'oiseau du point de Gap ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Hors tolérance (+6,8 % à vélo, 166,6 km routés pour 156, contrôle du 17/12) : en voiture 177,3 km pour 165 (+7,5 %) ; la cause est le tronçon Chorges → Le Lauzet-Ubaye, 36,8 km routés pour 24 au profil : la route de 1953 suivait la vallée de la Durance et de l'Ubaye, noyée depuis par la retenue de Serre-Ponçon (Grand Pré et Ubaye non placés), et le réseau actuel la contourne ; sans ce tronçon, l'étape est à 129,8 km routés pour 132 (−1,7 %).",
+     "route_check": {
+      "routed_km": 166.6,
+      "profile_km": 156,
+      "delta_pct": 6.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 15,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_19.jpg",
@@ -5439,7 +5643,7 @@
        "label": "Livet (Livet-et-Gavet)",
        "km": 77,
        "kind": "ville",
-       "note": "545 m imprimés ; imprimé « LIVET » ; suivi d'une altitude sans nom 390 m",
+       "note": "545 m imprimés ; imprimé « LIVET » ; suivi d'une altitude sans nom 390 m ; 545 m imprimés, 653 m au MNT au point Nominatim comme au lieu-dit habité de Livet et à sa mairie annexe (Géoplateforme, 17/12/2026 ; règle 14) ; aucun autre lieu de ce nom, point gardé au village, altitude imprimée non expliquée",
        "lat": 45.10833,
        "lon": 5.93387,
        "how": "nominatim",
@@ -5519,7 +5723,7 @@
        "label": "Côte de Moirans",
        "km": 137,
        "kind": "côte",
-       "note": "263 m imprimés ; 3e cat. ; pastille « 3e C » ; km lu 137 (peut-être 138)",
+       "note": "263 m imprimés ; 3e cat. ; pastille « 3e C » ; km lu 137 (peut-être 138) ; non placé : km lu 137 ou 138, et aucun sommet nommé « Côte de Moirans » à la Géoplateforme (17/12/2026) ; le lieu-dit la Coste (Moirans) n'est pas un sommet attesté",
        "confidence": "non-place"
       },
       {
@@ -5652,7 +5856,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : Saint-Chaffrey (km 3) est à 4,2 km à vol d'oiseau du point de Briançon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Saint-Chaffrey → Villeneuve (La Salle-les-Alpes) 4,4 km à vol d'oiseau pour 3 ; Grenoble → Saint-Robert (Saint-Égrève) 7,0 km à vol d'oiseau pour 6 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Hors tolérance (+6,1 % à vélo, 237,6 km routés pour 224, contrôle du 17/12) : en voiture 250,1 km pour 227 (+10,2 %) ; pire tronçon Vienne → Saint-Symphorien-d'Ozon, 15,0 km routés pour 13 ; en voiture, Grenoble → Saint-Robert fait 12,0 km pour 6 depuis le centre de Grenoble ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "route_check": {
+      "routed_km": 237.6,
+      "profile_km": 224,
+      "delta_pct": 6.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 28,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_20.jpg",
@@ -5661,7 +5878,7 @@
        "label": "Tassin-la-Demi-Lune",
        "km": 0,
        "kind": "ville",
-       "note": "229 m imprimés ; imprimé « LYON (TASSIN LA DEMI-LUNE) » ; départ ; départ du contre-la-montre ; sous-titre « (TASSIN LA DEMI-LUNE) » ; suivi d'une altitude sans nom 210 m",
+       "note": "229 m imprimés ; imprimé « LYON (TASSIN LA DEMI-LUNE) » ; départ ; départ du contre-la-montre ; sous-titre « (TASSIN LA DEMI-LUNE) » ; suivi d'une altitude sans nom 210 m ; départ placé au lieu imprimé, Tassin-la-Demi-Lune, à 5,1 km de l'ancre « Lyon » de stage_towns (règle 22)",
        "lat": 45.75984,
        "lon": 4.76577,
        "how": "commune-ign",
@@ -5844,7 +6061,19 @@
        "how": "manual",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 67.4,
+      "profile_km": 66,
+      "delta_pct": 2.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 16,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_21.jpg",
@@ -6117,11 +6346,8 @@
        "label": "Côte de la Faye",
        "km": 177,
        "kind": "côte",
-       "note": "637 m imprimés ; 3e cat. ; pastille « 3e C » ; placé au hameau de La Faye (Menat), seul lieu de ce nom entre Pont-de-Menat et Saint-Éloy (Nominatim, 17/12/2026)",
-       "confidence": "ok",
-       "lat": 46.1131516,
-       "lon": 2.9053903,
-       "how": "nominatim-manuel"
+       "note": "637 m imprimés ; 3e cat. ; pastille « 3e C » ; placé au hameau de La Faye (Menat), seul lieu de ce nom entre Pont-de-Menat et Saint-Éloy (Nominatim, 17/12/2026) ; non placé : le hameau de La Faye est à 417 m au MNT pour 637 m imprimés au sommet de la côte (règle 14) ; le sommet n'est pas nommé ailleurs (contrôle du 17/12)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Éloy-les-Mines",
@@ -6137,7 +6363,7 @@
        "label": "Montaigut",
        "km": 186,
        "kind": "ville",
-       "note": "500 m imprimés ; suivi d'un sommet sans nom à 560 m (km ≈ 187,6) portant une pastille « 3e C »",
+       "note": "500 m imprimés ; suivi d'un sommet sans nom à 560 m (km ≈ 187,6) portant une pastille « 3e C » ; 500 m imprimés, 624 m au MNT au centre du bourg, sur sa butte (règle 14) : la route passait vraisemblablement au pied ; point laissé au centre, à revoir",
        "lat": 46.18074,
        "lon": 2.80829,
        "how": "nominatim",
@@ -6183,7 +6409,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Départ vraisemblablement fictif : La Fouillouse (km 6) est à 8,8 km à vol d'oiseau du point de Saint-Étienne ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Montaigut → Ars-les-Favets 4,3 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie.",
+     "route_check": {
+      "routed_km": 209,
+      "profile_km": 204,
+      "delta_pct": 2.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 29,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1953/53_22.jpg",
@@ -6537,7 +6776,8 @@
        "how": "manual",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Km illisibles à la résolution de la source (468 px de large pour 328 km, chiffres de 3 px) : aucun km imprimé intermédiaire n'est lu ; tous les points sont non placés (règle 4) sauf le départ et l'arrivée (« 328 k » lu en fin d'axe). Étape non contrôlable par BRouter : seuls le départ et l'arrivée sont placés."
     }
    }
   },
