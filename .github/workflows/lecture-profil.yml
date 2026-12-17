@@ -137,7 +137,7 @@ jobs:
           exit "$echec"
       - name: Conserver les lectures
         if: ${{ always() && !inputs.essai_a_blanc }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lectures
           path: |
@@ -171,7 +171,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Récupérer les lectures
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: lectures
           path: artefact
