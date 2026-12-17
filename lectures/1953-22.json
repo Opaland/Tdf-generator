@@ -1,0 +1,564 @@
+{
+ "year": "1953",
+ "stage": "22",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1956,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "MONTLUÇON",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-VICTOR",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTIVAREILLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-AMAND-MONTROND",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUÈRE-ALLICHAMPS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MEHUN-SUR-YÈVRE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNOUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VIERZON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SALBRIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOUAN-LE-FUZELIER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMOTTE-BEUVRON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FERTÉ-ST-AUBIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "OLIVET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ORLÉANS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CERCOTTES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVILLY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARTENAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAU-GAILLARD",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TOURY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGERVILLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES MOLIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-RÉMY-LÈS-CHEVREUSE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUFORT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUSSUS-LE-NOBLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BUC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VERSAILLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SÈVRES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULOGNE-BILLANCOURT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PARIS (PARC DES PRINCES)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution trop faible : environ la moitié des noms imprimés le long du profil sont illisibles. Ils sont omis plutôt qu'inventés, donc la liste est incomplète, notamment entre MONTLUÇON et ST-AMAND-MONTROND, entre BRUÈRE-ALLICHAMPS et BOURGES, et entre ANGERVILLE et LES MOLIÈRES (secteur km 250-300).",
+    "total_km : le chiffre imprimé en bout d'échelle après 320 est illisible (328 ou 331 ?).",
+    "km : les kilomètres et altitudes imprimés en petit sous chaque nom sont illisibles pour tous les points. Seul le 0 de MONTLUÇON est lisible, sur l'échelle.",
+    "alt : les altitudes de départ et d'arrivée sont également illisibles.",
+    "ST-VICTOR : seul « …VICTOR » est lisible, le préfixe est supposé.",
+    "VIGNOUX : lecture incertaine (« …NOUX »).",
+    "CHÂTEAU-GAILLARD, ANGERVILLE, SÈVRES : lecture incertaine.",
+    "LA FERTÉ-ST-AUBIN, NOUAN-LE-FUZELIER : graphie exacte (traits d'union, abréviations) non vérifiable."
+   ]
+  },
+  {
+   "total_km": 328,
+   "points": [
+    {
+     "label": "MONTLUÇON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST VICTOR",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTIVAREILLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MEAULNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "URÇAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST AMAND MONTROND",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUÈRE ALLICHAMPS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LEVET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MEHUN SUR YÈVRE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VIERZON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SALBRIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOUAN LE FUZELIER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMOTTE BEUVRON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FERTÉ ST AUBIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "OLIVET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ORLÉANS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CERCOTTES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHEVILLY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARTENAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGERVILLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AUTHON LA PLAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES GRANGES LE ROI",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DOURDAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST CYR SOUS DOURDAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMOURS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES MOLIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST RÉMY LES CHEVREUSE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUFORT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUSSUS LE NOBLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BUC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VERSAILLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PARIS (PARC DES PRINCES)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Méthode imposée non applicable en totalité : à cette résolution, la rangée des km imprimés sous les noms et les altitudes (petits chiffres en tête de chaque libellé vertical) sont illisibles. Tous les km et toutes les altitudes sont donc mis à null plutôt que déduits de l'échelle.",
+    "total_km : 328 lu en bout d'échelle, juste après la graduation 320. Le dernier chiffre est flou.",
+    "Liste probablement incomplète : plusieurs libellés verticaux courts n'ont pas pu être déchiffrés et ont été omis plutôt qu'inventés. Cela concerne surtout les km 0-20, 30-45, 60-85, 225-245 et 285-325.",
+    "ST VICTOR : lecture incertaine.",
+    "MEAULNE : libellé partiellement lisible, peut-être suivi d'un complément illisible.",
+    "URÇAY : lecture incertaine.",
+    "LEVET : lecture incertaine.",
+    "ORLÉANS : lecture incertaine, le libellé est collé à OLIVET.",
+    "TOURY : lecture incertaine.",
+    "LIMOURS : lecture incertaine.",
+    "LES MOLIÈRES : lecture incertaine.",
+    "BUC : lecture incertaine.",
+    "PARIS (PARC DES PRINCES) : la mention « Parc des Princes » est imprimée en petit à côté de PARIS. L'altitude imprimée en dessous est illisible.",
+    "Tous les points sont classés « ville » faute de pouvoir lire une mention de col ou de côte sur le profil."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "VIGNOUX",
+    "a": {
+     "label": "VIGNOUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CHÂTEAU-GAILLARD",
+    "a": {
+     "label": "CHÂTEAU-GAILLARD",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "SÈVRES",
+    "a": {
+     "label": "SÈVRES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "BOULOGNE-BILLANCOURT",
+    "a": {
+     "label": "BOULOGNE-BILLANCOURT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MEAULNE",
+    "b": {
+     "label": "MEAULNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "URÇAY",
+    "b": {
+     "label": "URÇAY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LEVET",
+    "b": {
+     "label": "LEVET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "AUTHON LA PLAINE",
+    "b": {
+     "label": "AUTHON LA PLAINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LES GRANGES LE ROI",
+    "b": {
+     "label": "LES GRANGES LE ROI",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "DOURDAN",
+    "b": {
+     "label": "DOURDAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "ST CYR SOUS DOURDAN",
+    "b": {
+     "label": "ST CYR SOUS DOURDAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LIMOURS",
+    "b": {
+     "label": "LIMOURS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "MONTLUÇON",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 328
+   }
+  ]
+ }
+}
