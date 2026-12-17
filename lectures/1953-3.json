@@ -1,0 +1,813 @@
+{
+ "year": "1953",
+ "stage": "3",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3803,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LIÈGE",
+     "km": 0,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "ALLEUR",
+     "km": 4.5,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAUSSÉE",
+     "km": 7.5,
+     "alt": 145,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OREYE",
+     "km": 17,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "HEERS",
+     "km": 21,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "St-TROND",
+     "km": 32,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "HALLE-BOOIENHOVEN",
+     "km": 38.5,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "ORSMAAL",
+     "km": 41.5,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "TIRLEMONT",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "ROOSBEEK",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "LOVENJOEL",
+     "km": 62.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "KORBEEK-LO",
+     "km": 65,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVAIN",
+     "km": 67,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "VELTEM-BEISEM",
+     "km": 75,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "KORTENBERG",
+     "km": 80.5,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "St-STEVENS-WOLUWE",
+     "km": null,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUXELLES",
+     "km": 93,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUCOM",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "HALLE",
+     "km": null,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "HUNDZOCHT",
+     "km": null,
+     "alt": 35,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BIERGHES",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "Pt-ENGHIEN",
+     "km": null,
+     "alt": 62,
+     "kind": "ville"
+    },
+    {
+     "label": "EDINGEN",
+     "km": null,
+     "alt": 58,
+     "kind": "ville"
+    },
+    {
+     "label": "BASSILLY",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "GHISLENGHIEN",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "ATH",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LEUZE",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "BURY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PERUWELZ",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BON SECOURS (DOUANE)",
+     "km": null,
+     "alt": 25,
+     "kind": "autre"
+    },
+    {
+     "label": "CONDÉ",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "FRESNES",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "ODOMEZ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "N.-D.-AUX-BOIS",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-AMAND-LES-EAUX",
+     "km": 186,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RUMEGIES",
+     "km": 193.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUCHIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BACHY",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGHELLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CYSOING",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUVINES",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINGHIN-EN-M.",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ASCQ",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "LILLE (FOIRE)",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : la valeur finale sous l'axe (après 220) est illisible",
+    "LIÈGE : une seconde altitude (170 m ?) et un km 1 sont imprimés près du départ sans nom lisible associé",
+    "OREYE / HEERS : attribution des altitudes 124 m et 65 m incertaine (colonnes serrées)",
+    "TIRLEMONT : km imprimé illisible (50 ?)",
+    "ROOSBEEK : km illisible (56 ou 58)",
+    "LOUVAIN / VELTEM-BEISEM : un km 69 et une altitude 65 m sont imprimés entre les deux sans nom lisible ; altitude de Veltem-Beisem (30 m ?) incertaine",
+    "St-STEVENS-WOLUWE : km illisible (86 ou 88)",
+    "BRUCOM, HALLE, HUNDZOCHT, BIERGHES, Pt-ENGHIEN, EDINGEN : km illisibles (environ 106,5 à 125), attribution impossible avec certitude",
+    "BASSILLY, GHISLENGHIEN : km illisibles (137 ?)",
+    "ATH : km illisible (145 ?) ; une altitude 78 m est imprimée juste avant sans nom lisible",
+    "LIGNE, LEUZE : km illisibles (150,5 et 158 ?)",
+    "BURY : altitude illisible (40 ou 50 m)",
+    "PERUWELZ à N.-D.-AUX-BOIS : km illisibles (série 164 à 178 environ)",
+    "MOUCHIN à ASCQ : km illisibles (série 198 à 218 environ)",
+    "LILLE : mention entre parenthèses lue (FOIRE), lecture incertaine ; km d'arrivée illisible"
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LIÈGE",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ALLEUR",
+     "km": 4.5,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAUSSÉE",
+     "km": 7.5,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OREYE",
+     "km": 17.5,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "HEERS",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "St-TROND",
+     "km": 32,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "HALLE-BOOIENHOVEN",
+     "km": 38.5,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "ORSMAAL",
+     "km": 41.5,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "TIRLEMONT",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "ROOSBEEK",
+     "km": 56.5,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "LOVENJOEL",
+     "km": 62.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "KORBEEK-LO",
+     "km": 65,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVAIN",
+     "km": 69,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "VELTEM-BEISEM",
+     "km": 75,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "KORTENBERG",
+     "km": 80.5,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "St-STEVENS-WOLUWE",
+     "km": 88,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUXELLES",
+     "km": 93,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUCOM",
+     "km": 106.5,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "HALLE",
+     "km": 110.5,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "HUNDZOCHT",
+     "km": 113,
+     "alt": 35,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BIERGHES",
+     "km": 118.5,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "Pt-ENGHIEN",
+     "km": 122.5,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "EDINGEN",
+     "km": 125.5,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "BASSILLY",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "GHISLENGHIEN",
+     "km": 137.5,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "ATH",
+     "km": 145.5,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGNE",
+     "km": 150.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LEUZE",
+     "km": 158.5,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "BURY",
+     "km": 164.5,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "PERUWELZ",
+     "km": 168.5,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BON SECOURS (DOUANE)",
+     "km": 170.5,
+     "alt": 35,
+     "kind": "autre"
+    },
+    {
+     "label": "CONDÉ",
+     "km": null,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "FRESNES",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "ODOMEZ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "N.-D.-AUX-BOIS",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-AMAND-LES-EAUX",
+     "km": 186.5,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "RUMEGIES",
+     "km": 193.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUCHIN",
+     "km": 199.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BACHY",
+     "km": 204,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGHELLES",
+     "km": 206.5,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CYSOING",
+     "km": 210.5,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUVINES",
+     "km": 213.5,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINGHIN-EN-M.",
+     "km": 215,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ASCQ",
+     "km": 217,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "LILLE (FORT)",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : la fin de la graduation (après 220) est illisible ; aucune longueur totale lisible avec certitude",
+    "LIÈGE : deux altitudes voisines (149 m et 170) ; rattachement impossible à trancher",
+    "LA CHAUSSÉE : une altitude « 145 m » est imprimée juste à droite ; on ne sait pas si elle s'y rapporte",
+    "OREYE / HEERS : rattachement des altitudes 124 m et 65 m incertain ; km de HEERS illisible (21,5 ?)",
+    "St-TROND : la décimale du km 32 est illisible",
+    "TIRLEMONT, BASSILLY : aucun km lisible sous le nom",
+    "LOVENJOEL, KORBEEK-LO, LOUVAIN, VELTEM-BEISEM : chiffres serrés et peu nets ; km et altitudes à confirmer (55 m et 65 m imprimés près de VELTEM-BEISEM sans rattachement sûr)",
+    "BRUCOM : nom peu lisible, orthographe incertaine",
+    "HALLE : 110,5 ou 111,5 ; EDINGEN : 125,5 ou 126,5",
+    "CONDÉ, FRESNES, ODOMEZ, N.-D.-AUX-BOIS : les km (zone 173-182) sont trop serrés pour être rattachés ; lecture des noms CONDÉ et FRESNES incertaine",
+    "St-AMAND-LES-EAUX : km 186,5 lu avec incertitude",
+    "LILLE (FORT) : km final illisible (219,5 ?)",
+    "Plusieurs altitudes sans nom (170, 145 m, 55 m, 65 m, 75 m) n'ont pas été listées, car ce ne sont pas des noms"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 44,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LILLE (FOIRE)",
+    "a": {
+     "label": "LILLE (FOIRE)",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LILLE (FORT)",
+    "b": {
+     "label": "LILLE (FORT)",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "LIÈGE",
+    "a": 149,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LA CHAUSSÉE",
+    "a": 145,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "HEERS",
+    "a": 21,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ROOSBEEK",
+    "a": null,
+    "b": 56.5
+   },
+   {
+    "type": "altitude",
+    "label": "KORBEEK-LO",
+    "a": 40,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LOUVAIN",
+    "a": 67,
+    "b": 69
+   },
+   {
+    "type": "altitude",
+    "label": "LOUVAIN",
+    "a": 25,
+    "b": 40
+   },
+   {
+    "type": "altitude",
+    "label": "KORTENBERG",
+    "a": 55,
+    "b": 30
+   },
+   {
+    "type": "km",
+    "label": "St-STEVENS-WOLUWE",
+    "a": null,
+    "b": 88
+   },
+   {
+    "type": "km",
+    "label": "BRUCOM",
+    "a": null,
+    "b": 106.5
+   },
+   {
+    "type": "km",
+    "label": "HALLE",
+    "a": null,
+    "b": 110.5
+   },
+   {
+    "type": "km",
+    "label": "HUNDZOCHT",
+    "a": null,
+    "b": 113
+   },
+   {
+    "type": "km",
+    "label": "BIERGHES",
+    "a": null,
+    "b": 118.5
+   },
+   {
+    "type": "km",
+    "label": "Pt-ENGHIEN",
+    "a": null,
+    "b": 122.5
+   },
+   {
+    "type": "altitude",
+    "label": "Pt-ENGHIEN",
+    "a": 62,
+    "b": 82
+   },
+   {
+    "type": "km",
+    "label": "EDINGEN",
+    "a": null,
+    "b": 125.5
+   },
+   {
+    "type": "km",
+    "label": "GHISLENGHIEN",
+    "a": null,
+    "b": 137.5
+   },
+   {
+    "type": "km",
+    "label": "ATH",
+    "a": null,
+    "b": 145.5
+   },
+   {
+    "type": "km",
+    "label": "LIGNE",
+    "a": null,
+    "b": 150.5
+   },
+   {
+    "type": "km",
+    "label": "LEUZE",
+    "a": null,
+    "b": 158.5
+   },
+   {
+    "type": "km",
+    "label": "BURY",
+    "a": null,
+    "b": 164.5
+   },
+   {
+    "type": "altitude",
+    "label": "BURY",
+    "a": null,
+    "b": 40
+   },
+   {
+    "type": "km",
+    "label": "PERUWELZ",
+    "a": null,
+    "b": 168.5
+   },
+   {
+    "type": "km",
+    "label": "BON SECOURS (DOUANE)",
+    "a": null,
+    "b": 170.5
+   },
+   {
+    "type": "altitude",
+    "label": "CONDÉ",
+    "a": 13,
+    "b": 43
+   },
+   {
+    "type": "altitude",
+    "label": "St-AMAND-LES-EAUX",
+    "a": null,
+    "b": 25
+   },
+   {
+    "type": "km",
+    "label": "MOUCHIN",
+    "a": null,
+    "b": 199.5
+   },
+   {
+    "type": "km",
+    "label": "BACHY",
+    "a": null,
+    "b": 204
+   },
+   {
+    "type": "km",
+    "label": "BOURGHELLES",
+    "a": null,
+    "b": 206.5
+   },
+   {
+    "type": "km",
+    "label": "CYSOING",
+    "a": null,
+    "b": 210.5
+   },
+   {
+    "type": "km",
+    "label": "BOUVINES",
+    "a": null,
+    "b": 213.5
+   },
+   {
+    "type": "km",
+    "label": "SAINGHIN-EN-M.",
+    "a": null,
+    "b": 215
+   },
+   {
+    "type": "km",
+    "label": "ASCQ",
+    "a": null,
+    "b": 217
+   }
+  ]
+ }
+}

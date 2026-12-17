@@ -1,0 +1,537 @@
+{
+ "year": "1953",
+ "stage": "4",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4021,
+ "lectures": [
+  {
+   "total_km": 188,
+   "points": [
+    {
+     "label": "LILLE",
+     "km": 0,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "L'AMITEUSE",
+     "km": 4,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SECLIN",
+     "km": 8,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPHIN",
+     "km": 13,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "CARVIN",
+     "km": 18,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "LENS",
+     "km": 28,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÉVIN",
+     "km": 32,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUCHEZ",
+     "km": 36,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TARGETTE",
+     "km": 41,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARRAS",
+     "km": 47,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ-LES-LOGES",
+     "km": 58,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARBRET",
+     "km": 66,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONDICOURT",
+     "km": 75,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POMMERA",
+     "km": 76,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "DOULLENS",
+     "km": 82,
+     "alt": 63,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM",
+     "km": 86,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "FIENVILLERS",
+     "km": 93,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAVILLE",
+     "km": 98,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ",
+     "km": 100,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGVILLERS",
+     "km": 104,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "CRAMONT",
+     "km": 106,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COULONVILLERS",
+     "km": 109,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVILLE",
+     "km": 112,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RIQUIER",
+     "km": 114,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "ABBEVILLE",
+     "km": 123,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUVRAY",
+     "km": 126,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMBRON",
+     "km": 128,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "MIANNAY",
+     "km": 131,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "VALINES",
+     "km": 139,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "FRESSENNEVILLE",
+     "km": 143,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "WOINCOURT",
+     "km": 146,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "EU",
+     "km": 155,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "CRIEL",
+     "km": 164,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "TOCQUEVILLE-SUR-EU",
+     "km": 167,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BIVILLE-SUR-MER",
+     "km": 173,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARTIN-EN-CAMPAGNE",
+     "km": 177,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAINCOURT",
+     "km": null,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVILLE-LES-DIEPPE",
+     "km": 184,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEPPE",
+     "km": 188,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "L'AMITEUSE / SECLIN / CAMPHIN / CARVIN : les km imprimés (4, 8, 13, 18) sont serrés et légèrement décalés par rapport aux noms ; attribution faite dans l'ordre, l'altitude 43 m voisine semble ne correspondre à aucun nom.",
+    "LILLE : altitude 31 m lue en bas à gauche, attribution incertaine (43 m imprimé juste à côté).",
+    "SECLIN : chiffre de l'altitude peu net (25 ou 35 m).",
+    "POMMERA : altitude lue 180 m, chiffre peu net (160 possible).",
+    "BERNAVILLE : altitude lue 157 m, un « 150 m » sans nom est imprimé juste à côté ; attribution incertaine.",
+    "St-RIQUIER : altitude lue 28 m, chiffre peu net et attribution incertaine.",
+    "GRAINCOURT : aucun km imprimé clairement sous ce nom."
+   ]
+  },
+  {
+   "total_km": 188,
+   "points": [
+    {
+     "label": "LILLE",
+     "km": 0,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "L'AMITEUSE",
+     "km": 4,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SECLIN",
+     "km": 8,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPHIN",
+     "km": 13,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "CARVIN",
+     "km": 18,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "LENS",
+     "km": 28,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÉVIN",
+     "km": 32,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUCHEZ",
+     "km": 36,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TARGETTE",
+     "km": 41,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARRAS",
+     "km": 47,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ-LES-LOGES",
+     "km": 58,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARBRET",
+     "km": 66,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONDICOURT",
+     "km": 75,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POMMERA",
+     "km": 76,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "DOULLENS",
+     "km": 82,
+     "alt": 63,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM",
+     "km": 86,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "FIENVILLERS",
+     "km": 93,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAVILLE",
+     "km": 98,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ",
+     "km": 100,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGVILLERS",
+     "km": 104,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "CRAMONT",
+     "km": 106,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COULONVILLERS",
+     "km": 109,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVILLE",
+     "km": 112,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RIQUIER",
+     "km": 114,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "ABBEVILLE",
+     "km": 123,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUVRAY",
+     "km": 126,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMBRON",
+     "km": 128,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "MIANNAY",
+     "km": 132,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "VALINES",
+     "km": 139,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "FRESSENNEVILLE",
+     "km": 143,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "WOINCOURT",
+     "km": 146,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "EU",
+     "km": 155,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "CRIEL",
+     "km": 164,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "TOCQUEVILLE-SUR-EU",
+     "km": 167,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BIVILLE-SUR-MER",
+     "km": 173,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARTIN-EN-CAMPAGNE",
+     "km": 177,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAINCOURT",
+     "km": null,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVILLE-LES-DIEPPE",
+     "km": 184,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEPPE",
+     "km": 188,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "L'AMITEUSE / SECLIN : une cote 43 m sans nom est proche, rattachement des altitudes incertain.",
+    "LIÉVIN : cotes voisines 40 m et 60 m, 60 m retenu.",
+    "ARRAS : cotes voisines 90 m, 60 m et 70 m, rattachement incertain.",
+    "MONDICOURT / POMMERA : km 75 et 76 sur rangées décalées, attribution possiblement inversée ; altitude de Mondicourt non lisible.",
+    "CRAMONT, NEUVILLE : aucune altitude lisible.",
+    "BERNAVILLE / BEAUMETZ : cotes 150, 153 et 145 m serrées, rattachement incertain.",
+    "ABBEVILLE : cotes voisines 63, 28, 57 et 17 m, 17 m retenu.",
+    "MIANNAY : cotes 74 m et 25 m proches, 25 m retenu.",
+    "VALINES : cotes 100 m et 89 m voisines, 100 m retenu.",
+    "WOINCOURT : cote voisine (91 m ?) non rattachable avec certitude.",
+    "GRAINCOURT : aucun km imprimé lisible (38 km pour 39 noms) ; attribution des km 173, 177 et 184 entre Biville, St-Martin, Graincourt et Neuville-les-Dieppe incertaine."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 39,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "LIÉVIN",
+    "a": 40,
+    "b": 60
+   },
+   {
+    "type": "altitude",
+    "label": "POMMERA",
+    "a": 180,
+    "b": 160
+   },
+   {
+    "type": "km",
+    "label": "MIANNAY",
+    "a": 131,
+    "b": 132
+   },
+   {
+    "type": "altitude",
+    "label": "NEUVILLE-LES-DIEPPE",
+    "a": 42,
+    "b": 80
+   }
+  ]
+ }
+}

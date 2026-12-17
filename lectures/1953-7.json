@@ -1,0 +1,329 @@
+{
+ "year": "1953",
+ "stage": "7",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1629,
+ "lectures": [
+  {
+   "total_km": 181,
+   "points": [
+    {
+     "label": "LE MANS",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "ARNAGE",
+     "km": 7,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "GUÉCÉLARD",
+     "km": 14,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "CERANS-FOULLETOURTE",
+     "km": 21,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FONTAINE St-MARTIN",
+     "km": null,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "CLERMONT-CRÉANS",
+     "km": 34,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FLÈCHE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZOUGES s/ LE LOIR",
+     "km": 47,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "DURTAL",
+     "km": 53,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGNEUF",
+     "km": 63,
+     "alt": 52,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SEICHES",
+     "km": 68,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "PELLOUAILLES LES VIGNES",
+     "km": 76,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGERS",
+     "km": 87,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE",
+     "km": 95,
+     "alt": 71,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-GEORGES-sur-LOIRE",
+     "km": 105,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPTOCÉ",
+     "km": 113,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "LA RIOTTIÈRE",
+     "km": 118,
+     "alt": 41,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VARADES",
+     "km": 126,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "ANETZ",
+     "km": 132,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ANCENIS",
+     "km": 139,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "OUDON",
+     "km": 148,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SEILLERAIE",
+     "km": 163,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N. 23 N. 178",
+     "km": 172,
+     "alt": 30,
+     "kind": "autre"
+    },
+    {
+     "label": "NANTES (VÉLODROME)",
+     "km": 181,
+     "alt": 25,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE MANS : aucun kilomètre imprimé sous le nom (seul le 0 de l'échelle apparaît), km laissé à null.",
+    "LA FONTAINE St-MARTIN : aucun kilomètre imprimé sous ce nom ; l'altitude 92 m est attribuée par proximité (84 m et 108 m sont imprimés juste à côté, sans nom).",
+    "LA FLÈCHE : le kilomètre sous ce nom est masqué par une tache noire, il est illisible.",
+    "DURTAL : trois altitudes sont imprimées côte à côte (40 m, 42 m, 34 m) ; l'attribution de 34 m est incertaine.",
+    "PELLOUAILLES LES VIGNES : deux mentions « 28 m. » se suivent ; l'attribution est incertaine.",
+    "LA ROCHE : l'attribution entre 71 m et 43 m est incertaine (71 m retenu).",
+    "VARADES : l'attribution entre 19 m et 32 m est incertaine (32 m retenu, imprimé directement sous le nom).",
+    "Plusieurs altitudes sont imprimées sans nom associé (80, 42, 84, 108, 32, 40, 42, 70, 28, 48, 43, 76, 12, 28, 51, 59, 80, 84 m) ; elles ne sont pas transcrites comme points."
+   ]
+  },
+  {
+   "total_km": 181,
+   "points": [
+    {
+     "label": "LE MANS",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "ARNAGE",
+     "km": 7,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "GUÉCÉLARD",
+     "km": 14,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉRANS-FOULLETOURTE",
+     "km": 21,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FONTAINE St-MARTIN",
+     "km": null,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "CLERMONT-CRÉANS",
+     "km": 34,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FLÈCHE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZOUGES s/ LE LOIR",
+     "km": 47,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "DURTAL",
+     "km": 53,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGNEUF",
+     "km": 63,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "SEICHES",
+     "km": 68,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "PELLOUAILLES LES VIGNES",
+     "km": 76,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGERS",
+     "km": 87,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE",
+     "km": 95,
+     "alt": 71,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-GEORGES-sur-LOIRE",
+     "km": 105,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPTOCÉ",
+     "km": 113,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "LA RIOTTIÈRE",
+     "km": 118,
+     "alt": 41,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VARADES",
+     "km": 126,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "ANETZ",
+     "km": 132,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ANCENIS",
+     "km": 139,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "OUDON",
+     "km": 148,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SEILLERAIE",
+     "km": 163,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N. 23 / N. 178",
+     "km": 172,
+     "alt": 30,
+     "kind": "autre"
+    },
+    {
+     "label": "NANTES (VÉLODROME)",
+     "km": 181,
+     "alt": 25,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE MANS : aucun km imprimé sous le nom. Seul le 0 de l'échelle figure, il n'a donc pas été repris.",
+    "ARNAGE : plusieurs altitudes sont serrées à proximité (52, 80, 42 et 50 m). Le rattachement de 50 m est probable mais pas certain.",
+    "LA FONTAINE St-MARTIN : aucun km imprimé dans la rangée des km.",
+    "LA FLÈCHE : le km imprimé sous le nom est masqué par une tache d'encre. Il est illisible.",
+    "DURTAL : trois altitudes sont groupées autour du nom (40, 42 et 34 m). Le rattachement de 42 m est incertain.",
+    "PELLOUAILLES LES VIGNES : l'altitude de 28 m est imprimée légèrement avant le nom, et deux valeurs de 28 m se suivent. Le rattachement est incertain.",
+    "Altitudes imprimées sans nom associé, non reprises comme points : 80 m et 42 m (près du départ), 108 m (sommet vers le km 29), 32 m (avant Clermont-Créans), 40 m et 34 m (autour de Durtal), 79 m, une des deux valeurs de 28 m, 48 m (avant Angers), 43 m (après La Roche), 76 m (avant St-Georges), 19 m, 12 m, 28 m, 51 m, 59 m, 80 m, 84 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": []
+ }
+}
