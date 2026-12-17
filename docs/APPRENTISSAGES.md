@@ -237,6 +237,15 @@ entrée : on la marque « absorbée par … ».
     sans filtre de numéro autour de la position attendue et lire ce qui
     s'y croise.
 
+36. **Un workflow à file unique ne garde qu'un lancement en attente**
+    (17/12/2026). Pour la double lecture de 1953, j'ai lancé trois fois
+    `lecture-profil.yml` coup sur coup : son groupe de concurrence n'admet
+    qu'un lancement en cours et un en attente, et le troisième a annulé le
+    deuxième (étapes 8 à 14, `cancelled`). Le troisième a ensuite échoué :
+    5 $ pour 8 étapes laissent 0,62 $ par étape, sous le plancher de 0,70 $
+    du workflow. Conduite : au plus 7 étapes par lancement à 5 $, et un
+    lancement de plus seulement quand la file n'a plus rien en attente.
+
 ## Enchaînement de la routine
 
 16. **Un audit persona trouve presque toujours quelque chose** (07–09/11).
