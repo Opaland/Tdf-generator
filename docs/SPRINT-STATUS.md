@@ -5451,7 +5451,7 @@ Sprint 44-B, vues d'ensemble :
   dénivelé des éditions transcrites (il demande le profil calculé de chaque
   étape) et le nombre d'étapes parties de l'étranger (pas de pays par
   étape hors Grand Départ sans réseau).
-- [x] 44.8 URL partageables, sitemap, OpenGraph (issue #779, PR à venir). Critères
+- [x] 44.8 URL partageables, sitemap, OpenGraph (issue #779, PR #879). Critères
   (déclarés le 17/12/2026, avant le code) : `build:site` écrit une page de
   partage par édition transcrite (`partage/edition-<année>.html`) et par
   col (`partage/col-<id>.html`), chacune avec `og:title`,
