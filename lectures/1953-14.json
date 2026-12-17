@@ -1,0 +1,500 @@
+{
+ "year": "1953",
+ "stage": "14",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2066,
+ "lectures": [
+  {
+   "total_km": 214,
+   "points": [
+    {
+     "label": "BÉZIERS",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "VALROS",
+     "km": 15,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉZENAS",
+     "km": 22,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉLARGA",
+     "km": 35,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉRAULT",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "GIGNAC",
+     "km": 49,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "LACAMAS",
+     "km": 53,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPEYROUX",
+     "km": 56,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBORAS",
+     "km": 59,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU VENT",
+     "km": 66,
+     "alt": 620,
+     "kind": "col"
+    },
+    {
+     "label": "LA VACQUERIE",
+     "km": 71,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St. MAURICE",
+     "km": null,
+     "alt": 588,
+     "kind": "ville"
+    },
+    {
+     "label": "MADIÈRES",
+     "km": 87,
+     "alt": 225,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE ROQUE",
+     "km": 96,
+     "alt": 559,
+     "kind": "col"
+    },
+    {
+     "label": "MONTDARDIER",
+     "km": 98,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GARD",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "AVÈZE",
+     "km": 106,
+     "alt": 265,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIGAN",
+     "km": 107,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "GANGES",
+     "km": 124,
+     "alt": 183,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉRAULT",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St. HIPPOLYTE DU FORT",
+     "km": 137,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "MONOBLET",
+     "km": 145,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "St. FÉLIX DE PALLIÈRES",
+     "km": null,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE TRAVILLAROQUES",
+     "km": 153,
+     "alt": 415,
+     "kind": "col"
+    },
+    {
+     "label": "GARD",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "ANDUZE",
+     "km": 157,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "St. CHRISTOL",
+     "km": null,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "ALÈS",
+     "km": 166,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "VÉZENOBRES",
+     "km": 179,
+     "alt": 129,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUCOIRAN",
+     "km": 189,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CALMETTE",
+     "km": 199,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "NÎMES",
+     "km": 214,
+     "alt": 39,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BÉZIERS : aucun km imprimé sous le nom ; seul le 0 de l'échelle figure, il n'a donc pas été repris.",
+    "PÉZENAS : deux altitudes voisines (20 m et 17 m). 20 m a été retenu comme la plus proche du nom.",
+    "LACAMAS : deux altitudes voisines (49 m et 92 m). Le rattachement de 92 m est incertain.",
+    "LA VACQUERIE : plusieurs altitudes empilées (700 m, 680 m, 620 m) autour des km 66 à 71. L'altitude propre au lieu est illisible ou ambiguë.",
+    "St. MAURICE : altitudes voisines 546 m, 588 m et 451 m. 588 m a été retenu comme la plus proche du nom.",
+    "St. FÉLIX DE PALLIÈRES / COL DE TRAVILLAROQUES : un seul km lisible (153) entre 145 et 157. Il est attribué au col, l'autre reste à null.",
+    "St. CHRISTOL / ALÈS : le km 166 est imprimé entre les deux noms et a été attribué à Alès. Les altitudes (150, 160, 140, 130 m) sont difficiles à rattacher.",
+    "HÉRAULT / GARD : noms de départements imprimés sous l'échelle. Leur position dans l'ordre gauche-droite est approximative."
+   ]
+  },
+  {
+   "total_km": 214,
+   "points": [
+    {
+     "label": "Béziers",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "Valros",
+     "km": 15,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "Pézenas",
+     "km": 22,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "Belarga",
+     "km": 35,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "Gignac",
+     "km": 49,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "Lagamas",
+     "km": 53,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "Montpeyroux",
+     "km": 56,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "Arboras",
+     "km": 59,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Vent",
+     "km": 66,
+     "alt": 620,
+     "kind": "col"
+    },
+    {
+     "label": "La Vacquerie",
+     "km": 71,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "St. Maurice",
+     "km": null,
+     "alt": 588,
+     "kind": "ville"
+    },
+    {
+     "label": "Madières",
+     "km": 87,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Roque",
+     "km": 96,
+     "alt": 559,
+     "kind": "col"
+    },
+    {
+     "label": "Montdardier",
+     "km": 98,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Avèze",
+     "km": 104,
+     "alt": 265,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Vigan",
+     "km": 107,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "Ganges",
+     "km": 124,
+     "alt": 183,
+     "kind": "ville"
+    },
+    {
+     "label": "St. Hippolyte du Fort",
+     "km": 137,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "Monoblet",
+     "km": 145,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "St. Félix de Pallières",
+     "km": null,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Travillarouques",
+     "km": 153,
+     "alt": 415,
+     "kind": "col"
+    },
+    {
+     "label": "Anduze",
+     "km": 157,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "St. Christol",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "Alès",
+     "km": 166,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "Vézenobres",
+     "km": 179,
+     "alt": 129,
+     "kind": "ville"
+    },
+    {
+     "label": "Boucoiran",
+     "km": 189,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "La Calmette",
+     "km": 199,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "Nîmes",
+     "km": 214,
+     "alt": 39,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Béziers : aucun km imprimé dans la rangée des kilomètres (seul le 0 de l'échelle figure), donc km laissé à null",
+    "Lagamas : lettre douteuse, l'impression peut se lire « LACAMAS » ou « LAGAMAS » ; altitude 49 m peu nette",
+    "Col du Vent / La Vacquerie : trois km imprimés (66, 68, 71) pour ce secteur et plusieurs altitudes sans nom (700 m, 680 m) ; le rattachement 66 → Col du Vent et 71 → La Vacquerie est incertain, et le 68 correspond peut-être à un sommet sans nom",
+    "Col du Vent : premier chiffre de l'altitude (620 m) peu lisible",
+    "Col de Roque : altitude 559 m peu nette",
+    "Col de Travillarouques : orthographe du nom incertaine (impression petite) ; rattachement du km 153 au col plutôt qu'à St. Félix de Pallières incertain",
+    "St. Christol : altitude lue 150 m, possiblement 158 m"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "HÉRAULT",
+    "a": {
+     "label": "HÉRAULT",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LACAMAS",
+    "a": {
+     "label": "LACAMAS",
+     "km": 53,
+     "alt": 92,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "GARD",
+    "a": {
+     "label": "GARD",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "HÉRAULT",
+    "a": {
+     "label": "HÉRAULT",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "COL DE TRAVILLAROQUES",
+    "a": {
+     "label": "COL DE TRAVILLAROQUES",
+     "km": 153,
+     "alt": 415,
+     "kind": "col"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "GARD",
+    "a": {
+     "label": "GARD",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Lagamas",
+    "b": {
+     "label": "Lagamas",
+     "km": 53,
+     "alt": 49,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Col de Travillarouques",
+    "b": {
+     "label": "Col de Travillarouques",
+     "km": 153,
+     "alt": 415,
+     "kind": "col"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "LA VACQUERIE",
+    "a": null,
+    "b": 620
+   },
+   {
+    "type": "km",
+    "label": "AVÈZE",
+    "a": 106,
+    "b": 104
+   },
+   {
+    "type": "altitude",
+    "label": "BOUCOIRAN",
+    "a": 64,
+    "b": 84
+   }
+  ]
+ }
+}

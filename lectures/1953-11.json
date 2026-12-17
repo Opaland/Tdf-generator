@@ -1,0 +1,201 @@
+{
+ "year": "1953",
+ "stage": "11",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1823,
+ "lectures": [
+  {
+   "total_km": 115,
+   "points": [
+    {
+     "label": "CAUTERETS",
+     "km": null,
+     "alt": 925,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": null,
+     "alt": 490,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ St-SAUVEUR",
+     "km": 21,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 29,
+     "alt": 1238,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": null,
+     "alt": 2115,
+     "kind": "col"
+    },
+    {
+     "label": "GRIP",
+     "km": 52,
+     "alt": 1004,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPAN",
+     "km": 56,
+     "alt": 845,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 69,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 82,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES LOURON",
+     "km": 87,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": null,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "GARIN",
+     "km": 96,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZAUX",
+     "km": 98,
+     "alt": 1011,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES DE LUCHON",
+     "km": 115,
+     "alt": 628,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAUTERETS : aucun km en italique n'est imprimé sous le nom. Le « 0 » appartient à la graduation de l'échelle, donc km laissé à null.",
+    "ARREAU : les cotes « 788 m. » et « 714 m. » encadrent le nom et l'attribution est ambiguë. 714 m a été retenu car il correspond au point bas du profil (788 m semble appartenir à la descente de l'Aspin).",
+    "GARIN / CAZAUX : les km imprimés (96k, 98k) ne concordent pas avec la position sur l'échelle (après le km 100 du Peyresourde). Ils sont transcrits tels qu'imprimés."
+   ]
+  },
+  {
+   "total_km": 115,
+   "points": [
+    {
+     "label": "CAUTERETS",
+     "km": null,
+     "alt": 925,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": null,
+     "alt": 490,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ St-SAUVEUR",
+     "km": 21,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 29,
+     "alt": 1238,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": null,
+     "alt": 2115,
+     "kind": "col"
+    },
+    {
+     "label": "GRIP",
+     "km": 52,
+     "alt": 1004,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPAN",
+     "km": 56,
+     "alt": 845,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 69,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 82,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES LOURON",
+     "km": 87,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": null,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "GARIN",
+     "km": 96,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZAUX",
+     "km": 98,
+     "alt": 1011,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES DE LUCHON",
+     "km": 115,
+     "alt": 628,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAUTERETS : aucun km n'est imprimé dans la rangée des km. Seul le 0 de l'échelle figure sous le nom, d'où km null.",
+    "ARREAU : deux altitudes, 788 m et 714 m, encadrent le nom. 714 m a été retenu parce qu'il correspond au point bas du profil vers le km 82, mais le rattachement reste incertain.",
+    "GARIN et CAZAUX : les km imprimés (96k et 98k) sont placés sous les noms, après le col de Peyresourde, qui se trouve vers 100 sur l'échelle. Ils sont transcrits tels qu'imprimés, mais semblent incohérents, peut-être une coquille pour 106 et 108.",
+    "PIERREFITTE-NESTALAS, COL DU TOURMALET et COL DE PEYRESOURDE : aucun km n'est imprimé sous ces noms."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 14,
+  "desaccords": []
+ }
+}

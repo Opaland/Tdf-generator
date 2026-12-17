@@ -1,0 +1,347 @@
+{
+ "year": "1953",
+ "stage": "13",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2527,
+ "lectures": [
+  {
+   "total_km": 189,
+   "points": [
+    {
+     "label": "ALBI",
+     "km": 0,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉALMONT",
+     "km": 19,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "VÉNÈS",
+     "km": 25,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 41,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "LAFONTASSE",
+     "km": 49,
+     "alt": 237,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VIALAVERT",
+     "km": 56,
+     "alt": 676,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BEZ",
+     "km": 63,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU TAUREDON",
+     "km": null,
+     "alt": 800,
+     "kind": "col"
+    },
+    {
+     "label": "ANGLÈS",
+     "km": 76,
+     "alt": 760,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE RIEUMAJOU",
+     "km": null,
+     "alt": 714,
+     "kind": "col"
+    },
+    {
+     "label": "LA SALVETAT",
+     "km": null,
+     "alt": 665,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LAOUZAS",
+     "km": 97,
+     "alt": 789,
+     "kind": "col"
+    },
+    {
+     "label": "MURAT sur VÈBRE",
+     "km": 111,
+     "alt": 842,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA MOULINE",
+     "km": 121,
+     "alt": 795,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CROIX DE MOUNIS",
+     "km": null,
+     "alt": 810,
+     "kind": "col"
+    },
+    {
+     "label": "St GERVAIS",
+     "km": 133,
+     "alt": 330,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES TREIZE VENTS",
+     "km": 136,
+     "alt": 600,
+     "kind": "col"
+    },
+    {
+     "label": "LAMALOU-LES-BAINS",
+     "km": 144,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉRÉPIAN",
+     "km": 148,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PETAFY",
+     "km": 158,
+     "alt": 350,
+     "kind": "col"
+    },
+    {
+     "label": "St GENIÈS LE BAS",
+     "km": 169,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "MURVIEL",
+     "km": 174,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGNAN",
+     "km": 182,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉZIERS (STADE)",
+     "km": 189,
+     "alt": 16,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LAFONTASSE : altitude lue 237 m, mais le deuxième chiffre est peu net (pourrait être 217 m).",
+    "PONT DE LA MOULINE / CROIX DE MOUNIS : les noms et les cotes (795, 851, 810 m) sont serrés et alternent en colonnes. L'attribution de 795 m au Pont et de 810 m à la Croix est incertaine, 851 m pouvant appartenir à l'un des deux.",
+    "PONT DE LA MOULINE : le km 121 imprimé se trouve entre les deux noms. Son rattachement au Pont de la Mouline plutôt qu'à la Croix de Mounis est incertain.",
+    "St GERVAIS : deux cotes sont proches (342 m et 330 m). 330 m est retenu, mais l'attribution est incertaine.",
+    "LAMALOU-LES-BAINS : deux cotes sont proches (200 m et 186 m). 186 m est retenu, mais l'attribution est incertaine.",
+    "BÉZIERS (STADE) : deux cotes figurent à l'arrivée (18 m et 16 m). 16 m est retenu, mais l'attribution est incertaine."
+   ]
+  },
+  {
+   "total_km": 189,
+   "points": [
+    {
+     "label": "ALBI",
+     "km": 0,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉALMONT",
+     "km": 19,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "VENÈS",
+     "km": 25,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 41,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "LAFONTASSE",
+     "km": 49,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VIALAVERT",
+     "km": 56,
+     "alt": 676,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BEZ",
+     "km": 63,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU TAUREDON",
+     "km": null,
+     "alt": 800,
+     "kind": "col"
+    },
+    {
+     "label": "ANGLÈS",
+     "km": 76,
+     "alt": 760,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE RIEUMAJOU",
+     "km": null,
+     "alt": 714,
+     "kind": "col"
+    },
+    {
+     "label": "LA SALVETAT",
+     "km": null,
+     "alt": 665,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LAOUZAS",
+     "km": 97,
+     "alt": 789,
+     "kind": "col"
+    },
+    {
+     "label": "MURAT sur VÈBRE",
+     "km": 111,
+     "alt": 842,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA MOULINE",
+     "km": null,
+     "alt": 795,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CROIX DE MOUNIS",
+     "km": 121,
+     "alt": 810,
+     "kind": "col"
+    },
+    {
+     "label": "St GERVAIS",
+     "km": 133,
+     "alt": 330,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES TREIZE VENTS",
+     "km": 136,
+     "alt": 600,
+     "kind": "col"
+    },
+    {
+     "label": "LAMALOU-LES-BAINS",
+     "km": 144,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉRÉPIAN",
+     "km": 148,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PÉTAFY",
+     "km": 158,
+     "alt": 350,
+     "kind": "col"
+    },
+    {
+     "label": "St GENIÈS LE BAS",
+     "km": 169,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "MURVIEL",
+     "km": 174,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGNAN",
+     "km": 182,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉZIERS (STADE)",
+     "km": 189,
+     "alt": 16,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LAFONTASSE : l'altitude « 237 m. » est imprimée dans une colonne voisine, à gauche du nom. Elle ne lui est pas clairement rattachée, d'où alt null.",
+    "COL DU TAUREDON : aucun km n'est imprimé sous ce nom. Le « 76 » le plus proche est aligné sur ANGLÈS.",
+    "ANGLÈS : plusieurs altitudes sont serrées autour du nom (838, 760, 815 m). 760 m retenu, car c'est celle placée dans la même colonne.",
+    "COL DE RIEUMAJOU et LA SALVETAT : aucun km imprimé dessous (seuls 76 et 97 figurent dans cette zone).",
+    "PONT DE LA MOULINE / CROIX DE MOUNIS : trois altitudes sont serrées (795, 851, 810 m). L'attribution 795 et 810 est incertaine, et 851 m pourrait appartenir à l'un des deux noms.",
+    "PONT DE LA MOULINE : aucun km imprimé dessous. Le « 121 » est rattaché à CROIX DE MOUNIS.",
+    "MURVIEL : deux altitudes sont proches (89 et 65 m). 89 m retenu.",
+    "BÉZIERS (STADE) : deux altitudes en fin de profil (18 et 16 m). 16 m retenu, car c'est la plus proche du nom."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "LAFONTASSE",
+    "a": 237,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "PONT DE LA MOULINE",
+    "a": 121,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CROIX DE MOUNIS",
+    "a": null,
+    "b": 121
+   }
+  ]
+ }
+}
