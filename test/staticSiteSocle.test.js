@@ -255,14 +255,19 @@ test('llms.txt et data/SCHEMA.md : chaque fichier de données décrit, et récip
 test('SCHEMA.md : les clés annoncées existent dans les fichiers publiés', () => {
   const { FICHIERS, llmsTxt } = require('../pipeline/siteDocs');
   const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => f.endsWith('.json'));
+  const nonDocumentees = new Set();
   for (const d of FICHIERS.filter((x) => x.cles)) {
     for (const f of publies.filter((x) => d.motif.test(x))) {
       const v = JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8'));
       for (const k of d.cles.racine || []) assert.ok(k in v, `${f} : clé ${k} annoncée, absente`);
+      // Revue a posteriori de #864 : une clé publiée mais non documentée
+      // (villes-etapes.json, `exclus`) passait ; la racine doit coïncider.
+      if (d.cles.racine && v && !Array.isArray(v)) for (const k of Object.keys(v)) if (!d.cles.racine.includes(k) && !(d.cles.facultatives || []).includes(k)) nonDocumentees.add(`${d.nom} : ${k}`);
       const el = Array.isArray(v) ? v[0] : v && Array.isArray(v.stages) ? v.stages[0] : null;
       if (el) for (const k of d.cles.element || []) assert.ok(k in el, `${f} : clé ${k} d’élément annoncée, absente`);
     }
   }
+  assert.deepStrictEqual([...nonDocumentees], [], 'clés publiées à la racine mais absentes de SCHEMA.md');
   // fromM des profils de côte : depuis le départ de l'étape, comme start_km.
   const stage = JSON.parse(fs.readFileSync(path.join(DIST, 'data', publies.find((f) => /^stage-\d+\.json$/.test(f) && JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8')).climbs.length) || publies.find((f) => /^stage-/.test(f))), 'utf8'));
   for (const c of stage.climbs || []) if (c.km_blocks && c.km_blocks.length && Number.isFinite(c.km_blocks[0].fromM)) assert.ok(Math.abs(c.km_blocks[0].fromM - c.start_km * 1000) < 1000, 'fromM compté depuis le pied ?');

@@ -10,7 +10,17 @@ const EFChiffres = {
     { id: 'distance', titre: 'Distance totale (km)', source: ['wikidata', 'etapes'],
       traces: [{ k: 'distance_wikidata', nom: 'Wikidata' }],
       colonnes: [['distance_wikidata', 'Wikidata (km)'], ['distance_etapes', 'Somme des étapes (km)'], ['ecart_pct', 'Écart (%)']],
-      note: (d) => `Écart affiché quand la somme des étapes s'éloigne de plus de ${d.seuil_ecart_pct} % de la distance Wikidata.` },
+      // Règle 12 : une distance Wikidata que la somme des étapes contredit
+      // est signalée sur la barre même, pas seulement dans le tableau.
+      doute: (x) => (x.ecart_pct !== null && x.ecart_pct !== undefined
+        ? ` (somme des étapes : ${x.distance_etapes} km, écart ${EF.dec(x.ecart_pct)} %)` : ''),
+      note: (d) => {
+        const ecarts = (d.annees || []).filter((x) => x.tour && x.ecart_pct !== null && x.ecart_pct !== undefined);
+        if (!ecarts.length) return `La somme des étapes ne s'éloigne nulle part de plus de ${d.seuil_ecart_pct} % de la distance Wikidata.`;
+        return `Barres claires cerclées de couleur : la somme des étapes s'éloigne de plus de ${d.seuil_ecart_pct} % de la distance Wikidata, `
+          + 'et aucune des deux valeurs n’est tenue pour sûre'
+          + ` — ${ecarts.map((x) => `${x.annee} (${EF.dec(x.ecart_pct)} %)`).join(', ')}.`;
+      } },
     { id: 'etapes', titre: "Nombre d'étapes", source: ['etapes'],
       traces: [{ k: 'etapes', nom: 'Étapes' }], colonnes: [['etapes', 'Étapes (prologue compris, demi-étapes comptées une fois)']] },
     { id: 'coureurs', titre: 'Partants et arrivants', source: ['wikidata'],
@@ -55,7 +65,8 @@ const EFChiffres = {
       serie.traces.forEach((t, j) => {
         const v = x[t.k];
         if (!Number.isFinite(v)) return;
-        barres += `<rect class="gbarre b${j}" x="${(x0 + j * largeur).toFixed(1)}" y="${y(v).toFixed(1)}" width="${largeur.toFixed(1)}" height="${(H - g.b - y(v)).toFixed(1)}"><title>${x.annee} — ${EF.esc(t.nom)} : ${v}</title></rect>`;
+        const doute = serie.doute ? serie.doute(x) : '';
+        barres += `<rect class="gbarre b${j}${doute ? ' doute' : ''}" x="${(x0 + j * largeur).toFixed(1)}" y="${y(v).toFixed(1)}" width="${largeur.toFixed(1)}" height="${(H - g.b - y(v)).toFixed(1)}"><title>${x.annee} — ${EF.esc(t.nom)} : ${v}${EF.esc(doute)}</title></rect>`;
       });
     });
     let axes = `<line class="axe" x1="${g.l}" y1="${H - g.b}" x2="${W - g.r}" y2="${H - g.b}"/>`;
@@ -69,7 +80,9 @@ const EFChiffres = {
     });
     const presentes = annees.filter((x) => serie.traces.some((t) => Number.isFinite(x[t.k])));
     const label = `${serie.titre}, de ${annees[0].annee} à ${annees[n - 1].annee} : ${presentes.length} années ${serie.binaire ? 'marquées' : `renseignées, maximum ${max}`}. `
-      + 'Années sans Tour grisées. Données détaillées dans le tableau qui suit.';
+      + 'Années sans Tour grisées. '
+      + (serie.doute && annees.some((x) => serie.doute(x)) ? 'Barres claires cerclées de couleur : valeur contredite par une autre source, voir la note. ' : '')
+      + 'Données détaillées dans le tableau qui suit.';
     return `<svg class="graph-annees" viewBox="0 0 ${W} ${H}" role="img" aria-label="${EF.esc(label)}">${barres}${axes}</svg>`;
   },
 
