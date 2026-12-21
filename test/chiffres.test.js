@@ -133,3 +133,25 @@ test('Wikidata : une valeur de rang préféré l\'emporte sur une valeur de rang
   assert.deepStrictEqual(rejets, []);
   assert.ok(!('distance_km' in versChiffres([R(3405, 'NormalRank'), R(3300, 'NormalRank')]).editions['2023']), 'deux normales : contradiction');
 });
+
+// Revue a posteriori de #865 (règle 12) : une distance Wikidata que la somme
+// des étapes contredit ne s'affiche pas comme les autres dans le graphique.
+test('frontend : distance contredite par la somme des étapes signalée sur le graphique', () => {
+  global.EF = require('../frontend/common.js');
+  const C = require('../frontend/chiffres.js');
+  const r = construire({ wikidata, towns, itineraires });
+  const serie = C.SERIES.find((s) => s.id === 'distance');
+  const svg = C.svg(r.annees.map(C.aplatir), serie);
+  // 1913 : 300 = 300, pas d'écart ; 1920 : 500 contre 490, +2 %.
+  assert.match(svg, /class="gbarre b0 doute"[^>]*><title>1920 — Wikidata : 490 \(somme des étapes : 500 km, écart 2 %\)<\/title>/);
+  assert.doesNotMatch(svg, /<title>1913[^<]*somme/);
+  assert.strictEqual((svg.match(/ doute"/g) || []).length, 1);
+  assert.match(serie.note(r), /1920 \(2 %\)/);
+});
+
+test('frontend : sans écart, la note ne parle pas de barres signalées', () => {
+  global.EF = require('../frontend/common.js');
+  const C = require('../frontend/chiffres.js');
+  const serie = C.SERIES.find((s) => s.id === 'distance');
+  assert.doesNotMatch(serie.note({ seuil_ecart_pct: 1, annees: [{ annee: 1913, tour: true, ecart_pct: null }] }), /Barres/);
+});

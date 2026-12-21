@@ -44,8 +44,8 @@ const FICHIERS = [
   {
     nom: 'villes-etapes.json', motif: /^villes-etapes\.json$/,
     role: 'Villes-étapes du Tour depuis 1903 : départs, arrivées et accueils de chaque ville, tirés de la liste des étapes, recoupés avec la Wikipédia anglaise (CC BY-SA, attribuée).',
-    champs: '`{ source: { titre, url, revision, lu, licence }, compte: { villes, exclus_douteux, ambigues }, recoupement: [{ nom, wikipedia, id, nous, ecart }], villes: [{ id, nom, noms, dep, lat, lon, ambigu, departs, arrivees, accueils, accueils_femmes, premiere, derniere, etapes: [{ annee, etape, role, prologue?, femmes?, transcrite? }] }] }` — booléens présents seulement quand vrais ; `accueils` : départs et arrivées du Tour masculin, une arrivée suivie du départ de l’étape suivante au même lieu, ou le départ et l’arrivée d’un circuit, comptant une fois (méthode de Wikipédia) ; `premiere`/`derniere` : années de toutes les venues, Tour Femmes compris ; `accueils_femmes` : même compte pour le Tour Femmes ; points géocodés « douteux » exclus (`compte.exclus_douteux`).',
-    cles: { racine: ['source', 'compte', 'recoupement', 'villes'] },
+    champs: '`{ source: { titre, url, revision, lu, licence }, compte: { villes, exclus_douteux, exclus_lieux, ambigues }, exclus: [{ nom, points: [{ annee, etape, role }] }], recoupement: [{ nom, wikipedia, id, nous, ecart }], villes: [{ id, nom, noms, dep, lat, lon, ambigu, departs, arrivees, accueils, accueils_femmes, premiere, derniere, etapes: [{ annee, etape, role, prologue?, femmes?, transcrite? }] }] }` — booléens présents seulement quand vrais ; `accueils` : départs et arrivées du Tour masculin, une arrivée suivie du départ de l’étape suivante au même lieu, ou le départ et l’arrivée d’un circuit, comptant une fois (méthode de Wikipédia) ; `premiere`/`derniere` : années de toutes les venues, Tour Femmes compris ; `accueils_femmes` : même compte pour le Tour Femmes ; points géocodés « douteux » exclus (`compte.exclus_douteux`), et nommés dans `exclus` avec leurs venues (`compte.exclus_lieux` lieux).',
+    cles: { racine: ['source', 'compte', 'exclus', 'recoupement', 'villes'] },
   },
   {
     nom: 'chiffres.json', motif: /^chiffres\.json$/,
@@ -103,7 +103,7 @@ const FICHIERS = [
     nom: 'stage-<id>.json', motif: /^stage-\d+\.json$/,
     role: 'Fiche complète d’une étape reconstituée.',
     champs: '`{ stage, edition, waypoints, track, samples, climbs, descents, kmAnalysis, fauxPlats, confidence, pain, itineraire? }` — `samples[]` : `{ idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m }` (distance en mètres depuis le départ, altitudes en mètres) ; `climbs[]` : côtes détectées sur le profil reconstitué (`category` calculée par le score longueur × pente, pas la catégorie imprimée) ; `itineraire` : `{ year, key }` de l’itinéraire transcrit de la même étape, s’il existe.',
-    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs'] },
+    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs', 'descents', 'kmAnalysis', 'fauxPlats', 'confidence', 'pain'], facultatives: ['itineraire'] },
   },
   {
     // Pas un JSON : hors du contrôle « chaque .json publié est décrit ».
@@ -131,8 +131,8 @@ const FICHIERS = [
   {
     nom: 'edition-<id>.json', motif: /^edition-\d+\.json$/,
     role: 'Une édition reconstituée et ses étapes.',
-    champs: '`{ id, year, name, source, stages: [ … ] }` — toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
-    cles: { racine: ['id', 'year', 'name', 'stages'] },
+    champs: '`{ id, year, name, category, source, is_custom, created_at, stage_count, done_count, stages: [ … ] }` — `category` : « hommes » ou « femmes » ; `is_custom` : 1 pour une édition créée dans l’éditeur, 0 pour une édition historique ; `stage_count`/`done_count` : étapes de l’édition et étapes générées ; toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
+    cles: { racine: ['id', 'year', 'name', 'category', 'source', 'is_custom', 'created_at', 'stage_count', 'done_count', 'stages'] },
   },
   {
     nom: 'mapdata-<id>.json', motif: /^mapdata-\d+\.json$/,
