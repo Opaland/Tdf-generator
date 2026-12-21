@@ -5478,8 +5478,8 @@ Sprint 44-C, cartes et réutilisation :
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
 - [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
 - [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
-- [ ] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
-  (issue #886). Critères (déclarés le 21/12, avant le code) :
+- [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
+  (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :
   - chaque barre du graphique « Distance totale » dont la somme des
     étapes contredit la valeur Wikidata au-delà du seuil se distingue
     visuellement et porte les deux valeurs dans son infobulle ;
