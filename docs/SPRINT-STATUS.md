@@ -410,6 +410,19 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 21/12 : **1952, tentative 1/10, non verte**. 23 profils
+      transcrits colonne par colonne sur l'image, sans agent ni double
+      lecture (fenêtre de budget d'API close, #759) ; 783 points, 597
+      placés, dont 45 à la main (lieux-dits, mairies, Nominatim) ; l'étape
+      23 (Vichy → Paris, 1,3 px/km) n'a que son départ et son arrivée.
+      Règle 4 étendue à 1952 (11 multiples de 10 sur 576 km imprimés,
+      54 multiples de 5). Contrôle BRouter public : 10 étapes dans la
+      tolérance, 12 hors tolérance, la 23 non contrôlable ; 17 tronçons
+      en repli voiture (BRouter 400/403) et des allers-retours restent ;
+      23 lignes droites et 8 écarts d'altitude (2 points replacés, 6
+      notés). Audit Mireille et fusion laissés à la conversation
+      principale. Aucune dépense d'API. Édition prévue demain : 1952,
+      tentative 2/10.
     - État au 17/12 : **1953, tentative 1/10, verte si la PR fusionne**.
       22 profils transcrits par trois agents, double lecture de Claude
       (5,67 $, #759), désaccords tranchés sur l'image ; 686 points, dont
@@ -2425,6 +2438,11 @@ et côtes traversées avec leur kilomètre.
   lancée : la fenêtre de budget d'API (300 $ avant le 20/12/2026) est
   close, elle attend une nouvelle décision de Cédric (#759) ; la
   transcription est confrontée sur l'image, colonne par colonne.
+  Tentative 1/10 (21/12) : transcription des 23 étapes, géocodage, 45
+  points placés à la main, `--legs --write` étape par étape ; restent
+  les 12 étapes hors tolérance, les 17 replis voiture, les allers-retours
+  et les 23 lignes droites (km relus au zoom, ou non placés par la
+  règle 4), puis l'audit Mireille.
 - [x] Édition 1953 (routine quotidienne du 17/12/2026, tentative 1/10, finie le jour même, #875) :
   aucune étape de 1953 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1953/53_<n>.jpg`) ; 22 fichiers, md5
