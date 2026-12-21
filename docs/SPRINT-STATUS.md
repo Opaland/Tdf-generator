@@ -2406,6 +2406,25 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [ ] Édition 1952 (routine quotidienne du 21/12/2026, tentative 1/10) :
+  aucune étape de 1952 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1952/52_<n>.jpg`) ; 23 fichiers, md5
+  distincts ; `52_n` = étape n (1 à 23, aucune demi-étape). Images de
+  468 px de large (400 pour l'étape 22, Clermont-Ferrand → Vichy,
+  contre-la-montre), km en italique sous l'axe ; l'étape 23 (Vichy →
+  Paris, 354 km) tient sur 106 px de haut.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1953 ; la
+  règle 4 précisée ne s'étend à 1952 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; une étape dont les km ne
+  se lisent pas est notée illisible plutôt que devinée ; source_url
+  vérifiée contre l'image transcrite (md5) ; contrôle BRouter public,
+  0 tronçon en voiture, 0 aller-retour, cause notée pour chaque étape
+  hors tolérance ; `node scripts/audit-curation.js 1952 --alti` tranché ;
+  `npm test` avant chaque commit ; audit Mireille avant la PR, écarts
+  restants en issue. Double lecture de Claude (`lecture-profil.yml`) non
+  lancée : la fenêtre de budget d'API (300 $ avant le 20/12/2026) est
+  close, elle attend une nouvelle décision de Cédric (#759) ; la
+  transcription est confrontée sur l'image, colonne par colonne.
 - [x] Édition 1953 (routine quotidienne du 17/12/2026, tentative 1/10, finie le jour même, #875) :
   aucune étape de 1953 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1953/53_<n>.jpg`) ; 22 fichiers, md5
