@@ -593,4 +593,5 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .graph-annees .gbarre.b0, .legende.b0 { fill: var(--chart-axis); background: var(--chart-axis); }
 .graph-annees .gbarre.b1, .legende.b1 { fill: var(--warn); background: var(--warn); }
 .graph-annees .sans-tour { fill: var(--chart-grid); }
+.graph-annees .gbarre.doute { fill: var(--warn); fill-opacity: .3; stroke: var(--warn); stroke-width: 1.2; }
 .legende { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: middle; }
