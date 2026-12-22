@@ -29,9 +29,9 @@
       },
       {
        "label": "Landerneau",
-       "km": 19,
+       "km": 18,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; lu « 19ᵏ », colonne mesurée ≈ 18",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 19 auparavant)",
        "lat": 48.45148,
        "lon": -4.25579,
        "how": "commune-ign",
@@ -149,9 +149,9 @@
       },
       {
        "label": "Guingamp",
-       "km": 110,
+       "km": 111,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 110 auparavant)",
        "lat": 48.56185,
        "lon": -3.1502,
        "how": "commune-ign",
@@ -169,9 +169,9 @@
       },
       {
        "label": "Châtelaudren",
-       "km": 126,
+       "km": 125,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 126 auparavant)",
        "lat": 48.54281,
        "lon": -2.96983,
        "how": "nominatim",
@@ -209,9 +209,9 @@
       },
       {
        "label": "Yffiniac",
-       "km": 153,
+       "km": 150,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 153 auparavant)",
        "lat": 48.48467,
        "lon": -2.67685,
        "how": "commune-ign",
@@ -219,10 +219,13 @@
       },
       {
        "label": "Saint-René (Hillion)",
-       "km": 155,
+       "km": 153,
        "kind": "lieu-dit",
-       "note": "pas d'altitude imprimée ; imprimé « St-RENE » ; aucun km imprimé (mesuré ≈ 155) ; non placé : km approché (règle 4) ; nom précédé d'un tiret",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée ; imprimé « St-RENE » ; nom précédé d'un tiret ; km relu sur l'image (seconde lecture du 22/12/2026, 155 auparavant)",
+       "lat": 48.48622,
+       "lon": -2.64033,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Lamballe",
@@ -236,9 +239,9 @@
       },
       {
        "label": "Noyal",
-       "km": 166,
+       "km": 167,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 166 auparavant)",
        "lat": 48.44671,
        "lon": -2.48596,
        "how": "commune-ign",
@@ -286,9 +289,9 @@
       },
       {
        "label": "Quédillac",
-       "km": 202,
+       "km": 203,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 202 auparavant)",
        "lat": 48.25009,
        "lon": -2.14239,
        "how": "commune-ign",
@@ -316,9 +319,9 @@
       },
       {
        "label": "Saint-Gilles",
-       "km": 228,
+       "km": 229,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; imprimé « St-GILLES » ; colonne mesurée 227,9",
+       "note": "pas d'altitude imprimée ; imprimé « St-GILLES » ; km relu sur l'image (seconde lecture du 22/12/2026, 228 auparavant)",
        "lat": 48.15394,
        "lon": -1.82999,
        "how": "commune-ign",
@@ -747,9 +750,9 @@
       },
       {
        "label": "Le Pont d'Oisseau",
-       "km": 37,
+       "km": 38,
        "kind": "lieu-dit",
-       "note": "124 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (37ᵏ ou 38ᵏ), colonne mesurée 37,7",
+       "note": "124 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 37 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -764,10 +767,13 @@
       },
       {
        "label": "Arçonnay",
-       "km": 44,
+       "km": 43,
        "kind": "ville",
-       "note": "145 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (43ᵏ ou 44ᵏ), colonne mesurée 44,0",
-       "confidence": "non-place"
+       "note": "145 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 44 auparavant)",
+       "lat": 48.3953,
+       "lon": 0.0853,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Alençon",
@@ -1211,15 +1217,21 @@
        "label": "Coulonvillers",
        "km": 110,
        "kind": "ville",
-       "note": "130 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (110ᵏ ou 111ᵏ), colonne mesurée ≈ 110,6",
-       "confidence": "non-place"
+       "note": "130 m imprimés ; km de la graduation (règle 4)",
+       "lat": 50.14197,
+       "lon": 2.00663,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Cramont",
        "km": 113,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 113,5",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée",
+       "lat": 50.14813,
+       "lon": 2.05352,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Longvillers",
@@ -1367,16 +1379,16 @@
       },
       {
        "label": "Seclin",
-       "km": 212,
+       "km": 211,
        "kind": "ville",
-       "note": "30 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (211ᵏ à 213ᵏ), colonne mesurée 212,9",
+       "note": "30 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 212 auparavant)",
        "confidence": "non-place"
       },
       {
        "label": "Templemars",
-       "km": 214,
+       "km": 213,
        "kind": "ville",
-       "note": "44 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 214",
+       "note": "44 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 214 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -1766,16 +1778,16 @@
       },
       {
        "label": "Bray",
-       "km": 114.5,
+       "km": 114,
        "kind": "ville",
-       "note": "60 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 115,0",
+       "note": "60 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 114.5 auparavant)",
        "confidence": "non-place"
       },
       {
        "label": "Binche",
-       "km": 117.5,
+       "km": 118,
        "kind": "ville",
-       "note": "80 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 117,4",
+       "note": "80 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 117.5 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -1804,16 +1816,16 @@
       },
       {
        "label": "Chapelle-lez-Herlaimont",
-       "km": 131,
+       "km": 132,
        "kind": "ville",
-       "note": "173 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (130ᵏ5 ?), colonne mesurée ≈ 131,5",
+       "note": "173 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 131 auparavant)",
        "confidence": "non-place"
       },
       {
        "label": "Trazegnies",
-       "km": 136,
+       "km": 137,
        "kind": "ville",
-       "note": "140 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 136",
+       "note": "140 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 136 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -1879,16 +1891,16 @@
       },
       {
        "label": "Tamines",
-       "km": 166,
+       "km": 167,
        "kind": "ville",
-       "note": "115 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 166",
+       "note": "115 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 166 auparavant)",
        "confidence": "non-place"
       },
       {
        "label": "Falisolle",
-       "km": 167.5,
+       "km": 168,
        "kind": "ville",
-       "note": "147 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 167,5",
+       "note": "147 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 167.5 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -2034,9 +2046,9 @@
       },
       {
        "label": "Haid",
-       "km": 33,
+       "km": 35,
        "kind": "ville",
-       "note": "290 m imprimés ; lecture du nom incertaine ; non placé : le hameau de Haid (Serinchamps, Ciney) est à 5,4 km à vol d'oiseau de Leignon pour 4 km imprimés, et la lecture du nom est incertaine",
+       "note": "290 m imprimés ; lecture du nom incertaine ; km relu sur l'image (seconde lecture du 22/12/2026, 33 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -2151,9 +2163,9 @@
       },
       {
        "label": "Ruette",
-       "km": 137,
+       "km": 139,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 137 auparavant)",
        "lat": 49.53767,
        "lon": 5.59379,
        "how": "nominatim",
@@ -2168,6 +2180,13 @@
        "lat": 49.52757,
        "lon": 5.60326,
        "how": "manual"
+      },
+      {
+       "label": "Frontière (Belgique-France)",
+       "km": 145,
+       "kind": "lieu-dit",
+       "note": "pas d'altitude imprimée ; imprimé « FRONTIÈRE » ; omis à la première transcription ; non placé : km approché (règle 4)",
+       "confidence": "non-place"
       },
       {
        "label": "Tellancourt (douane française)",
@@ -2250,8 +2269,11 @@
        "label": "Audun-le-Roman",
        "km": 180,
        "kind": "ville",
-       "note": "362 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 180,6",
-       "confidence": "non-place"
+       "note": "362 m imprimés ; km de la graduation (règle 4)",
+       "lat": 49.36933,
+       "lon": 5.8954,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Trieux",
@@ -2450,10 +2472,13 @@
       },
       {
        "label": "Saint-Jure",
-       "km": 19.5,
+       "km": 20,
        "kind": "ville",
-       "note": "180 m imprimés ; imprimé « St-JURE » ; aucun km imprimé (mesuré ≈ 19,5) ; non placé : km approché (règle 4)",
-       "confidence": "non-place"
+       "note": "180 m imprimés ; imprimé « St-JURE » ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 19.5 auparavant)",
+       "lat": 48.9442,
+       "lon": 6.2199,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Raucourt",
@@ -2607,18 +2632,11 @@
        "label": "Damelevières",
        "km": 21,
        "kind": "ville",
-       "note": "230 m imprimés ; colonne mesurée ≈ 20,7",
+       "note": "230 m imprimés ; colonne mesurée ≈ 20,7 ; étiquette sur deux lignes avec « BLAINVILLE-s-L'EAU », un seul km",
        "lat": 48.55711,
        "lon": 6.38713,
        "how": "commune-ign",
        "confidence": "ok"
-      },
-      {
-       "label": "Blainville-sur-l'Eau",
-       "km": 22,
-       "kind": "ville",
-       "note": "pas d'altitude imprimée ; imprimé « BLAINVILLE-s-L'EAU » ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 21-22",
-       "confidence": "non-place"
       },
       {
        "label": "Mont-sur-Meurthe",
@@ -2994,9 +3012,9 @@
       },
       {
        "label": "Col Amic",
-       "km": 217,
+       "km": 218,
        "kind": "col",
-       "note": "838 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 218,8",
+       "note": "838 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 217 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -3007,10 +3025,10 @@
        "confidence": "non-place"
       },
       {
-       "label": "Col du Silberloch",
+       "label": "Col du Herrenfluh",
        "km": 226,
        "kind": "col",
-       "note": "845 m imprimés ; non placé : km approché (règle 4) ; nom peu lisible ; km imprimé illisible, colonne mesurée ≈ 227",
+       "note": "845 m imprimés ; non placé : km approché (règle 4) ; nom relu « COL DU HERRENFLUH » à la seconde lecture (22/12/2026), « Col du Silberloch » auparavant",
        "confidence": "non-place"
       },
       {
@@ -3042,9 +3060,9 @@
       },
       {
        "label": "Lutterbach",
-       "km": 244,
+       "km": 246,
        "kind": "ville",
-       "note": "253 m imprimés ; colonne mesurée ≈ 244,4",
+       "note": "253 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 244 auparavant)",
        "lat": 47.75998,
        "lon": 7.28136,
        "how": "commune-ign",
@@ -3052,9 +3070,9 @@
       },
       {
        "label": "Pfastatt",
-       "km": 246,
+       "km": 248,
        "kind": "ville",
-       "note": "245 m imprimés ; km imprimé sous la ligne ; colonne mesurée ≈ 247",
+       "note": "245 m imprimés ; km imprimé sous la ligne ; km relu sur l'image (seconde lecture du 22/12/2026, 246 auparavant)",
        "lat": 47.76974,
        "lon": 7.30251,
        "how": "commune-ign",
@@ -3262,9 +3280,9 @@
       },
       {
        "label": "Bourguignon",
-       "km": 73,
+       "km": 72,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 72,3",
+       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 73 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -3363,9 +3381,9 @@
       },
       {
        "label": "Morteau",
-       "km": 128,
+       "km": 129,
        "kind": "ville",
-       "note": "770 m imprimés ; colonne mesurée 128,8",
+       "note": "770 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 128 auparavant)",
        "lat": 47.05694,
        "lon": 6.60472,
        "how": "commune-ign",
@@ -3373,9 +3391,9 @@
       },
       {
        "label": "Colombière",
-       "km": 137,
+       "km": 138,
        "kind": "lieu-dit",
-       "note": "760 m imprimés ; imprimé « COLOMBIER » ; lecture et rattachement à confirmer ; colonne mesurée ≈ 137 ; placé au lieu-dit Colombière (Les Combes) (Géoplateforme, 21/12/2026)",
+       "note": "760 m imprimés ; imprimé « COLOMBIER » ; lecture et rattachement à confirmer ; placé au lieu-dit Colombière (Les Combes) (Géoplateforme, 21/12/2026) ; km relu sur l'image (seconde lecture du 22/12/2026, 137 auparavant)",
        "confidence": "ok",
        "lat": 47.03642,
        "lon": 6.51561,
@@ -3400,23 +3418,29 @@
       },
       {
        "label": "Pontarlier",
-       "km": 159,
+       "km": 160,
        "kind": "ville",
-       "note": "830 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 158,6",
-       "confidence": "non-place"
+       "note": "830 m imprimés ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 159 auparavant)",
+       "lat": 46.90403,
+       "lon": 6.35463,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Le Frambourg",
-       "km": 163,
+       "km": 164,
        "kind": "lieu-dit",
-       "note": "860 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (163ᵏ ou 164ᵏ), colonne mesurée ≈ 162,9",
-       "confidence": "non-place"
+       "note": "860 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 163 auparavant)",
+       "lat": 46.87132,
+       "lon": 6.37875,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Les Hôpitaux-Neufs",
-       "km": 175,
+       "km": 177,
        "kind": "ville",
-       "note": "1000 m imprimés ; imprimé « LES HOPITAUX » ; colonne mesurée ≈ 175,5",
+       "note": "1000 m imprimés ; imprimé « LES HOPITAUX » ; km relu sur l'image (seconde lecture du 22/12/2026, 175 auparavant)",
        "lat": 46.77632,
        "lon": 6.37583,
        "how": "commune-ign",
@@ -3424,26 +3448,36 @@
       },
       {
        "label": "Jougne",
-       "km": 178,
+       "km": 179,
        "kind": "ville",
-       "note": "994 m imprimés ; km imprimé sous la ligne ; colonne mesurée 178,5",
+       "note": "994 m imprimés ; km imprimé sous la ligne ; km relu sur l'image (seconde lecture du 22/12/2026, 178 auparavant)",
        "lat": 46.76302,
        "lon": 6.38836,
        "how": "commune-ign",
        "confidence": "ok"
       },
       {
-       "label": "Vallorbe",
-       "km": 184,
-       "kind": "ville",
-       "note": "746 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 184,4",
+       "label": "Frontière franco-suisse",
+       "km": 183,
+       "kind": "lieu-dit",
+       "note": "835 m imprimés ; imprimé « FRONTIÈRE F-S » ; omis à la première transcription ; non placé : poste frontière sans toponyme propre",
        "confidence": "non-place"
       },
       {
-       "label": "Le Pont",
-       "km": 191,
+       "label": "Vallorbe",
+       "km": 187,
        "kind": "ville",
-       "note": "1010 m imprimés ; colonne mesurée ≈ 191",
+       "note": "746 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 184 auparavant)",
+       "lat": 46.71201,
+       "lon": 6.37923,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Pont",
+       "km": 194,
+       "kind": "ville",
+       "note": "1010 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 191 auparavant)",
        "lat": 46.66837,
        "lon": 6.32563,
        "how": "nominatim",
@@ -3451,9 +3485,9 @@
       },
       {
        "label": "Col du Mollendruz",
-       "km": 197,
+       "km": 199,
        "kind": "col",
-       "note": "1180 m imprimés ; km imprimé sous la ligne ; colonne mesurée 197,9",
+       "note": "1180 m imprimés ; km imprimé sous la ligne ; km relu sur l'image (seconde lecture du 22/12/2026, 197 auparavant)",
        "lat": 46.64886,
        "lon": 6.36749,
        "how": "nominatim",
@@ -3461,9 +3495,9 @@
       },
       {
        "label": "Mont-la-Ville",
-       "km": 203,
+       "km": 204,
        "kind": "ville",
-       "note": "936 m imprimés ; colonne mesurée 202,6",
+       "note": "936 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 203 auparavant)",
        "lat": 46.64555,
        "lon": 6.40779,
        "how": "nominatim",
@@ -3471,9 +3505,9 @@
       },
       {
        "label": "Moiry",
-       "km": 208,
+       "km": 209,
        "kind": "ville",
-       "note": "645 m imprimés ; km imprimé sous la ligne ; colonne mesurée 207,9",
+       "note": "645 m imprimés ; km imprimé sous la ligne ; km relu sur l'image (seconde lecture du 22/12/2026, 208 auparavant)",
        "lat": 46.64858,
        "lon": 6.45523,
        "how": "nominatim",
@@ -3481,59 +3515,83 @@
       },
       {
        "label": "Ferreyres",
-       "km": 210,
+       "km": 212,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 210,3",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 210 auparavant)",
+       "lat": 46.65778,
+       "lon": 6.48604,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "La Sarraz",
-       "km": 212,
+       "km": 214,
        "kind": "ville",
-       "note": "496 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (211ᵏ ou 212ᵏ), colonne mesurée 212,3",
-       "confidence": "non-place"
+       "note": "496 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 212 auparavant)",
+       "lat": 46.65906,
+       "lon": 6.51244,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Cossonay",
-       "km": 219,
+       "km": 220,
        "kind": "ville",
-       "note": "565 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée 219,4",
-       "confidence": "non-place"
+       "note": "565 m imprimés ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 219 auparavant)",
+       "lat": 46.61382,
+       "lon": 6.50894,
+       "how": "nominatim",
+       "confidence": "ambigu"
       },
       {
        "label": "Penthalaz",
-       "km": 221,
+       "km": 223,
        "kind": "ville",
-       "note": "431 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée 221,2",
-       "confidence": "non-place"
+       "note": "431 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 221 auparavant)",
+       "lat": 46.61133,
+       "lon": 6.52525,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Bournens",
-       "km": 223,
+       "km": 225,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée 223,6",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 223 auparavant)",
+       "lat": 46.60417,
+       "lon": 6.5633,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Boussens",
-       "km": 225,
+       "km": 227,
        "kind": "ville",
-       "note": "597 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée 225,1",
-       "confidence": "non-place"
+       "note": "597 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 225 auparavant)",
+       "lat": 46.60241,
+       "lon": 6.58456,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Cheseaux-sur-Lausanne",
-       "km": 227,
+       "km": 230,
        "kind": "ville",
-       "note": "607 m imprimés ; imprimé « CHESEAUX » ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée 226,7",
-       "confidence": "non-place"
+       "note": "607 m imprimés ; imprimé « CHESEAUX » ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 227 auparavant)",
+       "lat": 46.58543,
+       "lon": 6.60614,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Romanel-sur-Lausanne",
-       "km": 230,
+       "km": 233,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; imprimé « ROMANEL » ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée 230,1",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée ; imprimé « ROMANEL » ; km relu sur l'image (seconde lecture du 22/12/2026, 230 auparavant)",
+       "lat": 46.56212,
+       "lon": 6.60556,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Lausanne",
@@ -3634,9 +3692,9 @@
       },
       {
        "label": "Coppet",
-       "km": 43,
+       "km": 44,
        "kind": "ville",
-       "note": "405 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (43ᵏ ou 44ᵏ), colonne mesurée ≈ 42-43",
+       "note": "405 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 43 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -3813,9 +3871,9 @@
       },
       {
        "label": "Challes-les-Eaux",
-       "km": 151,
+       "km": 152,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 151,8",
+       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 151 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -3956,9 +4014,9 @@
       },
       {
        "label": "Vizille",
-       "km": 218,
+       "km": 219,
        "kind": "ville",
-       "note": "275 m imprimés ; colonne mesurée ≈ 218,2",
+       "note": "275 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 218 auparavant)",
        "lat": 45.07584,
        "lon": 5.77159,
        "how": "commune-ign",
@@ -3966,16 +4024,16 @@
       },
       {
        "label": "Séchilienne",
-       "km": 226,
+       "km": 227,
        "kind": "ville",
-       "note": "336 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 225,9",
+       "note": "336 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 226 auparavant)",
        "confidence": "non-place"
       },
       {
        "label": "Livet-et-Gavet",
-       "km": 236,
+       "km": 238,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; imprimé « LIVET-GAVET » ; colonne mesurée ≈ 236,5",
+       "note": "pas d'altitude imprimée ; imprimé « LIVET-GAVET » ; km relu sur l'image (seconde lecture du 22/12/2026, 236 auparavant)",
        "lat": 45.09746,
        "lon": 5.93024,
        "how": "commune-ign",
@@ -3983,9 +4041,9 @@
       },
       {
        "label": "Rochetaillée",
-       "km": 243,
+       "km": 244,
        "kind": "lieu-dit",
-       "note": "708 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 243",
+       "note": "708 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 243 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -4306,9 +4364,9 @@
       },
       {
        "label": "Champlas du Col",
-       "km": 177,
+       "km": 178,
        "kind": "lieu-dit",
-       "note": "1765 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (lu « 176ᵏ » ?), colonne mesurée 177,6",
+       "note": "1765 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 177 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -4374,9 +4432,9 @@
       },
       {
        "label": "Roreto (Roure)",
-       "km": 29,
+       "km": 28,
        "kind": "lieu-dit",
-       "note": "1007 m imprimés ; imprimé « RORETO » ; non placé : km approché (règle 4) ; km imprimé illisible (28ᵏ ou 29ᵏ), colonne mesurée ≈ 29",
+       "note": "1007 m imprimés ; imprimé « RORETO » ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 29 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -4425,9 +4483,9 @@
       },
       {
        "label": "Pont sur le Pô",
-       "km": 79,
+       "km": 80,
        "kind": "lieu-dit",
-       "note": "270 m imprimés ; aucun km imprimé (mesuré ≈ 79) ; non placé : km approché (règle 4) ; imprimé « PO (FIUME) »",
+       "note": "270 m imprimés ; non placé : km approché (règle 4) ; imprimé « PO (FIUME) » ; km relu sur l'image (seconde lecture du 22/12/2026, 79 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -4711,11 +4769,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Col de …",
+       "label": "Col de Caire",
        "km": 11,
        "kind": "col",
-       "note": "258 m imprimés ; aucun km imprimé (mesuré ≈ 11) ; non placé : km approché (règle 4) ; nom peu lisible",
-       "confidence": "non-place"
+       "note": "258 m imprimés ; aucun km imprimé (mesuré ≈ 11) ; non placé : km approché (règle 4) ; nom relu « COL DE CAIRE » à la seconde lecture (22/12/2026), « Col de … » auparavant",
+       "lat": 43.70875,
+       "lon": 7.32238,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Col de Villefranche",
@@ -5530,9 +5591,9 @@
       },
       {
        "label": "Salses-le-Château",
-       "km": 238,
+       "km": 239,
        "kind": "ville",
-       "note": "4 m imprimés ; non placé : km approché (règle 4) ; imprimé « SALSES » ; km imprimé illisible (237ᵏ ?), colonne mesurée ≈ 238",
+       "note": "4 m imprimés ; non placé : km approché (règle 4) ; imprimé « SALSES » ; km relu sur l'image (seconde lecture du 22/12/2026, 238 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -5547,9 +5608,9 @@
       },
       {
        "label": "Le Vernet (Perpignan)",
-       "km": 251,
+       "km": 252,
        "kind": "lieu-dit",
-       "note": "37 m imprimés ; imprimé « LE VERNET » ; non placé : km approché (règle 4) ; km imprimé illisible (lu « 252ᵏ » ?), colonne mesurée 250,8",
+       "note": "37 m imprimés ; imprimé « LE VERNET » ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 251 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -5825,9 +5886,9 @@
       },
       {
        "label": "Saverdun",
-       "km": 154,
+       "km": 153,
        "kind": "ville",
-       "note": "231 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (153ᵏ ou 155ᵏ), colonne mesurée ≈ 153-155",
+       "note": "231 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 154 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -5859,16 +5920,19 @@
       },
       {
        "label": "Pinsaguel",
-       "km": 188,
+       "km": 189,
        "kind": "ville",
-       "note": "150 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 187,5",
-       "confidence": "non-place"
+       "note": "150 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 188 auparavant)",
+       "lat": 43.50999,
+       "lon": 1.38847,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour N 20 - N 125",
-       "km": 189,
+       "km": 191,
        "kind": "lieu-dit",
-       "note": "153 m imprimés ; imprimé « CARr N.20 - N.125 » ; colonne mesurée 189,0 ; non placé : carrefour non retrouvé (numérotation de 1952)",
+       "note": "153 m imprimés ; imprimé « CARr N.20 - N.125 » ; non placé : carrefour non retrouvé (numérotation de 1952) ; km relu sur l'image (seconde lecture du 22/12/2026, 189 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -5974,9 +6038,9 @@
       },
       {
        "label": "Boussens",
-       "km": 63,
+       "km": 60,
        "kind": "ville",
-       "note": "271 m imprimés",
+       "note": "271 m imprimés ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 63 auparavant)",
        "lat": 43.17657,
        "lon": 0.97285,
        "how": "commune-ign",
@@ -5984,10 +6048,13 @@
       },
       {
        "label": "Mancioux",
-       "km": 64,
+       "km": 63,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; aucun km imprimé (mesuré ≈ 64) ; non placé : km approché (règle 4)",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 64 auparavant)",
+       "lat": 43.1585,
+       "lon": 0.95296,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Martory",
@@ -6051,9 +6118,9 @@
       },
       {
        "label": "Sengouagnet",
-       "km": 91,
+       "km": 93,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 91 auparavant)",
        "lat": 42.98581,
        "lon": 0.78897,
        "how": "commune-ign",
@@ -6061,9 +6128,9 @@
       },
       {
        "label": "Col de Buret",
-       "km": 94,
+       "km": 95,
        "kind": "col",
-       "note": "602 m imprimés",
+       "note": "602 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 94 auparavant)",
        "lat": 42.97812,
        "lon": 0.77043,
        "how": "nominatim",
@@ -6071,9 +6138,9 @@
       },
       {
        "label": "Juzet-d'Izaut",
-       "km": 95,
+       "km": 96,
        "kind": "ville",
-       "note": "541 m imprimés ; imprimé « JUZET » ; km imprimé sous la ligne",
+       "note": "541 m imprimés ; imprimé « JUZET » ; km imprimé sous la ligne ; km relu sur l'image (seconde lecture du 22/12/2026, 95 auparavant)",
        "lat": 42.9785,
        "lon": 0.75509,
        "how": "commune-ign",
@@ -6108,9 +6175,9 @@
       },
       {
        "label": "Fronsac",
-       "km": 112,
+       "km": 113,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 112 auparavant)",
        "lat": 42.95092,
        "lon": 0.64872,
        "how": "commune-ign",
@@ -6118,9 +6185,9 @@
       },
       {
        "label": "Chaum",
-       "km": 114,
+       "km": 115,
        "kind": "ville",
-       "note": "477 m imprimés ; non placé : km approché (règle 4) ; km imprimé sous la ligne illisible (113ᵏ ?), colonne mesurée ≈ 114-115",
+       "note": "477 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 114 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -6191,13 +6258,13 @@
        "confidence": "ok"
       },
       {
-       "label": "Avajan",
+       "label": "Anéran",
        "km": 157,
        "kind": "ville",
-       "note": "930 m imprimés ; imprimé « AVERAN » ? (lecture incertaine) ; colonne mesurée 157,1",
-       "lat": 42.84376,
-       "lon": 0.40787,
-       "how": "commune-ign",
+       "note": "930 m imprimés ; colonne mesurée 157,1 ; nom relu « ANÉRAN » à la seconde lecture (22/12/2026), « Avajan » auparavant",
+       "lat": 42.83326,
+       "lon": 0.41328,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -6594,9 +6661,9 @@
       },
       {
        "label": "Carrefour N 134 - N 644",
-       "km": 22,
+       "km": 20,
        "kind": "lieu-dit",
-       "note": "236 m imprimés ; non placé : km approché (règle 4) ; imprimé « CARr N.134 - N.644 » ; km imprimé illisible, colonne mesurée 22,3",
+       "note": "236 m imprimés ; imprimé « CARr N.134 - N.644 » ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 22 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -6618,9 +6685,9 @@
       },
       {
        "label": "Sarron",
-       "km": 35,
+       "km": 36,
        "kind": "ville",
-       "note": "pas d'altitude imprimée",
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 35 auparavant)",
        "lat": 43.59202,
        "lon": -0.27348,
        "how": "commune-ign",
@@ -6668,9 +6735,9 @@
       },
       {
        "label": "Pillé-L'Ardit",
-       "km": 79,
+       "km": 78,
        "kind": "lieu-dit",
-       "note": "92 m imprimés ; nom peu lisible ; non placé : lieu non retrouvé",
+       "note": "92 m imprimés ; nom peu lisible ; non placé : lieu non retrouvé ; km relu sur l'image (seconde lecture du 22/12/2026, 79 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -6756,16 +6823,16 @@
       },
       {
        "label": "Virelade",
-       "km": 164,
+       "km": 163,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 164",
+       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 164 auparavant)",
        "confidence": "non-place"
       },
       {
        "label": "Arbanats",
-       "km": 166,
+       "km": 165,
        "kind": "ville",
-       "note": "15 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible, colonne mesurée ≈ 166",
+       "note": "15 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 166 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -6930,10 +6997,10 @@
        "confidence": "ok"
       },
       {
-       "label": "Nom illisible",
+       "label": "Bénivent",
        "km": 70,
        "kind": "lieu-dit",
-       "note": "49 m imprimés ; aucun km imprimé (mesuré ≈ 70) ; non placé : km approché (règle 4) ; nom illisible ; non placé",
+       "note": "49 m imprimés ; nom relu « BÉNIVENT » à la seconde lecture (22/12/2026), « Nom illisible » auparavant ; km de la graduation (règle 4)",
        "confidence": "non-place"
       },
       {
@@ -7193,9 +7260,9 @@
       },
       {
        "label": "Les Allois",
-       "km": 11,
+       "km": 12,
        "kind": "lieu-dit",
-       "note": "433 m imprimés ; non placé : km approché (règle 4) ; km imprimé illisible (10ᵏ ou 11ᵏ), colonne mesurée ≈ 11",
+       "note": "433 m imprimés ; non placé : km approché (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 11 auparavant)",
        "confidence": "non-place"
       },
       {
@@ -7323,13 +7390,13 @@
        "confidence": "non-place"
       },
       {
-       "label": "Saint-Exupéry-les-Roches",
+       "label": "Saint-Dézery",
        "km": 115,
        "kind": "ville",
-       "note": "730 m imprimés ; imprimé « St-EXUPERY »",
-       "lat": 45.51639,
-       "lon": 2.36648,
-       "how": "commune-ign",
+       "note": "730 m imprimés ; nom relu « SAINT-DÉZERY » à la seconde lecture (22/12/2026), « Saint-Exupéry-les-Roches » auparavant",
+       "lat": 45.57365,
+       "lon": 2.34721,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -7408,9 +7475,9 @@
       },
       {
        "label": "Col de la Croix-Morand (col de Diane)",
-       "km": 183,
+       "km": 182,
        "kind": "col",
-       "note": "1401 m imprimés ; imprimé « COL DE DIANE » ? ; placé au col de la Croix-Morand (Géoplateforme, 21/12/2026)",
+       "note": "1401 m imprimés ; imprimé « COL DE DIANE » ? ; placé au col de la Croix-Morand (Géoplateforme, 21/12/2026) ; km relu sur l'image (seconde lecture du 22/12/2026, 183 auparavant)",
        "confidence": "ok",
        "lat": 45.59671,
        "lon": 2.8514,
@@ -7431,10 +7498,10 @@
        "confidence": "non-place"
       },
       {
-       "label": "Saulzet-le-Froid",
+       "label": "Saignes",
        "km": 199,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; imprimé « SAULZET ? » ; non placé : km approché (règle 4) ; nom peu lisible ; km imprimé illisible (lu « 199ᵏ »)",
+       "note": "pas d'altitude imprimée ; non placé : km approché (règle 4) ; nom relu « SAIGNES » à la seconde lecture (22/12/2026), « Saulzet-le-Froid » auparavant",
        "confidence": "non-place"
       },
       {
@@ -7466,10 +7533,13 @@
       },
       {
        "label": "Beaumont",
-       "km": 226,
+       "km": 227,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; aucun km imprimé (mesuré ≈ 226) ; non placé : km approché (règle 4)",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée ; km relu sur l'image (seconde lecture du 22/12/2026, 226 auparavant)",
+       "lat": 45.75385,
+       "lon": 3.08706,
+       "how": "commune-ign",
+       "confidence": "ok"
       },
       {
        "label": "Clermont-Ferrand",
