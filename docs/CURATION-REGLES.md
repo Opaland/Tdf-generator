@@ -19,6 +19,12 @@ dans la même PR que son correctif.
    l'image réellement lue (même md5) : en 1981, les étapes 13 à 22 citaient
    l'image de l'étape précédente, ce qu'aucun contrôle ne voyait (audit
    Mireille).
+   **Agrandir la colonne sur toute la hauteur, nom, trait et km
+   ensemble** (interpolation bicubique, ×10) : sur les profils de 1952
+   (468 px de large), des km jugés « illisibles » sur des découpes par
+   tiers s'y lisaient, et l'échelle mal calée avait décalé de 2 à 3 km
+   toute la fin de 1952/9. Calculer l'échelle sur deux graduations
+   éloignées et la vérifier sur la dernière avant de mesurer une colonne.
 2. **Deux rangées de chiffres : graduations et km des points.** La rangée
    des graduations rondes (10, 20, 30…) n'est pas celle des points. Lire
    une graduation pour un point décale le km d'un cran — une trentaine de

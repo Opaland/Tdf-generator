@@ -356,17 +356,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 258.8,
+      "routed_km": 260.1,
       "profile_km": 241,
-      "delta_pct": 7.4,
+      "delta_pct": 7.9,
       "tolerance_pct": 5,
       "coverage_pct": 98,
-      "car_legs": 2,
-      "legs": 31,
-      "suspect_legs": 3,
+      "car_legs": 0,
+      "legs": 32,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+7,9 % à vélo, 260,1 km routés pour 241, contrôle du 22/12/2026 ; en voiture +9,8 %). Tronçon le plus long que le profil : Saint-Gilles → Rennes (École d’agriculture), 12,8 km routés (10,3 à vol d’oiseau) pour 9 ; à l’inverse École d’agriculture → stade vélodrome, 2,4 km routés pour 8 : le parcours réel dans Rennes n’est pas situé (un seul point par lieu). Brest → Guipavas 7,9 km à vol d’oiseau pour 5 : départ réel non situé (règle 25)."
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_2.jpg",
@@ -643,17 +644,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 189,
+      "routed_km": 188.8,
       "profile_km": 179,
-      "delta_pct": 5.6,
+      "delta_pct": 5.5,
       "tolerance_pct": 5,
       "coverage_pct": 99,
-      "car_legs": 1,
+      "car_legs": 0,
       "legs": 25,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+5,5 % à vélo, 188,8 km routés pour 179, contrôle du 22/12/2026 ; en voiture +7,8 %). Rennes → Cesson-Sévigné 5,7 km à vol d’oiseau pour 2 (départ réel non situé, règle 25) ; Vitré → Cérisais 12,1 km routés pour 10 ; Verron → La Flèche 3,5 km à vol d’oiseau pour 2."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_3.jpg",
@@ -752,7 +754,7 @@
        "label": "Le Pont d'Oisseau",
        "km": 38,
        "kind": "lieu-dit",
-       "note": "124 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 37 auparavant)",
+       "note": "124 m imprimés ; km relu sur l'image (seconde lecture du 22/12/2026, 37 auparavant) ; non placé : lieu-dit non retrouvé (Nominatim, Géoplateforme : ponts sans nom seulement, 22/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -1017,17 +1019,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 202.6,
+      "routed_km": 202.9,
       "profile_km": 180,
-      "delta_pct": 12.5,
+      "delta_pct": 12.7,
       "tolerance_pct": 5,
       "coverage_pct": 95,
-      "car_legs": 1,
-      "legs": 32,
+      "car_legs": 0,
+      "legs": 33,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+12,7 % à vélo, 202,9 km routés pour 180, contrôle du 22/12/2026 ; en voiture +15,0 %). Le Mans → La Bazoge 12,3 km à vol d’oiseau pour 9 (départ réel non situé, règle 25) ; Grand-Quevilly → Rouen 4,9 km à vol d’oiseau pour 3. L’excès est réparti sur de nombreux tronçons ; cause non établie (règle 20)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_4.jpg",
@@ -1450,17 +1453,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 254.5,
+      "routed_km": 254.9,
       "profile_km": 229,
-      "delta_pct": 11.1,
+      "delta_pct": 11.3,
       "tolerance_pct": 5,
       "coverage_pct": 99,
-      "car_legs": 2,
-      "legs": 32,
+      "car_legs": 0,
+      "legs": 34,
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+11,3 % à vélo, 254,9 km routés pour 229, contrôle du 22/12/2026 ; en voiture +19,8 %). Lignes droites plus longues que le profil : Ménonval → Vatierville 3,1 km pour 1, Pommera → L’Arbret 9,5 pour 8, Carvin → Lesquin 15,1 pour 14, Ascq → Forest-sur-Marque 4,4 pour 3 ; 8 noms sur 44 non placés (règle 4). Cause non établie (règle 20)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_5.jpg",
@@ -1979,7 +1983,8 @@
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+10,7 % à vélo, 217 km routés pour 196, contrôle du 22/12/2026 ; en voiture +16,3 %). Roubaix → Hem 4,2 km à vol d’oiseau pour 1 (départ réel non situé, règle 25) ; Forest-sur-Marque → Ascq 4,4 pour 3 ; Denain → Oisy 4,7 pour 3 ; 16 noms sur 55 non placés (règle 4). Cause non établie (règle 20)."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_6.jpg",
@@ -2048,8 +2053,11 @@
        "label": "Haid",
        "km": 35,
        "kind": "ville",
-       "note": "290 m imprimés ; lecture du nom incertaine ; km relu sur l'image (seconde lecture du 22/12/2026, 33 auparavant)",
-       "confidence": "non-place"
+       "note": "290 m imprimés ; lecture du nom incertaine ; km relu sur l'image (seconde lecture du 22/12/2026, 33 auparavant) ; placé au hameau de Haid (Serinchamps, OSM, 22/12/2026)",
+       "confidence": "ok",
+       "lat": 50.24847,
+       "lon": 5.17641,
+       "how": "nominatim"
       },
       {
        "label": "Rochefort",
@@ -2398,17 +2406,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 234.3,
+      "routed_km": 235.3,
       "profile_km": 221,
-      "delta_pct": 6,
+      "delta_pct": 6.5,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 34,
-      "suspect_legs": 2,
+      "legs": 36,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+6,5 % à vélo, 235,3 km routés pour 221, contrôle du 22/12/2026 ; en voiture +9,2 %). Namur → Sart-Bernard 9,1 km à vol d’oiseau pour 7 (départ réel non situé, règle 25) ; Saint-Hubert → Recogne 16,8 km routés pour 13. Cause non établie au-delà (règle 20)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_7.jpg",
@@ -2576,17 +2585,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 60.5,
+      "routed_km": 60.6,
       "profile_km": 56,
-      "delta_pct": 8,
+      "delta_pct": 8.3,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+8,3 % à vélo, 60,6 km routés pour 56, contrôle du 22/12/2026 ; en voiture +10,2 %). Contre-la-montre court (56 km au profil) : l’écart en pourcentage vient de quelques kilomètres répartis (Pouilly → Fleury 2,0 km routés pour 1, notamment) ; 3 noms sur 17 non placés (règle 4)."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_8.jpg",
@@ -2732,10 +2742,10 @@
        "label": "Grandvillers",
        "km": 69,
        "kind": "ville",
-       "note": "380 m imprimés ; colonne mesurée ≈ 68,7",
-       "lat": 48.2401,
-       "lon": 6.66136,
-       "how": "commune-ign",
+       "note": "380 m imprimés ; colonne mesurée ≈ 68,7 ; replacé rue de la Mairie sur la traversée (point des éditions 1969-2012) : le centre géocodé ajoutait 1 km d’aller-retour (22/12/2026)",
+       "lat": 48.2402573,
+       "lon": 6.673444,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -3090,17 +3100,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 236.8,
+      "routed_km": 234.6,
       "profile_km": 244,
-      "delta_pct": -3,
+      "delta_pct": -3.8,
       "tolerance_pct": 5,
       "coverage_pct": 97,
-      "car_legs": 2,
+      "car_legs": 0,
       "legs": 33,
-      "suspect_legs": 3,
-      "backtracks": 1,
+      "suspect_legs": 4,
+      "backtracks": 0,
       "backtracks_uncertain": 3
-     }
+     },
+     "note": "Étape dans la tolérance. Lignes droites plus longues que le profil (règle 11) : Damelevières → Mont-sur-Meurthe 4,2 km à vol d’oiseau pour 3, Bruyères → Laveline-devant-Bruyères 4,1 pour 3 ; points au centre de commune. Mairie non essayée ; cause non établie (règle 20)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_9.jpg",
@@ -3605,17 +3616,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 247.2,
+      "routed_km": 253.8,
       "profile_km": 235,
-      "delta_pct": 5.2,
+      "delta_pct": 8,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 27,
-      "suspect_legs": 2,
+      "legs": 38,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+8,0 % à vélo, 253,8 km routés pour 235, contrôle du 22/12/2026 ; en voiture +10,4 %). Heimsbrunn → Aspach-le-Bas → Soppe-le-Bas : 18,9 km routés pour 12 ; Mulhouse → Morschwiller 5,2 km à vol d’oiseau pour 3 (départ réel non situé, règle 25) ; 14 noms sur 54 non placés (règle 4). Cause non établie (règle 20)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_10.jpg",
@@ -3863,9 +3875,9 @@
        "label": "Chambéry",
        "km": 147,
        "kind": "ville",
-       "note": "273 m imprimés ; colonne mesurée 146,5 ; replacé au centre de Chambéry : le géocodage tombait à 9 km au nord (21/12/2026)",
-       "lat": 45.5646,
-       "lon": 5.9178,
+       "note": "273 m imprimés ; colonne mesurée 146,5 ; replacé au centre de Chambéry : le géocodage tombait à 9 km au nord (21/12/2026) ; point des éditions 1954-1965 : le précédent se routait en voiture (22/12/2026)",
+       "lat": 45.56627,
+       "lon": 5.92036,
        "how": "manual",
        "confidence": "ok"
       },
@@ -4033,10 +4045,10 @@
        "label": "Livet-et-Gavet",
        "km": 238,
        "kind": "ville",
-       "note": "pas d'altitude imprimée ; imprimé « LIVET-GAVET » ; km relu sur l'image (seconde lecture du 22/12/2026, 236 auparavant)",
-       "lat": 45.09746,
-       "lon": 5.93024,
-       "how": "commune-ign",
+       "note": "pas d'altitude imprimée ; imprimé « LIVET-GAVET » ; km relu sur l'image (seconde lecture du 22/12/2026, 236 auparavant) ; placé au village de Livet (OSM, 22/12/2026) : le point de la commune, 1,2 km plus au sud, allongeait le tronçon",
+       "lat": 45.10833,
+       "lon": 5.93387,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -4085,17 +4097,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 290.4,
+      "routed_km": 279.7,
       "profile_km": 261,
-      "delta_pct": 11.3,
+      "delta_pct": 7.2,
       "tolerance_pct": 5,
       "coverage_pct": 98,
-      "car_legs": 3,
+      "car_legs": 0,
       "legs": 31,
-      "suspect_legs": 3,
+      "suspect_legs": 2,
       "backtracks": 0,
-      "backtracks_uncertain": 3
-     }
+      "backtracks_uncertain": 2
+     },
+     "note": "Hors tolérance (+7,2 % à vélo, 279,7 km routés pour 261, contrôle du 22/12/2026 ; en voiture +18,4 %). Lausanne → Préverenges 8,1 km à vol d’oiseau pour 5 (départ réel non situé, règle 25) ; Albens → Aix-les-Bains 15,5 km routés pour 12 ; Montmélian → Les Mollettes 7,4 pour 4 ; 19 noms sur 52 non placés (règle 4). Cause non établie (règle 20)."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_11.jpg",
@@ -4839,9 +4852,9 @@
        "label": "La Napoule",
        "km": 59,
        "kind": "ville",
-       "note": "35 m imprimés ; replacé au port de La Napoule (Mandelieu-la-Napoule) : le géocodage tombait au centre de Mandelieu (21/12/2026)",
-       "lat": 43.5222,
-       "lon": 6.9446,
+       "note": "35 m imprimés ; replacé au port de La Napoule (Mandelieu-la-Napoule) : le géocodage tombait au centre de Mandelieu (21/12/2026) ; puis à la gare sur la route (OSM, 22/12/2026) : le port faisait un aller-retour de 1,2 km",
+       "lat": 43.52418,
+       "lon": 6.94149,
        "how": "manual",
        "confidence": "ok"
       },
@@ -4869,10 +4882,10 @@
        "label": "Anthéor",
        "km": 76,
        "kind": "lieu-dit",
-       "note": "14 m imprimés ; colonne mesurée 76,1",
-       "lat": 43.43156,
-       "lon": 6.88667,
-       "how": "nominatim",
+       "note": "14 m imprimés ; colonne mesurée 76,1 ; placé à la gare d'Anthéor-Cap-Roux (OSM, 22/12/2026) : le village, au-dessus de la route, faisait un aller-retour de 4,3 km",
+       "lat": 43.435,
+       "lon": 6.8921,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -5034,17 +5047,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 227.8,
+      "routed_km": 222.1,
       "profile_km": 208,
-      "delta_pct": 9.5,
+      "delta_pct": 6.8,
       "tolerance_pct": 5,
       "coverage_pct": 97,
-      "car_legs": 2,
-      "legs": 24,
-      "suspect_legs": 3,
-      "backtracks": 2,
+      "car_legs": 0,
+      "legs": 25,
+      "suspect_legs": 2,
+      "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+6,8 % à vélo, 222,1 km routés pour 208, contrôle du 22/12/2026 ; en voiture +8,9 %). Flassans-sur-Issole → Brignoles 18,8 km routés pour 14 ; Vidauban → Le Luc 11,7 km à vol d’oiseau pour 10 ; Nice → Cros-de-Cagnes 9,1 pour 8. Cause non établie (règle 20)."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_14.jpg",
@@ -5289,12 +5303,12 @@
       }
      ],
      "route_check": {
-      "routed_km": 176.6,
+      "routed_km": 175.5,
       "profile_km": 170,
-      "delta_pct": 3.9,
+      "delta_pct": 3.2,
       "tolerance_pct": 5,
       "coverage_pct": 96,
-      "car_legs": 1,
+      "car_legs": 0,
       "legs": 19,
       "suspect_legs": 0,
       "backtracks": 0,
@@ -5625,17 +5639,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 246.7,
+      "routed_km": 245.5,
       "profile_km": 226,
-      "delta_pct": 9.2,
+      "delta_pct": 8.6,
       "tolerance_pct": 5,
       "coverage_pct": 89,
-      "car_legs": 2,
+      "car_legs": 0,
       "legs": 25,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+8,6 % à vélo, 245,5 km routés pour 226, contrôle du 22/12/2026 ; en voiture +17,2 %). Mas de la Garrigue → Perpignan 12,8 km routés pour 10 ; Lunel-Viel → Saint-Brès 5,1 km à vol d’oiseau pour 4 ; 7 noms sur 34 non placés (règle 4). Cause non établie (règle 20)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_16.jpg",
@@ -5947,17 +5962,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 199.2,
+      "routed_km": 199,
       "profile_km": 189,
-      "delta_pct": 5.4,
+      "delta_pct": 5.3,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+5,3 % à vélo, 199 km routés pour 189, contrôle du 22/12/2026 ; en voiture +10,2 %). Perpignan → Cases-de-Pène 12,7 km à vol d’oiseau pour 11 (départ réel non situé, règle 25) ; Pamiers → Bonnac 6,8 km routés pour 5 ; Mirepoix → Besset 3,2 km à vol d’oiseau pour 2. Cause non établie (règle 20)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_17.jpg",
@@ -6346,14 +6362,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 195.2,
+      "routed_km": 194.9,
       "profile_km": 188,
-      "delta_pct": 3.8,
+      "delta_pct": 3.7,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 31,
-      "suspect_legs": 1,
+      "legs": 32,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -6894,7 +6910,8 @@
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Étape dans la tolérance. Lignes droites plus longues que le profil (règle 11) : Astis → Boueilh-Boueilho-Lasque 11,3 km à vol d’oiseau pour 10, Aire-sur-l’Adour → Saint-Gein 15,3 pour 14 ; points au centre de commune. Mairie non essayée ; cause non établie (règle 20)."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_20.jpg",
@@ -7233,7 +7250,8 @@
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Étape dans la tolérance. Ligne droite plus longue que le profil (règle 11) : Périgueux → Antonne-et-Trigonant 9,6 km à vol d’oiseau pour 8 ; points au centre de commune. Mairie non essayée ; cause non établie (règle 20)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_21.jpg",
@@ -7570,17 +7588,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 232.8,
+      "routed_km": 226,
       "profile_km": 242,
-      "delta_pct": -3.8,
+      "delta_pct": -6.6,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 1,
-      "legs": 23,
-      "suspect_legs": 2,
+      "legs": 24,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (−6,6 % à vélo, 226 km routés pour 242, contrôle du 22/12/2026 ; en voiture −6,0 %). Un tronçon en voiture inévitable : BRouter refuse la route du puy de Dôme (La Baraque → sommet, HTTP 400, profil vélo), comme sur les autres éditions arrivant au sommet ; La Bourboule → Le Mont-Dore, 6,5 km routés pour 12 au profil, et La Baraque → sommet plus court que le profil ; 10 noms sur 36 non placés (règle 4). Cause non établie au-delà."
     },
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_22.jpg",
@@ -7723,7 +7742,8 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Profil illisible à la résolution de la source (468 px pour 354 km) : seuls le départ et l’arrivée sont transcrits, l’étape n’est pas contrôlable."
     }
    }
   },

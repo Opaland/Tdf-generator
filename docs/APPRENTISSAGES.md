@@ -246,6 +246,15 @@ entrée : on la marque « absorbée par … ».
     du workflow. Conduite : au plus 7 étapes par lancement à 5 $, et un
     lancement de plus seulement quand la file n'a plus rien en attente.
 
+37. **Une transcription d'une seule lecture n'est pas une transcription**
+    (22/12/2026). Les 23 profils de 1952 avaient été lus seul, sans agent
+    ni double lecture (budget d'API clos). La seconde lecture par trois
+    agents, vérifiée sur l'image, a repris plusieurs dizaines de km (la fin
+    de 1952/9 décalée de 2 à 3 km, des km dits « illisibles » bien lisibles)
+    et plusieurs noms (Anéran lu « Averan », Saignes lu « Saulzet »).
+    La double lecture de l'API est une option ; la seconde lecture par un
+    agent ne l'est pas : la faire avant le premier géocodage.
+
 ## Enchaînement de la routine
 
 16. **Un audit persona trouve presque toujours quelque chose** (07–09/11).
