@@ -255,6 +255,15 @@ entrée : on la marque « absorbée par … ».
     La double lecture de l'API est une option ; la seconde lecture par un
     agent ne l'est pas : la faire avant le premier géocodage.
 
+38. **Une cause écrite doit porter sur un tronçon que le contrôle mesure**
+    (22/12/2026). Les notes de huit étapes de 1952 expliquaient l'écart par
+    le premier tronçon (« départ réel non situé »), que
+    `check-itineraries.js` écarte pourtant du total (point du km 0). Et 26
+    noms restaient « non placés, km approché » alors que la seconde lecture
+    avait lu leur km. Conduite : avant d'écrire une cause, vérifier dans le
+    code ce que le chiffre mesure ; après une relecture, repasser sur tous
+    les motifs de non-placement qu'elle rend caducs.
+
 ## Enchaînement de la routine
 
 16. **Un audit persona trouve presque toujours quelque chose** (07–09/11).

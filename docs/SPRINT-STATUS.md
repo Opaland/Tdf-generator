@@ -423,6 +423,17 @@ et côtes traversées avec leur kilomètre.
       notés). Audit Mireille et fusion laissés à la conversation
       principale. Aucune dépense d'API. Édition prévue demain : 1952,
       tentative 2/10.
+    - État au 22/12 : **1952, tentative 2/10, non verte**. Seconde lecture des 23
+      profils par trois agents, vérifiée sur l'image ; 784 points,
+      639 placés. Contrôle BRouter public : 8 étapes dans la
+      tolérance, 14 hors tolérance (cause ou « non établie » notée,
+      comparaison en voiture), la 23 non contrôlable (profil illisible) ;
+      un seul tronçon en voiture (montée du puy de Dôme, refusée par
+      BRouter). Audit Mireille : Ascq (aussi 1963/4), Parc des Princes,
+      Chaux, 26 noms regéocodés et notes citant le tronçon du km 0
+      corrigés. Les étapes hors tolérance restent ouvertes (#881) : règle 13,
+      l'écart s'affiche. Aucune dépense d'API. Édition prévue demain :
+      1952, tentative 3/10.
     - État au 17/12 : **1953, tentative 1/10, verte si la PR fusionne**.
       22 profils transcrits par trois agents, double lecture de Claude
       (5,67 $, #759), désaccords tranchés sur l'image ; 686 points, dont
@@ -2443,6 +2454,10 @@ et côtes traversées avec leur kilomètre.
   les 12 étapes hors tolérance, les 17 replis voiture, les allers-retours
   et les 23 lignes droites (km relus au zoom, ou non placés par la
   règle 4), puis l'audit Mireille.
+  Tentative 2/10 (22/12) : seconde lecture, géocodage, contrôle et audit
+  Mireille faits (639 points placés sur 784, 8 étapes dans la
+  tolérance). Les 14 étapes hors tolérance gardent leur écart affiché
+  et leur note (#881).
 - [x] Édition 1953 (routine quotidienne du 17/12/2026, tentative 1/10, finie le jour même, #875) :
   aucune étape de 1953 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1953/53_<n>.jpg`) ; 22 fichiers, md5

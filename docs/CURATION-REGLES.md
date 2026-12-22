@@ -227,6 +227,9 @@ dans la même PR que son correctif.
     une étape hors tolérance après correction reste hors tolérance, avec
     sa cause dans la note d'étape. BRouter renvoie parfois 403 : les
     tronçons routés en voiture sont remesurés plus tard, jamais cachés.
+    **Le tronçon qui part du km 0 n'est pas mesuré** (`routablePoints` écarte
+    le point du km 0) : il n'explique aucun écart et ne se cite pas comme
+    cause (1952, notes reprises à l'audit du 22/12/2026).
 
 ## Vérifier un point placé
 
