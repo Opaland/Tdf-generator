@@ -19,6 +19,12 @@ dans la même PR que son correctif.
    l'image réellement lue (même md5) : en 1981, les étapes 13 à 22 citaient
    l'image de l'étape précédente, ce qu'aucun contrôle ne voyait (audit
    Mireille).
+   **Agrandir la colonne sur toute la hauteur, nom, trait et km
+   ensemble** (interpolation bicubique, ×10) : sur les profils de 1952
+   (468 px de large), des km jugés « illisibles » sur des découpes par
+   tiers s'y lisaient, et l'échelle mal calée avait décalé de 2 à 3 km
+   toute la fin de 1952/9. Calculer l'échelle sur deux graduations
+   éloignées et la vérifier sur la dernière avant de mesurer une colonne.
 2. **Deux rangées de chiffres : graduations et km des points.** La rangée
    des graduations rondes (10, 20, 30…) n'est pas celle des points. Lire
    une graduation pour un point décale le km d'un cran — une trentaine de
@@ -64,7 +70,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1953** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026, 1954 le 16/12/2026, 1953 le 17/12/2026) : sur les 506 km imprimés de
+   non placé. **La série commence en 1952** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026, 1954 le 16/12/2026, 1953 le 17/12/2026, 1952 le 21/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -99,8 +105,11 @@ dans la même PR que son correctif.
    illisible, n'en prend aucune) ; en 1953, 4 sur 469, quatre arrivées posées sur la
    dernière graduation (Caen, Cauterets, Saint-Étienne, Montluçon), et 57 multiples
    de 5 (17/12/2026 ; les étapes 8 et 22, dont la rangée des km est illisible, et les
-   km 164 à 220 de l'étape 3 n'en prennent aucune) — le motif est le même, la règle
-   s'y applique (la série commence donc en 1953). **Sauf sur un profil qui n'imprime aucun km sous ses
+   km 164 à 220 de l'étape 3 n'en prennent aucune) ; en 1952, 11 sur 576, deux
+   arrivées posées sur la dernière graduation (Nancy, Toulouse) et neuf lectures dont la
+   colonne tombe sur la graduation (le point y est donc le même), et 54 multiples de 5
+   (21/12/2026 ; l'étape 23, Vichy → Paris, illisible à 1,3 px/km, n'en prend aucune)
+   — le motif est le même, la règle s'y applique (la série commence donc en 1952). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958, du circuit de Rouen-les-Essarts en 1956) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
@@ -218,6 +227,9 @@ dans la même PR que son correctif.
     une étape hors tolérance après correction reste hors tolérance, avec
     sa cause dans la note d'étape. BRouter renvoie parfois 403 : les
     tronçons routés en voiture sont remesurés plus tard, jamais cachés.
+    **Le tronçon qui part du km 0 n'est pas mesuré** (`routablePoints` écarte
+    le point du km 0) : il n'explique aucun écart et ne se cite pas comme
+    cause (1952, notes reprises à l'audit du 22/12/2026).
 
 ## Vérifier un point placé
 
