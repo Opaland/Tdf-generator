@@ -264,6 +264,14 @@ entrée : on la marque « absorbée par … ».
     code ce que le chiffre mesure ; après une relecture, repasser sur tous
     les motifs de non-placement qu'elle rend caducs.
 
+39. **Un point trouvé par recherche bornée se confirme par la route avant
+    d'être gardé** (23/12/2026). Sur douze points de 1952 placés parce que
+    la ligne droite tenait dans les km, trois se sont révélés faux au
+    routage (un aller-retour à la Croisière, 9,8 km de route pour 17
+    imprimés à Saignes, 6,2 pour 10 au carrefour D 35 × N 147). La ligne
+    droite n'est qu'un plafond : lancer `check-itineraries --legs` et lire
+    les tronçons trop courts autant que les trop longs.
+
 ## Enchaînement de la routine
 
 16. **Un audit persona trouve presque toujours quelque chose** (07–09/11).
