@@ -30,6 +30,12 @@ const FICHIERS = [
     cles: { racine: ['source', 'lu', 'decennies', 'pays', 'total', 'equipes', 'ambigues', 'exclues', 'recoupement'] },
   },
   {
+    nom: 'departements.json', motif: /^departements\.json$/,
+    role: 'Carte des départements : années où chacun a accueilli un départ ou une arrivée, et années où un itinéraire transcrit le traverse. Contours IGN ADMIN EXPRESS (Licence Ouverte 2.0), villes Wikipédia (CC BY-SA).',
+    champs: '`{ source: { titre, couche, url, licence, lu, traitement }, dessin: { largeur, hauteur }, editions: [année], detaillees: [année], partielles: [année], villes_hors_departement, villes_sans_position, lieux_douteux, departements: [{ code, nom, chemin, villes: [année], traverse: [année] }] }` — `editions` : éditions masculines disputées ; `detaillees` : celles dont l’itinéraire est transcrit, seules comptées dans `traverse` (une édition absente, partielle (`partielles`) ou un lieu non imprimé n’est pas une absence de passage) ; `lieux_douteux` et `villes_sans_position` : venues non comptées faute de point sûr ; `chemin` : tracé SVG de la métropole, null outre-mer ; les deux comptes ne s’additionnent pas.',
+    cles: { racine: ['source', 'dessin', 'editions', 'detaillees', 'partielles', 'villes_hors_departement', 'villes_sans_position', 'lieux_douteux', 'departements'] },
+  },
+  {
     nom: 'premieres.json', motif: /^premieres\.json$/,
     role: 'Frise des « premières fois » du Tour, chacune avec la source lue qui l’affirme (texte rédigé par ÉtapeForge).',
     champs: '`{ entrees: [{ id, annee, etape, titre, texte, source, lu, liens: [{ libelle, href }] }] }` — `source` : URL https de la source lue (Wikipédia surtout), `lu` : date de lecture ; `etape` : clé d’étape ou null ; `liens` : pages du site qui existent (édition curée, étape transcrite, fiche de col).',

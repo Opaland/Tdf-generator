@@ -174,6 +174,7 @@ const EF = {
     else if (p === 'api/passages') file = 'data/passages.json';
     else if (p === 'api/cols-history') file = 'data/cols-history.json';
     else if (p === 'api/victoires-pays') file = 'data/victoires-pays.json';
+    else if (p === 'api/departements') file = 'data/departements.json';
     else if (p === 'api/premieres') file = 'data/premieres.json';
     else if (p === 'api/toit') file = 'data/toit.json';
     else if (p === 'api/villes-etapes') file = 'data/villes-etapes.json';

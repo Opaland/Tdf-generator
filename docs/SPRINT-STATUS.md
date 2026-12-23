@@ -5542,7 +5542,19 @@ Sprint 44-B, vues d'ensemble :
 
 Sprint 44-C, cartes et réutilisation :
 - [ ] 44.9 Carte des départements réglable dans le temps (issue #769 ;
-  licence des contours vérifiée avant usage).
+  licence des contours vérifiée avant usage : ADMIN EXPRESS COG CARTO
+  de l'IGN, Licence Ouverte 2.0, notice et texte lus le 23/12).
+  Critères : `scripts/contours-departements.js` (réseau, lancé à la main)
+  écrit `pipeline/data/departements_contours.json` (101 départements,
+  simplifiés à ≈ 30 m, ≤ 5 Mo, source et date dans le fichier) ;
+  `pipeline/departementsTour.js` compte sans réseau deux couches jamais
+  additionnées — « ville-étape » (toutes les éditions masculines) et
+  « traversé » (éditions détaillées seulement) — ; `data/departements.json`
+  ≤ 250 Ko ; page `departements.html` : carte SVG de métropole, période
+  réglable, choix de la couche, légende en texte, tableau équivalent, nombre
+  d'éditions détaillées sur la période toujours écrit (une édition non
+  détaillée n'est pas une absence), attribution IGN ; tests sur des cas
+  synthétiques et les données réelles ; captures 1280 et 375 px.
 - [ ] 44.10 Carte cumulée de toutes les éditions (issue #772).
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
 - [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
@@ -5644,7 +5656,7 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   en https (`X-Forwarded-Proto` non vérifié, et non lu sans `trust proxy`) ;
   test qui fige ce cas.
 
-- [ ] 45.9 Refus passager de BRouter retenté (issue #895, surveillance rouge
+- [x] 45.9 (PR #896, surveillance verte le 23/12) Refus passager de BRouter retenté (issue #895, surveillance rouge
   du 23/12). Critères : un 400 dont le corps dit « thread-priority-watchdog »
   est retenté (même recul que 429/5xx), par le routage et par la sonde de
   diagnostic ; tout autre 400 échoue au premier essai ; le message d'erreur
