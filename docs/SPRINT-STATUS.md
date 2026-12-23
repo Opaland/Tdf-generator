@@ -434,6 +434,15 @@ et côtes traversées avec leur kilomètre.
       corrigés. Les étapes hors tolérance restent ouvertes (#881) : règle 13,
       l'écart s'affiche. Aucune dépense d'API. Édition prévue demain :
       1952, tentative 3/10.
+    - État au 23/12 : **1952, tentative 3/10, verte si la PR fusionne**.
+      Carrefours numérotés au croisement des routes, recherche bornée des
+      non placés, second audit Mireille nom par nom des 19 profils non
+      rouverts (4 écarts bloquants corrigés : Boueilho, Pont d'Aspach,
+      Penthaz, col de Caire ; 4 points retrouvés ; cotes reprises).
+      784 points, 649 placés ; 9 étapes dans la tolérance, 13
+      hors tolérance avec leur note (règle 13), la 23 non contrôlable ;
+      un tronçon en voiture (puy de Dôme). Restes non bloquants en issue.
+      Aucune dépense d'API. Édition prévue demain : 1951, tentative 1/10.
     - État au 17/12 : **1953, tentative 1/10, verte si la PR fusionne**.
       22 profils transcrits par trois agents, double lecture de Claude
       (5,67 $, #759), désaccords tranchés sur l'image ; 686 points, dont
@@ -2430,7 +2439,7 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
-- [ ] Édition 1952 (routine quotidienne du 21/12/2026, tentative 1/10) :
+- [x] Édition 1952 (routine quotidienne du 21/12/2026, tentative 1/10) :
   aucune étape de 1952 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1952/52_<n>.jpg`) ; 23 fichiers, md5
   distincts ; `52_n` = étape n (1 à 23, aucune demi-étape). Images de
@@ -2458,6 +2467,11 @@ et côtes traversées avec leur kilomètre.
   Mireille faits (639 points placés sur 784, 8 étapes dans la
   tolérance). Les 14 étapes hors tolérance gardent leur écart affiché
   et leur note (#881).
+  Tentative 3/10 (23/12), critères : carrefours numérotés cherchés au
+  croisement des routes (BD TOPO, règle 21) ; allers-retours incertains de
+  8, 10 et 12 traités ; Le Châble tranché ; non placés hors règle 4
+  recherchés (recherche bornée) ; audit Mireille des profils non rouverts
+  à la tentative 2 ; verte si aucun écart bloquant ne reste. Faits le 23/12 (649 points sur 784, 9 étapes dans la tolérance).
 - [x] Édition 1953 (routine quotidienne du 17/12/2026, tentative 1/10, finie le jour même, #875) :
   aucune étape de 1953 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1953/53_<n>.jpg`) ; 22 fichiers, md5
