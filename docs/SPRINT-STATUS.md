@@ -5541,7 +5541,7 @@ Sprint 44-B, vues d'ensemble :
   seulement à la racine du domaine).
 
 Sprint 44-C, cartes et réutilisation :
-- [ ] 44.9 Carte des départements réglable dans le temps (issue #769 ;
+- [x] 44.9 (PR #897) Carte des départements réglable dans le temps (issue #769 ;
   licence des contours vérifiée avant usage : ADMIN EXPRESS COG CARTO
   de l'IGN, Licence Ouverte 2.0, notice et texte lus le 23/12).
   Critères : `scripts/contours-departements.js` (réseau, lancé à la main)
