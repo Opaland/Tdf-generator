@@ -66,7 +66,7 @@ const EFDepartements = {
 
   sourceHtml(v) {
     const s = v.source;
-    return `Contours : <a href="${EFDepartements.esc(s.url)}">${EFDepartements.esc(s.titre)}</a>, ${EFDepartements.esc(s.licence)}, simplifiés (un point à quelques dizaines de mètres d’une limite peut être compté chez le voisin). `
+    return `Contours : <a href="${EFDepartements.esc(s.url)}">${EFDepartements.esc(s.titre)}</a>, ${EFDepartements.esc(s.licence)}, simplifiés (un lieu de côte, de pont ou de col frontière à moins de 300 m hors des contours est compté au département voisin). `
       + `Villes-étapes : Wikipédia (CC BY-SA) ; ${EFDepartements.pluriel(v.lieux_douteux || 0, 'lieu au point incertain', 'lieux au point incertain')} et ${EFDepartements.pluriel(v.villes_sans_position, 'ville sans position', 'villes sans position')} ne sont pas comptés. ` + 'Traversées : itinéraires transcrits des profils. Le Tour Femmes n’est pas compté.';
   },
 };

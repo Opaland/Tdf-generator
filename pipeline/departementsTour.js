@@ -24,6 +24,9 @@ const TOLERANCE_DESSIN = 0.01;
 /** Un point hors de tout contour mais à moins de cette distance (km) d'une
  * limite est rattaché au département voisin (ponts, plages, jetées). */
 const BORD_KM = 0.3;
+/** Lieux étrangers à moins de BORD_KM de la France : jamais rattachés (Monaco
+ * comptait six éditions aux Alpes-Maritimes, revue de fin de routine). */
+const ETRANGERS = /^(Monaco\b|Pas[ -]de[ -]la[ -]Case|Schengen|Monniaz|Veyrier|Claviere|Wervik|Endarlaza|Lac d'Émosson)/;
 
 /** Distance (km) d'un point au contour le plus proche. */
 function distanceBord(dep, lon, lat) {
@@ -111,10 +114,11 @@ function construire({ contours, villes, passages, editions, partielles = [], sou
   let horsDepartement = 0;
   let sansPosition = 0;
   const marge = 0.01;
-  const departementDe = (lat, lon) => {
+  const departementDe = (lat, lon, nom) => {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
     const dedans = deps.find((d) => contient(d, lon, lat));
     if (dedans) return dedans;
+    if (ETRANGERS.test(nom || '')) return null;
     let best = null;
     let min = BORD_KM;
     for (const d of deps) {
@@ -129,13 +133,13 @@ function construire({ contours, villes, passages, editions, partielles = [], sou
     const annees = v.etapes.filter((e) => !e.femmes).map((e) => e.annee);
     if (!annees.length) continue;
     if (!Number.isFinite(v.lat) || !Number.isFinite(v.lon)) { sansPosition++; continue; }
-    const d = departementDe(v.lat, v.lon);
+    const d = departementDe(v.lat, v.lon, v.nom);
     if (!d) { horsDepartement++; continue; }
     for (const a of annees) couches.get(d.code).villes.add(a);
   }
   const detaillees = new Set();
-  for (const [, lat, lon, , occ] of passages.places) {
-    const d = departementDe(lat, lon);
+  for (const [nom, lat, lon, , occ] of passages.places) {
+    const d = departementDe(lat, lon, nom);
     for (const [annee] of occ) {
       const a = Number(annee);
       // Tour Femmes (« 2022-femmes ») hors de cette carte.

@@ -89,6 +89,14 @@ test('un point juste hors d\'un contour est rattaché au voisin, pas un point lo
   assert.deepStrictEqual(v.departements.find((d) => d.code === '02').traverse, [1903, 1904]);
 });
 
+test('Monaco, à 230 m des Alpes-Maritimes, n’y est pas compté', () => {
+  const v = construire({ contours: require('../pipeline/data/departements_contours.json').departements,
+    editions: [1903], passages: { places: [['Monaco', 43.73742, 7.42081, 'ville', [[1903, '1', 0, 1]]]] },
+    villes: [{ nom: 'Monaco', lat: 43.73742, lon: 7.42081, etapes: [{ annee: 1903 }] }] });
+  const alpes = v.departements.find((d) => d.code === '06');
+  assert.deepStrictEqual([alpes.villes, alpes.traverse], [[], []]);
+});
+
 test('lieux réels près d\'une limite ou d\'une côte : dans leur département', () => {
   const contoursReels = require('../pipeline/data/departements_contours.json').departements;
   const lieux = require('../pipeline/editionPages').passagesIndex().places;
