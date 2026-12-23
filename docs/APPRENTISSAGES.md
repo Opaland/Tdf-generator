@@ -272,6 +272,14 @@ entrée : on la marque « absorbée par … ».
     droite n'est qu'un plafond : lancer `check-itineraries --legs` et lire
     les tronçons trop courts autant que les trop longs.
 
+40. **Une géométrie simplifiée pour dessiner ne sert pas à compter**
+    (23/12/2026, #769). La carte des départements affectait les lieux avec
+    des contours allégés à ≈ 300 m, et mon seul test réel regardait Paris
+    comme ville-étape : le Parc des Princes tombait dans les Hauts-de-Seine,
+    et Évian, Martigues ou le Cap d'Agde perdaient des années. La relecture
+    adverse l'a mesuré. Contours fins pour compter, grossiers pour dessiner,
+    et un test sur des lieux réels proches d'une limite ou d'une côte.
+
 ## Enchaînement de la routine
 
 16. **Un audit persona trouve presque toujours quelque chose** (07–09/11).

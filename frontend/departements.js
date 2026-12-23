@@ -30,8 +30,10 @@ const EFDepartements = {
     const disputees = v.editions.filter((x) => x >= de && x <= a).length;
     if (couche === 'villes') return `${EFDepartements.pluriel(disputees, 'édition disputée', 'éditions disputées')} de ${de} à ${a}.`;
     const det = v.detaillees.filter((x) => x >= de && x <= a).length;
-    return `${EFDepartements.pluriel(det, 'édition détaillée', 'éditions détaillées')} sur ${EFDepartements.pluriel(disputees, 'disputée', 'disputées')} de ${de} à ${a} : `
-      + 'un département sans passage relevé a pu être traversé par une édition qui ne l’est pas encore.';
+    const part = (v.partielles || []).filter((x) => x >= de && x <= a).length;
+    return `${EFDepartements.pluriel(det, 'édition détaillée', 'éditions détaillées')} sur ${EFDepartements.pluriel(disputees, 'disputée', 'disputées')} de ${de} à ${a}`
+      + `${part ? `, dont ${part} en partie seulement` : ''}. Seuls les lieux imprimés sur les profils et situés sur la carte comptent : `
+      + 'un département sans passage relevé a pu être traversé entre deux de ces lieux, ou par une étape non transcrite.';
   },
 
   svg(v, lignes, couche) {
@@ -64,8 +66,8 @@ const EFDepartements = {
 
   sourceHtml(v) {
     const s = v.source;
-    return `Contours : <a href="${EFDepartements.esc(s.url)}">${EFDepartements.esc(s.titre)}</a>, ${EFDepartements.esc(s.licence)}, simplifiés (un point à quelques centaines de mètres d’une limite peut être compté chez le voisin). `
-      + 'Villes-étapes : Wikipédia (CC BY-SA). Traversées : itinéraires transcrits des profils. Le Tour Femmes n’est pas compté.';
+    return `Contours : <a href="${EFDepartements.esc(s.url)}">${EFDepartements.esc(s.titre)}</a>, ${EFDepartements.esc(s.licence)}, simplifiés (un point à quelques dizaines de mètres d’une limite peut être compté chez le voisin). `
+      + `Villes-étapes : Wikipédia (CC BY-SA) ; ${EFDepartements.pluriel(v.lieux_douteux || 0, 'lieu au point incertain', 'lieux au point incertain')} et ${EFDepartements.pluriel(v.villes_sans_position, 'ville sans position', 'villes sans position')} ne sont pas comptés. ` + 'Traversées : itinéraires transcrits des profils. Le Tour Femmes n’est pas compté.';
   },
 };
 

@@ -1,44 +1,24 @@
 'use strict';
 // Contours des départements (story 44.9, issue #769) : lit la couche WFS
-// ADMINEXPRESS-COG-CARTO-PE de la Géoplateforme (IGN, Licence Ouverte 2.0),
+// ADMINEXPRESS-COG-CARTO de la Géoplateforme (IGN, Licence Ouverte 2.0),
 // simplifie et écrit pipeline/data/departements_contours.json. Réseau, lancé
 // à la main : node scripts/contours-departements.js [fichier-geojson-local]
 
 const fs = require('fs');
 const path = require('path');
+const { simplifie } = require('../pipeline/geometrie');
 
 const SORTIE = path.join(__dirname, '..', 'pipeline', 'data', 'departements_contours.json');
-const COUCHE = 'ADMINEXPRESS-COG-CARTO-PE.2026:departement';
+// Couche « CARTO », pas « CARTO PE » (petite échelle) : celle-ci, simplifiée,
+// sortait Martigues, Calvi et le pont d'Oléron de tout département, et plaçait
+// le Parc des Princes hors de Paris (relecture adverse de la story 44.9).
+const COUCHE = 'ADMINEXPRESS-COG-CARTO.LATEST:departement';
 const URL_WFS = 'https://data.geopf.fr/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature'
   + `&TYPENAMES=${COUCHE}&OUTPUTFORMAT=application/json&SRSNAME=CRS:84`;
-/** Tolérance de simplification, en degrés (≈ 300 m). */
-const TOLERANCE = 0.003;
+/** Tolérance de simplification pour le comptage, en degrés (≈ 30 m). */
+const TOLERANCE = 0.0004;
 /** Îlots sous cette surface (degrés²) écartés, sauf l'anneau principal. */
-const AIRE_MIN = 0.0004;
-
-/** Douglas-Peucker sur une suite de [lon, lat]. */
-function simplifie(points, tol) {
-  if (points.length < 3) return points;
-  const garde = new Uint8Array(points.length);
-  garde[0] = garde[points.length - 1] = 1;
-  const pile = [[0, points.length - 1]];
-  while (pile.length) {
-    const [a, b] = pile.pop();
-    const [ax, ay] = points[a];
-    const dx = points[b][0] - ax;
-    const dy = points[b][1] - ay;
-    const n2 = dx * dx + dy * dy;
-    let max = 0;
-    let k = -1;
-    for (let i = a + 1; i < b; i++) {
-      const t = n2 ? Math.max(0, Math.min(1, ((points[i][0] - ax) * dx + (points[i][1] - ay) * dy) / n2)) : 0;
-      const d = Math.hypot(points[i][0] - ax - t * dx, points[i][1] - ay - t * dy);
-      if (d > max) { max = d; k = i; }
-    }
-    if (max > tol) { garde[k] = 1; pile.push([a, k], [k, b]); }
-  }
-  return points.filter((_, i) => garde[i]);
-}
+const AIRE_MIN = 0.00005;
 
 function aire(anneau) {
   let s = 0;
@@ -61,7 +41,7 @@ async function main() {
   if (local) geo = JSON.parse(fs.readFileSync(local, 'utf8'));
   else {
     const { httpJson } = require('../pipeline/http');
-    geo = await httpJson(URL_WFS, { timeoutMs: 60000 });
+    geo = await httpJson(URL_WFS, { timeoutMs: 180000 });
   }
   const departements = geo.features.map((f) => ({
     code: f.properties.code_insee,
@@ -71,7 +51,7 @@ async function main() {
   if (departements.length !== 101) throw new Error(`101 départements attendus, ${departements.length} lus`);
   const doc = {
     source: {
-      titre: 'IGN — ADMIN EXPRESS COG CARTO PE, édition 2026',
+      titre: 'IGN — ADMIN EXPRESS COG CARTO (dernière édition publiée à la date de lecture)',
       couche: COUCHE,
       url: 'https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe',
       licence: 'Licence Ouverte 2.0',
@@ -86,4 +66,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { simplifie, anneaux, TOLERANCE };
+module.exports = { anneaux, TOLERANCE };

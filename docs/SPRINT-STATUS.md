@@ -5542,11 +5542,11 @@ Sprint 44-B, vues d'ensemble :
 
 Sprint 44-C, cartes et réutilisation :
 - [ ] 44.9 Carte des départements réglable dans le temps (issue #769 ;
-  licence des contours vérifiée avant usage : ADMIN EXPRESS COG CARTO PE
-  2026 de l'IGN, Licence Ouverte 2.0, notice et texte lus le 23/12).
+  licence des contours vérifiée avant usage : ADMIN EXPRESS COG CARTO
+  de l'IGN, Licence Ouverte 2.0, notice et texte lus le 23/12).
   Critères : `scripts/contours-departements.js` (réseau, lancé à la main)
   écrit `pipeline/data/departements_contours.json` (101 départements,
-  simplifiés, ≤ 500 Ko, source et date dans le fichier) ;
+  simplifiés à ≈ 30 m, ≤ 5 Mo, source et date dans le fichier) ;
   `pipeline/departementsTour.js` compte sans réseau deux couches jamais
   additionnées — « ville-étape » (toutes les éditions masculines) et
   « traversé » (éditions détaillées seulement) — ; `data/departements.json`

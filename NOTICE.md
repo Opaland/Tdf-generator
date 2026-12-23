@@ -60,7 +60,7 @@ licence, distincte du code qui les traite.
   et Grand Départ de chaque édition, lus dans Wikidata (CC0) par
   `scripts/wikidata-chiffres.js` (issue #770).
 - **`pipeline/data/departements_contours.json`** : contours des 101
-  départements, © IGN, ADMIN EXPRESS COG CARTO PE édition 2026, Licence
+  départements, © IGN, ADMIN EXPRESS COG CARTO (dernière édition), Licence
   Ouverte 2.0, simplifiés par `scripts/contours-departements.js` (source et
   date de lecture dans le fichier et sur la page `departements.html`).
 - **`pipeline/data/victoires_pays.json`** : victoires d'étape par pays et par

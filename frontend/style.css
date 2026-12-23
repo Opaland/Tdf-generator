@@ -601,7 +601,9 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .dep-reglages fieldset label { display: block; min-height: 32px; }
 .dep-reglages select { min-height: 32px; }
 .dep-carte svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
-.dep-carte path { stroke: var(--texte2); stroke-width: 0.8; }
+.dep-carte path { stroke: var(--texte2); stroke-width: 1.4; }
+.dep-tableau th { cursor: auto; }
+.dep-tableau tbody th { background: none; }
 .dep-tableau { max-height: 24em; }
 .dep-cle { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--texte2); vertical-align: -2px; }
 .dep-cle.cran-0, .dep-carte .cran-0 { background: var(--carte); fill: var(--carte); }

@@ -9,13 +9,39 @@ const fs = require('fs');
 const path = require('path');
 const { villesEtapes } = require('./villesEtapes');
 const { passagesIndex } = require('./editionPages');
+const { simplifie } = require('./geometrie');
+const { decompte } = require('./textes');
 
 const CONTOURS = path.join(__dirname, 'data', 'departements_contours.json');
 const TOWNS = path.join(__dirname, 'data', 'stage_towns.json');
+const ITINERAIRES = path.join(__dirname, 'data', 'stage_itineraries.json');
 /** Largeur du dessin SVG de la métropole. */
 const LARGEUR = 1000;
 /** Parallèle moyen de la métropole, pour la projection. */
 const K = Math.cos((46.5 * Math.PI) / 180);
+/** Tolérance du dessin, en degrés : la carte n'a pas la finesse du comptage. */
+const TOLERANCE_DESSIN = 0.01;
+/** Un point hors de tout contour mais à moins de cette distance (km) d'une
+ * limite est rattaché au département voisin (ponts, plages, jetées). */
+const BORD_KM = 0.3;
+
+/** Distance (km) d'un point au contour le plus proche. */
+function distanceBord(dep, lon, lat) {
+  let min = Infinity;
+  for (const r of dep.anneaux) {
+    for (let i = 0; i + 1 < r.length; i++) {
+      const ax = (r[i][0] - lon) * 111.32 * K;
+      const ay = (r[i][1] - lat) * 111.32;
+      const dx = (r[i + 1][0] - r[i][0]) * 111.32 * K;
+      const dy = (r[i + 1][1] - r[i][1]) * 111.32;
+      const n2 = dx * dx + dy * dy;
+      const t = n2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / n2)) : 0;
+      const d = Math.hypot(ax + t * dx, ay + t * dy);
+      if (d < min) min = d;
+    }
+  }
+  return min;
+}
 
 function dansAnneau(lon, lat, r) {
   let dedans = false;
@@ -34,25 +60,34 @@ function contient(dep, lon, lat) {
   return dep.anneaux.reduce((dedans, r) => dedans !== dansAnneau(lon, lat, r), false);
 }
 
-function avecBoite(dep) {
-  const xs = dep.anneaux.flat().map((p) => p[0]);
-  const ys = dep.anneaux.flat().map((p) => p[1]);
-  return { ...dep, boite: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+/** [ouest, sud, est, nord] d'anneaux (sans étaler de grands tableaux). */
+function boiteDe(anneaux) {
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const r of anneaux) {
+    for (const [x, y] of r) {
+      if (x < b[0]) b[0] = x;
+      if (y < b[1]) b[1] = y;
+      if (x > b[2]) b[2] = x;
+      if (y > b[3]) b[3] = y;
+    }
+  }
+  return b;
 }
+
+const avecBoite = (dep) => ({ ...dep, boite: boiteDe(dep.anneaux) });
 
 /** Chemins SVG de la métropole : projection plane, points à l'unité près. */
 function dessin(departements) {
   const metro = departements.filter((d) => !d.code.startsWith('97'));
-  const pts = metro.flatMap((d) => d.anneaux.flat());
-  const ouest = Math.min(...pts.map((p) => p[0]));
-  const est = Math.max(...pts.map((p) => p[0]));
-  const nord = Math.max(...pts.map((p) => p[1]));
-  const sud = Math.min(...pts.map((p) => p[1]));
+  const [ouest, sud, est, nord] = boiteDe(metro.flatMap((d) => d.anneaux));
   const ech = LARGEUR / ((est - ouest) * K);
   const chemins = new Map();
   for (const d of metro) {
-    chemins.set(d.code, d.anneaux.map((r) => {
-      const proj = r.map(([x, y]) => [Math.round((x - ouest) * K * ech), Math.round((nord - y) * ech)]);
+    chemins.set(d.code, d.anneaux.map((r, i) => {
+      const fin = simplifie(r, TOLERANCE_DESSIN);
+      // Un îlot réduit à un trait n'est pas dessiné (l'anneau principal l'est).
+      if (i && fin.length < 4) return '';
+      const proj = (fin.length < 4 ? r : fin).map(([x, y]) => [Math.round((x - ouest) * K * ech), Math.round((nord - y) * ech)]);
       // Points confondus après arrondi retirés.
       const net = proj.filter((p, i) => !i || p[0] !== proj[i - 1][0] || p[1] !== proj[i - 1][1]);
       return net.length < 3 ? '' : `M${net.map((p) => p.join(' ')).join('L')}Z`;
@@ -67,20 +102,35 @@ function dessin(departements) {
  * @param {object[]} opts.villes villes de villesEtapes() (lat, lon, etapes)
  * @param {object} opts.passages index de passagesIndex()
  * @param {number[]} opts.editions années des éditions masculines disputées
+ * @param {number[]} [opts.partielles] années détaillées en partie seulement
  * @param {object} [opts.source] origine des contours
  */
-function construire({ contours, villes, passages, editions, source = null }) {
+function construire({ contours, villes, passages, editions, partielles = [], source = null }) {
   const deps = contours.map(avecBoite);
   const couches = new Map(deps.map((d) => [d.code, { villes: new Set(), traverse: new Set() }]));
   let horsDepartement = 0;
+  let sansPosition = 0;
+  const marge = 0.01;
   const departementDe = (lat, lon) => {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-    return deps.find((d) => contient(d, lon, lat)) || null;
+    const dedans = deps.find((d) => contient(d, lon, lat));
+    if (dedans) return dedans;
+    let best = null;
+    let min = BORD_KM;
+    for (const d of deps) {
+      const [o, s, e, n] = d.boite;
+      if (lon < o - marge || lon > e + marge || lat < s - marge || lat > n + marge) continue;
+      const km = distanceBord(d, lon, lat);
+      if (km <= min) { min = km; best = d; }
+    }
+    return best;
   };
   for (const v of villes) {
-    const d = departementDe(v.lat, v.lon);
     const annees = v.etapes.filter((e) => !e.femmes).map((e) => e.annee);
-    if (!d) { horsDepartement += annees.length ? 1 : 0; continue; }
+    if (!annees.length) continue;
+    if (!Number.isFinite(v.lat) || !Number.isFinite(v.lon)) { sansPosition++; continue; }
+    const d = departementDe(v.lat, v.lon);
+    if (!d) { horsDepartement++; continue; }
     for (const a of annees) couches.get(d.code).villes.add(a);
   }
   const detaillees = new Set();
@@ -101,7 +151,9 @@ function construire({ contours, villes, passages, editions, source = null }) {
     dessin: { largeur, hauteur },
     editions: [...editions].sort((a, b) => a - b),
     detaillees: tri(detaillees),
+    partielles: tri(partielles.filter((a) => detaillees.has(a))),
     villes_hors_departement: horsDepartement,
+    villes_sans_position: sansPosition,
     departements: deps.map((d) => ({
       code: d.code,
       nom: d.nom,
@@ -115,7 +167,7 @@ function construire({ contours, villes, passages, editions, source = null }) {
 let cache = null;
 /** Vue des données du dépôt, gardée tant que les fichiers ne changent pas. */
 function departementsTour() {
-  const empreinte = [CONTOURS, TOWNS, path.join(__dirname, 'data', 'stage_itineraries.json')].map((f) => {
+  const empreinte = [CONTOURS, TOWNS, ITINERAIRES].map((f) => {
     try { const st = fs.statSync(f); return `${st.mtimeMs}:${st.size}`; } catch { return '-'; }
   }).join('|');
   if (cache && cache.empreinte === empreinte) return cache.resultat;
@@ -124,8 +176,22 @@ function departementsTour() {
     const doc = JSON.parse(fs.readFileSync(CONTOURS, 'utf8'));
     const towns = JSON.parse(fs.readFileSync(TOWNS, 'utf8')).editions;
     const editions = Object.keys(towns).filter((k) => /^\d{4}$/.test(k) && towns[k].category !== 'femmes').map(Number);
-    resultat = construire({ contours: doc.departements, villes: villesEtapes().villes, passages: passagesIndex(), editions, source: doc.source });
-  } catch { resultat = null; }
+    const etapes = villesEtapes();
+    const passages = passagesIndex();
+    // Partielle : moins d'étapes transcrites qu'au programme, ou une étape
+    // marquée partielle.
+    const curees = JSON.parse(fs.readFileSync(ITINERAIRES, 'utf8')).editions;
+    const partielles = Object.keys(curees).filter((y) => /^\d{4}$/.test(y)).filter((y) => {
+      const d = decompte(y);
+      return !d.programme || d.transcrites < d.programme || Object.values(curees[y].stages || {}).some((s) => s.partial);
+    }).map(Number);
+    resultat = construire({ contours: doc.departements, villes: etapes.villes, passages, editions, partielles, source: doc.source });
+    // Venues écartées en amont (point incertain), dites sur la page.
+    resultat.lieux_douteux = etapes.compte.exclus_lieux;
+  } catch (e) {
+    console.warn(`[departements] ${e.message}`);
+    return null;
+  }
   cache = { empreinte, resultat };
   return resultat;
 }

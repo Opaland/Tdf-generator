@@ -767,4 +767,4 @@ function texteCourant(type, cle, doc = lireDoc(type)) {
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
-module.exports = { comparaisonFacts, verifierComparaison, requeteComparaison, SYSTEM_COMPARAISON, comparaison, editionPrecedente, cleLieu, communes, communesEligibles, communeFacts, communesAvecTexte, requeteCommune, verifierCommune, SYSTEM_COMMUNE, EDITIONS_MIN_COMMUNE, TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };
+module.exports = { decompte, comparaisonFacts, verifierComparaison, requeteComparaison, SYSTEM_COMPARAISON, comparaison, editionPrecedente, cleLieu, communes, communesEligibles, communeFacts, communesAvecTexte, requeteCommune, verifierCommune, SYSTEM_COMMUNE, EDITIONS_MIN_COMMUNE, TYPES, FICHIERS, SYSTEM_EDITION, SYSTEM_COL, PASSAGES_MIN_COL, editionFacts, colFacts, colsEligibles, requeteCol, verifierCol, requeteEdition, verifier, corpus, lireDoc, etat, texteCourant };

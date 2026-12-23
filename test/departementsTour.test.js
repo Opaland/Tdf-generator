@@ -11,7 +11,7 @@ process.env.ETAPEFORGE_OFFLINE = '1';
 const { test } = require('node:test');
 const assert = require('node:assert');
 const { construire, contient, avecBoite, departementsTour } = require('../pipeline/departementsTour');
-const { simplifie } = require('../scripts/contours-departements');
+const { simplifie } = require('../pipeline/geometrie');
 const E = require('../frontend/departements.js');
 
 const carre = (x, y, c = 1) => [[x, y], [x + c, y], [x + c, y + c], [x, y + c], [x, y]];
@@ -58,7 +58,8 @@ test('deux couches : une année comptée une fois, Femmes et étranger hors comp
 test('page : période, dénominateur écrit, texte échappé', () => {
   const v = vue();
   assert.strictEqual(E.lignes(v, 'villes', 1904, 1905).find((l) => l.code === '01').n, 1);
-  assert.match(E.couverture(v, 'traverse', 1903, 1905), /2 éditions détaillées sur 3 disputées de 1903 à 1905/);
+  assert.match(E.couverture(v, 'traverse', 1903, 1905), /2 éditions détaillées sur 3 disputées de 1903 à 1905\. Seuls/);
+  assert.match(E.couverture({ ...v, partielles: [1903] }, 'traverse', 1903, 1905), /dont 1 en partie seulement/);
   const lignes = [{ code: '01', nom: '<x>', chemin: 'M0 0Z', n: 2 }];
   assert.doesNotMatch(E.svg(v, lignes, 'villes') + E.table(lignes, 'villes'), /<x>/);
   assert.match(E.legende([{ n: 3 }]), /cran-0.*aucune/);
@@ -69,7 +70,7 @@ test('simplification : un point aligné part, un angle reste', () => {
 });
 
 test('données du dépôt : 101 départements, budgets, Paris et la métropole', () => {
-  assert.ok(fs.statSync(path.join(__dirname, '../pipeline/data/departements_contours.json')).size <= 500 * 1024);
+  assert.ok(fs.statSync(path.join(__dirname, '../pipeline/data/departements_contours.json')).size <= 5 * 1024 * 1024);
   const v = departementsTour();
   assert.strictEqual(v.departements.length, 101);
   assert.ok(Buffer.byteLength(JSON.stringify(v)) <= 250 * 1024, 'data/departements.json au budget');
@@ -77,4 +78,34 @@ test('données du dépôt : 101 départements, budgets, Paris et la métropole',
   assert.ok(paris.villes.includes(1903) && paris.villes.length > 100);
   assert.strictEqual(v.departements.filter((d) => d.chemin).length, 96);
   assert.match(v.source.licence, /Licence Ouverte/);
+});
+
+test('un point juste hors d\'un contour est rattaché au voisin, pas un point lointain', () => {
+  const v = construire({ contours, editions: [1903], villes: [], passages: { places: [
+    ['Jetée', 45.5, 1.999, 'ville', [[1903, '1', 0, 1]]],
+    ['Ponton', 45.5, 2.002, 'ville', [[1904, '1', 0, 1]]],
+    ['Large', 45.5, 2.2, 'ville', [[1905, '1', 0, 1]]],
+  ] } });
+  assert.deepStrictEqual(v.departements.find((d) => d.code === '02').traverse, [1903, 1904]);
+});
+
+test('lieux réels près d\'une limite ou d\'une côte : dans leur département', () => {
+  const contoursReels = require('../pipeline/data/departements_contours.json').departements;
+  const lieux = require('../pipeline/editionPages').passagesIndex().places;
+  const attendus = [[/Parc des Princes/, '75'], [/Piste municipale de Vincennes/, '75'], [/^Martigues/, '13'], [/^Calvi$/, '2B'], [/^Pont d.Oléron/, '17']];
+  const faux = { places: attendus.map(([re], i) => {
+    const l = lieux.find((p) => re.test(p[0]) && Number.isFinite(p[1]));
+    assert.ok(l, `lieu présent : ${re}`);
+    return [l[0], l[1], l[2], 'ville', [[1903 + i, '1', 0, 1]]];
+  }) };
+  const v = construire({ contours: contoursReels, editions: [1903], villes: [], passages: faux });
+  attendus.forEach(([re, code], i) => {
+    assert.ok(v.departements.find((d) => d.code === code).traverse.includes(1903 + i), `${re} dans le ${code}`);
+  });
+});
+
+test('données du dépôt : éditions partielles annoncées (1975, étapes manquantes)', () => {
+  const v = departementsTour();
+  assert.ok(v.partielles.includes(1975));
+  assert.ok(v.partielles.length < v.detaillees.length);
 });
