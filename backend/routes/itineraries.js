@@ -41,6 +41,13 @@ module.exports = function registerItineraries(app) {
     if (!t) return res.status(404).json({ error: 'relevé de Wikipédia absent' });
     res.json(t);
   });
+  // Carte des départements (issue #769) : même vue que data/departements.json.
+  app.get('/api/departements', (req, res) => {
+    const v = require('../../pipeline/departementsTour').departementsTour();
+    if (!v) return res.status(404).json({ error: 'données des départements absentes' });
+    res.json(v);
+  });
+
   // Villes-étapes (issue #768) : même vue que data/villes-etapes.json.
   app.get('/api/villes-etapes', (req, res) => {
     const v = require('../../pipeline/villesEtapes').villesEtapes();

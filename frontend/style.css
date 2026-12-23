@@ -595,3 +595,18 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .graph-annees .sans-tour { fill: var(--chart-grid); }
 .graph-annees .gbarre.doute { fill: var(--warn); fill-opacity: .3; stroke: var(--warn); stroke-width: 1.2; }
 .legende { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: middle; }
+
+/* Carte des départements (issue #769). */
+.dep-reglages fieldset { border: 0; margin: 0; padding: 0; }
+.dep-reglages fieldset label { display: block; min-height: 32px; }
+.dep-reglages select { min-height: 32px; }
+.dep-carte svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.dep-carte path { stroke: var(--texte2); stroke-width: 0.8; }
+.dep-tableau { max-height: 24em; }
+.dep-cle { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--texte2); vertical-align: -2px; }
+.dep-cle.cran-0, .dep-carte .cran-0 { background: var(--carte); fill: var(--carte); }
+.dep-cle.cran-1, .dep-carte .cran-1 { background: color-mix(in srgb, var(--jaune) 30%, var(--carte)); fill: color-mix(in srgb, var(--jaune) 30%, var(--carte)); }
+.dep-cle.cran-2, .dep-carte .cran-2 { background: color-mix(in srgb, var(--jaune) 65%, var(--carte)); fill: color-mix(in srgb, var(--jaune) 65%, var(--carte)); }
+.dep-cle.cran-3, .dep-carte .cran-3 { background: var(--jaune); fill: var(--jaune); }
+.dep-cle.cran-4, .dep-carte .cran-4 { background: color-mix(in srgb, var(--jaune) 60%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 60%, var(--texte)); }
+.dep-cle.cran-5, .dep-carte .cran-5 { background: color-mix(in srgb, var(--jaune) 25%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 25%, var(--texte)); }

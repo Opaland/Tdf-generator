@@ -26,7 +26,7 @@ const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, sitemapXml } = require('../pipeline/partage');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
-const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html'];
+const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html', 'departements.html'];
 const { premieres } = require('../pipeline/premieres');
 // Tolérance de simplification des GPX publiés (issue #684), en mètres.
 const GPX_SIMPLIFIER_M = 10;
@@ -83,6 +83,7 @@ const TOKENS = [
   ['/col.html', 'col.html'],
   ['/methode.html', 'methode.html'],
   ['/victoires.html', 'victoires.html'],
+  ['/departements.html', 'departements.html'],
   ['/premieres.html', 'premieres.html'],
   ['/toit.html', 'toit.html'],
   ['/villes.html', 'villes.html'],
@@ -262,6 +263,9 @@ function main() {
   // Victoires d'étape par pays (#777) : fichier versionné, sans réseau.
   const victoires = victoiresPays();
   if (victoires) writeJson('data/victoires-pays.json', victoires);
+  // Carte des départements (issue #769).
+  const departements = require('../pipeline/departementsTour').departementsTour();
+  if (departements) writeJson('data/departements.json', departements);
   // Frise des premières fois (#776) : liens vérifiés contre les pages publiées.
   const frise = premieres();
   if (frise) writeJson('data/premieres.json', frise);
@@ -402,6 +406,8 @@ function main() {
       <div class="d">Distances officielles et reconstituées, sources de chaque édition</div></a>
     <a class="tile" href="premieres.html"><div class="t">Les premières fois</div>
       <div class="d">Premiers cols, premier maillot jaune, premières arrivées en altitude — chacune sourcée</div></a>
+    <a class="tile" href="departements.html"><div class="t">Département par département</div>
+      <div class="d">Où le Tour est-il allé, et combien de fois : carte réglable de 1903 à aujourd'hui</div></a>
     <a class="tile" href="victoires.html"><div class="t">Victoires d'étape par pays</div>
       <div class="d">Chaque pays, décennie par décennie, depuis 1903 — Wikidata recoupé avec Wikipédia</div></a>
   </div>

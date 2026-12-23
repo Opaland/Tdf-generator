@@ -59,6 +59,10 @@ licence, distincte du code qui les traite.
 - **`pipeline/data/chiffres_wikidata.json`** : distance, partants, arrivants
   et Grand Départ de chaque édition, lus dans Wikidata (CC0) par
   `scripts/wikidata-chiffres.js` (issue #770).
+- **`pipeline/data/departements_contours.json`** : contours des 101
+  départements, © IGN, ADMIN EXPRESS COG CARTO PE édition 2026, Licence
+  Ouverte 2.0, simplifiés par `scripts/contours-departements.js` (source et
+  date de lecture dans le fichier et sur la page `departements.html`).
 - **`pipeline/data/victoires_pays.json`** : victoires d'étape par pays et par
   année, lues dans Wikidata (CC0) par `scripts/wikidata-victoires-pays.js`
   (issue #777). Son champ `recoupement` reprend, pour quatre pays, le nombre
