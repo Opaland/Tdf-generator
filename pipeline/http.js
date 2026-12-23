@@ -186,8 +186,12 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
         const { res, body, refusal } = await fetchWithTimeout(url, {
           headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...headers },
         }, timeoutMs, retryIf ? readJsonOrRefusal : readIfOk('json'));
-        if (res.status === 429 || res.status >= 500 || (!res.ok && retryIf?.(res.status, refusal))) {
+        const busy = !res.ok && retryIf?.(res.status, refusal);
+        if (res.status === 429 || res.status >= 500 || busy) {
           lastErr = new Error(`HTTP ${res.status} sur ${host}${refusal ? ` — ${refusal}` : ''}`);
+          // Refus passager propre à ce service : le réseau n'est pas en cause,
+          // jamais de bascule hors ligne (l'appelant a son propre repli).
+          if (busy) lastErr.serviceBusy = true;
           lastRes = res;
         } else if (!res.ok) {
           throw Object.assign(new Error(`HTTP ${res.status} sur ${url}${refusal ? ` — ${refusal}` : ''}`), { nonRetryable: true });
@@ -200,7 +204,7 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
       }
       if (attempt < retries) await sleep(retryDelayMs(lastRes, attempt));
     }
-    if (autoOffline) {
+    if (autoOffline && !lastErr.serviceBusy) {
       forcedOffline = true;
       const e = new Error(`Réseau indisponible (${lastErr.message}) — bascule en mode hors-ligne`);
       e.becameOffline = true;

@@ -9,11 +9,13 @@ const fs = require('fs');
 
 process.env.ETAPEFORGE_DATA_DIR = path.join(os.tmpdir(), `etapeforge-watchdog-test-${process.pid}`);
 delete process.env.ETAPEFORGE_OFFLINE;
+process.env.ETAPEFORGE_AUTO_OFFLINE = '1';
 
 const { test, after } = require('node:test');
 const assert = require('node:assert');
 
 const { routeLeg } = require('../pipeline/routing');
+const { httpJson, isOffline } = require('../pipeline/http');
 const { runDiagnostic } = require('../pipeline/diagnostic');
 
 after(() => {
@@ -69,4 +71,34 @@ test('diagnostic : la sonde BRouter retente le chien de garde, et lui seul', asy
     assert.strictEqual(sonde.ok, attendu, corps);
     assert.strictEqual(n, essais, corps);
   }
+});
+
+test('chien de garde persistant : essais bornés, repli voiture, jamais de bascule hors ligne', async () => {
+  const a = { lat: 45.5, lon: 4.5 }, b = { lat: 45.6, lon: 4.6 };
+  let brouter = 0;
+  const leg = await avecFetch(async (url) => {
+    if (new URL(url).host === 'brouter.de') { brouter++; return reponse(400, CHIEN_DE_GARDE); }
+    return reponse(200, { code: 'Ok', routes: [{ distance: 2000, geometry: { coordinates: [[a.lon, a.lat], [b.lon, b.lat]] } }] });
+  }, () => routeLeg(a, b));
+  assert.strictEqual(leg.router, 'osrm');
+  assert.strictEqual(brouter, 4);
+  assert.strictEqual(isOffline(), false);
+});
+
+test('le message d\'erreur porte le début du refus ; la sonde s\'arrête après 3 essais', async () => {
+  await assert.rejects(avecFetch(async () => reponse(400, CHIEN_DE_GARDE),
+    () => httpJson('https://exemple.test/x', { retries: 0, retryIf: () => true })), /HTTP 400 sur exemple\.test — operation killed/);
+  let n = 0;
+  await avecFetch(async (url) => {
+    if (new URL(url).host !== 'brouter.de') return reponse(500, 'hors sujet');
+    n++;
+    return reponse(400, CHIEN_DE_GARDE);
+  }, runDiagnostic);
+  assert.strictEqual(n, 3);
+});
+
+test('le prédicat ne vise que le 400', () => {
+  const { brouterSurcharge } = require('../pipeline/routing');
+  assert.strictEqual(brouterSurcharge(400, CHIEN_DE_GARDE), true);
+  assert.strictEqual(brouterSurcharge(403, CHIEN_DE_GARDE), false);
 });
