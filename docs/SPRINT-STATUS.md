@@ -5644,6 +5644,13 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   en https (`X-Forwarded-Proto` non vérifié, et non lu sans `trust proxy`) ;
   test qui fige ce cas.
 
+- [ ] 45.9 Refus passager de BRouter retenté (issue #895, surveillance rouge
+  du 23/12). Critères : un 400 dont le corps dit « thread-priority-watchdog »
+  est retenté (même recul que 429/5xx), par le routage et par la sonde de
+  diagnostic ; tout autre 400 échoue au premier essai ; le message d'erreur
+  porte le début du corps ; tests qui échouent sans le correctif ;
+  surveillance relancée verte.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

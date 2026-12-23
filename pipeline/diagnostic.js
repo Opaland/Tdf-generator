@@ -14,8 +14,9 @@
 // de l'un ne dit rien de l'autre.
 
 const { USER_AGENT } = require('./http');
+const { sleep } = require('./rateLimiter');
 
-async function probe(name, url, check) {
+async function probe(name, url, check, { retryIf, essais = 3, attenteMs = 1000 } = {}) {
   const t0 = Date.now();
   const ctl = new AbortController();
   // Le timer doit être annulé dans un `finally`, pas juste après l'await
@@ -30,6 +31,11 @@ async function probe(name, url, check) {
     const text = await r.text();
     let body = null;
     try { body = JSON.parse(text); } catch { /* réponse non-JSON (proxy, page d'erreur…) */ }
+    if (!r.ok && essais > 1 && retryIf?.(r.status, text)) {
+      await sleep(attenteMs);
+      const suite = await probe(name, url, check, { retryIf, essais: essais - 1, attenteMs: attenteMs * 2 });
+      return { ...suite, ms: Date.now() - t0 };
+    }
     const ok = r.ok && body != null && (!check || check(body));
     return {
       name, ok, ms: Date.now() - t0,
@@ -52,7 +58,7 @@ async function runDiagnostic() {
   // (backlog issue #10, section E, "plan de continuité") : sur un
   // déploiement avec l'un des deux auto-hébergé, ce test sonde l'instance
   // réellement utilisée, pas systématiquement le service public.
-  const { OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE } = require('./routing');
+  const { OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, brouterSurcharge } = require('./routing');
   const results = await Promise.all([
     probe('Géoplateforme — géocodage',
       'https://data.geopf.fr/geocodage/search?q=Paris&limit=1', (b) => (b.features || []).length > 0),
@@ -67,7 +73,8 @@ async function runDiagnostic() {
       // invisible ici si la sonde ne regardait que la géométrie, alors que
       // routeLeg() basculerait déjà silencieusement sur OSRM à chaque appel.
       (b) => Array.isArray(b.features) && b.features.length > 0 && b.features[0].geometry?.type === 'LineString'
-        && Number.isFinite(Number(b.features[0].properties?.['track-length']))),
+        && Number.isFinite(Number(b.features[0].properties?.['track-length'])),
+      { retryIf: brouterSurcharge }),
     probe(`OSRM — routage (profil voiture, repli seulement)${OSRM_BASE !== 'https://router.project-osrm.org' ? ' (auto-hébergé)' : ''}`,
       `${OSRM_BASE}/route/v1/driving/2.35,48.85;2.37,48.86?overview=false`, (b) => b.code === 'Ok'),
     probe('Nominatim — géocodage hors France',
