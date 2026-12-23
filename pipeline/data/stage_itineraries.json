@@ -305255,7 +305255,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−12,1 %), cause notée : −9,0 % en voiture (145,6 km) ; Les Pieux → Helleville 6,9 km routés pour 12,5 et côte d'Octeville → Cherbourg-en-Cotentin 3,3 pour 7,5 (côte de La Glacerie non placée, final non imprimé). Aller-retour de 3,1 km à Sainte-Croix-Hague : il reste avec le point à la mairie déléguée (règle 17). Arrivée imprimée à 169 m : le point de stage_towns (centre de Cherbourg) est à 6 m au MNT, arrivée réelle au-dessus de la ville (vers La Glacerie), non sourcée, point gardé au centre."
+     "note": "Hors tolérance (−12,1 %), cause notée : −9,0 % en voiture (145,6 km) ; Les Pieux → Helleville 6,9 km routés pour 12,5 et côte d'Octeville → Cherbourg-en-Cotentin 3,3 pour 7,5 (côte de La Glacerie non placée, final non imprimé). Aller-retour de 3,1 km à Sainte-Croix-Hague : il reste avec le point à la mairie déléguée (règle 17). Arrivée imprimée à 169 m : le point de stage_towns (centre de Cherbourg) est à 6 m au MNT, arrivée réelle au-dessus de la ville (Wikipédia FR, « 2e étape du Tour de France 2016 » : sommet de la côte de La Glacerie à 1,5 km, puis 700 m à 5,7 % jusqu’à la ligne ; rue non sourcée), point gardé au centre."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/2016/2016_3a.jpg",
@@ -312815,11 +312815,8 @@
        "label": "La Roche-sur-Foron",
        "km": 96,
        "kind": "ville",
-       "note": "671 m imprimés ; placé à la mairie de La Roche-sur-Foron (547 m), bourg sous la vieille ville imprimée à 671 m",
-       "lat": 46.06688,
-       "lon": 6.31202,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "671 m imprimés ; non placé : le bourg (mairie, 547 m au MNT) est sous le passage imprimé, la route depuis le col des Fleuries est à 671 m environ 3 km de route avant ; aucun lieu nommé n’a été cherché ni sourcé à cet endroit (règle 14, issue #789, 23/12/2026)",
+       "confidence": "non-place"
       },
       {
        "label": "Bonneville",
@@ -312910,18 +312907,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 140.9,
+      "routed_km": 140.6,
       "profile_km": 146,
-      "delta_pct": -3.5,
+      "delta_pct": -3.7,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 20,
       "suspect_legs": 1,
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Le Chinaillon → Le Grand-Bornand 6,3 km routés pour 10,5 : boucle finale non imprimée, 1er passage non placé. Aller-retour de 1,4 km à Cluses : il reste avec le point à la mairie (règle 17). Règle 24 : le « ok » (−3,5 %) compte un aller-retour du routeur de 1,4 km à Cluses et n'est pas probant : sans lui (au plus deux fois 1,4 km retirés, estimation), l'étape serait vers −5,4 %, hors tolérance ; cause du nouvel écart non établie."
+     "note": "Le Chinaillon → Le Grand-Bornand 6,3 km routés pour 10,5 : boucle finale non imprimée, 1er passage non placé. Aller-retour de 1,4 km à Cluses : il reste avec le point à la mairie (règle 17). Règle 24 : le « ok » (−3,7 %) compte un aller-retour du routeur de 1,4 km à Cluses et n'est pas probant : sans lui (au plus deux fois 1,4 km retirés, estimation), l'étape serait vers −5,6 %, hors tolérance ; cause du nouvel écart non établie."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/2018/11_b.jpg",

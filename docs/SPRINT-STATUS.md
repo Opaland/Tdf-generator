@@ -5297,7 +5297,7 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   190 lignes droites au-delà du km + 1). Fait : PR #766, ajustée par #788
   (motifs de note de la règle 24 et des lieux imprimés, abréviations) ;
   premier passage `--alti` complet : 13 écarts de plus de 100 m (issue #789).
-- [ ] 43.2 Reprise de curation 1990-2025 par lots (issues #762 à #765) :
+- [x] 43.2 Reprise de curation 1990-2025 par lots (issues #762 à #765) :
   tronçons en voiture, « ok » avec aller-retour, non placés sans motif,
   ancres lointaines, écarts d'altitude ; une PR par lot, audit Mireille sur
   les points touchés. Avancement au 04/12 : #762 (PR #783 : 6 étapes à 0
@@ -5318,6 +5318,9 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   intermédiaire reste signalé même avec cette note ;
   test discriminant ; `--alti` sur 1990-2025 ne relève plus que La
   Roche-sur-Foron (2018/10) et Cherbourg-en-Cotentin (2016/2).
+  Lot 2 de #789 (23/12) : La Roche-sur-Foron (2018/10) retirée (règle 14 :
+  le bourg est sous le passage imprimé) ; arrivée de Cherbourg (2016/2)
+  gardée, sa note cite la source du final en côte (rue non sourcée).
 - [x] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
   Claude par la passerelle (`pipeline/claude.js`) depuis une Action manuelle,
   lançable par l'agent (`gh api … dispatches`), plafond par lancement, essai
