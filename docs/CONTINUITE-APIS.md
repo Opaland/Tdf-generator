@@ -26,8 +26,10 @@ pour un kit pensé pour tourner en continu (Synology, Raspberry Pi).
   redemande rien tant que le cache est valide, même si le service externe
   tombe ensuite.
 - **Retry avec backoff exponentiel** (`pipeline/http.js`) : 3 tentatives
-  par requête sur une erreur réseau/5xx (pas sur un 4xx, qui n'a aucune
-  chance de réussir en retentant).
+  par requête sur une erreur réseau, un 429 ou un 5xx (pas sur un 4xx, qui
+  n'a aucune chance de réussir en retentant). Exception : le 400 « killed by
+  thread-priority-watchdog » de BRouter, refus passager sous charge, est
+  retenté et ne déclenche jamais la bascule hors ligne (issue #895).
 - **Bascule automatique en mode hors-ligne** (`ETAPEFORGE_AUTO_OFFLINE=1`) :
   si un service reste injoignable, le pipeline peut basculer sur le
   simulateur (`pipeline/simulator.js`, données synthétiques) plutôt que de
