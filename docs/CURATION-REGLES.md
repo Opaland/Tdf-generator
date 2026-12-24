@@ -70,7 +70,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1952** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026, 1954 le 16/12/2026, 1953 le 17/12/2026, 1952 le 21/12/2026) : sur les 506 km imprimés de
+   non placé. **La série commence en 1952** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026, 1954 le 16/12/2026, 1953 le 17/12/2026, 1952 le 21/12/2026, 1951 le 24/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -108,8 +108,11 @@ dans la même PR que son correctif.
    km 164 à 220 de l'étape 3 n'en prennent aucune) ; en 1952, 11 sur 576, deux
    arrivées posées sur la dernière graduation (Nancy, Toulouse) et neuf lectures dont la
    colonne tombe sur la graduation (le point y est donc le même), et 54 multiples de 5
-   (21/12/2026 ; l'étape 23, Vichy → Paris, illisible à 1,3 px/km, n'en prend aucune)
-   — le motif est le même, la règle s'y applique (la série commence donc en 1952). **Sauf sur un profil qui n'imprime aucun km sous ses
+    ; en
+   1951, 0 sur 252 km imprimés, et 30 multiples de 5 (24/12/2026 ; l'éditeur n'imprime
+   le km que sous une partie des colonnes, comme en 1959 : la graduation ne se prend
+   que si les deux lectures mettent la colonne à 0,5 km ou moins)
+   — le motif est le même, la règle s'y applique (la série commence donc en 1951). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958, du circuit de Rouen-les-Essarts en 1956) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
