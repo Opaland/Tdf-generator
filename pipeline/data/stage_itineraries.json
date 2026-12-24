@@ -112,7 +112,7 @@
        "label": "Dommartin-la-Planchette",
        "km": 114,
        "kind": "ville",
-       "note": "160 m imprimés ; imprimé « DOMMARTIN LA PLANCHETTE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "160 m imprimés ; imprimé « DOMMARTIN LA PLANCHETTE » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées) ; commune aujourd’hui nommée Dommartin-Dampierre (audit Mireille du 24/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -254,7 +254,7 @@
        "label": "La Chaussée",
        "km": 73.5,
        "kind": "lieu-dit",
-       "note": "209 m imprimés ; imprimé « LA CHAUSSÉE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "209 m imprimés ; imprimé « LA CHAUSSÉE » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -361,8 +361,11 @@
        "label": "Paricke",
        "km": 193,
        "kind": "ville",
-       "note": "85 m imprimés ; imprimé « PARICKE » ; lecture douteuse : orthographe petite (Parike) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "85 m imprimés ; imprimé « PARICKE » ; lecture douteuse : orthographe petite (Parike) ; forme néerlandaise Parike (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 50.78492,
+       "lon": 3.79932,
+       "how": "manual"
       },
       {
        "label": "Nederbrakel",
@@ -382,8 +385,11 @@
        "label": "Baeygem",
        "km": 214,
        "kind": "ville",
-       "note": "48 m imprimés ; imprimé « BAEYGEM » ; lecture douteuse : km 214 lu petit ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "48 m imprimés ; imprimé « BAEYGEM » ; lecture douteuse : km 214 lu petit ; forme néerlandaise Baaigem (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 50.93095,
+       "lon": 3.72194,
+       "how": "manual"
       },
       {
        "label": "Gand",
@@ -906,10 +912,10 @@
        "label": "Saint-Germain-en-Laye",
        "km": 166,
        "kind": "ville",
-       "note": "78 m imprimés ; imprimé « ST-GERMAIN-EN-LAYE »",
-       "lat": 48.93125,
-       "lon": 2.09126,
-       "how": "commune-ign",
+       "note": "78 m imprimés ; imprimé « ST-GERMAIN-EN-LAYE » ; placé à la mairie (l’ancien point était le centre de la commune, en forêt) (audit Mireille du 24/12/2026)",
+       "lat": 48.899,
+       "lon": 2.0938,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -993,22 +999,31 @@
        "label": "Saint-Germain-en-Laye",
        "km": 4,
        "kind": "ville",
-       "note": "78 m imprimés ; imprimé « ST-GERMAIN EN LAYE » ; lecture douteuse : 4 centré au sommet de la montée (vers 3,9), entre Le Pecq et Saint-Germain ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "78 m imprimés ; imprimé « ST-GERMAIN EN LAYE » ; lecture douteuse : 4 centré au sommet de la montée (vers 3,9), entre Le Pecq et Saint-Germain ; placé à la mairie (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 48.899,
+       "lon": 2.0938,
+       "how": "manual"
       },
       {
        "label": "La Maladrerie",
        "km": 10,
        "kind": "lieu-dit",
-       "note": "70 m imprimés ; imprimé « LA MALADRERIE » ; aucun km imprimé : colonne sur la graduation 10 ; km de la graduation (règle 4) ; lecture douteuse : à 0,2 km de la graduation 10 ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "70 m imprimés ; imprimé « LA MALADRERIE » ; aucun km imprimé : colonne sur la graduation 10 ; km de la graduation (règle 4) ; lecture douteuse : à 0,2 km de la graduation 10 ; placé au quartier de la Maladrerie (Poissy) (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 48.91564,
+       "lon": 2.01729,
+       "how": "manual"
       },
       {
        "label": "Ecquevilly",
        "km": 18,
        "kind": "ville",
-       "note": "80 m imprimés ; imprimé « ECQUVILLY » ; lecture douteuse : km « 18 » peu net, entre cette colonne (17,4) et la colonne sans nom « 93 m » (19,5) ; graphie lue « ECQUVILLY » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "80 m imprimés ; imprimé « ECQUVILLY » ; lecture douteuse : km « 18 » peu net, entre cette colonne (17,4) et la colonne sans nom « 93 m » (19,5) ; graphie lue « ECQUVILLY » ; imprimé « ECQUVILLY » ; village d’Ecquevilly (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 48.95106,
+       "lon": 1.92268,
+       "how": "manual"
       },
       {
        "label": "Aubergenville",
@@ -1042,8 +1057,11 @@
        "label": "Mantes",
        "km": 35,
        "kind": "ville",
-       "note": "34 m imprimés ; imprimé « MANTES » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "34 m imprimés ; imprimé « MANTES » ; Mantes-la-Jolie (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 48.9892,
+       "lon": 1.71407,
+       "how": "manual"
       },
       {
        "label": "Rosny",
@@ -1070,8 +1088,11 @@
        "label": "Chaufour",
        "km": 55,
        "kind": "ville",
-       "note": "157 m imprimés ; imprimé « CHAUFOUR » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "157 m imprimés ; imprimé « CHAUFOUR » ; Chaufour-lès-Bonnières (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 49.01636,
+       "lon": 1.48368,
+       "how": "manual"
       },
       {
        "label": "Pacy-sur-Eure",
@@ -1159,7 +1180,7 @@
        "label": "La Tragotière",
        "km": 173,
        "kind": "lieu-dit",
-       "note": "163 m imprimés ; imprimé « LA TRAGOTIÈRE » ; lecture douteuse : graphie peu nette (Tragotière ou Trasotière) ; altitude 163 ou 165 ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "163 m imprimés ; imprimé « LA TRAGOTIÈRE » ; lecture douteuse : graphie peu nette (Tragotière ou Trasotière) ; altitude 163 ou 165 ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -1218,11 +1239,11 @@
        "label": "Laize",
        "km": 10,
        "kind": "ville",
-       "note": "29 m imprimés ; imprimé « LAIZE » ; aucun km imprimé : colonne sur la graduation 10 ; km de la graduation (règle 4) ; lecture douteuse : posé sur la graduation 10",
+       "note": "29 m imprimés ; imprimé « LAIZE » ; aucun km imprimé : colonne sur la graduation 10 ; km de la graduation (règle 4) ; lecture douteuse : posé sur la graduation 10 ; nom confirmé par géocodage inverse (audit Mireille du 24/12/2026)",
        "lat": 49.08092,
        "lon": -0.3937,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Thury-Harcourt",
@@ -1749,7 +1770,7 @@
        "label": "Le Liège",
        "km": 60,
        "kind": "lieu-dit",
-       "note": "476 m imprimés ; imprimé « LE LIÈGE » ; aucun km imprimé : colonne sur la graduation 60 ; km de la graduation (règle 4) ; lecture douteuse : altitude peu nette ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "476 m imprimés ; imprimé « LE LIÈGE » ; aucun km imprimé : colonne sur la graduation 60 ; km de la graduation (règle 4) ; lecture douteuse : altitude peu nette ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -1766,8 +1787,11 @@
        "label": "Courcelles",
        "km": 76,
        "kind": "lieu-dit",
-       "note": "655 m imprimés ; imprimé « COURCELLES » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "655 m imprimés ; imprimé « COURCELLES » ; hameau de Courcelles ; 9,2 km à vol d’oiseau pour 8 au profil (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 45.94277,
+       "lon": 2.05003,
+       "how": "manual"
       },
       {
        "label": "Farges",
@@ -1804,7 +1828,7 @@
        "label": "Maleichard",
        "km": 107,
        "kind": "lieu-dit",
-       "note": "710 m imprimés ; imprimé « MALEICHARD » ; lecture douteuse : orthographe peu nette (Maleichard ou Malichard) ; km « 107 » peut se lire « 101 », la colonne tranche pour 107 ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "710 m imprimés ; imprimé « MALEICHARD » ; lecture douteuse : orthographe peu nette (Maleichard ou Malichard) ; km « 107 » peut se lire « 101 », la colonne tranche pour 107 ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -2065,8 +2089,11 @@
        "label": "Bressouilleile",
        "km": 40,
        "kind": "lieu-dit",
-       "note": "1058 m imprimés ; imprimé « BRESSOUILLEILE » ; aucun km imprimé : colonne sur la graduation 40 ; km de la graduation (règle 4) ; lecture douteuse : orthographe peu nette ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "1058 m imprimés ; imprimé « BRESSOUILLEILE » ; aucun km imprimé : colonne sur la graduation 40 ; km de la graduation (règle 4) ; lecture douteuse : orthographe peu nette ; identification déduite : hameau de Bressouleille (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 45.57887,
+       "lon": 2.88549,
+       "how": "manual"
       },
       {
        "label": "Col de Dyane",
@@ -2082,7 +2109,7 @@
        "label": "Le Grand Barbier",
        "km": 50,
        "kind": "lieu-dit",
-       "note": "1236 m imprimés ; imprimé « LE GRAND BARBIER » ; aucun km imprimé : colonne sur la graduation 50 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "1236 m imprimés ; imprimé « LE GRAND BARBIER » ; aucun km imprimé : colonne sur la graduation 50 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -2126,8 +2153,11 @@
        "label": "Cascade du Pont de Pierre",
        "km": 76,
        "kind": "lieu-dit",
-       "note": "879 m imprimés ; imprimé « CASCADE DU PONT DE PIERRE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "879 m imprimés ; imprimé « CASCADE DU PONT DE PIERRE » ; « Cascade du Pont de la Pierre » (OSM) (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 45.52354,
+       "lon": 2.67251,
+       "how": "manual"
       },
       {
        "label": "Bagnols",
@@ -2157,7 +2187,7 @@
        "label": "Le Péage",
        "km": 94,
        "kind": "lieu-dit",
-       "note": "605 m imprimés ; imprimé « LE PÉAGE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "605 m imprimés ; imprimé « LE PÉAGE » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -2188,8 +2218,11 @@
        "label": "Sommet du Puy de Bort",
        "km": 108,
        "kind": "col",
-       "note": "840 m imprimés ; imprimé « SOMMET » ; lecture douteuse : imprimé « SOMMET » seul, colonne voisine du Puy de Bort ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "840 m imprimés ; imprimé « SOMMET » ; lecture douteuse : imprimé « SOMMET » seul, colonne voisine du Puy de Bort ; lieu-dit Puy de Bort (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 45.40019,
+       "lon": 2.46746,
+       "how": "manual"
       },
       {
        "label": "Carrefour N679-D82",
@@ -2250,11 +2283,11 @@
        "label": "La Bitarelle",
        "km": 177,
        "kind": "lieu-dit",
-       "note": "453 m imprimés ; imprimé « LA BITARELLE »",
+       "note": "453 m imprimés ; imprimé « LA BITARELLE » ; nom confirmé par géocodage inverse (audit Mireille du 24/12/2026)",
        "lat": 45.31607,
        "lon": 1.83176,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Tulle",
@@ -2312,14 +2345,14 @@
        "label": "Le Batut",
        "km": 19,
        "kind": "lieu-dit",
-       "note": "304 m imprimés ; imprimé « LE BATUT » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "304 m imprimés ; imprimé « LE BATUT » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
        "label": "La Croix Blanche",
        "km": 30,
        "kind": "lieu-dit",
-       "note": "252 m imprimés ; imprimé « LA CROIX BLANCHE » ; aucun km imprimé : colonne sur la graduation 30 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "252 m imprimés ; imprimé « LA CROIX BLANCHE » ; aucun km imprimé : colonne sur la graduation 30 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -2462,7 +2495,7 @@
        "label": "Courbiac",
        "km": 142,
        "kind": "lieu-dit",
-       "note": "68 m imprimés ; imprimé « COURBIAC » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "68 m imprimés ; imprimé « COURBIAC » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -2479,7 +2512,7 @@
        "label": "Caoulet",
        "km": 170,
        "kind": "lieu-dit",
-       "note": "155 m imprimés ; imprimé « CAOULET » ; aucun km imprimé : colonne sur la graduation 170 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "155 m imprimés ; imprimé « CAOULET » ; aucun km imprimé : colonne sur la graduation 170 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -2571,8 +2604,11 @@
        "label": "Marsembat",
        "km": 58,
        "kind": "lieu-dit",
-       "note": "105 m imprimés ; imprimé « MARSEMBAT » ; lecture douteuse : orthographe peu nette ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "105 m imprimés ; imprimé « MARSEMBAT » ; lecture douteuse : orthographe peu nette ; identification déduite : Marambat (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 43.7762,
+       "lon": 0.31388,
+       "how": "manual"
       },
       {
        "label": "Vic-Fezensac",
@@ -2645,10 +2681,10 @@
        "label": "Grenade",
        "km": 128,
        "kind": "ville",
-       "note": "113 m imprimés ; imprimé « GRENADE »",
-       "lat": 43.78784,
-       "lon": -0.42619,
-       "how": "commune-ign-prefixe",
+       "note": "113 m imprimés ; imprimé « GRENADE » ; placé à la mairie (audit Mireille du 24/12/2026)",
+       "lat": 43.773,
+       "lon": -0.431,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -2665,10 +2701,10 @@
        "label": "Montaut",
        "km": 147,
        "kind": "ville",
-       "note": "114 m imprimés ; imprimé « MONTAUT »",
-       "lat": 43.72399,
-       "lon": -0.66786,
-       "how": "commune-ign",
+       "note": "114 m imprimés ; imprimé « MONTAUT » ; placé à la mairie (audit Mireille du 24/12/2026)",
+       "lat": 43.7404,
+       "lon": -0.6584,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -2730,7 +2766,7 @@
        "label": "Naubardin",
        "km": 10,
        "kind": "lieu-dit",
-       "note": "24 m imprimés ; imprimé « NAUBARDIN » ; aucun km imprimé : colonne sur la graduation 10 ; km de la graduation (règle 4) ; lecture douteuse : initiale peu nette ; le km « 8 » est sous la colonne voisine sans nom (59 m) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "24 m imprimés ; imprimé « NAUBARDIN » ; aucun km imprimé : colonne sur la graduation 10 ; km de la graduation (règle 4) ; lecture douteuse : initiale peu nette ; le km « 8 » est sous la colonne voisine sans nom (59 m) ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -3021,10 +3057,10 @@
        "label": "Luz",
        "km": 49,
        "kind": "ville",
-       "note": "711 m imprimés ; imprimé « LUZ »",
-       "lat": 42.85742,
-       "lon": -0.00536,
-       "how": "commune-ign-prefixe",
+       "note": "711 m imprimés ; imprimé « LUZ » ; placé à la mairie de Luz-Saint-Sauveur (le centre de la commune faisait un aller-retour) (audit Mireille du 24/12/2026)",
+       "lat": 42.87211,
+       "lon": -0.00417,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -3444,7 +3480,7 @@
        "label": "Col de Salès",
        "km": 37,
        "kind": "col",
-       "note": "913 m imprimés ; imprimé « COL DE SALES » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "913 m imprimés ; imprimé « COL DE SALES » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées) ; identification déduite : col de Salettes (OSM) (audit Mireille du 24/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -3509,7 +3545,7 @@
        "label": "Station de Lamalou",
        "km": 100,
        "kind": "lieu-dit",
-       "note": "186 m imprimés ; imprimé « STATION DE LAMALOU » ; aucun km imprimé : colonne sur la graduation 100 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "186 m imprimés ; imprimé « STATION DE LAMALOU » ; aucun km imprimé : colonne sur la graduation 100 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées) ; placé à Lamalou-les-Bains, la gare n’est pas située (audit Mireille du 24/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -3680,7 +3716,7 @@
        "label": "Tissot (Graveson)",
        "km": 90,
        "kind": "lieu-dit",
-       "note": "20 m imprimés ; imprimé « TISSOT (GRAVESON) » ; aucun km imprimé : colonne sur la graduation 90 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "20 m imprimés ; imprimé « TISSOT (GRAVESON) » ; aucun km imprimé : colonne sur la graduation 90 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -3724,7 +3760,7 @@
        "label": "Serres",
        "km": 130,
        "kind": "lieu-dit",
-       "note": "106 m imprimés ; imprimé « SERRES » ; aucun km imprimé : colonne sur la graduation 130 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "106 m imprimés ; imprimé « SERRES » ; aucun km imprimé : colonne sur la graduation 130 ; km de la graduation (règle 4) ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -3941,8 +3977,11 @@
        "label": "Saint-Christophe",
        "km": 77.5,
        "kind": "lieu-dit",
-       "note": "160 m imprimés ; imprimé « St-CHRISTOPHE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "160 m imprimés ; imprimé « St-CHRISTOPHE » ; placé à l’arrêt Saint-Christophe de la D 543 (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 43.70873,
+       "lon": 5.36204,
+       "how": "manual"
       },
       {
        "label": "Carrefour N543-D15",
@@ -3955,8 +3994,11 @@
        "label": "Lignane",
        "km": 94,
        "kind": "lieu-dit",
-       "note": "254 m imprimés ; imprimé « LIGNANE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "254 m imprimés ; imprimé « LIGNANE » ; lieu-dit Lignane (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 43.58787,
+       "lon": 5.3759,
+       "how": "manual"
       },
       {
        "label": "Les Plâtrières",
@@ -4027,8 +4069,11 @@
        "label": "Col de Carpiagne",
        "km": 159,
        "kind": "col",
-       "note": "327 m imprimés ; imprimé « COL DE CARPIAGNE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026) ; non placé : seul résultat « Carpiagne » administratif, pas un col (règle 21)",
-       "confidence": "non-place"
+       "note": "327 m imprimés ; imprimé « COL DE CARPIAGNE »; non placé : seul résultat « Carpiagne » administratif, pas un col (règle 21) ; identification déduite : col de la Gineste, sur la route de Cassis à Marseille, 327 m au MNT comme imprimé (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 43.24026,
+       "lon": 5.45776,
+       "how": "manual"
       },
       {
        "label": "Marseille",
@@ -4215,7 +4260,7 @@
        "label": "Col de Sagnes",
        "km": 168,
        "kind": "col",
-       "note": "1200 m imprimés ; imprimé « COL DE SAGNES » ; lecture douteuse : pastille 2e catégorie ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "1200 m imprimés ; imprimé « COL DE SAGNES » ; lecture douteuse : pastille 2e catégorie ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -4232,7 +4277,7 @@
        "label": "Pont sur la Durance",
        "km": 184,
        "kind": "lieu-dit",
-       "note": "640 m imprimés ; imprimé « PONT S.LA DURANCE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "640 m imprimés ; imprimé « PONT S.LA DURANCE » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -4599,7 +4644,7 @@
        "label": "Roussel",
        "km": 60,
        "kind": "lieu-dit",
-       "note": "718 m imprimés ; imprimé « ROUSSEL » ; aucun km imprimé : colonne sur la graduation 60 ; km de la graduation (règle 4) ; lecture douteuse : nom petit ; le 910 m voisin est un point sans nom ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "718 m imprimés ; imprimé « ROUSSEL » ; aucun km imprimé : colonne sur la graduation 60 ; km de la graduation (règle 4) ; lecture douteuse : nom petit ; le 910 m voisin est un point sans nom ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -4721,7 +4766,7 @@
        "label": "La Diat",
        "km": 147,
        "kind": "lieu-dit",
-       "note": "724 m imprimés ; imprimé « LA DIAT » ; lecture douteuse : imprimé peu net (lu LA DIAL/OIAL) ; altitude 724 ou 744 ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "724 m imprimés ; imprimé « LA DIAT » ; lecture douteuse : imprimé peu net (lu LA DIAL/OIAL) ; altitude 724 ou 744 ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
@@ -4815,8 +4860,11 @@
        "label": "Marlin",
        "km": 8,
        "kind": "lieu-dit",
-       "note": "411 m imprimés ; imprimé « MARLIN » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
-       "confidence": "non-place"
+       "note": "411 m imprimés ; imprimé « MARLIN » ; identification déduite : hameau de Marline (Albens), 405 m pour 411 imprimés (audit Mireille du 24/12/2026)",
+       "confidence": "ok",
+       "lat": 45.76962,
+       "lon": 5.93979,
+       "how": "manual"
       },
       {
        "label": "Albens",
@@ -4932,7 +4980,7 @@
        "label": "Pont de l'Arve",
        "km": 79.5,
        "kind": "lieu-dit",
-       "note": "429 m imprimés ; imprimé « PONT DE L'ARVE » ; non placé : aucun lieu de ce nom compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026)",
+       "note": "429 m imprimés ; imprimé « PONT DE L'ARVE » ; non placé : aucun lieu de ce nom exact compatible avec les voisins (géocodeur et recherche bornée Nominatim, 24/12/2026 ; variantes non épuisées)",
        "confidence": "non-place"
       },
       {
