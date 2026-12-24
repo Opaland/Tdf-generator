@@ -108,8 +108,8 @@ dans la même PR que son correctif.
    km 164 à 220 de l'étape 3 n'en prennent aucune) ; en 1952, 11 sur 576, deux
    arrivées posées sur la dernière graduation (Nancy, Toulouse) et neuf lectures dont la
    colonne tombe sur la graduation (le point y est donc le même), et 54 multiples de 5
-    ; en
-   1951, 0 sur 252 km imprimés, et 30 multiples de 5 (24/12/2026 ; l'éditeur n'imprime
+   (21/12/2026 ; l'étape 23, Vichy → Paris, illisible à 1,3 px/km, n'en prend aucune) ; en
+   1951, 0 sur 252 km imprimés, et 30 multiples de 5 hors arrivées (24/12/2026 ; l'éditeur n'imprime
    le km que sous une partie des colonnes, comme en 1959 : la graduation ne se prend
    que si les deux lectures mettent la colonne à 0,5 km ou moins)
    — le motif est le même, la règle s'y applique (la série commence donc en 1951). **Sauf sur un profil qui n'imprime aucun km sous ses

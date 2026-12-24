@@ -446,8 +446,8 @@ et côtes traversées avec leur kilomètre.
     - État au 24/12 : **1951, tentative 1/10, verte si la PR fusionne**.
       24 profils transcrits par deux séries de trois agents ; règle 4
       étendue à 1951 (0 multiple de 10 sur 252 km imprimés) ; l'éditeur
-      n'imprime le km que sous une partie des colonnes, d'où 293 points
-      placés sur 652 ; 13 étapes dans la tolérance, 10 hors, la 24 non
+      n'imprime le km que sous une partie des colonnes, d'où 296 points
+      placés sur 652 ; 14 étapes dans la tolérance, 9 hors, la 24 non
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
@@ -2463,8 +2463,8 @@ et côtes traversées avec leur kilomètre.
   tranché ; `npm test` avant chaque commit ; audit Mireille avant la PR,
   écarts restants en issue. Double lecture de Claude non lancée (budget
   d'API clos, #759).
-  Tentative 1/10 (24/12) : deux lectures par agents, 652 points dont 293
-  placés ; 13 étapes dans la tolérance, 10 hors tolérance avec leur note,
+  Tentative 1/10 (24/12) : deux lectures par agents, 652 points dont 296
+  placés ; 14 étapes dans la tolérance, 9 hors tolérance avec leur note,
   la 24 non contrôlable ; aucun tronçon en voiture ; audit Mireille passé.
   Restes non bloquants : #900.
 - [x] Édition 1952 (routine quotidienne du 21/12/2026, tentative 1/10) :
