@@ -66,6 +66,32 @@ const FICHIERS = [
     cles: { racine: ['years', 'stages', 'stage_names', 'places'] },
   },
   {
+    nom: 'donnees-ouvertes.json', motif: /^donnees-ouvertes\.json$/,
+    role: 'Manifeste des données ouvertes (CSV et GeoJSON) : licence, risques de licence, sources, date de génération et nombre de lignes de chaque fichier.',
+    champs: '`{ genere_le, notice, note, fichiers: [{ nom, format, colonnes?, lignes, licence, risques, sources: [{ nom, url, detail? }], genere_le }] }` — `lignes` : lignes de données (en-tête exclu) d’un CSV, points d’un GeoJSON.',
+    cles: { racine: ['genere_le', 'notice', 'fichiers'] },
+  },
+  {
+    nom: 'etapes.csv', motif: /^etapes\.csv$/,
+    role: 'Données ouvertes : une ligne par étape transcrite (CSV RFC 4180, UTF-8, virgule).',
+    champs: 'Colonnes : `annee, etape, depart, arrivee, distance_km, points, points_places, controle_km_profil, controle_km_reconstitues, controle_ecart_pct, controle_tolerance_pct, controle_dans_tolerance, controle_couverture_pct, partielle, source_profil` — mêmes valeurs que `itinerary-<année>.json` (`check` à plat, vide si l’étape n’est pas contrôlée) ; booléens `true`/`false`. Licence et risques : `donnees-ouvertes.json`.',
+  },
+  {
+    nom: 'passages.csv', motif: /^passages\.csv$/,
+    role: 'Données ouvertes : une ligne par point de passage transcrit, placé ou non (CSV RFC 4180, UTF-8, virgule).',
+    champs: 'Colonnes : `annee, etape, rang, lieu, type, km, km_imprime, altitude_m, altitude_douteuse, categorie, place, lat, lon, au_village, col_id` — `rang` : ordre du point dans l’étape, à partir de 1 ; `lat`/`lon` vides pour un point non placé ; mêmes valeurs que `points[]` de `itinerary-<année>.json`. Un texte qui commencerait par `=`, `+`, `-` ou `@` est préfixé d’une apostrophe.',
+  },
+  {
+    nom: 'cols.csv', motif: /^cols\.csv$/,
+    role: 'Données ouvertes : une ligne par col ou côte de `cols-history.json` (CSV RFC 4180, UTF-8, virgule).',
+    champs: 'Colonnes : `id, nom, type, lat, lon, au_village, passages, premiere_annee, derniere_annee, altitude_max_imprimee_m` — `passages` : nombre de passages transcrits ; `altitude_max_imprimee_m` : plus haute altitude imprimée sur les profils, vide si aucune.',
+  },
+  {
+    nom: 'edition-<année>.geojson', motif: /^edition-\d{4}\.geojson$/,
+    role: 'Données ouvertes : points de passage placés d’une édition transcrite (GeoJSON, WGS 84), sans ligne tracée entre eux.',
+    champs: '`{ type: "FeatureCollection", name, licence, sources, genere_le, notice, description, features: [{ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: { annee, etape, rang, lieu, type, km, km_imprime, altitude_m, altitude_douteuse, categorie, au_village, col_id } }] }`.',
+  },
+  {
     nom: 'cols-history.json', motif: /^cols-history\.json$/,
     role: 'Cols et côtes des éditions transcrites, avec chaque passage.',
     champs: '`{ years, first, last, no_tour, cols: [{ id, name, kind, lat?, lon?, at_village?, passages: [{ year, stage, km, km_printed, altitude_m, category }] }] }` — `years` : éditions transcrites, de `first` à `last` ; `no_tour` : années sans Tour ; `lat`/`lon` absents pour un col non placé ; `at_village: true` : côte placée au village éponyme, la position n’est pas celle du sommet ; `category` : catégorie imprimée sur le profil de cette édition (« HC », « 1 » à « 4 »), null si non imprimée ou illisible.',
@@ -203,7 +229,7 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
 /** data/SCHEMA.md : un paragraphe par fichier. */
 function schemaMd() {
   const l = ['# Schéma des données publiées', '',
-    'Fichiers JSON servis dans `data/`, en lecture seule. Distances en km sauf mention (`_m` : mètres), altitudes en mètres, pentes en %. '
+    'Fichiers JSON servis dans `data/`, en lecture seule, et données ouvertes CSV et GeoJSON (licence de chacun : `donnees-ouvertes.json`). Distances en km sauf mention (`_m` : mètres), altitudes en mètres, pentes en %. '
     + '« Profil » : km et altitudes imprimés sur le profil officiel publié ; « reconstitution » : tracé recalculé sur le réseau routier actuel, '
     + 'qui n’est pas le chemin d’époque. Licences : NOTICE.md du dépôt.', ''];
   for (const f of FICHIERS) {

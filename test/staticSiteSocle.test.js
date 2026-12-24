@@ -240,7 +240,8 @@ test('llms.txt et data/SCHEMA.md : chaque fichier de données décrit, et récip
   assert.match(llms, /^# ÉtapeForge/);
   assert.match(llms, /NOTICE\.md/);
   assert.match(llms, /non affilié à ASO/);
-  const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => f.endsWith('.json'));
+  // Données ouvertes (#775) : CSV et GeoJSON contrôlés comme les JSON.
+  const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => /\.(json|csv|geojson)$/.test(f));
   for (const f of publies) assert.ok(FICHIERS.some((d) => d.motif.test(f)), `${f} publié sans description`);
   for (const d of FICHIERS) {
     if (!d.facultatif) assert.ok(publies.some((f) => d.motif.test(f)), `${d.nom} décrit mais absent du site`);
@@ -298,4 +299,23 @@ test('partage : une page OpenGraph par édition et par col, listée dans le site
   }
   for (const c of cols) assert.ok(fs.existsSync(path.join(DIST, `partage/col-${encodeURIComponent(c.id)}.html`)), c.id);
   assert.strictEqual(locs.size, [...xml.matchAll(/<loc>/g)].length, 'adresse en double');
+});
+
+// Story 44.11 (#775) : les données ouvertes publiées sont celles du module,
+// tirées des mêmes index que les pages ; le manifeste les décrit toutes.
+test('données ouvertes : CSV, GeoJSON et manifeste publiés, mêmes comptes que le site', () => {
+  const { donneesOuvertes, lireCsv } = require('../pipeline/donneesOuvertes');
+  const attendu = donneesOuvertes({ genereLe: '2000-01-01' });
+  for (const nom of ['etapes.csv', 'passages.csv', 'cols.csv']) {
+    assert.strictEqual(fs.readFileSync(path.join(DIST, 'data', nom), 'utf8'), attendu.fichiers.find((f) => f.nom === nom).contenu, nom);
+  }
+  const man = JSON.parse(fs.readFileSync(path.join(DIST, 'data/donnees-ouvertes.json'), 'utf8'));
+  assert.match(man.genere_le, /^\d{4}-\d{2}-\d{2}$/);
+  const idx = JSON.parse(fs.readFileSync(path.join(DIST, 'data/itineraries.json'), 'utf8'));
+  for (const e of idx) {
+    const g = JSON.parse(fs.readFileSync(path.join(DIST, `data/edition-${e.year}.geojson`), 'utf8'));
+    assert.strictEqual(g.features.length, e.placed, `${e.year}`);
+    assert.strictEqual(man.fichiers.find((f) => f.nom === `edition-${e.year}.geojson`).lignes, e.placed);
+  }
+  assert.strictEqual(lireCsv(fs.readFileSync(path.join(DIST, 'data/etapes.csv'), 'utf8')).length - 1, idx.reduce((n, e) => n + e.stages, 0));
 });

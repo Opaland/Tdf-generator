@@ -148,6 +148,26 @@ issue #653).
   utilise qu'une partie : par exemple, le Dico du Tour figure aussi au
   pied d'une étape importée d'une trace GPS.
 
+## Données ouvertes du site public (CSV, GeoJSON)
+
+Issue #775. `scripts/build-site.js` publie `data/etapes.csv`,
+`data/passages.csv`, `data/cols.csv` et `data/edition-<année>.geojson`,
+avec leur manifeste `data/donnees-ouvertes.json`. Ce sont les mêmes faits
+que les pages du site, tirés de `pipeline/data/stage_itineraries.json`,
+réunis dans un format fait pour être redistribué en masse. Les risques de
+licence sont donc écrits par fichier dans le manifeste :
+
+- **Faits transcrits du Dico du Tour** (villages, km, altitudes,
+  catégories), dans tous ces fichiers : même réserve que plus haut. Le
+  statut de la compilation reste à confirmer avec la source avant une
+  ouverture large.
+- **Coordonnées** (`passages.csv`, `cols.csv`, GeoJSON) : © IGN/Géoplateforme
+  et © OpenStreetMap contributors, ODbL. La portée exacte des obligations
+  reste à confirmer.
+- **Contrôle de distance** (`etapes.csv`) : calculé sur un tracé routé sur
+  OpenStreetMap (ODbL).
+- **Rien de `stage_towns.json`** (Wikipédia, CC BY-SA) n'y est repris.
+
 ## En résumé
 
 | | Licence | Redistribué par ce dépôt ? |

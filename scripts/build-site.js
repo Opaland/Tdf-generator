@@ -278,6 +278,12 @@ function main() {
   if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
+  // Données ouvertes CSV et GeoJSON (issue #775) : mêmes index que les
+  // pages ; licence, sources et date par fichier dans le manifeste.
+  // ETAPEFORGE_BUILD_DATE (AAAA-MM-JJ) fixe la date pour un build rejouable.
+  const ouvertes = require('../pipeline/donneesOuvertes').donneesOuvertes({ genereLe: process.env.ETAPEFORGE_BUILD_DATE || new Date().toISOString().slice(0, 10) });
+  for (const f of ouvertes.fichiers) write(`data/${f.nom}`, f.contenu);
+  writeJson('data/donnees-ouvertes.json', ouvertes.manifeste);
   // Fiches de cols et frise (story 41.8).
   const colsHistory = colsIndex();
   writeJson('data/cols-history.json', colsHistory);

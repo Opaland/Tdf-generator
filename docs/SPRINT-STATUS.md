@@ -5585,6 +5585,24 @@ Sprint 44-C, cartes et réutilisation :
   synthétiques et les données réelles ; captures 1280 et 375 px.
 - [ ] 44.10 Carte cumulée de toutes les éditions (issue #772).
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
+  Critères (déclarés le 21/12, avant le code) : `data/etapes.csv` (une
+  ligne par étape transcrite), `data/passages.csv` (une ligne par point de
+  passage), `data/cols.csv` (une ligne par col de `cols-history.json`) et
+  `data/edition-<année>.geojson` (un point par point placé, aucune ligne
+  tracée entre eux) générés depuis les mêmes index que le site
+  (`editionPage`, `colsIndex`) — test d'égalité des comptes ; CSV RFC 4180
+  (virgule, guillemets doublés, CRLF), cellule texte commençant par `=`,
+  `+`, `-`, `@`, tabulation ou retour chariot neutralisée par une
+  apostrophe (test) ; chaque fichier déclare sa licence, sa source et sa
+  date — le GeoJSON en lui-même, les CSV dans `data/donnees-ouvertes.json`
+  (un en-tête commenté casserait les lecteurs CSV ordinaires) ; risques de
+  licence écrits par fichier (faits transcrits du Dico du Tour sous la
+  réserve de NOTICE.md, coordonnées et contrôle routé sous ODbL ; rien de
+  `stage_towns.json`, CC BY-SA, n'est repris) ; fichiers décrits dans
+  `SCHEMA.md` et `llms.txt`, le contrôle « chaque fichier publié est
+  décrit » étendu aux CSV et GeoJSON ; section « Télécharger » sur
+  `methode.html` (site public ; l'éditeur local renvoie au site) ; aucun
+  réseau à la construction ; captures 1280 et 375 px ; relecture adverse.
 - [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
 - [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
 - [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
