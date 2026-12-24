@@ -155,7 +155,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 169.2,
+      "profile_km": 173,
+      "delta_pct": -2.2,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 10,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Somme-Tourbe → Saint-Hilaire-le-Grand : 17,3 km à vol d’oiseau pour 16 au profil (km de graduation ou de colonne approché)."
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_2.jpg",
@@ -401,7 +414,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 155.2,
+      "profile_km": 164,
+      "delta_pct": -5.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 72,
+      "car_legs": 0,
+      "legs": 6,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (−5,4 % à vélo, 155,2 km routés pour 164, contrôle du 24/12/2026 ; en voiture +5,0 %). Froidestrées → La Capelle : 4,3 km routés (4,2 à vol d’oiseau) pour 2 au profil. En voiture l’écart change de sens (+5,0 %) : le tracé à vélo diffère aussi ; contrôle sur 72 % de l’étape."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_3.jpg",
@@ -634,7 +660,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 225.8,
+      "profile_km": 215,
+      "delta_pct": 5,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ réel non situé : Gand → Deurle, 9,8 km à vol d’oiseau pour 4 au profil (règle 25, tronçon non mesuré). Départ réel non situé : Gand → Deurle, 9,8 km à vol d’oiseau pour 4 au profil (règle 25, tronçon non mesuré)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_4.jpg",
@@ -973,7 +1012,20 @@
        "how": "manual",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 187.6,
+      "profile_km": 184,
+      "delta_pct": 1.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 16,
+      "suspect_legs": 2,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Grandvilliers → Marseille-en-Beauvaisis : 10 km à vol d’oiseau pour 9 au profil."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_5.jpg",
@@ -1220,7 +1272,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 224,
+      "profile_km": 211,
+      "delta_pct": 6.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+6,1 % à vélo, 224 km routés pour 211, contrôle du 24/12/2026 ; en voiture +6,2 %). La Barre-en-Ouche → Vieux-Fumé, sans point intermédiaire placé : 72,5 km routés pour 68. Le reste de l’écart n’est pas situé."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_6.jpg",
@@ -1438,7 +1503,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 184,
+      "profile_km": 172,
+      "delta_pct": 7,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 6,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+7,0 % à vélo, 184 km routés pour 172, contrôle du 24/12/2026 ; en voiture +8,4 %). Laize → Domfront, sans point intermédiaire placé : 73,4 km routés pour 65 (les noms de ce secteur n’ont pas de km imprimé). Départ réel non situé : Caen → Laize, 11,4 km à vol d’oiseau pour 10 au profil (règle 25, tronçon non mesuré)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_7.jpg",
@@ -1532,7 +1610,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 47.9,
+      "profile_km": 49.5,
+      "delta_pct": -3.2,
+      "tolerance_pct": 5,
+      "coverage_pct": 58,
+      "car_legs": 0,
+      "legs": 2,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_8.jpg",
@@ -1720,7 +1810,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 252,
+      "profile_km": 236,
+      "delta_pct": 6.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 10,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+6,8 % à vélo, 252 km routés pour 236, contrôle du 24/12/2026 ; en voiture +9,6 %). Les Ponts-de-Cé → Doué-la-Fontaine : 36,5 km routés (32,2 à vol d’oiseau) pour 31. Cause du reste non établie. Départ réel non situé : Angers → Les Ponts-de-Cé, 5,4 km à vol d’oiseau pour 5 au profil (règle 25, tronçon non mesuré)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_9.jpg",
@@ -2022,7 +2125,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 151.9,
+      "profile_km": 178,
+      "delta_pct": -14.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 75,
+      "car_legs": 0,
+      "legs": 13,
+      "suspect_legs": 4,
+      "backtracks": 0,
+      "backtracks_uncertain": 2
+     },
+     "note": "Hors tolérance (−14,6 % à vélo, 151,9 km routés pour 178, contrôle du 24/12/2026 ; en voiture −14,6 %). Trois tronçons nettement plus courts que le profil : Pontaumur → La Goutelle (9,6 pour 14), Massagettes → col de la Moreno (12 pour 24), col de Ceyssat → col des Goules (10 pour 18). Des boucles du parcours autour de Clermont ne sont vraisemblablement pas décrites par les points placés ; allers-retours incertains au col de Ceyssat et au col des Goules (points non placés sautés)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_10.jpg",
@@ -2316,7 +2432,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 202.6,
+      "profile_km": 212,
+      "delta_pct": -4.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 15,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ réel non situé : Clermont-Ferrand → Ceyrat, 5,1 km à vol d’oiseau pour 4 au profil (règle 25, tronçon non mesuré). Départ réel non situé : Clermont-Ferrand → Ceyrat, 5,1 km à vol d’oiseau pour 4 au profil (règle 25, tronçon non mesuré)."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_11.jpg",
@@ -2525,7 +2654,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 169.1,
+      "profile_km": 171,
+      "delta_pct": -1.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 10,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 1
+     },
+     "note": "Départ réel non situé : Brive → Noailles, 6,4 km à vol d’oiseau pour 6 au profil (règle 25, tronçon non mesuré). Départ réel non situé : Brive → Noailles, 6,4 km à vol d’oiseau pour 6 au profil (règle 25, tronçon non mesuré)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_12.jpg",
@@ -2747,7 +2889,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 186.5,
+      "profile_km": 173,
+      "delta_pct": 7.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 19,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+7,8 % à vélo, 186,5 km routés pour 173, contrôle du 24/12/2026 ; en voiture +7,9 %). Vergoignan → Aire-sur-l’Adour : 6,4 km routés (5,7 à vol d’oiseau) pour 4. Cause du reste non établie. Départ réel non situé : Agen → Laplume, 12,1 km à vol d’oiseau pour 12 au profil (règle 25, tronçon non mesuré)."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_13.jpg",
@@ -2983,7 +3138,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 159.2,
+      "profile_km": 163,
+      "delta_pct": -2.3,
+      "tolerance_pct": 5,
+      "coverage_pct": 81,
+      "car_legs": 0,
+      "legs": 12,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_14.jpg",
@@ -3195,7 +3362,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 111.5,
+      "profile_km": 111,
+      "delta_pct": 0.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 78,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_15.jpg",
@@ -3444,7 +3623,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 209.6,
+      "profile_km": 196,
+      "delta_pct": 6.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 92,
+      "car_legs": 0,
+      "legs": 14,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+6,9 % à vélo, 209,6 km routés pour 196, contrôle du 24/12/2026 ; en voiture +2,3 %). En voiture l’étape tient (+2,3 %) : l’écart vient du tracé à vélo, notamment Pailhès → Pamiers (22 km pour 18). Départ réel non situé : Bagnères-de-Luchon → Chaum, 17,1 km à vol d’oiseau pour 17 au profil (règle 25, tronçon non mesuré)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_16.jpg",
@@ -3632,7 +3824,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 165.8,
+      "profile_km": 173,
+      "delta_pct": -4.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 90,
+      "car_legs": 0,
+      "legs": 10,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ réel non situé : Carcassonne → Caunes-Minervois, 19,2 km à vol d’oiseau pour 19 au profil (règle 25, tronçon non mesuré). Départ réel non situé : Carcassonne → Caunes-Minervois, 19,2 km à vol d’oiseau pour 19 au profil (règle 25, tronçon non mesuré)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_17.jpg",
@@ -3872,7 +4077,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 198.4,
+      "profile_km": 189,
+      "delta_pct": 5,
+      "tolerance_pct": 5,
+      "coverage_pct": 84,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_18.jpg",
@@ -4069,11 +4286,8 @@
        "label": "Col de Carpiagne",
        "km": 159,
        "kind": "col",
-       "note": "327 m imprimés ; imprimé « COL DE CARPIAGNE »; non placé : seul résultat « Carpiagne » administratif, pas un col (règle 21) ; identification déduite : col de la Gineste, sur la route de Cassis à Marseille, 327 m au MNT comme imprimé (audit Mireille du 24/12/2026)",
-       "confidence": "ok",
-       "lat": 43.24026,
-       "lon": 5.45776,
-       "how": "manual"
+       "note": "327 m imprimés ; imprimé « COL DE CARPIAGNE »; non placé : seul résultat « Carpiagne » administratif, pas un col (règle 21) ; non placé : le col de la Gineste (327 m au MNT), essayé, fait un aller-retour de 6,5 km à vélo (règles 9 et 24)",
+       "confidence": "non-place"
       },
       {
        "label": "Marseille",
@@ -4085,7 +4299,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 144.7,
+      "profile_km": 163,
+      "delta_pct": -11.2,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 8,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (−11,2 % à vélo, 144,7 km routés pour 163, contrôle du 24/12/2026 ; en voiture −12,3 %). Aubagne → Marseille : 18,1 km routés pour 35 au profil ; le détour par le col de Carpiagne n’est pas situé. Départ réel non situé : Avignon → Châteauneuf-de-Gadagne, 11,3 km à vol d’oiseau pour 10 au profil (règle 25, tronçon non mesuré)."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_19.jpg",
@@ -4307,7 +4534,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 152,
+      "profile_km": 161,
+      "delta_pct": -5.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 77,
+      "car_legs": 0,
+      "legs": 5,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (−5,6 % à vélo, 152 km routés pour 161, contrôle du 24/12/2026 ; en voiture −0,4 %). En voiture l’étape tient (−0,4 %) : l’écart vient du tracé à vélo ; contrôle sur 77 % de l’étape."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_20.jpg",
@@ -4540,7 +4780,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 166.5,
+      "profile_km": 156,
+      "delta_pct": 6.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 11,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Hors tolérance (+6,7 % à vélo, 166,5 km routés pour 156, contrôle du 24/12/2026 ; en voiture +6,5 %). Chorges → Barcelonnette : 57 km routés pour 46 ; vraisemblablement la route moderne autour de la retenue de Serre-Ponçon, mise en eau après 1951 (déduction). Départ réel non situé : Gap → La Bâtie-Neuve, 9,0 km à vol d’oiseau pour 9 au profil (règle 25, tronçon non mesuré)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_21.jpg",
@@ -4841,7 +5094,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 195.7,
+      "profile_km": 192,
+      "delta_pct": 1.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 15,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_22.jpg",
@@ -5020,7 +5285,20 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 92.2,
+      "profile_km": 89,
+      "delta_pct": 3.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 92,
+      "car_legs": 0,
+      "legs": 7,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     },
+     "note": "Départ réel non situé : Aix-les-Bains → Marlin, 9,2 km à vol d’oiseau pour 8 au profil (règle 25, tronçon non mesuré). Départ réel non situé : Aix-les-Bains → Marlin, 9,2 km à vol d’oiseau pour 8 au profil (règle 25, tronçon non mesuré)."
     },
     "23": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_23.jpg",
@@ -5291,7 +5569,19 @@
        "how": "stage_towns",
        "confidence": "ok"
       }
-     ]
+     ],
+     "route_check": {
+      "routed_km": 176.6,
+      "profile_km": 175,
+      "delta_pct": 0.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 89,
+      "car_legs": 0,
+      "legs": 12,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "24": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_24.jpg",
@@ -5568,7 +5858,8 @@
        "how": "manual",
        "confidence": "ok"
       }
-     ]
+     ],
+     "note": "Non contrôlable : la rangée des km du profil Dijon → Paris est illisible (image de 106 px de haut) ; seuls le départ et l’arrivée sont placés."
     }
    }
   },
