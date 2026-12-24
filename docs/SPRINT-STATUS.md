@@ -2439,6 +2439,22 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [ ] Édition 1951 (routine quotidienne du 24/12/2026, tentative 1/10) :
+  aucune étape de 1951 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1951/51_<n>.jpg`) ; 24 fichiers, md5
+  distincts ; `51_n` = étape n (1 à 24, aucune demi-étape). Images de
+  468 px de large (325 pour l'étape 7, La Guerche-de-Bretagne → Angers,
+  400 pour l'étape 22, Aix-les-Bains → Genève), km en italique sous
+  l'axe ; l'étape 24 (Dijon → Paris) tient sur 106 px de haut.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1952, avec
+  la seconde lecture par agent avant le premier géocodage
+  (APPRENTISSAGES 37) ; la règle 4 précisée ne s'étend à 1951 que si le
+  compte des km imprimés multiples de 10 et de 5 montre le même motif ;
+  contrôle BRouter public, 0 tronçon en voiture sauf refus noté ; cause
+  notée pour chaque étape hors tolérance ; `audit-curation.js 1951 --alti`
+  tranché ; `npm test` avant chaque commit ; audit Mireille avant la PR,
+  écarts restants en issue. Double lecture de Claude non lancée (budget
+  d'API clos, #759).
 - [x] Édition 1952 (routine quotidienne du 21/12/2026, tentative 1/10) :
   aucune étape de 1952 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1952/52_<n>.jpg`) ; 23 fichiers, md5
