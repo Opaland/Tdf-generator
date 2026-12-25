@@ -286,6 +286,13 @@ entrée : on la marque « absorbée par … ».
     Dampierre » (audit Mireille). Après tout déplacement : chercher le nom du
     lieu dans les notes des étapes et des points touchés, et recalculer
     chaque chiffre cité.
+42. **Un appel synchrone long dans un test qui sert des requêtes le rend
+    rouge au hasard** (25/12/2026). `privacyZones.test.js` construisait le
+    site par `execFileSync` pendant que son serveur écoutait : au-delà de 5 s
+    (délai des connexions persistantes), la requête suivante échouait par
+    « fetch failed ». Mes ajouts au site l'ont fait passer le seuil, et
+    `main` a rougi après une PR verte. Dans un test avec serveur : processus
+    enfant asynchrone.
 
 ## Enchaînement de la routine
 
