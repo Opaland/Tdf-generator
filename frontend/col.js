@@ -129,11 +129,19 @@ const EFCol = {
       `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
   },
 
-  passageHtml(p) {
+  /** Cellule « Premier au sommet » : seulement si la source le donne. */
+  premierHtml(p) {
+    const q = p.premier_au_sommet;
+    if (!q || !/^https:\/\//.test(q.source || '')) return '—';
+    return `<a href="${EF.esc(q.source)}">${EF.esc(q.nom)} (${EF.esc(q.pays)})</a>`;
+  },
+
+  passageHtml(p, avecPremier = false) {
     const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
     return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>` +
       `<td>${EF.esc(EFCol.kmText(p))}</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
-      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
+      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td>` +
+      `${avecPremier ? `<td>${EFCol.premierHtml(p)}</td>` : ''}</tr>`;
   },
 };
 
@@ -169,7 +177,14 @@ if (typeof document !== 'undefined') {
         .catch(() => {});
     }
     document.getElementById('frise').innerHTML = EFCol.friseHtml(EFCol.frise(col, idx));
-    document.querySelector('#col-passages tbody').innerHTML = col.passages.map(EFCol.passageHtml).join('');
+    // Colonne « Premier au sommet » seulement si une valeur sourcée existe.
+    const avecPremier = col.passages.some((p) => p.premier_au_sommet);
+    const entete = document.querySelector('#col-passages thead tr');
+    const th = entete.querySelector('.col-premier');
+    if (th) th.remove();
+    if (avecPremier) entete.insertAdjacentHTML('beforeend', '<th class="col-premier">Premier au sommet</th>');
+    document.getElementById('col-premier-note').hidden = !avecPremier;
+    document.querySelector('#col-passages tbody').innerHTML = col.passages.map((p) => EFCol.passageHtml(p, avecPremier)).join('');
     EF.labelCells(document.getElementById('col-passages')); // colonnes .num (issue #706)
     const box = document.getElementById('col-map-box');
     if (col.lat == null) {

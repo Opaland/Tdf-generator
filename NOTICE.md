@@ -27,10 +27,11 @@ licence, distincte du code qui les traite.
   `scripts/geocode-itineraries.js`.
 - **`pipeline/fixtures/*.html`** : extraits capturés de pages Wikipédia,
   utilisés uniquement pour les tests hors-ligne (1903, 2025, 2026).
-- **`pipeline/data/toit_wikipedia.json`** : toit (col, altitude, étape) de
-  chaque édition, relevé de la page « List of highest points reached in the
+- **`pipeline/data/toit_wikipedia.json`** : toit (col, altitude, étape,
+  premier au sommet) de chaque édition, relevé de la page « List of highest points reached in the
   Tour de France » de la Wikipédia anglaise (CC BY-SA 4.0, contributeurs de
-  Wikipédia ; révision citée dans le fichier et sur `toit.html`), par
+  Wikipédia ; révision citée dans le fichier, sur `toit.html` et, pour chaque
+  premier au sommet, sur `col.html` et dans `data/cols-history.json`), par
   `scripts/wikipedia-toit.js`.
 - **`pipeline/data/villes_wikipedia.json`** : nombre d'accueils des villes
   qui ont reçu au moins 25 départs et arrivées, relevé de la section « Stage

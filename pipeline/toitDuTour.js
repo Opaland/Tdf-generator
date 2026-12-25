@@ -71,6 +71,7 @@ const GENERIQUES = new Set(['col', 'port', 'cote', 'cime', 'mont', 'montee', 'pa
 // les deux sources : même altitude imprimée.
 const ALIAS = new Map([
   ['restefond', 'bonette'],
+  ['bonette restefond', 'bonette'],
   ['sestrieres', 'sestriere'],
   ['courchevel loze', 'loze'],
 ]);
@@ -119,4 +120,26 @@ function toit({ idx = colsIndex(), wiki = lireJson(FILE), connues = altitudesCon
   return { source: wiki.source, ecart_m: ECART_M, compte, annees };
 }
 
-module.exports = { toit, toitsCures, memeCol, nomPropre, altitudesConnues, ECART_M };
+/**
+ * Index des cols augmenté du premier au sommet (issue #780), là où une source
+ * ouverte le donne : le toit de l'édition selon Wikipédia, même année, même
+ * étape, même col. Copie : l'index d'origine n'est pas modifié.
+ */
+function colsAvecPremiers(idx = colsIndex(), wiki = lireJson(FILE)) {
+  const source = wiki && wiki.source;
+  const toits = (source && source.url ? wiki.toits : [])
+    .flatMap((t) => [t, ...(t.autres || []).map((a) => ({ year: t.year, col: t.col, ...a }))])
+    .filter((t) => t.premier);
+  if (!toits.length) return idx;
+  const cols = idx.cols.map((c) => ({
+    ...c,
+    passages: c.passages.map((p) => {
+      const t = toits.find((x) => x.year === p.year && x.stage === String(p.stage) && memeCol(c.name, x.col));
+      if (!t) return p;
+      return { ...p, premier_au_sommet: { ...t.premier, source: `${source.url}?oldid=${source.revision}` } };
+    }),
+  }));
+  return { ...idx, cols };
+}
+
+module.exports = { colsAvecPremiers, toit, toitsCures, memeCol, nomPropre, altitudesConnues, ECART_M };

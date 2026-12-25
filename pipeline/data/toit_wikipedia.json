@@ -1,5 +1,5 @@
 {
- "_notes": "Toit de chaque édition selon la Wikipédia anglaise (story 44.5), relevé par scripts/wikipedia-toit.js. Texte de Wikipédia sous licence CC BY-SA 4.0 : attribué sur la page toit.html, jamais présenté comme le nôtre.",
+ "_notes": "Toit de chaque édition selon la Wikipédia anglaise (story 44.5), relevé par scripts/wikipedia-toit.js. Texte de Wikipédia sous licence CC BY-SA 4.0 : attribué sur les pages toit.html et col.html, jamais présenté comme le nôtre.",
  "source": {
   "url": "https://en.wikipedia.org/wiki/List_of_highest_points_reached_in_the_Tour_de_France",
   "revision": 1383832818,
@@ -11,571 +11,951 @@
    "year": 1903,
    "stage": "2",
    "col": "Col de la République",
-   "altitude_m": 1161
+   "altitude_m": 1161,
+   "premier": {
+    "nom": "Hippolyte Aucouturier",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1904,
    "stage": "2",
    "col": "Col de la République",
-   "altitude_m": 1161
+   "altitude_m": 1161,
+   "premier": {
+    "nom": "Antoine Fauré",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1905,
    "stage": "4",
    "col": "Col Bayard",
-   "altitude_m": 1264
+   "altitude_m": 1264,
+   "premier": {
+    "nom": "Julien Maitron",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1906,
    "stage": "5",
    "col": "Col Bayard",
-   "altitude_m": 1264
+   "altitude_m": 1264,
+   "premier": {
+    "nom": "René Pottier",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1907,
    "stage": "5",
    "col": "Col de Porte",
-   "altitude_m": 1326
+   "altitude_m": 1326,
+   "premier": {
+    "nom": "Émile Georget",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1908,
    "stage": "5",
    "col": "Col de Porte",
-   "altitude_m": 1326
+   "altitude_m": 1326,
+   "premier": {
+    "nom": "Georges Passerieu",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1909,
    "stage": "5",
    "col": "Col de Porte",
-   "altitude_m": 1326
+   "altitude_m": 1326,
+   "premier": {
+    "nom": "François Faber",
+    "pays": "LUX"
+   }
   },
   {
    "year": 1910,
    "stage": "10",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Octave Lapize",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1911,
    "stage": "5",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Émile Georget",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1912,
    "stage": "5",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Eugène Christophe",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1913,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Marcel Buysse",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1914,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Henri Pélissier",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1919,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Honoré Barthélémy",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1920,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Firmin Lambot",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1921,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Honoré Barthélémy",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1922,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Émile Masson",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1923,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Henri Pélissier",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1924,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Bartolomeo Aimo",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1925,
    "stage": "14",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Lucien Buysse",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1926,
    "stage": "15",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Omer Huyse",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1927,
    "stage": "17",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Antonin Magne",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1928,
    "stage": "14",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Auguste Verdyck",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1929,
    "stage": "15",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Gaston Rebry",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1930,
    "stage": "16",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Pierre Magne",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1931,
    "stage": "17",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Jef Demuysere",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1932,
    "stage": "13",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Francesco Camusso",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1933,
    "stage": "7",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Vicente Trueba",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1934,
    "stage": "7",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Fédérico Ezquerra",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1935,
    "stage": "7",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Gabriel Ruozzi",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1936,
    "stage": "7",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Fédérico Ezquerra",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1937,
    "stage": "7",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Gino Bartali",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1938,
    "stage": "15",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Félicien Vervaecke",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1939,
    "stage": "16b",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Sylvère Maes",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1947,
    "stage": "8",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Fermo Camellini",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1948,
    "stage": "14",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Lucien Teisseire",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1949,
    "stage": "17",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Giuseppe Tacca",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1950,
    "stage": "18",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Louison Bobet",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1951,
    "stage": "20",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Fausto Coppi",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1952,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Fausto Coppi",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1953,
    "stage": "18",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Louison Bobet",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1954,
    "stage": "19",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Federico Bahamontes",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1955,
    "stage": "8",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Charly Gaul",
+    "pays": "LUX"
+   }
   },
   {
    "year": 1956,
    "stage": "17",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Valentin Huot",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1957,
    "stage": "10",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Marcel Janssens",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1958,
    "stage": "20",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Federico Bahamontes",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1959,
    "stage": "18",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Adolf Christian",
+    "pays": "AUT"
+   }
   },
   {
    "year": 1960,
    "stage": "16",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Imerio Massignan",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1961,
    "stage": "17",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Marcel Queheille",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1962,
    "stage": "18",
    "col": "Cime de la Bonette",
-   "altitude_m": 2802
+   "altitude_m": 2802,
+   "premier": {
+    "nom": "Federico Bahamontes",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1963,
    "stage": "16",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Fernando Manzaneque",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1964,
    "stage": "9",
    "col": "Cime de la Bonette",
-   "altitude_m": 2802
+   "altitude_m": 2802,
+   "premier": {
+    "nom": "Federico Bahamontes",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1965,
    "stage": "16",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Joaquim Galera",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1966,
    "stage": "16",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Julio Jiménez",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1967,
    "stage": "10",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Julio Jiménez",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1968,
    "stage": "13",
    "col": "Port d'Envalira",
-   "altitude_m": 2407
+   "altitude_m": 2407,
+   "premier": {
+    "nom": "Aurelio González Puente",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1969,
    "stage": "10",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Eddy Merckx",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1970,
    "stage": "19",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Andrés Gandarias",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1971,
    "stage": "16b",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Lucien Van Impe",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1972,
    "stage": "14a",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Joop Zoetemelk",
+    "pays": "NED"
+   }
   },
   {
    "year": 1973,
    "stage": "8",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Luis Ocaña",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1974,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2556
+   "altitude_m": 2556,
+   "premier": {
+    "nom": "Vicente López Carril",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1975,
    "stage": "16",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Bernard Thévenet",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1976,
    "stage": "15",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Francisco Galdós",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1977,
    "stage": "2",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Lucien Van Impe",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1978,
    "stage": "11",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Michel Pollentier",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1979,
    "stage": "17",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Lucien Van Impe",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1980,
    "stage": "17",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Johan De Muynck",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1981,
    "stage": "19",
    "col": "Col de la Madeleine",
-   "altitude_m": 2000
+   "altitude_m": 2000,
+   "premier": {
+    "nom": "Lucien Van Impe",
+    "pays": "BEL"
+   }
   },
   {
    "year": 1982,
    "stage": "16",
    "col": "Alpe d'Huez",
-   "altitude_m": 1850
+   "altitude_m": 1850,
+   "premier": {
+    "nom": "Beat Breu",
+    "pays": "SUI"
+   }
   },
   {
    "year": 1983,
    "stage": "10",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "José Patrocinio Jiménez",
+    "pays": "COL"
+   }
   },
   {
    "year": 1984,
    "stage": "18",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Francisco Rodríguez Maldonado",
+    "pays": "COL"
+   }
   },
   {
    "year": 1985,
    "stage": "17",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Pello Ruiz Cabestany",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1986,
    "stage": "18",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Luis Herrera",
+    "pays": "COL"
+   }
   },
   {
    "year": 1987,
    "stage": "21",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Federico Muñoz",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1988,
    "stage": "15",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Laudelino Cubino",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1989,
    "stage": "17",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Gert-Jan Theunisse",
+    "pays": "NED"
+   }
   },
   {
    "year": 1990,
    "stage": "16",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Miguel Ángel Martínez Torres",
+    "pays": "ESP"
+   }
   },
   {
    "year": 1991,
    "stage": "13",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Claudio Chiappucci",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1992,
    "stage": "13",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Claudio Chiappucci",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1993,
    "stage": "11",
    "col": "Cime de la Bonette",
-   "altitude_m": 2802
+   "altitude_m": 2802,
+   "premier": {
+    "nom": "Robert Millar",
+    "pays": "GBR"
+   }
   },
   {
    "year": 1994,
    "stage": "17",
    "col": "Val Thorens",
-   "altitude_m": 2275
+   "altitude_m": 2275,
+   "premier": {
+    "nom": "Nelson Rodríguez Serna",
+    "pays": "COL"
+   }
   },
   {
    "year": 1995,
    "stage": "15",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Richard Virenque",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1996,
    "stage": "9",
    "col": "Sestriere",
-   "altitude_m": 2035
+   "altitude_m": 2035,
+   "premier": {
+    "nom": "Bjarne Riis",
+    "pays": "DEN"
+   }
   },
   {
    "year": 1997,
    "stage": "10 & 11",
    "col": "Port d'Envalira",
-   "altitude_m": 2407
+   "altitude_m": 2407,
+   "premier": {
+    "nom": "Richard Virenque",
+    "pays": "FRA"
+   }
   },
   {
    "year": 1998,
    "stage": "15",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Marco Pantani",
+    "pays": "ITA"
+   }
   },
   {
    "year": 1999,
    "stage": "9",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "José Luis Arrieta",
+    "pays": "ESP"
+   }
   },
   {
    "year": 2000,
    "stage": "15",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Pascal Hervé",
+    "pays": "FRA"
+   }
   },
   {
    "year": 2001,
    "stage": "14",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Sven Montgomery",
+    "pays": "SUI"
+   }
   },
   {
    "year": 2002,
    "stage": "16",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Santiago Botero",
+    "pays": "COL"
+   }
   },
   {
    "year": 2003,
    "stage": "8",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Stefano Garzelli",
+    "pays": "ITA"
+   }
   },
   {
    "year": 2004,
    "stage": "17",
    "col": "Col de la Madeleine",
-   "altitude_m": 2000
+   "altitude_m": 2000,
+   "premier": {
+    "nom": "Gilberto Simoni",
+    "pays": "ITA"
+   }
   },
   {
    "year": 2005,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Alexander Vinokourov",
+    "pays": "KAZ"
+   }
   },
   {
    "year": 2006,
    "stage": "16",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Michael Rasmussen",
+    "pays": "DEN"
+   }
   },
   {
    "year": 2007,
    "stage": "9",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Yaroslav Popovych",
+    "pays": "UKR"
+   }
   },
   {
    "year": 2008,
    "stage": "16",
    "col": "Cime de la Bonette",
-   "altitude_m": 2802
+   "altitude_m": 2802,
+   "premier": {
+    "nom": "John-Lee Augustyn",
+    "pays": "RSA"
+   }
   },
   {
    "year": 2009,
@@ -587,103 +967,180 @@
    "year": 2010,
    "stage": "17",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Andy Schleck",
+    "pays": "LUX"
+   }
   },
   {
    "year": 2011,
    "stage": "18",
    "col": "Col Agnel",
-   "altitude_m": 2744
+   "altitude_m": 2744,
+   "premier": {
+    "nom": "Maxim Iglinsky",
+    "pays": "KAZ"
+   }
   },
   {
    "year": 2012,
    "stage": "16",
    "col": "Col du Tourmalet",
-   "altitude_m": 2115
+   "altitude_m": 2115,
+   "premier": {
+    "nom": "Thomas Voeckler",
+    "pays": "FRA"
+   }
   },
   {
    "year": 2013,
    "stage": "8",
    "col": "Port de Pailhères",
-   "altitude_m": 2001
+   "altitude_m": 2001,
+   "premier": {
+    "nom": "Nairo Quintana",
+    "pays": "COL"
+   }
   },
   {
    "year": 2014,
    "stage": "14",
    "col": "Col d'Izoard",
-   "altitude_m": 2360
+   "altitude_m": 2360,
+   "premier": {
+    "nom": "Joaquim Rodríguez",
+    "pays": "ESP"
+   }
   },
   {
    "year": 2015,
    "stage": "17",
    "col": "Col d'Allos",
-   "altitude_m": 2250
+   "altitude_m": 2250,
+   "premier": {
+    "nom": "Simon Geschke",
+    "pays": "GER"
+   }
   },
   {
    "year": 2016,
    "stage": "10",
    "col": "Port d'Envalira",
-   "altitude_m": 2407
+   "altitude_m": 2407,
+   "premier": {
+    "nom": "Rui Costa",
+    "pays": "POR"
+   }
   },
   {
    "year": 2017,
    "stage": "17",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Primož Roglič",
+    "pays": "SLO"
+   }
   },
   {
    "year": 2018,
    "stage": "17",
    "col": "Col de Portet",
-   "altitude_m": 2215
+   "altitude_m": 2215,
+   "premier": {
+    "nom": "Nairo Quintana",
+    "pays": "COL"
+   }
   },
   {
    "year": 2019,
    "stage": "19",
    "col": "Col de l'Iseran",
-   "altitude_m": 2770
+   "altitude_m": 2770,
+   "premier": {
+    "nom": "Egan Bernal",
+    "pays": "COL"
+   }
   },
   {
    "year": 2020,
    "stage": "17",
    "col": "Col de la Loze",
-   "altitude_m": 2304
+   "altitude_m": 2304,
+   "premier": {
+    "nom": "Miguel Ángel López",
+    "pays": "COL"
+   }
   },
   {
    "year": 2021,
    "stage": "15",
    "col": "Port d'Envalira",
-   "altitude_m": 2407
+   "altitude_m": 2407,
+   "premier": {
+    "nom": "Nairo Quintana",
+    "pays": "COL"
+   }
   },
   {
    "year": 2022,
    "stage": "11",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Warren Barguil",
+    "pays": "FRA"
+   },
+   "autres": [
+    {
+     "stage": "12",
+     "premier": {
+      "nom": "Anthony Perez",
+      "pays": "FRA"
+     }
+    }
+   ]
   },
   {
    "year": 2023,
    "stage": "17",
    "col": "Col de la Loze",
-   "altitude_m": 2304
+   "altitude_m": 2304,
+   "premier": {
+    "nom": "Felix Gall",
+    "pays": "AUT"
+   }
   },
   {
    "year": 2024,
    "stage": "19",
    "col": "Cime de la Bonette",
-   "altitude_m": 2802
+   "altitude_m": 2802,
+   "premier": {
+    "nom": "Richard Carapaz",
+    "pays": "ECU"
+   }
   },
   {
    "year": 2025,
    "stage": "18",
    "col": "Col de la Loze",
-   "altitude_m": 2304
+   "altitude_m": 2304,
+   "premier": {
+    "nom": "Ben O'Connor",
+    "pays": "AUS"
+   }
   },
   {
    "year": 2026,
    "stage": "20",
    "col": "Col du Galibier",
-   "altitude_m": 2642
+   "altitude_m": 2642,
+   "premier": {
+    "nom": "Richard Carapaz",
+    "pays": "ECU"
+   }
   }
  ]
 }
