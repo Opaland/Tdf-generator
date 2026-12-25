@@ -48,6 +48,13 @@ module.exports = function registerItineraries(app) {
     res.json(v);
   });
 
+  // Lieux de passage cumulés (issue #772) : data/departements-lieux.json.
+  app.get('/api/departements/lieux', (req, res) => {
+    const v = require('../../pipeline/departementsTour').lieuxDepartements();
+    if (!v) return res.status(404).json({ error: 'lieux de passage absents' });
+    res.json(v);
+  });
+
   // Villes-étapes (issue #768) : même vue que data/villes-etapes.json.
   app.get('/api/villes-etapes', (req, res) => {
     const v = require('../../pipeline/villesEtapes').villesEtapes();

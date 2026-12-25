@@ -36,6 +36,12 @@ const FICHIERS = [
     cles: { racine: ['source', 'dessin', 'editions', 'detaillees', 'partielles', 'villes_hors_departement', 'villes_sans_position', 'lieux_douteux', 'departements'] },
   },
   {
+    nom: 'departements-lieux.json', motif: /^departements-lieux\.json$/,
+    role: 'Lieux de passage cumulés des éditions détaillées (hommes), regroupés par case d’environ 6 km sur le dessin de la métropole de departements.json.',
+    champs: '`{ dessin: { largeur, hauteur, case }, detaillees: [année], cases: [[x, y, nom, [année]]] }` — `x`, `y` : centre de la case dans le dessin ; `nom` : lieu le plus fréquent de la case ; seuls les lieux imprimés sur les profils et situés dans la métropole comptent : une case vide n’est pas une absence de passage.',
+    cles: { racine: ['dessin', 'detaillees', 'cases'] },
+  },
+  {
     nom: 'premieres.json', motif: /^premieres\.json$/,
     role: 'Frise des « premières fois » du Tour, chacune avec la source lue qui l’affirme (texte rédigé par ÉtapeForge).',
     champs: '`{ entrees: [{ id, annee, etape, titre, texte, source, lu, liens: [{ libelle, href }] }] }` — `source` : URL https de la source lue (Wikipédia surtout), `lu` : date de lecture ; `etape` : clé d’étape ou null ; `liens` : pages du site qui existent (édition curée, étape transcrite, fiche de col).',
