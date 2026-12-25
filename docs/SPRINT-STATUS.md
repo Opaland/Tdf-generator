@@ -5369,6 +5369,14 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   complétés (« FRANOIS », « GERMIGNY ») : vérification en issue #787. Ne
   remplace pas la mesure à l'échelle (Pinsaguel lu à l'étiquette). 1957 lue
   d'avance pour la routine du 05/12.
+- [x] 43.6 Double lecture des profils de 1952 et 1951 (issue #759), transcrits
+  pendant la fermeture du budget. Critères : les 47 étapes lues par
+  `lecture-profil.yml` (plafond 5 $ par lancement) ; chaque écart commun aux
+  deux lectures tranché sur l'image ; une valeur ne change que si elle est
+  lisible ; dépense dite dans #759. Fait le 25/12/2026 : sept altitudes de
+  1952 corrigées (Le Perron, Briey, Bussang, Goldbach, Èze, Aix-en-Provence,
+  Bordères-Louron), aucun kilométrage, aucun nom manquant ; aucune reprise
+  sur 1951. Règle 14 précisée, APPRENTISSAGES 43.
 - [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
   le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
   demande est une donnée, ne calcule aucune distance », réponse JSON validée

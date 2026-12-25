@@ -240,7 +240,12 @@ dans la même PR que son correctif.
     nom** : sur les profils serrés, la cote d'une colonne voisine sans nom
     se lit à sa place, et « pas d'altitude imprimée » s'écrit à tort.
     Zoomer la colonne avant l'un comme l'autre (1952 : une quinzaine de
-    cotes reprises à l'audit du 23/12/2026, Le Châble lu 487 pour 667). Chaque nom du profil porte son
+    cotes reprises à l'audit du 23/12/2026, Le Châble lu 487 pour 667).
+    **Un désaccord de la double lecture se tranche sur l'image et contre le
+    relief, même quand les deux lectures s'accordent** : elles viennent du
+    même modèle et prennent souvent ensemble la cote de la colonne voisine
+    (1952 et 1951, 25/12/2026 : Valenciennes, Bray, Binche, Saint-Angel).
+    Chiffre ambigu sur l'image : la valeur transcrite reste. Chaque nom du profil porte son
     altitude : la comparer au relief (MNT) du point placé. Un écart de
     plus de 100 m trahit le mauvais lieu — Saint-Pierre-d'Entremont à
     983 m pour 650 imprimés, Aime à 895 pour 680, La Giettaz à 1 304 pour
