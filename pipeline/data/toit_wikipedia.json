@@ -1,5 +1,5 @@
 {
- "_notes": "Toit de chaque édition selon la Wikipédia anglaise (story 44.5), relevé par scripts/wikipedia-toit.js. Texte de Wikipédia sous licence CC BY-SA 4.0 : attribué sur la page toit.html, jamais présenté comme le nôtre.",
+ "_notes": "Toit de chaque édition selon la Wikipédia anglaise (story 44.5), relevé par scripts/wikipedia-toit.js. Texte de Wikipédia sous licence CC BY-SA 4.0 : attribué sur les pages toit.html et col.html, jamais présenté comme le nôtre.",
  "source": {
   "url": "https://en.wikipedia.org/wiki/List_of_highest_points_reached_in_the_Tour_de_France",
   "revision": 1383832818,
@@ -961,11 +961,7 @@
    "year": 2009,
    "stage": "16",
    "col": "Col du Grand Saint-Bernard",
-   "altitude_m": 2470,
-   "premier": {
-    "nom": "Franco Pellizotti",
-    "pays": "ITA"
-   }
+   "altitude_m": 2470
   },
   {
    "year": 2010,
@@ -1095,7 +1091,16 @@
    "premier": {
     "nom": "Warren Barguil",
     "pays": "FRA"
-   }
+   },
+   "autres": [
+    {
+     "stage": "12",
+     "premier": {
+      "nom": "Anthony Perez",
+      "pays": "FRA"
+     }
+    }
+   ]
   },
   {
    "year": 2023,

@@ -35,9 +35,24 @@ function lireTable(html) {
   const rejets = [];
   const entete = table.querySelector('tr').querySelectorAll('th,td').map((c) => c.text.trim());
   const iPremier = entete.findIndex((t) => /^First cyclist/i.test(t));
+  const txt = (c) => c.text.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+  // Une note qui annule le résultat : le nom n'est pas repris.
+  const annule = (c) => c.querySelectorAll('sup a').some((a) => {
+    const note = root.getElementById((a.getAttribute('href') || '').slice(1));
+    return /disqualif|stripped|annulled|voided/i.test(note ? note.text : '');
+  });
+  const premierDe = (c) => (c && !annule(c) ? lirePremier(txt(c)) : null);
+  // Année sur deux lignes (rowspan) : même col, une autre étape.
+  let partagee = null;
   for (const tr of table.querySelectorAll('tr').slice(1)) {
     const cells = tr.querySelectorAll('th,td');
-    const txt = (c) => c.text.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    if (cells.length === 3 && partagee) {
+      const premier = premierDe(cells[1]);
+      if (premier) (partagee.autres = partagee.autres || []).push({ stage: txt(cells[0]).replace(/[~*^]/g, '').trim(), premier });
+      partagee = null;
+      continue;
+    }
+    partagee = null;
     if (cells.length < 4) { rejets.push(txt(tr)); continue; }
     const year = Number(txt(cells[0]));
     const stage = txt(cells[1]).replace(/[~*^]/g, '').trim();
@@ -46,9 +61,10 @@ function lireTable(html) {
     const altitude = m ? Number(m[1].replace(/,/g, '')) : NaN;
     if (!Number.isInteger(year) || year < 1903 || !col || !Number.isFinite(altitude)) { rejets.push(txt(tr)); continue; }
     const row = { year, stage, col, altitude_m: altitude };
-    const premier = iPremier >= 0 && cells[iPremier] ? lirePremier(txt(cells[iPremier])) : null;
+    const premier = iPremier >= 0 ? premierDe(cells[iPremier]) : null;
     if (premier) row.premier = premier;
     rows.push(row);
+    if (Number(cells[0].getAttribute('rowspan')) > 1) partagee = row;
   }
   return { rows, rejets };
 }
@@ -76,7 +92,7 @@ async function main() {
   const { rows, rejets } = lireTable(doc.parse.text);
   if (rows.length < 50) throw new Error(`table incomplète : ${rows.length} lignes ; fichier non modifié`);
   const out = {
-    _notes: 'Toit de chaque édition selon la Wikipédia anglaise (story 44.5), relevé par scripts/wikipedia-toit.js. Texte de Wikipédia sous licence CC BY-SA 4.0 : attribué sur la page toit.html, jamais présenté comme le nôtre.',
+    _notes: 'Toit de chaque édition selon la Wikipédia anglaise (story 44.5), relevé par scripts/wikipedia-toit.js. Texte de Wikipédia sous licence CC BY-SA 4.0 : attribué sur les pages toit.html et col.html, jamais présenté comme le nôtre.',
     source: {
       url: `https://en.wikipedia.org/wiki/${PAGE}`,
       revision: doc.parse.revid,

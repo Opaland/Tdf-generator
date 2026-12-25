@@ -168,7 +168,7 @@ const FICHIERS = [
 // résumé pour des machines qui réutilisent ne doit pas affirmer plus).
 const LICENCE = 'Code : licence MIT. Données : chacune sous sa propre licence, détaillée dans NOTICE.md '
   + `(${DEPOT}/blob/main/NOTICE.md). Listes d’étapes, villes et distances issues de Wikipédia : CC BY-SA `
-  + '(attribution et partage dans les mêmes conditions). Coordonnées : IGN/Géoplateforme et © OpenStreetMap '
+  + '(attribution et partage dans les mêmes conditions) ; premiers au sommet (cols-history.json) de la Wikipédia anglaise, CC BY-SA 4.0. Coordonnées : IGN/Géoplateforme et © OpenStreetMap '
   + 'contributors (ODbL ; portée exacte des obligations à confirmer). Villages et km transcrits des profils publiés '
   + 'par le Dico du Tour (faits seuls, profil cité par lien ; statut de cette compilation à confirmer avec la source). '
   + 'Palmarès et liens externes des éditions : Wikidata (CC0). Victoires d’étape par pays : Wikidata (CC0), recoupées avec la Wikipédia anglaise (CC BY-SA). '

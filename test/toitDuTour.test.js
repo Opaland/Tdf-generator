@@ -184,3 +184,34 @@ test('premier au sommet : cellule de la page, source liée et échappée', () =>
   assert.match(h, /href="https:\/\/exemple\.org\/w"/);
   delete global.EF;
 });
+
+test('relevé : année sur deux lignes, résultat annulé non repris', () => {
+  const html = '<table class="wikitable"><tr><th>Year</th><th>Stage</th><th>Climb</th><th>Elevation</th><th>First cyclist to summit</th></tr>'
+    + '<tr><th rowspan="2">2022</th><td>11</td><td rowspan="2">Col du Galibier</td><td rowspan="2">2,642 m</td><td>A Un (FRA)</td></tr>'
+    + '<tr><td>12</td><td>B Deux (FRA)</td><td>[2]</td></tr>'
+    + '<tr><td>2009</td><td>16</td><td>Col X</td><td>2,470 m</td><td>C Trois (ITA)<sup><a href="#n1">[f]</a></sup></td></tr></table>'
+    + '<ol><li id="n1">All results were disqualified.</li></ol>';
+  const { rows, rejets } = lireTable(html);
+  assert.deepStrictEqual(rejets, []);
+  assert.deepStrictEqual(rows[0].autres, [{ stage: '12', premier: { nom: 'B Deux', pays: 'FRA' } }]);
+  assert.strictEqual(rows[0].premier.nom, 'A Un');
+  assert.strictEqual(rows[1].premier, undefined);
+});
+
+test('premier au sommet : données du dépôt, Galibier 2022 (12), Bonette 1993, pas 2009', () => {
+  const v = require('../pipeline/toitDuTour').colsAvecPremiers();
+  const tous = v.cols.flatMap((c) => c.passages.map((p) => ({ col: c.name, ...p }))).filter((p) => p.premier_au_sommet);
+  const de = (y, e) => tous.filter((p) => p.year === y && String(p.stage) === e).map((p) => p.premier_au_sommet.nom);
+  assert.deepStrictEqual(de(2022, '12'), ['Anthony Perez']);
+  assert.deepStrictEqual(de(1993, '11'), ['Robert Millar']);
+  assert.deepStrictEqual(de(2009, '16'), []);
+});
+
+test('premier au sommet : la colonne n’est émise que sur demande', () => {
+  const C = require('../frontend/col.js');
+  global.EF = { esc: (s) => String(s), dec: (n) => String(n), aide: () => '' };
+  const p = { year: 2022, stage: '12', km: 33, altitude_m: null, category: null, premier_au_sommet: { nom: 'X', pays: 'FRA', source: 'https://exemple.org/w' } };
+  assert.ok(C.passageHtml(p, true).includes('X (FRA)'));
+  assert.ok(!C.passageHtml(p).includes('X (FRA)'));
+  delete global.EF;
+});
