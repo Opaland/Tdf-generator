@@ -1,0 +1,268 @@
+{
+ "year": "1951",
+ "stage": "1",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1536,
+ "lectures": [
+  {
+   "total_km": 185,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAVELOTTE",
+     "km": 12,
+     "alt": 307,
+     "kind": "ville"
+    },
+    {
+     "label": "MARS LA TOUR",
+     "km": 23,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "MAIZERAY",
+     "km": 38,
+     "alt": 216,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 3 - N 408",
+     "km": null,
+     "alt": 234,
+     "kind": "autre"
+    },
+    {
+     "label": "HAUDIOMONT",
+     "km": 48,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "VERDUN",
+     "km": 63,
+     "alt": 199,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 3 - VOIE SACRÉE",
+     "km": 75,
+     "alt": 290,
+     "kind": "autre"
+    },
+    {
+     "label": "PAROIS",
+     "km": 87,
+     "alt": 220,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES ISLETTES",
+     "km": null,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINTE-MENEHOULD",
+     "km": null,
+     "alt": 139,
+     "kind": "ville"
+    },
+    {
+     "label": "DOMMARTIN LA PLANCHETTE",
+     "km": 114,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "VALMY",
+     "km": 119,
+     "alt": 202,
+     "kind": "ville"
+    },
+    {
+     "label": "SOMME-TOURBE",
+     "km": null,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-HILAIRE-LE-GRAND",
+     "km": 146,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "REIMS",
+     "km": 185,
+     "alt": 83,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAR N 3 - N 408 : le km imprimé « 48 » est placé sous HAUDIOMONT, aucun km propre n'est imprimé pour ce carrefour (null).",
+    "LES ISLETTES : le km imprimé « 102 » se trouve entre LES ISLETTES et un point sans nom coté 190 m. L'attribution est ambiguë, donc null.",
+    "Points cotés sans nom (non transcrits comme noms) : 225 m (sous lequel est imprimé km 93), 190 m (près du km 102) et 146 m (entre DOMMARTIN LA PLANCHETTE et VALMY).",
+    "SAINTE-MENEHOULD et SOMME-TOURBE : aucun km imprimé sous ces noms (null)."
+   ]
+  },
+  {
+   "total_km": 185,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAVELOTTE",
+     "km": 12,
+     "alt": 307,
+     "kind": "ville"
+    },
+    {
+     "label": "MARS LA TOUR",
+     "km": 23,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "MAIZERAY",
+     "km": 38,
+     "alt": 216,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 3 - N 408",
+     "km": null,
+     "alt": 234,
+     "kind": "autre"
+    },
+    {
+     "label": "HAUDIOMONT",
+     "km": 48,
+     "alt": 284,
+     "kind": "ville"
+    },
+    {
+     "label": "VERDUN",
+     "km": 63,
+     "alt": 199,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 3 - VOIE SACRÉE",
+     "km": 75,
+     "alt": 290,
+     "kind": "autre"
+    },
+    {
+     "label": "PAROIS",
+     "km": 87,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ISLETTES",
+     "km": null,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINTE-MENEHOULD",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "DOMMARTIN LA PLANCHETTE",
+     "km": 114,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "VALMY",
+     "km": 119,
+     "alt": 202,
+     "kind": "ville"
+    },
+    {
+     "label": "SOMME-TOURBE",
+     "km": null,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-HILAIRE-LE-GRAND",
+     "km": 146,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "REIMS",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "REIMS : l'altitude est partiellement masquée par le bord du graphique. On lit probablement 83 ou 85, sans certitude.",
+    "CAR N 3 - N 408 : aucun km n'est imprimé sous ce nom (le 48 appartient à Haudiomont).",
+    "LES ISLETTES : aucun km n'est imprimé sous ce nom. Le km 93 est rattaché à une altitude sans nom (225 m) et le km 102 à une autre altitude sans nom (190 m).",
+    "SAINTE-MENEHOULD : aucun km n'est imprimé sous ce nom.",
+    "SOMME-TOURBE : aucun km n'est imprimé sous ce nom.",
+    "Altitudes imprimées sans nom, donc non listées comme points : 225 m (colonne du km 93), 190 m (colonne du km 102) et 146 m (entre Dommartin la Planchette et Valmy)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 16,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "HAUDIOMONT",
+    "a": 264,
+    "b": 284
+   },
+   {
+    "type": "altitude",
+    "label": "REIMS",
+    "a": 83,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 16,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [],
+   "altDiff": []
+  },
+  {
+   "trouves": 16,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Haudiomont",
+     "cure": 264,
+     "lu": 284
+    },
+    {
+     "label": "Reims",
+     "cure": 83,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

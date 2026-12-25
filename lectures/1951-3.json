@@ -1,0 +1,478 @@
+{
+ "year": "1951",
+ "stage": "3",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2071,
+ "lectures": [
+  {
+   "total_km": 219,
+   "points": [
+    {
+     "label": "GAND",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "DEURLE",
+     "km": 4,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "DEINZE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "COURTRAI",
+     "km": 37,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "MENIN",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "HALLUIN",
+     "km": 49,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUSBECQUES",
+     "km": 55,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "WERVICQ",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "FRELINGHIEN",
+     "km": 65,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "ARMENTIÈRES",
+     "km": null,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTAIRES",
+     "km": 86,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LESTREM",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉTHUNE",
+     "km": 102,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUAY",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 41 - N 16",
+     "km": 127,
+     "alt": 142,
+     "kind": "autre"
+    },
+    {
+     "label": "ST-POL",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "FRÉVENT",
+     "km": 143,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "AUXI-LE-CHÂTEAU",
+     "km": 158,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 41 - G C 108",
+     "km": 177,
+     "alt": 150,
+     "kind": "autre"
+    },
+    {
+     "label": "ST-RIQUIER",
+     "km": null,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 41 - G C 133",
+     "km": 182,
+     "alt": 61,
+     "kind": "autre"
+    },
+    {
+     "label": "ABBEVILLE",
+     "km": 189,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "MIANNAY",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 25 - G C 65",
+     "km": 197,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "WOINCOURT",
+     "km": 209,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "EU",
+     "km": null,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "LE TRÉPORT",
+     "km": 219,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GAND : aucun km en italique imprimé sous le nom. Le « 0 » appartient à l'échelle, donc km laissé à null.",
+    "MENIN / HALLUIN : le « 49 » est imprimé entre les deux noms. Il est attribué à HALLUIN par proximité et parce qu'il coïncide avec la bosse à 46 m.",
+    "BOUSBECQUES / WERVICQ : le « 55 » est imprimé entre les deux noms. Il est attribué à BOUSBECQUES par proximité, sans certitude.",
+    "CAR N 41 - N 16 / ST-POL : le « 127 » est imprimé entre les deux. Il est attribué au carrefour par proximité.",
+    "CAR N 41 - G C 108 : l'altitude peut se lire 150 ou 130 (impression peu nette).",
+    "ABBEVILLE : le « 189 » est imprimé entre ABBEVILLE et MIANNAY, près d'une cote sans nom de 62 m. Attribution incertaine.",
+    "MIANNAY / CAR N 25 - G C 65 : le « 23 m » est rattaché à MIANNAY, mais il pourrait appartenir au carrefour.",
+    "Cotes d'altitude imprimées sans nom, non transcrites comme points : 90 m (entre BRUAY et CAR N 41 - N 16), 131 m (avant CAR N 41 - G C 108), 62 m (entre ABBEVILLE et MIANNAY), 123 m (entre WOINCOURT et EU)."
+   ]
+  },
+  {
+   "total_km": 219,
+   "points": [
+    {
+     "label": "GAND",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "DEURLE",
+     "km": 4,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "DEINZE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "COURTRAI",
+     "km": 37,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "MENIN",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "HALLUIN",
+     "km": 49,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUSBECQUES",
+     "km": null,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "WERVICQ",
+     "km": 55,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "FRELINGHIEN",
+     "km": 65,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "ARMENTIÈRES",
+     "km": null,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTAIRES",
+     "km": 86,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LESTREM",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉTHUNE",
+     "km": 102,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUAY",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 41 - N 16",
+     "km": 127,
+     "alt": 142,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-POL",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "FRÉVENT",
+     "km": 143,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "AUXI-LE-CHÂTEAU",
+     "km": 158,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 41 - G C 108",
+     "km": 177,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-RIQUIER",
+     "km": null,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 41 - G C 153",
+     "km": 182,
+     "alt": 61,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ABBEVILLE",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "MIANNAY",
+     "km": 189,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 25 - G C 63",
+     "km": 197,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "WOINCOURT",
+     "km": 209,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "EU",
+     "km": null,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "LE TRÉPORT",
+     "km": 219,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "HALLUIN : le km 49 est imprimé entre les colonnes de MENIN et de HALLUIN. Le rattachement à HALLUIN est incertain. L'altitude de 46 m est aussi peu nette (44 possible).",
+    "BOUSBECQUES / WERVICQ : le km 55 est imprimé entre les deux noms. Il est rattaché à WERVICQ par proximité.",
+    "ESTAIRES / LESTREM : le km 86 est imprimé entre les deux colonnes. Il est rattaché à ESTAIRES par proximité.",
+    "MIANNAY : le km 189 est imprimé sous une cote de 62 m sans nom, juste avant MIANNAY. Le rattachement à MIANNAY est incertain.",
+    "CAR N 25 - G C 63 : le km 197 est légèrement décalé par rapport au nom. Aucune altitude lisible n'est associée à ce carrefour. Le dernier chiffre (63 ou 65) est incertain.",
+    "Altitudes imprimées sans nom associé, non retenues comme points : 90 m (après BRUAY), 131 m (avant CAR N 41 - G C 108), 62 m (entre ABBEVILLE et MIANNAY), 123 m (après WOINCOURT)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAR N 41 - G C 133",
+    "a": {
+     "label": "CAR N 41 - G C 133",
+     "km": 182,
+     "alt": 61,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CAR N 25 - G C 65",
+    "a": {
+     "label": "CAR N 25 - G C 65",
+     "km": 197,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR N 41 - G C 153",
+    "b": {
+     "label": "CAR N 41 - G C 153",
+     "km": 182,
+     "alt": 61,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR N 25 - G C 63",
+    "b": {
+     "label": "CAR N 25 - G C 63",
+     "km": 197,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "GAND",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "BOUSBECQUES",
+    "a": 55,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "WERVICQ",
+    "a": null,
+    "b": 55
+   },
+   {
+    "type": "km",
+    "label": "ABBEVILLE",
+    "a": 189,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MIANNAY",
+    "a": null,
+    "b": 189
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 24,
+   "manques": [
+    "Carrefour N41-GC108",
+    "Carrefour N41-GC153",
+    "Carrefour N25-GC63"
+   ],
+   "enTrop": [
+    "CAR N 41 - G C 108",
+    "CAR N 41 - G C 133",
+    "CAR N 25 - G C 65"
+   ],
+   "kmDiff": [
+    {
+     "label": "Gand",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Wervicq",
+     "cure": 55,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 24,
+   "manques": [
+    "Carrefour N41-GC108",
+    "Carrefour N41-GC153",
+    "Carrefour N25-GC63"
+   ],
+   "enTrop": [
+    "CAR N 41 - G C 108",
+    "CAR N 41 - G C 153",
+    "CAR N 25 - G C 63"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  }
+ ]
+}

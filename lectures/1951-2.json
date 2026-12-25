@@ -1,0 +1,604 @@
+{
+ "year": "1951",
+ "stage": "2",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2824,
+ "lectures": [
+  {
+   "total_km": 228,
+   "points": [
+    {
+     "label": "REIMS",
+     "km": null,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR G C 3",
+     "km": 8,
+     "alt": 101,
+     "kind": "autre"
+    },
+    {
+     "label": "PONTGIVART",
+     "km": null,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHÂTEL",
+     "km": null,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR G C 24",
+     "km": 25,
+     "alt": 108,
+     "kind": "autre"
+    },
+    {
+     "label": "LOR",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "NIZY LE COMTE",
+     "km": null,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTCORNET",
+     "km": 45,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNEUX",
+     "km": 55,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "HARY",
+     "km": null,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUSSÉE D'HARY",
+     "km": 64,
+     "alt": 200,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VERVINS",
+     "km": null,
+     "alt": 147,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAUSSÉE",
+     "km": 73.5,
+     "alt": 209,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉTRÉAUPONT",
+     "km": null,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "FROIDESTRÉES",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CAPELLE",
+     "km": 82,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "AVESNES",
+     "km": 104,
+     "alt": 152,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIOLON",
+     "km": null,
+     "alt": 164,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MAUBEUGE",
+     "km": null,
+     "alt": 134,
+     "kind": "ville"
+    },
+    {
+     "label": "BETTIGNIES",
+     "km": 125,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "MONS",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTEAU",
+     "km": 146,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "SOIGNIES",
+     "km": 155,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "ENGHIEN",
+     "km": 173,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "VIANE",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAMMONT (MUR)",
+     "km": null,
+     "alt": 120,
+     "kind": "côte"
+    },
+    {
+     "label": "PARICKE",
+     "km": 193,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "NEDERBRAKEL",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "MUNCKZWALM",
+     "km": 204,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BAEYGEM",
+     "km": 214,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "GAND",
+     "km": 228,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "REIMS : aucun km imprimé dans la ligne des kilomètres ; le 0 visible appartient à l'échelle graduée, donc km laissé à null.",
+    "NIZY LE COMTE : deux altitudes sont imprimées à proximité (109 et 83). J'ai retenu 83 ; 109 semble correspondre à un point sans nom.",
+    "MONTCORNET : plusieurs altitudes sont imprimées autour du nom (104, 151, 112). J'ai retenu 112. Le km 45 semble plutôt placé sous la cote 151 que sous le nom.",
+    "VIGNEUX : deux altitudes sont imprimées à proximité (150 et 182). J'ai retenu 150 ; 182 semble correspondre à un point sans nom.",
+    "HARY / CHAUSSÉE D'HARY : une cote 171 sans nom est imprimée juste avant HARY.",
+    "LA CHAUSSÉE : le km 73,5 (imprimé « 73's ») tombe entre VERVINS et LA CHAUSSÉE. Je l'ai attribué à LA CHAUSSÉE, mais il pourrait concerner VERVINS.",
+    "AVESNES : le km 97 est imprimé sous une cote 201 sans nom, et le km 104 se trouve entre AVESNES et une cote 178 sans nom. L'attribution du km 104 à AVESNES est incertaine.",
+    "MONS : le km 131 est imprimé sous des cotes sans nom (63 / 40) situées avant MONS, donc km laissé à null.",
+    "CASTEAU : le km 146 est imprimé sous une cote 85 sans nom, juste avant CASTEAU. L'attribution est incertaine.",
+    "SOIGNIES : deux altitudes sont imprimées (103 et 86) et le km 155 tombe entre les deux. J'ai retenu 86 ; attribution incertaine.",
+    "ENGHIEN : le km 173 est imprimé sous une cote 75 sans nom, juste après ENGHIEN. L'attribution est incertaine.",
+    "MUNCKZWALM / BAEYGEM : des cotes sans nom, peu lisibles (environ 90/20 et 35), sont imprimées entre les deux noms, au-dessus des km 208 et 214. Le km 208 n'est attribué à aucun nom."
+   ]
+  },
+  {
+   "total_km": 228,
+   "points": [
+    {
+     "label": "REIMS",
+     "km": null,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR G C 3",
+     "km": 8,
+     "alt": 101,
+     "kind": "autre"
+    },
+    {
+     "label": "PONTGIVART",
+     "km": null,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHÂTEL",
+     "km": null,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR G C 24",
+     "km": 25,
+     "alt": 108,
+     "kind": "autre"
+    },
+    {
+     "label": "LOR",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "NIZY LE COMTE",
+     "km": null,
+     "alt": 83,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTCORNET",
+     "km": 45,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNEUX",
+     "km": 55,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "HARY",
+     "km": null,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUSSÉE D'HARY",
+     "km": null,
+     "alt": 200,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VERVINS",
+     "km": 64,
+     "alt": 147,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAUSSÉE",
+     "km": null,
+     "alt": 209,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉTRÉAUPONT",
+     "km": 73.5,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "FROIDESTRÉES",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CAPELLE",
+     "km": 82,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "AVESNES",
+     "km": 97,
+     "alt": 152,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIOLON",
+     "km": 104,
+     "alt": 184,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MAUBEUGE",
+     "km": null,
+     "alt": 134,
+     "kind": "ville"
+    },
+    {
+     "label": "BETTIGNIES",
+     "km": 125,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "MONS",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTEAU",
+     "km": 146,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "SOIGNIES",
+     "km": 155,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "ENGHIEN",
+     "km": 173,
+     "alt": 58,
+     "kind": "ville"
+    },
+    {
+     "label": "VIANE",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAMMONT (MUR)",
+     "km": null,
+     "alt": 120,
+     "kind": "côte"
+    },
+    {
+     "label": "PARIKE",
+     "km": 193,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "NEDERBRAKEL",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "MUNCKZWALM",
+     "km": 204,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BALEGEM",
+     "km": 214,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "GAND",
+     "km": 228,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "REIMS : aucun km imprimé dans la rangée des km (le 0 appartient à l'échelle graduée), donc km laissé à null.",
+    "NIZY LE COMTE : deux altitudes sont imprimées très près l'une de l'autre (109 et 83). 83 est retenu pour le nom, 109 semble correspondre à un point voisin sans nom.",
+    "MONTCORNET : plusieurs altitudes sont serrées autour du nom (104, 151 ou 131, 112). Le rattachement est impossible à trancher avec certitude, donc alt est mise à null. 112 est le candidat le plus probable.",
+    "VIGNEUX : l'altitude 150 est retenue, mais 182, imprimée juste à côté, pourrait s'y rapporter. Le rattachement du km 55 est probable mais pas certain.",
+    "VERVINS : le km 64 est imprimé légèrement à gauche du nom. Il pourrait concerner CHAUSSÉE D'HARY.",
+    "AVESNES : l'altitude 201 est imprimée juste avant le nom, sans nom propre. Elle n'est pas rattachée à AVESNES.",
+    "LE VIOLON : le km 104 est imprimé un peu à gauche du nom, près d'une altitude 178 sans nom. Le rattachement est probable mais incertain.",
+    "MAUBEUGE : aucun km imprimé n'est aligné sous le nom.",
+    "MONS : le km 131 est imprimé sous des altitudes sans nom (153, 140) situées avant MONS. Il n'est pas attribué à MONS.",
+    "CASTEAU : une altitude 85 est imprimée juste avant le nom. 90 est retenu.",
+    "SOIGNIES : une altitude 103 (ou 105), sans nom, est imprimée juste avant le nom. 86 est retenu.",
+    "ENGHIEN : le km 173 est imprimé un peu à droite du nom, près d'une altitude 75 sans nom. Le rattachement est incertain.",
+    "MUNCKZWALM / BALEGEM : les km 204, 208 et 214 sont très serrés. 208 semble correspondre à de petites altitudes sans nom (vers 30 à 50 m). Le rattachement de 204 et 214 est probable mais incertain."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 29,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "PARICKE",
+    "a": {
+     "label": "PARICKE",
+     "km": 193,
+     "alt": 85,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "BAEYGEM",
+    "a": {
+     "label": "BAEYGEM",
+     "km": 214,
+     "alt": 48,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "PARIKE",
+    "b": {
+     "label": "PARIKE",
+     "km": 193,
+     "alt": 85,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "BALEGEM",
+    "b": {
+     "label": "BALEGEM",
+     "km": 214,
+     "alt": 48,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "MONTCORNET",
+    "a": 112,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CHAUSSÉE D'HARY",
+    "a": 64,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "VERVINS",
+    "a": null,
+    "b": 64
+   },
+   {
+    "type": "km",
+    "label": "LA CHAUSSÉE",
+    "a": 73.5,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ÉTRÉAUPONT",
+    "a": null,
+    "b": 73.5
+   },
+   {
+    "type": "km",
+    "label": "AVESNES",
+    "a": 104,
+    "b": 97
+   },
+   {
+    "type": "km",
+    "label": "LE VIOLON",
+    "a": null,
+    "b": 104
+   },
+   {
+    "type": "altitude",
+    "label": "LE VIOLON",
+    "a": 164,
+    "b": 184
+   },
+   {
+    "type": "altitude",
+    "label": "BETTIGNIES",
+    "a": 157,
+    "b": 137
+   },
+   {
+    "type": "altitude",
+    "label": "ENGHIEN",
+    "a": 38,
+    "b": 58
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 28,
+   "manques": [
+    "Carrefour GC3",
+    "Carrefour GC24",
+    "Munkzwalm"
+   ],
+   "enTrop": [
+    "CAR G C 3",
+    "CAR G C 24",
+    "MUNCKZWALM"
+   ],
+   "kmDiff": [
+    {
+     "label": "Reims",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Bettignies",
+     "cure": 137,
+     "lu": 157
+    },
+    {
+     "label": "Enghien",
+     "cure": 58,
+     "lu": 38
+    }
+   ]
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "Carrefour GC3",
+    "Carrefour GC24",
+    "Paricke",
+    "Munkzwalm",
+    "Baeygem"
+   ],
+   "enTrop": [
+    "CAR G C 3",
+    "CAR G C 24",
+    "PARIKE",
+    "MUNCKZWALM",
+    "BALEGEM"
+   ],
+   "kmDiff": [
+    {
+     "label": "Reims",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Chaussée d'Hary",
+     "cure": 64,
+     "lu": null
+    },
+    {
+     "label": "La Chaussée",
+     "cure": 73.5,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Montcornet",
+     "cure": 117,
+     "lu": null
+    },
+    {
+     "label": "Le Violon",
+     "cure": 154,
+     "lu": 184
+    }
+   ]
+  }
+ ]
+}
