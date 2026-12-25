@@ -410,6 +410,104 @@ et côtes traversées avec leur kilomètre.
     PR fusionnée) ; sinon la routine reboucle sur la même édition. Après
     **10 tentatives** sans y parvenir, l'édition est notée bloquée, une
     issue en dit la cause, et la routine passe à la suivante.
+    - État au 21/12 : **1952, tentative 1/10, non verte**. 23 profils
+      transcrits colonne par colonne sur l'image, sans agent ni double
+      lecture (fenêtre de budget d'API close, #759) ; 783 points, 597
+      placés, dont 45 à la main (lieux-dits, mairies, Nominatim) ; l'étape
+      23 (Vichy → Paris, 1,3 px/km) n'a que son départ et son arrivée.
+      Règle 4 étendue à 1952 (11 multiples de 10 sur 576 km imprimés,
+      54 multiples de 5). Contrôle BRouter public : 10 étapes dans la
+      tolérance, 12 hors tolérance, la 23 non contrôlable ; 17 tronçons
+      en repli voiture (BRouter 400/403) et des allers-retours restent ;
+      23 lignes droites et 8 écarts d'altitude (2 points replacés, 6
+      notés). Audit Mireille et fusion laissés à la conversation
+      principale. Aucune dépense d'API. Édition prévue demain : 1952,
+      tentative 2/10.
+    - État au 22/12 : **1952, tentative 2/10, non verte**. Seconde lecture des 23
+      profils par trois agents, vérifiée sur l'image ; 784 points,
+      639 placés. Contrôle BRouter public : 8 étapes dans la
+      tolérance, 14 hors tolérance (cause ou « non établie » notée,
+      comparaison en voiture), la 23 non contrôlable (profil illisible) ;
+      un seul tronçon en voiture (montée du puy de Dôme, refusée par
+      BRouter). Audit Mireille : Ascq (aussi 1963/4), Parc des Princes,
+      Chaux, 26 noms regéocodés et notes citant le tronçon du km 0
+      corrigés. Les étapes hors tolérance restent ouvertes (#881) : règle 13,
+      l'écart s'affiche. Aucune dépense d'API. Édition prévue demain :
+      1952, tentative 3/10.
+    - État au 23/12 : **1952, tentative 3/10, verte si la PR fusionne**.
+      Carrefours numérotés au croisement des routes, recherche bornée des
+      non placés, second audit Mireille nom par nom des 19 profils non
+      rouverts (4 écarts bloquants corrigés : Boueilho, Pont d'Aspach,
+      Penthaz, col de Caire ; 4 points retrouvés ; cotes reprises).
+      784 points, 649 placés ; 9 étapes dans la tolérance, 13
+      hors tolérance avec leur note (règle 13), la 23 non contrôlable ;
+      un tronçon en voiture (puy de Dôme). Restes non bloquants en issue.
+      Aucune dépense d'API. Édition prévue demain : 1951, tentative 1/10.
+    - État au 24/12 : **1951, tentative 1/10, verte si la PR fusionne**.
+      24 profils transcrits par deux séries de trois agents ; règle 4
+      étendue à 1951 (0 multiple de 10 sur 252 km imprimés) ; l'éditeur
+      n'imprime le km que sous une partie des colonnes, d'où 296 points
+      placés sur 652 ; 14 étapes dans la tolérance, 9 hors, la 24 non
+      contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
+      Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
+      tentative 1/10.
+    - État au 25/12 : **1950 bloquée d'emblée** (#904) : 5 profils sur 22 à
+      la source, et aucune édition antérieure à 1951 n'y est complète. En
+      attente d'une décision de Cédric. La journée a repris des restes :
+      #814 (Dampierre, sept étapes), Saint-Germain et Luz (#900), Grenoble
+      1953/19 (#876). Aucune dépense d'API.
+    - État au 17/12 : **1953, tentative 1/10, verte si la PR fusionne**.
+      22 profils transcrits par trois agents, double lecture de Claude
+      (5,67 $, #759), désaccords tranchés sur l'image ; 686 points, dont
+      les km illisibles des étapes 8 et 22 et de la fin de la 3 non
+      placés ; points placés à la main (lieux-dits, mairies, carrefours
+      BD TOPO) ; audit Mireille (9 écarts bloquants, tous corrigés) ;
+      règle 4 étendue à 1953, règle 24 précisée (« ok » sur une partie) ;
+      14 étapes dans la tolérance, 6 hors tolérance avec leur cause
+      (Serre-Ponçon pour la 18), 8 et 22 non contrôlables.
+    - État au 16/12 : **1954, tentative 1/10, verte si la PR fusionne**.
+      24 profils transcrits par trois agents, double lecture de Claude
+      (6,61 $, #759), désaccords tranchés sur l'image ; 735 points, dont
+      les km illisibles de l'étape 9 non placés ; 86 points placés à la
+      main (lieux-dits, mairies, carrefours BD TOPO) ; audit Mireille
+      (9 écarts bloquants, tous corrigés) ; règle 4 étendue à 1954 ;
+      15 étapes dans la tolérance, 8 hors tolérance avec leur cause, la 9
+      non contrôlable (départ et arrivée seuls placés).
+    - État au 15/12 : **1955, tentative 3/10, verte si la PR fusionne**.
+      Lignes droites triées (mairies de Thionville, Moncel, Dübendorf et
+      Bagnères essayées, km relus au zoom aux étapes 4, 6 et 19 ; Moncel à
+      sa mairie, Saint-Gein au km ≈ 63 non placé par la règle 4), notes
+      contradictoires et totaux corrigés. Le quatrième audit Mireille ne
+      laisse que La Chaussée (placée à Bartenheim-La-Chaussée) et huit
+      tronçons courts à noter, faits le jour même. 452 points placés sur
+      618 ; 13 étapes dans la tolérance, 9 hors tolérance avec leur
+      cause ; `audit-curation.js 1955 --alti` : 0 écart d'altitude.
+      Règles 11, 15 et 21 précisées, APPRENTISSAGES 35. Suivi non
+      bloquant : #860. Aucune dépense d'API. Édition prévue demain : 1954,
+      tentative 1/10, si la PR fusionne verte.
+    - État au 14/12 : **1955, tentative 2/10, non verte**. Les écarts
+      du 13/12 sont corrigés : motifs de tous les non placés, notes de
+      départ, carrefours trouvés dans BD TOPO, mairies, relecture nom par
+      nom des 14 étapes non échantillonnées (Vitrimont, Senones, Gripp,
+      Toulouse). Le troisième audit Mireille trouve 7 groupes bloquants ;
+      six sont corrigés le jour même (carrefours renumérotés en 8xx, 9xx et
+      10xx, Boueilho au hameau, Fontcouverte, Willisau, La Baraque) ; reste
+      le tri des lignes droites des étapes 4, 5, 6, 17 et 18 (B6, #850).
+      Règle 4 reprise sur 1985 (PR #858, fusionnée). Aucune dépense d'API.
+      Édition prévue demain : 1955, tentative 3/10.
+    - État au 13/12 : **1955, tentative 1/10, non verte**. 22 profils
+      transcrits par trois agents (618 noms), double lecture de Claude
+      confrontée (9,06 $, #759 ; trois km tranchés à l'échelle, Laneuveville
+      et La Celle-Saint-Avant relus), 35 noms mal imprimés relus, arrivées
+      posées au lieu imprimé ; contrôle BRouter public sans tronçon en
+      voiture : 431 points placés sur 618, 13 étapes dans la tolérance,
+      9 hors tolérance. Règle 4
+      précisée étendue à 1955 (0 multiple de 10 sur 383 km imprimés).
+      L'audit Mireille donne 7 groupes d'écarts bloquants, en partie
+      corrigés le jour même ; le reste est dans #850 (Nominatim a refusé nos
+      requêtes, code 629). Branche `claude/edition-1955`, sans PR. Règle 4
+      reprise sur 1984 le même jour (PR #849, fusionnée). Édition prévue
+      demain : 1955, tentative 2/10.
     - État au 12/12 : **1956, tentative 3/10, verte si la PR fusionne**.
       Désaccords de la double lecture tranchés à l'échelle ou en voiture
       (Vacquerie 82, La Bretagne 218, Bordeaux 219, Saint-Gilles 54,
@@ -2177,7 +2275,32 @@ et côtes traversées avec leur kilomètre.
   jour.
   - [x] 1969 · [x] 1970 · [x] 1971 · [x] 1972 · [x] 1973 · [x] 1974 ·
     [x] 1975 · [x] 1976 · [x] 1977 · [x] 1978 · [x] 1979 · [x] 1980 ·
-    [x] 1981 · [x] 1982 · [x] 1983 · [ ] 1984 · [ ] 1985
+    [x] 1981 · [x] 1982 · [x] 1983 · [x] 1984 · [x] 1985
+  - 1985 (14/12) : 19 noms notés « trait sur la graduation » remesurés au
+    trait de rappel ; 18 sur leur graduation (Ornans à 0,48 km, seuil
+    inclusif), tous placés après l'audit Mireille (mairie, bourg, village ou
+    point d'une autre édition : la côte de la Quitterie au sanctuaire de
+    Sainte-Quitterie, Les Dix-Sept-Tournants au point de 1983/22, la côte
+    de Marcolès au village, Royère-de-Vassivière au bourg, que le point de
+    la commune manquait) ; Saint-Pierre-sur-Dives hors de sa graduation
+    (≈ 138,2). 1985/9 entre dans la tolérance (−8,6 % → −4,6 %, le Champ
+    du Feu placé) ; 1985/21 en sort (+3,5 % → +8,2 %, Royère placé, cause
+    notée) ; 0 tronçon en voiture.
+  - 1984 (13/12) : 39 noms notés « trait sur la graduation » remesurés au
+    trait de rappel contre les graduations voisines ; après l'audit
+    Mireille, 33 sur leur graduation, dont 29 placés (mairie, bourg, col ou
+    hameau, Nominatim ; Saint-Denis, 1er passage, au point de l'arrivée,
+    règle 19 ; Anglefort et Aigueblanche au bourg) ; non placés :
+    Tremblay-lès-Gonesse (Vieux-Pays déjà au km 15,5), Pau (entrée, sans
+    lieu précis), la côte de Laguépie (bourg au pied) et La Garde
+    (aller-retour de 1,7 km vers Huez) ; 6 hors de leur graduation, non
+    placés : Montgé-en-Goële (≈ 27,6), Noisy-le-Grand (≈ 39,5, 0,54 km de
+    la graduation), Orville (≈ 58,6), Mondreville (≈ 50,6, douteux),
+    Fronsac (≈ 118,2), Le Pavé-des-Gardes (≈ 142,2).
+    1984/1 se resserre (−24,4 % → −22,3 %) ; 1984/8 (−6,9 % → −3,4 %) et
+    1984/22 (−6,7 % → +1,0 %) entrent dans la tolérance ; 1984/3 passe de
+    +11,4 % à +13,7 % (Le Quesnoy, cause notée). 0 tronçon en voiture ;
+    `audit-curation.js 1984 --alti` : 0 écart d'altitude.
   - 1983 (12/12) : 30 noms posés vers une graduation (multiple de 10, sans
     km imprimé) remesurés au trait de rappel ; après l'audit Mireille, 28
     sur leur graduation, dont 26 placés (Orly-Ville à la mairie d'Orly, la
@@ -2329,6 +2452,109 @@ et côtes traversées avec leur kilomètre.
   Besançon, Saint-Malo et Millau laissés en l'état avec la piste écrite ;
   audit Mireille : 2 bloquants corrigés (cote de Loucrup, cause de
   l'écart de 1960/16).
+- [x] Édition 1951 (routine quotidienne du 24/12/2026, tentative 1/10) :
+  aucune étape de 1951 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1951/51_<n>.jpg`) ; 24 fichiers, md5
+  distincts ; `51_n` = étape n (1 à 24, aucune demi-étape). Images de
+  468 px de large (325 pour l'étape 7, La Guerche-de-Bretagne → Angers,
+  400 pour l'étape 22, Aix-les-Bains → Genève), km en italique sous
+  l'axe ; l'étape 24 (Dijon → Paris) tient sur 106 px de haut.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1952, avec
+  la seconde lecture par agent avant le premier géocodage
+  (APPRENTISSAGES 37) ; la règle 4 précisée ne s'étend à 1951 que si le
+  compte des km imprimés multiples de 10 et de 5 montre le même motif ;
+  contrôle BRouter public, 0 tronçon en voiture sauf refus noté ; cause
+  notée pour chaque étape hors tolérance ; `audit-curation.js 1951 --alti`
+  tranché ; `npm test` avant chaque commit ; audit Mireille avant la PR,
+  écarts restants en issue. Double lecture de Claude non lancée (budget
+  d'API clos, #759).
+  Tentative 1/10 (24/12) : deux lectures par agents, 652 points dont 296
+  placés ; 14 étapes dans la tolérance, 9 hors tolérance avec leur note,
+  la 24 non contrôlable ; aucun tronçon en voiture ; audit Mireille passé.
+  Restes non bloquants : #900.
+- [x] Édition 1952 (routine quotidienne du 21/12/2026, tentative 1/10) :
+  aucune étape de 1952 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1952/52_<n>.jpg`) ; 23 fichiers, md5
+  distincts ; `52_n` = étape n (1 à 23, aucune demi-étape). Images de
+  468 px de large (400 pour l'étape 22, Clermont-Ferrand → Vichy,
+  contre-la-montre), km en italique sous l'axe ; l'étape 23 (Vichy →
+  Paris, 354 km) tient sur 106 px de haut.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1953 ; la
+  règle 4 précisée ne s'étend à 1952 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; une étape dont les km ne
+  se lisent pas est notée illisible plutôt que devinée ; source_url
+  vérifiée contre l'image transcrite (md5) ; contrôle BRouter public,
+  0 tronçon en voiture, 0 aller-retour, cause notée pour chaque étape
+  hors tolérance ; `node scripts/audit-curation.js 1952 --alti` tranché ;
+  `npm test` avant chaque commit ; audit Mireille avant la PR, écarts
+  restants en issue. Double lecture de Claude (`lecture-profil.yml`) non
+  lancée : la fenêtre de budget d'API (300 $ avant le 20/12/2026) est
+  close, elle attend une nouvelle décision de Cédric (#759) ; la
+  transcription est confrontée sur l'image, colonne par colonne.
+  Tentative 1/10 (21/12) : transcription des 23 étapes, géocodage, 45
+  points placés à la main, `--legs --write` étape par étape ; restent
+  les 12 étapes hors tolérance, les 17 replis voiture, les allers-retours
+  et les 23 lignes droites (km relus au zoom, ou non placés par la
+  règle 4), puis l'audit Mireille.
+  Tentative 2/10 (22/12) : seconde lecture, géocodage, contrôle et audit
+  Mireille faits (639 points placés sur 784, 8 étapes dans la
+  tolérance). Les 14 étapes hors tolérance gardent leur écart affiché
+  et leur note (#881).
+  Tentative 3/10 (23/12), critères : carrefours numérotés cherchés au
+  croisement des routes (BD TOPO, règle 21) ; allers-retours incertains de
+  8, 10 et 12 traités ; Le Châble tranché ; non placés hors règle 4
+  recherchés (recherche bornée) ; audit Mireille des profils non rouverts
+  à la tentative 2 ; verte si aucun écart bloquant ne reste. Faits le 23/12 (649 points sur 784, 9 étapes dans la tolérance).
+- [x] Édition 1953 (routine quotidienne du 17/12/2026, tentative 1/10, finie le jour même, #875) :
+  aucune étape de 1953 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1953/53_<n>.jpg`) ; 22 fichiers, md5
+  distincts ; `53_n` = étape n (1 à 22, aucune demi-étape). Images de
+  468 px de large (400 pour l'étape 20, contre-la-montre Lyon →
+  Saint-Étienne), km en italique sous l'axe ; les étapes 8 (Nantes →
+  Bordeaux, 345 km, 108 px de haut) et 22 (Montluçon → Paris, 328 km,
+  114 px) sont très serrées.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1954 ; la
+  règle 4 précisée ne s'étend à 1953 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; une étape dont les km ne
+  se lisent pas est notée illisible plutôt que devinée ; source_url
+  vérifiée contre l'image transcrite (md5) ; double lecture de Claude
+  confrontée (dépense dans #759) ; contrôle BRouter public, 0 tronçon en
+  voiture, cause notée pour chaque étape hors tolérance ;
+  `node scripts/audit-curation.js 1953 --alti` tranché ; `npm test` avant
+  chaque commit ; audit Mireille avant la PR, écarts restants en issue.
+- [x] Édition 1954 (routine quotidienne du 16/12/2026, tentative 1/10, finie le jour même, #869) :
+  aucune étape de 1954 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1954/54_<clé>.jpg`) ; 24 fichiers, md5
+  distincts ; `54_<clé>` = étape de même clé (1 à 23, 4b, 21a, 21b) ;
+  l'étape 4a (contre-la-montre par équipes de Rouen-les-Essarts, 10,4 km)
+  n'a pas de profil et reste sans itinéraire. Images de 468 px de large
+  (400 pour 21b), km en italique sous l'axe ; l'étape 9 (Angers →
+  Bordeaux, 343 km) est très serrée.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1955 ; la
+  règle 4 précisée ne s'étend à 1954 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; une étape dont les km ne
+  se lisent pas est notée illisible plutôt que devinée ; source_url
+  vérifiée contre l'image transcrite (md5) ; double lecture de Claude
+  confrontée (dépense dans #759) ; contrôle BRouter public, 0 tronçon en
+  voiture, cause notée pour chaque étape hors tolérance ;
+  `node scripts/audit-curation.js 1954 --alti` tranché ; `npm test` avant
+  chaque commit ; audit Mireille avant la PR, écarts restants en issue.
+- [x] Édition 1955 (routine quotidienne du 13/12/2026, tentative 1/10 ; finie le 15/12, tentative 3/10, suivi non bloquant #860) :
+  aucune étape de 1955 n'est encore transcrite. Profils de ledicodutour.com
+  (`images/cartes_etapes/1947_1956/1955/55_<NN>.jpg`) ; 22 fichiers, md5
+  distincts ; `55_NN` = étape NN, sauf `55_01` = 1a (Le Havre → Dieppe) ;
+  l'étape 1b (contre-la-montre par équipes à Dieppe, 12,5 km) n'a pas de
+  profil et reste sans itinéraire. Images de 400 à 1 030 px de large, km en
+  italique sous l'axe.
+  Critères d'acceptation (déclarés avant les données) : ceux de 1956 ; la
+  règle 4 précisée ne s'étend à 1955 que si le compte des km imprimés
+  multiples de 10 et de 5 montre le même motif ; clé `1a` vérifiée contre
+  `stage_towns.json` ; source_url vérifiée contre l'image transcrite (md5) ;
+  double lecture de Claude si la limite d'usage de la console le permet
+  (sinon dit dans l'issue #759) ; contrôle BRouter public, 0 tronçon en
+  voiture, cause notée pour chaque étape hors tolérance ;
+  `node scripts/audit-curation.js 1955 --alti` tranché ; `npm test` avant
+  chaque commit ; audit Mireille avant la PR, écarts restants en issue.
 - [x] Édition 1956 (routine quotidienne du 10/12/2026, tentative 1/10 ; finie le 12/12, tentative 3/10, suivi non bloquant #831) :
   aucune étape de 1956 n'est encore transcrite. Profils de ledicodutour.com
   (`images/cartes_etapes/1947_1956/1956/56_<NN>.jpg`, de nouveau lisibles
@@ -5056,6 +5282,33 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     → segment coupé ; trace importée non présentée comme reconstitution ;
     texte libre borné et sans caractère de contrôle ; lien masqué sans
     fichier.
+  - [x] 41.11t Carnet de route d'une étape, partie 1 sans LLM (issue #685, PR #852).
+    Critères (déclarés le 14/12/2026, avant le code) : `frontend/carnet.js`
+    (`EFCarnet.troncons(fiche)`, fonction pure, testée sous Node) découpe
+    l'étape routée en tronçons du départ à l'arrivée, coupés au sommet de
+    chaque côte détectée ; pour chaque tronçon : km de début et de fin,
+    distance, dénivelé positif et négatif calculés sur l'altitude lissée
+    des échantillons (une altitude absente n'est jamais comptée 0, règle
+    10), et pour un tronçon qui finit à un sommet, la côte (nom, catégorie,
+    longueur, pentes moyenne et maximale du pipeline) ; les villes traversées
+    entre les deux bornes (points de passage projetés sur le tracé, dans
+    l'ordre, écartés à plus de 2 km), présentées comme « villes traversées »
+    et non comme commerces ; fiche d'étape : section « Carnet de route »
+    affichée seulement quand la fiche a des échantillons, rendue en
+    `textContent` (aucun HTML venu des données), avec l'avertissement que
+    l'itinéraire est une reconstitution et que les routes ont pu changer ;
+    `build-site` publie `carnet.js` ; tests qui échouent sans chaque
+    garde ; vérification Playwright avant/après à 1280 et 375 px ;
+    relecture adverse. La partie 2 (texte rédigé par Claude, échantillon de
+    10 étapes) viendra ensuite.
+    Fait : relecture par le skill `code-review` (niveau high), la branche
+    de routine ne pouvant pas lancer d'agent ; ses 9 retours sont corrigés :
+    projection au premier passage (boucle, aller-retour), montée finale
+    gardée à l'arrivée, paire de dénivelé comptée une fois, avertissement
+    « reconstitué » réservé aux étapes historiques, pente maximale masquée
+    sur un segment approximé, erreur du carnet isolée du reste de la fiche,
+    saut de zone retirée, ville sur une borne, tests de chaque garde (17,
+    chacun vérifié en faisant échouer sa garde).
 ## Epic 43 — Apport du LLM : curation assistée et éditeur en langage naturel (04/12/2026)
 
 Décision de Cédric du 04/12/2026 (« ça me va ») sur la réflexion du même jour :
@@ -5077,7 +5330,7 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   190 lignes droites au-delà du km + 1). Fait : PR #766, ajustée par #788
   (motifs de note de la règle 24 et des lieux imprimés, abréviations) ;
   premier passage `--alti` complet : 13 écarts de plus de 100 m (issue #789).
-- [ ] 43.2 Reprise de curation 1990-2025 par lots (issues #762 à #765) :
+- [x] 43.2 Reprise de curation 1990-2025 par lots (issues #762 à #765) :
   tronçons en voiture, « ok » avec aller-retour, non placés sans motif,
   ancres lointaines, écarts d'altitude ; une PR par lot, audit Mireille sur
   les points touchés. Avancement au 04/12 : #762 (PR #783 : 6 étapes à 0
@@ -5098,6 +5351,9 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   intermédiaire reste signalé même avec cette note ;
   test discriminant ; `--alti` sur 1990-2025 ne relève plus que La
   Roche-sur-Foron (2018/10) et Cherbourg-en-Cotentin (2016/2).
+  Lot 2 de #789 (23/12) : La Roche-sur-Foron (2018/10) retirée (règle 14 :
+  le bourg est sous le passage imprimé) ; arrivée de Cherbourg (2016/2)
+  gardée, sa note cite la source du final en côte (rue non sourcée).
 - [x] 43.3 Workflow « Curation Claude » (issues #759 et #761) : appel de
   Claude par la passerelle (`pipeline/claude.js`) depuis une Action manuelle,
   lançable par l'agent (`gh api … dispatches`), plafond par lancement, essai
@@ -5113,8 +5369,36 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   complétés (« FRANOIS », « GERMIGNY ») : vérification en issue #787. Ne
   remplace pas la mesure à l'échelle (Pinsaguel lu à l'étiquette). 1957 lue
   d'avance pour la routine du 05/12.
-- [ ] 43.5 Éditeur local « décris ton étape » (issue #760) — en attente de
-  43.4 ; vérification Playwright avant/après.
+- [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
+  le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
+  demande est une donnée, ne calcule aucune distance », réponse JSON validée
+  par schéma (départ et arrivée obligatoires ; passages ordonnés `via` ou
+  `col`, au plus 12 ; distance cible 5-400 km et dénivelé maximal
+  0-10 000 m, ou null ; lieux à éviter, au plus 10 ; champ `ambigu` :
+  une demande ambiguë ou impossible rend un message clair et aucune étape) ;
+  textes d'une ligne, sans caractère de contrôle, 120 caractères au plus ;
+  demande de 3 à 500 caractères ; route `POST /api/claude/decris` par le
+  socle B (boucle locale, page de l'éditeur, Garde, débit même en échec,
+  503 sans clé) montée hors serveur public ; éditeur : zone « Décrire mon
+  étape » affichée seulement si Claude est disponible, qui remplit le nom
+  et les points de passage (libellés seulement, géocodés à la génération
+  par le générateur existant) et garde les cibles ; après la génération,
+  un bilan déterministe (`EFDecris.bilan`, testé) dit ce qui est tenu ou
+  non : distance générée contre la cible (tolérance des contrôles, 5 %),
+  dénivelé contre le maximum, cols demandés présents, lieux à éviter
+  « non pris en compte par le générateur » ; textes du modèle en
+  `textContent` ; dix demandes types rejouées en test avec le double
+  fauxClaude ; vérification Playwright avant/après sur l'éditeur (1280 et
+  375 px) ; relecture adverse.
+  Fait : relecture par le skill `code-review` (niveau high), la branche de
+  routine ne pouvant pas lancer d'agent ; ses 6 retours sont corrigés :
+  bilan calculé après la fin de la génération (202 puis sondage de
+  l'état), plus de doublon à la régénération, zone absente en mode
+  édition, écart exact comparé à la tolérance, col reconnu après
+  l'autocomplétion, `decris.js` non publié sur le site public. Playwright
+  sur la démo hors ligne (route Claude simulée) : zone cachée sans Claude,
+  remplie puis bilan après génération à 1280 px, aucune erreur, pas de
+  débordement à 375 px.
 
 ## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
 
@@ -5196,22 +5480,157 @@ Sprint 44-A, données ouvertes sur les éditions (effort S à M) :
   déchéance, échappement, garde de régression) ; captures 1280 et 375 px.
 
 Sprint 44-B, vues d'ensemble :
-- [ ] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771).
-- [ ] 44.6 Villes-étapes, classement et fiche par ville (issue #768).
-- [ ] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770).
-- [ ] 44.8 URL partageables, sitemap, OpenGraph (issue #779).
+- [x] 44.5 Toit du Tour par édition, recoupé avec Wikipédia (issue #771, PR #854).
+  Critères (déclarés le 14/12/2026, avant le code) : `pipeline/toitDuTour.js`
+  — pour chaque année de 1903 à la dernière édition, le plus haut col ou
+  côte des itinéraires curés, son altitude imprimée sur le profil, à défaut
+  celle du référentiel `known_cols.json` (la source de l'altitude est dite) ;
+  une édition non curée est « non transcrite », une édition curée sans
+  aucune altitude est « sans altitude » ; recoupement avec la liste de la
+  Wikipédia anglaise (« List of highest points reached in the Tour de
+  France », CC BY-SA, attribuée, révision citée), relevée par
+  `scripts/wikipedia-toit.js` dans `pipeline/data/toit_wikipedia.json` :
+  accord, écart d'altitude de plus de 10 m, ou col différent, signalés ;
+  page `toit.html` (frise par année, lien vers `col.html` quand la fiche
+  existe), route `GET /api/toit` et `data/toit.json` du site statique ;
+  tests sur 1903, 1911 et une édition récente ; textes échappés ;
+  vérification Playwright à 1280 et 375 px ; relecture adverse.
+  Fait : 67 accords, 4 cols différents (1976, 1993, 1994, 1996, à instruire
+  par la curation), 42 éditions non transcrites ; même col = noms propres
+  égaux ou alias vérifiés ; altitude du référentiel jamais prêtée à un col
+  situé à plus de 5 km du point du référentiel, ni à un homonyme sans
+  point (revue de fin de routine du 14/12).
+- [x] 44.6 Villes-étapes, classement et fiche par ville (issue #768 ; PR #864).
+  Critères (déclarés le 16/12/2026, avant le code) : `pipeline/villesEtapes.js`
+  construit sans réseau, depuis les départs et arrivées de
+  `stage_towns.json`, une ville par lieu : même libellé (sans accents ni
+  casse) à moins de 25 km, ou même point géocodé sous deux libellés
+  (Luchon et Bagnères-de-Luchon) ; deux homonymes à plus de 25 km restent
+  deux villes ; les points `douteux` sont exclus et comptés, une ville qui a
+  un point `ambigu` est signalée ; pour chaque ville : départs, arrivées et
+  « accueils » du Tour masculin (une arrivée suivie du départ de l'étape
+  suivante au même lieu compte un accueil, comme la liste de Wikipédia),
+  accueils du Tour Femmes à part, première et dernière année, liste des
+  étapes ; recoupement avec la liste « Stage towns » de la Wikipédia
+  anglaise (« Tour de France records and statistics », CC BY-SA, révision
+  citée, `pipeline/data/villes_wikipedia.json`, NOTICE) : écart écrit pour
+  chaque ville, dont Paris ; page `villes.html` (classement triable au
+  clavier, recherche sans accents, fiche d'une ville par `?id=`, années
+  liées à `edition.html` quand l'édition est transcrite), route
+  `GET /api/villes-etapes` et `data/villes-etapes.json` du site statique ;
+  textes échappés ; tests (fusion d'alias, séparation d'homonymes, douteux
+  exclus, accueils, recoupement, échappement) ; e2e et axe sur la page ;
+  vérification Playwright à 1280 et 375 px ; relecture adverse.
+  Après relecture (16/12) : un circuit (départ et arrivée de la même étape
+  au même lieu) compte un accueil ; « St./Ste » valent « Saint/Sainte »,
+  quelques exonymes anglais (Dunkirk, Geneva…) leur nom français, et deux
+  noms dont l'un prolonge l'autre à moins de 5 km font une ville
+  (Cherbourg-en-Cotentin, Digne-les-Bains), sauf après un mot de liaison
+  (Bourg-lès-Valence reste à part), au point le plus proche quand deux
+  villes conviennent (Morzine et Avoriaz restent deux villes) ; « première
+  et dernière venue » du classement comptent le Tour Femmes, le résumé
+  d'une ville date à part le Tour et le Tour Femmes (une ville du seul Tour
+  Femmes a ses années et un résumé propre) ; résultat de la route gardé en cache tant que les sources ne
+  changent pas.
+- [x] 44.7 Le Tour en chiffres, 1903→aujourd'hui (issue #770 ; PR #865).
+  Critères (déclarés le 16/12/2026, avant le code) : `scripts/wikidata-chiffres.js`
+  (réseau, une requête, écriture refusée sur réponse incomplète) construit
+  `pipeline/data/chiffres_wikidata.json` depuis Wikidata (CC0) : distance
+  (P3157, en km), partants et arrivants (P1132 qualifié « début » / « fin »
+  par P276), ville et pays du Grand Départ (P1427, pays courant P17) ;
+  `pipeline/chiffres.js` construit sans réseau une série par année, de 1903
+  à la dernière édition : distance Wikidata, somme des étapes de
+  `stage_towns.json` (nulle si une étape n'a pas de distance), écart affiché
+  au-delà de 1 % (règle 12), nombre d'étapes, partants, arrivants, Grand
+  Départ hors de France, et, pour les seules éditions transcrites, cols et
+  côtes de `stage_itineraries.json` ; les années sans Tour (1915-1918,
+  1940-1946) sont marquées ; page `chiffres.html` : un graphique SVG en JS
+  natif par série, chaque série nomme sa source, un tableau de données sous
+  chaque graphique (lecteur d'écran), années sans Tour visibles ; route
+  `GET /api/chiffres` et `data/chiffres.json` ; tests (séries, écart,
+  années sans Tour, Grand Départ, échappement, SVG) ; e2e et axe ;
+  Playwright à 1280 et 375 px ; relecture. Hors périmètre, reporté : le
+  dénivelé des éditions transcrites (il demande le profil calculé de chaque
+  étape) et le nombre d'étapes parties de l'étranger (pas de pays par
+  étape hors Grand Départ sans réseau).
+- [x] 44.8 URL partageables, sitemap, OpenGraph (issue #779, PR #879). Critères
+  (déclarés le 17/12/2026, avant le code) : `build:site` écrit une page de
+  partage par édition transcrite (`partage/edition-<année>.html`) et par
+  col (`partage/col-<id>.html`), chacune avec `og:title`,
+  `og:description` tirée des données (étapes, points, étapes contrôlées et
+  dans la tolérance pour une édition ; passages et années pour un col, sans
+  rien affirmer que les données ne disent pas), `og:url` et `canonical`
+  absolus, `og:image` (icône 512 du site, absolue), un lien visible vers la
+  page interactive (`edition.html?annee=`, `col.html?id=`) et une
+  redirection `meta refresh` vers elle, sous la CSP du site ;
+  `sitemap.xml` (XML valide, URL absolues échappées) listant les pages
+  publiques et chaque page de partage ; URL de base `ETAPEFORGE_SITE_URL`
+  ou l'adresse GitHub Pages connue ; aucune requête réseau à la
+  construction ; tests (échappement d'un nom de col hostile, sitemap
+  analysé, une page par édition et par col, garde réseau) ; relecture.
+  Hors périmètre : une image d'aperçu générée par page (reportée, écrite
+  dans la RAF) ; la soumission du sitemap à un moteur (publication hors du
+  dépôt) ; `robots.txt` (inutile sous un sous-chemin de github.io, lu
+  seulement à la racine du domaine).
 
 Sprint 44-C, cartes et réutilisation :
-- [ ] 44.9 Carte des départements réglable dans le temps (issue #769 ;
-  licence des contours vérifiée avant usage).
+- [x] 44.9 (PR #897) Carte des départements réglable dans le temps (issue #769 ;
+  licence des contours vérifiée avant usage : ADMIN EXPRESS COG CARTO
+  de l'IGN, Licence Ouverte 2.0, notice et texte lus le 23/12).
+  Critères : `scripts/contours-departements.js` (réseau, lancé à la main)
+  écrit `pipeline/data/departements_contours.json` (101 départements,
+  simplifiés à ≈ 30 m, ≤ 5 Mo, source et date dans le fichier) ;
+  `pipeline/departementsTour.js` compte sans réseau deux couches jamais
+  additionnées — « ville-étape » (toutes les éditions masculines) et
+  « traversé » (éditions détaillées seulement) — ; `data/departements.json`
+  ≤ 250 Ko ; page `departements.html` : carte SVG de métropole, période
+  réglable, choix de la couche, légende en texte, tableau équivalent, nombre
+  d'éditions détaillées sur la période toujours écrit (une édition non
+  détaillée n'est pas une absence), attribution IGN ; tests sur des cas
+  synthétiques et les données réelles ; captures 1280 et 375 px.
 - [ ] 44.10 Carte cumulée de toutes les éditions (issue #772).
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
 - [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
 - [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
+- [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
+  (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :
+  - chaque barre du graphique « Distance totale » dont la somme des
+    étapes contredit la valeur Wikidata au-delà du seuil se distingue
+    visuellement et porte les deux valeurs dans son infobulle ;
+  - la note sous le graphique et le libellé accessible nomment ces années ;
+  - aucune des deux valeurs n'est présentée comme la bonne ;
+  - toute clé de racine publiée dans un fichier documenté figure dans sa
+    doc, et un test échoue sinon (`exclus` de `villes-etapes.json`, clés
+    de `stage-<id>.json` et `edition-<id>.json`).
+  - Les trouvailles mineures vont dans la RAF #885.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [ ] 44.15 Pages coureur limitées aux vainqueurs : périmètre (issue #781).
+- [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
+  #852, #853, #854). Critères (déclarés le 14/12, avant le code) : les
+  trouvailles importantes corrigées, chacune avec un test qui échoue sans
+  elle — zone « décris ton étape » absente sur `/?id=` (l'URL est lue,
+  `editingId` n'est posé qu'après `loadEditions()`) ; une nouvelle
+  description repart d'une création, jamais d'un PUT sur l'étape générée
+  par la précédente, et le mode édition se voit (titre, bouton) ; toit :
+  la distance au point du référentiel tranche dès que les deux points sont
+  connus. Mineures corrigées : col « tenu » à mots entiers (« Col de la
+  Croix » n'est pas tenu par la Croix de Fer), intro du toit complète, date
+  de lecture du relevé conservée au rejeu. Reportées en issue RAF : ville
+  du carnet placée au premier frôlement à moins de 2 km ; relecture par
+  agent dédié des PR #852 à #854 (la branche ne pouvait pas en lancer).
+- [x] 44.R2 Revue de fin de routine du 15/12/2026, passée le 16/12 (PR #866 ; diff
+  eee11be..main : PR #864, #865). Critères (déclarés le 16/12, avant le
+  code) : trouvailles importantes corrigées, chacune avec un test — étapes
+  transcrites comptées sur la même base que les étapes de l'édition (4a et
+  4b font l'étape 4 ; « 23 / 22 » impossible) ; point sans coordonnées
+  rattaché à la seule ville dont il est une variante (« Circuit de la
+  Prairie, Caen », « Brest Region »), signalé ambigu quand deux homonymes
+  conviennent ; déclarations Wikidata « obsolètes » écartées et rang
+  « préféré » retenu avant de conclure à une contradiction. Mineure
+  corrigée : lien de source de `villes.html` et `toit.html` posé seulement
+  en `https://`.
 
 ## Epic 45 — Revue globale du 12/12/2026
 
@@ -5269,6 +5688,13 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   serve ou le proxy de DSM, le serveur reçoit du http pour une `Origin`
   en https (`X-Forwarded-Proto` non vérifié, et non lu sans `trust proxy`) ;
   test qui fige ce cas.
+
+- [x] 45.9 (PR #896, surveillance verte le 23/12) Refus passager de BRouter retenté (issue #895, surveillance rouge
+  du 23/12). Critères : un 400 dont le corps dit « thread-priority-watchdog »
+  est retenté (même recul que 429/5xx), par le routage et par la sonde de
+  diagnostic ; tout autre 400 échoue au premier essai ; le message d'erreur
+  porte le début du corps ; tests qui échouent sans le correctif ;
+  surveillance relancée verte.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

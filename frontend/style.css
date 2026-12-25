@@ -356,6 +356,9 @@ table.stats tfoot td { font-weight: 700; background: var(--ligne-total); }
    n'étaient plus alignés à droite avec les nombres). */
 table.stats { font-variant-numeric: tabular-nums; }
 table.stats.aligne th, table.stats.aligne td { text-align: left; }
+/* Carnet de route (story 41.11t) : tableau non triable, nombres sur une ligne. */
+table.stats.carnet th { cursor: auto; }
+table.stats.carnet td:nth-child(2), table.stats.carnet td:nth-child(3), table.stats.carnet td:nth-child(4) { white-space: nowrap; }
 /* Colonne numérique : classe .num posée sur l'en-tête dans le HTML, recopiée
    sur chaque cellule par EF.labelCells (issue #706 : une règle par tableau
    en nth-child, à retoucher à chaque colonne ajoutée). .txt : texte, à gauche. */
@@ -573,3 +576,39 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .frise-corps { border-left: 3px solid var(--jaune); padding-left: 12px; }
 .frise-titre { font-size: var(--fs-lg); margin: 0 0 4px; }
 .frise-corps p { margin: 0 0 4px; }
+/* « Décrire mon étape » (story 43.5) : zone de saisie sur toute la largeur. */
+#decris-section .field { display: block; }
+#decris-section textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+
+/* Toit du Tour (story 44.5) : un désaccord avec Wikipédia se voit. */
+#toit-table tr.warn td { background: var(--warn-fond); }
+#toit-table tr.warn td:last-child { color: var(--warn); font-weight: 600; }
+
+/* Le Tour en chiffres (story 44.7) : barres par année. */
+.graph-annees { width: 100%; height: auto; display: block; background: var(--chart-bg); border-radius: var(--radius-sm); }
+.graph-annees .axe { stroke: var(--chart-axis); stroke-width: 1; }
+.graph-annees text { fill: var(--chart-axis); font-size: 16px; }
+/* Le viewBox (760 de large) est réduit sur téléphone : texte agrandi pour rester ≥ 11 px rendus. */
+@media (max-width: 700px) { .graph-annees text { font-size: 30px; } }
+.graph-annees .gbarre.b0, .legende.b0 { fill: var(--chart-axis); background: var(--chart-axis); }
+.graph-annees .gbarre.b1, .legende.b1 { fill: var(--warn); background: var(--warn); }
+.graph-annees .sans-tour { fill: var(--chart-grid); }
+.graph-annees .gbarre.doute { fill: var(--warn); fill-opacity: .3; stroke: var(--warn); stroke-width: 1.2; }
+.legende { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: middle; }
+
+/* Carte des départements (issue #769). */
+.dep-reglages fieldset { border: 0; margin: 0; padding: 0; }
+.dep-reglages fieldset label { display: block; min-height: 32px; }
+.dep-reglages select { min-height: 32px; }
+.dep-carte svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+.dep-carte path { stroke: var(--texte2); stroke-width: 1.4; }
+.dep-tableau th { cursor: auto; }
+.dep-tableau tbody th { background: none; }
+.dep-tableau { max-height: 24em; }
+.dep-cle { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--texte2); vertical-align: -2px; }
+.dep-cle.cran-0, .dep-carte .cran-0 { background: var(--carte); fill: var(--carte); }
+.dep-cle.cran-1, .dep-carte .cran-1 { background: color-mix(in srgb, var(--jaune) 30%, var(--carte)); fill: color-mix(in srgb, var(--jaune) 30%, var(--carte)); }
+.dep-cle.cran-2, .dep-carte .cran-2 { background: color-mix(in srgb, var(--jaune) 65%, var(--carte)); fill: color-mix(in srgb, var(--jaune) 65%, var(--carte)); }
+.dep-cle.cran-3, .dep-carte .cran-3 { background: var(--jaune); fill: var(--jaune); }
+.dep-cle.cran-4, .dep-carte .cran-4 { background: color-mix(in srgb, var(--jaune) 60%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 60%, var(--texte)); }
+.dep-cle.cran-5, .dep-carte .cran-5 { background: color-mix(in srgb, var(--jaune) 25%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 25%, var(--texte)); }

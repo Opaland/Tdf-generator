@@ -30,10 +30,34 @@ const FICHIERS = [
     cles: { racine: ['source', 'lu', 'decennies', 'pays', 'total', 'equipes', 'ambigues', 'exclues', 'recoupement'] },
   },
   {
+    nom: 'departements.json', motif: /^departements\.json$/,
+    role: 'Carte des départements : années où chacun a accueilli un départ ou une arrivée, et années où un itinéraire transcrit le traverse. Contours IGN ADMIN EXPRESS (Licence Ouverte 2.0), villes Wikipédia (CC BY-SA).',
+    champs: '`{ source: { titre, couche, url, licence, lu, traitement }, dessin: { largeur, hauteur }, editions: [année], detaillees: [année], partielles: [année], villes_hors_departement, villes_sans_position, lieux_douteux, departements: [{ code, nom, chemin, villes: [année], traverse: [année] }] }` — `editions` : éditions masculines disputées ; `detaillees` : celles dont l’itinéraire est transcrit, seules comptées dans `traverse` (`partielles` : moins d’étapes numérotées transcrites qu’au programme, ou une étape marquée partielle — prologue et demi-étape manquants non détectés ; une édition absente, partielle ou un lieu non imprimé n’est pas une absence de passage) ; `lieux_douteux` et `villes_sans_position` : venues non comptées faute de point sûr ; `chemin` : tracé SVG de la métropole, null outre-mer ; les deux comptes ne s’additionnent pas.',
+    cles: { racine: ['source', 'dessin', 'editions', 'detaillees', 'partielles', 'villes_hors_departement', 'villes_sans_position', 'lieux_douteux', 'departements'] },
+  },
+  {
     nom: 'premieres.json', motif: /^premieres\.json$/,
     role: 'Frise des « premières fois » du Tour, chacune avec la source lue qui l’affirme (texte rédigé par ÉtapeForge).',
     champs: '`{ entrees: [{ id, annee, etape, titre, texte, source, lu, liens: [{ libelle, href }] }] }` — `source` : URL https de la source lue (Wikipédia surtout), `lu` : date de lecture ; `etape` : clé d’étape ou null ; `liens` : pages du site qui existent (édition curée, étape transcrite, fiche de col).',
     cles: { racine: ['entrees'], element: ['id', 'annee', 'etape', 'titre', 'texte', 'source', 'lu', 'liens'] },
+  },
+  {
+    nom: 'toit.json', motif: /^toit\.json$/,
+    role: 'Toit de chaque édition depuis 1903 : le plus haut col des itinéraires transcrits, recoupé avec la liste de la Wikipédia anglaise (CC BY-SA, attribuée).',
+    champs: '`{ source: { url, revision, licence, lu }, ecart_m, compte, annees: [{ annee, statut, notre: { col, col_id, altitude_m, source, etape } | null, wikipedia: { col, altitude_m, etape } | null }] }` — `statut` : « accord », « altitude différente » (plus de `ecart_m` mètres), « col différent », « sans altitude », « absent de Wikipédia » ou « non transcrite » ; `notre.source` : « profil » (altitude imprimée) ou « référentiel » (known_cols.json) ; `source` : page et révision de Wikipédia lues.',
+    cles: { racine: ['source', 'ecart_m', 'compte', 'annees'], element: ['annee', 'statut', 'notre', 'wikipedia'] },
+  },
+  {
+    nom: 'villes-etapes.json', motif: /^villes-etapes\.json$/,
+    role: 'Villes-étapes du Tour depuis 1903 : départs, arrivées et accueils de chaque ville, tirés de la liste des étapes, recoupés avec la Wikipédia anglaise (CC BY-SA, attribuée).',
+    champs: '`{ source: { titre, url, revision, lu, licence }, compte: { villes, exclus_douteux, exclus_lieux, ambigues }, exclus: [{ nom, points: [{ annee, etape, role }] }], recoupement: [{ nom, wikipedia, id, nous, ecart }], villes: [{ id, nom, noms, dep, lat, lon, ambigu, departs, arrivees, accueils, accueils_femmes, premiere, derniere, etapes: [{ annee, etape, role, prologue?, femmes?, transcrite? }] }] }` — booléens présents seulement quand vrais ; `accueils` : départs et arrivées du Tour masculin, une arrivée suivie du départ de l’étape suivante au même lieu, ou le départ et l’arrivée d’un circuit, comptant une fois (méthode de Wikipédia) ; `premiere`/`derniere` : années de toutes les venues, Tour Femmes compris ; `accueils_femmes` : même compte pour le Tour Femmes ; points géocodés « douteux » exclus (`compte.exclus_douteux`), et nommés dans `exclus` avec leurs venues (`compte.exclus_lieux` lieux).',
+    cles: { racine: ['source', 'compte', 'exclus', 'recoupement', 'villes'] },
+  },
+  {
+    nom: 'chiffres.json', motif: /^chiffres\.json$/,
+    role: 'Le Tour en chiffres, année par année depuis 1903 : distance, étapes, partants, arrivants, Grand Départ, cols des éditions transcrites ; chaque série nomme sa source (Wikidata, CC0 ; liste des étapes ; itinéraires transcrits).',
+    champs: '`{ sources: { wikidata, etapes, itineraires }, seuil_ecart_pct, compte: { editions, sans_tour, ecarts, grands_departs_etranger, grand_depart_inconnu }, annees: [{ annee, tour } | { annee, tour, qid, distance_wikidata, distance_etapes, ecart_pct, etapes, partants, arrivants, grand_depart: { nom, pays, france } | null, transcrite, cols?, cotes?, etapes_transcrites?, etapes_partielles? }] }` — `tour: false` pour une année sans Tour (1915-1918, 1940-1946) ; `distance_etapes` : somme des distances des étapes, null si l’une manque ; `ecart_pct` : écart à la distance Wikidata, présent seulement au-delà de `seuil_ecart_pct` (sinon null) ; `cols`/`cotes`/`etapes_transcrites`/`etapes_partielles` : seulement pour une édition transcrite (étapes comptées par numéro, demi-étapes une fois) ; `compte.grand_depart_inconnu` : années dont Wikidata ne situe pas le Grand Départ.',
+    cles: { racine: ['sources', 'seuil_ecart_pct', 'compte', 'annees'] },
   },
   {
     nom: 'passages.json', motif: /^passages\.json$/,
@@ -85,7 +109,7 @@ const FICHIERS = [
     nom: 'stage-<id>.json', motif: /^stage-\d+\.json$/,
     role: 'Fiche complète d’une étape reconstituée.',
     champs: '`{ stage, edition, waypoints, track, samples, climbs, descents, kmAnalysis, fauxPlats, confidence, pain, itineraire? }` — `samples[]` : `{ idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m }` (distance en mètres depuis le départ, altitudes en mètres) ; `climbs[]` : côtes détectées sur le profil reconstitué (`category` calculée par le score longueur × pente, pas la catégorie imprimée) ; `itineraire` : `{ year, key }` de l’itinéraire transcrit de la même étape, s’il existe.',
-    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs'] },
+    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs', 'descents', 'kmAnalysis', 'fauxPlats', 'confidence', 'pain'], facultatives: ['itineraire'] },
   },
   {
     // Pas un JSON : hors du contrôle « chaque .json publié est décrit ».
@@ -113,8 +137,8 @@ const FICHIERS = [
   {
     nom: 'edition-<id>.json', motif: /^edition-\d+\.json$/,
     role: 'Une édition reconstituée et ses étapes.',
-    champs: '`{ id, year, name, source, stages: [ … ] }` — toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
-    cles: { racine: ['id', 'year', 'name', 'stages'] },
+    champs: '`{ id, year, name, category, source, is_custom, created_at, stage_count, done_count, stages: [ … ] }` — `category` : « hommes » ou « femmes » ; `is_custom` : 1 pour une édition créée dans l’éditeur, 0 pour une édition historique ; `stage_count`/`done_count` : étapes de l’édition et étapes générées ; toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
+    cles: { racine: ['id', 'year', 'name', 'category', 'source', 'is_custom', 'created_at', 'stage_count', 'done_count', 'stages'] },
   },
   {
     nom: 'mapdata-<id>.json', motif: /^mapdata-\d+\.json$/,
@@ -188,4 +212,4 @@ function schemaMd() {
   return l.join('\n');
 }
 
-module.exports = { FICHIERS, llmsTxt, schemaMd };
+module.exports = { FICHIERS, SITE, llmsTxt, schemaMd };

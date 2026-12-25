@@ -68,6 +68,8 @@ const READY = {
   '/passages.html': '#passages-results .passage-lieu',
   '/col.html': '#col-main[data-ready="1"]',
   '/methode.html': '#glossaire .glossaire-terme',
+  '/villes.html': '#villes-table tbody tr',
+  '/chiffres.html': '#chiffres-series svg',
 };
 
 /** Port libre attribué par l'OS : jamais de collision avec un serveur déjà lancé. */
@@ -126,6 +128,8 @@ async function main() {
       // Nom long : l'étiquette permanente reste dans la carte (relecture #704).
       '/col.html?id=montee-saint-nizier-moucherotte',
       '/methode.html#ecart',
+      // Villes-étapes (#768) : classement, puis fiche d'une ville.
+      '/villes.html', '/villes.html?id=paris-75', '/chiffres.html',
       // Ancre mal formée : la page reste entière (relecture adverse #702).
       '/methode.html#%E0%A4%A',
     ];
@@ -177,7 +181,7 @@ async function main() {
           larges: [...document.querySelectorAll('#edition-stages, #tour-stages, #stage-points')]
             .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
           // Issue #703 : texte des profils ≥ 11 px rendus, étiquettes sans chevauchement.
-          svgPetit: [...document.querySelectorAll('#profile-box svg, #climbs svg, #overlay-box svg')].flatMap((svg) => {
+          svgPetit: [...document.querySelectorAll('#profile-box svg, #climbs svg, #overlay-box svg, svg.graph-annees')].flatMap((svg) => {
             const sc = svg.getBoundingClientRect().width / ((svg.viewBox && svg.viewBox.baseVal.width) || 1);
             return [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim() && t.getBoundingClientRect().width > 0)
               .map((t) => parseFloat(getComputedStyle(t).fontSize) * sc).filter((px) => px < 10.9);

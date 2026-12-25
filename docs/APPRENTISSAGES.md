@@ -162,6 +162,15 @@ entrée : on la marque « absorbée par … ».
    l'e2e de toutes les PR est passé au rouge, docs comprises. Tout
    `newContext` de l'e2e pose le même `page.route` hors réseau que la
    boucle principale.
+33. **Un test qui lit le texte d'un garde ne prouve pas quand il s'exécute**
+   (14/12/2026). La zone « décris ton étape » (#853) devait se cacher en
+   mode édition. Le garde testait `editingId`, mais cette variable n'est
+   posée qu'après un `await` plus loin dans le démarrage, si bien que la
+   zone s'affichait sur `/?id=`. Le test cherchait le garde dans la source
+   et passait. La revue de fin de routine l'a trouvé, et Playwright l'a
+   reproduit. Un garde qui dépend d'un état du démarrage se vérifie dans le
+   navigateur, sur l'URL réelle, ou lit la source de cet état (ici
+   l'URL), jamais une variable posée plus tard.
 
 ## Données et curation (renvois)
 
@@ -205,6 +214,78 @@ entrée : on la marque « absorbée par … ».
     (double lecture, note « peu lisible », tronçon suspect) ; et confronter
     la double lecture **par km** aussi, pas seulement par nom : un même km
     peut porter deux noms différents (Préserville / Vallesvilles).
+
+34. **Un script de placement ne supprime pas un motif de non-placement
+    qu'il n'a pas vérifié** (14/12/2026). Pour placer neuf points de 1955
+    après la reprise de Nominatim, mon script effaçait toute mention
+    « non placé : … » de la note avant d'écrire « placé ». Gripp (1955/18)
+    portait « non placé : km approché (règle 4) » : aucun km n'était imprimé
+    sous sa colonne, et il a été placé quand même ; la relecture nom par nom
+    du lendemain l'a trouvé. Avant de placer un point non placé, lire son
+    motif et ne retirer que celui qu'on vient de lever (requête échouée,
+    lieu introuvable), jamais un motif de la règle 4 ; après coup, chercher
+    les points placés dont la note dit encore « aucun km imprimé » sans
+    « km de la graduation ».
+35. **Un « n'existe plus » écrit d'après un filtre de script hérite de ses
+    trous** (15/12/2026). Mon script de carrefours (BD TOPO) n'acceptait
+    pour une nationale de 1955 que le même numéro ou « 9 » + numéro. Il a
+    fait écrire « le carrefour n'existe plus » pour 8/133, 19/20 et 22/152,
+    dont les routes portent aujourd'hui D 1006, D 834, D 944 ou D 106.4,
+    et placer 17/109 au mauvais croisement (D 17 au lieu de D 817).
+    L'audit Mireille l'a trouvé en listant toutes les routes numérotées au
+    point attendu. Avant d'écrire qu'un lieu n'existe plus, interroger
+    sans filtre de numéro autour de la position attendue et lire ce qui
+    s'y croise.
+
+36. **Un workflow à file unique ne garde qu'un lancement en attente**
+    (17/12/2026). Pour la double lecture de 1953, j'ai lancé trois fois
+    `lecture-profil.yml` coup sur coup : son groupe de concurrence n'admet
+    qu'un lancement en cours et un en attente, et le troisième a annulé le
+    deuxième (étapes 8 à 14, `cancelled`). Le troisième a ensuite échoué :
+    5 $ pour 8 étapes laissent 0,62 $ par étape, sous le plancher de 0,70 $
+    du workflow. Conduite : au plus 7 étapes par lancement à 5 $, et un
+    lancement de plus seulement quand la file n'a plus rien en attente.
+
+37. **Une transcription d'une seule lecture n'est pas une transcription**
+    (22/12/2026). Les 23 profils de 1952 avaient été lus seul, sans agent
+    ni double lecture (budget d'API clos). La seconde lecture par trois
+    agents, vérifiée sur l'image, a repris plusieurs dizaines de km (la fin
+    de 1952/9 décalée de 2 à 3 km, des km dits « illisibles » bien lisibles)
+    et plusieurs noms (Anéran lu « Averan », Saignes lu « Saulzet »).
+    La double lecture de l'API est une option ; la seconde lecture par un
+    agent ne l'est pas : la faire avant le premier géocodage.
+
+38. **Une cause écrite doit porter sur un tronçon que le contrôle mesure**
+    (22/12/2026). Les notes de huit étapes de 1952 expliquaient l'écart par
+    le premier tronçon (« départ réel non situé »), que
+    `check-itineraries.js` écarte pourtant du total (point du km 0). Et 26
+    noms restaient « non placés, km approché » alors que la seconde lecture
+    avait lu leur km. Conduite : avant d'écrire une cause, vérifier dans le
+    code ce que le chiffre mesure ; après une relecture, repasser sur tous
+    les motifs de non-placement qu'elle rend caducs.
+
+39. **Un point trouvé par recherche bornée se confirme par la route avant
+    d'être gardé** (23/12/2026). Sur douze points de 1952 placés parce que
+    la ligne droite tenait dans les km, trois se sont révélés faux au
+    routage (un aller-retour à la Croisière, 9,8 km de route pour 17
+    imprimés à Saignes, 6,2 pour 10 au carrefour D 35 × N 147). La ligne
+    droite n'est qu'un plafond : lancer `check-itineraries --legs` et lire
+    les tronçons trop courts autant que les trop longs.
+
+40. **Une géométrie simplifiée pour dessiner ne sert pas à compter**
+    (23/12/2026, #769). La carte des départements affectait les lieux avec
+    des contours allégés à ≈ 300 m, et mon seul test réel regardait Paris
+    comme ville-étape : le Parc des Princes tombait dans les Hauts-de-Seine,
+    et Évian, Martigues ou le Cap d'Agde perdaient des années. La relecture
+    adverse l'a mesuré. Contours fins pour compter, grossiers pour dessiner,
+    et un test sur des lieux réels proches d'une limite ou d'une côte.
+41. **Déplacer un point périme les notes qui citent ses distances**
+    (25/12/2026). Après avoir recalé Dampierre et Luz, je n'avais mis à jour
+    que les notes des étapes dont l'écart changeait à l'œil : la note de
+    1955/18 gardait l'ancien écart et trois notes de point « 2,4 km de
+    Dampierre » (audit Mireille). Après tout déplacement : chercher le nom du
+    lieu dans les notes des étapes et des points touchés, et recalculer
+    chaque chiffre cité.
 
 ## Enchaînement de la routine
 

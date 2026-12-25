@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Le Tour département par département</title>
+  <meta name="description" content="Combien de Tours de France chaque département a-t-il accueillis ou vus passer ? Carte réglable de 1903 à aujourd'hui.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Le Tour, département par département</h1>
+  <p class="meta-line" id="dep-intro">Chargement…</p>
+  <form class="card dep-reglages" id="dep-form" hidden>
+    <fieldset>
+      <legend>Ce que la carte compte</legend>
+      <label><input type="radio" name="couche" value="villes" checked> Ville de départ ou d'arrivée (liste des étapes, toutes les éditions)</label>
+      <label><input type="radio" name="couche" value="traverse"> Traversé (éditions détaillées seulement)</label>
+    </fieldset>
+    <p>
+      <label for="dep-de">De</label> <select id="dep-de"></select>
+      <label for="dep-a">à</label> <select id="dep-a"></select>
+    </p>
+  </form>
+  <p class="meta-line" id="dep-couverture" aria-live="polite"></p>
+  <div id="dep-carte" class="dep-carte"></div>
+  <p class="meta-line" id="dep-legende"></p>
+  <div class="card scrollx dep-tableau" tabindex="0" role="region" aria-label="Éditions par département (tableau défilant)">
+    <table class="stats aligne" id="dep-table"></table>
+  </div>
+  <p class="meta-line" id="dep-source"></p>
+</main>
+<script src="/common.js"></script>
+<script src="/departements.js"></script>
+</body>
+</html>

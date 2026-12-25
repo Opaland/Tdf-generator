@@ -115,6 +115,11 @@ const readIfOk = (kind) => async (res) => {
   return { res, body: null };
 };
 
+/** httpJson : le corps d'un refus est lu aussi, pour décider s'il se retente. */
+const readJsonOrRefusal = async (res) => (res.ok
+  ? { res, body: await res.json() }
+  : { res, refusal: (await res.text().catch(rethrowAbort(''))).trim().slice(0, 120) });
+
 /**
  * Lecture texte plafonnée à `maxBytes` (import par lien, #844) : le flux est
  * lu morceau par morceau et abandonné dès que le plafond est dépassé, sans
@@ -167,8 +172,9 @@ const readBinaryOrError = async (res) => (res.ok ? { res, buffer: Buffer.from(aw
  * sauf sur un 429 avec Retry-After, voir retryDelayMs()).
  * `minDelayMs` = délai minimal entre deux requêtes vers cet hôte.
  * `timeoutMs` = délai avant abandon d'une tentative (retryable, comme un 5xx).
+ * `retryIf(status, corps)` = autres refus passagers à retenter (issue #895).
  */
-async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null } = {}) {
   const host = new URL(url).host;
   return rateLimited(host, minDelayMs, async () => {
     let lastErr;
@@ -177,14 +183,18 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
       lastRes = undefined;
       try {
         recordRequest(host);
-        const { res, body } = await fetchWithTimeout(url, {
+        const { res, body, refusal } = await fetchWithTimeout(url, {
           headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...headers },
-        }, timeoutMs, readIfOk('json'));
-        if (res.status === 429 || res.status >= 500) {
-          lastErr = new Error(`HTTP ${res.status} sur ${host}`);
+        }, timeoutMs, retryIf ? readJsonOrRefusal : readIfOk('json'));
+        const busy = !res.ok && retryIf?.(res.status, refusal);
+        if (res.status === 429 || res.status >= 500 || busy) {
+          lastErr = new Error(`HTTP ${res.status} sur ${host}${refusal ? ` — ${refusal}` : ''}`);
+          // Refus passager propre à ce service : le réseau n'est pas en cause,
+          // jamais de bascule hors ligne (l'appelant a son propre repli).
+          if (busy) lastErr.serviceBusy = true;
           lastRes = res;
         } else if (!res.ok) {
-          throw Object.assign(new Error(`HTTP ${res.status} sur ${url}`), { nonRetryable: true });
+          throw Object.assign(new Error(`HTTP ${res.status} sur ${url}${refusal ? ` — ${refusal}` : ''}`), { nonRetryable: true });
         } else {
           return body;
         }
@@ -194,7 +204,7 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
       }
       if (attempt < retries) await sleep(retryDelayMs(lastRes, attempt));
     }
-    if (autoOffline) {
+    if (autoOffline && !lastErr.serviceBusy) {
       forcedOffline = true;
       const e = new Error(`Réseau indisponible (${lastErr.message}) — bascule en mode hors-ligne`);
       e.becameOffline = true;

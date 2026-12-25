@@ -44,13 +44,16 @@ function r5(x) {
   return Math.round(x * 1e5) / 1e5;
 }
 
+/** Refus passager du serveur public sous charge, rendu en 400 (issue #895). */
+const brouterSurcharge = (status, corps) => status === 400 && /thread-priority-watchdog/.test(corps);
+
 /** Route un leg a→b via BRouter (profil vélo). Lève en cas d'échec — le repli OSRM est géré par routeLeg(). */
 async function routeLegBrouter(a, b, profile = BROUTER_PROFILE) {
   const req = { a: { lat: r5(a.lat), lon: r5(a.lon) }, b: { lat: r5(b.lat), lon: r5(b.lon) }, profile };
   const { value } = await cached('api', 'brouter', req, async () => {
     const lonlats = `${r5(a.lon)},${r5(a.lat)}|${r5(b.lon)},${r5(b.lat)}`;
     const url = `${BROUTER_BASE}?lonlats=${lonlats}&profile=${profile}&format=geojson`;
-    const json = await httpJson(url, { minDelayMs: 1000 }); // courtoisie serveur public, sans politique de débit publiée
+    const json = await httpJson(url, { minDelayMs: 1000, retryIf: brouterSurcharge }); // courtoisie serveur public, sans politique de débit publiée
     const feature = json.features && json.features[0];
     if (!feature || feature.geometry?.type !== 'LineString' || !feature.geometry.coordinates?.length) {
       throw new Error(`BRouter sans itinéraire entre ${req.a.lat},${req.a.lon} et ${req.b.lat},${req.b.lon}`);
@@ -255,4 +258,4 @@ async function routeStage(waypoints, { onProgress, profile } = {}) {
   return { points: allPoints, distanceM: cum, waypointsOnTrack: wpOnTrack, approxSegments, legs, router, surfaceStretches };
 }
 
-module.exports = { routeStage, routeLeg, COL_TOLERANCE_M, OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, ALLOWED_PROFILES };
+module.exports = { brouterSurcharge, routeStage, routeLeg, COL_TOLERANCE_M, OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, ALLOWED_PROFILES };

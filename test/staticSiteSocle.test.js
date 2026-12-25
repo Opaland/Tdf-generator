@@ -19,7 +19,7 @@ const GUARD = path.join(dir, 'garde-reseau.js');
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 const PRIVATE_PAGES = ['editeur.html', 'traces.html', 'login.html', 'diag.html'];
-const PRIVATE_SCRIPTS = ['editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js'];
+const PRIVATE_SCRIPTS = ['editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js'];
 
 before(() => {
   const env = { ...process.env, ETAPEFORGE_DATA_DIR: path.join(dir, 'data'), ETAPEFORGE_OFFLINE: '1', ETAPEFORGE_DIST_DIR: DIST };
@@ -255,14 +255,19 @@ test('llms.txt et data/SCHEMA.md : chaque fichier de données décrit, et récip
 test('SCHEMA.md : les clés annoncées existent dans les fichiers publiés', () => {
   const { FICHIERS, llmsTxt } = require('../pipeline/siteDocs');
   const publies = fs.readdirSync(path.join(DIST, 'data')).filter((f) => f.endsWith('.json'));
+  const nonDocumentees = new Set();
   for (const d of FICHIERS.filter((x) => x.cles)) {
     for (const f of publies.filter((x) => d.motif.test(x))) {
       const v = JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8'));
       for (const k of d.cles.racine || []) assert.ok(k in v, `${f} : clé ${k} annoncée, absente`);
+      // Revue a posteriori de #864 : une clé publiée mais non documentée
+      // (villes-etapes.json, `exclus`) passait ; la racine doit coïncider.
+      if (d.cles.racine && v && !Array.isArray(v)) for (const k of Object.keys(v)) if (!d.cles.racine.includes(k) && !(d.cles.facultatives || []).includes(k)) nonDocumentees.add(`${d.nom} : ${k}`);
       const el = Array.isArray(v) ? v[0] : v && Array.isArray(v.stages) ? v.stages[0] : null;
       if (el) for (const k of d.cles.element || []) assert.ok(k in el, `${f} : clé ${k} d’élément annoncée, absente`);
     }
   }
+  assert.deepStrictEqual([...nonDocumentees], [], 'clés publiées à la racine mais absentes de SCHEMA.md');
   // fromM des profils de côte : depuis le départ de l'étape, comme start_km.
   const stage = JSON.parse(fs.readFileSync(path.join(DIST, 'data', publies.find((f) => /^stage-\d+\.json$/.test(f) && JSON.parse(fs.readFileSync(path.join(DIST, 'data', f), 'utf8')).climbs.length) || publies.find((f) => /^stage-/.test(f))), 'utf8'));
   for (const c of stage.climbs || []) if (c.km_blocks && c.km_blocks.length && Number.isFinite(c.km_blocks[0].fromM)) assert.ok(Math.abs(c.km_blocks[0].fromM - c.start_km * 1000) < 1000, 'fromM compté depuis le pied ?');
@@ -270,4 +275,27 @@ test('SCHEMA.md : les clés annoncées existent dans les fichiers publiés', () 
   const txt = llmsTxt('a', { premiere: 1959, derniere: 2026 });
   assert.match(txt, /village par village de 1959 à 2026/);
   assert.match(txt, /\(https:\/\/[^)]+data\/stages\.json\): /);
+});
+
+// Story 44.8 (#779) : une page de partage OpenGraph par édition et par col,
+// et un sitemap qui les liste avec les pages publiques, sans réseau.
+test('partage : une page OpenGraph par édition et par col, listée dans le sitemap', () => {
+  const editions = JSON.parse(fs.readFileSync(path.join(DIST, 'data/itineraries.json'), 'utf8'));
+  const cols = JSON.parse(fs.readFileSync(path.join(DIST, 'data/cols-history.json'), 'utf8')).cols;
+  assert.ok(editions.length > 0 && cols.length > 0);
+  const xml = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
+  const locs = new Set([...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]));
+  const site = 'https://opaland.github.io/Tdf-generator/';
+  assert.ok(locs.has(site) && locs.has(`${site}edition.html`) && locs.has(`${site}passages.html`));
+  for (const p of ['stage.html', 'tour.html', '404.html']) assert.ok(!locs.has(`${site}${p}`), `${p} dans le sitemap`);
+  for (const e of editions) {
+    const f = `partage/edition-${e.year}.html`;
+    const html = fs.readFileSync(path.join(DIST, f), 'utf8');
+    assert.match(html, /<meta http-equiv="Content-Security-Policy"/, f);
+    assert.match(html, new RegExp(`<meta property="og:url" content="${site.replace(/[./]/g, '\\$&')}partage/edition-${e.year}\\.html">`), f);
+    assert.match(html, /<meta property="og:description" content="Tour de France \d{4} : /, f);
+    assert.ok(locs.has(`${site}${f}`), `${f} absent du sitemap`);
+  }
+  for (const c of cols) assert.ok(fs.existsSync(path.join(DIST, `partage/col-${encodeURIComponent(c.id)}.html`)), c.id);
+  assert.strictEqual(locs.size, [...xml.matchAll(/<loc>/g)].length, 'adresse en double');
 });

@@ -23,6 +23,10 @@ const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
 const { victoiresPays } = require('../pipeline/victoiresPays');
+const { pagesPartage, sitemapXml } = require('../pipeline/partage');
+const { SITE: SITE_URL } = require('../pipeline/siteDocs');
+// Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
+const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html', 'departements.html'];
 const { premieres } = require('../pipeline/premieres');
 // Tolérance de simplification des GPX publiés (issue #684), en mètres.
 const GPX_SIMPLIFIER_M = 10;
@@ -79,7 +83,11 @@ const TOKENS = [
   ['/col.html', 'col.html'],
   ['/methode.html', 'methode.html'],
   ['/victoires.html', 'victoires.html'],
+  ['/departements.html', 'departements.html'],
   ['/premieres.html', 'premieres.html'],
+  ['/toit.html', 'toit.html'],
+  ['/villes.html', 'villes.html'],
+  ['/chiffres.html', 'chiffres.html'],
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];
@@ -105,7 +113,7 @@ function rewrite(content, { html = false } = {}) {
 // (index.html, plus bas) est la page d'entrée publique.
 const NOT_PUBLISHED = new Set([
   'index.html', 'traces.html', 'login.html', 'diag.html',
-  'editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js',
+  'editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js',
 ]);
 
 function main() {
@@ -255,9 +263,19 @@ function main() {
   // Victoires d'étape par pays (#777) : fichier versionné, sans réseau.
   const victoires = victoiresPays();
   if (victoires) writeJson('data/victoires-pays.json', victoires);
+  // Carte des départements (issue #769).
+  const departements = require('../pipeline/departementsTour').departementsTour();
+  if (departements) writeJson('data/departements.json', departements);
   // Frise des premières fois (#776) : liens vérifiés contre les pages publiées.
   const frise = premieres();
   if (frise) writeJson('data/premieres.json', frise);
+  // Toit du Tour par édition (issue #771).
+  const toitTour = require('../pipeline/toitDuTour').toit();
+  if (toitTour) writeJson('data/toit.json', toitTour);
+  const villes = require('../pipeline/villesEtapes').villesEtapes();
+  if (villes) writeJson('data/villes-etapes.json', villes);
+  const lesChiffres = require('../pipeline/chiffres').chiffres();
+  if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
   // Fiches de cols et frise (story 41.8).
@@ -388,6 +406,8 @@ function main() {
       <div class="d">Distances officielles et reconstituées, sources de chaque édition</div></a>
     <a class="tile" href="premieres.html"><div class="t">Les premières fois</div>
       <div class="d">Premiers cols, premier maillot jaune, premières arrivées en altitude — chacune sourcée</div></a>
+    <a class="tile" href="departements.html"><div class="t">Département par département</div>
+      <div class="d">Où le Tour est-il allé, et combien de fois : carte réglable de 1903 à aujourd'hui</div></a>
     <a class="tile" href="victoires.html"><div class="t">Victoires d'étape par pays</div>
       <div class="d">Chaque pays, décennie par décennie, depuis 1903 — Wikidata recoupé avec Wikipédia</div></a>
   </div>
@@ -409,6 +429,17 @@ function main() {
 </body>
 </html>`, CSP)
   );
+
+  // --- 3 bis. Pages de partage et sitemap (story 44.8, issue #779) -----------
+  // Une page par édition transcrite et par col, avec ses balises OpenGraph,
+  // puis sitemap.xml : pages publiques lisibles sans paramètre, mini-sites
+  // d'édition autonomes et pages de partage. Aucune requête réseau.
+  const site = process.env.ETAPEFORGE_SITE_URL || SITE_URL;
+  const partages = pagesPartage({ editions: itineraries, cols: colsHistory.cols, site });
+  for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));
+  const racine = fs.readdirSync(DIST).filter((f) => PAGES_SITEMAP.includes(f) || /^tour-.+\.html$/.test(f)).sort();
+  write('sitemap.xml', sitemapXml([...racine.map((f) => (f === 'index.html' ? '' : f)), ...partages.map((pg) => pg.chemin)], site));
+  console.log(`✔ partage : ${partages.length} pages, sitemap de ${racine.length + partages.length} adresses`);
 
   // --- 4. Page 404 propre au site (issue #712) ----------------------------------
   // GitHub Pages la sert pour toute adresse inconnue, à n'importe quelle

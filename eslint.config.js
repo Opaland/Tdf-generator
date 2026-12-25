@@ -23,7 +23,7 @@ module.exports = [
     // l'autre ne doit se voir imposer sa propre déclaration comme un global
     // externe, sinon no-redeclare se déclenche sur le fichier qui la crée).
     files: ['frontend/**/*.js'],
-    ignores: ['frontend/common.js', 'frontend/profile.js', 'frontend/compare.js', 'frontend/editor.js', 'frontend/stage.js', 'frontend/archives.js', 'frontend/traces.js', 'frontend/tourmap.js', 'frontend/edition.js', 'frontend/passages.js', 'frontend/col.js', 'frontend/methode.js', 'frontend/victoires.js', 'frontend/premieres.js'],
+    ignores: ['frontend/common.js', 'frontend/profile.js', 'frontend/compare.js', 'frontend/editor.js', 'frontend/stage.js', 'frontend/archives.js', 'frontend/traces.js', 'frontend/tourmap.js', 'frontend/edition.js', 'frontend/passages.js', 'frontend/col.js', 'frontend/methode.js', 'frontend/victoires.js', 'frontend/departements.js', 'frontend/premieres.js', 'frontend/toit.js', 'frontend/villes.js', 'frontend/chiffres.js', 'frontend/carnet.js', 'frontend/decris.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
@@ -33,7 +33,7 @@ module.exports = [
   {
     // edition.js (story 41.6) : servi au navigateur ET require()-able côté
     // test (formatage pur) sous la garde `typeof module` / `typeof document`.
-    files: ['frontend/edition.js', 'frontend/passages.js', 'frontend/col.js', 'frontend/methode.js', 'frontend/victoires.js', 'frontend/premieres.js'],
+    files: ['frontend/edition.js', 'frontend/passages.js', 'frontend/col.js', 'frontend/methode.js', 'frontend/victoires.js', 'frontend/departements.js', 'frontend/premieres.js', 'frontend/toit.js', 'frontend/villes.js', 'frontend/chiffres.js', 'frontend/carnet.js', 'frontend/decris.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
@@ -80,7 +80,7 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
-      globals: { ...globals.browser, ...globals.node, EF: 'readonly', L: 'readonly' },
+      globals: { ...globals.browser, ...globals.node, EF: 'readonly', EFDecris: 'readonly', L: 'readonly' },
     },
   },
   {
@@ -93,7 +93,7 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
-      globals: { ...globals.browser, ...globals.node, EF: 'readonly', EFProfile: 'readonly', L: 'readonly' },
+      globals: { ...globals.browser, ...globals.node, EF: 'readonly', EFProfile: 'readonly', EFCarnet: 'readonly', L: 'readonly' },
     },
   },
   {

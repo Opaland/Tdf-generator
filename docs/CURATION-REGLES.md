@@ -19,6 +19,12 @@ dans la même PR que son correctif.
    l'image réellement lue (même md5) : en 1981, les étapes 13 à 22 citaient
    l'image de l'étape précédente, ce qu'aucun contrôle ne voyait (audit
    Mireille).
+   **Agrandir la colonne sur toute la hauteur, nom, trait et km
+   ensemble** (interpolation bicubique, ×10) : sur les profils de 1952
+   (468 px de large), des km jugés « illisibles » sur des découpes par
+   tiers s'y lisaient, et l'échelle mal calée avait décalé de 2 à 3 km
+   toute la fin de 1952/9. Calculer l'échelle sur deux graduations
+   éloignées et la vérifier sur la dernière avant de mesurer une colonne.
 2. **Deux rangées de chiffres : graduations et km des points.** La rangée
    des graduations rondes (10, 20, 30…) n'est pas celle des points. Lire
    une graduation pour un point décale le km d'un cran — une trentaine de
@@ -64,7 +70,7 @@ dans la même PR que son correctif.
    deux graduations (règle 3), prend donc le km de cette graduation et se
    place comme les autres, avec « km de la graduation (règle 4) » dans sa
    note. Un nom « près de » une graduation, ou hors de cette série, reste
-   non placé. **La série commence en 1956** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026) : sur les 506 km imprimés de
+   non placé. **La série commence en 1952** (1960 d'abord, 1959 ajoutée le 03/12/2026, 1958 le 04/12/2026, 1957 le 07/12/2026, 1956 le 11/12/2026, 1955 le 13/12/2026, 1954 le 16/12/2026, 1953 le 17/12/2026, 1952 le 21/12/2026, 1951 le 24/12/2026) : sur les 506 km imprimés de
    la transcription de 1968, aucun n'est un multiple de 10, 25 sont des
    multiples de 5 (24/11/2026) ; en 1967, 3 sur 441, dont deux dans un
    groupe serré déjà noté douteux, et 25 multiples de 5 (25/11/2026) ; en
@@ -92,8 +98,21 @@ dans la même PR que son correctif.
    334, et 52 multiples de 5 (05/12/2026 ; recompte approché de l'audit
    Mireille du 07/12 : 0 sur ≈ 314 lisibles, ≈ 45 multiples de 5) ; en 1956, 0 sur
    445, et 55 multiples de 5 (10/12/2026 ; recompte de l'audit Mireille : 0 sur
-   445, 54 multiples de 5) — le motif est le même, la règle s'y applique (la
-   série commence donc en 1956). **Sauf sur un profil qui n'imprime aucun km sous ses
+   445, 54 multiples de 5) ; en 1955, 0 sur 383, et 47 multiples de 5
+   (13/12/2026) ; en 1954, 2 sur 591, Langueux (5, km 220, lecture à revoir) et
+   l'arrivée d'Angers posée sur la dernière graduation (8), et 66 multiples de 5
+   (16/12/2026, compte de l'audit Mireille ; l'étape 9, dont la rangée des km est
+   illisible, n'en prend aucune) ; en 1953, 4 sur 469, quatre arrivées posées sur la
+   dernière graduation (Caen, Cauterets, Saint-Étienne, Montluçon), et 57 multiples
+   de 5 (17/12/2026 ; les étapes 8 et 22, dont la rangée des km est illisible, et les
+   km 164 à 220 de l'étape 3 n'en prennent aucune) ; en 1952, 11 sur 576, deux
+   arrivées posées sur la dernière graduation (Nancy, Toulouse) et neuf lectures dont la
+   colonne tombe sur la graduation (le point y est donc le même), et 54 multiples de 5
+   (21/12/2026 ; l'étape 23, Vichy → Paris, illisible à 1,3 px/km, n'en prend aucune) ; en
+   1951, 0 sur 252 km imprimés, et 30 multiples de 5 hors arrivées (24/12/2026 ; l'éditeur n'imprime
+   le km que sous une partie des colonnes, comme en 1959 : la graduation ne se prend
+   que si les deux lectures mettent la colonne à 0,5 km ou moins)
+   — le motif est le même, la règle s'y applique (la série commence donc en 1951). **Sauf sur un profil qui n'imprime aucun km sous ses
    noms** (axe gradué au km, contre-la-montre de Châteaulin et de Paris en
    1965, de Forest et de Paris en 1964, de Jambes et d'Angers en 1963, de Luçon et de Superbagnères en 1962, de Versailles en 1961, de Châteaulin et du Mont Ventoux en 1958, du circuit de Rouen-les-Essarts en 1956) : l'absence de km n'y signale pas une graduation, ses noms restent
    non placés. Avant de l'étendre à une
@@ -186,13 +205,24 @@ dans la même PR que son correctif.
 11. `node scripts/check-itineraries.js --write --legs <année>` (ou
     `<année>/<étape>`). **Chaque tronçon suspect est trié avant la PR** :
     corrigé, ou justifié par une note. Une ligne droite plus longue que le
-    profil (+1 km) est toujours une erreur, de km ou de position.
+    profil (+1 km) est toujours une erreur, de km ou de position. Un
+    tronçon routé nettement plus court que le profil se trie aussi :
+    `audit-curation.js` ne le signale pas, il faut lire la sortie de
+    `--legs` (huit tronçons courts sans note en 1955, trouvés au
+    quatrième audit Mireille, dont La Chaussée placée à une halte
+    ferroviaire au lieu du hameau sur la route).
     Avant d'écrire « km imprimé en limite de commune » ou « mairie
     essayée sans gain », relire le chiffre contre la colonne voisine et
     l'ancre de `stage_towns.json` contre le nom imprimé : en 1983/10 toute
     une série était décalée d'un cran, en 1983/7 l'arrivée de
     Saint-Pierre-d'Oléron était l'ancre « Île d'Oléron », tombée dans la
     commune voisine (audit Mireille).
+    « Le profil compte court » ne s'écrit sur une ligne droite qu'après
+    un géocodage inverse des deux points : en 1954, cinq des dix-neuf
+    lignes droites notées ainsi venaient d'un centroïde de commune
+    (La Haye, Courcouronnes), d'un homonyme (Le Hameau d'Idron pour
+    celui de Pau) ou d'une étiquette rattachée au mauvais nom
+    (Meteren pour Bailleul) — audit Mireille du 16/12/2026.
 12. **Le contrôle ne voit pas tout** : un km décalé de 1 km n'est jamais
     signalé, de 2 km une fois sur cinq. La relecture contre l'image reste
     obligatoire ; « dans la tolérance » ne prouve pas la transcription.
@@ -200,10 +230,17 @@ dans la même PR que son correctif.
     une étape hors tolérance après correction reste hors tolérance, avec
     sa cause dans la note d'étape. BRouter renvoie parfois 403 : les
     tronçons routés en voiture sont remesurés plus tard, jamais cachés.
+    **Le tronçon qui part du km 0 n'est pas mesuré** (`routablePoints` écarte
+    le point du km 0) : il n'explique aucun écart et ne se cite pas comme
+    cause (1952, notes reprises à l'audit du 22/12/2026).
 
 ## Vérifier un point placé
 
-14. **L'altitude du profil est un témoin.** Chaque nom du profil porte son
+14. **L'altitude du profil est un témoin.** **La cote est celle de la colonne du
+    nom** : sur les profils serrés, la cote d'une colonne voisine sans nom
+    se lit à sa place, et « pas d'altitude imprimée » s'écrit à tort.
+    Zoomer la colonne avant l'un comme l'autre (1952 : une quinzaine de
+    cotes reprises à l'audit du 23/12/2026, Le Châble lu 487 pour 667). Chaque nom du profil porte son
     altitude : la comparer au relief (MNT) du point placé. Un écart de
     plus de 100 m trahit le mauvais lieu — Saint-Pierre-d'Entremont à
     983 m pour 650 imprimés, Aime à 895 pour 680, La Giettaz à 1 304 pour
@@ -279,7 +316,11 @@ dans la même PR que son correctif.
 15. **Commune nouvelle : le village, pas la commune fusionnée.** Le centre
     de Salignac-Eyvigues tombait vers Eyvigues, 3,8 km du village de
     Salignac nommé par le profil (1987/12, aller-retour de 5 km) ;
-    Beynac-et-Cazenac, Aime-la-Plagne, Asasp-Arros : même piège.
+    Beynac-et-Cazenac, Aime-la-Plagne, Asasp-Arros : même piège. La
+    mairie d'une commune fusionnée aussi : celle de
+    Boueilh-Boueilho-Lasque est à Boueilh, 2,1 km du hameau de Boueilho
+    nommé par le profil (1955/19) ; la règle 17 ne s'applique qu'au lieu
+    nommé.
 16. **Trier sur un passage BRouter, pas sur le repli voiture.** Un BRouter
     auto-hébergé (`ETAPEFORGE_BROUTER=http://127.0.0.1:17777/brouter`,
     tuiles `segments4` de brouter.de, profil `fastbike` de la même
@@ -386,6 +427,12 @@ dans la même PR que son correctif.
     (1956/14 : col de la Fénille à 7,5 km de Lacabarède pour 4, Courniou à
     10,6 pour 7, la source répartissant mal ses km — 16,5 km en voiture
     pour 12 de Lacabarède à Saint-Pons ; audit Mireille du 12/12/2026).
+    **La marge se calcule contre le voisin que retient le test**, pas contre
+    le voisin imprimé : `test/placeSearch.test.js` ignore une côte
+    rattachée à sa commune (`geocodeAs`) ; Anglefort (1984/21) avait été
+    écarté pour 5,7 km depuis la côte de Seyssel « pour 2 », alors que la
+    côte est posée sur Seyssel (km 194) : 5,7 km pour 6, le bourg tient
+    (audit Mireille du 13/12/2026).
     Le nom alternatif OSM (`alt_name`) d'une voie peut porter le nom de la côte : « Côte de Bohissau » (2015/3) était l'`alt_name` de la voie Bousalle, notée « nom non confirmé » avant l'audit. Et un tronçon suspect ne fait pas refuser un lieu qui
     existe : il se note (règle 11 ; Bray, Berdorf 1989).
 
@@ -426,7 +473,16 @@ dans la même PR que son correctif.
     deux numéros) : une nationale de 1973 porte souvent aujourd'hui le
     numéro départemental (réforme de 1972) ; le dire dans la note, et
     garder le carrefour non placé quand aucun croisement des deux
-    numéros n'existe plus.
+    numéros n'existe plus. Les nationales déclassées en 2006 ont souvent
+    pris un numéro à préfixe 8xx, 9xx ou 10xx, ou un suffixe (D 106.4) :
+    en 1955, les carrefours des N 6, N 117, N 134 et N 644 sont aux
+    croisements actuels des D 1006, D 817, D 834 et D 944 (correspondances
+    déduites de la géométrie, non sourcées, #860). Comparer les
+    seuls chiffres, ou « 9 » + numéro, a fait écrire « n'existe plus »
+    pour trois carrefours de 1955 qui existaient (8/133, 19/20, 22/152,
+    audit Mireille du 14/12/2026) : chercher par la géométrie, toutes
+    routes numérotées croisant celle dont on est sûr, et noter le numéro
+    actuel comme déduit.
     **Une recherche bornée a trois issues, le motif dit laquelle** :
     requête échouée (refus 429 ou 629 de Nominatim, délai : à refaire,
     jamais « aucun lieu ») ; lieu du nom existant mais incompatible avec
@@ -475,6 +531,11 @@ dans la même PR que son correctif.
     Serre-Ponçon) compensait l'Izoard sauté (−20 km) et l'étape passait à
     −4,7 % ; Izoard placé, elle sort à +6,2 %, cause notée. Lire les
     tronçons suspects d'une étape « ok », pas seulement son total.
+    **Ni un « ok » obtenu sur une partie seulement** : en 1953/3, Leuze →
+    Lille n'a aucun point intermédiaire (km illisibles, 44 km routés pour
+    67) ; l'étape sortait à −1,1 %, mais le reste fait +13,0 %. Quand un
+    long tronçon est sans point, chiffrer l'écart du reste dans la note
+    (audit Mireille du 17/12/2026).
     **Un point corrigé rouvre les rejets de ses voisins** : un homonyme
     (Épinay-sous-Sénart pour Épinay-sur-Orge, 1958/24) avait fait rejeter
     Bièvres, juste, par la recherche bornée ; après la correction, relancer

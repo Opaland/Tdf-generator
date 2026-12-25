@@ -122,7 +122,7 @@ require('./routes/editions')(app);
 require('./routes/search')(app);
 require('./routes/recits')(app);
 // Usages B de Claude (écarts #681, récit de mon étape #682, points de
-// passage #683) : éditeur local
+// passage #683, « décris ton étape » #760) : éditeur local
 // seulement, jamais sur un serveur public à comptes (la clé serait celle de
 // l'hôte). Socle unique : une seule Garde, un seul plafond par jour.
 if (!AUTH_REQUIRED) {
@@ -130,6 +130,7 @@ if (!AUTH_REQUIRED) {
   require('./routes/ecarts')(app, { socle });
   require('./routes/recitPerso')(app, { socle });
   require('./routes/viasProposees')(app, { socle });
+  require('./routes/decris')(app, { socle });
 }
 require('./routes/itineraries')(app);
 require('./routes/exports')(app);

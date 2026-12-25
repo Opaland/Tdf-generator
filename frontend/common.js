@@ -174,7 +174,11 @@ const EF = {
     else if (p === 'api/passages') file = 'data/passages.json';
     else if (p === 'api/cols-history') file = 'data/cols-history.json';
     else if (p === 'api/victoires-pays') file = 'data/victoires-pays.json';
+    else if (p === 'api/departements') file = 'data/departements.json';
     else if (p === 'api/premieres') file = 'data/premieres.json';
+    else if (p === 'api/toit') file = 'data/toit.json';
+    else if (p === 'api/villes-etapes') file = 'data/villes-etapes.json';
+    else if (p === 'api/chiffres') file = 'data/chiffres.json';
     // Histoire d'un col (#678) : un fichier par col d'au moins 3 passages.
     else if ((m = p.match(/^api\/cols-history\/([a-z0-9][a-z0-9-]{0,99})\/recit$/))) file = `data/recit-col-${m[1]}.json`;
     // « Le Tour chez moi » (#679) : index des communes qui ont un texte,

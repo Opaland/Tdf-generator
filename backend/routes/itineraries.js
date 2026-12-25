@@ -35,6 +35,31 @@ module.exports = function registerItineraries(app) {
     if (!p) return res.status(404).json({ error: 'frise absente' });
     res.json(p);
   });
+  // Toit du Tour par édition (issue #771) : même vue que data/toit.json.
+  app.get('/api/toit', (req, res) => {
+    const t = require('../../pipeline/toitDuTour').toit();
+    if (!t) return res.status(404).json({ error: 'relevé de Wikipédia absent' });
+    res.json(t);
+  });
+  // Carte des départements (issue #769) : même vue que data/departements.json.
+  app.get('/api/departements', (req, res) => {
+    const v = require('../../pipeline/departementsTour').departementsTour();
+    if (!v) return res.status(404).json({ error: 'données des départements absentes' });
+    res.json(v);
+  });
+
+  // Villes-étapes (issue #768) : même vue que data/villes-etapes.json.
+  app.get('/api/villes-etapes', (req, res) => {
+    const v = require('../../pipeline/villesEtapes').villesEtapes();
+    if (!v) return res.status(404).json({ error: 'liste des étapes absente' });
+    res.json(v);
+  });
+  // Le Tour en chiffres (issue #770) : même vue que data/chiffres.json.
+  app.get('/api/chiffres', (req, res) => {
+    const c = require('../../pipeline/chiffres').chiffres();
+    if (!c) return res.status(404).json({ error: 'liste des étapes absente' });
+    res.json(c);
+  });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     const page = editionPage(req.params.year);
