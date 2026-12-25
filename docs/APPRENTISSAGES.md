@@ -293,6 +293,13 @@ entrée : on la marque « absorbée par … ».
     « fetch failed ». Mes ajouts au site l'ont fait passer le seuil, et
     `main` a rougi après une PR verte. Dans un test avec serveur : processus
     enfant asynchrone.
+43. **Deux lectures d'accord ne sont pas deux témoins** (25/12/2026). J'ai
+    corrigé et commité quatre altitudes de 1952 après un seul coup d'œil aux
+    lectures qui s'accordaient : deux étaient fausses (Fleury,
+    Saint-Évroult), rattrapées en agrandissant les colonnes. Sur 47 étapes,
+    la plupart des écarts communs venaient de la colonne voisine, et aucun
+    écart de kilométrage ne tenait. Aucune valeur ne change sans image
+    agrandie de la colonne du nom, et le relief du point quand il existe.
 
 ## Enchaînement de la routine
 
