@@ -124,8 +124,10 @@ test('trace masquée : communes traversées et pénibilité retirées, site stat
   assert.match(roadbook, /VilleDuMilieu/);
   // Site statique : processus enfant (CLAUDE.md règle 4), même base.
   const dist = path.join(process.env.ETAPEFORGE_DATA_DIR, 'dist');
-  require('child_process').execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-site.js')], {
-    env: { ...process.env, ETAPEFORGE_DIST_DIR: dist }, stdio: 'ignore',
+  // Asynchrone : une construction synchrone de plus de 5 s bloque le serveur du
+  // test, qui laisse la connexion persistante mourir (« fetch failed » ensuite).
+  await require('util').promisify(require('child_process').execFile)(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-site.js')], {
+    env: { ...process.env, ETAPEFORGE_DIST_DIR: dist }, maxBuffer: 16 * 1024 * 1024,
   });
   const edFile = fs.readdirSync(path.join(dist, 'data')).find((f) => /^edition-\d+\.json$/.test(f));
   const ed = JSON.parse(fs.readFileSync(path.join(dist, 'data', edFile), 'utf8'));
