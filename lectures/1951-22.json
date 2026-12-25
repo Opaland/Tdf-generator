@@ -1,0 +1,328 @@
+{
+ "year": "1951",
+ "stage": "22",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1635,
+ "lectures": [
+  {
+   "total_km": 97,
+   "points": [
+    {
+     "label": "AIX-LES-BAINS",
+     "km": 0,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "MARLIN",
+     "km": 8,
+     "alt": 411,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ALBENS",
+     "km": null,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "STATION DE BLOYE",
+     "km": null,
+     "alt": 370,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RUMILLY",
+     "km": null,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DU FIER",
+     "km": null,
+     "alt": 331,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VALLIÈRES",
+     "km": 24,
+     "alt": 357,
+     "kind": "ville"
+    },
+    {
+     "label": "HAUTEVILLE",
+     "km": 26,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "NONGLARD",
+     "km": null,
+     "alt": 483,
+     "kind": "ville"
+    },
+    {
+     "label": "LOVAGNY",
+     "km": 35,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "POIS",
+     "km": null,
+     "alt": 525,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 508 - D 14",
+     "km": 45,
+     "alt": 450,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR. N 201 - N 203",
+     "km": 47,
+     "alt": 458,
+     "kind": "autre"
+    },
+    {
+     "label": "LE PLOT",
+     "km": 56,
+     "alt": 531,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA ROCHE SUR FORON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTE",
+     "km": null,
+     "alt": 480,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT DE L'ARVE",
+     "km": 79,
+     "alt": 429,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FINDROL",
+     "km": 81,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANNEMASSE",
+     "km": 91,
+     "alt": 433,
+     "kind": "ville"
+    },
+    {
+     "label": "VANDŒUVRES",
+     "km": null,
+     "alt": 455,
+     "kind": "ville"
+    },
+    {
+     "label": "GENÈVE",
+     "km": 97,
+     "alt": 375,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "AIX-LES-BAINS : le km 0 est celui de l'échelle graduée, aucun km n'est imprimé dans la ligne des kilomètres en italique.",
+    "VALLIÈRES / HAUTEVILLE : l'attribution des km 24 et 26 est incertaine, car une altitude sans nom (345 m) se trouve entre ces deux noms.",
+    "CAR. N 508 - D 14 / CAR. N 201 - N 203 : l'attribution des km 45 et 47 est incertaine (repères très rapprochés).",
+    "LA ROCHE SUR FORON : l'altitude imprimée est tronquée (« 47… »), elle est illisible.",
+    "FINDROL : l'altitude imprimée est tronquée (« 47 »), elle est illisible.",
+    "ANNEMASSE : le scan montre « ANNEMASPE », probablement un défaut d'impression ou de numérisation pour ANNEMASSE.",
+    "Les altitudes sans nom (310, 345, 508, 635, 779 au km 63,5, 751) n'ont pas été retenues comme points."
+   ]
+  },
+  {
+   "total_km": 97,
+   "points": [
+    {
+     "label": "Aix-les-Bains",
+     "km": 0,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "Marlin",
+     "km": 8,
+     "alt": 411,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Albens",
+     "km": null,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "Station de Bloye",
+     "km": null,
+     "alt": 370,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Rumilly",
+     "km": null,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont du Fier",
+     "km": null,
+     "alt": 331,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Vallières",
+     "km": 24,
+     "alt": 357,
+     "kind": "ville"
+    },
+    {
+     "label": "Hauteville",
+     "km": 26,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "Nonglard",
+     "km": null,
+     "alt": 483,
+     "kind": "ville"
+    },
+    {
+     "label": "Lovagny",
+     "km": 35,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "Pois",
+     "km": null,
+     "alt": 525,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Car. N 508 - D 14",
+     "km": 45,
+     "alt": 450,
+     "kind": "autre"
+    },
+    {
+     "label": "Car. N 201 - N 203",
+     "km": 47,
+     "alt": 458,
+     "kind": "autre"
+    },
+    {
+     "label": "Le Plot",
+     "km": 56,
+     "alt": 531,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "La Roche sur Foron",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Porte",
+     "km": null,
+     "alt": 480,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Pont de l'Arve",
+     "km": 79,
+     "alt": 429,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Findrol",
+     "km": 81,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Annemasse",
+     "km": 91,
+     "alt": 433,
+     "kind": "ville"
+    },
+    {
+     "label": "Vandœuvres",
+     "km": null,
+     "alt": 455,
+     "kind": "ville"
+    },
+    {
+     "label": "Genève",
+     "km": 97,
+     "alt": 375,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Aix-les-Bains : le « 0 » placé sous le départ est celui de l'échelle graduée et non un km imprimé dans la rangée en italique ; retenu comme km 0 du départ.",
+    "Vallières / Hauteville : les km « 24 » et « 26 » sont imprimés groupés ; leur rattachement à ces deux noms est probable mais pas certain, une altitude sans nom (345 m) se trouvant entre les deux.",
+    "Car. N 508 - D 14 / Car. N 201 - N 203 : les km « 45 » et « 47 » sont imprimés groupés ; leur rattachement est probable mais incertain, une altitude sans nom (508 m) suivant les carrefours.",
+    "Pont de l'Arve / Findrol : les km « 79 » et « 81 » sont imprimés groupés ; leur rattachement est probable, Porte (480 m) pouvant aussi correspondre au km 79.",
+    "La Roche sur Foron : l'altitude est imprimée tronquée (« 47… »), le premier ou le dernier chiffre est illisible.",
+    "Findrol : l'altitude est imprimée tronquée (« 47… »), illisible.",
+    "Des altitudes sans nom imprimé n'ont pas été transcrites comme points : 310 m, 345 m (entre Vallières et Hauteville), 508 m, 635 m, 779 m (point culminant, km « 63 ») et 751 m (km « 65 », lu « 63/65 » ou « 63,5 », ambigu)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 21,
+  "desaccords": []
+ },
+ "confrontation": [
+  {
+   "trouves": 20,
+   "manques": [
+    "Poisy"
+   ],
+   "enTrop": [
+    "POIS"
+   ],
+   "kmDiff": [
+    {
+     "label": "Carrefour N201-N203",
+     "cure": 45,
+     "lu": 47
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 20,
+   "manques": [
+    "Poisy"
+   ],
+   "enTrop": [
+    "Pois"
+   ],
+   "kmDiff": [
+    {
+     "label": "Carrefour N201-N203",
+     "cure": 45,
+     "lu": 47
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

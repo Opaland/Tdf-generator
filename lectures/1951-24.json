@@ -1,0 +1,828 @@
+{
+ "year": "1951",
+ "stage": "24",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1656,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "DIJON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VAL-SUZON",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-SEINE-L'ABBAYE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.71 - G.C. 26",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR. N.71 - N.?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "ST-MARC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOD",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AISEY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTILLON-SUR-SEINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COURCELLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MUSSY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVILLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAR-SUR-SEINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-PARRES-LES-VAUDES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TROYES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIGNY-LE-CHÂTEL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOGENT-SUR-SEINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.19 - D.18",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "PROVINS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLIERS-ST-GEORGES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON-ROUGE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.19 - D.75",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "NANGIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PICARDE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MORMANT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GUIGNES-RABUTIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COUBERT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIE-COMTE-ROBERT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.19 - G.C. 33",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "BOISSY-ST-LÉGER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNEUIL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. POMPADOUR",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LA BELLE-ÉPINE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA CROIX-DE-BERNY",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE PETIT-CLAMART",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE PAVÉ DES GARDES",
+     "km": null,
+     "alt": null,
+     "kind": "côte"
+    },
+    {
+     "label": "BOULOGNE (PARC DES PRINCES)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PARIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Général : aucun kilomètre n'est imprimé sous les noms. Seule l'échelle de distance (0, 10, 20… 310) figure en bas, d'où km = null partout, conformément à la consigne.",
+    "Général : des altitudes semblent imprimées devant chaque nom, mais la résolution de l'image ne permet d'en lire aucune de façon fiable, d'où alt = null partout.",
+    "total_km : le dernier repère de l'échelle commence par « 31 », mais son dernier chiffre est illisible (312 ? 317 ?).",
+    "CAR. N.71 - N.? : le numéro de la seconde route est illisible.",
+    "NOD, COURCELLES, NEUVILLE, BONNEUIL, VILLIERS-ST-GEORGES : lecture incertaine, les noms sont partiellement illisibles.",
+    "CAR. N.19 - D.18, CAR. N.19 - D.75, CAR. N.19 - G.C. 33 : les numéros de route sont incertains.",
+    "LA CROIX-DE-BERNY, LE PAVÉ DES GARDES : lecture incertaine dans la zone serrée de fin d'étape.",
+    "Zone entre les km 0 et 60 : plusieurs petites inscriptions, notamment près de la bosse vers le km 20 et vers les km 40-50, sont illisibles et peuvent correspondre à des noms non transcrits.",
+    "Zone entre les km 270 et 312 : les inscriptions très serrées peuvent contenir un ou deux noms supplémentaires non déchiffrables."
+   ]
+  },
+  {
+   "total_km": 312,
+   "points": [
+    {
+     "label": "DIJON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VAL SUZON",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-SEINE L'ABBAYE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 71 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR. N 71 - N ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St-MARC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AISEY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTILLON SUR SEINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COURCELLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MUSSY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVILLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAR SUR SEINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-PARRES LES VAUDES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TROYES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIGNY LE CHÂTEL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NOGENT SUR SEINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 19 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "PROVINS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON ROUGE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 19 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "NANGIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PICARDIE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MORMANT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GUIGNES RABUTIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COUBERT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIE COMTE ROBERT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 19 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "BOISSY St-LÉGER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNEUIL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PETIT CLAMART",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PARIS (PARC DES PRINCES)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Méthode imposée (relever d'abord la rangée des chiffres) : la résolution de l'image ne permet de lire de façon fiable ni les altitudes imprimées à côté des noms, ni d'éventuels km imprimés. Tous les champs 'alt' et 'km' sont donc à null plutôt que devinés.",
+    "km : la seule rangée de chiffres lisible sous le profil est l'échelle graduée (0, 10, 20… 310, 312), qui ne doit pas servir à déduire un km. La rangée inférieure (6h…, 7h…, etc.) semble indiquer des horaires, pas des km.",
+    "total_km : 312 est lu en fin d'échelle, mais le dernier chiffre est peu net.",
+    "DIJON : altitude imprimée devant le nom (environ 245 ?) illisible avec certitude.",
+    "VAL SUZON : nom et altitudes voisines (environ 479 / 537 ?) incertains. Un autre nom (Chanceaux ?) est peut-être imprimé entre Val Suzon et St-Seine, mais il est illisible.",
+    "CAR. N 71 - D ? / CAR. N 71 - N ? / CAR. N 19 - D ? : les numéros des routes secondaires sont illisibles.",
+    "St-MARC, AISEY : lecture incertaine (texte vertical très serré vers le km 60-65). D'autres noms y figurent peut-être.",
+    "COURCELLES, MUSSY : lecture incertaine des noms.",
+    "Entre Provins et Maison Rouge, un nom (Villiers… ?) est illisible et n'a pas été transcrit.",
+    "MAISON ROUGE, LA PICARDIE : lecture incertaine (peut-être 'MAISONS ROUGES').",
+    "Entre Bonneuil et Le Petit Clamart, plusieurs noms et carrefours (traversée de la banlieue sud) sont imprimés mais illisibles. Ils n'ont pas été transcrits pour ne rien inventer.",
+    "PARIS (PARC DES PRINCES) : la mention entre parenthèses est incertaine."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAR. N.71 - G.C. 26",
+    "a": {
+     "label": "CAR. N.71 - G.C. 26",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "NOD",
+    "a": {
+     "label": "NOD",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CAR. N.19 - D.18",
+    "a": {
+     "label": "CAR. N.19 - D.18",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "VILLIERS-ST-GEORGES",
+    "a": {
+     "label": "VILLIERS-ST-GEORGES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CAR. N.19 - D.75",
+    "a": {
+     "label": "CAR. N.19 - D.75",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LA PICARDE",
+    "a": {
+     "label": "LA PICARDE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CAR. N.19 - G.C. 33",
+    "a": {
+     "label": "CAR. N.19 - G.C. 33",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CAR. POMPADOUR",
+    "a": {
+     "label": "CAR. POMPADOUR",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LA BELLE-ÉPINE",
+    "a": {
+     "label": "LA BELLE-ÉPINE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LA CROIX-DE-BERNY",
+    "a": {
+     "label": "LA CROIX-DE-BERNY",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LE PAVÉ DES GARDES",
+    "a": {
+     "label": "LE PAVÉ DES GARDES",
+     "km": null,
+     "alt": null,
+     "kind": "côte"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "BOULOGNE (PARC DES PRINCES)",
+    "a": {
+     "label": "BOULOGNE (PARC DES PRINCES)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "PARIS",
+    "a": {
+     "label": "PARIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR. N 71 - D ?",
+    "b": {
+     "label": "CAR. N 71 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR. N 19 - D ?",
+    "b": {
+     "label": "CAR. N 19 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR. N 19 - D ?",
+    "b": {
+     "label": "CAR. N 19 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA PICARDIE",
+    "b": {
+     "label": "LA PICARDIE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR. N 19 - D ?",
+    "b": {
+     "label": "CAR. N 19 - D ?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "PARIS (PARC DES PRINCES)",
+    "b": {
+     "label": "PARIS (PARC DES PRINCES)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 312
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 26,
+   "manques": [
+    "Carrefour N71-GC (numéro illisible)",
+    "Carrefour N71-N454",
+    "Aisey-sur-Seine",
+    "Carrefour N19-D (numéro illisible)",
+    "Vulaines-en-Brie",
+    "Maisons-Rouges",
+    "Carrefour N19-D (numéro illisible)",
+    "La Picardie",
+    "Carrefour N19-GC (numéro illisible)",
+    "Choisy-le-Roi",
+    "Sèvres (N 10)",
+    "Paris (Boulogne, Parc des Princes)"
+   ],
+   "enTrop": [
+    "CAR. N.71 - G.C. 26",
+    "CAR. N.71 - N.?",
+    "NOD",
+    "AISEY",
+    "CAR. N.19 - D.18",
+    "VILLIERS-ST-GEORGES",
+    "MAISON-ROUGE",
+    "CAR. N.19 - D.75",
+    "LA PICARDE",
+    "CAR. N.19 - G.C. 33",
+    "BOULOGNE (PARC DES PRINCES)",
+    "PARIS"
+   ],
+   "kmDiff": [
+    {
+     "label": "Dijon",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Châtillon-sur-Seine",
+     "cure": 81.3,
+     "lu": null
+    },
+    {
+     "label": "Mussy",
+     "cure": 96.5,
+     "lu": null
+    },
+    {
+     "label": "Bar-sur-Seine",
+     "cure": 115.9,
+     "lu": null
+    },
+    {
+     "label": "Troyes",
+     "cure": 149.4,
+     "lu": null
+    },
+    {
+     "label": "Marigny-le-Châtel",
+     "cure": 179.2,
+     "lu": null
+    },
+    {
+     "label": "Boissy-Saint-Léger",
+     "cure": 283.3,
+     "lu": null
+    },
+    {
+     "label": "Le Petit Clamart",
+     "cure": 306.3,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Dijon",
+     "cure": 247,
+     "lu": null
+    },
+    {
+     "label": "Saint-Seine-l'Abbaye",
+     "cure": 451,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 23,
+   "manques": [
+    "Carrefour N71-GC (numéro illisible)",
+    "Carrefour N71-N454",
+    "Aisey-sur-Seine",
+    "Carrefour N19-D (numéro illisible)",
+    "Vulaines-en-Brie",
+    "Maisons-Rouges",
+    "Carrefour N19-D (numéro illisible)",
+    "Carrefour N19-GC (numéro illisible)",
+    "Carrefour Pompadour",
+    "Choisy-le-Roi",
+    "La Belle Épine",
+    "La Croix de Berny",
+    "Le Pavé des Gardes",
+    "Sèvres (N 10)",
+    "Paris (Boulogne, Parc des Princes)"
+   ],
+   "enTrop": [
+    "CAR. N 71 - D ?",
+    "CAR. N 71 - N ?",
+    "AISEY",
+    "CAR. N 19 - D ?",
+    "MAISON ROUGE",
+    "CAR. N 19 - D ?",
+    "CAR. N 19 - D ?",
+    "PARIS (PARC DES PRINCES)"
+   ],
+   "kmDiff": [
+    {
+     "label": "Dijon",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Châtillon-sur-Seine",
+     "cure": 81.3,
+     "lu": null
+    },
+    {
+     "label": "Mussy",
+     "cure": 96.5,
+     "lu": null
+    },
+    {
+     "label": "Bar-sur-Seine",
+     "cure": 115.9,
+     "lu": null
+    },
+    {
+     "label": "Troyes",
+     "cure": 149.4,
+     "lu": null
+    },
+    {
+     "label": "Marigny-le-Châtel",
+     "cure": 179.2,
+     "lu": null
+    },
+    {
+     "label": "Boissy-Saint-Léger",
+     "cure": 283.3,
+     "lu": null
+    },
+    {
+     "label": "Le Petit Clamart",
+     "cure": 306.3,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Dijon",
+     "cure": 247,
+     "lu": null
+    },
+    {
+     "label": "Saint-Seine-l'Abbaye",
+     "cure": 451,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

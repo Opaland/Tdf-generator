@@ -1,0 +1,513 @@
+{
+ "year": "1951",
+ "stage": "23",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1693,
+ "lectures": [
+  {
+   "total_km": 197,
+   "points": [
+    {
+     "label": "GENÈVE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FERNEY-VOLTAIRE",
+     "km": null,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "SEGNY",
+     "km": null,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "GEX",
+     "km": null,
+     "alt": 628,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PAILLY",
+     "km": null,
+     "alt": 1214,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA FAUCILLE",
+     "km": 22,
+     "alt": 1323,
+     "kind": "col"
+    },
+    {
+     "label": "LA CURE",
+     "km": null,
+     "alt": 1152,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 5-N 5 A",
+     "km": null,
+     "alt": 1150,
+     "kind": "autre"
+    },
+    {
+     "label": "LES ROUSSES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOREZ",
+     "km": 48,
+     "alt": 702,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SAVINE",
+     "km": 55,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "ST-LAURENT DU JURA",
+     "km": null,
+     "alt": 908,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONT DE LEMME",
+     "km": null,
+     "alt": 823,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 5-G.C. 27 B",
+     "km": null,
+     "alt": 725,
+     "kind": "autre"
+    },
+    {
+     "label": "PONT DE LA CHAUX",
+     "km": null,
+     "alt": 717,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA BILLAUDE",
+     "km": null,
+     "alt": 603,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAMPAGNOLE",
+     "km": 82,
+     "alt": 538,
+     "kind": "ville"
+    },
+    {
+     "label": "STATION D'ARDON",
+     "km": null,
+     "alt": 580,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONTROND",
+     "km": 89,
+     "alt": 573,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBOIS",
+     "km": 101,
+     "alt": 277,
+     "kind": "ville"
+    },
+    {
+     "label": "VAUDREY",
+     "km": 122,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLETTE LES DOLE",
+     "km": null,
+     "alt": 202,
+     "kind": "ville"
+    },
+    {
+     "label": "CRISSEY",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "DOLE",
+     "km": 142,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "AUXONNE",
+     "km": null,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "ATHÉE",
+     "km": null,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "PONCEY",
+     "km": 163,
+     "alt": 211,
+     "kind": "ville"
+    },
+    {
+     "label": "VONGES",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "ARC SUR TILLE",
+     "km": 185,
+     "alt": 238,
+     "kind": "ville"
+    },
+    {
+     "label": "VAROIS",
+     "km": null,
+     "alt": 222,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-APOLLINAIRE",
+     "km": null,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "DIJON",
+     "km": 197,
+     "alt": 247,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GENÈVE : aucun km en italique imprimé sous le nom (seul le 0 de l'échelle), donc km mis à null ; aucune altitude clairement associée.",
+    "LES ROUSSES : altitude illisible (chiffre tronqué), donc null.",
+    "MONTROND : deux altitudes sont imprimées à proximité (640 au sommet et 573) ; 573 est retenue pour le nom, 640 semble correspondre au point haut non nommé. Le km 89 est aligné sur le sommet, légèrement avant le nom.",
+    "VAUDREY : deux altitudes sont imprimées (260 et 256) ; 260 est retenue.",
+    "ST-APOLLINAIRE : l'attribution entre 217 et 248 est incertaine ; 248 est retenue.",
+    "Altitudes imprimées sans nom, non transcrites comme points : 958, 1247, 902, 258, 256, 211, 198, 217, 640."
+   ]
+  },
+  {
+   "total_km": 197,
+   "points": [
+    {
+     "label": "GENÈVE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FERNEY-VOLTAIRE",
+     "km": null,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "SEGNY",
+     "km": null,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "GEX",
+     "km": null,
+     "alt": 628,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PAILLY",
+     "km": null,
+     "alt": 1214,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA FAUCILLE",
+     "km": 22,
+     "alt": 1323,
+     "kind": "col"
+    },
+    {
+     "label": "LA CURE",
+     "km": null,
+     "alt": 1152,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 5 - N 5 A",
+     "km": null,
+     "alt": 1150,
+     "kind": "autre"
+    },
+    {
+     "label": "LES ROUSSES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOREZ",
+     "km": 48,
+     "alt": 702,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SAVINE",
+     "km": 55,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "ST-LAURENT DU JURA",
+     "km": null,
+     "alt": 908,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONT DE LEMME",
+     "km": null,
+     "alt": 823,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 5 - G C 278",
+     "km": null,
+     "alt": 725,
+     "kind": "autre"
+    },
+    {
+     "label": "PONT DE LA CHAUX",
+     "km": null,
+     "alt": 717,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA BILLAUDE",
+     "km": null,
+     "alt": 603,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAMPAGNOLE",
+     "km": 82,
+     "alt": 538,
+     "kind": "ville"
+    },
+    {
+     "label": "STATION D'ARDON",
+     "km": null,
+     "alt": 580,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONTROND",
+     "km": null,
+     "alt": 573,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBOIS",
+     "km": 101,
+     "alt": 277,
+     "kind": "ville"
+    },
+    {
+     "label": "VAUDREY",
+     "km": 122,
+     "alt": 256,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLETTE LES DOLE",
+     "km": null,
+     "alt": 202,
+     "kind": "ville"
+    },
+    {
+     "label": "CRISSEY",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "DOLE",
+     "km": 142,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "AUXONNE",
+     "km": null,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "ATHÉE",
+     "km": null,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "PONCEY",
+     "km": 163,
+     "alt": 211,
+     "kind": "ville"
+    },
+    {
+     "label": "VONGES",
+     "km": null,
+     "alt": 182,
+     "kind": "ville"
+    },
+    {
+     "label": "ARC SUR TILLE",
+     "km": 185,
+     "alt": 238,
+     "kind": "ville"
+    },
+    {
+     "label": "VAROIS",
+     "km": null,
+     "alt": 222,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-APOLLINAIRE",
+     "km": null,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "DIJON",
+     "km": 197,
+     "alt": 247,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GENÈVE : seul le « 0 » de l'échelle graduée figure sous le nom, aucun km n'est imprimé dans la rangée des km d'étape, d'où km null ; aucune altitude n'est imprimée pour Genève (le 436 m se rattache à Ferney-Voltaire).",
+    "LES ROUSSES : l'altitude imprimée est tronquée ou illisible (on ne lit que « 1… »), d'où alt null.",
+    "ST-LAURENT DU JURA : deux altitudes sont imprimées côte à côte (902 et 908) ; 908 est attribuée au nom, 902 semble être un point sans nom.",
+    "MONTROND : le km 89 est imprimé sous le sommet coté 640 (ou 649) m, qui précède immédiatement Montrond (573 m). Le rattachement du km 89 à Montrond est incertain, d'où km null.",
+    "STATION D'ARDON : l'altitude est lue 580, mais pourrait être 550.",
+    "VAUDREY : deux altitudes sont imprimées (260 et 256) ; 256 est attribuée au nom, et le rattachement du km 122 à Vaudrey est probable.",
+    "VAROIS / ST-APOLLINAIRE : l'impression est serrée et peu nette (222, 217, 248), et le rattachement des altitudes aux noms est incertain.",
+    "Altitudes imprimées sans nom, non retenues comme points : 958, 1247, 902, 640, 258, 260, 211, 198, 217."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 31,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAR. N 5-G.C. 27 B",
+    "a": {
+     "label": "CAR. N 5-G.C. 27 B",
+     "km": null,
+     "alt": 725,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR. N 5 - G C 278",
+    "b": {
+     "label": "CAR. N 5 - G C 278",
+     "km": null,
+     "alt": 725,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "MONTROND",
+    "a": 89,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 30,
+   "manques": [
+    "Carrefour N5-N5A",
+    "Carrefour N5-GC278"
+   ],
+   "enTrop": [
+    "CAR. N 5-N 5 A",
+    "CAR. N 5-G.C. 27 B"
+   ],
+   "kmDiff": [
+    {
+     "label": "Genève",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Arbois",
+     "cure": 107,
+     "lu": 101
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Arc-sur-Tille",
+     "cure": 222,
+     "lu": 238
+    }
+   ]
+  },
+  {
+   "trouves": 30,
+   "manques": [
+    "Carrefour N5-N5A",
+    "Carrefour N5-GC278"
+   ],
+   "enTrop": [
+    "CAR. N 5 - N 5 A",
+    "CAR. N 5 - G C 278"
+   ],
+   "kmDiff": [
+    {
+     "label": "Genève",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Arbois",
+     "cure": 107,
+     "lu": 101
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Arc-sur-Tille",
+     "cure": 222,
+     "lu": 238
+    }
+   ]
+  }
+ ]
+}
