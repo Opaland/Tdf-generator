@@ -137,7 +137,34 @@ test('lieux cumulés : points sur la période, sans ligne, texte échappé', () 
   assert.deepStrictEqual(cases.map((c) => [c.nom, c.n]), [['<x>', 2]]);
   const html = E.svgLieux(v, l, cases) + E.tableLieux(cases);
   assert.doesNotMatch(html, /<x>|<line|<polyline/);
-  assert.match(html, /<circle class="cran-5"/);
+  assert.match(html, /<circle class="pt-2"/);
+});
+
+test('lieux cumulés : nom le plus fréquent, crans, tri et coupe annoncée', () => {
+  const l = lieuxCumules({ contours, passages: { places: [
+    ['Alpha', 45.5, 1.5, 'ville', [[1903, '1', 0, 1]]],
+    ['Zulu', 45.5001, 1.5001, 'ville', [[1904, '1', 0, 1], [1905, '1', 0, 1]]],
+    ['Ponton', 45.5, 2.002, 'ville', [[1904, '1', 0, 1]]],
+  ] } });
+  assert.ok(l.cases.some((c) => c[2] === 'Zulu'), 'nom le plus fréquent');
+  assert.strictEqual(l.cases.length, 2, 'un lieu à moins de 300 m du contour est dessiné');
+  assert.deepStrictEqual([1, 3, 4, 25].map((n) => E.cranPoint(n)), [1, 2, 3, 5]);
+  const d = { dessin: { case: 6 }, cases: Array.from({ length: 60 }, (_, i) => [3 + 30 * i, 3, `L${i}`, i === 59 ? [1903, 1904] : [1903]]) };
+  d.cases.push([3 + 30 * 59 + 6, 3, 'L59', [1905]]);
+  const cases = E.casesComptees(d, 1900, 1950);
+  assert.deepStrictEqual(E.regroupees(cases, d)[0], { nom: 'L59', n: 3 });
+  const table = E.tableLieux(cases, d);
+  assert.strictEqual(table.match(/<th scope="row">/g).length, 50);
+  assert.match(table, /sur 60 \(10 ex aequo/);
+  const svg = E.svgLieux(vue(), d, cases);
+  assert.ok(svg.lastIndexOf('pt-2') > svg.lastIndexOf('pt-1'), 'les plus visités par-dessus');
+});
+
+test('lieux cumulés : route locale et fichier du site statique', () => {
+  const common = fs.readFileSync(path.join(__dirname, '../frontend/common.js'), 'utf8');
+  assert.match(common, /'api\/departements\/lieux'\) file = 'data\/departements-lieux\.json'/);
+  const routes = fs.readFileSync(path.join(__dirname, '../backend/routes/itineraries.js'), 'utf8');
+  assert.match(routes, /app\.get\('\/api\/departements\/lieux'/);
 });
 
 test('données du dépôt : lieux cumulés au budget, dans le dessin', () => {

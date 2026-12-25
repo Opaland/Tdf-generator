@@ -26,14 +26,17 @@ const EFDepartements = {
   },
 
   /** Le dénominateur, toujours écrit. */
-  couverture(v, couche, de, a) {
+  couverture(v, quoi, de, a) {
+    const couche = quoi === 'lieux' ? 'traverse' : quoi;
     const disputees = v.editions.filter((x) => x >= de && x <= a).length;
     if (couche === 'villes') return `${EFDepartements.pluriel(disputees, 'édition disputée', 'éditions disputées')} de ${de} à ${a}.`;
     const det = v.detaillees.filter((x) => x >= de && x <= a).length;
     const part = (v.partielles || []).filter((x) => x >= de && x <= a).length;
     return `${EFDepartements.pluriel(det, 'édition détaillée', 'éditions détaillées')} sur ${EFDepartements.pluriel(disputees, 'disputée', 'disputées')} de ${de} à ${a}`
       + `${part ? `, dont ${part} en partie seulement` : ''}. Seuls les lieux imprimés sur les profils et situés sur la carte comptent : `
-      + 'un département sans passage relevé a pu être traversé entre deux de ces lieux, ou par une étape non transcrite.';
+      + (quoi === 'lieux'
+        ? 'une zone sans point a pu être traversée entre deux de ces lieux, ou par une étape non transcrite.'
+        : 'un département sans passage relevé a pu être traversé entre deux de ces lieux, ou par une étape non transcrite.');
   },
 
   svg(v, lignes, couche) {
@@ -44,26 +47,69 @@ const EFDepartements = {
     return `<svg viewBox="0 0 ${v.dessin.largeur} ${v.dessin.hauteur}" role="img" aria-label="Carte de la métropole : nombre d’éditions par département ; le tableau ci-dessous donne les mêmes chiffres.">${formes}</svg>`;
   },
 
+  /** Crans des points, non linéaires : la plupart des cases comptent peu. */
+  SEUILS: [1, 2, 4, 10, 25],
+
+  cranPoint(n) {
+    return EFDepartements.SEUILS.filter((s) => n >= s).length;
+  },
+
+  legendeLieux(cases) {
+    if (!cases.length) return 'Aucun lieu de passage relevé sur cette période.';
+    const max = cases[0].n;
+    const s = EFDepartements.SEUILS;
+    const crans = s.map((bas, i) => {
+      if (bas > max) return '';
+      const haut = i + 1 < s.length ? s[i + 1] - 1 : null;
+      const texte = haut === null ? `${bas} et plus` : bas === haut ? `${bas}` : `${bas} à ${haut}`;
+      return `<span class="dep-cle pt-${i + 1}"></span> ${texte}`;
+    }).filter(Boolean);
+    return `Éditions : ${crans.join(' · ')} · blanc : aucun lieu relevé`;
+  },
+
   /** Cases comptées sur la période, les plus visitées d'abord. */
   casesComptees(l, de, a) {
-    return l.cases.map(([x, y, nom, annees]) => ({ x, y, nom, n: annees.filter((v) => v >= de && v <= a).length }))
+    return l.cases.map(([x, y, nom, annees]) => {
+      const periode = annees.filter((v) => v >= de && v <= a);
+      return { x, y, nom, annees: periode, n: periode.length };
+    })
       .filter((c) => c.n).sort((p, q) => q.n - p.n || p.nom.localeCompare(q.nom, 'fr'));
   },
 
   /** Fond des départements et un point par case : aucune ligne entre eux. */
   svgLieux(v, l, cases) {
-    const max = cases.length ? cases[0].n : 0;
     const fond = v.departements.filter((d) => d.chemin).map((d) => `<path class="cran-0" d="${d.chemin}" fill-rule="evenodd"/>`).join('');
     // Les plus visités dessinés en dernier, donc par-dessus.
-    const points = [...cases].reverse().map((c) => `<circle class="cran-${EFDepartements.cran(c.n, max)}" cx="${c.x}" cy="${c.y}" r="${l.dessin.case * 0.7}">`
+    const points = [...cases].reverse().map((c) => `<circle class="pt-${EFDepartements.cranPoint(c.n)}" cx="${c.x}" cy="${c.y}" r="${l.dessin.case * 0.7}">`
       + `<title>Vers ${EFDepartements.esc(c.nom)} : ${EFDepartements.pluriel(c.n, 'édition', 'éditions')}</title></circle>`).join('');
     return `<svg viewBox="0 0 ${v.dessin.largeur} ${v.dessin.hauteur}" role="img" aria-label="Carte de la métropole : un point par lieu de passage, plus foncé quand plus d’éditions y sont venues ; le tableau ci-dessous liste les lieux les plus visités.">${fond}${points}</svg>`;
   },
 
-  /** Équivalent texte de la carte des points : les 50 cases les plus visitées. */
-  tableLieux(cases) {
-    return '<thead><tr><th scope="col">Lieu (et ses environs)</th><th scope="col" class="num">Éditions détaillées</th></tr></thead>'
-      + `<tbody>${cases.slice(0, 50).map((c) => `<tr><th scope="row">${EFDepartements.esc(c.nom)}</th><td class="num">${c.n}</td></tr>`).join('')}</tbody>`;
+  /** Une ville à cheval sur la grille : cases voisines de même nom réunies. */
+  regroupees(cases, l) {
+    const lieux = [];
+    for (const c of cases) {
+      const voisin = lieux.find((p) => p.nom === c.nom && p.points.some((q) => Math.abs(q[0] - c.x) <= l.dessin.case && Math.abs(q[1] - c.y) <= l.dessin.case));
+      if (voisin) {
+        voisin.points.push([c.x, c.y]);
+        for (const a of c.annees) voisin.annees.add(a);
+      } else lieux.push({ nom: c.nom, points: [[c.x, c.y]], annees: new Set(c.annees) });
+    }
+    return lieux.map((p) => ({ nom: p.nom, n: p.annees.size })).sort((p, q) => q.n - p.n || p.nom.localeCompare(q.nom, 'fr'));
+  },
+
+  /** Équivalent texte de la carte des points : les 50 lieux les plus visités,
+   * avec ce qui n'est pas montré. */
+  tableLieux(cases, l) {
+    const lieux = EFDepartements.regroupees(cases, l);
+    const montres = lieux.slice(0, 50);
+    const dernier = montres.length ? montres[montres.length - 1].n : 0;
+    const exAequo = lieux.slice(50).filter((p) => p.n === dernier).length;
+    const titre = lieux.length > 50
+      ? `Les 50 lieux les plus visités, sur ${lieux.length.toLocaleString('fr-FR')}${exAequo ? ` (${exAequo.toLocaleString('fr-FR')} ex aequo avec le dernier non montrés)` : ''}`
+      : 'Lieux de passage';
+    return `<caption>${titre}</caption><thead><tr><th scope="col">Lieu (et ses environs)</th><th scope="col" class="num">Éditions détaillées</th></tr></thead>`
+      + `<tbody>${montres.map((p) => `<tr><th scope="row">${EFDepartements.esc(p.nom)}</th><td class="num">${p.n}</td></tr>`).join('')}</tbody>`;
   },
 
   legende(lignes) {
@@ -107,40 +153,45 @@ if (typeof document !== 'undefined') {
       de.value = v.editions[0];
       a.value = v.editions[v.editions.length - 1];
       let lieux = null;
-      const dessiner = async () => {
-        const couche = form.elements.couche.value;
-        // Bornes inversées : lues dans l'ordre.
-        const [x, y] = [Number(de.value), Number(a.value)].sort((p, q) => p - q);
-        document.getElementById('dep-couverture').textContent = EFDepartements.couverture(v, couche === 'lieux' ? 'traverse' : couche, x, y);
-        let carte;
-        let legende;
-        let table;
-        if (couche === 'lieux') {
-          try {
-            lieux = lieux || await EF.api('/api/departements/lieux');
-          } catch (e) {
-            document.getElementById('dep-couverture').textContent = `Lieux de passage indisponibles : ${e.message}`;
-            return;
-          }
-          // Un autre choix a pu être fait pendant le chargement.
-          if (form.elements.couche.value !== 'lieux') return;
-          const cases = EFDepartements.casesComptees(lieux, x, y);
-          carte = EFDepartements.svgLieux(v, lieux, cases);
-          legende = EFDepartements.legende(cases);
-          table = EFDepartements.tableLieux(cases);
-        } else {
-          const lignes = EFDepartements.lignes(v, couche, x, y);
-          carte = EFDepartements.svg(v, lignes, couche);
-          legende = EFDepartements.legende(lignes);
-          table = EFDepartements.table(lignes, couche);
-        }
+      let appel = 0;
+      const poser = (carte, legende, table) => {
         document.getElementById('dep-carte').innerHTML = carte;
         document.getElementById('dep-legende').innerHTML = legende;
         document.getElementById('dep-table').innerHTML = table;
       };
+      const dessiner = async () => {
+        // Seul le dernier choix s'affiche, quel que soit l'ordre des réponses.
+        const moi = ++appel;
+        const couche = form.elements.couche.value;
+        // Bornes inversées : lues dans l'ordre.
+        const [x, y] = [Number(de.value), Number(a.value)].sort((p, q) => p - q);
+        const couverture = document.getElementById('dep-couverture');
+        document.querySelector('.dep-tableau').setAttribute('aria-label',
+          couche === 'lieux' ? 'Lieux de passage les plus visités (tableau défilant)' : 'Éditions par département (tableau défilant)');
+        if (couche !== 'lieux') {
+          const lignes = EFDepartements.lignes(v, couche, x, y);
+          couverture.textContent = EFDepartements.couverture(v, couche, x, y);
+          poser(EFDepartements.svg(v, lignes, couche), EFDepartements.legende(lignes), EFDepartements.table(lignes, couche));
+          return;
+        }
+        if (!lieux) {
+          couverture.textContent = 'Chargement des lieux de passage…';
+          poser('', '', '');
+          try {
+            lieux = await EF.api('/api/departements/lieux');
+          } catch (e) {
+            if (moi === appel) couverture.textContent = `Lieux de passage indisponibles : ${e.message}`;
+            return;
+          }
+          if (moi !== appel) return;
+        }
+        couverture.textContent = EFDepartements.couverture(v, couche, x, y);
+        const cases = EFDepartements.casesComptees(lieux, x, y);
+        poser(EFDepartements.svgLieux(v, lieux, cases), EFDepartements.legendeLieux(cases), EFDepartements.tableLieux(cases, lieux));
+      };
       form.addEventListener('change', dessiner);
       form.addEventListener('submit', (e) => e.preventDefault());
-      intro.textContent = 'Le nombre d’éditions où chaque département a accueilli le Tour, ou l’a vu passer. Les deux comptes ne s’additionnent pas.';
+      intro.textContent = 'Le nombre d’éditions où chaque département a accueilli le Tour ou l’a vu passer, et les lieux où il est passé. Les comptes ne s’additionnent pas.';
       document.getElementById('dep-source').innerHTML = EFDepartements.sourceHtml(v);
       form.hidden = false;
       dessiner();

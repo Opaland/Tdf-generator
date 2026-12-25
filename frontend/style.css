@@ -602,7 +602,12 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .dep-reglages select { min-height: 32px; }
 .dep-carte svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
 .dep-carte path { stroke: var(--texte2); stroke-width: 1.4; }
-.dep-carte circle { stroke: var(--texte2); stroke-width: .5; }
+.dep-tableau caption { text-align: left; padding: 4px 0; }
+.dep-cle.pt-1, .dep-carte .pt-1 { background: color-mix(in srgb, var(--jaune) 70%, var(--texte2)); fill: color-mix(in srgb, var(--jaune) 70%, var(--texte2)); }
+.dep-cle.pt-2, .dep-carte .pt-2 { background: color-mix(in srgb, var(--jaune) 45%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 45%, var(--texte)); }
+.dep-cle.pt-3, .dep-carte .pt-3 { background: color-mix(in srgb, var(--warn) 75%, var(--texte)); fill: color-mix(in srgb, var(--warn) 75%, var(--texte)); }
+.dep-cle.pt-4, .dep-carte .pt-4 { background: var(--texte); fill: var(--texte); }
+.dep-cle.pt-5, .dep-carte .pt-5 { background: #c2185b; fill: #c2185b; }
 .dep-tableau th { cursor: auto; }
 .dep-tableau tbody th { background: none; }
 .dep-tableau { max-height: 24em; }

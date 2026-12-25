@@ -113,22 +113,11 @@ function dessin(departements) {
   return { chemins, largeur, hauteur };
 }
 
-/**
- * @param {object} opts
- * @param {object[]} opts.contours départements { code, nom, anneaux }
- * @param {object[]} opts.villes villes de villesEtapes() (lat, lon, etapes)
- * @param {object} opts.passages index de passagesIndex()
- * @param {number[]} opts.editions années des éditions masculines disputées
- * @param {number[]} [opts.partielles] années détaillées en partie seulement
- * @param {object} [opts.source] origine des contours
- */
-function construire({ contours, villes, passages, editions, partielles = [], source = null }) {
-  const deps = contours.map(avecBoite);
-  const couches = new Map(deps.map((d) => [d.code, { villes: new Set(), traverse: new Set() }]));
-  let horsDepartement = 0;
-  let sansPosition = 0;
+/** Département d'un point : dans un contour, sinon à moins de BORD_KM (sauf
+ * lieu étranger). Commun aux couches par département et aux points. */
+function rattacheur(deps) {
   const marge = 0.01;
-  const departementDe = (lat, lon, nom) => {
+  return (lat, lon, nom) => {
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
     const dedans = deps.find((d) => contient(d, lon, lat));
     if (dedans) return dedans;
@@ -143,6 +132,23 @@ function construire({ contours, villes, passages, editions, partielles = [], sou
     }
     return best;
   };
+}
+
+/**
+ * @param {object} opts
+ * @param {object[]} opts.contours départements { code, nom, anneaux }
+ * @param {object[]} opts.villes villes de villesEtapes() (lat, lon, etapes)
+ * @param {object} opts.passages index de passagesIndex()
+ * @param {number[]} opts.editions années des éditions masculines disputées
+ * @param {number[]} [opts.partielles] années détaillées en partie seulement
+ * @param {object} [opts.source] origine des contours
+ */
+function construire({ contours, villes, passages, editions, partielles = [], source = null }) {
+  const deps = contours.map(avecBoite);
+  const couches = new Map(deps.map((d) => [d.code, { villes: new Set(), traverse: new Set() }]));
+  let horsDepartement = 0;
+  let sansPosition = 0;
+  const departementDe = rattacheur(deps);
   for (const v of villes) {
     const annees = v.etapes.filter((e) => !e.femmes).map((e) => e.annee);
     if (!annees.length) continue;
@@ -185,19 +191,19 @@ function construire({ contours, villes, passages, editions, partielles = [], sou
 /**
  * Lieux de passage de la métropole regroupés par case (issue #772) : des
  * points, jamais des lignes. Chaque case : [x, y, nom le plus fréquent,
- * [années]], au centre de la case. Hommes seulement ; un lieu hors des
- * contours (étranger, outre-mer) n'est pas dessiné.
+ * [années]], au centre de la case. Hommes seulement ; un lieu étranger ou
+ * d'outre-mer n'est pas dessiné.
  */
 function lieuxCumules({ contours, passages }) {
   const deps = contours.map(avecBoite).filter((d) => !d.code.startsWith('97'));
   const { largeur, hauteur, point } = projection(deps);
+  const departementDe = rattacheur(deps);
   const cases = new Map();
   const detaillees = new Set();
   for (const [nom, lat, lon, , occ] of passages.places) {
     const annees = occ.map(([a]) => Number(a)).filter(Number.isInteger);
     for (const a of annees) detaillees.add(a);
-    if (!annees.length || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-    if (!deps.some((d) => contient(d, lon, lat))) continue;
+    if (!annees.length || !departementDe(lat, lon, nom)) continue;
     const [x, y] = point(lon, lat).map((v) => Math.floor(v / CASE) * CASE + CASE / 2);
     const cle = `${x} ${y}`;
     if (!cases.has(cle)) cases.set(cle, { x, y, annees: new Set(), noms: new Map() });
