@@ -283,7 +283,7 @@ function main() {
   writeJson('data/passages.json', passages);
   // Fiches de cols et frise (story 41.8).
   const colsHistory = colsIndex();
-  writeJson('data/cols-history.json', colsHistory);
+  writeJson('data/cols-history.json', require('../pipeline/toitDuTour').colsAvecPremiers(colsHistory));
   // Histoire de chaque col d'au moins 3 passages (#678), à jour seulement :
   // un fichier par col, { recit: null } sans texte.
   for (const id of colsEligibles(colsHistory)) writeJson(`data/recit-col-${id}.json`, recitCol(id));

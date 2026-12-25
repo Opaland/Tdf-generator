@@ -18,6 +18,13 @@ const API = `https://en.wikipedia.org/w/api.php?action=parse&page=${PAGE}&prop=t
 const FILE = path.join(__dirname, '..', 'pipeline', 'data', 'toit_wikipedia.json');
 const { USER_AGENT } = require('../pipeline/http');
 
+/** « Nom (FRA) » → { nom, pays }. Toute autre forme (vide, « N/a », deux
+ * noms) est laissée de côté : jamais devinée. */
+function lirePremier(texte) {
+  const m = String(texte || '').replace(/[~*^]/g, '').trim().match(/^([^()/&,]{3,60}?)\s*\(([A-Z]{3})\)$/);
+  return m ? { nom: m[1].trim(), pays: m[2] } : null;
+}
+
 /** Lignes de la table : { year, stage, col, altitude_m }. Une ligne dont
  * l'année ou l'altitude ne se lit pas est rendue à part (jamais devinée). */
 function lireTable(html) {
@@ -26,6 +33,8 @@ function lireTable(html) {
   if (!table) throw new Error('table des points les plus hauts introuvable');
   const rows = [];
   const rejets = [];
+  const entete = table.querySelector('tr').querySelectorAll('th,td').map((c) => c.text.trim());
+  const iPremier = entete.findIndex((t) => /^First cyclist/i.test(t));
   for (const tr of table.querySelectorAll('tr').slice(1)) {
     const cells = tr.querySelectorAll('th,td');
     const txt = (c) => c.text.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
@@ -36,7 +45,10 @@ function lireTable(html) {
     const m = txt(cells[3]).match(/([\d,]+)\s*m\b/);
     const altitude = m ? Number(m[1].replace(/,/g, '')) : NaN;
     if (!Number.isInteger(year) || year < 1903 || !col || !Number.isFinite(altitude)) { rejets.push(txt(tr)); continue; }
-    rows.push({ year, stage, col, altitude_m: altitude });
+    const row = { year, stage, col, altitude_m: altitude };
+    const premier = iPremier >= 0 && cells[iPremier] ? lirePremier(txt(cells[iPremier])) : null;
+    if (premier) row.premier = premier;
+    rows.push(row);
   }
   return { rows, rejets };
 }
@@ -80,4 +92,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { lireTable, dateLecture };
+module.exports = { lireTable, lirePremier, dateLecture };

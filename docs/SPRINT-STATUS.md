@@ -5599,6 +5599,13 @@ Sprint 44-C, cartes et réutilisation :
   réelles ; captures 1280 et 375 px.
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
 - [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
+  Critères (déclarés le 25/12, avant le code) : la colonne « First cyclist to
+  summit » de la liste des toits de la Wikipédia anglaise est relevée avec le
+  reste du tableau ; un passage de `cols-history` ne reçoit
+  `premier_au_sommet` que si l'année, l'étape et le col correspondent au
+  toit ; chaque valeur porte sa source, aucune sans source (test) ; affiché
+  sur `col.html` avec l'attribution CC BY-SA, colonne absente sinon ; les
+  autres passages restent sans valeur.
 - [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
 - [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
   (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :

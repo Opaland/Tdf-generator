@@ -119,4 +119,24 @@ function toit({ idx = colsIndex(), wiki = lireJson(FILE), connues = altitudesCon
   return { source: wiki.source, ecart_m: ECART_M, compte, annees };
 }
 
-module.exports = { toit, toitsCures, memeCol, nomPropre, altitudesConnues, ECART_M };
+/**
+ * Index des cols augmenté du premier au sommet (issue #780), là où une source
+ * ouverte le donne : le toit de l'édition selon Wikipédia, même année, même
+ * étape, même col. Copie : l'index d'origine n'est pas modifié.
+ */
+function colsAvecPremiers(idx = colsIndex(), wiki = lireJson(FILE)) {
+  const source = wiki && wiki.source;
+  const toits = new Map((source && source.url ? wiki.toits : []).filter((t) => t.premier).map((t) => [t.year, t]));
+  if (!toits.size) return idx;
+  const cols = idx.cols.map((c) => ({
+    ...c,
+    passages: c.passages.map((p) => {
+      const t = toits.get(p.year);
+      if (!t || String(p.stage) !== t.stage || !memeCol(c.name, t.col)) return p;
+      return { ...p, premier_au_sommet: { ...t.premier, source: `${source.url}?oldid=${source.revision}` } };
+    }),
+  }));
+  return { ...idx, cols };
+}
+
+module.exports = { colsAvecPremiers, toit, toitsCures, memeCol, nomPropre, altitudesConnues, ECART_M };

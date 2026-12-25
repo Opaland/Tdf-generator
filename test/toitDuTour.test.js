@@ -146,3 +146,41 @@ test('rejeu du relevé : date de lecture du fichier en place, jamais le jour du 
   assert.throws(() => dateLecture(src.revision + 1, true), /date de lecture est inconnue/);
   assert.match(dateLecture(src.revision, false), /^\d{4}-\d{2}-\d{2}$/);
 });
+
+test('premier au sommet (#780) : nom et pays, toute autre forme laissée', () => {
+  const { lirePremier } = require('../scripts/wikipedia-toit');
+  assert.deepStrictEqual(lirePremier('Hippolyte Aucouturier (FRA)'), { nom: 'Hippolyte Aucouturier', pays: 'FRA' });
+  for (const t of ['', 'N/a', '—', 'A (FRA) / B (ITA)', 'A (FRA), B (ITA)']) assert.strictEqual(lirePremier(t), null, t);
+});
+
+test('premier au sommet : même année, étape et col seulement, avec sa source', () => {
+  const { colsAvecPremiers } = require('../pipeline/toitDuTour');
+  const idx = { cols: [
+    { name: 'Col du Galibier', passages: [{ year: 1911, stage: '5' }, { year: 1911, stage: '6' }, { year: 1912, stage: '5' }] },
+    { name: 'Col Bayard', passages: [{ year: 1911, stage: '5' }] },
+  ] };
+  const wiki = { source: { url: 'https://exemple.org/w', revision: 7 }, toits: [{ year: 1911, stage: '5', col: 'Col du Galibier', premier: { nom: 'X', pays: 'FRA' } }] };
+  const v = colsAvecPremiers(idx, wiki);
+  assert.deepStrictEqual(v.cols.flatMap((c) => c.passages).filter((p) => p.premier_au_sommet).map((p) => [p.year, p.stage, p.premier_au_sommet.source]),
+    [[1911, '5', 'https://exemple.org/w?oldid=7']]);
+  assert.strictEqual(idx.cols[0].passages[0].premier_au_sommet, undefined, 'l’index d’origine intact');
+  assert.strictEqual(colsAvecPremiers(idx, { toits: wiki.toits }), idx, 'sans source, aucune valeur');
+});
+
+test('premier au sommet : données du dépôt, aucune valeur sans source', () => {
+  const v = require('../pipeline/toitDuTour').colsAvecPremiers();
+  const ps = v.cols.flatMap((c) => c.passages).filter((p) => p.premier_au_sommet);
+  assert.ok(ps.length >= 50);
+  assert.ok(ps.every((p) => p.premier_au_sommet.nom && /^https:\/\/en\.wikipedia\.org\/.+oldid=\d+$/.test(p.premier_au_sommet.source)));
+});
+
+test('premier au sommet : cellule de la page, source liée et échappée', () => {
+  const C = require('../frontend/col.js');
+  global.EF = { esc: (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`) };
+  assert.strictEqual(C.premierHtml({}), '—');
+  assert.strictEqual(C.premierHtml({ premier_au_sommet: { nom: 'X', pays: 'FRA', source: 'javascript:alert(1)' } }), '—');
+  const h = C.premierHtml({ premier_au_sommet: { nom: '<x>', pays: 'FRA', source: 'https://exemple.org/w' } });
+  assert.doesNotMatch(h, /<x>/);
+  assert.match(h, /href="https:\/\/exemple\.org\/w"/);
+  delete global.EF;
+});

@@ -51,5 +51,5 @@ test('GET /api/passages : index des lieux de passage (story 41.7)', async () => 
 test('GET /api/cols-history : index des cols des itinéraires curés', async () => {
   const res = await fetch(`${base}/api/cols-history`);
   assert.strictEqual(res.status, 200);
-  assert.deepStrictEqual(await res.json(), ep.colsIndex());
+  assert.deepStrictEqual(await res.json(), require('../pipeline/toitDuTour').colsAvecPremiers());
 });

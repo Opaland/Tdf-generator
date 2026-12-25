@@ -74,7 +74,7 @@ const FICHIERS = [
   {
     nom: 'cols-history.json', motif: /^cols-history\.json$/,
     role: 'Cols et côtes des éditions transcrites, avec chaque passage.',
-    champs: '`{ years, first, last, no_tour, cols: [{ id, name, kind, lat?, lon?, at_village?, passages: [{ year, stage, km, km_printed, altitude_m, category }] }] }` — `years` : éditions transcrites, de `first` à `last` ; `no_tour` : années sans Tour ; `lat`/`lon` absents pour un col non placé ; `at_village: true` : côte placée au village éponyme, la position n’est pas celle du sommet ; `category` : catégorie imprimée sur le profil de cette édition (« HC », « 1 » à « 4 »), null si non imprimée ou illisible.',
+    champs: '`{ years, first, last, no_tour, cols: [{ id, name, kind, lat?, lon?, at_village?, passages: [{ year, stage, km, km_printed, altitude_m, category, premier_au_sommet?: { nom, pays, source } }] }] }` — `years` : éditions transcrites, de `first` à `last` ; `no_tour` : années sans Tour ; `lat`/`lon` absents pour un col non placé ; `at_village: true` : côte placée au village éponyme, la position n’est pas celle du sommet ; `category` : catégorie imprimée sur le profil de cette édition (« HC », « 1 » à « 4 »), null si non imprimée ou illisible ; `premier_au_sommet` : présent seulement pour le passage qui fut le toit de son édition, d’après la Wikipédia anglaise (CC BY-SA 4.0, `source`) : son absence ne dit rien.',
     cles: { racine: ['years', 'first', 'last', 'no_tour', 'cols'] },
   },
   {
