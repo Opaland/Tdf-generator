@@ -451,6 +451,11 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 25/12 : **1950 bloquée d'emblée** (#904) : 5 profils sur 22 à
+      la source, et aucune édition antérieure à 1951 n'y est complète. En
+      attente d'une décision de Cédric. La journée a repris des restes :
+      #814 (Dampierre, sept étapes), Saint-Germain et Luz (#900), Grenoble
+      1953/19 (#876). Aucune dépense d'API.
     - État au 17/12 : **1953, tentative 1/10, verte si la PR fusionne**.
       22 profils transcrits par trois agents, double lecture de Claude
       (5,67 $, #759), désaccords tranchés sur l'image ; 686 points, dont
