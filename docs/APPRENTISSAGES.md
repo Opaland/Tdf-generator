@@ -279,6 +279,13 @@ entrée : on la marque « absorbée par … ».
     et Évian, Martigues ou le Cap d'Agde perdaient des années. La relecture
     adverse l'a mesuré. Contours fins pour compter, grossiers pour dessiner,
     et un test sur des lieux réels proches d'une limite ou d'une côte.
+41. **Déplacer un point périme les notes qui citent ses distances**
+    (25/12/2026). Après avoir recalé Dampierre et Luz, je n'avais mis à jour
+    que les notes des étapes dont l'écart changeait à l'œil : la note de
+    1955/18 gardait l'ancien écart et trois notes de point « 2,4 km de
+    Dampierre » (audit Mireille). Après tout déplacement : chercher le nom du
+    lieu dans les notes des étapes et des points touchés, et recalculer
+    chaque chiffre cité.
 
 ## Enchaînement de la routine
 
