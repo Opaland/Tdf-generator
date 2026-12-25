@@ -19380,10 +19380,10 @@
        "label": "Grenoble",
        "km": 113,
        "kind": "ville",
-       "note": "214 m imprimés",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "214 m imprimés ; placé place Grenette, au centre de 1953 (l’hôtel de ville actuel date de 1967, règles 6 et 22, #876)",
+       "lat": 45.191,
+       "lon": 5.72752,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -19554,16 +19554,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Saint-Chaffrey (km 3) est à 4,2 km à vol d'oiseau du point de Briançon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Saint-Chaffrey → Villeneuve (La Salle-les-Alpes) 4,4 km à vol d'oiseau pour 3 ; Grenoble → Saint-Robert (Saint-Égrève) 7,0 km à vol d'oiseau pour 6 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Hors tolérance (+6,1 % à vélo, 237,6 km routés pour 224, contrôle du 17/12) : en voiture 250,1 km pour 227 (+10,2 %) ; pire tronçon Vienne → Saint-Symphorien-d'Ozon, 15,0 km routés pour 13 ; en voiture, Grenoble → Saint-Robert fait 12,0 km pour 6 depuis le centre de Grenoble ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "note": "Départ vraisemblablement fictif : Saint-Chaffrey (km 3) est à 4,2 km à vol d'oiseau du point de Briançon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Saint-Chaffrey → Villeneuve (La Salle-les-Alpes) 4,4 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Hors tolérance (+5,6 % à vélo, 236,5 km routés pour 224, et +7,0 % en voiture, contrôles du 25/12/2026, Grenoble recalé place Grenette ; auparavant +6,1 % à vélo) ; pire tronçon Vienne → Saint-Symphorien-d'Ozon, 15,0 km routés pour 13 ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
      "route_check": {
-      "routed_km": 237.6,
+      "routed_km": 236.5,
       "profile_km": 224,
-      "delta_pct": 6.1,
+      "delta_pct": 5.6,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
       "legs": 28,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
