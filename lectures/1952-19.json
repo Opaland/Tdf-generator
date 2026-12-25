@@ -1,0 +1,614 @@
+{
+ "year": "1952",
+ "stage": "19",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2021,
+ "lectures": [
+  {
+   "total_km": 195,
+   "points": [
+    {
+     "label": "PAU",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "LAHITTE",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "NAVAILLES-ANGOS",
+     "km": 14,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "ASTIS",
+     "km": 17,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.134 - N.644",
+     "km": null,
+     "alt": 236,
+     "kind": "autre"
+    },
+    {
+     "label": "LA LONQUITTE",
+     "km": 23,
+     "alt": 148,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOUELHO",
+     "km": 27,
+     "alt": 242,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SARRON",
+     "km": 35,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AGNET",
+     "km": 38,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRE-s-ADOUR",
+     "km": 49,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GEIN",
+     "km": 63,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE-DE-MARSAN",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "PILLE L'ARDIT",
+     "km": 75,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROQUEFORT",
+     "km": 85,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPTIEUX",
+     "km": 115,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULAC",
+     "km": 124,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZAS",
+     "km": 132,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGON",
+     "km": 147,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": 152,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSAC",
+     "km": 155,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉRONS",
+     "km": 158,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PODENSAC",
+     "km": 160,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "VIRELADE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBANATS",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTETS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 168,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUSCAUT",
+     "km": 183,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA MAYE",
+     "km": 187,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": 195,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PAU : aucun km imprimé dans la ligne des kilomètres en italique. Seul le 0 de l'échelle figure sous le nom, donc km laissé à null.",
+    "SARRON / St-AGNET : trois km sont imprimés dans cette zone (35, 36, 38), mais il n'y a que deux noms. Le 36 correspond probablement à la limite de département Landes / B.-Pyr. L'attribution 35 / 38 reste incertaine.",
+    "BAZAS : deux altitudes, 110 et 70, sont superposées près du nom (95 juste avant). Impossible de savoir laquelle s'y rapporte.",
+    "LANGON : plusieurs altitudes, 30, 22 et 28, sont serrées autour du nom. Attribution illisible.",
+    "CÉRONS, VIRELADE, ARBANATS, PORTETS : les km en italique (env. 158 à 168) sont trop petits et serrés pour être attribués avec certitude. Seuls 158 (Cérons), 160 (Podensac) et 168 (Castres) semblent lisibles. Altitudes de Cérons, Virelade et Portets absentes ou illisibles.",
+    "PRIGNAC : altitude lue « 12 », chiffre partiellement masqué.",
+    "Plusieurs altitudes sont imprimées sans nom associé (207, 166, 80, 109, 95, 112, 127, 102, 121, 29) et n'ont pas été reportées comme points."
+   ]
+  },
+  {
+   "total_km": 195,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "LAHITTE",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "NAVAILLES-ANGOS",
+     "km": 14,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "ASTIS",
+     "km": 17,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR' N.134 - N.644",
+     "km": null,
+     "alt": 236,
+     "kind": "autre"
+    },
+    {
+     "label": "LA LONQUETTE",
+     "km": 23,
+     "alt": 148,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOUEILHO",
+     "km": 27,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRON",
+     "km": 35,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AGNET",
+     "km": 36,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRE-s-ADOUR",
+     "km": 49,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GEIN",
+     "km": 63,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE-DE-MARSAN",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "PILLE L'ARDIT",
+     "km": 79,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROQUEFORT",
+     "km": 88,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPTIEUX",
+     "km": 115,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULAC",
+     "km": 124,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZAS",
+     "km": 132,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGON",
+     "km": 147,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": 152,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSAC",
+     "km": 155,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉRONS",
+     "km": 158,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PODENSAC",
+     "km": 160,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "VIRELADE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBANATS",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTETS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 168,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUSCAUT",
+     "km": 183,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA MAYE",
+     "km": 187,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": 195,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PAU : le km 0 est celui qui ouvre l'échelle, mais aucun km n'est imprimé spécifiquement sous le nom.",
+    "VIRELADE : les km imprimés sont trop serrés et illisibles entre 160 et 168 (on devine peut-être 161, 163 ou 165), rattachement impossible.",
+    "ARBANATS : même problème de km illisibles entre 160 et 168.",
+    "PORTETS : même problème de km illisibles entre 160 et 168. De plus, aucune altitude n'est clairement rattachée au nom.",
+    "CASTRES : l'altitude 29 est imprimée juste après le nom et pourrait lui appartenir ou correspondre à un point non nommé ; laissée à null.",
+    "LANGON : les altitudes 30, 22 et 28 sont groupées autour du nom. J'ai retenu 22, qui est alignée sur le nom ; 30 et 28 semblent correspondre à des points non nommés.",
+    "PRIGNAC : nom transcrit tel qu'il semble imprimé (la localité réelle est Preignac) ; lecture incertaine.",
+    "LA LONQUETTE : la lecture de l'avant-dernière lettre est incertaine (LONQUITTE ou LONQUETTE).",
+    "Altitudes imprimées sans nom, donc non listées : 207 (vers km 31), 166 (vers km 41), 80 (vers km 54), 109 et 95 (vers km 58-60), 95, 112 et 127 (entre km 92 et 105), 102 (avant Captieux), 95 et 110 (entre Beaulac et Bazas), 121 (vers km 137), 30 et 28 (autour de Langon), 29 (après Castres).",
+    "Les km 38 (limite Landes / Basses-Pyrénées) et les limites de départements n'ont pas de nom de lieu associé ; ils ne sont pas listés."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LA LONQUITTE",
+    "a": {
+     "label": "LA LONQUITTE",
+     "km": 23,
+     "alt": 148,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "BOUELHO",
+    "a": {
+     "label": "BOUELHO",
+     "km": 27,
+     "alt": 242,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA LONQUETTE",
+    "b": {
+     "label": "LA LONQUETTE",
+     "km": 23,
+     "alt": 148,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "BOUEILHO",
+    "b": {
+     "label": "BOUEILHO",
+     "km": 27,
+     "alt": 242,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "PAU",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "St-AGNET",
+    "a": 38,
+    "b": 36
+   },
+   {
+    "type": "km",
+    "label": "PILLE L'ARDIT",
+    "a": 75,
+    "b": 79
+   },
+   {
+    "type": "km",
+    "label": "ROQUEFORT",
+    "a": 85,
+    "b": 88
+   },
+   {
+    "type": "altitude",
+    "label": "BAZAS",
+    "a": null,
+    "b": 70
+   },
+   {
+    "type": "altitude",
+    "label": "LANGON",
+    "a": null,
+    "b": 22
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 23,
+   "manques": [
+    "Lahitte (Serres-Castet)",
+    "La Longuitte",
+    "Boueilho",
+    "Aire-sur-l'Adour",
+    "Preignac",
+    "Castres-Gironde"
+   ],
+   "enTrop": [
+    "LAHITTE",
+    "LA LONQUITTE",
+    "BOUELHO",
+    "AIRE-s-ADOUR",
+    "PRIGNAC",
+    "CASTRES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Pau",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Sarron",
+     "cure": 36,
+     "lu": 35
+    },
+    {
+     "label": "Pillé-L'Ardit",
+     "cure": 78,
+     "lu": 75
+    },
+    {
+     "label": "Roquefort",
+     "cure": 86,
+     "lu": 85
+    },
+    {
+     "label": "Podensac",
+     "cure": 161,
+     "lu": 160
+    },
+    {
+     "label": "Virelade",
+     "cure": 163,
+     "lu": null
+    },
+    {
+     "label": "Arbanats",
+     "cure": 165,
+     "lu": null
+    },
+    {
+     "label": "Portets",
+     "cure": 168,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Saint-Agnet",
+     "cure": 165,
+     "lu": null
+    },
+    {
+     "label": "Bazas",
+     "cure": 79,
+     "lu": null
+    },
+    {
+     "label": "Langon",
+     "cure": 22,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 24,
+   "manques": [
+    "Lahitte (Serres-Castet)",
+    "La Longuitte",
+    "Aire-sur-l'Adour",
+    "Preignac",
+    "Castres-Gironde"
+   ],
+   "enTrop": [
+    "LAHITTE",
+    "LA LONQUETTE",
+    "AIRE-s-ADOUR",
+    "PRIGNAC",
+    "CASTRES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Sarron",
+     "cure": 36,
+     "lu": 35
+    },
+    {
+     "label": "Saint-Agnet",
+     "cure": 38,
+     "lu": 36
+    },
+    {
+     "label": "Pillé-L'Ardit",
+     "cure": 78,
+     "lu": 79
+    },
+    {
+     "label": "Roquefort",
+     "cure": 86,
+     "lu": 88
+    },
+    {
+     "label": "Podensac",
+     "cure": 161,
+     "lu": 160
+    },
+    {
+     "label": "Virelade",
+     "cure": 163,
+     "lu": null
+    },
+    {
+     "label": "Arbanats",
+     "cure": 165,
+     "lu": null
+    },
+    {
+     "label": "Portets",
+     "cure": 168,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Saint-Agnet",
+     "cure": 165,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

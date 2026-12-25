@@ -1,0 +1,864 @@
+{
+ "year": "1952",
+ "stage": "21",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1813,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LIMOGES",
+     "km": 0,
+     "alt": 294,
+     "kind": "ville"
+    },
+    {
+     "label": "CRÉZIN",
+     "km": 3,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES ALLOIS",
+     "km": 10,
+     "alt": 433,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CROIX-FERRÉE",
+     "km": 18,
+     "alt": 438,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MASLÉON",
+     "km": null,
+     "alt": 394,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CROIX-LATTÉE",
+     "km": null,
+     "alt": 495,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA VEYTISOUS",
+     "km": null,
+     "alt": 562,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "EYMOUTIERS",
+     "km": 43,
+     "alt": 417,
+     "kind": "ville"
+    },
+    {
+     "label": "LACELLE",
+     "km": 58,
+     "alt": 655,
+     "kind": "ville"
+    },
+    {
+     "label": "VIAM",
+     "km": 64,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BUGEAT",
+     "km": 68,
+     "alt": 688,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉROLS-s-VÉZÈRE",
+     "km": 74,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSANGES",
+     "km": 79,
+     "alt": 876,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MEYMAC",
+     "km": 93,
+     "alt": 702,
+     "kind": "ville"
+    },
+    {
+     "label": "St-ANGEL",
+     "km": 101,
+     "alt": 630,
+     "kind": "ville"
+    },
+    {
+     "label": "USSEL",
+     "km": null,
+     "alt": 631,
+     "kind": "ville"
+    },
+    {
+     "label": "St-DÉZERY",
+     "km": 115,
+     "alt": 730,
+     "kind": "ville"
+    },
+    {
+     "label": "CHALONS",
+     "km": null,
+     "alt": 750,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MERLINES",
+     "km": null,
+     "alt": 773,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-LASTIC",
+     "km": 138,
+     "alt": 738,
+     "kind": "ville"
+    },
+    {
+     "label": "LAQUEUILLE (GARE)",
+     "km": 152,
+     "alt": 958,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-SAUVES",
+     "km": 157,
+     "alt": 846,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOURBOULE",
+     "km": 162,
+     "alt": 852,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA ROCHE-VENDEIX",
+     "km": 167,
+     "alt": 1130,
+     "kind": "col"
+    },
+    {
+     "label": "LE MONT-DORE",
+     "km": 174,
+     "alt": 1050,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE DYANE",
+     "km": 180,
+     "alt": 1401,
+     "kind": "col"
+    },
+    {
+     "label": "CHAMBON DU LAC",
+     "km": null,
+     "alt": 977,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. C.S. N 496",
+     "km": null,
+     "alt": 971,
+     "kind": "autre"
+    },
+    {
+     "label": "SAUGHES",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA VERNINE",
+     "km": 199,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "THEIX",
+     "km": 216,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "CEYRAT",
+     "km": 224,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMONT",
+     "km": null,
+     "alt": 401,
+     "kind": "ville"
+    },
+    {
+     "label": "CLERMONT-FERRAND",
+     "km": 227,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARAQUE",
+     "km": 237,
+     "alt": 787,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PUY DE DÔME",
+     "km": null,
+     "alt": 1415,
+     "kind": "col"
+    }
+   ],
+   "doutes": [
+    "Résolution trop faible : de nombreux chiffres sont flous, les valeurs données restent à vérifier sur un original net.",
+    "CRÉZIN : altitude illisible (329 ou 339 ?).",
+    "Plusieurs altitudes imprimées sans nom (vers 321, 411, 393, 403, 455, 887, 844, 736, 645, 802, 745, 770, 750, 760, 820, 916, 872 m) n'ont pas été rattachées à un label et ne figurent pas dans la liste.",
+    "MASLÉON, LA CROIX-LATTÉE, LA VEYTISOUS : km imprimés illisibles (zone 26-35).",
+    "BARSANGES : lecture du nom incertaine. L'altitude peut être 876 ou 887.",
+    "USSEL : km illisible (vers 111 ?).",
+    "CHALONS, MERLINES : nom et km incertains (125 / 129 ?). Altitudes 750 / 773 douteuses.",
+    "LAQUEUILLE (GARE) : altitude 958 ou 916 ?",
+    "COL DE LA ROCHE-VENDEIX : nom partiellement lisible.",
+    "COL DE DYANE : altitude lue comme 1401 mais douteuse.",
+    "CHAMBON DU LAC, CAR. C.S. N 496 : km illisible (vers 189-191 ?).",
+    "SAUGHES : nom et altitude illisibles. COL DE LA VERNINE : altitude illisible, km 199 incertain.",
+    "BEAUMONT / CLERMONT-FERRAND : rattachement des km 224 / 227 incertain.",
+    "PUY DE DÔME : km final illisible (245 ou 245,5 ?), d'où total_km mis à null."
+   ]
+  },
+  {
+   "total_km": 245.5,
+   "points": [
+    {
+     "label": "Limoges",
+     "km": 0,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "Crézin",
+     "km": 3,
+     "alt": 329,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Les Allois",
+     "km": 10,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Croix-Ferrée",
+     "km": 18,
+     "alt": 438,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Masléon",
+     "km": null,
+     "alt": 394,
+     "kind": "ville"
+    },
+    {
+     "label": "La Croix-Lattée",
+     "km": 31,
+     "alt": 495,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "La Veytisous",
+     "km": 35,
+     "alt": 563,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Eymoutiers",
+     "km": 43,
+     "alt": 417,
+     "kind": "ville"
+    },
+    {
+     "label": "Lacelle",
+     "km": 58,
+     "alt": 655,
+     "kind": "ville"
+    },
+    {
+     "label": "Tarnac",
+     "km": 64,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Bugeat",
+     "km": 68,
+     "alt": 688,
+     "kind": "ville"
+    },
+    {
+     "label": "Pérols-s-Vézère",
+     "km": 74,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Barsanges",
+     "km": 79,
+     "alt": 876,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Meymac",
+     "km": 93,
+     "alt": 702,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Angel",
+     "km": 101,
+     "alt": 630,
+     "kind": "ville"
+    },
+    {
+     "label": "Ussel",
+     "km": null,
+     "alt": 631,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Dézery",
+     "km": 115,
+     "alt": 730,
+     "kind": "ville"
+    },
+    {
+     "label": "Chalons",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Merlines",
+     "km": 126,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Bourg-Lastic",
+     "km": 138,
+     "alt": 750,
+     "kind": "ville"
+    },
+    {
+     "label": "Laqueuille (gare)",
+     "km": 152,
+     "alt": 916,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Sauves",
+     "km": 157,
+     "alt": 846,
+     "kind": "ville"
+    },
+    {
+     "label": "La Bourboule",
+     "km": 162,
+     "alt": 852,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Roche-Vendeix",
+     "km": 169,
+     "alt": 1130,
+     "kind": "col"
+    },
+    {
+     "label": "Le Mont-Dore",
+     "km": 174,
+     "alt": 1050,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Dyane",
+     "km": 182,
+     "alt": 1401,
+     "kind": "col"
+    },
+    {
+     "label": "Chambon du Lac",
+     "km": 192,
+     "alt": 877,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. C.S. - N 496",
+     "km": null,
+     "alt": 871,
+     "kind": "autre"
+    },
+    {
+     "label": "Saulzet, crois. de la Vernine",
+     "km": 199,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Theix",
+     "km": 218,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "Ceyrat",
+     "km": 224,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaumont",
+     "km": 227,
+     "alt": 401,
+     "kind": "ville"
+    },
+    {
+     "label": "Clermont-Ferrand",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "La Baraque",
+     "km": 237,
+     "alt": 797,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Puy de Dôme",
+     "km": 245.5,
+     "alt": 1415,
+     "kind": "col"
+    }
+   ],
+   "doutes": [
+    "Résolution de l'image trop faible : la plupart des altitudes et des km sont lus avec incertitude.",
+    "total_km : le dernier chiffre de l'échelle (245,5 ?) est flou.",
+    "Les Allois : altitude illisible (401 ou 433 ?).",
+    "Masléon : km imprimé non identifiable sous le nom.",
+    "La Veytisous : km lu 35 ou 36.",
+    "Tarnac : nom imprimé peu lisible (« Tarn… »), altitude illisible (713 ou 731 ?).",
+    "Pérols-s-Vézère : altitude illisible.",
+    "Barsanges : nom et altitude (876 ?) incertains.",
+    "Meymac : km lu 93 avec doute.",
+    "Ussel : aucun km imprimé lisible sous le nom ; altitude incertaine.",
+    "Chalons : nom incertain (peut-être « Chavanon »), altitude illisible parmi 748/730/773.",
+    "Merlines : km lu 126 ou 129.",
+    "Col de la Roche-Vendeix : libellé partiellement illisible.",
+    "Col de Dyane : altitude lue 1401 ou 1451.",
+    "Car. C.S. - N 496 : libellé et km incertains.",
+    "Saulzet, crois. de la Vernine : libellé très peu lisible ; altitude illisible.",
+    "Clermont-Ferrand : altitude et km imprimés non lisibles.",
+    "La Baraque : altitude lue 797 ou 737."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 33,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "VIAM",
+    "a": {
+     "label": "VIAM",
+     "km": 64,
+     "alt": 714,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "SAUGHES",
+    "a": {
+     "label": "SAUGHES",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "COL DE LA VERNINE",
+    "a": {
+     "label": "COL DE LA VERNINE",
+     "km": 199,
+     "alt": null,
+     "kind": "col"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Tarnac",
+    "b": {
+     "label": "Tarnac",
+     "km": 64,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Saulzet, crois. de la Vernine",
+    "b": {
+     "label": "Saulzet, crois. de la Vernine",
+     "km": 199,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "CRÉZIN",
+    "a": null,
+    "b": 329
+   },
+   {
+    "type": "altitude",
+    "label": "LES ALLOIS",
+    "a": 433,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA CROIX-LATTÉE",
+    "a": null,
+    "b": 31
+   },
+   {
+    "type": "km",
+    "label": "LA VEYTISOUS",
+    "a": null,
+    "b": 35
+   },
+   {
+    "type": "altitude",
+    "label": "CHALONS",
+    "a": 750,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MERLINES",
+    "a": null,
+    "b": 126
+   },
+   {
+    "type": "altitude",
+    "label": "MERLINES",
+    "a": 773,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BOURG-LASTIC",
+    "a": 738,
+    "b": 750
+   },
+   {
+    "type": "altitude",
+    "label": "LAQUEUILLE (GARE)",
+    "a": 958,
+    "b": 916
+   },
+   {
+    "type": "km",
+    "label": "COL DE LA ROCHE-VENDEIX",
+    "a": 167,
+    "b": 169
+   },
+   {
+    "type": "km",
+    "label": "COL DE DYANE",
+    "a": 180,
+    "b": 182
+   },
+   {
+    "type": "km",
+    "label": "CHAMBON DU LAC",
+    "a": null,
+    "b": 192
+   },
+   {
+    "type": "altitude",
+    "label": "CHAMBON DU LAC",
+    "a": 977,
+    "b": 877
+   },
+   {
+    "type": "altitude",
+    "label": "CAR. C.S. N 496",
+    "a": 971,
+    "b": 871
+   },
+   {
+    "type": "km",
+    "label": "THEIX",
+    "a": 216,
+    "b": 218
+   },
+   {
+    "type": "km",
+    "label": "BEAUMONT",
+    "a": null,
+    "b": 227
+   },
+   {
+    "type": "km",
+    "label": "CLERMONT-FERRAND",
+    "a": 227,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "PUY DE DÔME",
+    "a": null,
+    "b": 245.5
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 245.5
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 27,
+   "manques": [
+    "La Croix-Ferrée",
+    "La Veytizou",
+    "Pérols-sur-Vézère",
+    "Saint-Sauves-d'Auvergne",
+    "Col de Diane",
+    "Chambon-sur-Lac",
+    "Carrefour C 5 - N 496",
+    "Saignes",
+    "Col de la Ventouse"
+   ],
+   "enTrop": [
+    "CROIX-FERRÉE",
+    "LA VEYTISOUS",
+    "PÉROLS-s-VÉZÈRE",
+    "St-SAUVES",
+    "COL DE DYANE",
+    "CHAMBON DU LAC",
+    "CAR. C.S. N 496",
+    "SAUGHES",
+    "COL DE LA VERNINE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Les Allois",
+     "cure": 12,
+     "lu": 10
+    },
+    {
+     "label": "Masléon",
+     "cure": 26,
+     "lu": null
+    },
+    {
+     "label": "La Croix-Lattée",
+     "cure": 32,
+     "lu": null
+    },
+    {
+     "label": "Chalons",
+     "cure": 125,
+     "lu": null
+    },
+    {
+     "label": "Merlines",
+     "cure": 129,
+     "lu": null
+    },
+    {
+     "label": "Col de la Roche-Vendeix",
+     "cure": 169,
+     "lu": 167
+    },
+    {
+     "label": "Beaumont",
+     "cure": 227,
+     "lu": null
+    },
+    {
+     "label": "Clermont-Ferrand",
+     "cure": 228,
+     "lu": 227
+    },
+    {
+     "label": "Puy de Dôme",
+     "cure": 245,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Crézin",
+     "cure": 339,
+     "lu": null
+    },
+    {
+     "label": "Masléon",
+     "cure": 405,
+     "lu": 394
+    },
+    {
+     "label": "Chalons",
+     "cure": 730,
+     "lu": 750
+    },
+    {
+     "label": "Merlines",
+     "cure": 706,
+     "lu": 773
+    },
+    {
+     "label": "Bourg-Lastic",
+     "cure": 750,
+     "lu": 738
+    },
+    {
+     "label": "Col de la Roche-Vendeix",
+     "cure": 1104,
+     "lu": 1130
+    },
+    {
+     "label": "Clermont-Ferrand",
+     "cure": 400,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "La Croix-Ferrée",
+    "La Veytizou",
+    "Viam",
+    "Pérols-sur-Vézère",
+    "Saint-Sauves-d'Auvergne",
+    "Col de Diane",
+    "Chambon-sur-Lac",
+    "Carrefour C 5 - N 496",
+    "Saignes",
+    "Col de la Ventouse"
+   ],
+   "enTrop": [
+    "Croix-Ferrée",
+    "La Veytisous",
+    "Tarnac",
+    "Pérols-s-Vézère",
+    "St-Sauves",
+    "Col de Dyane",
+    "Chambon du Lac",
+    "Car. C.S. - N 496",
+    "Saulzet, crois. de la Vernine"
+   ],
+   "kmDiff": [
+    {
+     "label": "Les Allois",
+     "cure": 12,
+     "lu": 10
+    },
+    {
+     "label": "Masléon",
+     "cure": 26,
+     "lu": null
+    },
+    {
+     "label": "La Croix-Lattée",
+     "cure": 32,
+     "lu": 31
+    },
+    {
+     "label": "Chalons",
+     "cure": 125,
+     "lu": null
+    },
+    {
+     "label": "Merlines",
+     "cure": 129,
+     "lu": 126
+    },
+    {
+     "label": "Theix",
+     "cure": 216,
+     "lu": 218
+    },
+    {
+     "label": "Clermont-Ferrand",
+     "cure": 228,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Les Allois",
+     "cure": 433,
+     "lu": null
+    },
+    {
+     "label": "Masléon",
+     "cure": 405,
+     "lu": 394
+    },
+    {
+     "label": "Chalons",
+     "cure": 730,
+     "lu": null
+    },
+    {
+     "label": "Merlines",
+     "cure": 706,
+     "lu": null
+    },
+    {
+     "label": "Laqueuille (gare)",
+     "cure": 955,
+     "lu": 916
+    },
+    {
+     "label": "Col de la Roche-Vendeix",
+     "cure": 1104,
+     "lu": 1130
+    },
+    {
+     "label": "Clermont-Ferrand",
+     "cure": 400,
+     "lu": null
+    },
+    {
+     "label": "La Baraque",
+     "cure": 783,
+     "lu": 797
+    }
+   ]
+  }
+ ]
+}
