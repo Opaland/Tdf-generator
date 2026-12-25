@@ -1,0 +1,346 @@
+{
+ "year": "1951",
+ "stage": "16",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1522,
+ "lectures": [
+  {
+   "total_km": 192.5,
+   "points": [
+    {
+     "label": "Carcassonne",
+     "km": null,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "Carr. N 620 - G.C. 112",
+     "km": null,
+     "alt": 165,
+     "kind": "autre"
+    },
+    {
+     "label": "Caunes-Minervois",
+     "km": 19.5,
+     "alt": 203,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Sales",
+     "km": 37.5,
+     "alt": 913,
+     "kind": "col"
+    },
+    {
+     "label": "Verreries de Moussans",
+     "km": null,
+     "alt": 435,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col des Usclats",
+     "km": 55.5,
+     "alt": 575,
+     "kind": "col"
+    },
+    {
+     "label": "Courniou",
+     "km": null,
+     "alt": 351,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Pons",
+     "km": null,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "Station",
+     "km": null,
+     "alt": 295,
+     "kind": "autre"
+    },
+    {
+     "label": "Riols",
+     "km": 68.5,
+     "alt": 262,
+     "kind": "ville"
+    },
+    {
+     "label": "Olargues",
+     "km": 82.5,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "Station de Lamalou",
+     "km": null,
+     "alt": 186,
+     "kind": "autre"
+    },
+    {
+     "label": "Hérépian",
+     "km": 103.5,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "Bédarieux",
+     "km": null,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Bousquet d'Orb",
+     "km": 119.5,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Baraque de Bral",
+     "km": 128.5,
+     "alt": 610,
+     "kind": "col"
+    },
+    {
+     "label": "Lodève",
+     "km": null,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "Cartels",
+     "km": 144.5,
+     "alt": 111,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Félix de Lodez",
+     "km": 153.5,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "Gignac",
+     "km": 161.5,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "Montpellier",
+     "km": 192.5,
+     "alt": 27,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Verreries de Moussans / Col des Usclats : un seul km imprimé (55,5) sous ces deux noms très rapprochés ; attribué au col (sommet du profil), Verreries laissé à null.",
+    "St-Pons / Station / Riols : un seul km imprimé (68,5) sous ce groupe de trois noms ; attribué à Riols par position, les deux autres laissés à null.",
+    "Station de Lamalou / Hérépian / Bédarieux : un seul km imprimé (103,5) sous ce groupe ; attribué à Hérépian par position.",
+    "Lodève / Cartels : le km 144,5 est attribué à Cartels par position, Lodève laissé à null.",
+    "Col de Sales, Olargues, Col de la Baraque de Bral, Gignac : la décimale en exposant des km (37,5 ; 82,5 ; 128,5 ; 161,5) est partiellement illisible sur l'image et a été lue comme 5.",
+    "Plusieurs altitudes sont imprimées sans nom (9x m près du départ, 800, 681, 163, 410, 77, 83, 219 m) ; elles ne sont pas transcrites comme points."
+   ]
+  },
+  {
+   "total_km": 192.5,
+   "points": [
+    {
+     "label": "CARCASSONNE",
+     "km": null,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 620 - G C 112",
+     "km": null,
+     "alt": 165,
+     "kind": "autre"
+    },
+    {
+     "label": "CAUNES-MINERVOIS",
+     "km": 19.5,
+     "alt": 203,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SALES",
+     "km": 37.5,
+     "alt": 913,
+     "kind": "col"
+    },
+    {
+     "label": "VERRERIES DE MOUSSANS",
+     "km": null,
+     "alt": 435,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DES USCLATS",
+     "km": 55.5,
+     "alt": 575,
+     "kind": "col"
+    },
+    {
+     "label": "COURNIOU",
+     "km": null,
+     "alt": 351,
+     "kind": "ville"
+    },
+    {
+     "label": "ST PONS",
+     "km": null,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "STATION",
+     "km": null,
+     "alt": 295,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RIOLS",
+     "km": 68.5,
+     "alt": 262,
+     "kind": "ville"
+    },
+    {
+     "label": "OLARGUES",
+     "km": 82.5,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "Station de LAMALOU",
+     "km": null,
+     "alt": 186,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "HÉRÉPIAN",
+     "km": 103.5,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉDARIEUX",
+     "km": null,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOUSQUET D'ORB",
+     "km": 119.5,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA BARAQUE DE BRAL",
+     "km": 128.5,
+     "alt": 610,
+     "kind": "col"
+    },
+    {
+     "label": "LODÈVE",
+     "km": null,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "CARTELS",
+     "km": 144.5,
+     "alt": 111,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-FÉLIX DE LODEZ",
+     "km": 153.5,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "GIGNAC",
+     "km": 161.5,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPELLIER",
+     "km": 192.5,
+     "alt": 27,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CARCASSONNE : aucun km imprimé dans la rangée italique, le départ correspond à la graduation 0 de l'échelle, que la consigne interdit d'utiliser.",
+    "Km imprimés (19⁵, 37⁵, 55⁵, 68⁵, 82⁵, 103⁵, 119⁵, 128⁵, 144⁵, 153⁵, 161⁵, 192⁵) : la décimale est en exposant, peu nette, surtout sur 82⁵ et 128⁵. Lecture en ,5 probable.",
+    "COL DES USCLATS : le km 55⁵ se trouve entre VERRERIES DE MOUSSANS et COL DES USCLATS. Je l'ai rattaché au col, placé au sommet de la bosse.",
+    "Altitudes imprimées sans nom, non retenues comme points : environ 91 m (près du départ, chiffre partiellement illisible), 800 m, 681 m, 163 m, 410 m, 77 m, 83 m, 219 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 21,
+  "desaccords": []
+ },
+ "confrontation": [
+  {
+   "trouves": 20,
+   "manques": [
+    "Carrefour N620-GC112"
+   ],
+   "enTrop": [
+    "Carr. N 620 - G.C. 112"
+   ],
+   "kmDiff": [
+    {
+     "label": "Carcassonne",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Olargues",
+     "cure": 183,
+     "lu": 123
+    },
+    {
+     "label": "Le Bousquet-d'Orb",
+     "cure": 257,
+     "lu": 237
+    }
+   ]
+  },
+  {
+   "trouves": 20,
+   "manques": [
+    "Carrefour N620-GC112"
+   ],
+   "enTrop": [
+    "CAR N 620 - G C 112"
+   ],
+   "kmDiff": [
+    {
+     "label": "Carcassonne",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Olargues",
+     "cure": 183,
+     "lu": 123
+    },
+    {
+     "label": "Le Bousquet-d'Orb",
+     "cure": 257,
+     "lu": 237
+    }
+   ]
+  }
+ ]
+}

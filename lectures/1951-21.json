@@ -1,0 +1,626 @@
+{
+ "year": "1951",
+ "stage": "21",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4001,
+ "lectures": [
+  {
+   "total_km": 201.5,
+   "points": [
+    {
+     "label": "BRIANÇON",
+     "km": 0,
+     "alt": 1321,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANTEMERLE",
+     "km": null,
+     "alt": 1350,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE LA SALLE",
+     "km": 9,
+     "alt": 1432,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MONTIER LES BAINS",
+     "km": 15,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MADELEINE",
+     "km": null,
+     "alt": 1865,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU LAUTARET",
+     "km": 28,
+     "alt": 2058,
+     "kind": "col"
+    },
+    {
+     "label": "VILLARS D'ARÈNE",
+     "km": null,
+     "alt": 1650,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GRAVE",
+     "km": 39,
+     "alt": 1526,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND CLOT",
+     "km": null,
+     "alt": 1327,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BARRAGE DU CHAMBON",
+     "km": null,
+     "alt": 1120,
+     "kind": "autre"
+    },
+    {
+     "label": "LE FRENEY D'OISANS",
+     "km": 58.5,
+     "alt": 900,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUSSEL",
+     "km": null,
+     "alt": 718,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CLAPIER",
+     "km": null,
+     "alt": 742,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOURG D'OISANS",
+     "km": 69.5,
+     "alt": 719,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PAUTE",
+     "km": null,
+     "alt": 730,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROCHETAILLÉE",
+     "km": null,
+     "alt": 715,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIVET",
+     "km": null,
+     "alt": 710,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉCHILIENNE",
+     "km": 93,
+     "alt": 356,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-BARTHÉLEMY-DE-SÉCHILIENNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LAFFREY",
+     "km": 99,
+     "alt": 910,
+     "kind": "côte"
+    },
+    {
+     "label": "VIZILLE",
+     "km": 106,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "GRENOBLE",
+     "km": 122,
+     "alt": 214,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VENCE",
+     "km": null,
+     "alt": 750,
+     "kind": "col"
+    },
+    {
+     "label": "LE SAPPEY DE CHARTREUSE",
+     "km": null,
+     "alt": 1015,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PORTE",
+     "km": null,
+     "alt": 1325,
+     "kind": "col"
+    },
+    {
+     "label": "LA DIAT",
+     "km": 147,
+     "alt": 784,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU CUCHERON",
+     "km": 152,
+     "alt": 1140,
+     "kind": "col"
+    },
+    {
+     "label": "LES CLOTRES",
+     "km": null,
+     "alt": 850,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-PIERRE D'ENTREMONT",
+     "km": 162,
+     "alt": 644,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTREMONT LE VIEUX",
+     "km": null,
+     "alt": 840,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GRANIER",
+     "km": null,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "TUNNEL DU PAS DE LA FOSSE",
+     "km": null,
+     "alt": 876,
+     "kind": "autre"
+    },
+    {
+     "label": "CHAMBÉRY",
+     "km": 185,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 491 N 516",
+     "km": null,
+     "alt": 249,
+     "kind": "autre"
+    },
+    {
+     "label": "AIX-LES-BAINS",
+     "km": 201.5,
+     "alt": 260,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Kilométrages : les suffixes imprimés après certains nombres (58, 69, 111, 129, 201) semblent indiquer ,5 km. Lecture incertaine. Cela concerne aussi le total, qui vaut 201 ou 201,5.",
+    "BRIANÇON : le 0 imprimé sous le nom est celui de l'échelle. Il est retenu parce qu'il s'agit du départ.",
+    "Altitudes sans nom lisible : 1817 m (entre le Lautaret et Villars d'Arène), 1128 m (avant le Barrage du Chambon), 545 m (après Livet), 459 m (km 111,5), 221 m (avant Grenoble) et 534 m (km 129,5). Ces points ne sont pas listés.",
+    "LE FRENEY D'OISANS : un second chiffre, 910, est imprimé à côté du nom. L'altitude retenue (900) est incertaine.",
+    "LIVET : la ligne se lit 710 m, mais le 545 m voisin pourrait être la véritable altitude de Livet.",
+    "ST-BARTHÉLEMY-DE-SÉCHILIENNE : altitude illisible (seuls « 53… » sont visibles).",
+    "COL DE VENCE : le km 129,5 est imprimé à proximité, mais son rattachement à ce nom ou au point 534 m est incertain. Il n'est pas attribué.",
+    "LA DIAT : le nom imprimé est peu net (« LA OIAL » ?), l'altitude 784 et le rattachement du km 147 sont incertains.",
+    "ENTREMONT LE VIEUX : plusieurs chiffres se chevauchent (676 / 840). 840 est retenu sous réserve.",
+    "COL DU GRANIER : altitude partiellement illisible (« …116 »)."
+   ]
+  },
+  {
+   "total_km": 201.5,
+   "points": [
+    {
+     "label": "BRIANÇON",
+     "km": 0,
+     "alt": 1321,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANTEMERLE",
+     "km": null,
+     "alt": 1350,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VILLENEUVE LA SALLE",
+     "km": 9,
+     "alt": 1432,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE MONTIER LES BAINS",
+     "km": 15,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MADELEINE",
+     "km": null,
+     "alt": 1865,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU LAUTARET",
+     "km": 28.5,
+     "alt": 2058,
+     "kind": "col"
+    },
+    {
+     "label": "VILLARS D'ARÈNE",
+     "km": null,
+     "alt": 1650,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GRAVE",
+     "km": 39.5,
+     "alt": 1526,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND CLOT",
+     "km": null,
+     "alt": 1327,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BARRAGE DU CHAMBON",
+     "km": null,
+     "alt": 1120,
+     "kind": "autre"
+    },
+    {
+     "label": "LE FRENEY D'OISANS",
+     "km": 58.5,
+     "alt": 900,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUSSEL",
+     "km": null,
+     "alt": 718,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CLAPIER",
+     "km": null,
+     "alt": 742,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOURG D'OISANS",
+     "km": 69.5,
+     "alt": 719,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PAUTE",
+     "km": null,
+     "alt": 730,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROCHETAILLÉE",
+     "km": null,
+     "alt": 715,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIVET",
+     "km": null,
+     "alt": 710,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉCHILIENNE",
+     "km": 93.5,
+     "alt": 356,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-BARTHÉLEMY-DE-SÉCHILIENNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LAFFREY",
+     "km": 99,
+     "alt": 910,
+     "kind": "côte"
+    },
+    {
+     "label": "VIZILLE",
+     "km": 106.5,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "GRENOBLE",
+     "km": 122,
+     "alt": 214,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VENCE",
+     "km": 129.5,
+     "alt": 750,
+     "kind": "col"
+    },
+    {
+     "label": "LE SAPPEY DE CHARTREUSE",
+     "km": null,
+     "alt": 1015,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PORTE",
+     "km": null,
+     "alt": 1325,
+     "kind": "col"
+    },
+    {
+     "label": "LA DIAT",
+     "km": null,
+     "alt": 784,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU CUCHERON",
+     "km": 152,
+     "alt": 1140,
+     "kind": "col"
+    },
+    {
+     "label": "LES CLOÎTRES",
+     "km": null,
+     "alt": 850,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-PIERRE D'ENTREMONT",
+     "km": 162,
+     "alt": 644,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTREMONT LE VIEUX",
+     "km": null,
+     "alt": 840,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GRANIER",
+     "km": null,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "TUNNEL DU PAS DE LA FOSSE",
+     "km": null,
+     "alt": 876,
+     "kind": "autre"
+    },
+    {
+     "label": "CHAMBÉRY",
+     "km": 185,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "CARR. N 491 N 514",
+     "km": null,
+     "alt": 249,
+     "kind": "autre"
+    },
+    {
+     "label": "AIX-LES-BAINS",
+     "km": 201.5,
+     "alt": 260,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ST-BARTHÉLEMY-DE-SÉCHILIENNE : altitude tronquée, seul « 53 » est lisible",
+    "COL DU GRANIER : altitude tronquée, on lit « 116 » avec au moins un chiffre manquant",
+    "COL DE PORTE : un km est imprimé vers 141/147 mais il est illisible et pourrait appartenir à LA DIAT",
+    "LA DIAT : nom peu lisible, imprimé comme « LA OIAL »",
+    "SÉCHILIENNE et LAFFREY : décimales de 93.5 et 99 peu nettes, rattachement des km incertain",
+    "ST-PIERRE D'ENTREMONT : km 162 rattaché par position, attribution possible à ENTREMONT LE VIEUX",
+    "LE FRENEY D'OISANS : une valeur « 910 » est imprimée près du nom, signification incertaine",
+    "BARRAGE DU CHAMBON : 1120 retenu, la valeur voisine 1128 semble sans nom",
+    "Altitudes sans nom non retenues : 1817, 1128, 545, 459 (km 111.5), 221, 534, 676"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 33,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LES CLOTRES",
+    "a": {
+     "label": "LES CLOTRES",
+     "km": null,
+     "alt": 850,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CAR. N 491 N 516",
+    "a": {
+     "label": "CAR. N 491 N 516",
+     "km": null,
+     "alt": 249,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LES CLOÎTRES",
+    "b": {
+     "label": "LES CLOÎTRES",
+     "km": null,
+     "alt": 850,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CARR. N 491 N 514",
+    "b": {
+     "label": "CARR. N 491 N 514",
+     "km": null,
+     "alt": 249,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "COL DE VENCE",
+    "a": null,
+    "b": 129.5
+   },
+   {
+    "type": "km",
+    "label": "LA DIAT",
+    "a": 147,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 28,
+   "manques": [
+    "Le Monêtier-les-Bains",
+    "Villar-d'Arêne",
+    "Le Bourg-d'Oisans",
+    "La Paute",
+    "Le Sappey-en-Chartreuse",
+    "Les Cloîtres",
+    "Carrefour N491-N514"
+   ],
+   "enTrop": [
+    "LE MONTIER LES BAINS",
+    "VILLARS D'ARÈNE",
+    "BOURG D'OISANS",
+    "LE PAUTE",
+    "LE SAPPEY DE CHARTREUSE",
+    "LES CLOTRES",
+    "CAR. N 491 N 516"
+   ],
+   "kmDiff": [
+    {
+     "label": "Le Freney-d'Oisans",
+     "cure": 56.5,
+     "lu": 58.5
+    },
+    {
+     "label": "Saint-Barthélemy-de-Séchilienne",
+     "cure": 93,
+     "lu": null
+    },
+    {
+     "label": "Col de Vence",
+     "cure": 129.5,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Villeneuve-la-Salle",
+     "cure": 1452,
+     "lu": 1432
+    },
+    {
+     "label": "Livet",
+     "cure": 545,
+     "lu": 710
+    },
+    {
+     "label": "La Diat",
+     "cure": 724,
+     "lu": 784
+    }
+   ]
+  },
+  {
+   "trouves": 30,
+   "manques": [
+    "Le Monêtier-les-Bains",
+    "Villar-d'Arêne",
+    "Le Bourg-d'Oisans",
+    "La Paute",
+    "Le Sappey-en-Chartreuse"
+   ],
+   "enTrop": [
+    "LE MONTIER LES BAINS",
+    "VILLARS D'ARÈNE",
+    "BOURG D'OISANS",
+    "LE PAUTE",
+    "LE SAPPEY DE CHARTREUSE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Le Freney-d'Oisans",
+     "cure": 56.5,
+     "lu": 58.5
+    },
+    {
+     "label": "Saint-Barthélemy-de-Séchilienne",
+     "cure": 93,
+     "lu": null
+    },
+    {
+     "label": "La Diat",
+     "cure": 147,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Villeneuve-la-Salle",
+     "cure": 1452,
+     "lu": 1432
+    },
+    {
+     "label": "Livet",
+     "cure": 545,
+     "lu": 710
+    },
+    {
+     "label": "La Diat",
+     "cure": 724,
+     "lu": 784
+    }
+   ]
+  }
+ ]
+}

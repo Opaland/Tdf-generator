@@ -1,0 +1,470 @@
+{
+ "year": "1951",
+ "stage": "20",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.224,
+ "lectures": [
+  {
+   "total_km": 165,
+   "points": [
+    {
+     "label": "GAP",
+     "km": 0,
+     "alt": 743,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BÂTIE NEUVE",
+     "km": 9,
+     "alt": 858,
+     "kind": "ville"
+    },
+    {
+     "label": "CHORGES",
+     "km": 16,
+     "alt": 865,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND PRÉ",
+     "km": null,
+     "alt": 705,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ÎLE DE ROUSSET",
+     "km": 26,
+     "alt": 682,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAUDON",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES THUILES",
+     "km": null,
+     "alt": 1108,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONNETTE",
+     "km": 62,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "JAUSIERS",
+     "km": 68,
+     "alt": 1309,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CONDAMINE CHATELARD",
+     "km": null,
+     "alt": 1310,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N-202-N-100",
+     "km": 77,
+     "alt": 1286,
+     "kind": "autre"
+    },
+    {
+     "label": "St-PAUL s/ UBAYE",
+     "km": 83,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VARS",
+     "km": 91,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "REFUGE NAPOLÉON",
+     "km": null,
+     "alt": 2000,
+     "kind": "autre"
+    },
+    {
+     "label": "Ste MARIE-DE-VARS",
+     "km": null,
+     "alt": 1658,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VARS",
+     "km": null,
+     "alt": 1639,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYRE-HAUTE",
+     "km": 105.5,
+     "alt": 1225,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON DU ROY",
+     "km": null,
+     "alt": 1047,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 202 - N 547",
+     "km": null,
+     "alt": 1466,
+     "kind": "autre"
+    },
+    {
+     "label": "ARVIEUX",
+     "km": 131,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUNISSARD",
+     "km": null,
+     "alt": 1733,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'IZOARD",
+     "km": 141,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "LE LAUS",
+     "km": null,
+     "alt": 1745,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CERVIÈRES",
+     "km": 151,
+     "alt": 1609,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste CATHERINE",
+     "km": null,
+     "alt": 1204,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": 165,
+     "alt": 1321,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CHAUDON : altitude tronquée (seuls « 97 » sont lisibles) et km tronqué (seul « 4 » est lisible, à côté de « 38k ») ; les deux valeurs sont mises à null.",
+    "BARCELONNETTE : altitude tronquée (seuls « 113 » sont lisibles) ; mise à null.",
+    "ARVIEUX : altitude difficile à lire, « 1344 » ou « 1544 » ; mise à null.",
+    "Altitudes imprimées sans nom associé, non retenues comme points : 805, 690, 770, 901 (au km 38), 1169, 1214 et 1215 (au km 123).",
+    "Le km 77 est attribué à CAR. N-202-N-100 plutôt qu'à LA CONDAMINE CHATELARD, d'après sa position sous la colonne ; l'attribution reste incertaine.",
+    "Le km 151 est attribué à CERVIÈRES plutôt qu'au LAUS, d'après sa position sous la colonne ; l'attribution reste incertaine.",
+    "Le km 105,5 est attribué à PEYRE-HAUTE plutôt qu'à GUILLESTRE, d'après sa position sous la colonne ; l'attribution reste incertaine.",
+    "Le km 68 est attribué à JAUSIERS, mais il est imprimé un peu à gauche de la colonne ; l'attribution reste incertaine.",
+    "GAP : le « 0 » est celui de l'échelle placé sous le départ, retenu comme km de départ."
+   ]
+  },
+  {
+   "total_km": 165,
+   "points": [
+    {
+     "label": "GAP",
+     "km": null,
+     "alt": 743,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BÂTIE NEUVE",
+     "km": 9,
+     "alt": 858,
+     "kind": "ville"
+    },
+    {
+     "label": "CHORGES",
+     "km": 16,
+     "alt": 865,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND PRÉ",
+     "km": null,
+     "alt": 705,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ÎLE DE ROUSSET",
+     "km": null,
+     "alt": 690,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAUDON",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES THUILES",
+     "km": null,
+     "alt": 1108,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONNETTE",
+     "km": 62,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "JAUSIERS",
+     "km": 68,
+     "alt": 1309,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CONDAMINE CHATELARD",
+     "km": null,
+     "alt": 1310,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N-202-N-100",
+     "km": 71,
+     "alt": 1286,
+     "kind": "autre"
+    },
+    {
+     "label": "ST-PAUL s/ UBAYE",
+     "km": 83,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VARS",
+     "km": 91,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "REFUGE NAPOLÉON",
+     "km": null,
+     "alt": 2000,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "STE MARIE-DE-VARS",
+     "km": null,
+     "alt": 1658,
+     "kind": "ville"
+    },
+    {
+     "label": "VARS",
+     "km": null,
+     "alt": 1639,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYRE-HAUTE",
+     "km": 105.5,
+     "alt": 1225,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON DU ROY",
+     "km": null,
+     "alt": 1047,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 202 - N 547",
+     "km": null,
+     "alt": 1466,
+     "kind": "autre"
+    },
+    {
+     "label": "ARVIEUX",
+     "km": 131,
+     "alt": 1544,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUNISSARD",
+     "km": null,
+     "alt": 1733,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'IZOARD",
+     "km": 141,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "LE LAUS",
+     "km": 151,
+     "alt": 1745,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CERVIÈRES",
+     "km": null,
+     "alt": 1609,
+     "kind": "ville"
+    },
+    {
+     "label": "STE CATHERINE",
+     "km": null,
+     "alt": 1204,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": 165,
+     "alt": 1321,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GAP : aucun km imprimé dans la rangée des kilomètres. Seul le « 0 » de l'échelle graduée figure à cet endroit, et il n'a pas été utilisé.",
+    "GRAND PRÉ et L'ÎLE DE ROUSSET : le « 26k » semble se rattacher à la colonne voisine « 682 », qui ne porte pas de nom. Le rattachement à l'un de ces deux noms est incertain, donc km = null.",
+    "CHAUDON : l'altitude est tronquée (« 97… », probablement 970). Le km imprimé l'est aussi (seul un « 4 » est lisible après « 38k », probablement 45 ou 46). Altitude et km mis à null.",
+    "BARCELONNETTE : l'altitude est tronquée (« 113… », probablement 1132). Elle est mise à null.",
+    "JAUSIERS : le « 68k » se trouve entre la colonne « 1214 », sans nom, et celle de « 1309 – JAUSIERS ». Le rattachement à Jausiers est probable mais pas certain.",
+    "Altitudes imprimées sans nom, non retenues comme points : 805 (entre La Bâtie Neuve et Chorges), 682 (au km 26), 770, 901 (au km 38), 1169, 1214 et 1215 (au km 123)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "GAP",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "L'ÎLE DE ROUSSET",
+    "a": 26,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CAR. N-202-N-100",
+    "a": 77,
+    "b": 71
+   },
+   {
+    "type": "altitude",
+    "label": "ARVIEUX",
+    "a": null,
+    "b": 1544
+   },
+   {
+    "type": "km",
+    "label": "LE LAUS",
+    "a": null,
+    "b": 151
+   },
+   {
+    "type": "km",
+    "label": "CERVIÈRES",
+    "a": 151,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 26,
+   "manques": [
+    "Saint-Paul-sur-Ubaye"
+   ],
+   "enTrop": [
+    "St-PAUL s/ UBAYE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Chaudon",
+     "cure": 46.1,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Arvieux",
+     "cure": 1544,
+     "lu": null
+    },
+    {
+     "label": "Brunissard",
+     "cure": 1755,
+     "lu": 1733
+    }
+   ]
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "Saint-Paul-sur-Ubaye"
+   ],
+   "enTrop": [
+    "ST-PAUL s/ UBAYE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Gap",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Chaudon",
+     "cure": 46.1,
+     "lu": null
+    },
+    {
+     "label": "Carrefour N202-N100",
+     "cure": 77,
+     "lu": 71
+    },
+    {
+     "label": "Cervières",
+     "cure": 151,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Brunissard",
+     "cure": 1755,
+     "lu": 1733
+    }
+   ]
+  }
+ ]
+}

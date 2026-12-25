@@ -1,0 +1,525 @@
+{
+ "year": "1951",
+ "stage": "17",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1899,
+ "lectures": [
+  {
+   "total_km": 224,
+   "points": [
+    {
+     "label": "MONTPELLIER",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "SALAISON",
+     "km": null,
+     "alt": 33,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAILLARGUES",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "LUNEL-VIEL",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LUNEL",
+     "km": null,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "VAUVERT",
+     "km": 35,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GILLES",
+     "km": 53,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUCAIRE",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "TARASCON",
+     "km": null,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "TISSOT (GRAVESON)",
+     "km": null,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AVIGNON",
+     "km": 102,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTET",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTEUX",
+     "km": null,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": 125,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "SERRES",
+     "km": null,
+     "alt": 106,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BARROUX",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "MALAUCÈNE",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Mon Fre DES RAMAYETTES",
+     "km": null,
+     "alt": 916,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mt VENTOUX",
+     "km": 164,
+     "alt": 1912,
+     "kind": "col"
+    },
+    {
+     "label": "CHALET",
+     "km": null,
+     "alt": 1413,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mon CANT.",
+     "km": null,
+     "alt": 961,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-ESTÈVE",
+     "km": null,
+     "alt": 548,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEDOIN",
+     "km": 186,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 574 - D 310",
+     "km": null,
+     "alt": 163,
+     "kind": "autre"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": null,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTEUX",
+     "km": 206,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTET",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "AVIGNON",
+     "km": 224,
+     "alt": 23,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MALAUCÈNE : deux altitudes (379 m et 326 m) sont imprimées autour du nom. 379 m semble correspondre à la petite bosse qui précède, 326 m à Malaucène, mais l'attribution est incertaine. Alt mise à null.",
+    "TARASCON / BEAUCAIRE : un km imprimé, lu « 71 » (peut-être « 77 »), se trouve sous ce secteur. Il n'est pas attribué avec certitude à l'un des deux noms et a été laissé à null.",
+    "BEDOIN : le km 186 est imprimé entre St-ESTÈVE et BEDOIN. Il est attribué à BEDOIN par proximité.",
+    "MONTEUX (retour) : le km 206 est imprimé entre CARPENTRAS et MONTEUX. Il est attribué à MONTEUX par proximité.",
+    "Mon Fre DES RAMAYETTES : l'abréviation imprimée (maison forestière) est difficile à lire exactement.",
+    "Des altitudes sont imprimées sans nom associé : 9 m, 26 m et 17 m (vers km 28-40), 17 m (vers km 60), 705 m et 1526 m (montée du Ventoux). Elles ne sont pas listées comme points."
+   ]
+  },
+  {
+   "total_km": 224,
+   "points": [
+    {
+     "label": "Montpellier",
+     "km": 0,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "Salaison",
+     "km": null,
+     "alt": 33,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Baillargues",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "Lunel-Viel",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Lunel",
+     "km": null,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "Vauvert",
+     "km": null,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Gilles",
+     "km": 53,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaucaire",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Tarascon",
+     "km": null,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "Tissot (Graveson)",
+     "km": null,
+     "alt": 20,
+     "kind": "autre"
+    },
+    {
+     "label": "Avignon",
+     "km": 102,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Pontet",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "Monteux",
+     "km": null,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "Carpentras",
+     "km": 125,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "Serres",
+     "km": null,
+     "alt": 104,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Le Barroux",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "Malaucène",
+     "km": 143,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "Mne Fne des Ramayettes",
+     "km": null,
+     "alt": 916,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mt Ventoux",
+     "km": 164,
+     "alt": 1912,
+     "kind": "col"
+    },
+    {
+     "label": "Chalet",
+     "km": null,
+     "alt": 1413,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mn Cant.",
+     "km": null,
+     "alt": 961,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Estève",
+     "km": null,
+     "alt": 548,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Bedoin",
+     "km": 186,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N 574-D 310",
+     "km": null,
+     "alt": 163,
+     "kind": "autre"
+    },
+    {
+     "label": "Carpentras",
+     "km": 206,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "Monteux",
+     "km": null,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Pontet",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "Avignon",
+     "km": 224,
+     "alt": 23,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Vauvert : le km imprimé sous ce nom se lit « 55 ». C'est incompatible avec St-Gilles (53), qui vient après. Il s'agit probablement de « 35 », mis à null.",
+    "Beaucaire / Tarascon : un seul km imprimé, lu « 71 » (peut-être « 77 »). Il est placé entre les deux noms et n'est rattachable avec certitude à aucun des deux, mis à null.",
+    "Carpentras (retour) / Monteux (retour) : le km 206 est placé entre les deux noms, un peu plus près de Carpentras. Le rattachement est incertain.",
+    "Malaucène : deux altitudes voisines, 379 m et 328 m. 379 m semble correspondre au petit sommet non nommé avant Malaucène, et 328 m a été attribué à la ville.",
+    "Mne Fne des Ramayettes : abréviation peu lisible (« Mn/Mne Fne »).",
+    "Bedoin : lettre initiale mal imprimée (ressemble à « Sedoin »).",
+    "Le Pontet (retour) : l'altitude 46 m est peut-être 40 m, chiffre peu net.",
+    "Lunel : l'altitude 11 m est peu nette.",
+    "Chalet : l'altitude 1413 m est peu nette.",
+    "Altitudes imprimées sans nom (9 m, 26 m, 17 m, 17 m, 379 m, 705 m, 1526 m) : non incluses comme points, faute de nom."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "Mon Fre DES RAMAYETTES",
+    "a": {
+     "label": "Mon Fre DES RAMAYETTES",
+     "km": null,
+     "alt": 916,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Mon CANT.",
+    "a": {
+     "label": "Mon CANT.",
+     "km": null,
+     "alt": 961,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Mne Fne des Ramayettes",
+    "b": {
+     "label": "Mne Fne des Ramayettes",
+     "km": null,
+     "alt": 916,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Mn Cant.",
+    "b": {
+     "label": "Mn Cant.",
+     "km": null,
+     "alt": 961,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "MONTPELLIER",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "VAUVERT",
+    "a": 35,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MALAUCÈNE",
+    "a": null,
+    "b": 328
+   },
+   {
+    "type": "km",
+    "label": "CARPENTRAS",
+    "a": null,
+    "b": 206
+   },
+   {
+    "type": "km",
+    "label": "MONTEUX",
+    "a": 206,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [
+    "Maison forestière des Ramayettes",
+    "Mont Ventoux",
+    "Maison cantonnière"
+   ],
+   "enTrop": [
+    "Mon Fre DES RAMAYETTES",
+    "Mt VENTOUX",
+    "Mon CANT."
+   ],
+   "kmDiff": [
+    {
+     "label": "Montpellier",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Beaucaire",
+     "cure": 77,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Baillargues",
+     "cure": 35,
+     "lu": 23
+    },
+    {
+     "label": "Malaucène",
+     "cure": 326,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 25,
+   "manques": [
+    "Maison forestière des Ramayettes",
+    "Mont Ventoux",
+    "Maison cantonnière"
+   ],
+   "enTrop": [
+    "Mne Fne des Ramayettes",
+    "Mt Ventoux",
+    "Mn Cant."
+   ],
+   "kmDiff": [
+    {
+     "label": "Vauvert",
+     "cure": 35,
+     "lu": null
+    },
+    {
+     "label": "Beaucaire",
+     "cure": 77,
+     "lu": null
+    },
+    {
+     "label": "Monteux",
+     "cure": 206,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Baillargues",
+     "cure": 35,
+     "lu": 23
+    }
+   ]
+  }
+ ]
+}

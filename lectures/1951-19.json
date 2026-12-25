@@ -1,0 +1,495 @@
+{
+ "year": "1951",
+ "stage": "19",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2344,
+ "lectures": [
+  {
+   "total_km": 208,
+   "points": [
+    {
+     "label": "MARSEILLE",
+     "km": 0,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE L'ARC",
+     "km": 21,
+     "alt": 132,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIX EN PROVENCE",
+     "km": null,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 96 - D 63",
+     "km": 32,
+     "alt": 326,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR N 96 - N 556",
+     "km": null,
+     "alt": 309,
+     "kind": "autre"
+    },
+    {
+     "label": "MEYRARGUES",
+     "km": null,
+     "alt": 206,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYROLLES",
+     "km": 47,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE MIRABEAU",
+     "km": null,
+     "alt": 242,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT DU CHEMIN DE FER",
+     "km": null,
+     "alt": 254,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 96 - N 207",
+     "km": 77,
+     "alt": 384,
+     "kind": "autre"
+    },
+    {
+     "label": "MANOSQUE",
+     "km": null,
+     "alt": 387,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BRILLANE",
+     "km": null,
+     "alt": 373,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 96 - D 12",
+     "km": 96,
+     "alt": 413,
+     "kind": "autre"
+    },
+    {
+     "label": "MARDARIC",
+     "km": null,
+     "alt": 410,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTEAU ARNOUX",
+     "km": 114,
+     "alt": 425,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 85 - N 546",
+     "km": 121,
+     "alt": 497,
+     "kind": "autre"
+    },
+    {
+     "label": "SISTERON",
+     "km": null,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 85 - 93",
+     "km": 133,
+     "alt": 500,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR G C 4 - G C 4",
+     "km": 137.5,
+     "alt": 482,
+     "kind": "autre"
+    },
+    {
+     "label": "NIBLES",
+     "km": null,
+     "alt": 593,
+     "kind": "ville"
+    },
+    {
+     "label": "CLAMENSANE",
+     "km": null,
+     "alt": 677,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYONS",
+     "km": null,
+     "alt": 877,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SAGNES",
+     "km": 168,
+     "alt": 1200,
+     "kind": "col"
+    },
+    {
+     "label": "BREZIERS",
+     "km": null,
+     "alt": 852,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT S/ LA DURANCE",
+     "km": 184,
+     "alt": 640,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VALSERRES",
+     "km": 192.5,
+     "alt": 662,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SENTINELLE",
+     "km": null,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "GAP",
+     "km": 208,
+     "alt": 743,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PONT DE L'ARC / AIX EN PROVENCE : le km 21 est imprimé entre les deux noms. Il est attribué à Pont de l'Arc, mais il pourrait correspondre à Aix. Les altitudes 132/177 (ainsi que 147/202 à proximité) sont serrées et leur appariement est incertain.",
+    "CAR N 96 - N 207 / MANOSQUE : le km 77 est imprimé sous ces deux libellés très rapprochés. Il est attribué au carrefour, mais il pourrait correspondre à Manosque.",
+    "CHÂTEAU ARNOUX : le km 114 est imprimé à côté d'une cote 480 m sans nom. L'appariement avec Château Arnoux (425 m) est probable mais pas certain.",
+    "CAR N 85 - N 546 / SISTERON : trois cotes rapprochées (497, 471, 436 m) entourent ces deux noms et le km 121. L'attribution des altitudes et du km est incertaine. Un chiffre 482 m, peu lisible, apparaît aussi près de Sisteron.",
+    "BAYONS : le nom imprimé peut aussi se lire 'BATONS' à cause de la faible résolution.",
+    "BREZIERS : la fin du nom est peu lisible. La cote 852 m est retenue de préférence à 781 m, qui est voisine.",
+    "VALSERRES : trois cotes rapprochées (687, 730, 662 m). L'altitude 662 m et le km 192,5 sont attribués par proximité, sans certitude."
+   ]
+  },
+  {
+   "total_km": 208,
+   "points": [
+    {
+     "label": "MARSEILLE",
+     "km": 0,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE L'ARC",
+     "km": null,
+     "alt": 132,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIX EN PROVENCE",
+     "km": 21,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 96 - D 63",
+     "km": 32,
+     "alt": 326,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR N 96 - N 556",
+     "km": null,
+     "alt": 309,
+     "kind": "autre"
+    },
+    {
+     "label": "MEYRARGUES",
+     "km": null,
+     "alt": 206,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYROLLES",
+     "km": 47,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE MIRABEAU",
+     "km": null,
+     "alt": 242,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT DU CHEMIN DE FER",
+     "km": null,
+     "alt": 254,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 96 - N 207",
+     "km": null,
+     "alt": 384,
+     "kind": "autre"
+    },
+    {
+     "label": "MANOSQUE",
+     "km": 77.5,
+     "alt": 387,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BRILLANE",
+     "km": null,
+     "alt": 373,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 96 - D 12",
+     "km": 96,
+     "alt": 413,
+     "kind": "autre"
+    },
+    {
+     "label": "MARDARIC",
+     "km": null,
+     "alt": 410,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTEAU ARNOUX",
+     "km": 114.5,
+     "alt": 425,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 85 - N 546",
+     "km": 121,
+     "alt": 477,
+     "kind": "autre"
+    },
+    {
+     "label": "SISTERON",
+     "km": null,
+     "alt": 482,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 85 - 93",
+     "km": 133,
+     "alt": 500,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR G C 4 - G C 4",
+     "km": 137.5,
+     "alt": 482,
+     "kind": "autre"
+    },
+    {
+     "label": "NIBLES",
+     "km": null,
+     "alt": 593,
+     "kind": "ville"
+    },
+    {
+     "label": "CLAMENSANE",
+     "km": null,
+     "alt": 677,
+     "kind": "ville"
+    },
+    {
+     "label": "BATONS",
+     "km": null,
+     "alt": 877,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE SAGNES",
+     "km": 168,
+     "alt": 1200,
+     "kind": "col"
+    },
+    {
+     "label": "BRÉZIERS",
+     "km": null,
+     "alt": 853,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT S/LA DURANCE",
+     "km": 184.5,
+     "alt": 640,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VALSERRES",
+     "km": 192.5,
+     "alt": 662,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SENTINELLE",
+     "km": null,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "GAP",
+     "km": 208,
+     "alt": 743,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MARSEILLE : le km 0 est celui de l'origine de l'axe. Il n'est pas imprimé dans la rangée des km en italique.",
+    "PONT DE L'ARC / AIX EN PROVENCE : un seul km imprimé (21). Je l'ai rattaché à Aix, mais il pourrait correspondre à Pont de l'Arc. Les altitudes 147 m et 202 m voisines ne sont rattachées à aucun nom.",
+    "CAR N 96 - N 207 : les altitudes 319 m et 384 m sont proches. J'ai retenu 384 m. Le km 77,5 est rattaché à Manosque.",
+    "LA BRILLANE : le km 85 imprimé se trouve plutôt sous la cote isolée 340 m que sous ce nom. Km laissé à null.",
+    "CHÂTEAU ARNOUX : deux cotes voisines (480 m et 425 m). J'ai retenu 425 m, au pied du nom.",
+    "CAR N 85 - N 546 : trois cotes empilées (497 m, 477 m, 436 m), rattachement incertain. 477 m retenu.",
+    "BRÉZIERS : chiffre peu net (853 ou 852). La cote 781 m voisine n'est rattachée à aucun nom.",
+    "VALSERRES : trois cotes voisines (687 m, 739 m, 662 m). J'ai retenu 662 m, au pied du nom. Le rattachement du km 192,5 est probable mais pas certain."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "BAYONS",
+    "a": {
+     "label": "BAYONS",
+     "km": null,
+     "alt": 877,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "BATONS",
+    "b": {
+     "label": "BATONS",
+     "km": null,
+     "alt": 877,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "PONT DE L'ARC",
+    "a": 21,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "AIX EN PROVENCE",
+    "a": null,
+    "b": 21
+   },
+   {
+    "type": "km",
+    "label": "CAR N 96 - N 207",
+    "a": 77,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MANOSQUE",
+    "a": null,
+    "b": 77.5
+   },
+   {
+    "type": "altitude",
+    "label": "CAR N 85 - N 546",
+    "a": 497,
+    "b": 477
+   },
+   {
+    "type": "altitude",
+    "label": "SISTERON",
+    "a": 436,
+    "b": 482
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 24,
+   "manques": [
+    "La Brillanne",
+    "Carrefour N85-N93",
+    "Carrefour GC4-GC4",
+    "Pont sur la Durance"
+   ],
+   "enTrop": [
+    "LA BRILLANE",
+    "CAR N 85 - 93",
+    "CAR G C 4 - G C 4",
+    "PONT S/ LA DURANCE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Manosque",
+     "cure": 77,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Carrefour N85-N546",
+     "cure": 456,
+     "lu": 497
+    },
+    {
+     "label": "Sisteron",
+     "cure": 482,
+     "lu": 436
+    }
+   ]
+  },
+  {
+   "trouves": 23,
+   "manques": [
+    "La Brillanne",
+    "Carrefour N85-N93",
+    "Carrefour GC4-GC4",
+    "Bayons",
+    "Pont sur la Durance"
+   ],
+   "enTrop": [
+    "LA BRILLANE",
+    "CAR N 85 - 93",
+    "CAR G C 4 - G C 4",
+    "BATONS",
+    "PONT S/LA DURANCE"
+   ],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Carrefour N85-N546",
+     "cure": 456,
+     "lu": 477
+    }
+   ]
+  }
+ ]
+}
