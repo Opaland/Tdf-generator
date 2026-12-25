@@ -1,0 +1,110 @@
+{
+ "year": "1952",
+ "stage": "23",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.0554,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Vichy",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Paris",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution insuffisante : seuls « VICHY » (départ, à gauche) et « PARIS » (arrivée, à droite) sont lisibles. Une soixantaine de noms intermédiaires, imprimés verticalement le long du profil, sont illisibles. Ils ne sont pas transcrits pour ne rien inventer.",
+    "Vichy : l'altitude imprimée sous le nom est illisible. Le « 0 » visible appartient à la graduation de l'axe, pas à une indication propre au nom, d'où km = null.",
+    "Paris : l'altitude et le kilomètre d'arrivée sont illisibles. Une mention entre parenthèses sous le nom, peut-être « Parc des Princes », n'est pas déchiffrable avec certitude.",
+    "total_km : la graduation semble aller au-delà de 360 km, mais la longueur totale imprimée en fin d'axe est illisible.",
+    "Les altitudes et kilomètres de tous les points intermédiaires sont illisibles. Une image en plus haute résolution est nécessaire pour une transcription complète."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "VICHY",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PARIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution insuffisante : environ 60 noms verticaux sont imprimés entre VICHY et PARIS, mais aucun n'est lisible. Je ne les transcris pas pour ne rien inventer, et la méthode imposée (relevé des altitudes et des km, puis rattachement des noms à leurs colonnes) ne peut pas aller au-delà des deux extrémités.",
+    "VICHY : nom lisible et « 0 » imprimé sous la colonne de départ. L'altitude imprimée est illisible.",
+    "PARIS : nom lisible, ainsi qu'une mention entre parenthèses à droite (peut-être « PARC DES PRINCES »), illisible. Le km d'arrivée imprimé et l'altitude sont illisibles.",
+    "total_km : la longueur totale imprimée près de l'arrivée est illisible. Seules les graduations de l'échelle (0 à environ 360) se distinguent, et elles ne peuvent pas servir de km imprimé.",
+    "Bandeau inférieur : des noms de départements semblent imprimés (peut-être ALLIER, NIÈVRE, LOIRET, SEINE-ET-OISE, SEINE), mais leur lecture est trop incertaine pour les inclure.",
+    "Pour une transcription complète, fournir l'image en plus haute résolution (au moins trois à quatre fois plus grande) ou par segments recadrés."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 2,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "Vichy",
+    "a": null,
+    "b": 0
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 1,
+   "manques": [
+    "Paris (Parc des Princes)"
+   ],
+   "enTrop": [
+    "Paris"
+   ],
+   "kmDiff": [
+    {
+     "label": "Vichy",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Vichy",
+     "cure": 264,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 1,
+   "manques": [
+    "Paris (Parc des Princes)"
+   ],
+   "enTrop": [
+    "PARIS"
+   ],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Vichy",
+     "cure": 264,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}
