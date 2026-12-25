@@ -5588,7 +5588,7 @@ Sprint 44-C, cartes et réutilisation :
   d'éditions détaillées sur la période toujours écrit (une édition non
   détaillée n'est pas une absence), attribution IGN ; tests sur des cas
   synthétiques et les données réelles ; captures 1280 et 375 px.
-- [ ] 44.10 Carte cumulée de toutes les éditions (issue #772). Critères
+- [x] 44.10 (PR #909) Carte cumulée de toutes les éditions (issue #772). Critères
   (déclarés le 25/12, avant le code) : troisième couche « Lieux de passage »
   de `departements.html` — des points seulement, aucune ligne — sur la
   période réglable ; un point par case d'environ 6 km, teinté par le nombre
@@ -5598,7 +5598,7 @@ Sprint 44-C, cartes et réutilisation :
   chargé à la demande, ≤ 400 Ko, documenté ; tests synthétiques et données
   réelles ; captures 1280 et 375 px.
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
-- [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
+- [x] 44.12 (PR #910, #911) Premier au sommet des cols, source ouverte seulement (issue #780).
   Critères (déclarés le 25/12, avant le code) : la colonne « First cyclist to
   summit » de la liste des toits de la Wikipédia anglaise est relevée avec le
   reste du tableau ; un passage de `cols-history` ne reçoit
