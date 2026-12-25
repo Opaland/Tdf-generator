@@ -1,0 +1,688 @@
+{
+ "year": "1951",
+ "stage": "9",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4019,
+ "lectures": [
+  {
+   "total_km": 236,
+   "points": [
+    {
+     "label": "LIMOGES",
+     "km": 0,
+     "alt": 294,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE NOBLAT",
+     "km": 18,
+     "alt": 280,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAUVIAT",
+     "km": null,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGANEUF",
+     "km": null,
+     "alt": 536,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTARION",
+     "km": 58,
+     "alt": 453,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LIÈGE",
+     "km": null,
+     "alt": 455,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA POUGE",
+     "km": 68,
+     "alt": 621,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COURCELLE",
+     "km": 76,
+     "alt": 653,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FARGES",
+     "km": null,
+     "alt": 630,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUBUSSON",
+     "km": 87,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 141 - N 688",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LA VILLETELLE",
+     "km": 101,
+     "alt": 695,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MALLECHARD",
+     "km": null,
+     "alt": 710,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-BARD",
+     "km": null,
+     "alt": 683,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LITRADE",
+     "km": 115,
+     "alt": 723,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CHEVAL BLANC",
+     "km": null,
+     "alt": 728,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTAUMUR",
+     "km": 136,
+     "alt": 538,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GOUTELLE",
+     "km": 150,
+     "alt": 730,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BROMONT",
+     "km": null,
+     "alt": 765,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTGIBAUD",
+     "km": 159,
+     "alt": 672,
+     "kind": "ville"
+    },
+    {
+     "label": "St-PIERRE LE CHASTEL",
+     "km": null,
+     "alt": 677,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MASSAGETTES",
+     "km": 171,
+     "alt": 750,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROCHEFORT-MONTAGNE",
+     "km": null,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "ORCIVAL",
+     "km": 179,
+     "alt": 930,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARAQUETTE",
+     "km": null,
+     "alt": 843,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES 4 ROUTES",
+     "km": null,
+     "alt": 813,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA MORENO",
+     "km": 195,
+     "alt": 1065,
+     "kind": "col"
+    },
+    {
+     "label": "LA FONT DE L'ARBRE",
+     "km": null,
+     "alt": 885,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE CEYSSAT",
+     "km": 205,
+     "alt": 1078,
+     "kind": "col"
+    },
+    {
+     "label": "CEYSSAT",
+     "km": null,
+     "alt": 920,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR I.C. 52 - I.C. 52 E",
+     "km": 212,
+     "alt": 930,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR I.C. 52 E - N 141 B",
+     "km": null,
+     "alt": 916,
+     "kind": "autre"
+    },
+    {
+     "label": "COL DES GOULES",
+     "km": 223,
+     "alt": 997,
+     "kind": "col"
+    },
+    {
+     "label": "LA BARAQUE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE GRAND TOURNANT",
+     "km": null,
+     "alt": 700,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CLERMONT-FERRAND",
+     "km": 236,
+     "alt": 401,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SAUVIAT : des km imprimés (27 et 36,5) se trouvent de part et d'autre du nom, sans alignement net. Km laissé à null.",
+    "BOURGANEUF : le km imprimé 54 est décalé vers une cote sans nom (521). Rattachement incertain, km laissé à null.",
+    "PONTARION / LE LIÈGE : les cotes 453 et 455 sont serrées. L'attribution de chacune aux deux noms est incertaine.",
+    "LA POUGE : plusieurs cotes groupées (621, 612, …). Altitude 621 retenue sous réserve.",
+    "FARGES : la lecture du nom est incertaine (FARGES ou FARGUES).",
+    "CAR N 141 - N 688 : la cote se lit 377, ce qui est incohérent avec le profil, plus haut qu'Aubusson (430). Altitude laissée à null.",
+    "LA VILLETELLE : le dernier chiffre de l'altitude est peu lisible (695 ?).",
+    "LITRADE : la lecture du nom est incertaine, et le km 115 se trouve entre la cote 767 et ce nom.",
+    "ORCIVAL : la cote 1014 placée juste avant correspond peut-être à ce nom plutôt que 930.",
+    "CEYSSAT / CAR I.C. 52 - I.C. 52 E : le km 212 est placé entre les deux noms. Il est attribué au carrefour sous réserve.",
+    "LA BARAQUE : l'altitude est illisible.",
+    "Échelle : le dernier repère de l'échelle se lit 250, probablement 230. Cela n'affecte pas total_km (236 imprimé)."
+   ]
+  },
+  {
+   "total_km": 236,
+   "points": [
+    {
+     "label": "LIMOGES",
+     "km": 0,
+     "alt": 294,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE NOBLAT",
+     "km": 18,
+     "alt": 280,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAUVIAT",
+     "km": null,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGANEUF",
+     "km": null,
+     "alt": 536,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTARION",
+     "km": 58,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LIÈGE",
+     "km": null,
+     "alt": 455,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA POUGE",
+     "km": 68,
+     "alt": 621,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COURCELLE",
+     "km": 76,
+     "alt": 655,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FARGES",
+     "km": null,
+     "alt": 620,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUBUSSON",
+     "km": 87,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 141 - N 688",
+     "km": null,
+     "alt": 577,
+     "kind": "autre"
+    },
+    {
+     "label": "LA VILLETELLE",
+     "km": 101,
+     "alt": 690,
+     "kind": "ville"
+    },
+    {
+     "label": "MALLECHARD",
+     "km": null,
+     "alt": 710,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-BARD",
+     "km": null,
+     "alt": 683,
+     "kind": "ville"
+    },
+    {
+     "label": "LETRADE",
+     "km": 115,
+     "alt": 723,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CHEVAL BLANC",
+     "km": null,
+     "alt": 728,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTAUMUR",
+     "km": 136,
+     "alt": 530,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GOUTELLE",
+     "km": 150,
+     "alt": 750,
+     "kind": "ville"
+    },
+    {
+     "label": "BROMONT",
+     "km": null,
+     "alt": 765,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTGIBAUD",
+     "km": 159,
+     "alt": 672,
+     "kind": "ville"
+    },
+    {
+     "label": "St-PIERRE LE CHASTEL",
+     "km": null,
+     "alt": 677,
+     "kind": "ville"
+    },
+    {
+     "label": "MASSAGETTES",
+     "km": 171,
+     "alt": 750,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROCHEFORT MONTAGNE",
+     "km": null,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "ORCIVAL",
+     "km": null,
+     "alt": 830,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARAQUETTE",
+     "km": null,
+     "alt": 845,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES 4 ROUTES",
+     "km": null,
+     "alt": 813,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA MORENO",
+     "km": 195,
+     "alt": 1065,
+     "kind": "col"
+    },
+    {
+     "label": "LA FONT DE L'ARBRE",
+     "km": null,
+     "alt": 855,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE CEYSSAT",
+     "km": 205,
+     "alt": 1078,
+     "kind": "col"
+    },
+    {
+     "label": "CEYSSAT",
+     "km": 212,
+     "alt": 920,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. I.C. 52 - I.C. 52 E",
+     "km": null,
+     "alt": 930,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR. I.C. 52 E - N 141 B",
+     "km": null,
+     "alt": 916,
+     "kind": "autre"
+    },
+    {
+     "label": "COL DES GOULES",
+     "km": 223,
+     "alt": 997,
+     "kind": "col"
+    },
+    {
+     "label": "LA BARAQUE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE GRAND TOURNANT",
+     "km": null,
+     "alt": 700,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CLERMONT-FERRAND",
+     "km": 236,
+     "alt": 401,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PONTARION : altitude illisible (413 ou 513 ?).",
+    "LA BARAQUE : altitude illisible (790 probable mais incertain).",
+    "LE LIÈGE : orthographe incertaine (LE LÈGE / LE LIÈGE).",
+    "LETRADE : orthographe incertaine (LITRADE / LETRADE).",
+    "LA VILLETELLE : altitude peu nette (690 ou 609).",
+    "ROCHEFORT MONTAGNE : le km 179 imprimé semble aligné sur le sommet coté 1014 m plutôt que sur ce nom ; km laissé à null.",
+    "CEYSSAT : le km 212 pourrait se rattacher au carrefour coté 930 m plutôt qu'au village.",
+    "Les km imprimés 13, 27, 38,5, 54 et 96,5 ne sont rattachés à aucun nom lisible ; le point coté 1014 m (vers km 179) n'a pas de nom lisible."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 35,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LITRADE",
+    "a": {
+     "label": "LITRADE",
+     "km": 115,
+     "alt": 723,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LETRADE",
+    "b": {
+     "label": "LETRADE",
+     "km": 115,
+     "alt": 723,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "PONTARION",
+    "a": 453,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "CAR N 141 - N 688",
+    "a": null,
+    "b": 577
+   },
+   {
+    "type": "altitude",
+    "label": "LA GOUTELLE",
+    "a": 730,
+    "b": 750
+   },
+   {
+    "type": "km",
+    "label": "ORCIVAL",
+    "a": 179,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "ORCIVAL",
+    "a": 930,
+    "b": 830
+   },
+   {
+    "type": "altitude",
+    "label": "LA FONT DE L'ARBRE",
+    "a": 885,
+    "b": 855
+   },
+   {
+    "type": "km",
+    "label": "CEYSSAT",
+    "a": null,
+    "b": 212
+   },
+   {
+    "type": "km",
+    "label": "CAR I.C. 52 - I.C. 52 E",
+    "a": 212,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 30,
+   "manques": [
+    "Courcelles",
+    "Maleichard",
+    "Liétrade",
+    "Les Quatre Routes",
+    "Carrefour IC52-IC52E",
+    "Carrefour IC52E-N141B"
+   ],
+   "enTrop": [
+    "COURCELLE",
+    "MALLECHARD",
+    "LITRADE",
+    "LES 4 ROUTES",
+    "CAR I.C. 52 - I.C. 52 E",
+    "CAR I.C. 52 E - N 141 B"
+   ],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Bourganeuf",
+     "cure": 524,
+     "lu": 536
+    },
+    {
+     "label": "Le Liège",
+     "cure": 476,
+     "lu": 455
+    },
+    {
+     "label": "Carrefour N141-N688",
+     "cure": 577,
+     "lu": null
+    },
+    {
+     "label": "La Villetelle",
+     "cure": 654,
+     "lu": 695
+    },
+    {
+     "label": "La Goutelle",
+     "cure": 750,
+     "lu": 730
+    },
+    {
+     "label": "Massagettes",
+     "cure": 730,
+     "lu": 750
+    },
+    {
+     "label": "Orcival",
+     "cure": 880,
+     "lu": 930
+    },
+    {
+     "label": "La Font de l'Arbre",
+     "cure": 833,
+     "lu": 885
+    },
+    {
+     "label": "Ceyssat",
+     "cure": 820,
+     "lu": 920
+    },
+    {
+     "label": "La Baraque",
+     "cure": 796,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 30,
+   "manques": [
+    "Courcelles",
+    "Maleichard",
+    "Liétrade",
+    "Les Quatre Routes",
+    "Carrefour IC52-IC52E",
+    "Carrefour IC52E-N141B"
+   ],
+   "enTrop": [
+    "COURCELLE",
+    "MALLECHARD",
+    "LETRADE",
+    "LES 4 ROUTES",
+    "CAR. I.C. 52 - I.C. 52 E",
+    "CAR. I.C. 52 E - N 141 B"
+   ],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Bourganeuf",
+     "cure": 524,
+     "lu": 536
+    },
+    {
+     "label": "Pontarion",
+     "cure": 443,
+     "lu": null
+    },
+    {
+     "label": "Le Liège",
+     "cure": 476,
+     "lu": 455
+    },
+    {
+     "label": "La Villetelle",
+     "cure": 654,
+     "lu": 690
+    },
+    {
+     "label": "Massagettes",
+     "cure": 730,
+     "lu": 750
+    },
+    {
+     "label": "Orcival",
+     "cure": 880,
+     "lu": 830
+    },
+    {
+     "label": "La Font de l'Arbre",
+     "cure": 833,
+     "lu": 855
+    },
+    {
+     "label": "Ceyssat",
+     "cure": 820,
+     "lu": 920
+    },
+    {
+     "label": "La Baraque",
+     "cure": 796,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

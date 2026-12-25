@@ -1,0 +1,352 @@
+{
+ "year": "1951",
+ "stage": "12",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1465,
+ "lectures": [
+  {
+   "total_km": 185.5,
+   "points": [
+    {
+     "label": "AGEN",
+     "km": 0,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "LAPLUME",
+     "km": 12.5,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMONTJOIE",
+     "km": 17.5,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGARDES",
+     "km": 22.5,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "CONDOM",
+     "km": 36.5,
+     "alt": 81,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENCE-SUR-BAÏSE",
+     "km": 44.5,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "AMPEILS",
+     "km": 48.5,
+     "alt": 183,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEMBAT",
+     "km": 58.5,
+     "alt": 103,
+     "kind": "ville"
+    },
+    {
+     "label": "VIC-FEZENSAC",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "DEMU",
+     "km": 71.5,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "MANCIET",
+     "km": 83.5,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "NOGARO",
+     "km": 92.5,
+     "alt": 98,
+     "kind": "ville"
+    },
+    {
+     "label": "VERGOIGNAN",
+     "km": 106.5,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRE-SUR-L'ADOUR",
+     "km": 114.5,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 134-N 124",
+     "km": null,
+     "alt": 80,
+     "kind": "autre"
+    },
+    {
+     "label": "GRENADE",
+     "km": 128.5,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-SEVER",
+     "km": null,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTAUT",
+     "km": 147.5,
+     "alt": 114,
+     "kind": "ville"
+    },
+    {
+     "label": "MUGRON",
+     "km": 157.5,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTFORT",
+     "km": 166.5,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "HINX",
+     "km": 174.5,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "DAX",
+     "km": 185.5,
+     "alt": 12,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MARSEMBAT : lecture incertaine du nom (peut-être MARAMBAT). Un seul km (58,5) est imprimé sous le couple MARSEMBAT / VIC-FEZENSAC. Je l'ai attribué au nom le plus proche, mais il pourrait correspondre à VIC-FEZENSAC.",
+    "VIC-FEZENSAC : aucun km distinct imprimé sous ce nom ; le 58,5 voisin pourrait lui appartenir.",
+    "AIRE-SUR-L'ADOUR / CAR N 134-N 124 : un seul km (114,5) est imprimé pour les deux noms. Je l'ai attribué au nom le plus proche (AIRE-SUR-L'ADOUR).",
+    "AMPEILS : lecture du nom incertaine (petits caractères).",
+    "ST-SEVER : aucun km imprimé sous ce nom."
+   ]
+  },
+  {
+   "total_km": 185.5,
+   "points": [
+    {
+     "label": "AGEN",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "LAPLUME",
+     "km": 12.5,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMONTJOIE",
+     "km": 17.5,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGARDES",
+     "km": 22.5,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "CONDOM",
+     "km": 36.5,
+     "alt": 81,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENCE-SUR-BAÏSE",
+     "km": 44.5,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "AMPEILS",
+     "km": 48.5,
+     "alt": 183,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEMBAT",
+     "km": 58.5,
+     "alt": 103,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VIC-FEZENSAC",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "DÉMU",
+     "km": 71.5,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "MANCIET",
+     "km": 83.5,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "NOGARO",
+     "km": 92.5,
+     "alt": 98,
+     "kind": "ville"
+    },
+    {
+     "label": "VERGOIGNAN",
+     "km": 106.5,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRE-SUR-L'ADOUR",
+     "km": 114.5,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 134-N 124",
+     "km": null,
+     "alt": 80,
+     "kind": "autre"
+    },
+    {
+     "label": "GRENADE",
+     "km": 128.5,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-SEVER",
+     "km": null,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTAUT",
+     "km": 147.5,
+     "alt": 114,
+     "kind": "ville"
+    },
+    {
+     "label": "MUGRON",
+     "km": 157.5,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTFORT",
+     "km": 166.5,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "HINX",
+     "km": 174.5,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "DAX",
+     "km": 185.5,
+     "alt": 12,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "AGEN : seul le 0 de l'échelle figure sous le départ, aucun km imprimé dans la rangée des km d'étape, donc km laissé à null",
+    "MARSEMBAT / VIC-FEZENSAC : un seul km imprimé (58,5) pour ces deux noms très proches ; rattaché à MARSEMBAT d'après sa position, VIC-FEZENSAC laissé à null",
+    "AIRE-SUR-L'ADOUR : la décimale du km 114 est peu lisible ; 114,5 retenu par analogie avec les autres km",
+    "CAR N 134-N 124 : aucun km imprimé distinct (le 114 est rattaché à AIRE-SUR-L'ADOUR)",
+    "ST-SEVER : aucun km imprimé sous ce nom"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 22,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "AGEN",
+    "a": 0,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 22,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Carrefour N134-N124",
+     "cure": 114,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Hinx",
+     "cure": 50,
+     "lu": 30
+    }
+   ]
+  },
+  {
+   "trouves": 22,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Agen",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Carrefour N134-N124",
+     "cure": 114,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Hinx",
+     "cure": 50,
+     "lu": 30
+    }
+   ]
+  }
+ ]
+}

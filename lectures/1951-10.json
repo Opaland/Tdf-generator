@@ -1,0 +1,694 @@
+{
+ "year": "1951",
+ "stage": "10",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2737,
+ "lectures": [
+  {
+   "total_km": 216,
+   "points": [
+    {
+     "label": "CLERMONT-FERRAND",
+     "km": null,
+     "alt": 401,
+     "kind": "ville"
+    },
+    {
+     "label": "CEYRAT",
+     "km": 4,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "THEIX",
+     "km": null,
+     "alt": 800,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA VENTOUSE",
+     "km": 18,
+     "alt": 980,
+     "kind": "col"
+    },
+    {
+     "label": "ATTICHS-N.495",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "VARENNES",
+     "km": null,
+     "alt": 883,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAMBON",
+     "km": 36,
+     "alt": 839,
+     "kind": "ville"
+    },
+    {
+     "label": "BRESSOUBLEILLE",
+     "km": null,
+     "alt": 1058,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE DYANE",
+     "km": 47,
+     "alt": 1390,
+     "kind": "col"
+    },
+    {
+     "label": "LE GRAND SARBIER",
+     "km": null,
+     "alt": 1236,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONT-DORE",
+     "km": 54,
+     "alt": 1050,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOURBOULE",
+     "km": 61,
+     "alt": 852,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE-VENDEIX",
+     "km": 66,
+     "alt": 1149,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA TOUR D'AUVERGNE",
+     "km": null,
+     "alt": 1009,
+     "kind": "ville"
+    },
+    {
+     "label": "CASCADE DU PONT DE PIERRE",
+     "km": 76,
+     "alt": 870,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAGNOLS",
+     "km": 82,
+     "alt": 890,
+     "kind": "ville"
+    },
+    {
+     "label": "ROZIER",
+     "km": null,
+     "alt": 870,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CROS",
+     "km": null,
+     "alt": 783,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE PIAGE",
+     "km": 94,
+     "alt": 605,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORT-LES-ORGUES",
+     "km": 101,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANTERY",
+     "km": null,
+     "alt": 460,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PUY DE BORT",
+     "km": null,
+     "alt": 812,
+     "kind": "côte"
+    },
+    {
+     "label": "SOMMET",
+     "km": 108,
+     "alt": 840,
+     "kind": "autre"
+    },
+    {
+     "label": "C N 679 - D 82",
+     "km": null,
+     "alt": 643,
+     "kind": "autre"
+    },
+    {
+     "label": "LA SERRE",
+     "km": 133,
+     "alt": 680,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-ANGEL",
+     "km": null,
+     "alt": 703,
+     "kind": "ville"
+    },
+    {
+     "label": "C IC 47 - N 89",
+     "km": null,
+     "alt": 603,
+     "kind": "autre"
+    },
+    {
+     "label": "C GC 36 - N 89",
+     "km": 146,
+     "alt": 630,
+     "kind": "autre"
+    },
+    {
+     "label": "EGLETONS",
+     "km": 151.5,
+     "alt": 650,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSIERS",
+     "km": null,
+     "alt": 577,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA BITARELLE",
+     "km": 177,
+     "alt": 453,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TULLE",
+     "km": 187,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "MALLEMORT",
+     "km": null,
+     "alt": 152,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIVE",
+     "km": 216,
+     "alt": 142,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CLERMONT-FERRAND : aucun km imprimé sous le nom (seul le 0 de l'échelle figure), donc km mis à null.",
+    "ATTICHS-N.495 : lecture incertaine du libellé (texte vertical très petit) ; aucune altitude lisible.",
+    "CHAMBON : le km 36 est imprimé sous le groupe ATTICHS / VARENNES / CHAMBON. Son attribution à CHAMBON plutôt qu'à VARENNES est incertaine.",
+    "BRESSOUBLEILLE : orthographe du libellé incertaine (texte vertical peu net).",
+    "COL DE DYANE : altitude lue 1390, mais le chiffre est peu net (1290 ou 1390).",
+    "LE GRAND SARBIER : libellé et altitude (1236) peu lisibles.",
+    "LA ROCHE-VENDEIX : libellé imprimé sur deux lignes ('LA ROCHE' / 'VENDEIX'). L'altitude 1149 est retenue ; une cote 1095 précède ce libellé.",
+    "LA TOUR D'AUVERGNE / CASCADE DU PONT DE PIERRE : le km 76 est imprimé sous ce groupe. Son attribution à la Cascade plutôt qu'à La Tour d'Auvergne est incertaine.",
+    "LE PIAGE : lecture possible 'LE PLAGE'. Le km imprimé lu 94 (noté '94'') est peu net.",
+    "CHANTERY : libellé et altitude (460) peu lisibles.",
+    "SOMMET : km 108 attribué au sommet (840 m), mais il pourrait se rapporter au PUY DE BORT (812 m).",
+    "C IC 47 - N 89 / C GC 36 - N 89 : libellés de carrefours peu lisibles. Le km 146 est attribué au second carrefour sans certitude.",
+    "TULLE : le km imprimé est lu '187', mais il pourrait se lire '181'.",
+    "Cotes imprimées sans nom, non transcrites comme points : 1095, 1131, 630 (après ST-ANGEL), 596, 537, 438, 424, 334."
+   ]
+  },
+  {
+   "total_km": 216,
+   "points": [
+    {
+     "label": "CLERMONT-FERRAND",
+     "km": 0,
+     "alt": 401,
+     "kind": "ville"
+    },
+    {
+     "label": "CEYRAT",
+     "km": 4,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "THEIX",
+     "km": null,
+     "alt": 800,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA VENTOUSE",
+     "km": 18,
+     "alt": 980,
+     "kind": "col"
+    },
+    {
+     "label": "ATTICKS-N.89",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "VARENNES",
+     "km": 36,
+     "alt": 853,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAMBON",
+     "km": null,
+     "alt": 835,
+     "kind": "ville"
+    },
+    {
+     "label": "BRESSOUBLEILLE",
+     "km": null,
+     "alt": 1058,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE DYANE",
+     "km": 47,
+     "alt": 1390,
+     "kind": "col"
+    },
+    {
+     "label": "LE GRAND SARBIER",
+     "km": null,
+     "alt": 1236,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONT-DORE",
+     "km": 54,
+     "alt": 1050,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOURBOULE",
+     "km": 61,
+     "alt": 852,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE VENDEIX",
+     "km": 66,
+     "alt": 1149,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA TOUR D'AUVERGNE",
+     "km": null,
+     "alt": 1009,
+     "kind": "ville"
+    },
+    {
+     "label": "CASCADE DU PONT DE PIERRE",
+     "km": 76,
+     "alt": 870,
+     "kind": "autre"
+    },
+    {
+     "label": "BAGNOLS",
+     "km": 82,
+     "alt": 890,
+     "kind": "ville"
+    },
+    {
+     "label": "ROZIER",
+     "km": null,
+     "alt": 870,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CROS",
+     "km": null,
+     "alt": 783,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PLAGE",
+     "km": 94,
+     "alt": 605,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORT LES ORGUES",
+     "km": 101,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANTERY",
+     "km": null,
+     "alt": 460,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PUY DE BORT",
+     "km": null,
+     "alt": 812,
+     "kind": "côte"
+    },
+    {
+     "label": "SOMMET",
+     "km": 108,
+     "alt": 840,
+     "kind": "autre"
+    },
+    {
+     "label": "C N 679 - D 82",
+     "km": null,
+     "alt": 643,
+     "kind": "autre"
+    },
+    {
+     "label": "LA SERRE",
+     "km": 133,
+     "alt": 680,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-ANGEL",
+     "km": null,
+     "alt": 703,
+     "kind": "ville"
+    },
+    {
+     "label": "C I C 47 - N 89",
+     "km": 146,
+     "alt": 603,
+     "kind": "autre"
+    },
+    {
+     "label": "C G C 36 - N 89",
+     "km": null,
+     "alt": 630,
+     "kind": "autre"
+    },
+    {
+     "label": "EGLETONS",
+     "km": 151.5,
+     "alt": 650,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSIERS",
+     "km": null,
+     "alt": 577,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BITARELLE",
+     "km": 177,
+     "alt": 453,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TULLE",
+     "km": 181,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "MALLEMORT",
+     "km": null,
+     "alt": 158,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIVE",
+     "km": 216,
+     "alt": 142,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ATTICKS-N.89 : libellé très peu lisible (probablement une bifurcation avec la N 89), altitude non identifiable avec certitude",
+    "CHAMBON : altitude lue 835, le dernier chiffre est incertain",
+    "BRESSOUBLEILLE : orthographe du nom incertaine (impression floue)",
+    "COL DE DYANE : lecture DYANE/OYANE/DIANE incertaine",
+    "LE GRAND SARBIER : orthographe incertaine (SARBIER ou BARBIER)",
+    "LA ROCHE VENDEIX : traité comme un seul nom. L'altitude 1092 qui précède et l'altitude 1131 qui suit semblent sans nom ; il est possible que 1092 corresponde à LA ROCHE et 1149 à VENDEIX",
+    "LA TOUR D'AUVERGNE : rattachement de l'altitude 1009 (et non 1131) incertain",
+    "LE PLAGE : lecture LE/LA incertaine",
+    "BORT LES ORGUES : la première lettre semble imprimée comme un S, mais BORT est évident",
+    "PUY DE BORT / SOMMET : le km 108 est placé entre les deux noms ; il a été rattaché au SOMMET (840 m, point culminant)",
+    "C G C 36 - N 89 : sigle peu lisible",
+    "EGLETONS : le km 151,5 est légèrement décalé par rapport au nom ; rattachement incertain",
+    "TULLE : le km 181 est rattaché à Tulle, mais l'alignement du km avec le nom est imparfait",
+    "Altitudes imprimées sans nom (non listées) : 630 après ST-ANGEL, 596 après ROSIERS, 537 avant LA BITARELLE, 438 (km 193) / 424 / 334 entre TULLE et MALLEMORT"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 30,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ATTICHS-N.495",
+    "a": {
+     "label": "ATTICHS-N.495",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LE PIAGE",
+    "a": {
+     "label": "LE PIAGE",
+     "km": 94,
+     "alt": 605,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "C IC 47 - N 89",
+    "a": {
+     "label": "C IC 47 - N 89",
+     "km": null,
+     "alt": 603,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "C GC 36 - N 89",
+    "a": {
+     "label": "C GC 36 - N 89",
+     "km": 146,
+     "alt": 630,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "ATTICKS-N.89",
+    "b": {
+     "label": "ATTICKS-N.89",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LE PLAGE",
+    "b": {
+     "label": "LE PLAGE",
+     "km": 94,
+     "alt": 605,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "C I C 47 - N 89",
+    "b": {
+     "label": "C I C 47 - N 89",
+     "km": 146,
+     "alt": 603,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "C G C 36 - N 89",
+    "b": {
+     "label": "C G C 36 - N 89",
+     "km": null,
+     "alt": 630,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "CLERMONT-FERRAND",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "VARENNES",
+    "a": null,
+    "b": 36
+   },
+   {
+    "type": "altitude",
+    "label": "VARENNES",
+    "a": 883,
+    "b": 853
+   },
+   {
+    "type": "km",
+    "label": "CHAMBON",
+    "a": 36,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "TULLE",
+    "a": 187,
+    "b": 181
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 26,
+   "manques": [
+    "Bifurcation CK5-N495",
+    "Bressouilleile",
+    "Le Grand Barbier",
+    "Le Péage",
+    "Sommet du Puy de Bort",
+    "Carrefour N679-D82",
+    "Carrefour IC47-N89",
+    "Carrefour GC36-N89"
+   ],
+   "enTrop": [
+    "ATTICHS-N.495",
+    "BRESSOUBLEILLE",
+    "LE GRAND SARBIER",
+    "LE PIAGE",
+    "SOMMET",
+    "C N 679 - D 82",
+    "C IC 47 - N 89",
+    "C GC 36 - N 89"
+   ],
+   "kmDiff": [
+    {
+     "label": "Clermont-Ferrand",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Ceyrat",
+     "cure": 480,
+     "lu": 460
+    },
+    {
+     "label": "Chambon",
+     "cure": 889,
+     "lu": 839
+    },
+    {
+     "label": "Chantery",
+     "cure": 660,
+     "lu": 460
+    },
+    {
+     "label": "Saint-Angel",
+     "cure": 630,
+     "lu": 703
+    },
+    {
+     "label": "Rosiers",
+     "cure": 596,
+     "lu": 577
+    }
+   ]
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "Bifurcation CK5-N495",
+    "Bressouilleile",
+    "Le Grand Barbier",
+    "Le Péage",
+    "Sommet du Puy de Bort",
+    "Carrefour N679-D82",
+    "Carrefour IC47-N89",
+    "Carrefour GC36-N89"
+   ],
+   "enTrop": [
+    "ATTICKS-N.89",
+    "BRESSOUBLEILLE",
+    "LE GRAND SARBIER",
+    "LE PLAGE",
+    "SOMMET",
+    "C N 679 - D 82",
+    "C I C 47 - N 89",
+    "C G C 36 - N 89"
+   ],
+   "kmDiff": [
+    {
+     "label": "Tulle",
+     "cure": 187,
+     "lu": 181
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Ceyrat",
+     "cure": 480,
+     "lu": 460
+    },
+    {
+     "label": "Varennes",
+     "cure": 885,
+     "lu": 853
+    },
+    {
+     "label": "Chambon",
+     "cure": 889,
+     "lu": 835
+    },
+    {
+     "label": "Chantery",
+     "cure": 660,
+     "lu": 460
+    },
+    {
+     "label": "Saint-Angel",
+     "cure": 630,
+     "lu": 703
+    },
+    {
+     "label": "Rosiers",
+     "cure": 596,
+     "lu": 577
+    }
+   ]
+  }
+ ]
+}

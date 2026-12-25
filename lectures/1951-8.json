@@ -1,0 +1,432 @@
+{
+ "year": "1951",
+ "stage": "8",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2461,
+ "lectures": [
+  {
+   "total_km": 241,
+   "points": [
+    {
+     "label": "ANGERS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PONTS DE CÉ",
+     "km": 5,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "BRISSAC",
+     "km": 12,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUÉ LA FONTAINE",
+     "km": 36,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTREUIL-BELLAY",
+     "km": null,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MOTTE BOURBON",
+     "km": 54,
+     "alt": 44,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOUDUN",
+     "km": 75,
+     "alt": 88,
+     "kind": "ville"
+    },
+    {
+     "label": "MIREBEAU",
+     "km": 105.5,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "POITIERS",
+     "km": 125,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "MIGNALOUX-BEAUVOIR",
+     "km": 132,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 147 - G C 1",
+     "km": null,
+     "alt": 134,
+     "kind": "autre"
+    },
+    {
+     "label": "L'HOMMAIZÉ",
+     "km": 154.5,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 147 - G C 13",
+     "km": null,
+     "alt": 141,
+     "kind": "autre"
+    },
+    {
+     "label": "LUSSAC-LES-CHÂTEAUX",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULISMES",
+     "km": 178,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "BEL AIR",
+     "km": 185,
+     "alt": 220,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-BONNET DE BELLAC",
+     "km": null,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 147 - N 151",
+     "km": 198,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "BELLAC",
+     "km": 203,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMBORET-MEUQUY",
+     "km": 215.5,
+     "alt": 271,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIMOGES",
+     "km": 241,
+     "alt": 294,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Kilomètres 118,5 et 235 : ils sont imprimés sous le profil sans nom correspondant visible. Ils n'ont été attribués à aucun point.",
+    "L'HOMMAIZÉ / CAR N 147 - G C 13 : le km 154,5 est imprimé entre ces deux noms. Son attribution à L'Hommaizé est incertaine.",
+    "POITIERS / MIGNALOUX-BEAUVOIR : l'attribution des km 125 et 132 repose sur la position des textes. Elle est probable mais pas certaine.",
+    "CAR N 147 - N 151 : les altitudes voisines (236, 183) sont mal alignées avec le libellé. Altitude laissée à null.",
+    "BELLAC : l'altitude se lit 242 ou 262. 242 a été retenu, avec une lecture incertaine.",
+    "BRISSAC : l'altitude 65 est imprimée juste à côté. 39 a été retenu comme altitude de la localité.",
+    "Les altitudes sans nom (65, 37, 69, 38, 67, 117, 90, 93, 120, 99, 128, 131, 126, 153, 186, 197, 227, 236, 183, 170, 265, 320, 395, 323?, 282?) n'ont pas été transcrites comme points, faute de nom imprimé. Les deux altitudes proches de Limoges (323, 282) sont peu lisibles."
+   ]
+  },
+  {
+   "total_km": 241,
+   "points": [
+    {
+     "label": "ANGERS",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PONTS DE CÉ",
+     "km": 5,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "BRISSAC",
+     "km": 12,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUÉ LA FONTAINE",
+     "km": 36,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTREUIL-BELLAY",
+     "km": null,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MOTTE BOURBON",
+     "km": 54,
+     "alt": 44,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOUDUN",
+     "km": 75,
+     "alt": 88,
+     "kind": "ville"
+    },
+    {
+     "label": "MIREBEAU",
+     "km": 105.5,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "POITIERS",
+     "km": 125,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "MIGNALOUX-BEAUVOIR",
+     "km": 132,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "CARr N147 - GC1",
+     "km": null,
+     "alt": 134,
+     "kind": "autre"
+    },
+    {
+     "label": "L'HOMMAIZE",
+     "km": null,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "CARr N147 - GC13",
+     "km": 154.5,
+     "alt": 141,
+     "kind": "autre"
+    },
+    {
+     "label": "LUSSAC-LES CHÂTEAUX",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULISMES",
+     "km": 172,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "BEL AIR",
+     "km": 185,
+     "alt": 220,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ST-BONNET DE BELLAC",
+     "km": null,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "CARr N147 - N151",
+     "km": 198,
+     "alt": 183,
+     "kind": "autre"
+    },
+    {
+     "label": "BELLAC",
+     "km": 203.5,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMBORET-MEUQUY",
+     "km": 215.5,
+     "alt": 271,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMOGES",
+     "km": 241,
+     "alt": 294,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ANGERS : aucun km n'est imprimé sous le nom (seul le 0 de l'échelle), donc km laissé à null.",
+    "BRISSAC : deux altitudes sont proches (65 m et 39 m). 39 m est retenu comme celle accolée au nom. Le rattachement du km 12 se fait par proximité, il est un peu décalé par rapport au nom.",
+    "km 118,5 imprimé : aucun nom ne figure au-dessus (seule l'altitude 131 m, sans nom). Il n'est rattaché à aucun point.",
+    "L'HOMMAIZE / CARr N147 - GC13 : le km 154,5 est rattaché au carrefour, la colonne la plus proche. Il pourrait concerner L'Hommaize.",
+    "CHAMBORET-MEUQUY : lecture du second élément du nom incertaine (impression peu nette).",
+    "km 235,5 imprimé : il correspond au point haut (395 m), qui ne porte pas de nom. Il n'est rattaché à aucun point.",
+    "LIMOGES : plusieurs petites altitudes sont serrées près de l'arrivée (395 m, puis environ 323 m et 294 m). 294 m est retenu, avec une lecture incertaine."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 19,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAR N 147 - G C 1",
+    "a": {
+     "label": "CAR N 147 - G C 1",
+     "km": null,
+     "alt": 134,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CAR N 147 - G C 13",
+    "a": {
+     "label": "CAR N 147 - G C 13",
+     "km": null,
+     "alt": 141,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CARr N147 - GC1",
+    "b": {
+     "label": "CARr N147 - GC1",
+     "km": null,
+     "alt": 134,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CARr N147 - GC13",
+    "b": {
+     "label": "CARr N147 - GC13",
+     "km": 154.5,
+     "alt": 141,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "L'HOMMAIZÉ",
+    "a": 154.5,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MOULISMES",
+    "a": 178,
+    "b": 172
+   },
+   {
+    "type": "altitude",
+    "label": "CAR N 147 - N 151",
+    "a": null,
+    "b": 183
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 17,
+   "manques": [
+    "Carrefour N147-GC1",
+    "Lhommaizé",
+    "Carrefour N147-GC13",
+    "Chamboret"
+   ],
+   "enTrop": [
+    "CAR N 147 - G C 1",
+    "L'HOMMAIZÉ",
+    "CAR N 147 - G C 13",
+    "CHAMBORET-MEUQUY"
+   ],
+   "kmDiff": [
+    {
+     "label": "Angers",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Moulismes",
+     "cure": 172,
+     "lu": 178
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Brissac",
+     "cure": 59,
+     "lu": 39
+    },
+    {
+     "label": "Montreuil-Bellay",
+     "cure": 54,
+     "lu": 34
+    },
+    {
+     "label": "Carrefour N147-N151",
+     "cure": 256,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 19,
+   "manques": [
+    "Lhommaizé",
+    "Chamboret"
+   ],
+   "enTrop": [
+    "L'HOMMAIZE",
+    "CHAMBORET-MEUQUY"
+   ],
+   "kmDiff": [
+    {
+     "label": "Angers",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Brissac",
+     "cure": 59,
+     "lu": 39
+    },
+    {
+     "label": "Montreuil-Bellay",
+     "cure": 54,
+     "lu": 34
+    },
+    {
+     "label": "Carrefour N147-N151",
+     "cure": 256,
+     "lu": 183
+    }
+   ]
+  }
+ ]
+}
