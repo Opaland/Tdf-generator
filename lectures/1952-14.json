@@ -1,0 +1,436 @@
+{
+ "year": "1952",
+ "stage": "14",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2578,
+ "lectures": [
+  {
+   "total_km": 178,
+   "points": [
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": null,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGNANE",
+     "km": 8,
+     "alt": 237,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-CANNAT",
+     "km": 15,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMBESC",
+     "km": null,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZAN",
+     "km": 27,
+     "alt": 183,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT-ROYAL",
+     "km": null,
+     "alt": 157,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MALEMORT",
+     "km": 33,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LOGIS NEUF",
+     "km": 38,
+     "alt": 115,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA CANEBIÈRE",
+     "km": 47,
+     "alt": 81,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAVAILLON",
+     "km": 51,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ISLE-SUR-SORGUE",
+     "km": 61,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "PERNES-LES-FONTAINES",
+     "km": 72,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": 78,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉDOIN",
+     "km": 93,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "St-ESTÈVE",
+     "km": null,
+     "alt": 548,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mon CANTONNIER",
+     "km": null,
+     "alt": 961,
+     "kind": "autre"
+    },
+    {
+     "label": "CHALET",
+     "km": null,
+     "alt": 1415,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mt VENTOUX",
+     "km": 115,
+     "alt": 1912,
+     "kind": "col"
+    },
+    {
+     "label": "Mon Fre DES RAMAYETTES",
+     "km": null,
+     "alt": 916,
+     "kind": "autre"
+    },
+    {
+     "label": "MALAUCÈNE",
+     "km": 136,
+     "alt": 326,
+     "kind": "ville"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": 154,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTEUX",
+     "km": 159,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTRAIGUES",
+     "km": 166,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTET",
+     "km": 173,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "AVIGNON",
+     "km": 178,
+     "alt": 24,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "AIX-EN-PROVENCE : aucun km en italique n'est imprimé sous le nom. Le seul « 0 » visible appartient à l'échelle, d'où km = null.",
+    "LAMBESC : aucun km imprimé sous le nom. L'altitude 230 est retenue parmi les cotes voisines 183, 230 et 193, qui sont serrées.",
+    "CAZAN : l'altitude est ambiguë entre 260 (sommet juste avant) et 183 (cote placée sous le nom). 183 est retenu.",
+    "PONT-ROYAL / MALEMORT : un seul km imprimé (33) se trouve entre les deux noms. Il est attribué à MALEMORT, placé juste au-dessus. Aucune altitude n'est lisiblement associée à MALEMORT. La cote 112 voisine n'a pas de nom.",
+    "Mon CANTONNIER : l'abréviation imprimée est peu lisible (M^on CANTON^ier ?).",
+    "Mon Fre DES RAMAYETTES : l'altitude est peu lisible (916 ou 914), avec une cote 1526 proche sans nom.",
+    "MALAUCÈNE : le nom est encadré par deux cotes (326 et 404). 326 est retenu, car il correspond au point bas au km 136.",
+    "Mt VENTOUX : le type « col » est approximatif, car il s'agit d'un sommet."
+   ]
+  },
+  {
+   "total_km": 178,
+   "points": [
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": null,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGNANE",
+     "km": 8,
+     "alt": 237,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-CANNAT",
+     "km": 15,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMBESC",
+     "km": null,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZAN",
+     "km": 27,
+     "alt": 260,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT-ROYAL",
+     "km": null,
+     "alt": 157,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MALEMORT",
+     "km": 33,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LOGIS NEUF",
+     "km": 38,
+     "alt": 115,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA CANEBIÈRE",
+     "km": 47,
+     "alt": 81,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAVAILLON",
+     "km": 51,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ISLE-SUR-SORGUE",
+     "km": 61,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "PERNES-LES-FONTAINES",
+     "km": 72,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": 78,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "BEDOIN",
+     "km": 93,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "St-ESTÈVE",
+     "km": null,
+     "alt": 548,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mon CANTONnier",
+     "km": null,
+     "alt": 961,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHALET",
+     "km": null,
+     "alt": 1415,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Mt VENTOUX",
+     "km": 115,
+     "alt": 1912,
+     "kind": "col"
+    },
+    {
+     "label": "Mon Fre DES RAMAYETTES",
+     "km": null,
+     "alt": 916,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MALAUCÈNE",
+     "km": 136,
+     "alt": 326,
+     "kind": "ville"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": 154,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTEUX",
+     "km": 159,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTRAIGUES",
+     "km": 166,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTET",
+     "km": 173,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "AVIGNON",
+     "km": 178,
+     "alt": 24,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "AIX-EN-PROVENCE : aucun km de type « Xk » n'est imprimé sous le nom. Seul le « 0 » de l'échelle graduée figure à cet endroit, d'où la valeur null (le départ correspond évidemment au km 0).",
+    "PONT-ROYAL / MALEMORT : le « 33k » se trouve entre les deux noms. Je l'ai rattaché à MALEMORT, qui est le plus proche. MALEMORT ne semble avoir aucune altitude imprimée.",
+    "LE LOGIS NEUF : deux altitudes (112 et 115) sont imprimées côte à côte, et le « 38k » tombe entre elles. J'ai retenu 115, qui précède directement le nom. 112 pourrait correspondre à un point non nommé, probablement le pont sur la Durance.",
+    "LA CANEBIÈRE : le « 47k » est légèrement décalé à gauche du nom. Le rattachement est probable mais pas certain.",
+    "MALAUCÈNE : deux altitudes (326 et 404) encadrent le nom. J'ai retenu 326, au creux de la descente. 404 semble correspondre à la petite bosse qui suit, sans nom imprimé.",
+    "CHALET et Mon CANTONnier : les noms sont imprimés en abrégé (exposants « ier », « on », « re »). Je les ai transcrits tels quels, sans les développer.",
+    "Les altitudes imprimées sans nom (320, 232, 183, 193, 183, 112, 63, 57, 65, 54, 87, 201, 283, 1526, 705, 404) ne figurent pas dans la liste, car seuls les noms étaient demandés."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "St-CANNAT",
+    "a": 232,
+    "b": 270
+   },
+   {
+    "type": "altitude",
+    "label": "CAZAN",
+    "a": 183,
+    "b": 260
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 18,
+   "manques": [
+    "Mallemort",
+    "L'Isle-sur-la-Sorgue",
+    "Maison cantonnière (Ventoux)",
+    "Chalet-Reynard",
+    "Mont Ventoux",
+    "Maison forestière des Ramayettes",
+    "Entraigues-sur-la-Sorgue"
+   ],
+   "enTrop": [
+    "MALEMORT",
+    "L'ISLE-SUR-SORGUE",
+    "Mon CANTONNIER",
+    "CHALET",
+    "Mt VENTOUX",
+    "Mon Fre DES RAMAYETTES",
+    "ENTRAIGUES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Aix-en-Provence",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Lignane",
+     "cure": 257,
+     "lu": 237
+    }
+   ]
+  },
+  {
+   "trouves": 18,
+   "manques": [
+    "Mallemort",
+    "L'Isle-sur-la-Sorgue",
+    "Maison cantonnière (Ventoux)",
+    "Chalet-Reynard",
+    "Mont Ventoux",
+    "Maison forestière des Ramayettes",
+    "Entraigues-sur-la-Sorgue"
+   ],
+   "enTrop": [
+    "MALEMORT",
+    "L'ISLE-SUR-SORGUE",
+    "Mon CANTONnier",
+    "CHALET",
+    "Mt VENTOUX",
+    "Mon Fre DES RAMAYETTES",
+    "ENTRAIGUES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Aix-en-Provence",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Lignane",
+     "cure": 257,
+     "lu": 237
+    },
+    {
+     "label": "Saint-Cannat",
+     "cure": 232,
+     "lu": 270
+    },
+    {
+     "label": "Cazan",
+     "cure": 185,
+     "lu": 260
+    }
+   ]
+  }
+ ]
+}
