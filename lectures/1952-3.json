@@ -1,0 +1,697 @@
+{
+ "year": "1952",
+ "stage": "3",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.5197,
+ "lectures": [
+  {
+   "total_km": 189,
+   "points": [
+    {
+     "label": "LE MANS",
+     "km": 0,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SAZOGE",
+     "km": 9,
+     "alt": 85,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-JEAN D'ASSÉ",
+     "km": 15,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARCEAU",
+     "km": 19,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMONT-s-SARTHE",
+     "km": 24,
+     "alt": 81,
+     "kind": "ville"
+    },
+    {
+     "label": "JUILLÉ",
+     "km": 26,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "PIACÉ",
+     "km": 28,
+     "alt": 109,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HUTTE",
+     "km": 33,
+     "alt": 94,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FYÉ",
+     "km": 36,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONT D'OISSEAU",
+     "km": 38,
+     "alt": 124,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BÉTHON",
+     "km": 41,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "ARÇONNAY",
+     "km": 43,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "ALENÇON",
+     "km": 48,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "VALFRAMBERT",
+     "km": 51,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FORGES",
+     "km": 55,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PERRON",
+     "km": 59,
+     "alt": 167,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SÉES",
+     "km": 68,
+     "alt": 193,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAILLOUÉ",
+     "km": 74,
+     "alt": 204,
+     "kind": "ville"
+    },
+    {
+     "label": "MARMOUILLÉ",
+     "km": 76,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "NONANT-LE-PIN",
+     "km": null,
+     "alt": 206,
+     "kind": "ville"
+    },
+    {
+     "label": "GACÉ",
+     "km": 92,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "St-ÉVROULT DE MONTFORT",
+     "km": 95,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "MONNAI",
+     "km": 106,
+     "alt": 243,
+     "kind": "ville"
+    },
+    {
+     "label": "BROGLIE",
+     "km": 123,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAY",
+     "km": 134,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "MALBROUCK",
+     "km": 143,
+     "alt": 142,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIONNE",
+     "km": 149,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARTIN DU P.",
+     "km": 152,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "BOSROBERT",
+     "km": 154,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGTHÉROULDE",
+     "km": 166,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MAISON BRÛLÉE",
+     "km": 173,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MOULINEAUX",
+     "km": 175,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GRD-COURONNE",
+     "km": 178,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "PETIT-COURONNE",
+     "km": 182,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "GRD QUEVILLY",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": 189,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE MANS : km 0 lu sur l'origine de l'échelle, aucun km imprimé dans la ligne des kilomètres ; un second chiffre d'altitude (40) figure aussi près du départ sans nom associé",
+    "BEAUMONT-s-SARTHE : km imprimé peu lisible (21 ou 24)",
+    "JUILLÉ / PIACÉ : km imprimés serrés et peu lisibles (25 ou 26, 28)",
+    "LA HUTTE, FYÉ, LE PONT D'OISSEAU, BÉTHON : la ligne des km contient des chiffres superposés (33, 36, 38, 39, 41) dont l'attribution à chaque nom est incertaine",
+    "FYÉ : l'altitude 124 semble placée sous LE PONT D'OISSEAU plutôt que sous FYÉ",
+    "ALENÇON : km imprimé partiellement illisible (4?), et deux altitudes voisines (143 et 145)",
+    "VALFRAMBERT / FORGES : attribution de l'altitude 170 incertaine entre les deux noms",
+    "MALBROUCK : altitude 142 mal alignée avec le nom",
+    "GRD-COURONNE, PETIT-COURONNE, GRD QUEVILLY, ROUEN : km imprimés en fin de profil serrés et partiellement superposés (177/178/179, 180/182, 184/185, 189)",
+    "total_km : aucune longueur totale explicite, valeur reprise du km imprimé sous ROUEN, lecture incertaine (189)"
+   ]
+  },
+  {
+   "total_km": 189,
+   "points": [
+    {
+     "label": "LE MANS",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BAZOGE",
+     "km": 9,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JEAN D'ASSÉ",
+     "km": 15,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARCEAU",
+     "km": 19,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMONT-s-SARTHE",
+     "km": 21,
+     "alt": 81,
+     "kind": "ville"
+    },
+    {
+     "label": "JUILLÉ",
+     "km": 25,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "PIACÉ",
+     "km": 28,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HUTTE",
+     "km": 33,
+     "alt": 109,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FYÉ",
+     "km": 36,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONT D'OISSEAU",
+     "km": 38,
+     "alt": 124,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BÉTHON",
+     "km": 40,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "ARÇONNAY",
+     "km": 43,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "ALENÇON",
+     "km": 47,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "VALFRAMBERT",
+     "km": 51,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FORGES",
+     "km": 55,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PERRON",
+     "km": 59,
+     "alt": 167,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SÉES",
+     "km": 68,
+     "alt": 193,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAILLOUÉ",
+     "km": 74,
+     "alt": 204,
+     "kind": "ville"
+    },
+    {
+     "label": "MARMOUILLÉ",
+     "km": 76,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "NONANT-LE-PIN",
+     "km": null,
+     "alt": 206,
+     "kind": "ville"
+    },
+    {
+     "label": "GACÉ",
+     "km": 92,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "St-ÉVROULT DE MONTFORT",
+     "km": 95,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "MONNAI",
+     "km": 106,
+     "alt": 243,
+     "kind": "ville"
+    },
+    {
+     "label": "BROGLIE",
+     "km": 123,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAY",
+     "km": 134,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "MALBROUCK",
+     "km": 143,
+     "alt": 142,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIONNE",
+     "km": 149,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARTIN DU P.",
+     "km": 152,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "BOSROBERT",
+     "km": 155,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGTHÉROULDE",
+     "km": 166,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MAISON BRULÉE",
+     "km": 173,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MOULINEAUX",
+     "km": 176,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GRd COURONNE",
+     "km": 179,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "PETIT-COURONNE",
+     "km": 182,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "GRd QUEVILLY",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": 189,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE MANS : aucun km imprimé dans la rangée des km (le 0 appartient à l'échelle, non utilisé) ; deux altitudes imprimées au départ (44 et 40), 44 retenue, 40 non attribuée",
+    "BEAUMONT-s-SARTHE, JUILLÉ, PIACÉ : chiffres très serrés et minuscules entre 19 et 28 km ; rattachement des km (21, 25, 28) et des altitudes (81, 84) incertain ; altitude de PIACÉ illisible",
+    "LA HUTTE, FYÉ, LE PONT D'OISSEAU, BÉTHON : colonnes serrées, attribution des km (33, 36, 38, 40) et des altitudes (109, 94, 124, 180) incertaine ; le 38 est imprimé sur une seconde ligne",
+    "ARÇONNAY, ALENÇON : deux altitudes proches (143 et 145) ; 145 retenue pour ALENÇON, 143 non attribuée ; km 47 d'ALENÇON peu lisible",
+    "VALFRAMBERT : altitude illisible ou non imprimée",
+    "SÉES : altitude lue 193, possible 195",
+    "CHAILLOUÉ : altitudes voisines 218 et 204, 204 retenue avec doute",
+    "NONANT-LE-PIN : aucun km imprimé sous ce nom",
+    "GACÉ : altitudes voisines 190 et 196, 196 retenue car placée sous le nom",
+    "MONNAI : altitude lue 243, possible 245",
+    "BOSROBERT : km lu 155 sans certitude (154 ou 156 possibles)",
+    "MOULINEAUX, GRd QUEVILLY : altitude illisible ou non imprimée",
+    "MOULINEAUX, GRd COURONNE, PETIT-COURONNE, GRd QUEVILLY, ROUEN : km de fin d'étape minuscules et serrés (176, 179, 182, 185, 189), lecture incertaine",
+    "total_km : pas de total imprimé séparément ; 189 correspond au km lu sous ROUEN, avec doute",
+    "Altitudes imprimées sans nom, non transcrites comme points : 40, 143, 210, 218, 280, 190, 296, 180, 175, 150, 162, 135, 80, 82"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 35,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LA SAZOGE",
+    "a": {
+     "label": "LA SAZOGE",
+     "km": 9,
+     "alt": 85,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA BAZOGE",
+    "b": {
+     "label": "LA BAZOGE",
+     "km": 9,
+     "alt": 85,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "LE MANS",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "BEAUMONT-s-SARTHE",
+    "a": 24,
+    "b": 21
+   },
+   {
+    "type": "km",
+    "label": "JUILLÉ",
+    "a": 26,
+    "b": 25
+   },
+   {
+    "type": "altitude",
+    "label": "PIACÉ",
+    "a": 109,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LA HUTTE",
+    "a": 94,
+    "b": 109
+   },
+   {
+    "type": "altitude",
+    "label": "FYÉ",
+    "a": null,
+    "b": 94
+   },
+   {
+    "type": "km",
+    "label": "BÉTHON",
+    "a": 41,
+    "b": 40
+   },
+   {
+    "type": "km",
+    "label": "ALENÇON",
+    "a": 48,
+    "b": 47
+   },
+   {
+    "type": "km",
+    "label": "BOSROBERT",
+    "a": 154,
+    "b": 155
+   },
+   {
+    "type": "km",
+    "label": "MOULINEAUX",
+    "a": 175,
+    "b": 176
+   },
+   {
+    "type": "km",
+    "label": "GRD-COURONNE",
+    "a": 178,
+    "b": 179
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 31,
+   "manques": [
+    "La Bazoge",
+    "Beaumont-sur-Sarthe",
+    "Saint-Martin-du-Parc",
+    "Grand-Couronne",
+    "Grand-Quevilly"
+   ],
+   "enTrop": [
+    "LA SAZOGE",
+    "BEAUMONT-s-SARTHE",
+    "St-MARTIN DU P.",
+    "GRD-COURONNE",
+    "GRD QUEVILLY"
+   ],
+   "kmDiff": [
+    {
+     "label": "Béthon",
+     "cure": 39,
+     "lu": 41
+    },
+    {
+     "label": "Alençon",
+     "cure": 47,
+     "lu": 48
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "La Hutte",
+     "cure": 109,
+     "lu": 94
+    },
+    {
+     "label": "Fyé",
+     "cure": 94,
+     "lu": null
+    },
+    {
+     "label": "Valframbert",
+     "cure": 170,
+     "lu": null
+    },
+    {
+     "label": "Le Perron",
+     "cure": 210,
+     "lu": 167
+    },
+    {
+     "label": "Chailloué",
+     "cure": 218,
+     "lu": 204
+    },
+    {
+     "label": "Saint-Evroult-de-Montfort",
+     "cure": 252,
+     "lu": 232
+    }
+   ]
+  },
+  {
+   "trouves": 32,
+   "manques": [
+    "Beaumont-sur-Sarthe",
+    "Saint-Martin-du-Parc",
+    "Grand-Couronne",
+    "Grand-Quevilly"
+   ],
+   "enTrop": [
+    "BEAUMONT-s-SARTHE",
+    "St-MARTIN DU P.",
+    "GRd COURONNE",
+    "GRd QUEVILLY"
+   ],
+   "kmDiff": [
+    {
+     "label": "Le Mans",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Juillé",
+     "cure": 26,
+     "lu": 25
+    },
+    {
+     "label": "Béthon",
+     "cure": 39,
+     "lu": 40
+    },
+    {
+     "label": "Bosrobert",
+     "cure": 154,
+     "lu": 155
+    },
+    {
+     "label": "Moulineaux",
+     "cure": 175,
+     "lu": 176
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Valframbert",
+     "cure": 170,
+     "lu": null
+    },
+    {
+     "label": "Le Perron",
+     "cure": 210,
+     "lu": 167
+    },
+    {
+     "label": "Chailloué",
+     "cure": 218,
+     "lu": 204
+    },
+    {
+     "label": "Saint-Evroult-de-Montfort",
+     "cure": 252,
+     "lu": 232
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1126 @@
+{
+ "year": "1952",
+ "stage": "4",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2749,
+ "lectures": [
+  {
+   "total_km": 232,
+   "points": [
+    {
+     "label": "ROUEN",
+     "km": 0,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "BOIS-GUILLAUME",
+     "km": 3,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GRANDE ROUTE",
+     "km": 7,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "QUINCAMPOIX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARTIN-OMONVILLE",
+     "km": 28,
+     "alt": 222,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHÂTEL-EN-BRAY",
+     "km": 44,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.28 - N.29",
+     "km": null,
+     "alt": 230,
+     "kind": "autre"
+    },
+    {
+     "label": "MENONVAL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VATIERVILLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ESSARTS",
+     "km": 58,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FOUCARMONT",
+     "km": 62,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "FALLENCOURT",
+     "km": 64,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BLANGY-s-BRESLE",
+     "km": 72,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUTTENCOURT",
+     "km": 73,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "LE TRANSLAY",
+     "km": 78,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MAXENT",
+     "km": 82,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS",
+     "km": 91,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "ABBEVILLE",
+     "km": 96,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RIQUIER",
+     "km": 105,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "COULONVILLERS",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "CRAMONT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LONGVILLERS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAVILLE",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "FIENVILLERS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "RISQUETOUT",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DOULLENS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POMMERA",
+     "km": 145,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARBRET",
+     "km": 153,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUMETZ-LES-LOGES",
+     "km": 161,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRAS",
+     "km": 172,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUCHEZ",
+     "km": 183,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÉVIN",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LENS",
+     "km": null,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "CARVIN",
+     "km": 203,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SECLIN",
+     "km": 210,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "TEMPLEMARS",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "LESQUIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDEVILLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ASCQ",
+     "km": null,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "FOREST",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "HEM",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUBAIX",
+     "km": 232,
+     "alt": 31,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution générale de l'image très faible : tous les chiffres sont à confirmer sur un original.",
+    "LA GRANDE ROUTE / QUINCAMPOIX : seuls les km 3 et 7 sont lisibles sous les trois premiers noms après Rouen ; l'attribution du km 7 à La Grande Route plutôt qu'à Quincampoix est incertaine. Aucune altitude lisible.",
+    "Altitudes 170, 186, 218, 163 et 137 imprimées entre Quincampoix et Neufchâtel sans nom lisible associé : non reprises comme points.",
+    "CAR. N.28 - N.29, MENONVAL, VATIERVILLE : km imprimés illisibles (on devine 46, 51/52, 54 sans pouvoir les attribuer). Les altitudes 115, 225 et 232 visibles dans cette zone ne peuvent pas être rattachées avec certitude.",
+    "LES ESSARTS : km 58 lu avec doute ; altitude 225 possible mais non certaine.",
+    "LE TRANSLAY : altitude imprimée 165 ou 175, illisible.",
+    "St-MAXENT : altitude 100 ou 116 imprimée à proximité, rattachement incertain ; km 82 lu avec doute.",
+    "ABBEVILLE : deux altitudes très basses imprimées (8 et 6) ; 6 retenu avec doute. Les altitudes 37 et 38 imprimées ensuite sans nom n'ont pas été reprises.",
+    "De COULONVILLERS à DOULLENS : série de km imprimés (environ 111 à 137) illisibles et non attribuables nom par nom. Les altitudes 155, 141 et 157 sont visibles dans cette zone mais leur rattachement est incertain.",
+    "HEM (Somme) : altitude 52 lue avec doute. Le nom RISQUETOUT est lu avec doute (lecture « BIRQUETOUT » possible).",
+    "LIÉVIN, LENS : km imprimés (environ 185 à 191) illisibles. Une altitude 100 est imprimée sans nom avant Souchez ; l'altitude de Souchez (120) est lue avec doute.",
+    "TEMPLEMARS, LESQUIN, VENDEVILLE, ASCQ, FOREST, HEM (Nord) : km imprimés (environ 211 à 228) illisibles. Les altitudes 44, 34, 33 et 50 sont lues avec doute.",
+    "Classification « kind » : aucun col ni aucune côte n'est explicitement désigné sur le profil."
+   ]
+  },
+  {
+   "total_km": 232,
+   "points": [
+    {
+     "label": "Rouen",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Bois-Guillaume",
+     "km": 3,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "La Grande Route",
+     "km": 7,
+     "alt": 150,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Quincampoix",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Martin-Osmonville",
+     "km": 28,
+     "alt": 192,
+     "kind": "ville"
+    },
+    {
+     "label": "Neufchâtel-en-Bray",
+     "km": 44,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N.28 - N.29",
+     "km": 50,
+     "alt": 220,
+     "kind": "autre"
+    },
+    {
+     "label": "Ménonval",
+     "km": 52,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Vatierville",
+     "km": 54,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Essarts",
+     "km": 58,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Foucarmont",
+     "km": 62,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Fallencourt",
+     "km": 64,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Blangy-s-Bresle",
+     "km": 72,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "Bouttencourt",
+     "km": 75,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Translay",
+     "km": 79,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Maxent",
+     "km": 83,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "Villers",
+     "km": 91,
+     "alt": 116,
+     "kind": "ville"
+    },
+    {
+     "label": "Abbeville",
+     "km": 96,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Riquier",
+     "km": 105,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "Coulonvillers",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Cramont",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "Longvillers",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaumetz",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Bernaville",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "Fienvillers",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Hem",
+     "km": null,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "Riquetout",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Doullens",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Pommera",
+     "km": null,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "L'Arbret",
+     "km": null,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Beaumetz-lès-Loges",
+     "km": 162,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "Arras",
+     "km": 172,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "Souchez",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Liévin",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "Lens",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "Carvin",
+     "km": 203,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Seclin",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Templemars",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "Vendeville",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Lesquin",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Ascq",
+     "km": null,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "Forest",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Hem",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Roubaix",
+     "km": 232,
+     "alt": 31,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Rouen : le chiffre « 130 » en tête de colonne peut appartenir à Rouen ou à Bois-Guillaume. Il est attribué à Bois-Guillaume.",
+    "Quincampoix : il n'y a que deux km imprimés (3 et 7) pour trois noms. Il peut aussi s'agir d'un libellé unique « La Grande Route – Quincampoix ».",
+    "Cotes isolées sans nom lisible (170, 184, 218, 163, 137, 175, 100, 37, 141, 157, etc.) : elles ne sont pas listées, car aucun nom n'est rattachable avec certitude.",
+    "Car. N.28 - N.29 : les km de la zone 44-64 (44, 46, 50, 52, 54, 56, 58, 62, 64) sont plus nombreux que les noms. Le rattachement colonne par colonne est incertain.",
+    "Ménonval, Vatierville, Les Essarts, Foucarmont, Fallencourt : les altitudes sont illisibles (chiffres empâtés). Le km retenu est le plus proche de la colonne, mais il reste incertain.",
+    "Le Translay : l'altitude se lit 165 ou 175, deux cotes voisines.",
+    "Villers : l'attribution de la cote 116 est incertaine, car le même chiffre apparaît aussi près de St-Maxent.",
+    "Coulonvillers, Cramont, Longvillers, Beaumetz, Bernaville, Fienvillers : les km imprimés (env. 110-126) sont trop serrés pour être lus et rattachés.",
+    "Riquetout : le nom est peu lisible (« Biquetout » ? « Riquetout » ?).",
+    "Hem (Somme), Doullens, Pommera, L'Arbret : les km imprimés (env. 131-153) sont illisibles ou impossibles à rattacher. Les cotes 53, 160 et 180 sont incertaines.",
+    "Souchez, Liévin, Lens : les km imprimés (env. 183-191) sont illisibles.",
+    "Seclin, Templemars, Vendeville, Lesquin, Ascq, Forest, Hem (Nord) : les km imprimés (env. 214-230) sont illisibles ou impossibles à rattacher. L'ordre exact de Lesquin et Vendeville est incertain."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 41,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "St-MARTIN-OMONVILLE",
+    "a": {
+     "label": "St-MARTIN-OMONVILLE",
+     "km": 28,
+     "alt": 222,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "RISQUETOUT",
+    "a": {
+     "label": "RISQUETOUT",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LESQUIN",
+    "a": {
+     "label": "LESQUIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "St-Martin-Osmonville",
+    "b": {
+     "label": "St-Martin-Osmonville",
+     "km": 28,
+     "alt": 192,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Riquetout",
+    "b": {
+     "label": "Riquetout",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Lesquin",
+    "b": {
+     "label": "Lesquin",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "ROUEN",
+    "a": 130,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BOIS-GUILLAUME",
+    "a": 150,
+    "b": 130
+   },
+   {
+    "type": "altitude",
+    "label": "LA GRANDE ROUTE",
+    "a": null,
+    "b": 150
+   },
+   {
+    "type": "km",
+    "label": "CAR. N.28 - N.29",
+    "a": null,
+    "b": 50
+   },
+   {
+    "type": "km",
+    "label": "MENONVAL",
+    "a": null,
+    "b": 52
+   },
+   {
+    "type": "km",
+    "label": "VATIERVILLE",
+    "a": null,
+    "b": 54
+   },
+   {
+    "type": "altitude",
+    "label": "FOUCARMONT",
+    "a": 232,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "FALLENCOURT",
+    "a": 140,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "BOUTTENCOURT",
+    "a": 73,
+    "b": 75
+   },
+   {
+    "type": "km",
+    "label": "LE TRANSLAY",
+    "a": 78,
+    "b": 79
+   },
+   {
+    "type": "km",
+    "label": "St-MAXENT",
+    "a": 82,
+    "b": 83
+   },
+   {
+    "type": "altitude",
+    "label": "St-MAXENT",
+    "a": null,
+    "b": 116
+   },
+   {
+    "type": "altitude",
+    "label": "COULONVILLERS",
+    "a": 130,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "CRAMONT",
+    "a": null,
+    "b": 130
+   },
+   {
+    "type": "km",
+    "label": "POMMERA",
+    "a": 145,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "L'ARBRET",
+    "a": 153,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "L'ARBRET",
+    "a": 150,
+    "b": 180
+   },
+   {
+    "type": "km",
+    "label": "BEAUMETZ-LES-LOGES",
+    "a": 161,
+    "b": 162
+   },
+   {
+    "type": "km",
+    "label": "SOUCHEZ",
+    "a": 183,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SOUCHEZ",
+    "a": 120,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LIÉVIN",
+    "a": 40,
+    "b": 60
+   },
+   {
+    "type": "km",
+    "label": "SECLIN",
+    "a": 210,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "FOREST",
+    "a": 33,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "HEM",
+    "a": 50,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 39,
+   "manques": [
+    "Saint-Martin-Osmonville",
+    "Blangy-sur-Bresle",
+    "Hem-Hardinval",
+    "Vendeville",
+    "Forest-sur-Marque"
+   ],
+   "enTrop": [
+    "St-MARTIN-OMONVILLE",
+    "BLANGY-s-BRESLE",
+    "HEM",
+    "VENDEVILLE",
+    "FOREST"
+   ],
+   "kmDiff": [
+    {
+     "label": "Carrefour N 28 - N 29",
+     "cure": 49,
+     "lu": null
+    },
+    {
+     "label": "Ménonval",
+     "cure": 53,
+     "lu": null
+    },
+    {
+     "label": "Vatierville",
+     "cure": 54,
+     "lu": null
+    },
+    {
+     "label": "Saint-Maxent",
+     "cure": 83,
+     "lu": 82
+    },
+    {
+     "label": "Cramont",
+     "cure": 113,
+     "lu": null
+    },
+    {
+     "label": "Longvillers",
+     "cure": 115,
+     "lu": null
+    },
+    {
+     "label": "Beaumetz",
+     "cure": 118,
+     "lu": null
+    },
+    {
+     "label": "Bernaville",
+     "cure": 121,
+     "lu": null
+    },
+    {
+     "label": "Fienvillers",
+     "cure": 126,
+     "lu": null
+    },
+    {
+     "label": "Risquetout",
+     "cure": 134,
+     "lu": null
+    },
+    {
+     "label": "Doullens",
+     "cure": 138,
+     "lu": null
+    },
+    {
+     "label": "Liévin",
+     "cure": 187,
+     "lu": null
+    },
+    {
+     "label": "Lens",
+     "cure": 191,
+     "lu": null
+    },
+    {
+     "label": "Seclin",
+     "cure": 211,
+     "lu": 210
+    },
+    {
+     "label": "Templemars",
+     "cure": 213,
+     "lu": null
+    },
+    {
+     "label": "Lesquin",
+     "cure": 217,
+     "lu": null
+    },
+    {
+     "label": "Ascq",
+     "cure": 223,
+     "lu": null
+    },
+    {
+     "label": "Hem",
+     "cure": 228,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Vatierville",
+     "cure": 115,
+     "lu": null
+    },
+    {
+     "label": "Les Essarts",
+     "cure": 232,
+     "lu": null
+    },
+    {
+     "label": "Foucarmont",
+     "cure": 172,
+     "lu": 232
+    },
+    {
+     "label": "Le Translay",
+     "cure": 165,
+     "lu": null
+    },
+    {
+     "label": "Saint-Maxent",
+     "cure": 116,
+     "lu": null
+    },
+    {
+     "label": "L'Arbret",
+     "cure": 180,
+     "lu": 150
+    },
+    {
+     "label": "Souchez",
+     "cure": 80,
+     "lu": 120
+    },
+    {
+     "label": "Liévin",
+     "cure": 60,
+     "lu": 40
+    },
+    {
+     "label": "Hem",
+     "cure": 31,
+     "lu": 50
+    }
+   ]
+  },
+  {
+   "trouves": 40,
+   "manques": [
+    "Blangy-sur-Bresle",
+    "Hem-Hardinval",
+    "Risquetout",
+    "Forest-sur-Marque"
+   ],
+   "enTrop": [
+    "Blangy-s-Bresle",
+    "Hem",
+    "Riquetout",
+    "Forest"
+   ],
+   "kmDiff": [
+    {
+     "label": "Carrefour N 28 - N 29",
+     "cure": 49,
+     "lu": 50
+    },
+    {
+     "label": "Ménonval",
+     "cure": 53,
+     "lu": 52
+    },
+    {
+     "label": "Bouttencourt",
+     "cure": 73,
+     "lu": 75
+    },
+    {
+     "label": "Le Translay",
+     "cure": 78,
+     "lu": 79
+    },
+    {
+     "label": "Cramont",
+     "cure": 113,
+     "lu": null
+    },
+    {
+     "label": "Longvillers",
+     "cure": 115,
+     "lu": null
+    },
+    {
+     "label": "Beaumetz",
+     "cure": 118,
+     "lu": null
+    },
+    {
+     "label": "Bernaville",
+     "cure": 121,
+     "lu": null
+    },
+    {
+     "label": "Fienvillers",
+     "cure": 126,
+     "lu": null
+    },
+    {
+     "label": "Doullens",
+     "cure": 138,
+     "lu": null
+    },
+    {
+     "label": "Pommera",
+     "cure": 145,
+     "lu": null
+    },
+    {
+     "label": "L'Arbret",
+     "cure": 153,
+     "lu": null
+    },
+    {
+     "label": "Beaumetz-lès-Loges",
+     "cure": 161,
+     "lu": 162
+    },
+    {
+     "label": "Souchez",
+     "cure": 183,
+     "lu": null
+    },
+    {
+     "label": "Liévin",
+     "cure": 187,
+     "lu": null
+    },
+    {
+     "label": "Lens",
+     "cure": 191,
+     "lu": null
+    },
+    {
+     "label": "Seclin",
+     "cure": 211,
+     "lu": null
+    },
+    {
+     "label": "Templemars",
+     "cure": 213,
+     "lu": null
+    },
+    {
+     "label": "Vendeville",
+     "cure": 215,
+     "lu": null
+    },
+    {
+     "label": "Lesquin",
+     "cure": 217,
+     "lu": null
+    },
+    {
+     "label": "Ascq",
+     "cure": 223,
+     "lu": null
+    },
+    {
+     "label": "Hem",
+     "cure": 228,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Rouen",
+     "cure": 130,
+     "lu": null
+    },
+    {
+     "label": "Bois-Guillaume",
+     "cure": 150,
+     "lu": 130
+    },
+    {
+     "label": "Saint-Martin-Osmonville",
+     "cure": 155,
+     "lu": 192
+    },
+    {
+     "label": "Vatierville",
+     "cure": 115,
+     "lu": null
+    },
+    {
+     "label": "Les Essarts",
+     "cure": 232,
+     "lu": null
+    },
+    {
+     "label": "Foucarmont",
+     "cure": 172,
+     "lu": null
+    },
+    {
+     "label": "Fallencourt",
+     "cure": 146,
+     "lu": null
+    },
+    {
+     "label": "Le Translay",
+     "cure": 165,
+     "lu": null
+    },
+    {
+     "label": "Coulonvillers",
+     "cure": 130,
+     "lu": null
+    },
+    {
+     "label": "Souchez",
+     "cure": 80,
+     "lu": null
+    },
+    {
+     "label": "Hem",
+     "cure": 31,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

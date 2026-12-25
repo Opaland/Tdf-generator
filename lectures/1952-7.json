@@ -1,0 +1,304 @@
+{
+ "year": "1952",
+ "stage": "7",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1395,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "METZ",
+     "km": null,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "MAGNY",
+     "km": 4,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POUILLY",
+     "km": 7,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "FLEURY",
+     "km": 8,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "VERNY",
+     "km": 12,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.413 - N.410",
+     "km": 17.5,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St-JURE",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "RAUCOURT",
+     "km": 22,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "NOMENY",
+     "km": 27,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.413 - O.142",
+     "km": 32,
+     "alt": 205,
+     "kind": "autre"
+    },
+    {
+     "label": "CHENICOURT",
+     "km": 33.5,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "AJONCOURT",
+     "km": 35,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AGINCOURT",
+     "km": 49,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.74 VO.8",
+     "km": 52,
+     "alt": 255,
+     "kind": "autre"
+    },
+    {
+     "label": "SAULXURES",
+     "km": 55,
+     "alt": 235,
+     "kind": "ville"
+    },
+    {
+     "label": "TOMBLAINE",
+     "km": 58,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCY (STADE D'ESSEY)",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "METZ : aucun km imprimé sous le nom. Seul le 0 de l'échelle figure.",
+    "NANCY (STADE D'ESSEY) : aucun km imprimé sous le nom. Seul le 60 de l'échelle figure, donc km laissé à null.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle se termine à 60, mais cette valeur n'est pas reprise.",
+    "POUILLY : l'altitude 205 m est imprimée à côté du nom, mais le sommet correspondant semble se situer vers le km 8. L'attribution est incertaine.",
+    "CAR. N.413 - N.410 : aucune altitude n'est imprimée sous le repère. Le 225 m voisin correspond à un autre sommet, vers le km 19.",
+    "St-JURE : aucun km n'est imprimé sous ce nom.",
+    "CAR. N.413 - O.142 : le « O » se lit ainsi, mais il pourrait s'agir d'un « D » (route départementale D.142).",
+    "AJONCOURT : aucune altitude imprimée. Le 225 m voisin correspond au sommet suivant.",
+    "SAULXURES : l'altitude 235 m est accolée au nom, mais le sommet paraît légèrement avant le km 55. L'attribution est incertaine."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "MAGNY",
+     "km": 4,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POUILLY",
+     "km": 7,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "FLEURY",
+     "km": 8,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "VERNY",
+     "km": 12,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.413 - N.410",
+     "km": 17.5,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St-JURE",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "RAUCOURT",
+     "km": 22,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "NOMENY",
+     "km": 27,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.413 - O.142",
+     "km": 32,
+     "alt": 205,
+     "kind": "autre"
+    },
+    {
+     "label": "CHENICOURT",
+     "km": 33.5,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "AJONCOURT",
+     "km": 35,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AGINCOURT",
+     "km": 49,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.74 VO.8",
+     "km": 52,
+     "alt": 255,
+     "kind": "autre"
+    },
+    {
+     "label": "SAULXURES",
+     "km": 55,
+     "alt": 235,
+     "kind": "ville"
+    },
+    {
+     "label": "TOMBLAINE",
+     "km": 58,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCY (STADE D'ESSEY)",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "NANCY (STADE D'ESSEY) : aucun km n'est imprimé dans la rangée des km sous l'arrivée. Seule la graduation « 60 » de l'échelle s'aligne dessus, d'où km et total_km laissés à null.",
+    "St-JURE : aucun km n'est imprimé sous ce nom, km laissé à null.",
+    "AGINCOURT : l'altitude « 210m » est imprimée légèrement à droite du nom, au point bas du profil. Son rattachement à Agincourt (km 49) est probable mais pas certain.",
+    "POUILLY / FLEURY : « 205m » est imprimé entre les deux noms. Il est rattaché à Pouilly (km 7), et « 160m » à Fleury (km 8), mais la proximité des colonnes laisse un doute.",
+    "Le km 0 de METZ correspond au départ, mais la rangée des km n'imprime pas de valeur distincte de la graduation « 0 »."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 17,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "METZ",
+    "a": null,
+    "b": 0
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 16,
+   "manques": [
+    "Saulxures-lès-Nancy"
+   ],
+   "enTrop": [
+    "SAULXURES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Metz",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Nancy (stade d'Essey)",
+     "cure": 60,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Fleury",
+     "cure": 205,
+     "lu": 160
+    }
+   ]
+  },
+  {
+   "trouves": 16,
+   "manques": [
+    "Saulxures-lès-Nancy"
+   ],
+   "enTrop": [
+    "SAULXURES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Nancy (stade d'Essey)",
+     "cure": 60,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Fleury",
+     "cure": 205,
+     "lu": 160
+    }
+   ]
+  }
+ ]
+}
