@@ -79,24 +79,38 @@ function boiteDe(anneaux) {
 
 const avecBoite = (dep) => ({ ...dep, boite: boiteDe(dep.anneaux) });
 
-/** Chemins SVG de la métropole : projection plane, points à l'unité près. */
-function dessin(departements) {
+/** Côté d'une case de la carte des lieux, en unités du dessin (≈ 6 km). */
+const CASE = 6;
+
+/** Projection plane de la métropole, partagée par les contours et les points. */
+function projection(departements) {
   const metro = departements.filter((d) => !d.code.startsWith('97'));
   const [ouest, sud, est, nord] = boiteDe(metro.flatMap((d) => d.anneaux));
   const ech = LARGEUR / ((est - ouest) * K);
+  return {
+    metro,
+    largeur: LARGEUR,
+    hauteur: Math.ceil((nord - sud) * ech),
+    point: (lon, lat) => [Math.round((lon - ouest) * K * ech), Math.round((nord - lat) * ech)],
+  };
+}
+
+/** Chemins SVG de la métropole, points à l'unité près. */
+function dessin(departements) {
+  const { metro, largeur, hauteur, point } = projection(departements);
   const chemins = new Map();
   for (const d of metro) {
     chemins.set(d.code, d.anneaux.map((r, i) => {
       const fin = simplifie(r, TOLERANCE_DESSIN);
       // Un îlot réduit à un trait n'est pas dessiné (l'anneau principal l'est).
       if (i && fin.length < 4) return '';
-      const proj = (fin.length < 4 ? r : fin).map(([x, y]) => [Math.round((x - ouest) * K * ech), Math.round((nord - y) * ech)]);
+      const proj = (fin.length < 4 ? r : fin).map(([x, y]) => point(x, y));
       // Points confondus après arrondi retirés.
       const net = proj.filter((p, i) => !i || p[0] !== proj[i - 1][0] || p[1] !== proj[i - 1][1]);
       return net.length < 3 ? '' : `M${net.map((p) => p.join(' ')).join('L')}Z`;
     }).join(''));
   }
-  return { chemins, largeur: LARGEUR, hauteur: Math.ceil((nord - sud) * ech) };
+  return { chemins, largeur, hauteur };
 }
 
 /**
@@ -168,6 +182,54 @@ function construire({ contours, villes, passages, editions, partielles = [], sou
   };
 }
 
+/**
+ * Lieux de passage de la métropole regroupés par case (issue #772) : des
+ * points, jamais des lignes. Chaque case : [x, y, nom le plus fréquent,
+ * [années]], au centre de la case. Hommes seulement ; un lieu hors des
+ * contours (étranger, outre-mer) n'est pas dessiné.
+ */
+function lieuxCumules({ contours, passages }) {
+  const deps = contours.map(avecBoite).filter((d) => !d.code.startsWith('97'));
+  const { largeur, hauteur, point } = projection(deps);
+  const cases = new Map();
+  const detaillees = new Set();
+  for (const [nom, lat, lon, , occ] of passages.places) {
+    const annees = occ.map(([a]) => Number(a)).filter(Number.isInteger);
+    for (const a of annees) detaillees.add(a);
+    if (!annees.length || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    if (!deps.some((d) => contient(d, lon, lat))) continue;
+    const [x, y] = point(lon, lat).map((v) => Math.floor(v / CASE) * CASE + CASE / 2);
+    const cle = `${x} ${y}`;
+    if (!cases.has(cle)) cases.set(cle, { x, y, annees: new Set(), noms: new Map() });
+    const c = cases.get(cle);
+    for (const a of annees) c.annees.add(a);
+    c.noms.set(nom, (c.noms.get(nom) || 0) + annees.length);
+  }
+  const tri = (s) => [...s].sort((a, b) => a - b);
+  return {
+    dessin: { largeur, hauteur, case: CASE },
+    detaillees: tri(detaillees),
+    cases: [...cases.values()].sort((a, b) => a.y - b.y || a.x - b.x)
+      .map((c) => [c.x, c.y, [...c.noms].sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0], 'fr'))[0][0], tri(c.annees)]),
+  };
+}
+
+let cacheLieux = null;
+/** lieuxCumules() des données du dépôt, gardé tant qu'elles ne changent pas. */
+function lieuxDepartements() {
+  const passages = passagesIndex();
+  if (cacheLieux && cacheLieux.passages === passages) return cacheLieux.resultat;
+  let resultat;
+  try {
+    resultat = lieuxCumules({ contours: JSON.parse(fs.readFileSync(CONTOURS, 'utf8')).departements, passages });
+  } catch (e) {
+    console.warn(`[departements] ${e.message}`);
+    return null;
+  }
+  cacheLieux = { passages, resultat };
+  return resultat;
+}
+
 let cache = null;
 /** Vue des données du dépôt, gardée tant que les fichiers ne changent pas. */
 function departementsTour() {
@@ -200,4 +262,4 @@ function departementsTour() {
   return resultat;
 }
 
-module.exports = { departementsTour, construire, contient, avecBoite };
+module.exports = { departementsTour, lieuxDepartements, lieuxCumules, construire, contient, avecBoite };

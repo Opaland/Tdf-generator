@@ -44,6 +44,28 @@ const EFDepartements = {
     return `<svg viewBox="0 0 ${v.dessin.largeur} ${v.dessin.hauteur}" role="img" aria-label="Carte de la métropole : nombre d’éditions par département ; le tableau ci-dessous donne les mêmes chiffres.">${formes}</svg>`;
   },
 
+  /** Cases comptées sur la période, les plus visitées d'abord. */
+  casesComptees(l, de, a) {
+    return l.cases.map(([x, y, nom, annees]) => ({ x, y, nom, n: annees.filter((v) => v >= de && v <= a).length }))
+      .filter((c) => c.n).sort((p, q) => q.n - p.n || p.nom.localeCompare(q.nom, 'fr'));
+  },
+
+  /** Fond des départements et un point par case : aucune ligne entre eux. */
+  svgLieux(v, l, cases) {
+    const max = cases.length ? cases[0].n : 0;
+    const fond = v.departements.filter((d) => d.chemin).map((d) => `<path class="cran-0" d="${d.chemin}" fill-rule="evenodd"/>`).join('');
+    // Les plus visités dessinés en dernier, donc par-dessus.
+    const points = [...cases].reverse().map((c) => `<circle class="cran-${EFDepartements.cran(c.n, max)}" cx="${c.x}" cy="${c.y}" r="${l.dessin.case * 0.7}">`
+      + `<title>Vers ${EFDepartements.esc(c.nom)} : ${EFDepartements.pluriel(c.n, 'édition', 'éditions')}</title></circle>`).join('');
+    return `<svg viewBox="0 0 ${v.dessin.largeur} ${v.dessin.hauteur}" role="img" aria-label="Carte de la métropole : un point par lieu de passage, plus foncé quand plus d’éditions y sont venues ; le tableau ci-dessous liste les lieux les plus visités.">${fond}${points}</svg>`;
+  },
+
+  /** Équivalent texte de la carte des points : les 50 cases les plus visitées. */
+  tableLieux(cases) {
+    return '<thead><tr><th scope="col">Lieu (et ses environs)</th><th scope="col" class="num">Éditions détaillées</th></tr></thead>'
+      + `<tbody>${cases.slice(0, 50).map((c) => `<tr><th scope="row">${EFDepartements.esc(c.nom)}</th><td class="num">${c.n}</td></tr>`).join('')}</tbody>`;
+  },
+
   legende(lignes) {
     const max = lignes.length ? lignes[0].n : 0;
     if (!max) return 'Aucun département compté sur cette période.';
@@ -84,15 +106,37 @@ if (typeof document !== 'undefined') {
       a.innerHTML = options;
       de.value = v.editions[0];
       a.value = v.editions[v.editions.length - 1];
-      const dessiner = () => {
+      let lieux = null;
+      const dessiner = async () => {
         const couche = form.elements.couche.value;
         // Bornes inversées : lues dans l'ordre.
         const [x, y] = [Number(de.value), Number(a.value)].sort((p, q) => p - q);
-        const lignes = EFDepartements.lignes(v, couche, x, y);
-        document.getElementById('dep-couverture').textContent = EFDepartements.couverture(v, couche, x, y);
-        document.getElementById('dep-carte').innerHTML = EFDepartements.svg(v, lignes, couche);
-        document.getElementById('dep-legende').innerHTML = EFDepartements.legende(lignes);
-        document.getElementById('dep-table').innerHTML = EFDepartements.table(lignes, couche);
+        document.getElementById('dep-couverture').textContent = EFDepartements.couverture(v, couche === 'lieux' ? 'traverse' : couche, x, y);
+        let carte;
+        let legende;
+        let table;
+        if (couche === 'lieux') {
+          try {
+            lieux = lieux || await EF.api('/api/departements/lieux');
+          } catch (e) {
+            document.getElementById('dep-couverture').textContent = `Lieux de passage indisponibles : ${e.message}`;
+            return;
+          }
+          // Un autre choix a pu être fait pendant le chargement.
+          if (form.elements.couche.value !== 'lieux') return;
+          const cases = EFDepartements.casesComptees(lieux, x, y);
+          carte = EFDepartements.svgLieux(v, lieux, cases);
+          legende = EFDepartements.legende(cases);
+          table = EFDepartements.tableLieux(cases);
+        } else {
+          const lignes = EFDepartements.lignes(v, couche, x, y);
+          carte = EFDepartements.svg(v, lignes, couche);
+          legende = EFDepartements.legende(lignes);
+          table = EFDepartements.table(lignes, couche);
+        }
+        document.getElementById('dep-carte').innerHTML = carte;
+        document.getElementById('dep-legende').innerHTML = legende;
+        document.getElementById('dep-table').innerHTML = table;
       };
       form.addEventListener('change', dessiner);
       form.addEventListener('submit', (e) => e.preventDefault());

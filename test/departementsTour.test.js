@@ -10,7 +10,7 @@ process.env.ETAPEFORGE_OFFLINE = '1';
 
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { construire, contient, avecBoite, departementsTour } = require('../pipeline/departementsTour');
+const { construire, contient, avecBoite, departementsTour, lieuxCumules, lieuxDepartements } = require('../pipeline/departementsTour');
 const { simplifie } = require('../pipeline/geometrie');
 const E = require('../frontend/departements.js');
 
@@ -116,4 +116,33 @@ test('données du dépôt : éditions partielles annoncées (1975, étapes manqu
   const v = departementsTour();
   assert.ok(v.partielles.includes(1975));
   assert.ok(v.partielles.length < v.detaillees.length);
+});
+
+test('lieux cumulés (#772) : une case, des années uniques, ni Femmes ni étranger', () => {
+  const l = lieuxCumules({ contours, passages: { places: [
+    ['A', 45.5, 1.5, 'ville', [[1903, '1', 0, 1], [1903, '2', 0, 1]]],
+    ['A bis', 45.5001, 1.5001, 'ville', [[1904, '1', 0, 1]]],
+    ['F', 45.2, 0.2, 'ville', [['2022-femmes', '1', 0, 1]]],
+    ['Étranger', 50, 10, 'ville', [[1905, '1', 0, 1]]],
+  ] } });
+  assert.strictEqual(l.cases.length, 1);
+  assert.deepStrictEqual(l.cases[0].slice(2), ['A', [1903, 1904]]);
+  assert.deepStrictEqual(l.detaillees, [1903, 1904, 1905]);
+});
+
+test('lieux cumulés : points sur la période, sans ligne, texte échappé', () => {
+  const v = vue();
+  const l = { dessin: { case: 6 }, cases: [[3, 3, '<x>', [1903, 1910]], [9, 9, 'B', [1960]]] };
+  const cases = E.casesComptees(l, 1900, 1950);
+  assert.deepStrictEqual(cases.map((c) => [c.nom, c.n]), [['<x>', 2]]);
+  const html = E.svgLieux(v, l, cases) + E.tableLieux(cases);
+  assert.doesNotMatch(html, /<x>|<line|<polyline/);
+  assert.match(html, /<circle class="cran-5"/);
+});
+
+test('données du dépôt : lieux cumulés au budget, dans le dessin', () => {
+  const l = lieuxDepartements();
+  assert.ok(Buffer.byteLength(JSON.stringify(l)) <= 400 * 1024, 'data/departements-lieux.json au budget');
+  assert.ok(l.cases.length > 1000);
+  assert.ok(l.cases.every(([x, y]) => x >= 0 && x <= l.dessin.largeur + 6 && y >= 0 && y <= l.dessin.hauteur + 6));
 });

@@ -5588,7 +5588,15 @@ Sprint 44-C, cartes et réutilisation :
   d'éditions détaillées sur la période toujours écrit (une édition non
   détaillée n'est pas une absence), attribution IGN ; tests sur des cas
   synthétiques et les données réelles ; captures 1280 et 375 px.
-- [ ] 44.10 Carte cumulée de toutes les éditions (issue #772).
+- [ ] 44.10 Carte cumulée de toutes les éditions (issue #772). Critères
+  (déclarés le 25/12, avant le code) : troisième couche « Lieux de passage »
+  de `departements.html` — des points seulement, aucune ligne — sur la
+  période réglable ; un point par case d'environ 6 km, teinté par le nombre
+  d'éditions détaillées qui y ont un lieu imprimé et situé, hommes
+  seulement ; dénominateur « éditions détaillées » écrit ; tableau des
+  lieux les plus visités en équivalent texte ; `data/departements-lieux.json`
+  chargé à la demande, ≤ 400 Ko, documenté ; tests synthétiques et données
+  réelles ; captures 1280 et 375 px.
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
 - [ ] 44.12 Premier au sommet des cols, source ouverte seulement (issue #780).
 - [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).

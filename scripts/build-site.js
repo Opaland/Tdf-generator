@@ -266,6 +266,9 @@ function main() {
   // Carte des départements (issue #769).
   const departements = require('../pipeline/departementsTour').departementsTour();
   if (departements) writeJson('data/departements.json', departements);
+  // Lieux de passage cumulés (#772), chargés à la demande par la même page.
+  const lieuxDep = require('../pipeline/departementsTour').lieuxDepartements();
+  if (lieuxDep) writeJson('data/departements-lieux.json', lieuxDep);
   // Frise des premières fois (#776) : liens vérifiés contre les pages publiées.
   const frise = premieres();
   if (frise) writeJson('data/premieres.json', frise);
