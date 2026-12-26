@@ -474,3 +474,29 @@ test('stageFacts : un profil qui ne couvre qu\'une partie de l\'étape n\'a pas 
   assert.ok(recits.stageFacts(1971, '16b'));
   assert.ok(recits.stageFacts(1976, '18a'));
 });
+
+test('narrativesLues : une lecture tant que le fichier ne change pas, relu dès qu\'il change (story 49.9)', () => {
+  const file = path.join(os.tmpdir(), `etapeforge-recits-cache-${process.pid}.json`);
+  const ecrire = (texte) => fs.writeFileSync(file, JSON.stringify({ narratives: { 1978: { 14: { text: texte } } } }));
+  try {
+    ecrire('premier');
+    const a = recits.narrativesLues(file);
+    assert.strictEqual(a.narratives[1978][14].text, 'premier');
+    // Même fichier, inchangé : le même objet, pas une seconde lecture.
+    assert.strictEqual(recits.narrativesLues(file), a);
+    // Modifié (taille différente) : relu.
+    ecrire('second, plus long');
+    assert.strictEqual(recits.narrativesLues(file).narratives[1978][14].text, 'second, plus long');
+    // Même taille, date de modification différente : relu aussi.
+    ecrire('SECOND, PLUS LONG');
+    fs.utimesSync(file, new Date(), new Date(Date.now() + 5000));
+    assert.strictEqual(recits.narrativesLues(file).narratives[1978][14].text, 'SECOND, PLUS LONG');
+    // readNarratives ne rend jamais l'objet gardé : une écriture ne peut pas
+    // modifier ce que l'affichage lit.
+    assert.notStrictEqual(recits.readNarratives(file), recits.narrativesLues(file));
+    fs.rmSync(file);
+    assert.deepStrictEqual(recits.narrativesLues(file), { narratives: {} });
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
+});
