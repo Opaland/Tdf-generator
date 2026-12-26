@@ -115,6 +115,537 @@
     "cost_usd": 0.02322,
     "attempts": 1
    }
+  },
+  "2001": {
+   "1": {
+    "text": "Le 8 juillet 2001, l'étape 1 du Tour de France part de Saint-Omer pour rejoindre Boulogne-sur-Mer. Le profil de l'étape indique une distance de 194,5 km. Après le départ, le peloton atteint Burbure au km 30, à une altitude de 82 m.\n\nLa course se poursuit ensuite par Montreuil-sur-Mer, traversée au km 91 à 6 m d'altitude. Elle gagne Berck au km 107, où le profil mentionne une altitude de 0 m, puis Camiers, atteint au km 126,5 à 23 m d'altitude. Ces localités jalonnent le parcours avant l'approche de la côte inscrite sur le profil.\n\nAu km 155, les coureurs abordent la Côte de Desvres, une côte de 4e catégorie dont le sommet se situe à 90 m d'altitude. Il s'agit de la seule ascension portée sur le profil de cette étape. La route mène ensuite jusqu'à Boulogne-sur-Mer, où l'arrivée est placée au km 194,5, au terme d'un parcours reliant Saint-Omer à la cité de Boulogne-sur-Mer.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.117Z",
+    "facts_hash": "69a096a8cc64f4d8",
+    "usage": {
+     "input_tokens": 2925,
+     "output_tokens": 1334
+    },
+    "cost_usd": 0.01919,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Classée"
+     ]
+    ],
+    "lot": true
+   },
+   "2": {
+    "text": "Le 9 juillet 2001, l'étape 2 de l'édition 2001 du Tour de France relie Calais à Anvers. Le profil de l'étape annonce une distance de 218,5 km, depuis le départ donné à Calais jusqu'à la ligne d'arrivée tracée à Anvers.\n\nLe peloton quitte Calais pour rejoindre Dunkerque, atteinte au km 41, à une altitude de 21 m. La route se poursuit ensuite vers Ichtegem, traversée au km 98,5 et située à 55 m d'altitude, le point le plus élevé parmi les localités relevées sur le profil. Plus loin, Knesselare marque le km 133, à 38 m d'altitude.\n\nLe profil de ce tracé ne mentionne ni col ni côte : il ne retient que des villes aux altitudes modestes entre le départ et l'arrivée. Après Knesselare, la dernière partie du parcours conduit les coureurs jusqu'à Anvers, terme de l'étape au km 218,5. C'est une longue journée de route, tout entière rythmée par les traversées de villes inscrites sur le profil.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.118Z",
+    "facts_hash": "28b64e0d61db3e61",
+    "usage": {
+     "input_tokens": 2909,
+     "output_tokens": 1580
+    },
+    "cost_usd": 0.02162,
+    "attempts": 2,
+    "rejets": [
+     [
+      "0",
+      "Aucun"
+     ]
+    ],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 10 juillet 2001, l'étape 3 du Tour de France relie Antwerpen à Seraing. Le profil de l'étape annonce une distance de 198,5 km. Le départ est donné à Antwerpen, au km 0, et le peloton prend la direction de Westerlo, atteint au km 41 à une altitude de 15 m.\n\nLa route s'élève ensuite très progressivement. Beverst se présente au km 93,5, à 51 m d'altitude, puis Tongeren au km 106,5, à 105 m. Le tracé redescend légèrement vers Visé, traversée au km 128,5 à 75 m d'altitude, avant d'aborder la partie la plus accidentée du parcours.\n\nLe point marquant du profil est la Côte de Mont-Theux, classée en 3e catégorie, dont le sommet se situe à 330 m au km 164,5. C'est le relief répertorié sur cette étape. Après cette ascension, il reste encore du chemin avant de rejoindre Seraing, où l'arrivée est jugée au km 198,5, au terme d'une journée qui mène les coureurs des terrains plats du début de parcours vers un final plus vallonné.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.118Z",
+    "facts_hash": "48e5f7b41f5a3854",
+    "usage": {
+     "input_tokens": 1005,
+     "output_tokens": 1155
+    },
+    "cost_usd": 0.01356,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 11 juillet 2001, l'étape 4 du Tour de France relie Huy à Verdun. Le profil de l'étape annonce un parcours de 215 km. Après le départ de Huy, la route rejoint Ciney au km 28, à 225 mètres d'altitude.\n\nLes difficultés s'enchaînent ensuite. La côte de Celles, classée en 4e catégorie, culmine à 277 mètres au km 43. Elle est suivie de près par la côte de la Marquisette, également en 4e catégorie, qui atteint 265 mètres au km 46,5. La côte d'Ave-et-Auffe, autre ascension de 4e catégorie, se présente ensuite à 233 mètres au km 59. La côte de Redu, seule montée de 3e catégorie du profil, porte alors le peloton à 420 mètres au km 72. Le parcours traverse ensuite Recogne, à 460 mètres d'altitude, au km 90.\n\nLa seconde partie de l'étape ne compte plus aucune côte répertoriée. Les coureurs passent par Florenville au km 125, à 316 mètres, puis par Damvillers au km 175,5, à 151 mètres, avant de terminer leur route à Verdun.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.118Z",
+    "facts_hash": "81cd417cdee29493",
+    "usage": {
+     "input_tokens": 3491,
+     "output_tokens": 1715
+    },
+    "cost_usd": 0.02413,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "5": {
+    "text": "Le 12 juillet 2001, l'étape 5 du Tour de France propose un exercice à part : un contre-la-montre tracé entre Verdun et Bar-le-Duc. Le profil de l'étape annonce une longueur de 67 km, une distance que les concurrents doivent couvrir face au chronomètre, sans le moindre col ni la moindre côte répertoriés sur le parcours.\n\nAprès le départ donné à Verdun, la route conduit vers Senoncourt-les-Maujouy, atteint au km 19,5 à une altitude de 286 mètres. Le tracé se poursuit ensuite jusqu'à Érize-la-Petite, au km 41,5, où le profil indique 262 mètres. Au km 45, le passage à Raival fait remonter la route à 280 mètres. Ces altitudes dessinent un terrain vallonné plutôt que montagneux, où la régularité de l'effort compte davantage que les ascensions.\n\nLa dernière partie du parcours mène enfin les coureurs vers Bar-le-Duc, terme de l'étape au km 67. Cette arrivée vient clore une journée entièrement consacrée à la lutte contre le temps, de Verdun jusqu'aux rues de Bar-le-Duc.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.119Z",
+    "facts_hash": "263eee3d4a15cd66",
+    "usage": {
+     "input_tokens": 2710,
+     "output_tokens": 1385
+    },
+    "cost_usd": 0.01927,
+    "attempts": 2,
+    "rejets": [
+     [
+      "deux",
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 13 juillet 2001, l'étape 6 du Tour de France relie Commercy à Strasbourg. Le profil de l'étape annonce 211,5 km, une longue traversée qui commence sur un terrain plutôt calme. Après le départ de Commercy, le peloton passe par Colombey-les-Belles, au km 40, à 308 m d'altitude, puis gagne Baccarat au km 114, à 253 m.\n\nLe relief se dessine ensuite. Badonviller, au km 129 et à 300 m, annonce les difficultés. Plus loin, la Côte de la Chapelotte, classée en 4e catégorie, culmine à 431 m au km 135,5. Elle sert de mise en jambes avant le sommet principal de la journée, le Col du Donon, classé en 2e catégorie et franchi au km 153 à 727 m d'altitude.\n\nUne fois le Donon basculé, la route file vers Strasbourg, où l'arrivée est jugée au km 211,5. Le profil de cette étape réserve ainsi ses reliefs à la dernière partie du parcours, après une longue approche où aucune côte ni aucun col n'est signalé.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.119Z",
+    "facts_hash": "ac1a2128a2641148",
+    "usage": {
+     "input_tokens": 3254,
+     "output_tokens": 1650
+    },
+    "cost_usd": 0.02301,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Quelques"
+     ]
+    ],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 14 juillet 2001, la 7e étape du Tour de France relie Strasbourg à Colmar. Le profil de l'étape annonce un parcours de 162,5 km, un tracé accidenté qui enchaîne les cols tout au long de la journée.\n\nAprès le départ de Strasbourg, le peloton gagne Obernai, à 187 mètres d'altitude, au km 21. La route s'élève ensuite vers le Col du Kreuzweg, classé en 3e catégorie, qui culmine à 768 mètres au km 48,5. Après la traversée de Fouchy, le Col de Fouchy, lui aussi de 3e catégorie, se présente au km 67 à 608 mètres. La course redescend ensuite vers Lièpvre puis Sainte-Marie-aux-Mines.\n\nLa seconde partie de l'étape durcit le ton. Le Col d'Adelspach, de 2e catégorie, est franchi au km 90,5 à 850 mètres. Le Col du Calvaire, également de 2e catégorie, marque ensuite le point le plus élevé de la journée, avec un sommet à 1135 mètres atteint au km 124. Le Collet du Linge, en 3e catégorie, à 976 mètres au km 138, constitue l'ultime ascension avant la descente vers l'arrivée à Colmar, au km 162,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.120Z",
+    "facts_hash": "7d2e7cb75f630e7b",
+    "usage": {
+     "input_tokens": 3870,
+     "output_tokens": 1922
+    },
+    "cost_usd": 0.02696,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "9": {
+    "text": "Le 16 juillet 2001, la 9e étape du Tour de France relie Pontarlier à Aix-les-Bains. Le profil de l'étape annonce une distance de 185 km. Dès le départ, la route reste en altitude : au km 28, les coureurs traversent Mouthe, située à 901 m.\n\nLa première difficulté répertoriée se présente au km 68 avec le Col des Rousses, classé en 3e catégorie et culminant à 1060 m. La route continue ensuite de s'élever jusqu'au lieu-dit La Vattay, atteint au km 80,5 à 1200 m d'altitude, le point le plus haut indiqué sur le profil.\n\nLes derniers obstacles se concentrent dans la seconde moitié du parcours. Au km 131,5, la Côte de Pralon, en 4e catégorie, mène à 469 m. Le peloton redescend ensuite vers Frangy, au km 141,5, à 260 m. Au km 145, la Côte de Bossy, classée en 3e catégorie, hisse les coureurs à 520 m. La route conduit enfin jusqu'à l'arrivée, jugée à Aix-les-Bains au km 185.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.120Z",
+    "facts_hash": "ab8aab044246bad8",
+    "usage": {
+     "input_tokens": 3226,
+     "output_tokens": 1436
+    },
+    "cost_usd": 0.02081,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 17 juillet 2001, l'étape 10 du Tour de France conduit le peloton d'Aix-les-Bains jusqu'à L'Alpe d'Huez. Le profil imprimé de l'étape affiche une distance de 209 km, une journée de montagne où les difficultés se succèdent jusqu'à l'arrivée.\n\nLa première se présente au km 40,5 avec le Col du Frêne, une ascension de 3e catégorie qui culmine à 950 m. La route redescend ensuite vers Albertville, atteinte au km 68,5 à 330 m d'altitude, puis gagne Rognaix au km 87, à 390 m. Le gros morceau de la journée se dresse alors : le Col de la Madeleine, classé hors catégorie, dont le sommet à 2000 m est franchi au km 114.\n\nAprès la descente, les coureurs s'attaquent au Col du Glandon, lui aussi hors catégorie, qui porte la route à 1924 m au km 156,5. Une fois ce dernier grand col franchi, il ne reste plus qu'à rejoindre L'Alpe d'Huez, terme de cette étape au km 209.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.121Z",
+    "facts_hash": "c438737d2909a0f1",
+    "usage": {
+     "input_tokens": 3501,
+     "output_tokens": 1885
+    },
+    "cost_usd": 0.02585,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Commence"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 20 juillet 2001, la 12e étape du Tour de France relie Perpignan au Plateau de Bonascre. Le profil de l'étape annonce une distance de 166,5 km.\n\nAprès le départ de Perpignan, le parcours rejoint Prades, au km 40,5, à 325 m d'altitude. La route monte ensuite vers le Col de Jau, la plus haute difficulté répertoriée de la journée. Ce col de 1re catégorie culmine à 1506 m et se franchit au km 68. Le tracé redescend ensuite vers Quillan, au km 100, à 285 m d'altitude.\n\nLa route s'élève de nouveau vers le Col de Coudons, en 2e catégorie, dont le sommet à 883 m est atteint au km 113. Les coureurs passent ensuite par Belcaire, au km 129,5, à 1000 m d'altitude, puis franchissent un dernier col de 3e catégorie, à 1253 m, au km 135,5. Il reste alors à rejoindre le Plateau de Bonascre, terme de l'étape au km 166,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.121Z",
+    "facts_hash": "78c2db0b19e5c8d2",
+    "usage": {
+     "input_tokens": 3316,
+     "output_tokens": 1772
+    },
+    "cost_usd": 0.02435,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Sept",
+      "Vient",
+      "Classé"
+     ]
+    ],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 21 juillet 2001, l'étape 13 du Tour de France relie Foix à Pla d'Adet. Le profil de l'étape annonce 194 km, sur un parcours de montagne qui multiplie les ascensions dès qu'il s'éloigne de la ville de départ.\n\nLa première difficulté se présente au km 73,5 avec le col de Portet-d'Aspet, classé en 2e catégorie et culminant à 1069 m. Le col de Menté, en 1re catégorie, lui succède à 1349 m au km 89. La route plonge ensuite vers Saint-Béat, à 502 m, puis traverse Fos, à 550 m, avant de reprendre de la hauteur.\n\nLa seconde moitié du parcours est la plus exigeante. Le col du Portillon, en 1re catégorie, s'élève à 1320 m au km 126. Le col de Peyresourde, également en 1re catégorie, prend le relais : son sommet à 1569 m est franchi au km 150,5. Après la descente vers Loudenvielle, à 960 m, le col de Val-Louron-Azet, toujours en 1re catégorie, constitue le point le plus élevé de l'étape avec 1580 m au km 170,5. L'arrivée est jugée au lieu-dit de Pla d'Adet, au km 194.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.121Z",
+    "facts_hash": "cfeb972d499488c6",
+    "usage": {
+     "input_tokens": 3711,
+     "output_tokens": 1761
+    },
+    "cost_usd": 0.02503,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 22 juillet 2001, l'étape 14 du Tour de France relie Tarbes à Luz Ardiden. Le profil de l'étape annonce 144,5 km. Après le départ de Tarbes au km 0, le peloton gagne Bagnères-de-Bigorre, à 534 m d'altitude au km 17. Il aborde ensuite une série de difficultés modestes : la côte de Haut-de-la-Côte, 650 m, classée en 4e catégorie au km 21, puis la côte de Mauvezin, 520 m, en 3e catégorie au km 34,5, et enfin la côte de Capvern-les-Bains, 601 m, en 4e catégorie au km 37.\n\nLa course passe ensuite par Sarrancolin, à 630 m au km 61, avant le premier grand rendez-vous de la journée : le col d'Aspin, 1489 m, de 1re catégorie, franchi au km 80. La descente mène à Sainte-Marie-de-Campan, à 845 m, au km 92,5, porte d'entrée vers le géant de l'étape.\n\nLe col du Tourmalet, hors catégorie, culmine à 2115 m au km 109,5. Il reste alors à rejoindre Luz Ardiden, terme de l'étape au km 144,5, au bout d'un parcours où les ascensions s'enchaînent jusqu'au final.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.122Z",
+    "facts_hash": "3c24622c6690029c",
+    "usage": {
+     "input_tokens": 1269,
+     "output_tokens": 1321
+    },
+    "cost_usd": 0.01575,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "15": {
+    "text": "Le 24 juillet 2001, la 15e étape du Tour de France mène le peloton de Pau à Lavaur. Le profil de l'étape annonce un parcours de 232,5 km, une longue journée vallonnée dont les difficultés répertoriées se concentrent dans sa partie initiale.\n\nLes premières bosses surgissent rapidement. Au km 22, la Côte de la Tricherie, classée en 3e catégorie, culmine à 351 m. Elle est suivie de près par la Côte de Lamayou, en 4e catégorie, qui s'élève à 340 m au km 27. Après la traversée de Rabastens-de-Bigorre, à 216 m d'altitude au km 44,5, la route aborde la Côte du Puntous, une 4e catégorie à 260 m au km 50,5. La Côte de Bidalon, également de 4e catégorie, prend le relais et atteint 270 m au km 71,5.\n\nLe relief s'apaise ensuite. Le parcours passe par Molas, à 203 m d'altitude au km 104, puis par Saint-Léon, perché à 252 m au km 180,5. La dernière partie de l'étape conduit enfin les coureurs vers Lavaur, terme de cette étape au km 232,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.122Z",
+    "facts_hash": "94f857582c51de02",
+    "usage": {
+     "input_tokens": 3500,
+     "output_tokens": 1754
+    },
+    "cost_usd": 0.02454,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 26 juillet 2001, l'étape 17 du Tour de France conduit le peloton de Brive-la-Gaillarde à Montluçon. Le profil de l'étape indique une distance de 194 km. Le tracé ne comporte pas de grand col, mais il propose un relief régulier, ponctué de côtes répertoriées sur le profil.\n\nAprès le départ donné à Brive-la-Gaillarde, la route s'élève progressivement. À Saint-Hilaire-les-Courbes, au km 64,5, les coureurs évoluent déjà à 615 m d'altitude. Ils abordent ensuite la Côte de la Forêt de la Feuillade, classée en 4e catégorie, dont le sommet se situe à 670 m au km 87. Plus loin, au km 92,5, la traversée de Gentioux, à 730 m, marque le point le plus élevé relevé sur le profil.\n\nLa Côte de Rozeille, elle aussi de 4e catégorie, se présente au km 125,5 et culmine à 534 m. C'est la dernière difficulté répertoriée sur le profil. Au-delà, le parcours conduit les coureurs vers Montluçon, où l'arrivée est jugée au km 194.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.122Z",
+    "facts_hash": "fdc83c17a6b8c550",
+    "usage": {
+     "input_tokens": 3188,
+     "output_tokens": 1669
+    },
+    "cost_usd": 0.02307,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 27 juillet 2001, la 18e étape du Tour de France 2001 se dispute contre la montre, entre Montluçon et Saint-Amand-Montrond. Le profil de l'étape annonce une distance de 61 km, une longueur à parcourir d'un bout à l'autre face au chronomètre, sans répit ni abri dans le confort d'un peloton.\n\nLe départ est donné à Montluçon, au km 0. La route conduit d'abord vers Vallon-en-Sully, atteint au km 21,5 à une altitude de 200 m. Le profil ne signale aucun col ni aucune côte classée sur ce tracé, où tout se joue sur la régularité de l'effort et la capacité à maintenir un rythme élevé sur la durée.\n\nPlus loin, le parcours passe par le lieu-dit Sologne, au km 41,5, point culminant indiqué sur le profil avec ses 238 m d'altitude. Il reste alors à rallier Saint-Amand-Montrond, où l'arrivée est jugée au km 61, terme de cet exercice solitaire face au temps qui clôt la journée de course.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.123Z",
+    "facts_hash": "e6c0c5965cc18cee",
+    "usage": {
+     "input_tokens": 870,
+     "output_tokens": 884
+    },
+    "cost_usd": 0.01058,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 28 juillet 2001, l'étape 19 du Tour de France quitte Orléans pour rejoindre Évry. Le profil imprimé de l'étape annonce un parcours de 149,5 km. Le relief y occupe une place discrète, et les repères inscrits sur le tracé se succèdent à des altitudes modestes.\n\nAprès le départ d'Orléans, le peloton file jusqu'à Puiseaux, atteint au km 62,5 à 90 mètres d'altitude. La route mène ensuite au lieu-dit Ronceveaux, au km 72,5, situé à 68 mètres. C'est un peu plus loin que se présente la seule difficulté répertoriée de la journée : la Côte de Gironville, classée en 4e catégorie, dont le sommet est franchi au km 87 à 113 mètres d'altitude.\n\nUne fois ce modeste relief franchi, le profil ne signale plus aucune ascension classée. Les coureurs gardent alors le cap sur Évry, terme de l'étape au km 149,5, où s'achève cette étape au tracé peu accidenté.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.123Z",
+    "facts_hash": "c3040a410e29b525",
+    "usage": {
+     "input_tokens": 2739,
+     "output_tokens": 1386
+    },
+    "cost_usd": 0.01934,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Wikipédia",
+      "Passé"
+     ]
+    ],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 29 juillet 2001, l'étape 20 du Tour de France relie Corbeil-Essonnes à Paris Champs-Élysées. Le profil de l'étape indique une longueur de 160,5 km. Le tracé quitte Corbeil-Essonnes et gagne la capitale par un parcours au relief modeste, sans grande ascension.\n\nAprès le départ, la route passe à Breux-Jouy, au km 28,5, à 60 m d'altitude. Le peloton aborde ensuite la seule difficulté répertoriée sur le profil : la côte de Gif-sur-Yvette, classée en 4e catégorie, dont le sommet se situe au km 60, à 153 m d'altitude. Le parcours se poursuit vers Châtenay-Malabry, atteint au km 78, à 155 m d'altitude, avant de prendre la direction de la capitale.\n\nLa course entre ensuite dans Paris. Au km 110, elle atteint le Haut des Champs-Élysées, à 30 m d'altitude. Elle continue jusqu'à la ligne d'arrivée, tracée sur les Champs-Élysées au km 160,5, au terme de cette étape entre Corbeil-Essonnes et la capitale.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.124Z",
+    "facts_hash": "6d25f6982371e9a2",
+    "usage": {
+     "input_tokens": 3174,
+     "output_tokens": 1657
+    },
+    "cost_usd": 0.02292,
+    "attempts": 2,
+    "rejets": [
+     [
+      "dizaines"
+     ]
+    ],
+    "lot": true
+   }
+  },
+  "2002": {
+   "2": {
+    "text": "Le 8 juillet 2002, l'étape 2 du Tour de France relie Luxembourg à Saarbrücken. Le profil de l'étape annonce une longueur de 181 km. Le peloton s'élance de Luxembourg au km 0 et rejoint d'abord Esch-sur-Alzette, atteinte au km 17. Il traverse ensuite Bettembourg au km 29, puis Mondorf-les-Bains au km 45.\n\nLa première difficulté inscrite sur le profil se présente au km 60 avec la Côte de Perl. Son altitude et sa catégorie ne figurent pas dans les éléments dont nous disposons. La course gagne ensuite Merzig au km 85 et Losheim au km 95, avant de passer par Primstal au km 117.\n\nLa seconde côte répertoriée, la Côte d'Alsweiler-Heid, se dresse au km 132,5. Là encore, ni altitude ni catégorie ne sont précisées. Le peloton traverse ensuite Uchtelfangen au km 155,5, puis Riegelsberg au km 166. Il rejoint enfin l'arrivée, tracée à Saarbrücken au km 181, terme de cette étape qui mène la course de Luxembourg à Saarbrücken.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.124Z",
+    "facts_hash": "6e1273c40a5f187a",
+    "usage": {
+     "input_tokens": 1124,
+     "output_tokens": 1132
+    },
+    "cost_usd": 0.01357,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 9 juillet 2002, l'étape 3 du Tour relie Metz à Reims. Le profil de l'étape indique une distance de 174,5 km, sur un tracé qui enchaîne les traversées de villes et de bourgs tout au long de la journée.\n\nÀ peine sorti de Metz, le peloton aborde la côte de Gravelotte, placée au km 3. C'est la difficulté répertoriée sur le profil de cette étape. La route passe ensuite par Mars-la-Tour au km 16 et Maizeray au km 31, avant d'atteindre Verdun au km 57,5. Le parcours se poursuit vers Clermont-en-Argonne, au km 86, puis Sainte-Menehould, au km 100,5. Un peu plus loin, les coureurs traversent Valmy, au km 109,5.\n\nLa fin de l'étape conduit le peloton à Suippes, au km 130, puis à Prunay, au km 159. Il ne reste alors qu'à rejoindre Reims, où la ligne d'arrivée est tracée au km 174,5, au terme d'une étape qui relie Metz à Reims par une route ponctuée de nombreux lieux de passage.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.124Z",
+    "facts_hash": "6e57e520d901ea42",
+    "usage": {
+     "input_tokens": 3280,
+     "output_tokens": 1592
+    },
+    "cost_usd": 0.02248,
+    "attempts": 2,
+    "rejets": [
+     [
+      "deux",
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 10 juillet 2002, l'étape 4 du Tour de France se court contre la montre entre Épernay et Château-Thierry. Le profil de l'étape indique une distance de 67,5 km. Le départ est donné à Épernay, à 76 m d'altitude. Le parcours traverse d'abord une longue portion très plate : La Chaussée au km 5,5 (74 m), La Cave au km 10,5 (76 m), puis Mareuil-le-Port au km 16, à 75 m.\n\nLe terrain change ensuite de visage. Après Try, atteint au km 21,5 à 90 m, la route s'élève jusqu'à Igny-le-Jard, point culminant du profil au km 33, à 212 m. Elle redescend ensuite vers Le Breuil, au km 40,5 (125 m), puis vers Condé-en-Brie, au km 48, à 100 m.\n\nLa fin du parcours reste descendante. Elle passe par Crézancy au km 54 (98 m), puis par Mont-Saint-Père au km 58,5. À 66 m, c'est le point le plus bas du tracé. L'arrivée est jugée à Château-Thierry, au km 67,5, à 68 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.125Z",
+    "facts_hash": "46f34c6eba96947d",
+    "usage": {
+     "input_tokens": 3720,
+     "output_tokens": 2004
+    },
+    "cost_usd": 0.02748,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Aucune"
+     ]
+    ],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 13 juillet 2002, l'étape 7 du Tour de France conduit le peloton de Bagnoles-de-l'Orne à Avranches. Le profil de l'étape indique 176 km. Le départ est donné à Bagnoles-de-l'Orne, à 200 mètres d'altitude, et la route s'élève rapidement vers La Ferrière-aux-Étangs, atteinte au km 16 à 291 mètres.\n\nAprès Saint-Georges-des-Groseillers, au km 29,5, puis Proussy, au km 44, les coureurs abordent la Côte du Mont-Pinçon. Elle se présente au km 57 et culmine à 366 mètres, le point le plus élevé du parcours. La descente mène ensuite à Aunay-sur-Odon, au km 64, à 132 mètres. Le tracé remonte vers Caumont-l'Éventé, au km 82, à 250 mètres, puis passe par Saint-Amand avant de plonger vers Tessy-sur-Vire, au km 107. À 45 mètres, c'est le point le plus bas de la journée.\n\nLa route traverse ensuite Villedieu-les-Poêles, au km 129,5, puis se dirige vers la Côte de La Chapelle-Urée. Cette ascension de 4e catégorie se présente au km 154 et culmine à 210 mètres. Les coureurs passent ensuite par Saint-Quentin-sur-le-Homme, au km 169, avant de rejoindre l'arrivée à Avranches, au km 176, à 92 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.125Z",
+    "facts_hash": "d4e69953c235da8d",
+    "usage": {
+     "input_tokens": 3999,
+     "output_tokens": 1831
+    },
+    "cost_usd": 0.02631,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Située",
+      "Classée"
+     ]
+    ],
+    "lot": true
+   },
+   "8": {
+    "text": "Le 14 juillet 2002, l'étape 8 relie Saint-Martin-de-Landelles à Plouay. Le profil de l'étape annonce un parcours de 217,5 km. Le départ est donné à 145 m d'altitude. La route traverse ensuite Saint-James au km 10,5, puis Bazouges-la-Pérouse et Combourg, atteinte au km 47,5 à 71 m.\n\nLe tracé rencontre la Côte de Bécherel, qui culmine à 142 m au km 72. Il se poursuit par Montauban-de-Bretagne, Saint-Méen-le-Grand au km 102, Illifaut et Plumieux. Il redescend ensuite vers Bréhan, à 49 m au km 144,5, avant de rejoindre Noyal-Pontivy au km 160,5.\n\nLa fin de parcours réserve encore des côtes aux coureurs du peloton. La Côte de Kervalan s'élève à 140 m au km 187, puis la Côte de Ty-Marrec atteint 128 m au km 214, peu avant le but. L'arrivée est jugée à Plouay, au km 217,5, à 89 m d'altitude, au terme d'un long parcours vallonné.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.126Z",
+    "facts_hash": "4c7831602971fef6",
+    "usage": {
+     "input_tokens": 3968,
+     "output_tokens": 1745
+    },
+    "cost_usd": 0.02539,
+    "attempts": 2,
+    "rejets": [
+     [
+      "deux"
+     ]
+    ],
+    "lot": true
+   },
+   "11": {
+    "text": "L'étape 11 du Tour de France 2002, disputée le 18 juillet 2002, relie Pau à La Mongie. Le profil de l'étape annonce 158 km. Le départ est donné à Pau, à 198 m d'altitude. La route file d'abord vers Nay, atteinte au km 13,5, puis aborde la côte de Louvie-Juzon, qui culmine à 501 m au km 35. Le parcours traverse ensuite Laruns, au km 48, à 505 m.\n\nC'est là que débute l'ascension du col d'Aubisque, dont le sommet, à 1709 m, est franchi au km 66,5. Les coureurs basculent ensuite vers le col du Soulor, situé à 1474 m au km 76,5. Une longue descente les ramène dans la vallée, à Ayros-Arbouix, au km 99, à 420 m, avant le passage par Lugagnan, au km 107,5.\n\nLe tracé gagne ensuite Bagnères-de-Bigorre, au km 132, puis remonte jusqu'à Sainte-Marie-de-Campan, au km 145, à 830 m. La route s'élève alors une dernière fois vers La Mongie. L'arrivée est jugée dans ce lieu-dit perché à 1715 m, au km 158, au terme d'une journée de haute montagne.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.128Z",
+    "facts_hash": "1d2f8d33f3b03f15",
+    "usage": {
+     "input_tokens": 3623,
+     "output_tokens": 1739
+    },
+    "cost_usd": 0.02464,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Commence",
+      "Pyrénées"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 19 juillet 2002, la 12e étape du Tour de France part de Lannemezan, à 618 m d'altitude, et se termine au Plateau de Beille. Le profil de l'étape annonce 199,5 km d'un parcours pyrénéen qui enchaîne les cols avant une arrivée en altitude.\n\nLa route descend d'abord vers Montréjeau, à 478 m, puis traverse Loures-Barousse et Saint-Béat. Au km 56, le peloton franchit le Col de Menté, à 1349 m. Le Col de Portet-d'Aspet, à 1069 m, suit au km 71,5. Par Orgibet, Argein et Les Bordes-sur-Lez, la course rejoint le Col de la Core au km 107,5. Avec ses 1395 m, c'est le point le plus haut du parcours avant l'arrivée.\n\nLa descente conduit à Oust, puis la route remonte par Massat jusqu'au Col de Port, à 1249 m au km 155,5. Les coureurs plongent ensuite vers Les Cabannes, au km 183 et à 533 m, au pied de l'ascension finale. L'arrivée est jugée au Plateau de Beille, à 1780 m, au terme des 199,5 km.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.129Z",
+    "facts_hash": "994d070e078b9a10",
+    "usage": {
+     "input_tokens": 1423,
+     "output_tokens": 1153
+    },
+    "cost_usd": 0.01438,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 20 juillet 2002, l'étape 13 relie Lavelanet à Béziers. Le profil de l'étape lui attribue 171 km. Le départ est donné à Lavelanet, à 584 mètres d'altitude, et la route s'élève aussitôt : le col de Montségur, point culminant de la journée, se dresse au km 8,5, à 1060 mètres.\n\nLe peloton enchaîne ensuite plusieurs reliefs. Le col de Badourade, à 670 mètres, est franchi au km 31, avant la traversée de Chalabre au km 43, à 400 mètres. Le col de Saint-Benoît se présente alors au km 48,5 et culmine à 630 mètres. Le parcours quitte ensuite les hauteurs pour gagner Limoux au km 67,5, à 160 mètres, puis Carcassonne au km 95.\n\nLa seconde moitié de l'étape se déroule en plaine. Le passage à Marseillette intervient au km 108, puis la course longe le canal du Midi au km 127 et rejoint Pouzols-Minervois au km 134,5. Le bourg de Capestang, au km 153, marque le point le plus bas du profil, à 21 mètres. Le peloton traverse Montady au km 160, et l'arrivée est jugée à Béziers, au km 171, à 40 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.129Z",
+    "facts_hash": "ed3671e8470b5d24",
+    "usage": {
+     "input_tokens": 3533,
+     "output_tokens": 1564
+    },
+    "cost_usd": 0.02271,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 21 juillet 2002, la 14e étape du Tour de France conduit les coureurs de Lodève au Mont Ventoux. Le profil de l'étape annonce une distance de 221 km. Le départ est donné à Lodève, à 185 m d'altitude, et la route s'élève rapidement vers Saint-Maurice-Navacelles, atteint au km 23,5 à 578 m, avant de plonger vers Rogues, au km 32,5, à 211 m.\n\nLe parcours s'étire ensuite à basse altitude : Ganges au km 49,5, Sauve au km 71,5, puis Moussac au km 98, à 71 m. La course gagne Uzès au km 115 et Pouzilhac au km 131, à 196 m, avant de rejoindre Châteauneuf-du-Pape au km 160, à 70 m, et Aubignan au km 183, à 65 m.\n\nLe final concentre toute la difficulté de la journée. À Bédoin, au km 198, à 290 m, commence l'ascension du Mont Ventoux. L'arrivée est jugée au sommet, au km 221, à 1912 m d'altitude, au terme d'une longue montée qui clôt cette étape.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.130Z",
+    "facts_hash": "701343c2d2481b23",
+    "usage": {
+     "input_tokens": 1257,
+     "output_tokens": 1024
+    },
+    "cost_usd": 0.01276,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 24 juillet 2002, l'étape 16 de l'édition 2002 s'achève à La Plagne, au terme d'une distance de 179,5 km selon le profil. Le départ est donné à 1055 mètres d'altitude, et la route s'élève vers le Col du Lautaret, franchi au km 25 à 2058 mètres. L'ascension se prolonge jusqu'au Col du Galibier, point culminant de la journée, atteint au km 34 à 2645 mètres.\n\nLa descente mène à Valloire, au km 51,5, avant le Col du Télégraphe, au km 57, à 1566 mètres. Le parcours plonge ensuite dans la vallée par Saint-Michel-de-Maurienne et Saint-Jean-de-Maurienne, jusqu'à Saint-Avre, au km 90,5, à 455 mètres d'altitude. Le Col de la Madeleine se dresse alors, et son sommet, à 2000 mètres, est franchi au km 112.\n\nAprès la redescente vers Bellecombe, au km 142, puis le passage à Aime, au km 160, commence la montée finale. L'arrivée est jugée à La Plagne, à 1880 mètres d'altitude, au km 179,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.130Z",
+    "facts_hash": "1664165c44cce910",
+    "usage": {
+     "input_tokens": 3931,
+     "output_tokens": 2310
+    },
+    "cost_usd": 0.03096,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Deux",
+      "Se"
+     ]
+    ],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 25 juillet 2002, l'étape 17 du Tour de France relie Aime à Cluses. Le profil de l'étape indique 142 km. Le départ est donné à Aime, à 675 mètres d'altitude, et la course gagne rapidement Bourg-Saint-Maurice, au km 10, à 830 mètres.\n\nLa première grande difficulté se dresse aussitôt : le Cormet de Roselend, franchi au km 31,5 à 1968 mètres. La descente passe par le Barrage de Roselend, au km 38, à 1616 mètres, avant de plonger vers Beaufort, au km 51,5, à 785 mètres. La route remonte ensuite vers le Col des Saisies, dont le sommet, à 1650 mètres, est atteint au km 70. Elle redescend ensuite sur Flumet, au km 84,5.\n\nLe Col des Aravis, à 1498 mètres au km 96,5, mène ensuite vers Le Grand-Bornand, au km 109,5. Dernier obstacle de la journée, le Col de la Colombière culmine à 1618 mètres au km 121,5. Il reste alors à basculer vers l'arrivée à Cluses, au km 142, à 520 mètres d'altitude, au terme d'un parcours alpin qui enchaîne les ascensions de bout en bout.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.130Z",
+    "facts_hash": "38ccb9f1b03a331c",
+    "usage": {
+     "input_tokens": 1222,
+     "output_tokens": 1263
+    },
+    "cost_usd": 0.01508,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 26 juillet 2002, la 18e étape du Tour de France relie Cluses à Bourg-en-Bresse. Le profil de l'étape annonce 176,5 km. Le départ est donné à Cluses, à 520 m d'altitude. Le parcours passe par La Roche-sur-Foron au km 20, puis s'élève vers Le Chaumet, à 920 m, au km 31.\n\nLes côtes s'enchaînent ensuite. La Côte des Bois de Serves (830 m) arrive au km 41, juste avant Cruseilles, suivie de la Côte de Marlioz au km 57,5 et de la Côte de la Sémine au km 74. Après le passage à Génissiat, à 447 m au km 84,5, le Col de Richemont marque le point le plus haut du profil, à 1060 m, au km 96.\n\nLa route traverse ensuite Le Petit-Abergement avant d'atteindre le Col de la Cheminée, à 925 m au km 115. Plus loin, la Côte de Giriat (685 m) au km 137 et le Col du Berthiand (780 m) au km 147,5 constituent les dernières difficultés du jour. Le parcours descend alors vers Ceyzériat, à 346 m au km 167,5, puis vers l'arrivée à Bourg-en-Bresse, à 252 m, au km 176,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.131Z",
+    "facts_hash": "810037d5d5514421",
+    "usage": {
+     "input_tokens": 1446,
+     "output_tokens": 1254
+    },
+    "cost_usd": 0.01543,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 27 juillet 2002, l'étape 19 du Tour de France prend la forme d'un contre-la-montre entre Régnié-Durette et Mâcon. Le profil de l'étape indique une longueur de 50 km. Le départ est donné à Régnié-Durette, à 330 m d'altitude, et le tracé gagne rapidement Villié-Morgon, au km 4, à 344 m.\n\nLe passage le plus marquant survient au km 10,5 avec la Côte du Fût d'Avenas, qui culmine à 635 m et constitue le point le plus élevé du profil. La route redescend ensuite vers Fleurie, traversée au km 18,5 à 350 m d'altitude, puis vers Romanèche-Thorins, atteinte au km 24,5, à 215 m.\n\nLa fin du parcours se déroule à plus basse altitude. Le tracé passe par Chânes au km 33,5, à 252 m, puis par Charnay-lès-Mâcon au km 41,5, à 222 m. L'arrivée est jugée à Mâcon, au km 50, à 170 m d'altitude, le point le plus bas de ce contre-la-montre.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.131Z",
+    "facts_hash": "87d6c840baf428eb",
+    "usage": {
+     "input_tokens": 1095,
+     "output_tokens": 1186
+    },
+    "cost_usd": 0.01405,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 28 juillet 2002, l'étape 20 du Tour de France relie Melun à Paris Champs-Élysées. Le profil de l'étape indique une distance de 140 km. Le parcours reste peu accidenté : aucun col ni aucune côte ne figure parmi les points de passage, et les altitudes relevées restent modestes.\n\nLe départ est donné à Melun, à 72 mètres d'altitude. La route traverse d'abord Lissy, au km 9,5, à 77 mètres, puis gagne Jossigny au km 39,5. Ce village est le point le plus haut du profil, à 106 mètres. Le peloton redescend ensuite vers Champs-sur-Marne, atteinte au km 54 à 70 mètres d'altitude, avant d'approcher de la capitale.\n\nLe profil signale un passage sur les Champs-Élysées au km 80, à 52 mètres. La suite de l'étape se déroule dans Paris jusqu'à l'arrivée, jugée sur les Champs-Élysées au km 140, à 45 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:30:09.132Z",
+    "facts_hash": "433622b673f60057",
+    "usage": {
+     "input_tokens": 976,
+     "output_tokens": 1078
+    },
+    "cost_usd": 0.01273,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   }
   }
  }
 }
