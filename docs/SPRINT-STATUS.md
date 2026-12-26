@@ -5838,6 +5838,17 @@ Sprint 44-C, cartes et réutilisation :
   1967-1968 non liées (étape « 1 » chez Wikidata, « 1b » ici) ; une
   édition non transcrite n'a pas de lien ; correctifs sans second passage.
 
+- [ ] 44.16 Données ouvertes : victoires retirées dites, licences en liens
+  (issue #965, revue par personas du 26/12). Critères (déclarés le
+  26/12, avant le code) : `etapes.csv` porte une colonne
+  `victoire_retiree` (1 quand Wikidata déclare retirée la victoire du
+  coureur que la ligne nomme, même règle que `vainqueurEtape` de la page
+  d'édition ; 0 sinon) ; les 22 lignes d'Armstrong ne sortent plus sans
+  mention là où la page d'édition en porte une ; la note du fichier le
+  dit ; dans « Télécharger », la licence et la source de chaque fichier
+  sont des liens (texte de la licence, page source), en local comme sur
+  le site ; tests sans réseau ; aucun débordement à 375 px.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
