@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const { villesEtapes } = require('./villesEtapes');
 const { victoiresPays } = require('./victoiresPays');
+const { vainqueurEtape } = require('./editionPages');
 
 const DATA = path.join(__dirname, 'data');
 const lire = (nom) => JSON.parse(fs.readFileSync(path.join(DATA, nom), 'utf8'));
@@ -22,6 +23,18 @@ const ORIGINES_EXCLUES = ['stage_itineraries.json', 'cols_alias.json'];
 
 const WIKIPEDIA = 'CC BY-SA 4.0 (Wikipédia) ; coordonnées : IGN, Licence Ouverte 2.0, et © OpenStreetMap contributors, ODbL';
 const WIKIDATA = 'CC0 (Wikidata)';
+// Textes des licences et pages des sources, en liens dans « Télécharger »
+// (issue #965 : une licence nommée sans lien vers son texte).
+const LIENS_WIKIPEDIA = [
+  { texte: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr' },
+  { texte: 'Licence Ouverte 2.0', url: 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/' },
+  { texte: 'ODbL', url: 'https://opendatacommons.org/licenses/odbl/' },
+  { texte: 'Wikipédia en anglais', url: 'https://en.wikipedia.org/wiki/Tour_de_France' },
+];
+const LIENS_WIKIDATA = [
+  { texte: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' },
+  { texte: 'Wikidata', url: 'https://www.wikidata.org/' },
+];
 const SOURCE_ETAPES = 'Articles « année Tour de France » de la Wikipédia anglaise ; coordonnées : IGN/Géoplateforme et Nominatim (OpenStreetMap)';
 
 /** Un champ CSV. Un texte qui commencerait une formule dans un tableur
@@ -60,17 +73,32 @@ function position(p) {
   return [p ? p.label : null, ok ? p.lat : null, ok ? p.lon : null, p ? p.confidence || null : null];
 }
 
-function etapes(towns) {
+/** « année/numéro d'étape » → nom du coureur dont Wikidata déclare la
+ * victoire retirée (éditions masculines ; aucune demi-étape n'est concernée,
+ * un test le vérifie). */
+function victoiresRetirees(vp) {
+  return new Map(((vp && vp.exclues) || [])
+    .filter((x) => x && x.motif === 'dechue' && x.coureur && typeof x.coureur.nom === 'string' && x.coureur.nom)
+    .map((x) => [`${x.annee}/${String(x.etape) === 'prologue' ? '0' : String(x.etape).replace(/^étape\s+/, '')}`, x.coureur.nom]));
+}
+
+function etapes(towns, retirees = new Map()) {
   // `ordre` : rang de l'étape dans l'édition ; (edition, ordre) désigne une
   // seule ligne, deux demi-étapes portant le même numéro.
+  // `victoire_retiree` (issue #965) : 1 quand Wikidata déclare une victoire
+  // retirée sur l'étape et que la cellule nomme le coureur déchu ou aucun
+  // vainqueur — la règle de la page d'édition (vainqueurEtape) ; la cellule
+  // de Wikipédia reste telle quelle.
   const colonnes = ['edition', 'ordre', 'annee', 'categorie', 'etape', 'prologue', 'date', 'distance_km',
-    'depart', 'depart_lat', 'depart_lon', 'depart_confiance', 'arrivee', 'arrivee_lat', 'arrivee_lon', 'arrivee_confiance', 'vainqueur'];
+    'depart', 'depart_lat', 'depart_lon', 'depart_confiance', 'arrivee', 'arrivee_lat', 'arrivee_lon', 'arrivee_confiance', 'vainqueur', 'victoire_retiree'];
   const lignes = [];
   for (const cle of Object.keys(towns.editions).sort()) {
     const e = towns.editions[cle];
     for (const [i, s] of e.stages.entries()) {
+      const dechu = e.category === 'hommes' ? retirees.get(`${cle.slice(0, 4)}/${s.number}`) || null : null;
+      const v = s.winner ? vainqueurEtape(s.winner, dechu) : null;
       lignes.push([cle, i + 1, Number(cle.slice(0, 4)), e.category, s.number, s.prologue ? 1 : 0, s.date, s.distanceKm,
-        ...position(s.start), ...position(s.finish), s.winner]);
+        ...position(s.start), ...position(s.finish), s.winner, v && v.retiree ? 1 : 0]);
     }
   }
   return { colonnes, lignes };
@@ -121,16 +149,18 @@ function fichiers() {
   const out = [];
   const pousser = (nom, t, meta) => out.push({ nom, type: 'text/csv; charset=utf-8', contenu: csv(t.colonnes, t.lignes), lignes: t.lignes.length, colonnes: t.colonnes, ...meta });
 
-  pousser('etapes.csv', etapes(towns), {
+  const retirees = victoiresRetirees(lire('victoires_pays.json'));
+  pousser('etapes.csv', etapes(towns, retirees), {
     titre: 'Étapes du Tour de France et du Tour Femmes depuis 1903 : date, distance, départ, arrivée, vainqueur',
-    note: 'Une ligne par étape ou demi-étape ; (edition, ordre) désigne une seule ligne. La date est celle du relevé des étapes et des positions ; les vainqueurs viennent d’une relecture ultérieure des mêmes articles. Coordonnées laissées vides quand la position est jugée douteuse, ou corrigée d’après un profil non redistribué (confiance « non publiee »).',
-    licence: WIKIPEDIA, source: SOURCE_ETAPES, date: towns.generatedAt,
-    origines: ['stage_towns.json'],
+    note: 'Une ligne par étape ou demi-étape ; (edition, ordre) désigne une seule ligne. La date est celle du relevé des étapes et des positions ; les vainqueurs viennent d’une relecture ultérieure des mêmes articles. Coordonnées laissées vides quand la position est jugée douteuse, ou corrigée d’après un profil non redistribué (confiance « non publiee »). vainqueur : la cellule de l’article, telle quelle ; victoire_retiree vaut 1 quand Wikidata déclare une victoire retirée sur cette étape (déclassement) et que la cellule nomme le coureur déchu ou aucun vainqueur ; 0 quand elle nomme déjà le coureur reclassé.',
+    licence: `${WIKIPEDIA} ; victoire_retiree : ${WIKIDATA}`, source: `${SOURCE_ETAPES} ; victoire_retiree : Wikidata`, date: towns.generatedAt,
+    liens: [...LIENS_WIKIPEDIA, ...LIENS_WIKIDATA],
+    origines: ['stage_towns.json', 'victoires_pays.json'],
   });
   if (v) {
     const tv = villes(v);
     const meta = {
-      licence: WIKIPEDIA, source: `${SOURCE_ETAPES} ; étapes regroupées par ville par ÉtapeForge`, date: towns.generatedAt,
+      licence: WIKIPEDIA, source: `${SOURCE_ETAPES} ; étapes regroupées par ville par ÉtapeForge`, date: towns.generatedAt, liens: LIENS_WIKIPEDIA,
       note: `departs, arrivees et accueils : Tour de France masculin (accueils : nombre d’éditions) ; accueils_femmes : Tour Femmes ; premiere et derniere : les deux courses. Les ${v.exclus ? v.exclus.length : 0} lieux à la position douteuse ne sont pas comptés. homonyme_ambigu = 1 : plusieurs communes de ce nom, la plus peuplée retenue.`,
       origines: ['stage_towns.json', 'villes_wikipedia.json'],
     };
@@ -146,11 +176,11 @@ function fichiers() {
     out.push({ nom: 'villes-etapes.geojson', type: 'application/geo+json; charset=utf-8', contenu: JSON.stringify(geo), lignes: geo.features.length, colonnes: Object.keys(geo.features[0].properties), titre: 'Villes-étapes, en points sur une carte', ...meta, note: geo.note });
   }
   const c = lire('chiffres_wikidata.json');
-  pousser('chiffres.csv', chiffres(c), { titre: 'Chaque édition masculine en chiffres : distance, partants, arrivants, Grand Départ', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', date: c.generatedAt, origines: ['chiffres_wikidata.json'] });
+  pousser('chiffres.csv', chiffres(c), { titre: 'Chaque édition masculine en chiffres : distance, partants, arrivants, Grand Départ', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: c.generatedAt, origines: ['chiffres_wikidata.json'] });
   const p = lire('palmares.json');
-  pousser('palmares.csv', palmares(p), { titre: 'Palmarès de chaque édition masculine : podium, grimpeur, points, jeune', note: '« vacant » : place déclarée vacante dans Wikidata (déclassement).', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', date: p.generatedAt, origines: ['palmares.json'] });
+  pousser('palmares.csv', palmares(p), { titre: 'Palmarès de chaque édition masculine : podium, grimpeur, points, jeune', note: '« vacant » : place déclarée vacante dans Wikidata (déclassement).', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: p.generatedAt, origines: ['palmares.json'] });
   const vp = victoiresPays();
-  if (vp) pousser('victoires-pays.csv', victoires(vp), { titre: 'Victoires d’étape du Tour masculin par pays et par décennie', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', date: vp.lu, origines: ['victoires_pays.json'] });
+  if (vp) pousser('victoires-pays.csv', victoires(vp), { titre: 'Victoires d’étape du Tour masculin par pays et par décennie', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: vp.lu, origines: ['victoires_pays.json'] });
   return out;
 }
 
@@ -164,8 +194,8 @@ function fichiersCache() {
 function manifeste() {
   return {
     exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
-    fichiers: fichiersCache().map((f) => ({ nom: f.nom, titre: f.titre, note: f.note || null, lignes: f.lignes, octets: Buffer.byteLength(f.contenu), colonnes: f.colonnes, licence: f.licence, source: f.source, date: f.date })),
+    fichiers: fichiersCache().map((f) => ({ nom: f.nom, titre: f.titre, note: f.note || null, lignes: f.lignes, octets: Buffer.byteLength(f.contenu), colonnes: f.colonnes, liens: f.liens || [], licence: f.licence, source: f.source, date: f.date })),
   };
 }
 
-module.exports = { fichiers: fichiersCache, manifeste, champ, csv, retenue, ORIGINES_EXCLUES };
+module.exports = { fichiers: fichiersCache, manifeste, champ, csv, retenue, etapes, victoiresRetirees, ORIGINES_EXCLUES };

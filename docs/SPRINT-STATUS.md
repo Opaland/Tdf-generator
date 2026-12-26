@@ -5841,9 +5841,9 @@ Sprint 44-C, cartes et réutilisation :
 - [ ] 44.16 Données ouvertes : victoires retirées dites, licences en liens
   (issue #965, revue par personas du 26/12). Critères (déclarés le
   26/12, avant le code) : `etapes.csv` porte une colonne
-  `victoire_retiree` (1 quand Wikidata déclare retirée la victoire du
-  coureur que la ligne nomme, même règle que `vainqueurEtape` de la page
-  d'édition ; 0 sinon) ; les 22 lignes d'Armstrong ne sortent plus sans
+  `victoire_retiree` (1 quand Wikidata déclare une victoire retirée sur
+  l'étape et que la ligne nomme le coureur déchu ou aucun vainqueur,
+  même règle que `vainqueurEtape` de la page d'édition ; 0 sinon) ; les 22 lignes d'Armstrong ne sortent plus sans
   mention là où la page d'édition en porte une ; la note du fichier le
   dit ; dans « Télécharger », la licence et la source de chaque fichier
   sont des liens (texte de la licence, page source), en local comme sur
