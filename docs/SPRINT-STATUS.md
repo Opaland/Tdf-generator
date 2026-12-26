@@ -5719,6 +5719,30 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   porte le début du corps ; tests qui échouent sans le correctif ;
   surveillance relancée verte.
 
+## Epic 46 — Le site d'histoire, côté visiteur (26/12/2026)
+
+Demande de Cédric du 26/12/2026 : audit libre, « fais ce que tu penses être
+le mieux », y compris un virage si l'application en a besoin. Constat, site
+construit et parcouru à 1280 et 375 px, recoupé par deux audits
+indépendants (les 37 personas, et quatre visiteurs avec chacun une tâche
+réelle) : le virage de l'Epic 41 (site d'histoire du Tour) est le bon et il
+n'y a pas lieu d'en changer ; ce qui manque, c'est que le site présente sa
+matière à un visiteur plutôt qu'à son curateur. Les décisions de design en
+attente depuis le 02/12 (#693, #707) sont prises ici **par délégation** de
+cette demande, chacune dans sa PR, donc réversibles.
+
+- [ ] 46.1 Navigation publique en cinq entrées (issue #693). Décision :
+  Éditions · Cols · Chez moi · Explorer · Méthode ; le logo mène à
+  l'accueil. Critères : `EF.navLinks(true)` rend ces cinq entrées, dans cet
+  ordre (test) ; en local, l'éditeur et « Mes traces » les précèdent, en
+  groupe « outil » séparé par un filet ; nouvelle page `explorer.html`,
+  publiée et dans le sitemap, qui mène à chaque page sortie du menu (test
+  sur `EF.NAV_EXPLORER`) ; toute page publiée marque une entrée du menu
+  (`EF.navActive`, test sur chaque script publié) avec `aria-current` ; la
+  navigation tient sur une ligne de 768 à 1440 px sur le site public
+  (contrôle e2e existant, sans menu ☰ à ces largeurs) ; page 404 : mêmes
+  entrées, logo en lien ; axe : 0 violation sur `explorer.html`.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

@@ -26,7 +26,7 @@ const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, sitemapXml } = require('../pipeline/partage');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
-const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html', 'departements.html'];
+const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html', 'departements.html', 'explorer.html'];
 const { premieres } = require('../pipeline/premieres');
 // Tolérance de simplification des GPX publiés (issue #684), en mètres.
 const GPX_SIMPLIFIER_M = 10;
@@ -88,6 +88,7 @@ const TOKENS = [
   ['/toit.html', 'toit.html'],
   ['/villes.html', 'villes.html'],
   ['/chiffres.html', 'chiffres.html'],
+  ['/explorer.html', 'explorer.html'],
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];
@@ -462,8 +463,8 @@ function main() {
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 </head>
 <body>
-<header class="topbar">
-  <div class="logo">Étape<span>Forge</span></div>
+<header class="topbar sans-script">
+  <a class="logo" href="index.html" aria-label="ÉtapeForge, accueil">Étape<span>Forge</span></a>
   <nav aria-label="Navigation principale">
       ${nav404}
   </nav>

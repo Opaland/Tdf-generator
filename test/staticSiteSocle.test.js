@@ -99,14 +99,45 @@ test('aucune page publiée ne renvoie à une page non publiée', () => {
   }
 });
 
-test('navigation : en mode statique, ni éditeur ni traces, l’accueil à la place', () => {
+test('navigation publique : cinq entrées par tâche, ni éditeur ni traces (issue #693)', () => {
   const EF = require('../frontend/common.js');
-  const local = EF.navLinks(false).map((l) => l.nav);
-  assert.ok(local.includes('editeur') && local.includes('traces'), 'navigation locale inchangée');
+  const local = EF.navLinks(false);
+  assert.deepStrictEqual(local.filter((l) => l.outil).map((l) => l.nav), ['editeur', 'traces'], 'outils locaux groupés en tête');
   const pub = EF.navLinks(true);
-  assert.deepStrictEqual(pub.filter((l) => ['editeur', 'traces'].includes(l.nav)), []);
-  assert.strictEqual(pub[0].nav, 'accueil');
-  assert.strictEqual(pub[0].href, '/index.html');
+  assert.deepStrictEqual(pub.map((l) => l.label), ['Éditions', 'Cols', 'Chez moi', 'Explorer', 'Méthode']);
+  assert.ok(pub.every((l) => !l.outil));
+  assert.deepStrictEqual(local.filter((l) => !l.outil), pub, 'mêmes entrées publiques en local');
+  // Chaque entrée publique mène à une page publiée.
+  for (const l of pub) assert.ok(fs.existsSync(path.join(DIST, l.href.slice(1))), `${l.href} publié`);
+});
+
+test('navigation : chaque page publiée marque une entrée du menu, les pages regroupées marquent « Explorer »', () => {
+  const EF = require('../frontend/common.js');
+  const entrees = new Set(EF.navLinks(true).map((l) => l.nav));
+  for (const f of fs.readdirSync(DIST).filter((x) => x.endsWith('.js'))) {
+    const m = fs.readFileSync(path.join(DIST, f), 'utf8').match(/EF\.initChrome\('([^']*)'\)/);
+    if (!m || m[1] === 'accueil') continue;
+    assert.ok(entrees.has(EF.navActive(m[1], true)), `${f} : « ${m[1]} » ne marque aucune entrée`);
+  }
+  assert.strictEqual(EF.navActive('archives', true), 'explorer');
+  assert.strictEqual(EF.navActive('editeur', true), 'explorer', 'fiche d’étape publique : tracé reconstitué');
+  assert.strictEqual(EF.navActive('editeur', false), 'editeur');
+  // La page « Explorer » mène à chaque page qu'elle regroupe.
+  const explorer = fs.readFileSync(path.join(DIST, 'explorer.html'), 'utf8');
+  for (const p of EF.NAV_EXPLORER) {
+    assert.match(explorer, new RegExp(`href="${p}\\.html"`), `explorer.html sans lien vers ${p}.html`);
+  }
+});
+
+test('logo : lien vers l’accueil, sur les pages comme sur la page 404', () => {
+  const common = fs.readFileSync(path.join(DIST, 'common.js'), 'utf8');
+  assert.match(common, /<a class="logo" href="\$\{window\.EF_STATIC \? 'index\.html' : '\/'\}"/);
+  assert.match(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'), /<a class="logo" href="index\.html"/);
+  // 404 sans script : en-tête dont les liens restent visibles sur téléphone.
+  assert.match(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'), /<header class="topbar sans-script">/);
+  const css = fs.readFileSync(path.join(DIST, 'style.css'), 'utf8');
+  assert.match(css, /header\.topbar\.sans-script nav \{ display: flex; flex-wrap: wrap;/);
+  assert.ok(css.indexOf('header.topbar.sans-script nav {') > css.indexOf('header.topbar nav { display: none; }'), 'règle posée après le masquage sous 720 px');
 });
 
 test('pied de page public : mention ASO et sources', () => {
