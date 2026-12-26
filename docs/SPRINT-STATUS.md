@@ -6375,11 +6375,25 @@ n'exécute pas ces scripts.
   fichier (`narrativesLues`), `readNarratives` inchangé pour les écritures ;
   test : un fichier modifié est relu ; durée de `build:site` mesurée avant
   et après.
-- [ ] 50.3 En-têtes des pages racine : description, `canonical`, OpenGraph
-  sur chaque page publique (10 pages sans description relevées), sitemap
-  sans les pages d'outil, images cassées de l'accueil (`captures/`),
-  message de `col.html?id=inconnu`, `manifest.json` et `llms.txt` exacts.
-  Critères à préciser à l'ouverture de la story.
+- [ ] 50.3 En-têtes des pages racine. Relevé le 26/12 : sur les pages
+  publiées, 9 n'ont aucune description (accueil, édition, col, passages,
+  catalogue, archives, comparateur, fiche, carte globale), aucune n'a
+  d'adresse de référence ni de balises OpenGraph ; l'accueil affiche trois
+  images cassées (les sous-dossiers de `docs/captures/` pris pour des
+  images). Critères (déclarés le 26/12, avant le code) :
+  - `build:site` complète l'en-tête de chaque page racine
+    (`pipeline/enTetes.js`) : description (celle de la page si elle en a
+    une, sinon celle de la table), `canonical` et OpenGraph absolus ;
+    jamais deux fois la même balise ; les pages dont le contenu dépend de
+    `?id=` (fiche, carte globale, comparateur) n'ont pas de `canonical` ;
+  - une description ne porte aucun nombre qui vieillit ; un test refuse
+    une page publiée sans description ;
+  - l'accueil ne liste que les fichiers image de `docs/captures/` ;
+  - test sur un site réellement construit : une description, un titre
+    OpenGraph et l'adresse de référence attendue par page ; chaque image
+    de l'accueil est servie.
+  Hors périmètre, reporté : message de `col.html?id=inconnu`,
+  `manifest.json` (décrit l'application locale).
 - [ ] 50.4 `passages.html?lieu=` : une recherche de commune a une adresse
   partageable. Critères à préciser à l'ouverture de la story.
 
