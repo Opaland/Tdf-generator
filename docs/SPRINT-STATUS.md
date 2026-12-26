@@ -6156,7 +6156,9 @@ cochés sur 53.
   n'étaient pas assainies et une altitude en texte masquait le vrai
   plus haut sommet (corrigé) ; un `?id=` refusé garde le message
   « Étape introuvable » ; l'éditeur envoie ses coordonnées sans
-  notation exponentielle. Limite : la garde de l'éditeur et l'usage
+  notation exponentielle. Limites : la garde des côtes dans les
+  étapes proches n'a pas d'effet observable dans la réponse, donc
+  pas de test ; la garde de l'éditeur et l'usage
   d'`EF.href` par page ne sont tenus que par une lecture du source.
   Hors périmètre, écrit : le
   message d'erreur brut renvoyé en 500 par `wrap()` reste — il porte
