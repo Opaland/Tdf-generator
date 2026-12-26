@@ -4510,7 +4510,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   trouvailles corrigées (variantes de nom, homonymes sans position,
   identifiants instables, seuil non testé) ; vérification des tests :
   34 mutations, 6 survivantes tuées par des tests ajoutés.
-- [ ] 41.9 Récits Claude : échantillon de 10 étapes curées (`--dry-run`,
+- [x] 41.9 Récits Claude : échantillon de 10 étapes curées (`--dry-run`,
   coût mesuré), puis lot complet si l'échantillon est conforme. Le secret
   de dépôt `ANTHROPIC_API_KEY` est posé par l'utilisateur (02/12/2026,
   clé dédiée à limite de dépense) ; la clé ne vit que dans les Actions.
@@ -4823,13 +4823,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     est hors tolérance et Claude disponible ; textes du modèle en
     `textContent`. Tests avec double fauxClaude, géocodeur et routeur
     injectés ; relecture adverse.
-  - [ ] 41.9c Lot complet (accord de Cédric le 26/12/2026) : 37 paquets
-    par l'API Message Batches, 36,74 $ (paquet d'essai compris). 1501 récits
-    enregistrés sur 1653 étapes curées (9 antérieurs compris). Deux récits
-    vrais aux faits mais absurdes retirés (1986/0 et 2026/21, « 0 km » :
-    profil incomplet). 150 étapes rejetées par la vérification, surtout sur
-    des mots français pris pour des noms propres : reprise après 41.9k.
-  - [x] 41.9k Faux rejets du vérificateur de récits (journaux du lot 41.9c,
+  - [x] 41.9c Lot complet (accord de Cédric le 26/12/2026) : API Message
+    Batches, 39,63 $ (paquet d'essai et reprise compris). 1633 récits sur
+    1653 étapes curées. Deux étapes d'un seul point n'en ont pas (1986/0,
+    2026/21, #929). La reprise après 41.9s a récupéré 132 des 150 étapes
+    écartées ; 18 restent rejetées par la vérification, sans autre relance.
+  - [x] 41.9s Faux rejets du vérificateur de récits (journaux du lot 41.9c,
     26/12/2026). Critères : (1) les mots français ordinaires rejetés comme
     noms propres (« Vient », « Peu », « Commence », « Aucun »…) sont tolérés ;
     un nom inventé reste refusé, un nombre en lettres aussi ; (2) un nom en
