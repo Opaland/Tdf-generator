@@ -77,6 +77,13 @@ module.exports = function registerItineraries(app) {
     if (!v) return res.status(404).json({ error: 'liste des étapes absente' });
     res.json(v);
   });
+  // Coureurs du palmarès et des victoires d'étape (issue #781) : même vue
+  // que data/coureurs.json.
+  app.get('/api/coureurs', (req, res) => {
+    const c = require('../../pipeline/coureurs').coureurs();
+    if (!c) return res.status(404).json({ error: 'liste des vainqueurs absente' });
+    res.json(c);
+  });
   // Le Tour en chiffres (issue #770) : même vue que data/chiffres.json.
   app.get('/api/chiffres', (req, res) => {
     const c = require('../../pipeline/chiffres').chiffres();

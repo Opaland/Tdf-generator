@@ -71,6 +71,10 @@ licence, distincte du code qui les traite.
   « Tour de France records and statistics » de la Wikipédia anglaise
   (CC BY-SA 4.0, contributeurs de Wikipédia ; révision citée par lien dans
   le fichier et sur la page `victoires.html`).
+- **`pipeline/data/vainqueurs_etapes.json`** : victoires d'étape de chaque
+  coureur, lues dans Wikidata (CC0) par `scripts/wikidata-vainqueurs.js`
+  (issue #781). Rien d'autre sur un coureur que son nom et l'identifiant de
+  son élément Wikidata : ni nationalité, ni date de naissance, ni temps.
 
 - **`pipeline/data/premieres.json`** : frise des « premières fois » du Tour
   (issue #776). Titres et phrases rédigés par ÉtapeForge ; chaque entrée cite

@@ -672,6 +672,10 @@ code, a.url { overflow-wrap: anywhere; }
 /* Palmarès (issue #767) : noms alignés à gauche, libellés en ligne. */
 table.stats.palmares th, table.stats.palmares td { text-align: left; cursor: auto; white-space: normal; }
 
+/* Fiche d'un coureur (issue #781) : ses victoires sur plusieurs colonnes. */
+#coureur-etapes { columns: 13em; column-gap: 24px; padding-left: 1.2em; }
+#coureur-etapes li { break-inside: avoid; padding: 3px 0; }
+
 /* Victoires d'étape par pays (issue #777) : barres horizontales, valeur
    écrite à côté de chaque barre ; tableau pays × décennie teinté. */
 ol.barres { list-style: none; padding: 0; margin: 8px 0 16px; max-width: 46em; }

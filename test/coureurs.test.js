@@ -1,0 +1,170 @@
+'use strict';
+// Coureurs du palmarès et vainqueurs d'étape (issue #781, story 44.15) :
+// jointure par l'élément Wikidata, jamais par le nom ; recoupement avec
+// notre liste d'étapes ; rendu échappé. Sans réseau.
+
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const C = require('../pipeline/coureurs');
+const { versCoureurs, sansLibelle, ecrireSansRecul } = require('../scripts/wikidata-vainqueurs');
+const E = require('../frontend/coureurs.js');
+
+const W = 'http://www.wikidata.org/entity/';
+const ligne = (annee, s, sl, w, nom, plus = {}) => ({
+  l: { value: `${annee} Tour de France` }, s: { value: W + s }, sl: { value: sl }, w: { value: W + w },
+  ...(nom ? { wfr: { value: nom } } : {}), hum: { value: '1' }, rk: { value: 'http://wikiba.se/ontology#NormalRank' }, ...plus,
+});
+
+test('versCoureurs : déchue non comptée, équipe exclue, doublon ignoré, libellé de repli', () => {
+  const etapes = [
+    ligne(1969, 'Q10', '1969 Tour de France, Stage 17', 'Q103756', 'Eddy Merckx'),
+    ligne(1969, 'Q10', '1969 Tour de France, Stage 17', 'Q103756', 'Eddy Merckx'),
+    ligne(1969, 'Q11', '1969 Tour de France, Stage 6', 'Q103756', 'Eddy Merckx'),
+    ligne(1969, 'Q12', 'prologue of the Tour de France 1969', 'Q5', 'Rudi Altig'),
+    ligne(2006, 'Q13', '2006 Tour de France, Stage 17', 'Q6', 'Floyd Landis', { cause: { value: `${W}Q1` } }),
+    ligne(2010, 'Q14', '2010 Tour de France, Stage 3', 'Q7', 'Un Déchu', { rk: { value: 'http://wikiba.se/ontology#DeprecatedRank' } }),
+    { ...ligne(1970, 'Q15', '1970 Tour de France, Stage 3a', 'Q8', 'Faema'), hum: undefined },
+    ligne(2012, 'Q16', '2012 Tour de France, Stage 1', 'Q309911', null),
+    ligne(2013, 'Q17', '2013 Tour de France, Stage 2', 'Q9', null),
+    ligne(2013, 'Q18', '2013 Tour de France, Stage 3', 'pas-un-element', 'Intrus'),
+  ];
+  assert.deepStrictEqual(sansLibelle(etapes), ['Q309911', 'Q9']);
+  const v = versCoureurs(etapes, { Q309911: 'Peter Sagan' });
+  assert.deepStrictEqual(v.coureurs, {
+    Q5: { nom: 'Rudi Altig', victoires: [[1969, 'prologue']] },
+    Q103756: { nom: 'Eddy Merckx', victoires: [[1969, 'étape 6'], [1969, 'étape 17']] },
+    Q309911: { nom: 'Peter Sagan', victoires: [[2012, 'étape 1']] },
+  });
+  assert.deepStrictEqual([v.dechues, v.sans_nom], [2, 1]);
+  // Sans le repli, le coureur sans libellé n'apparaît pas sous un Q-id nu.
+  assert.ok(!('Q309911' in versCoureurs(etapes).coureurs));
+});
+
+test('ecrireSansRecul : une réponse vide ou tronquée n’écrase pas le fichier', () => {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'coureurs-')), 'v.json');
+  const doc = (n) => ({ coureurs: { Q1: { nom: 'A', victoires: Array.from({ length: n }, (_, i) => [1950, `étape ${i + 1}`]) } } });
+  assert.strictEqual(ecrireSansRecul(f, doc(10)), 10);
+  assert.throws(() => ecrireSansRecul(f, { coureurs: {} }), /incomplète/);
+  assert.throws(() => ecrireSansRecul(f, doc(8)), /8 victoires contre 10/);
+  assert.strictEqual(JSON.parse(fs.readFileSync(f, 'utf8')).coureurs.Q1.victoires.length, 10);
+  assert.strictEqual(ecrireSansRecul(f, doc(9)), 9);
+});
+
+const VICTOIRES = { generatedAt: '2026-12-26', dechues: 3, sans_nom: 0, coureurs: {
+  Q1: { nom: 'Jean Dupont', victoires: [[1950, 'étape 12a'], [1950, 'prologue'], [1949, 'étape 3'], [1951, 'Stage 10 to Stage 20']] },
+  Q2: { nom: 'Jean Dupont', victoires: [[1990, 'étape 4']] },
+  Q3: { nom: 'Émile Masson', victoires: [[1950, 'étape 5']] },
+  'pas-un-element': { nom: 'Intrus', victoires: [[1950, 'étape 1']] },
+  Q4: { nom: '<script>', victoires: [[1950, 'étape 2']] },
+  Q5: { nom: 'Mal Formé', victoires: [[1850, 'étape 1'], ['1950', 'étape 1'], [1950, '<b>'], 'x', [1950, 'étape 9']] },
+} };
+const PALMARES = { editions: {
+  1950: { qid: 'Q100', vainqueur: { qid: 'Q1', nom: 'Jean Dupont' }, deuxieme: { vacant: true }, montagne: { qid: 'Q9', nom: 'Sans Victoire' }, points: { qid: 'Q1', nom: 'Jean Dupont' } },
+  1949: { qid: 'Q101', vainqueur: { qid: 'Q1', nom: 'Jean Dupont' }, jeune: { qid: 'mauvais', nom: 'Intrus' } },
+} };
+const EDITIONS = {
+  1949: { stages: [{ number: 3, winner: 'Jean DUPONT (FRA)' }] },
+  1950: { stages: [{ number: 0, winner: 'Jean Dupont (FRA)' }, { number: 12, winner: 'Autre (BEL)' }, { number: 12, winner: 'Jean Dupont (FRA)' }, { number: 5, winner: 'Emile Masson Jr. (BEL)' }, { number: 9, winner: 'Quelqu’un d’autre (ITA)' }] },
+};
+const vue = () => C.construire({ victoires: VICTOIRES, palmares: PALMARES, editions: EDITIONS, transcrites: (a) => (a === 1950 ? ['12a', '5'] : []) });
+
+test('construire : jointure par élément Wikidata, homonymes séparés, entrées malformées omises', () => {
+  const v = vue();
+  assert.deepStrictEqual(v.coureurs.map((c) => [c.id, c.nom, c.victoires, c.tours]), [
+    ['Q1', 'Jean Dupont', 4, 2], ['Q3', 'Émile Masson', 1, 0], ['Q2', 'Jean Dupont', 1, 0], ['Q5', 'Mal Formé', 1, 0], ['Q9', 'Sans Victoire', 0, 0],
+  ]);
+  const d = v.coureurs[0];
+  assert.deepStrictEqual(d.etapes, [
+    { annee: 1949, etape: 'étape 3' }, { annee: 1950, etape: 'étape 12a', cle: '12a' }, { annee: 1950, etape: 'prologue' }, { annee: 1951, etape: 'Stage 10 to Stage 20' },
+  ]);
+  assert.deepStrictEqual(d.palmares, [
+    { cle: 'vainqueur', libelle: 'Vainqueur', annees: [1949, 1950] }, { cle: 'points', libelle: 'Classement par points', annees: [1950] },
+  ]);
+  assert.deepStrictEqual([d.premiere, d.derniere], [1949, 1951]);
+  // Coureur du palmarès sans victoire d'étape : présent, années du palmarès.
+  const s = v.coureurs.find((c) => c.id === 'Q9');
+  assert.deepStrictEqual([s.etapes, s.premiere, s.derniere, s.palmares[0].cle], [[], 1950, 1950, 'montagne']);
+  assert.deepStrictEqual(v.compte, { coureurs: 5, vainqueurs_etape: 4, sans_victoire: 1, victoires: 7, dechues: 3, sans_nom: 0 });
+  assert.deepStrictEqual(v.source, { url: 'https://www.wikidata.org/', licence: 'CC0', lu: '2026-12-26' });
+  assert.strictEqual(C.construire({ victoires: null }), null);
+});
+
+test('recoupement : même nom à l’étape du même numéro, demi-étapes et graphies comprises ; le reste est listé', () => {
+  const r = vue().recoupement;
+  // 1949/3 (casse), 1950/12a (demi-étape), prologue, Masson (accent) concordent.
+  assert.strictEqual(r.concordantes, 4);
+  assert.deepStrictEqual(r.ecarts, [
+    { annee: 1950, etape: 'étape 9', id: 'Q5', wikidata: 'Mal Formé', nous: 'Quelqu’un d’autre (ITA)' },
+    { annee: 1951, etape: 'Stage 10 to Stage 20', id: 'Q1', wikidata: 'Jean Dupont', nous: null },
+    { annee: 1990, etape: 'étape 4', id: 'Q2', wikidata: 'Jean Dupont', nous: null },
+  ]);
+  assert.deepStrictEqual(C.numeroEtape('étape 17b'), { numero: 17, cle: '17b' });
+  assert.deepStrictEqual(C.numeroEtape('prologue'), { numero: 0, cle: null });
+  assert.strictEqual(C.numeroEtape('Stage 10 to Stage 20'), null);
+});
+
+test('fichier réel : comptes cohérents, aucun homonyme fusionné, lien d’étape seulement si transcrite', () => {
+  C._resetCache();
+  const v = C.coureurs();
+  const doc = JSON.parse(fs.readFileSync(C.FILE, 'utf8'));
+  assert.ok(v.compte.coureurs > 850 && v.compte.victoires > 2300, JSON.stringify(v.compte));
+  assert.strictEqual(v.compte.victoires, Object.values(doc.coureurs).reduce((n, c) => n + c.victoires.length, 0));
+  assert.strictEqual(v.compte.coureurs, v.compte.vainqueurs_etape + v.compte.sans_victoire);
+  assert.strictEqual(v.recoupement.concordantes + v.recoupement.ecarts.length, v.compte.victoires);
+  assert.ok(v.recoupement.concordantes / v.compte.victoires > 0.95, 'recoupement');
+  assert.strictEqual(new Set(v.coureurs.map((c) => c.id)).size, v.coureurs.length);
+  const merckx = v.coureurs.find((c) => c.id === 'Q103756');
+  assert.deepStrictEqual([merckx.nom, merckx.victoires, merckx.tours, merckx.premiere, merckx.derniere], ['Eddy Merckx', 34, 5, 1969, 1975]);
+  const { curatedKeys } = require('../pipeline/recits');
+  for (const c of v.coureurs) {
+    for (const e of c.etapes) if (e.cle) assert.ok(curatedKeys(e.annee).includes(e.cle), `${c.nom} ${e.annee} ${e.cle}`);
+  }
+  // Walkowiak : vainqueur 1956 sans victoire d'étape, présent par le palmarès.
+  const w = v.coureurs.find((c) => c.nom === 'Roger Walkowiak');
+  assert.deepStrictEqual([w.victoires, w.tours, w.premiere], [0, 1, 1956]);
+  // Aucune donnée personnelle hors périmètre dans la vue publiée.
+  assert.deepStrictEqual(Object.keys(merckx).sort(), ['derniere', 'etapes', 'id', 'nom', 'palmares', 'premiere', 'tours', 'victoires']);
+});
+
+test('page : recherche sans accents, tri, rendu échappé', () => {
+  const l = [
+    { id: 'Q1', nom: 'Tadej Pogačar', victoires: 26, tours: 5, premiere: 2020, derniere: 2026, palmares: [], etapes: [] },
+    { id: 'Q2', nom: 'André Darrigade', victoires: 22, tours: 0, premiere: 1953, derniere: 1964, palmares: [], etapes: [] },
+    { id: 'Q3', nom: 'Jean-Paul van Poppel', victoires: 9, tours: 0, premiere: 1987, derniere: 1994, palmares: [], etapes: [] },
+  ];
+  assert.deepStrictEqual(E.filtrer(l, 'pogacar').map((c) => c.id), ['Q1']);
+  assert.deepStrictEqual(E.filtrer(l, 'POPPEL jean').map((c) => c.id), ['Q3']);
+  assert.strictEqual(E.filtrer(l, '  ').length, 3);
+  assert.deepStrictEqual(E.trier(l, { k: 'nom', asc: true }).map((c) => c.id), ['Q2', 'Q3', 'Q1']);
+  assert.deepStrictEqual(E.trier(l, { k: 'tours', asc: false }).map((c) => c.id), ['Q1', 'Q2', 'Q3'], 'à égalité : le plus de victoires');
+  assert.deepStrictEqual(E.prochainTri({ k: 'victoires', asc: false }, 'nom'), { k: 'nom', asc: true });
+  assert.deepStrictEqual(E.prochainTri({ k: 'nom', asc: true }, 'nom'), { k: 'nom', asc: false });
+
+  global.EF = require('../frontend/common.js');
+  const h = E.ligneHtml({ id: 'Q9', nom: '<img src=x>', victoires: 0, tours: 0, premiere: 1950, derniere: 1950 });
+  assert.match(h, /<a href="coureurs\.html\?id=Q9">&lt;img src=x&gt;<\/a>/);
+  assert.match(h, /<td class="num">—<\/td><td class="num">—<\/td>/, 'zéro : un tiret, pas « 0 »');
+  // Identifiant qui n'est pas un élément Wikidata : nom sans lien.
+  assert.strictEqual(E.lienFiche('"><script>', 'x'), 'x');
+  assert.strictEqual(E.etapeHtml({ annee: 1950, etape: 'étape 12a', cle: '12a' }), '<li><a href="edition.html?annee=1950&amp;etape=12a">1950, étape 12a</a></li>');
+  assert.strictEqual(E.etapeHtml({ annee: 1950, etape: '<b>' }), '<li>1950, &lt;b&gt;</li>');
+  assert.match(E.palmaresHtml({ palmares: [{ cle: 'v', libelle: '<i>V', annees: [1949, 1950] }] }), /<th scope="row">&lt;i&gt;V<\/th><td>1949, 1950<\/td>/);
+  assert.strictEqual(E.palmaresHtml({ palmares: [] }), '');
+  assert.doesNotMatch(E.ecartsHtml([{ annee: 1950, etape: '<b>', id: 'Q1', wikidata: '<i>', nous: '<u>' }]), /<b>|<i>|<u>/);
+  assert.match(E.ecartsHtml([{ annee: 1950, etape: 'étape 1', id: 'Q1', wikidata: 'A', nous: null }]), /<em>étape non retrouvée<\/em>/);
+  delete global.EF;
+});
+
+test('page : phrases de résumé et de recoupement', () => {
+  assert.strictEqual(E.resume({ victoires: 34, tours: 5, premiere: 1969, derniere: 1975 }), "34 victoires d'étape, 5 Tours gagnés, de 1969 à 1975.");
+  assert.strictEqual(E.resume({ victoires: 1, tours: 0, premiere: 1950, derniere: 1950 }), "1 victoire d'étape, en 1950.");
+  assert.strictEqual(E.resume({ victoires: 0, tours: 1, premiere: 1956, derniere: 1956 }), "aucune victoire d'étape, 1 Tour gagné, en 1956.");
+  const t = E.recoupementTexte({ concordantes: 2245, ecarts: new Array(103) }, 2348);
+  assert.match(t, /^Pour 2\s245 des 2\s348 victoires/);
+  assert.match(t, /Les 103 autres/);
+  assert.doesNotMatch(E.recoupementTexte({ concordantes: 3, ecarts: [] }, 3), /autres/);
+  assert.match(E.introTexte({ coureurs: 914, vainqueurs_etape: 867, sans_victoire: 47, victoires: 2348, dechues: 31 }), /914 coureurs : les 867 vainqueurs.*47 coureurs du palmarès.*31 victoires déchues/);
+});
