@@ -415,6 +415,32 @@ table.stats.carnet td:nth-child(2), table.stats.carnet td:nth-child(3), table.st
    en nth-child, à retoucher à chaque colonne ajoutée). .txt : texte, à gauche. */
 table.stats.aligne .num { text-align: right; }
 table.stats.aligne .txt { text-align: left; }
+/* Tableaux sur mobile (issue #935) : un en-tête long (« Altitude imprimée »)
+   imposait sa largeur à une colonne de quatre chiffres, et la colonne du tri
+   sortait de l'écran. En-têtes repliés, marges resserrées ; un tableau resté
+   plus large que l'écran garde sa première colonne en vue au défilement.
+   Portée : les tableaux alignés dans un conteneur défilant. Les tableaux
+   empilés en blocs (plus bas) et ceux de l'application locale (comparateur,
+   sorties, matériel) n'en sont pas : leur ::before porte un intitulé, et un
+   nom de sortie insécable les élargissait (relecture adverse). */
+@media (max-width: 640px) {
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) { font-size: 0.85em; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th { white-space: normal; vertical-align: bottom; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td { padding: 6px 5px; }
+  /* Un lien d'étape, une altitude et son unité : jamais coupés en deux. */
+  #col-passages td:nth-child(2) a, #col-passages td:nth-child(4), #col-list-table td:nth-child(2) { white-space: nowrap; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td .meta-line { display: block; white-space: normal; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th:first-child, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td:first-child { position: sticky; left: 0; z-index: 1; }
+  /* Cache la marge de la carte, où le contenu qui défile réapparaîtrait à
+     gauche de la colonne figée. */
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th:first-child::before, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td:first-child::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 100%;
+    width: var(--space-4); background: var(--carte);
+  }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td:first-child { background: var(--carte); }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) tr:hover td:first-child { background: var(--ligne-survol); }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) tfoot td:first-child { background: var(--ligne-total); }
+}
 /* Passé chez moi ? (issue #696) : un bloc par lieu, sans tableau à défiler. */
 .passage-lieu { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg); padding: 10px 14px; margin: 10px 0; }
 .passage-lieu h3 { margin: 0 0 2px; font-size: 1.05em; }

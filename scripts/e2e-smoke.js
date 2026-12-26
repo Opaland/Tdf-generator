@@ -207,6 +207,19 @@ async function main() {
             champs: [...document.querySelectorAll('main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]), main select, main textarea')]
               .filter((e) => visible(e) && !e.closest('.wp-list'))
               .filter((e) => e.getBoundingClientRect().height < 43.5 || parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id || e.name || e.tagName),
+            // Issue #935 : sur mobile, en-têtes repliés et première colonne
+            // figée ; au-dessus, pas de colonne figée.
+            // Les tableaux empilés en blocs n'en sont pas (leur ::before porte
+            // l'intitulé de la cellule).
+            tableaux: [...document.querySelectorAll('.scrollx table.stats.aligne:not(#edition-stages):not(#edition-controle-table):not(#tour-stages):not(#stage-points)')].filter(visible).filter((t) => {
+              const th = t.querySelector('th'); const un = t.querySelector('th:first-child, td:first-child');
+              if (!th || !un) return false;
+              const replie = getComputedStyle(th).whiteSpace === 'normal'; const fige = getComputedStyle(un).position === 'sticky';
+              // Au-dessus : seule la colonne figée est propre au mobile (le palmarès
+              // replie ses en-têtes à toute largeur).
+              return window.innerWidth <= 640 ? !(replie && fige) : fige;
+            }).map((t) => t.id || t.className),
+            intitules: window.innerWidth <= 640 ? [...document.querySelectorAll('#edition-stages td[data-label], #edition-controle-table td[data-label], #tour-stages td[data-label], #stage-points td[data-label], #cmp-table td')].filter(visible).filter((c) => getComputedStyle(c, '::before').position !== 'static' || getComputedStyle(c).position === 'sticky').length : 0,
           };
         });
         /* eslint-enable no-undef */
@@ -214,6 +227,8 @@ async function main() {
         if (lecture.serres) errs.push(`${lecture.serres} paragraphe(s) à l'interlignage sous 1,5`);
         if (lecture.titres) errs.push('hiérarchie des titres : h1 > h2 > h3 non tenue');
         if (lecture.champs.length) errs.push(`champ(s) sous 44 px ou 16 px : ${lecture.champs.join(', ')}`);
+        if (lecture.intitules) errs.push(`${lecture.intitules} cellule(s) empilée(s) dont l'intitulé ou la position est pris par la règle mobile (#935)`);
+        if (lecture.tableaux.length) errs.push(`tableau(x) sans la règle mobile attendue (#935) : ${lecture.tableaux.join(', ')}`);
         // Issue #695 : nombres, cibles des boutons de ligne, tableaux d'étapes.
         /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
         const lisible = await page.evaluate(() => ({
