@@ -463,7 +463,7 @@ function main() {
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 </head>
 <body>
-<header class="topbar">
+<header class="topbar sans-script">
   <a class="logo" href="index.html" aria-label="ÉtapeForge, accueil">Étape<span>Forge</span></a>
   <nav aria-label="Navigation principale">
       ${nav404}
