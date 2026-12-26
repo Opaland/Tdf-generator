@@ -6106,7 +6106,7 @@ cochés sur 53.
   d'exploitable sur 162 points d'injection et 31 routes d'écriture ; six
   autres durcissements listés dans l'issue, non traités.
 - [ ] 48.3 Une chaîne dans une colonne numérique ne sort plus en HTML
-  (issue #949, deuxième durcissement de la revue). SQLite garde un texte
+  (issue #952 ; relevé dans #949 ; suites dans #953). SQLite garde un texte
   non numérique dans une colonne REAL ; l'interface et les exports
   interpolent ces colonnes sans échappement, et seule la garde de type
   de l'import de sauvegarde empêchait un tel texte d'entrer en base.
