@@ -70,6 +70,8 @@ const READY = {
   '/methode.html': '#glossaire .glossaire-terme',
   '/villes.html': '#villes-table tbody tr',
   '/chiffres.html': '#chiffres-series svg',
+  // Rendu par le script commun : menu avec l'entrée courante (#693).
+  '/explorer.html': 'header.topbar nav a[aria-current="page"]',
 };
 
 /** Port libre attribué par l'OS : jamais de collision avec un serveur déjà lancé. */
@@ -130,6 +132,8 @@ async function main() {
       '/methode.html#ecart',
       // Villes-étapes (#768) : classement, puis fiche d'une ville.
       '/villes.html', '/villes.html?id=paris-75', '/chiffres.html',
+      // Page de regroupement du menu (#693).
+      '/explorer.html',
       // Ancre mal formée : la page reste entière (relecture adverse #702).
       '/methode.html#%E0%A4%A',
     ];
@@ -178,7 +182,7 @@ async function main() {
           decimales: (document.body.innerText.match(/\d[,.]\d{3,}/g) || []).slice(0, 3),
           petits: [...document.querySelectorAll('.row-toggle')].map((b) => b.getBoundingClientRect())
             .filter((r) => r.width > 0 && (r.width < 23.5 || r.height < 23.5)).length,
-          larges: [...document.querySelectorAll('#edition-stages, #tour-stages, #stage-points')]
+          larges: [...document.querySelectorAll('#edition-stages, #edition-controle-table, #tour-stages, #stage-points')]
             .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
           // Issue #703 : texte des profils ≥ 11 px rendus, étiquettes sans chevauchement.
           svgPetit: [...document.querySelectorAll('#profile-box svg, #climbs svg, #overlay-box svg, svg.graph-annees')].flatMap((svg) => {
@@ -297,7 +301,7 @@ async function main() {
     }
     // Issue #692 : de 721 à 1440 px, aucun lien de nav sur deux lignes ;
     // quand ils ne tiennent pas, menu ☰ de 44×44 px relié à la nav.
-    for (const width of [721, 800, 1024, 1100, 1280, 1440]) {
+    for (const width of [721, 768, 800, 1024, 1100, 1280, 1440]) {
       const ctx = await browser.newContext({ viewport: { width, height: 800 } });
       const page = await ctx.newPage();
       await page.route('**/*', (route) => (route.request().url().startsWith(BASE) ? route.continue() : route.abort()));
@@ -328,6 +332,35 @@ async function main() {
       }
       if (errs.length) failures.push(`nav ${width}px\n    ${errs.join('\n    ')}`);
       else console.log(`✔ nav ${width}px${nav.compact ? ' (menu)' : ''}`);
+      // Issue #693 : la nav publique (cinq entrées) tient sur une ligne, sans
+      // menu ☰, à toutes ces largeurs. Le mode statique est posé avant les
+      // scripts de la page ; la nav se construit avant tout appel de données.
+      const pub = await ctx.newPage();
+      await pub.route('**/*', (route) => (route.request().url().startsWith(BASE) ? route.continue() : route.abort()));
+      await pub.addInitScript(() => { window.EF_STATIC = true; }); // eslint-disable-line no-undef -- navigateur
+      await pub.goto(`${BASE}/explorer.html`, { waitUntil: 'networkidle' });
+      await pub.waitForTimeout(300);
+      /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+      const navPub = await pub.evaluate(() => {
+        const header = document.querySelector('header.topbar');
+        const liens = [...header.querySelectorAll('nav a')];
+        return {
+          libelles: liens.map((a) => a.textContent),
+          compact: header.classList.contains('nav-compact'),
+          hauts: new Set(liens.map((a) => Math.round(a.getBoundingClientRect().top))).size,
+          deborde: header.scrollWidth > header.clientWidth + 1,
+          courant: header.querySelector('nav a[aria-current="page"]')?.textContent || '',
+          logo: header.querySelector('a.logo')?.getAttribute('href') || '',
+        };
+      });
+      /* eslint-enable no-undef */
+      const errsPub = [];
+      if (navPub.libelles.length !== 5) errsPub.push(`${navPub.libelles.length} entrées publiques : ${navPub.libelles.join(', ')}`);
+      if (navPub.compact || navPub.hauts !== 1 || navPub.deborde) errsPub.push('la nav publique ne tient pas sur une ligne');
+      if (navPub.courant !== 'Explorer') errsPub.push(`entrée courante « ${navPub.courant} » au lieu de « Explorer »`);
+      if (!navPub.logo) errsPub.push('logo sans lien vers l’accueil');
+      if (errsPub.length) failures.push(`nav publique ${width}px\n    ${errsPub.join('\n    ')}`);
+      else console.log(`✔ nav publique ${width}px`);
       await ctx.close();
     }
 

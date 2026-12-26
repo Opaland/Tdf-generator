@@ -69,7 +69,7 @@ test('classe du ruban 3D : curseur sans !important', () => {
 // (relecture adverse : rien n'empêchait un en-tête de perdre sa classe).
 test('colonnes .num : celles des anciennes règles nth-child', () => {
   const ATTENDU = {
-    'edition.html#edition-stages': [3, 4, 5, 6], 'edition.html#stage-points': [1, 4],
+    'edition.html#edition-stages': [4, 6], 'edition.html#edition-controle-table': [2, 3, 4], 'edition.html#stage-points': [1, 4],
     'tour.html#tour-stages': [1, 5, 6, 7, 8, 9, 11, 12], 'cols.html#cols-table': [3, 4, 5, 6, 7],
     'col.html#col-list-table': [2, 3, 4, 5], 'col.html#col-passages': [1, 3, 4],
   };
@@ -82,7 +82,7 @@ test('colonnes .num : celles des anciennes règles nth-child', () => {
     assert.deepStrictEqual(num, cols, cle);
   }
   // Chaque tableau à colonnes .num repasse par EF.labelCells après rendu.
-  for (const [f, id] of [['edition.js', 'edition-stages'], ['edition.js', 'stage-points'], ['tourmap.js', 'tour-stages'], ['cols.js', 'cols-table'], ['col.js', 'col-list-table'], ['col.js', 'col-passages']]) {
+  for (const [f, id] of [['edition.js', 'edition-stages'], ['edition.js', 'edition-controle-table'], ['edition.js', 'stage-points'], ['tourmap.js', 'tour-stages'], ['cols.js', 'cols-table'], ['col.js', 'col-list-table'], ['col.js', 'col-passages']]) {
     assert.match(fs.readFileSync(path.join(FRONT, f), 'utf8'), new RegExp(`labelCells\\(document\\.getElementById\\('${id}'\\)\\)`), `${f} ${id}`);
   }
 });

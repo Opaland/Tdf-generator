@@ -101,7 +101,11 @@ header.topbar {
   height: 52px;
   position: relative;
 }
-header.topbar .logo { font-weight: 800; font-size: 1.15em; letter-spacing: 0.5px; }
+/* Le logo mène à l'accueil (issue #693) : cible d'au moins 44 px de haut. */
+header.topbar .logo {
+  font-weight: 800; font-size: 1.15em; letter-spacing: 0.5px; color: var(--jaune); text-decoration: none;
+  display: flex; align-items: center; min-height: 44px; white-space: nowrap;
+}
 header.topbar .logo span { color: #fff; }
 header.topbar nav { display: flex; gap: var(--space-1); height: 100%; min-width: 0; }
 /* Un lien de nav ne se coupe jamais (« Accu/eil », « Compare/r », issue
@@ -113,6 +117,12 @@ header.topbar nav a {
 }
 header.topbar nav a:hover { background: var(--nav-survol); }
 header.topbar nav a.active { background: var(--jaune); color: var(--noir); font-weight: 600; }
+/* Outils locaux (éditeur, traces) : un groupe à part, séparé des entrées
+   publiques par un filet (issue #693). Absents du site public. */
+header.topbar nav a.outil + a:not(.outil) { margin-left: 10px; position: relative; }
+header.topbar nav a.outil + a:not(.outil)::before {
+  content: ""; position: absolute; left: -6px; top: 14px; bottom: 14px; width: 1px; background: var(--gris-fonce);
+}
 header.topbar .offline-badge {
   margin-left: auto; font-size: var(--fs-xs); background: var(--gris-fonce); color: var(--jaune-clair);
   padding: 3px 10px; border-radius: var(--radius-xl); display: none;
@@ -145,6 +155,8 @@ header.topbar .nav-toggle {
     z-index: 1000; padding: 6px 0; box-shadow: 0 6px 12px rgba(0,0,0,0.25);
   }
   header.topbar.nav-open nav a { padding: var(--space-3) 20px; }
+  header.topbar.nav-open nav a.outil + a:not(.outil) { margin-left: 0; }
+  header.topbar.nav-open nav a.outil + a:not(.outil)::before { display: none; }
   header.topbar .offline-badge, header.topbar .user-badge {
     font-size: 0.68em; max-width: 108px; overflow: hidden;
     text-overflow: ellipsis; white-space: nowrap;
@@ -156,6 +168,11 @@ header.topbar .nav-toggle {
 /* Même menu dès que les liens ne tiennent plus sur une ligne, quelle que soit
    la largeur (9 liens dans l'éditeur local, 7 sur le site public) : classe
    posée par EF.fitNav, mesurée et non devinée par un seuil (issue #692). */
+/* En-tête sans script (page 404) : pas de bouton ☰, donc les liens restent
+   visibles et passent à la ligne sur un écran étroit (relecture #693). */
+header.topbar.sans-script { height: auto; min-height: 52px; flex-wrap: wrap; }
+header.topbar.sans-script nav { display: flex; flex-wrap: wrap; height: auto; }
+header.topbar.sans-script nav a { min-height: 44px; }
 header.topbar.nav-compact { gap: 10px; }
 /* Logo à gauche ; badge et ☰ groupés à droite (un seul ressort). */
 header.topbar.nav-compact .logo { margin-right: auto; }
@@ -169,6 +186,8 @@ header.topbar.nav-compact.nav-open nav {
   z-index: 1000; padding: 6px 0; box-shadow: 0 6px 12px rgba(0,0,0,0.25);
 }
 header.topbar.nav-compact.nav-open nav a { padding: var(--space-3) 20px; }
+header.topbar.nav-compact.nav-open nav a.outil + a:not(.outil) { margin-left: 0; }
+header.topbar.nav-compact.nav-open nav a.outil + a:not(.outil)::before { display: none; }
 header.topbar.nav-compact .offline-badge, header.topbar.nav-compact .user-badge {
   font-size: 0.68em; max-width: 108px; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap;
@@ -376,18 +395,19 @@ table.stats.aligne .txt { text-align: left; }
    de 333 px), et les points de passage, deviennent une pile de blocs : chaque valeur avec son intitulé
    (data-label, posé par EF.labelCells), comme le comparateur. */
 @media (max-width: 640px) {
-  #edition-stages thead, #stage-points thead { display: none; }
+  #edition-stages thead, #edition-controle-table thead, #stage-points thead { display: none; }
   /* tour.html : les en-têtes portent le tri — gardés, en pastilles
      (relecture adverse : le tri disparaissait sur téléphone). */
   #tour-stages thead, #tour-stages thead tr { display: flex; flex-wrap: wrap; gap: 6px; }
   #tour-stages thead th { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 1px solid var(--bord); border-radius: var(--radius-md); text-align: left !important; }
   #edition-stages, #edition-stages :is(tbody, tfoot, tr, td),
+  #edition-controle-table, #edition-controle-table :is(tbody, tr, td),
   #tour-stages, #tour-stages :is(tbody, tfoot, tr, td),
   #stage-points, #stage-points :is(tbody, tr, td) { display: block; width: 100%; }
-  #edition-stages tr, #tour-stages tr, #stage-points tr { border: 1px solid var(--bord); border-radius: var(--radius-md); margin: 10px 0; padding: var(--space-2) 10px; }
-  #edition-stages td, #tour-stages td, #stage-points td { border: none; padding: 3px 0; text-align: left !important; }
-  #edition-stages td:empty, #tour-stages td:empty, #stage-points td:empty { display: none; }
-  #edition-stages td[data-label]::before, #tour-stages td[data-label]::before, #stage-points td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
+  #edition-stages tr, #edition-controle-table tr, #tour-stages tr, #stage-points tr { border: 1px solid var(--bord); border-radius: var(--radius-md); margin: 10px 0; padding: var(--space-2) 10px; }
+  #edition-stages td, #edition-controle-table td, #tour-stages td, #stage-points td { border: none; padding: 3px 0; text-align: left !important; }
+  #edition-stages td:empty, #edition-controle-table td:empty, #tour-stages td:empty, #stage-points td:empty { display: none; }
+  #edition-stages td[data-label]::before, #edition-controle-table td[data-label]::before, #tour-stages td[data-label]::before, #stage-points td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
 }
 /* Comparateur (#cmp-table) : sur mobile, une vraie table à 3 colonnes (Métrique,
    Étape A, Étape B) fait sortir la colonne Étape B de l'écran — la moitié de la
@@ -618,3 +638,10 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .dep-cle.cran-3, .dep-carte .cran-3 { background: var(--jaune); fill: var(--jaune); }
 .dep-cle.cran-4, .dep-carte .cran-4 { background: color-mix(in srgb, var(--jaune) 60%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 60%, var(--texte)); }
 .dep-cle.cran-5, .dep-carte .cran-5 { background: color-mix(in srgb, var(--jaune) 25%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 25%, var(--texte)); }
+
+/* Page d'édition (issue #917) : résumé sous le titre, éditions voisines. */
+.edition-resume { font-size: 1.05rem; margin: 4px 0 8px; }
+.edition-voisines { display: flex; gap: 16px; margin: 0 0 12px; }
+.edition-voisines a { display: inline-flex; align-items: center; min-height: 44px; }
+abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
+#edition-qualite > details > summary, #stage-note-bloc > summary { cursor: pointer; padding: 11px 0; font-weight: 600; }

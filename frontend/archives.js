@@ -318,6 +318,16 @@ async function runLoadEditions() {
     } else det.innerHTML = resume + corps(full);
     dets.push(det);
   });
+  // Filtre sans résultat : le dire, plutôt qu'une liste vide (issue #915).
+  if (!dets.length) {
+    const vide = document.createElement('p');
+    vide.className = 'meta-line';
+    vide.id = 'editions-vide';
+    vide.textContent = sourcedOnly
+      ? 'Aucune édition n’a toutes ses étapes sourcées pour l’instant. Décochez le filtre pour voir toutes les éditions.'
+      : 'Aucune édition à afficher.';
+    dets.push(vide);
+  }
   box.replaceChildren(...dets);
   box.querySelectorAll('[data-gen]').forEach((b) =>
     b.addEventListener('click', async () => {

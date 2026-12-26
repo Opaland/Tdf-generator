@@ -43,24 +43,37 @@ const EF = {
   },
 
   /**
-   * Liens de la barre de navigation. Site public (mode statique, story
-   * 41.5) : l'éditeur et « Mes traces » restent des outils locaux (décision
-   * 41.2) — ni publiés ni proposés ; l'accueil du site les remplace.
+   * Liens de la barre de navigation (issue #693) : cinq entrées publiques,
+   * une par tâche du visiteur ; le logo mène à l'accueil. L'éditeur et « Mes
+   * traces » restent des outils locaux (décision 41.2), jamais publiés : ils
+   * forment le groupe « outil », en tête de la navigation locale. Les autres
+   * pages (carte globale, catalogue, comparateur, archives, cartes et
+   * chiffres) s'ouvrent depuis « Explorer ».
    */
   navLinks(isStatic) {
-    const links = [
-      { href: '/', nav: 'editeur', label: "Éditeur d'étape", local: true },
-      { href: '/tour.html', nav: 'tour', label: 'Carte globale' },
-      { href: '/cols.html', nav: 'cols', label: 'Cols' },
-      { href: '/compare.html', nav: 'compare', label: 'Comparer' },
-      { href: '/traces.html', nav: 'traces', label: 'Mes traces', local: true },
-      { href: '/edition.html', nav: 'edition', label: 'Parcours par édition' },
-      { href: '/passages.html', nav: 'passages', label: 'Passé chez moi ?' },
-      { href: '/col.html', nav: 'col', label: 'Cols dans l\'histoire' },
-      { href: '/archives.html', nav: 'archives', label: 'Archives 1903→' },
+    const publics = [
+      { href: '/edition.html', nav: 'edition', label: 'Éditions' },
+      { href: '/col.html', nav: 'col', label: 'Cols' },
+      { href: '/passages.html', nav: 'passages', label: 'Chez moi' },
+      { href: '/explorer.html', nav: 'explorer', label: 'Explorer' },
+      { href: '/methode.html', nav: 'methode', label: 'Méthode' },
     ];
-    if (!isStatic) return links;
-    return [{ href: '/index.html', nav: 'accueil', label: 'Accueil' }, ...links.filter((l) => !l.local)];
+    if (isStatic) return publics;
+    return [
+      { href: '/', nav: 'editeur', label: "Éditeur d'étape", outil: true },
+      { href: '/traces.html', nav: 'traces', label: 'Mes traces', outil: true },
+      ...publics,
+    ];
+  },
+
+  /** Pages rangées sous « Explorer » : leur entrée de menu est celle-là. */
+  NAV_EXPLORER: ['tour', 'cols', 'compare', 'archives', 'premieres', 'villes', 'chiffres', 'departements', 'toit', 'victoires'],
+
+  /** Entrée de menu à marquer pour une page. Sur le site public, la fiche
+   * d'étape (« editeur » en local) est une page de tracé reconstitué. */
+  navActive(page, isStatic) {
+    if (EF.NAV_EXPLORER.includes(page) || (isStatic && page === 'editeur')) return 'explorer';
+    return page;
   },
 
   /**
@@ -268,13 +281,39 @@ const EF = {
     }
   },
 
-  /** Records du catalogue des cols (issue #699) : une montée de plus de
-   * 20 % de moyenne sur plus de 3 km est une erreur d'altimétrie (« Côte de
-   * Chamonix-Mont-Blanc » à 3756 m, 30,6 %) — exclue des records, comptée. */
+  /** Altitude au-dessus de laquelle un sommet détecté n'est pas une route du
+   * Tour : son toit historique est à 2 802 m (cime de la Bonette,
+   * pipeline/data/toit_wikipedia.json), marge d'échantillonnage comprise. */
+  SOMMET_MAX_M: 2850,
+
+  /** Côte détectée dont les chiffres ne peuvent pas être ceux d'une route
+   * (issues #699, #915) : sommet au-dessus de SOMMET_MAX_M, ou plus de 20 %
+   * de moyenne sur plus de 3 km. Vu sur le catalogue publié : « Côte de
+   * Chamonix-Mont-Blanc » à 3 756 m, « Côte de Modane » à 2 934 m. */
+  coteAberrante(c) {
+    return c.summit_ele_m > EF.SOMMET_MAX_M || (c.avg_gradient > 20 && c.length_km > 3);
+  },
+
+  /** Côtes du catalogue : gardées et écartées (EF.coteAberrante). */
+  trierCotes(rows) {
+    return { gardees: rows.filter((c) => !EF.coteAberrante(c)), ecartees: rows.filter((c) => EF.coteAberrante(c)) };
+  },
+
+  /** Phrase affichée sous le catalogue quand des côtes en sont écartées. */
+  cotesEcarteesTexte(ecartees) {
+    const n = ecartees.length;
+    if (!n) return '';
+    const noms = [...new Set(ecartees.map((c) => c.name).filter(Boolean))];
+    return `${n} côte${n > 1 ? 's' : ''} détectée${n > 1 ? 's' : ''} ${n > 1 ? 'sont écartées' : 'est écartée'} de ce catalogue : ` +
+      `sommet au-dessus de ${EF.SOMMET_MAX_M} m (le toit du Tour est à 2802 m) ou plus de 20 % de moyenne sur plus de 3 km ` +
+      `(${noms.slice(0, 3).join(', ')}${noms.length > 3 ? '…' : ''}). Aucune route du Tour ne monte si haut : ` +
+      "l'altitude relevée n'est vraisemblablement pas celle de la chaussée.";
+  },
+
+  /** Records du catalogue des cols (issue #699), sans les côtes aberrantes,
+   * qui sont comptées. */
   recordsCols(rows) {
-    const aberrante = (c) => c.avg_gradient > 20 && c.length_km > 3;
-    const exclues = rows.filter(aberrante);
-    const ok = rows.filter((c) => !aberrante(c));
+    const { gardees: ok, ecartees: exclues } = EF.trierCotes(rows);
     const max = (k) => (ok.length ? ok.reduce((a, c) => (c[k] > a[k] ? c : a)) : null);
     return { highest: max('summit_ele_m'), steepest: max('avg_gradient'), longest: max('length_km'), exclues };
   },
@@ -591,10 +630,10 @@ const EF = {
     const header = document.createElement('header');
     header.className = 'topbar';
     header.innerHTML =
-      `<div class="logo">Étape<span>Forge</span></div>
+      `<a class="logo" href="${window.EF_STATIC ? '/index.html' : '/'}" aria-label="ÉtapeForge, accueil">Étape<span>Forge</span></a>
        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">☰</button>
        <nav id="site-nav" aria-label="Navigation principale">
-         ${EF.navLinks(!!window.EF_STATIC).map((l) => `<a href="${l.href}" data-nav="${l.nav}">${l.label}</a>`).join('\n         ')}
+         ${EF.navLinks(!!window.EF_STATIC).map((l) => `<a href="${l.href}" data-nav="${l.nav}"${l.outil ? ' class="outil"' : ''}>${l.label}</a>`).join('\n         ')}
        </nav>
        <span class="offline-badge" id="offline-badge" title="mode hors-ligne — données simulées">hors-ligne<span class="long"> — données simulées</span></span>`;
     document.body.prepend(header);
@@ -609,8 +648,11 @@ const EF = {
       if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
       document.body.prepend(a);
     }
-    const link = header.querySelector(`[data-nav="${active}"]`);
-    if (link) link.classList.add('active');
+    const entree = EF.navActive(active, !!window.EF_STATIC);
+    const link = header.querySelector(`[data-nav="${entree}"]`);
+    // « page » seulement si le lien mène à cette page ; pour une page rangée
+    // sous « Explorer », l'entrée est marquée sans être dite page actuelle.
+    if (link) { link.classList.add('active'); link.setAttribute('aria-current', entree === active ? 'page' : 'true'); }
     const toggle = header.querySelector('#nav-toggle');
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('nav-open');

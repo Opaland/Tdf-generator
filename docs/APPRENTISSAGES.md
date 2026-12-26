@@ -108,6 +108,17 @@ entrée : on la marque « absorbée par … ».
     ou « introuvable » : vérifier que le résultat est dans la bonne
     commune, relancer avec le département ou la forme « Mairie de X »,
     et ne conclure qu'après une réponse dans la commune cherchée.
+44. **Lire le gabarit de PR avant d'écrire le corps** (26/12/2026). La PR
+    #916 a d'abord été ouverte avec un corps libre ; le dépôt a un gabarit
+    (`.github/pull_request_template.md` : `Closes`, Contenu, Relecture
+    adverse, Vérifications) et il a fallu réécrire le corps. Avant la
+    première PR d'une session : ouvrir le gabarit, et le remplir tel quel.
+45. **Après un squash, la story suivante déclarée dans le même fichier
+    entre en conflit** (26/12/2026). Trois fusions de suite, trois conflits
+    dans `docs/SPRINT-STATUS.md` : la story suivante était déjà écrite
+    sous celle que le squash venait de modifier. Ce n'est pas une panne :
+    committer, fusionner `main`, garder le côté de la branche, cocher la
+    story fusionnée, relancer `npm test` avant le commit de fusion.
 
 ## Commandes et processus
 
@@ -171,6 +182,13 @@ entrée : on la marque « absorbée par … ».
    reproduit. Un garde qui dépend d'un état du démarrage se vérifie dans le
    navigateur, sur l'URL réelle, ou lit la source de cet état (ici
    l'URL), jamais une variable posée plus tard.
+46. **La porte se lance dans un worktree, pas dans l'arbre où l'on
+    écrit** (26/12/2026). `npm run e2e` lancé dans l'arbre principal a
+    bloqué l'édition pendant de longues minutes et laissé un dossier
+    `data/` vide, d'où un « base vide : lancer npm run demo » au lancement
+    suivant. Conduite : `git worktree add` sur le commit à vérifier, lien
+    vers `node_modules`, `E2E_CHROMIUM=/opt/pw-browsers/chromium npm run
+    porte` en arrière-plan, et le travail continue dans l'arbre principal.
 
 ## Données et curation (renvois)
 
@@ -300,6 +318,16 @@ entrée : on la marque « absorbée par … ».
     la plupart des écarts communs venaient de la colonne voisine, et aucun
     écart de kilométrage ne tenait. Aucune valeur ne change sans image
     agrandie de la colonne du nom, et le relief du point quand il existe.
+47. **Joindre deux sources sur « année/étape » ne dit pas de qui l'on
+    parle** (26/12/2026). Pour afficher « victoire retirée », j'ai croisé
+    les étapes de Wikipédia et les victoires déchues de Wikidata par année
+    et numéro d'étape. Sept coureurs reclassés (Sastre, Evans, Kirchen,
+    Valverde, Efimkin, Cobo, Casar) ont été barrés à la place des déchus :
+    la cellule de Wikipédia nommait déjà le reclassé. Mon test ne portait
+    que sur un cas où les deux sources nommaient le même coureur ; la
+    relecture adverse l'a trouvé. Quand une affirmation porte sur une
+    personne, la jointure compare aussi le nom, et le test prend un cas où
+    les deux sources ne nomment pas la même.
 
 ## Enchaînement de la routine
 

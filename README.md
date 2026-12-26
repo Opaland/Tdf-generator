@@ -48,8 +48,10 @@ npm start        # http://localhost:4567
 
 ## Les 4 écrans principaux
 
-(la barre de navigation en compte 6 au total — Cols et Comparer, présentés
-plus bas dans « Visualisations inspirées de VeloViewer », s'ajoutent à ces 4.)
+(Navigation, depuis le 26/12/2026 : cinq entrées publiques — Éditions, Cols,
+Chez moi, Explorer, Méthode — précédées en local de l'éditeur et de « Mes
+traces ». La carte globale, le catalogue des côtes, le comparateur et les
+archives s'ouvrent depuis « Explorer ».)
 
 | | |
 |---|---|

@@ -5719,6 +5719,99 @@ en dev ; `npm audit --omit=dev` : 3 avis modérés (`css-what` via
   porte le début du corps ; tests qui échouent sans le correctif ;
   surveillance relancée verte.
 
+## Epic 46 — Le site d'histoire, côté visiteur (26/12/2026)
+
+Demande de Cédric du 26/12/2026 : audit libre, « fais ce que tu penses être
+le mieux », y compris un virage si l'application en a besoin. Constat, site
+construit et parcouru à 1280 et 375 px, recoupé par deux audits
+indépendants (les 37 personas, et quatre visiteurs avec chacun une tâche
+réelle) : le virage de l'Epic 41 (site d'histoire du Tour) est le bon et il
+n'y a pas lieu d'en changer ; ce qui manque, c'est que le site présente sa
+matière à un visiteur plutôt qu'à son curateur. Les décisions de design en
+attente depuis le 02/12 (#693, #707) sont prises ici **par délégation** de
+cette demande, chacune dans sa PR, donc réversibles.
+
+- [x] 46.1 Navigation publique en cinq entrées (issue #693, PR #916). Décision :
+  Éditions · Cols · Chez moi · Explorer · Méthode ; le logo mène à
+  l'accueil. Critères : `EF.navLinks(true)` rend ces cinq entrées, dans cet
+  ordre (test) ; en local, l'éditeur et « Mes traces » les précèdent, en
+  groupe « outil » séparé par un filet ; nouvelle page `explorer.html`,
+  publiée et dans le sitemap, qui mène à chaque page sortie du menu (test
+  sur `EF.NAV_EXPLORER`) ; toute page publiée marque une entrée du menu
+  (`EF.navActive`, test sur chaque script publié) avec `aria-current` ; la
+  navigation tient sur une ligne de 768 à 1440 px sur le site public
+  (contrôle e2e existant, sans menu ☰ à ces largeurs) ; page 404 : mêmes
+  entrées, logo en lien ; axe : 0 violation sur `explorer.html`.
+
+- [x] 46.2 Rien de faux en ligne (issue #915, PR #918, trouvailles des deux audits
+  vérifiées une à une sur le site publié). Critères : `data/editions.json`
+  publié sort de la même fonction que `GET /api/editions`
+  (`listEditions`, test d'égalité sur une base de test, étape sourcée
+  comptée) — les 113 éditions des Archives affichaient « 0/N étapes
+  sourcées » ; filtre « entièrement sourcées » sans résultat : un message ;
+  catalogue des côtes : une côte au sommet de plus de 2 850 m (toit du
+  Tour : 2 802 m) ou à plus de 20 % de moyenne sur plus de 3 km n'est ni
+  dans la liste ni dans les records, leur nombre et la raison sont écrits
+  (`EF.coteAberrante`, test ; 6 sommets de 2 934 à 3 756 m en ligne) ;
+  accroche de l'accueil aux années lues dans les données (« depuis 1903,
+  village par village » avant, pour une transcription de 1951 à 2026 ;
+  test) ; plus de fiche d'étape reconstituée en vitrine de l'accueil
+  (1994 Cahors → Hautacam sans sa montée y figurait, #728 :
+  `pipeline/vitrine.js` supprimé) ; fiche de col : « éditions transcrites
+  (1951 à 2026) » au lieu de « curées entre 1903 et 2026 ». La correction
+  à la source des altitudes aberrantes (pipeline, puis régénération du
+  catalogue) reste à faire : story 46.5.
+
+- [x] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, PR #920, trouvaille
+  des deux audits : la page commençait par « couverture », « points
+  placés » et « écart », avant de dire quel Tour on regarde). Critères :
+  h1 et titre d'onglet « Tour de France AAAA » ; sous le titre, les dates
+  des étapes transcrites, leur nombre et le vainqueur du palmarès
+  (Wikidata ; place vacante dite) ; liens vers les éditions transcrites
+  voisines ; carte de l'édition entière, une ligne par étape, cliquable,
+  avec la mention « ce n'est pas le tracé de la route » ; tableau des
+  étapes avec date et vainqueur d'étape (page Wikipédia (en) de l'édition,
+  citée, CC BY-SA ; contre-la-montre par équipes, arrivée partagée,
+  victoire retirée depuis dite et non effacée ; rien quand la cellule
+  n'est pas sûre) ; l'écart reste dans ce tableau (règle 12) ; couverture,
+  points placés, tuiles et « Par rapport à N-1 » passent sous le détail
+  d'étape, dans « Qualité de la transcription » ; note de curation repliée
+  sous « Note de transcription ». Tests : `test/editionPage.test.js`
+  (#917), schéma publié documenté.
+
+- [x] 46.4 Fiches de col : les arrivées au sommet comptées (issue #919, PR #922 :
+  L'Alpe d'Huez annonçait « 4 passages, de 1982 à 2011 » pour une
+  trentaine d'arrivées depuis 1952). Critères : une fiche de col porte, à
+  part de ses `passages` (inchangés : les récits et le toit du Tour s'y
+  fient), ses `arrivees` — étapes dont le dernier point, ni col ni côte, a
+  la même clé de nom que la fiche (même position à `COL_MERGE_KM` près
+  quand les deux en ont une ; sans position, seulement si le nom n'a
+  qu'une fiche) ou, à défaut, se trouve à moins de 100 m de cette seule
+  fiche (« Sestriere », « Morzine-Avoriaz »), hors étapes où le col est
+  déjà relevé ; jamais sur une fiche de côte (arrivée en ville homonyme) ;
+  altitude et catégorie imprimées gardées ; fiche, liste, frise, page de
+  partage et serveur MCP disent les deux nombres sans les confondre
+  (« 4 passages relevés comme col et 29 arrivées d'étape ») ; tests sur
+  les données réelles et sur des homonymes ; schéma publié documenté.
+  Mesure : 20 fiches, 89 arrivées. Reste hors story : les fiches scindées
+  par leur libellé (Pla d'Adet et « Saint-Lary-Soulan (Pla d'Adet) », Puy
+  de Dôme, Mûr-de-Bretagne en cinq fiches) — story 46.6 ; les faits des
+  récits de col, qui ne lisent que les passages.
+
+- [ ] 46.6 Une fiche de col par lieu (issue #921 : Pla d'Adet, Puy de
+  Dôme, Mûr-de-Bretagne… scindés par leur libellé). À concevoir :
+  regroupement par position ou table d'alias, redirection des anciens
+  identifiants, récits de col à revoir.
+
+- [ ] 46.7 Accueil : entrer par une année (issue #923). Critères : frise
+  des éditions dans le HTML de l'accueil (sans JavaScript), de 1903 à la
+  dernière, par décennie, la plus récente d'abord ; une année transcrite
+  est un lien vers `edition.html?annee=` ; une année pas encore transcrite
+  ou sans Tour est écrite sans lien, son état dit en texte (lecteur
+  d'écran) et en légende ; cibles de 44 px ; les sept tuiles « Explorer
+  aussi », doublon de la page Explorer, laissent la place à un lien ;
+  test sur le HTML généré (`test/accueilPublic.test.js`).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
