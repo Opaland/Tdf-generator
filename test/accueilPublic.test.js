@@ -75,3 +75,29 @@ test('passages.html lance la recherche reçue en ?q= (formulaire de l’accueil)
   assert.ok(i > 0, 'lecture de ?q=');
   assert.match(src.slice(i, i + 300), /EFPassages\.byName\(index\.places, q\)/);
 });
+
+// Story 46.7 (issue #923) : entrer par une année depuis l'accueil.
+test('#923 frise des éditions : liens des années transcrites, états dits en texte, décennie récente d’abord', () => {
+  const { friseAccueil } = require('../scripts/build-site');
+  const f = friseAccueil([1951, 2026, 1989], { sansTour: [1915, 1940] });
+  assert.match(f, /<a href="edition\.html\?annee=1989">1989<\/a>/);
+  assert.doesNotMatch(f, /annee=1950/);
+  assert.match(f, /<li class="a-venir"><span aria-hidden="true">1903<\/span><span class="sr-only">1903 : pas encore transcrite<\/span><\/li>/);
+  assert.match(f, /<span class="sr-only">1940 : pas de Tour<\/span>/);
+  assert.strictEqual((f.match(/<li class="annees-decennie">/g) || []).length, 13, 'de 1900 à 2020');
+  assert.strictEqual((f.match(/<a href=/g) || []).length, 3);
+  assert.ok(f.indexOf('Années 2020') < f.indexOf('Années 1900'), 'la plus récente d’abord');
+  assert.ok(f.indexOf('>1903<') > 0 && f.indexOf('>1902<') < 0 && f.indexOf('>2027<') < 0, 'bornes : 1903 → dernière édition transcrite');
+  assert.strictEqual(friseAccueil([]), '');
+  assert.strictEqual(friseAccueil(['<script>']), '', 'une année non entière ne passe pas');
+});
+
+test('#923 accueil généré : frise présente sans script, plus de tuiles en double, lien vers Explorer', () => {
+  const itin = JSON.parse(fs.readFileSync(path.join(DIST, 'data', 'itineraries.json'), 'utf8'));
+  assert.ok(itin.length > 0);
+  for (const e of [itin[0], itin[itin.length - 1]]) assert.match(html, new RegExp(`<a href="edition\\.html\\?annee=${e.year}">${e.year}</a>`));
+  assert.strictEqual((html.match(/<a href="edition\.html\?annee=\d{4}">/g) || []).length, itin.length, 'une année liée par édition transcrite');
+  assert.doesNotMatch(html, /Explorer aussi|class="hub tiles"/);
+  assert.match(html, /<a href="explorer\.html">/);
+  assert.match(html, /pas encore transcrite/);
+});

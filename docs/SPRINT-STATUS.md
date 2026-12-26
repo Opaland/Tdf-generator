@@ -5798,6 +5798,20 @@ cette demande, chacune dans sa PR, donc réversibles.
   de Dôme, Mûr-de-Bretagne en cinq fiches) — story 46.6 ; les faits des
   récits de col, qui ne lisent que les passages.
 
+- [ ] 46.6 Une fiche de col par lieu (issue #921 : Pla d'Adet, Puy de
+  Dôme, Mûr-de-Bretagne… scindés par leur libellé). À concevoir :
+  regroupement par position ou table d'alias, redirection des anciens
+  identifiants, récits de col à revoir.
+
+- [ ] 46.7 Accueil : entrer par une année (issue #923). Critères : frise
+  des éditions dans le HTML de l'accueil (sans JavaScript), de 1903 à la
+  dernière, par décennie, la plus récente d'abord ; une année transcrite
+  est un lien vers `edition.html?annee=` ; une année pas encore transcrite
+  ou sans Tour est écrite sans lien, son état dit en texte (lecteur
+  d'écran) et en légende ; cibles de 44 px ; les sept tuiles « Explorer
+  aussi », doublon de la page Explorer, laissent la place à un lien ;
+  test sur le HTML généré (`test/accueilPublic.test.js`).
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
