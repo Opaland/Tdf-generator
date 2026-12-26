@@ -69,7 +69,7 @@ const EDITIONS = {
   1949: { stages: [{ number: 3, winner: 'Jean DUPONT (FRA)' }] },
   1950: { stages: [{ number: 0, winner: 'Jean Dupont (FRA)' }, { number: 12, winner: 'Autre (BEL)' }, { number: 12, winner: 'Jean Dupont (FRA)' }, { number: 5, winner: 'Emile Masson Jr. (BEL)' }, { number: 9, winner: 'Quelqu’un d’autre (ITA)' }] },
 };
-const vue = () => C.construire({ victoires: VICTOIRES, palmares: PALMARES, editions: EDITIONS, transcrites: (a) => (a === 1950 ? ['12a', '5'] : []) });
+const vue = () => C.construire({ victoires: VICTOIRES, palmares: PALMARES, editions: EDITIONS, transcrites: (a) => (a === 1950 ? ['12a', '5', '0'] : a === 1990 ? ['7'] : []) });
 
 test('construire : jointure par élément Wikidata, homonymes séparés, entrées malformées omises', () => {
   const v = vue();
@@ -78,7 +78,7 @@ test('construire : jointure par élément Wikidata, homonymes séparés, entrée
   ]);
   const d = v.coureurs[0];
   assert.deepStrictEqual(d.etapes, [
-    { annee: 1949, etape: 'étape 3' }, { annee: 1950, etape: 'étape 12a', cle: '12a' }, { annee: 1950, etape: 'prologue' }, { annee: 1951, etape: 'Stage 10 to Stage 20' },
+    { annee: 1949, etape: 'étape 3' }, { annee: 1950, etape: 'étape 12a', cle: '12a' }, { annee: 1950, etape: 'prologue', cle: '0' }, { annee: 1951, etape: 'Stage 10 to Stage 20' },
   ]);
   assert.deepStrictEqual(d.palmares, [
     { cle: 'vainqueur', libelle: 'Vainqueur', annees: [1949, 1950] }, { cle: 'points', libelle: 'Classement par points', annees: [1950] },
@@ -89,6 +89,9 @@ test('construire : jointure par élément Wikidata, homonymes séparés, entrée
   assert.deepStrictEqual([s.etapes, s.premiere, s.derniere, s.palmares[0].cle], [[], 1950, 1950, 'montagne']);
   assert.deepStrictEqual(v.compte, { coureurs: 5, vainqueurs_etape: 4, sans_victoire: 1, victoires: 7, dechues: 3, sans_nom: 0 });
   assert.deepStrictEqual(v.source, { url: 'https://www.wikidata.org/', licence: 'CC0', lu: '2026-12-26' });
+  // Années citées dont l'édition a sa page : 1990 n'a que l'étape 7, pas la 4 gagnée.
+  assert.deepStrictEqual(v.transcrites, [1950, 1990]);
+  assert.strictEqual(v.coureurs.find((c) => c.id === 'Q2').etapes[0].cle, undefined);
   assert.strictEqual(C.construire({ victoires: null }), null);
 });
 
@@ -102,7 +105,7 @@ test('recoupement : même nom à l’étape du même numéro, demi-étapes et gr
     { annee: 1990, etape: 'étape 4', id: 'Q2', wikidata: 'Jean Dupont', nous: null },
   ]);
   assert.deepStrictEqual(C.numeroEtape('étape 17b'), { numero: 17, cle: '17b' });
-  assert.deepStrictEqual(C.numeroEtape('prologue'), { numero: 0, cle: null });
+  assert.deepStrictEqual(C.numeroEtape('prologue'), { numero: 0, cle: '0' });
   assert.strictEqual(C.numeroEtape('Stage 10 to Stage 20'), null);
 });
 
@@ -119,6 +122,9 @@ test('fichier réel : comptes cohérents, aucun homonyme fusionné, lien d’ét
   const merckx = v.coureurs.find((c) => c.id === 'Q103756');
   assert.deepStrictEqual([merckx.nom, merckx.victoires, merckx.tours, merckx.premiere, merckx.derniere], ['Eddy Merckx', 34, 5, 1969, 1975]);
   const { curatedKeys } = require('../pipeline/recits');
+  // Prologues transcrits liés (relecture adverse : Hinault 1982).
+  assert.strictEqual(v.coureurs.find((c) => c.nom === 'Bernard Hinault').etapes.find((e) => e.annee === 1982 && e.etape === 'prologue').cle, '0');
+  assert.ok(v.transcrites.includes(1956) === curatedKeys(1956).length > 0 && v.transcrites.every((a) => curatedKeys(a).length > 0));
   for (const c of v.coureurs) {
     for (const e of c.etapes) if (e.cle) assert.ok(curatedKeys(e.annee).includes(e.cle), `${c.nom} ${e.annee} ${e.cle}`);
   }
@@ -151,6 +157,12 @@ test('page : recherche sans accents, tri, rendu échappé', () => {
   assert.strictEqual(E.lienFiche('"><script>', 'x'), 'x');
   assert.strictEqual(E.etapeHtml({ annee: 1950, etape: 'étape 12a', cle: '12a' }), '<li><a href="edition.html?annee=1950&amp;etape=12a">1950, étape 12a</a></li>');
   assert.strictEqual(E.etapeHtml({ annee: 1950, etape: '<b>' }), '<li>1950, &lt;b&gt;</li>');
+  // Étape non transcrite d'une édition qui a sa page : l'année y mène.
+  assert.strictEqual(E.etapeHtml({ annee: 1950, etape: 'étape 4' }, new Set([1950])), '<li><a href="edition.html?annee=1950">1950</a>, étape 4</li>');
+  assert.match(E.palmaresHtml({ palmares: [{ cle: 'v', libelle: 'V', annees: [1949, 1950] }] }, new Set([1950])), /<td>1949, <a href="edition\.html\?annee=1950">1950<\/a><\/td>/);
+  // ø, ł, ß : cherchés sans leur signe (relecture adverse).
+  const nordiques = [{ id: 'Q7', nom: 'Jørgen Vagn Pedersen' }, { id: 'Q8', nom: 'Michał Kwiatkowski' }, { id: 'Q9', nom: 'Hans Weiß' }];
+  assert.deepStrictEqual(['jorgen', 'michal', 'weiss', 'JØRGEN'].map((q) => E.filtrer(nordiques, q).map((c) => c.id).join()), ['Q7', 'Q8', 'Q9', 'Q7']);
   assert.match(E.palmaresHtml({ palmares: [{ cle: 'v', libelle: '<i>V', annees: [1949, 1950] }] }), /<th scope="row">&lt;i&gt;V<\/th><td>1949, 1950<\/td>/);
   assert.strictEqual(E.palmaresHtml({ palmares: [] }), '');
   assert.doesNotMatch(E.ecartsHtml([{ annee: 1950, etape: '<b>', id: 'Q1', wikidata: '<i>', nous: '<u>' }]), /<b>|<i>|<u>/);

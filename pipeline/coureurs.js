@@ -23,9 +23,9 @@ const lireJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); }
 const pli = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 
 /** « étape 17b » → { numero: 17, cle: '17b' } ; « prologue » → { numero: 0,
- * cle: null } ; libellé non reconnu → null. */
+ * cle: '0' } (clé d'un prologue transcrit) ; libellé non reconnu → null. */
 function numeroEtape(libelle) {
-  if (libelle === 'prologue') return { numero: 0, cle: null };
+  if (libelle === 'prologue') return { numero: 0, cle: '0' };
   const m = /^étape (\d{1,2})([a-c]?)$/.exec(libelle || '');
   return m ? { numero: Number(m[1]), cle: `${Number(m[1])}${m[2]}` } : null;
 }
@@ -48,8 +48,10 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
   const cles = new Map();
   const transcrite = (annee, cle) => {
     if (!cles.has(annee)) cles.set(annee, new Set(transcrites(annee)));
-    return cle !== null && cles.get(annee).has(cle);
+    return cles.get(annee).has(cle);
   };
+  // Années dont au moins une étape est transcrite : la page de l'édition existe.
+  const editionTranscrite = (annee) => { transcrite(annee, ''); return cles.get(annee).size > 0; };
 
   let concordantes = 0;
   const ecarts = [];
@@ -99,6 +101,7 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
   }).sort((a, b) => b.victoires - a.victoires || b.tours - a.tours || a.nom.localeCompare(b.nom, 'fr'));
 
   const total = coureurs.reduce((n, c) => n + c.victoires, 0);
+  const annees = new Set(coureurs.flatMap((c) => [...c.etapes.map((e) => e.annee), ...c.palmares.flatMap((l) => l.annees)]));
   return {
     source: { url: 'https://www.wikidata.org/', licence: 'CC0', lu: DATE.test(victoires.generatedAt || '') ? victoires.generatedAt : null },
     compte: {
@@ -109,6 +112,8 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
       dechues: Number(victoires.dechues) || 0,
       sans_nom: Number(victoires.sans_nom) || 0,
     },
+    // Éditions qui ont leur page (edition.html) : une année s'y lie.
+    transcrites: [...annees].filter(editionTranscrite).sort((a, b) => a - b),
     recoupement: { concordantes, ecarts: ecarts.sort((a, b) => a.annee - b.annee || a.etape.localeCompare(b.etape, 'fr', { numeric: true })) },
     coureurs,
   };

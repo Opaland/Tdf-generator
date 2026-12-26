@@ -12,7 +12,7 @@ const EFCoureurs = {
 
   /** Texte comparable : sans accents, casse ni ponctuation. */
   fold(s) {
-    return String(s || '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD')
+    return String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ß/g, 'ss').normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   },
   nb: (n) => Number(n).toLocaleString('fr-FR'),
@@ -55,17 +55,23 @@ const EFCoureurs = {
     return (coureurs || []).map(EFCoureurs.ligneHtml).join('');
   },
 
-  /** Une victoire : liée à son étape quand l'édition est transcrite. */
-  etapeHtml(e) {
+  /** Une année : liée à son édition quand celle-ci a sa page. */
+  anneeHtml(a, transcrites) {
+    return transcrites && transcrites.has(a) ? `<a href="edition.html?annee=${encodeURIComponent(String(a))}">${EF.esc(String(a))}</a>` : EF.esc(String(a));
+  },
+
+  /** Une victoire : liée à son étape quand elle est transcrite, sinon
+   * l'année à son édition quand d'autres étapes le sont. */
+  etapeHtml(e, transcrites) {
     const texte = `${e.annee}, ${e.etape}`;
     return e.cle
       ? `<li><a href="edition.html?annee=${encodeURIComponent(String(e.annee))}&amp;etape=${encodeURIComponent(e.cle)}">${EF.esc(texte)}</a></li>`
-      : `<li>${EF.esc(texte)}</li>`;
+      : `<li>${EFCoureurs.anneeHtml(e.annee, transcrites)}, ${EF.esc(e.etape)}</li>`;
   },
 
   /** Places au palmarès : une ligne par classement, années en clair. */
-  palmaresHtml(c) {
-    const lignes = (c.palmares || []).map((l) => `<tr><th scope="row">${EF.esc(l.libelle)}</th><td>${l.annees.map((a) => EF.esc(String(a))).join(', ')}</td></tr>`).join('');
+  palmaresHtml(c, transcrites) {
+    const lignes = (c.palmares || []).map((l) => `<tr><th scope="row">${EF.esc(l.libelle)}</th><td>${l.annees.map((a) => EFCoureurs.anneeHtml(a, transcrites)).join(', ')}</td></tr>`).join('');
     return lignes ? `<div class="scrollx" tabindex="0" role="region" aria-label="Places au palmarès (tableau défilant)"><table class="stats aligne palmares"><tbody>${lignes}</tbody></table></div>` : '';
   },
 
@@ -83,7 +89,7 @@ const EFCoureurs = {
       + `(${EFCoureurs.pluriel(c.victoires, 'victoire', 'victoires')}), et ${EFCoureurs.nb(c.sans_victoire)} coureurs du palmarès sans victoire d'étape. `
       + 'Le palmarès : les trois premiers du classement général, le meilleur grimpeur, le classement par points et le meilleur jeune. '
       + `${EFCoureurs.pluriel(c.dechues, 'victoire déchue', 'victoires déchues')} (déclassement inscrit dans Wikidata) non comptées ; `
-      + 'les contre-la-montre par équipes gagnés par une équipe ne sont à personne. Ni temps ni classement complet : une fiche mène aux éditions.';
+      + 'les contre-la-montre par équipes gagnés par une équipe ne sont à personne. Ni temps ni classement complet : une fiche mène aux éditions dont le parcours est transcrit.';
   },
 
   recoupementTexte(r, total) {
@@ -136,7 +142,7 @@ if (typeof document !== 'undefined') {
       }
       const s = d.source || {};
       document.getElementById('coureurs-source').textContent = `Source : Wikidata (${s.licence || 'CC0'})`
-        + (s.lu ? `, lu le ${EFCoureurs.dateFr(s.lu)}` : '') + '. Le nom affiché est le libellé français de Wikidata, à défaut l\'anglais.';
+        + (s.lu ? `, lu le ${EFCoureurs.dateFr(s.lu)}` : '') + '. Le nom affiché est le libellé français de Wikidata, à défaut l\'anglais, à défaut son libellé commun à toutes les langues.';
 
       const id = EF.qs('id');
       if (id) {
@@ -145,11 +151,12 @@ if (typeof document !== 'undefined') {
         if (f) {
           document.getElementById('coureur-titre').textContent = f.nom;
           document.getElementById('coureur-resume').textContent = EFCoureurs.resume(f);
-          document.getElementById('coureur-palmares').innerHTML = EFCoureurs.palmaresHtml(f);
+          const transcrites = new Set(d.transcrites || []);
+          document.getElementById('coureur-palmares').innerHTML = EFCoureurs.palmaresHtml(f, transcrites);
           document.getElementById('coureur-etapes-titre').hidden = !f.etapes.length;
-          document.getElementById('coureur-etapes').innerHTML = f.etapes.map(EFCoureurs.etapeHtml).join('');
+          document.getElementById('coureur-etapes').innerHTML = f.etapes.map((e) => EFCoureurs.etapeHtml(e, transcrites)).join('');
           const src = document.getElementById('coureur-source');
-          src.textContent = 'Une étape est liée quand son itinéraire est transcrit. Élément de ce coureur : ';
+          src.textContent = 'Une étape est liée quand son itinéraire est transcrit ; sinon l\'année l\'est quand d\'autres étapes de l\'édition le sont. Élément de ce coureur : ';
           const a = document.createElement('a');
           a.href = `https://www.wikidata.org/wiki/${encodeURIComponent(f.id)}`;
           a.rel = 'noopener';

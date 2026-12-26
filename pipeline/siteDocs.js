@@ -56,8 +56,8 @@ const FICHIERS = [
   {
     nom: 'coureurs.json', motif: /^coureurs\.json$/,
     role: 'Coureurs du palmarès ou vainqueurs d’étape du Tour masculin : victoires d’étape et places au palmarès de chacun, lues dans Wikidata (CC0), jointes par l’élément Wikidata du coureur. Ni temps, ni classement complet, ni nationalité.',
-    champs: '`{ source: { url, licence, lu }, compte: { coureurs, vainqueurs_etape, sans_victoire, victoires, dechues, sans_nom }, recoupement: { concordantes, ecarts: [{ annee, etape, id, wikidata, nous }] }, coureurs: [{ id, nom, victoires, tours, premiere, derniere, palmares: [{ cle, libelle, annees }], etapes: [{ annee, etape, cle? }] }] }` — `id` : élément Wikidata ; `tours` : victoires au classement général ; `cle` : présente quand l’étape est transcrite (lien vers `edition.html`) ; `recoupement` : victoires dont notre liste d’étapes (Wikipédia) donne le même vainqueur à l’étape du même numéro, et les autres (`nous` : le ou les noms de notre liste, `null` si l’étape n’y est pas retrouvée) ; victoire déchue non comptée (`dechues`).',
-    cles: { racine: ['source', 'compte', 'recoupement', 'coureurs'] },
+    champs: '`{ source: { url, licence, lu }, compte: { coureurs, vainqueurs_etape, sans_victoire, victoires, dechues, sans_nom }, transcrites: [année], recoupement: { concordantes, ecarts: [{ annee, etape, id, wikidata, nous }] }, coureurs: [{ id, nom, victoires, tours, premiere, derniere, palmares: [{ cle, libelle, annees }], etapes: [{ annee, etape, cle? }] }] }` — `id` : élément Wikidata ; `tours` : victoires au classement général ; `cle` : présente quand l’étape est transcrite (lien vers `edition.html`) ; `transcrites` : années citées dont l’édition a sa page ; `recoupement` : victoires dont notre liste d’étapes (Wikipédia) donne le même vainqueur à l’étape du même numéro, et les autres (`nous` : le ou les noms de notre liste, `null` si l’étape n’y est pas retrouvée) ; victoire déchue non comptée (`dechues`).',
+    cles: { racine: ['source', 'compte', 'transcrites', 'recoupement', 'coureurs'] },
   },
   {
     nom: 'villes-etapes.json', motif: /^villes-etapes\.json$/,
