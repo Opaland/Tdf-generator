@@ -111,7 +111,7 @@ test('auditer : ancre stage_towns lointaine signalée, sauf lieu imprimé plus p
 
 test('auditer : seules les années de la plage sont lues', () => {
   const d = { editions: { 1999: { stages: { 1: { towns: [] } } }, 2000: { stages: { 1: { towns: [] } } }, 2001: { stages: { 1: { towns: [] } } } } };
-  assert.deepStrictEqual(auditer(d, null, 2000, 2000).constats.map((c) => c.etape), ['2000/1']);
+  assert.deepStrictEqual([...new Set(auditer(d, null, 2000, 2000).constats.map((c) => c.etape))], ['2000/1']);
 });
 
 test('altitudeImprimee : lit « N m imprimés » en tête ou après « ; », sinon null', () => {
@@ -185,4 +185,55 @@ test('altitudeValide : 0 exact et sentinelle hors couverture écartés, vraie va
   assert.strictEqual(altitudeValide(undefined), null);
   assert.strictEqual(altitudeValide(-2.5), -2.5);
   assert.strictEqual(altitudeValide(1648.13), 1648.13);
+});
+
+test('auditer : distance du profil contre Wikipédia, sauf note qui en parle (43.7)', () => {
+  const pt = (label, km) => ({ label, km, lat: 45, lon: 2 + km / 1000, note: '' });
+  const itin = { editions: { 2000: { stages: {
+    1: { towns: [pt('A', 0), pt('B', 23)] },
+    2: { towns: [pt('A', 0), pt('B', 23)], note: 'Wikipédia compte la boucle complète.' },
+    3: { towns: [pt('A', 0), pt('B', 190)] },
+  } } } };
+  const towns = { editions: { 2000: { stages: ['1', '2', '3'].map((n) => ({ number: n, distanceKm: 207 })) } } };
+  const r = auditer(itin, towns, '2000', '2000').constats.filter((c) => c.regle === 'distance');
+  assert.deepStrictEqual(r.map((c) => c.etape), ['2000/1']);
+  assert.match(r[0].message, /23 km au profil, 207 km sur Wikipédia/);
+});
+
+test('auditer : profil incomplet (un seul point, longueur nulle) (43.7)', () => {
+  const itin = { editions: { 2000: { stages: {
+    1: { towns: [{ label: 'A', km: 0, note: 'non placé' }] },
+    2: { towns: [{ label: 'A', km: 0, note: 'non placé' }, { label: 'A', km: 0, note: 'non placé' }] },
+    3: { towns: [{ label: 'A', km: 0, note: 'non placé' }, { label: 'B', km: 5, note: 'non placé' }] },
+  } } } };
+  const r = auditer(itin, {}, '2000', '2000').constats.filter((c) => c.regle === 'incomplet');
+  assert.deepStrictEqual(r.map((c) => c.etape), ['2000/1', '2000/2']);
+});
+
+test('auditerAltitudes : seuil réglable, 100 m par défaut (43.7)', async () => {
+  const p = [{ etape: '2000/1', label: 'A', km: 1, imp: 200, note: '', depart: false }];
+  assert.strictEqual((await auditerAltitudes(p, async () => 250)).constats.length, 0);
+  assert.strictEqual((await auditerAltitudes(p, async () => 250, { seuil: 40 })).constats.length, 1);
+});
+
+test('auditer : distance, seuil de 25 %, dans les deux sens, demi-étape sans ligne propre ignorée (43.7)', () => {
+  const pt = (km) => ({ label: `p${km}`, km, note: 'non placé' });
+  const stage = (km) => ({ towns: [pt(0), pt(km)] });
+  const itin = { editions: { 2000: { stages: { 1: stage(124), 2: stage(126), 3: stage(74), 4: stage(76), '5a': stage(40) } } } };
+  const towns = { editions: { 2000: { stages: [1, 2, 3, 4, 5].map((n) => ({ number: String(n), distanceKm: 100 })) } } };
+  const r = auditer(itin, towns, '2000', '2000').constats.filter((c) => c.regle === 'distance');
+  assert.deepStrictEqual(r.map((c) => c.etape).sort(), ['2000/2', '2000/3']);
+});
+
+test('auditer : un seul point reste incomplet même avec un km positif (43.7)', () => {
+  const itin = { editions: { 2000: { stages: { 1: { towns: [{ label: 'A', km: 12, note: 'non placé' }] } } } } };
+  assert.ok(auditer(itin, {}, '2000', '2000').constats.some((c) => c.regle === 'incomplet'));
+});
+
+test('ligne de commande : « --seuil=40 » refusé, jamais ignoré (43.7)', () => {
+  const { spawnSync } = require('node:child_process');
+  const script = require('node:path').join(__dirname, '..', 'scripts', 'audit-curation.js');
+  const r = spawnSync(process.execPath, [script, '1952', '--seuil=40'], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 2);
+  assert.match(r.stderr, /Argument inconnu : --seuil=40/);
 });

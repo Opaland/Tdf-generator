@@ -17,13 +17,18 @@
 //   ancre        règle 22 : départ ou arrivée loin de l'ancre stage_towns,
 //                           sans note de départ réel (règle 25)
 //   sansControle           : étape sans route_check
+//   distance               : longueur du profil et de Wikipédia écartées de
+//                            plus de 25 % ; se tait quand la note d'étape,
+//                            écart expliqué, cite « Wikipédia » (story 43.7)
+//   incomplet              : moins de deux points, ou longueur nulle (43.7)
 // Contrôle réseau (option --alti, France seulement) :
 //   altitude     règle 14 : MNT de la Géoplateforme au point contre l'altitude
 //                           imprimée (« N m imprimés »), écart > 100 m. Un
 //                           point à la fois : l'appel par lots a donné des
 //                           valeurs fausses (Calvi à −737 m, 04/12/2026).
 //
-// Usage : node scripts/audit-curation.js <année min> [année max] [--alti] [--json]
+// Usage : node scripts/audit-curation.js <année min> [année max] [--alti]
+//         [--seuil <m>] [--json] (seuil d'altitude, 100 m par défaut)
 
 const fs = require('fs');
 const path = require('path');
@@ -33,6 +38,7 @@ const { townsStageFor } = require('../pipeline/placeSearch');
 const DATA = path.join(__dirname, '..', 'pipeline', 'data');
 const ALTI_ECART_M = 100;
 const ANCRE_KM = 3;
+const DISTANCE_ECART = 0.25;
 const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
 
 // Une note de point non placé dit pourquoi sous des formes variées (« non
@@ -111,7 +117,17 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         }
         prec = t;
       }
+      const longueur = towns.length ? towns[towns.length - 1].km : 0;
+      if (towns.length < 2 || !(longueur > 0)) ajoute('incomplet', id, `${towns.length} point(s), ${longueur || 0} km`);
       const ancre = ancreEtape(stageTowns, annee, cle);
+      // Une demi-étape sans ligne propre dans stage_towns reçoit celle de la
+      // journée entière : sa distance ne se compare pas.
+      const journee = ancre && /[a-z]$/.test(cle) && String(ancre.number) === cle.slice(0, -1)
+        && stageTowns.editions[annee].stages.filter((s) => String(s.number) === String(ancre.number)).length === 1;
+      const wiki = ancre && !journee ? ancre.distanceKm : null;
+      if (wiki > 0 && longueur > 0 && Math.abs(longueur - wiki) / wiki > DISTANCE_ECART && !/Wikipédia/i.test(etape.note || '')) {
+        ajoute('distance', id, `${longueur} km au profil, ${wiki} km sur Wikipédia`);
+      }
       if (ancre) {
         const bouts = [['départ', towns[0], ancre.start], ['arrivée', towns[towns.length - 1], ancre.finish]];
         for (const [role, t, ref] of bouts) {
@@ -167,7 +183,7 @@ function pointsAvecAltitude(itineraires, de, a) {
  * null (hors couverture) ; injecté en test. Un point déjà tranché par sa note
  * (MNT, relief, source qui dévie) n'est pas resignalé.
  */
-async function auditerAltitudes(points, mnt) {
+async function auditerAltitudes(points, mnt, { seuil = ALTI_ECART_M } = {}) {
   const constats = [];
   const nonVerifies = { horsCouverture: 0, reseau: 0 };
   for (const p of points) {
@@ -178,7 +194,7 @@ async function auditerAltitudes(points, mnt) {
     const z = r;
     if (z == null) { nonVerifies.horsCouverture++; continue; }
     const ecart = Math.round(z - p.imp);
-    if (Math.abs(ecart) <= ALTI_ECART_M) continue;
+    if (Math.abs(ecart) <= seuil) continue;
     if (/MNT|relief|source dévie|au-dessus/.test(p.note)) continue;
     // Départ resté au centre de la ville, départ réel écrit non situé dans la
     // note du point ou de l'étape (règle 25) : l'altitude imprimée est celle
@@ -224,9 +240,18 @@ function mntGeoplateforme({ pauseMs = 300 } = {}) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const annees = args.filter((x) => /^\d{4}$/.test(x));
-  if (!annees.length) {
-    console.error('Usage : node scripts/audit-curation.js <année min> [année max] [--alti] [--json]');
+  const iSeuil = args.indexOf('--seuil');
+  const seuil = iSeuil >= 0 ? Number(args[iSeuil + 1]) : ALTI_ECART_M;
+  if (!(seuil > 0)) {
+    console.error('--seuil attend un nombre de mètres positif');
+    process.exit(2);
+  }
+  const annees = args.filter((x, i) => /^\d{4}$/.test(x) && !(iSeuil >= 0 && i === iSeuil + 1));
+  // Un argument inconnu (« --seuil=40 ») ne doit pas être ignoré en silence.
+  const inconnu = args.find((x, i) => !/^\d{4}$/.test(x) && !['--alti', '--json', '--seuil'].includes(x) && !(iSeuil >= 0 && i === iSeuil + 1));
+  if (!annees.length || inconnu) {
+    if (inconnu) console.error(`Argument inconnu : ${inconnu}`);
+    console.error('Usage : node scripts/audit-curation.js <année min> [année max] [--alti] [--seuil <m>] [--json]');
     process.exit(2);
   }
   const [de, a = annees[0]] = annees;
@@ -239,7 +264,7 @@ async function main() {
   const res = auditer(itineraires, stageTowns, de, a);
   if (args.includes('--alti')) {
     const pts = pointsAvecAltitude(itineraires, de, a);
-    const alt = await auditerAltitudes(pts, mntGeoplateforme());
+    const alt = await auditerAltitudes(pts, mntGeoplateforme(), { seuil });
     res.constats.push(...alt.constats);
     res.compte.altitude = alt.constats.length;
     res.nonVerifies = alt.nonVerifies;
