@@ -5,6 +5,7 @@
 // ont changé depuis la rédaction n'est pas rendu.
 
 const { getDb } = require('../db');
+const { ID_URL_RE } = require('../apiHelpers');
 const { stageLabels } = require('../../pipeline/placeSearch');
 const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
 const { texteCourant, communesAvecTexte, comparaison } = require('../../pipeline/textes');
@@ -84,8 +85,8 @@ module.exports = function registerRecits(app) {
     res.json(recitsEtEdition(Number(req.params.year)));
   });
   app.get('/api/stages/:id/recit', (req, res) => {
+    if (!ID_URL_RE.test(req.params.id)) return res.status(400).json({ error: 'identifiant d\'étape invalide' });
     const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id < 1) return res.status(400).json({ error: 'identifiant d\'étape invalide' });
     const k = stageKey(getDb(), id);
     res.json({ narrative: k ? currentNarrative(k.year, k.key) : null });
   });

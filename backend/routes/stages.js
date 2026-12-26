@@ -7,7 +7,7 @@
 const { notifyGenerationFailure } = require('../notify');
 const { getDb } = require('../db');
 const { generateStage, loadStageFull } = require('../../pipeline/generate');
-const { wrap, httpError, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
+const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
 
 const { isOffline } = require('../../pipeline/http');
 const { stageKey } = require('./recits');
@@ -43,13 +43,8 @@ function parseWaypoints(list) {
   return waypoints;
 }
 
-/** Identifiant d'URL : entier strictement positif, sinon 404 — jamais un
- * `parseInt('1e3')` qui viserait silencieusement l'étape 1 (issue #837,
- * même garde que backend/routes/gear.js). */
-function stageId(raw) {
-  if (!/^[1-9]\d{0,15}$/.test(String(raw))) throw httpError(404, 'Étape introuvable');
-  return Number(raw);
-}
+/** Identifiant d'étape lu dans l'URL (garde commune : `idUrl`). */
+const stageId = (raw) => idUrl(raw, 'Étape introuvable');
 
 // Plafond de points par étape (issue #837) : un POST de 60 000 points était
 // accepté, autant d'appels de géocodage à la génération. Les parcours curés
@@ -191,8 +186,7 @@ module.exports = function register(app) {
 
   app.delete('/api/stages/:id', (req, res) => {
     const db = getDb();
-    const id = parseInt(req.params.id, 10);
-    if (!Number.isInteger(id)) return res.status(400).json({ error: 'Identifiant invalide' });
+    const id = stageId(req.params.id);
     const stage = db.prepare('SELECT id FROM stages WHERE id = ?').get(id);
     if (!stage) return res.status(404).json({ error: 'Étape introuvable' });
     if (running.has(id)) return res.status(409).json({ error: 'Génération en cours : supprimez l\'étape une fois la génération terminée' });
@@ -201,7 +195,7 @@ module.exports = function register(app) {
   });
 
   app.get('/api/stages/:id', (req, res) => {
-    const full = loadStageFull(parseInt(req.params.id, 10));
+    const full = loadStageFull(stageId(req.params.id));
     if (!full) return res.status(404).json({ error: 'Étape introuvable' });
     // Itinéraire curé de l'étape (issue #697), comme sur le site public.
     const k = stageKey(getDb(), full.stage.id);
@@ -292,7 +286,7 @@ module.exports = function register(app) {
 
   app.get('/api/stages/:id/similar', wrap(async (req, res) => {
     const db = getDb();
-    const id = parseInt(req.params.id, 10);
+    const id = stageId(req.params.id);
     const target = db.prepare('SELECT * FROM stages WHERE id = ?').get(id);
     if (!target) return res.status(404).json({ error: 'Étape introuvable' });
     if (target.state !== 'done') return res.json({ similar: [] });

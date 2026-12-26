@@ -5,6 +5,7 @@
 // le même ordre par server.js.
 
 const { getDb } = require('../db');
+const { ID_URL_RE } = require('../apiHelpers');
 
 module.exports = function register(app) {
   // ---------------------------------------------------------------- catalogue des cols
@@ -42,8 +43,9 @@ module.exports = function register(app) {
   // Profils (km_blocks) des côtes d'une étape terminée, par id de côte : ce
   // que le site statique lit au dépliage du catalogue (issue #705).
   app.get('/api/climbs/stage/:id', (req, res) => {
+    // Forme stricte (issue #949) : `Number` lisait « 01 », « 1e0 » ou « 0x1 ».
+    if (!ID_URL_RE.test(req.params.id)) return res.status(400).json({ error: 'identifiant d\'étape invalide' });
     const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'identifiant d\'étape invalide' });
     res.json(climbBlocksByStage(getDb(), id));
   });
 };

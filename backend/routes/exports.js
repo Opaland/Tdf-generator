@@ -12,7 +12,7 @@ function sendCsp(res, html) {
   res.setHeader('Content-Security-Policy', standaloneCsp(html));
   res.removeHeader('Content-Security-Policy-Report-Only');
 }
-const { wrap } = require('../apiHelpers');
+const { wrap, idUrl } = require('../apiHelpers');
 
 // Réglage des zones de confidentialité illisible : tous les points sont
 // retirés (pipeline/privacy.js). Le dire, plutôt que « non générée ».
@@ -22,14 +22,14 @@ const unreadable = (full) => !!(full && full.privacyUnreadable);
 module.exports = function register(app) {
   // ---------------------------------------------------------------- exports
   app.get('/api/stages/:id/export.json', (req, res) => {
-    const full = loadExportable(parseInt(req.params.id, 10));
+    const full = loadExportable(idUrl(req.params.id, 'Étape introuvable'));
     if (!full) return res.status(404).json({ error: 'Étape introuvable' });
     res.setHeader('Content-Disposition', `attachment; filename="etape-${full.stage.id}.json"`);
     res.json(full);
   });
 
   app.get('/api/stages/:id/export.gpx', (req, res) => {
-    const full = loadExportable(parseInt(req.params.id, 10));
+    const full = loadExportable(idUrl(req.params.id, 'Étape introuvable'));
     if (unreadable(full)) return res.status(409).json({ error: UNREADABLE_MSG });
     if (!full || !full.samples.length) return res.status(404).json({ error: 'Étape non générée' });
     res.setHeader('Content-Type', 'application/gpx+xml');
@@ -38,7 +38,7 @@ module.exports = function register(app) {
   });
 
   app.get('/api/stages/:id/export.tcx', (req, res) => {
-    const full = loadExportable(parseInt(req.params.id, 10));
+    const full = loadExportable(idUrl(req.params.id, 'Étape introuvable'));
     if (unreadable(full)) return res.status(409).json({ error: UNREADABLE_MSG });
     if (!full || !full.samples.length) return res.status(404).json({ error: 'Étape non générée' });
     res.setHeader('Content-Type', 'application/vnd.garmin.tcx+xml');
@@ -47,7 +47,7 @@ module.exports = function register(app) {
   });
 
   app.get('/api/stages/:id/export.kml', (req, res) => {
-    const full = loadExportable(parseInt(req.params.id, 10));
+    const full = loadExportable(idUrl(req.params.id, 'Étape introuvable'));
     if (unreadable(full)) return res.status(409).json({ error: UNREADABLE_MSG });
     if (!full || !full.samples.length) return res.status(404).json({ error: 'Étape non générée' });
     res.setHeader('Content-Type', 'application/vnd.google-earth.kml+xml');
@@ -57,8 +57,8 @@ module.exports = function register(app) {
 
   app.get('/api/stages/:id/export.html', wrap(async (req, res) => {
     // Id entier dans le nom de fichier : `req.params.id` brut permettait
-    // d'injecter un second filename= (parseInt tolère le suffixe).
-    const id = parseInt(req.params.id, 10);
+    // d'injecter un second filename=.
+    const id = idUrl(req.params.id, 'Étape introuvable');
     const html = stageToStandaloneHtml(id);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     sendCsp(res, html);
@@ -69,7 +69,7 @@ module.exports = function register(app) {
   // Roadbook imprimable — affiché inline (pas en téléchargement) pour être
   // immédiatement imprimable (Ctrl+P) depuis l'onglet ouvert.
   app.get('/api/stages/:id/roadbook.html', wrap(async (req, res) => {
-    const html = stageToRoadbookHtml(parseInt(req.params.id, 10));
+    const html = stageToRoadbookHtml(idUrl(req.params.id, 'Étape introuvable'));
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     sendCsp(res, html);
     res.send(html);
@@ -77,14 +77,14 @@ module.exports = function register(app) {
 
   // Prévisualisation de la fiche autonome (sans téléchargement).
   app.get('/api/stages/:id/site', wrap(async (req, res) => {
-    const html = stageToStandaloneHtml(parseInt(req.params.id, 10));
+    const html = stageToStandaloneHtml(idUrl(req.params.id, 'Étape introuvable'));
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     sendCsp(res, html);
     res.send(html);
   }));
 
   app.get('/api/editions/:id/export.html', wrap(async (req, res) => {
-    const id = parseInt(req.params.id, 10);
+    const id = idUrl(req.params.id, 'Édition introuvable');
     const html = tourToStandaloneHtml(id);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     sendCsp(res, html);
@@ -94,7 +94,7 @@ module.exports = function register(app) {
 
   // Prévisualisation du mini-site (sans téléchargement).
   app.get('/api/editions/:id/site', wrap(async (req, res) => {
-    const html = tourToStandaloneHtml(parseInt(req.params.id, 10));
+    const html = tourToStandaloneHtml(idUrl(req.params.id, 'Édition introuvable'));
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     sendCsp(res, html);
     res.send(html);

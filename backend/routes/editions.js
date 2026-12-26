@@ -8,7 +8,7 @@ const { getDb } = require('../db');
 const { importEdition, importAllEditions, CATEGORIES } = require('../../pipeline/importer');
 const { historicHighlights } = require('../../pipeline/wikipedia');
 const { stagePayload, loadExportable } = require('../exports');
-const { wrap, requireString, optionalNumber } = require('../apiHelpers');
+const { wrap, idUrl, requireString, optionalNumber } = require('../apiHelpers');
 
 /** Liste des éditions avec leurs comptes d'étapes — source unique de
  * `GET /api/editions` et de `data/editions.json` du site statique (issue
@@ -101,7 +101,7 @@ module.exports = function register(app) {
 
   app.get('/api/editions/:id', (req, res) => {
     const db = getDb();
-    const edition = db.prepare('SELECT * FROM editions WHERE id = ?').get(parseInt(req.params.id, 10));
+    const edition = db.prepare('SELECT * FROM editions WHERE id = ?').get(idUrl(req.params.id, 'Édition introuvable'));
     if (!edition) return res.status(404).json({ error: 'Édition introuvable' });
     const curatedStageIds = new Set(
       db
@@ -181,7 +181,7 @@ module.exports = function register(app) {
   /** Données carte globale d'un tour : tracés décimés + profils miniatures. */
   app.get('/api/editions/:id/mapdata', wrap(async (req, res) => {
     const db = getDb();
-    const editionId = parseInt(req.params.id, 10);
+    const editionId = idUrl(req.params.id, 'Édition introuvable');
     const edition = db.prepare('SELECT * FROM editions WHERE id = ?').get(editionId);
     if (!edition) return res.status(404).json({ error: 'Édition introuvable' });
     const ids = db.prepare('SELECT id FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(editionId);
