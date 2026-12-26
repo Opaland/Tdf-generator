@@ -740,6 +740,17 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .dep-cle.cran-5, .dep-carte .cran-5 { background: color-mix(in srgb, var(--jaune) 25%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 25%, var(--texte)); }
 
 /* Page d'édition (issue #917) : résumé sous le titre, éditions voisines. */
+/* Titre d'une édition (issue #707) : surtitre discret, millésime en grand.
+   Le h1 garde son texte entier ; sans édition chargée il n'a pas ces deux
+   éléments et reste un titre ordinaire. */
+#edition-titre .surtitre {
+  display: block; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texte2);
+}
+#edition-titre .millesime {
+  display: block; font-size: clamp(3.4rem, 14vw, 4.6rem); line-height: 0.95; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
 .edition-resume { font-size: 1.05rem; margin: 4px 0 8px; }
 .edition-voisines { display: flex; gap: 16px; margin: 0 0 12px; }
 .edition-voisines a { display: inline-flex; align-items: center; min-height: 44px; }
