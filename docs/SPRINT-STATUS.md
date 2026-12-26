@@ -5808,9 +5808,28 @@ cette demande, chacune dans sa PR, donc réversibles.
   récits de col, qui ne lisent que les passages.
 
 - [ ] 46.6 Une fiche de col par lieu (issue #921 : Pla d'Adet, Puy de
-  Dôme, Mûr-de-Bretagne… scindés par leur libellé). À concevoir :
-  regroupement par position ou table d'alias, redirection des anciens
-  identifiants, récits de col à revoir.
+  Dôme, Mûr-de-Bretagne… scindés par leur libellé). Conception retenue :
+  une table d'alias (`pipeline/data/cols_alias.json`), pas un regroupement
+  par la seule position — la Cime de la Bonette et le col de Restefond, la
+  Planche et la Super Planche des Belles Filles sont posés au même point
+  sans être le même lieu. Critères : chaque réunion porte son motif ; la
+  première fiche de la liste garde identifiant, nom et position, les
+  autres deviennent ses `alias` ; aucun passage perdu ni doublé (total
+  identique avec et sans la table) ; un ancien identifiant
+  (`col.html?id=`, page de partage) mène à la fiche réunie, hors sitemap ;
+  la fiche dit sous quels autres noms le lieu est imprimé, et chaque
+  passage relevé sous un autre nom le montre ; la recherche et l'outil MCP
+  trouvent la fiche par ses autres noms ; les premiers au sommet (toit du
+  Tour) restent les mêmes 71 ; un test refuse toute paire de fiches à
+  moins de 100 m qui n'est ni réunie ni déclarée distincte avec son motif.
+  Mesure : 65 réunions, 2 239 → 2 164 fiches, 4 162 passages avant et
+  après ; 10 paires tenues pour distinctes ou à sourcer (Bonette /
+  Restefond, Jaizkibel 190 et 455 m, Marmare-Chioula, Glandon « près »…).
+  Hors story : les réunions sont décidées sur les libellés, les altitudes
+  imprimées et la position transcrite, sans source extérieure relue — les
+  cas douteux sont restés distincts ; les fiches du même lieu posées à
+  plus de 350 m l'une de l'autre ne sont pas cherchées ; récits de col des
+  fiches réunies à rédiger (aucun des 9 récits existants n'est touché).
 
 - [x] 46.7 Accueil : entrer par une année (issue #923, PR #924). Critères : frise
   des éditions dans le HTML de l'accueil (sans JavaScript), de 1903 à la

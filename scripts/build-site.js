@@ -488,8 +488,8 @@ function main() {
   const partages = pagesPartage({ editions: itineraries, cols: colsHistory.cols, site });
   for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));
   const racine = fs.readdirSync(DIST).filter((f) => PAGES_SITEMAP.includes(f) || /^tour-.+\.html$/.test(f)).sort();
-  write('sitemap.xml', sitemapXml([...racine.map((f) => (f === 'index.html' ? '' : f)), ...partages.map((pg) => pg.chemin)], site));
-  console.log(`✔ partage : ${partages.length} pages, sitemap de ${racine.length + partages.length} adresses`);
+  write('sitemap.xml', sitemapXml([...racine.map((f) => (f === 'index.html' ? '' : f)), ...partages.filter((pg) => !pg.ancienne).map((pg) => pg.chemin)], site));
+  console.log(`✔ partage : ${partages.length} pages, sitemap de ${racine.length + partages.filter((pg) => !pg.ancienne).length} adresses`);
 
   // --- 4. Page 404 propre au site (issue #712) ----------------------------------
   // GitHub Pages la sert pour toute adresse inconnue, à n'importe quelle

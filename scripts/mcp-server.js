@@ -129,13 +129,15 @@ const OUTILS = [
       const a = annee(args, 'a', true);
       if (de != null && a != null && de > a) throw new ErreurEntree('« de » doit précéder « a »');
       const idx = ep.colsIndex();
-      const trouves = idx.cols.map((c) => ({ c, r: rang(c.name, q) })).filter((x) => x.r != null)
+      // Une fiche réunie se trouve aussi par ses autres libellés (issue #921).
+      const rangs = (c) => [c.name, ...(c.autres_noms || [])].map((n) => rang(n, q)).filter((r) => r != null);
+      const trouves = idx.cols.map((c) => ({ c, r: rangs(c).length ? Math.min(...rangs(c)) : null })).filter((x) => x.r != null)
         .sort((x, y) => x.r - y.r || y.c.passages.length - x.c.passages.length);
       return {
         recherche: q, de, a,
         cols_trouves: trouves.length,
         cols: trouves.slice(0, MAX_RESULTATS).map(({ c }) => ({
-          id: c.id, nom: c.name, nature: c.kind, lat: c.lat ?? null, lon: c.lon ?? null,
+          id: c.id, nom: c.name, autres_noms: c.autres_noms || [], nature: c.kind, lat: c.lat ?? null, lon: c.lon ?? null,
           ...plafond(c.passages.filter((p) => (de == null || p.year >= de) && (a == null || p.year <= a)).map((p) => ({
             edition: p.year, etape: p.stage, km: p.km, km_imprime_sur_le_profil: p.km_printed,
             altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category,

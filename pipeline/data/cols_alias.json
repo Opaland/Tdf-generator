@@ -1,0 +1,557 @@
+{
+ "_notes": "Fiches de col réunies ou tenues pour distinctes (issue #921, story 46.6). `memes` : identifiants de fiche (ceux que colsIndex produirait sans cette table) réunis en une fiche ; le premier de la liste donne l'identifiant et le nom, les autres y redirigent. `distincts` : paires posées à moins de 100 m (ou signalées en relecture) qui ne sont pas le même lieu, ou pas avec certitude. Un test refuse toute paire de fiches à moins de 100 m qui n'est dans aucune des deux listes : chaque coïncidence se tranche ici, avec son motif. `nom` (facultatif) : nom affiché de la fiche réunie quand son premier libellé porte une coquille.",
+ "memes": [
+  {
+   "ids": [
+    "cote-mont-valerien",
+    "mont-valerien"
+   ],
+   "motif": "même nom, avec ou sans « Côte du »"
+  },
+  {
+   "ids": [
+    "col-croix-morand",
+    "col-dyane",
+    "col-diane"
+   ],
+   "motif": "col de la Croix-Morand, dit aussi col de Dyane (Diane)"
+  },
+  {
+   "ids": [
+    "mont-ventoux",
+    "observatoire"
+   ],
+   "motif": "l'Observatoire de 1958 est le sommet du Ventoux (1 895 m imprimés)"
+  },
+  {
+   "ids": [
+    "col-lautaret",
+    "lautaret"
+   ],
+   "motif": "même nom, avec ou sans « Col du »"
+  },
+  {
+   "ids": [
+    "ballon-alsace",
+    "belfort-ballon-alsace"
+   ],
+   "motif": "« Belfort (Ballon d'Alsace) » : arrivée au Ballon, 1 178 m imprimés"
+  },
+  {
+   "ids": [
+    "puy-dome",
+    "clermont-ferrand-puy-dome"
+   ],
+   "motif": "« Clermont-Ferrand (Puy de Dôme) » : arrivée au sommet, 1 415 m imprimés"
+  },
+  {
+   "ids": [
+    "col-croix-mounis",
+    "cote-croix-mounis"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "col-treize-vents",
+    "col-13-vents"
+   ],
+   "motif": "même nom, en lettres ou en chiffres"
+  },
+  {
+   "ids": [
+    "col-gineste",
+    "cote-gineste"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "pas-faye",
+    "col-faye"
+   ],
+   "motif": "Pas de la Faye, dit aussi col de la Faye (981 et 984 m imprimés)"
+  },
+  {
+   "ids": [
+    "col-grand-bois",
+    "col-republique"
+   ],
+   "motif": "col de la République, dit aussi col du Grand-Bois"
+  },
+  {
+   "ids": [
+    "mont-houppe",
+    "houppe"
+   ],
+   "motif": "même nom, avec ou sans « Mont de »"
+  },
+  {
+   "ids": [
+    "col-pointu",
+    "pointu"
+   ],
+   "motif": "même nom, avec ou sans « Col du » (499 m imprimés)"
+  },
+  {
+   "ids": [
+    "col-banchet-453-46",
+    "col-branchet"
+   ],
+   "motif": "« Branchet » : coquille de 1963 pour Banchet (676 m imprimés)"
+  },
+  {
+   "ids": [
+    "mur-grammont",
+    "muur-van-geraardsbergen"
+   ],
+   "motif": "même mur, nom français ou néerlandais"
+  },
+  {
+   "ids": [
+    "col-toses",
+    "col-tosas"
+   ],
+   "motif": "même col, nom catalan ou castillan"
+  },
+  {
+   "ids": [
+    "pas-peyrol",
+    "puy-mary",
+    "col-pas-peyrol",
+    "puy-mary-pas-peyrol"
+   ],
+   "motif": "le Pas de Peyrol est le col du Puy Mary (1 589 m imprimés)"
+  },
+  {
+   "ids": [
+    "col-pradeaux",
+    "pradeaux"
+   ],
+   "motif": "même nom, avec ou sans « Col des »"
+  },
+  {
+   "ids": [
+    "col-forclaz-montmin",
+    "col-forclaz-458-62"
+   ],
+   "motif": "col de la Forclaz de Montmin, 1 157 m imprimés"
+  },
+  {
+   "ids": [
+    "cote-chatillon",
+    "col-chatillon",
+    "cote-chatillon-sur-cluses"
+   ],
+   "motif": "Châtillon-sur-Cluses, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "cote-roc-trevezel",
+    "roc-trevezel",
+    "cote-roc-h-trevezel"
+   ],
+   "motif": "même nom, graphies de Roc'h Trévezel"
+  },
+  {
+   "ids": [
+    "cote-citadelle-namur",
+    "cote-citadelle"
+   ],
+   "motif": "la Citadelle de 1964 et 1989 est celle de Namur (placée au même point)"
+  },
+  {
+   "ids": [
+    "cratere",
+    "cote-cratere"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "mont-revard",
+    "revard"
+   ],
+   "motif": "même nom, avec ou sans « Mont »"
+  },
+  {
+   "ids": [
+    "col-mente",
+    "col-mente-mourtis"
+   ],
+   "motif": "« Col de Menté-Le Mourtis » : le col de Menté"
+  },
+  {
+   "ids": [
+    "col-hahnenbrunnen",
+    "col-hannenbrunnen"
+   ],
+   "motif": "« Hannenbrunnen » : graphie de 1967"
+  },
+  {
+   "ids": [
+    "cote-pietat",
+    "cote-notre-dame-pietat"
+   ],
+   "motif": "Notre-Dame de Piétat, nom court ou long"
+  },
+  {
+   "ids": [
+    "col-chapelotte",
+    "cote-chapelotte"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "mont-saint-aubert",
+    "cote-mont-saint-aubert"
+   ],
+   "motif": "même nom, avec ou sans « Côte de »"
+  },
+  {
+   "ids": [
+    "col-colmiane",
+    "col-saint-martin-colmiane",
+    "colmiane-col-saint-martin"
+   ],
+   "motif": "col Saint-Martin, dit La Colmiane (1 500 m imprimés)"
+  },
+  {
+   "ids": [
+    "mur-peguere",
+    "col-peguere"
+   ],
+   "motif": "le Mur de Péguère mène au col de Péguère"
+  },
+  {
+   "ids": [
+    "port-del-canto",
+    "puerto-canto"
+   ],
+   "motif": "même col, nom catalan ou castillan"
+  },
+  {
+   "ids": [
+    "port-bonaigua",
+    "puerto-bonaigua"
+   ],
+   "motif": "même col, nom catalan ou castillan"
+  },
+  {
+   "ids": [
+    "cote-chapelle-genet",
+    "cote-chapelle-472-o10"
+   ],
+   "motif": "La Chapelle-du-Genêt, nom court en 1975 (104 m imprimés)"
+  },
+  {
+   "ids": [
+    "pla-adet",
+    "saint-lary-soulan-pla-adet"
+   ],
+   "motif": "« Saint-Lary-Soulan (Pla d'Adet) » : le Pla d'Adet"
+  },
+  {
+   "ids": [
+    "17-tournants",
+    "cote-17-tournants",
+    "dix-sept-tournants",
+    "cote-dix-sept-tournants"
+   ],
+   "motif": "même côte, en lettres ou en chiffres"
+  },
+  {
+   "ids": [
+    "cote-cadoudal",
+    "cote-plumelec"
+   ],
+   "motif": "la côte de Cadoudal est la côte de Plumelec"
+  },
+  {
+   "ids": [
+    "cote-mur-bretagne",
+    "mur-bretagne",
+    "mur-bretagne-arrivee",
+    "mur-bretagne-1er-passage"
+   ],
+   "motif": "Mûr-de-Bretagne : libellés d'arrivée et de premier passage",
+   "nom": "Côte de Mûr-de-Bretagne"
+  },
+  {
+   "ids": [
+    "col-croix-chaubouret",
+    "croix-chaubouret"
+   ],
+   "motif": "même nom, avec ou sans « Col de la »"
+  },
+  {
+   "ids": [
+    "cote-madeleine",
+    "hautvilliers-cote-madeleine"
+   ],
+   "motif": "« Hautvilliers (côte de la Madeleine) » : la même côte"
+  },
+  {
+   "ids": [
+    "pave-gardes",
+    "cote-pave-gardes"
+   ],
+   "motif": "même nom, avec ou sans « Côte du »"
+  },
+  {
+   "ids": [
+    "col-morte",
+    "cote-morte"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "cote-baltard",
+    "nogent-sur-marne-cote-baltard"
+   ],
+   "motif": "côte de Baltard, à Nogent-sur-Marne"
+  },
+  {
+   "ids": [
+    "col-parmenie",
+    "cote-parmenie"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "cote-gets",
+    "col-gets"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "cote-coucy-chateau",
+    "cote-coucy-chateau-auffrique"
+   ],
+   "motif": "même commune, nom court ou long"
+  },
+  {
+   "ids": [
+    "cote-croix-medavy",
+    "croix-medavy"
+   ],
+   "motif": "même nom, avec ou sans « Côte de »"
+  },
+  {
+   "ids": [
+    "cote-ouilly",
+    "cote-bourg-ouilly"
+   ],
+   "motif": "Le Bourg-d'Ouilly, nom court en 1985"
+  },
+  {
+   "ids": [
+    "cote-saint-nizier-moucherotte",
+    "montee-saint-nizier-moucherotte"
+   ],
+   "motif": "même nom, côte ou montée"
+  },
+  {
+   "ids": [
+    "col-estaques",
+    "cote-estaques"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "cote-durou",
+    "cote-duron"
+   ],
+   "motif": "graphies d'un même nom (450 m imprimés)"
+  },
+  {
+   "ids": [
+    "cote-sainte-quitterie-434-o4",
+    "cote-quitterie"
+   ],
+   "motif": "Sainte-Quitterie, nom court en 1985"
+  },
+  {
+   "ids": [
+    "cote-montflix",
+    "cote-montfix"
+   ],
+   "motif": "« Montfix » : graphie de 1990"
+  },
+  {
+   "ids": [
+    "cote-gurutze",
+    "alto-gurutze"
+   ],
+   "motif": "même nom, basque ou français"
+  },
+  {
+   "ids": [
+    "col-ordino",
+    "coll-ordino"
+   ],
+   "motif": "même nom, catalan ou français"
+  },
+  {
+   "ids": [
+    "mont-cassel",
+    "cote-cassel"
+   ],
+   "motif": "même mont, côte ou mont selon le profil"
+  },
+  {
+   "ids": [
+    "col-rosier",
+    "cote-rosier"
+   ],
+   "motif": "même nom, col ou côte selon le profil"
+  },
+  {
+   "ids": [
+    "cote-capvern",
+    "cote-capvern-bains"
+   ],
+   "motif": "Capvern-les-Bains, nom court ou long"
+  },
+  {
+   "ids": [
+    "col-abeilles",
+    "col-notre-dame-abeilles"
+   ],
+   "motif": "Notre-Dame-des-Abeilles, nom court ou long"
+  },
+  {
+   "ids": [
+    "port-pailheres",
+    "col-pailheres"
+   ],
+   "motif": "même nom, port ou col"
+  },
+  {
+   "ids": [
+    "mont-fourches",
+    "cote-mont-fourches"
+   ],
+   "motif": "même nom, avec ou sans « Côte du »"
+  },
+  {
+   "ids": [
+    "col-croix-montvieux",
+    "croix-montvieux"
+   ],
+   "motif": "même nom, avec ou sans « Col de la »"
+  },
+  {
+   "ids": [
+    "col-pertus",
+    "col-perthus"
+   ],
+   "motif": "col de Pertus (Cantal, 1 309 m imprimés), écrit « Perthus » en 2011 et 2016 ; la fiche garde la graphie sans h, celle du Perthus étant un autre col"
+  },
+  {
+   "ids": [
+    "grand-colombier",
+    "col-grand-colombier"
+   ],
+   "motif": "même nom, avec ou sans « Col du »"
+  },
+  {
+   "ids": [
+    "col-loze",
+    "courchevel-col-loze"
+   ],
+   "motif": "« Courchevel Col de la Loze » : arrivée au col"
+  }
+ ],
+ "distincts": [
+  {
+   "ids": [
+    "col-glandon",
+    "col-glandon-pres"
+   ],
+   "motif": "le libellé de 2026 dit « près » du col, pas le col"
+  },
+  {
+   "ids": [
+    "col-galibier",
+    "monument-henri-desgrange"
+   ],
+   "motif": "le monument est en contrebas du col, côté sud"
+  },
+  {
+   "ids": [
+    "col-chioula",
+    "col-marmare-chioula"
+   ],
+   "motif": "Marmare et Chioula sont deux cols voisins ; libellé double de 1965, à sourcer"
+  },
+  {
+   "ids": [
+    "col-restefond",
+    "col-bonette-restefond"
+   ],
+   "motif": "col de Restefond, col de la Bonette et cime de la Bonette : trois points distincts posés au même endroit ; le toit du Tour les compare par leur nom"
+  },
+  {
+   "ids": [
+    "col-restefond",
+    "cime-bonette"
+   ],
+   "motif": "voir col-restefond / col-bonette-restefond"
+  },
+  {
+   "ids": [
+    "col-bonette-restefond",
+    "cime-bonette"
+   ],
+   "motif": "voir col-restefond / col-bonette-restefond"
+  },
+  {
+   "ids": [
+    "col-mente",
+    "mourtis-montee-mente"
+   ],
+   "motif": "« Le Mourtis (montée) » : 1 409 m imprimés, au-dessus du col (1 349 m)"
+  },
+  {
+   "ids": [
+    "alto-jaizkibel",
+    "jaizkibel"
+   ],
+   "motif": "altitudes imprimées inconciliables (190 et 455 m) : à sourcer"
+  },
+  {
+   "ids": [
+    "cote-megeve",
+    "cote-pont-arbon"
+   ],
+   "motif": "deux côtes de noms différents, posées près l'une de l'autre"
+  },
+  {
+   "ids": [
+    "col-chau",
+    "col-chaux"
+   ],
+   "motif": "sans altitude imprimée : même col ou homonymes, à sourcer"
+  },
+  {
+   "ids": [
+    "cote-lajoux",
+    "cote-petite-joux"
+   ],
+   "motif": "deux noms et deux altitudes (1 198 et 1 174 m)"
+  },
+  {
+   "ids": [
+    "planche-belles-filles",
+    "super-planche-belles-filles"
+   ],
+   "motif": "la Super Planche de 2022 prolonge l'arrivée au-delà de la Planche"
+  }
+ ]
+}

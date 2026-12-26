@@ -92,6 +92,15 @@ function pagesPartage({ editions, cols, site = SITE }) {
       chemin,
       html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: `col.html?id=${encodeURIComponent(c.id)}`, lien: `Voir les passages de ${c.name}` }),
     });
+    // Anciennes adresses des fiches réunies (issue #921) : un lien déjà
+    // partagé mène à la fiche réunie ; `ancienne` les tient hors du sitemap.
+    for (const a of c.alias || []) {
+      pages.push({
+        chemin: `${DOSSIER}/col-${encodeURIComponent(a)}.html`,
+        ancienne: true,
+        html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: `col.html?id=${encodeURIComponent(c.id)}`, lien: `Voir les passages de ${c.name}` }),
+      });
+    }
   }
   return pages;
 }
