@@ -5660,6 +5660,20 @@ Sprint 44-C, cartes et réutilisation :
     tableur ; une position jugée douteuse sort sans coordonnées ;
   - le manifeste est décrit dans `SCHEMA.md` et `llms.txt`, et
     `NOTICE.md` dit ce qui est publié et ce qui ne l'est pas.
+  Fait : `pipeline/donneesOuvertes.js`, section « Télécharger » de la
+  page Méthode. Relecture adverse (un passage) — bloquant corrigé : les
+  coordonnées d'Auphelle (« Lac de Vassivière », 1990 et 1995) et du
+  terminal de Coquelles (1994) venaient d'un profil ; ces cinq positions
+  sortent sans coordonnées. Corrigé aussi : colonne `ordre` (103 demi-
+  étapes indiscernables), `homonyme_ambigu`, notes par fichier (comptes
+  masculins, lieux douteux non comptés, date des vainqueurs), source
+  complète dans le GeoJSON, colonnes en liste exacte dans le test.
+  Limites écrites : Andorre (1964, 1993) reste publiée, sa note la
+  fonde sur Wikipédia et Wikidata ; le test des lectures tolère trois
+  fichiers lus au chargement des modules ; CSV en UTF-8 sans BOM
+  (accents dans Excel non vérifiés) ; les JSON du site
+  (`itinerary-<année>`, `passages`, `cols-history`) publient toujours
+  les transcriptions — question posée à Cédric.
 - [x] 44.12 (PR #910, #911) Premier au sommet des cols, source ouverte seulement (issue #780).
   Critères (déclarés le 25/12, avant le code) : la colonne « First cyclist to
   summit » de la liste des toits de la Wikipédia anglaise est relevée avec le

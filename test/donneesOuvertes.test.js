@@ -61,8 +61,51 @@ test('rien du Dico du Tour : ni origine, ni colonne, ni fichier', () => {
     for (const o of f.origines) assert.ok(!D.ORIGINES_EXCLUES.includes(o), `${f.nom} dépend de ${o}`);
     assert.ok(f.origines.length > 0, `${f.nom} : origine déclarée`);
     assert.ok(!/passages|cols|itiner|trace/.test(f.nom), f.nom);
-    for (const c of f.colonnes) assert.ok(!/^(cols?|cotes?|km|passages?|lieux)(_|$)/.test(c), `${f.nom} : colonne ${c}`);
   }
+  // Colonnes : la liste exacte, pour qu'une colonne nouvelle soit un choix écrit ici.
+  assert.deepStrictEqual(Object.fromEntries(D.fichiers().map((f) => [f.nom, f.colonnes.join(' ')])), {
+    'etapes.csv': 'edition ordre annee categorie etape prologue date distance_km depart depart_lat depart_lon depart_confiance arrivee arrivee_lat arrivee_lon arrivee_confiance vainqueur',
+    'villes-etapes.csv': 'id nom departement lat lon homonyme_ambigu departs arrivees accueils accueils_femmes premiere derniere',
+    'villes-etapes.geojson': 'id nom departement homonyme_ambigu departs arrivees accueils accueils_femmes premiere derniere',
+    'chiffres.csv': 'annee wikidata distance_km partants arrivants grand_depart grand_depart_pays',
+    'palmares.csv': 'annee wikidata vainqueur vainqueur_wikidata deuxieme deuxieme_wikidata troisieme troisieme_wikidata montagne montagne_wikidata points points_wikidata jeune jeune_wikidata',
+    'victoires-pays.csv': 'pays wikidata total annees_1900 annees_1910 annees_1920 annees_1930 annees_1940 annees_1950 annees_1960 annees_1970 annees_1980 annees_1990 annees_2000 annees_2010 annees_2020',
+  });
+});
+
+test('position corrigée d’après un profil : pas de coordonnées', () => {
+  const towns = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'data', 'stage_towns.json'), 'utf8'));
+  const etapes = lireCsv(fichier('etapes.csv').contenu);
+  const col = (n) => etapes[0].indexOf(n);
+  const retenues = [];
+  for (const [cle, e] of Object.entries(towns.editions)) {
+    e.stages.forEach((s, i) => {
+      for (const [c, p] of [['depart', s.start], ['arrivee', s.finish]]) {
+        if (!p || !p.note || !/dico|profil/i.test(p.note)) continue;
+        assert.ok(D.retenue(p));
+        retenues.push(p);
+        const l = etapes.find((x) => x[col('edition')] === cle && x[col('ordre')] === String(i + 1));
+        assert.strictEqual(l[col(`${c}_lat`)] + l[col(`${c}_lon`)], '', `${cle}/${s.number} ${c}`);
+        assert.strictEqual(l[col(`${c}_confiance`)], 'non publiee');
+        assert.strictEqual(l[col(c)], p.label, 'le nom, lui, vient de Wikipédia');
+      }
+    });
+  }
+  assert.strictEqual(retenues.length, 5, 'Vassivière ×4, Eurotunnel ×1');
+  // Toute autre note qui nomme un itinéraire transcrit est connue : Andorre,
+  // fondée sur Wikipédia et Wikidata (voir donneesOuvertes.js).
+  const autres = new Set();
+  for (const e of Object.values(towns.editions)) for (const s of e.stages) for (const p of [s.start, s.finish]) if (p && p.note && /stage_itin|itin[eé]raire/i.test(p.note) && !D.retenue(p)) autres.add(p.label);
+  assert.deepStrictEqual([...autres], ['Andorra']);
+  assert.ok(!D.retenue({ note: 'ville (Nominatim boundary/city)' }) && !D.retenue({}) && !D.retenue(null));
+  // Ces coordonnées ne sortent dans aucun fichier, villes comprises.
+  const tout = D.fichiers().map((f) => f.contenu).join('\n');
+  for (const p of retenues) {
+    assert.ok(!tout.includes(String(p.lat)) && !tout.includes(String(p.lon)), `${p.label} : ${p.lat}, ${p.lon}`);
+  }
+  // (edition, ordre) : une seule ligne.
+  const cles = etapes.slice(1).map((l) => `${l[col('edition')]}/${l[col('ordre')]}`);
+  assert.strictEqual(new Set(cles).size, cles.length);
 });
 
 test('comptes : les lignes égalent celles des sources', () => {
@@ -72,9 +115,15 @@ test('comptes : les lignes égalent celles des sources', () => {
   assert.strictEqual(etapes.length - 1, nEtapes);
   assert.ok(etapes.every((l) => l.length === etapes[0].length), 'même nombre de champs partout');
   const v = villesEtapes().villes;
-  assert.strictEqual(lireCsv(fichier('villes-etapes.csv').contenu).length - 1, v.length);
+  const villes = lireCsv(fichier('villes-etapes.csv').contenu);
+  assert.strictEqual(villes.length - 1, v.length);
+  // GeoJSON : les villes du CSV qui ont des coordonnées — deux de moins que
+  // sur le site (Lac de Vassivière, Eurotunnel : position non publiée).
   const geo = JSON.parse(fichier('villes-etapes.geojson').contenu);
-  assert.strictEqual(geo.features.length, v.filter((x) => typeof x.lat === 'number' && typeof x.lon === 'number').length);
+  const situees = villes.slice(1).filter((l) => l[villes[0].indexOf('lat')] !== '').length;
+  assert.strictEqual(geo.features.length, situees);
+  assert.strictEqual(situees, v.filter((x) => typeof x.lat === 'number' && typeof x.lon === 'number').length - 2);
+  assert.ok(geo.note.includes(`${v.length - situees} villes sans coordonnées`), geo.note);
   assert.ok(geo.licence && geo.source && geo.date, 'le GeoJSON porte licence, source et date');
   for (const [nom, src] of [['chiffres.csv', 'chiffres_wikidata.json'], ['palmares.csv', 'palmares.json']]) {
     const s = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'data', src), 'utf8'));
@@ -89,6 +138,8 @@ test('contenu : une étape et une ville connues, relues par un lecteur CSV', () 
   assert.strictEqual(e[col('depart')], 'Paris');
   assert.strictEqual(e[col('arrivee')], 'Lyon');
   assert.strictEqual(e[col('distance_km')], '467');
+  assert.strictEqual(e[col('vainqueur')], 'Maurice Garin (FRA)');
+  assert.strictEqual(e[col('ordre')], '1');
   assert.ok(Math.abs(Number(e[col('arrivee_lat')]) - 45.76) < 0.05);
   // GeoJSON : longitude avant latitude.
   const geo = JSON.parse(fichier('villes-etapes.geojson').contenu);
@@ -138,11 +189,11 @@ test('page Méthode : liste échappée, lien de téléchargement', () => {
   global.EF = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
   const src = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'methode.js'), 'utf8');
   const EFMethode = new Function(`${src}; return EFMethode;`)();
-  const h = EFMethode.telechargerHtml([{ nom: 'a b.csv', titre: '<b>x</b>', lignes: 2467, octets: 293013, licence: 'CC0 "x"', source: 'S', date: '2026-10-18' }], 'data/');
+  const h = EFMethode.telechargerHtml([{ nom: 'a b.csv', titre: '<b>x</b>', lignes: 2467, octets: 293013, licence: 'CC0 "x"', source: 'S<i>', note: 'N<u>', date: '2026-10-18' }], 'data/');
   assert.ok(h.includes('href="data/a%20b.csv" download'), h);
   assert.ok(h.includes('&lt;b&gt;x&lt;/b&gt;') && !h.includes('<b>'), 'titre échappé');
   assert.ok(h.includes('lue le 18/10/2026') && h.includes('293 ko, 2 467 lignes'.replace(' 467', '\u202f467')), h);
-  assert.ok(h.includes('CC0 &quot;x&quot;'), 'licence échappée');
+  assert.ok(h.includes('CC0 &quot;x&quot;') && h.includes('S&lt;i&gt;') && h.includes('N&lt;u&gt;') && !/<[iu]>/.test(h), 'licence, source et note échappées');
   assert.ok(EFMethode.telechargerHtml([{ nom: 'v.geojson', lignes: 3, octets: 10 }], 'data/').includes('3 points'));
   assert.strictEqual(EFMethode.taille(1.5e6), '1,5 Mo');
   assert.strictEqual(EFMethode.taille(12), '1 ko');

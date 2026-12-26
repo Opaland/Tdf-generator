@@ -74,7 +74,7 @@ const FICHIERS = [
   {
     nom: 'telecharger.json', motif: /^telecharger\.json$/,
     role: 'Manifeste des données ouvertes à télécharger (CSV, GeoJSON), servies dans le même dossier : licence, source et date de chaque fichier.',
-    champs: '`{ exclus, fichiers: [{ nom, titre, lignes, octets, colonnes, licence, source, date }] }` — `nom` : fichier de `data/` (`etapes.csv`, `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`, `palmares.csv`, `victoires-pays.csv`) ; `colonnes` : en-têtes du CSV, ou propriétés de chaque point du GeoJSON ; `exclus` : ce qui n’est pas proposé au téléchargement, et pourquoi. CSV en UTF-8, séparateur virgule ; une position jugée douteuse est laissée vide.',
+    champs: '`{ exclus, fichiers: [{ nom, titre, note, lignes, octets, colonnes, licence, source, date }] }` — `nom` : fichier de `data/` (`etapes.csv`, `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`, `palmares.csv`, `victoires-pays.csv`) ; `colonnes` : en-têtes du CSV, ou propriétés de chaque point du GeoJSON ; `exclus` : ce qui n’est pas proposé au téléchargement, et pourquoi. CSV en UTF-8, séparateur virgule ; une position jugée douteuse est laissée vide.',
     cles: { racine: ['exclus', 'fichiers'] },
   },
   {
@@ -203,7 +203,7 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
   l.push(LICENCE);
   if (attributions) { l.push(''); l.push(`Attributions : ${attributions}`); }
   l.push('');
-  l.push('## Données (JSON, lecture seule)');
+  l.push('## Données (JSON, CSV et GeoJSON, lecture seule)');
   l.push('');
   l.push(`- [data/SCHEMA.md](${url('data/SCHEMA.md')}): champs et unités de chaque fichier`);
   l.push('');
@@ -221,7 +221,7 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
 /** data/SCHEMA.md : un paragraphe par fichier. */
 function schemaMd() {
   const l = ['# Schéma des données publiées', '',
-    'Fichiers JSON servis dans `data/`, en lecture seule. Distances en km sauf mention (`_m` : mètres), altitudes en mètres, pentes en %. '
+    'Fichiers JSON servis dans `data/`, en lecture seule (les CSV et le GeoJSON à télécharger sont décrits par `telecharger.json`). Distances en km sauf mention (`_m` : mètres), altitudes en mètres, pentes en %. '
     + '« Profil » : km et altitudes imprimés sur le profil officiel publié ; « reconstitution » : tracé recalculé sur le réseau routier actuel, '
     + 'qui n’est pas le chemin d’époque. Licences : NOTICE.md du dépôt.', ''];
   for (const f of FICHIERS) {

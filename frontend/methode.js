@@ -26,7 +26,7 @@ const EFMethode = {
     return fichiers.map((f) =>
       `<li><a href="${EF.esc(base + encodeURIComponent(f.nom))}" download>${EF.esc(f.nom)}</a> `
       + `<span class="meta-line">${EF.esc(EFMethode.taille(f.octets))}, ${EF.esc(Number(f.lignes).toLocaleString('fr-FR'))} ${/\.geojson$/.test(f.nom) ? 'points' : 'lignes'}</span>`
-      + `<br>${EF.esc(f.titre)}.`
+      + `<br>${EF.esc(f.titre)}.${f.note ? ` ${EF.esc(f.note)}` : ''}`
       + `<br><span class="meta-line">Licence : ${EF.esc(f.licence)}. Source : ${EF.esc(f.source)}${EFMethode.dateFr(f.date) ? `, lue le ${EF.esc(EFMethode.dateFr(f.date))}` : ''}.</span></li>`).join('');
   },
 };
