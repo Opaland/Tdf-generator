@@ -4823,10 +4823,12 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     est hors tolérance et Claude disponible ; textes du modèle en
     `textContent`. Tests avec double fauxClaude, géocodeur et routeur
     injectés ; relecture adverse.
-  - [ ] 41.9c Lot complet, seulement si l'échantillon est conforme :
-    1447 étapes curées sur 67 éditions, ≈ 73 $ au coût mesuré — en
-    attente de décision (montant 3,6 fois supérieur à l'estimation sur
-    laquelle l'échantillon avait été décidé).
+  - [ ] 41.9c Lot complet (accord de Cédric le 26/12/2026) : 37 paquets
+    par l'API Message Batches, 36,74 $ (paquet d'essai compris). 1501 récits
+    enregistrés sur 1653 étapes curées (9 antérieurs compris). Deux récits
+    vrais aux faits mais absurdes retirés (1986/0 et 2026/21, « 0 km » :
+    profil incomplet). 150 étapes rejetées par la vérification, surtout sur
+    des mots français pris pour des noms propres : reprise après 41.9k.
 - [x] 41.10 Points juridiques (§ 5 de l'étude, PR #655) dans `NOTICE.md` et sur le
   site : mention ASO, citation des profils sans republier les images,
   conditions BRouter et OSRM.

@@ -212,13 +212,13 @@ test('GET /api/stages/:id/recit : identifiant invalide → 400 ; étape sans ré
   const ed = db.prepare("INSERT INTO editions (year, name, category, source) VALUES (1978, 'Tour 1978', 'hommes', '{}')").run().lastInsertRowid;
   const ids = [[1, '1a'], [1, '1b'], [2, '2']].map(([o, k], i) => db.prepare('INSERT INTO stages (edition_id, stage_order, name, date) VALUES (?, ?, ?, ?)').run(ed, o, `É${i}`, recits.stageDate(1978, k)).lastInsertRowid);
   assert.strictEqual((await fetch(`${base}/api/stages/abc/recit`)).status, 400);
-  const res = await fetch(`${base}/api/stages/${ids[1]}/recit`);
+  const custom = db.prepare("INSERT INTO stages (name) VALUES ('perso')").run().lastInsertRowid;
+  const res = await fetch(`${base}/api/stages/${custom}/recit`);
   assert.strictEqual(res.status, 200);
   assert.deepStrictEqual(await res.json(), { narrative: null });
   const { stageKey } = require('../backend/routes/recits');
   assert.deepStrictEqual(stageKey(db, ids[1]), { year: 1978, key: '1b' });
   assert.deepStrictEqual(stageKey(db, ids[2]), { year: 1978, key: '2' });
-  const custom = db.prepare("INSERT INTO stages (name) VALUES ('perso')").run().lastInsertRowid;
   assert.strictEqual(stageKey(db, custom), null);
 });
 
@@ -324,7 +324,9 @@ test('estimation : chaque constante de calibration correspond aux récits mesur�
   const unique = []; const seconde = []; let demandes = 0; let sortie = 0; let n = 0; let reel = 0; let attendu = 0;
   for (const [key, s] of Object.entries(doc.narratives['1978'] || {})) {
     const facts = recits.stageFacts(1978, key);
-    if (!facts || !s.usage || !(s.cost_usd > 0)) continue;
+    // Les récits rédigés par lot (moitié prix) ne servent pas à calibrer
+    // l'estimation au tarif plein.
+    if (!facts || !s.usage || !(s.cost_usd > 0) || s.lot) continue;
     n++; demandes += s.attempts; sortie += s.usage.output_tokens;
     if (s.attempts === 1) unique.push(caracteres(facts) / s.usage.input_tokens);
     else seconde.push(s.usage.input_tokens / (caracteres(facts) / C.caracteresParJeton) - 1);
