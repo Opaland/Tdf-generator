@@ -5803,7 +5803,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   regroupement par position ou table d'alias, redirection des anciens
   identifiants, récits de col à revoir.
 
-- [ ] 46.7 Accueil : entrer par une année (issue #923). Critères : frise
+- [x] 46.7 Accueil : entrer par une année (issue #923, PR #924). Critères : frise
   des éditions dans le HTML de l'accueil (sans JavaScript), de 1903 à la
   dernière, par décennie, la plus récente d'abord ; une année transcrite
   est un lien vers `edition.html?annee=` ; une année pas encore transcrite
