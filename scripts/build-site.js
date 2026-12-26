@@ -48,7 +48,7 @@ function climbsIndex(climbs) {
   return { colonnes: CLIMB_INDEX_COLS, lignes, etapes, editions };
 }
 const { jsonPublic } = require('../pipeline/textePublic');
-const { stageKey, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { itineraireDe, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
 const { listEditions } = require('../backend/routes/editions');
@@ -223,6 +223,9 @@ function main() {
     )
     .all();
   writeJson('data/stages.json', stages);
+  // Fiche de reconstitution de chaque étape curée (issue #698) : la page
+  // d'édition y renvoie.
+  writeJson('data/reconstitutions.json', reconstitutions(db));
   // Site publié : jamais de fréquence cardiaque (donnée de santé, Epic 30).
   // loadExportable : une trace importée publiée sur le site statique passe par
   // les zones de confidentialité, comme ses exports (relecture adverse).
@@ -233,7 +236,7 @@ function main() {
   // donc jamais sans l'avertissement qui l'accompagne à l'écran. Sans récit,
   // pas de fichier : la fiche ne montre rien (404 avalé par loadRecit).
   for (const s of stages) {
-    const k = stageKey(db, s.id);
+    const k = itineraireDe(db, s.id);
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
     const fiche = fullWithoutHr(exportOf(s.id));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
