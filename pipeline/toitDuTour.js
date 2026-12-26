@@ -58,7 +58,7 @@ function toitsCures(idx = colsIndex(), connues = altitudesConnues()) {
       }
       if (alt == null) continue;
       const cur = par.get(p.year);
-      if (!cur || alt > cur.altitude_m) par.set(p.year, { col: c.name, col_id: c.id, altitude_m: alt, source, etape: String(p.stage) });
+      if (!cur || alt > cur.altitude_m) par.set(p.year, { col: p.label || c.name, col_id: c.id, altitude_m: alt, source, etape: String(p.stage) });
     }
   }
   return par;

@@ -647,5 +647,5 @@ abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
 #edition-qualite > details > summary, #stage-note-bloc > summary { cursor: pointer; padding: 11px 0; font-weight: 600; }
 
 /* Fiche de col : libellé du profil sous le lien d'étape quand il n'est pas
-   le nom de la fiche (issue #921) — d'un seul tenant, la colonne est étroite. */
-.col-sous { display: block; white-space: nowrap; }
+   le nom de la fiche (issue #921) — largeur minimale : la colonne est étroite, un mot par ligne sinon. */
+.col-sous { display: block; min-width: 9em; }

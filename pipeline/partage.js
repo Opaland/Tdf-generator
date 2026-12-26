@@ -105,6 +105,12 @@ function pagesPartage({ editions, cols, site = SITE }) {
   return pages;
 }
 
+/** Chemins des pages de partage à inscrire au sitemap : pas les anciennes
+ * adresses des fiches réunies, qui ne font que rediriger. */
+function cheminsSitemap(pages) {
+  return pages.filter((pg) => !pg.ancienne).map((pg) => pg.chemin);
+}
+
 /** sitemap.xml (protocole sitemaps.org 0.9) : URL absolues échappées. */
 function sitemapXml(chemins, site = SITE) {
   site = base(site);
@@ -116,4 +122,4 @@ ${lignes.join('\n')}
 `;
 }
 
-module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, sitemapXml };
+module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, cheminsSitemap, sitemapXml };

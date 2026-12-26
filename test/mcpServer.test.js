@@ -65,6 +65,14 @@ test('passages_col : filtre par années', () => {
   for (const p of g.passages) assert.ok(p.edition >= 1960 && p.edition <= 1969);
 });
 
+test('passages_col : une fiche réunie se trouve par un autre de ses libellés (issue #921)', () => {
+  const o = json(appel('passages_col', { nom: 'Puy Mary' }));
+  const c = o.cols.find((x) => x.id === 'pas-peyrol');
+  assert.ok(c, 'fiche du Pas de Peyrol absente');
+  assert.ok(c.autres_noms.includes('Puy Mary'));
+  assert.deepStrictEqual(json(appel('passages_col', { nom: 'Galibier' })).cols.find((x) => x.id === 'col-galibier').autres_noms, []);
+});
+
 test('entrées invalides : erreur d’outil, jamais d’exception', () => {
   for (const [n, a] of [
     ['chercher_commune', {}], ['chercher_commune', { nom: 42 }], ['chercher_commune', { nom: 'x' }], ['chercher_commune', { nom: 'a'.repeat(101) }],

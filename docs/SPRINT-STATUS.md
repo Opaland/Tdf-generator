@@ -5822,14 +5822,22 @@ cette demande, chacune dans sa PR, donc réversibles.
   trouvent la fiche par ses autres noms ; les premiers au sommet (toit du
   Tour) restent les mêmes 71 ; un test refuse toute paire de fiches à
   moins de 100 m qui n'est ni réunie ni déclarée distincte avec son motif.
-  Mesure : 65 réunions, 2 239 → 2 164 fiches, 4 162 passages avant et
-  après ; 10 paires tenues pour distinctes ou à sourcer (Bonette /
-  Restefond, Jaizkibel 190 et 455 m, Marmare-Chioula, Glandon « près »…).
+  Mesure : 66 réunions, 2 239 → 2 161 fiches, 4 162 passages avant et
+  après ; 13 paires tenues pour distinctes ou à sourcer (Bonette /
+  Restefond à trois, Jaizkibel 190 et 455 m, Marmare-Chioula, Glandon
+  « près », Citadelle…). Relecture adverse : la réunion Citadelle /
+  Citadelle de Namur est retirée (la fiche « Côte de la Citadelle » porte
+  aussi une côte de Bayonne de 1964, rattachée par son seul nom) ; la
+  République garde son identifiant, cité par la frise des premières.
   Hors story : les réunions sont décidées sur les libellés, les altitudes
-  imprimées et la position transcrite, sans source extérieure relue — les
-  cas douteux sont restés distincts ; les fiches du même lieu posées à
-  plus de 350 m l'une de l'autre ne sont pas cherchées ; récits de col des
-  fiches réunies à rédiger (aucun des 9 récits existants n'est touché).
+  imprimées et la position transcrite, sans source extérieure relue ; les
+  fiches non placées ne sont pas cherchées (quatre réunies à la main :
+  Grand Bois (La République), Brighton 2e passage, Grammont (Mur),
+  Estérel) ; les passages non placés rattachés à une fiche par leur seul
+  nom, parfois à tort (Citadelle 1964/18, Châtillon 1971/7, Madeleine
+  1983/5 et 1989/5) : antérieur à la story, issue #930 ; récits de col
+  des fiches réunies à rédiger (aucun des 9 récits existants n'est
+  touché).
 
 - [x] 46.7 Accueil : entrer par une année (issue #923, PR #924). Critères : frise
   des éditions dans le HTML de l'accueil (sans JavaScript), de 1903 à la

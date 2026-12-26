@@ -74,10 +74,11 @@
   },
   {
    "ids": [
+    "col-republique",
     "col-grand-bois",
-    "col-republique"
+    "col-grand-bois-republique"
    ],
-   "motif": "col de la République, dit aussi col du Grand-Bois"
+   "motif": "col de la République, dit aussi col du Grand-Bois (« Col du Grand Bois (La République) » en 1997) ; le profil de 1978/16 imprime les deux noms, à 1 050 m (lieu non situé) et à 1 161 m : les deux passages restent, chacun sous son libellé"
   },
   {
    "ids": [
@@ -103,9 +104,10 @@
   {
    "ids": [
     "mur-grammont",
-    "muur-van-geraardsbergen"
+    "muur-van-geraardsbergen",
+    "grammont-mur"
    ],
-   "motif": "même mur, nom français ou néerlandais"
+   "motif": "même mur, nom français ou néerlandais ; « Grammont (Mur) » en 1951"
   },
   {
    "ids": [
@@ -152,13 +154,6 @@
     "cote-roc-h-trevezel"
    ],
    "motif": "même nom, graphies de Roc'h Trévezel"
-  },
-  {
-   "ids": [
-    "cote-citadelle-namur",
-    "cote-citadelle"
-   ],
-   "motif": "la Citadelle de 1964 et 1989 est celle de Namur (placée au même point)"
   },
   {
    "ids": [
@@ -466,6 +461,20 @@
     "courchevel-col-loze"
    ],
    "motif": "« Courchevel Col de la Loze » : arrivée au col"
+  },
+  {
+   "ids": [
+    "cote-brighton-elmgrove",
+    "cote-brighton-elmgrove-2e-passage"
+   ],
+   "motif": "deux passages de la même côte dans l'étape 1994/4"
+  },
+  {
+   "ids": [
+    "col-esterel",
+    "esterel"
+   ],
+   "motif": "même nom, avec ou sans « Col de » (314 m imprimés)"
   }
  ],
  "distincts": [
@@ -552,6 +561,13 @@
     "super-planche-belles-filles"
    ],
    "motif": "la Super Planche de 2022 prolonge l'arrivée au-delà de la Planche"
+  },
+  {
+   "ids": [
+    "cote-citadelle",
+    "cote-citadelle-namur"
+   ],
+   "motif": "la fiche « Côte de la Citadelle » mêle Namur (1989/4) et une côte de Bayonne non placée (1964/18, rattachée par son seul nom) : à séparer avant toute réunion"
   }
  ]
 }

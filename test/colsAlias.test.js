@@ -7,7 +7,8 @@ const assert = require('node:assert');
 const ep = require('../pipeline/editionPages');
 global.EF = require('../frontend/common.js');
 const C = require('../frontend/col.js');
-const { pagesPartage } = require('../pipeline/partage');
+const { pagesPartage, cheminsSitemap } = require('../pipeline/partage');
+const toitDuTour = require('../pipeline/toitDuTour');
 
 const P = (label, lat, lon, extra = {}) => ({ label, km: 10, kind: 'col', lat, lon, placed: true, ...extra });
 const one = (year, towns, stage = '1') => ({ [year]: { stages: { [stage]: { towns: [{ label: 'Départ', km: 0, lat: 44, lon: 5 }, ...towns] } } } });
@@ -130,5 +131,37 @@ test('partage : l’ancienne adresse mène à la fiche réunie et reste hors du 
   assert.strictEqual(ancienne.ancienne, true);
   assert.match(ancienne.html, /url=\.\.\/col\.html\?id=mont-ventoux"/);
   assert.match(ancienne.html, /rel="canonical" href="https:\/\/exemple\.test\/[^"]*col-mont-ventoux\.html"/);
-  assert.strictEqual(pages.filter((p) => !p.ancienne).length, 2);
+  assert.deepStrictEqual(cheminsSitemap(pages), pages.filter((p) => !p.chemin.endsWith('col-observatoire.html')).map((p) => p.chemin));
+  assert.strictEqual(cheminsSitemap(pages).length, 2);
+});
+
+test('toit du Tour : le premier au sommet se retrouve par le libellé du passage, et le toit garde ce libellé', () => {
+  const idx = ep.colsIndex(ED, TABLE);
+  const wiki = { source: { url: 'https://exemple.test/toits', revision: 1 }, toits: [{ year: 1958, stage: '1', col: 'Observatoire', premier: { nom: 'Charly Gaul', pays: 'LUX' } }] };
+  const v = toitDuTour.colsAvecPremiers(idx, wiki).cols.find((c) => c.id === 'mont-ventoux');
+  assert.strictEqual(v.passages[0].premier_au_sommet.nom, 'Charly Gaul');
+  assert.ok(!v.passages[1].premier_au_sommet);
+  assert.strictEqual(toitDuTour.toitsCures(idx, new Map()).get(1958).col, 'Observatoire');
+  assert.strictEqual(toitDuTour.toitsCures(idx, new Map()).get(1958).col_id, 'mont-ventoux');
+});
+
+test('une côte placée au village éponyme le reste quand sa fiche est réunie à une fiche sans position', () => {
+  const C2 = (label, extra) => ({ label, km: 10, kind: 'côte', ...extra });
+  const ed = { ...one(1970, [C2('Côte de Tête')]), ...one(1971, [C2('Tête (côte)', { geocodeAs: 'Tête' })]) };
+  const avant = ep.colsIndex(ed, VIDE).cols;
+  assert.deepStrictEqual(avant.map((c) => [c.id, c.at_village]), [['cote-tete', undefined], ['tete-cote', true]]);
+  const [c] = ep.colsIndex(ed, { memes: [{ ids: ['cote-tete', 'tete-cote'] }] }).cols;
+  assert.strictEqual(c.at_village, true);
+});
+
+test('données réelles : les cols cités par la frise des premières existent encore', () => {
+  const ids = new Set(ep.colsIndex().cols.map((c) => c.id));
+  const premieres = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'pipeline', 'data', 'premieres.json'), 'utf8'));
+  const cols = (function cherche(o, out = []) {
+    if (Array.isArray(o)) o.forEach((x) => cherche(x, out));
+    else if (o && typeof o === 'object') { if (Array.isArray(o.cols)) o.cols.forEach((c) => out.push(c.id)); Object.values(o).forEach((x) => cherche(x, out)); }
+    return out;
+  }(premieres));
+  assert.ok(cols.includes('col-republique'));
+  for (const id of cols) assert.ok(ids.has(id), `premieres.json cite une fiche de col disparue : ${id}`);
 });

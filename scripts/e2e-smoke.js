@@ -128,6 +128,7 @@ async function main() {
       '/passages.html?q=Galibier',
       '/col.html?q=galibier', '/col.html?id=col-galibier',
       // Nom long : l'étiquette permanente reste dans la carte (relecture #704).
+      // Ancien identifiant d'une fiche réunie (#921) : contrôlé plus bas.
       '/col.html?id=montee-saint-nizier-moucherotte',
       '/methode.html#ecart',
       // Villes-étapes (#768) : classement, puis fiche d'une ville.
@@ -170,6 +171,12 @@ async function main() {
           await page.waitForSelector(ready, { state: 'attached', timeout: 5000 });
         } catch {
           errs.push(`contenu absent : « ${ready} » jamais rendu`);
+        }
+        // Ancien identifiant d'une fiche réunie : l'adresse devient celle
+        // de la fiche, qui dit l'autre nom (issue #921).
+        if (url === '/col.html?id=montee-saint-nizier-moucherotte') {
+          if (!page.url().endsWith('/col.html?id=cote-saint-nizier-moucherotte')) errs.push(`ancien identifiant de col non remplacé : ${page.url()}`);
+          if (!/Montée de Saint-Nizier-du-Moucherotte/.test(await page.textContent('#col-autres-noms'))) errs.push('fiche réunie : autre nom non affiché');
         }
         if (server.exitCode !== null) errs.push(`le serveur s'est arrêté (code ${server.exitCode})`);
         await page.waitForTimeout(GRACE_MS); // erreurs tardives (timers, rendus différés)
