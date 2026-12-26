@@ -5859,6 +5859,18 @@ Sprint 44-C, cartes et réutilisation :
   Limite : « Wikipédia en anglais » mène à l'article du Tour, pas à
   chaque article d'année.
 
+- [ ] 44.17 Arriver au bon endroit : lien d'étape, ordre des étapes dans la
+  recherche, fiche coureur (issue #966, revue par personas du 26/12).
+  Critères (déclarés le 26/12, avant le code) : `edition.html?annee=1975
+  &etape=15` montre le titre de l'étape dans le premier écran à 375 et
+  1 280 px une fois la page chargée (récit compris), sans déplacer un
+  visiteur qui a déjà fait défiler ; la recherche « 1975 » rend les
+  étapes dans l'ordre de la course ; le libellé du champ nomme étapes et
+  coureurs ; sur une fiche coureur, le prologue précède l'étape 1 de son
+  année, la fiche précède l'introduction, et une ligne dit où signaler
+  une erreur ; `stage.html` dit « itinéraire transcrit ». Hors périmètre,
+  noté : les éditions Femmes dans la recherche (pas de page d'édition).
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
