@@ -5731,7 +5731,7 @@ matière à un visiteur plutôt qu'à son curateur. Les décisions de design en
 attente depuis le 02/12 (#693, #707) sont prises ici **par délégation** de
 cette demande, chacune dans sa PR, donc réversibles.
 
-- [ ] 46.1 Navigation publique en cinq entrées (issue #693). Décision :
+- [x] 46.1 Navigation publique en cinq entrées (issue #693, PR #916). Décision :
   Éditions · Cols · Chez moi · Explorer · Méthode ; le logo mène à
   l'accueil. Critères : `EF.navLinks(true)` rend ces cinq entrées, dans cet
   ordre (test) ; en local, l'éditeur et « Mes traces » les précèdent, en
