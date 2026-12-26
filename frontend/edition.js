@@ -356,6 +356,10 @@ if (typeof document !== 'undefined') {
     carteEdition = L.map('edition-map');
     EF.addBaseLayers(carteEdition, 0, 0);
     const tous = [];
+    // Étapes sans deux lieux placés voisins : aucune ligne, et c'est dit.
+    const sans = p.stages.filter((s) => !EFEdition.runs(s.points).length).map((s) => s.key);
+    document.getElementById('edition-map-absentes').textContent = sans.length
+      ? `${sans.length > 1 ? `Étapes ${sans.join(', ')} absentes` : `Étape ${sans[0]} absente`} de la carte (pas deux lieux placés voisins). ` : '';
     for (const s of p.stages) {
       const ouvrir = () => {
         document.getElementById('sel-stage').value = s.key;
@@ -500,8 +504,17 @@ if (typeof document !== 'undefined') {
     document.getElementById('edition-liens').hidden = !html;
   }
 
-  function showError(err) {
-    document.getElementById('stage-check').textContent = `Données indisponibles : ${err.message}`;
+  /** Erreur de chargement : dite en haut de page, et le contenu d'une
+   * autre édition ne reste pas dessous (relecture adverse #917 : le titre
+   * et le vainqueur de l'année précédente restaient affichés). */
+  function showError(err, year) {
+    const box = document.getElementById('edition-erreur');
+    box.textContent = `Données indisponibles${year ? ` pour l'édition ${year}` : ''} : ${err.message}`;
+    box.hidden = false;
+    document.getElementById('edition-contenu').hidden = true;
+    document.getElementById('edition-titre').textContent = year ? `Tour de France ${year}` : 'Le Tour de France, édition par édition';
+    document.getElementById('edition-resume').textContent = '';
+    document.getElementById('edition-voisines').innerHTML = '';
   }
 
   async function loadYear(year, key) {
@@ -520,9 +533,11 @@ if (typeof document !== 'undefined') {
     } catch (err) {
       // Même garde pour une erreur périmée (revue de fin de routine du 09/12).
       if (String(year) !== String(document.getElementById('sel-year').value || year)) return;
-      showError(err);
+      showError(err, year);
       return;
     }
+    document.getElementById('edition-erreur').hidden = true;
+    document.getElementById('edition-contenu').hidden = false;
     const sel = document.getElementById('sel-stage');
     sel.innerHTML = page.stages.map((s) => `<option value="${EF.esc(s.key)}">${EF.esc(stageLabel(s))}</option>`).join('');
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;

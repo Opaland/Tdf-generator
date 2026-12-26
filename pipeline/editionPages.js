@@ -123,9 +123,12 @@ let etapesWikipedia = null;
 function sourcesEtapes() {
   if (!etapesWikipedia) {
     const lire = (f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8')); } catch { return {}; } };
-    const retirees = new Set((lire('victoires_pays.json').exclues || [])
-      .filter((x) => x && x.motif === 'dechue')
-      .map((x) => `${x.annee}/${String(x.etape) === 'prologue' ? '0' : String(x.etape).replace(/^étape\s+/, '')}`));
+    // Clé « année/étape » → nom du coureur déchu : l'année et l'étape ne
+    // suffisent pas, la cellule de Wikipédia nomme parfois déjà le coureur
+    // reclassé (relecture adverse : Sastre, Evans, Kirchen… étaient barrés).
+    const retirees = new Map((lire('victoires_pays.json').exclues || [])
+      .filter((x) => x && x.motif === 'dechue' && x.coureur && typeof x.coureur.nom === 'string' && x.coureur.nom)
+      .map((x) => [`${x.annee}/${String(x.etape) === 'prologue' ? '0' : String(x.etape).replace(/^étape\s+/, '')}`, x.coureur.nom]));
     etapesWikipedia = { towns: lire('stage_towns.json').editions || {}, retirees };
   }
   return etapesWikipedia;
@@ -135,15 +138,25 @@ function sourcesEtapes() {
  * [{ nom, pays }] }` pour un ou plusieurs « Nom (PAYS) » (arrivée
  * partagée), `{ equipe }` pour un nom sans pays (contre-la-montre par
  * équipes), null pour une cellule vide, « — », « no winner » ou une étape
- * annulée. `retiree` : Wikidata déclare la victoire retirée depuis. */
-function vainqueurEtape(cellule, retiree = false) {
+ * annulée. `dechu` : nom du coureur dont Wikidata déclare la victoire
+ * retirée. `retiree: true` seulement quand la cellule le nomme ; si elle
+ * nomme un autre coureur (le reclassé), celui-ci est rendu sans mention ;
+ * si elle est vide, le coureur déchu est rendu, victoire retirée — elle
+ * est dite, pas effacée. */
+function vainqueurEtape(cellule, dechu = null) {
   const v = typeof cellule === 'string' ? cellule.trim() : '';
-  if (!v || !/\p{L}/u.test(v) || /^(no winner|none|cancel|annul)/i.test(v)) return null;
+  const fold = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  if (!v || !/\p{L}/u.test(v) || /^(no winner|none|cancel|annul)/i.test(v)) {
+    return dechu && !/^(cancel|annul)/i.test(v) ? { coureurs: [{ nom: dechu }], retiree: true } : null;
+  }
   const coureurs = [...v.matchAll(/([^()]+?)\s*\(([A-Z]{3})\)/g)].map((m) => ({ nom: m[1].trim(), pays: m[2] }));
   if (coureurs.length) {
     // Tout le texte doit être fait de « Nom (PAYS) » : sinon, rien.
     if (coureurs.map((c) => `${c.nom} (${c.pays})`).join(' ') !== v.replace(/\s+/g, ' ')) return null;
-    return retiree ? { coureurs, retiree: true } : { coureurs };
+    // « Team Jumbo–Visma (NED) » (2019/2) : une équipe suivie de son pays,
+    // pas un coureur — nom en « Team … » ou à tiret demi-cadratin.
+    if (coureurs.length === 1 && /^Team\s|–/.test(coureurs[0].nom)) return { equipe: coureurs[0].nom };
+    return dechu && coureurs.some((c) => fold(c.nom) === fold(dechu)) ? { coureurs, retiree: true } : { coureurs };
   }
   return /[()]/.test(v) ? null : { equipe: v };
 }
@@ -156,7 +169,7 @@ function etapeWikipedia(year, key) {
   if (!st) return {};
   const out = {};
   if (/^\d{4}-\d{2}-\d{2}$/.test(st.date || '')) out.date = st.date;
-  const v = vainqueurEtape(st.winner, retirees.has(`${year}/${String(key).toLowerCase()}`));
+  const v = vainqueurEtape(st.winner, retirees.get(`${year}/${String(key).toLowerCase()}`) || null);
   if (v) out.vainqueur = v;
   return out;
 }

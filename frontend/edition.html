@@ -27,10 +27,12 @@
     </label>
   </div>
   <div class="note" id="annee-absente" role="status" style="display:none"></div>
-  <div class="carte-h460" id="edition-map" role="region" aria-label="Carte de l'édition, une ligne par étape"></div>
-  <p class="meta-line">Une ligne par étape : les lieux placés, reliés en ligne droite entre voisins placés. Ce n'est pas le
-    tracé de la route.<span data-aide="itineraire"></span> Un clic sur une ligne ouvre l'étape ; le tableau ci-dessous en est
-    l'équivalent.</p>
+  <div class="note" id="edition-erreur" role="alert" hidden></div>
+  <div id="edition-contenu">
+  <div class="carte-h460" id="edition-map" role="region" aria-label="Carte de l'édition"></div>
+  <p class="meta-line">Les lieux placés de chaque étape, reliés en ligne droite entre voisins placés. Ce n'est pas le
+    tracé de la route.<span data-aide="itineraire"></span> <span id="edition-map-absentes"></span>Un clic sur une ligne ouvre
+    l'étape ; le tableau ci-dessous les liste toutes.</p>
   <!-- Récit de l'édition rédigé par Claude (issue #677) : texte seul. -->
   <section id="edition-presentation" style="display:none" aria-labelledby="edition-presentation-titre">
     <h2 id="edition-presentation-titre">L'édition en quelques lignes</h2>
@@ -110,6 +112,7 @@
     <h2 id="edition-liens-titre">Pour aller plus loin</h2>
     <div id="edition-liens-contenu"></div>
   </section>
+  </div>
 </main>
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/common.js"></script>

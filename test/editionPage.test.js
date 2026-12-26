@@ -173,7 +173,13 @@ test('#917 données : vainqueur lu d’une cellule Wikipédia, rien quand elle n
   assert.deepStrictEqual(vainqueurEtape('Jan Raas (NED)'), { coureurs: [{ nom: 'Jan Raas', pays: 'NED' }] });
   assert.deepStrictEqual(vainqueurEtape('A B (FRA) C D (BEL)'), { coureurs: [{ nom: 'A B', pays: 'FRA' }, { nom: 'C D', pays: 'BEL' }] });
   assert.deepStrictEqual(vainqueurEtape('TI–Raleigh–McGregor'), { equipe: 'TI–Raleigh–McGregor' });
-  assert.deepStrictEqual(vainqueurEtape('X (USA)', true), { coureurs: [{ nom: 'X', pays: 'USA' }], retiree: true });
+  assert.deepStrictEqual(vainqueurEtape('Lance Armstrong (USA)', 'Lance Armstrong'), { coureurs: [{ nom: 'Lance Armstrong', pays: 'USA' }], retiree: true });
+  // Relecture adverse : la cellule nomme le reclassé — pas de mention ;
+  // cellule vide : le déchu est dit ; étape annulée : rien.
+  assert.deepStrictEqual(vainqueurEtape('Carlos Sastre (ESP)', 'Floyd Landis'), { coureurs: [{ nom: 'Carlos Sastre', pays: 'ESP' }] });
+  assert.deepStrictEqual(vainqueurEtape('no winner', 'Joaquim Agostinho'), { coureurs: [{ nom: 'Joaquim Agostinho' }], retiree: true });
+  assert.strictEqual(vainqueurEtape('Cancelled', 'X'), null);
+  assert.deepStrictEqual(vainqueurEtape('Team Jumbo–Visma (NED)'), { equipe: 'Team Jumbo–Visma' });
   for (const vide of ['', '—', 'no winner', 'Cancelled', null, 'X (USA) puis du texte', 'Nom (texte libre)']) assert.strictEqual(vainqueurEtape(vide), null, String(vide));
   // Données réelles : étape annulée sans vainqueur, victoire retirée dite,
   // voisines et source présentes, date ISO.
@@ -185,6 +191,13 @@ test('#917 données : vainqueur lu d’une cellule Wikipédia, rien quand elle n
   assert.strictEqual(p78.stages.find((s) => s.key === '12a').vainqueur, undefined);
   assert.deepStrictEqual(p78.stages.find((s) => s.key === '4').vainqueur, { equipe: 'TI–Raleigh–McGregor' });
   assert.strictEqual(editionPage(2004).stages.find((s) => s.key === '13').vainqueur.retiree, true);
+  // Les sept reclassés que la première version barrait à tort.
+  for (const [y, k, nom] of [[2006, '17', 'Carlos Sastre'], [2007, '13', 'Cadel Evans'], [2008, '4', 'Kim Kirchen'], [2008, '6', 'Alejandro Valverde'], [2008, '9', 'Vladimir Efimkin'], [2008, '10', 'Juan José Cobo'], [2009, '16', 'Sandy Casar']]) {
+    assert.deepStrictEqual(editionPage(y).stages.find((s) => s.key === k).vainqueur.coureurs.map((c) => c.nom), [nom], `${y}/${k}`);
+    assert.strictEqual(editionPage(y).stages.find((s) => s.key === k).vainqueur.retiree, undefined, `${y}/${k} n'est pas une victoire retirée`);
+  }
+  assert.deepStrictEqual(editionPage(1977).stages.find((s) => s.key === '18').vainqueur, { coureurs: [{ nom: 'Joaquim Agostinho' }], retiree: true });
+  assert.deepStrictEqual(editionPage(2019).stages.find((s) => s.key === '2').vainqueur, { equipe: 'Team Jumbo–Visma' });
 });
 
 test('#917 page : l’édition avant la curation, écart toujours dans le tableau des étapes', () => {
