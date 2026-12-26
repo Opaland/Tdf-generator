@@ -307,6 +307,14 @@ const COL_MERGE_KM = 5;
  * au même point (issue #919). */
 const ARRIVEE_KM = 0.1;
 
+/** Fiches réunies ou tenues pour distinctes (issue #921). */
+const ALIAS_FILE = path.join(__dirname, 'data', 'cols_alias.json');
+let aliasCache = null;
+function readAlias() {
+  if (!aliasCache) aliasCache = JSON.parse(fs.readFileSync(ALIAS_FILE, 'utf8'));
+  return aliasCache;
+}
+
 /** Nom comparable : sans accents, ligatures, casse ni ponctuation. */
 function foldName(s) {
   return String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae').replace(/Æ/g, 'AE')
@@ -339,25 +347,79 @@ function colKey(label) {
  * unique (sans articles : « col-galibier ») ; avec des homonymes, le nom suivi de la position de la fiche au
  * dixième de degré (ou « sans-position ») — il ne dépend pas de l'ordre des
  * éditions, que la curation de nouvelles années change. */
-function colsIndex(editions = readEditions()) {
-  return colsBuild(editions).index;
+function colsIndex(editions = readEditions(), alias) {
+  return colsBuild(editions, alias).index;
 }
 
 /** Identifiant de fiche de chaque col ou côte curé, par « année/étape/rang
  * du point » (issue #697 : le tableau d'une étape renvoie aux fiches). */
-function colIds(editions = readEditions()) {
-  return colsBuild(editions).ids;
+function colIds(editions = readEditions(), alias) {
+  return colsBuild(editions, alias).ids;
 }
 
 const colsCache = new WeakMap();
-function colsBuild(editions) {
+function colsBuild(editions, alias) {
+  // Une table d'alias passée par l'appelant (tests) ne se met pas en cache.
+  if (alias) return colsCompute(editions, alias);
   if (colsCache.has(editions)) return colsCache.get(editions);
-  const built = colsCompute(editions);
+  const built = colsCompute(editions, readAlias());
   colsCache.set(editions, built);
   return built;
 }
 
-function colsCompute(editions) {
+/** Identifiants des fiches, tels que le nom et la position les donnent
+ * (avant toute réunion par la table d'alias, qui les cite). */
+function nommerFiches(groups, byKey) {
+  const used = new Set();
+  for (const g of groups) {
+    // Clé sans articles : une variante de libellé (« Col de l'Izoard »,
+    // « Col d'Izoard ») ne change pas l'identifiant.
+    const base = g.key.replace(/ /g, '-');
+    let id = base;
+    if (byKey.get(g.key).length > 1) {
+      id = g.ref
+        ? `${base}-${String(Math.round(g.ref[0] * 10)).replace('-', 's')}-${String(Math.round(g.ref[1] * 10)).replace('-', 'o')}`
+        : `${base}-sans-position`;
+    }
+    let u = id;
+    for (let n = 2; used.has(u); n++) u = `${id}-${n}`;
+    used.add(u);
+    g.id = u;
+  }
+}
+
+/** Réunit les fiches que la table d'alias dit être le même lieu sous
+ * plusieurs libellés (issue #921 : « Pla d'Adet » et « Saint-Lary-Soulan
+ * (Pla d'Adet) », Mûr-de-Bretagne en quatre fiches). La première de chaque
+ * liste garde son identifiant, son nom, sa nature et sa position ; les
+ * autres lui donnent leurs passages et deviennent ses `alias`. Un
+ * identifiant que les données ne produisent plus est ignoré ici : un test
+ * le refuse sur les données réelles. Rend les fiches restantes. */
+function reunirFiches(groups, byKey, alias) {
+  const parId = new Map(groups.map((g) => [g.id, g]));
+  const absorbees = new Set();
+  for (const { ids, nom } of (alias && alias.memes) || []) {
+    const [tete, ...autres] = ids.map((id) => parId.get(id)).filter(Boolean);
+    if (!tete || tete.id !== ids[0]) continue;
+    for (const g of autres) {
+      if (g === tete || absorbees.has(g)) continue;
+      for (const e of g.items) tete.items.push(e);
+      if (tete.lat === undefined && g.lat !== undefined) { tete.lat = g.lat; tete.lon = g.lon; }
+      if (!tete.ref && g.ref) tete.ref = g.ref;
+      if (g.village) tete.village = true;
+      (tete.alias = tete.alias || []).push(g.id, ...(g.alias || []));
+      if (typeof nom === 'string' && nom.trim()) tete.nom = nom.trim();
+      absorbees.add(g);
+      // Le nom de la fiche absorbée mène désormais à la fiche réunie.
+      const l = byKey.get(g.key);
+      l[l.indexOf(g)] = tete;
+      byKey.set(g.key, [...new Set(l)]);
+    }
+  }
+  return groups.filter((g) => !absorbees.has(g));
+}
+
+function colsCompute(editions, alias) {
   const years = Object.keys(editions).filter((y) => YEAR_RE.test(y)).sort();
   const entries = [];
   let seq = 0;
@@ -404,6 +466,8 @@ function colsCompute(editions) {
     if (!g) g = make(e, null);
     join(e, g);
   }
+  nommerFiches(groups, byKey);
+  const fiches = reunirFiches(groups, byKey, alias);
   // Arrivées d'étape au lieu d'une fiche de col (issue #919) : une arrivée
   // au sommet est le plus souvent transcrite comme dernier point de
   // l'étape, « ville » ou « lieu-dit » — L'Alpe d'Huez n'avait que 4
@@ -415,7 +479,7 @@ function colsCompute(editions) {
   // n'a qu'une fiche) ; à défaut, par le lieu : une seule fiche de col à
   // moins d'ARRIVEE_KM (« Sestriere », « Morzine-Avoriaz »,
   // « Luchon-Superbagnères » : même point, autre libellé).
-  const colGroups = groups.filter((c) => c.kind === 'col');
+  const colGroups = fiches.filter((c) => c.kind === 'col');
   for (const y of years) {
     const st = editions[y].stages || {};
     for (const k of stageOrder(Object.keys(st))) {
@@ -435,38 +499,33 @@ function colsCompute(editions) {
       (g.arrivees = g.arrivees || []).push({ year: Number(y), stage: k, altitude_m: printedAltitude(note), category: printedCategory(note) });
     }
   }
-  // Identifiants
-  const used = new Set();
-  for (const g of groups) {
-    // Clé sans articles : une variante de libellé (« Col de l'Izoard »,
-    // « Col d'Izoard ») ne change pas l'identifiant.
-    const base = g.key.replace(/ /g, '-');
-    let id = base;
-    if (byKey.get(g.key).length > 1) {
-      id = g.ref
-        ? `${base}-${String(Math.round(g.ref[0] * 10)).replace('-', 's')}-${String(Math.round(g.ref[1] * 10)).replace('-', 'o')}`
-        : `${base}-sans-position`;
-    }
-    let u = id;
-    for (let n = 2; used.has(u); n++) u = `${id}-${n}`;
-    used.add(u);
-    g.id = u;
-  }
-  const cols = groups.map((g) => {
+  const cols = fiches.map((g) => {
+    // Le nom de la fiche : son premier libellé à elle, pas celui d'une
+    // fiche réunie plus ancienne (« Observatoire » 1958 sur le Ventoux).
+    const propres = g.items.filter((e) => e.key === g.key).sort((a, b) => a.seq - b.seq);
     g.items.sort((a, b) => a.seq - b.seq);
-    const c = { id: g.id, name: g.items[0].t.label, kind: g.kind, passages: [] };
+    const c = { id: g.id, name: g.nom || propres[0].t.label, kind: g.kind, passages: [] };
     if (g.lat !== undefined) { c.lat = g.lat; c.lon = g.lon; } else if (g.village) c.at_village = true;
     c.passages = g.items.map(({ y, k, t }) => {
       const note = t.note || '';
-      return { year: y, stage: k, km: t.km, km_printed: kmIsPrinted(note), altitude_m: printedAltitude(note), category: printedCategory(note) };
+      const p = { year: y, stage: k, km: t.km, km_printed: kmIsPrinted(note), altitude_m: printedAltitude(note), category: printedCategory(note) };
+      // Relevé sous un autre nom que celui de la fiche : le libellé du
+      // profil reste lisible (issue #921).
+      if (colKey(t.label) !== g.key) p.label = t.label;
+      return p;
     });
+    if (g.alias) {
+      c.alias = g.alias;
+      c.autres_noms = [...new Set(c.passages.filter((p) => p.label).map((p) => p.label))];
+      if (!c.autres_noms.length) delete c.autres_noms;
+    }
     c.arrivees = g.arrivees || [];
     c._first = g.items[0].seq;
     return c;
   }).sort((a, b) => a._first - b._first);
   for (const c of cols) delete c._first;
   const ids = new Map();
-  for (const g of groups) for (const e of g.items) ids.set(`${e.y}/${e.k}/${e.i}`, g.id);
+  for (const g of fiches) for (const e of g.items) ids.set(`${e.y}/${e.k}/${e.i}`, g.id);
   const ys = years.map(Number);
   return { index: { years: ys, first: FIRST_TOUR, last: ys.length ? ys[ys.length - 1] : FIRST_TOUR, no_tour: NO_TOUR, cols }, ids };
 }
@@ -474,5 +533,5 @@ function colsCompute(editions) {
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
   stageOrder, readEditions, editionPage, vainqueurEtape, editionIndex, passagesIndex, distKm, MERGE_KM,
-  colsIndex, colIds, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM,
+  colsIndex, colIds, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM, ARRIVEE_KM, ALIAS_FILE,
 };

@@ -92,8 +92,23 @@ function pagesPartage({ editions, cols, site = SITE }) {
       chemin,
       html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: `col.html?id=${encodeURIComponent(c.id)}`, lien: `Voir les passages de ${c.name}` }),
     });
+    // Anciennes adresses des fiches réunies (issue #921) : un lien déjà
+    // partagé mène à la fiche réunie ; `ancienne` les tient hors du sitemap.
+    for (const a of c.alias || []) {
+      pages.push({
+        chemin: `${DOSSIER}/col-${encodeURIComponent(a)}.html`,
+        ancienne: true,
+        html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: `col.html?id=${encodeURIComponent(c.id)}`, lien: `Voir les passages de ${c.name}` }),
+      });
+    }
   }
   return pages;
+}
+
+/** Chemins des pages de partage à inscrire au sitemap : pas les anciennes
+ * adresses des fiches réunies, qui ne font que rediriger. */
+function cheminsSitemap(pages) {
+  return pages.filter((pg) => !pg.ancienne).map((pg) => pg.chemin);
 }
 
 /** sitemap.xml (protocole sitemaps.org 0.9) : URL absolues échappées. */
@@ -107,4 +122,4 @@ ${lignes.join('\n')}
 `;
 }
 
-module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, sitemapXml };
+module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, cheminsSitemap, sitemapXml };

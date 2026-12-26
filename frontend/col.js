@@ -37,8 +37,29 @@ const EFCol = {
   /** Cols dont le nom contient la recherche, du plus visité au moins visité (passages et arrivées). */
   search(cols, q) {
     const f = EFCol.fold(q);
-    const hit = f ? cols.filter((c) => ` ${EFCol.fold(c.name)} `.includes(` ${f}`)) : cols.slice();
+    // Les autres libellés d'une fiche réunie se cherchent aussi (#921).
+    const hit = f ? cols.filter((c) => [c.name, ...EFCol.autresNoms(c)].some((n) => ` ${EFCol.fold(n)} `.includes(` ${f}`))) : cols.slice();
     return hit.sort((a, b) => EFCol.venues(b) - EFCol.venues(a) || a.name.localeCompare(b.name, 'fr'));
+  },
+
+  /** Libellés des profils qui ne sont pas le nom de la fiche (issue #921 :
+   * un lieu, une fiche) ; [] pour une fiche d'un seul nom. */
+  autresNoms(col) {
+    return Array.isArray(col.autres_noms) ? col.autres_noms : [];
+  },
+
+  autresNomsText(col) {
+    const n = EFCol.autresNoms(col);
+    return n.length ? `Aussi imprimé sur les profils sous ${n.length > 1 ? 'les noms' : 'le nom'} ${n.map((x) => `« ${x} »`).join(', ')} : même lieu, une seule fiche.` : '';
+  },
+
+  /** Fiche d'un identifiant, y compris un ancien identifiant réuni à une
+   * autre fiche : { col, ancien } ou null. */
+  trouver(cols, id) {
+    const col = cols.find((c) => c.id === id);
+    if (col) return { col, ancien: false };
+    const reunie = cols.find((c) => Array.isArray(c.alias) && c.alias.includes(id));
+    return reunie ? { col: reunie, ancien: true } : null;
   },
 
   /** Arrivées d'étape jugées au nom du col (issue #919), à part des
@@ -153,7 +174,11 @@ const EFCol = {
     const ys = EFCol.annees(c);
     const alt = EFCol.altitudes(c);
     const a = EFCol.arrivees(c).length;
-    return `<tr><td><a href="/col.html?id=${encodeURIComponent(c.id)}">${EF.esc(c.name)}</a></td>` +
+    // Autres libellés d'une fiche réunie : la recherche les trouve, la
+    // ligne dit lesquels (issue #921).
+    const n = EFCol.autresNoms(c);
+    const aussi = n.length ? ` <span class="meta-line">aussi « ${n.slice(0, 2).map(EF.esc).join(' », « ')} »${n.length > 2 ? '…' : ''}</span>` : '';
+    return `<tr><td><a href="/col.html?id=${encodeURIComponent(c.id)}">${EF.esc(c.name)}</a>${aussi}</td>` +
       `<td>${alt.length ? `${EF.esc(alt[0])} m` : '—'}</td><td>${EFCol.venues(c)}${a ? ` <span class="meta-line">dont ${a} arrivée${a > 1 ? 's' : ''}</span>` : ''}</td>` +
       `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
   },
@@ -185,7 +210,9 @@ const EFCol = {
 
   passageHtml(p, avecPremier = false) {
     const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
-    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>` +
+    // Libellé du profil quand il n'est pas le nom de la fiche (#921).
+    const sous = p.label ? ` <span class="meta-line col-sous">« ${EF.esc(p.label)} »</span>` : '';
+    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a>${sous}</td>` +
       `<td>${EF.esc(EFCol.kmText(p))}</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
       `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td>` +
       `${avecPremier ? `<td>${EFCol.premierHtml(p)}</td>` : ''}</tr>`;
@@ -215,6 +242,9 @@ if (typeof document !== 'undefined') {
     document.getElementById('col-facts').textContent =
       `${col.kind === 'côte' ? 'Côte' : 'Col'} — altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'} ; ` +
       `${EFCol.comptesText(col)} dans les étapes transcrites, ${Math.min(...ys) === Math.max(...ys) ? `en ${Math.min(...ys)}` : `de ${Math.min(...ys)} à ${Math.max(...ys)}`}.`;
+    const autres = document.getElementById('col-autres-noms');
+    autres.textContent = EFCol.autresNomsText(col);
+    autres.hidden = !autres.textContent;
     document.getElementById('frise-summary').textContent = EFCol.summary(col, idx);
     EFCol.remplirHistoire(document, null);
     if (col.passages.length >= EFCol.PASSAGES_MIN_HISTOIRE) {
@@ -263,8 +293,12 @@ if (typeof document !== 'undefined') {
       `(${idx.cols.length} cols et côtes). Les autres éditions ne sont pas couvertes.`;
     const id = EF.qs('id');
     if (id) {
-      const col = idx.cols.find((c) => c.id === id);
-      if (col) {
+      const trouve = EFCol.trouver(idx.cols, id);
+      if (trouve) {
+        const { col } = trouve;
+        // Ancienne adresse d'une fiche réunie : l'adresse devient celle de
+        // la fiche, sans rechargement.
+        if (trouve.ancien) window.history.replaceState(null, '', `${window.location.pathname}?id=${encodeURIComponent(col.id)}`);
         document.getElementById('col-sheet').hidden = false;
         showSheet(idx, col);
       } else {

@@ -58,7 +58,7 @@ function toitsCures(idx = colsIndex(), connues = altitudesConnues()) {
       }
       if (alt == null) continue;
       const cur = par.get(p.year);
-      if (!cur || alt > cur.altitude_m) par.set(p.year, { col: c.name, col_id: c.id, altitude_m: alt, source, etape: String(p.stage) });
+      if (!cur || alt > cur.altitude_m) par.set(p.year, { col: p.label || c.name, col_id: c.id, altitude_m: alt, source, etape: String(p.stage) });
     }
   }
   return par;
@@ -134,7 +134,7 @@ function colsAvecPremiers(idx = colsIndex(), wiki = lireJson(FILE)) {
   const cols = idx.cols.map((c) => ({
     ...c,
     passages: c.passages.map((p) => {
-      const t = toits.find((x) => x.year === p.year && x.stage === String(p.stage) && memeCol(c.name, x.col));
+      const t = toits.find((x) => x.year === p.year && x.stage === String(p.stage) && memeCol(p.label || c.name, x.col));
       if (!t) return p;
       return { ...p, premier_au_sommet: { ...t.premier, source: `${source.url}?oldid=${source.revision}` } };
     }),
