@@ -66,6 +66,17 @@ const PAIRS = [
   { name: '--warn sur --carte (.checks .warn .st, icône de statut)', fg: 'warn', bg: 'carte', min: 3 },
   { name: '--fail sur --carte (.checks .fail .st, icône de statut)', fg: 'fail', bg: 'carte', min: 3 },
   { name: '--texte sur --bord (.explorer-tile-unexplored)', fg: 'texte', bg: 'bord', min: 4.5 },
+  // Liens (issue #928) : sur chaque fond où un lien de texte apparaît.
+  { name: '--lien sur --fond', fg: 'lien', bg: 'fond', min: 4.5 },
+  { name: '--lien sur --carte', fg: 'lien', bg: 'carte', min: 4.5 },
+  { name: '--lien sur --sable (en-tête de tableau)', fg: 'lien', bg: 'sable', min: 4.5 },
+  { name: '--lien sur --jaune-fond (.note)', fg: 'lien', bg: 'jaune-fond', min: 4.5 },
+  { name: '--lien sur --bleu-fond (.reconstruction)', fg: 'lien', bg: 'bleu-fond', min: 4.5 },
+  { name: '--lien sur --warn-fond', fg: 'lien', bg: 'warn-fond', min: 4.5 },
+  { name: '--lien sur --ligne-survol (ligne de tableau)', fg: 'lien', bg: 'ligne-survol', min: 4.5 },
+  // Bord des champs (WCAG 1.4.11) : 3:1 sur les fonds qui les portent.
+  { name: '--bord-fort sur --fond (champs)', fg: 'bord-fort', bg: 'fond', min: 3 },
+  { name: '--bord-fort sur --carte (champs)', fg: 'bord-fort', bg: 'carte', min: 3 },
 ];
 
 // button.danger : texte blanc sur fond --fail (pas une variable :root pour

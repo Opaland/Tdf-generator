@@ -183,6 +183,37 @@ async function main() {
         // eslint-disable-next-line no-undef -- exécuté dans le navigateur (page.evaluate)
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         if (overflow > 1) errs.push(`débordement horizontal de ${overflow} px`);
+        // Issue #928 : mesure de lecture, interlignage, hiérarchie des
+        // titres, champs. Le « 0 » de la police donne la largeur de
+        // référence (unité ch).
+        /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
+        const lecture = await page.evaluate(() => {
+          const visible = (e) => e.getClientRects().length > 0;
+          const zero = (el) => {
+            const c = document.createElement('canvas').getContext('2d');
+            const s = getComputedStyle(el);
+            c.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+            return c.measureText('0').width;
+          };
+          const ps = [...document.querySelectorAll('main p')].filter(visible);
+          const tailles = (sel) => [...document.querySelectorAll(sel)].filter(visible).map((e) => parseFloat(getComputedStyle(e).fontSize));
+          const [h1, h2, h3] = ['main h1', 'main h2', 'main h3'].map(tailles);
+          return {
+            larges: ps.filter((p) => p.clientWidth > 72 * zero(p) + 1).length,
+            // « normal » (aucune règle) est un échec : parseFloat rend NaN, et
+            // NaN < 1,5 est faux (relecture adverse).
+            serres: ps.filter((p) => !(parseFloat(getComputedStyle(p).lineHeight) / parseFloat(getComputedStyle(p).fontSize) >= 1.5)).length,
+            titres: (h1.length && h2.length && Math.min(...h1) <= Math.max(...h2)) || (h2.length && h3.length && Math.min(...h2) <= Math.max(...h3)),
+            champs: [...document.querySelectorAll('main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]), main select, main textarea')]
+              .filter((e) => visible(e) && !e.closest('.wp-list'))
+              .filter((e) => e.getBoundingClientRect().height < 43.5 || parseFloat(getComputedStyle(e).fontSize) < 16).map((e) => e.id || e.name || e.tagName),
+          };
+        });
+        /* eslint-enable no-undef */
+        if (lecture.larges) errs.push(`${lecture.larges} paragraphe(s) plus large(s) que 72 caractères « 0 »`);
+        if (lecture.serres) errs.push(`${lecture.serres} paragraphe(s) à l'interlignage sous 1,5`);
+        if (lecture.titres) errs.push('hiérarchie des titres : h1 > h2 > h3 non tenue');
+        if (lecture.champs.length) errs.push(`champ(s) sous 44 px ou 16 px : ${lecture.champs.join(', ')}`);
         // Issue #695 : nombres, cibles des boutons de ligne, tableaux d'étapes.
         /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
         const lisible = await page.evaluate(() => ({
