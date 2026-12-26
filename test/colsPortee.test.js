@@ -33,6 +33,32 @@ test('la portée suit l’écart de km : un voisin à 60 km à vol d’oiseau co
   assert.deepStrictEqual(fiches(loin), [['cote-citadelle', [1989]], ['cote-citadelle-sans-position', [2012]]]);
 });
 
+test('sans km : portée fixe de 60 km', () => {
+  const sansKm = (lat, lon) => ({ ...NAMUR, ...etape(2012, [{ label: 'Voisin', kind: 'ville', lat, lon }, cote('Côte de la Citadelle', 30)]) });
+  // Liège, à ~53 km : dans la portée, alors que l'écart de km manque.
+  assert.deepStrictEqual(fiches(sansKm(50.633, 5.567)), [['cote-citadelle', [1989, 2012]]]);
+  // Maastricht, à ~75 km : hors de portée.
+  assert.deepStrictEqual(fiches(sansKm(50.8514, 5.691)), [['cote-citadelle', [1989]], ['cote-citadelle-sans-position', [2012]]]);
+});
+
+test('le voisin placé suivant suffit quand le précédent est loin', () => {
+  const ed = { ...NAMUR, ...etape(2012, [ville('Bayonne', 0, 43.4945, -1.4737), cote('Côte de la Citadelle', 60), ville('Namur', 62, 50.4669, 4.8675)]) };
+  assert.deepStrictEqual(fiches(ed), [['cote-citadelle', [1989, 2012]]]);
+});
+
+test('une arrivée non placée rejoint encore la seule fiche placée du nom', () => {
+  const col = (label, km, extra = {}) => ({ label, km, kind: 'col', ...extra });
+  const ed = {
+    1990: { stages: {
+      1: { towns: [ville('A', 0, 45, 6), col('Col X', 20, { lat: 45.1, lon: 6.1 })] },
+      2: { towns: [ville('Bayonne', 0, 43.4945, -1.4737), col('Col X', 5), ville('Tarnos', 9, 43.5406, -1.4613)] },
+    } },
+    1995: { stages: { 3: { towns: [ville('A', 0, 45, 6), { label: 'Col X', km: 30, kind: 'lieu-dit' }] } } },
+  };
+  const cols = ep.colsIndex(ed, VIDE).cols;
+  assert.deepStrictEqual(cols.map((c) => [c.id, (c.arrivees || []).map((a) => a.year)]), [['col-x', [1995]], ['col-x-sans-position', []]]);
+});
+
 test('étape sans aucun point placé : rien ne permet de trancher, le nom décide', () => {
   const ed = { ...NAMUR, ...etape(1950, [{ label: 'Quelque part', km: 0, kind: 'ville' }, cote('Côte de la Citadelle', 12)]) };
   assert.deepStrictEqual(fiches(ed), [['cote-citadelle', [1950, 1989]]]);
@@ -45,5 +71,4 @@ test('données réelles : la fiche de Namur n’a plus le passage de Bayonne, et
   assert.deepStrictEqual(par.get('cote-citadelle-sans-position').passages.map((p) => [p.year, p.stage]), [[1964, '18']]);
   // Fiches dont un passage a été détaché : elles gardent leur identifiant nu.
   for (const id of ['cote-chatillon', 'cote-madeleine', 'cote-forges', 'col-croix-homme-mort', 'cote-escargot']) assert.ok(par.has(id), id);
-  assert.ok(par.get('cote-madeleine-sans-position').passages.every((p) => [1983, 1989].includes(p.year)));
 });

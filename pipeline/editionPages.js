@@ -518,8 +518,13 @@ function colsCompute(editions, alias) {
       if (!t || t.kind === 'col' || t.kind === 'côte' || typeof t.label !== 'string') continue;
       const same = (byKey.get(colKey(t.label)) || []).filter((c) => c.kind === 'col');
       const pos = Number.isFinite(t.lat) && Number.isFinite(t.lon);
+      // « Une seule fiche du nom » : la fiche sans position née de passages
+      // hors de portée (issue #930) ne compte pas, sinon l'arrivée ne
+      // rejoindrait plus aucune fiche.
+      const places = same.filter((c) => c.ref);
+      const seule = same.length === 1 ? same[0] : (places.length === 1 && same.length === 2 ? places[0] : null);
       let g = same.find((c) => pos && c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= COL_MERGE_KM)
-        || (same.length === 1 && !(pos && same[0].ref) ? same[0] : null);
+        || (seule && !(pos && seule.ref) ? seule : null);
       if (!g && pos) {
         const pres = colGroups.filter((c) => c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= ARRIVEE_KM);
         if (pres.length === 1) [g] = pres;
