@@ -58,13 +58,16 @@ test('PUT : un stage_type vide (sélecteur sans option correspondante) n\'efface
   assert.strictEqual(full.stage.stage_type, 'Intermediate stage');
 });
 
-test('export HTML : le nom du fichier ne reprend que l\'id entier', async () => {
+test('export HTML : une adresse piégée ne sert aucun fichier, le nom reprend l\'id entier', async () => {
   const { id } = await (await send('POST', '/api/stages', { name: 'E', waypoints: [{ label: 'A', kind: 'start', lat: 43, lon: 0 }, { label: 'B', kind: 'finish', lat: 43.1, lon: 0.1 }] })).json();
   await require('../pipeline/generate').generateStage(id);
   const r = await fetch(`${base}/api/stages/${id}%22%3B%20filename%3D%22facture.exe/export.html`);
-  const cd = r.headers.get('content-disposition') || '';
-  assert.doesNotMatch(cd, /facture|exe/);
-  assert.match(cd, new RegExp(`filename="etape-${id}\\.html"`));
+  // Identifiant strict depuis l'issue #949 : l'adresse piégée ne sert plus
+  // aucun fichier ; l'adresse exacte porte l'identifiant entier.
+  assert.strictEqual(r.status, 404);
+  assert.doesNotMatch(r.headers.get('content-disposition') || '', /facture|exe/);
+  const ok = await fetch(`${base}/api/stages/${id}/export.html`);
+  assert.match(ok.headers.get('content-disposition') || '', new RegExp(`filename="etape-${id}\\.html"`));
 });
 
 test('sauvegardes : un intervalle de 720 h ne déclenche pas une sauvegarde par milliseconde', () => {
