@@ -200,7 +200,9 @@ async function main() {
           const [h1, h2, h3] = ['main h1', 'main h2', 'main h3'].map(tailles);
           return {
             larges: ps.filter((p) => p.clientWidth > 72 * zero(p) + 1).length,
-            serres: ps.filter((p) => parseFloat(getComputedStyle(p).lineHeight) / parseFloat(getComputedStyle(p).fontSize) < 1.5).length,
+            // « normal » (aucune règle) est un échec : parseFloat rend NaN, et
+            // NaN < 1,5 est faux (relecture adverse).
+            serres: ps.filter((p) => !(parseFloat(getComputedStyle(p).lineHeight) / parseFloat(getComputedStyle(p).fontSize) >= 1.5)).length,
             titres: (h1.length && h2.length && Math.min(...h1) <= Math.max(...h2)) || (h2.length && h3.length && Math.min(...h2) <= Math.max(...h3)),
             champs: [...document.querySelectorAll('main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=hidden]), main select, main textarea')]
               .filter((e) => visible(e) && !e.closest('.wp-list'))

@@ -5871,7 +5871,10 @@ aucun thème sombre.
   et les fonds d'encart (`test/contrast.test.js`) ; champs de saisie et
   listes déroulantes : au moins 44 px de haut, police d'au moins 16 px,
   bord `--bord-fort` à au moins 3:1 sur `--fond` et `--carte` (test et
-  e2e) ; captures avant/après à 1 280 et 375 px. Hors story : tableaux
+  e2e) ; captures avant/après à 1 280 et 375 px. Portée des contrôles
+  e2e : les pages que l'e2e charge (application locale) ; les 14 pages du
+  site construit sont mesurées au navigateur dans la PR, hors CI. Hors
+  story : liens des cartes Leaflet, tableaux
   mobiles, fiche d'identité des cols, jetons de taille en `rem`,
   direction visuelle (#707), thème sombre.
 

@@ -158,14 +158,18 @@ gain cosmétique marginal.
 - Texte courant (`main p`, `main dd`) : largeur plafonnée à `--mesure`
   (68ch, environ 75 caractères par ligne) et interlignage `--lh-texte`
   (1,55). Les lignes couraient sur 1 120 px sans interlignage. Contrôlé par
-  l'e2e sur chaque page.
-- Liens : `a { color: var(--lien) }` (`#1b4b8f`, au moins 6:1 sur tous les
-  fonds de la palette, `test/contrast.test.js`). Les liens-boutons, la barre
-  de navigation et la frise gardent leurs règles propres.
+  l'e2e sur les pages qu'il charge (l'application locale ; `departements`,
+  `premieres`, `toit`, `victoires` et le site construit n'y sont pas).
+- Liens : `a { color: var(--lien) }` (`#1b4b8f`, au moins 4,5:1 sur les sept
+  fonds où un lien de texte apparaît, `test/contrast.test.js`). Les
+  liens-boutons, la barre de navigation et la frise gardent leurs règles
+  propres ; les liens des cartes Leaflet gardent le bleu de Leaflet.
 - Champs (`input`, `select`, `textarea`) : 16 px au moins (en dessous, iOS
   zoome à la saisie), 44 px de haut, bord `--bord-fort` (`#857c6a`, au moins
   3:1 sur `--fond` et `--carte`, WCAG 1.4.11). `--bord` (1,46:1) reste au
-  décor. Exception : la liste dense des points de l'éditeur (`.wp-list`).
+  décor. La règle est en `:where()` (spécificité nulle) : toute règle plus
+  précise l'emporte, dont la liste dense des points de l'éditeur
+  (`.wp-list`).
 - `.meta-line` : 0.9em, `--texte2` — texte secondaire, toujours en dessous
   d'un titre ou d'un champ, jamais seul.
 

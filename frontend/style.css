@@ -258,10 +258,14 @@ label.field input, label.field select {
 }
 /* Champs (issue #928) : 16 px au moins (en dessous, iOS zoome à la saisie),
    44 px de haut, bord visible. Cases, curseurs et fichiers gardent leur
-   taille ; la liste dense des points de l'éditeur aussi (.wp-list). */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea {
+   taille ; la liste dense des points de l'éditeur aussi (.wp-list).
+   :where() : spécificité nulle — avec ses cinq :not(), la règle écrasait
+   toute exception (relecture adverse : .wp-list sans effet). */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea) {
   font-size: 1rem; min-height: 44px; border: 1px solid var(--bord-fort); border-radius: var(--radius-sm);
   padding: 7px 9px; background: #fff; color: var(--texte); font-family: inherit;
+  /* Texte agrandi à 200 % : un champ ne dépasse jamais son conteneur. */
+  max-width: 100%;
 }
 .wp-list input, .wp-list select { min-height: 0; font-size: 0.85rem; }
 button, a.btn {
@@ -338,6 +342,8 @@ table.kmtable tr:nth-child(even) { background: var(--ligne-survol); }
 .sourced-badge { background: var(--ok-fond); color: var(--ok); }
 .partial-badge { background: var(--warn-fond); color: var(--warn); }
 .progress-box { padding: var(--space-6); text-align: center; }
+/* Texte centré : le paragraphe plafonné à --mesure reste au milieu. */
+.progress-box p { margin-left: auto; margin-right: auto; }
 .progress-bar { height: 10px; background: var(--gris-clair); border-radius: 5px; overflow: hidden; margin: var(--space-3) auto; max-width: 480px; }
 .progress-bar > div { height: 100%; background: var(--jaune); width: 0; transition: width 0.4s; }
 .meta-line { color: var(--texte2); font-size: 0.9em; margin: var(--space-1) 0 var(--space-3); }
@@ -624,7 +630,7 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .frise-corps p { margin: 0 0 4px; }
 /* « Décrire mon étape » (story 43.5) : zone de saisie sur toute la largeur. */
 #decris-section .field { display: block; }
-#decris-section textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; }
+#decris-section textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; }
 
 /* Toit du Tour (story 44.5) : un désaccord avec Wikipédia se voit. */
 #toit-table tr.warn td { background: var(--warn-fond); }
