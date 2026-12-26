@@ -55,6 +55,10 @@ module.exports = function registerItineraries(app) {
     res.json(v);
   });
 
+  // Recherche unique (issue #778) : même index que data/recherche.json.
+  app.get('/api/recherche', (req, res) => {
+    res.json(require('../../pipeline/recherche').rechercheIndex());
+  });
   // Villes-étapes (issue #768) : même vue que data/villes-etapes.json.
   app.get('/api/villes-etapes', (req, res) => {
     const v = require('../../pipeline/villesEtapes').villesEtapes();

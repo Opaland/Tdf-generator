@@ -145,6 +145,29 @@ header.topbar .offline-badge {
 header.topbar .user-badge { margin-left: auto; font-size: 0.82em; color: var(--gris-moyen); white-space: nowrap; }
 header.topbar .user-badge a { color: var(--jaune); text-decoration: none; }
 header.topbar .user-badge a:hover { text-decoration: underline; }
+/* Recherche unique (issue #778) : un bouton hors des cinq entrées. */
+header.topbar .nav-recherche {
+  margin-left: auto; background: none; color: var(--gris-clair); border: none;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-width: 44px; min-height: 44px; padding: 0 var(--space-2); font-size: var(--fs-md); white-space: nowrap;
+  justify-content: center; flex: none;
+}
+header.topbar .nav-recherche:hover { background: var(--nav-survol); }
+header.topbar .nav-recherche ~ .offline-badge, header.topbar .nav-recherche ~ .user-badge { margin-left: 0; }
+dialog.recherche {
+  width: min(640px, calc(100vw - 24px)); max-height: min(80vh, 720px); margin-top: 8vh;
+  padding: var(--space-4); border: 1px solid var(--bord); border-radius: var(--radius-md);
+  background: var(--carte); color: var(--texte); overflow-y: auto;
+}
+dialog.recherche::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog.recherche .recherche-tete { display: flex; align-items: center; justify-content: space-between; }
+dialog.recherche h2 { margin: 0; font-size: var(--fs-lg); }
+dialog.recherche .close-btn { position: static; min-width: 44px; min-height: 44px; font-size: 1.5em; }
+dialog.recherche label { display: block; margin: var(--space-3) 0 var(--space-1); }
+dialog.recherche input[type="text"] { width: 100%; min-height: 44px; font-size: 1rem; }
+dialog.recherche h3 { margin: var(--space-4) 0 var(--space-1); font-size: 1em; }
+dialog.recherche ul { list-style: none; margin: 0; padding: 0; }
+dialog.recherche li a { display: inline-block; padding: var(--space-2) 0; }
 /* ☰ à droite, cible de 44×44 px (issue #692 ; 31×29 avant). */
 header.topbar .nav-toggle {
   display: none; background: none; border: none; color: var(--jaune);
@@ -162,6 +185,8 @@ header.topbar .nav-toggle {
   header.topbar .logo { margin-right: auto; }
   header.topbar .offline-badge, header.topbar .user-badge { margin-left: 0; order: 9; }
   header.topbar .nav-toggle { margin-left: 0; }
+  header.topbar .nav-recherche { margin-left: 0; order: 8; }
+  header.topbar .nav-recherche .lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   header.topbar nav { display: none; }
   header.topbar .nav-toggle { display: inline-flex; }
   header.topbar.nav-open nav {
@@ -193,6 +218,8 @@ header.topbar.nav-compact { gap: 10px; }
 header.topbar.nav-compact .logo { margin-right: auto; }
 header.topbar.nav-compact .offline-badge, header.topbar.nav-compact .user-badge { margin-left: 0; order: 9; }
 header.topbar.nav-compact .nav-toggle { margin-left: 0; }
+header.topbar.nav-compact .nav-recherche { margin-left: 0; order: 8; }
+header.topbar.nav-compact .nav-recherche .lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 header.topbar.nav-compact nav { display: none; }
 header.topbar.nav-compact .nav-toggle { display: inline-flex; }
 header.topbar.nav-compact.nav-open nav {

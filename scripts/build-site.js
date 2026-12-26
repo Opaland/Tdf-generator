@@ -326,6 +326,8 @@ function main() {
   if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
+  // Recherche unique de l'en-tête (story 44.13).
+  writeJson('data/recherche.json', require('../pipeline/recherche').rechercheIndex());
   // Fiches de cols et frise (story 41.8).
   const colsHistory = colsIndex();
   writeJson('data/cols-history.json', require('../pipeline/toitDuTour').colsAvecPremiers(colsHistory));

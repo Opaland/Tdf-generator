@@ -545,6 +545,49 @@ async function main() {
       else console.log('✔ bouton « ? » au toucher et au clavier');
       await ctx.close();
     }
+
+    // Recherche unique (story 44.13, issue #778) : rien n'est chargé avant
+    // le clic ; champ au clavier ; axe sans violation, champ ouvert.
+    for (const largeur of [1280, 375]) {
+      const ctx = await browser.newContext({ viewport: { width: largeur, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route('**/*', (route) => (route.request().url().startsWith(BASE) ? route.continue() : route.abort()));
+      const vues = [];
+      page.on('request', (r) => { if (/recherche/.test(r.url())) vues.push(new URL(r.url()).pathname); });
+      const errs = [];
+      await page.goto(`${BASE}/col.html`, { waitUntil: 'load' });
+      await page.waitForSelector('#col-main[data-ready="1"]');
+      if (vues.length) errs.push(`chargé avant le clic : ${vues.join(', ')}`);
+      await page.click('#nav-recherche');
+      await page.waitForSelector('dialog.recherche[open]');
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      await page.waitForFunction(() => !document.querySelector('#recherche-resultats').textContent.includes('Chargement'));
+      if (vues.join() !== '/recherche.js,/api/recherche') errs.push(`chargements inattendus : ${vues.join(', ')}`);
+      await page.keyboard.type('st flour');
+      const liste = await page.evaluate(() => ({
+        focus: document.activeElement.id,
+        liens: [...document.querySelectorAll('#recherche-resultats a')].map((a) => a.getAttribute('href')),
+        annonce: document.querySelector('#recherche-annonce').textContent,
+        dedans: document.querySelector('dialog.recherche').getBoundingClientRect().right <= innerWidth + 1,
+      }));
+      if (liste.focus !== 'recherche-q') errs.push('focus hors du champ à l’ouverture');
+      if (liste.liens[0] !== '/villes.html?id=saint-flour-15') errs.push(`premier résultat : ${liste.liens[0]}`);
+      if (!/^\d+ résultats$/.test(liste.annonce)) errs.push(`annonce : « ${liste.annonce} »`);
+      if (!liste.dedans) errs.push('champ hors de l’écran');
+      const axe = await new AxeBuilder({ page }).analyze();
+      for (const v of axe.violations) errs.push(`axe ${v.id} (${v.nodes.length})`);
+      await page.keyboard.press('Escape');
+      const ferme = await page.evaluate(() => ({ ouvert: !!document.querySelector('dialog.recherche[open]'), focus: document.activeElement.id }));
+      /* eslint-enable no-undef */
+      if (ferme.ouvert) errs.push('Échap ne ferme pas la recherche');
+      if (ferme.focus !== 'nav-recherche') errs.push('focus non rendu au bouton après Échap');
+      await page.click('#nav-recherche');
+      await page.keyboard.press('Enter');
+      await page.waitForURL(/villes\.html\?id=saint-flour-15/, { timeout: 5000 }).catch(() => errs.push('Entrée n’ouvre pas le premier résultat'));
+      if (errs.length) failures.push(`recherche unique (${largeur} px)\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ recherche unique à ${largeur} px : à la demande, clavier, axe`);
+      await ctx.close();
+    }
   } finally {
     if (browser) await browser.close();
     server.kill();
