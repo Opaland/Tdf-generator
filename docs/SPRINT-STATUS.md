@@ -715,7 +715,8 @@ et côtes traversées avec leur kilomètre.
   - [x] Lot Lorraine (PR #404) : 14 étapes (1970/9, 1978/20, 1979/12-13, 1980/2-3,
     1985/8, 1990/6, 1999/7-8, 2002/2-3, 2006/2, 2012/6), 235 points placés
     sur 239 (Fresse-sur-Moselle 1979/13 retirée en relecture : km imprimé
-    sous le libellé voisin). Porcelette : 1970/9 passe par Carling (km 18) et Saint-Avold
+    sous le libellé voisin ; replacée au km de sa graduation le 26/12/2026,
+    avec Saint-Maurice et le Ballon d'Alsace, story 43.10). Porcelette : 1970/9 passe par Carling (km 18) et Saint-Avold
     (km 25,5), à 4,3 km — réponse que les villes de départ/arrivée seules
     ne donnaient pas. Un point n'est repris que si son km est lisible sans
     doute (`partial` sinon). **Non transcrits** : les profils 1951-1967 du
@@ -5394,7 +5395,18 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   Mesure (26/12) : défaut gardé à 100 m ; `--seuil 40` documenté comme tri
   avant lecture (règle 14 ; 5 des 7 erreurs portent sur un point placé, les
   seules mesurables). Les contrôles retrouvent les cas de #929 et
-  en ajoutent deux (1963/2b, 2025/21).
+  en ajoutent deux (1963/2b, 2025/21). PR #936.
+- [x] 43.8 Écarts de distance notés sur neuf étapes (#929, PR #937).
+  Critères : chaque écart de plus de 25 % est expliqué dans la note d'étape,
+  ou dit inexpliqué (1971/16b, 1976/18a).
+- [x] 43.9 Grenoble d'avant 1967 à l'hôtel de Lesdiguières (#905, PR #939).
+  Critères : source citée, 14 points déplacés, contrôles réécrits sans
+  voiture ni aller-retour, audit Mireille.
+- [x] 43.10 Pas de récit quand le profil ne couvre qu'une partie de l'étape
+  (revue de fin de routine du 26/12). Critères : sous les trois quarts de la
+  distance de Wikipédia, ou arrêté à un « 1er passage », pas de faits ; 13
+  récits faux retirés (dont 1979/13, coupé au col du Ménil : Fresse,
+  Saint-Maurice et le Ballon d'Alsace ajoutés) ; test.
 - [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
   le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
   demande est une donnée, ne calcule aucune distance », réponse JSON validée

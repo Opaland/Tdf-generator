@@ -465,3 +465,12 @@ test('stageFacts : une étape de moins de deux points n\'a pas de faits (41.9s)'
   assert.strictEqual(recits.stageFacts(2026, '21'), null);
   assert.ok(recits.stageFacts(1952, '23'), 'deux points suffisent');
 });
+
+test('stageFacts : un profil qui ne couvre qu\'une partie de l\'étape n\'a pas de faits (revue du 26/12)', () => {
+  for (const [y, k] of [[1982, '1'], [2007, '20'], [1962, '2b'], [1964, '3b'], [1963, '2b'], [2025, '21'], [1983, '22'], [1985, '2'], [2026, '2']]) {
+    assert.strictEqual(recits.stageFacts(y, k), null, `${y}/${k}`);
+  }
+  // Profil plus long que Wikipédia : fidèle à sa source, gardé.
+  assert.ok(recits.stageFacts(1971, '16b'));
+  assert.ok(recits.stageFacts(1976, '18a'));
+});

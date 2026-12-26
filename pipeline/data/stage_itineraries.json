@@ -169322,7 +169322,6 @@
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1979/79_13a.jpg",
-     "partial": true,
      "towns": [
       {
        "label": "Metz",
@@ -169559,16 +169558,46 @@
        "lon": 6.81705,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Fresse-sur-Moselle",
+       "km": 190,
+       "kind": "ville",
+       "lat": 47.87672,
+       "lon": 6.7881,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "510 m imprimés ; km de la graduation (règle 4) ; ajouté le 26/12/2026 (revue de fin de routine), lu sur 79_13a.jpg"
+      },
+      {
+       "label": "Saint-Maurice-sur-Moselle",
+       "km": 194.5,
+       "kind": "ville",
+       "lat": 47.85884,
+       "lon": 6.82597,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "549 m imprimés (« près ») ; ajouté le 26/12/2026 (revue de fin de routine), lu sur 79_13a.jpg"
+      },
+      {
+       "label": "Col du Ballon d'Alsace",
+       "km": 204,
+       "kind": "col",
+       "lat": 47.82087,
+       "lon": 6.83691,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "1178 m imprimés ; 1re catégorie ; arrivée, km de fin d'axe (204 km aussi sur la carte 79_13.jpg ; 202 sur Wikipédia) ; ajouté le 26/12/2026 (revue de fin de routine), lu sur 79_13a.jpg"
       }
      ],
      "route_check": {
-      "routed_km": 161.9,
-      "profile_km": 157,
-      "delta_pct": 3.1,
+      "routed_km": 184.9,
+      "profile_km": 179,
+      "delta_pct": 3.3,
       "tolerance_pct": 5,
-      "coverage_pct": 78,
+      "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0

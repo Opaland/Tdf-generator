@@ -507,6 +507,10 @@ dans la même PR que son correctif.
     14), la côte reste non placée avec cette mesure.
 
 22. **Vérifier le départ et l'arrivée de chaque étape avant le reste.**
+    Le dernier point doit être l'arrivée : 1979/13 s'arrêtait au col du
+    Ménil (km 182) alors que le profil imprime trois noms de plus jusqu'au
+    Ballon d'Alsace (km 204), et le récit annonçait l'arrivée au col
+    (26/12/2026). Après la transcription, relire le bord droit de l'image.
     Une ville-étape devenue commune déléguée n'est plus dans l'index IGN
     des communes, et `stage_towns.json` peut n'en avoir aucune position
     (Vire, Vire Normandie, 1997) : le géocodeur prend alors le premier
