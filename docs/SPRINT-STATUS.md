@@ -5322,7 +5322,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     sur un segment approximé, erreur du carnet isolée du reste de la fiche,
     saut de zone retirée, ville sur une borne, tests de chaque garde (17,
     chacun vérifié en faisant échouer sa garde).
-  - [ ] 41.11u Une seule vérité par étape (issue #698). Mandat de Cédric
+  - [x] 41.11u (PR #958) Une seule vérité par étape (issue #698). Mandat de Cédric
     du 26/12/2026 (« si tu as des décisions à prendre, fais-le sans me
     demander », jusqu'au 27/12 18 h) ; décision prise : **l'itinéraire
     transcrit du profil publié fait référence**, la reconstitution routée
@@ -5354,6 +5354,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
     une base 1978 fabriquée, après les correctifs de la relecture ; la
     route coûte environ 84 ms sur 2 425 étapes.
+<<<<<<< HEAD
   - [ ] 41.11v Une couleur, un sens : types d'étape et catégories de col
     (issue #708). Mandat du 26/12/2026 ; décision prise : **une palette
     de types disjointe**, les catégories gardent la leur (du jaune au
@@ -5371,6 +5372,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     - Playwright avant/après sur `tour.html` à 1280 et 375 px.
     Hors périmètre, écrit : le jaune de marque face à la catégorie 3,
     et le rouge `--fail` de la trace de fréquence cardiaque.
+    Fait : plaine `#168b57`, accidentée `#7e5a07`, montagne `#224bd0`,
+    clm `#008cc5`, clm par équipes `#8e4495`. Relecture adverse (un
+    passage, sur un premier jet brun et indigo) : la vision daltonienne
+    était moins bien servie qu'avant sur deux paires (montagne / clm par
+    équipes à 0,056 en protanopie) ; palette reprise par recherche
+    locale, minima simulés passés de 0,074 / 0,046 à 0,097 / 0,087
+    entre types et de 0,024 / 0,030 à 0,056 / 0,057 face aux
+    catégories, verrouillés par le test. Corrigé aussi : paragraphe
+    périmé de `DESIGN_SYSTEM.md`, garde du repli de l'export. Limites
+    écrites : en vision daltonienne l'écart reste faible (le type est
+    écrit à côté) ; la capture `docs/captures/3-carte-globale.png`
+    montre l'ancienne légende ; le rouge `#c0392b` des tracés
+    génériques reste proche de la catégorie 1 ; la palette finale n'a
+    pas eu de second passage de relecture, ni de rendu sur de vraies
+    tuiles.
+=======
+>>>>>>> origin/main
     Même mandat, décision notée le 26/12 : les JSON du site qui portent
     les transcriptions (`itinerary-<année>`, `passages`, `cols-history`)
     **restent publiés** — les pages les lisent, la réserve est dans
