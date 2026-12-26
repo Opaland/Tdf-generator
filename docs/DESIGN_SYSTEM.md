@@ -11,13 +11,13 @@ bibliothèque de composants, cohérent avec l'absence de framework frontend
 | Variable | Valeur | Usage |
 |---|---|---|
 | `--jaune` | `#ffd320` | Couleur de marque (maillot jaune) — logo, onglet actif, boutons primaires |
-| `--noir` | `#141414` | Fond de la barre de nav, texte sur bouton primaire |
-| `--sable` | `#ead9b0` | Fond des en-têtes de tableau, survol de suggestion |
-| `--fond` | `#faf7f0` | Fond de page |
-| `--carte` | `#ffffff` | Fond des cartes (`.card`) |
-| `--bord` | `#ddd5c2` | Bordures |
-| `--texte` | `#222` | Texte principal |
-| `--texte2` | `#6b6b6b` | Texte secondaire (`.meta-line`, libellés) |
+| `--noir` | `#16243a` | Bleu nuit (story 47.3) — fond de la barre de nav, texte sur bouton primaire |
+| `--sable` | `#ece4d3` | Fond des en-têtes de tableau, survol de suggestion |
+| `--fond` | `#f6f1e7` | Fond de page (papier ivoire) |
+| `--carte` | `#fffdf8` | Fond des cartes (`.card`) |
+| `--bord` | `#d8cfbc` | Bordures |
+| `--texte` | `#1c2430` | Texte principal |
+| `--texte2` | `#5a5f66` | Texte secondaire (`.meta-line`, libellés) |
 | `--ok` | `#27764a` | Statut positif (checks, badge « générée ») |
 | `--warn` | `#a15818` | Statut d'avertissement (checks, badge « génération… ») |
 | `--fail` | `#b01c2f` | Statut d'échec |
@@ -47,13 +47,13 @@ ont été sorties de leurs règles, sans en changer aucune :
 | `--ok-fond` | `#d9efe1` | Badges « générée », « sourcé », explorateur complet |
 | `--fail-fond` | `#fbdcdc` | Badges d'erreur |
 | `--neutre-fond` | `#e8e8e8` | Badge brouillon |
-| `--ligne-survol` | `#f6f1e4` | Ligne de tableau survolée ou paire |
+| `--ligne-survol` | `#f3ecdc` | Ligne de tableau survolée ou paire |
 | `--ligne-total` | `#f3ecd9` | Ligne de total (`tfoot`) |
 | `--jaune-fond`, `--jaune-bord` | `#fdf6dd`, `#e8d48a` | Encart `.note` |
 | `--jaune-clair` | `#ffce54` | Texte du badge « hors-ligne » de la barre |
 | `--bleu-fond`, `--bleu-bord` | `#eef3fb`, `#b8cbe8` | Encart `.reconstruction` |
 | `--gris-clair`, `--gris-moyen`, `--gris-fonce` | `#eee`, `#ccc`, `#444` | Liens de la nav, barre de progression, boutons secondaires, badge « hors-ligne » |
-| `--noir-survol`, `--nav-survol` | `#333`, `#2a2a2a` | Survol des boutons sombres et de la nav |
+| `--noir-survol`, `--nav-survol` | `#22344f` (les deux) | Survol des boutons sombres et de la nav |
 
 Les graphiques SVG ont leurs jetons `--chart-bg`, `--chart-axis` et
 `--chart-grid`, égaux à `EFProfile.CHART` (issue #703).
@@ -144,13 +144,25 @@ chuter deux catégories l'une sur l'autre sans qu'un test échoue.
 
 ## Typographie
 
+**Direction « Carnet de route » (story 47.3, décision de Cédric du
+26/12/2026, issue #707).** Papier ivoire, bleu nuit à la place du noir,
+titres `h1` à `h3` en serif système (`--titres` : Iowan Old Style, Palatino,
+Georgia — aucune police à charger), filet de `h2` fin et sombre. Les
+années de l'accueil public passent du pavé jaune à la case papier à liseré
+jaune ; le jaune plein reste à l'entrée de menu active, à l'onglet actif, à
+la case « col franchi » des frises, à la barre de progression et au cran
+fort de la carte des départements. Les petites capitales des en-têtes de
+tableau ont été essayées et écartées : elles dénaturaient les unités
+(« (m) » devenait « (M) ») et les en-têtes de ligne (noms de départements).
+Les mini-sites de tour exportés reprennent le bleu nuit et l'ivoire. Thème clair seulement : pas de thème sombre.
+
 Pile système uniquement (`"Segoe UI", system-ui, -apple-system, sans-serif`)
 — **pas de police distante**, même raisonnement que Rando-generator : l'app
 promet que tout reste local, charger une webfont contredirait ça pour un
 gain cosmétique marginal.
 
-- `h1` : 1.75rem — titre de page, un seul par écran.
-- `h2` : 1.3rem, soulignement jaune (`border-bottom: 2px solid var(--jaune)`)
+- `h1` : 2rem — titre de page, un seul par écran.
+- `h2` : 1.3rem, filet fin et sombre (`border-bottom: 1px solid var(--noir)`)
   — titres de section.
 - `h3` : 1.08rem. La hiérarchie `h1` > `h2` > `h3` est contrôlée par l'e2e
   (issue #928 : le `h3` par défaut du navigateur dépassait le `h2`). Tailles
@@ -194,7 +206,7 @@ et après. Un nouveau composant pioche d'abord dans ces jetons.
 
 ## Composants
 
-- **`.card`** : conteneur blanc, bord `--bord`, rayon 10px — unité de base de
+- **`.card`** : conteneur ivoire (`--carte`), bord `--bord`, rayon 10px — unité de base de
   toute mise en page. Classe `.u-ox-auto` (ou `.scrollx`) sur toute carte
   contenant un tableau qui peut dépasser en largeur (cols, comparateur,
   éditeur) — voir « Trois points de rupture mobile » plus bas pour pourquoi

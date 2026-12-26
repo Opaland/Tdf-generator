@@ -5892,7 +5892,7 @@ aucun thème sombre.
   mobiles, fiche d'identité des cols, jetons de taille en `rem`,
   direction visuelle (#707), thème sombre.
 
-- [ ] 47.2 Tableaux sur mobile (issue #935). À 375 px, 13 tableaux
+- [x] 47.2 Tableaux sur mobile (issue #935, PR #938). À 375 px, 13 tableaux
   publics dépassaient leur conteneur sur 17 pages mesurées (jusqu'à
   1 077 px pour 333), la colonne du tri hors écran : les en-têtes
   `table.stats th` ne se repliaient pas. Portée : les tableaux alignés
@@ -5911,10 +5911,19 @@ aucun thème sombre.
   intacts ; pas de colonne figée au-dessus de 640 px ; contrôle e2e ;
   captures avant/après.
 
-- [ ] 47.3 Direction visuelle « Carnet de route » sur une page pilote
-  (issue #707) — **en attente de décision de Cédric** sur captures
-  avant/après : serif des titres, bleu nuit à la place du noir, jaune
-  réservé à trois usages, thème sombre.
+- [ ] 47.3 Direction visuelle « Carnet de route », thème clair (issue
+  #707). Décision de Cédric du 26/12/2026 sur maquette : appliquer le
+  clair ; le thème sombre n'est pas retenu pour l'instant. Critères :
+  papier ivoire et bleu nuit à la place du blanc et du noir (jetons de
+  `:root`, aucune couleur en dur ajoutée) ; titres h1 à h3 en serif
+  système, sans police à charger ; filet de h2 fin et sombre ; sur
+  l'accueil public, les années transcrites en cases papier à liseré
+  jaune au lieu de pavés jaunes ; mini-sites de tour exportés aux mêmes
+  couleurs ; petites capitales des en-têtes de tableau écartées après
+  relecture (unités et en-têtes de ligne dénaturés) ;
+  `test/contrast.test.js` vert sur les nouvelles valeurs ;
+  aucun débordement à 375 px ; `docs/DESIGN_SYSTEM.md` à jour ; captures
+  avant/après.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
