@@ -219,7 +219,7 @@ async function main() {
               // replie ses en-têtes à toute largeur).
               return window.innerWidth <= 640 ? !(replie && fige) : fige;
             }).map((t) => t.id || t.className),
-            intitules: window.innerWidth <= 640 ? [...document.querySelectorAll('td[data-label]')].filter(visible).filter((c) => getComputedStyle(c, '::before').position !== 'static' || getComputedStyle(c).position === 'sticky').length : 0,
+            intitules: window.innerWidth <= 640 ? [...document.querySelectorAll('#edition-stages td[data-label], #edition-controle-table td[data-label], #tour-stages td[data-label], #stage-points td[data-label], #cmp-table td')].filter(visible).filter((c) => getComputedStyle(c, '::before').position !== 'static' || getComputedStyle(c).position === 'sticky').length : 0,
           };
         });
         /* eslint-enable no-undef */
