@@ -42,11 +42,13 @@ function itineraireDe(db, id) {
 }
 
 /** Fiche de reconstitution de chaque étape transcrite reconnue par
- * stageKey : `{ "1978": { "16": <id> } }` (issue #698). Deux fiches pour la
- * même étape (édition importée deux fois) : la plus ancienne. */
+ * stageKey : `{ "1978": { "16": <id> } }` (issue #698). Seulement une étape
+ * générée (`state = 'done'`) : le site statique n'écrit pas la fiche des
+ * autres, et en local ouvrir un brouillon lancerait sa génération
+ * (relecture adverse). Deux fiches pour la même étape : la plus ancienne. */
 function reconstitutions(db) {
   const out = {};
-  for (const { id } of db.prepare('SELECT id FROM stages WHERE edition_id IS NOT NULL ORDER BY id').all()) {
+  for (const { id } of db.prepare("SELECT id FROM stages WHERE edition_id IS NOT NULL AND state = 'done' ORDER BY id").all()) {
     const k = itineraireDe(db, id);
     if (!k) continue;
     const an = out[k.year] || (out[k.year] = {});

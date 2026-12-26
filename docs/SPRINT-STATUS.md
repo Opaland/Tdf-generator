@@ -5338,6 +5338,22 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
       importée, masculine, date des faits) : test sur une base fabriquée ;
     - le fichier est décrit dans `SCHEMA.md` et `llms.txt` ;
     - Playwright à 1280 et 375 px, axe sans violation.
+    Fait : `itineraireDe`, `reconstitutions` (`backend/routes/recits.js`).
+    Trouvé en écrivant le test : un prologue non transcrit était lié à
+    une « étape 0 » qui retombait sur la première étape ; corrigé des
+    deux côtés. Relecture adverse (un passage) — bloquant corrigé :
+    l'index citait des étapes non générées (23 liens morts sur 24 dans
+    un site construit d'une base en brouillon) ; seules les étapes
+    `done` y entrent. Corrigé aussi : « sans tous ces villages » était
+    faux pour 5 étapes dont tous les points sont des vias ; « fait
+    référence pour le parcours » (le glossaire garde la distance
+    officielle comme référence de l'écart) ; test de la route et de la
+    fiche. Limites écrites : l'affichage du paragraphe dans
+    `edition.html` et de la phrase dans `stage.html` n'a pas de test
+    automatique (la base de démo de l'e2e, 1903, n'a pas d'itinéraire
+    transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
+    une base 1978 fabriquée, avant les correctifs de la relecture ; la
+    route coûte environ 84 ms sur 2 425 étapes.
     Même mandat, décision notée le 26/12 : les JSON du site qui portent
     les transcriptions (`itinerary-<année>`, `passages`, `cols-history`)
     **restent publiés** — les pages les lisent, la réserve est dans

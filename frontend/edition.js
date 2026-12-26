@@ -154,9 +154,9 @@ const EFEdition = {
    * transcrit ; la fiche de reconstitution, quand elle existe, est liée. */
   referenceHtml(year, key, id) {
     if (!Number.isInteger(id)) return '';
-    return 'Cet itinéraire, transcrit du profil publié, fait référence. '
+    return 'Pour le parcours, cet itinéraire transcrit du profil publié fait référence. '
       + `<a href="${EF.esc(`stage.html?id=${id}`)}">Tracé routé de l'étape ${EF.esc(key)} de ${EF.esc(year)}, avec son profil d'altitude</a> : `
-      + 'il est calculé à part, sans tous ces villages, et peut passer ailleurs ou donner une autre distance.';
+      + 'il est calculé à part, à partir d\'autres points de passage, et peut passer ailleurs ou donner une autre distance.';
   },
 
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
