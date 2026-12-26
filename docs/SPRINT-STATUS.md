@@ -5898,7 +5898,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   la Madeleine 1983/5 en Normandie et 1989/5 en Bretagne ; côte du Moulin
   1982/10 et 1982/12) — défaut antérieur, issue #942.
 
-- [ ] 46.10 Fiches « sans position » : une fiche par lieu (issue #942,
+- [x] 46.10 (PR #944) Fiches « sans position » : une fiche par lieu (issue #942,
   trouvaille de la relecture de 46.9). Avant : tous les passages non
   placés d'un nom partageaient une fiche (côte du Moulin 1982/10 en
   Saintonge et 1982/12 dans le Gers). Critères : deux passages non
@@ -6072,3 +6072,19 @@ mortes (HTTP 403 du remote, #342) ; La Flamme Rouge (403 anti-bot) ;
 Overpass API (contournée par BRouter, #350) ; 2020/2 sans source
 détaillée ; parcours 2027 (attend l'annonce d'ASO) ; ravitaillements
 historiques sans source ; profils ledicodutour en 403.
+
+## Epic 48 — Revue globale du 26/12/2026
+
+Revue globale de `main` f018fe7 en fin de session (`/revue-globale`) :
+CI verte, positionnement des textes cohérent, 5 dépendances directes et
+8 de développement inchangées, 31 routes d'écriture, backlog #10 à 47
+cochés sur 53.
+
+- [ ] 48.1 Dépendance de production vulnérable (issue #947) : `semver`
+  7.8.5 (GHSA-rfgr-cjwv-66j6, modéré), tirée par `better-sqlite3` →
+  `prebuild-install` → `node-abi`, appelée à l'installation seulement.
+  Critères : `npm audit --omit=dev` rend 0 vulnérabilité ; `package.json`
+  inchangé, seul `package-lock.json` bouge (semver 7.8.6) ; `npm ci` puis
+  `npm test` verts. Curation de dépendance, sans code : pas d'agent de
+  relecture dédié (règle 11). Restent 4 modérées en développement
+  (`minimatch`, `qs` par Stryker), dont le correctif rétrograde Stryker.
