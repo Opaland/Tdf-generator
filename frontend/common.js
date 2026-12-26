@@ -192,6 +192,7 @@ const EF = {
     else if (p === 'api/premieres') file = 'data/premieres.json';
     else if (p === 'api/toit') file = 'data/toit.json';
     else if (p === 'api/villes-etapes') file = 'data/villes-etapes.json';
+    else if (p === 'api/recherche') file = 'data/recherche.json';
     else if (p === 'api/chiffres') file = 'data/chiffres.json';
     // Histoire d'un col (#678) : un fichier par col d'au moins 3 passages.
     else if ((m = p.match(/^api\/cols-history\/([a-z0-9][a-z0-9-]{0,99})\/recit$/))) file = `data/recit-col-${m[1]}.json`;
@@ -627,13 +628,31 @@ const EF = {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   },
 
+  /** Recherche unique (issue #778) : le script et son index ne sont
+   * chargés qu'au premier clic, jamais au premier écran. */
+  ouvrirRecherche(bouton) {
+    if (!EF.rechercheChargee) {
+      EF.rechercheChargee = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'recherche.js';
+        s.onload = resolve;
+        s.onerror = () => { EF.rechercheChargee = null; reject(new Error('recherche indisponible')); };
+        document.head.appendChild(s);
+      });
+    }
+    return EF.rechercheChargee.then(() => window.EFRecherche.ouvrir(bouton)).catch(() => { window.location.href = '/passages.html'; });
+  },
+
   /** Menu ☰ dès que les liens de la nav ne tiennent plus sur une ligne
    * (issue #692) : mesuré à l'affichage et à chaque redimensionnement. */
   fitNav(header) {
     const nav = header && header.querySelector('nav');
     if (!nav) return;
-    header.classList.remove('nav-compact');
-    const trop = nav.scrollWidth > nav.clientWidth + 1 || header.scrollWidth > header.clientWidth + 1;
+    header.classList.remove('nav-compact', 'recherche-courte');
+    const deborde = () => nav.scrollWidth > nav.clientWidth + 1 || header.scrollWidth > header.clientWidth + 1;
+    // D'abord la loupe seule (issue #778) ; le menu ☰ en dernier recours.
+    if (deborde()) header.classList.add('recherche-courte');
+    const trop = deborde();
     // Sous 720 px, la nav reste un menu (media query) : ne jamais y fermer
     // un menu ouvert (relecture adverse : la barre d'adresse mobile, qui
     // déclenche un resize, refermait le menu tout seul).
@@ -663,6 +682,7 @@ const EF = {
        <nav id="site-nav" aria-label="Navigation principale">
          ${EF.navLinks(!!window.EF_STATIC).map((l) => `<a href="${l.href}" data-nav="${l.nav}"${l.outil ? ' class="outil"' : ''}>${l.label}</a>`).join('\n         ')}
        </nav>
+       <button class="nav-recherche" id="nav-recherche" type="button" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lib">Rechercher</span></button>
        <span class="offline-badge" id="offline-badge" title="mode hors-ligne — données simulées">hors-ligne<span class="long"> — données simulées</span></span>`;
     document.body.prepend(header);
     // Lien d'évitement vers le contenu (issue #709), avant l'en-tête.
@@ -681,6 +701,7 @@ const EF = {
     // « page » seulement si le lien mène à cette page ; pour une page rangée
     // sous « Explorer », l'entrée est marquée sans être dite page actuelle.
     if (link) { link.classList.add('active'); link.setAttribute('aria-current', entree === active ? 'page' : 'true'); }
+    header.querySelector('#nav-recherche').addEventListener('click', (ev) => EF.ouvrirRecherche(ev.currentTarget));
     const toggle = header.querySelector('#nav-toggle');
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('nav-open');

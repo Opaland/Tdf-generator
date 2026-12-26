@@ -1,0 +1,151 @@
+'use strict';
+// Recherche unique du site (story 44.13, issue #778) : index compact tiré
+// des index publiés, recherche dans le navigateur.
+
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+
+const R = require('../frontend/recherche.js');
+const { rechercheIndex, TYPES_COL } = require('../pipeline/recherche');
+const { editionIndex, passagesIndex, colsIndex } = require('../pipeline/editionPages');
+const { villesEtapes } = require('../pipeline/villesEtapes');
+
+test('index : mêmes comptes que les index du site', () => {
+  const i = rechercheIndex();
+  const p = passagesIndex();
+  assert.strictEqual(i.editions.length, editionIndex().length);
+  assert.strictEqual(i.etapes.length, Object.keys(p.stage_names).length);
+  assert.strictEqual(i.villes.length, villesEtapes().villes.length);
+  assert.strictEqual(i.cols.length, colsIndex().cols.length);
+  // Lieux : tout nom de passages.json qu'aucune fiche de col ne porte.
+  const deCol = new Set(i.cols.flatMap((c) => [c[1], ...c[4]]));
+  const garde = p.places.filter((x) => !(TYPES_COL.has(x[3]) && deCol.has(x[0])));
+  assert.strictEqual(i.lieux.length, new Set(garde.map((x) => x[0])).size);
+  assert.deepStrictEqual(i.compte, { editions: i.editions.length, etapes: i.etapes.length, villes: i.villes.length, cols: i.cols.length, lieux: i.lieux.length });
+  assert.ok(i.editions.length > 50 && i.cols.length > 1000 && i.lieux.length > 5000, 'index non vide');
+  assert.deepStrictEqual(i.editions, [...i.editions].sort((a, b) => a - b), 'éditions dans l’ordre');
+  // Passages des homonymes additionnés.
+  assert.strictEqual(i.lieux.reduce((t, l) => t + l[1], 0), garde.reduce((t, x) => t + x[4].length, 0));
+  // Aucun nom de lieu de passages.json n'est introuvable : fiche de col ou lieu.
+  const e = R.entrees(i);
+  const perdus = [...new Set(p.places.map((x) => x[0]))].filter((nom) => !R.chercher(e, nom, 1e9).some((g) => (g.groupe === 'lieux' || g.groupe === 'cols') && g.items.some((x) => x.label === nom || x.n === R.norme(nom) || (x.autres || []).includes(R.norme(nom)))));
+  assert.deepStrictEqual(perdus.slice(0, 5), [], `${perdus.length} noms introuvables`);
+  // Autres noms des fiches : ceux que col.html et villes.html cherchent déjà.
+  const col = colsIndex().cols.find((c) => (c.autres_noms || []).length);
+  assert.ok(R.chercher(e, col.autres_noms[0]).some((g) => g.groupe === 'cols' && g.items.some((x) => x.href.endsWith(`id=${encodeURIComponent(col.id)}`))), col.autres_noms[0]);
+  const ville = villesEtapes().villes.find((x) => x.noms.length > 1);
+  const autre = ville.noms.find((n) => n !== ville.nom);
+  assert.ok(R.chercher(e, autre).some((g) => g.groupe === 'villes' && g.items.some((x) => x.href.endsWith(`id=${encodeURIComponent(ville.id)}`))), autre);
+  // Chaque identifiant mène à une fiche existante.
+  const ids = new Set(colsIndex().cols.map((c) => c.id));
+  assert.ok(i.cols.every((c) => ids.has(c[0])));
+  assert.strictEqual(rechercheIndex(), i, 'calculé une fois');
+});
+
+test('norme : accents, casse, tirets, apostrophes, St et Ste', () => {
+  assert.strictEqual(R.norme('Saint-Étienne'), 'saint etienne');
+  assert.strictEqual(R.norme('ST  flour'), 'saint flour');
+  assert.strictEqual(R.norme('Ste-Marie-de-Campan'), 'sainte marie de campan');
+  assert.strictEqual(R.norme("L'Alpe d’Huez"), 'l alpe d huez');
+  assert.strictEqual(R.norme('Œuf, Bœuf'), 'oeuf boeuf');
+  assert.strictEqual(R.norme('Stains'), 'stains', '« st » seulement en mot entier');
+  assert.strictEqual(R.norme('Sønderborg, Łódź, Ærø, Straße'), 'sonderborg lodz aero strasse');
+  assert.strictEqual(R.norme(null), '');
+});
+
+const INDEX = {
+  editions: [1975, 1976],
+  etapes: [['1975/12', 'Albi → Saint-Flour'], ['1976/3', 'Pau → <b>Luchon</b>']],
+  villes: [['saint-flour-15', 'Saint-Flour', '15', 9], ['pau-64', 'Pau', '64', 75, ['Pau-la-Vieille']], ['paris-75', 'Paris', '75', 150], ['a b/c', 'Ambert', '63', 0], ['z', 'Zed', '', 1]],
+  cols: [['galibier', 'Col du Galibier', 'col', 60], ['petit-galibier', 'Petit-Galibier', 'col', 1], ['a', 'Côte de Pau', 'côte', 2], ['mur', 'Mur-de-Grammont', '<i>côte', 14, ['Muur van Geraardsbergen']], ['x1', 'Zeta', 'col', 3], ['x2', 'Alpha Zeta', 'col', 3], ['x3', 'Zeta Grande', 'col', 90], ['x4', 'Beta Zeta', 'col', 3]],
+  lieux: [['Saint-Flour', 7], ['Pau', 80], ['Pauillac', 3], ['Paulhac', 1], ['Paulx', 1], ['Pavie', 2], ['Payolle', 9], ['Passy', 2], ['Paray', 1]],
+};
+
+test('chercher : chaque mot tapé commence un mot du nom, groupes ordonnés', () => {
+  const e = R.entrees(INDEX);
+  assert.strictEqual(e.length, 2 + 2 + 5 + 8 + 9);
+  const g = R.chercher(e, 'st flour');
+  assert.deepStrictEqual(g.map((x) => [x.groupe, x.total]), [['villes', 1], ['lieux', 1], ['etapes', 1]]);
+  assert.strictEqual(g[0].items[0].href, '/villes.html?id=saint-flour-15');
+  assert.strictEqual(g[2].items[0].href, '/edition.html?annee=1975&etape=12');
+  assert.strictEqual(g[1].items[0].href, '/passages.html?q=Saint-Flour');
+  // Début de mot, pas milieu : « lour » ne trouve pas Saint-Flour.
+  assert.deepStrictEqual(R.chercher(e, 'lour'), []);
+  assert.strictEqual(R.chercher(e, 'FLOUR').length, 3, 'un mot du nom suffit, sans casse');
+  assert.deepStrictEqual(R.chercher(e, 'flour albi').map((x) => x.groupe), ['etapes'], 'tous les mots sont exigés');
+  // Année : l'édition, puis ses étapes.
+  assert.deepStrictEqual(R.chercher(e, '1975').map((x) => [x.groupe, x.items[0].label]), [['editions', 'Tour de France 1975'], ['etapes', 'Albi → Saint-Flour']]);
+  assert.strictEqual(R.chercher(e, '1975')[0].items[0].href, '/edition.html?annee=1975');
+  // Moins de deux caractères : rien.
+  assert.deepStrictEqual(R.chercher(e, 'p'), []);
+  assert.deepStrictEqual(R.chercher(e, '  '), []);
+});
+
+test('chercher : nom exact d’abord, puis début, puis poids ; borne par groupe', () => {
+  const e = R.entrees(INDEX);
+  const cols = R.chercher(e, 'galibier').find((x) => x.groupe === 'cols');
+  assert.deepStrictEqual(cols.items.map((x) => x.label), ['Col du Galibier', 'Petit-Galibier'], 'à rang égal, le plus de passages');
+  const lieux = R.chercher(e, 'pa').find((x) => x.groupe === 'lieux');
+  assert.strictEqual(lieux.total, 8);
+  assert.strictEqual(lieux.items.length, R.MAX);
+  assert.strictEqual(lieux.items[0].label, 'Pau', 'le plus de passages parmi les débuts');
+  const exact = R.chercher(e, 'pau').find((x) => x.groupe === 'lieux');
+  assert.deepStrictEqual(exact.items.map((x) => x.label), ['Pau', 'Pauillac', 'Paulhac', 'Paulx'], 'le nom exact passe devant');
+  assert.strictEqual(R.chercher(e, 'pa', 2).find((x) => x.groupe === 'lieux').items.length, 2);
+  // Rang avant poids : le nom exact (3 passages) devant celui qui commence
+  // par la saisie (90 passages) ; puis, à poids égal, l'ordre alphabétique.
+  assert.deepStrictEqual(R.chercher(e, 'zeta').find((x) => x.groupe === 'cols').items.map((x) => x.label), ['Zeta', 'Zeta Grande', 'Alpha Zeta', 'Beta Zeta']);
+  // Autre nom : la fiche sort sous son nom, au rang du nom exact.
+  const mur = R.chercher(e, 'muur van geraardsbergen');
+  assert.deepStrictEqual(mur.map((x) => [x.groupe, x.items[0].label, x.rang]), [['cols', 'Mur-de-Grammont', 0]]);
+  assert.strictEqual(R.chercher(e, 'vieille')[0].items[0].label, 'Pau (64)');
+  // Détails : Tour Femmes seulement, singulier, identifiant encodé.
+  const ambert = R.chercher(e, 'ambert')[0].items[0];
+  assert.deepStrictEqual([ambert.detail, ambert.href], ['au Tour Femmes seulement', '/villes.html?id=a%20b%2Fc']);
+  assert.strictEqual(R.chercher(e, 'zed')[0].items[0].detail, '1 accueil');
+  assert.strictEqual(R.entrees({ lieux: [['A&B d’en haut', 1]] })[0].href, '/passages.html?q=A%26B%20d%E2%80%99en%20haut');
+  // Le groupe du nom exact passe devant ; à égalité, l'ordre fixe (cols avant villes).
+  assert.deepStrictEqual(R.chercher(e, 'pau').map((x) => x.groupe), ['villes', 'lieux', 'cols', 'etapes']);
+  assert.strictEqual(R.chercher(e, 'pau').find((x) => x.groupe === 'villes').total, 1);
+  assert.deepStrictEqual(R.chercher(e, 'galibier').map((x) => x.groupe), ['cols']);
+  const egal = R.entrees({ villes: [['v', 'Col du Galibier', '', 2]], cols: [['c', 'Col du Galibier', 'col', 60]] });
+  assert.deepStrictEqual(R.chercher(egal, 'galibier').map((x) => x.groupe), ['cols', 'villes']);
+});
+
+test('rendu : texte des données échappé, reste compté, états vides', () => {
+  const EF = require('../frontend/common.js');
+  const e = R.entrees(INDEX);
+  const html = R.resultatsHtml(R.chercher(e, 'luchon'), 'luchon', EF.esc);
+  assert.ok(!html.includes('<b>Luchon</b>') && html.includes('&lt;b&gt;Luchon&lt;/b&gt;'));
+  assert.match(html, /<a href="\/edition\.html\?annee=1976&amp;etape=3">/);
+  const pa = R.chercher(e, 'pa');
+  assert.match(R.resultatsHtml(pa, 'pa', EF.esc), /et 2 autres : précisez la recherche/);
+  assert.match(R.resultatsHtml([], '<i>zz', EF.esc), /Rien pour « &lt;i&gt;zz »/);
+  assert.match(R.resultatsHtml([], 'z', EF.esc), /deux lettres au moins/);
+  const mur = R.resultatsHtml(R.chercher(e, 'grammont'), 'grammont', EF.esc);
+  assert.ok(!mur.includes('<i>') && mur.includes('&lt;i&gt;côte'), 'détail échappé');
+  assert.match(R.resultatsHtml([], ' 1930 ', EF.esc), /Rien pour « 1930 »\. Cette année n’est pas transcrite ville par ville : voir les <a href="\/archives\.html">Archives/);
+  assert.ok(!R.resultatsHtml([], 'zzz', EF.esc).includes('archives'));
+  assert.strictEqual(R.annonce(R.chercher(e, 'zed'), 'zed'), '1 résultat');
+  assert.strictEqual(R.annonce(pa, 'pa'), `${pa.reduce((s, g) => s + g.total, 0)} résultats`);
+  assert.strictEqual(R.annonce([], 'zz'), 'Aucun résultat');
+  assert.strictEqual(R.annonce([], 'z'), '');
+});
+
+test('en-tête : un bouton hors de la navigation ; script et index chargés à la demande seulement', () => {
+  const dir = path.join(__dirname, '../frontend');
+  const common = fs.readFileSync(path.join(dir, 'common.js'), 'utf8');
+  const nav = common.match(/<nav id="site-nav"[\s\S]*?<\/nav>/)[0];
+  assert.ok(!nav.includes('nav-recherche'), 'le bouton n’est pas une sixième entrée');
+  assert.match(common, /<\/nav>\s+<button class="nav-recherche" id="nav-recherche" type="button"/);
+  assert.strictEqual(require('../frontend/common.js').navLinks(true).length, 5);
+  // Aucune page ne charge recherche.js ; common.js ne lit l'index nulle part.
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.html'))) {
+    assert.ok(!fs.readFileSync(path.join(dir, f), 'utf8').includes('recherche.js'), f);
+  }
+  assert.strictEqual(common.split("'recherche.js'").length - 1, 1, 'un seul point de chargement, dans ouvrirRecherche');
+  assert.ok(!/EF\.api\([^)]*recherche/.test(common), 'l’index n’est lu que par recherche.js');
+  assert.match(common, /p === 'api\/recherche'\) file = 'data\/recherche\.json'/);
+});

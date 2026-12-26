@@ -1,0 +1,174 @@
+'use strict';
+// Recherche unique du site (story 44.13, issue #778) : éditions, étapes,
+// villes-étapes, cols et lieux traversés, dans un seul champ. Chargé à la
+// demande par EF.ouvrirRecherche (frontend/common.js) avec son index
+// (GET /api/recherche en local, data/recherche.json sur le site statique,
+// pipeline/recherche.js) : rien de plus au premier écran.
+
+const EFRecherche = {
+  /** Résultats montrés par groupe ; le reste est compté. */
+  MAX: 6,
+
+  /** Texte comparable : sans accents, casse ni ponctuation ; « St » se lit
+   * « Saint », « Ste » « Sainte ». */
+  norme(s) {
+    return String(s == null ? '' : s).replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').replace(/ø/gi, 'o').replace(/ł/gi, 'l')
+      .replace(/đ/gi, 'd').replace(/ß/g, 'ss').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+      .split(' ').map((m) => (m === 'st' ? 'saint' : m === 'ste' ? 'sainte' : m)).join(' ');
+  },
+
+  /** Entrées cherchables, une fois par index : { groupe, n (texte normé),
+   * label, detail, href, poids }. */
+  entrees(index) {
+    const N = EFRecherche.norme;
+    const pl = (n, s, p) => `${n} ${n > 1 ? p : s}`;
+    const out = [];
+    for (const y of index.editions || []) {
+      out.push({ groupe: 'editions', n: N(`${y} tour de france edition`), label: `Tour de France ${y}`, detail: 'parcours transcrit', href: `/edition.html?annee=${y}`, poids: y });
+    }
+    for (const [cle, nom] of index.etapes || []) {
+      const [y, e] = String(cle).split('/');
+      out.push({ groupe: 'etapes', n: N(`${y} etape ${e} ${nom}`), label: nom, detail: `${y}, étape ${e}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0 });
+    }
+    // `autres` : texte cherché en plus du nom (anciens noms, graphies).
+    for (const [id, nom, dep, accueils, noms] of index.villes || []) {
+      // Aucune venue du Tour masculin : la ville n'a reçu que le Tour Femmes.
+      out.push({ groupe: 'villes', n: N(nom), autres: (noms || []).map(N), label: dep ? `${nom} (${dep})` : nom, detail: accueils > 0 ? pl(accueils, 'accueil', 'accueils') : 'au Tour Femmes seulement', href: `/villes.html?id=${encodeURIComponent(id)}`, poids: accueils });
+    }
+    for (const [id, nom, type, passages, noms] of index.cols || []) {
+      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages });
+    }
+    for (const [nom, passages] of index.lieux || []) {
+      out.push({ groupe: 'lieux', n: N(nom), label: nom, detail: pl(passages, 'passage', 'passages'), href: `/passages.html?q=${encodeURIComponent(nom)}`, poids: passages });
+    }
+    return out;
+  },
+
+  GROUPES: [
+    ['editions', 'Éditions'], ['cols', 'Cols et côtes'], ['villes', 'Villes-étapes'],
+    ['etapes', 'Étapes'], ['lieux', 'Lieux traversés'],
+  ],
+
+  /**
+   * Résultats groupés par type, le groupe du meilleur résultat d'abord.
+   * Chaque mot tapé doit commencer un mot du
+   * nom. Dans un groupe : le nom exact, puis celui qui commence par la
+   * saisie, puis les autres ; à égalité, le plus de passages d'abord.
+   * Moins de deux caractères : rien.
+   */
+  chercher(entrees, saisie, max = EFRecherche.MAX) {
+    const q = EFRecherche.norme(saisie);
+    if (q.length < 2) return [];
+    const mots = q.split(' ').map((m) => ` ${m}`);
+    const rang = (e) => (e.n === q || (e.autres || []).includes(q) ? 0 : e.n.startsWith(q) ? 1 : 2);
+    const contient = (n) => { const t = ` ${n}`; return mots.every((m) => t.includes(m)); };
+    const par = new Map();
+    for (const e of entrees) {
+      if (!contient(e.n) && !(e.autres || []).some(contient)) continue;
+      if (!par.has(e.groupe)) par.set(e.groupe, []);
+      par.get(e.groupe).push(e);
+    }
+    const out = [];
+    for (const [groupe, titre] of EFRecherche.GROUPES) {
+      const l = par.get(groupe);
+      if (!l) continue;
+      l.sort((a, b) => rang(a) - rang(b) || b.poids - a.poids || a.label.localeCompare(b.label, 'fr'));
+      out.push({ groupe, titre, total: l.length, items: l.slice(0, max), rang: rang(l[0]) });
+    }
+    // Le groupe qui porte le nom exact passe devant (« Pau » : la ville ;
+    // « Galibier » : le col, avant la ville-étape du même nom).
+    out.sort((a, b) => a.rang - b.rang);
+    return out;
+  },
+
+  /** Liste des résultats ; `esc` échappe le texte venu des données. */
+  resultatsHtml(groupes, saisie, esc) {
+    if (!groupes.length) {
+      return EFRecherche.norme(saisie).length < 2
+        ? '<p class="meta-line">Une édition, une ville, un col, un village : deux lettres au moins.</p>'
+        : `<p class="meta-line">Rien pour « ${esc(String(saisie).trim())} ».${/^\s*(19|20)\d{2}\s*$/.test(saisie)
+          ? ' Cette année n’est pas transcrite ville par ville : voir les <a href="/archives.html">Archives depuis 1903</a>.' : ''}</p>`;
+    }
+    return groupes.map((g) => {
+      const reste = g.total - g.items.length;
+      return `<section><h3>${esc(g.titre)} <span class="meta-line">${g.total}</span></h3><ul>`
+        + g.items.map((e) => `<li><a href="${esc(e.href)}">${esc(e.label)}</a> <span class="meta-line">${esc(e.detail)}</span></li>`).join('')
+        + `</ul>${reste > 0 ? `<p class="meta-line">et ${reste} ${reste > 1 ? 'autres' : 'autre'} : précisez la recherche.</p>` : ''}</section>`;
+    }).join('');
+  },
+
+  /** Phrase lue par un lecteur d'écran à chaque nouvelle liste. */
+  annonce(groupes, saisie) {
+    if (EFRecherche.norme(saisie).length < 2) return '';
+    const total = groupes.reduce((s, g) => s + g.total, 0);
+    return total ? `${total} ${total > 1 ? 'résultats' : 'résultat'}` : 'Aucun résultat';
+  },
+};
+
+if (typeof document !== 'undefined') {
+  // `const` au niveau du script ne crée pas de propriété de window.
+  window.EFRecherche = EFRecherche;
+  let dialogue = null;
+  let entrees = null;
+  let erreur = null;
+  let rendre = () => {};
+  /** Lit l'index ; un échec s'affiche et se retente à la réouverture. */
+  const charger = () => {
+    erreur = null;
+    rendre();
+    EF.api('/api/recherche').then((index) => { entrees = EFRecherche.entrees(index); }, (err) => { erreur = err; }).then(() => rendre());
+  };
+
+  /** Ouvre le champ ; `bouton` reprend le focus à la fermeture. */
+  EFRecherche.ouvrir = (bouton) => {
+    if (!dialogue) {
+      dialogue = document.createElement('dialog');
+      dialogue.className = 'recherche';
+      dialogue.setAttribute('aria-labelledby', 'recherche-titre');
+      dialogue.innerHTML =
+        `<form method="dialog" class="recherche-tete">
+           <h2 id="recherche-titre">Rechercher</h2>
+           <button class="close-btn" type="submit" aria-label="Fermer la recherche">×</button>
+         </form>
+         <form id="recherche-form" role="search">
+           <label for="recherche-q">Édition, ville, col ou lieu traversé</label>
+           <input id="recherche-q" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Galibier, 1975, St-Flour…">
+         </form>
+         <p id="recherche-annonce" class="sr-only" role="status" aria-live="polite"></p>
+         <div id="recherche-resultats"></div>`;
+      document.body.appendChild(dialogue);
+      const champ = dialogue.querySelector('#recherche-q');
+      const zone = dialogue.querySelector('#recherche-resultats');
+      const annonce = dialogue.querySelector('#recherche-annonce');
+      rendre = () => {
+        if (erreur) { zone.innerHTML = `<p class="error">Index de recherche indisponible : ${EF.esc(erreur.message)}. Fermez puis rouvrez la recherche pour réessayer.</p>`; return; }
+        if (!entrees) { zone.innerHTML = '<p class="meta-line">Chargement de l’index…</p>'; return; }
+        const g = EFRecherche.chercher(entrees, champ.value);
+        zone.innerHTML = EFRecherche.resultatsHtml(g, champ.value, EF.esc);
+        annonce.textContent = EFRecherche.annonce(g, champ.value);
+      };
+      champ.addEventListener('input', rendre);
+      // Entrée : le premier résultat.
+      dialogue.querySelector('#recherche-form').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const premier = zone.querySelector('a[href]');
+        if (premier) window.location.href = premier.getAttribute('href');
+      });
+      // Clic sur le fond : fermer.
+      // (hors du cadre seulement — la marge intérieure est aussi « dialogue »).
+      dialogue.addEventListener('click', (ev) => {
+        const r = dialogue.getBoundingClientRect();
+        const dehors = ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+        if (ev.target === dialogue && dehors) dialogue.close();
+      });
+      dialogue.addEventListener('close', () => { if (dialogue.dataset.retour) document.getElementById(dialogue.dataset.retour)?.focus(); });
+      charger();
+    } else if (erreur) charger();
+    dialogue.dataset.retour = (bouton && bouton.id) || '';
+    if (!dialogue.open) dialogue.showModal();
+    dialogue.querySelector('#recherche-q').select();
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = EFRecherche;

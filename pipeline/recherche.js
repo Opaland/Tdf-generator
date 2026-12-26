@@ -1,0 +1,53 @@
+'use strict';
+// Index de la recherche unique du site (story 44.13, issue #778) : un seul
+// fichier compact, construit des index déjà publiés — éditions transcrites,
+// étapes, villes-étapes, cols et côtes, lieux traversés. La recherche se
+// fait dans le navigateur (frontend/recherche.js), ici comme sur le site
+// statique (data/recherche.json).
+
+const { editionIndex, passagesIndex, colsIndex, readEditions } = require('./editionPages');
+const { villesEtapes } = require('./villesEtapes');
+
+/** Types de lieu de passages.json qui ont déjà leur fiche de col. */
+const TYPES_COL = new Set(['col', 'côte']);
+
+function rechercheIndex() {
+  const editions = editionIndex().map((e) => e.year).sort((a, b) => a - b);
+  const p = passagesIndex();
+  const etapes = Object.entries(p.stage_names).map(([cle, nom]) => [cle, nom]);
+  const v = villesEtapes();
+  // Autres noms sous lesquels la fiche se cherche déjà (villes.html,
+  // col.html) : anciens noms, graphies étrangères, libellés des passages.
+  const autres = (nom, liste) => [...new Set(liste.filter((n) => n && n !== nom))];
+  const villes = (v ? v.villes : []).map((x) => [x.id, x.nom, x.dep || '', x.accueils, autres(x.nom, x.noms || [])]);
+  const cols = colsIndex().cols.map((c) => [c.id, c.name, c.kind, c.passages.length,
+    autres(c.name, [...(c.autres_noms || []), ...c.passages.map((q) => q.label)])]);
+  const nomsDeCol = new Set(cols.flatMap((c) => [c[1], ...c[4]]));
+  // Un nom de lieu mène à « Chez moi », qui montre tous ses homonymes : un
+  // seul résultat par nom, passages additionnés.
+  const parNom = new Map();
+  for (const [nom, , , type, passages] of p.places) {
+    // Un col ou une côte a sa fiche ; celui qu'aucune fiche ne nomme
+    // ainsi reste trouvable comme lieu (relecture adverse : 96 noms perdus).
+    if (TYPES_COL.has(type) && nomsDeCol.has(nom)) continue;
+    parNom.set(nom, (parNom.get(nom) || 0) + passages.length);
+  }
+  const lieux = [...parNom].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+  return {
+    compte: { editions: editions.length, etapes: etapes.length, villes: villes.length, cols: cols.length, lieux: lieux.length },
+    editions, etapes, villes, cols, lieux,
+  };
+}
+
+let cache = null;
+/** L'index ne change qu'avec les fichiers de données : calculé une fois par
+ * jeu d'index sources (mêmes objets tant que leurs caches tiennent). */
+function rechercheIndexCache() {
+  // editionIndex() rend un tableau neuf à chaque appel : sa source,
+  // readEditions(), est la même tant que le fichier n'a pas changé.
+  const cles = [readEditions(), passagesIndex(), colsIndex(), villesEtapes()];
+  if (!cache || cache.cles.some((k, i) => k !== cles[i])) cache = { cles, index: rechercheIndex() };
+  return cache.index;
+}
+
+module.exports = { rechercheIndex: rechercheIndexCache, TYPES_COL };

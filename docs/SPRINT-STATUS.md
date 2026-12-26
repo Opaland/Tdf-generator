@@ -5649,6 +5649,40 @@ Sprint 44-C, cartes et réutilisation :
   sur `col.html` avec l'attribution CC BY-SA, colonne absente sinon ; les
   autres passages restent sans valeur.
 - [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
+  Critères (déclarés le 26/12, avant le code) :
+  - un bouton « Rechercher » dans l'en-tête de chaque page, hors des
+    cinq entrées de la navigation (#693), ouvre un champ unique ; la
+    navigation tient toujours sur une ligne de 768 à 1440 px ;
+  - la recherche se fait dans le navigateur, sur un index
+    `data/recherche.json` (`/api/recherche` en local) construit des
+    mêmes index que le site : éditions transcrites, étapes, villes-étapes,
+    cols et côtes, lieux traversés — test d'égalité des comptes ;
+  - sans accents ni casse ; « St » se lit « Saint », « Ste » « Sainte » ;
+    tirets et apostrophes ignorés ; chaque mot tapé est le début d'un mot
+    du nom ;
+  - résultats groupés par type, bornés par groupe avec le compte du
+    reste, chaque résultat menant à la page existante (édition, étape,
+    ville, col, « Chez moi ») ;
+  - l'index et le script de recherche ne sont chargés qu'à l'ouverture
+    du champ : aucune requête de plus au premier écran (test) ;
+  - clavier : Échap ferme et rend le focus au bouton, Entrée ouvre le
+    premier résultat ; axe sans violation, champ ouvert ;
+  - le fichier est décrit dans `SCHEMA.md` et `llms.txt`.
+  Fait : `pipeline/recherche.js`, `frontend/recherche.js`, bouton dans
+  `EF.initChrome`. Index réel : 76 éditions, 1 653 étapes, 812 villes,
+  2 189 cols, 12 158 lieux ; 445 Ko, 127 Ko compressé, lu au clic.
+  Relecture adverse : 16 822 liens contrôlés, aucun vers une entité
+  absente. Corrigé après elle : la nav publique passait en menu à
+  721 px (la loupe seule quand le libellé ne tient pas) ; les autres
+  noms des cols et des villes et 96 noms de cols de `passages.json`
+  ne donnaient rien ; l'index en panne laissait « Chargement… » pour
+  toujours ; « 0 accueil » pour les 22 villes du seul Tour Femmes ; un
+  clic dans la marge du cadre le fermait ; ø, ł, ß. Limites écrites :
+  en local, avec les deux outils et le badge hors-ligne, l'en-tête
+  passe en menu jusqu'à 1 160 px environ (1 076 avant) ; « alpe
+  dhuez » sans apostrophe ne trouve rien ; deux cols homonymes ont le
+  même libellé ; une année non transcrite renvoie aux Archives sans
+  résultat propre ; pas de budget de taille testé sur l'index.
 - [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
   (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :
   - chaque barre du graphique « Distance totale » dont la somme des
@@ -6137,7 +6171,7 @@ cochés sur 53.
   l'assainissement en amont, n'ont pas de test propre ; une base
   corrompue fait encore planter la fiche sur une coordonnée ou une pente
   à null (déjà le cas avant).
-- [ ] 48.4 Durcissements restants de la revue de sécurité (issue #953).
+- [x] 48.4 (PR #954) Durcissements restants de la revue de sécurité (issue #953).
   Aucun n'a d'exploitation démontrée ; défense en profondeur. Critères :
   l'identifiant `?id=` de la fiche et de l'éditeur n'est concaténé dans
   un chemin d'API que s'il est fait de chiffres ; une catégorie de côte
@@ -6166,3 +6200,4 @@ cochés sur 53.
   routage), le masquer est un choix d'interface à trancher ; le
   `<base href>` du site statique vient d'une variable de l'opérateur
   du build, non modifié.
+  Décision de Cédric du 26/12/2026 : le message d'erreur brut reste.
