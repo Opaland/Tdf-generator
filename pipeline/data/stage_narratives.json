@@ -115,6 +115,595 @@
     "cost_usd": 0.02322,
     "attempts": 1
    }
+  },
+  "1995": {
+   "1": {
+    "text": "Le 2 juillet 1995, l'étape 1 du Tour de France conduit le peloton de Dinan à Lannion, sur un parcours de 233,5 km d'après le profil de l'étape. Après Trigavou, au km 10, la route rejoint Notre-Dame-du-Guildo au km 26,5. Elle aborde ensuite la Côte de Saint-Aide, au km 37,5, avant de passer par le Cap Fréhel au km 45,5 puis par Sables-d'Or-les-Pins au km 56.\n\nLa course traverse Pléneuf-Val-André au km 72,5, puis gravit la Côte de Langueux au km 93,5, peu avant Ploufragan, atteint au km 99,5. Par Plérin et Binic, elle gagne Saint-Quay-Portrieux au km 129,5. La difficulté suivante, les Falaises de Plouézec, se présente au km 146,5, avant l'arrivée à Paimpol au km 159,5.\n\nLa dernière partie du tracé mène à Tréguier au km 173,5, puis à Perros-Guirec au km 202,5. Les coureurs passent encore au Radôme de Pleumeur-Bodou, au km 219, avant de rallier l'arrivée à Lannion, au km 233,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.519Z",
+    "facts_hash": "1bf62da892e34fe9",
+    "usage": {
+     "input_tokens": 1500,
+     "output_tokens": 1057
+    },
+    "cost_usd": 0.01357,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "2": {
+    "text": "Le 3 juillet 1995, l'étape 2 du Tour de France relie Perros-Guirec à Vitré. Le profil de l'étape indique une distance de 235,5 km, un long parcours qui enchaîne les villes et les lieux-dits jusqu'à l'arrivée.\n\nAprès le départ de Perros-Guirec, le peloton rejoint Pommerit-Jaudy au km 16,5, puis traverse Guingamp au km 40. La seule difficulté répertoriée sur le profil se présente ensuite : la côte de Saint-Péver, placée au km 53,5. La route se poursuit vers Quintin, atteinte au km 71,5, puis passe par L'Hermitage-Lorge au km 84 avant d'arriver à Moncontour au km 100,5.\n\nLa seconde moitié du parcours mène les coureurs à Saint-Méen-le-Grand au km 144, puis à Montfort-sur-Meu au km 163. Pacé est traversé au km 181 et Acigné au km 202. Le dernier passage marquant, Châteaubourg, se situe au km 216,5, avant que l'étape ne s'achève à Vitré, au km 235,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.520Z",
+    "facts_hash": "d7f1bbb8f0e1716b",
+    "usage": {
+     "input_tokens": 3689,
+     "output_tokens": 1398
+    },
+    "cost_usd": 0.02136,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Plœuc-sur-Lié"
+     ]
+    ],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 4 juillet 1995, l'étape 3 du Tour de France relie Mayenne à Alençon. Le profil de l'étape indique une longueur de 67 km. C'est un tracé court, qui enchaîne villes et villages sans qu'aucun col ni aucune côte ne soit signalé sur le profil.\n\nAu départ de Mayenne, la route rejoint Marcillé-la-Ville au km 10, puis La Chapelle-au-Riboul au km 14,5. Elle passe ensuite par Loupfougères avant d'atteindre Villaines-la-Juhel au km 27, puis Averton au km 32. Plus loin, Saint-Paul-le-Gaultier se présente au km 42, peu avant le lieu-dit Le Gué-Ory, noté au km 45,5.\n\nLa dernière partie du parcours traverse Sougé-le-Ganelon au km 48 et Assé-le-Boisne au km 50. Gesnes-le-Gandelin marque le km 54,5, puis Saint-Germain-du-Corbéis le km 63, dernière localité inscrite avant Alençon. L'arrivée y est jugée au km 67.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.520Z",
+    "facts_hash": "5599447b73656bca",
+    "usage": {
+     "input_tokens": 1198,
+     "output_tokens": 956
+    },
+    "cost_usd": 0.01196,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 5 juillet 1995, la 4e étape du Tour de France relie Alençon au Havre. Le profil de l'étape annonce une distance de 162 km. Le parcours est jalonné de petites villes et de plusieurs côtes, sans qu'aucune altitude ni catégorie n'y soit précisée.\n\nDès le km 12,5, la Côte de la Croix de Médavy propose une première difficulté. La route traverse ensuite Mortrée, Médavy et Almenêches, gagne Le Bourg-Saint-Léonard puis Chambois, avant d'aborder la Côte de Mont-Ormel au km 50,5. Après Vimoutiers et Livarot, la Côte du Pôt-Blanc se présente au km 78,5. Le tracé passe par Saint-Martin-de-la-Lieue et Hermival-les-Vaux, puis rencontre la Côte de Bonneville-la-Louvet au km 115.\n\nLe passage le plus singulier intervient au km 135 : le Pont de Normandie, que le profil range parmi les côtes. Après Gonfreville-l'Orcher, la Côte d'Applemont, au km 149,5, constitue l'ultime montée répertoriée. La route atteint alors Sainte-Adresse au km 157, puis s'achève au Havre, au km 162.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.521Z",
+    "facts_hash": "2fbe31f9795c19d6",
+    "usage": {
+     "input_tokens": 1436,
+     "output_tokens": 1164
+    },
+    "cost_usd": 0.01451,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "5": {
+    "text": "Le 6 juillet 1995, l'étape 5 du Tour de France conduit les coureurs de Fécamp à Dunkerque. Le profil de l'étape indique une distance de 261 km, un très long parcours qui traverse villes et bourgs, sans grande montagne mais avec plusieurs côtes à franchir.\n\nLe relief se manifeste dès le début de la journée. Au km 18,5, la côte de Cany-Barville met le peloton à l'épreuve, suivie de la côte de Saint-Valery-en-Caux au km 30. Le tracé gagne ensuite Longueil, Berneval-le-Grand et Étalondes avant d'aborder la côte d'Eu, au km 97. Après Valines, la course traverse Abbeville au km 122,5.\n\nUne fois Le Boisle derrière elle, la course aborde la côte de Huby-Saint-Leu, au km 163,5, dernière ascension répertoriée sur le profil. La route rejoint alors Fauquembergues puis Saint-Omer, au km 210, avant de traverser Looberghe. L'entrée dans Dunkerque se situe au km 250,5, et l'arrivée est jugée au km 261, au terme d'une très longue journée de course.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.521Z",
+    "facts_hash": "28a82f294740f99e",
+    "usage": {
+     "input_tokens": 4079,
+     "output_tokens": 1927
+    },
+    "cost_usd": 0.02743,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Passé"
+     ]
+    ],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 7 juillet 1995, la sixième étape du Tour de France 1995 relie Dunkerque à Charleroi. Le profil de l'étape annonce 202 km. Le peloton quitte Dunkerque et longe d'abord le littoral jusqu'à De Panne, atteinte au km 15. La route file ensuite vers l'intérieur par Alveringem et Lo-Reninge, puis gagne Ieper au km 50,5.\n\nLa course enchaîne alors Zonnebeke, Wervik, Menen et Mouscron avant d'entrer dans Tournai au km 106. Elle repasse par Tournai, au lieu-dit Barry, puis poursuit par Beloeil et Saint-Ghislain jusqu'à Mons, franchie au km 147. Un second passage par Mons, à Saint-Symphorien, conduit les coureurs vers l'est.\n\nAprès Binche, au km 174,5, se dresse la seule difficulté répertoriée sur le profil, la côte d'Anderlues, au km 179. La course aborde ensuite Charleroi par Marchienne-au-Pont, au km 190,5, avant de rejoindre la ligne d'arrivée au cœur de Charleroi, au km 202.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.522Z",
+    "facts_hash": "6814fbda55c87665",
+    "usage": {
+     "input_tokens": 1527,
+     "output_tokens": 663
+    },
+    "cost_usd": 0.00968,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 8 juillet 1995, l'étape 7 du Tour quitte Charleroi (Châtelet) pour rejoindre Liège, au terme d'un parcours de 203 km selon le profil. Le tracé emprunte une région vallonnée et aligne une succession de côtes, surtout dans sa seconde moitié.\n\nLes premiers kilomètres passent par Vitrival, au km 8,5, puis par Yvoir, avant la côte d'Yvoir, placée au km 38. Après Ciney, au km 53,5, le peloton aborde un secteur plus accidenté avec la côte de Durbuy au km 89 et la côte de Petit-Barvaux au km 93,5. La côte de Ferrières, au km 109, et la côte de Basse-Bodeux, au km 122, précèdent le passage à Stavelot, au km 134,5, que suit de près la côte de la Haute-Levée, au km 139,5.\n\nLa dernière partie ne laisse guère de répit. Après la côte du Rosier, la course traverse Spa au km 160,5, puis grimpe la côte de la Reid au km 167. Le Mont-Theux, au km 178, et la côte des Forges, au km 187,5, constituent les dernières difficultés avant l'arrivée à Liège, au km 203.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.522Z",
+    "facts_hash": "764493371566491c",
+    "usage": {
+     "input_tokens": 4301,
+     "output_tokens": 1701
+    },
+    "cost_usd": 0.02561,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Trois",
+      "Belgique",
+      "Suivent"
+     ]
+    ],
+    "lot": true
+   },
+   "8": {
+    "text": "Le 9 juillet 1995, l'étape 8 du Tour de France prend la forme d'un contre-la-montre reliant Huy à Seraing. Le profil de l'étape indique une distance de 54 km, parcourue face au chronomètre sur un itinéraire qui enchaîne villes, villages et lieux-dits.\n\nAu départ de Huy, au km 0, le tracé gagne rapidement Vierset-Barse, au km 5,5, puis aborde la Côte du Pont de Bonne, signalée au km 13. Le profil ne précise pour elle ni altitude ni catégorie, mais elle constitue la seule difficulté nommée du parcours. La route passe ensuite par le lieu-dit R.P. Terwagne, au km 17, avant de traverser Seny au km 22,5, Warzée au km 24 et Ouffet au km 27.\n\nLa suite de l'itinéraire mène à Hody, au km 33,5, puis à Limont, au km 38, dernier point de passage nommé avant l'arrivée. Le tronçon final conduit enfin jusqu'à Seraing, où l'arrivée est jugée au km 54, terme de cet exercice contre la montre.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.523Z",
+    "facts_hash": "eda870a8e2cb5bf6",
+    "usage": {
+     "input_tokens": 1046,
+     "output_tokens": 1164
+    },
+    "cost_usd": 0.01373,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "9": {
+    "text": "Le 11 juillet 1995, la 9e étape part du Grand-Bornand pour rejoindre La Plagne. Le profil de l'étape indique une longueur de 160 km, un parcours jalonné de cols du départ jusqu'aux derniers kilomètres.\n\nAprès la traversée de Thônes, au km 9, le peloton aborde le Col du Marais au km 16,5, puis le Col de l'Épine au km 26,5, en passant par Le Bouchet-Mont-Charvin. La course redescend ensuite vers Marlens et Ugine, atteinte au km 39,5, avant d'enchaîner avec la Côte de Héry au km 51.\n\nLa seconde partie de l'étape aligne les grands passages. Par Notre-Dame-de-Bellecombe, la route mène au Col des Saisies, au km 73, puis descend sur Beaufort, au km 90. Le tracé franchit alors le Col du Méraillet, au km 102,5, et le Cormet de Roselend, au km 110,5, avant la descente vers Bourg-Saint-Maurice, au km 130,5. Après le passage à Aime, au km 142, il ne reste que la route menant à l'arrivée de La Plagne, au km 160.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.523Z",
+    "facts_hash": "8bb4916b5187a7e5",
+    "usage": {
+     "input_tokens": 3610,
+     "output_tokens": 1577
+    },
+    "cost_usd": 0.02299,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "11": {
+    "text": "Le 13 juillet 1995, la 11e étape du Tour de France relie Le Bourg-d'Oisans à Saint-Étienne. Le profil de l'étape lui attribue une longueur de 199 km. Dès le départ, le peloton traverse Livet au km 10,5, Séchilienne au km 21,5, puis Le Péage-de-Vizille et Basse-Jarrie, avant de gagner Grenoble au km 42,5.\n\nLa course se poursuit ensuite par Veurey-Voroize et Saint-Quentin-sur-Isère. La Côte de la Forteresse, placée au km 80,5, constitue la difficulté initiale répertoriée sur le profil. Après Saint-Geoirs, Brézins et Penol, les coureurs abordent la Côte de la Cage au km 115. Le tracé passe ensuite par Cour-et-Buis, Le Gontard et Cheyssieu, puis rejoint Saint-Clair-du-Rhône au km 142 et Chavanay au km 148,5.\n\nLe final réserve encore du relief à l'approche de l'arrivée. Le Col de la Croix de Chaubouret se dresse au km 181 et marque l'ultime ascension signalée sur le profil. Il reste alors à franchir Rochetaillée, au km 191,5, avant l'arrivée à Saint-Étienne, terme de cette étape au km 199.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.524Z",
+    "facts_hash": "4089f2b6e4bec88d",
+    "usage": {
+     "input_tokens": 4161,
+     "output_tokens": 1603
+    },
+    "cost_usd": 0.02435,
+    "attempts": 2,
+    "rejets": [
+     [
+      "deux",
+      "Œillon"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 14 juillet 1995, l'étape 12 du Tour de France 1995 relie Saint-Étienne à Mende Aérodrome. Le profil de l'étape annonce une distance de 222,5 km. Dès la sortie de Saint-Étienne, le parcours passe par Unieux au km 8,5, puis aborde la Côte de Saint-Maurice-en-Gourgois au km 18,5 avant de traverser Saint-Bonnet-le-Château au km 31.\n\nLa route se poursuit ensuite vers la Côte de Malaveille, placée au km 55,5, puis par Chomelix et Saint-Paulien avant de rejoindre Le Puy-en-Velay au km 94. La Côte des Baraques se présente ensuite au km 104. Le tracé file alors vers Costaros, puis vers Langogne, atteinte au km 137.\n\nLa dernière partie du parcours conduit le peloton à Auroux au km 158,5, puis à la Côte de Charpal, située au km 185,5. Tout près du but, la Montée du Causse, au km 220, constitue l'ultime difficulté avant l'arrivée jugée à Mende Aérodrome, au km 222,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.524Z",
+    "facts_hash": "e998bfe3160892cb",
+    "usage": {
+     "input_tokens": 3741,
+     "output_tokens": 1575
+    },
+    "cost_usd": 0.02323,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 15 juillet 1995, l'étape 13 de cette édition conduit le peloton de Mende à Revel. Le profil de l'étape annonce un parcours de 245 km, avec des difficultés réparties du départ jusqu'à l'approche de l'arrivée.\n\nLes coureurs n'attendent pas longtemps avant de grimper : la côte de Chanac se présente dès le km 21,5. La route passe ensuite par Le Massegros au km 46,5, puis par Rivière-sur-Tarn au km 67. Les ascensions reprennent avec la côte de Raujolles au km 87, suivie de la côte de Tiergues au km 101, avant la traversée de Sainte-Affrique au km 108,5. Après Belmont-sur-Rance, le col de Sié se dresse au km 148,5. C'est le seul col inscrit sur le profil.\n\nLa course redescend ensuite vers Brassac, au km 174,5. La côte de Bel-Air arrive peu après, au km 180,5. Le passage à Castres, au km 198, ouvre la fin du parcours. Après Dourgne, au km 219,5, une ultime difficulté attend les coureurs : la côte de Saint-Ferréol, au km 237,5. Il ne reste alors que quelques kilomètres avant l'arrivée à Revel.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.524Z",
+    "facts_hash": "d5a64726a5a0fd91",
+    "usage": {
+     "input_tokens": 3591,
+     "output_tokens": 1597
+    },
+    "cost_usd": 0.02315,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Deux",
+      "Deux"
+     ]
+    ],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 16 juillet 1995, la 14e étape du Tour de France part de Saint-Orens-de-Gameville pour rejoindre Guzet-Neige. Le profil de l'étape indique un parcours de 164 km. Les coureurs traversent d'abord Baziège, au km 16,5, puis Montesquieu-Lauragais et Gardouch, avant d'aborder la côte de Nougarède au km 39,5. La route mène ensuite à Mazères.\n\nLe peloton gagne Pamiers au km 65,5, passe par Varilhes, puis atteint Foix au km 88,5. La côte de Garrabet se présente ensuite au km 97,5. Le tracé file alors vers Tarascon-sur-Ariège, au km 105, longe Niaux et arrive à Vicdessos au km 119,5, dernier lieu de passage avant les cols de la fin de parcours.\n\nLe Port de Lers, au km 131,5, ouvre l'enchaînement des cols. Le col d'Agnes suit au km 140,5, puis la route redescend vers Aulus-les-Bains, au km 150. Il reste encore à franchir le col de Latrape, au km 155,5, avant de rallier Guzet-Neige, terme de l'étape au km 164.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.525Z",
+    "facts_hash": "00f07fb6395e9db7",
+    "usage": {
+     "input_tokens": 3980,
+     "output_tokens": 1658
+    },
+    "cost_usd": 0.02454,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "15": {
+    "text": "Le 18 juillet 1995, la 15e étape du Tour de France reliait Saint-Girons à Cauterets Crêtes du Lys. Le profil de l'étape lui attribuait une longueur de 206 km, avec un tracé qui enchaînait les cols d'un bout à l'autre de la journée.\n\nAprès Audressein et Orgibet, le peloton abordait le col de Portet d'Aspet au km 29, puis le col de Menté-Le Mourtis au km 45,5. Le parcours redescendait ensuite par Saint-Béat et Cierp-Gaud avant de traverser Luchon au km 68,5. Le col de Peyresourde se dressait ensuite au km 91, suivi du passage par Loudenvielle et Arreau. Le col d'Aspin se présentait au km 129,5.\n\nDepuis Sainte-Marie-de-Campan, la route menait au col du Tourmalet, dont le sommet figurait au km 159,5 sur le profil. Les coureurs basculaient ensuite vers Barèges, puis rejoignaient Luz-Saint-Sauveur au km 177,5 et Soulom au km 189,5. De là, il leur restait à gagner l'arrivée, jugée à Cauterets Crêtes du Lys au km 206, au terme d'une journée qui avait aligné les ascensions sans répit.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.525Z",
+    "facts_hash": "f1c2bf1909671f54",
+    "usage": {
+     "input_tokens": 4044,
+     "output_tokens": 1568
+    },
+    "cost_usd": 0.02377,
+    "attempts": 2,
+    "rejets": [
+     [
+      "cinq",
+      "Venait"
+     ]
+    ],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 19 juillet 1995, la 16e étape du Tour de France relie Tarbes à Pau. Le profil de l'étape annonce un parcours de 237 km, une longue journée de montagne où les ascensions se succèdent. La route s'élève très tôt : la côte de Miramontès se présente dès le km 9,5, avant que le peloton ne traverse Bénéjacq puis Asson.\n\nLe cœur de l'étape commence avec le col du Soulor, franchi au km 62, aussitôt prolongé par le col d'Aubisque au km 71,5. La descente mène à Eaux-Bonnes au km 84, puis à Bielle. Le col de Marie-Blanque attend ensuite les coureurs au km 109,5, suivi des passages à Escot et Issor. Plus loin, le col de Soudet culmine au km 155,5, et la côte d'Issarbe, au km 164, constitue la dernière difficulté répertoriée sur le profil.\n\nLa fin du parcours redescend par Lanne-en-Barétous et Goès, puis Gan au km 223,5. Le peloton atteint l'entrée de Pau au km 231 avant de rejoindre la ligne d'arrivée, au terme des 237 km du tracé.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.526Z",
+    "facts_hash": "b36f15ecc2d8c693",
+    "usage": {
+     "input_tokens": 1348,
+     "output_tokens": 999
+    },
+    "cost_usd": 0.01269,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 20 juillet 1995, l'étape 17 du Tour de France 1995 relie Pau à Bordeaux. Le profil de l'étape annonce 246 km, un long ruban de route qui s'éloigne de Pau pour filer jusqu'aux portes de Bordeaux.\n\nAu départ de Pau, le parcours traverse Simacourbe au km 22, puis Lembeye au km 27,5. Le relief se résume ensuite à la côte d'Aurensan, placée au km 51,5, avant le passage à Saint-Mont au km 58. La route poursuit par Caupenne-d'Armagnac au km 83 et Labastide-d'Armagnac au km 113,5, avant de rejoindre Roquefort au km 127,5.\n\nLa suite de l'étape enchaîne Captieux au km 157,7 et Bazas au km 175. Le peloton gagne ensuite Langon au km 189, puis Cadillac au km 203,5 et Langoiran au km 213,5. Après Latresne, au km 227, il reste encore quelques kilomètres avant l'arrivée à Bordeaux, au km 246, terme de cette longue traversée.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.526Z",
+    "facts_hash": "dd89569c755a7eb4",
+    "usage": {
+     "input_tokens": 1227,
+     "output_tokens": 1158
+    },
+    "cost_usd": 0.01404,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 22 juillet 1995, la 19e étape du Tour de France part d'Auphelle, lieu-dit situé au bord du Lac de Vassivière, et y revient pour l'arrivée. Le profil de l'étape annonce un parcours de 46,5 km, dessiné en boucle autour de ce site, ce qui en fait un tracé court où départ et arrivée se confondent.\n\nDepuis Auphelle, la route gagne d'abord Royère-de-Vassivière, atteinte au km 10. Elle se poursuit ensuite vers Faux-la-Montagne, que le peloton traverse au km 22,5. Le parcours mène alors jusqu'à Nedde, au km 33,5, puis s'engage vers le lieu-dit Vichez, rejoint au km 40,5.\n\nDe Vichez, l'itinéraire regagne enfin Auphelle, sur les rives du Lac de Vassivière, où la ligne d'arrivée est tracée au km 46,5. Le profil ne signale ni col ni côte répertoriés. Cette étape se lit donc comme un enchaînement de villes et de lieux-dits, qui part du lac et y ramène.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.527Z",
+    "facts_hash": "96a73e8747cc5fd3",
+    "usage": {
+     "input_tokens": 959,
+     "output_tokens": 1131
+    },
+    "cost_usd": 0.01323,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 23 juillet 1995, la 20e étape du Tour de France 1995 relie Sainte-Geneviève-des-Bois à Paris Champs-Élysées. Le profil de l'étape annonce une distance de 155 km, un parcours qui mène le peloton de la banlieue jusqu'au cœur de Paris.\n\nAprès le départ de Sainte-Geneviève-des-Bois, le parcours traverse Arpajon au km 8,5 puis aborde une série de difficultés. La côte de Montflix se présente au km 27,5, suivie de la côte de Saint-Cyr-sous-Dourdan au km 42,5, peu avant le passage à Angervilliers au km 44,5. Le tracé enchaîne ensuite de nouvelles ascensions rapprochées : la côte de Saint-Rémy-lès-Chevreuse au km 68 et la côte de Châteaufort au km 72.\n\nLa course gagne ensuite Jouy-en-Josas, atteint au km 78,5, avant de rejoindre Issy-les-Moulineaux au km 90,5, aux portes de Paris. Les coureurs arrivent sur les Champs-Élysées au km 101,5, mais l'étape ne s'arrête pas là : c'est sur la célèbre avenue que se poursuit la course jusqu'à l'arrivée, jugée au km 155 sur les Champs-Élysées.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.527Z",
+    "facts_hash": "d39dcc9cbb14feff",
+    "usage": {
+     "input_tokens": 3162,
+     "output_tokens": 1387
+    },
+    "cost_usd": 0.0202,
+    "attempts": 2,
+    "rejets": [
+     [
+      "deux",
+      "Essonne",
+      "Yvelines"
+     ]
+    ],
+    "lot": true
+   }
+  },
+  "1996": {
+   "1": {
+    "text": "Le 30 juin 1996, l'étape 1 du Tour de France 1996 part de 's-Hertogenbosch pour y revenir au terme d'une boucle dont le profil annonce 209 km. La ville accueille ainsi à la fois le départ et l'arrivée de la journée.\n\nLes premiers kilomètres mènent le peloton à Schijndel, au km 8,5, puis à Veghel, au km 17, et à Uden, au km 28. Le parcours file ensuite vers Gemert, atteint au km 44,5, avant de rejoindre Helmond au km 65,5 et Eindhoven au km 79. Après Nuenen, au km 89, la route oblique vers Liempde puis Boxtel, traversée au km 120.\n\nAu km 134, les coureurs repassent une première fois par 's-Hertogenbosch, avant d'entamer la dernière partie du tracé. La route les conduit alors à Kronenburg, au km 168, puis à Drunen, au km 195,5, ultime localité inscrite au profil avant le retour vers 's-Hertogenbosch, où l'étape se conclut au km 209. Le profil ne mentionne ni col ni côte parmi les points de passage relevés le long de cette boucle.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.528Z",
+    "facts_hash": "0bde72dec1dd0764",
+    "usage": {
+     "input_tokens": 3693,
+     "output_tokens": 1658
+    },
+    "cost_usd": 0.02397,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Celle-ci",
+      "Aucun"
+     ]
+    ],
+    "lot": true
+   },
+   "2": {
+    "text": "Le 1er juillet 1996, l'étape 2 du Tour de France part de 's-Hertogenbosch pour rejoindre Wasquehal. Le profil de l'étape indique une distance de 247,5 km, l'un des longs parcours de cette édition. Les coureurs quittent 's-Hertogenbosch au km 0, traversent Udenhout au km 16,5 puis Tilburg au km 24,5. Ils passent ensuite par Goirle et Ravels (Poppel), au km 38, avant d'atteindre Turnhout au km 56.\n\nLa course poursuit sa route par Oostmalle et Schilde, puis traverse Anvers au km 92,5. Elle file ensuite vers Beveren et Sint-Niklaas, atteinte au km 129,5. Gand marque une étape importante du parcours au km 155,5, avant Deinze, Zulte et Waregem, franchie au km 189.\n\nLe relief n'apparaît qu'en fin de journée. Après Kluisbergen (Berchem), au km 202,5, le peloton aborde la côte du Mont de l'Enclus, signalée au km 207,5, seule difficulté inscrite sur le profil. La descente mène à Avelgem (Outrijve), puis à Dottignies au km 225,5. Le peloton traverse ensuite Roubaix au km 234 et termine son long périple à Wasquehal, au km 247,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.528Z",
+    "facts_hash": "b6b6b75b3d402015",
+    "usage": {
+     "input_tokens": 1472,
+     "output_tokens": 1088
+    },
+    "cost_usd": 0.01383,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 2 juillet 1996, l'étape 3 du Tour de France conduit le peloton de Wasquehal à Nogent-sur-Oise. Le profil imprimé de l'étape annonce 195 km, sur un tracé qui file vers le sud en enchaînant les petites villes et les bourgs.\n\nDès le km 9,5, les coureurs traversent Sainghin-en-Mélantois, puis Pont-à-Marcq au km 21 et Faumont au km 29. Douai, au km 43, marque le premier grand passage urbain de la journée. La route se poursuit par Lécluse et Bullecourt avant d'atteindre Bapaume au km 79. Le parcours gagne ensuite Maricourt et Suzanne, puis Proyart au km 111.5 et Rosières-en-Santerre au km 119. Montdidier, au km 142, ouvre la dernière partie de l'étape.\n\nAprès Saint-Just-en-Chaussée, au km 163, se dresse la Côte d'Argenlieu, au km 167, seule côte signalée sur le profil. Le peloton passe ensuite par Clermont, au km 178,5, avant de rejoindre l'arrivée à Nogent-sur-Oise, au km 195, au terme d'une longue traversée de plaine.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.529Z",
+    "facts_hash": "28c4910fd37a72f0",
+    "usage": {
+     "input_tokens": 1321,
+     "output_tokens": 823
+    },
+    "cost_usd": 0.01087,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 3 juillet 1996, l'étape 4 du Tour de France conduit les coureurs de Soissons au Lac de Madine. Le profil de l'étape indique une distance de 232 km. Après le départ de Soissons, au km 0, la route gagne Fère-en-Tardenois au km 23, puis passe près de Goussancourt au km 37,5 avant de rejoindre Romigny au km 49,5 et Chaumuzy au km 57.\n\nLa première difficulté répertoriée sur le profil est la Côte de Sermiers, au km 64,5. Le parcours enchaîne ensuite Rilly-la-Montagne au km 73, Mailly-Champagne au km 78,5 et Villers-Marmery au km 87. Il file par Livry-Louvercy et Cuperly, au km 111, puis s'étire vers Nettancourt, atteint au km 155,5, et Chaumont-sur-Aire, au km 183.\n\nLe final réserve encore un relief. Après la traversée de Saint-Mihiel au km 206, la Côte du Lion se présente au km 210. Les coureurs passent ensuite par Vigneulles-lès-Hattonchâtel au km 224, puis terminent leur longue journée sur les bords du Lac de Madine, au km 232.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.529Z",
+    "facts_hash": "b672209afb2cbfc8",
+    "usage": {
+     "input_tokens": 1381,
+     "output_tokens": 1018
+    },
+    "cost_usd": 0.01294,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "5": {
+    "text": "Le 4 juillet 1996, l'étape 5 du Tour de France conduit les coureurs du Lac de Madine à Besançon. Le profil de l'étape indique une distance de 242 km, ce qui en fait une longue journée de selle d'un bout à l'autre du parcours.\n\nAprès le départ du Lac de Madine, la course traverse Saint-Baussant au km 7, puis Bouconville-sur-Madt et Commercy, atteinte au km 29,5. La première difficulté répertoriée, la Côte de la Carrière, se présente au km 41, peu avant Vaucouleurs. Le tracé file ensuite par Domrémy-la-Pucelle, au km 68,5, et Neufchâteau, au km 78, avant d'enchaîner les localités de Pompierre, Lamarche et Blondefontaine.\n\nLa seconde moitié de l'étape passe par Combeaufontaine au km 165, Traves, puis Frétigney au km 196,5. Après Étuz et Pin, les coureurs abordent la Côte de Pouilley-les-Vignes au km 230, dernière difficulté signalée sur le profil. L'entrée de Besançon est atteinte au km 232,5, et l'arrivée est jugée au km 242.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.530Z",
+    "facts_hash": "3b3cf74c4a6e9497",
+    "usage": {
+     "input_tokens": 1575,
+     "output_tokens": 958
+    },
+    "cost_usd": 0.01273,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 5 juillet 1996, l'étape 6 du Tour de France part d'Arc-et-Senans pour rejoindre Aix-les-Bains. Le profil de l'étape annonce 207 km de route. Le peloton traverse Salins-les-Bains au km 12, puis aborde une première difficulté, la côte de Pont-d'Héry, au km 23,5. La course passe ensuite par Le Pasquier, Pont-du-Navoy et Doucier, avant d'atteindre Clairvaux-les-Lacs au km 67. La côte de Châtel-de-Joux se présente peu après, au km 77.\n\nAu km 104, les coureurs traversent Saint-Claude. Ils s'attaquent ensuite au passage le plus marquant du profil, le col de la Croix de la Serra, situé au km 118. La descente mène à Saint-Germain-de-Joux, puis à Bellegarde-sur-Valserine, au km 146,5. Le relief ne faiblit pas pour autant : la côte de Fiolaz suit au km 152,5, puis la côte de Senoy au km 167,5.\n\nLe final s'engage par Rumilly, au km 183, puis par le lieu-dit d'Albens, au km 193. La route conduit enfin le peloton à Aix-les-Bains, terme de l'étape, au km 207.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.530Z",
+    "facts_hash": "50bb95b18adeb6b5",
+    "usage": {
+     "input_tokens": 1363,
+     "output_tokens": 991
+    },
+    "cost_usd": 0.01264,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 6 juillet 1996, l'étape 7 du Tour de France relie Chambéry aux Arcs. Le profil de l'étape indique un parcours de 199 km, de la ville de départ jusqu'au lieu-dit d'arrivée. Au sortir de Chambéry, le peloton rejoint Montmélian, au km 12,5. La route traverse ensuite Châteauneuf et Bourgneuf, puis Épierre, avant d'atteindre La Chambre au km 58,5.\n\nLe col de la Madeleine se dresse alors sur le parcours, avec un passage placé au km 79. La course rejoint ensuite Rognaix et Tours-en-Savoie, puis traverse Albertville au km 123.\n\nLes coureurs gagnent ensuite Beaufort, au km 141,5, et enchaînent de nouveaux sommets : le col du Méraillet au km 155, puis le Cormet de Roselend au km 163. Après Bourg-Saint-Maurice, au km 183, il ne reste plus qu'à rejoindre Les Arcs, où l'étape s'achève au km 199.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.530Z",
+    "facts_hash": "5cc8c28ff1a5c290",
+    "usage": {
+     "input_tokens": 3800,
+     "output_tokens": 1737
+    },
+    "cost_usd": 0.02497,
+    "attempts": 2,
+    "rejets": [
+     [
+      "deux",
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "8": {
+    "text": "Le 7 juillet 1996, l'étape 8 du Tour de France conduisait les coureurs de Bourg-Saint-Maurice à Val-d'Isère. Le profil de l'étape indique une distance de 30,5 km, un format bref qui concentre l'effort sur un parcours court mais résolument tourné vers la montagne, d'une ville de vallée à une station d'altitude.\n\nAu départ de Bourg-Saint-Maurice, le tracé s'engage sur la route qui mène vers Val-d'Isère. Il atteint Sainte-Foy-Tarentaise au km 11,5, puis le lieu-dit La Thuile au km 14,5. Ces premiers repères jalonnent une approche progressive, où la route gagne peu à peu en exigence à mesure que l'on s'éloigne du point de départ.\n\nLa difficulté majeure de la journée est la Montée de Val d'Isère, classée en 1re catégorie et signalée au km 24 sur le profil. Elle donne à cette étape son caractère montagnard et en constitue le passage le plus marquant, sur la portion finale du parcours. La route se termine ensuite à Val-d'Isère, au km 30,5, terme de cette courte étape tracée au cœur des sommets.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.531Z",
+    "facts_hash": "8809787a0193f4f6",
+    "usage": {
+     "input_tokens": 915,
+     "output_tokens": 1146
+    },
+    "cost_usd": 0.01329,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 9 juillet 1996, l'étape 10 du Tour de France relie Turin à Gap. Le profil de l'étape annonce une distance de 208,5 km. Le départ est donné à Turin. La course traverse d'abord Chiusa di San Michele au km 29, puis rejoint Suse au km 50,5, où commence la longue montée vers les sommets.\n\nLe parcours passe ensuite par Gravere, Oulx au km 76,5 et Cesana Torinese au km 86,5. Il franchit ensuite le Col de Montgenèvre au km 95, le grand passage de la journée. Les coureurs plongent alors vers Briançon, atteinte au km 106,5, puis continuent par Saint-Martin-de-Queyrières et La Roche-de-Rame, au km 129.\n\nLa dernière partie de l'étape conduit le peloton à Embrun au km 155, puis à Savines-le-Lac au km 164,5 et à Chorges au km 176,5. Une ultime difficulté se dresse encore avec le Col de la Sentinelle, au km 198,5, avant la descente finale vers Gap, terme de l'étape au km 208,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.532Z",
+    "facts_hash": "3a14fc536a31e972",
+    "usage": {
+     "input_tokens": 1321,
+     "output_tokens": 942
+    },
+    "cost_usd": 0.01206,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "11": {
+    "text": "Le 11 juillet 1996, l'étape 11 du Tour de France conduit le peloton de Gap à Valence. Le profil imprimé de l'étape annonce une distance de 202 km, sur un parcours qui enchaîne les ascensions avant de redescendre vers la ville d'arrivée.\n\nAu départ de Gap, la course traverse La Freissinouse au km 5,5, La Roche-des-Arnauds au km 11, puis Veynes au km 21,5 et Aspres-sur-Buëch au km 31. Le Col de Cabre se présente ensuite au km 47,5. Après Beaurières, au km 56,5, la route gagne Die, atteinte au km 89,5, avant d'aborder le Col du Rousset, placé au km 111,5.\n\nLa partie centrale de l'étape multiplie alors les difficultés. Le Col de la Chaux suit au km 125,5, puis la Montagne de Malatra au km 142,5 et le Col de la Bataille au km 152. Le parcours redescend vers Léoncel, au km 160,5, puis franchit encore le Col des Limouches au km 166. Il reste ensuite à rejoindre l'entrée de Valence, signalée au km 197,5, avant l'arrivée jugée dans la ville au km 202.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.532Z",
+    "facts_hash": "dc4b95982e221ee5",
+    "usage": {
+     "input_tokens": 1273,
+     "output_tokens": 1049
+    },
+    "cost_usd": 0.01304,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 12 juillet 1996, l'étape 12 du Tour de France relie Valence au Puy-en-Velay. Le profil de l'étape annonce 143,5 km, un parcours court mais jalonné de cols et de côtes, qui ne laisse guère de répit depuis le départ de Valence.\n\nDès le km 9,5, la côte du Pin ouvre la série des difficultés. La route traverse ensuite Alboussière, puis aborde le col des Fans au km 20,5. Après le passage à Lamastre, le col des Nonières se présente au km 45,5, avant que la course ne rejoigne Le Cheylard puis Mariac. Le col de Lachamp, franchi au km 82,5, précède de peu Lachamp-Raphaël, et le Gerbier de Jonc, l'un des passages les plus marquants du profil, est atteint au km 92,5.\n\nLa côte du Béage, au km 110, constitue la dernière ascension répertoriée sur le profil. Le parcours gagne ensuite Le Monastier-sur-Gazeille, puis Brives-Charensac, avant l'arrivée au Puy-en-Velay, au km 143,5, terme d'une journée entièrement tracée à travers un relief accidenté.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.533Z",
+    "facts_hash": "dd3a6b261067d89b",
+    "usage": {
+     "input_tokens": 1260,
+     "output_tokens": 1191
+    },
+    "cost_usd": 0.01443,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 13 juillet 1996, l'étape 13 relie Le Puy-en-Velay à Superbesse-Sancy, sur 177 km d'après le profil de l'étape. La course traverse d'abord Saint-Paulien au km 10,5, puis Allègre au km 23,5. Le peloton passe ensuite par La Chaise-Dieu au km 37,5 et Arlanc au km 51, avant d'atteindre Ambert au km 69,5.\n\nLe relief s'affirme alors avec l'enchaînement du Col des Fourches, au km 82, et du Col de Toutée, au km 89,5. Les coureurs rejoignent ensuite Sugères au km 109, puis Issoire au km 127,5, avant de filer vers Saurier, traversée au km 146,5.\n\nLe final se dispute sur une succession de difficultés rapprochées. La Côte de Saint-Anastaise se présente au km 163,5, puis la route traverse Besse au km 169. Le peloton aborde ensuite la Côte du Faux, au km 171,5, et la Côte de Superbesse, au km 175. La dernière ascension mène les coureurs jusqu'à la ligne d'arrivée, jugée à Superbesse-Sancy au km 177.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.533Z",
+    "facts_hash": "b1b505521be49415",
+    "usage": {
+     "input_tokens": 3674,
+     "output_tokens": 1924
+    },
+    "cost_usd": 0.02659,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 14 juillet 1996, l'étape 14 du Tour de France relie Besse à Tulle (Puy Pinçon). Le profil de l'étape annonce 186,5 km. Après le départ, le peloton passe au Lac Chambon, au km 11, avant d'aborder le Col de la Croix-Morand, au km 21,5, premier obstacle de la journée. La route conduit ensuite à La Bourboule, au km 34, puis à la Côte de Méjanesse, au km 43,5.\n\nLa course gagne ensuite Lanobre au km 69,5 et Bort-les-Orgues au km 75,5. La Côte des Aubazines, au km 80, vient alors relancer l'effort. Après La Serre et Neuvic, au km 111, les coureurs retrouvent une difficulté avec la Côte de Ventadour, au km 133, juste avant la traversée d'Égletons, au km 136,5.\n\nLe passage à Clergoux, au km 160, précède l'entrée dans Tulle au km 180,5. L'arrivée n'est pourtant pas jugée en ville : il faut encore rejoindre Tulle (Puy Pinçon), où la ligne est tracée au km 186,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.534Z",
+    "facts_hash": "34177f0b2275e231",
+    "usage": {
+     "input_tokens": 3806,
+     "output_tokens": 1714
+    },
+    "cost_usd": 0.02475,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "16": {
+    "text": "La 16e étape du Tour de France 1996 se courait le 16 juillet 1996, entre Agen et Hautacam. Le profil de l'étape annonce une distance de 199 km, du départ donné à Agen jusqu'à l'arrivée jugée au lieu-dit Hautacam.\n\nAprès avoir quitté Agen, le peloton traversait Laplume au km 11, puis gagnait Condom au km 35,5 et Valence-sur-Baïse au km 45. Le parcours se poursuivait par Saint-Jean-Poutge, au km 63,5, et L'Isle-de-Noé, au km 80, avant d'atteindre Mirande au km 89,5. Les coureurs passaient ensuite par Saint-Michel, au km 99,5, et Trie-sur-Baïse, au km 112,5, puis par Castelvieilh, au km 130.\n\nLa Côte de Pouyastruc, signalée sur le profil, se présentait au km 134,5. La route menait ensuite à Aureilhan au km 140,5, à Laloubère au km 147,5 et à Saint-Martin au km 152,5. Le passage à Lourdes intervenait au km 170, avant l'arrivée, inscrite à Hautacam au km 199 du profil.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.534Z",
+    "facts_hash": "ada8a8b34ea97cf4",
+    "usage": {
+     "input_tokens": 3523,
+     "output_tokens": 1412
+    },
+    "cost_usd": 0.02117,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Seule"
+     ]
+    ],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 17 juillet 1996, l'étape 17 du Tour de France relie Argelès-Gazost à Pampelune, sur une distance de 262 km selon le profil de l'étape. Le parcours s'annonce montagneux d'un bout à l'autre. Après Arrens, au km 11, les coureurs abordent aussitôt le Col du Soulor, au km 18,5, puis enchaînent avec le Col d'Aubisque, au km 28,5. La descente les mène à Laruns, au km 46, avant une nouvelle ascension, celle du Col de Marie-Blanque, au km 63,5.\n\nLa route traverse ensuite Escot, Issor et Arette, au km 90,5, pour gagner le Col de Soudet, au km 112,5. Les coureurs rejoignent alors le bourg de Sainte-Engrâce puis Larrau, avant de s'attaquer au Port de Larrau, sommet situé au km 155. Le tracé se poursuit par Ochagavía, au km 174, la Côte de Jarrieta, au km 181, puis l'Alto de Garralda, au km 205,5.\n\nLes dernières difficultés derrière eux, les coureurs passent par Aurizberri-Espinal et Erro, au km 222. La route traverse enfin Huarte-Uharte, au km 254,5, et Villava-Atarrabia, au km 256,5, avant l'arrivée à Pampelune, au km 262.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.535Z",
+    "facts_hash": "99d7d9d07221619d",
+    "usage": {
+     "input_tokens": 4012,
+     "output_tokens": 1700
+    },
+    "cost_usd": 0.02503,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Passé",
+      "L'approche"
+     ]
+    ],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 18 juillet 1996, la 18e étape du Tour de France relie Pampelune à Hendaye, où l'arrivée est jugée sur le boulevard de la Mer. Le profil de l'étape annonce une distance de 154,5 km, et le tracé enchaîne les cols du départ jusqu'aux abords de l'arrivée.\n\nAprès la traversée de Zubiri au km 15,5, la route s'élève rapidement. L'Alto de Erro est franchi au km 21, puis viennent l'Alto de Mezkiritz au km 33,5 et l'Alto de Ibaneta au km 43,5. Le parcours rejoint ensuite Saint-Jean-Pied-de-Port, atteint au km 69, avant de passer par Saint-Étienne-de-Baïgorry au km 78,5.\n\nLe Col d'Ispéguy, placé au km 88, ouvre une seconde partie tout aussi accidentée. Après Erratzu, le peloton aborde le Puerto Otxondo au km 107,5, puis traverse Ainhoa et Sare. Dernier col inscrit au profil, le Col de Saint-Ignace se présente au km 132. Par Ascain puis Saint-Jean-de-Luz, au km 140,5, la course gagne enfin Hendaye et son boulevard en bord de mer.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.536Z",
+    "facts_hash": "cf105b4266fbe937",
+    "usage": {
+     "input_tokens": 1329,
+     "output_tokens": 1145
+    },
+    "cost_usd": 0.01411,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 19 juillet 1996, l'étape 19 du Tour de France conduit les coureurs de Hendaye à Bordeaux. Le profil de l'étape indique une distance de 226,5 km. Il ne signale aucun col ni aucune côte, seulement une succession de villes qui servent de repères tout au long du parcours.\n\nAu départ de Hendaye, la course traverse Saint-Jean-de-Luz au km 8, puis Biarritz au km 20,5 et Bayonne au km 30. Elle s'oriente ensuite vers le nord et gagne Capbreton au km 49,5, puis Vieux-Boucau-les-Bains au km 68. Le cheminement se poursuit par Léon et Lit-et-Mixe avant d'atteindre Mimizan au km 120,5, passage qui marque à peu près le milieu de l'étape.\n\nLa dernière partie du tracé mène à Biscarrosse au km 159, puis à Mios au km 179,5. Les coureurs abordent alors l'approche de l'arrivée en traversant Pessac au km 211 et Talence au km 218,5. L'étape se termine à Bordeaux, au km 226,5 du profil.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.536Z",
+    "facts_hash": "e6b93f18b453ef70",
+    "usage": {
+     "input_tokens": 1236,
+     "output_tokens": 1021
+    },
+    "cost_usd": 0.01268,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "21": {
+    "text": "Le 21 juillet 1996, l'étape 21 de l'édition 1996 du Tour de France relie Palaiseau à Paris Champs-Élysées. Le profil de l'étape annonce une longueur de 147,5 km. Le départ est donné à Palaiseau, au km 0, et la course s'élance d'abord loin de la capitale, à travers une succession de petites communes.\n\nLe peloton traverse Le Val-Saint-Germain au km 24,5, puis Angervilliers au km 31,5 et Bonnelles au km 35,5. Il atteint Chevreuse au km 50,5, à l'entrée du secteur le plus vallonné de la journée. Les difficultés s'enchaînent alors : la côte de Saint-Rémy-lès-Chevreuse au km 55, puis la côte de Châteaufort au km 59. La route mène ensuite à Buc au km 63,5 et à Versailles-Porchefontaine au km 67,5.\n\nAprès Issy-les-Moulineaux au km 77,5, les coureurs franchissent l'entrée de Paris au km 80. Ils rejoignent les Champs-Élysées au km 97, où le tracé se poursuit sur l'avenue jusqu'à l'arrivée, jugée à Paris Champs-Élysées au km 147,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:15:18.537Z",
+    "facts_hash": "fd9ace1cf262f49a",
+    "usage": {
+     "input_tokens": 3094,
+     "output_tokens": 1102
+    },
+    "cost_usd": 0.01721,
+    "attempts": 2,
+    "rejets": [
+     [
+      "vingt",
+      "Essonne",
+      "Yvelines",
+      "Deux"
+     ]
+    ],
+    "lot": true
+   }
   }
  }
 }
