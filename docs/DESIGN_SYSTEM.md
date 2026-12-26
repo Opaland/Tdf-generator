@@ -149,9 +149,27 @@ Pile système uniquement (`"Segoe UI", system-ui, -apple-system, sans-serif`)
 promet que tout reste local, charger une webfont contredirait ça pour un
 gain cosmétique marginal.
 
-- `h1` : 1.45em — titre de page, un seul par écran.
-- `h2` : 1.12em, soulignement jaune (`border-bottom: 2px solid var(--jaune)`)
+- `h1` : 1.75rem — titre de page, un seul par écran.
+- `h2` : 1.3rem, soulignement jaune (`border-bottom: 2px solid var(--jaune)`)
   — titres de section.
+- `h3` : 1.08rem. La hiérarchie `h1` > `h2` > `h3` est contrôlée par l'e2e
+  (issue #928 : le `h3` par défaut du navigateur dépassait le `h2`). Tailles
+  en `rem` : un titre ne dépend pas de la taille de son conteneur.
+- Texte courant (`main p`, `main dd`) : largeur plafonnée à `--mesure`
+  (68ch, environ 75 caractères par ligne) et interlignage `--lh-texte`
+  (1,55). Les lignes couraient sur 1 120 px sans interlignage. Contrôlé par
+  l'e2e sur les pages qu'il charge (l'application locale ; `departements`,
+  `premieres`, `toit`, `victoires` et le site construit n'y sont pas).
+- Liens : `a { color: var(--lien) }` (`#1b4b8f`, au moins 4,5:1 sur les sept
+  fonds où un lien de texte apparaît, `test/contrast.test.js`). Les
+  liens-boutons, la barre de navigation et la frise gardent leurs règles
+  propres ; les liens des cartes Leaflet gardent le bleu de Leaflet.
+- Champs (`input`, `select`, `textarea`) : 16 px au moins (en dessous, iOS
+  zoome à la saisie), 44 px de haut, bord `--bord-fort` (`#857c6a`, au moins
+  3:1 sur `--fond` et `--carte`, WCAG 1.4.11). `--bord` (1,46:1) reste au
+  décor. La règle est en `:where()` (spécificité nulle) : toute règle plus
+  précise l'emporte, dont la liste dense des points de l'éditeur
+  (`.wp-list`).
 - `.meta-line` : 0.9em, `--texte2` — texte secondaire, toujours en dessous
   d'un titre ou d'un champ, jamais seul.
 
