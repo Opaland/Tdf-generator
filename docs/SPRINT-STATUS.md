@@ -5322,6 +5322,26 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     sur un segment approximé, erreur du carnet isolée du reste de la fiche,
     saut de zone retirée, ville sur une borne, tests de chaque garde (17,
     chacun vérifié en faisant échouer sa garde).
+  - [ ] 41.11u Une seule vérité par étape (issue #698). Mandat de Cédric
+    du 26/12/2026 (« si tu as des décisions à prendre, fais-le sans me
+    demander », jusqu'au 27/12 18 h) ; décision prise : **l'itinéraire
+    transcrit du profil publié fait référence**, la reconstitution routée
+    est présentée comme un tracé indicatif. Critères (déclarés le 26/12,
+    avant le code) :
+    - le détail d'une étape d'`edition.html` renvoie à la fiche de sa
+      reconstitution quand elle existe (index `data/reconstitutions.json`,
+      `GET /api/reconstitutions` en local), et dit pourquoi elles peuvent
+      différer ;
+    - la fiche d'étape reconstituée dit que l'itinéraire transcrit fait
+      référence, à côté du lien qu'elle porte déjà ;
+    - l'index ne cite qu'une étape que `stageKey` reconnaît (édition
+      importée, masculine, date des faits) : test sur une base fabriquée ;
+    - le fichier est décrit dans `SCHEMA.md` et `llms.txt` ;
+    - Playwright à 1280 et 375 px, axe sans violation.
+    Même mandat, décision notée le 26/12 : les JSON du site qui portent
+    les transcriptions (`itinerary-<année>`, `passages`, `cols-history`)
+    **restent publiés** — les pages les lisent, la réserve est dans
+    `NOTICE.md`.
 ## Epic 43 — Apport du LLM : curation assistée et éditeur en langage naturel (04/12/2026)
 
 Décision de Cédric du 04/12/2026 (« ça me va ») sur la réflexion du même jour :
