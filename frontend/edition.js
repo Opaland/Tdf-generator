@@ -541,9 +541,27 @@ if (typeof document !== 'undefined') {
       // tableau ; on y va et on y place le focus (lecteurs d'écran, clavier).
       const titre = document.getElementById('stage-title');
       titre.setAttribute('tabindex', '-1');
-      document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
+      // Arrivée par un lien : saut direct, un défilement animé est coupé par
+      // les blocs qui se chargent au-dessus (issue #966).
+      document.getElementById('stage-detail').scrollIntoView({ behavior: scroll === 'direct' ? 'auto' : 'smooth' });
       titre.focus({ preventScroll: true });
     }
+  }
+
+  // Lien vers une étape : les blocs chargés ensuite au-dessus (récit,
+  // comparaison) repoussent le détail. On y revient une fois, sauf si le
+  // visiteur a déjà fait défiler lui-même (issue #966).
+  let recalage = null;
+  function suivreArrivee() {
+    const etat = { bouge: false };
+    const noter = () => { etat.bouge = true; };
+    for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) window.addEventListener(ev, noter, { once: true, passive: true });
+    recalage = etat;
+  }
+  function recaler() {
+    const etat = recalage;
+    recalage = null;
+    if (etat && !etat.bouge) document.getElementById('stage-detail').scrollIntoView();
   }
 
   // Récits de l'édition affichée, chargés une fois par année (issue #712).
@@ -653,8 +671,12 @@ if (typeof document !== 'undefined') {
       showRecit(sel.value);
       EFEdition.remplirPresentation(document, recits.edition);
       afficherComparaison(recits.comparaison, recits.comparaisonTexte);
+      recaler();
     });
-    showStage(sel.value, !!(key && sel.value === key));
+    const lien = !!(key && sel.value === key);
+    recalage = null;
+    showStage(sel.value, lien ? 'direct' : false);
+    if (lien) suivreArrivee();
   }
 
   document.addEventListener('DOMContentLoaded', async () => {

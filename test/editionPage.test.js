@@ -237,3 +237,18 @@ test('titre d’une édition : surtitre et millésime, texte du h1 inchangé (is
   assert.match(js, /getElementById\('edition-titre'\)\.textContent = year \? `Tour de France \$\{year\}`/, 'erreur : titre en texte simple');
   assert.strictEqual(js.split("getElementById('edition-titre')").length - 1, 2, 'deux écritures du titre, pas plus');
 });
+
+test('lien vers une étape : saut direct, recalage une fois sauf défilement du visiteur (issue #966)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'edition.js'), 'utf8');
+  assert.match(js, /scrollIntoView\(\{ behavior: scroll === 'direct' \? 'auto' : 'smooth' \}\)/);
+  assert.match(js, /showStage\(sel\.value, lien \? 'direct' : false\);\s+if \(lien\) suivreArrivee\(\);/);
+  // Le recalage suit le chargement du récit, et ne se fait pas si le visiteur a bougé.
+  assert.match(js, /afficherComparaison\(recits\.comparaison, recits\.comparaisonTexte\);\s+recaler\(\);/);
+  assert.match(js, /if \(etat && !etat\.bouge\) document\.getElementById\('stage-detail'\)\.scrollIntoView\(\);/);
+  assert.match(js, /for \(const ev of \['wheel', 'touchmove', 'keydown', 'pointerdown'\]\)/);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'style.css'), 'utf8');
+  assert.match(css, /#stage-detail \{ scroll-margin-top: 12px; \}/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'frontend', 'stage.js'), 'utf8'), /Itinéraire transcrit de l'étape, village par village/);
+});

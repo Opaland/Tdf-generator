@@ -99,7 +99,8 @@ test('éditions non couvertes : intervalles lisibles', () => {
 
 test('edition.html : un lien ?etape= fait défiler jusqu’au détail et y place le focus (#696)', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'edition.js'), 'utf8');
-  assert.match(src, /showStage\(sel\.value, !!\(key && sel\.value === key\)\)/, 'défilement seulement pour l’étape demandée');
+  assert.match(src, /const lien = !!\(key && sel\.value === key\);/, 'défilement seulement pour l’étape demandée');
+  assert.match(src, /showStage\(sel\.value, lien \? 'direct' : false\)/);
   const i = src.indexOf('if (scroll) {');
   assert.ok(i > 0);
   const bloc = src.slice(i, i + 600);
