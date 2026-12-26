@@ -64,6 +64,22 @@ test('accueil : accroche aux années lues dans les données, jamais « depuis 19
   assert.match(a, /village par village.*3 éditions, de 1951 à 2026/);
   assert.doesNotMatch(a, /village par village[^.]*depuis 1903/);
   assert.doesNotMatch(accrocheAccueil([]), /village par village/);
+  // Relecture adverse : le palmarès n'est publié que pour les éditions
+  // transcrites ; l'accroche ne le promet pas « depuis 1903 ».
+  assert.doesNotMatch(a, /palmarès/);
+  const build = lire('scripts', 'build-site.js');
+  assert.match(build, /accrocheAccueil\(itineraries\.map\(\(e\) => e\.year\)\)/, 'l’accueil prend les années des éditions transcrites');
+  assert.match(build, /<p class="accroche">\$\{esc\(accroche\)\}<\/p>/);
+});
+
+test('côtes aberrantes : écartées aussi du toit de la carte globale, signalées sur la fiche d’étape', () => {
+  assert.match(lire('frontend', 'tourmap.js'), /EF\.trierCotes\(data\.stages\.flatMap/);
+  assert.match(lire('frontend', 'stage.js'), /EF\.coteAberrante\(c\)/);
+  assert.match(EF.cotesEcarteesTexte([{ name: 'x', summit_ele_m: 3000 }]), /Aucune route du Tour ne monte si haut/);
+});
+
+test('archives : un filtre qui ne garde rien le dit', () => {
+  assert.match(lire('frontend', 'archives.js'), /if \(!dets\.length\) \{[\s\S]{0,400}Aucune édition n’a toutes ses étapes sourcées/);
 });
 
 test('accueil : plus de fiche d’étape reconstituée en vitrine', () => {

@@ -38,7 +38,7 @@ async function demoStagePauHautacam(db) {
   console.log('\n■ Démo 1 — étape créée : Pau → Hautacam (~montagne, via Lourdes, Soulor, Argelès-Gazost)');
   const existing = db.prepare(`SELECT id FROM stages WHERE name = 'Pau → Hautacam (démo)'`).get();
   if (existing) db.prepare('DELETE FROM stages WHERE id = ?').run(existing.id);
-  // Tour personnalisé « Démo » : permet à la carte globale et à la vitrine
+  // Tour personnalisé « Démo » : permet à la carte globale et au site
   // statique d'inclure aussi l'étape créée.
   let demoEd = db.prepare(`SELECT id FROM editions WHERE name = 'Démo ÉtapeForge'`).get();
   if (!demoEd) {

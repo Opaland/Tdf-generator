@@ -306,7 +306,7 @@ const EF = {
     const noms = [...new Set(ecartees.map((c) => c.name).filter(Boolean))];
     return `${n} côte${n > 1 ? 's' : ''} détectée${n > 1 ? 's' : ''} ${n > 1 ? 'sont écartées' : 'est écartée'} de ce catalogue : ` +
       `sommet au-dessus de ${EF.SOMMET_MAX_M} m (le toit du Tour est à 2802 m) ou plus de 20 % de moyenne sur plus de 3 km ` +
-      `(${noms.slice(0, 3).join(', ')}${noms.length > 3 ? '…' : ''}). Ces chiffres ne peuvent pas être ceux d'une route : ` +
+      `(${noms.slice(0, 3).join(', ')}${noms.length > 3 ? '…' : ''}). Aucune route du Tour ne monte si haut : ` +
       "l'altitude relevée n'est vraisemblablement pas celle de la chaussée.";
   },
 

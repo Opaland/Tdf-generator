@@ -157,7 +157,9 @@ function renderStatTiles(data) {
   const rows = statRows;
   const totalKm = rows.reduce((a, r) => a + (r.gen || 0), 0);
   const totalDplus = rows.reduce((a, r) => a + (r.dplus || 0), 0);
-  const allClimbs = data.stages.flatMap((st) => st.climbs || []);
+  // Sans les côtes aux chiffres impossibles (issue #915) : le « toit du
+  // tour » de 2009 s'affichait à 3 756 m.
+  const { gardees: allClimbs, ecartees } = EF.trierCotes(data.stages.flatMap((st) => st.climbs || []));
   const byCat = {};
   for (const c of allClimbs) byCat[c.category] = (byCat[c.category] || 0) + 1;
   const highest = allClimbs.reduce((a, c) => (c.summit_ele_m > (a?.summit_ele_m || 0) ? c : a), null);
@@ -174,7 +176,7 @@ function renderStatTiles(data) {
   ];
   document.getElementById('tour-stats').innerHTML = tiles
     .map((t) => `<div class="stat"><div class="v">${t.v}</div><div class="l">${EF.esc(t.l)}</div></div>`)
-    .join('');
+    .join('') + (ecartees.length ? `<p class="meta-line">${EF.esc(EF.cotesEcarteesTexte(ecartees).replace('de ce catalogue', 'de ces chiffres'))}</p>` : '');
 }
 
 // Trouvaille de revue-personas (27/08/2026, persona utilisateur peu

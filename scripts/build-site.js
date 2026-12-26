@@ -55,7 +55,7 @@ const { listEditions } = require('../backend/routes/editions');
 /** Accroche de l'accueil : ce que le site couvre vraiment, années lues dans
  * les éditions transcrites (issue #915). */
 function accrocheAccueil(annees) {
-  const tours = 'Villes-étapes et palmarès de toutes les éditions depuis 1903.';
+  const tours = 'Villes de départ et d’arrivée de toutes les éditions depuis 1903.';
   if (!annees.length) return `Le Tour de France, étape par étape. ${tours}`;
   const n = annees.length;
   return `Le parcours du Tour de France village par village, transcrit des profils officiels : ${n} édition${n > 1 ? 's' : ''}, `
@@ -403,7 +403,7 @@ function main() {
     <a class="tile" href="tour.html"><div class="t">Carte globale</div>
       <div class="d">Une édition entière sur une carte, avec ses statistiques</div></a>
     <a class="tile" href="cols.html"><div class="t">Catalogue des côtes</div>
-      <div class="d">Toutes les côtes des étapes reconstituées — tri, filtres, profils</div></a>
+      <div class="d">Les côtes détectées sur les étapes reconstituées — tri, filtres, profils</div></a>
     <a class="tile" href="compare.html"><div class="t">Comparateur</div>
       <div class="d">Deux étapes superposées, métriques côte à côte</div></a>
     <a class="tile" href="archives.html"><div class="t">Archives 1903→</div>
