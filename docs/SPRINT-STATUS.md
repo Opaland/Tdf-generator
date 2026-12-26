@@ -5846,6 +5846,11 @@ cette demande, chacune dans sa PR, donc réversibles.
   d'écran) et en légende ; cibles de 44 px ; les sept tuiles « Explorer
   aussi », doublon de la page Explorer, laissent la place à un lien ;
   test sur le HTML généré (`test/accueilPublic.test.js`).
+- [x] 46.8 Changelog en rubriques (demande de Cédric, 26/12). Critères : deux
+  parties, « Moteur » puis « Application » ; dans chacune « Nouvelles
+  fonctionnalités », « Enablers », « Bugs corrigés », « Enablers
+  techniques », rubriques vides omises ; une clé inconnue dans
+  `release-notes.json` fait échouer un test.
 
 ## Epic 47 — Design : lisibilité, puis direction visuelle (26/12/2026)
 

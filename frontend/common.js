@@ -537,6 +537,22 @@ const EF = {
     else header.after(el);
   },
 
+  /** Rubriques d'une version dans release-notes.json : deux parties, quatre
+   * catégories chacune, dans cet ordre ; les vides ne s'affichent pas. */
+  RELEASE_PARTIES: [['moteur', 'Moteur'], ['application', 'Application']],
+  RELEASE_CATEGORIES: [['features', 'Nouvelles fonctionnalités'], ['enablers', 'Enablers'],
+    ['bugs', 'Bugs corrigés'], ['techniques', 'Enablers techniques']],
+
+  releaseNotesHtml(note) {
+    return EF.RELEASE_PARTIES.map(([partie, titre]) => {
+      const listes = EF.RELEASE_CATEGORIES.map(([cle, nom]) => {
+        const items = (note[partie] && note[partie][cle]) || [];
+        return items.length ? `<p><i>${nom}</i></p><ul>${items.map((it) => `<li>${EF.esc(it)}</li>`).join('')}</ul>` : '';
+      }).join('');
+      return listes ? `<p><b>${titre}</b></p>${listes}` : '';
+    }).join('');
+  },
+
   async checkReleaseNotes(header, currentVersion) {
     if (window.EF_STATIC || !currentVersion) return;
     // Tout, y compris la première lecture de localStorage, part du même
@@ -574,7 +590,7 @@ const EF = {
       box.innerHTML =
         `<button class="close-btn whats-new-close" type="button" aria-label="Fermer">×</button>` +
         unseen.map((n) => `<p><b>Quoi de neuf — v${EF.esc(n.version)}${n.title ? ' : ' + EF.esc(n.title) : ''}</b></p>` +
-          `<ul>${(n.items || []).map((it) => `<li>${EF.esc(it)}</li>`).join('')}</ul>`).join('');
+          EF.releaseNotesHtml(n)).join('');
       box.querySelector('.whats-new-close').addEventListener('click', () => {
         localStorage.setItem('ef-last-seen-version', currentVersion);
         box.remove();
