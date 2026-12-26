@@ -1,6 +1,732 @@
 {
  "_notes": "Récits d'étapes rédigés par Claude à partir des faits curés (pipeline/recits.js) ; chaque nombre et chaque nom propre vérifié contre les faits ; facts_hash : empreinte des faits au moment de la rédaction (un récit dont les faits ont changé n'est plus affiché).",
  "narratives": {
+  "1967": {
+   "3": {
+    "text": "Le 2 juillet 1967, l'étape 3 du Tour de France conduit les coureurs de Caen à Amiens. Le profil de l'étape annonce une longueur de 248 km. Dès la sortie de Caen, la route traverse Sannerville, au km 7,5, puis Troarn et Dozulé, au km 22, avant d'atteindre Pont-l'Évêque, au km 41,5, à 10 m d'altitude.\n\nLe tracé se poursuit par Cormeilles et Lieurey, atteint au km 68 à 183 m, puis Saint-Georges-du-Vièvre, au km 75. Après Pont-Authou, au km 84, se présente la côte de l'Aventure, classée en 4e catégorie, au km 86. La course rejoint plus loin Elbeuf, Pont-Saint-Pierre, au km 131,5, puis Lyons-la-Forêt, au km 152,5, à 100 m d'altitude.\n\nLa dernière partie mène à Gournay-en-Bray, au km 177,5, à 94 m, avant de traverser La Chapelle-sous-Gerberoy et Marseille-en-Beauvaisis. Les coureurs abordent ensuite la côte du Petit Blamont, elle aussi classée en 4e catégorie. Par Croissy-sur-Celle, au km 222,5, à 74 m, puis Près Nampty, au km 234, l'étape s'achève à Amiens, au km 248, à 32 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.396Z",
+    "facts_hash": "919c39481153eb04",
+    "usage": {
+     "input_tokens": 5504,
+     "output_tokens": 2151
+    },
+    "cost_usd": 0.03252,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Crèvecœur-le-Grand"
+     ]
+    ],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 3 juillet 1967, la 4e étape du Tour de France conduit les coureurs d'Amiens à Roubaix. Le profil de l'étape indique une distance de 191 km. Le départ est donné à Amiens, à 35 m d'altitude, puis la route file vers Albert, traversée au km 25,5 à 68 m d'altitude.\n\nLa caravane passe ensuite par Bapaume, au km 44,5 et à 125 m, puis par Beugny avant de rejoindre Cambrai au km 74,5, à 75 m d'altitude. Le parcours gagne alors le Cambrésis avec Saint-Vaast-en-Cambrésis au km 87,5, puis Saint-Python et Saulzoir, avant d'entrer à Denain au km 112, à 31 m. Après Somain au km 126,5 et Flines-lez-Raches au km 136,5, les coureurs franchissent Mons-en-Pévèle au km 153, à 107 m d'altitude.\n\nLa fin d'étape traverse Tourmignies, Fretin au km 166 et Gruson au km 174, puis Hem au km 183,5. Dernier passage notable, la Côte de Beaumont, classée en 4e catégorie, se présente au km 187,5. Elle est la seule côte répertoriée sur le profil. L'arrivée est jugée à Roubaix, à 22 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.397Z",
+    "facts_hash": "d9e5ff5b09e43dea",
+    "usage": {
+     "input_tokens": 1760,
+     "output_tokens": 1074
+    },
+    "cost_usd": 0.01426,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 5 juillet 1967, la 6e étape du Tour de France relie Jambes à Metz. Le profil de l'étape annonce 238 km. Après le départ de Jambes, la route passe par Sart-Bernard au km 9,5, puis par Emptinne au km 25,5, avant d'atteindre Marche-en-Famenne au km 46, à 215 mètres d'altitude.\n\nLe parcours se dirige ensuite vers La Roche-en-Ardenne, au km 67,5, à 223 mètres. Il remonte jusqu'à Bastogne, au km 96,5, perchée à 515 mètres. Par Harlange et Boulaide, au km 116, les coureurs abordent la côte du Pont-Misère, classée en 4e catégorie, puis rejoignent Roodt-les-Ell et Oberpallen. Ils retrouvent ensuite Arlon au km 146,5, à 416 mètres d'altitude.\n\nLa course file vers Steinfort, au km 155, puis traverse Mamer et Strassen avant d'entrer dans Luxembourg, au km 172,5, à 356 mètres. Les étapes suivantes sont Frisange au km 184,5, puis Roussy-le-Village. Le peloton descend alors vers Thionville, au km 204,5, à 155 mètres, et longe Uckange, Hagondange et Maizières-lès-Metz. L'arrivée est jugée à Metz, au km 238, à 175 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.398Z",
+    "facts_hash": "eafe9088c0128060",
+    "usage": {
+     "input_tokens": 1840,
+     "output_tokens": 1218
+    },
+    "cost_usd": 0.01586,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "8": {
+    "text": "Le 7 juillet 1967, l'étape 8 du Tour de France relie Strasbourg à Belfort (Ballon d'Alsace), sur 215 km selon le profil de l'étape. Le départ est donné à Strasbourg, à 141 m d'altitude. La route passe par Entzheim et Gertwiller, puis gagne Andlau et Le Hohwald.\n\nLe col du Kreuzweg, classé en 3e catégorie, culmine à 768 m au km 48. Après Sainte-Marie-aux-Mines, le parcours franchit le col du Haut de Ribeauvillé, à 740 m, puis passe par Aubure. Il grimpe ensuite vers le Collet du Linge, autre difficulté de 3e catégorie, à 983 m au km 123, avant de rejoindre Munster.\n\nLa suite de la journée reste montagneuse. Le col du Platzerwasel, en 2e catégorie, s'élève à 1177 m au km 149,5. Le tracé emprunte aussi le col du Herrenberg, à 1186 m, et le col de Bramont, à 967 m. Plus loin, le col de Bussang, à 731 m, est franchi au km 196,5. Après Saint-Maurice-sur-Moselle, au km 205,5, l'arrivée se juge au sommet du Ballon d'Alsace, une ascension de 2e catégorie qui culmine à 1178 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.398Z",
+    "facts_hash": "32e638d64932aa31",
+    "usage": {
+     "input_tokens": 5828,
+     "output_tokens": 1867
+    },
+    "cost_usd": 0.03033,
+    "attempts": 2,
+    "rejets": [
+     [
+      "S'enchaînent"
+     ]
+    ],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 10 juillet 1967, l'étape 10 du Tour de France conduit les coureurs de Divonne-les-Bains à Briançon, sur 243 km selon le profil. Partie à 500 mètres d'altitude, la course traverse Genève au km 17,5, puis Saint-Julien au km 29, avant de monter vers Cruseilles, à 783 mètres, au km 45. Elle redescend ensuite sur Annecy, atteinte au km 63.\n\nAprès Faverges, le col de Tamié, classé en 3e catégorie, culmine à 920 mètres. La route rejoint alors Aiguebelle au km 127,5, puis remonte la vallée jusqu'à Saint-Jean-de-Maurienne, au km 161,5, et Saint-Michel-de-Maurienne, au km 175,5.\n\nLe final est résolument montagneux. Le col du Télégraphe, en 2e catégorie, est franchi au km 186,5, à 1670 mètres, avant la traversée de Valloire. La route s'élève ensuite jusqu'au col du Galibier, en 1re catégorie, point culminant de l'étape à 2556 mètres, au km 209,5. Les coureurs basculent par le col du Lautaret, à 2045 mètres au km 216,5, puis descendent par Le Monêtier-les-Bains et Villeneuve-la-Salle jusqu'à Briançon, terme de l'étape à 1326 mètres.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.399Z",
+    "facts_hash": "e96ca10fb4cbff89",
+    "usage": {
+     "input_tokens": 5409,
+     "output_tokens": 1942
+    },
+    "cost_usd": 0.03024,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "11": {
+    "text": "Le 11 juillet 1967, l'étape 11 du Tour de France quittait Briançon, posée à 1210 mètres d'altitude, pour rejoindre Digne. Le profil de l'étape annonçait un parcours de 197,5 km, entièrement tracé à travers la montagne.\n\nAprès un départ par la vallée, le peloton traversait Prelles au km 5,5, puis Saint-Crépin et Guillestre, atteinte au km 33. La route s'élevait alors vers le Col de Vars, classé en 2e catégorie, dont le sommet culminait à 2111 mètres au km 52. La descente menait à La Condamine-Châtelard puis à Barcelonnette, au km 82. Les coureurs s'attaquaient ensuite au Col d'Allos, ascension de 1re catégorie, franchi à 2243 mètres au km 102, avant de redescendre par le lieu-dit La Foux, au km 110,5.\n\nLa dernière partie de l'étape traversait Allos et Colmars, puis Saint-André-les-Alpes au km 154 et Barrême au km 167. Après Norante et Châteauredon, la route s'achevait à Digne, à 595 mètres d'altitude, au km 197,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.399Z",
+    "facts_hash": "450a529456ed7bdb",
+    "usage": {
+     "input_tokens": 4071,
+     "output_tokens": 1491
+    },
+    "cost_usd": 0.02305,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Sud",
+      "Venait"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 12 juillet 1967, l'étape 12 du Tour de France conduit le peloton de Digne à Marseille. Le profil de l'étape indique 207,5 km. Le départ est donné à Digne, à 595 m d'altitude. La route gagne Châteauredon, au km 11,5, à 617 m, puis traverse Estoublon avant d'atteindre Moustiers-Sainte-Marie au km 48, à 630 m.\n\nLa course descend ensuite vers le Pont d'Aiguines, à 436 m, au km 54, puis passe aux Salles. Après Aups, l'itinéraire s'abaisse vers Sillans-la-Cascade, au km 88, Cotignac et Carcès, au km 101, à 150 m. Les coureurs enchaînent ensuite Cabasse, Besse-sur-Issole et Forcalqueiret, puis rejoignent Le Camp-du-Castellet, au km 164,5, à 397 m.\n\nLe final réserve l'unique col répertorié de la journée : le col de la Gineste, classé en 4e catégorie, culmine à 327 m au km 197,5. La route bascule ensuite vers Marseille, où l'arrivée est jugée au km 207,5, à 10 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.399Z",
+    "facts_hash": "eeb7e0ec630ea11d",
+    "usage": {
+     "input_tokens": 4864,
+     "output_tokens": 1611
+    },
+    "cost_usd": 0.02584,
+    "attempts": 2,
+    "rejets": [
+     [
+      "577",
+      "619"
+     ]
+    ],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 13 juillet 1967, la 13e étape du Tour de France relie Marseille à Carpentras sur 211,5 km selon le profil. Le départ est donné à Marseille, à 48 m d'altitude, et la route s'élève rapidement vers Calas, au km 14,5 (245 m), avant de traverser Éguilles et de rejoindre Pertuis au km 56.\n\nAprès Cadenet et Lourmarin, le peloton aborde le col de Pointu, classé en 3e catégorie et culminant à 534 m, puis redescend sur Apt au km 91. La route remonte ensuite vers Murs, à 501 m au km 111,5, et franchit le col de Murs au km 116,5. Le tracé traverse alors Carpentras, la ville d'arrivée, dès le km 136,5, avant de se diriger vers le Mont Ventoux.\n\nDepuis Bédoin, à 296 m au km 151,5, l'ascension passe par le Chalet Reynard, à 1400 m au km 166,5, et atteint le sommet du Mont Ventoux, classé en 1re catégorie, à 1895 m au km 172,5. La descente conduit à Malaucène, au km 193,5, puis l'étape s'achève à Carpentras, à 95 m d'altitude, au km 211,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.400Z",
+    "facts_hash": "8f0c2dfecf04b6db",
+    "usage": {
+     "input_tokens": 1743,
+     "output_tokens": 1283
+    },
+    "cost_usd": 0.01632,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 14 juillet 1967, l'étape 14 du Tour de France relie Carpentras à Sète. Le profil de l'étape indique une distance de 201,5 km. Le départ est donné à Carpentras, à 95 m d'altitude. La route traverse ensuite Sédarrides, au km 12,5 et à 28 m, puis Châteauneuf-du-Pape, au km 20,5 et à 117 m. Elle rejoint ensuite Roquemaure au km 30,5.\n\nLe parcours passe par Rochefort-du-Gard au km 43,5. Il atteint ensuite un carrefour au km 47,5, à 155 m, l'altitude la plus élevée parmi celles indiquées sur le profil. La course redescend vers Près Montfrin, au km 59 et à 13 m. Elle gagne ensuite Nîmes, au km 82,5 et à 43 m, puis Saint-Gilles, au km 101,5, où l'altitude n'est plus que de 4 m.\n\nDans la dernière partie, le peloton traverse Saint-Laurent-d'Aigouze au km 137, Lunel au km 145 et Mauguio au km 158. Il passe ensuite par Villeneuve-lès-Maguelone, au km 176,5 et à 42 m, puis par Frontignan, au km 194,5. L'arrivée est jugée à Sète, au km 201,5, à 4 m d'altitude. Le profil ne mentionne aucun col ni aucune côte.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.400Z",
+    "facts_hash": "43040f3bc1e2fd37",
+    "usage": {
+     "input_tokens": 4889,
+     "output_tokens": 1760
+    },
+    "cost_usd": 0.02738,
+    "attempts": 2,
+    "rejets": [
+     [
+      "576",
+      "100"
+     ]
+    ],
+    "lot": true
+   },
+   "15": {
+    "text": "Le 16 juillet 1967, l'étape 15 du Tour de France relie Sète à Toulouse. Le profil de l'étape lui attribue 230,5 km. Le départ est donné à Sète, à 4 m d'altitude. Le peloton traverse d'abord Agde, au km 22,5, puis Béziers, au km 44,5. Il s'éloigne ensuite vers l'intérieur des terres par Maureilhan, Puisserguier et Saint-Chinian.\n\nLa principale difficulté répertoriée du jour se présente au km 84,5. Le col de Rodomouls, classé en 4e catégorie, culmine à 563 m. La route redescend ensuite vers Condades, à 379 m, puis Saint-Pons. Le parcours enchaîne alors Courniou, Labastide-Rouairoux, Lacabarède et Saint-Amans-Soult avant d'atteindre Mazamet, à 242 m.\n\nAprès Labruguière, au km 141,5, puis Viviers-lès-Montagnes et Soual, la course rejoint Revel au km 168,5, à 212 m d'altitude. Le tracé s'élève ensuite jusqu'à Saint-Félix-Lauragais, à 324 m. Il file enfin par Labastide-Beauvoir et Castanet jusqu'à l'arrivée à Toulouse, au km 230,5, à 149 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.401Z",
+    "facts_hash": "8b413032a10704b4",
+    "usage": {
+     "input_tokens": 1955,
+     "output_tokens": 1292
+    },
+    "cost_usd": 0.01683,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 17 juillet 1967, l'étape 16 du Tour de France relie Toulouse à Luchon. Son profil annonce 188 km. Le départ est donné à Toulouse, à 139 m d'altitude. La course traverse d'abord une longue portion de plaine par Saint-Sulpice-sur-Lèze et Lézat-sur-Lèze, puis gagne Montesquieu-Volvestre au km 54,5.\n\nLa route s'élève ensuite doucement jusqu'à Saint-Girons, atteint au km 91,5 à 390 m, puis vers Castillon-en-Couserans et Orgibet. La montagne commence avec le col du Portet-d'Aspet, classé en 3e catégorie, franchi au km 123,5 à 1070 m. Le col de Menté, en 1re catégorie, suit et culmine à 1350 m au km 138,5. C'est le point le plus haut de la journée.\n\nAprès la descente vers Boutx et Saint-Béat, le parcours passe par Bossòst au km 169. Il aborde alors le col du Portillon, en 2e catégorie, à 1308 m. Une dernière descente mène à l'arrivée à Luchon, au km 188, à 630 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.401Z",
+    "facts_hash": "90f3ec8667a226af",
+    "usage": {
+     "input_tokens": 4849,
+     "output_tokens": 1864
+    },
+    "cost_usd": 0.02834,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 18 juillet 1967, la 17e étape du Tour de France relie Luchon à Pau. Le profil de l'étape annonce 250 km. Le départ est donné à Luchon, à 630 m d'altitude, puis la route traverse Cierp, Izaourt et La Barthe-de-Neste avant d'atteindre Capvern au km 57,5. Elle franchit ensuite la Bosse du Mailla, à 731 m, au km 70,5, et redescend sur Bagnères-de-Bigorre au km 77,5.\n\nLe cœur de l'étape commence à Sainte-Marie-de-Campan, au km 89,5, à 854 m. Par Gripp, à 1006 m, les coureurs montent vers le Col du Tourmalet, classé en 1re catégorie, dont le sommet culmine à 2113 m au km 106,5. La descente passe par Barèges et Luz-Saint-Sauveur jusqu'à Argelès-Gazost, à 463 m. Par Arrens, la route remonte ensuite au Col de Soulor, à 1445 m au km 162,5, puis au Col d'Aubisque, à 1710 m, lui aussi en 1re catégorie, au km 172,5.\n\nLa dernière partie du parcours descend par Eaux-Bonnes et Laruns, au km 190,5, puis traverse Louvie-Juzon, Asson et Gelos. L'arrivée est jugée à Pau, à 206 m d'altitude, au km 250.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.402Z",
+    "facts_hash": "b6edd4d174e0073a",
+    "usage": {
+     "input_tokens": 2318,
+     "output_tokens": 1151
+    },
+    "cost_usd": 0.01615,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 19 juillet 1967, la 18e étape du Tour de France relie Pau à Bordeaux. Le profil de l'étape annonce 206,5 km. Le départ est donné à Pau, à 206 m d'altitude. Le parcours aborde bientôt la seule côte classée de la journée, celle de Méracq. Elle est rangée en 4e catégorie et son sommet se situe à 241 m, au km 25.\n\nLe tracé redescend ensuite vers Samadet puis Coudures, atteint Saint-Sever au km 61,5 et traverse Mont-de-Marsan au km 75,5, à 41 m. Après Roquefort, les coureurs franchissent le lieu-dit Camp du Poteau, à 135 m au km 115,5, puis rejoignent Captieux et Bazas.\n\nLa fin de l'étape enchaîne des localités situées à basse altitude : Langon au km 158,5, à 22 m, puis Podensac et Portets, l'une comme l'autre à 15 m. Après le passage à Cadaujac-Le Bouscaut, l'arrivée est jugée à Bordeaux, au km 206,5, à seulement 5 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.402Z",
+    "facts_hash": "62e25e5e1d5e1d16",
+    "usage": {
+     "input_tokens": 4423,
+     "output_tokens": 2268
+    },
+    "cost_usd": 0.03152,
+    "attempts": 2,
+    "rejets": [
+     [
+      "134",
+      "40",
+      "deux"
+     ]
+    ],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 20 juillet 1967, la 19e étape du Tour de France relie Bordeaux à Limoges. Son profil annonce 217 km. Le départ est donné à Bordeaux, à 18 m d'altitude. La course passe à Beychac, au km 8, puis à Arveyres, au km 17,5, avant de traverser Libourne, au km 23, à 15 m. Après Coutras, le peloton gagne Les Peintures, au km 44, puis La Roche-Chalais et Saint-Aulaye, au km 69, à 75 m.\n\nLa route s'élève ensuite peu à peu. Elle traverse Ribérac, au km 88, puis Tocane-Saint-Apre, au km 102, à 80 m, et Bourdeilles, au km 115. Elle atteint Brantôme au km 125, à 103 m. Après Saint-Martial-de-Valette, au km 135,5, les coureurs arrivent à Nontron, au km 147, à 183 m.\n\nLe parcours aborde alors la côte du Moulin Blanc, classée en 4e catégorie. La route continue de grimper jusqu'à Dournazac, au km 173,5, à 363 m, puis jusqu'à Châlus, à 374 m. Elle redescend ensuite vers Aixe-sur-Vienne, au km 202, à 205 m. L'arrivée est jugée à Limoges, au km 217, à 268 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.403Z",
+    "facts_hash": "048e94e30e7da144",
+    "usage": {
+     "input_tokens": 4928,
+     "output_tokens": 1968
+    },
+    "cost_usd": 0.02954,
+    "attempts": 2,
+    "rejets": [
+     [
+      "85",
+      "79",
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 21 juillet 1967, l'étape 20 du Tour de France relie Limoges à Clermont-Ferrand (Puy-de-Dôme), sur 222 km selon le profil de l'étape. Le peloton quitte Limoges et passe aux Allois, au km 12,5, à 433 m d'altitude, avant de rejoindre Eymoutiers au km 43,5. La route s'élève ensuite par paliers : Faux-la-Montagne à 711 m, Pigerolles à 820 m, puis Féniers, à 860 m au km 85.\n\nAprès Couffy-sur-Sarsonne au km 108 et Saint-Sauves-d'Auvergne au km 145,5, le parcours gagne La Bourboule puis Le Mont-Dore, à 1050 m au km 157,5. Le Col de Guéry suit au km 166,5, à 1365 m. Plus loin, au km 185,5, la course franchit le Col de la Ventouse, à 980 m.\n\nLa descente mène par Theix jusqu'à Ceyrat, à 480 m au km 199,5, puis le peloton traverse Clermont-Ferrand au km 205,5. L'étape ne s'arrête pourtant pas en ville. Après La Baraque, à 800 m, les coureurs entament l'ascension finale vers Clermont-Ferrand (Puy-de-Dôme), classée en 1re catégorie. La ligne d'arrivée est jugée au sommet, à 1415 m d'altitude, au km 222.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.403Z",
+    "facts_hash": "a89d8adc34d0a967",
+    "usage": {
+     "input_tokens": 1982,
+     "output_tokens": 1567
+    },
+    "cost_usd": 0.01964,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "21": {
+    "text": "Le 22 juillet 1967, la 21e étape du Tour de France relie Clermont-Ferrand à Fontainebleau. Le profil de l'étape indique une distance de 359 km, du km 0 au départ de Clermont-Ferrand jusqu'à l'arrivée au km 359. Le parcours quitte la ville de départ vers le nord, en direction de la forêt de Fontainebleau.\n\nDès les premiers kilomètres, la route passe par Volvic puis Châtel-Guyon et Combronde, avant de gagner Vicq et Bellenaves. Le profil signale ensuite la Côte de la Villatte, sans en préciser l'altitude ni la catégorie. Le peloton rejoint alors Montmarault, puis Villefranche-d'Allier et Cérilly. Après Ainay-le-Château, l'itinéraire atteint Bourges, grande traversée urbaine du parcours.\n\nLa course poursuit sa route par Saint-Martin-d'Auxigny, La Chapelle-d'Angillon et Aubigny-sur-Nère, puis Argent-sur-Sauldre et Cerdon. Elle passe par Sully-sur-Loire, avant de traverser Bouzy-la-Forêt, Châtenoy et Bellegarde. La fin du tracé mène à Beaumont-du-Gâtinais puis à La Chapelle-la-Reine, dernière localité nommée sur le profil avant l'arrivée à Fontainebleau. Le document d'origine comporte aussi des noms de lieux restés illisibles.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.404Z",
+    "facts_hash": "f371dde600e1b496",
+    "usage": {
+     "input_tokens": 4521,
+     "output_tokens": 1594
+    },
+    "cost_usd": 0.02498,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Auvergne",
+      "Peu",
+      "Bourbonnais",
+      "Plusieurs"
+     ]
+    ],
+    "lot": true
+   },
+   "1b": {
+    "text": "Le 30 juin 1967, l'étape 1b de l'édition 1967 relie Angers à Saint-Malo, sur 185,5 km d'après le profil de l'étape. Le départ est donné à Angers, à 28 m d'altitude. Le parcours traverse Avrillé au km 4, puis La Membrolle-sur-Longuenée au km 13, à 59 m. Il passe ensuite par Le Lion-d'Angers au km 21, par Segré au km 35, puis par Craon au km 55.\n\nLa route continue vers Ballots, au km 64,5 et à 83 m, puis vers Cuillé, au km 74,5 et à 99 m, avant d'atteindre Vitré au km 95. Les coureurs abordent alors la côte de la Route de Fougères, classée en 4e catégorie, seule côte répertoriée sur le profil. Le tracé gagne ensuite Livré-sur-Changeon, au km 111 et à 135 m, puis Saint-Aubin-du-Cormier, au km 118 et à 116 m.\n\nLe final passe par Combourg au km 151 et par Lanhélin au km 159, à 80 m. Le peloton traverse ensuite Châteauneuf-d'Ille-et-Vilaine au km 173, puis Saint-Jouan-des-Guérets, au km 179 et à 12 m. L'étape s'achève à Saint-Malo, au km 185,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.395Z",
+    "facts_hash": "a01069a01662015c",
+    "usage": {
+     "input_tokens": 5080,
+     "output_tokens": 1880
+    },
+    "cost_usd": 0.02896,
+    "attempts": 2,
+    "rejets": [
+     [
+      "73",
+      "137",
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "5a": {
+    "text": "Le 4 juillet 1967, l'étape 5a de l'édition 1967 relie Roubaix (Lys-lez-Lannoy) à Jambes. Le profil de l'étape lui attribue 172 km. Le départ est donné à 22 m d'altitude, et le peloton passe dès le km 3 au lieu-dit Chaos, avant de traverser Tournai au km 15, à 20 m.\n\nLa route reste longtemps basse. Elle passe par Basècles au km 39, à 51 m, puis par Tertre, Quaregnon et Cuesmes, avant d'atteindre Givry au km 75, à 65 m. Le terrain s'élève ensuite vers Merbes-Sainte-Marie, au km 87, à 173 m. La seule difficulté répertoriée de la journée arrive au km 98 : le Mur de Thuin, côte de 4e catégorie culminant à 165 m. Gozée, au km 103, marque ensuite le point le plus haut du profil, à 205 m.\n\nLa course redescend alors par Marcinelle au km 112,5, Couillet, puis Châtelet au km 122,5, à 101 m. Elle franchit ensuite Aiseau et Tamines au km 132,5. Jemeppe-sur-Sambre, Floreffe au km 149,5 et le lieu-dit Gros Buisson au km 156,5 précèdent l'arrivée à Jambes, au km 172, à 82 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.397Z",
+    "facts_hash": "6ec5ba67878210c0",
+    "usage": {
+     "input_tokens": 4643,
+     "output_tokens": 1953
+    },
+    "cost_usd": 0.02882,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "22a": {
+    "text": "Le 23 juillet 1967, l'étape 22a du Tour de France relie Fontainebleau à Versailles sur 104 km, selon son profil. Le départ est donné à Fontainebleau, à 77 m d'altitude. La route file d'abord vers Arbonne puis Milly-la-Forêt, atteinte au km 17. Le parcours passe ensuite par Boutigny-sur-Essonne, au km 25, puis par Boissy-le-Cutté et Étréchy, au km 48,5, en restant à faible altitude.\n\nLe terrain se fait plus vallonné en direction du lieu-dit Marchais, à 136 m. Le peloton gagne Dourdan au km 65, à 113 m, où l'attend la côte de Dourdan, puis Limours, perché à 156 m. La route redescend ensuite jusqu'à Saint-Rémy-lès-Chevreuse, au km 88, à 73 m.\n\nC'est là que surgit la dernière difficulté répertoriée : la côte de Châteaufort, classée en 4e catégorie, au km 93. Elle hisse la course vers Toussus-le-Noble, au km 94,5, à 151 m. Après les Arcades de Buc, à 130 m, l'arrivée est jugée à Versailles, au km 104, à 128 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.404Z",
+    "facts_hash": "22182dc6da4b3d15",
+    "usage": {
+     "input_tokens": 1514,
+     "output_tokens": 1409
+    },
+    "cost_usd": 0.01712,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "22b": {
+    "text": "Le 23 juillet 1967, l'étape 22b du Tour de France relie Versailles à Paris (Parc des Princes). Le profil de l'étape lui attribue une longueur de 46,6 km. Le départ est donné à Versailles, au km 0, à 128 m d'altitude.\n\nLa route s'élève d'abord vers le lieu-dit La Minière, atteint au km 7,3 à 165 m, puis traverse Guyancourt au km 9,3, à 163 m, et Voisins-le-Bretonneux au km 11,3, à 168 m. Après le lieu-dit Villeneuve, au km 17,8, le parcours gagne Châteaufort au km 21,3, à 156 m, puis Toussus-le-Noble au km 23,8, à 151 m. Il descend ensuite par les Arcades-de-Buc, au km 28,3, à 130 m, jusqu'à Jouy-en-Josas, au km 30,3, à 100 m.\n\nLes coureurs remontent alors vers Vélizy, au km 33,8, à 177 m, avant de redescendre vers Sèvres, à 99 m. Boulogne-Billancourt est traversée au km 44,7, à 35 m. L'arrivée est jugée au Parc des Princes, à Paris, au km 46,6, à 37 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.405Z",
+    "facts_hash": "d70a24327b9dec2f",
+    "usage": {
+     "input_tokens": 4095,
+     "output_tokens": 1688
+    },
+    "cost_usd": 0.02507,
+    "attempts": 2,
+    "rejets": [
+     [
+      "53"
+     ]
+    ],
+    "lot": true
+   }
+  },
+  "1968": {
+   "2": {
+    "text": "Le 29 juin 1968, l'étape 2 de l'édition 1968 relie Arlon à Forest. Le profil de l'étape annonce 210,5 km. Le départ est donné à Arlon, à 395 m d'altitude. La course file ensuite vers Habay-la-Neuve (370 m), atteinte au km 12, puis vers Neufchâteau, à 435 m, au km 35,5. Après Libramont, au km 46, le parcours passe par la Barrière de Transinne, un lieu-dit situé à 425 m au km 65.\n\nLa route descend ensuite vers Beauraing (183 m), au km 90,5, puis vers Hastière, à 100 m, au km 107,5. La Côte d'Anthée, classée en 4e catégorie, se dresse ensuite au km 114,5. Le peloton traverse alors Saint-Gérard puis Tamines (114 m), au km 144, avant de rejoindre Ligny et Villers-la-Ville, à 100 m au km 166.\n\nDans la partie finale, Braine-l'Alleud (115 m) est atteinte au km 191. La Côte d'Alsemberg, elle aussi de 4e catégorie, se présente au km 199. C'est la dernière difficulté répertoriée avant l'arrivée à Forest, à 73 m d'altitude, au km 210,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.406Z",
+    "facts_hash": "ebffdfed18a68bd3",
+    "usage": {
+     "input_tokens": 4596,
+     "output_tokens": 1790
+    },
+    "cost_usd": 0.02709,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 1er juillet 1968, l'étape 4 du Tour de France relie Roubaix à Rouen. Le profil de l'étape indique une longueur de 239,5 km. Le départ est donné à Roubaix, à 37 m d'altitude. Le peloton traverse ensuite Ascq le Pavé au km 8, puis Carvin au km 28, avant de gagner Lens et Liévin, atteint au km 44,5.\n\nLa seule côte classée de la journée se présente peu après : la Côte de Vimy, en 4e catégorie, au km 53. Après Thélus, la route rejoint Arras au km 63. Elle s'élève ensuite vers Monchy-au-Bois, à 148 m au km 78,5, puis vers Bertrancourt, à 147 m au km 92,5. Elle redescend vers Contay et traverse Amiens avant d'atteindre Salouel au km 128.\n\nLa seconde partie de l'étape court sur des hauteurs plus marquées. Thieulloy-la-Ville se situe à 193 m au km 158 et Formerie à 225 m au km 177,5. La route passe ensuite par Gaillefontaine et Forges-les-Eaux. Après Bosc-Bordel, à 230 m, et Buchy, le parcours descend par Blainville-Crevon vers Rouen, où l'arrivée est jugée au km 239,5, à 40 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.408Z",
+    "facts_hash": "c18f3f1b5294c1ea",
+    "usage": {
+     "input_tokens": 5814,
+     "output_tokens": 1984
+    },
+    "cost_usd": 0.03147,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 3 juillet 1968, la 6e étape du Tour de France relie Dinard à Lorient. Le profil de l'étape annonce 188 km. Depuis Dinard, à 0 m d'altitude, la route traverse d'abord Saint-Briac-sur-Mer, au km 5,5, puis gagne Ploubalay et Plancoët avant de rejoindre Lamballe au km 53, à 55 m d'altitude.\n\nLe tracé s'élève ensuite. Après Moncontour, à 120 m, il atteint Plémy au km 73, à 240 m. Le parcours traverse Uzel et Merléac, puis passe à Saint-Mayeux, à 280 m, au km 100,5, avant de redescendre sur Mûr-de-Bretagne, à 180 m, au km 108. Cléguérec et Séglien jalonnent la suite de l'itinéraire.\n\nLa seule côte répertoriée sur le profil, la côte de Mané-Bolen, classée en 4e catégorie, se présente au km 143. Inguiniel, à 150 m, puis Plouay, à 82 m, annoncent l'approche finale par Saint-Séverin, Pont-Scorff et Quéven. L'arrivée est jugée à Lorient, au km 188, à 44 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.410Z",
+    "facts_hash": "b3e6618c8c74f9f8",
+    "usage": {
+     "input_tokens": 4729,
+     "output_tokens": 1888
+    },
+    "cost_usd": 0.02834,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Parti"
+     ]
+    ],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 4 juillet 1968, l'étape 7 du Tour de France relie Lorient à Nantes, sur 190 km selon le profil de l'étape. Le départ est donné à Lorient, à 44 m d'altitude. La route traverse d'abord Kervignac, au km 8, puis Nostang, au km 15,5, et Landévant, au km 20,5. Après Pluvigner, à 88 m, le parcours atteint Sainte-Anne-d'Auray au km 39,5, puis Vannes au km 56, à seulement 9 m d'altitude.\n\nAu-delà de Vannes, la route reprend de la hauteur et traverse Questembert au km 83, à 101 m, puis Péaule au km 96, à 88 m. La seule difficulté répertoriée sur le profil, la côte de Marzan, classée en 4e catégorie, se présente au km 102,5, peu avant La Roche-Bernard, au km 105.\n\nLa dernière partie se déroule à faible altitude. Elle passe par Herbignac, au km 115,5, à 8 m, puis par Crossac, au km 129, à 3 m. Le parcours rejoint ensuite Savenay, au km 156,5, et Saint-Étienne-de-Montluc, au km 172. L'arrivée est jugée à Nantes, au km 190, à 8 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.411Z",
+    "facts_hash": "460fad300d5b97c2",
+    "usage": {
+     "input_tokens": 5092,
+     "output_tokens": 1998
+    },
+    "cost_usd": 0.03017,
+    "attempts": 2,
+    "rejets": [
+     [
+      "166",
+      "775",
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "9": {
+    "text": "Le 7 juillet 1968, l'étape 9 du Tour de France conduit le peloton de Royan à Bordeaux, sur une distance de 137,5 km selon le profil de l'étape. Le départ est donné à Royan, à 5 m d'altitude. La route gagne d'abord Cozes, au km 17 et à 51 m, puis traverse le lieu-dit Touvent au km 28,5 et Lorignac au km 36.\n\nAprès Saint-Ciers-du-Taillon, au km 42, se présente la seule difficulté répertoriée du jour : la Côte de la Montée Blanche, classée en 4e catégorie, au km 43,5. Le parcours rejoint ensuite Mirambeau, à 59 m, le point le plus élevé indiqué sur le profil. Il redescend vers Pleine-Selve et Saint-Aubin-de-Blaye avant d'atteindre Étauliers, au km 67 et à 7 m, puis Blaye, à 8 m.\n\nLa dernière partie de l'étape passe par Bourg-sur-Gironde au km 94, puis par Prignac et Saint-André-de-Cubzac, au km 106 et à 30 m. Après Carbon-Blanc au km 119 et Floirac au km 127,5, la course arrive à Bordeaux, à 5 m d'altitude, au km 137,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.412Z",
+    "facts_hash": "d5ece0f528b5a498",
+    "usage": {
+     "input_tokens": 1720,
+     "output_tokens": 1338
+    },
+    "cost_usd": 0.01682,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 8 juillet 1968, la 10e étape du Tour de France relie Bordeaux à Bayonne. Le profil de l'étape indique 200,5 km. Le départ est donné à Bordeaux, à 5 m d'altitude. Le tracé passe ensuite par Jauge au km 13,5, Le Barp (72 m) au km 25,5, puis Belin (44 m) au km 38,5.\n\nLa route reste à faible altitude sur une longue partie du parcours. Elle traverse Labouheyre (70 m) au km 71,5, Cap de Pin (74 m) au km 79,5 et Souquet (80 m) au km 101,5. Elle rejoint ensuite Castets (48 m) au km 113,5, Saint-Paul-lès-Dax au km 133,5 et Dax, à 12 m, au km 135,5.\n\nAprès Peyrehorade (15 m) au km 159,5, le parcours aborde la seule difficulté répertoriée de la journée : la Côte de Bardos, classée en 4e catégorie, au km 172,5. Le tracé gagne ensuite Briscous au km 186,5, puis le Carrefour près Mouguerre (57 m) au km 193,5. L'arrivée est jugée à Bayonne, à 5 m d'altitude, au km 200,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.412Z",
+    "facts_hash": "e4e63e51bfa8d252",
+    "usage": {
+     "input_tokens": 4714,
+     "output_tokens": 1723
+    },
+    "cost_usd": 0.02666,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Wikipédia"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 10 juillet 1968, la 12e étape du Tour de France relie Pau à Saint-Gaudens sur 226,5 km selon le profil. Le départ est donné à Pau, à 210 m d'altitude. Par Gan et Rébénacq, la course gagne Laruns au km 35,5, puis Les Eaux-Bonnes, avant d'aborder le col d'Aubisque, classé en 1re catégorie, franchi au km 53,5 à 1710 m. Le col du Soulor suit au km 63,5, à 1463 m, puis la descente par Aucun conduit à Argelès-Gazost au km 83,5.\n\nLa route remonte ensuite vers Luz-Saint-Sauveur, au km 101,5, et Barèges, au km 109,5, à 1232 m. Elle atteint alors le col du Tourmalet, à 2113 m, lui aussi en 1re catégorie et toit de la journée. La descente passe par le lieu-dit Gripp, au km 132,5, et Sainte-Marie-de-Campan, au km 136,5, puis rejoint Bagnères-de-Bigorre au km 148,5.\n\nAprès la Bosse du Hallo et Courrèges, le peloton aborde le col de Coupe, en 3e catégorie, au km 177, à 732 m. Il traverse ensuite La Barthe-de-Neste et passe près de Saint-Bertrand-de-Comminges, puis par Loures-Barousse et Valentine, au km 224,5. L'arrivée est jugée à Saint-Gaudens, au km 226,5, à 377 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.412Z",
+    "facts_hash": "752de0aef03d6194",
+    "usage": {
+     "input_tokens": 2211,
+     "output_tokens": 1224
+    },
+    "cost_usd": 0.01666,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 11 juillet 1968, la 13e étape relie Saint-Gaudens à La Seu d'Urgell, sur un parcours dont le profil annonce 208,5 km. Le départ est donné à 405 m d'altitude, et la première partie de la journée reste peu accidentée. La route passe par Figarol au km 15, puis par Saint-Girons au km 42, à 390 m.\n\nLe terrain se durcit ensuite par Castet-d'Aleu et Biert, avant le col des Caougnous, franchi au km 75,5 à 960 m. Le col de Port, classé en 3e catégorie, suit au km 82, à 1249 m. Après la descente vers Saurat puis Tarascon-sur-Ariège, la route remonte longuement la vallée. Elle passe par Ax-les-Thermes au km 126, à 718 m, puis par L'Hospitalet-près-l'Andorre au km 144, à 1436 m, et atteint Pas de la Case au km 157, à 2010 m.\n\nLe point culminant arrive au km 161,5 avec le Port d'Envalira, col de 1re catégorie perché à 2407 m. La longue descente traverse ensuite Soldeu, Canillo, Andorre au km 187 et Sant Julià de Lòria. L'arrivée est jugée à La Seu d'Urgell, à 720 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.414Z",
+    "facts_hash": "889c8484052e8148",
+    "usage": {
+     "input_tokens": 1994,
+     "output_tokens": 1244
+    },
+    "cost_usd": 0.01643,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 12 juillet 1968, la 14e étape du Tour de France mène les coureurs de La Seu d'Urgell à Canet-Plage. Le profil de l'étape lui donne une longueur de 223,5 km, d'un départ fixé à 700 m d'altitude jusqu'à une arrivée au niveau de la plage.\n\nLa route s'élève d'abord progressivement, par Baños de Vicente puis Martinet, à 980 m, et Alp, à 1158 m. Elle atteint ensuite le Col de Toses, classé en 3e catégorie, qui culmine à 1865 m au km 57,5. La descente traverse Planes, Ribes de Freser et Ripoll, à 705 m, avant que le parcours ne remonte par Sant Joan de les Abadesses, Camprodon et Molló, à 1082 m. Au km 138 se dresse le Col d'Ares, de 2e catégorie, dernière difficulté classée de la journée.\n\nAprès le col, le peloton redescend vers Prats-de-Mollo-la-Preste, à 737 m, puis Le Tech, Arles-sur-Tech et Amélie-les-Bains. Après Le Boulou, à 88 m, la plaine s'ouvre vers Brouilla, Elne et Saint-Cyprien-Plage. L'arrivée est jugée à Canet-Plage, à 2 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.415Z",
+    "facts_hash": "7bec1e1a88f72db4",
+    "usage": {
+     "input_tokens": 4849,
+     "output_tokens": 1638
+    },
+    "cost_usd": 0.02608,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Méditerranée"
+     ]
+    ],
+    "lot": true
+   },
+   "15": {
+    "text": "Le 14 juillet 1968, l'étape 15 du Tour de France relie Font-Romeu à Albi. Le profil de l'étape indique une longueur de 240,5 km. Le départ est donné à Font-Romeu, à 1750 m d'altitude, et la route quitte ce haut plateau par Près La Llagonne avant d'atteindre Formiguères au km 22, à 1492 m.\n\nLe peloton bascule ensuite vers Escouloubre-les-Bains, au km 38,5, à 890 m. La seule difficulté répertoriée se présente au km 59,5 : la Côte de la Chapelle, classée en 4e catégorie, culmine à 990 m. Les coureurs traversent ensuite Rodome et Espezel, à 896 m au km 70,5, puis Puivert, avant de redescendre vers Chalabre, à 380 m au km 94.\n\nLa seconde partie du parcours, plus basse, passe par Mirepoix au km 115,5, Castelnaudary au km 146,5 et Revel au km 165,5. Puylaurens, à 344 m au km 179,5, précède Saint-Paul-Cap-de-Joux, puis Graulhet au km 206,5 et Carlus au km 225,5. Albi est atteinte une première fois au km 231,5, et l'arrivée y est jugée au km 240,5, à 170 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.415Z",
+    "facts_hash": "19db9a5d5216fadd",
+    "usage": {
+     "input_tokens": 1873,
+     "output_tokens": 931
+    },
+    "cost_usd": 0.01306,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 15 juillet 1968, la 16e étape du Tour de France reliait Albi à Aurillac. Le profil de l'étape annonçait 199,5 km. Au départ d'Albi, à 159 m d'altitude, les coureurs gagnaient Le Garric, au km 10,5, puis traversaient Carmaux avant de passer par Almayrac et Mirandol-Bourgnounac. Au Port de la Besse, au km 32,5 et à 237 m, se présentait la côte du Port de la Besse, classée en 4e catégorie.\n\nLa route s'élevait ensuite vers La Salvetat-Peyralès, au km 42,5, puis vers La Palousie, à 730 m au km 49,5, avant d'atteindre Rieupeyroux. Par Montbazens, au km 81, le parcours redescendait vers Aubin et Decazeville, au km 93,5, puis jusqu'au Port d'Agrès, à 192 m au km 101,5.\n\nAprès Saint-Parthem et Viellevie, la côte de Montsalvy, de 3e catégorie, ouvrait la dernière partie de l'étape. Le tracé passait par Junhac, Calvinet, Marcolès, à 700 m au km 161,5, puis par Vitrac et Saint-Mamet, à 710 m au km 175,5. L'arrivée était jugée à Aurillac, au km 199,5, à 660 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.416Z",
+    "facts_hash": "c371f2c64c88d42f",
+    "usage": {
+     "input_tokens": 5311,
+     "output_tokens": 2403
+    },
+    "cost_usd": 0.03465,
+    "attempts": 2,
+    "rejets": [
+     [
+      "4",
+      "Partis"
+     ]
+    ],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 16 juillet 1968, la 17e étape du Tour de France relie Aurillac à Saint-Étienne. Le profil de l'étape annonce un parcours de 236,5 km, qui enchaîne les reliefs d'un bout à l'autre de la journée.\n\nDès la sortie d'Aurillac, la route s'élève vers Saint-Cirgues-de-Jordanne, à 801 m, puis vers le Puy Mary, point culminant de l'étape à 1589 m, classé en 3e catégorie. Le Col d'Etlac suit au km 38,5, à 1500 m d'altitude, avant la descente sur Dienne et le passage du Col d'Entremont, à 1094 m, au km 52,5. Le parcours traverse ensuite Murat puis Saint-Flour, à 891 m, au km 81,5, et plonge jusqu'à Lavoûte-Chilhac, à 470 m.\n\nLa seconde partie remonte par la Côte de Collat, classée en 3e catégorie au km 146,5, puis vers Sembadel-Gare, à 1091 m, au km 158,5. Après Craponne-sur-Arzon et Usson-en-Forez, à 970 m, la route redescend vers Firminy, à 473 m, au km 223,5, avant l'arrivée à Saint-Étienne, à 517 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.416Z",
+    "facts_hash": "4b1052ec858902eb",
+    "usage": {
+     "input_tokens": 4724,
+     "output_tokens": 1482
+    },
+    "cost_usd": 0.02427,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Cantal"
+     ]
+    ],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 17 juillet 1968, l'étape 18 du Tour de France relie Saint-Étienne à Grenoble. Le profil de l'étape annonce 235,5 km. Le départ est donné à Saint-Étienne, à 516 m d'altitude, et la route grimpe aussitôt vers le col du Grand Bois, classé en 3e catégorie et franchi au km 13,5 à 1160 m. Après Bourg-Argental et le col du Banchet, le parcours descend jusqu'à Sablons, à 139 m.\n\nLa course aborde alors une longue traversée de terrain plus vallonné, par La Côte-Saint-André au km 89,5, Chirens, Saint-Geoire-en-Valdaine puis La Bridoire. Au-delà de Novalaise, le col de l'Épine, en 2e catégorie, culmine à 987 m au km 154,5, avant la plongée vers Chambéry, atteinte au km 169,5.\n\nLa fin d'étape concentre les difficultés majeures. Le col du Granier, en 1re catégorie, est franchi à 1134 m au km 185,5. Par Saint-Pierre-d'Entremont, la route mène au col du Cucheron, en 3e catégorie, à 1140 m au km 202,5. Le col de Porte, en 1re catégorie, prend ensuite le relais et marque le toit de la journée à 1325 m. La descente passe par Corenc avant l'arrivée à Grenoble, à 210 m, au km 235,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.417Z",
+    "facts_hash": "a0f77938fc5c75d3",
+    "usage": {
+     "input_tokens": 5706,
+     "output_tokens": 2116
+    },
+    "cost_usd": 0.03257,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Commence",
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 18 juillet 1968, la 19e étape du Tour de France relie Grenoble à Cordon, sur 200,5 km selon le profil de l'étape. Le départ est donné à Grenoble, à 204 m d'altitude. La route traverse d'abord Domène, Lancey et Goncelin, au km 26,5, avant de s'élever vers Saint-Pierre-d'Allevard, à 509 m, au km 33,5.\n\nLa course franchit ensuite la côte de Champ-Laurent au km 58,5, rejoint Chamoux, puis aborde la côte de la Tour Blanche, classée en 3e catégorie. Après Sainte-Hélène-sur-Isère, l'étape traverse Albertville au km 98,5 et grimpe vers Héry, à 920 m, au km 116,5.\n\nLe cœur montagneux de la journée commence avec le col des Aravis, de 2e catégorie, qui culmine à 1498 m au km 135,5. Après La Clusaz et Le Grand-Bornand, le col de la Colombière, lui aussi de 2e catégorie, offre le point le plus haut de l'étape à 1618 m. La descente mène à Pralong, au km 167, puis à Cluses, à 484 m, au km 179. La route passe ensuite par Magland et Sallanches, avant la montée finale vers Cordon, à 975 m, où l'étape s'achève au km 200,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.417Z",
+    "facts_hash": "0be6946cf6d32091",
+    "usage": {
+     "input_tokens": 5221,
+     "output_tokens": 1988
+    },
+    "cost_usd": 0.03032,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Partis",
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 19 juillet 1968, l'étape 20 du Tour de France relie Sallanches à Besançon, sur 242,5 km selon le profil de l'étape. Le peloton enchaîne d'abord Magland, Cluses et Bonneville, puis gagne Reignier avant de s'élever jusqu'à Bas-Mornex, à 580 m d'altitude. Il redescend ensuite vers Genève, à 375 m.\n\nAprès Saint-Genis, la route monte vers Gex, à 628 m, au km 87, puis vers le Col de la Faucille, classé en 3e catégorie, dont le sommet culmine à 1323 m au km 98,5. Le parcours reste ensuite en altitude, par La Cure et Les Rousses, à 1160 m, avant de plonger vers Morez, à 685 m, au km 123,5.\n\nL'étape repart aussitôt vers le Col de la Savine, en 4e catégorie, à 990 m, puis longe le Lac des Rouges-Truites. Elle traverse ensuite Foncine-le-Bas, Les Planches-en-Montagne et Nozeroy, à 792 m. Après Boujailles, Levier et Déservillers, la descente conduit à Cléron, à 330 m, au km 215. Une dernière remontée vers Épeugney, à 465 m, précède le passage à Larnod puis l'arrivée à Besançon, à 270 m, au km 242,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.418Z",
+    "facts_hash": "e87f2ff2593eedab",
+    "usage": {
+     "input_tokens": 2460,
+     "output_tokens": 1203
+    },
+    "cost_usd": 0.01695,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "21": {
+    "text": "Le 20 juillet 1968, la 21e étape du Tour de France conduit le peloton de Besançon à Auxerre. Le profil de l'étape annonce 242,5 km. Après le départ, la route passe par Pouilley-les-Vignes, au km 5,5 et à 255 m d'altitude, puis par Pesmes au km 37. Elle atteint Pontailler-sur-Saône au km 52, à 187 m, avant de traverser Mirebeau-sur-Bèze au km 65 et Is-sur-Tille au km 88, à 280 m.\n\nLe parcours s'élève ensuite progressivement. Frénois est franchi au km 108,5 à 349 m. Les coureurs abordent alors la côte de Courceau, classée en 4e catégorie, au km 128. Ils passent à Darcey au km 139, à 380 m, puis redescendent vers Les Laumes au km 148,5, à 237 m. Un peu plus loin se dresse la côte de Saint-Just, elle aussi de 4e catégorie, avant le lieu-dit Les Souillats au km 177, à 370 m.\n\nLa fin d'étape descend vers Irancy au km 226,5, à 165 m, puis vers Champs-sur-Yonne au km 233,5, à 104 m. L'arrivée est jugée à Auxerre, au km 242,5, à 99 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.418Z",
+    "facts_hash": "95b616ea7bccb2ac",
+    "usage": {
+     "input_tokens": 5653,
+     "output_tokens": 1646
+    },
+    "cost_usd": 0.02777,
+    "attempts": 2,
+    "rejets": [
+     [
+      "16",
+      "19",
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "1b": {
+    "text": "Le 28 juin 1968, l'étape 1b de l'édition 1968 du Tour s'élance de Vittel, à 324 mètres d'altitude, pour rallier Esch-sur-Alzette au terme de 189,5 km selon le profil de l'étape. Les premiers kilomètres traversent Houécourt, Attignéville puis Tranqueville, perchée à 375 mètres, avant de passer par Colombey-les-Belles au km 45.\n\nLa route descend ensuite vers Toul, atteinte au km 62 à 220 mètres. Elle file alors sur une longue portion sans grand relief par Ménil-la-Tour, Pannes et Mars-la-Tour, jusqu'à Jarny au km 127. Le terrain se réveille avec la côte de Briey, classée en 4e catégorie et placée au km 138, avant le passage à Avril au km 144,5.\n\nLe final se dispute sur un parcours plus vallonné. Le peloton passe par Escherange, à 403 mètres, puis rejoint Dudelange au km 173,5. Kayl et Rumelange précèdent l'ultime difficulté, la côte de Langengrund, elle aussi de 4e catégorie, au km 183,5. L'arrivée est jugée à Esch-sur-Alzette, à 335 mètres d'altitude, au km 189,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.405Z",
+    "facts_hash": "9a61f47363ce3024",
+    "usage": {
+     "input_tokens": 2035,
+     "output_tokens": 1418
+    },
+    "cost_usd": 0.01825,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "3b": {
+    "text": "Le 30 juin 1968, l'étape 3b du Tour de France relie Anderlecht à Roubaix sur 112 km, selon le profil de l'étape. Le départ est donné à Anderlecht, à 45 m d'altitude. La route traverse d'abord Sint-Martens-Lennik, au km 8, à 60 m, puis Leerbeek, au km 14,5, perché à 68 m. Elle redescend ensuite vers Galmaarden, au km 29,5, à 24 m.\n\nAprès le passage à Onkerzele, au km 38, le peloton aborde au km 43 le Mur de Grammont, côte classée en 3e catégorie et seule difficulté répertoriée sur le profil. Une fois le sommet franchi, la course gagne Lessines, au km 52,5, située à 60 m, puis Lahamaide, au km 61.\n\nLa fin du parcours ondule doucement. Elle passe par Frasnes-lez-Buissenal, au km 70,5, à 54 m, puis par Celles, au km 86, à 43 m. Les coureurs atteignent ensuite Pecq, au km 97, et Toufflers, au km 105,5, à 33 m. L'arrivée est jugée à Roubaix, au km 112, à 23 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.406Z",
+    "facts_hash": "8f99d982d470fa6b",
+    "usage": {
+     "input_tokens": 3907,
+     "output_tokens": 1690
+    },
+    "cost_usd": 0.02472,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Deux"
+     ]
+    ],
+    "lot": true
+   },
+   "5a": {
+    "text": "Le 2 juillet 1968, l'étape 5a du Tour de France relie Rouen à Bagnoles-de-l'Orne, sur une distance de 165 km selon le profil. Le départ est donné à Rouen, à 125 m d'altitude. La course descend vers Grand-Couronne, à 16 m, avant de remonter vers Moulineaux, au km 14,5, puis de gagner Bourgtheroulde, au km 24,5.\n\nLe parcours enchaîne ensuite les ondulations. Il passe à Brionne, au km 41,5, à 56 m, puis rejoint Bernay, au km 56,5, et Orbec, au km 73,5. Après Meulles, perché à 212 m, la route plonge sur Vimoutiers, au km 94,5. La seule difficulté répertoriée se dresse aussitôt après : la côte de la Hunière, classée en 4e catégorie au km 96. Elle conduit vers L'Hôtellerie-Farout, au km 102,5, point le plus élevé du profil à 260 m.\n\nLa dernière partie traverse Trun, puis Argentan au km 124,5 et Rânes, à 240 m, au km 144,5. Après La Ferté-Macé, au km 157,5, l'arrivée est jugée à Bagnoles-de-l'Orne, à 190 m d'altitude, au km 165.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.409Z",
+    "facts_hash": "ef88d69b5841bfc1",
+    "usage": {
+     "input_tokens": 4841,
+     "output_tokens": 2404
+    },
+    "cost_usd": 0.03372,
+    "attempts": 2,
+    "rejets": [
+     [
+      "138",
+      "13",
+      "Juste"
+     ]
+    ],
+    "lot": true
+   },
+   "5b": {
+    "text": "Le 2 juillet 1968, l'étape 5b du Tour de France 1968 conduit le peloton de Bagnoles-de-l'Orne à Dinard. Le profil de l'étape annonce 154,5 km. Le départ est donné à 196 m d'altitude, et la route grimpe d'emblée vers le lieu-dit de L'Étoile d'Andaine, au km 6, à 260 m.\n\nLes coureurs passent ensuite par Domfront, au km 18, à 200 m, puis par Saint-Mars-d'Égrenne et Saint-Symphorien-des-Monts avant de plonger sur Saint-Hilaire-du-Harcouët, au km 56, à 83 m. C'est là qu'intervient la Côte du Vauroux, classée en 4e catégorie, qui mène vers Saint-Martin-de-Landelles, au km 63,5, perché à 180 m. Le parcours rejoint Saint-James au km 76, puis descend franchement vers Pontorson, au km 91, à 21 m.\n\nLa dernière partie se déroule presque au niveau de la mer : Baguer-Pican au km 106, Dol-de-Bretagne à 16 m, puis Châteauneuf-d'Ille-et-Vilaine au km 125, à 12 m. Après Port-Saint-Jean, la route remonte vers Pleslin, au km 137, à 83 m, puis traverse Pleurtuit, au km 143, à la même altitude, avant de redescendre sur Dinard, où l'arrivée est jugée au km 154,5, à 0 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.409Z",
+    "facts_hash": "de631267a151d261",
+    "usage": {
+     "input_tokens": 4878,
+     "output_tokens": 1950
+    },
+    "cost_usd": 0.02926,
+    "attempts": 2,
+    "rejets": [
+     [
+      "deux"
+     ]
+    ],
+    "lot": true
+   },
+   "22a": {
+    "text": "Le 21 juillet 1968, l'étape 22a du Tour de France relie Auxerre à Melun. Le profil de l'étape indique une distance de 136,5 km. Le départ est donné à Auxerre, à 132 m d'altitude, et la route gagne vite de la hauteur près de Saint-Georges-sur-Baulche, au km 2,5, à 180 m.\n\nLe parcours traverse ensuite Aillant-sur-Tholon, au km 19,5, à 119 m, puis Villefranche-Saint-Phal, à 163 m au km 43,5, et Courtenay, à 161 m au km 61,5. Après Le Bignon-Mirabeau, au km 78,5, et Égreville, au km 83,5, la route perd de l'altitude jusqu'à Villecerf, à 68 m au km 101,5, puis jusqu'à Moret-sur-Loing, à 49 m au km 108,5.\n\nLe passage classé de la journée survient peu après : la Côte de Champagne, de 4e catégorie, au km 113,5. Le tracé passe ensuite par Héricy, Fontaine-le-Port, au km 125,5 et à 41 m, puis Chartrettes, au km 129,5 et à 79 m, avant l'arrivée à Melun, au km 136,5, à 44 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.419Z",
+    "facts_hash": "510b2ae583e9e8ab",
+    "usage": {
+     "input_tokens": 1656,
+     "output_tokens": 1153
+    },
+    "cost_usd": 0.01484,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "22b": {
+    "text": "Le 21 juillet 1968, l'étape 22b du Tour de France 1968 prend la forme d'un contre-la-montre entre Melun et Paris. Le profil de l'étape indique 55,2 km. Le départ est donné à Melun, à 54 m d'altitude, et le parcours aborde presque aussitôt la côte de Saint-Gemme, au km 2,5, avant de traverser Vaux-le-Pénil, à 35 m, au km 3.\n\nLa route passe ensuite par Voisenon au km 8,7, puis par les lieux-dits de Courceaux au km 11,9 et de Villaroche au km 15,3. Plus loin, le profil relève un point à 89 m. Le tracé gagne ensuite Combs-la-Ville, au km 25,6 et à 81 m, puis Quincy-sous-Sénart et Brunoy, au km 33,6.\n\nLa dernière partie mène vers Paris. La côte des Camaldules, au km 36,8, précède Limeil-Brévannes, Bonneuil-sur-Marne et Saint-Maur, au km 49,7. Une ultime difficulté, la côte du Val d'Osne, se présente au km 53,4, juste avant l'arrivée à Paris, au km 55,2.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T07:03:50.419Z",
+    "facts_hash": "ccd4f25d5218b719",
+    "usage": {
+     "input_tokens": 4410,
+     "output_tokens": 1649
+    },
+    "cost_usd": 0.02531,
+    "attempts": 2,
+    "rejets": [
+     [
+      "57",
+      "1"
+     ]
+    ],
+    "lot": true
+   }
+  },
   "1978": {
    "2": {
     "text": "Le 1er juillet 1978, l'étape 2 du Tour de France part de Bruxelles, à 55 m d'altitude, pour rejoindre Saint-Amand-les-Eaux au terme d'un parcours de 199 km selon le profil. Les premiers kilomètres conduisent le peloton à Groenendaal, au km 6, puis par Genval et Lasne jusqu'à Genappe, à 125 m au km 27,5. Après Nivelles au km 39, la route ondule vers Croiseau, à 136 m, puis Henripont, à 160 m au km 51,5, avant de traverser Soignies et Ath.\n\nAu-delà de Flobecq, au km 103, le terrain s'anime. Le Carrefour Houppeberg, à 145 m, puis Louise-Marie, à 150 m au km 115, précèdent la descente sur Ronse, au km 120,5. Le Mont de la Croix, côte de 4e catégorie, se dresse ensuite et culmine à 110 m au km 123. Après un passage par Berchem, à 30 m, le Mont de l'Enclus, également classé en 4e catégorie, remonte à 110 m.\n\nLa fin d'étape traverse Anseroeul, au km 141,5, puis Tournai, à 20 m au km 159,5. Par Lesdain, Laplaigne et Bruille-Saint-Amand, au km 189,5, la course atteint Saint-Amand-les-Eaux, à 35 m, au km 199.",
