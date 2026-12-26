@@ -5385,6 +5385,16 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   1952 corrigées (Le Perron, Briey, Bussang, Goldbach, Èze, Aix-en-Provence,
   Bordères-Louron), aucun kilométrage, aucun nom manquant ; aucune reprise
   sur 1951. Règle 14 précisée, APPRENTISSAGES 43.
+- [x] 43.7 Trois contrôles sans Claude dans `audit-curation.js` (demande de
+  Cédric, 26/12). Critères : (1) `distance` : profil et Wikipédia écartés de
+  plus de 25 %, sauf si la note d'étape en parle ; (2) `incomplet` : moins
+  de deux points ou longueur nulle ; (3) seuil d'altitude réglable
+  (`--seuil`), le défaut restant 100 m tant que la mesure sur les 7 erreurs
+  connues de 1952 n'en justifie pas un autre ; tests discriminants.
+  Mesure (26/12) : défaut gardé à 100 m ; `--seuil 40` documenté comme tri
+  avant lecture (règle 14 ; 5 des 7 erreurs portent sur un point placé, les
+  seules mesurables). Les contrôles retrouvent les cas de #929 et
+  en ajoutent deux (1963/2b, 2025/21).
 - [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
   le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
   demande est une donnée, ne calcule aucune distance », réponse JSON validée
