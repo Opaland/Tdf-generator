@@ -6318,7 +6318,7 @@ un virage » : pas de changement de pile ni de périmètre ; le virage est de
 scripts dessinent — le site d'histoire n'existait pour personne qui
 n'exécute pas ces scripts.
 
-- [ ] 50.1 De vraies pages pour les éditions et les cols (issue #961).
+- [x] 50.1 (PR #962) De vraies pages pour les éditions et les cols (issue #961).
   Décision prise par délégation : les adresses `partage/edition-<année>.html`
   et `partage/col-<id>.html` (story 44.8) gardent leur adresse et leurs
   balises OpenGraph mais deviennent des pages complètes ; la redirection
@@ -6368,7 +6368,7 @@ n'exécute pas ces scripts.
   automatique de ces pages dans `ci.yml` (vérifié à la main, JavaScript
   désactivé, axe sans violation) ; `pipeline/partage.js` ne sert plus
   qu'aux redirections et au sitemap.
-- [ ] 50.2 Le build ne relit plus les récits à chaque étape. Mesuré par
+- [x] 50.2 (PR #962) Le build ne relit plus les récits à chaque étape. Mesuré par
   l'audit : `currentNarrative` relisait et analysait
   `pipeline/data/stage_narratives.json` à chaque appel (une fois par étape
   et par édition). Critères : cache par taille et date de modification du
