@@ -5862,6 +5862,22 @@ cette demande, chacune dans sa PR, donc réversibles.
   techniques », rubriques vides omises ; une clé inconnue dans
   `release-notes.json` fait échouer un test.
 
+- [ ] 46.9 Un passage non placé ne rejoint une fiche de col que si
+  l'étape passe à sa portée (issue #930, trouvaille de la relecture de
+  46.6). Avant : le nom seul décidait quand il n'avait qu'une fiche
+  placée — la côte de la Citadelle de Bayonne (1964/18) sur la fiche de
+  Namur, à 900 km. Critères : le passage rejoint la fiche si un de ses
+  deux voisins placés dans l'étape est à une distance à vol d'oiseau
+  d'au plus l'écart de km + 25 km (60 km sans km) ; sinon il forme une
+  fiche « sans position » ; une étape sans point placé garde l'ancien
+  comportement ; sur les données du 26/12, 20 passages détachés en 18
+  fiches (2 161 → 2 178 fiches avec la réunion ci-dessous), tous
+  contrôlés à plus de 39 km et le plus souvent à plusieurs centaines ;
+  aucun identifiant existant ne change (la seule fiche placée d'un nom
+  garde son identifiant nu) ; la réunion Citadelle / Citadelle de Namur
+  est rétablie dans `cols_alias.json` ; tests sur données synthétiques
+  et réelles.
+
 ## Epic 47 — Design : lisibilité, puis direction visuelle (26/12/2026)
 
 Demande de Cédric du 26/12/2026 : un audit design et UI/UX, et la
@@ -5911,7 +5927,7 @@ aucun thème sombre.
   intacts ; pas de colonne figée au-dessus de 640 px ; contrôle e2e ;
   captures avant/après.
 
-- [ ] 47.3 Direction visuelle « Carnet de route », thème clair (issue
+- [x] 47.3 Direction visuelle « Carnet de route », thème clair (PR #940, issue
   #707). Décision de Cédric du 26/12/2026 sur maquette : appliquer le
   clair ; le thème sombre n'est pas retenu pour l'instant. Critères :
   papier ivoire et bleu nuit à la place du blanc et du noir (jetons de
