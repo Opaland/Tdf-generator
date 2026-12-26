@@ -85,7 +85,9 @@ test('données réelles : aucun passage perdu ni doublé, anciens identifiants t
   const alias = cols.flatMap((c) => c.alias || []);
   assert.strictEqual(new Set(alias).size, alias.length);
   for (const a of alias) assert.ok(!ids.has(a), `ancien identifiant encore porté par une fiche : ${a}`);
-  assert.deepStrictEqual([...ids, ...alias].sort(), brut.map((c) => c.id).sort());
+  // Sans la table, une fiche peut déjà porter l'ancien identifiant d'une
+  // fiche sans position scindée par lieu (issue #942).
+  assert.deepStrictEqual([...ids, ...alias].sort(), brut.flatMap((c) => [c.id, ...(c.alias || [])]).sort());
   // Les cas de l'issue.
   const f = (id) => cols.find((c) => c.id === id);
   assert.ok(f('pla-adet').alias.includes('saint-lary-soulan-pla-adet'));

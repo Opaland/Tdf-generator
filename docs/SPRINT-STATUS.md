@@ -5879,7 +5879,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   techniques », rubriques vides omises ; une clé inconnue dans
   `release-notes.json` fait échouer un test.
 
-- [ ] 46.9 Un passage non placé ne rejoint une fiche de col que si
+- [x] 46.9 (PR #943) Un passage non placé ne rejoint une fiche de col que si
   l'étape passe à sa portée (issue #930, trouvaille de la relecture de
   46.6). Avant : le nom seul décidait quand il n'avait qu'une fiche
   placée — la côte de la Citadelle de Bayonne (1964/18) sur la fiche de
@@ -5897,6 +5897,26 @@ cette demande, chacune dans sa PR, donc réversibles.
   réunit tous ses passages non placés, même de lieux différents (côte de
   la Madeleine 1983/5 en Normandie et 1989/5 en Bretagne ; côte du Moulin
   1982/10 et 1982/12) — défaut antérieur, issue #942.
+
+- [ ] 46.10 Fiches « sans position » : une fiche par lieu (issue #942,
+  trouvaille de la relecture de 46.9). Avant : tous les passages non
+  placés d'un nom partageaient une fiche (côte du Moulin 1982/10 en
+  Saintonge et 1982/12 dans le Gers). Critères : deux passages non
+  placés d'un même nom partagent une fiche si leurs ancres — le voisin
+  placé le plus proche de chacun dans son étape — sont à 60 km au plus ;
+  un passage sans voisin placé ne sépare rien ; sur les données du
+  26/12, 10 passages séparés en 10 fiches (2 178 → 2 188) ; une fiche
+  sans position dont le nom en a plusieurs porte la position de son
+  ancre au dixième de degré (`cote-moulin-vers-454-o7`), pas un numéro
+  d'ordre qui changerait de lieu à chaque édition antérieure transcrite
+  (relecture adverse) ; l'ancien identifiant des 9 fiches scindées
+  redirige vers la première ; une arrivée non placée rejoint encore la
+  seule fiche placée de son nom ; tests sur données synthétiques et
+  réelles. Limites écrites : le regroupement chaîne de proche en proche
+  (deux ancres à plus de 60 km peuvent partager une fiche par un
+  intermédiaire ; aucun cas réel, écart maximal 22,6 km) ; sans fiche
+  placée et avec plusieurs lieux sans position, une arrivée n'est
+  rattachée à aucun.
 
 ## Epic 47 — Design : lisibilité, puis direction visuelle (26/12/2026)
 
