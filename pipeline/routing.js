@@ -258,4 +258,4 @@ async function routeStage(waypoints, { onProgress, profile } = {}) {
   return { points: allPoints, distanceM: cum, waypointsOnTrack: wpOnTrack, approxSegments, legs, router, surfaceStretches };
 }
 
-module.exports = { brouterSurcharge, routeStage, routeLeg, COL_TOLERANCE_M, OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, ALLOWED_PROFILES };
+module.exports = { brouterSurcharge, routeStage, routeLeg, routeLegOsrm, COL_TOLERANCE_M, OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, ALLOWED_PROFILES };

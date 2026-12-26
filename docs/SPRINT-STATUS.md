@@ -6237,3 +6237,52 @@ cochés sur 53.
   `<base href>` du site statique vient d'une variable de l'opérateur
   du build, non modifié.
   Décision de Cédric du 26/12/2026 : le message d'erreur brut reste.
+
+## Epic 49 — Le tracé réel de chaque étape (27/12/2026, issue #957)
+
+Demande de Cédric du 26/12/2026 au soir : audit libre, virage si
+nécessaire, décisions prises sans demander jusqu'au 27/12 à 18 h. Constat
+(site construit et parcouru) : le virage de l'Epic 41 tient ; le manque le
+plus visible est que 1 653 étapes transcrites s'affichent en **lignes
+droites**, sans relief ni fichier à emporter, alors que le moteur de
+routage du dépôt route déjà chacune d'elles pour le contrôle de distance —
+et jette la géométrie. Décision prise **par délégation** : l'itinéraire
+transcrit fait référence, et le moteur le trace (suite de l'issue #698 et
+de la story 39.6, en attente depuis le 31/10). Réversible : les tracés
+sont des fichiers à part, la transcription n'est pas modifiée.
+
+- [ ] 49.1 Tracer une étape transcrite (issue #957). Critères :
+  `scripts/tracer-itineraires.js [année | année/étape …]` (réseau requis,
+  relançable) route les lieux routables d'une étape — les mêmes que le
+  contrôle de distance, circuit final exclu — en une requête BRouter par
+  étape (profil `fastbike`, altitudes comprises) ; un refus de BRouter
+  découpe la demande jusqu'au tronçon fautif, routé en voiture (OSRM) et
+  marqué ; le résultat s'écrit dans `pipeline/data/traces/<année>.json`,
+  une édition par fichier : ligne simplifiée (écart maximal écrit dans le
+  fichier), position de chaque lieu sur la ligne, altitudes par pas fixe
+  (une altitude absente reste absente, règle 10), état de chaque tronçon
+  (voiture, point non placé sauté, tronçon douteux au sens du contrôle),
+  empreinte des points routés ; un tracé dont l'empreinte ne correspond
+  plus à la transcription n'est jamais servi (`tracesEdition`), test ;
+  aucun appel réseau sous `node --test` (routeurs injectés) ; tests sur
+  l'encodage (aller-retour), la simplification (écart borné), la
+  localisation des lieux sur la ligne, le découpage sur refus, l'empreinte.
+- [ ] 49.2 La page d'édition trace la route (issue #957). Critères :
+  `npm run build:site` publie `data/trace-<année>.json` sans réseau, et
+  `GET /api/traces/:annee` sert la même chose en local ; carte de
+  l'édition et carte de l'étape : le tracé routé quand il existe, les
+  lignes droites sinon, et la légende dit lequel ; un tronçon en voiture,
+  douteux ou qui saute un lieu non placé est en pointillé, légende à
+  l'appui ; profil du relief le long du tracé, les altitudes imprimées en
+  repère ; bouton « Télécharger le GPX » (fichier fabriqué dans le
+  navigateur : trace, lieux placés en points de passage, mention
+  « reconstitution sur les routes d'aujourd'hui, pas le tracé officiel »,
+  attribution OpenStreetMap) ; l'écart au kilométrage imprimé reste
+  affiché (règle 12) ; un circuit final non tracé est dit ; axe sans
+  violation ; captures avant/après à 1 280 et 375 px.
+- [ ] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
+  mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
+- [ ] 49.4 Suites, à déclarer une à une : fiche de col avec son profil
+  réel tiré des tracés ; « passé chez moi » au plus près de la route et
+  non du centre des communes ; tracés dans les données ouvertes (ODbL) ;
+  lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
