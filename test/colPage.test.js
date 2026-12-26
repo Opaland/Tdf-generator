@@ -39,8 +39,8 @@ test('frise : une case par année, franchi / curée sans / non curée / sans Tou
 
 test('résumé : une édition non curée n’est pas une absence', () => {
   const s = C.summary(IDX.cols[1], IDX);
-  assert.match(s, /Franchi lors de 2 éditions sur les 3 éditions curées entre 1903 et 1970/);
-  assert.match(s, /54 éditions pas encore curées : le col a pu y passer/);
+  assert.match(s, /Franchi lors de 2 éditions sur les 3 éditions transcrites \(1962 à 1970\)/);
+  assert.match(s, /54 éditions depuis 1903 pas encore transcrites : le col a pu y passer/);
 });
 
 test('case de frise : symbole et texte lisible, échappés', () => {

@@ -10,27 +10,33 @@ const { historicHighlights } = require('../../pipeline/wikipedia');
 const { stagePayload, loadExportable } = require('../exports');
 const { wrap, requireString, optionalNumber } = require('../apiHelpers');
 
+/** Liste des éditions avec leurs comptes d'étapes — source unique de
+ * `GET /api/editions` et de `data/editions.json` du site statique (issue
+ * #915 : le site publiait sa propre requête, sans `curated_stage_count`, et
+ * les 113 éditions des Archives affichaient « 0/N étapes sourcées »). */
+function listEditions(db) {
+  return db
+    .prepare(
+      // COUNT(DISTINCT ...) partout : la jointure waypoints multiplie les lignes
+      // par étape (plusieurs waypoints par étape), un SUM/COUNT non-distinct sur
+      // s.id ou s.state compterait alors chaque étape plusieurs fois.
+      `SELECT e.*,
+              COUNT(DISTINCT s.id) AS stage_count,
+              COUNT(DISTINCT CASE WHEN s.state = 'done' THEN s.id END) AS done_count,
+              COUNT(DISTINCT CASE WHEN w.source = 'parcours curé' THEN s.id END) AS curated_stage_count
+       FROM editions e
+       LEFT JOIN stages s ON s.edition_id = e.id
+       LEFT JOIN waypoints w ON w.stage_id = s.id
+       GROUP BY e.id ORDER BY e.year, e.name`
+    )
+    .all()
+    .map((e) => ({ ...e, source: e.source ? JSON.parse(e.source) : null }));
+}
+
 module.exports = function register(app) {
   // ---------------------------------------------------------------- éditions / tours
   app.get('/api/editions', (req, res) => {
-    const db = getDb();
-    const rows = db
-      .prepare(
-        // COUNT(DISTINCT ...) partout : la jointure waypoints multiplie les lignes
-        // par étape (plusieurs waypoints par étape), un SUM/COUNT non-distinct sur
-        // s.id ou s.state compterait alors chaque étape plusieurs fois.
-        `SELECT e.*,
-                COUNT(DISTINCT s.id) AS stage_count,
-                COUNT(DISTINCT CASE WHEN s.state = 'done' THEN s.id END) AS done_count,
-                COUNT(DISTINCT CASE WHEN w.source = 'parcours curé' THEN s.id END) AS curated_stage_count
-         FROM editions e
-         LEFT JOIN stages s ON s.edition_id = e.id
-         LEFT JOIN waypoints w ON w.stage_id = s.id
-         GROUP BY e.id ORDER BY e.year, e.name`
-      )
-      .all()
-      .map((e) => ({ ...e, source: e.source ? JSON.parse(e.source) : null }));
-    res.json(rows);
+    res.json(listEditions(getDb()));
   });
 
   /** Éditions pré-2020 marquées "mythiques" dans historic_routes.json (backlog
@@ -183,3 +189,5 @@ module.exports = function register(app) {
     res.json({ edition: { ...edition, source: edition.source ? JSON.parse(edition.source) : null }, stages });
   }));
 };
+
+module.exports.listEditions = listEditions;

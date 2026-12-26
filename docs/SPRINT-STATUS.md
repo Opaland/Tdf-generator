@@ -5731,7 +5731,7 @@ matière à un visiteur plutôt qu'à son curateur. Les décisions de design en
 attente depuis le 02/12 (#693, #707) sont prises ici **par délégation** de
 cette demande, chacune dans sa PR, donc réversibles.
 
-- [ ] 46.1 Navigation publique en cinq entrées (issue #693). Décision :
+- [x] 46.1 Navigation publique en cinq entrées (issue #693, PR #916). Décision :
   Éditions · Cols · Chez moi · Explorer · Méthode ; le logo mène à
   l'accueil. Critères : `EF.navLinks(true)` rend ces cinq entrées, dans cet
   ordre (test) ; en local, l'éditeur et « Mes traces » les précèdent, en
@@ -5742,6 +5742,25 @@ cette demande, chacune dans sa PR, donc réversibles.
   navigation tient sur une ligne de 768 à 1440 px sur le site public
   (contrôle e2e existant, sans menu ☰ à ces largeurs) ; page 404 : mêmes
   entrées, logo en lien ; axe : 0 violation sur `explorer.html`.
+
+- [ ] 46.2 Rien de faux en ligne (issue #915, trouvailles des deux audits
+  vérifiées une à une sur le site publié). Critères : `data/editions.json`
+  publié sort de la même fonction que `GET /api/editions`
+  (`listEditions`, test d'égalité sur une base de test, étape sourcée
+  comptée) — les 113 éditions des Archives affichaient « 0/N étapes
+  sourcées » ; filtre « entièrement sourcées » sans résultat : un message ;
+  catalogue des côtes : une côte au sommet de plus de 2 850 m (toit du
+  Tour : 2 802 m) ou à plus de 20 % de moyenne sur plus de 3 km n'est ni
+  dans la liste ni dans les records, leur nombre et la raison sont écrits
+  (`EF.coteAberrante`, test ; 6 sommets de 2 934 à 3 756 m en ligne) ;
+  accroche de l'accueil aux années lues dans les données (« depuis 1903,
+  village par village » avant, pour une transcription de 1951 à 2026 ;
+  test) ; plus de fiche d'étape reconstituée en vitrine de l'accueil
+  (1994 Cahors → Hautacam sans sa montée y figurait, #728 :
+  `pipeline/vitrine.js` supprimé) ; fiche de col : « éditions transcrites
+  (1951 à 2026) » au lieu de « curées entre 1903 et 2026 ». La correction
+  à la source des altitudes aberrantes (pipeline, puis régénération du
+  catalogue) reste à faire : story 46.5.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

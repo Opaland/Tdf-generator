@@ -524,6 +524,11 @@ function renderFiche() {
     const approxBadge = overlapping
       ? `<span class="badge partial-badge" title="${EF.esc(overlapping.reason)} — pente max non fiable sur ce tronçon (interpolation en ligne droite, pas la route réelle)">segment approximé</span>`
       : '';
+    // Côte aux chiffres impossibles pour une route (issue #915) : dite ici,
+    // au lieu d'un sommet à 3 756 m présenté sans réserve.
+    const douteuse = EF.coteAberrante(c)
+      ? '<p class="note">Altitude douteuse : aucune route du Tour ne monte si haut. L\'altitude relevée n\'est vraisemblablement pas celle de la chaussée ; cette côte n\'entre ni dans le catalogue ni dans les records.</p>'
+      : '';
     // Largeur intérieure de la carte (padding déduit) : 1 unité = 1 px (#703).
     climbsBox.appendChild(div);
     div.innerHTML =
@@ -535,7 +540,7 @@ function renderFiche() {
       `${c.irregularity_index != null ? ` · indice d'irrégularité ${EF.dec(c.irregularity_index)} (écart-type des pentes par km — un mur peut noyer dans la moyenne)` : ''}` +
       ` · ${climbNameSourceLabel(c.name_source)} ${sourceBadge}${approxBadge}` +
       // Col nommé du parcours curé : sa fiche dans l'histoire (issue #697).
-      `${wp && wp.source === 'parcours curé' ? ` · <a href="${EF.esc(`/col.html?q=${encodeURIComponent(c.name)}`)}">histoire de ce col</a>` : ''}</p>`;
+      `${wp && wp.source === 'parcours curé' ? ` · <a href="${EF.esc(`/col.html?q=${encodeURIComponent(c.name)}`)}">histoire de ce col</a>` : ''}</p>` + douteuse;
   }
 
   // Faux-plats : longues portions à 1-3 % (sous le seuil de détection des

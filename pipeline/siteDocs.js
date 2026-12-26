@@ -137,14 +137,14 @@ const FICHIERS = [
   {
     nom: 'editions.json', motif: /^editions\.json$/,
     role: 'Éditions reconstituées (liste).',
-    champs: '`[{ id, year, name, category, source, stage_count, done_count, … }]`.',
-    cles: { element: ['id', 'year', 'name', 'stage_count', 'done_count'] },
+    champs: '`[{ id, year, name, category, source, stage_count, done_count, curated_stage_count, … }]` — `curated_stage_count` : étapes dont au moins un point de passage vient d’un parcours sourcé.',
+    cles: { element: ['id', 'year', 'name', 'stage_count', 'done_count', 'curated_stage_count'] },
   },
   {
     nom: 'edition-<id>.json', motif: /^edition-\d+\.json$/,
     role: 'Une édition reconstituée et ses étapes.',
-    champs: '`{ id, year, name, category, source, is_custom, created_at, stage_count, done_count, stages: [ … ] }` — `category` : « hommes » ou « femmes » ; `is_custom` : 1 pour une édition créée dans l’éditeur, 0 pour une édition historique ; `stage_count`/`done_count` : étapes de l’édition et étapes générées ; toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
-    cles: { racine: ['id', 'year', 'name', 'category', 'source', 'is_custom', 'created_at', 'stage_count', 'done_count', 'stages'] },
+    champs: '`{ id, year, name, category, source, is_custom, created_at, stage_count, done_count, curated_stage_count, stages: [ … ] }` — `category` : « hommes » ou « femmes » ; `is_custom` : 1 pour une édition créée dans l’éditeur, 0 pour une édition historique ; `stage_count`/`done_count` : étapes de l’édition et étapes générées ; toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
+    cles: { racine: ['id', 'year', 'name', 'category', 'source', 'is_custom', 'created_at', 'stage_count', 'done_count', 'curated_stage_count', 'stages'] },
   },
   {
     nom: 'mapdata-<id>.json', motif: /^mapdata-\d+\.json$/,

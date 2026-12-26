@@ -41,6 +41,8 @@ before(() => {
       const id2 = await importTrackAsStage(pts, { name: 'Bruxelles → Saint-Amand-les-Eaux' });
       const ed78 = db.prepare("INSERT INTO editions (name, year, category, source, is_custom) VALUES ('Tour 1978', 1978, 'hommes', ?, 0)").run(JSON.stringify({ wikipedia: 'test' })).lastInsertRowid;
       db.prepare('UPDATE stages SET edition_id = ?, stage_order = 2, date = ? WHERE id = ?').run(ed78, stageDate(1978, '2'), id2);
+      // Un point de passage curé : l'étape compte comme « sourcée » (issue #915).
+      db.prepare("INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon, source) VALUES (?, 0, 'Bruxelles', 'start', 45.3, 5.7, 'parcours curé')").run(id2);
     })().catch((e) => { console.error(e); process.exit(1); });`;
   execFileSync(process.execPath, ['-e', setup], { env, stdio: 'pipe' });
   fs.writeFileSync(GUARD, `
@@ -138,6 +140,19 @@ test('logo : lien vers l’accueil, sur les pages comme sur la page 404', () => 
   const css = fs.readFileSync(path.join(DIST, 'style.css'), 'utf8');
   assert.match(css, /header\.topbar\.sans-script nav \{ display: flex; flex-wrap: wrap;/);
   assert.ok(css.indexOf('header.topbar.sans-script nav {') > css.indexOf('header.topbar nav { display: none; }'), 'règle posée après le masquage sous 720 px');
+});
+
+test('data/editions.json : mêmes éditions et mêmes clés que GET /api/editions, étapes sourcées comptées (issue #915)', () => {
+  const env = { ...process.env, ETAPEFORGE_DATA_DIR: path.join(dir, 'data'), ETAPEFORGE_OFFLINE: '1' };
+  const api = JSON.parse(execFileSync(process.execPath, ['-e', `
+    const { getDb } = require(${JSON.stringify(path.join(ROOT, 'backend/db'))});
+    const { listEditions } = require(${JSON.stringify(path.join(ROOT, 'backend/routes/editions'))});
+    process.stdout.write(JSON.stringify(listEditions(getDb())));`], { env, encoding: 'utf8' }));
+  const pub = JSON.parse(fs.readFileSync(path.join(DIST, 'data', 'editions.json'), 'utf8'));
+  assert.deepStrictEqual(pub, api.filter((e) => e.done_count > 0));
+  const e78 = pub.find((e) => e.year === 1978);
+  assert.strictEqual(e78.curated_stage_count, 1, 'l’étape au point curé est comptée');
+  assert.strictEqual(pub.find((e) => e.name === 'Perso').curated_stage_count, 0);
 });
 
 test('pied de page public : mention ASO et sources', () => {

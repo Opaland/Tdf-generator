@@ -281,13 +281,39 @@ const EF = {
     }
   },
 
-  /** Records du catalogue des cols (issue #699) : une montée de plus de
-   * 20 % de moyenne sur plus de 3 km est une erreur d'altimétrie (« Côte de
-   * Chamonix-Mont-Blanc » à 3756 m, 30,6 %) — exclue des records, comptée. */
+  /** Altitude au-dessus de laquelle un sommet détecté n'est pas une route du
+   * Tour : son toit historique est à 2 802 m (cime de la Bonette,
+   * pipeline/data/toit_wikipedia.json), marge d'échantillonnage comprise. */
+  SOMMET_MAX_M: 2850,
+
+  /** Côte détectée dont les chiffres ne peuvent pas être ceux d'une route
+   * (issues #699, #915) : sommet au-dessus de SOMMET_MAX_M, ou plus de 20 %
+   * de moyenne sur plus de 3 km. Vu sur le catalogue publié : « Côte de
+   * Chamonix-Mont-Blanc » à 3 756 m, « Côte de Modane » à 2 934 m. */
+  coteAberrante(c) {
+    return c.summit_ele_m > EF.SOMMET_MAX_M || (c.avg_gradient > 20 && c.length_km > 3);
+  },
+
+  /** Côtes du catalogue : gardées et écartées (EF.coteAberrante). */
+  trierCotes(rows) {
+    return { gardees: rows.filter((c) => !EF.coteAberrante(c)), ecartees: rows.filter((c) => EF.coteAberrante(c)) };
+  },
+
+  /** Phrase affichée sous le catalogue quand des côtes en sont écartées. */
+  cotesEcarteesTexte(ecartees) {
+    const n = ecartees.length;
+    if (!n) return '';
+    const noms = [...new Set(ecartees.map((c) => c.name).filter(Boolean))];
+    return `${n} côte${n > 1 ? 's' : ''} détectée${n > 1 ? 's' : ''} ${n > 1 ? 'sont écartées' : 'est écartée'} de ce catalogue : ` +
+      `sommet au-dessus de ${EF.SOMMET_MAX_M} m (le toit du Tour est à 2802 m) ou plus de 20 % de moyenne sur plus de 3 km ` +
+      `(${noms.slice(0, 3).join(', ')}${noms.length > 3 ? '…' : ''}). Aucune route du Tour ne monte si haut : ` +
+      "l'altitude relevée n'est vraisemblablement pas celle de la chaussée.";
+  },
+
+  /** Records du catalogue des cols (issue #699), sans les côtes aberrantes,
+   * qui sont comptées. */
   recordsCols(rows) {
-    const aberrante = (c) => c.avg_gradient > 20 && c.length_km > 3;
-    const exclues = rows.filter(aberrante);
-    const ok = rows.filter((c) => !aberrante(c));
+    const { gardees: ok, ecartees: exclues } = EF.trierCotes(rows);
     const max = (k) => (ok.length ? ok.reduce((a, c) => (c[k] > a[k] ? c : a)) : null);
     return { highest: max('summit_ele_m'), steepest: max('avg_gradient'), longest: max('length_km'), exclues };
   },
