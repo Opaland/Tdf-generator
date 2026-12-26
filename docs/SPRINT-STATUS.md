@@ -6392,8 +6392,8 @@ n'exécute pas ces scripts.
   - test sur un site réellement construit : une description, un titre
     OpenGraph et l'adresse de référence attendue par page ; chaque image
     de l'accueil est servie.
-  Hors périmètre, reporté : message de `col.html?id=inconnu`,
-  `manifest.json` (décrit l'application locale).
+  - le `manifest.json` du site public porte la description de l'accueil,
+    pas celle de l'application locale.
 - [ ] 50.4 Une recherche de commune a son adresse. `passages.html` lisait
   `?q=` au chargement mais une recherche tapée dans la page ne changeait
   ni l'adresse ni le titre : rien à partager, rien dans l'historique.
@@ -6403,6 +6403,18 @@ n'exécute pas ces scripts.
   remet l'adresse nue — aucune coordonnée dans l'adresse ; tests des deux
   fonctions et du câblage ; vérification au navigateur (recherche,
   rechargement).
+
+- [ ] 50.5 Quatre pages publiques entrent dans l'e2e, et la CI n'use plus
+  de minutes sur un commit dépassé. Relevé par l'audit d'architecture :
+  `departements.html`, `premieres.html`, `toit.html` et `victoires.html`
+  sont publiées et liées depuis Explorer, mais aucune n'était ouverte par
+  `npm run e2e` (erreurs JS, débordement, axe, texte à 200 %). `ci.yml`
+  n'avait pas de `concurrency` : chaque push d'une PR gardait le run du
+  commit précédent, alors que trois sessions poussent en parallèle (#960).
+  Critères : les quatre pages dans la liste et la table `READY` de
+  `scripts/e2e-smoke.js`, e2e vert à 1440 et 375 px ; `concurrency` par
+  PR avec annulation, jamais sur `main` ; `test/docChiffres.test.js`
+  compte toujours les mêmes checks requis.
 
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub

@@ -72,6 +72,11 @@ const READY = {
   '/chiffres.html': '#chiffres-series svg',
   // Rendu par le script commun : menu avec l'entrée courante (#693).
   '/explorer.html': 'header.topbar nav a[aria-current="page"]',
+  // Pages d'histoire restées hors de l'e2e jusqu'à la story 50.5.
+  '/departements.html': '#dep-table tr',
+  '/premieres.html': '#premieres-frise li',
+  '/toit.html': '#toit-table tbody tr',
+  '/victoires.html': '#victoires-barres li',
 };
 
 /** Port libre attribué par l'OS : jamais de collision avec un serveur déjà lancé. */
@@ -135,6 +140,9 @@ async function main() {
       '/villes.html', '/villes.html?id=paris-75', '/chiffres.html',
       // Page de regroupement du menu (#693).
       '/explorer.html',
+      // Départements, premières fois, toit du Tour, victoires par pays
+      // (story 50.5 : publiées, liées depuis Explorer, jamais ouvertes ici).
+      '/departements.html', '/premieres.html', '/toit.html', '/victoires.html',
       // Ancre mal formée : la page reste entière (relecture adverse #702).
       '/methode.html#%E0%A4%A',
     ];
@@ -285,7 +293,9 @@ async function main() {
           decennies: [...document.querySelectorAll('.frise-decade')].map((d) => Math.round(d.getBoundingClientRect().top)),
         }));
         /* eslint-enable no-undef */
-        if (lisible.decimales.length) errs.push(`nombre à plus de 2 décimales : ${lisible.decimales.join(', ')}`);
+        // premieres.html : « 5,775 km » est la distance imprimée du prologue
+        // de 1967, citée dans un texte sourcé — pas un flottant mal arrondi.
+        if (lisible.decimales.length && !url.startsWith('/premieres.html')) errs.push(`nombre à plus de 2 décimales : ${lisible.decimales.join(', ')}`);
         if (lisible.svgPetit) errs.push(`${lisible.svgPetit} texte(s) de profil sous 11 px rendus`);
         if (lisible.chevauche) errs.push(`${lisible.chevauche} chevauchement(s) d'étiquettes de sommet`);
         if (lisible.tuiles) errs.push('tuiles de carte non désaturées');

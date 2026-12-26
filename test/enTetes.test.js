@@ -85,6 +85,7 @@ test('site construit : chaque page racine a une description, un titre OpenGraph,
       assert.strictEqual(un(html, /<link rel="canonical"/g), SANS_CANONICAL.has(f) ? 0 : 1, `${f} : adresse de référence`);
       if (!SANS_CANONICAL.has(f)) assert.match(html, new RegExp(`<link rel="canonical" href="https://exemple\\.test/site/${f === 'index.html' ? '' : f.replace('.', '\\.')}">`), f);
     }
+    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dist, 'manifest.json'), 'utf8')).description, DESCRIPTIONS['index.html']);
     const accueil = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
     const images = [...accueil.matchAll(/<img class="cap" src="([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
     assert.ok(images.length >= 1);
