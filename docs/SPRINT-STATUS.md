@@ -5889,9 +5889,18 @@ cette demande, chacune dans sa PR, donc réversibles.
   placés d'un même nom partagent une fiche si leurs ancres — le voisin
   placé le plus proche de chacun dans son étape — sont à 60 km au plus ;
   un passage sans voisin placé ne sépare rien ; sur les données du
-  26/12, 10 passages séparés en 10 fiches (2 178 → 2 188) ; aucun
-  identifiant existant ne change, les nouvelles fiches sont numérotées
-  (`-2`, `-3`) ; tests sur données synthétiques et réelles.
+  26/12, 10 passages séparés en 10 fiches (2 178 → 2 188) ; une fiche
+  sans position dont le nom en a plusieurs porte la position de son
+  ancre au dixième de degré (`cote-moulin-vers-454-o7`), pas un numéro
+  d'ordre qui changerait de lieu à chaque édition antérieure transcrite
+  (relecture adverse) ; l'ancien identifiant des 9 fiches scindées
+  redirige vers la première ; une arrivée non placée rejoint encore la
+  seule fiche placée de son nom ; tests sur données synthétiques et
+  réelles. Limites écrites : le regroupement chaîne de proche en proche
+  (deux ancres à plus de 60 km peuvent partager une fiche par un
+  intermédiaire ; aucun cas réel, écart maximal 22,6 km) ; sans fiche
+  placée et avec plusieurs lieux sans position, une arrivée n'est
+  rattachée à aucun.
 
 ## Epic 47 — Design : lisibilité, puis direction visuelle (26/12/2026)
 

@@ -345,8 +345,9 @@ function colKey(label) {
  * (rattacher au premier homonyme mettait une côte suisse sur une fiche
  * normande : relecture adverse). Identifiant : le nom seul quand il est
  * unique (sans articles : « col-galibier ») ; avec des homonymes, le nom suivi de la position de la fiche au
- * dixième de degré (ou « sans-position ») — il ne dépend pas de l'ordre des
- * éditions, que la curation de nouvelles années change. */
+ * dixième de degré (ou « sans-position », ou « vers » la position du voisin
+ * placé quand le nom a plusieurs fiches sans position) — un numéro d'ordre
+ * dépendrait des éditions transcrites, que la curation change. */
 function colsIndex(editions = readEditions(), alias) {
   return colsBuild(editions, alias).index;
 }
@@ -379,15 +380,27 @@ function nommerFiches(groups, byKey) {
     // Seule fiche placée de son nom : identifiant nu, même si des passages
     // hors de portée forment à côté une fiche sans position (issue #930) —
     // l'adresse de la fiche ne change pas.
-    const placees = byKey.get(g.key).filter((c) => c.ref).length;
+    const memes = byKey.get(g.key);
+    const placees = memes.filter((c) => c.ref).length;
     const seulePlacee = g.ref && placees === 1;
-    // Aucune fiche placée du nom : identifiant nu, numéroté plus bas si le
-    // nom a plusieurs fiches sans position (issue #942) — la première garde
-    // l'adresse d'avant.
-    if (byKey.get(g.key).length > 1 && !seulePlacee && placees > 0) {
+    const sansPosition = memes.filter((c) => !c.ref);
+    // Identifiant d'une fiche sans position quand elle est la seule de son
+    // nom à l'être : le nom nu, ou « -sans-position » à côté de fiches
+    // placées.
+    const ancien = placees > 0 ? `${base}-sans-position` : base;
+    if (!g.ref && sansPosition.length > 1) {
+      // Plusieurs lieux sans position sous un nom (issue #942) : chacun porte
+      // la position de son ancre au dixième de degré, comme une fiche placée
+      // — un numéro d'ordre changerait de lieu à chaque édition antérieure
+      // transcrite (relecture adverse). L'ancien identifiant mène à la
+      // première.
+      const a = g.ancres[0];
+      id = a ? `${base}-vers-${String(Math.round(a[0] * 10)).replace('-', 's')}-${String(Math.round(a[1] * 10)).replace('-', 'o')}` : ancien;
+      if (g === sansPosition[0] && id !== ancien) (g.alias = g.alias || []).push(ancien);
+    } else if (memes.length > 1 && !seulePlacee) {
       id = g.ref
         ? `${base}-${String(Math.round(g.ref[0] * 10)).replace('-', 's')}-${String(Math.round(g.ref[1] * 10)).replace('-', 'o')}`
-        : `${base}-sans-position`;
+        : ancien;
     }
     let u = id;
     for (let n = 2; used.has(u); n++) u = `${id}-${n}`;
@@ -547,11 +560,13 @@ function colsCompute(editions, alias) {
       if (!t || t.kind === 'col' || t.kind === 'côte' || typeof t.label !== 'string') continue;
       const same = (byKey.get(colKey(t.label)) || []).filter((c) => c.kind === 'col');
       const pos = Number.isFinite(t.lat) && Number.isFinite(t.lon);
-      // « Une seule fiche du nom » : la fiche sans position née de passages
-      // hors de portée (issue #930) ne compte pas, sinon l'arrivée ne
-      // rejoindrait plus aucune fiche.
+      // « Une seule fiche du nom » : les fiches sans position nées de
+      // passages hors de portée (issues #930, #942) ne comptent pas à côté
+      // d'une fiche placée, sinon l'arrivée ne rejoindrait plus aucune
+      // fiche. Sans fiche placée et avec plusieurs lieux sans position,
+      // rien ne dit lequel : l'arrivée n'est rattachée à aucun.
       const places = same.filter((c) => c.ref);
-      const seule = same.length === 1 ? same[0] : (places.length === 1 && same.length === 2 ? places[0] : null);
+      const seule = same.length === 1 ? same[0] : (places.length === 1 ? places[0] : null);
       let g = same.find((c) => pos && c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= COL_MERGE_KM)
         || (seule && !(pos && seule.ref) ? seule : null);
       if (!g && pos) {
