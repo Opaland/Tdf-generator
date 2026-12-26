@@ -401,6 +401,28 @@ function colsCompute(editions) {
     if (!g) g = make(e, null);
     join(e, g);
   }
+  // Arrivées d'étape au nom d'une fiche (issue #919) : une arrivée au
+  // sommet est le plus souvent transcrite comme dernier point de l'étape,
+  // « ville » ou « lieu-dit » — L'Alpe d'Huez n'avait que 4 passages. Elles
+  // sont rangées à part des passages : un lieu d'arrivée homonyme d'une
+  // côte n'est pas présenté comme une ascension. Même prudence que pour
+  // les passages : position à COL_MERGE_KM près quand les deux en ont
+  // une ; sinon, seulement si le nom n'a qu'une fiche.
+  for (const y of years) {
+    const st = editions[y].stages || {};
+    for (const k of stageOrder(Object.keys(st))) {
+      const towns = st[k].towns || [];
+      const t = towns[towns.length - 1];
+      if (!t || t.kind === 'col' || t.kind === 'côte' || typeof t.label !== 'string') continue;
+      const same = byKey.get(colKey(t.label)) || [];
+      if (!same.length) continue;
+      const pos = Number.isFinite(t.lat) && Number.isFinite(t.lon);
+      const g = same.find((c) => pos && c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= COL_MERGE_KM)
+        || (same.length === 1 && !(pos && same[0].ref) ? same[0] : null);
+      if (!g || g.items.some((e) => e.y === Number(y) && e.k === k)) continue;
+      (g.arrivees = g.arrivees || []).push({ year: Number(y), stage: k });
+    }
+  }
   // Identifiants
   const used = new Set();
   for (const g of groups) {
@@ -426,6 +448,7 @@ function colsCompute(editions) {
       const note = t.note || '';
       return { year: y, stage: k, km: t.km, km_printed: kmIsPrinted(note), altitude_m: printedAltitude(note), category: printedCategory(note) };
     });
+    c.arrivees = g.arrivees || [];
     c._first = g.items[0].seq;
     return c;
   }).sort((a, b) => a._first - b._first);

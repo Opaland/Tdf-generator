@@ -88,3 +88,58 @@ test('tri : le plus franchi d’abord même s’il vient après dans l’alphabe
   assert.deepStrictEqual(C.search(cols, '').map((c) => c.id), ['z', 'a']);
   assert.deepStrictEqual(C.altitudes({ passages: [{ altitude_m: 2645 }, { altitude_m: 2556 }, { altitude_m: 2645 }] }), [2645, 2556]);
 });
+
+// Story 46.4 (issue #919) : les arrivées d'étape au nom d'une fiche sont
+// comptées à part des passages — L'Alpe d'Huez annonçait 4 passages.
+test('#919 index : arrivées d’étape rangées à part, sans doublon ni homonyme éloigné', () => {
+  const E = require('../pipeline/editionPages');
+  const T = (label, kind, lat, lon) => ({ label, kind, km: 1, lat, lon, note: '' });
+  const editions = {
+    1990: { stages: {
+      1: { towns: [T('Bourg', 'ville', 45, 6), T("L'Alpe d'Huez", 'col', 45.09, 6.07)] }, // relevé comme col : pas une arrivée
+      2: { towns: [T('Bourg', 'ville', 45, 6), T('Col Homonyme', 'col', 45, 6), T('Ailleurs', 'ville', 45.2, 6.2)] },
+    } },
+    1991: { stages: {
+      1: { towns: [T('Bourg', 'ville', 45, 6), T("Alpe d'Huez", 'lieu-dit', 45.092, 6.071)] }, // arrivée, même lieu
+      2: { towns: [T("L'Alpe d'Huez", 'ville', 45.09, 6.07), T('Bourg', 'ville', 45, 6)] }, // départ : pas une arrivée
+      3: { towns: [T('Bourg', 'ville', 45, 6), T('Col Homonyme', 'ville', 48, 2)] }, // même nom à 400 km : rien
+      4: { towns: [T('Bourg', 'ville', 45, 6), T("L'Alpe d'Huez", 'ville')] }, // sans position, nom à fiche unique
+    } },
+  };
+  const cols = E.colsIndex(editions).cols;
+  const huez = cols.find((c) => c.id === 'alpe-huez');
+  assert.deepStrictEqual(huez.passages.map((p) => `${p.year}/${p.stage}`), ['1990/1']);
+  assert.deepStrictEqual(huez.arrivees, [{ year: 1991, stage: '1' }, { year: 1991, stage: '4' }]);
+  assert.deepStrictEqual(cols.find((c) => c.name === 'Col Homonyme').arrivees, []);
+});
+
+test('#919 données réelles : L’Alpe d’Huez et Luz-Ardiden retrouvent leurs arrivées, passages inchangés', () => {
+  const idx = require('../pipeline/editionPages').colsIndex();
+  const huez = idx.cols.find((c) => c.id === 'alpe-huez');
+  assert.strictEqual(huez.passages.length, 4, 'les passages relevés comme col ne bougent pas');
+  assert.ok(huez.arrivees.length >= 29);
+  assert.ok(huez.arrivees.some((a) => a.year === 1952 && a.stage === '10'), 'première arrivée, 1952');
+  // Aucune arrivée ne double un passage de la même étape.
+  for (const c of idx.cols) for (const a of c.arrivees) assert.ok(!c.passages.some((p) => p.year === a.year && p.stage === a.stage), `${c.id} ${a.year}/${a.stage}`);
+  assert.ok(idx.cols.find((c) => c.id === 'luz-ardiden').arrivees.length >= 8);
+});
+
+test('#919 fiche : deux nombres dits à part, frise et tableau avec les arrivées', () => {
+  const col = { id: 'x', name: 'X', kind: 'col', passages: [{ year: 1982, stage: '16', km: 120, km_printed: true, altitude_m: 1860, category: '1' }],
+    arrivees: [{ year: 1952, stage: '10' }, { year: 1982, stage: '3' }] };
+  assert.strictEqual(C.comptesText(col), '1 passage relevé comme col et 2 arrivées d\'étape');
+  assert.strictEqual(C.comptesText({ ...col, kind: 'côte', arrivees: [] }), '1 passage relevé comme côte');
+  assert.strictEqual(C.comptesText({ kind: 'col', passages: col.passages }), '1 passage relevé comme col', 'fichier d’avant #919');
+  assert.strictEqual(C.venues(col), 3);
+  const cells = C.frise(col, { years: [1952, 1953, 1982], first: 1952, last: 1982, no_tour: [] });
+  assert.strictEqual(cells.find((c) => c.year === 1952).state, 'crossed');
+  assert.match(C.cellHtml(cells.find((c) => c.year === 1952)), /1952 : arrivée d&#39;étape \(étape 10, arrivée\)|1952 : arrivée d'étape \(étape 10, arrivée\)/);
+  assert.match(C.cellHtml(cells.find((c) => c.year === 1982)), /1982 : col franchi/);
+  assert.match(C.summary(col, { years: [1952, 1953, 1982], first: 1952, last: 1982, no_tour: [] }), /^Franchi ou arrivée d'étape lors de 2 éditions/);
+  const lignes = C.lignesHtml(col);
+  assert.ok(lignes.indexOf('1952') < lignes.indexOf('Étape 3') && lignes.indexOf('Étape 3') < lignes.indexOf('Étape 16'), 'ordre des éditions puis des étapes');
+  assert.match(lignes, /arrivée de l'étape/);
+  assert.match(C.rowHtml(col), /3 <span class="meta-line">dont 2 arrivées<\/span>/);
+  const { descriptionCol } = require('../pipeline/partage');
+  assert.match(descriptionCol(col), /1 passage et 2 arrivées d’étape du Tour de France de 1952 à 1982/);
+});

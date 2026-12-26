@@ -5762,7 +5762,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   à la source des altitudes aberrantes (pipeline, puis régénération du
   catalogue) reste à faire : story 46.5.
 
-- [ ] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, trouvaille
+- [ ] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, PR #920, trouvaille
   des deux audits : la page commençait par « couverture », « points
   placés » et « écart », avant de dire quel Tour on regarde). Critères :
   h1 et titre d'onglet « Tour de France AAAA » ; sous le titre, les dates
@@ -5778,6 +5778,19 @@ cette demande, chacune dans sa PR, donc réversibles.
   d'étape, dans « Qualité de la transcription » ; note de curation repliée
   sous « Note de transcription ». Tests : `test/editionPage.test.js`
   (#917), schéma publié documenté.
+
+- [ ] 46.4 Fiches de col : les arrivées au sommet comptées (issue #919 :
+  L'Alpe d'Huez annonçait « 4 passages, de 1982 à 2011 » pour une
+  trentaine d'arrivées depuis 1952 ; 18 fiches perdaient 77 arrivées).
+  Critères : une fiche porte, à part de ses `passages` (inchangés : les
+  récits et le toit du Tour s'y fient), ses `arrivees` — étapes dont le
+  dernier point, ni col ni côte, a la même clé de nom que la fiche (et la
+  même position à `COL_MERGE_KM` près quand les deux en ont une ; sans
+  position, seulement si le nom n'a qu'une fiche), hors étapes où le col
+  est déjà relevé ; fiche, liste, frise et page de partage disent les deux
+  nombres sans les confondre (« 4 passages relevés comme col, 29 arrivées
+  d'étape ») ; test sur les données réelles (Alpe d'Huez, Luz-Ardiden) et
+  sur un homonyme éloigné ; schéma publié documenté.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

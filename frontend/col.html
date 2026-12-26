@@ -26,7 +26,7 @@
     </form>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Cols et côtes (tableau défilant)">
       <table class="stats aligne" id="col-list-table">
-        <thead><tr><th>Col ou côte</th><th class="num">Altitude imprimée</th><th class="num">Passages</th><th class="num">Premier</th><th class="num">Dernier</th></tr></thead>
+        <thead><tr><th>Col ou côte</th><th class="num">Altitude imprimée</th><th class="num">Passages et arrivées</th><th class="num">Premier</th><th class="num">Dernier</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -44,13 +44,14 @@
     <h2>Frise des éditions</h2>
     <p class="meta-line" id="frise-summary"></p>
     <div class="legend" aria-hidden="true">
-      <span><span class="frise-cell crossed">▲</span> col franchi</span>
+      <span><span class="frise-cell crossed">▲</span> col franchi ou arrivée d'étape</span>
       <span><span class="frise-cell curated">·</span> édition curée sans ce col</span>
       <span><span class="frise-cell uncurated">?</span> édition pas encore curée</span>
       <span><span class="frise-cell no-tour">×</span> pas de Tour</span>
     </div>
     <ol class="frise" id="frise" aria-label="Frise des éditions du Tour"></ol>
-    <h2>Passages</h2>
+    <h2>Passages et arrivées</h2>
+    <p class="meta-line" id="col-arrivees-note" hidden>« Arrivée de l'étape » : l'étape s'achève en un lieu de ce nom, transcrit comme point d'arrivée et non comme col ou côte ; le profil n'y imprime ni km de passage ni catégorie. Comptée à part des passages.</p>
     <p class="meta-line">Colonnes : « ≈ » et « ? »<span data-aide="approx"></span> · catégorie<span data-aide="categorie-imprimee"></span></p>
     <p class="meta-line" id="col-premier-note" hidden>Premier au sommet : connu seulement pour les passages qui furent le point le plus haut de leur édition, d'après la <a href="https://en.wikipedia.org/wiki/List_of_highest_points_reached_in_the_Tour_de_France">Wikipédia anglaise</a> (CC BY-SA 4.0). « — » ne veut pas dire que personne n'est passé en tête.</p>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
