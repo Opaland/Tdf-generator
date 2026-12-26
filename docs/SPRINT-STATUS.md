@@ -5649,6 +5649,25 @@ Sprint 44-C, cartes et réutilisation :
   sur `col.html` avec l'attribution CC BY-SA, colonne absente sinon ; les
   autres passages restent sans valeur.
 - [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
+  Critères (déclarés le 26/12, avant le code) :
+  - un bouton « Rechercher » dans l'en-tête de chaque page, hors des
+    cinq entrées de la navigation (#693), ouvre un champ unique ; la
+    navigation tient toujours sur une ligne de 768 à 1440 px ;
+  - la recherche se fait dans le navigateur, sur un index
+    `data/recherche.json` (`/api/recherche` en local) construit des
+    mêmes index que le site : éditions transcrites, étapes, villes-étapes,
+    cols et côtes, lieux traversés — test d'égalité des comptes ;
+  - sans accents ni casse ; « St » se lit « Saint », « Ste » « Sainte » ;
+    tirets et apostrophes ignorés ; chaque mot tapé est le début d'un mot
+    du nom ;
+  - résultats groupés par type, bornés par groupe avec le compte du
+    reste, chaque résultat menant à la page existante (édition, étape,
+    ville, col, « Chez moi ») ;
+  - l'index et le script de recherche ne sont chargés qu'à l'ouverture
+    du champ : aucune requête de plus au premier écran (test) ;
+  - clavier : Échap ferme et rend le focus au bouton, Entrée ouvre le
+    premier résultat ; axe sans violation, champ ouvert ;
+  - le fichier est décrit dans `SCHEMA.md` et `llms.txt`.
 - [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
   (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :
   - chaque barre du graphique « Distance totale » dont la somme des
@@ -6166,3 +6185,4 @@ cochés sur 53.
   routage), le masquer est un choix d'interface à trancher ; le
   `<base href>` du site statique vient d'une variable de l'opérateur
   du build, non modifié.
+  Décision de Cédric du 26/12/2026 : le message d'erreur brut reste.
