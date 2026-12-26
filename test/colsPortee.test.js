@@ -72,3 +72,40 @@ test('données réelles : la fiche de Namur n’a plus le passage de Bayonne, et
   // Fiches dont un passage a été détaché : elles gardent leur identifiant nu.
   for (const id of ['cote-chatillon', 'cote-madeleine', 'cote-forges', 'col-croix-homme-mort', 'cote-escargot']) assert.ok(par.has(id), id);
 });
+
+// Issue #942 : deux passages non placés d'un même nom ne partagent une
+// fiche que si leurs étapes passent au même endroit.
+const SAINTONGE = [ville('Saint-Dizant-du-Gua', 52.5, 45.431, -0.705), cote('Côte du Moulin', 58), ville('Saint-Bonnet-sur-Gironde', 64, 45.355, -0.662)];
+const GERS = [ville('Jegun', 21.7, 43.766, 0.46), cote('Côte du Moulin', 32), ville('Vic-Fezensac', 34.5, 43.76, 0.303)];
+
+test('sans position, lieux différents : une fiche par lieu, la première garde l’adresse', () => {
+  const ed = { 1982: { stages: { 10: { towns: SAINTONGE }, 12: { towns: GERS } } } };
+  const cols = ep.colsIndex(ed, VIDE).cols;
+  assert.deepStrictEqual(cols.map((c) => [c.id, c.passages.map((p) => p.stage)]), [['cote-moulin', ['10']], ['cote-moulin-2', ['12']]]);
+});
+
+test('sans position, même endroit : une seule fiche', () => {
+  const retour = [ville('Mirambeau', 40, 45.373, -0.57), cote('Côte du Moulin', 47), ville('Saint-Bonnet-sur-Gironde', 52, 45.355, -0.662)];
+  const ed = { 1982: { stages: { 10: { towns: SAINTONGE } } }, 1990: { stages: { 3: { towns: retour } } } };
+  assert.deepStrictEqual(fiches(ed), [['cote-moulin', [1982, 1990]]]);
+});
+
+test('sans position et sans voisin placé : rien ne permet de séparer', () => {
+  const ed = { 1982: { stages: { 10: { towns: SAINTONGE } } }, 1950: { stages: { 1: { towns: [cote('Côte du Moulin', 5)] } } } };
+  assert.deepStrictEqual(fiches(ed), [['cote-moulin', [1950, 1982]]]);
+});
+
+test('avec une fiche placée du nom : les fiches sans position sont numérotées', () => {
+  const ed = { ...NAMUR,
+    1964: { stages: { 18: { towns: [ville('Bayonne', 0, 43.4945, -1.4737), cote('Côte de la Citadelle', 1.5)] } } },
+    1970: { stages: { 2: { towns: [ville('Lille', 0, 50.6292, 3.0573), cote('Côte de la Citadelle', 2)] } } } };
+  assert.deepStrictEqual(fiches(ed), [['cote-citadelle-sans-position', [1964]], ['cote-citadelle-sans-position-2', [1970]], ['cote-citadelle', [1989]]]);
+});
+
+test('données réelles : côte du Moulin et côte de la Madeleine sans position ne mêlent plus deux régions', () => {
+  const par = new Map(ep.colsIndex(ep.readEditions()).cols.map((c) => [c.id, c.passages.map((p) => `${p.year}/${p.stage}`)]));
+  assert.deepStrictEqual(par.get('cote-moulin-sans-position'), ['1982/10']);
+  assert.deepStrictEqual(par.get('cote-moulin-sans-position-2'), ['1982/12']);
+  assert.deepStrictEqual(par.get('cote-madeleine-sans-position'), ['1983/5']);
+  assert.deepStrictEqual(par.get('cote-madeleine-sans-position-2'), ['1989/5']);
+});

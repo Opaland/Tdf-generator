@@ -379,8 +379,12 @@ function nommerFiches(groups, byKey) {
     // Seule fiche placée de son nom : identifiant nu, même si des passages
     // hors de portée forment à côté une fiche sans position (issue #930) —
     // l'adresse de la fiche ne change pas.
-    const seulePlacee = g.ref && byKey.get(g.key).filter((c) => c.ref).length === 1;
-    if (byKey.get(g.key).length > 1 && !seulePlacee) {
+    const placees = byKey.get(g.key).filter((c) => c.ref).length;
+    const seulePlacee = g.ref && placees === 1;
+    // Aucune fiche placée du nom : identifiant nu, numéroté plus bas si le
+    // nom a plusieurs fiches sans position (issue #942) — la première garde
+    // l'adresse d'avant.
+    if (byKey.get(g.key).length > 1 && !seulePlacee && placees > 0) {
       id = g.ref
         ? `${base}-${String(Math.round(g.ref[0] * 10)).replace('-', 's')}-${String(Math.round(g.ref[1] * 10)).replace('-', 'o')}`
         : `${base}-sans-position`;
@@ -421,6 +425,22 @@ function reunirFiches(groups, byKey, alias) {
     }
   }
   return groups.filter((g) => !absorbees.has(g));
+}
+
+/** Position du voisin placé le plus proche d'un point dans son étape (par le
+ * km quand il est connu, sinon par le rang), ou null. */
+function ancreDe(towns, i) {
+  const place = (t) => t && Number.isFinite(t.lat) && Number.isFinite(t.lon);
+  let avant = null;
+  let apres = null;
+  for (let j = i - 1; j >= 0 && !avant; j--) if (place(towns[j])) avant = { t: towns[j], d: i - j };
+  for (let j = i + 1; j < towns.length && !apres; j++) if (place(towns[j])) apres = { t: towns[j], d: j - i };
+  if (!avant || !apres) return avant || apres ? [(avant || apres).t.lat, (avant || apres).t.lon] : null;
+  const km = towns[i].km;
+  const ecart = (v) => (Number.isFinite(km) && Number.isFinite(v.t.km) ? Math.abs(v.t.km - km) : null);
+  const [ea, eb] = [ecart(avant), ecart(apres)];
+  const v = ea !== null && eb !== null ? (ea <= eb ? avant : apres) : (avant.d <= apres.d ? avant : apres);
+  return [v.t.lat, v.t.lon];
 }
 
 /**
@@ -491,9 +511,18 @@ function colsCompute(editions, alias) {
     const same = byKey.get(e.key) || [];
     // Le nom seul ne suffit pas (issue #930) : la « côte de la Citadelle »
     // de Bayonne (1964) rejoignait la fiche de Namur, à 900 km.
-    const proche = placedCount.get(e.key) === 1 && aPortee(editions[e.y].stages[e.k].towns, e.i, same[0].ref);
-    let g = proche ? same[0] : same.find((c) => !c.ref);
-    if (!g) g = make(e, null);
+    const towns = editions[e.y].stages[e.k].towns;
+    const proche = placedCount.get(e.key) === 1 && aPortee(towns, e.i, same[0].ref);
+    // Fiches sans position (issue #942) : deux passages non placés d'un même
+    // nom ne partagent une fiche que si leurs étapes passent au même
+    // endroit — la « côte du Moulin » de Saintonge et celle du Gers
+    // n'étaient qu'une. L'ancre d'un passage est son voisin placé le plus
+    // proche dans l'étape ; sans ancre, rien ne permet de séparer.
+    const ancre = ancreDe(towns, e.i);
+    let g = proche ? same[0] : same.find((c) => !c.ref && (!ancre || !c.ancres.length
+      || c.ancres.some((a) => distKm(a[0], a[1], ancre[0], ancre[1]) <= PORTEE_SANS_KM)));
+    if (!g) { g = make(e, null); g.ancres = []; }
+    if (!g.ref && ancre) g.ancres.push(ancre);
     join(e, g);
   }
   nommerFiches(groups, byKey);
