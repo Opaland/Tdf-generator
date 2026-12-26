@@ -51,7 +51,7 @@ function fakeHeader() {
 }
 
 const NOTES = [
-  { version: '1.1.0', date: '2026-09-18', title: 'Bilan personnel', items: ['Nouveau tableau de bord.', 'Installable sur téléphone.'] },
+  { version: '1.1.0', date: '2026-09-18', title: 'Bilan personnel', application: { features: ['Nouveau tableau de bord.', 'Installable sur téléphone.'] } },
 ];
 
 let header;
@@ -80,7 +80,7 @@ test('checkReleaseNotes : version déjà vue == version courante → aucun bande
 
 test('checkReleaseNotes : nouvelle version → bandeau affiché avec les notes non vues, texte échappé', async () => {
   global.localStorage = fakeLocalStorage({ 'ef-last-seen-version': '1.0.0' });
-  const xssNotes = [{ version: '1.1.0', title: '<img src=x onerror=alert(1)>', items: ['<script>alert(2)</script>'] }];
+  const xssNotes = [{ version: '1.1.0', title: '<img src=x onerror=alert(1)>', application: { bugs: ['<script>alert(2)</script>'] } }];
   global.fetch = async () => ({ json: async () => xssNotes });
   await EF.checkReleaseNotes(header, '1.1.0');
   assert.strictEqual(header.afterCalls.length, 1);
@@ -147,4 +147,28 @@ test('checkReleaseNotes : plusieurs versions non vues → affichées triées (la
   await EF.checkReleaseNotes(header, '1.2.0');
   const html = header.afterCalls[0].innerHTML;
   assert.ok(html.indexOf('v1.2.0') < html.indexOf('v1.1.0'), `1.2.0 doit apparaître avant 1.1.0 : ${html}`);
+});
+
+// Rubriques du changelog : moteur et application, quatre catégories.
+test('releaseNotesHtml : moteur avant application, catégories dans l\'ordre, rubriques vides omises', () => {
+  const html = EF.releaseNotesHtml({
+    application: { techniques: ['T.'], features: ['F.'] },
+    moteur: { bugs: ['B.'], enablers: [] },
+  });
+  assert.deepStrictEqual([...html.matchAll(/>(Moteur|Application|Nouvelles fonctionnalités|Enablers|Bugs corrigés|Enablers techniques)</g)].map((m) => m[1]),
+    ['Moteur', 'Bugs corrigés', 'Application', 'Nouvelles fonctionnalités', 'Enablers techniques']);
+});
+
+test('release-notes.json : seulement les parties et catégories connues, rien d\'ignoré à l\'affichage', () => {
+  for (const n of require('../frontend/release-notes.json')) {
+    const { version, moteur, application, ...reste } = n;
+    for (const cle of Object.keys(reste)) assert.ok(['date', 'title'].includes(cle), `${version} : clé ${cle}`);
+    for (const partie of [moteur, application]) {
+      for (const [cle, items] of Object.entries(partie || {})) {
+        assert.ok(EF.RELEASE_CATEGORIES.some(([k]) => k === cle), `${version} : catégorie ${cle}`);
+        assert.ok(items.every((i) => typeof i === 'string' && i), version);
+      }
+    }
+    assert.ok(moteur || application, version);
+  }
 });
