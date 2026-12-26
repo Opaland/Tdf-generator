@@ -5892,7 +5892,7 @@ aucun thème sombre.
   mobiles, fiche d'identité des cols, jetons de taille en `rem`,
   direction visuelle (#707), thème sombre.
 
-- [ ] 47.2 Tableaux sur mobile (issue #935). À 375 px, 13 tableaux
+- [x] 47.2 Tableaux sur mobile (issue #935, PR #938). À 375 px, 13 tableaux
   publics dépassaient leur conteneur sur 17 pages mesurées (jusqu'à
   1 077 px pour 333), la colonne du tri hors écran : les en-têtes
   `table.stats th` ne se repliaient pas. Portée : les tableaux alignés
