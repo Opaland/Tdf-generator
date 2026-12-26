@@ -239,7 +239,8 @@ const EF = {
 
   /** Nombre à virgule ; au-delà de `max` décimales (bruit de flottant,
    * « 9,300000000000004 »), arrondi (issue #695). Une forme déjà fixée
-   * (« 12.0 », toFixed) est gardée telle quelle. */
+   * (« 12.0 », toFixed) est gardée telle quelle. Une valeur qui n'est pas un
+   * nombre ressort échappée pour le HTML. */
   dec(v, max = 2) {
     if (v == null) return v;
     const s = String(v);
@@ -252,7 +253,10 @@ const EF = {
       const r = Number(`${Math.round(Number(`${Math.abs(n)}e${max}`))}e-${max}`);
       return String(Math.sign(n) * r || 0).replace('.', ',');
     }
-    return s.replace('.', ',');
+    // Tout sauf un nombre est échappé : la sortie va telle quelle dans du
+    // HTML à des dizaines d'endroits, et seule la garde de type de l'import
+    // de sauvegarde empêchait une chaîne d'y arriver (issue #949).
+    return /^-?\d+(\.\d+)?$/.test(s) ? s.replace('.', ',') : EF.esc(s.replace('.', ','));
   },
 
   /** Intitulé de colonne sur chaque cellule (data-label), pour la vue

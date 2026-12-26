@@ -6,7 +6,7 @@
 
 const { notifyGenerationFailure } = require('../notify');
 const { getDb } = require('../db');
-const { generateStage, loadStageFull } = require('../../pipeline/generate');
+const { generateStage, loadStageFull, nombresSurs } = require('../../pipeline/generate');
 const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
 
 const { isOffline } = require('../../pipeline/http');
@@ -100,6 +100,11 @@ module.exports = function register(app) {
       )
       .all()
       .map((s) => {
+        nombresSurs(db, 'stages', s); // la liste va dans du HTML (issue #949)
+        // Colonnes venues d'autres tables sous un autre nom.
+        for (const c of ['start_lat', 'start_lon', 'end_lat', 'end_lon', 'edition_year']) {
+          if (s[c] != null && typeof s[c] !== 'number') s[c] = null;
+        }
         let checks = null;
         try { checks = s.checks ? JSON.parse(s.checks) : null; } catch { /* checks corrompu : ignoré plutôt que de faire planter toute la liste */ }
         // Liste : résumé seulement ({ ok, offline }, seuls champs lus par les
