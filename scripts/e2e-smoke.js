@@ -592,7 +592,8 @@ async function main() {
     // Index en panne une fois : le message reste à la frappe, et rouvrir
     // la recherche relit l'index (relecture adverse de la story 44.13).
     {
-      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      // Sans service worker : ses requêtes échappent à page.route.
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
       const page = await ctx.newPage();
       let pannes = 1;
       await page.route('**/*', (route) => {
