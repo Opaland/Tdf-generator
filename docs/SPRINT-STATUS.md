@@ -5640,6 +5640,26 @@ Sprint 44-C, cartes et réutilisation :
   chargé à la demande, ≤ 400 Ko, documenté ; tests synthétiques et données
   réelles ; captures 1280 et 375 px.
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
+  Décision de Cédric du 26/12/2026 : publier en excluant ce qui vient du
+  Dico du Tour. Critères (déclarés le 26/12, avant le code) :
+  - fichiers publiés : `etapes.csv` (toutes les étapes depuis 1903),
+    `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`,
+    `palmares.csv`, `victoires-pays.csv` ;
+  - aucun fait transcrit du Dico du Tour : ni `passages.csv`, ni
+    `cols.csv`, ni tracé par édition (routé sur des points transcrits),
+    ni les colonnes cols et côtes des chiffres — un test échoue si une
+    colonne ou un fichier de cette origine entre dans la liste ;
+  - chaque fichier a sa licence, sa source et sa date dans un manifeste
+    `telecharger.json`, affichés dans une section « Télécharger » de la
+    page Méthode ; le GeoJSON les porte aussi dans le fichier ; les CSV
+    restent sans en-tête de commentaire, lisibles tels quels par un
+    tableur, pandas ou R ;
+  - les comptes de lignes égalent ceux des index du site (test) ;
+  - CSV : UTF-8, séparateur virgule, champs échappés ; un texte qui
+    commencerait par `=`, `+`, `-` ou `@` ne s'exécute pas dans un
+    tableur ; une position jugée douteuse sort sans coordonnées ;
+  - le manifeste est décrit dans `SCHEMA.md` et `llms.txt`, et
+    `NOTICE.md` dit ce qui est publié et ce qui ne l'est pas.
 - [x] 44.12 (PR #910, #911) Premier au sommet des cols, source ouverte seulement (issue #780).
   Critères (déclarés le 25/12, avant le code) : la colonne « First cyclist to
   summit » de la liste des toits de la Wikipédia anglaise est relevée avec le
