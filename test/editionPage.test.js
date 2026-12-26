@@ -234,4 +234,6 @@ test('titre d’une édition : surtitre et millésime, texte du h1 inchangé (is
   // La page pose ce titre par titreHtml, et l'erreur garde un titre simple.
   const js = fs.readFileSync(path.join(__dirname, '../frontend/edition.js'), 'utf8');
   assert.match(js, /getElementById\('edition-titre'\)\.innerHTML = EFEdition\.titreHtml\(p\.year\)/);
+  assert.match(js, /getElementById\('edition-titre'\)\.textContent = year \? `Tour de France \$\{year\}`/, 'erreur : titre en texte simple');
+  assert.strictEqual(js.split("getElementById('edition-titre')").length - 1, 2, 'deux écritures du titre, pas plus');
 });

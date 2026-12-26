@@ -6168,6 +6168,16 @@ aucun thème sombre.
   édition chargée, le titre générique reste d'une seule taille ; aucun
   débordement à 375 px ni à 200 % de texte (e2e) ; contraste du surtitre
   au moins 4,5:1 ; captures avant/après à 1 280 et 375 px.
+  Relecture adverse (un passage) : aucun défaut sur la page (axe 0,
+  aucun débordement de 320 à 1 280 px ni à 200 % sous 500 px, titre
+  qui suit le sélecteur, erreur en texte simple, impression) ; corrigé
+  — le test n'assertait pas le titre du chemin d'erreur. Limites
+  écrites : les regex du test ne lisent que la première règle CSS (une
+  règle `@media` contraire passerait) ; Chromium expose le nom du h1 en
+  capitales (« TOUR DE FRANCE 1975 »), aucun lecteur d'écran réel
+  essayé ; antérieur et non traité : débordement à 768 px avec le
+  texte à 200 %, titre d'onglet non remis à jour après un échec de
+  changement d'année.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
