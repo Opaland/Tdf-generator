@@ -6137,3 +6137,21 @@ cochés sur 53.
   l'assainissement en amont, n'ont pas de test propre ; une base
   corrompue fait encore planter la fiche sur une coordonnée ou une pente
   à null (déjà le cas avant).
+- [ ] 48.4 Durcissements restants de la revue de sécurité (issue #953).
+  Aucun n'a d'exploitation démontrée ; défense en profondeur. Critères :
+  l'identifiant `?id=` de la fiche et de l'éditeur n'est concaténé dans
+  un chemin d'API que s'il est fait de chiffres ; une catégorie de côte
+  inconnue (`constructor`) donne la couleur de repli, jamais une valeur
+  d'`Object.prototype` dans un `style` ; un `href` venu de données de
+  curation ne garde qu'une adresse http(s) ou relative (`EF.href`),
+  tout autre schéma donne « # » ; un nom d'activité Strava qui n'est
+  pas une chaîne laisse place au nom par défaut ; `/api/reverse` refuse
+  en 400 une coordonnée qui n'est pas un nombre décimal entier
+  (« 43abc ») ; les lectures des traces, de la recherche par lieu et
+  des étapes proches passent par `nombresSurs` ; chaque point a un
+  test qui échoue sans son correctif. Hors périmètre, écrit : le
+  message d'erreur brut renvoyé en 500 par `wrap()` reste — il porte
+  aujourd'hui les pannes amont lisibles dans l'interface (géocodage,
+  routage), le masquer est un choix d'interface à trancher ; le
+  `<base href>` du site statique vient d'une variable de l'opérateur
+  du build, non modifié.
