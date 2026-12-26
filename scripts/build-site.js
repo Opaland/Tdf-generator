@@ -24,6 +24,7 @@ const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, NO_TOUR } = require('../pipeline/editionPages');
 const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
+const { pageEdition, pageCol, pageIndex, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
 const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html', 'departements.html', 'explorer.html'];
@@ -151,6 +152,9 @@ function rewrite(content, { html = false } = {}) {
     // pas un script en ligne, que la CSP du site refuserait (story 42.4)
     out = out.replace(/<script src="(\.\/)?common\.js">/,
       '<script src="static.js"></script>\n<script src="common.js">');
+    // Sans JavaScript, les pages interactives sont vides : elles renvoient
+    // aux pages à lire (story 50.1).
+    out = out.replace(/(<main\b[^>]*>)/, `$1\n<noscript><p class="note">Cette page a besoin de JavaScript pour dessiner ses cartes et ses tableaux. Sans script, chaque édition et chaque col se lit sur sa page complète : <a href="${DOSSIER_LISIBLE}/index.html">toutes les éditions et tous les cols</a>.</p></noscript>`);
     // Pas d'en-têtes HTTP sur GitHub Pages : la CSP de l'application voyage
     // dans une balise <meta> (story 42.4, issue #566).
     out = withCspMeta(out, CSP);
@@ -468,7 +472,9 @@ function main() {
   </div>
   <h2 id="annees-titre">Une édition, une page</h2>
   ${friseAnnees}
-  <p class="annees-legende">Villes de départ et d'arrivée de toutes les éditions : <a href="archives.html">Archives</a>.</p>
+  <p class="annees-legende">Villes de départ et d'arrivée de toutes les éditions : <a href="archives.html">Archives</a>.
+    Chaque édition et chaque col a aussi sa page complète, à lire ou à imprimer, sans carte ni script :
+    <a href="partage/index.html">toutes les éditions et tous les cols</a>.</p>
   <p><a href="explorer.html">Explorer l'histoire du Tour</a> : premières fois, départements, villes-étapes,
     victoires par pays, toit du Tour, et les tracés reconstitués.</p>
   <section class="card" id="creer-ses-etapes" aria-labelledby="creer-titre">
@@ -495,7 +501,17 @@ function main() {
   // puis sitemap.xml : pages publiques lisibles sans paramètre, mini-sites
   // d'édition autonomes et pages de partage. Aucune requête réseau.
   const site = process.env.ETAPEFORGE_SITE_URL || SITE_URL;
-  const partages = pagesPartage({ editions: itineraries, cols: colsHistory.cols, site });
+  // Story 50.1 : chaque édition et chaque col a une vraie page, lisible
+  // sans JavaScript (pipeline/pagesLisibles.js), à l'adresse de son
+  // ancienne page de partage ; seules les anciennes adresses des fiches
+  // réunies restent des redirections.
+  const colsAvecPremier = require('../pipeline/toitDuTour').colsAvecPremiers(colsHistory);
+  const partages = [
+    ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), textes: recitsEtEdition(e.year), site })),
+    ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, site })),
+    pageIndex({ editions: itineraries, cols: colsAvecPremier.cols, site }),
+    ...pagesPartage({ editions: [], cols: colsHistory.cols, site }).filter((pg) => pg.ancienne),
+  ];
   for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));
   const racine = fs.readdirSync(DIST).filter((f) => PAGES_SITEMAP.includes(f) || /^tour-.+\.html$/.test(f)).sort();
   write('sitemap.xml', sitemapXml([...racine.map((f) => (f === 'index.html' ? '' : f)), ...cheminsSitemap(partages)], site));

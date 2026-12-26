@@ -408,6 +408,50 @@ const EF = {
     return `${delta >= 0 ? '+' : ''}${EF.dec(delta.toFixed(1))} %`;
   },
 
+  /**
+   * Site public : la vue interactive d'une édition ou d'un col mène, par un
+   * lien visible, à sa page complète lisible sans script (story 50.1) et,
+   * si `canonique`, la désigne comme adresse de référence
+   * (`<link rel="canonical">`). `chemin` : « partage/edition-1978.html ».
+   * Un chemin absent ou refusé retire le lien et l'adresse de référence
+   * que cette fonction avait posés (édition en erreur : rien de périmé).
+   * Sans effet en local, où ces pages n'existent pas. Rend le lien, ou null.
+   */
+  pageLisible(doc, chemin, apres, statique = typeof window !== 'undefined' && !!window.EF_STATIC, canonique = true) {
+    if (!statique) return null;
+    const ok = /^partage\/(edition-[0-9]{4}|col-[a-z0-9][a-z0-9-]{0,99})\.html$/.test(String(chemin));
+    let canon = doc.querySelector('link[rel="canonical"]');
+    let p = doc.getElementById('page-lisible-lien');
+    if (!ok) {
+      if (p) p.remove();
+      // L'adresse de référence d'origine de la page (story 50.3) revient.
+      if (canon && canon.getAttribute('data-origine') != null) canon.setAttribute('href', canon.getAttribute('data-origine'));
+      return null;
+    }
+    if (canonique) {
+      if (!canon) {
+        canon = doc.createElement('link');
+        canon.setAttribute('rel', 'canonical');
+        canon.setAttribute('data-origine', '');
+        doc.head.appendChild(canon);
+      } else if (canon.getAttribute('data-origine') == null) {
+        canon.setAttribute('data-origine', canon.getAttribute('href') || '');
+      }
+      canon.setAttribute('href', new URL(chemin, doc.baseURI).href);
+    }
+    if (!p) {
+      p = doc.createElement('p');
+      p.id = 'page-lisible-lien';
+      p.className = 'meta-line';
+      const a = doc.createElement('a');
+      a.textContent = 'Page complète à lire ou à imprimer';
+      p.appendChild(a);
+      if (apres) apres.after(p);
+    }
+    p.querySelector('a').setAttribute('href', chemin);
+    return p;
+  },
+
   // "2h34" / "45min" — durée d'une sortie (stage.elapsed_time_s), utilisée
   // par la carte "Statistiques de la sortie" de stage.js.
   formatDuration(totalSeconds) {

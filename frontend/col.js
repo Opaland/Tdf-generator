@@ -244,6 +244,8 @@ if (typeof document !== 'undefined') {
       `${EFCol.comptesText(col)} dans les étapes transcrites, ${Math.min(...ys) === Math.max(...ys) ? `en ${Math.min(...ys)}` : `de ${Math.min(...ys)} à ${Math.max(...ys)}`}.`;
     const autres = document.getElementById('col-autres-noms');
     autres.textContent = EFCol.autresNomsText(col);
+    // Page complète du col, lisible sans script (story 50.1).
+    EF.pageLisible(document, `partage/col-${col.id}.html`, document.getElementById('col-facts'));
     autres.hidden = !autres.textContent;
     document.getElementById('frise-summary').textContent = EFCol.summary(col, idx);
     EFCol.remplirHistoire(document, null);

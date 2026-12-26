@@ -131,7 +131,8 @@ test('partage : l’ancienne adresse mène à la fiche réunie et reste hors du 
   const pages = pagesPartage({ editions: [], cols: ep.colsIndex(ED, TABLE).cols, site: 'https://exemple.test/' });
   const ancienne = pages.find((p) => p.chemin.endsWith('col-observatoire.html'));
   assert.strictEqual(ancienne.ancienne, true);
-  assert.match(ancienne.html, /url=\.\.\/col\.html\?id=mont-ventoux"/);
+  // Story 50.1 : vers la page complète de la fiche réunie, lisible sans script.
+  assert.match(ancienne.html, /url=\.\.\/partage\/col-mont-ventoux\.html"/);
   assert.match(ancienne.html, /rel="canonical" href="https:\/\/exemple\.test\/[^"]*col-mont-ventoux\.html"/);
   assert.deepStrictEqual(cheminsSitemap(pages), pages.filter((p) => !p.chemin.endsWith('col-observatoire.html')).map((p) => p.chemin));
   assert.strictEqual(cheminsSitemap(pages).length, 2);
