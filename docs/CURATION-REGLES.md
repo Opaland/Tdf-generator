@@ -318,6 +318,13 @@ dans la même PR que son correctif.
     (497 m pour 417) et Noidant-Chatenoy (425 m pour un « 130 »
     impossible) avaient été notés « aucun lieu compatible » (audit
     Mireille).
+    **Avant une lecture payante, trier gratuitement** :
+    `audit-curation.js <année> --alti --seuil 40` liste les colonnes à
+    regarder sur l'image. Mesuré sur 1952 avant correction (26/12/2026) :
+    sur les 7 erreurs de cote connues, 5 portent sur un point placé ; à
+    100 m, aucune n'est signalée ; à 40 m, 3 sur 5, pour
+    35 signalements sur 514 points. Le seuil de 40 m ne sert qu'à choisir
+    quoi relire : il ne déplace ni ne retire aucun point.
 15. **Commune nouvelle : le village, pas la commune fusionnée.** Le centre
     de Salignac-Eyvigues tombait vers Eyvigues, 3,8 km du village de
     Salignac nommé par le profil (1987/12, aller-retour de 5 km) ;
