@@ -5354,7 +5354,6 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
     une base 1978 fabriquée, après les correctifs de la relecture ; la
     route coûte environ 84 ms sur 2 425 étapes.
-<<<<<<< HEAD
   - [ ] 41.11v Une couleur, un sens : types d'étape et catégories de col
     (issue #708). Mandat du 26/12/2026 ; décision prise : **une palette
     de types disjointe**, les catégories gardent la leur (du jaune au
@@ -5387,8 +5386,6 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     génériques reste proche de la catégorie 1 ; la palette finale n'a
     pas eu de second passage de relecture, ni de rendu sur de vraies
     tuiles.
-=======
->>>>>>> origin/main
     Même mandat, décision notée le 26/12 : les JSON du site qui portent
     les transcriptions (`itinerary-<année>`, `passages`, `cols-history`)
     **restent publiés** — les pages les lisent, la réserve est dans
