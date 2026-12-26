@@ -6088,7 +6088,7 @@ cochés sur 53.
   `npm test` verts. Curation de dépendance, sans code : pas d'agent de
   relecture dédié (règle 11). Restent 4 modérées en développement
   (`minimatch`, `qs` par Stryker), dont le correctif rétrograde Stryker.
-- [ ] 48.2 Identifiants d'URL stricts sur les routes qui les lisaient par
+- [x] 48.2 (PR #950) Identifiants d'URL stricts sur les routes qui les lisaient par
   `parseInt` ou `Number` (issue #949).
   14 routes lisaient `req.params.id` avec `parseInt` :
   `DELETE /api/stages/66%3Bdrop%20table` supprimait l'étape 66 (pas
@@ -6105,3 +6105,18 @@ cochés sur 53.
   (`routeId`, déjà strict) et les routes Claude (`idDe`, 400). Revue de sécurité de la même session : rien
   d'exploitable sur 162 points d'injection et 31 routes d'écriture ; six
   autres durcissements listés dans l'issue, non traités.
+- [ ] 48.3 Formatage des nombres : seconde garde contre une chaîne en
+  colonne numérique (issue #949, deuxième durcissement de la revue).
+  `EF.dec`, `frDec` (serveur et mini-sites) et `fmt` (`tourmap.js`)
+  rendaient telle quelle une valeur non numérique, et leur sortie va
+  brute dans du HTML ; seule la garde de type de l'import de sauvegarde
+  l'empêchait d'entrer en base. Critères : un nombre garde sa forme
+  exacte ; tout autre texte ressort échappé ; les deux altitudes
+  interpolées brutes dans le roadbook (`p.ele`, `c.summit_ele_m`) sont
+  échappées ; test avec une chaîne écrite directement en base
+  (distances de l'étape, tous les nombres d'une côte) : absente du HTML
+  du roadbook et du mini-site ; test échouant sans le correctif. Limite
+  écrite : les colonnes numériques interpolées sans passer par ces
+  fonctions côté interface (`total_ascent_m`, `summit_ele_m` dans
+  `stage.js`, `cols.js`, `archives.js`, `tourmap.js`) restent tenues par
+  la seule garde d'import.
