@@ -366,6 +366,8 @@ if (typeof document !== 'undefined') {
     document.title = `Tour de France ${p.year} — parcours village par village — ÉtapeForge`;
     document.getElementById('edition-resume').textContent = EFEdition.resumeText(p);
     document.getElementById('edition-voisines').innerHTML = EFEdition.voisinesHtml(p);
+    // Page complète de l'édition, lisible sans script (story 50.1).
+    EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'));
     document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes);
   }
 

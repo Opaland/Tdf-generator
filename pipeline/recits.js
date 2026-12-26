@@ -342,7 +342,7 @@ function readNarratives(file = NARRATIVES_FILE) {
 /** Récits lus pour l'affichage, gardés tant que le fichier ne change pas
  * (taille et date de modification) : le build du site appelait
  * `currentNarrative` une fois par étape et relisait 2,1 Mo à chaque fois
- * (story 49.9 : 12 s sur 20). Lecture seule — une écriture passe par
+ * (story 50.2 : 12 s sur 20). Lecture seule — une écriture passe par
  * `readNarratives`, qui relit toujours le fichier. */
 let narrativesCache = null;
 function narrativesLues(file = NARRATIVES_FILE) {

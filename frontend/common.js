@@ -401,6 +401,36 @@ const EF = {
     return `${delta >= 0 ? '+' : ''}${EF.dec(delta.toFixed(1))} %`;
   },
 
+  /**
+   * Site public : la vue interactive d'une édition ou d'un col désigne sa
+   * page complète, lisible sans script (story 50.1), comme adresse de
+   * référence (`<link rel="canonical">`) et y mène par un lien visible.
+   * `chemin` : « partage/edition-1978.html ». Sans effet en local, où ces
+   * pages n'existent pas. Rend le lien créé ou mis à jour, ou null.
+   */
+  pageLisible(doc, chemin, apres, statique = typeof window !== 'undefined' && !!window.EF_STATIC) {
+    if (!statique || !/^partage\/(edition-[0-9]{4}|col-[a-z0-9][a-z0-9-]{0,99})\.html$/.test(String(chemin))) return null;
+    let canon = doc.querySelector('link[rel="canonical"]');
+    if (!canon) {
+      canon = doc.createElement('link');
+      canon.setAttribute('rel', 'canonical');
+      doc.head.appendChild(canon);
+    }
+    canon.setAttribute('href', new URL(chemin, doc.baseURI).href);
+    let p = doc.getElementById('page-lisible-lien');
+    if (!p) {
+      p = doc.createElement('p');
+      p.id = 'page-lisible-lien';
+      p.className = 'meta-line';
+      const a = doc.createElement('a');
+      a.textContent = 'Page complète à lire ou à imprimer';
+      p.appendChild(a);
+      if (apres) apres.after(p);
+    }
+    p.querySelector('a').setAttribute('href', chemin);
+    return p;
+  },
+
   // "2h34" / "45min" — durée d'une sortie (stage.elapsed_time_s), utilisée
   // par la carte "Statistiques de la sortie" de stage.js.
   formatDuration(totalSeconds) {

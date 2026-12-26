@@ -475,7 +475,7 @@ test('stageFacts : un profil qui ne couvre qu\'une partie de l\'étape n\'a pas 
   assert.ok(recits.stageFacts(1976, '18a'));
 });
 
-test('narrativesLues : une lecture tant que le fichier ne change pas, relu dès qu\'il change (story 49.9)', () => {
+test('narrativesLues : une lecture tant que le fichier ne change pas, relu dès qu\'il change (story 50.2)', () => {
   const file = path.join(os.tmpdir(), `etapeforge-recits-cache-${process.pid}.json`);
   const ecrire = (texte) => fs.writeFileSync(file, JSON.stringify({ narratives: { 1978: { 14: { text: texte } } } }));
   try {
