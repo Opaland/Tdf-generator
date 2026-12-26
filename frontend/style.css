@@ -415,6 +415,29 @@ table.stats.carnet td:nth-child(2), table.stats.carnet td:nth-child(3), table.st
    en nth-child, à retoucher à chaque colonne ajoutée). .txt : texte, à gauche. */
 table.stats.aligne .num { text-align: right; }
 table.stats.aligne .txt { text-align: left; }
+/* Tableaux sur mobile (issue #935) : un en-tête long (« Altitude imprimée »)
+   imposait sa largeur à une colonne de quatre chiffres, et la colonne du tri
+   sortait de l'écran. En-têtes repliés, marges resserrées ; un tableau resté
+   plus large que l'écran garde sa première colonne en vue au défilement. */
+@media (max-width: 640px) {
+  table.stats { font-size: 0.85em; }
+  table.stats th { white-space: normal; vertical-align: bottom; }
+  table.stats th, table.stats td { padding: 6px 5px; }
+  /* Un nombre et son unité, un lien d'étape : jamais coupés en deux. */
+  table.stats:not(.aligne) td:not(:first-child),
+  #col-passages td:nth-child(2) a, #col-passages td:nth-child(4) { white-space: nowrap; }
+  table.stats td .meta-line { display: block; white-space: normal; }
+  table.stats th:first-child, table.stats td:first-child { position: sticky; left: 0; z-index: 1; }
+  /* Cache la marge de la carte, où le contenu qui défile réapparaîtrait à
+     gauche de la colonne figée. */
+  table.stats th:first-child::before, table.stats td:first-child::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 100%;
+    width: var(--space-4); background: var(--carte);
+  }
+  table.stats td:first-child { background: var(--carte); }
+  table.stats tr:hover td:first-child { background: var(--ligne-survol); }
+  table.stats tfoot td:first-child { background: var(--ligne-total); }
+}
 /* Passé chez moi ? (issue #696) : un bloc par lieu, sans tableau à défiler. */
 .passage-lieu { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg); padding: 10px 14px; margin: 10px 0; }
 .passage-lieu h3 { margin: 0 0 2px; font-size: 1.05em; }
