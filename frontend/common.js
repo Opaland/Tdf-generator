@@ -648,8 +648,11 @@ const EF = {
   fitNav(header) {
     const nav = header && header.querySelector('nav');
     if (!nav) return;
-    header.classList.remove('nav-compact');
-    const trop = nav.scrollWidth > nav.clientWidth + 1 || header.scrollWidth > header.clientWidth + 1;
+    header.classList.remove('nav-compact', 'recherche-courte');
+    const deborde = () => nav.scrollWidth > nav.clientWidth + 1 || header.scrollWidth > header.clientWidth + 1;
+    // D'abord la loupe seule (issue #778) ; le menu ☰ en dernier recours.
+    if (deborde()) header.classList.add('recherche-courte');
+    const trop = deborde();
     // Sous 720 px, la nav reste un menu (media query) : ne jamais y fermer
     // un menu ouvert (relecture adverse : la barre d'adresse mobile, qui
     // déclenche un resize, refermait le menu tout seul).

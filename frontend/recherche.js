@@ -12,7 +12,8 @@ const EFRecherche = {
   /** Texte comparable : sans accents, casse ni ponctuation ; « St » se lit
    * « Saint », « Ste » « Sainte ». */
   norme(s) {
-    return String(s == null ? '' : s).replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').normalize('NFD')
+    return String(s == null ? '' : s).replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').replace(/ø/gi, 'o').replace(/ł/gi, 'l')
+      .replace(/đ/gi, 'd').replace(/ß/g, 'ss').normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
       .split(' ').map((m) => (m === 'st' ? 'saint' : m === 'ste' ? 'sainte' : m)).join(' ');
   },
@@ -30,11 +31,13 @@ const EFRecherche = {
       const [y, e] = String(cle).split('/');
       out.push({ groupe: 'etapes', n: N(`${y} etape ${e} ${nom}`), label: nom, detail: `${y}, étape ${e}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0 });
     }
-    for (const [id, nom, dep, accueils] of index.villes || []) {
-      out.push({ groupe: 'villes', n: N(nom), label: dep ? `${nom} (${dep})` : nom, detail: pl(accueils, 'accueil', 'accueils'), href: `/villes.html?id=${encodeURIComponent(id)}`, poids: accueils });
+    // `autres` : texte cherché en plus du nom (anciens noms, graphies).
+    for (const [id, nom, dep, accueils, noms] of index.villes || []) {
+      // Aucune venue du Tour masculin : la ville n'a reçu que le Tour Femmes.
+      out.push({ groupe: 'villes', n: N(nom), autres: (noms || []).map(N), label: dep ? `${nom} (${dep})` : nom, detail: accueils > 0 ? pl(accueils, 'accueil', 'accueils') : 'au Tour Femmes seulement', href: `/villes.html?id=${encodeURIComponent(id)}`, poids: accueils });
     }
-    for (const [id, nom, type, passages] of index.cols || []) {
-      out.push({ groupe: 'cols', n: N(nom), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages });
+    for (const [id, nom, type, passages, noms] of index.cols || []) {
+      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages });
     }
     for (const [nom, passages] of index.lieux || []) {
       out.push({ groupe: 'lieux', n: N(nom), label: nom, detail: pl(passages, 'passage', 'passages'), href: `/passages.html?q=${encodeURIComponent(nom)}`, poids: passages });
@@ -58,11 +61,11 @@ const EFRecherche = {
     const q = EFRecherche.norme(saisie);
     if (q.length < 2) return [];
     const mots = q.split(' ').map((m) => ` ${m}`);
-    const rang = (e) => (e.n === q ? 0 : e.n.startsWith(q) ? 1 : 2);
+    const rang = (e) => (e.n === q || (e.autres || []).includes(q) ? 0 : e.n.startsWith(q) ? 1 : 2);
+    const contient = (n) => { const t = ` ${n}`; return mots.every((m) => t.includes(m)); };
     const par = new Map();
     for (const e of entrees) {
-      const t = ` ${e.n}`;
-      if (!mots.every((m) => t.includes(m))) continue;
+      if (!contient(e.n) && !(e.autres || []).some(contient)) continue;
       if (!par.has(e.groupe)) par.set(e.groupe, []);
       par.get(e.groupe).push(e);
     }
@@ -84,7 +87,8 @@ const EFRecherche = {
     if (!groupes.length) {
       return EFRecherche.norme(saisie).length < 2
         ? '<p class="meta-line">Une édition, une ville, un col, un village : deux lettres au moins.</p>'
-        : `<p class="meta-line">Rien pour « ${esc(String(saisie).trim())} ».</p>`;
+        : `<p class="meta-line">Rien pour « ${esc(String(saisie).trim())} ».${/^\s*(19|20)\d{2}\s*$/.test(saisie)
+          ? ' Cette année n’est pas transcrite ville par ville : voir les <a href="/archives.html">Archives depuis 1903</a>.' : ''}</p>`;
     }
     return groupes.map((g) => {
       const reste = g.total - g.items.length;
@@ -107,6 +111,14 @@ if (typeof document !== 'undefined') {
   window.EFRecherche = EFRecherche;
   let dialogue = null;
   let entrees = null;
+  let erreur = null;
+  let rendre = () => {};
+  /** Lit l'index ; un échec s'affiche et se retente à la réouverture. */
+  const charger = () => {
+    erreur = null;
+    rendre();
+    EF.api('/api/recherche').then((index) => { entrees = EFRecherche.entrees(index); }, (err) => { erreur = err; }).then(() => rendre());
+  };
 
   /** Ouvre le champ ; `bouton` reprend le focus à la fermeture. */
   EFRecherche.ouvrir = (bouton) => {
@@ -129,7 +141,8 @@ if (typeof document !== 'undefined') {
       const champ = dialogue.querySelector('#recherche-q');
       const zone = dialogue.querySelector('#recherche-resultats');
       const annonce = dialogue.querySelector('#recherche-annonce');
-      const rendre = () => {
+      rendre = () => {
+        if (erreur) { zone.innerHTML = `<p class="error">Index de recherche indisponible : ${EF.esc(erreur.message)}. Fermez puis rouvrez la recherche pour réessayer.</p>`; return; }
         if (!entrees) { zone.innerHTML = '<p class="meta-line">Chargement de l’index…</p>'; return; }
         const g = EFRecherche.chercher(entrees, champ.value);
         zone.innerHTML = EFRecherche.resultatsHtml(g, champ.value, EF.esc);
@@ -143,12 +156,15 @@ if (typeof document !== 'undefined') {
         if (premier) window.location.href = premier.getAttribute('href');
       });
       // Clic sur le fond : fermer.
-      dialogue.addEventListener('click', (ev) => { if (ev.target === dialogue) dialogue.close(); });
+      // (hors du cadre seulement — la marge intérieure est aussi « dialogue »).
+      dialogue.addEventListener('click', (ev) => {
+        const r = dialogue.getBoundingClientRect();
+        const dehors = ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+        if (ev.target === dialogue && dehors) dialogue.close();
+      });
       dialogue.addEventListener('close', () => { if (dialogue.dataset.retour) document.getElementById(dialogue.dataset.retour)?.focus(); });
-      rendre();
-      EF.api('/api/recherche').then((index) => { entrees = EFRecherche.entrees(index); rendre(); })
-        .catch((err) => { zone.innerHTML = `<p class="error">Index de recherche indisponible : ${EF.esc(err.message)}</p>`; });
-    }
+      charger();
+    } else if (erreur) charger();
     dialogue.dataset.retour = (bouton && bouton.id) || '';
     if (!dialogue.open) dialogue.showModal();
     dialogue.querySelector('#recherche-q').select();

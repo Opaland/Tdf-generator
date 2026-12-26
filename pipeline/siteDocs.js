@@ -74,7 +74,7 @@ const FICHIERS = [
   {
     nom: 'recherche.json', motif: /^recherche\.json$/,
     role: 'Index de la recherche unique de l’en-tête : éditions transcrites, étapes, villes-étapes, cols et côtes, lieux traversés, tirés des autres fichiers.',
-    champs: '`{ compte: { editions, etapes, villes, cols, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils], …], cols: [[id, nom, type, passages], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `cols` : identifiants de `cols-history.json` ; `lieux` : noms des villes et lieux-dits de `passages.json`, un par nom, passages des homonymes additionnés.',
+    champs: '`{ compte: { editions, etapes, villes, cols, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms]], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',
     cles: { racine: ['compte', 'editions', 'etapes', 'villes', 'cols', 'lieux'] },
   },
   {

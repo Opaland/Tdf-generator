@@ -588,6 +588,34 @@ async function main() {
       else console.log(`✔ recherche unique à ${largeur} px : à la demande, clavier, axe`);
       await ctx.close();
     }
+
+    // Index en panne une fois : le message reste à la frappe, et rouvrir
+    // la recherche relit l'index (relecture adverse de la story 44.13).
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      let pannes = 1;
+      await page.route('**/*', (route) => {
+        const u = route.request().url();
+        if (!u.startsWith(BASE)) return route.abort();
+        if (u.endsWith('/api/recherche') && pannes-- > 0) return route.abort();
+        return route.continue();
+      });
+      const errs = [];
+      await page.goto(`${BASE}/col.html`, { waitUntil: 'load' });
+      await page.click('#nav-recherche');
+      await page.waitForSelector('#recherche-resultats .error');
+      await page.keyboard.type('pau');
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      if (!(await page.evaluate(() => !!document.querySelector('#recherche-resultats .error')))) errs.push('le message d’erreur disparaît à la frappe');
+      await page.keyboard.press('Escape');
+      await page.click('#nav-recherche');
+      await page.waitForFunction(() => document.querySelectorAll('#recherche-resultats a').length > 0, null, { timeout: 5000 }).catch(() => errs.push('rouvrir ne relit pas l’index'));
+      /* eslint-enable no-undef */
+      if (errs.length) failures.push(`recherche unique, index en panne\n    ${errs.join('\n    ')}`);
+      else console.log('✔ recherche unique : index en panne puis relu à la réouverture');
+      await ctx.close();
+    }
   } finally {
     if (browser) await browser.close();
     server.kill();

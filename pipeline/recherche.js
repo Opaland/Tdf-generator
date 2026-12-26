@@ -16,13 +16,20 @@ function rechercheIndex() {
   const p = passagesIndex();
   const etapes = Object.entries(p.stage_names).map(([cle, nom]) => [cle, nom]);
   const v = villesEtapes();
-  const villes = (v ? v.villes : []).map((x) => [x.id, x.nom, x.dep || '', x.accueils]);
-  const cols = colsIndex().cols.map((c) => [c.id, c.name, c.kind, c.passages.length]);
+  // Autres noms sous lesquels la fiche se cherche déjà (villes.html,
+  // col.html) : anciens noms, graphies étrangères, libellés des passages.
+  const autres = (nom, liste) => [...new Set(liste.filter((n) => n && n !== nom))];
+  const villes = (v ? v.villes : []).map((x) => [x.id, x.nom, x.dep || '', x.accueils, autres(x.nom, x.noms || [])]);
+  const cols = colsIndex().cols.map((c) => [c.id, c.name, c.kind, c.passages.length,
+    autres(c.name, [...(c.autres_noms || []), ...c.passages.map((q) => q.label)])]);
+  const nomsDeCol = new Set(cols.flatMap((c) => [c[1], ...c[4]]));
   // Un nom de lieu mène à « Chez moi », qui montre tous ses homonymes : un
   // seul résultat par nom, passages additionnés.
   const parNom = new Map();
   for (const [nom, , , type, passages] of p.places) {
-    if (TYPES_COL.has(type)) continue;
+    // Un col ou une côte a sa fiche ; celui qu'aucune fiche ne nomme
+    // ainsi reste trouvable comme lieu (relecture adverse : 96 noms perdus).
+    if (TYPES_COL.has(type) && nomsDeCol.has(nom)) continue;
     parNom.set(nom, (parNom.get(nom) || 0) + passages.length);
   }
   const lieux = [...parNom].sort((a, b) => a[0].localeCompare(b[0], 'fr'));

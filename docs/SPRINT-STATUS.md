@@ -5668,6 +5668,21 @@ Sprint 44-C, cartes et réutilisation :
   - clavier : Échap ferme et rend le focus au bouton, Entrée ouvre le
     premier résultat ; axe sans violation, champ ouvert ;
   - le fichier est décrit dans `SCHEMA.md` et `llms.txt`.
+  Fait : `pipeline/recherche.js`, `frontend/recherche.js`, bouton dans
+  `EF.initChrome`. Index réel : 76 éditions, 1 653 étapes, 812 villes,
+  2 189 cols, 12 158 lieux ; 445 Ko, 127 Ko compressé, lu au clic.
+  Relecture adverse : 16 822 liens contrôlés, aucun vers une entité
+  absente. Corrigé après elle : la nav publique passait en menu à
+  721 px (la loupe seule quand le libellé ne tient pas) ; les autres
+  noms des cols et des villes et 96 noms de cols de `passages.json`
+  ne donnaient rien ; l'index en panne laissait « Chargement… » pour
+  toujours ; « 0 accueil » pour les 22 villes du seul Tour Femmes ; un
+  clic dans la marge du cadre le fermait ; ø, ł, ß. Limites écrites :
+  en local, avec les deux outils et le badge hors-ligne, l'en-tête
+  passe en menu jusqu'à 1 160 px environ (1 076 avant) ; « alpe
+  dhuez » sans apostrophe ne trouve rien ; deux cols homonymes ont le
+  même libellé ; une année non transcrite renvoie aux Archives sans
+  résultat propre ; pas de budget de taille testé sur l'index.
 - [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
   (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :
   - chaque barre du graphique « Distance totale » dont la somme des
