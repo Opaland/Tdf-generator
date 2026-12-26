@@ -5807,7 +5807,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   de Dôme, Mûr-de-Bretagne en cinq fiches) — story 46.6 ; les faits des
   récits de col, qui ne lisent que les passages.
 
-- [ ] 46.6 Une fiche de col par lieu (issue #921 : Pla d'Adet, Puy de
+- [x] 46.6 Une fiche de col par lieu (issue #921, PR #931 : Pla d'Adet, Puy de
   Dôme, Mûr-de-Bretagne… scindés par leur libellé). Conception retenue :
   une table d'alias (`pipeline/data/cols_alias.json`), pas un regroupement
   par la seule position — la Cime de la Bonette et le col de Restefond, la
@@ -5847,6 +5847,42 @@ cette demande, chacune dans sa PR, donc réversibles.
   d'écran) et en légende ; cibles de 44 px ; les sept tuiles « Explorer
   aussi », doublon de la page Explorer, laissent la place à un lien ;
   test sur le HTML généré (`test/accueilPublic.test.js`).
+
+## Epic 47 — Design : lisibilité, puis direction visuelle (26/12/2026)
+
+Demande de Cédric du 26/12/2026 : un audit design et UI/UX, et la
+proposition d'un meilleur design system et d'une meilleure direction
+artistique. Audit mené sur le site construit depuis `main`, 11 pages à
+1 280 et 375 px (Playwright, mesures calculées). Deux familles de
+constats : des défauts objectifs (mesure de lecture, hiérarchie, liens,
+champs, tableaux mobiles), corrigés sans décision de goût ; et une
+direction visuelle (« Carnet de route » : titres en serif système, bleu
+nuit, jaune rationné, thème sombre), qui rejoint l'issue #707 et reste
+**la décision de Cédric**, à prendre sur une page pilote avec captures.
+Mesures de départ : 24 tailles de police distinctes, 4 seuils mobiles
+(600, 640, 700, 720 px), environ 56 couleurs en dur dans les scripts,
+aucun thème sombre.
+
+- [ ] 47.1 Lisibilité de base (issue #928). Critères : aucun paragraphe
+  de `main` plus large que 72 fois la largeur du « 0 » de sa police sur
+  les pages publiques (contrôle e2e) ; `line-height` calculé ≥ 1,5 sur
+  ces paragraphes (e2e) ; taille calculée `h1` > `h2` > `h3` (e2e) ; règle
+  `a {}` avec un jeton `--lien` à au moins 4,5:1 sur `--fond`, `--carte`
+  et les fonds d'encart (`test/contrast.test.js`) ; champs de saisie et
+  listes déroulantes : au moins 44 px de haut, police d'au moins 16 px,
+  bord `--bord-fort` à au moins 3:1 sur `--fond` et `--carte` (test et
+  e2e) ; captures avant/après à 1 280 et 375 px. Hors story : tableaux
+  mobiles, fiche d'identité des cols, jetons de taille en `rem`,
+  direction visuelle (#707), thème sombre.
+
+- [ ] 47.2 Tableaux sur mobile : une seule règle (à ouvrir). Aucun
+  tableau public plus large que son conteneur à 375 px ; ligne d'étape
+  cliquable et nommée.
+
+- [ ] 47.3 Direction visuelle « Carnet de route » sur une page pilote
+  (issue #707) — **en attente de décision de Cédric** sur captures
+  avant/après : serif des titres, bleu nuit à la place du noir, jaune
+  réservé à trois usages, thème sombre.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
