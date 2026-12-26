@@ -6429,6 +6429,14 @@ n'exécute pas ces scripts.
   PR avec annulation, jamais sur `main` ; `test/docChiffres.test.js`
   compte toujours les mêmes checks requis.
 
+- [ ] 50.6 Cols homonymes distingués. Limite écrite de 50.1 : 49 titres
+  de page identiques entre fiches de même nom (trois « Col de l'Ange »),
+  que le sommaire ne distinguait pas. Critères : une fiche dont le nom
+  est porté par une autre dit ses années dans son titre (« Col de l'Ange
+  (1955–1970) ») ; chaque ligne du sommaire dit les années des venues ;
+  un nom unique garde son titre ; test sur les données réelles : au plus
+  5 titres encore identiques (homonymes venus les mêmes années).
+
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub
   Actions (audit d'architecture, A2) : les versionner, les publier en
