@@ -8,10 +8,10 @@ const EFPremieres = {
   dateFr: (d) => String(d || '').split('-').reverse().join('/'),
 
   entreeHtml(e) {
-    const liens = (e.liens || []).map((l) => `<a href="${EF.esc(l.href)}">${EF.esc(l.libelle)}</a>`).join(' · ');
+    const liens = (e.liens || []).map((l) => `<a href="${EF.href(l.href)}">${EF.esc(l.libelle)}</a>`).join(' · ');
     return `<li class="frise-entree" id="${EF.esc(e.id)}"><span class="frise-annee">${EF.esc(String(e.annee))}</span>`
       + `<div class="frise-corps"><h2 class="frise-titre">${EF.esc(e.titre)}</h2><p>${EF.esc(e.texte)}</p>`
-      + `<p class="meta-line">${liens ? `${liens} · ` : ''}<a href="${EF.esc(e.source)}">source</a> (lue le ${EF.esc(EFPremieres.dateFr(e.lu))})</p></div></li>`;
+      + `<p class="meta-line">${liens ? `${liens} · ` : ''}<a href="${EF.href(e.source)}">source</a> (lue le ${EF.esc(EFPremieres.dateFr(e.lu))})</p></div></li>`;
   },
 
   html(d) {

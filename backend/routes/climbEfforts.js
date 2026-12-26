@@ -4,6 +4,7 @@
 // terminées comptent (même marqueur que GET /api/traces/summary).
 
 const { getDb } = require('../db');
+const { nombresSurs } = require('../../pipeline/generate');
 const { wrap } = require('../apiHelpers');
 const { climbEfforts } = require('../../pipeline/climbEfforts');
 
@@ -16,7 +17,7 @@ module.exports = function register(app) {
     ).all().map((t) => ({ ...t, date: t.date != null && /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : null }));
     const ids = new Set(traces.map((t) => t.id));
     const climbsByStage = new Map();
-    for (const c of db.prepare('SELECT stage_id, name, category, start_km, end_km, summit_ele_m FROM climbs ORDER BY stage_id, start_km').all()) {
+    for (const c of nombresSurs(db, 'climbs', db.prepare('SELECT stage_id, name, category, start_km, end_km, summit_ele_m FROM climbs ORDER BY stage_id, start_km').all())) {
       if (!ids.has(c.stage_id)) continue;
       if (!climbsByStage.has(c.stage_id)) climbsByStage.set(c.stage_id, []);
       climbsByStage.get(c.stage_id).push(c);

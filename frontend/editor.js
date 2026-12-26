@@ -412,7 +412,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const lng = normalizeLon(e.latlng.lng);
     let label = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
     try {
-      const r = await EF.api(`/api/reverse?lat=${lat}&lon=${lng}`);
+      // toFixed : jamais de notation exponentielle, que la route refuse.
+      const r = await EF.api(`/api/reverse?lat=${lat.toFixed(6)}&lon=${lng.toFixed(6)}`);
       if (r && r.label) label = r.label;
     } catch { /* libellé par défaut */ }
     waypoints.push({ label, kind: waypoints.length === 0 ? 'start' : 'via', lat, lon: lng });
@@ -485,6 +486,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const editId = EF.qs('id');
   if (editId) {
     try {
+      if (!/^\d{1,16}$/.test(editId)) throw new Error('Étape introuvable');
       await loadForEdit(parseInt(editId, 10));
     } catch (err) {
       document.getElementById('gen-msg').textContent = 'Erreur de chargement : ' + err.message;

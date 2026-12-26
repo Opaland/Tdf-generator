@@ -5,7 +5,7 @@
 // le même ordre par server.js.
 
 const { getDb } = require('../db');
-const { nombresSurs } = require('../../pipeline/generate');
+const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { ID_URL_RE } = require('../apiHelpers');
 
 module.exports = function register(app) {
@@ -26,7 +26,7 @@ module.exports = function register(app) {
       .all()
       .map((c) => {
         nombresSurs(db, 'climbs', c); // le catalogue va dans du HTML (issue #949)
-        for (const k of ['edition_year', 'edition_id']) if (c[k] != null && typeof c[k] !== 'number') c[k] = null;
+        aliasSurs(c, ['edition_year', 'edition_id']);
         // simulated : reprend le même drapeau offline posé à la génération
         // (pipeline/generate.js, stages.checks JSON) plutôt qu'un nouveau
         // JOIN sur tracks — un profil de montée généré par le simulateur peut

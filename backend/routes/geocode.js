@@ -13,9 +13,14 @@ module.exports = function register(app) {
     res.json(await geocodeSuggest(String(req.query.q || '')));
   }));
   app.get('/api/reverse', wrap(async (req, res) => {
-    const lat = parseFloat(req.query.lat);
-    const lon = parseFloat(req.query.lon);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return res.status(400).json({ error: 'lat/lon requis' });
+    // Forme décimale stricte : `parseFloat` lisait « 43abc » comme 43
+    // (issue #953).
+    const NOMBRE = /^-?\d{1,3}(\.\d+)?$/;
+    if (typeof req.query.lat !== 'string' || typeof req.query.lon !== 'string' || !NOMBRE.test(req.query.lat) || !NOMBRE.test(req.query.lon)) {
+      return res.status(400).json({ error: 'lat/lon requis' });
+    }
+    const lat = Number(req.query.lat);
+    const lon = Number(req.query.lon);
     res.json(await reverseGeocode(lat, lon));
   }));
 };

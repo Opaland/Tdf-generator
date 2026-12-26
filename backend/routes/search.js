@@ -4,6 +4,7 @@
 // pipeline/placeSearch.js ; ici, résolution du lieu et lecture de la base.
 
 const { getDb } = require('../db');
+const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { wrap, httpError } = require('../apiHelpers');
 const { geocode, communeCandidates, normName } = require('../../pipeline/geocode');
 const { searchNear, stageLabels } = require('../../pipeline/placeSearch');
@@ -36,6 +37,7 @@ function readDbStages(db) {
      FROM stages s JOIN editions e ON e.id = s.edition_id JOIN tracks t ON t.stage_id = s.id
      WHERE e.year IS NOT NULL AND e.is_custom = 0 AND s.state = 'done' AND t.router != 'trace'`
   ).all().map((r) => {
+    aliasSurs(nombresSurs(db, 'stages', r), ['year']);
     let coords = [];
     try { coords = JSON.parse(r.geojson).geometry.coordinates || []; } catch { /* tracé illisible : ignoré */ }
     return { year: r.year, category: r.category, stageOrder: r.stage_order, stage: labelOf.get(r.id), stageId: r.id, name: r.name, date: r.date,
@@ -47,7 +49,7 @@ function readDbStages(db) {
      FROM stages s JOIN editions e ON e.id = s.edition_id JOIN waypoints w ON w.stage_id = s.id
      WHERE e.year IS NOT NULL AND e.is_custom = 0 AND w.lat IS NOT NULL AND w.lon IS NOT NULL
      ORDER BY s.id, w.idx`
-  ).all();
+  ).all().map((r) => aliasSurs(nombresSurs(db, 'stages', r), ['year', 'lat', 'lon']));
   const byStage = new Map();
   for (const r of wps) {
     if (trackedIds.has(r.id)) continue;
@@ -122,3 +124,5 @@ module.exports = function register(app) {
     res.json({ place, radiusKm, results, coverage });
   }));
 };
+
+module.exports.readDbStages = readDbStages;

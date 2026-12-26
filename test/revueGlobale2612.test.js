@@ -201,3 +201,87 @@ test('profil SVG : distance et dénivelé du titre échappés au point d’inser
   const sain = P.renderProfileSVG({ profile, climbs: [], waypoints: [], stage: { generated_distance_km: 122.2, total_ascent_m: 3026 } }, { width: 800, height: 240 });
   assert.ok(sain.includes('122,2 km — D+ 3026 m'), 'un nombre garde sa forme');
 });
+
+// ---------------------------------------------------------------- story 48.4 (issue #953)
+test('catégorie de côte inconnue : couleur de repli, jamais une valeur héritée', () => {
+  const P = require('../frontend/profile.js');
+  for (const piege of ['constructor', 'toString', '__proto__', 'hasOwnProperty', null, undefined, 4, {}]) {
+    assert.deepStrictEqual(P.catStyle(piege), { color: '#707070', text: '#fff' }, String(piege));
+  }
+  assert.deepStrictEqual(P.catStyle('HC'), { color: P.CAT_COLORS.HC, text: P.CAT_TEXT.HC });
+  assert.deepStrictEqual(P.catStyle('4'), { color: P.CAT_COLORS['4'], text: P.CAT_TEXT['4'] });
+  // Le catalogue passe par la même fonction, plus par la table.
+  const cols = fs.readFileSync(path.join(__dirname, '../frontend/cols.js'), 'utf8');
+  // La ligne du catalogue, exécutée telle qu'écrite.
+  const EF = require('../frontend/common.js');
+  const rowHtml = new Function('EF', 'EFProfile', `${cols.match(/function rowHtml\(c, i\) \{[\s\S]*?\n\}/)[0]}; return rowHtml;`)(EF, P);
+  const ligne = rowHtml({ name: 'Col', category: 'constructor', summit_ele_m: HOSTILE, stage_id: 1, stage_name: 'E' }, 0);
+  assert.ok(!ligne.includes('<img') && ligne.includes('&lt;img src=x'), 'altitude échappée');
+  assert.ok(ligne.includes('style="background:#707070;color:#fff"'), ligne);
+  assert.ok(!/CAT_(COLORS|TEXT)\[/.test(cols), 'cols.js ne lit plus la table par clé');
+});
+
+test('EF.href : http(s) ou relatif, tout autre schéma donne « # »', () => {
+  const EF = require('../frontend/common.js');
+  for (const u of ['javascript:alert(1)', ' JaVaScRiPt:alert(1)', 'data:text/html,<b>', 'vbscript:x', 'file:///etc/passwd', 'java\tscript:alert(1)']) {
+    assert.strictEqual(EF.href(u), '#', u);
+  }
+  assert.strictEqual(EF.href('https://fr.wikipedia.org/wiki/Tour?a=1&b="2"'), 'https://fr.wikipedia.org/wiki/Tour?a=1&amp;b=&quot;2&quot;');
+  assert.strictEqual(EF.href('http://exemple.fr/'), 'http://exemple.fr/');
+  for (const u of ['etape.html?annee=1975&e=3', '/col.html?id=galibier', 'col.html#a:b', '?a=b:c', '']) {
+    assert.strictEqual(EF.href(u), EF.esc(u), u);
+  }
+  assert.strictEqual(EF.href(null), '');
+  // Les pages qui posent un href de curation passent par EF.href.
+  for (const [f, n] of [['premieres.js', 2], ['victoires.js', 1], ['villes.js', 1]]) {
+    const src = fs.readFileSync(path.join(__dirname, '../frontend', f), 'utf8');
+    assert.ok(src.split('EF.href(').length - 1 >= n, f);
+  }
+});
+
+test('/api/reverse : une coordonnée qui n’est pas un nombre décimal entier est refusée en 400', async () => {
+  for (const q of ['lat=43abc&lon=0.1', 'lat=43&lon=0.1e2', 'lat=43&lon=', 'lat=43&lat=44&lon=1', 'lat=%2043&lon=1', 'lat=0x10&lon=1', 'lat=43.&lon=1']) {
+    const r = await fetch(`${base}/api/reverse?${q}`);
+    assert.strictEqual(r.status, 400, q);
+  }
+});
+
+test('fiche et éditeur : un ?id= qui n’est pas fait de chiffres ne part pas dans un chemin d’API', () => {
+  const stage = fs.readFileSync(path.join(__dirname, '../frontend/stage.js'), 'utf8');
+  const m = stage.match(/const stageId = (.+);/);
+  const lire = (q) => new Function('EF', `return ${m[1]};`)({ qs: () => q });
+  assert.strictEqual(lire('12'), '12');
+  for (const piege of ['12/../../editions/3', '12?x=1', '12#a', '..', '1e3', ' 12']) assert.strictEqual(lire(piege), '0', String(piege));
+  for (const vide of [null, '']) assert.strictEqual(lire(vide), '', String(vide));
+  const editor = fs.readFileSync(path.join(__dirname, '../frontend/editor.js'), 'utf8');
+  assert.match(editor, /if \(!\/\^\\d\{1,16\}\$\/\.test\(editId\)\) throw new Error\('Étape introuvable'\);\s+await loadForEdit\(/);
+  assert.match(editor, /\/api\/reverse\?lat=\$\{lat\.toFixed\(6\)\}&lon=\$\{lng\.toFixed\(6\)\}/, 'pas de notation exponentielle vers /api/reverse');
+});
+
+test('traces, recherche par lieu, étapes proches : une chaîne en colonne numérique ne ressort pas', async () => {
+  const db = require('../backend/db').getDb();
+  const cree = async (nom) => {
+    const { id } = await (await json('POST', '/api/stages', { name: nom, waypoints: [{ label: 'A', kind: 'start', lat: 43, lon: 0 }, { label: 'B', kind: 'finish', lat: 43.1, lon: 0.1 }] })).json();
+    await require('../pipeline/generate').generateStage(id);
+    return id;
+  };
+  const a = await cree('Proche A');
+  const b = await cree('Proche B');
+  const ed = await (await json('POST', '/api/editions', { name: 'Tour proche', year: 2031 })).json();
+  db.prepare('UPDATE stages SET edition_id = ?, total_ascent_m = ? WHERE id = ?').run(ed.id, HOSTILE, b);
+  db.prepare('UPDATE editions SET year = ? WHERE id = ?').run(HOSTILE, ed.id);
+  db.prepare("UPDATE tracks SET router = 'trace' WHERE stage_id = ?").run(b);
+  db.prepare('UPDATE stages SET generated_distance_km = ?, elapsed_time_s = ? WHERE id = ?').run(HOSTILE, HOSTILE, b);
+  // Côtes hostiles sur la trace : plus haut sommet, efforts, pente max des étapes proches.
+  db.prepare(`INSERT INTO climbs (stage_id, name, category, start_km, end_km, summit_ele_m, max_gradient) VALUES (?, 'Col hostile', '2', 1, 2, ?, ?)`).run(b, HOSTILE, HOSTILE);
+  db.prepare(`INSERT INTO climbs (stage_id, name, category, start_km, end_km, summit_ele_m, max_gradient) VALUES (?, 'Col réel', '2', 3, 4, 2000, 8)`).run(b);
+  const bilan = await (await fetch(`${base}/api/traces/summary`)).json();
+  assert.deepStrictEqual(bilan.highestSummit, { name: 'Col réel', summit_ele_m: 2000 }, 'le sommet réel n’est plus masqué');
+  for (const route of [`/api/stages/${a}/similar`, '/api/traces/summary', '/api/traces/climb-efforts']) {
+    const r = await fetch(`${base}${route}`);
+    assert.strictEqual(r.status, 200, route);
+    assert.ok(!(await r.text()).includes('img src=x'), route);
+  }
+  const { readDbStages } = require('../backend/routes/search');
+  assert.ok(!JSON.stringify(readDbStages(db)).includes('img src=x'), 'recherche par lieu');
+});

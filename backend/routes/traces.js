@@ -5,6 +5,7 @@
 // le même ordre par server.js.
 
 const { getDb } = require('../db');
+const { nombresSurs } = require('../../pipeline/generate');
 const { httpText } = require('../../pipeline/http');
 const { suuntoRouter } = require('../suunto');
 const { stravaRouter } = require('../strava');
@@ -46,6 +47,7 @@ module.exports = function register(app) {
          WHERE t.router = 'trace' AND s.state = 'done'`
       )
       .all();
+    nombresSurs(db, 'stages', traces);
     if (!traces.length) {
       return res.json({
         traceCount: 0, totalDistanceKm: 0, totalAscentM: 0, totalElapsedTimeS: null, tracesWithTimeCount: 0,
@@ -70,7 +72,7 @@ module.exports = function register(app) {
       if (t.date != null && !/^\d{4}-\d{2}-\d{2}$/.test(t.date)) t.date = null;
     }
     const traceIds = new Set(traces.map((t) => t.id));
-    const allClimbs = db.prepare('SELECT stage_id, name, category, summit_ele_m FROM climbs').all();
+    const allClimbs = nombresSurs(db, 'climbs', db.prepare('SELECT stage_id, name, category, summit_ele_m FROM climbs').all());
 
     const byName = new Map();
     let highestSummit = null;

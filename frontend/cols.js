@@ -64,8 +64,8 @@ function render() {
 function rowHtml(c, i) {
   return `<tr data-i="${i}" class="col-row" title="Entrée ou clic : déplier le profil">
         <td><button type="button" class="row-toggle" aria-expanded="false">${EF.esc(c.name || '—')}</button>${c.simulated ? '<span class="badge partial-badge" title="étape générée en mode hors-ligne : profil d\'altitude synthétique (simulateur), pas une mesure réelle — pentes affichées possiblement irréalistes">simulé</span>' : ''}</td>
-        <td><span class="pill" style="background:${EFProfile.CAT_COLORS[c.category]};color:${EFProfile.CAT_TEXT[c.category]}">${EF.esc(c.category)}</span></td>
-        <td>${c.summit_ele_m}</td><td>${EF.dec(c.length_km)}</td><td>${EF.dec(c.avg_gradient)}</td>
+        <td><span class="pill" style="background:${EFProfile.catStyle(c.category).color};color:${EFProfile.catStyle(c.category).text}">${EF.esc(c.category)}</span></td>
+        <td>${EF.esc(c.summit_ele_m)}</td><td>${EF.dec(c.length_km)}</td><td>${EF.dec(c.avg_gradient)}</td>
         <td>${EF.dec(c.max_gradient)}</td><td>${EF.dec(c.score)}</td>
         <td><a href="/stage.html?id=${c.stage_id}">${EF.esc(c.stage_name)}</a></td>
         <td>${EF.esc(c.edition_name || '—')}</td>

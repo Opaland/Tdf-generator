@@ -6105,7 +6105,7 @@ cochés sur 53.
   (`routeId`, déjà strict) et les routes Claude (`idDe`, 400). Revue de sécurité de la même session : rien
   d'exploitable sur 162 points d'injection et 31 routes d'écriture ; six
   autres durcissements listés dans l'issue, non traités.
-- [ ] 48.3 Une chaîne dans une colonne numérique ne sort plus en HTML
+- [x] 48.3 (PR #951) Une chaîne dans une colonne numérique ne sort plus en HTML
   (issue #952 ; relevé dans #949 ; suites dans #953). SQLite garde un texte
   non numérique dans une colonne REAL ; l'interface et les exports
   interpolent ces colonnes sans échappement, et seule la garde de type
@@ -6137,3 +6137,32 @@ cochés sur 53.
   l'assainissement en amont, n'ont pas de test propre ; une base
   corrompue fait encore planter la fiche sur une coordonnée ou une pente
   à null (déjà le cas avant).
+- [ ] 48.4 Durcissements restants de la revue de sécurité (issue #953).
+  Aucun n'a d'exploitation démontrée ; défense en profondeur. Critères :
+  l'identifiant `?id=` de la fiche et de l'éditeur n'est concaténé dans
+  un chemin d'API que s'il est fait de chiffres ; une catégorie de côte
+  inconnue (`constructor`) donne la couleur de repli, jamais une valeur
+  d'`Object.prototype` dans un `style` ; un `href` venu de données de
+  curation (premières, victoires, villes) ne garde qu'une adresse
+  http(s) ou relative (`EF.href` ; la fiche de col le faisait déjà),
+  tout autre schéma donne « # » ; un nom d'activité Strava qui n'est
+  pas une chaîne laisse place au nom par défaut ; `/api/reverse` refuse
+  en 400 une coordonnée qui n'est pas un nombre décimal entier
+  (« 43abc ») ; les lectures des traces, de la recherche par lieu et
+  des étapes proches passent par `nombresSurs` ; chaque point a un
+  test qui échoue sans son correctif. Relecture adverse : 17
+  neutralisations, 3 sans test (corrigé : deux tests ajoutés, une
+  garde sans effet observable retirée) ; les côtes des traces
+  n'étaient pas assainies et une altitude en texte masquait le vrai
+  plus haut sommet (corrigé) ; un `?id=` refusé garde le message
+  « Étape introuvable » ; l'éditeur envoie ses coordonnées sans
+  notation exponentielle. Limites : la garde des côtes dans les
+  étapes proches n'a pas d'effet observable dans la réponse, donc
+  pas de test ; la garde de l'éditeur et l'usage
+  d'`EF.href` par page ne sont tenus que par une lecture du source.
+  Hors périmètre, écrit : le
+  message d'erreur brut renvoyé en 500 par `wrap()` reste — il porte
+  aujourd'hui les pannes amont lisibles dans l'interface (géocodage,
+  routage), le masquer est un choix d'interface à trancher ; le
+  `<base href>` du site statique vient d'une variable de l'opérateur
+  du build, non modifié.

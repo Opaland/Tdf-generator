@@ -339,6 +339,16 @@ function nombresSurs(db, table, lignes) {
   return lignes;
 }
 
+/** Même garde pour des colonnes numériques lues sous un autre nom ou
+ * depuis une table jointe (`e.year AS edition_year`). */
+function aliasSurs(lignes, noms) {
+  for (const l of Array.isArray(lignes) ? lignes : [lignes]) {
+    if (!l) continue;
+    for (const c of noms) if (l[c] != null && typeof l[c] !== 'number') l[c] = null;
+  }
+  return lignes;
+}
+
 function loadStageFull(stageId) {
   const db = getDb();
   const stage = db.prepare('SELECT * FROM stages WHERE id = ?').get(stageId);
@@ -418,4 +428,4 @@ function loadStageFull(stageId) {
   };
 }
 
-module.exports = { generateStage, loadStageFull, nombresSurs, setProgress, geocodeOptsFor, resetInterruptedGenerations, parseSurfaces, parseCommunes };
+module.exports = { generateStage, loadStageFull, nombresSurs, aliasSurs, setProgress, geocodeOptsFor, resetInterruptedGenerations, parseSurfaces, parseCommunes };
