@@ -292,7 +292,6 @@ module.exports = function register(app) {
     const id = stageId(req.params.id);
     const target = db.prepare('SELECT * FROM stages WHERE id = ?').get(id);
     if (!target) return res.status(404).json({ error: 'Étape introuvable' });
-    nombresSurs(db, 'stages', target);
     if (target.state !== 'done') return res.json({ similar: [] });
 
     const candidates = db

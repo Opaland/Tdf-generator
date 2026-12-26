@@ -212,6 +212,12 @@ test('catégorie de côte inconnue : couleur de repli, jamais une valeur hérit�
   assert.deepStrictEqual(P.catStyle('4'), { color: P.CAT_COLORS['4'], text: P.CAT_TEXT['4'] });
   // Le catalogue passe par la même fonction, plus par la table.
   const cols = fs.readFileSync(path.join(__dirname, '../frontend/cols.js'), 'utf8');
+  // La ligne du catalogue, exécutée telle qu'écrite.
+  const EF = require('../frontend/common.js');
+  const rowHtml = new Function('EF', 'EFProfile', `${cols.match(/function rowHtml\(c, i\) \{[\s\S]*?\n\}/)[0]}; return rowHtml;`)(EF, P);
+  const ligne = rowHtml({ name: 'Col', category: 'constructor', summit_ele_m: HOSTILE, stage_id: 1, stage_name: 'E' }, 0);
+  assert.ok(!ligne.includes('<img') && ligne.includes('&lt;img src=x'), 'altitude échappée');
+  assert.ok(ligne.includes('style="background:#707070;color:#fff"'), ligne);
   assert.ok(!/CAT_(COLORS|TEXT)\[/.test(cols), 'cols.js ne lit plus la table par clé');
 });
 
@@ -245,9 +251,11 @@ test('fiche et éditeur : un ?id= qui n’est pas fait de chiffres ne part pas d
   const m = stage.match(/const stageId = (.+);/);
   const lire = (q) => new Function('EF', `return ${m[1]};`)({ qs: () => q });
   assert.strictEqual(lire('12'), '12');
-  for (const piege of ['12/../../editions/3', '12?x=1', '12#a', '..', '1e3', ' 12', null, '']) assert.strictEqual(lire(piege), '', String(piege));
+  for (const piege of ['12/../../editions/3', '12?x=1', '12#a', '..', '1e3', ' 12']) assert.strictEqual(lire(piege), '0', String(piege));
+  for (const vide of [null, '']) assert.strictEqual(lire(vide), '', String(vide));
   const editor = fs.readFileSync(path.join(__dirname, '../frontend/editor.js'), 'utf8');
-  assert.match(editor, /if \(editId && \/\^\\d\{1,16\}\$\/\.test\(editId\)\) \{\s+try \{\s+await loadForEdit\(/);
+  assert.match(editor, /if \(!\/\^\\d\{1,16\}\$\/\.test\(editId\)\) throw new Error\('Étape introuvable'\);\s+await loadForEdit\(/);
+  assert.match(editor, /\/api\/reverse\?lat=\$\{lat\.toFixed\(6\)\}&lon=\$\{lng\.toFixed\(6\)\}/, 'pas de notation exponentielle vers /api/reverse');
 });
 
 test('traces, recherche par lieu, étapes proches : une chaîne en colonne numérique ne ressort pas', async () => {
@@ -264,7 +272,12 @@ test('traces, recherche par lieu, étapes proches : une chaîne en colonne numé
   db.prepare('UPDATE editions SET year = ? WHERE id = ?').run(HOSTILE, ed.id);
   db.prepare("UPDATE tracks SET router = 'trace' WHERE stage_id = ?").run(b);
   db.prepare('UPDATE stages SET generated_distance_km = ?, elapsed_time_s = ? WHERE id = ?').run(HOSTILE, HOSTILE, b);
-  for (const route of [`/api/stages/${a}/similar`, '/api/traces/summary', '/api/gear/traces']) {
+  // Côtes hostiles sur la trace : plus haut sommet, efforts, pente max des étapes proches.
+  db.prepare(`INSERT INTO climbs (stage_id, name, category, start_km, end_km, summit_ele_m, max_gradient) VALUES (?, 'Col hostile', '2', 1, 2, ?, ?)`).run(b, HOSTILE, HOSTILE);
+  db.prepare(`INSERT INTO climbs (stage_id, name, category, start_km, end_km, summit_ele_m, max_gradient) VALUES (?, 'Col réel', '2', 3, 4, 2000, 8)`).run(b);
+  const bilan = await (await fetch(`${base}/api/traces/summary`)).json();
+  assert.deepStrictEqual(bilan.highestSummit, { name: 'Col réel', summit_ele_m: 2000 }, 'le sommet réel n’est plus masqué');
+  for (const route of [`/api/stages/${a}/similar`, '/api/traces/summary', '/api/traces/climb-efforts']) {
     const r = await fetch(`${base}${route}`);
     assert.strictEqual(r.status, 200, route);
     assert.ok(!(await r.text()).includes('img src=x'), route);

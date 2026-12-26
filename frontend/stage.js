@@ -4,7 +4,9 @@
 
 // Identifiant d'étape : chiffres seulement — il est concaténé dans des
 // chemins d'API et des noms de fichier (issue #953).
-const stageId = /^\d{1,16}$/.test(EF.qs('id') || '') ? EF.qs('id') : '';
+// Un identifiant présent mais refusé devient « 0 » : l'API répond « Étape
+// introuvable », comme avant, au lieu d'un retour muet à l'accueil.
+const stageId = /^\d{1,16}$/.test(EF.qs('id') || '') ? EF.qs('id') : (EF.qs('id') ? '0' : '');
 let FULL = null;
 // Carte de la fiche et marqueur du survol profil ↔ carte : gardés pour
 // redessiner le profil après un redimensionnement (35.22).

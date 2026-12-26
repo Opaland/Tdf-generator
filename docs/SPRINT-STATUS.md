@@ -6150,7 +6150,15 @@ cochés sur 53.
   en 400 une coordonnée qui n'est pas un nombre décimal entier
   (« 43abc ») ; les lectures des traces, de la recherche par lieu et
   des étapes proches passent par `nombresSurs` ; chaque point a un
-  test qui échoue sans son correctif. Hors périmètre, écrit : le
+  test qui échoue sans son correctif. Relecture adverse : 17
+  neutralisations, 3 sans test (corrigé : deux tests ajoutés, une
+  garde sans effet observable retirée) ; les côtes des traces
+  n'étaient pas assainies et une altitude en texte masquait le vrai
+  plus haut sommet (corrigé) ; un `?id=` refusé garde le message
+  « Étape introuvable » ; l'éditeur envoie ses coordonnées sans
+  notation exponentielle. Limite : la garde de l'éditeur et l'usage
+  d'`EF.href` par page ne sont tenus que par une lecture du source.
+  Hors périmètre, écrit : le
   message d'erreur brut renvoyé en 500 par `wrap()` reste — il porte
   aujourd'hui les pannes amont lisibles dans l'interface (géocodage,
   routage), le masquer est un choix d'interface à trancher ; le

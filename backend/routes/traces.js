@@ -72,7 +72,7 @@ module.exports = function register(app) {
       if (t.date != null && !/^\d{4}-\d{2}-\d{2}$/.test(t.date)) t.date = null;
     }
     const traceIds = new Set(traces.map((t) => t.id));
-    const allClimbs = db.prepare('SELECT stage_id, name, category, summit_ele_m FROM climbs').all();
+    const allClimbs = nombresSurs(db, 'climbs', db.prepare('SELECT stage_id, name, category, summit_ele_m FROM climbs').all());
 
     const byName = new Map();
     let highestSummit = null;
