@@ -147,7 +147,7 @@ if (typeof document !== 'undefined') {
         const src = document.getElementById('villes-source');
         src.textContent = 'Colonne « Selon Wikipédia » : section « Stage towns » de ';
         const a = document.createElement('a');
-        a.href = s.url;
+        a.href = EF.href(s.url).replace(/&amp;/g, '&');
         a.textContent = s.titre || 'Tour de France records and statistics';
         src.appendChild(a);
         src.append(` (Wikipédia en anglais, révision ${s.revision}, lue le ${String(s.lu || '').split('-').reverse().join('/')}), sous licence ${s.licence}.`);

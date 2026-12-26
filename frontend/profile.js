@@ -71,7 +71,10 @@
    * ce commit, voir CHANGELOG/DESIGN_SYSTEM.
    */
   function catStyle(cat) {
-    return { color: CAT_COLORS[cat] || '#707070', text: CAT_TEXT[cat] || '#fff' };
+    // Clé propre seulement : « constructor » lisait Object.prototype et
+    // mettait le source d'une fonction dans un `style` (issue #953).
+    const connue = typeof cat === 'string' && Object.prototype.hasOwnProperty.call(CAT_COLORS, cat);
+    return { color: connue ? CAT_COLORS[cat] : '#707070', text: connue ? CAT_TEXT[cat] : '#fff' };
   }
 
   // Virgule décimale, comme EF.dec (frontend/common.js) : profile.js est

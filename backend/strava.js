@@ -275,7 +275,9 @@ router.post('/import', async (req, res) => {
     }
     const points = pointsFromStreams(streams, activity.start_date);
     const stageId = await importTrackAsStage(points, {
-      name: validName || activity.name || `Sortie Strava ${id}`,
+      // Nom venu de Strava : une chaîne, sinon le nom par défaut — un objet
+      // faisait lever l'écriture SQL (issue #953).
+      name: validName || (typeof activity.name === 'string' && activity.name) || `Sortie Strava ${id}`,
       source: 'strava',
       status: 'trace Strava',
     });

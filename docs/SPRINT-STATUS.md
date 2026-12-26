@@ -6143,7 +6143,8 @@ cochés sur 53.
   un chemin d'API que s'il est fait de chiffres ; une catégorie de côte
   inconnue (`constructor`) donne la couleur de repli, jamais une valeur
   d'`Object.prototype` dans un `style` ; un `href` venu de données de
-  curation ne garde qu'une adresse http(s) ou relative (`EF.href`),
+  curation (premières, victoires, villes) ne garde qu'une adresse
+  http(s) ou relative (`EF.href` ; la fiche de col le faisait déjà),
   tout autre schéma donne « # » ; un nom d'activité Strava qui n'est
   pas une chaîne laisse place au nom par défaut ; `/api/reverse` refuse
   en 400 une coordonnée qui n'est pas un nombre décimal entier

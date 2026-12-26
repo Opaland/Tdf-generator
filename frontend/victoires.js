@@ -71,7 +71,7 @@ const EFVictoires = {
         + (lignes ? `<div class="card scrollx" tabindex="0" role="region" aria-label="Écarts ${EF.esc(p.nom)} (tableau défilant)"><table class="stats aligne"><thead><tr><th scope="col">Année</th><th scope="col" class="num">Wikipédia</th><th scope="col" class="num">Ici</th><th scope="col">Cause vraisemblable</th></tr></thead><tbody>${lignes}</tbody></table></div>` : '')
         + '</details>';
     }).join('');
-    return `<p class="meta-line">Tableau « Stage wins per country » de la <a href="${EF.esc(r.source)}">Wikipédia anglaise</a> (CC BY-SA, révision lue le ${EF.esc(EFVictoires.dateFr(r.lu))}), `
+    return `<p class="meta-line">Tableau « Stage wins per country » de la <a href="${EF.href(r.source)}">Wikipédia anglaise</a> (CC BY-SA, révision lue le ${EF.esc(EFVictoires.dateFr(r.lu))}), `
       + 'comparé année par année pour quelques pays. La cause indiquée est déduite de nos seules données.</p>' + pays;
   },
 };

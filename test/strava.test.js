@@ -93,7 +93,12 @@ before(async () => {
       res.end(JSON.stringify({ id: 42, name: 'Sortie col test', start_date: START_DATE }));
       return;
     }
-    if (req.url.startsWith('/activities/42/streams')) {
+    if (req.url === '/activities/43') {
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({ id: 43, name: { piege: 1 }, start_date: START_DATE }));
+      return;
+    }
+    if (/^\/activities\/4[23]\/streams/.test(req.url)) {
       if (rejectHeartrate && req.url.includes('heartrate')) {
         res.statusCode = 400;
         res.end('{"message":"Bad Request"}');
@@ -265,3 +270,15 @@ for (const bad of ['..', '../athlete', '12/streams', '1.5', '-3', '0', ' 42', ''
     assert.strictEqual(mockCalls.length, callsBefore, "l'identifiant doit être refusé avant tout aller-retour vers Strava");
   });
 }
+
+test("import : un nom d'activité Strava qui n'est pas une chaîne donne le nom par défaut, pas une erreur SQL (issue #953)", async () => {
+  const res = await fetch(`${base}/api/strava/import`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: 43 }),
+  });
+  const json = await res.json();
+  assert.strictEqual(res.status, 200, JSON.stringify(json));
+  const { loadStageFull } = require('../pipeline/generate');
+  assert.strictEqual(loadStageFull(json.id).stage.name, 'Sortie Strava 43');
+});

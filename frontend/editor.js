@@ -483,7 +483,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   const editId = EF.qs('id');
-  if (editId) {
+  if (editId && /^\d{1,16}$/.test(editId)) {
     try {
       await loadForEdit(parseInt(editId, 10));
     } catch (err) {

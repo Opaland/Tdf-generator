@@ -2,7 +2,9 @@
 // Écran 2 : fiche d'étape — profil SVG style ASO, côte par côte, km par km,
 // mini-carte (IGN PLANIGNV2 en France / OSM sinon), exports JSON/GPX/PNG/CSV.
 
-const stageId = EF.qs('id');
+// Identifiant d'étape : chiffres seulement — il est concaténé dans des
+// chemins d'API et des noms de fichier (issue #953).
+const stageId = /^\d{1,16}$/.test(EF.qs('id') || '') ? EF.qs('id') : '';
 let FULL = null;
 // Carte de la fiche et marqueur du survol profil ↔ carte : gardés pour
 // redessiner le profil après un redimensionnement (35.22).

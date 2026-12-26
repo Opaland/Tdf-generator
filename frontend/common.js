@@ -322,6 +322,14 @@ const EF = {
     return { highest: max('summit_ele_m'), steepest: max('avg_gradient'), longest: max('length_km'), exclues };
   },
 
+  /** Valeur d'un attribut href venue de données : adresse http(s) ou
+   * relative, échappée ; tout autre schéma (javascript:, data:…) donne « # »
+   * (issue #953). */
+  href(u) {
+    const s = String(u == null ? '' : u).trim();
+    return /^https?:\/\//i.test(s) || !/^[^/?#]*:/.test(s) ? EF.esc(s) : '#';
+  },
+
   esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
