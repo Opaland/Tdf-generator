@@ -185,7 +185,9 @@ header.topbar .nav-toggle {
 @media (max-width: 720px) {
   header.topbar { gap: 10px; }
   /* Logo à gauche ; badge et ☰ groupés à droite (un seul ressort). */
-  header.topbar .logo { margin-right: auto; }
+  /* Le logo cède la place plutôt que de faire déborder la page (texte à
+     200 %, WCAG 1.4.4, avec la loupe et le badge). */
+  header.topbar .logo { margin-right: auto; min-width: 0; flex-shrink: 1; overflow: hidden; }
   header.topbar .offline-badge, header.topbar .user-badge { margin-left: 0; order: 9; }
   header.topbar .nav-toggle { margin-left: 0; }
   header.topbar .nav-recherche { margin-left: 0; order: 8; }
@@ -218,7 +220,7 @@ header.topbar.sans-script nav { display: flex; flex-wrap: wrap; height: auto; }
 header.topbar.sans-script nav a { min-height: 44px; }
 header.topbar.nav-compact { gap: 10px; }
 /* Logo à gauche ; badge et ☰ groupés à droite (un seul ressort). */
-header.topbar.nav-compact .logo { margin-right: auto; }
+header.topbar.nav-compact .logo { margin-right: auto; min-width: 0; flex-shrink: 1; overflow: hidden; }
 header.topbar.nav-compact .offline-badge, header.topbar.nav-compact .user-badge { margin-left: 0; order: 9; }
 header.topbar.nav-compact .nav-toggle { margin-left: 0; }
 header.topbar.nav-compact .nav-recherche { margin-left: 0; order: 8; }
