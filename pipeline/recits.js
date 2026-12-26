@@ -91,23 +91,25 @@ function printedCategory(note) {
 
 /** Faits d'une étape curée, assemblés par le code seul. Rien des notes de
  * curation (hypothèses, écarts du profil) n'y entre : seulement ce que le
- * profil imprime et les champs structurés. null si l'étape n'est pas curée. */
+ * profil imprime et les champs structurés. null si l'étape n'est pas curée ou n'a qu'un point. */
 function stageFacts(year, key) {
   const { itineraries, towns } = sources();
   const it = itineraries[String(year)] && itineraries[String(year)].stages[String(key)];
   if (!it) return null;
   const st = townsStageFor((towns[String(year)] || {}).stages, key) || {};
   const pts = it.towns || [];
+  // Un seul point (profil incomplet) ne fait pas un parcours : « 0 km » (41.9k).
+  if (pts.length < 2) return null;
   const facts = {
     edition: Number(year),
     etape: String(key),
     date_texte: dateText(st.date),
-    depart: pts.length ? pts[0].label : null,
-    arrivee: pts.length ? pts[pts.length - 1].label : null,
+    depart: pts[0].label,
+    arrivee: pts[pts.length - 1].label,
     // Distance de Wikipédia (stage_towns.json), pas une distance officielle
     // vérifiée : nommée d'après sa source.
     distance_wikipedia_km: Number.isFinite(st.distanceKm) ? st.distanceKm : null,
-    distance_profil_km: pts.length ? pts[pts.length - 1].km : null,
+    distance_profil_km: pts[pts.length - 1].km,
     contre_la_montre: /contre-la-montre/i.test(it.note || '') || undefined,
     points: pts.map((t) => {
       const p = { nom: t.label, type: KIND[t.kind] || t.kind };
@@ -144,7 +146,9 @@ function factsHash(facts) {
 
 // --- Vérification -----------------------------------------------------
 
-const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// « œ » et « æ » ne se décomposent pas en NFD (41.9k).
+const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+  .replace(/œ/g, 'oe').replace(/æ/g, 'ae');
 
 /** Nombres d'un texte français : « 1 473 », « 1 473 », « 135,5 », « 1978 ». */
 function numbersIn(text) {
@@ -169,7 +173,7 @@ function factCorpus(facts) {
   for (const n of numbersIn(facts.date_texte || '')) plain.add(n);
   for (const k of [facts.distance_profil_km, facts.distance_wikipedia_km]) if (Number.isFinite(k)) km.add(k);
   const words = new Set();
-  const addWords = (v) => { for (const w of fold(v).split(/[^a-z0-9]+/)) if (w) words.add(w); };
+  const addWords = (v) => { for (const w of fold(v).split(/[^\p{L}\p{N}]+/u)) if (w) words.add(w); };
   for (const v of [facts.depart, facts.arrivee, facts.date_texte]) if (v) addWords(v);
   for (const p of facts.points || []) {
     addWords(p.nom);
@@ -181,6 +185,7 @@ function factCorpus(facts) {
       if (p.categorie === 'hors catégorie') words.add('hc');
     }
   }
+  if (Number.isFinite(facts.distance_wikipedia_km)) words.add('wikipedia');
   return { km, alt, cat, plain, words };
 }
 
@@ -211,7 +216,12 @@ const COMMON = new Set(('le la les l un une des du de d au aux en dans sur sous 
   + 'montee ascension descente sommet profil journee matin jour ville villes village villages '
   + 'contre montre clm long longue court courte celle celui ceux cela ca tandis quant '
   + 'kilometre kilometres metre metres altitude categorie categories hors finale final '
-  + 'grimpe gravit franchit traverse rejoint longe quitte part monte descend termine').split(' '));
+  + 'grimpe gravit franchit traverse rejoint longe quitte part monte descend termine '
+  // Mots rejetés à tort dans les journaux du lot complet (41.9k).
+  + 'vient viennent venait venaient commence commencait passe parti partis '
+  + 'juste peu reste suit suivent classe classee franchi situe seule chaque quelques '
+  + 'parmi faute point remarque aussitot sitot jusque se ci ultime effort approche '
+  + 'entree itineraire ouvre enchainent grande boucle selon').split(' '));
 
 /** Vérifie un récit contre ses faits : { ok, nombres: [...], noms: [...] }.
  * Garanties et limites (documentées, README) : chaque nombre écrit en
@@ -236,6 +246,10 @@ function verifyNarrative(text, facts) {
   const noms = new Set();
   const nameRe = /\p{Lu}[\p{L}'’-]*/gu;
   while ((m = nameRe.exec(text))) {
+    // « Aucun » est aussi un village près du Soulor : toléré seulement comme
+    // déterminant, en tête de phrase devant un mot en minuscule (41.9k).
+    if (/^Aucune?$/.test(m[0]) && /(^|[.!?…]\s+|\n)$/.test(text.slice(0, m.index))
+      && /^\s+\p{Ll}/u.test(text.slice(nameRe.lastIndex))) continue;
     for (const part of fold(m[0]).split(/['’-]/)) {
       if (part.length < 2 || COMMON.has(part) || words.has(part)) continue;
       noms.add(m[0]);

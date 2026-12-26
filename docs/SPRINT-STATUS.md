@@ -4829,6 +4829,13 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     vrais aux faits mais absurdes retirés (1986/0 et 2026/21, « 0 km » :
     profil incomplet). 150 étapes rejetées par la vérification, surtout sur
     des mots français pris pour des noms propres : reprise après 41.9k.
+  - [x] 41.9k Faux rejets du vérificateur de récits (journaux du lot 41.9c,
+    26/12/2026). Critères : (1) les mots français ordinaires rejetés comme
+    noms propres (« Vient », « Peu », « Commence », « Aucun »…) sont tolérés ;
+    un nom inventé reste refusé, un nombre en lettres aussi ; (2) un nom en
+    « œ » ou « æ » présent dans les faits est accepté ; (3) « Wikipédia »
+    n'est accepté que si les faits portent sa distance ; (4) une étape de
+    moins de deux points n'a pas de faits, donc pas de récit.
 - [x] 41.10 Points juridiques (§ 5 de l'étude, PR #655) dans `NOTICE.md` et sur le
   site : mention ASO, citation des profils sans republier les images,
   conditions BRouter et OSRM.
