@@ -10,7 +10,7 @@ const { generateStage, loadStageFull, nombresSurs, aliasSurs } = require('../../
 const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
 
 const { isOffline } = require('../../pipeline/http');
-const { stageKey } = require('./recits');
+const { itineraireDe } = require('./recits');
 const { communesAlong } = require('../../pipeline/communes');
 
 /** Waypoints reçus par POST/PUT /api/stages → lignes validées (règle 8).
@@ -201,7 +201,7 @@ module.exports = function register(app) {
     const full = loadStageFull(stageId(req.params.id));
     if (!full) return res.status(404).json({ error: 'Étape introuvable' });
     // Itinéraire curé de l'étape (issue #697), comme sur le site public.
-    const k = stageKey(getDb(), full.stage.id);
+    const k = itineraireDe(getDb(), full.stage.id);
     if (k) full.itineraire = { year: k.year, key: k.key };
     res.json(full);
   });

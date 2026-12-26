@@ -57,3 +57,54 @@ test('serveur local : GET /api/stages/:id porte aussi l’itinéraire curé (rel
   const i = src.indexOf("app.get('/api/stages/:id'");
   assert.match(src.slice(i, i + 500), /full\.itineraire = \{ year: k\.year, key: k\.key \}/);
 });
+
+test('une seule vérité par étape (#698) : l’itinéraire renvoie à la reconstitution, qui dit laquelle fait référence', () => {
+  const h = E.referenceHtml(1978, '16', 8123);
+  assert.match(h, /fait référence/);
+  assert.match(h, /<a href="stage\.html\?id=8123">Tracé routé de l'étape 16 de 1978/);
+  assert.strictEqual(E.referenceHtml(1978, '16', undefined), '', 'pas de fiche : rien');
+  assert.strictEqual(E.referenceHtml(1978, '16', '8123"><img>'), '', 'identifiant non entier : rien');
+  assert.ok(!E.referenceHtml(1978, '<b>', 1).includes('<b>'), 'clé échappée');
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'stage.js'), 'utf8');
+  assert.match(src, /transcrit du profil publié, il fait référence/);
+});
+
+test('index des reconstitutions : seulement les étapes que stageKey reconnaît', () => {
+  const os = require('os');
+  const fs = require('fs');
+  const path = require('path');
+  const { execFileSync } = require('child_process');
+  // Processus neuf : la base est liée au dossier de données au premier require (règle 4).
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-recon-'));
+  const out = JSON.parse(execFileSync(process.execPath, ['-e', `
+    const { getDb } = require('./backend/db');
+    const { reconstitutions, stageKey } = require('./backend/routes/recits');
+    const ep = require('./pipeline/editionPages');
+    const db = getDb();
+    const towns = require('./pipeline/data/stage_towns.json').editions['1978'].stages;
+    const ed = (source, custom, cat) => db.prepare('INSERT INTO editions (name, year, is_custom, category, source) VALUES (?, ?, ?, ?, ?)').run('E', 1978, custom, cat, source).lastInsertRowid;
+    const st = (e, ordre, date) => db.prepare("INSERT INTO stages (edition_id, name, date, stage_order, status) VALUES (?, 'S', ?, ?, 'ok')").run(e, date, ordre).lastInsertRowid;
+    const bonne = ed('wikipedia', 0, 'hommes');
+    // Toutes les étapes de 1978, la 5e à une date qui n'est pas la sienne.
+    const ids = towns.map((t, i) => st(bonne, t.number, i === 4 ? '1999-01-01' : t.date));
+    const decalee = ids[4];
+    const main = ed(null, 1, 'hommes');
+    const aLaMain = st(main, 1, towns[0].date);
+    const femmes = ed('wikipedia', 0, 'femmes');
+    const autreCourse = st(femmes, 1, towns[0].date);
+    const libre = db.prepare("INSERT INTO stages (name, date, stage_order, status) VALUES ('L', ?, 1, 'ok')").run(towns[0].date).lastInsertRowid;
+    const r = reconstitutions(db);
+    console.log(JSON.stringify({ r, ids, cles: ids.map((i) => stageKey(db, i)), decalee, aLaMain, autreCourse, libre, pages: ep.editionPage(1978).stages.map((s) => s.key) }));
+    require('./backend/db').closeDb();`], { cwd: path.join(__dirname, '..'), encoding: 'utf8', env: { ...process.env, ETAPEFORGE_DATA_DIR: dir } }).trim().split('\n').pop());
+  assert.deepStrictEqual(Object.keys(out.r), ['1978']);
+  const vus = Object.values(out.r['1978']);
+  // Toutes les étapes de 1978 sauf celle à la date décalée et le prologue,
+  // que l'itinéraire de 1978 ne transcrit pas.
+  assert.ok(out.cles.some((k) => k && k.key === '0'), 'stageKey reconnaît le prologue');
+  assert.strictEqual(vus.length, out.ids.length - 2);
+  assert.strictEqual(vus.length, out.pages.length - 1, 'une fiche par étape de la page, sauf la décalée');
+  // Les clés sont celles de la page d'édition : le lien retombe sur la bonne étape.
+  for (const k of Object.keys(out.r['1978'])) assert.ok(out.pages.includes(k), `clé ${k} inconnue de la page 1978`);
+  assert.ok(Object.keys(out.r['1978']).includes('1a') && Object.keys(out.r['1978']).includes('1b'), 'demi-étapes distinguées');
+  for (const id of [out.decalee, out.aLaMain, out.autreCourse, out.libre]) assert.ok(!vus.includes(id), `étape ${id} hors index`);
+});

@@ -33,6 +33,28 @@ function stageKey(db, id) {
   return { year: ed.year, key };
 }
 
+/** Itinéraire transcrit d'une étape de la base, ou null : stageKey, et la
+ * clé doit exister dans l'itinéraire de l'année (un prologue non transcrit
+ * donnait un lien vers « étape 0 », qui retombait sur la première étape). */
+function itineraireDe(db, id) {
+  const k = stageKey(db, id);
+  return k && curatedKeys(k.year).includes(k.key) ? k : null;
+}
+
+/** Fiche de reconstitution de chaque étape transcrite reconnue par
+ * stageKey : `{ "1978": { "16": <id> } }` (issue #698). Deux fiches pour la
+ * même étape (édition importée deux fois) : la plus ancienne. */
+function reconstitutions(db) {
+  const out = {};
+  for (const { id } of db.prepare('SELECT id FROM stages WHERE edition_id IS NOT NULL ORDER BY id').all()) {
+    const k = itineraireDe(db, id);
+    if (!k) continue;
+    const an = out[k.year] || (out[k.year] = {});
+    if (!(k.key in an)) an[k.key] = id;
+  }
+  return out;
+}
+
 /** Récits à jour d'une édition curée, par clé d'étape (issue #712) — pour
  * le détail d'étape d'edition.html. Un récit périmé n'est pas rendu. */
 function recitsDeLAnnee(year) {
@@ -80,6 +102,9 @@ module.exports = function registerRecits(app) {
     if (!COL_ID_RE.test(req.params.id)) return res.status(400).json({ error: 'identifiant de col invalide' });
     res.json(recitCol(req.params.id));
   });
+  app.get('/api/reconstitutions', (req, res) => {
+    res.json(reconstitutions(getDb()));
+  });
   app.get('/api/recits/:year', (req, res) => {
     if (!/^\d{4}$/.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     res.json(recitsEtEdition(Number(req.params.year)));
@@ -93,6 +118,8 @@ module.exports = function registerRecits(app) {
 };
 
 module.exports.stageKey = stageKey;
+module.exports.reconstitutions = reconstitutions;
+module.exports.itineraireDe = itineraireDe;
 module.exports.recitsDeLAnnee = recitsDeLAnnee;
 module.exports.recitsEtEdition = recitsEtEdition;
 module.exports.recitCol = recitCol;
