@@ -168,6 +168,11 @@ header.topbar .nav-toggle {
 /* Même menu dès que les liens ne tiennent plus sur une ligne, quelle que soit
    la largeur (9 liens dans l'éditeur local, 7 sur le site public) : classe
    posée par EF.fitNav, mesurée et non devinée par un seuil (issue #692). */
+/* En-tête sans script (page 404) : pas de bouton ☰, donc les liens restent
+   visibles et passent à la ligne sur un écran étroit (relecture #693). */
+header.topbar.sans-script { height: auto; min-height: 52px; flex-wrap: wrap; }
+header.topbar.sans-script nav { display: flex; flex-wrap: wrap; height: auto; }
+header.topbar.sans-script nav a { min-height: 44px; }
 header.topbar.nav-compact { gap: 10px; }
 /* Logo à gauche ; badge et ☰ groupés à droite (un seul ressort). */
 header.topbar.nav-compact .logo { margin-right: auto; }

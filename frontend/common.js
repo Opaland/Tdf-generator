@@ -648,8 +648,11 @@ const EF = {
       if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
       document.body.prepend(a);
     }
-    const link = header.querySelector(`[data-nav="${EF.navActive(active, !!window.EF_STATIC)}"]`);
-    if (link) { link.classList.add('active'); link.setAttribute('aria-current', 'page'); }
+    const entree = EF.navActive(active, !!window.EF_STATIC);
+    const link = header.querySelector(`[data-nav="${entree}"]`);
+    // « page » seulement si le lien mène à cette page ; pour une page rangée
+    // sous « Explorer », l'entrée est marquée sans être dite page actuelle.
+    if (link) { link.classList.add('active'); link.setAttribute('aria-current', entree === active ? 'page' : 'true'); }
     const toggle = header.querySelector('#nav-toggle');
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('nav-open');

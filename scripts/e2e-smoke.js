@@ -301,7 +301,7 @@ async function main() {
     }
     // Issue #692 : de 721 à 1440 px, aucun lien de nav sur deux lignes ;
     // quand ils ne tiennent pas, menu ☰ de 44×44 px relié à la nav.
-    for (const width of [721, 800, 1024, 1100, 1280, 1440]) {
+    for (const width of [721, 768, 800, 1024, 1100, 1280, 1440]) {
       const ctx = await browser.newContext({ viewport: { width, height: 800 } });
       const page = await ctx.newPage();
       await page.route('**/*', (route) => (route.request().url().startsWith(BASE) ? route.continue() : route.abort()));

@@ -135,6 +135,11 @@ test('logo : lien vers l’accueil, sur les pages comme sur la page 404', () => 
   const common = fs.readFileSync(path.join(DIST, 'common.js'), 'utf8');
   assert.match(common, /<a class="logo" href="\$\{window\.EF_STATIC \? 'index\.html' : '\/'\}"/);
   assert.match(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'), /<a class="logo" href="index\.html"/);
+  // 404 sans script : en-tête dont les liens restent visibles sur téléphone.
+  assert.match(fs.readFileSync(path.join(DIST, '404.html'), 'utf8'), /<header class="topbar sans-script">/);
+  const css = fs.readFileSync(path.join(DIST, 'style.css'), 'utf8');
+  assert.match(css, /header\.topbar\.sans-script nav \{ display: flex; flex-wrap: wrap;/);
+  assert.ok(css.indexOf('header.topbar.sans-script nav {') > css.indexOf('header.topbar nav { display: none; }'), 'règle posée après le masquage sous 720 px');
 });
 
 test('data/editions.json : mêmes éditions et mêmes clés que GET /api/editions, étapes sourcées comptées (issue #915)', () => {
