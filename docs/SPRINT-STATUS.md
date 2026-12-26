@@ -5779,7 +5779,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   sous « Note de transcription ». Tests : `test/editionPage.test.js`
   (#917), schéma publié documenté.
 
-- [ ] 46.4 Fiches de col : les arrivées au sommet comptées (issue #919 :
+- [x] 46.4 Fiches de col : les arrivées au sommet comptées (issue #919, PR #922 :
   L'Alpe d'Huez annonçait « 4 passages, de 1982 à 2011 » pour une
   trentaine d'arrivées depuis 1952). Critères : une fiche de col porte, à
   part de ses `passages` (inchangés : les récits et le toit du Tour s'y
