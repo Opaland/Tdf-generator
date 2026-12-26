@@ -451,6 +451,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 26/12 : **pas de nouvelle édition** (#904, décision de Cédric
+      attendue). Règle 4 et lot 1990-2025 : rien à rejouer. La journée :
+      contrôles d'audit (#936), #929, #905, revue de fin de routine (#941,
+      13 récits faux retirés). Restes dans #945. Aucune dépense d'API.
     - État au 25/12 : **1950 bloquée d'emblée** (#904) : 5 profils sur 22 à
       la source, et aucune édition antérieure à 1951 n'y est complète. En
       attente d'une décision de Cédric. La journée a repris des restes :
