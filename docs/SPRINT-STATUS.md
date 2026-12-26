@@ -5639,7 +5639,7 @@ Sprint 44-C, cartes et réutilisation :
   lieux les plus visités en équivalent texte ; `data/departements-lieux.json`
   chargé à la demande, ≤ 400 Ko, documenté ; tests synthétiques et données
   réelles ; captures 1280 et 375 px.
-- [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
+- [x] 44.11 (PR #956) Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
   Décision de Cédric du 26/12/2026 : publier en excluant ce qui vient du
   Dico du Tour. Critères (déclarés le 26/12, avant le code) :
   - fichiers publiés : `etapes.csv` (toutes les étapes depuis 1903),
