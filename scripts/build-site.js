@@ -401,7 +401,7 @@ function main() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#16243a">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>ÉtapeForge — le Tour de France, étape par étape</title>
@@ -423,13 +423,14 @@ function main() {
   .annees ol li { min-width: 3.4em; min-height: 44px; display: flex; align-items: center; justify-content: center;
                   box-sizing: border-box; border: 1px solid var(--bord); border-radius: var(--radius-md); font-variant-numeric: tabular-nums; }
   .annees ol li a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px;
-                    background: var(--jaune); color: var(--noir); font-weight: 700; text-decoration: none; border-radius: var(--radius-md); }
+                    background: var(--carte); color: var(--texte); font-weight: 700; text-decoration: none; border-radius: var(--radius-md);
+                    border-bottom: 3px solid var(--jaune); font-family: var(--titres); }
   .annees ol li a:hover, .annees ol li a:focus-visible { text-decoration: underline; }
   .annees .a-venir { color: var(--texte2); background: transparent; }
   .annees .sans-tour { color: var(--texte2); border-style: dashed; text-decoration: line-through; }
   .annees-legende { font-size: var(--fs-sm); color: var(--texte2); margin: 6px 0 12px; }
   .annees-legende span { display: inline-block; padding: 1px 8px; border: 1px solid var(--bord); border-radius: var(--radius-md); margin-right: 4px; }
-  .annees-legende .ok { background: var(--jaune); color: var(--noir); font-weight: 700; }
+  .annees-legende .ok { background: var(--carte); color: var(--texte); font-weight: 700; border-bottom: 3px solid var(--jaune); }
   .annees-legende .non { border-style: dashed; text-decoration: line-through; }
   @media (max-width: 640px) { .annees-decennie { grid-template-columns: 1fr; gap: 2px; padding: 6px 0; } }
   #creer-ses-etapes { margin-top: 28px; }

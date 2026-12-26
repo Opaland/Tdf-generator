@@ -11,13 +11,13 @@ bibliothèque de composants, cohérent avec l'absence de framework frontend
 | Variable | Valeur | Usage |
 |---|---|---|
 | `--jaune` | `#ffd320` | Couleur de marque (maillot jaune) — logo, onglet actif, boutons primaires |
-| `--noir` | `#141414` | Fond de la barre de nav, texte sur bouton primaire |
-| `--sable` | `#ead9b0` | Fond des en-têtes de tableau, survol de suggestion |
-| `--fond` | `#faf7f0` | Fond de page |
-| `--carte` | `#ffffff` | Fond des cartes (`.card`) |
-| `--bord` | `#ddd5c2` | Bordures |
-| `--texte` | `#222` | Texte principal |
-| `--texte2` | `#6b6b6b` | Texte secondaire (`.meta-line`, libellés) |
+| `--noir` | `#16243a` | Bleu nuit (story 47.3) — fond de la barre de nav, texte sur bouton primaire |
+| `--sable` | `#ece4d3` | Fond des en-têtes de tableau, survol de suggestion |
+| `--fond` | `#f6f1e7` | Fond de page (papier ivoire) |
+| `--carte` | `#fffdf8` | Fond des cartes (`.card`) |
+| `--bord` | `#d8cfbc` | Bordures |
+| `--texte` | `#1c2430` | Texte principal |
+| `--texte2` | `#5a5f66` | Texte secondaire (`.meta-line`, libellés) |
 | `--ok` | `#27764a` | Statut positif (checks, badge « générée ») |
 | `--warn` | `#a15818` | Statut d'avertissement (checks, badge « génération… ») |
 | `--fail` | `#b01c2f` | Statut d'échec |
@@ -47,13 +47,13 @@ ont été sorties de leurs règles, sans en changer aucune :
 | `--ok-fond` | `#d9efe1` | Badges « générée », « sourcé », explorateur complet |
 | `--fail-fond` | `#fbdcdc` | Badges d'erreur |
 | `--neutre-fond` | `#e8e8e8` | Badge brouillon |
-| `--ligne-survol` | `#f6f1e4` | Ligne de tableau survolée ou paire |
+| `--ligne-survol` | `#f3ecdc` | Ligne de tableau survolée ou paire |
 | `--ligne-total` | `#f3ecd9` | Ligne de total (`tfoot`) |
 | `--jaune-fond`, `--jaune-bord` | `#fdf6dd`, `#e8d48a` | Encart `.note` |
 | `--jaune-clair` | `#ffce54` | Texte du badge « hors-ligne » de la barre |
 | `--bleu-fond`, `--bleu-bord` | `#eef3fb`, `#b8cbe8` | Encart `.reconstruction` |
 | `--gris-clair`, `--gris-moyen`, `--gris-fonce` | `#eee`, `#ccc`, `#444` | Liens de la nav, barre de progression, boutons secondaires, badge « hors-ligne » |
-| `--noir-survol`, `--nav-survol` | `#333`, `#2a2a2a` | Survol des boutons sombres et de la nav |
+| `--noir-survol`, `--nav-survol` | `#22344f` (les deux) | Survol des boutons sombres et de la nav |
 
 Les graphiques SVG ont leurs jetons `--chart-bg`, `--chart-axis` et
 `--chart-grid`, égaux à `EFProfile.CHART` (issue #703).
@@ -144,12 +144,20 @@ chuter deux catégories l'une sur l'autre sans qu'un test échoue.
 
 ## Typographie
 
+**Direction « Carnet de route » (story 47.3, décision de Cédric du
+26/12/2026, issue #707).** Papier ivoire, bleu nuit à la place du noir,
+titres `h1` à `h3` en serif système (`--titres` : Iowan Old Style, Palatino,
+Georgia — aucune police à charger), filet de `h2` fin et sombre, en-têtes de
+`table.stats` en petites capitales. Le jaune plein est réservé au logo, à
+l'entrée de menu active et aux boutons ; ailleurs il devient un liseré (les
+années de l'accueil public). Thème clair seulement : pas de thème sombre.
+
 Pile système uniquement (`"Segoe UI", system-ui, -apple-system, sans-serif`)
 — **pas de police distante**, même raisonnement que Rando-generator : l'app
 promet que tout reste local, charger une webfont contredirait ça pour un
 gain cosmétique marginal.
 
-- `h1` : 1.75rem — titre de page, un seul par écran.
+- `h1` : 2rem — titre de page, un seul par écran.
 - `h2` : 1.3rem, soulignement jaune (`border-bottom: 2px solid var(--jaune)`)
   — titres de section.
 - `h3` : 1.08rem. La hiérarchie `h1` > `h2` > `h3` est contrôlée par l'e2e
