@@ -365,6 +365,7 @@ function loadStageFull(stageId) {
   const edition = stage.edition_id
     ? db.prepare('SELECT * FROM editions WHERE id = ?').get(stage.edition_id)
     : null;
+  nombresSurs(db, 'editions', edition);
   // Réserves de confiance (backlog #10, section A/D) : rattachées à un couple
   // (année, numéro d'étape) dans historic_routes.json, pas à l'id de base — se
   // résout donc via l'édition importée, pas via une colonne dédiée sur `stages`.

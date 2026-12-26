@@ -26,6 +26,7 @@ module.exports = function register(app) {
       .all()
       .map((c) => {
         nombresSurs(db, 'climbs', c); // le catalogue va dans du HTML (issue #949)
+        for (const k of ['edition_year', 'edition_id']) if (c[k] != null && typeof c[k] !== 'number') c[k] = null;
         // simulated : reprend le même drapeau offline posé à la génération
         // (pipeline/generate.js, stages.checks JSON) plutôt qu'un nouveau
         // JOIN sur tracks — un profil de montée généré par le simulateur peut

@@ -9,6 +9,7 @@ const { importEdition, importAllEditions, CATEGORIES } = require('../../pipeline
 const { historicHighlights } = require('../../pipeline/wikipedia');
 const { stagePayload, loadExportable } = require('../exports');
 const { wrap, idUrl, requireString, optionalNumber } = require('../apiHelpers');
+const { nombresSurs } = require('../../pipeline/generate');
 
 /** Liste des éditions avec leurs comptes d'étapes — source unique de
  * `GET /api/editions` et de `data/editions.json` du site statique (issue
@@ -30,7 +31,7 @@ function listEditions(db) {
        GROUP BY e.id ORDER BY e.year, e.name`
     )
     .all()
-    .map((e) => ({ ...e, source: e.source ? JSON.parse(e.source) : null }));
+    .map((e) => ({ ...nombresSurs(db, 'editions', e), source: e.source ? JSON.parse(e.source) : null }));
 }
 
 module.exports = function register(app) {
@@ -103,6 +104,7 @@ module.exports = function register(app) {
     const db = getDb();
     const edition = db.prepare('SELECT * FROM editions WHERE id = ?').get(idUrl(req.params.id, 'Édition introuvable'));
     if (!edition) return res.status(404).json({ error: 'Édition introuvable' });
+    nombresSurs(db, 'editions', edition);
     const curatedStageIds = new Set(
       db
         .prepare(
@@ -117,7 +119,7 @@ module.exports = function register(app) {
       .prepare('SELECT * FROM stages WHERE edition_id = ? ORDER BY stage_order, id')
       .all(edition.id)
       .map((s) => ({
-        ...s,
+        ...nombresSurs(db, 'stages', s),
         checks: s.checks ? JSON.parse(s.checks) : null,
         progress: s.progress ? JSON.parse(s.progress) : null,
         source: s.source ? JSON.parse(s.source) : null,
@@ -184,6 +186,7 @@ module.exports = function register(app) {
     const editionId = idUrl(req.params.id, 'Édition introuvable');
     const edition = db.prepare('SELECT * FROM editions WHERE id = ?').get(editionId);
     if (!edition) return res.status(404).json({ error: 'Édition introuvable' });
+    nombresSurs(db, 'editions', edition);
     const ids = db.prepare('SELECT id FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(editionId);
     const stages = ids.map((r) => stagePayload(loadExportable(r.id), { maxSamples: 200, maxTrack: 500 }));
     res.json({ edition: { ...edition, source: edition.source ? JSON.parse(edition.source) : null }, stages });

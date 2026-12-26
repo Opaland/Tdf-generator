@@ -544,8 +544,10 @@ function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
           approx_segments: track.approx_segments,
         }
       : null,
-    profile: decimate(samples, maxSamples).map((s) => ({
-      d: num(Math.round(s.dist_m)), e: num(s.ele_smooth_m), r: num(s.ele_raw_m), lat: num(s.lat), lon: num(s.lon),
+    // Un échantillon sans distance numérique n'a pas de place sur le profil :
+    // écarté, jamais ramené à 0 par `Math.round(null)` (CLAUDE.md règle 10).
+    profile: decimate(samples, maxSamples).filter((s) => num(s.dist_m) != null).map((s) => ({
+      d: Math.round(s.dist_m), e: num(s.ele_smooth_m), r: num(s.ele_raw_m), lat: num(s.lat), lon: num(s.lon),
     })),
     climbs: climbs.map((c) => ({
       name: c.name, category: c.category, score: num(c.score),

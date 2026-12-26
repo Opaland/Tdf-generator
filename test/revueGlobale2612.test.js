@@ -125,12 +125,29 @@ test('roadbook et mini-site : une chaîne dans une colonne numérique ne sort pa
   assert.strictEqual(db.prepare('SELECT generated_distance_km AS d FROM stages WHERE id = ?').get(id).d, HOSTILE, 'SQLite garde le texte');
   const roadbook = await (await fetch(`${base}/api/stages/${id}/roadbook.html`)).text();
   assert.ok(!roadbook.includes('<img src=x'), 'roadbook');
+  // Tables filles et édition : une colonne chacune, lue par loadStageFull.
+  const ed = await (await json('POST', '/api/editions', { name: 'Tour nombres', year: 2032 })).json();
+  db.prepare('UPDATE stages SET edition_id = ? WHERE id = ?').run(ed.id, id);
+  db.prepare('UPDATE editions SET year = ? WHERE id = ?').run(HOSTILE, ed.id);
+  db.prepare('UPDATE waypoints SET altitude_hint_m = ? WHERE stage_id = ?').run(HOSTILE, id);
+  db.prepare('UPDATE tracks SET distance_m = ? WHERE stage_id = ?').run(HOSTILE, id);
+  db.prepare('UPDATE elevation_samples SET ele_raw_m = ? WHERE stage_id = ? AND idx = 1').run(HOSTILE, id);
+  db.prepare('UPDATE km_analysis SET ele_end_m = ? WHERE stage_id = ?').run(HOSTILE, id);
+  db.prepare(`INSERT INTO descents (stage_id, name, start_km, end_km, top_ele_m) VALUES (?, 'Descente test', 1, 2, ?)`).run(id, HOSTILE);
   // Lecture de l'étape et listes : la colonne numérique ressort à null.
   const lue = await (await fetch(`${base}/api/stages/${id}`)).json();
   assert.deepStrictEqual([lue.stage.generated_distance_km, lue.stage.total_ascent_m, lue.stage.name], [null, null, 'Nombres']);
   assert.deepStrictEqual(lue.climbs.map((c) => [c.name, c.summit_ele_m, c.start_km]), [['Côte test', null, null]]);
   assert.ok(lue.samples.length > 2 && lue.samples.every((p) => typeof p.dist_m === 'number'), 'les vrais nombres restent');
-  for (const route of ['/api/stages', '/api/climbs']) {
+  assert.strictEqual(lue.edition.year, null);
+  assert.ok(lue.waypoints.length === 2 && lue.waypoints.every((w) => w.altitude_hint_m === null && typeof w.lat === 'number'));
+  assert.strictEqual(lue.track.distance_m, null);
+  assert.strictEqual(lue.samples[1].ele_raw_m, null);
+  assert.ok(lue.kmAnalysis.length >= 1 && lue.kmAnalysis.every((k) => k.ele_end_m === null && typeof k.km === 'number'));
+  const descente = lue.descents.find((d) => d.name === 'Descente test');
+  assert.deepStrictEqual([descente.top_ele_m, descente.start_km], [null, 1]);
+  assert.ok(!JSON.stringify(lue).includes('img src=x'), 'plus aucune trace dans la réponse');
+  for (const route of ['/api/stages', '/api/climbs', '/api/editions', `/api/editions/${ed.id}`, `/api/editions/${ed.id}/mapdata`]) {
     assert.ok(!(await (await fetch(`${base}${route}`)).text()).includes('img src=x'), route);
   }
   // Mini-site : la valeur voyage en JSON, puis passe par le frDec embarqué.
@@ -163,14 +180,24 @@ test('stagePayload : tout champ numérique est un nombre fini ou null', () => {
     stage: { id: H, name: 'N', stage_order: H, official_distance_km: H, generated_distance_km: Infinity, total_ascent_m: '12' },
     waypoints: [{ label: 'A', kind: 'start', lat: H, lon: 1.5 }],
     track: { geojson: { geometry: { coordinates: [[0, 43], [0.1, 43.1]] } }, distance_m: H, router: 'x', approx_segments: [] },
-    samples: [{ dist_m: 0, ele_smooth_m: H, ele_raw_m: 100, lat: 43, lon: H }],
+    samples: [{ dist_m: 0, ele_smooth_m: H, ele_raw_m: 100, lat: 43, lon: H }, { dist_m: H, ele_smooth_m: 5, ele_raw_m: 5, lat: 43, lon: 0 }],
     climbs: [{ name: 'C', category: '3', score: H, start_km: H, end_km: H, length_km: H, start_ele_m: H, summit_ele_m: H, avg_gradient: H, max_gradient: 7.5, km_blocks: [] }],
     kmAnalysis: [{ km: H, avg_gradient: H }],
   });
   assert.ok(!JSON.stringify(p).includes('<img'), JSON.stringify(p));
   assert.deepStrictEqual([p.stage.id, p.stage.generated_distance_km, p.stage.total_ascent_m], [null, null, null], 'chaîne numérique comprise : SQLite l’aurait convertie');
   assert.deepStrictEqual([p.waypoints[0].lat, p.waypoints[0].lon], [null, 1.5]);
-  assert.deepStrictEqual(p.profile[0], { d: 0, e: null, r: 100, lat: 43, lon: null });
+  assert.deepStrictEqual(p.profile, [{ d: 0, e: null, r: 100, lat: 43, lon: null }], 'l’échantillon sans distance est écarté, pas ramené à 0');
   assert.strictEqual(p.climbs[0].max_gradient, 7.5);
   assert.strictEqual(p.climbs[0].summit_ele_m, null);
+});
+
+test('profil SVG : distance et dénivelé du titre échappés au point d’insertion', () => {
+  const P = require('../frontend/profile.js');
+  const profile = [{ d: 0, e: 100, r: 100 }, { d: 5000, e: 150, r: 150 }, { d: 10000, e: 120, r: 120 }];
+  const svg = P.renderProfileSVG({ profile, climbs: [], waypoints: [], stage: { generated_distance_km: HOSTILE, total_ascent_m: HOSTILE } }, { width: 800, height: 240 });
+  assert.ok(!svg.includes('<img'), svg.slice(0, 400));
+  assert.strictEqual(svg.split('&lt;img src=x').length - 1, 2, 'les deux valeurs sont rendues, échappées');
+  const sain = P.renderProfileSVG({ profile, climbs: [], waypoints: [], stage: { generated_distance_km: 122.2, total_ascent_m: 3026 } }, { width: 800, height: 240 });
+  assert.ok(sain.includes('122,2 km — D+ 3026 m'), 'un nombre garde sa forme');
 });

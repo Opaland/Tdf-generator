@@ -6113,19 +6113,27 @@ cochés sur 53.
   Première version : échapper `EF.dec`, `frDec` et `fmt`. Relecture
   adverse : insuffisant — un cinquième formateur dans `profile.js`, des
   colonnes interpolées sans formateur dans les mini-sites et le
-  roadbook, balise constatée dans le DOM rendu. Critères retenus : à la
-  lecture d'une étape (`loadStageFull`), dans les listes `/api/stages`
-  et `/api/climbs` et dans `stagePayload` (mini-sites, carte d'édition,
-  site statique), une colonne déclarée REAL ou INTEGER qui ne porte pas
-  un nombre ressort à null ; les formateurs échappent ce qui n'est pas
-  un nombre, et le roadbook, les mini-sites et le titre du profil
-  échappent leurs dernières interpolations brutes ; un nombre garde sa
-  forme exacte ; tests avec une chaîne écrite directement en base
-  (distances, dénivelé, tous les nombres d'une côte), échouant sans le
-  correctif ; contrôle Chromium du DOM rendu sur 12 pages (accueil,
-  archives, côtes, traces, éditeur, comparateur, cartes, fiche, deux
-  mini-sites, roadbook) : 0 balise injectée. Limite écrite : les
-  lectures qui ne passent pas par ces quatre points (éditions, matériel,
-  réglages, récits) ne sont pas assainies ; aucune n'a rendu de balise
-  dans ce contrôle, qui ne posait la chaîne que sur une étape et une
-  côte.
+  roadbook, balise constatée dans le DOM rendu. Critères retenus : une
+  colonne déclarée REAL ou INTEGER qui ne porte pas un nombre ressort à
+  null (`nombresSurs`, schéma lu par PRAGMA) à la lecture d'une étape
+  et de son édition (`loadStageFull`), dans les listes `/api/stages`,
+  `/api/climbs`, `/api/editions` et `/api/editions/:id`, et dans
+  `stagePayload` (mini-sites, carte d'édition, site statique) ; les
+  formateurs échappent ce qui n'est pas un nombre, et le roadbook, les
+  mini-sites et le titre du profil échappent leurs dernières
+  interpolations brutes ; un nombre garde sa forme exacte ; tests avec
+  une chaîne écrite directement en base dans chacune des huit tables
+  lues, échouant sans le correctif. Seconde relecture adverse : 501
+  réponses identiques avant et après sur une base saine de 59 étapes ;
+  l'année d'une édition sortait encore (corrigé) ; mon contrôle Chromium
+  visitait deux adresses inexistantes (`editor.html`, `tourmap.html`).
+  Contrôle refait sur 11 pages réelles (accueil, archives, côtes,
+  traces, comparateur, carte du tour, édition, fiche, deux mini-sites,
+  roadbook), chaîne posée sur une étape, son édition, une côte, une
+  descente et l'analyse par km : 0 balise injectée. Limites écrites :
+  les lectures du matériel, de la recherche par lieu, des étapes proches
+  et de la liste des traces ne sont pas assainies ni contrôlées ; les
+  échappements du roadbook et des mini-sites, masqués par
+  l'assainissement en amont, n'ont pas de test propre ; une base
+  corrompue fait encore planter la fiche sur une coordonnée ou une pente
+  à null (déjà le cas avant).
