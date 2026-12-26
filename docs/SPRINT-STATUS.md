@@ -5354,6 +5354,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
     une base 1978 fabriquée, après les correctifs de la relecture ; la
     route coûte environ 84 ms sur 2 425 étapes.
+  - [ ] 41.11v Une couleur, un sens : types d'étape et catégories de col
+    (issue #708). Mandat du 26/12/2026 ; décision prise : **une palette
+    de types disjointe**, les catégories gardent la leur (du jaune au
+    noir, lue sur tous les profils) ; le type reste écrit en toutes
+    lettres partout où sa couleur paraît. Critères (déclarés le 26/12,
+    avant le code) :
+    - « accidentée » et « montagne » quittent l'orange et le rouge des
+      catégories 2 et 1 (écart OKLab 0,04 et 0,05 avant) ;
+    - écart OKLab d'au moins 0,15 entre chaque type et chaque catégorie,
+      et entre deux types, verrouillé par un test qui lit les vraies
+      tables ;
+    - les variantes de texte gardent 4,5:1 sur blanc, crème et en-tête
+      de tableau ;
+    - l'export HTML d'un tour lit la même table que le site (test) ;
+    - Playwright avant/après sur `tour.html` à 1280 et 375 px.
+    Hors périmètre, écrit : le jaune de marque face à la catégorie 3,
+    et le rouge `--fail` de la trace de fréquence cardiaque.
     Même mandat, décision notée le 26/12 : les JSON du site qui portent
     les transcriptions (`itinerary-<année>`, `passages`, `cols-history`)
     **restent publiés** — les pages les lisent, la réserve est dans
