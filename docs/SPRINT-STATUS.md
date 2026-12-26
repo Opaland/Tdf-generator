@@ -5354,7 +5354,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
     une base 1978 fabriquée, après les correctifs de la relecture ; la
     route coûte environ 84 ms sur 2 425 étapes.
-  - [ ] 41.11v Une couleur, un sens : types d'étape et catégories de col
+  - [x] 41.11v (PR #959) Une couleur, un sens : types d'étape et catégories de col
     (issue #708). Mandat du 26/12/2026 ; décision prise : **une palette
     de types disjointe**, les catégories gardent la leur (du jaune au
     noir, lue sur tous les profils) ; le type reste écrit en toutes
