@@ -1,6 +1,7 @@
 'use strict';
-// Revue globale du 26/12/2026 (issue #949) : toutes les routes lisent leur
-// identifiant d'URL par la même garde stricte. `parseInt` lisait
+// Revue globale du 26/12/2026 (issue #949) : les routes qui lisaient leur
+// identifiant d'URL par `parseInt` ou `Number` le lisent par une forme stricte
+// (`idUrl`, 404 ; lecture des côtes et du récit : même forme, 400 conservé). `parseInt` lisait
 // « 66;drop table » comme 66 : la suppression visait une étape réelle.
 const os = require('os');
 const path = require('path');
@@ -39,21 +40,32 @@ test('idUrl : entier strictement positif, sinon 404', () => {
   }
 });
 
-test('étape : suppression, lecture, étapes proches et exports refusent un identifiant suivi d’autre chose', async () => {
-  const r = await json('POST', '/api/stages', { name: 'Cible', waypoints: [{ label: 'Pau' }, { label: 'Tarbes' }] });
+test('étape : écriture, génération, lecture et exports refusent un identifiant suivi d’autre chose', async () => {
+  const r = await json('POST', '/api/stages', { name: 'Cible', waypoints: [{ label: 'A', kind: 'start', lat: 43, lon: 0 }, { label: 'B', kind: 'finish', lat: 43.1, lon: 0.1 }] });
   const { id } = await r.json();
-  const routes = ['', '/similar', '/export.json', '/export.gpx', '/export.tcx', '/export.kml', '/export.html', '/roadbook.html', '/site'];
+  // Étape générée : sans cela les exports GPX, TCX et KML rendent 404
+  // « non générée » avec ou sans garde, et le test ne prouve rien.
+  await require('../pipeline/generate').generateStage(id);
+  const lectures = ['', '/similar', '/export.json', '/export.gpx', '/export.tcx', '/export.kml', '/export.html', '/roadbook.html', '/site'];
+  for (const suite of lectures) assert.strictEqual((await fetch(`${base}/api/stages/${id}${suite}`)).status, 200, `GET ${id}${suite}`);
   for (const raw of PIEGES(id)) {
     assert.strictEqual((await json('DELETE', `/api/stages/${raw}`)).status, 404, `DELETE ${raw}`);
-    for (const suite of routes) {
+    assert.strictEqual((await json('PUT', `/api/stages/${raw}`, { name: 'piégé' })).status, 404, `PUT ${raw}`);
+    assert.strictEqual((await json('POST', `/api/stages/${raw}/generate`)).status, 404, `generate ${raw}`);
+    assert.strictEqual((await json('POST', `/api/stages/${raw}/communes`)).status, 404, `communes ${raw}`);
+    for (const suite of lectures) {
       const g = await fetch(`${base}/api/stages/${raw}${suite}`);
       assert.strictEqual(g.status, 404, `GET ${raw}${suite}`);
       assert.match(g.headers.get('content-type') || '', /json/, `GET ${raw}${suite}`);
     }
+    // Lectures qui rendaient déjà 400 sur un identifiant non numérique.
+    assert.strictEqual((await fetch(`${base}/api/climbs/stage/${raw}`)).status, 400, `climbs ${raw}`);
+    assert.strictEqual((await fetch(`${base}/api/stages/${raw}/recit`)).status, 400, `recit ${raw}`);
   }
-  // L'étape est toujours là, et l'adresse exacte répond.
-  assert.strictEqual((await fetch(`${base}/api/stages/${id}`)).status, 200);
-  assert.strictEqual((await fetch(`${base}/api/stages/${id}/export.json`)).status, 200);
+  assert.strictEqual((await fetch(`${base}/api/climbs/stage/${id}`)).status, 200);
+  assert.strictEqual((await fetch(`${base}/api/stages/${id}/recit`)).status, 200);
+  // L'étape n'a pas bougé, et l'adresse exacte agit.
+  assert.strictEqual((await (await fetch(`${base}/api/stages/${id}`)).json()).stage.name, 'Cible');
   assert.strictEqual((await json('DELETE', `/api/stages/${id}`)).status, 200);
   assert.strictEqual((await fetch(`${base}/api/stages/${id}`)).status, 404);
 });
@@ -72,11 +84,14 @@ test('édition : lecture, carte et mini-site refusent un identifiant suivi d’a
   }
 });
 
-test('plus aucune route ne lit un paramètre d’URL avec parseInt', () => {
+test('aucune route ne convertit req.params.id elle-même (parseInt, Number, +, parseFloat)', () => {
   const dir = path.join(__dirname, '../backend');
-  const fichiers = [...fs.readdirSync(dir), ...fs.readdirSync(path.join(dir, 'routes')).map((f) => `routes/${f}`)].filter((f) => f.endsWith('.js'));
-  assert.ok(fichiers.length > 10);
+  const fichiers = fs.readdirSync(dir, { recursive: true }).map(String).filter((f) => f.endsWith('.js'));
+  assert.ok(fichiers.some((f) => /routes.stages\.js$/.test(f)) && fichiers.length > 10);
   for (const f of fichiers) {
-    assert.doesNotMatch(fs.readFileSync(path.join(dir, f), 'utf8'), /parseInt\(req\.params/, f);
+    const src = fs.readFileSync(path.join(dir, f), 'utf8');
+    // `Number(req.params.id)` reste permis juste après un test de forme.
+    const sansGarde = src.replace(/ID_URL_RE\.test\(req\.params\.id\)[^\n]*\n\s*const id = Number\(req\.params\.id\);/g, '');
+    assert.doesNotMatch(sansGarde, /(parseInt|parseFloat|Number)\(\s*(String\()?req\.params\.id|\+\s*req\.params\.id/, f);
   }
 });

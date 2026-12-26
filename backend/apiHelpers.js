@@ -23,8 +23,9 @@ function httpError(status, message) {
  * sinon 404 — jamais `parseInt`, qui lit « 66;drop table » ou « 1e3 » comme
  * 66 et 1 : `DELETE /api/stages/66%3Bdrop%20table` supprimait l'étape 66
  * (revue globale du 26/12/2026, issue #949 ; première garde : issue #837). */
+const ID_URL_RE = /^[1-9]\d{0,15}$/;
 function idUrl(raw, message = 'introuvable') {
-  if (typeof raw !== 'string' || !/^[1-9]\d{0,15}$/.test(raw)) throw httpError(404, message);
+  if (typeof raw !== 'string' || !ID_URL_RE.test(raw)) throw httpError(404, message);
   return Number(raw);
 }
 // maxLen (facultatif) : un nom de 200 000 caractères passait, et élargissait
@@ -112,4 +113,4 @@ function truncateText(v, max) {
  * Partagé par routes/stages.js (étapes similaires) et routes/traces.js (bilan). */
 const { CATEGORY_RANK: CLIMB_CATEGORY_RANK } = require('../pipeline/climbs');
 
-module.exports = { truncateText, FIELD_MAX, WAYPOINT_KINDS, STAGE_STATES, CLIMB_CATEGORY_RANK, wrap, httpError, idUrl, requireString, optionalString, optionalNumber, queryString, optionalIsoDay, assertLatLonPaired };
+module.exports = { truncateText, FIELD_MAX, WAYPOINT_KINDS, STAGE_STATES, CLIMB_CATEGORY_RANK, wrap, httpError, idUrl, ID_URL_RE, requireString, optionalString, optionalNumber, queryString, optionalIsoDay, assertLatLonPaired };
