@@ -21,7 +21,7 @@ const { copyDir, removeSync } = require('../pipeline/fsPortable');
 const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
-const { editionIndex, editionPage, passagesIndex, colsIndex } = require('../pipeline/editionPages');
+const { editionIndex, editionPage, passagesIndex, colsIndex, NO_TOUR } = require('../pipeline/editionPages');
 const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, sitemapXml } = require('../pipeline/partage');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
@@ -51,6 +51,46 @@ const { stageKey, recitsEtEdition, recitCol, recitCommune } = require('../backen
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
 const { listEditions } = require('../backend/routes/editions');
+
+/** Frise des éditions de l'accueil (issue #923) : de 1903 à la dernière
+ * édition, par décennie, dans le HTML (lisible sans JavaScript). Une année
+ * transcrite est un lien vers sa page ; les autres sont écrites sans lien,
+ * et leur état est dit en texte, pas seulement par la couleur. Décennies
+ * de la plus récente à la plus ancienne. */
+function friseAccueil(annees, { premiere = 1903, sansTour = NO_TOUR } = {}) {
+  const transcrites = new Set(annees.map(Number).filter(Number.isInteger));
+  if (!transcrites.size) return '';
+  const absentes = new Set(sansTour);
+  const derniere = Math.max(...transcrites);
+  const decennies = new Map();
+  for (let y = premiere; y <= derniere; y++) {
+    const d = Math.floor(y / 10) * 10;
+    if (!decennies.has(d)) decennies.set(d, []);
+    decennies.get(d).push(y);
+  }
+  const cellule = (y) => {
+    if (transcrites.has(y)) return `<li><a href="edition.html?annee=${y}">${y}</a></li>`;
+    if (absentes.has(y)) return `<li class="sans-tour"><span aria-hidden="true">${y}</span><span class="sr-only">${y} : pas de Tour</span></li>`;
+    return `<li class="a-venir"><span aria-hidden="true">${y}</span><span class="sr-only">${y} : pas encore transcrite</span></li>`;
+  };
+  // Légende avant la frise, et tirée des mêmes ensembles : un exemple par
+  // état réellement présent, jamais une année écrite en dur (relecture
+  // adverse : « 1925 pas encore transcrite » aurait survécu à sa
+  // transcription). « En tout ou partie » : une édition liée peut n'avoir
+  // qu'une partie de ses étapes transcrites.
+  const toutes = [...decennies.values()].flat();
+  const exemple = (test) => toutes.filter(test).pop();
+  const aVenir = exemple((y) => !transcrites.has(y) && !absentes.has(y));
+  const sans = exemple((y) => !transcrites.has(y) && absentes.has(y));
+  const legende = `<p class="annees-legende"><span class="ok">${derniere}</span> parcours transcrit village par village, en tout ou partie`
+    + (aVenir ? ` · <span>${aVenir}</span> pas encore transcrite` : '')
+    + (sans ? ` · <span class="non">${sans}</span> pas de Tour` : '') + '.</p>';
+  // La décennie la plus récente d'abord : les éditions transcrites sont en
+  // tête, pas sous cinquante années sans lien.
+  return `${legende}
+  <ol class="annees">${[...decennies].reverse().map(([d, ys]) =>
+    `<li class="annees-decennie"><span class="annees-label">Années ${d}</span><ol>${ys.map(cellule).join('')}</ol></li>`).join('\n    ')}</ol>`;
+}
 
 /** Accroche de l'accueil : ce que le site couvre vraiment, années lues dans
  * les éditions transcrites (issue #915). */
@@ -350,6 +390,7 @@ function main() {
   // Accroche (issue #915) : les années réellement transcrites, lues dans
   // les données — pas « depuis 1903 » pour le village par village.
   const accroche = accrocheAccueil(itineraries.map((e) => e.year));
+  const friseAnnees = friseAccueil(itineraries.map((e) => e.year));
   write('static.js', "window.EF_STATIC = true;\ndocument.documentElement.classList.add('ef-static');\n");
   write('hub.js', "document.addEventListener('DOMContentLoaded', () => EF.initChrome('accueil'));\n");
   write(
@@ -374,6 +415,23 @@ function main() {
   .chez-moi label { flex: 1 1 220px; font-weight: 700; display: flex; flex-direction: column; gap: 6px; }
   .chez-moi input { font: inherit; padding: 10px; min-height: 44px; box-sizing: border-box; }
   .chez-moi button { min-height: 44px; }
+  .annees, .annees ol { list-style: none; padding: 0; margin: 0; }
+  .annees { margin: 8px 0 6px; }
+  .annees-decennie { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; gap: 8px; padding: 2px 0; }
+  .annees-label { font-size: var(--fs-sm); color: var(--texte2); }
+  .annees ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  .annees ol li { min-width: 3.4em; min-height: 44px; display: flex; align-items: center; justify-content: center;
+                  box-sizing: border-box; border: 1px solid var(--bord); border-radius: var(--radius-md); font-variant-numeric: tabular-nums; }
+  .annees ol li a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px;
+                    background: var(--jaune); color: var(--noir); font-weight: 700; text-decoration: none; border-radius: var(--radius-md); }
+  .annees ol li a:hover, .annees ol li a:focus-visible { text-decoration: underline; }
+  .annees .a-venir { color: var(--texte2); background: transparent; }
+  .annees .sans-tour { color: var(--texte2); border-style: dashed; text-decoration: line-through; }
+  .annees-legende { font-size: var(--fs-sm); color: var(--texte2); margin: 6px 0 12px; }
+  .annees-legende span { display: inline-block; padding: 1px 8px; border: 1px solid var(--bord); border-radius: var(--radius-md); margin-right: 4px; }
+  .annees-legende .ok { background: var(--jaune); color: var(--noir); font-weight: 700; }
+  .annees-legende .non { border-style: dashed; text-decoration: line-through; }
+  @media (max-width: 640px) { .annees-decennie { grid-template-columns: 1fr; gap: 2px; padding: 6px 0; } }
   #creer-ses-etapes { margin-top: 28px; }
   #creer-ses-etapes code { display: block; overflow-wrap: anywhere; margin: 8px 0; }
   img.cap { max-width: 100%; border: 1px solid var(--bord); border-radius: 10px; margin: 8px 0; }
@@ -398,23 +456,11 @@ function main() {
     <a class="tile accent" href="passages.html"><div class="t">Passé chez moi ?</div>
       <div class="d">Les étapes passées par une commune, ou autour de votre position</div></a>
   </div>
-  <h2>Explorer aussi</h2>
-  <div class="hub tiles">
-    <a class="tile" href="tour.html"><div class="t">Carte globale</div>
-      <div class="d">Une édition entière sur une carte, avec ses statistiques</div></a>
-    <a class="tile" href="cols.html"><div class="t">Catalogue des côtes</div>
-      <div class="d">Les côtes détectées sur les étapes reconstituées — tri, filtres, profils</div></a>
-    <a class="tile" href="compare.html"><div class="t">Comparateur</div>
-      <div class="d">Deux étapes superposées, métriques côte à côte</div></a>
-    <a class="tile" href="archives.html"><div class="t">Archives 1903→</div>
-      <div class="d">Distances officielles et reconstituées, sources de chaque édition</div></a>
-    <a class="tile" href="premieres.html"><div class="t">Les premières fois</div>
-      <div class="d">Premiers cols, premier maillot jaune, premières arrivées en altitude — chacune sourcée</div></a>
-    <a class="tile" href="departements.html"><div class="t">Département par département</div>
-      <div class="d">Où le Tour est-il allé, et combien de fois : carte réglable de 1903 à aujourd'hui</div></a>
-    <a class="tile" href="victoires.html"><div class="t">Victoires d'étape par pays</div>
-      <div class="d">Chaque pays, décennie par décennie, depuis 1903 — Wikidata recoupé avec Wikipédia</div></a>
-  </div>
+  <h2 id="annees-titre">Une édition, une page</h2>
+  ${friseAnnees}
+  <p class="annees-legende">Villes de départ et d'arrivée de toutes les éditions : <a href="archives.html">Archives</a>.</p>
+  <p><a href="explorer.html">Explorer l'histoire du Tour</a> : premières fois, départements, villes-étapes,
+    victoires par pays, toit du Tour, et les tracés reconstitués.</p>
   <section class="card" id="creer-ses-etapes" aria-labelledby="creer-titre">
     <h2 id="creer-titre" style="margin-top:0">Créer ses étapes (version locale)</h2>
     <p class="meta-line">L'éditeur d'étapes est un outil à installer chez soi, open source : ${simulated
@@ -485,5 +531,5 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { accrocheAccueil };
+module.exports = { accrocheAccueil, friseAccueil };
 
