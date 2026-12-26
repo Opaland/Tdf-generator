@@ -342,12 +342,19 @@ const EF = {
     return new URLSearchParams(location.search).get(name);
   },
 
+  // Palette disjointe de celle des catégories de col (issue #708) : l'orange
+  // et le rouge sont réservés aux catégories 2 et 1 ; « accidentée » est
+  // ocre brun, « montagne » bleu roi. Écart OKLab ≥ 0,15 avec chaque
+  // catégorie et entre types ; en vision protanope et deutéranope simulée,
+  // ≥ 0,08 entre types et ≥ 0,05 avec les catégories (0,046 et 0,024 avant ;
+  // test/couleursSens.test.js). backend/exports.js lit cette table pour
+  // l'export HTML d'un tour.
   typeColors: {
-    plaine: '#2e8b57',
-    'accidentée': '#e67e22',
-    montagne: '#c0392b',
-    clm: '#2980b9',
-    'clm par équipes': '#8e44ad',
+    plaine: '#168b57',
+    'accidentée': '#7e5a07',
+    montagne: '#224bd0',
+    clm: '#008cc5',
+    'clm par équipes': '#8e4495',
   },
   typeColor(t) { return EF.typeColors[t] || '#555'; },
   // Variantes foncées pour le TEXTE (contraste WCAG AA ≥ 4,5:1 sur le blanc,
@@ -355,10 +362,10 @@ const EF = {
   // les couleurs ci-dessus restent celles des tracés et pastilles.
   typeTextColors: {
     plaine: '#1e6b43',
-    'accidentée': '#8a4208',
-    montagne: '#a52a1e',
-    clm: '#1f6391',
-    'clm par équipes': '#7a3a99',
+    'accidentée': '#6b4c06',
+    montagne: '#1c3fae',
+    clm: '#246682',
+    'clm par équipes': '#7a3a80',
   },
   typeTextColor(t) { return EF.typeTextColors[t] || '#555'; },
 
