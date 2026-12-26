@@ -338,6 +338,9 @@ if (typeof document !== 'undefined') {
   EF.api('/api/reconstitutions').then((r) => { reconstitutions = r && typeof r === 'object' ? r : {}; majReference(); }).catch(() => {});
   let map = null;
   let carteEdition = null;
+  // L'adresse nomme-t-elle l'année affichée (`?annee=` couverte, ou année
+  // choisie dans la liste : setUrl l'écrit) ?
+  let anneeDansLAdresse = false;
 
   const stageLabel = (s) => `Étape ${s.key} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
@@ -367,7 +370,9 @@ if (typeof document !== 'undefined') {
     document.getElementById('edition-resume').textContent = EFEdition.resumeText(p);
     document.getElementById('edition-voisines').innerHTML = EFEdition.voisinesHtml(p);
     // Page complète de l'édition, lisible sans script (story 50.1).
-    EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'));
+    // Adresse de référence seulement si l'adresse désigne cette année :
+    // `edition.html` nu reste la page d'entrée des éditions (sitemap).
+    EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'), undefined, anneeDansLAdresse);
     document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes);
   }
 
@@ -539,6 +544,8 @@ if (typeof document !== 'undefined') {
     document.getElementById('edition-titre').textContent = year ? `Tour de France ${year}` : 'Le Tour de France, édition par édition';
     document.getElementById('edition-resume').textContent = '';
     document.getElementById('edition-voisines').innerHTML = '';
+    // Ni lien ni adresse de référence de l'édition précédente.
+    EF.pageLisible(document, null);
   }
 
   async function loadYear(year, key) {
@@ -609,7 +616,9 @@ if (typeof document !== 'undefined') {
       note.style.display = '';
     }
     sel.value = year;
+    anneeDansLAdresse = couverte;
     sel.addEventListener('change', () => {
+      anneeDansLAdresse = true;
       // La note d'une année non transcrite ne vaut que pour l'année
       // demandée (revue de fin de routine du 03/12 : elle restait affichée
       // au-dessus de l'édition choisie ensuite).

@@ -6318,6 +6318,24 @@ n'exécute pas ces scripts.
   - aucune requête réseau à la construction ; poids et durée de
     construction mesurés et écrits ;
   - Playwright à 1280 et 375 px, JavaScript désactivé : aucun débordement.
+  Fait : `pipeline/pagesLisibles.js`, `EF.pageLisible`. Mesures (base de
+  démonstration) : 2 354 fichiers dans `partage/`, `dist/` de 24,8 à
+  37,3 Mo (+12,4 Mo), construction de 19,4 s à 5,2 s avec 50.2.
+  Relecture adverse (un passage, rien de bloquant) — corrigé : dates du
+  JSON-LD fausses pour 24 éditions (celles des étapes transcrites, pas de
+  l'épreuve) : retirées ; notes de transcription absentes (1 265 étapes) ;
+  réserve et licence du « premier au sommet » perdues (colonne affichée
+  seulement si une valeur est sourcée, comme `col.html`) ; `edition.html`
+  sans `?annee=` se déclarait canonique de la dernière édition ; lien et
+  adresse de référence périmés après une erreur de chargement ; anciennes
+  adresses des fiches réunies redirigées vers la page complète ;
+  description « kilomètres et altitudes imprimés » trop large ; treize
+  mutations du câblage survivaient : test sur un site réellement
+  construit. Limites écrites : 49 titres identiques entre cols homonymes
+  (trois « Col de l'Ange ») que le sommaire ne distingue pas ; pas d'e2e
+  automatique de ces pages dans `ci.yml` (vérifié à la main, JavaScript
+  désactivé, axe sans violation) ; `pipeline/partage.js` ne sert plus
+  qu'aux redirections et au sitemap.
 - [ ] 50.2 Le build ne relit plus les récits à chaque étape. Mesuré par
   l'audit : `currentNarrative` relisait et analysait
   `pipeline/data/stage_narratives.json` à chaque appel (une fois par étape

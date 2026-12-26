@@ -500,3 +500,18 @@ test('narrativesLues : une lecture tant que le fichier ne change pas, relu dès 
     fs.rmSync(file, { force: true });
   }
 });
+
+test('story 50.2 : currentNarrative ne relit pas le fichier des récits à chaque appel', () => {
+  const fsr = require('node:fs');
+  const { currentNarrative } = require('../pipeline/recits');
+  currentNarrative(1978, '16'); // amorce le cache
+  const vrai = fsr.readFileSync;
+  let lectures = 0;
+  fsr.readFileSync = function compte(f, ...r) { if (/stage_narratives\.json$/.test(String(f))) lectures++; return vrai.call(this, f, ...r); };
+  try {
+    for (let i = 0; i < 50; i++) currentNarrative(1978, '16');
+  } finally {
+    fsr.readFileSync = vrai;
+  }
+  assert.strictEqual(lectures, 0, 'le fichier ne change pas : aucune relecture');
+});

@@ -122,7 +122,7 @@ function etapeHtml(page, s, recit) {
   return `<section class="etape-lisible" id="${esc(ancreEtape(s.key))}">
 <h3>${esc(titreEtape(s))}${jour ? `, ${esc(jour)}` : ''}${partiel}</h3>
 ${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
-${recitHtml(recit, 'Récit de l\'étape', 'des faits du profil de l\'étape', 'un nombre peut toutefois être rattaché au mauvais lieu.', 4)}
+${typeof s.note === 'string' && s.note.trim() ? `<p class="meta-line note-transcription"><strong>Note de transcription :</strong> ${esc(s.note)}</p>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 'des faits du profil de l\'étape', 'un nombre peut toutefois être rattaché au mauvais lieu.', 4)}
 <ol class="lieux">
 ${s.points.map(lieuHtml).join('\n')}
 </ol>
@@ -132,7 +132,7 @@ ${s.points.map(lieuHtml).join('\n')}
 /** Description d'une édition, sans rien affirmer que la page ne montre pas. */
 function descriptionEdition(page) {
   const points = page.stages.reduce((n, s) => n + s.points.length, 0);
-  return `Tour de France ${page.year} : ${EFEdition.resumeText(page).replace(/\.$/, '')} — ${points.toLocaleString('fr-FR')} lieux de passage, cols et côtes compris, avec leurs kilomètres et altitudes imprimés.`;
+  return `Tour de France ${page.year} : ${EFEdition.resumeText(page).replace(/\.$/, '')} — ${points.toLocaleString('fr-FR')} lieux de passage, cols et côtes compris, avec les kilomètres et les altitudes que le profil imprime.`;
 }
 
 /**
@@ -177,7 +177,9 @@ ${palmares ? `<h2>Palmarès</h2>\n${palmares}` : ''}
 <h2>Village par village</h2>
 <p class="meta-line">Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.</p>
 ${page.stages.map((s) => etapeHtml(page, s, recits[s.key])).join('\n')}`;
-  const dates = page.stages.map((s) => s.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort();
+  // Pas de dates dans les données structurées : celles des étapes
+  // transcrites ne sont pas celles de l'épreuve quand un prologue ou une
+  // dernière étape manque (relecture adverse : 24 éditions fausses).
   const donnees = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -185,13 +187,7 @@ ${page.stages.map((s) => etapeHtml(page, s, recits[s.key])).join('\n')}`;
     inLanguage: 'fr',
     url: `${site}${chemin}`,
     isAccessibleForFree: true,
-    about: {
-      '@type': 'SportsEvent',
-      name: `Tour de France ${page.year}`,
-      sport: 'Cyclisme sur route',
-      // Dates des seules étapes transcrites : dites comme telles dans la page.
-      ...(dates.length && !page.stages.some((s) => s.partial) ? { startDate: dates[0], endDate: dates[dates.length - 1] } : {}),
-    },
+    about: { '@type': 'SportsEvent', name: `Tour de France ${page.year}`, sport: 'Cyclisme sur route' },
   };
   return { chemin, html: gabarit({ site, chemin, titre, description: descriptionEdition(page), corps, donnees }) };
 }
@@ -204,12 +200,12 @@ function descriptionCol(c) {
 }
 
 /** Ligne d'un passage ou d'une arrivée, liée à l'étape de la page d'édition. */
-function ligneCol(p, arrivee) {
+function ligneCol(p, arrivee, avecPremier) {
   const href = `edition-${encodeURIComponent(p.year)}.html#${ancreEtape(p.stage)}`;
   const sous = !arrivee && p.label ? ` <span class="meta-line col-sous">« ${esc(p.label)} »</span>` : '';
   return `<tr><td>${esc(p.year)}</td><td><a href="${esc(href)}">Étape ${esc(p.stage)}</a>${sous}</td>` +
     `<td>${arrivee ? 'arrivée de l\'étape' : `km ${esc(EFCol.kmText(p))}`}</td><td class="num">${p.altitude_m != null ? `${esc(p.altitude_m)} m` : '—'}</td>` +
-    `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td><td>${arrivee ? '—' : EFCol.premierHtml(p)}</td></tr>`;
+    `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}</tr>`;
 }
 
 /** Page d'un col. `col` : fiche de colsIndex ; `idx` : l'index (années
@@ -218,10 +214,13 @@ function pageCol({ col, idx, recit = null, site }) {
   site = base(site);
   const chemin = cheminCol(col.id);
   const titre = `${col.name} dans l'histoire du Tour de France`;
+  // Colonne « Premier au sommet » seulement si une valeur sourcée existe,
+  // avec la réserve et la licence de col.html.
+  const avecPremier = col.passages.some((p) => p.premier_au_sommet);
   const ordre = (k) => { const m = String(k).match(/^(\d+)(.*)$/); return m ? [Number(m[1]), m[2]] : [1e9, String(k)]; };
   const lignes = [...col.passages.map((p) => ({ p, a: false })), ...EFCol.arrivees(col).map((p) => ({ p, a: true }))]
     .sort((x, y) => x.p.year - y.p.year || ordre(x.p.stage)[0] - ordre(y.p.stage)[0] || (ordre(x.p.stage)[1] < ordre(y.p.stage)[1] ? -1 : 1))
-    .map((x) => ligneCol(x.p, x.a)).join('\n');
+    .map((x) => ligneCol(x.p, x.a, avecPremier)).join('\n');
   const alt = EFCol.altitudes(col);
   const autres = EFCol.autresNomsText(col);
   const place = typeof col.lat === 'number' && typeof col.lon === 'number';
@@ -235,13 +234,14 @@ ${recitHtml(recit, 'Histoire du col', 'des seuls passages transcrits du col (éd
 <h2>Passages et arrivées, édition par édition</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
 <table class="stats aligne">
-<thead><tr><th>Année</th><th>Étape</th><th>Kilomètre</th><th class="num">Altitude imprimée</th><th>Catégorie</th><th>Premier au sommet</th></tr></thead>
+<thead><tr><th>Année</th><th>Étape</th><th>Kilomètre</th><th class="num">Altitude imprimée</th><th>Catégorie</th>${avecPremier ? '<th>Premier au sommet</th>' : ''}</tr></thead>
 <tbody>
 ${lignes}
 </tbody>
 </table>
 </div>
-<p class="meta-line">Kilomètre, altitude et catégorie tels que le profil de l'étape les imprime ; « ≈ » : kilomètre mesuré, non imprimé. Premier au sommet : seulement quand une source le donne, citée par le lien.</p>`;
+<p class="meta-line">Kilomètre, altitude et catégorie tels que le profil de l'étape les imprime ; « ≈ » : kilomètre mesuré, non imprimé.</p>
+${avecPremier ? '<p class="meta-line">Premier au sommet : connu seulement pour les passages qui furent le point le plus haut de leur édition, d\'après la <a href="https://en.wikipedia.org/wiki/List_of_highest_points_reached_in_the_Tour_de_France">Wikipédia anglaise</a> (CC BY-SA 4.0). « — » ne veut pas dire que personne n\'est passé en tête.</p>' : ''}`;
   const donnees = {
     '@context': 'https://schema.org',
     '@type': 'Article',

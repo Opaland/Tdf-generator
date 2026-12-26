@@ -98,7 +98,9 @@ function pagesPartage({ editions, cols, site = SITE }) {
       pages.push({
         chemin: `${DOSSIER}/col-${encodeURIComponent(a)}.html`,
         ancienne: true,
-        html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: `col.html?id=${encodeURIComponent(c.id)}`, lien: `Voir les passages de ${c.name}` }),
+        // Vers la page complète (story 50.1), lisible sans script, plutôt
+        // que vers la vue interactive ; `cible` est relative à la racine.
+        html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: chemin, lien: `Voir les passages de ${c.name}` }),
       });
     }
   }

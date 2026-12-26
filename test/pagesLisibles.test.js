@@ -6,6 +6,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const EF = require('../frontend/common.js');
+const EFEditionPalmares = (p) => require('../frontend/edition.js').palmaresHtml(p);
 const { pageEdition, pageCol, pageIndex, jsonLd, ancreEtape, cheminEdition, cheminCol, CHEMIN_INDEX } = require('../pipeline/pagesLisibles');
 const { editionIndex, editionPage, colsIndex } = require('../pipeline/editionPages');
 const { colsAvecPremiers } = require('../pipeline/toitDuTour');
@@ -154,12 +155,13 @@ test('garde réseau : écrire les pages ne fait aucune requête', () => {
 });
 
 test('EF.pageLisible : canonical et lien visible, site statique seulement, chemin borné', () => {
-  const noeud = (nom) => ({ nom, attrs: {}, enfants: [], setAttribute(k, v) { this.attrs[k] = v; }, appendChild(e) { this.enfants.push(e); }, querySelector() { return this.enfants[0]; }, after(e) { this.suivant = e; } });
+  const noeud = (nom) => ({ nom, attrs: {}, enfants: [], retire: false, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+    appendChild(e) { this.enfants.push(e); }, querySelector() { return this.enfants[0]; }, after(e) { this.suivant = e; }, remove() { this.retire = true; } });
   const doc = () => {
     const d = { baseURI: 'https://exemple.test/site/edition.html?annee=1978', crees: [], head: noeud('head'), parId: {},
       querySelector(sel) { return sel === 'link[rel="canonical"]' ? d.head.enfants[0] || null : null; },
       createElement(n) { const e = noeud(n); d.crees.push(e); return e; },
-      getElementById(id) { return d.crees.find((e) => e.id === id) || null; } };
+      getElementById(id) { return d.crees.find((e) => e.id === id && !e.retire) || null; } };
     return d;
   };
   const d = doc();
@@ -175,17 +177,96 @@ test('EF.pageLisible : canonical et lien visible, site statique seulement, chemi
   assert.strictEqual(d.crees.length, 3);
   assert.strictEqual(d.head.enfants[0].attrs.href, 'https://exemple.test/site/partage/edition-1979.html');
   assert.strictEqual(p.enfants[0].attrs.href, 'partage/edition-1979.html');
+  // Sans `canonique` (edition.html sans ?annee=) : le lien, pas l'adresse
+  // de référence ; celle que la page portait reste.
+  const d2 = doc();
+  const origine = noeud('link'); origine.attrs = { rel: 'canonical', href: 'https://exemple.test/site/edition.html' };
+  d2.head.enfants.push(origine);
+  const p2 = EF.pageLisible(d2, 'partage/edition-2026.html', apres, true, false);
+  assert.strictEqual(origine.attrs.href, 'https://exemple.test/site/edition.html');
+  assert.strictEqual(p2.enfants[0].attrs.href, 'partage/edition-2026.html');
+  // Avec : l'adresse d'origine est gardée, et revient quand l'édition est
+  // en erreur (chemin absent) ; le lien périmé est retiré.
+  EF.pageLisible(d2, 'partage/edition-1978.html', apres, true, true);
+  assert.strictEqual(origine.attrs.href, 'https://exemple.test/site/partage/edition-1978.html');
+  assert.strictEqual(EF.pageLisible(d2, null, null, true), null);
+  assert.strictEqual(origine.attrs.href, 'https://exemple.test/site/edition.html');
+  assert.strictEqual(p2.retire, true);
   for (const mauvais of ['partage/../x.html', 'https://ailleurs.test/', 'partage/col-A"b.html', 'javascript:alert(1)']) {
     assert.strictEqual(EF.pageLisible(doc(), mauvais, apres, true), null, mauvais);
   }
 });
 
-test('câblage : le build écrit ces pages et les pages interactives y renvoient', () => {
-  const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-  const build = lire('scripts/build-site.js');
-  assert.match(build, /itineraries\.map\(\(e\) => pageEdition\(/);
-  assert.match(build, /cols\.map\(\(c\) => pageCol\(/);
-  assert.match(build, /<noscript>/);
-  assert.match(lire('frontend/edition.js'), /EF\.pageLisible\(document, `partage\/edition-/);
-  assert.match(lire('frontend/col.js'), /EF\.pageLisible\(document, `partage\/col-/);
+test('rien de ce que la page interactive dit n\'est perdu : note, écart, palmarès, arrivées, premier au sommet', () => {
+  const riche = { ...PAGE, palmares: { vainqueur: { nom: 'Bernard Hinault' } },
+    stages: [{ ...PAGE.stages[0], note: 'le ok compte un aller-retour du routeur <b>',
+      check: { routed_km: 160, profile_km: 158, delta_pct: 1.3, coverage_pct: 100, tolerance_pct: 5, within: true } }] };
+  const ed = pageEdition({ page: riche, site: SITE }).html;
+  assert.match(ed, /Note de transcription :<\/strong> le ok compte un aller-retour du routeur &lt;b&gt;/);
+  assert.match(ed, /<td class="num">\+1,3 %<\/td>/, 'écart dans le tableau (règle 12)');
+  assert.doesNotMatch(pageEdition({ page: PAGE, site: SITE }).html, /Note de transcription/);
+  if (EFEditionPalmares(riche.palmares)) assert.match(ed, /<h2>Palmarès<\/h2>/);
+  // Données structurées : jamais de dates (celles des étapes transcrites
+  // ne sont pas celles de l'épreuve).
+  const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(ed)[1]);
+  assert.deepStrictEqual(Object.keys(ld.about).sort(), ['@type', 'name', 'sport']);
+  // Col : arrivée dite à part ; colonne du premier au sommet seulement si sourcée, avec sa réserve.
+  const sans = pageCol({ col: { ...COL, arrivees: [{ year: 1980, stage: '13', altitude_m: 1474 }] }, idx: IDX, site: SITE }).html;
+  assert.match(sans, /<td>1980<\/td><td><a href="edition-1980\.html#etape-13">Étape 13<\/a><\/td><td>arrivée de l'étape<\/td>/);
+  assert.doesNotMatch(sans, /Premier au sommet/);
+  const avec = pageCol({ col: { ...COL, passages: [{ ...COL.passages[0], premier_au_sommet: { nom: 'Michel Pollentier', url: 'https://en.wikipedia.org/wiki/Michel_Pollentier' } }] }, idx: IDX, site: SITE }).html;
+  assert.match(avec, /<th>Premier au sommet<\/th>/);
+  assert.match(avec, /Wikipédia anglaise<\/a> \(CC BY-SA 4\.0\)\. « — » ne veut pas dire/);
+});
+
+test('anciennes adresses des fiches réunies : redirection vers la page complète', () => {
+  const { pagesPartage } = require('../pipeline/partage');
+  const pages = pagesPartage({ editions: [], cols: [{ ...COL, alias: ['vieux-soulor'] }], site: SITE }).filter((pg) => pg.ancienne);
+  assert.deepStrictEqual(pages.map((pg) => pg.chemin), ['partage/col-vieux-soulor.html']);
+  assert.match(pages[0].html, /<meta http-equiv="refresh" content="0; url=\.\.\/partage\/col-col-du-soulor\.html">/);
+  assert.match(pages[0].html, /<link rel="canonical" href="https:\/\/exemple\.test\/site\/partage\/col-col-du-soulor\.html">/);
+});
+
+test('site construit : sommaire, récits, redirections, renvois et llms.txt sont bien écrits', () => {
+  const os = require('node:os');
+  const { execFileSync } = require('node:child_process');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-lisibles-'));
+  const dist = path.join(tmp, 'dist');
+  try {
+    execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-site.js')],
+      { env: { ...process.env, ETAPEFORGE_DATA_DIR: path.join(tmp, 'data'), ETAPEFORGE_DIST_DIR: dist }, stdio: 'pipe', timeout: 120000 });
+    const lire = (f) => fs.readFileSync(path.join(dist, f), 'utf8');
+    const sommaire = lire('partage/index.html');
+    const annees = editionIndex().map((e) => e.year);
+    for (const y of annees) assert.ok(sommaire.includes(`href="edition-${y}.html"`), `sommaire → ${y}`);
+    for (const y of annees) assert.ok(fs.existsSync(path.join(dist, 'partage', `edition-${y}.html`)), `page ${y}`);
+    // Récits à jour publiés dans la page : au moins une édition en porte.
+    const { recitsEtEdition, recitCol } = require('../backend/routes/recits');
+    const avecRecit = annees.find((y) => { const t = recitsEtEdition(y); return t.edition || Object.keys(t.recits || {}).length; });
+    assert.ok(avecRecit, 'aucun récit à jour dans les données : test à revoir');
+    assert.match(lire(`partage/edition-${avecRecit}.html`), /<section class="recit">/);
+    const idx = colsAvecPremiers(colsIndex());
+    const colRecit = idx.cols.find((c) => recitCol(c.id).recit);
+    if (colRecit) assert.match(lire(`partage/col-${colRecit.id}.html`), /<h2>Histoire du col<\/h2>/);
+    // Arrivées au sommet et premier au sommet des données réelles.
+    const colArrivee = idx.cols.find((c) => (c.arrivees || []).length);
+    assert.match(lire(`partage/col-${colArrivee.id}.html`), /arrivée de l'étape/);
+    const colPremier = idx.cols.find((c) => c.passages.some((p) => p.premier_au_sommet));
+    assert.match(lire(`partage/col-${colPremier.id}.html`), /<th>Premier au sommet<\/th>/);
+    // Ancien identifiant d'une fiche réunie : page de redirection, hors sitemap.
+    const reunie = idx.cols.find((c) => (c.alias || []).length);
+    const ancienne = lire(`partage/col-${reunie.alias[0]}.html`);
+    assert.ok(ancienne.includes(`url=../partage/col-${reunie.id}.html"`));
+    const sitemap = lire('sitemap.xml');
+    assert.ok(sitemap.includes('partage/index.html') && !sitemap.includes(`partage/col-${reunie.alias[0]}.html`));
+    // Renvois depuis les pages interactives et l'accueil ; llms.txt.
+    assert.match(lire('index.html'), /<a href="partage\/index\.html">/);
+    for (const f of ['edition.html', 'col.html', 'passages.html']) assert.match(lire(f), /<noscript><p class="note">[^<]*<a href="partage\/index\.html">/, f);
+    assert.match(lire('llms.txt'), /## Pages à lire \(HTML, sans JavaScript\)\n\n- \[partage\/index\.html\]/);
+    // Les scripts des pages interactives appellent bien la fonction.
+    assert.match(lire('edition.js'), /EF\.pageLisible\(document, `partage\/edition-\$\{p\.year\}\.html`/);
+    assert.match(lire('col.js'), /EF\.pageLisible\(document, `partage\/col-/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
