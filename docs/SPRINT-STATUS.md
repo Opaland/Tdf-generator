@@ -5878,16 +5878,22 @@ aucun thème sombre.
   direction visuelle (#707), thème sombre.
 
 - [ ] 47.2 Tableaux sur mobile (issue #935). À 375 px, 13 tableaux
-  publics dépassaient leur conteneur (jusqu'à 1 077 px pour 333), la
-  colonne du tri hors écran : les en-têtes `table.stats th` ne se
-  repliaient pas. Critères : sous 640 px, en-têtes repliés et marges de
-  cellule resserrées, sans césure des mots ; à 375 px, sur les 17 pages
-  publiques mesurées, il reste 4 tableaux plus larges que leur conteneur
-  (liste des cols 393 px, passages d'un col 435 px, villes 550 px,
-  victoires par décennie 732 px) au lieu de 13 ; la colonne du tri de la
-  liste des cols et celle des départements sont visibles sans défiler ;
-  un tableau resté plus large garde sa première colonne visible au
-  défilement ; un lien d'étape et une altitude tiennent sur une ligne ; rien ne change au-dessus de 640 px ; contrôle e2e à 375 px ;
+  publics dépassaient leur conteneur sur 17 pages mesurées (jusqu'à
+  1 077 px pour 333), la colonne du tri hors écran : les en-têtes
+  `table.stats th` ne se repliaient pas. Portée : les tableaux alignés
+  d'un conteneur défilant (`.scrollx table.stats.aligne`), hors tableaux
+  empilés en blocs ; l'application locale (comparateur, sorties,
+  matériel) n'est pas touchée. Critères : sous 640 px, en-têtes repliés
+  et marges resserrées, sans césure des mots ; à 375 px, sur ces 17
+  pages du site construit (les largeurs dépendent des données : `dist/`
+  du 26/12), il reste 4 tableaux plus larges que leur conteneur (liste
+  des cols 393 px, passages d'un col 435 px, villes 550 px, victoires
+  par décennie 732 px), plus `cols.html` (448 px, non mesurée avant) ;
+  la colonne du tri de la liste des cols et celle des départements sont
+  visibles sans défiler ; un tableau resté plus large garde sa première
+  colonne visible au défilement ; un lien d'étape et une altitude
+  tiennent sur une ligne ; les intitulés des tableaux empilés sont
+  intacts ; pas de colonne figée au-dessus de 640 px ; contrôle e2e ;
   captures avant/après.
 
 - [ ] 47.3 Direction visuelle « Carnet de route » sur une page pilote

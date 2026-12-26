@@ -220,7 +220,8 @@ et après. Un nouveau composant pioche d'abord dans ces jetons.
   numérique marquée `class="num"` sur son en-tête ; `EF.labelCells` recopie
   la classe sur chaque cellule de la colonne (`.txt` force le texte à
   gauche). Plus de règle `nth-child` par tableau (issue #706).
-  Sous 640 px (issue #935), `table.stats` replie ses en-têtes, resserre ses
+  Sous 640 px (issue #935), un `table.stats.aligne` placé dans un `.scrollx`
+  (hors tableaux empilés en blocs) replie ses en-têtes, resserre ses
   marges (6 px 5 px, 0,85em) et fige sa première colonne : un tableau resté
   plus large que l'écran défile sans perdre le nom de la ligne. Les mots ne
   sont pas coupés (« Alti-tude im-pri-mée » : essayé, écarté).
