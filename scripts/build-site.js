@@ -47,10 +47,20 @@ function climbsIndex(climbs) {
   return { colonnes: CLIMB_INDEX_COLS, lignes, etapes, editions };
 }
 const { jsonPublic } = require('../pipeline/textePublic');
-const { choisirVitrine } = require('../pipeline/vitrine');
 const { stageKey, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
+const { listEditions } = require('../backend/routes/editions');
+
+/** Accroche de l'accueil : ce que le site couvre vraiment, années lues dans
+ * les éditions transcrites (issue #915). */
+function accrocheAccueil(annees) {
+  const tours = 'Villes-étapes et palmarès de toutes les éditions depuis 1903.';
+  if (!annees.length) return `Le Tour de France, étape par étape. ${tours}`;
+  const n = annees.length;
+  return `Le parcours du Tour de France village par village, transcrit des profils officiels : ${n} édition${n > 1 ? 's' : ''}, `
+    + `de ${Math.min(...annees)} à ${Math.max(...annees)}, et leurs cols. ${tours}`;
+}
 
 const ROOT = path.join(__dirname, '..');
 // ETAPEFORGE_DIST_DIR : sortie ailleurs que dist/ (tests).
@@ -196,15 +206,9 @@ function main() {
     if (narrative) writeJson(`data/recit-${s.id}.json`, { narrative });
   }
 
-  const editions = db
-    .prepare(
-      `SELECT e.*, COUNT(s.id) AS stage_count,
-              SUM(CASE WHEN s.state = 'done' THEN 1 ELSE 0 END) AS done_count
-       FROM editions e LEFT JOIN stages s ON s.edition_id = e.id
-       GROUP BY e.id HAVING done_count > 0 ORDER BY e.year, e.name`
-    )
-    .all()
-    .map((e) => ({ ...e, source: e.source ? JSON.parse(e.source) : null }));
+  // Même liste que GET /api/editions (issue #915), réduite aux éditions qui
+  // ont au moins une étape reconstituée.
+  const editions = listEditions(db).filter((e) => e.done_count > 0);
   writeJson('data/editions.json', editions);
 
   const sitelinks = {};
@@ -339,14 +343,13 @@ function main() {
   copyDir(path.join(ROOT, 'docs', 'captures'), path.join(DIST, 'captures'));
 
   // --- 3. Page d'accueil (hub de la démo) --------------------------------------
-  // Vitrine (issue #699) : seulement une étape dont le tracé arrive au lieu
-  // nommé ; sinon, pas de vitrine plutôt qu'une fausse.
-  const vitrine = choisirVitrine(stages.map((s) => exportOf(s.id)), /hautacam/i);
-  const demoStage = vitrine ? vitrine.stage : null;
   const captures = fs.readdirSync(path.join(DIST, 'captures')).sort();
   // Amorces en fichiers, pas en scripts en ligne : la CSP du site les
   // refuserait (story 42.4).
   // ef-static : masque les blocs .outil-local du site public (issue #694).
+  // Accroche (issue #915) : les années réellement transcrites, lues dans
+  // les données — pas « depuis 1903 » pour le village par village.
+  const accroche = accrocheAccueil(itineraries.map((e) => e.year));
   write('static.js', "window.EF_STATIC = true;\ndocument.documentElement.classList.add('ef-static');\n");
   write('hub.js', "document.addEventListener('DOMContentLoaded', () => EF.initChrome('accueil'));\n");
   write(
@@ -361,7 +364,7 @@ function main() {
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>ÉtapeForge — le Tour de France, étape par étape</title>
-<meta name="description" content="Les parcours du Tour de France depuis 1903, village par village, et les cols de son histoire. Site indépendant, non affilié à ASO.">
+<meta name="description" content="${esc(accroche)} Site indépendant, non affilié à ASO.">
 <link rel="stylesheet" href="style.css">
 <style>
   .accroche { font-size: 1.05em; max-width: 46em; margin: 6px 0 4px; }
@@ -379,8 +382,7 @@ function main() {
 <body>
 <main>
   <h1>Le Tour de France, étape par étape</h1>
-  <p class="accroche">Les parcours du Tour depuis 1903, reconstitués village par village à partir des profils
-    officiels, et les cols qui ont fait son histoire.</p>
+  <p class="accroche">${esc(accroche)}</p>
   <p class="independance">Site indépendant, non affilié à ASO ni au Tour de France.</p>
   <form class="chez-moi" action="passages.html" method="get" role="search">
     <label>Le Tour est-il passé chez vous ?
@@ -398,8 +400,6 @@ function main() {
   </div>
   <h2>Explorer aussi</h2>
   <div class="hub tiles">
-    ${demoStage ? `<a class="tile" href="stage.html?id=${demoStage.id}"><div class="t">Fiche d'étape</div>
-      <div class="d">${esc(demoStage.name)} — profil, côte par côte, km par km, carte</div></a>` : ''}
     <a class="tile" href="tour.html"><div class="t">Carte globale</div>
       <div class="d">Une édition entière sur une carte, avec ses statistiques</div></a>
     <a class="tile" href="cols.html"><div class="t">Catalogue des côtes</div>
@@ -483,5 +483,7 @@ function main() {
   console.log(`✔ dist/ : app statique (${stages.length} étapes, ${editions.length} tours, ${climbs.length} côtes, ${captures.length} captures)`);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { accrocheAccueil };
 

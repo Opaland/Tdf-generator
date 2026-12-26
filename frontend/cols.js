@@ -3,6 +3,7 @@
 // détectées (façon liste de sommets VeloViewer), profil déroulable par ligne.
 
 let ALL = [];
+let ECARTEES = [];
 let sort = { k: 'summit_ele_m', asc: false };
 // Issue #705 : 5 597 côtes rendues d'un coup (73 000 nœuds, 774 684 px de
 // haut sur téléphone). Le tableau s'affiche par tranches ; un filtre ou un
@@ -27,7 +28,7 @@ function filtered() {
 function renderStats(rows) {
   const byCat = {};
   for (const c of rows) byCat[c.category] = (byCat[c.category] || 0) + 1;
-  const { highest, steepest, longest, exclues } = EF.recordsCols(rows);
+  const { highest, steepest, longest } = EF.recordsCols(rows);
   const tiles = [
     { v: rows.length, l: 'côtes détectées' },
     {
@@ -41,10 +42,7 @@ function renderStats(rows) {
   document.getElementById('cols-stats').innerHTML = tiles
     .map((t) => `<div class="stat"><div class="v">${t.v}</div><div class="l">${EF.esc(t.l)}</div></div>`)
     .join('') +
-    (exclues.length
-      ? `<p class="meta-line">Records calculés sans ${exclues.length} montée${exclues.length > 1 ? 's' : ''} à l'altimétrie douteuse ` +
-        `(plus de 20 % de moyenne sur plus de 3 km : ${exclues.slice(0, 3).map((c) => EF.esc(c.name)).join(', ')}${exclues.length > 3 ? '…' : ''}).</p>`
-      : '');
+    (ECARTEES.length ? `<p class="meta-line" id="cols-ecartees">${EF.esc(EF.cotesEcarteesTexte(ECARTEES))}</p>` : '');
 }
 
 function render() {
@@ -142,7 +140,9 @@ async function toggle(tr) {
 document.addEventListener('DOMContentLoaded', async () => {
   await EF.initChrome('cols');
   const [climbs, editions] = await Promise.all([EF.api('/api/climbs'), EF.api('/api/editions')]);
-  ALL = EF.climbsIndex(climbs);
+  // Côtes aux chiffres impossibles pour une route (issue #915) : ni dans la
+  // liste ni dans les records ; leur nombre et la raison sont écrits.
+  ({ gardees: ALL, ecartees: ECARTEES } = EF.trierCotes(EF.climbsIndex(climbs)));
   const sel = document.getElementById('f-edition');
   for (const e of editions) {
     const o = document.createElement('option');

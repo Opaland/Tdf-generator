@@ -91,8 +91,8 @@ const EFCol = {
     const crossed = cells.filter((c) => c.state === 'crossed').length;
     const curated = cells.filter((c) => c.state === 'crossed' || c.state === 'curated').length;
     const unknown = cells.filter((c) => c.state === 'uncurated').length;
-    return `Franchi lors de ${crossed} édition${crossed > 1 ? 's' : ''} sur les ${curated} éditions curées entre ${idx.first} et ${idx.last} ; ` +
-      `${unknown} édition${unknown > 1 ? 's' : ''} pas encore curée${unknown > 1 ? 's' : ''} : le col a pu y passer.`;
+    return `Franchi lors de ${crossed} édition${crossed > 1 ? 's' : ''} sur les ${curated} éditions transcrites (${idx.years[0]} à ${idx.last}) ; ` +
+      `${unknown} édition${unknown > 1 ? 's' : ''} depuis ${idx.first} pas encore transcrite${unknown > 1 ? 's' : ''} : le col a pu y passer.`;
   },
 
   cellHtml(c) {
