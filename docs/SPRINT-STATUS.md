@@ -5648,7 +5648,7 @@ Sprint 44-C, cartes et réutilisation :
   toit ; chaque valeur porte sa source, aucune sans source (test) ; affiché
   sur `col.html` avec l'attribution CC BY-SA, colonne absente sinon ; les
   autres passages restent sans valeur.
-- [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
+- [x] 44.13 (PR #955) Recherche unique sur le site (issue #778, après la décision #693).
   Critères (déclarés le 26/12, avant le code) :
   - un bouton « Rechercher » dans l'en-tête de chaque page, hors des
     cinq entrées de la navigation (#693), ouvre un champ unique ; la
@@ -5682,7 +5682,9 @@ Sprint 44-C, cartes et réutilisation :
   passe en menu jusqu'à 1 160 px environ (1 076 avant) ; « alpe
   dhuez » sans apostrophe ne trouve rien ; deux cols homonymes ont le
   même libellé ; une année non transcrite renvoie aux Archives sans
-  résultat propre ; pas de budget de taille testé sur l'index.
+  résultat propre ; pas de budget de taille testé sur l'index ; à
+  375 px avec le texte à 200 % et le badge hors-ligne, le logo est
+  tronqué (la CI relevait sinon 25 px de débordement).
 - [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
   (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :
   - chaque barre du graphique « Distance totale » dont la somme des
