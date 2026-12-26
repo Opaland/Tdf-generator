@@ -1,11 +1,13 @@
 'use strict';
+/* global EFTrace */
 // Page d'une édition (story 46.3, issue #917) : l'année, ses dates, son
 // vainqueur, la carte de toutes ses étapes, puis le parcours village par
 // village (story 41.6, issue #631) :
 // itinéraires curés de pipeline/data/stage_itineraries.json, servis par
 // GET /api/itineraries[/:annee] en local et par data/ sur le site statique.
 // L'écart entre le profil et la reconstitution routée est toujours affiché
-// (AGENTS.md règle 12).
+// (AGENTS.md règle 12). Tracé routé, relief et GPX : EFTrace (trace.js,
+// chargé avant ce script).
 
 const EFEdition = {
   /** km d'un point : « ≈ » quand il n'est pas imprimé sous le nom. */
@@ -188,6 +190,29 @@ const EFEdition = {
     return out;
   },
 
+  LEGENDE_DROITES: 'Points placés reliés par des lignes droites entre voisins placés : ce n\'est pas le tracé de la route. Un point non placé coupe la ligne.',
+
+  /** Légende de la carte de l'édition, selon ce qui est dessiné. */
+  legendeCarteEdition(dessinees, tracees) {
+    if (!tracees) return 'Les lieux placés de chaque étape, reliés en ligne droite entre voisins placés. Ce n\'est pas le tracé de la route.';
+    const reste = dessinees - tracees;
+    return `${tracees === 1 ? 'Une étape tracée' : `${tracees} étapes tracées`} sur les routes d'aujourd'hui entre les lieux placés du profil ` +
+      '(BRouter, © les contributeurs d\'OpenStreetMap) — pas le tracé officiel de l\'époque ; en pointillé, les tronçons incertains.' +
+      (reste > 0 ? ` ${reste === 1 ? 'Une autre étape est en lignes droites' : `${reste} autres étapes sont en lignes droites`} entre lieux placés, faute de tracé.` : '');
+  },
+
+  /** Fait télécharger un texte comme fichier (GPX fabriqué dans la page). */
+  telecharger(nom, texte, doc = document) {
+    const url = URL.createObjectURL(new Blob([texte], { type: 'application/gpx+xml' }));
+    const a = doc.createElement('a');
+    a.href = url;
+    a.download = nom;
+    doc.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+
   /** Profil des altitudes imprimées (km imprimés et mesurés), en SVG. */
   profileSvg(points) {
     const pts = points.filter((p) => p.altitude_m != null && p.km != null);
@@ -318,6 +343,33 @@ if (typeof document !== 'undefined') {
   let page = null;
   let map = null;
   let carteEdition = null;
+  // Tracés routés de l'édition affichée (Epic 49) : { etapes, pas_alt_m },
+  // ou null quand l'édition n'en a pas — les lignes droites restent alors.
+  let traces = null;
+
+  /** Tracé à jour et lisible de l'étape, ou null. */
+  function traceDe(s) {
+    const t = traces && traces.etapes ? traces.etapes[s.key] : null;
+    if (!EFTrace.valide(t) || t.lieux.some((i) => !s.points[i])) return null;
+    return t;
+  }
+
+  /** Dessine une étape : son tracé routé (plein, ou en pointillé là où il
+   * est incertain) s'il existe, sinon les lignes droites entre voisins
+   * placés. Retourne les points dessinés, pour le cadrage. */
+  function dessinerEtape(s, cible, surLigne) {
+    const t = traceDe(s);
+    const tous = [];
+    const morceaux = t ? EFTrace.morceaux(t) : EFEdition.runs(s.points).map((points) => ({ sur: true, points }));
+    for (const m of morceaux) {
+      // Liseré sombre sous le tracé (issue #704) : lisible sur les tuiles.
+      L.polyline(m.points, { color: '#141414', weight: 6, opacity: m.sur ? 0.85 : 0.35, interactive: false }).addTo(cible);
+      const ligne = L.polyline(m.points, { color: '#c0392b', weight: 3, opacity: 1, dashArray: m.sur ? null : '2 7' }).addTo(cible);
+      if (surLigne) surLigne(ligne);
+      tous.push(...m.points);
+    }
+    return tous;
+  }
 
   const stageLabel = (s) => `Étape ${s.key} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
@@ -356,21 +408,17 @@ if (typeof document !== 'undefined') {
     carteEdition = L.map('edition-map');
     EF.addBaseLayers(carteEdition, 0, 0);
     const tous = [];
-    // Étapes sans deux lieux placés voisins : aucune ligne, et c'est dit.
-    const sans = p.stages.filter((s) => !EFEdition.runs(s.points).length).map((s) => s.key);
+    // Étapes sans tracé ni deux lieux placés voisins : aucune ligne, et c'est dit.
+    const sans = p.stages.filter((s) => !traceDe(s) && !EFEdition.runs(s.points).length).map((s) => s.key);
     document.getElementById('edition-map-absentes').textContent = sans.length
       ? `${sans.length > 1 ? `Étapes ${sans.join(', ')} absentes` : `Étape ${sans[0]} absente`} de la carte (pas deux lieux placés voisins). ` : '';
+    document.getElementById('edition-map-legende').textContent = EFEdition.legendeCarteEdition(p.stages.length - sans.length, p.stages.filter((s) => traceDe(s)).length);
     for (const s of p.stages) {
       const ouvrir = () => {
         document.getElementById('sel-stage').value = s.key;
         showStage(s.key, true);
       };
-      for (const run of EFEdition.runs(s.points)) {
-        L.polyline(run, { color: '#141414', weight: 6, opacity: 0.85, interactive: false }).addTo(carteEdition);
-        L.polyline(run, { color: '#c0392b', weight: 3, opacity: 1 })
-          .bindTooltip(EF.esc(stageLabel(s)), { sticky: true }).on('click', ouvrir).addTo(carteEdition);
-        tous.push(...run);
-      }
+      tous.push(...dessinerEtape(s, carteEdition, (ligne) => ligne.bindTooltip(EF.esc(stageLabel(s)), { sticky: true }).on('click', ouvrir)));
     }
     if (tous.length) carteEdition.fitBounds(L.latLngBounds(tous), { padding: [24, 24] });
     else carteEdition.setView([46.6, 2.5], 5);
@@ -410,18 +458,15 @@ if (typeof document !== 'undefined') {
     // restaient en blanc (vu sur 1965/11).
     EF.addBaseLayers(map, 0, 0);
     const layer = L.layerGroup().addTo(map);
-    // Liseré sombre sous le tracé (issue #704) : lisible sur les tuiles.
-    for (const run of EFEdition.runs(s.points)) {
-      L.polyline(run, { color: '#141414', weight: 6, opacity: 0.85, interactive: false }).addTo(layer);
-      L.polyline(run, { color: '#c0392b', weight: 3, opacity: 1 }).addTo(layer);
-    }
+    const dessines = dessinerEtape(s, layer);
     const placed = s.points.filter((p) => p.placed);
     for (const p of placed) {
       L.circleMarker([p.lat, p.lon], { radius: p.kind === 'col' || p.kind === 'côte' ? 6 : 4, color: '#141414', fillColor: p.kind === 'col' || p.kind === 'côte' ? '#ffd320' : '#fff', fillOpacity: 1, weight: 2 })
         .bindTooltip(`${EF.esc(p.label)} — km ${EF.esc(EFEdition.kmText(p))}`)
         .addTo(layer);
     }
-    if (placed.length) map.fitBounds(L.latLngBounds(placed.map((p) => [p.lat, p.lon])), { padding: [24, 24] });
+    const cadre = [...dessines, ...placed.map((p) => [p.lat, p.lon])];
+    if (cadre.length) map.fitBounds(L.latLngBounds(cadre), { padding: [24, 24] });
     else map.setView([46.6, 2.5], 5);
   }
 
@@ -438,7 +483,16 @@ if (typeof document !== 'undefined') {
       ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
     document.getElementById('stage-note').textContent = s.note || '';
     document.getElementById('stage-note-bloc').hidden = !s.note;
-    document.getElementById('stage-profile').innerHTML = EFEdition.profileSvg(s.points);
+    const t = traceDe(s);
+    document.getElementById('stage-map-legende').textContent = t ? EFTrace.legendeTexte(t, s) : EFEdition.LEGENDE_DROITES;
+    document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : 'Profil des altitudes imprimées';
+    const boite = document.getElementById('stage-profile');
+    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth) : EFEdition.profileSvg(s.points);
+    document.getElementById('stage-profile-note').textContent = t ? EFTrace.chiffresTexte(t, traces.pas_alt_m) : '';
+    const gpx = document.getElementById('stage-gpx');
+    gpx.hidden = !t;
+    gpx.onclick = t ? () => EFEdition.telecharger(EFTrace.nomFichier(page.year, s.key), EFTrace.gpx(page.year, s, t, traces.pas_alt_m)) : null;
+    document.getElementById('stage-gpx-note').hidden = !t;
     document.querySelector('#stage-points tbody').innerHTML = s.points.map((p) => `<tr${p.placed ? '' : ' style="color:var(--texte2)"'}>
         <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EFEdition.labelHtml(p)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
@@ -526,10 +580,15 @@ if (typeof document !== 'undefined') {
     afficherPalmares(null);
     try {
       const reponse = await EF.api(`/api/itineraries/${encodeURIComponent(year)}`);
+      // Tracés routés : demandés seulement si l'édition en a, et
+      // facultatifs — un fichier illisible laisse les lignes droites.
+      const tr = reponse && reponse.traces === true
+        ? await EF.api(`/api/traces/${encodeURIComponent(year)}`).catch(() => null) : null;
       // Changement d'année rapide : une réponse arrivée après une demande
       // plus récente n'écrase pas l'affichage (relecture adverse, #767).
       if (String(year) !== String(document.getElementById('sel-year').value || year)) return;
       page = reponse;
+      traces = tr && tr.etapes && Number.isFinite(tr.pas_alt_m) && tr.pas_alt_m > 0 ? tr : null;
     } catch (err) {
       // Même garde pour une erreur périmée (revue de fin de routine du 09/12).
       if (String(year) !== String(document.getElementById('sel-year').value || year)) return;
@@ -593,6 +652,21 @@ if (typeof document !== 'undefined') {
       loadYear(sel.value, null);
     });
     document.getElementById('sel-stage').addEventListener('change', (ev) => showStage(ev.target.value, false));
+    // Le profil du tracé est dessiné à la largeur de la page : redessiné
+    // quand elle change (rotation du téléphone), sans toucher au reste.
+    let largeurVue = window.innerWidth;
+    let attente = null;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === largeurVue) return;
+      largeurVue = window.innerWidth;
+      clearTimeout(attente);
+      attente = setTimeout(() => {
+        const s = page && page.stages.find((x) => x.key === document.getElementById('sel-stage').value);
+        const t = s && traceDe(s);
+        const boite = document.getElementById('stage-profile');
+        if (t) boite.innerHTML = EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth);
+      }, 150);
+    });
     await loadYear(year, EF.qs('etape'));
   });
 }

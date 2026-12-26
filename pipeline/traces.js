@@ -26,6 +26,8 @@ const VERSION = 1;
 const PROFIL = 'fastbike';
 /** Écart maximal (m) entre la ligne simplifiée et la route reçue. */
 const TOLERANCE_M = 12;
+/** Au-delà (m), un lieu est dit non atteint par le tracé. */
+const ECART_LIEU_M = 150;
 /** Pas (m) de la série d'altitudes le long du tracé. */
 const PAS_ALT_M = 200;
 
@@ -64,9 +66,23 @@ function circuitCoupe(st) {
   return Number.isFinite(st.circuit_km) && (st.towns || []).some((t) => !(t.km <= st.circuit_km));
 }
 
-/** Empreinte des points reliés : positions au 1e-5 degré, profil, version. */
-function empreinte(points, profil = PROFIL) {
+/** Clé de la route demandée : positions au 1e-5 degré, profil, version.
+ * Deux demandes de même clé reçoivent la même route (cache du script). */
+function cleRoute(points, profil = PROFIL) {
   const corps = JSON.stringify([VERSION, profil, points.map((p) => [r5(p.lat), r5(p.lon)])]);
+  return crypto.createHash('sha256').update(corps).digest('hex').slice(0, 16);
+}
+
+/**
+ * Empreinte de tout ce dont un tracé écrit dépend : la route demandée
+ * (cleRoute), mais aussi le rang de chaque lieu dans la transcription
+ * (`lieux`), son km et le lieu non placé sauté (`etats`), et le circuit
+ * final. Relecture adverse du 27/12 : avec les seules positions, un lieu
+ * non placé inséré dans la transcription laissait servir un tracé dont
+ * les rangs désignaient les mauvais lieux.
+ */
+function empreinte(points, { profil = PROFIL, circuit = false } = {}) {
+  const corps = JSON.stringify([cleRoute(points, profil), circuit ? 1 : 0, points.map((p) => [p.i, p.km, p.saute ? 1 : 0])]);
   return crypto.createHash('sha256').update(corps).digest('hex').slice(0, 16);
 }
 
@@ -311,7 +327,7 @@ function construireTrace(points, ligne, rangs, { profil = PROFIL, circuit = fals
   const c = cumuls(ligne);
   const { alt, trous } = serieAltitudes(ligne);
   const trace = {
-    e: empreinte(points, profil),
+    e: empreinte(points, { profil, circuit }),
     km: Math.round(c[c.length - 1] / 100) / 10,
     ligne: encoderLigne(gardes.map((g) => ligne[g])),
     lieux: points.map((p) => p.i),
@@ -321,7 +337,19 @@ function construireTrace(points, ligne, rangs, { profil = PROFIL, circuit = fals
     alt: encoderEntiers(alt),
   };
   if (trous.length) trace.alt_trous = trous;
-  trace.d_plus = denivelePositif(alt, trous);
+  // Sans aucune altitude (étape entièrement en voiture), pas de dénivelé :
+  // null, jamais 0 (AGENTS.md règle 10). Avec des trous, il est partiel.
+  const mesures = alt.length - trous.reduce((n, [a, b]) => n + b - a + 1, 0);
+  trace.d_plus = mesures >= 2 ? denivelePositif(alt, trous) : null;
+  // Lieux que la route n'atteint pas : distance (m) entre le lieu et le
+  // point du tracé qui le représente, quand elle dépasse ECART_LIEU_M
+  // (sommet sans route ouverte au routeur, 1975/14 : Puy de Dôme, 916 m).
+  const ecarts = {};
+  points.forEach((p, k) => {
+    const d = Math.round(haversine(p, ligne[rangs[k]]));
+    if (d > ECART_LIEU_M) ecarts[k] = d;
+  });
+  if (Object.keys(ecarts).length) trace.ecarts = ecarts;
   if (circuit) trace.circuit = true;
   return trace;
 }
@@ -362,11 +390,11 @@ function tracesEdition(annee, { editions = editionsTranscrites(), dir = DIR } = 
     const t = doc.etapes[k];
     if (!t) continue;
     const pts = pointsATracer(st);
-    if (pts.length < 2 || empreinte(pts, doc.profil || PROFIL) !== t.e) continue;
+    if (pts.length < 2 || empreinte(pts, { profil: doc.profil || PROFIL, circuit: circuitCoupe(st) }) !== t.e) continue;
     etapes[k] = t;
   }
   if (!Object.keys(etapes).length) return null;
-  return { annee: Number(y), profil: doc.profil || PROFIL, tolerance_m: doc.tolerance_m, pas_alt_m: doc.pas_alt_m, trace_le: doc.trace_le || null, etapes };
+  return { annee: Number(y), profil: doc.profil || PROFIL, tolerance_m: doc.tolerance_m, pas_alt_m: doc.pas_alt_m, etapes };
 }
 
 /** État des tracés de toutes les éditions transcrites : par édition, les
@@ -382,7 +410,7 @@ function etatTraces({ editions = editionsTranscrites(), dir = DIR } = {}) {
       e.tracables++;
       const t = doc && doc.etapes && doc.etapes[k];
       if (!t) e.absentes.push(k);
-      else if (t.e === empreinte(pts, doc.profil || PROFIL)) e.a_jour++;
+      else if (t.e === empreinte(pts, { profil: doc.profil || PROFIL, circuit: circuitCoupe(st) })) e.a_jour++;
       else e.perimees.push(k);
     }
     out.push(e);
@@ -391,7 +419,7 @@ function etatTraces({ editions = editionsTranscrites(), dir = DIR } = {}) {
 }
 
 module.exports = {
-  DIR, VERSION, PROFIL, TOLERANCE_M, PAS_ALT_M, SAUTE, VOITURE, DOUTEUX, YEAR_RE,
+  DIR, VERSION, PROFIL, TOLERANCE_M, PAS_ALT_M, ECART_LIEU_M, cleRoute, SAUTE, VOITURE, DOUTEUX, YEAR_RE,
   pointsATracer, circuitCoupe, empreinte,
   encoderEntiers, decoderEntiers, encoderLigne, decoderLigne,
   distSegmentM, simplifier, cumuls, localiserVias, serieAltitudes, denivelePositif,

@@ -214,6 +214,9 @@ function editionPage(year, editions = readEditions()) {
   // Éditions transcrites voisines : liens précédente / suivante.
   const annees = Object.keys(editions).filter((k) => YEAR_RE.test(k)).map(Number).sort((a, b) => a - b);
   const i = annees.indexOf(Number(y));
+  // Tracés routés (Epic 49) : la page ne les demande que s'ils existent —
+  // un fichier absent ferait une erreur 404 dans la console du visiteur.
+  if (require('./traces').tracesEdition(y, { editions })) page.traces = true;
   page.precedente = i > 0 ? annees[i - 1] : null;
   page.suivante = i >= 0 && i < annees.length - 1 ? annees[i + 1] : null;
   return page;

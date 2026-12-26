@@ -6,9 +6,12 @@
 // Le site et l'application le lisent hors ligne ; ce script est le seul à
 // appeler le réseau.
 //
-// Usage : node scripts/tracer-itineraires.js [--tout] [--force] [--sortie <dossier>] [--cache <dossier>] [année | année/étape …]
+// Usage : node scripts/tracer-itineraires.js [--tout] [--force] [--cache-seul] [--sortie <dossier>] [--cache <dossier>] [année | année/étape …]
 //   sans --force : seulement les étapes jamais tracées ou dont la
-//     transcription a changé depuis (empreinte différente) ;
+//     transcription a changé depuis (empreinte différente) ; --force
+//     redemande aussi la route au réseau, sans lire le cache ;
+//   --cache-seul : aucun appel réseau, seules les routes déjà en cache
+//     sont recalculées (après un changement de méthode) ;
 //   --cache : dossier où garder la route reçue, à pleine résolution (par
 //     défaut data/traces-cache, hors dépôt) — changer la simplification ou
 //     le pas des altitudes ne redemande rien au réseau.
@@ -40,7 +43,7 @@ function estRefus(err) {
 /**
  * Route les lieux `pts` (au moins deux) en découpant sur refus.
  * `brouter(pts)` → { ligne: [{lat, lon, ele}] } ou lève une erreur
- * `{ refus: true, section?: n }` (n : tronçon fautif, compté à partir de 1) ;
+ * `{ refus: true, section?: n }` (n : tronçon fautif, compté à partir de 0) ;
  * `osrm(a, b)` → { ligne: [{lat, lon}] }.
  * Retourne { ligne, rangs (rang de chaque lieu dans la ligne), voitures
  * (rangs des tronçons routés en voiture, le tronçon k arrive au lieu k) }.
@@ -69,13 +72,14 @@ async function routerEtape(pts, { brouter, osrm }) {
         voitures.push(b);
         return;
       }
-      // Tronçon fautif désigné (de 1 à b - a) : avant, lui seul, après.
-      // Sans désignation crédible, on coupe en deux.
+      // Tronçon fautif désigné, compté à partir de 0 comme le fait BRouter
+      // (« section N », RoutingEngine) : avant, lui seul, après. Sans
+      // désignation crédible, on coupe en deux.
       const s = err.section;
-      if (Number.isInteger(s) && s >= 1 && s <= b - a) {
-        if (s > 1) await faire(a, a + s - 1);
-        await faire(a + s - 1, a + s);
-        if (a + s < b) await faire(a + s, b);
+      if (Number.isInteger(s) && s >= 0 && s < b - a) {
+        if (s > 0) await faire(a, a + s);
+        await faire(a + s, a + s + 1);
+        if (a + s + 1 < b) await faire(a + s + 1, b);
       } else {
         const m = a + Math.floor((b - a) / 2);
         await faire(a, m);
@@ -87,27 +91,46 @@ async function routerEtape(pts, { brouter, osrm }) {
   return { ligne, rangs, voitures };
 }
 
+/**
+ * Refus de routage lu dans l'erreur de httpJson (« HTTP 400 sur <url> —
+ * <corps> »), ou null. BRouter rend en 400 toute erreur de son moteur, y
+ * compris un délai ou une limite de mémoire dépassés : seuls les motifs
+ * qui tiennent à la carte (lieu hors du réseau, île sans accès) sont des
+ * refus ; le reste est une panne, à retenter plus tard.
+ */
+const MOTIF_REFUS = /island|not mapped|no track found|position not/i;
+function lireRefus(err) {
+  const m = /HTTP 400 sur \S+ — (.*)$/s.exec((err && err.message) || '');
+  if (!err || !err.nonRetryable || !m || !MOTIF_REFUS.test(m[1])) return null;
+  const s = /section (\d+)/.exec(m[1]);
+  return Object.assign(new Error(`BRouter refuse : ${m[1]}`), { refus: true, section: s ? Number(s[1]) : undefined });
+}
+
 /** Tronçon douteux : même règle que le contrôle de distance
- * (scripts/check-itineraries.js, isSuspectLeg). */
+ * (scripts/check-itineraries.js, isSuspectLeg), et comme lui sans le
+ * premier tronçon quand il part du km 0 — le départ réel est souvent hors
+ * de la ville de départ, ce tronçon n'est pas mesurable. */
 function etatsDesTroncons(pts, ligne, rangs, voitures, isSuspectLeg) {
   const c = T.cumuls(ligne);
   const car = new Set(voitures);
   return pts.map((p, k) => {
     if (k === 0) return 0;
     const leg = { crowKm: haversine(pts[k - 1], p) / 1000, profileKm: p.km - pts[k - 1].km, routedKm: (c[rangs[k]] - c[rangs[k - 1]]) / 1000 };
-    return (p.saute ? T.SAUTE : 0) | (car.has(k) ? T.VOITURE : 0) | (isSuspectLeg(leg) ? T.DOUTEUX : 0);
+    const mesurable = !(k === 1 && pts[0].km === 0);
+    return (p.saute ? T.SAUTE : 0) | (car.has(k) ? T.VOITURE : 0) | (mesurable && isSuspectLeg(leg) ? T.DOUTEUX : 0);
   });
 }
 
 /** Trace une étape transcrite ; null si elle a moins de deux lieux routables. */
-async function tracerEtape(st, routeurs, { isSuspectLeg, cache = null } = {}) {
+async function tracerEtape(st, routeurs, { isSuspectLeg, cache = null, sansCache = false } = {}) {
   const pts = T.pointsATracer(st);
   if (pts.length < 2) return null;
-  const e = T.empreinte(pts);
-  let brut = cache && cache.lire(e);
+  // La route ne dépend que des positions : le cache est rangé par cleRoute.
+  const cle = T.cleRoute(pts);
+  let brut = cache && !sansCache ? cache.lire(cle) : null;
   if (!brut) {
     brut = await routerEtape(pts, routeurs);
-    if (cache) cache.ecrire(e, brut);
+    if (cache) cache.ecrire(cle, brut);
   }
   const etats = etatsDesTroncons(pts, brut.ligne, brut.rangs, brut.voitures, isSuspectLeg);
   return T.construireTrace(pts.map((p, k) => ({ ...p, etat: etats[k] })), brut.ligne, brut.rangs, { circuit: T.circuitCoupe(st) });
@@ -156,30 +179,37 @@ async function main() {
   const { stageOrder } = require('../pipeline/editionPages');
 
   const args = process.argv.slice(2);
-  const opt = (nom) => { const i = args.indexOf(nom); return i >= 0 ? args[i + 1] : null; };
-  const force = args.includes('--force');
-  const sortie = opt('--sortie') || T.DIR;
-  const cache = cacheDisque(opt('--cache') || path.join(__dirname, '..', 'data', 'traces-cache'));
-  const valeurs = new Set([opt('--sortie'), opt('--cache')]);
-  const only = args.filter((a) => !a.startsWith('--') && !valeurs.has(a));
-  if (!only.length && !args.includes('--tout')) {
+  const CONNUES = ['--tout', '--force', '--cache-seul', '--sortie', '--cache'];
+  const AVEC_VALEUR = ['--sortie', '--cache'];
+  const opts = {};
+  const only = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (!a.startsWith('--')) { only.push(a); continue; }
+    if (!CONNUES.includes(a)) { console.error(`Option inconnue : ${a}`); process.exit(2); }
+    if (AVEC_VALEUR.includes(a)) {
+      const v = args[++i];
+      if (!v || v.startsWith('--')) { console.error(`${a} attend un dossier.`); process.exit(2); }
+      opts[a] = v;
+    } else opts[a] = true;
+  }
+  const force = !!opts['--force'];
+  const sortie = opts['--sortie'] || T.DIR;
+  const cache = cacheDisque(opts['--cache'] || path.join(__dirname, '..', 'data', 'traces-cache'));
+  if (!only.length && !opts['--tout']) {
     console.error('Préciser une édition (1975), une étape (1975/14) ou --tout.');
     process.exit(2);
   }
 
-  const brouter = async (pts) => {
+  const horsReseau = () => { throw new Error('route absente du cache (--cache-seul)'); };
+  const brouter = opts['--cache-seul'] ? horsReseau : async (pts) => {
     const lonlats = pts.map((p) => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join('|');
     let json;
     try {
       json = await httpJson(`${BROUTER_BASE}?lonlats=${lonlats}&profile=${T.PROFIL}&alternativeidx=0&format=geojson`,
         { minDelayMs: 1500, timeoutMs: 120000, retryIf: brouterSurcharge });
     } catch (err) {
-      const m = /HTTP 400 sur \S+ — (.*)$/s.exec(err.message || '');
-      if (err.nonRetryable && m) {
-        const s = /section (\d+)/.exec(m[1]);
-        throw Object.assign(new Error(`BRouter refuse : ${m[1]}`), { refus: true, section: s ? Number(s[1]) : undefined });
-      }
-      throw err;
+      throw lireRefus(err) || err;
     }
     const coords = json.features?.[0]?.geometry?.coordinates;
     if (!Array.isArray(coords) || coords.length < 2) throw new Error('BRouter : réponse sans ligne');
@@ -188,6 +218,12 @@ async function main() {
   const osrm = async (a, b) => ({ ligne: (await routeLegOsrm(a, b)).points });
 
   const doc = JSON.parse(fs.readFileSync(ITIN_FILE, 'utf8'));
+  // Une cible qui ne désigne rien est une erreur, pas « 0 étape tracée ».
+  for (const c of only) {
+    const [an, et] = c.split('/');
+    const ed = T.YEAR_RE.test(an) ? doc.editions[an] : null;
+    if (!ed || (et !== undefined && !(ed.stages || {})[et])) { console.error(`Cible inconnue : ${c}`); process.exit(2); }
+  }
   const bilan = { tracees: 0, a_jour: 0, echecs: 0, voitures: 0, douteux: 0, km: 0 };
   for (const annee of Object.keys(doc.editions).filter((k) => T.YEAR_RE.test(k)).sort()) {
     const stages = doc.editions[annee].stages || {};
@@ -204,17 +240,17 @@ async function main() {
         console.log(`${annee}/${k} : non traçable (moins de deux lieux placés)`);
         continue;
       }
-      if (!force && etapes[k] && etapes[k].e === T.empreinte(pts)) { bilan.a_jour++; continue; }
+      if (!force && etapes[k] && etapes[k].e === T.empreinte(pts, { circuit: T.circuitCoupe(stages[k]) })) { bilan.a_jour++; continue; }
       const t0 = Date.now();
       try {
-        const t = await tracerEtape(stages[k], { brouter, osrm }, { isSuspectLeg, cache });
+        const t = await tracerEtape(stages[k], { brouter, osrm }, { isSuspectLeg, cache, sansCache: force });
         t.le = new Date().toISOString().slice(0, 10);
         etapes[k] = t;
         change = true;
         const nv = [...t.etats].filter((c) => Number(c) & T.VOITURE).length;
         const nd = [...t.etats].filter((c) => Number(c) & T.DOUTEUX).length;
         bilan.tracees++; bilan.voitures += nv; bilan.douteux += nd; bilan.km += t.km;
-        console.log(`${annee}/${k} : ${t.km} km, ${t.etats.length} tronçons${nv ? `, ${nv} en voiture` : ''}${nd ? `, ${nd} douteux` : ''}, D+ ${t.d_plus} m (${Date.now() - t0} ms)`);
+        console.log(`${annee}/${k} : ${t.km} km, ${t.etats.length} tronçons${nv ? `, ${nv} en voiture` : ''}${nd ? `, ${nd} douteux` : ''}, D+ ${t.d_plus ?? '—'} m (${Date.now() - t0} ms)`);
       } catch (err) {
         bilan.echecs++;
         console.log(`${annee}/${k} : ÉCHEC — ${String(err.message).slice(0, 200)}`);
@@ -230,4 +266,4 @@ async function main() {
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { routerEtape, tracerEtape, etatsDesTroncons, estRefus, cacheDisque, ecrireEdition };
+module.exports = { routerEtape, tracerEtape, etatsDesTroncons, estRefus, lireRefus, cacheDisque, ecrireEdition };

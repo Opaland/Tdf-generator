@@ -10,7 +10,7 @@ const os = require('os');
 const path = require('path');
 
 const T = require('../pipeline/traces');
-const { routerEtape, tracerEtape, ecrireEdition, cacheDisque } = require('../scripts/tracer-itineraires');
+const { routerEtape, tracerEtape, ecrireEdition, cacheDisque, lireRefus, etatsDesTroncons } = require('../scripts/tracer-itineraires');
 const { buildItinerary } = require('../pipeline/placeSearch');
 const { measuredTowns, isSuspectLeg } = require('../scripts/check-itineraries');
 const { haversine } = require('../pipeline/geo');
@@ -144,9 +144,20 @@ test('empreinte : change avec un lieu déplacé, ajouté ou un autre profil ; pa
   assert.strictEqual(T.empreinte([{ ...pts[0], label: 'Autre' }, pts[1]]), e);
   assert.notStrictEqual(T.empreinte([{ ...pts[0], lat: 45.0001 }, pts[1]]), e);
   assert.notStrictEqual(T.empreinte([...pts, { lat: 45.2, lon: 2.2 }]), e);
-  assert.notStrictEqual(T.empreinte(pts, 'shortest'), e);
+  assert.notStrictEqual(T.empreinte(pts, { profil: 'shortest' }), e);
   // Sous la précision du routage (1e-5 degré) : même demande, même empreinte.
   assert.strictEqual(T.empreinte([{ ...pts[0], lat: 45.000001 }, pts[1]]), e);
+  // Relecture adverse : ce que le tracé écrit dépend aussi du rang du lieu
+  // dans la transcription, de son km, d'un lieu non placé sauté, du circuit.
+  const riche = [{ lat: 45, lon: 2, i: 0, km: 0 }, { lat: 45.1, lon: 2.1, i: 1, km: 10 }];
+  const er = T.empreinte(riche);
+  assert.notStrictEqual(T.empreinte([riche[0], { ...riche[1], i: 2 }]), er, 'rang du lieu');
+  assert.notStrictEqual(T.empreinte([riche[0], { ...riche[1], km: 60 }]), er, 'km du lieu');
+  assert.notStrictEqual(T.empreinte([riche[0], { ...riche[1], saute: true }]), er, 'lieu non placé sauté');
+  assert.notStrictEqual(T.empreinte(riche, { circuit: true }), er, 'circuit final');
+  // La clé de la route, elle, ne tient qu'aux positions et au profil.
+  assert.strictEqual(T.cleRoute([riche[0], { ...riche[1], i: 2, km: 60, saute: true }]), T.cleRoute(riche));
+  assert.notStrictEqual(T.cleRoute(riche, 'shortest'), T.cleRoute(riche));
 });
 
 // --- Routage avec routeurs injectés ----------------------------------------
@@ -165,7 +176,7 @@ function fauxRouteurs(interdits = [], { designe = true } = {}) {
       appels.brouter.push(pts.map((p) => p.label).join('>'));
       for (let k = 1; k < pts.length; k++) {
         if (interdits.includes(pts[k].label)) {
-          throw Object.assign(new Error('BRouter refuse : target island detected'), { refus: true, section: designe ? k : undefined });
+          throw Object.assign(new Error('BRouter refuse : target island detected'), { refus: true, section: designe ? k - 1 : undefined });
         }
       }
       const ligne = [];
@@ -229,6 +240,7 @@ test('tracerEtape : tracé complet, états des tronçons, empreinte et cache', a
   const r = fauxRouteurs(['D']);
   const t = await tracerEtape(st, r, { isSuspectLeg, cache });
   assert.strictEqual(t.e, T.empreinte(T.pointsATracer(st)));
+  assert.strictEqual(t.ecarts, undefined);
   assert.deepStrictEqual(t.lieux, [0, 1, 3, 4, 5]);
   assert.strictEqual(t.etats, `0${T.SAUTE}${T.VOITURE}${T.DOUTEUX}`);
   assert.ok(Math.abs(t.km - 40) < 0.5, `${t.km} km`);
@@ -329,4 +341,90 @@ test('fichiers de tracés du dépôt : format lisible, rangs cohérents, aucun l
       assert.ok(alt.every((a) => a > -50 && a < 3000), `${ou} : altitude hors bornes`);
     }
   }
+});
+
+// --- Trouvailles de la relecture adverse du 27/12 ---------------------------
+
+test('tracesEdition : un lieu non placé inséré, ou des km changés, périment le tracé sans qu\'aucune position bouge', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-traces-'));
+  const towns = [
+    { label: 'A', km: 0, kind: 'ville', lat: 45, lon: 2 },
+    { label: 'B', km: 10, kind: 'ville', lat: 45.09, lon: 2 },
+    { label: 'C', km: 20, kind: 'ville', lat: 45.18, lon: 2 },
+  ];
+  const editions = { 1999: { stages: { 1: { towns } } } };
+  ecrireEdition(dir, '1999', { 1: await tracerEtape(editions[1999].stages[1], fauxRouteurs(), { isSuspectLeg }) }, ['1']);
+  assert.ok(T.tracesEdition(1999, { editions, dir }));
+  const insere = { 1999: { stages: { 1: { towns: [towns[0], { label: 'Nouveau', km: 5, kind: 'ville' }, towns[1], towns[2]] } } } };
+  assert.strictEqual(T.tracesEdition(1999, { editions: insere, dir }), null);
+  const kms = { 1999: { stages: { 1: { towns: [towns[0], { ...towns[1], km: 60 }, { ...towns[2], km: 70 }] } } } };
+  assert.strictEqual(T.tracesEdition(1999, { editions: kms, dir }), null);
+  const circuit = { 1999: { stages: { 1: { towns: [...towns, { label: 'D', km: 30, kind: 'ville', lat: 45.2, lon: 2 }], circuit_km: 20 } } } };
+  assert.strictEqual(T.tracesEdition(1999, { editions: circuit, dir }), null);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('lireRefus : seuls les motifs qui tiennent à la carte sont des refus ; la section est comptée à partir de 0', () => {
+  const err = (corps) => Object.assign(new Error(`HTTP 400 sur https://brouter.de/brouter?lonlats=2.1,45|2.2,45.1&profile=fastbike — ${corps}`), { nonRetryable: true });
+  const r = lireRefus(err('target island detected for section 22'));
+  assert.strictEqual(r.refus, true);
+  assert.strictEqual(r.section, 22);
+  assert.strictEqual(lireRefus(err('to-position not mapped in existing datafile')).section, undefined);
+  assert.ok(lireRefus(err('via1-position not mapped in existing datafile')));
+  // Pannes rendues en 400 par le serveur : jamais un refus.
+  assert.strictEqual(lireRefus(err('operation killed by thread-priority-watchdog after 60 seconds')), null);
+  assert.strictEqual(lireRefus(err('operation timeout after 60 seconds')), null);
+  assert.strictEqual(lireRefus(err('memory limit reached')), null);
+  assert.strictEqual(lireRefus(new Error('Délai dépassé (120000 ms) sur brouter.de')), null);
+  assert.strictEqual(lireRefus(Object.assign(new Error('HTTP 404 sur https://x — island'), { nonRetryable: true })), null);
+});
+
+test('routerEtape : la section désignée par BRouter (à partir de 0) est isolée du premier coup', async () => {
+  const r = fauxRouteurs(['D']);
+  await routerEtape(LIEUX, r);
+  // Demande entière, puis A>B>C, puis C>D (refusé, voiture), puis D>E.
+  assert.deepStrictEqual(r.appels.brouter, ['A>B>C>D>E', 'A>B>C', 'C>D', 'D>E']);
+});
+
+test('etatsDesTroncons : le premier tronçon depuis le km 0 n\'est pas mesurable, donc jamais douteux', () => {
+  const ligne = [{ lat: 45, lon: 2 }, { lat: 45.09, lon: 2 }, { lat: 45.18, lon: 2 }];
+  // 10 km à vol d'oiseau pour 2 km au profil sur les deux tronçons.
+  const pts = [{ km: 0, lat: 45, lon: 2 }, { km: 2, lat: 45.09, lon: 2 }, { km: 4, lat: 45.18, lon: 2 }];
+  assert.deepStrictEqual(etatsDesTroncons(pts, ligne, [0, 1, 2], [], isSuspectLeg), [0, 0, T.DOUTEUX]);
+  // Départ à un km non nul (étape partielle) : le premier tronçon se mesure.
+  const partielle = pts.map((p) => ({ ...p, km: p.km + 50 }));
+  assert.deepStrictEqual(etatsDesTroncons(partielle, ligne, [0, 1, 2], [], isSuspectLeg), [0, T.DOUTEUX, T.DOUTEUX]);
+});
+
+test('construireTrace : étape entièrement en voiture → dénivelé null, jamais 0 ; lieu non atteint signalé', () => {
+  const ligne = Array.from({ length: 21 }, (_, i) => ({ lat: 45 + i * 0.001, lon: 2, ele: null }));
+  const pts = [{ i: 0, km: 0, lat: 45, lon: 2, etat: 0 }, { i: 1, km: 2, lat: 45.02, lon: 2.01, etat: T.VOITURE }];
+  const t = T.construireTrace(pts, ligne, [0, 20]);
+  assert.strictEqual(t.d_plus, null);
+  assert.ok(t.alt_trous.length === 1);
+  // Le second lieu est à ≈ 780 m du bout de la ligne.
+  assert.deepStrictEqual(Object.keys(t.ecarts), ['1']);
+  assert.ok(t.ecarts[1] > 700 && t.ecarts[1] < 850);
+});
+
+test('localiserVias : la marge et la descente jusqu\'au creux comptent', () => {
+  // La route passe à 12 m du lieu au rang 30, puis revient à 5 m au rang 170 :
+  // dans la marge, le premier passage l'emporte.
+  const ligne = [];
+  for (let i = 0; i <= 100; i++) ligne.push({ lat: 45, lon: 2 + i * 0.0001 });
+  for (let i = 1; i <= 100; i++) ligne.push({ lat: 45.00006, lon: 2.01 - i * 0.0001 });
+  const lieu = { lat: 45.00011, lon: 2.003 };
+  assert.deepStrictEqual(T.localiserVias(ligne, [ligne[0], lieu, ligne[200]]), [0, 30, 200]);
+  // Sans marge, c'est le passage le plus proche qui serait pris.
+  assert.deepStrictEqual(T.localiserVias(ligne, [ligne[0], lieu, ligne[200]], 0), [0, 170, 200]);
+  // Marge large : le premier point sous la marge est loin du creux, on y descend.
+  assert.deepStrictEqual(T.localiserVias(ligne, [ligne[0], lieu, ligne[200]], 60), [0, 30, 200]);
+});
+
+test('serieAltitudes : un segment dont un seul bout a une altitude reste un trou', () => {
+  const dLon = 0.001275;
+  const ligne = [{ lat: 45, lon: 2, ele: 100 }, { lat: 45, lon: 2 + dLon, ele: 110 }, { lat: 45, lon: 2 + 2 * dLon, ele: null }, { lat: 45, lon: 2 + 3 * dLon, ele: null }];
+  const { trous, alt } = T.serieAltitudes(ligne, 50);
+  // Entre le point à 110 m et le point sans altitude : pas de palier inventé à 110 m.
+  assert.ok(trous.length === 1 && trous[0][0] <= 3, JSON.stringify({ trous, alt }));
 });
