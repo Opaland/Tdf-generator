@@ -34,7 +34,7 @@ const EFCol = {
       .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   },
 
-  /** Cols dont le nom contient la recherche, du plus franchi au moins franchi. */
+  /** Cols dont le nom contient la recherche, du plus visité au moins visité (passages et arrivées). */
   search(cols, q) {
     const f = EFCol.fold(q);
     const hit = f ? cols.filter((c) => ` ${EFCol.fold(c.name)} `.includes(` ${f}`)) : cols.slice();
@@ -70,7 +70,7 @@ const EFCol = {
   /** Altitudes imprimées distinctes, de la plus fréquente à la plus rare. */
   altitudes(col) {
     const n = new Map();
-    for (const p of col.passages) if (p.altitude_m != null) n.set(p.altitude_m, (n.get(p.altitude_m) || 0) + 1);
+    for (const p of [...col.passages, ...EFCol.arrivees(col)]) if (p.altitude_m != null) n.set(p.altitude_m, (n.get(p.altitude_m) || 0) + 1);
     return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([a]) => a);
   },
 
@@ -165,12 +165,13 @@ const EFCol = {
     return `<a href="${EF.esc(q.source)}">${EF.esc(q.nom)} (${EF.esc(q.pays)})</a>`;
   },
 
-  /** Ligne d'une arrivée d'étape : ni km de passage, ni altitude, ni
-   * catégorie — le profil ne les imprime pas pour ce point. */
+  /** Ligne d'une arrivée d'étape : pas de km de passage (c'est la fin de
+   * l'étape) ; altitude et catégorie quand le profil les imprime. */
   arriveeHtml(p, avecPremier = false) {
     const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
     return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>` +
-      `<td>arrivée de l'étape</td><td>—</td><td>—</td>${avecPremier ? '<td>—</td>' : ''}</tr>`;
+      `<td>arrivée de l'étape</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
+      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td>${avecPremier ? '<td>—</td>' : ''}</tr>`;
   },
 
   /** Passages et arrivées dans l'ordre des éditions. */
@@ -202,7 +203,7 @@ if (typeof document !== 'undefined') {
     document.querySelector('#col-list-table tbody').innerHTML = shown.map(EFCol.rowHtml).join('');
     EF.labelCells(document.getElementById('col-list-table')); // colonnes .num (issue #706)
     status(rows.length
-      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus franchi au moins franchi)` : ''}.`
+      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus visité au moins visité, passages et arrivées d'étape réunis)` : ''}.`
       : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
   }
 
