@@ -448,3 +448,9 @@ entrée : on la marque « absorbée par … ».
     liste produite par un outil : relire trois de ses notes à la main,
     appliquer la règle 4 avant toute recherche bornée, et corriger la donnée
     plutôt que desserrer le contrôle qui la signale.
+31. **Un texte généré « à jour » n'est pas un texte juste** (26/12/2026). Le
+    vérificateur des récits compare la phrase aux faits du profil, pas à
+    l'étape : un profil d'un tour de circuit ou coupé avant l'arrivée
+    donnait 13 récits annonçant une fausse arrivée, tous acceptés. Avant de
+    générer en lot : vérifier que les faits couvrent l'objet décrit
+    (distance, arrivée), et écarter sinon.
