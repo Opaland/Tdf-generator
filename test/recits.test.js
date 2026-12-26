@@ -212,13 +212,13 @@ test('GET /api/stages/:id/recit : identifiant invalide → 400 ; étape sans ré
   const ed = db.prepare("INSERT INTO editions (year, name, category, source) VALUES (1978, 'Tour 1978', 'hommes', '{}')").run().lastInsertRowid;
   const ids = [[1, '1a'], [1, '1b'], [2, '2']].map(([o, k], i) => db.prepare('INSERT INTO stages (edition_id, stage_order, name, date) VALUES (?, ?, ?, ?)').run(ed, o, `É${i}`, recits.stageDate(1978, k)).lastInsertRowid);
   assert.strictEqual((await fetch(`${base}/api/stages/abc/recit`)).status, 400);
-  const res = await fetch(`${base}/api/stages/${ids[1]}/recit`);
+  const custom = db.prepare("INSERT INTO stages (name) VALUES ('perso')").run().lastInsertRowid;
+  const res = await fetch(`${base}/api/stages/${custom}/recit`);
   assert.strictEqual(res.status, 200);
   assert.deepStrictEqual(await res.json(), { narrative: null });
   const { stageKey } = require('../backend/routes/recits');
   assert.deepStrictEqual(stageKey(db, ids[1]), { year: 1978, key: '1b' });
   assert.deepStrictEqual(stageKey(db, ids[2]), { year: 1978, key: '2' });
-  const custom = db.prepare("INSERT INTO stages (name) VALUES ('perso')").run().lastInsertRowid;
   assert.strictEqual(stageKey(db, custom), null);
 });
 
@@ -324,7 +324,9 @@ test('estimation : chaque constante de calibration correspond aux récits mesur�
   const unique = []; const seconde = []; let demandes = 0; let sortie = 0; let n = 0; let reel = 0; let attendu = 0;
   for (const [key, s] of Object.entries(doc.narratives['1978'] || {})) {
     const facts = recits.stageFacts(1978, key);
-    if (!facts || !s.usage || !(s.cost_usd > 0)) continue;
+    // Les récits rédigés par lot (moitié prix) ne servent pas à calibrer
+    // l'estimation au tarif plein.
+    if (!facts || !s.usage || !(s.cost_usd > 0) || s.lot) continue;
     n++; demandes += s.attempts; sortie += s.usage.output_tokens;
     if (s.attempts === 1) unique.push(caracteres(facts) / s.usage.input_tokens);
     else seconde.push(s.usage.input_tokens / (caracteres(facts) / C.caracteresParJeton) - 1);
@@ -429,4 +431,37 @@ test('GET /api/recits/:year : année invalide → 400 ; récits à jour seulemen
   for (const [k, n] of Object.entries(r)) assert.deepStrictEqual(n, recits.currentNarrative(1978, k));
   // Récit de l'édition (#677) : null sans récit à jour.
   assert.deepStrictEqual((await (await fetch(`${base}/api/recits/1903`)).json()), { recits: {}, edition: null, comparaison: null, comparaison_texte: null });
+});
+
+// Story 41.9k : faux rejets relevés dans les journaux du lot complet.
+test('verifyNarrative : un mot courant à majuscule n\'est pas un nom propre, un nom inventé reste refusé (41.9k)', () => {
+  const f = recits.stageFacts(1978, '14');
+  for (const mot of ['Vient', 'Peu', 'Viennent', 'Commence', 'Passé', 'Parti', 'Juste', "L'itinéraire", 'Suivent', 'Classée', "L'approche", 'Celui-ci', 'Jusque-là']) {
+    assert.deepStrictEqual(recits.verifyNarrative(`${mot} la route.`, f).noms, [], mot);
+  }
+  assert.ok(recits.verifyNarrative('Puis la route monte. Aucun col ne suit.', f).ok);
+  for (const faux of ['La course traverse Aucun puis monte.', 'Les coureurs passent à Aucun.', 'Aucun, puis la route.']) {
+    assert.deepStrictEqual(recits.verifyNarrative(faux, f).noms, ['Aucun'], faux);
+  }
+  assert.deepStrictEqual(recits.verifyNarrative('Vient Merckx, puis les Pyrénées.', f).noms, ['Merckx', 'Pyrénées']);
+  assert.deepStrictEqual(recits.verifyNarrative('Viennent deux côtes.', f).nombres, ['deux']);
+});
+
+test('verifyNarrative : un nom en « œ » ou « æ » présent dans les faits est reconnu (41.9k)', () => {
+  const facts = { edition: 1978, points: [{ nom: 'Crèvecœur-le-Grand' }, { nom: 'Rœulx' }, { nom: 'Læken' }] };
+  for (const t of ['Crèvecœur-le-Grand', 'Rœulx', 'Roeulx', 'Læken']) {
+    assert.deepStrictEqual(recits.verifyNarrative(t, facts).noms, [], t);
+  }
+  assert.deepStrictEqual(recits.verifyNarrative('Jœuf', facts).noms, ['Jœuf']);
+});
+
+test('verifyNarrative : « Wikipédia » seulement si les faits portent sa distance (41.9k)', () => {
+  assert.ok(recits.verifyNarrative('Selon Wikipédia.', { edition: 1978, distance_wikipedia_km: 200, points: [] }).ok);
+  assert.deepStrictEqual(recits.verifyNarrative('Selon Wikipédia.', { edition: 1978, points: [] }).noms, ['Wikipédia']);
+});
+
+test('stageFacts : une étape de moins de deux points n\'a pas de faits (41.9k)', () => {
+  assert.strictEqual(recits.stageFacts(1986, '0'), null);
+  assert.strictEqual(recits.stageFacts(2026, '21'), null);
+  assert.ok(recits.stageFacts(1952, '23'), 'deux points suffisent');
 });
