@@ -5743,7 +5743,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   (contrôle e2e existant, sans menu ☰ à ces largeurs) ; page 404 : mêmes
   entrées, logo en lien ; axe : 0 violation sur `explorer.html`.
 
-- [ ] 46.2 Rien de faux en ligne (issue #915, trouvailles des deux audits
+- [x] 46.2 Rien de faux en ligne (issue #915, PR #918, trouvailles des deux audits
   vérifiées une à une sur le site publié). Critères : `data/editions.json`
   publié sort de la même fonction que `GET /api/editions`
   (`listEditions`, test d'égalité sur une base de test, étape sourcée
