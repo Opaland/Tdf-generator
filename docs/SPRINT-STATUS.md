@@ -5762,6 +5762,23 @@ cette demande, chacune dans sa PR, donc réversibles.
   à la source des altitudes aberrantes (pipeline, puis régénération du
   catalogue) reste à faire : story 46.5.
 
+- [ ] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, trouvaille
+  des deux audits : la page commençait par « couverture », « points
+  placés » et « écart », avant de dire quel Tour on regarde). Critères :
+  h1 et titre d'onglet « Tour de France AAAA » ; sous le titre, les dates
+  des étapes transcrites, leur nombre et le vainqueur du palmarès
+  (Wikidata ; place vacante dite) ; liens vers les éditions transcrites
+  voisines ; carte de l'édition entière, une ligne par étape, cliquable,
+  avec la mention « ce n'est pas le tracé de la route » ; tableau des
+  étapes avec date et vainqueur d'étape (page Wikipédia (en) de l'édition,
+  citée, CC BY-SA ; contre-la-montre par équipes, arrivée partagée,
+  victoire retirée depuis dite et non effacée ; rien quand la cellule
+  n'est pas sûre) ; l'écart reste dans ce tableau (règle 12) ; couverture,
+  points placés, tuiles et « Par rapport à N-1 » passent sous le détail
+  d'étape, dans « Qualité de la transcription » ; note de curation repliée
+  sous « Note de transcription ». Tests : `test/editionPage.test.js`
+  (#917), schéma publié documenté.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront

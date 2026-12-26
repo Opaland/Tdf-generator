@@ -637,3 +637,10 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .dep-cle.cran-3, .dep-carte .cran-3 { background: var(--jaune); fill: var(--jaune); }
 .dep-cle.cran-4, .dep-carte .cran-4 { background: color-mix(in srgb, var(--jaune) 60%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 60%, var(--texte)); }
 .dep-cle.cran-5, .dep-carte .cran-5 { background: color-mix(in srgb, var(--jaune) 25%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 25%, var(--texte)); }
+
+/* Page d'édition (issue #917) : résumé sous le titre, éditions voisines. */
+.edition-resume { font-size: 1.05rem; margin: 4px 0 8px; }
+.edition-voisines { display: flex; gap: 16px; margin: 0 0 12px; }
+.edition-voisines a { display: inline-flex; align-items: center; min-height: 44px; }
+abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
+#edition-qualite > details > summary, #stage-note-bloc > summary { cursor: pointer; padding: 11px 0; font-weight: 600; }

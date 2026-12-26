@@ -1,5 +1,7 @@
 'use strict';
-// Parcours d'une édition, village par village (story 41.6, issue #631) :
+// Page d'une édition (story 46.3, issue #917) : l'année, ses dates, son
+// vainqueur, la carte de toutes ses étapes, puis le parcours village par
+// village (story 41.6, issue #631) :
 // itinéraires curés de pipeline/data/stage_itineraries.json, servis par
 // GET /api/itineraries[/:annee] en local et par data/ sur le site statique.
 // L'écart entre le profil et la reconstitution routée est toujours affiché
@@ -230,6 +232,71 @@ const EFEdition = {
       `${lignes.some((l) => l && l.vacant === true) ? ' Place déclarée vacante par Wikidata après un déclassement : elle n’est pas attribuée au suivant.' : ''}</p>`;
   },
 
+  MOIS: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+
+  /** « 4 juillet » d'une date ISO (sans fuseau : la chaîne est lue telle
+   * quelle, jamais par Date) ; '' pour autre chose. */
+  dateText(iso, avecAnnee = false) {
+    const m = typeof iso === 'string' ? iso.match(/^(\d{4})-(\d{2})-(\d{2})$/) : null;
+    if (!m || !EFEdition.MOIS[Number(m[2]) - 1]) return '';
+    const j = Number(m[3]);
+    return `${j === 1 ? '1er' : j} ${EFEdition.MOIS[Number(m[2]) - 1]}${avecAnnee ? ` ${m[1]}` : ''}`;
+  },
+
+  /** « du 4 au 25 juillet 2004 » : première et dernière dates des étapes
+   * transcrites — pas celles de l'édition si la transcription est
+   * partielle, d'où le libellé de resumeText. '' sans date. */
+  datesText(stages) {
+    const ds = (stages || []).map((x) => x.date).filter((d) => EFEdition.dateText(d)).sort();
+    if (!ds.length) return '';
+    const a = ds[0];
+    const b = ds[ds.length - 1];
+    if (a === b) return `le ${EFEdition.dateText(a, true)}`;
+    const memeMois = a.slice(0, 7) === b.slice(0, 7);
+    return `du ${memeMois ? EFEdition.dateText(a).split(' ')[0] : EFEdition.dateText(a)} au ${EFEdition.dateText(b, true)}`;
+  },
+
+  /** Vainqueur d'une étape, en HTML échappé. Une victoire retirée depuis
+   * est dite, jamais effacée ni réattribuée ; '—' sans vainqueur connu. */
+  vainqueurHtml(v) {
+    if (v && typeof v.equipe === 'string' && v.equipe) return `${EF.esc(v.equipe)} <span class="meta-line">(par équipes)</span>`;
+    const cs = v && Array.isArray(v.coureurs) ? v.coureurs.filter((c) => c && typeof c.nom === 'string' && c.nom) : [];
+    if (!cs.length) return '—';
+    const noms = cs.map((c) => `${EF.esc(c.nom)}${typeof c.pays === 'string' && /^[A-Z]{3}$/.test(c.pays) ? ` <abbr class="pays">${EF.esc(c.pays)}</abbr>` : ''}`).join(' et ');
+    return v.retiree === true ? `<s>${noms}</s> <span class="meta-line">victoire retirée depuis</span>` : noms;
+  },
+
+  /** Ligne sous le titre : dates, étapes transcrites, vainqueur final
+   * (palmarès Wikidata ; une place vacante est dite). Texte seul. */
+  resumeText(p) {
+    const morceaux = [];
+    const dates = EFEdition.datesText(p.stages);
+    if (dates) morceaux.push(`Étapes transcrites courues ${dates}`);
+    const n = (p.stages || []).length;
+    morceaux.push(`${n} étape${n > 1 ? 's' : ''} transcrite${n > 1 ? 's' : ''} village par village`);
+    const v = p.palmares && Array.isArray(p.palmares.lignes) ? p.palmares.lignes.find((l) => l && l.cle === 'vainqueur') : null;
+    if (v && v.vacant === true) morceaux.push('victoire finale déclarée vacante');
+    else if (v && v.coureur && typeof v.coureur.nom === 'string') morceaux.push(`vainqueur : ${v.coureur.nom}`);
+    return `${morceaux.join(' · ')}.`;
+  },
+
+  /** Liens vers les éditions transcrites voisines ; '' sans voisine. */
+  voisinesHtml(p) {
+    const an = (y) => (Number.isInteger(y) ? y : null);
+    const a = an(p.precedente);
+    const b = an(p.suivante);
+    return [a ? `<a href="edition.html?annee=${a}" rel="prev">← ${a}</a>` : '', b ? `<a href="edition.html?annee=${b}" rel="next">${b} →</a>` : '']
+      .filter(Boolean).join(' ');
+  },
+
+  /** Source des dates et des vainqueurs d'étape : lien Wikipédia (en)
+   * vérifié, licence citée ; '' sinon. */
+  sourceEtapesHtml(url) {
+    if (typeof url !== 'string' || !/^https:\/\/en\.wikipedia\.org\/wiki\/\d{4}_Tour_de_France$/.test(url)) return '';
+    return `Dates et vainqueurs d'étape : <a href="${EF.esc(url)}" rel="noopener">Wikipédia (en)</a>, CC BY-SA. ` +
+      'Une victoire retirée depuis est signalée d\'après Wikidata (CC0).';
+  },
+
   /** « Pour aller plus loin » (issue #774) : pages de l'édition ailleurs,
    * en liens seulement (https vérifié ici aussi : le JSON peut venir d'une
    * copie modifiée du site). Sans Q-id : « sans correspondance Wikidata ». */
@@ -250,6 +317,7 @@ if (typeof module !== 'undefined') module.exports = EFEdition;
 if (typeof document !== 'undefined') {
   let page = null;
   let map = null;
+  let carteEdition = null;
 
   const stageLabel = (s) => `Étape ${s.key} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
@@ -273,16 +341,54 @@ if (typeof document !== 'undefined') {
       .map((t) => `<div class="stat"><div class="v">${EF.esc(t.v)}</div><div class="l">${EF.esc(t.l)}</div></div>`).join('');
   }
 
+  function renderEntete(p) {
+    document.getElementById('edition-titre').textContent = `Tour de France ${p.year}`;
+    document.title = `Tour de France ${p.year} — parcours village par village — ÉtapeForge`;
+    document.getElementById('edition-resume').textContent = EFEdition.resumeText(p);
+    document.getElementById('edition-voisines').innerHTML = EFEdition.voisinesHtml(p);
+    document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes);
+  }
+
+  /** Carte de l'édition : une ligne par étape (lieux placés reliés en
+   * ligne droite), cliquable ; le tableau reste l'équivalent au clavier. */
+  function renderCarteEdition(p) {
+    if (carteEdition) carteEdition.remove();
+    carteEdition = L.map('edition-map');
+    EF.addBaseLayers(carteEdition, 0, 0);
+    const tous = [];
+    for (const s of p.stages) {
+      const ouvrir = () => {
+        document.getElementById('sel-stage').value = s.key;
+        showStage(s.key, true);
+      };
+      for (const run of EFEdition.runs(s.points)) {
+        L.polyline(run, { color: '#141414', weight: 6, opacity: 0.85, interactive: false }).addTo(carteEdition);
+        L.polyline(run, { color: '#c0392b', weight: 3, opacity: 1 })
+          .bindTooltip(EF.esc(stageLabel(s)), { sticky: true }).on('click', ouvrir).addTo(carteEdition);
+        tous.push(...run);
+      }
+    }
+    if (tous.length) carteEdition.fitBounds(L.latLngBounds(tous), { padding: [24, 24] });
+    else carteEdition.setView([46.6, 2.5], 5);
+  }
+
   function renderStages(p) {
     document.querySelector('#edition-stages tbody').innerHTML = p.stages.map((s) => `<tr>
         <td><button type="button" class="row-toggle" data-key="${EF.esc(s.key)}" aria-label="Voir l'étape ${EF.esc(s.key)}">${EF.esc(s.key)}</button></td>
+        <td>${EF.esc(EFEdition.dateText(s.date) || '—')}</td>
         <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
         <td>${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
+        <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
+        <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
+      </tr>`).join('');
+    EF.labelCells(document.getElementById('edition-stages'));
+    document.querySelector('#edition-controle-table tbody').innerHTML = p.stages.map((s) => `<tr>
+        <td>${EF.esc(s.key)}</td>
         <td>${EF.esc(EFEdition.coverageText(s.check))}</td>
         <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
         <td>${s.placed} / ${s.points.length}</td>
       </tr>`).join('');
-    EF.labelCells(document.getElementById('edition-stages'));
+    EF.labelCells(document.getElementById('edition-controle-table'));
     for (const b of document.querySelectorAll('#edition-stages button[data-key]')) {
       b.addEventListener('click', () => {
         document.getElementById('sel-stage').value = b.dataset.key;
@@ -319,12 +425,15 @@ if (typeof document !== 'undefined') {
     const s = page.stages.find((x) => x.key === key) || page.stages[0];
     if (!s) return;
     setUrl(page.year, s.key);
-    document.getElementById('stage-title').textContent = `${page.year} — ${stageLabel(s)}`;
+    const jour = EFEdition.dateText(s.date, true);
+    document.getElementById('stage-title').textContent = `${stageLabel(s)}${jour ? `, ${jour}` : ''}`;
+    const gagne = s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '';
     const src = EFEdition.sourceHtml(s.source_url);
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
-    document.getElementById('stage-check').innerHTML = `<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
+    document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
       ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
-    document.getElementById('stage-note').textContent = s.note ? `Note de curation : ${s.note}` : '';
+    document.getElementById('stage-note').textContent = s.note || '';
+    document.getElementById('stage-note-bloc').hidden = !s.note;
     document.getElementById('stage-profile').innerHTML = EFEdition.profileSvg(s.points);
     document.querySelector('#stage-points tbody').innerHTML = s.points.map((p) => `<tr${p.placed ? '' : ' style="color:var(--texte2)"'}>
         <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EFEdition.labelHtml(p)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
@@ -417,6 +526,8 @@ if (typeof document !== 'undefined') {
     const sel = document.getElementById('sel-stage');
     sel.innerHTML = page.stages.map((s) => `<option value="${EF.esc(s.key)}">${EF.esc(stageLabel(s))}</option>`).join('');
     if (key && page.stages.some((s) => s.key === key)) sel.value = key;
+    renderEntete(page);
+    renderCarteEdition(page);
     renderStats(page);
     renderStages(page);
     afficherLiens(page.liens);

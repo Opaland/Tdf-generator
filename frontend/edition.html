@@ -7,16 +7,17 @@
   <meta name="theme-color" content="#141414">
   <link rel="icon" type="image/png" href="/icons/icon-192.png">
   <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <title>ÉtapeForge — Parcours par édition</title>
+  <title>Tour de France, édition par édition — ÉtapeForge</title>
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main>
-  <h1>Parcours d'une édition, village par village</h1>
-  <p class="meta-line">Villes, côtes et cols imprimés sur les profils officiels de chaque étape, transcrits
-    et placés à la main<span data-aide="itineraire"></span>. L'écart entre la distance du profil et la reconstitution routée est toujours affiché,
-    même hors tolérance.<span data-aide="ecart"></span></p>
+  <!-- En-tête de l'édition (issue #917) : année, dates, vainqueur, puis la
+       carte et les étapes ; la matière de curation est plus bas. -->
+  <h1 id="edition-titre">Le Tour de France, édition par édition</h1>
+  <p class="edition-resume" id="edition-resume"></p>
+  <nav class="edition-voisines" id="edition-voisines" aria-label="Éditions voisines"></nav>
   <div class="toolbar">
     <label class="field u-minw200 u-m0">Édition
       <select id="sel-year"></select>
@@ -26,15 +27,16 @@
     </label>
   </div>
   <div class="note" id="annee-absente" role="status" style="display:none"></div>
+  <div class="carte-h460" id="edition-map" role="region" aria-label="Carte de l'édition, une ligne par étape"></div>
+  <p class="meta-line">Une ligne par étape : les lieux placés, reliés en ligne droite entre voisins placés. Ce n'est pas le
+    tracé de la route.<span data-aide="itineraire"></span> Un clic sur une ligne ouvre l'étape ; le tableau ci-dessous en est
+    l'équivalent.</p>
   <!-- Récit de l'édition rédigé par Claude (issue #677) : texte seul. -->
   <section id="edition-presentation" style="display:none" aria-labelledby="edition-presentation-titre">
     <h2 id="edition-presentation-titre">L'édition en quelques lignes</h2>
     <div id="edition-presentation-texte"></div>
     <p class="meta-line" id="edition-presentation-meta"></p><p class="meta-line">Méthode des récits <span data-aide="recits"></span></p>
   </section>
-  <!-- Différences calculées avec l'édition précédente (issue #680). -->
-  <section id="edition-comparaison" hidden></section>
-  <div class="statgrid" id="edition-stats"></div>
   <section id="edition-palmares" hidden aria-labelledby="edition-palmares-titre">
     <h2 id="edition-palmares-titre">Palmarès</h2>
     <div id="edition-palmares-contenu"></div>
@@ -43,17 +45,19 @@
   <h2>Étapes de l'édition</h2>
   <!-- Boutons « ? » hors des en-têtes : masqués en vue empilée (téléphone)
        et recopiés dans les libellés des cellules (issue #702). -->
-  <p class="meta-line">Colonnes : couverture<span data-aide="couverture"></span> · écart<span data-aide="ecart"></span> ·
-    points placés<span data-aide="place"></span></p>
+  <p class="meta-line">Villes, côtes et cols de chaque étape sont transcrits des profils officiels.
+    Écart<span data-aide="ecart"></span> : entre les km du profil et le tracé recalculé sur les routes d'aujourd'hui, toujours affiché,
+    même hors tolérance.</p>
   <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
     <table class="stats aligne" id="edition-stages">
       <thead><tr>
-        <th>Étape</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th class="num">Part contrôlée : routés pour profil (couverture)</th>
-        <th class="num">Écart</th><th class="num">Points placés</th>
+        <th>Étape</th><th>Date</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th>Vainqueur</th>
+        <th class="num">Écart</th>
       </tr></thead>
       <tbody></tbody>
     </table>
   </div>
+  <p class="meta-line" id="edition-source-etapes"></p>
   <section id="stage-detail">
     <h2 id="stage-title" aria-live="polite"></h2>
     <div id="stage-check"></div>
@@ -62,7 +66,10 @@
       <div id="edition-recit-texte"></div>
       <p class="meta-line" id="edition-recit-meta"></p><p class="meta-line">Méthode des récits <span data-aide="recits"></span></p>
     </section>
-    <p class="meta-line" id="stage-note"></p>
+    <details id="stage-note-bloc" hidden>
+      <summary>Note de transcription</summary>
+      <p class="meta-line" id="stage-note"></p>
+    </details>
     <div class="carte-h460" id="map"></div>
     <p class="meta-line">Points placés reliés par des lignes droites entre voisins placés : ce n'est pas le tracé
       de la route. Un point non placé coupe la ligne.</p>
@@ -78,6 +85,27 @@
     <p class="meta-line">« ≈ » : km non imprimé sous le nom (mesuré à l'échelle, porté par une graduation ou
       illisible). « ? » : altitude imprimée peu lisible.<span data-aide="approx"></span></p>
   </section>
+  <!-- Matière de curation (issue #917) : entière, après le contenu. -->
+  <section id="edition-qualite" aria-labelledby="edition-qualite-titre">
+    <h2 id="edition-qualite-titre">Qualité de la transcription</h2>
+    <div class="statgrid" id="edition-stats"></div>
+    <details id="edition-controle">
+      <summary>Contrôle étape par étape</summary>
+      <p class="meta-line">Colonnes : couverture<span data-aide="couverture"></span> · écart<span data-aide="ecart"></span> ·
+        points placés<span data-aide="place"></span></p>
+      <div class="card scrollx" tabindex="0" role="region" aria-label="Contrôle de chaque étape (tableau défilant)">
+        <table class="stats aligne" id="edition-controle-table">
+          <thead><tr>
+            <th>Étape</th><th class="num">Part contrôlée : routés pour profil (couverture)</th>
+            <th class="num">Écart</th><th class="num">Points placés</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+  <!-- Différences calculées avec l'édition précédente (issue #680). -->
+  <section id="edition-comparaison" hidden></section>
   <section id="edition-liens" hidden aria-labelledby="edition-liens-titre">
     <h2 id="edition-liens-titre">Pour aller plus loin</h2>
     <div id="edition-liens-contenu"></div>
