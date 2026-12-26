@@ -115,6 +115,578 @@
     "cost_usd": 0.02322,
     "attempts": 1
    }
+  },
+  "2013": {
+   "2": {
+    "text": "Le 30 juin 2013, l'étape 2 du Tour de France relie Bastia à Ajaccio. Le profil de l'étape annonce un parcours de 156 km. Le départ est donné à Bastia, à 5 mètres d'altitude, et l'arrivée est jugée à Ajaccio, à 1 mètre.\n\nAprès Borgo, au km 9,5, la route s'élève progressivement par Castello-di-Rostino, au km 33, jusqu'à Corte, atteinte au km 60,5 à 447 mètres. La partie montagneuse de la journée s'ouvre alors. Le col de Bellagranajo, à 723 mètres au km 70, puis le col de la Serra, à 807 mètres au km 85, précèdent le col de Vizzavona. Le col de Vizzavona, au km 95,5, constitue le point culminant de l'étape avec ses 1163 mètres.\n\nLa descente mène ensuite à Bocognano, à 697 mètres au km 103, puis au lieu-dit Peraccia, à 201 mètres au km 125,5. Une dernière difficulté attend encore le peloton à l'approche du but : la côte du Salario, au km 144, qui culmine à 98 mètres. La route rejoint enfin Ajaccio, où l'arrivée est jugée au km 156.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.702Z",
+    "facts_hash": "e08d1959423eb865",
+    "usage": {
+     "input_tokens": 3542,
+     "output_tokens": 1879
+    },
+    "cost_usd": 0.02588,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Commence",
+      "Franchi"
+     ]
+    ],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 1er juillet 2013, l'étape 3 du Tour de France relie Ajaccio à Calvi. Le profil de l'étape indique une distance de 145,5 km. Le départ est donné à Ajaccio, à 39 mètres d'altitude, et la route ne tarde pas à s'élever : au km 12, les coureurs franchissent le col de San Bastiano, à 415 mètres, avant de redescendre vers Sagone, au km 28,5, à 16 mètres.\n\nLe parcours enchaîne ensuite les reliefs. Le col de San Martino, au km 58, culmine à 429 mètres, puis la côte de Porto se présente au km 75, à 161 mètres. Après le passage à Osani, au km 94, vient le col de la Palmarella, au km 106, à 401 mètres.\n\nLa route plonge alors vers Le Fango, au km 117,5, à 29 mètres, avant l'ultime ascension : le col de Marsolino, point le plus élevé du profil avec 443 mètres, atteint au km 132. Il ne reste plus qu'à descendre vers Calvi, où l'arrivée est jugée au km 145,5, à 8 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.703Z",
+    "facts_hash": "ba9e591d0dbbe838",
+    "usage": {
+     "input_tokens": 1163,
+     "output_tokens": 1224
+    },
+    "cost_usd": 0.01457,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "5": {
+    "text": "Le 3 juillet 2013, l'étape 5 du Tour de France conduit le peloton de Cagnes-sur-Mer à Marseille. Le profil de l'étape annonce une longue journée de 228,5 km, qui s'élance de Cagnes-sur-Mer, à 10 m d'altitude, pour un parcours vallonné ponctué de côtes et de cols.\n\nLa première difficulté arrive tôt : au km 22, la côte de Châteauneuf-Grasse culmine à 388 m. La route passe ensuite par Peymeinade puis Fayence, au km 57, avant d'atteindre le col de l'Ange, au km 93, à 241 m d'altitude. Après Lorgues, la course traverse Brignoles au km 140, puis aborde la côte de la Roquebrussanne au km 154. Avec ses 418 m, c'est le point culminant du profil.\n\nLe final reste exigeant. Après Signes, au km 172,5, la côte des Bastides se dresse au km 198, à 354 m. Le dernier obstacle est le col de la Gineste, franchi au km 216 à 326 m d'altitude. Il ne reste alors qu'à plonger vers Marseille, où l'arrivée est jugée au km 228,5, au niveau de la mer, à 0 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.703Z",
+    "facts_hash": "814c3b80d861f2fe",
+    "usage": {
+     "input_tokens": 1279,
+     "output_tokens": 1004
+    },
+    "cost_usd": 0.0126,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 4 juillet 2013, la 6e étape du Tour de France 2013 relie Aix-en-Provence à Montpellier. Le profil de l'étape indique une distance de 176,5 km. Le départ est donné à Aix-en-Provence, à 228 m d'altitude. La route passe à Lambesc au km 17,5, à 222 m, puis rejoint Eyguières au km 41,5, à 120 m, en perdant peu à peu de la hauteur.\n\nAu km 63, le peloton traverse Maussane-les-Alpilles, à 32 m. Il aborde ensuite le Col de la Vayède, seul col inscrit sur le profil, au km 68, à 179 m d'altitude. Après ce passage, le parcours redescend vers Beaucaire, atteint au km 90 à 5 m, puis vers Saint-Gilles, au km 111, à 3 m seulement.\n\nLa fin de l'étape se déroule sur un terrain très bas. Le Cailar est franchi au km 133,5, à 6 m, et Lansargues au km 149, à 5 m. Les coureurs entrent dans Montpellier au km 167, à 11 m d'altitude. L'arrivée est jugée à Montpellier au km 176,5, à 55 m, après une légère remontée dans les derniers kilomètres.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.704Z",
+    "facts_hash": "f87d93d3dab2c381",
+    "usage": {
+     "input_tokens": 1223,
+     "output_tokens": 1020
+    },
+    "cost_usd": 0.01265,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 5 juillet 2013, la 7e étape du Tour de France relie Montpellier à Albi. Le profil de l'étape indique une distance de 205,5 km. Le départ est donné à Montpellier, à 42 m d'altitude. La route file d'abord sur un terrain bas, par Villeveyrac, au km 21, puis Pézenas, à 16 m d'altitude au km 38.\n\nLe décor change après Faugères, située à 260 m au km 63. Le peloton franchit alors un col à 600 m d'altitude au km 80, avant d'aborder le Col de la Croix de Mounis, qui culmine à 809 m au km 94,5. La route reste ensuite en hauteur. Elle traverse Murat-sur-Vèbre, à 843 m, puis Lacaune, à 871 m au km 119.\n\nAprès la descente vers Viane, à 512 m, le parcours propose encore la Côte de la Quintaine, à 739 m au km 149, puis la Côte de Teillet, à 491 m au km 171. Les derniers kilomètres passent par Labastide-Dénat, au km 193,5, avant l'arrivée à Albi, à 164 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.705Z",
+    "facts_hash": "48dab0d9e46056c3",
+    "usage": {
+     "input_tokens": 3804,
+     "output_tokens": 1644
+    },
+    "cost_usd": 0.02405,
+    "attempts": 2,
+    "rejets": [
+     [
+      "13"
+     ]
+    ],
+    "lot": true
+   },
+   "9": {
+    "text": "Le 7 juillet 2013, l'étape 9 du Tour de France relie Saint-Girons à Bagnères-de-Bigorre, sur 168,5 km selon le profil de l'étape. Le départ est donné à Saint-Girons, à 412 mètres d'altitude, et le parcours s'engage aussitôt sur un terrain montagneux, où les ascensions se succèdent jusqu'au final.\n\nPremier obstacle au km 28,5 : le col de Portet-d'Aspet, qui culmine à 1069 mètres. Le col de Menté suit au km 44, à 1349 mètres. Après la descente vers Marignac puis le passage à Bagnères-de-Luchon, la route s'élève vers le col de Peyresourde, franchi au km 90 à 1569 mètres. Le col de Val Louron-Azet, point le plus élevé du jour à 1580 mètres, est ensuite atteint au km 110,5.\n\nLa course redescend sur Saint-Lary-Soulan avant d'aborder l'Hourquette d'Ancizan, dernière difficulté de la journée, au km 138 et à 1564 mètres. La route plonge alors vers Campan, au km 160,5, puis rejoint l'arrivée à Bagnères-de-Bigorre, à 551 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.705Z",
+    "facts_hash": "ed81342da582cc57",
+    "usage": {
+     "input_tokens": 3841,
+     "output_tokens": 1722
+    },
+    "cost_usd": 0.0249,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Pyrénées",
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 9 juillet 2013, l'étape 10 du Tour de France relie Saint-Gildas-des-Bois à Saint-Malo. Le profil de l'étape annonce 197 km pour ce parcours, dont le départ est donné à 70 mètres d'altitude.\n\nLes premiers kilomètres mènent à Saint-Nicolas-de-Redon, au km 24,5, puis à La Gacilly, au km 42, à seulement 10 mètres d'altitude. Après Guer, au km 57,5, la route s'élève jusqu'à Paimpont, au km 78. Avec ses 161 mètres, c'est le point le plus haut relevé sur le profil. La course traverse ensuite Saint-Méen-le-Grand au km 103, puis Le Hinglé au km 127,5.\n\nLe seul relief répertorié comme côte est la Côte de Dinan, au km 142, à 74 mètres d'altitude. Le peloton passe ensuite par Châteauneuf-d'Ille-et-Vilaine, au km 158,5, puis par Cancale, au km 174. L'arrivée est jugée à Saint-Malo, au km 197, au niveau de la mer, à 0 mètre d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.706Z",
+    "facts_hash": "22bf65f03b6b38a6",
+    "usage": {
+     "input_tokens": 1248,
+     "output_tokens": 1133
+    },
+    "cost_usd": 0.01383,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "11": {
+    "text": "Le 10 juillet 2013, la 11e étape du Tour de France prend la forme d'un contre-la-montre entre Avranches et Le Mont-Saint-Michel. Le profil de l'étape annonce une distance de 33 km, un tracé court entièrement consacré à l'effort face au chronomètre, sans aucun col ni côte répertoriée sur le parcours.\n\nLe départ est donné à Avranches, perchée à 88 m d'altitude. La route plonge ensuite vers Ducey, atteint au km 9,5 à seulement 10 m d'altitude. Le tracé reprend un peu de hauteur jusqu'à Précey, au km 17,5, où le profil indique 52 m, avant de redescendre vers Courtils, traversé au km 22 à 27 m d'altitude. Ces légères ondulations dessinent un parcours aux reliefs modestes, propice aux efforts réguliers.\n\nL'arrivée est jugée au lieu-dit Le Mont-Saint-Michel, au km 33, point le plus bas du profil à 6 m d'altitude. Ce cadre singulier offre à cette étape chronométrée une conclusion des plus remarquables, au terme d'une progression qui mène les coureurs des hauteurs d'Avranches jusqu'au pied du célèbre mont.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.706Z",
+    "facts_hash": "bca6309cb50fde75",
+    "usage": {
+     "input_tokens": 930,
+     "output_tokens": 1195
+    },
+    "cost_usd": 0.01381,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 11 juillet 2013, l'étape 12 du Tour de France relie Fougères à Tours. Le profil de l'étape lui attribue une longueur de 218 km. Le départ est donné à Fougères, à 78 m d'altitude, puis le peloton gagne Le Bourgneuf-la-Forêt au km 25,5, à 161 m.\n\nLa route traverse ensuite Laval au km 42,5, à 96 m, puis Meslay-du-Maine au km 65,5, à 94 m. Elle descend vers Sablé-sur-Sarthe, atteinte au km 85,5 à 54 m, et passe à Durtal, au km 112, à 30 m d'altitude. Le tracé remonte vers Baugé, au km 128, à 81 m, puis rejoint Mouliherne au km 142,5 et Savigné-sur-Lathan au km 166, à 85 m.\n\nLa fin du parcours mène à Langeais, au km 183, à 94 m, puis à Villandry, au km 199, à 64 m. L'arrivée est jugée à Tours, au km 218, à 48 m d'altitude, au terme d'une journée qui relie de nombreuses villes, de Fougères jusqu'aux portes de Tours.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.707Z",
+    "facts_hash": "6e28bf325c00abf9",
+    "usage": {
+     "input_tokens": 3721,
+     "output_tokens": 1714
+    },
+    "cost_usd": 0.02458,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Aucun"
+     ]
+    ],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 13 juillet 2013, l'étape 14 du Tour de France relie Saint-Pourçain-sur-Sioule à Lyon sur 191 km selon le profil. Le départ est donné à 240 m d'altitude. La route traverse ensuite Saint-Gérand-le-Puy au km 16,5, puis passe au lieu-dit La Garde, à 393 m, au km 32.\n\nLe relief se dessine avec la côte de Marcigny, qui culmine à 371 m au km 66,5. Après Mars, la côte de la Croix Couverte hisse le peloton à 614 m au km 98,5. La course rejoint ensuite Thizy-les-Bourgs puis sa côte, à 536 m au km 113, avant le point le plus haut de la journée : le col du Pilon, à 727 m, franchi au km 126,5.\n\nLa descente conduit au Breuil, à 239 m, au km 148,5. La fin du parcours reste accidentée, avec la côte de Lozanne à 322 m au km 161, la côte de la Duchère à 263 m au km 176, puis la côte de la Croix-Rousse, à 254 m, au km 181,5. La ligne d'arrivée est tracée à Lyon, à 164 m d'altitude, au km 191.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.707Z",
+    "facts_hash": "9651167e0271f7e7",
+    "usage": {
+     "input_tokens": 4010,
+     "output_tokens": 1615
+    },
+    "cost_usd": 0.02417,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Viennent",
+      "L'approche"
+     ]
+    ],
+    "lot": true
+   },
+   "15": {
+    "text": "Le 14 juillet 2013, l'étape 15 du Tour de France relie Givors au Mont Ventoux, sur une distance de 242,5 km selon le profil de l'étape. Le départ est donné à Givors, à 163 m d'altitude. Le parcours s'élève ensuite vers une succession de côtes : la côte d'Eyzin-Pinet au km 20,5, à 436 m, puis la côte de Primarette au km 26,5, à 459 m, et enfin la côte de Lens-Lestang au km 44,5, à 424 m.\n\nLa route redescend ensuite vers Montélier et Crest, avant d'aborder le col de Lunel au km 125, à 411 m, puis la côte de Bourdeaux, point culminant de cette partie du parcours, au km 143, à 651 m. Le tracé traverse alors Nyons, Vaison-la-Romaine et Malaucène.\n\nAu km 221, Bédoin, à 330 m, marque le pied de l'ascension finale. La montée passe par le Chalet Reynard, au km 236,5, à 1435 m, avant l'arrivée au sommet du Mont Ventoux, au km 242,5, à 1912 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.708Z",
+    "facts_hash": "7d8a2434c4130e14",
+    "usage": {
+     "input_tokens": 4080,
+     "output_tokens": 1746
+    },
+    "cost_usd": 0.02562,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 16 juillet 2013, l'étape 16 du Tour de France relie Vaison-la-Romaine à Gap. Le profil de l'étape indique une longueur de 168 km. Les coureurs s'élancent à 264 m d'altitude, et la route ne tarde pas à grimper vers la Côte de la Montagne de Bluye, franchie au km 17,5 à 590 m.\n\nAprès la traversée de Montbrun-les-Bains, au km 38, le parcours aborde le Col de Macuègne, dont le sommet est atteint au km 48 à 1068 m d'altitude. La route redescend ensuite vers le lieu-dit La Calandre, au km 64, avant de traverser Barret-sur-Méouge, Châteauneuf-de-Chabre et Eyguians. Le terrain s'élève ensuite progressivement par le Pont de Chabestan jusqu'à Veynes, au km 123 à 853 m, puis jusqu'à La Roche-des-Arnauds, au km 132 à 925 m.\n\nLe peloton effectue un premier passage à Gap au km 145, à 811 m, avant la dernière difficulté de la journée : le Col de Manse, dont le sommet est franchi au km 156,5 à 1268 m d'altitude. Une descente mène ensuite à l'arrivée, jugée à Gap au km 168, à 745 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.709Z",
+    "facts_hash": "e02c767a0cac1797",
+    "usage": {
+     "input_tokens": 1401,
+     "output_tokens": 1073
+    },
+    "cost_usd": 0.01353,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 17 juillet 2013, la 17e étape du Tour de France prend la forme d'un contre-la-montre entre Embrun et Chorges. Le profil de l'étape annonce une distance de 32 km. Le format est court, mais le terrain est loin d'être plat, puisque le parcours s'élève à plusieurs reprises au-dessus de son point de départ.\n\nLes coureurs s'élancent d'Embrun, à 789 m d'altitude. La route prend rapidement de la hauteur en direction de la Côte de Puy-Sanières, dont le sommet se situe au km 6,5, à 1173 m. Plus loin, le tracé s'élève de nouveau vers la Côte de Réallon, point culminant du profil, franchie au km 20 à 1227 m d'altitude.\n\nLa dernière partie du parcours conduit ensuite les coureurs jusqu'à Chorges, ville d'arrivée située au km 32, à 861 m. Le profil dessine ainsi un enchaînement de montées et de descentes où chaque portion compte. Le relief y pèse autant que la vitesse pure, ce qui fait de ce contre-la-montre une épreuve bien différente d'un effort sur terrain plat.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.709Z",
+    "facts_hash": "d22c03ddd70c8a56",
+    "usage": {
+     "input_tokens": 2977,
+     "output_tokens": 1769
+    },
+    "cost_usd": 0.02365,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Reste"
+     ]
+    ],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 18 juillet 2013, l'étape 18 du Tour de France relie Gap à L'Alpe d'Huez. Le profil de l'étape annonce 172,5 km. Le départ est donné à Gap, à 817 m d'altitude, et la route s'élève aussitôt vers le Col de Manse, franchi au km 13 à 1268 m.\n\nLe parcours traverse ensuite Chauffayer, puis aborde la Rampe du Motty, une côte qui culmine à 982 m au km 45. Après Quet-en-Beaumont et Valbonnais, le Col d'Ornon, à 1371 m au km 95, précède la descente vers Le Bourg-d'Oisans, atteint au km 108.\n\nLa partie la plus montagneuse de la journée s'ouvre alors. Une première montée mène à L'Alpe d'Huez, à 1765 m au km 122,5. Le Col de Sarenne suit, point le plus élevé du profil à 1999 m, au km 131,5. La route redescend jusqu'à La Ferrière, à 726 m au km 158,5, avant une seconde ascension vers L'Alpe d'Huez, où l'arrivée est jugée à 1850 m d'altitude, au km 172,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.710Z",
+    "facts_hash": "49f7047c90e99411",
+    "usage": {
+     "input_tokens": 3819,
+     "output_tokens": 1678
+    },
+    "cost_usd": 0.02442,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Commence",
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 19 juillet 2013, l'étape 19 du Tour de France relie Le Bourg-d'Oisans, situé à 716 m d'altitude, au Grand-Bornand. Le profil de l'étape annonce 204,5 km d'un parcours de montagne où les cols se succèdent du départ jusqu'à l'approche de l'arrivée.\n\nDès les premiers kilomètres, la route s'élève vers le Col du Glandon, franchi au km 33,5 à 1924 m. Après la descente par Saint-Étienne-de-Cuines puis La Chambre, les coureurs attaquent le Col de la Madeleine, point le plus haut de la journée à 2000 m, au km 83,5. La plongée qui suit passe par le lieu-dit La Thuile, puis par La Bâthie, avant de rejoindre Albertville, à 339 m, au km 129,5.\n\nLa fin de parcours enchaîne des difficultés plus modestes en altitude. Le Col de Tamié culmine à 907 m au km 143, puis la route traverse Faverges avant le Col de l'Épine, à 947 m, au km 165. Après Manigod, l'ultime ascension mène au Col de la Croix Fry, à 1477 m, au km 191,5. Une dernière descente conduit enfin au Grand-Bornand, à 944 m, au km 204,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.710Z",
+    "facts_hash": "1d6337588e2bbd2e",
+    "usage": {
+     "input_tokens": 1402,
+     "output_tokens": 1120
+    },
+    "cost_usd": 0.01401,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 20 juillet 2013, l'étape 20 du Tour de France relie Annecy au Semnoz, sur 125 km selon le profil. Le départ est donné à Annecy, à 461 m d'altitude, et la route s'élève rapidement : la côte du Puget culmine à 796 m au km 12,5, avant le col de Leschaux, franchi au km 17,5 à 944 m.\n\nLe parcours redescend ensuite vers Le Châtelard, à 737 m au km 33,5, puis remonte par la côte d'Aillon-le-Vieux, à 929 m au km 43, et par le col des Prés, qui atteint 1142 m au km 51. Après le passage à Saint-Jean-d'Arvey, à 597 m au km 61, se dresse le Mont Revard, dont le sommet est franchi à 1463 m au km 78,5.\n\nLa route plonge alors vers Montcel, à 618 m au km 94, puis traverse Quintal, à 733 m au km 114. La dernière montée mène ensuite au Semnoz, où l'arrivée est jugée au km 125, à 1655 m d'altitude, le point le plus élevé de la journée.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.711Z",
+    "facts_hash": "cbd350f07984be95",
+    "usage": {
+     "input_tokens": 3514,
+     "output_tokens": 1497
+    },
+    "cost_usd": 0.022,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Reste"
+     ]
+    ],
+    "lot": true
+   },
+   "21": {
+    "text": "Le 21 juillet 2013, l'étape 21 du Tour de France conduit le peloton de Versailles à Paris Champs-Élysées, sur une distance de 133,5 km selon le profil de l'étape. Le départ est donné à Versailles, à 165 m d'altitude.\n\nLa course rejoint d'abord Voisins-le-Bretonneux, au km 14,5, à 162 m, puis descend vers Chevreuse, atteinte au km 23,5 à 108 m. Le profil place ensuite les seules difficultés de la journée. La côte de Saint-Rémy-lès-Chevreuse, au km 29,5, culmine à 154 m. La côte de Châteaufort suit au km 33,5 et s'élève à 155 m. Le tracé redescend ensuite vers Issy-les-Moulineaux, traversée au km 53,5 à 42 m d'altitude.\n\nAu km 64, le peloton franchit l'entrée du circuit, puis débouche sur les Champs-Élysées au km 65,5, à 38 m d'altitude. Le reste de l'étape se court sur ce circuit parisien, jusqu'à l'arrivée jugée à Paris Champs-Élysées, au km 133,5, toujours à 38 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.711Z",
+    "facts_hash": "accba5b1a6fe1f8e",
+    "usage": {
+     "input_tokens": 3563,
+     "output_tokens": 1707
+    },
+    "cost_usd": 0.0242,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   }
+  },
+  "2014": {
+   "1": {
+    "text": "Le 5 juillet 2014, l'étape 1 de l'édition 2014 relie Leeds à Harrogate. Le profil de l'étape indique 190,5 km. Le départ est donné à Leeds, à 39 m d'altitude. Le parcours gagne d'abord Skipton, au km 34,5, à 135 m, puis Threshfield, au km 49, à 188 m.\n\nLe terrain s'élève ensuite avec la côte de Cray, dont le sommet se situe au km 68, à 416 m. Après la redescente vers Newbiggin, au km 77, la route remonte jusqu'à la côte de Buttertubs. Elle est franchie au km 103,5, à 532 m, le point le plus haut relevé sur le profil. Le tracé plonge ensuite vers Gunnerside, au km 115, avant d'aborder la côte de Grinton Moor, au km 129,5, à 383 m d'altitude.\n\nLa dernière partie du parcours perd de la hauteur. Elle passe par Middleham, au km 140, à 105 m, puis par Ripon, au km 168,5, à 44 m. L'arrivée est située à Harrogate, au km 190,5, à 126 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.712Z",
+    "facts_hash": "6249204ce177cd8e",
+    "usage": {
+     "input_tokens": 1203,
+     "output_tokens": 1232
+    },
+    "cost_usd": 0.01473,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "2": {
+    "text": "Le 6 juillet 2014, l'étape 2 du Tour de France relie York à Sheffield. Le profil de l'étape indique une distance de 201 km. Les coureurs s'élancent de York, à 21 m d'altitude, et traversent Knaresborough au km 21 avant d'aborder la Côte de Blubberhouses, dont le sommet se situe à 301 m au km 47.\n\nAprès un passage à Keighley au km 68,5, le terrain se durcit avec la Côte d'Oxenhope Moor, qui culmine à 431 m au km 85. Le parcours enchaîne ensuite la Côte de Ripponden, à 252 m au km 112,5, puis la Côte de Greetland. Le point le plus élevé de la journée est atteint au km 143,5, au sommet de la Côte de Holme Moss, à 521 m.\n\nLa dernière partie du tracé reste accidentée. La Côte de Midhopestones et la Côte de Bradfield, à 350 m au km 175, précèdent la Côte d'Oughtibridge. La dernière difficulté, la Côte de Jenkin Road, se dresse au km 196 à 132 m d'altitude, juste avant l'arrivée à Sheffield, à 45 m, au km 201.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.713Z",
+    "facts_hash": "ab162e0c73faf3ba",
+    "usage": {
+     "input_tokens": 3668,
+     "output_tokens": 1533
+    },
+    "cost_usd": 0.02267,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient",
+      "L'ultime"
+     ]
+    ],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 7 juillet 2014, l'étape 3 du Tour de France 2014 relie Cambridge à Londres. Le profil de l'étape annonce une distance de 155 km, sur un parcours qui ne présente ni col ni côte répertoriés et qui ondule à faible altitude. Le départ est donné à Cambridge, à 20 m d'altitude.\n\nLa route gagne rapidement Saffron Walden, au km 19,5, à 88 m, puis traverse Finchingfield au km 38,5, à 78 m, et Felsted au km 60,5, à 71 m. Plus loin, elle atteint Moreton au km 94,5, à 79 m. Le point le plus élevé indiqué par le profil se situe à Epping Forest, au km 108, à 108 m d'altitude.\n\nL'étape entre ensuite dans Londres au km 118, à 73 m, avant de passer par l'Olympic Park au km 130, à seulement 9 m. L'arrivée est jugée à Londres, au km 155, à 10 m d'altitude, au terme d'un tracé au relief modeste.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.713Z",
+    "facts_hash": "258093e024ed05af",
+    "usage": {
+     "input_tokens": 1103,
+     "output_tokens": 1021
+    },
+    "cost_usd": 0.01242,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 8 juillet 2014, l'étape 4 du Tour de France conduit le peloton de Le Touquet-Paris-Plage à Villeneuve-d'Ascq. Le profil de l'étape indique une longueur de 163,5 km, sur un tracé où les reliefs restent modestes.\n\nLe départ est donné au bord de la mer, à 6 m d'altitude. La course rejoint d'abord Montreuil-sur-Mer, au km 18, avant d'aborder la Côte de Campagnette, au km 34. Avec ses 159 m, elle constitue le point le plus élevé de la journée. Le parcours redescend ensuite vers Lumbres, au km 59,5, puis vers Saint-Omer, au km 71,5, presque revenu au niveau de la plaine. Il remonte ensuite jusqu'à Cassel, perché à 152 m au km 92.\n\nDernière bosse de l'étape, le Mont Noir se présente au km 117,5 et culmine à 147 m. Le peloton file ensuite à travers Armentières, au km 133,5, puis Lille, au km 149,5. La ligne d'arrivée est jugée à Villeneuve-d'Ascq, à 41 m d'altitude, au km 163,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.714Z",
+    "facts_hash": "1b6ba204142fe665",
+    "usage": {
+     "input_tokens": 3537,
+     "output_tokens": 1550
+    },
+    "cost_usd": 0.02258,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Mons-en-Barœul"
+     ]
+    ],
+    "lot": true
+   },
+   "5": {
+    "text": "Le 9 juillet 2014, l'étape 5 du Tour de France relie Ypres à Arenberg. Le profil de l'étape lui attribue une longueur de 155,5 km. Le départ est donné à Ypres, à 24 m d'altitude, et la course rejoint rapidement Roulers, au km 24, à 19 m.\n\nLa route file ensuite vers Wevelgem, au km 43,5, puis vers Mouscron, au km 54, qui culmine à 57 m, avant d'atteindre Roubaix au km 64,5. Le parcours traverse ensuite Villeneuve-d'Ascq, Gruson et Templeuve, puis gagne Mons-en-Pévèle, au km 110, à 51 m d'altitude. Le profil ne signale ni col ni côte, et les altitudes restent modestes d'un bout à l'autre de la journée.\n\nDans la dernière partie, les coureurs passent par Orchies, au km 125,5, puis par Sars-et-Rosières, Brillon et Wandignies-Hamage. Ils traversent ensuite Hélesmes, au km 149, à 15 m. L'arrivée est jugée au lieu-dit Arenberg, au km 155,5, à 35 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.714Z",
+    "facts_hash": "6ee465c55abe252e",
+    "usage": {
+     "input_tokens": 1453,
+     "output_tokens": 1146
+    },
+    "cost_usd": 0.01437,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 10 juillet 2014, l'étape 6 du Tour de France relie Arras à Reims. Le profil de l'étape indique une longueur de 194 km. Le départ est donné à Arras, à 78 m d'altitude. La route file ensuite vers Bapaume, atteinte au km 16,5 à 126 m, avant de rejoindre Péronne au km 36,5, puis Ham au km 62,5, à 62 m.\n\nLa suite du parcours se fait plus vallonnée. La Côte de Coucy-le-Château-Auffrique se présente au km 107,5, à 113 m d'altitude. Après le passage à Pinon, au km 119, le parcours gagne le Chemin des Dames, lieu-dit situé au km 125 à 184 m, puis traverse Cerny-en-Laonnois au km 138, à 183 m. La Côte de Roucy, au km 157, constitue le point le plus élevé du profil avec ses 194 m.\n\nLa fin d'étape redescend ensuite vers Bourgogne, au km 181, à 94 m. L'arrivée est jugée à Reims, au km 194, à 95 m d'altitude, au terme d'un tracé qui alterne longues portions de plaine et reliefs modestes.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.715Z",
+    "facts_hash": "92655e1a41cb2582",
+    "usage": {
+     "input_tokens": 3571,
+     "output_tokens": 1599
+    },
+    "cost_usd": 0.02313,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Artois"
+     ]
+    ],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 11 juillet 2014, l'étape 7 du Tour de France conduit le peloton d'Épernay à Nancy, sur une distance de 234,5 km selon le profil de l'étape. Le départ est donné à Épernay, à 79 m d'altitude. La course file d'abord vers Châlons-en-Champagne, atteinte au km 23 à 81 m, puis s'élève doucement en direction d'Auve, au km 51,5, et de Sainte-Menehould, au km 66,5, à 177 m.\n\nLe tracé gagne ensuite Clermont-en-Argonne, au km 82,5, avant de rejoindre Douaumont au km 116,5, à 362 m d'altitude. Il redescend par Moulainville, au km 127, puis Fresnes-en-Woëvre, au km 140,5, et Hannonville-sous-les-Côtes, au km 148. La route se poursuit jusqu'à Bernécourt, au km 177,5, à 248 m.\n\nLe final est plus accidenté. La Côte de Maron, placée au km 217,5, culmine à 398 m, le point le plus élevé du profil. Les coureurs franchissent ensuite la Côte de Boufflers au km 229, à 333 m, avant de plonger vers l'arrivée à Nancy, jugée au km 234,5 à 213 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.715Z",
+    "facts_hash": "2fa6d3c77371d17a",
+    "usage": {
+     "input_tokens": 1328,
+     "output_tokens": 965
+    },
+    "cost_usd": 0.01231,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "9": {
+    "text": "Le 13 juillet 2014, l'étape 9 du Tour de France conduit le peloton de Gérardmer à Mulhouse. Le profil indique 170 km. Dès le départ, donné à 703 m d'altitude, la route s'élève vers le Col de la Schlucht, franchi au km 11,5 à 1140 m. Elle redescend ensuite sur Orbey, au km 33, avant d'aborder le Col du Wettstein, au km 41, à 880 m.\n\nLe parcours plonge alors vers Turckheim, au km 62, à 245 m. Il remonte aussitôt par une côte culminant à 560 m au km 70, puis par la Côte de Gueberschwihr, au km 86, à 559 m. Le Col du Bannstein, au km 100, à 500 m, précède le passage à Linthal, au km 105.\n\nLa fin du parcours concentre les plus hautes difficultés. Le Markstein est atteint au km 120, à 1183 m, puis le Grand Ballon, point culminant de l'étape, au km 127, à 1336 m. Le Col Amic suit au km 133,5, à 826 m. La longue descente mène ensuite à Cernay, au km 149, puis à Pfastatt, au km 162. L'arrivée est jugée à Mulhouse, au km 170, à 237 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.716Z",
+    "facts_hash": "b5841b73c1dfbbf1",
+    "usage": {
+     "input_tokens": 3889,
+     "output_tokens": 1654
+    },
+    "cost_usd": 0.02432,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Cinq"
+     ]
+    ],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 14 juillet 2014, la 10e étape du Tour de France relie Mulhouse à La Planche des Belles Filles. Le profil de l'étape annonce 161,5 km. Le départ est donné à Mulhouse, à 223 m d'altitude. La route passe à Soultzmatt au km 20, puis aborde le Col du Firstplan, franchi au km 30,5 à 722 m.\n\nAprès la descente vers Munster, au km 41,5, le parcours s'élève nettement. Le Petit Ballon culmine à 1163 m au km 54,5, puis le Col du Platzerwasel, à 1193 m au km 71,5, constitue le point le plus haut relevé sur le profil. La route redescend ensuite jusqu'à Kruth, au km 95,5, avant de remonter vers le Col d'Oderen, à 884 m au km 103,5.\n\nLa fin d'étape reste accidentée avec le Col des Croix, à 678 m au km 125,5, puis le Col des Chevrères, à 914 m au km 143,5. Après Plancher-les-Mines, au km 152,5, une dernière montée mène à l'arrivée, jugée à La Planche des Belles Filles, à 1035 m d'altitude, au km 161,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.717Z",
+    "facts_hash": "ce921e57279f81ad",
+    "usage": {
+     "input_tokens": 3893,
+     "output_tokens": 1799
+    },
+    "cost_usd": 0.02578,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Passé"
+     ]
+    ],
+    "lot": true
+   },
+   "11": {
+    "text": "Le 16 juillet 2014, l'étape 11 du Tour de France conduisait le peloton de Besançon à Oyonnax, sur une distance de 187,5 km selon le profil de l'étape. Le départ était donné à Besançon, à 230 m d'altitude. La première partie du parcours traversait Arc-et-Senans au km 26, puis Arbois au km 49, avant une montée vers le Belvédère du Fer à Cheval, au km 56,5, à 541 m.\n\nLa route s'élevait ensuite progressivement jusqu'aux Crozets, au km 114, à 841 m, avant de redescendre vers Chassal, au km 131,5, à 385 m. Le final de l'étape proposait alors un enchaînement de côtes : la Côte de Rogna, au km 141, à 766 m, puis la Côte de Choux, au km 148,5, à 834 m. La Côte de Désertin suivait aussitôt, au km 152,5, point le plus haut du profil à 998 m d'altitude.\n\nUne dernière difficulté attendait les coureurs avec la Côte d'Échallon, au km 168, à 969 m. Le parcours plongeait ensuite vers Oyonnax, où l'arrivée était jugée au km 187,5, à 530 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.718Z",
+    "facts_hash": "a423a202f854b372",
+    "usage": {
+     "input_tokens": 3846,
+     "output_tokens": 1512
+    },
+    "cost_usd": 0.02281,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Commençait",
+      "Juste"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 17 juillet 2014, l'étape 12 du Tour de France relie Bourg-en-Bresse à Saint-Étienne, sur une distance de 185,5 km selon le profil de l'étape. Le départ est donné à Bourg-en-Bresse, à 221 m d'altitude, puis la route passe par Neuville-les-Dames au km 14, à 247 m, avant de rejoindre Romanèche-Thorins au km 39,5 et Villié-Morgon au km 47,5, à 278 m.\n\nLe relief se dessine ensuite avec le col de Brouilly, franchi au km 58,5. Après Cogny, au km 75,5, se présente la côte du Saule d'Oingt, au km 83, qui culmine à 551 m. La course redescend vers Vaugneray, au km 120, à 425 m, avant d'aborder le col des Brosses au km 138. À 867 m, c'est le point le plus élevé parmi ceux relevés sur le profil.\n\nLa dernière partie traverse Saint-Symphorien-sur-Coise au km 150, à 626 m, puis gravit la côte de Grammond, au km 164, à 778 m. Le tracé passe ensuite par La Talaudière, au km 177, à 513 m, et s'achève à Saint-Étienne, au km 185,5, à 494 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.718Z",
+    "facts_hash": "4c28c79fcfa96f3a",
+    "usage": {
+     "input_tokens": 1332,
+     "output_tokens": 1023
+    },
+    "cost_usd": 0.0129,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 18 juillet 2014, l'étape 13 du Tour de France relie Saint-Étienne à Chamrousse. Le profil de l'étape lui attribue une longueur de 197,5 km. Le départ est donné à Saint-Étienne, à 447 m d'altitude. La route descend d'abord vers Saint-Paul-en-Jarez, au km 10,5, puis aborde le Col de la Croix de Montvieux, franchi au km 24 à 812 m.\n\nLe parcours traverse ensuite une longue section plus basse. Cheyssieu, au km 48,5, se situe à 197 m. La course passe par Cour-et-Buis, La Côte-Saint-André au km 85 et Tullins au km 111, avant de rejoindre Saint-Égrève au km 134, à 200 m d'altitude.\n\nLa difficulté suivante est le Col de Palaquit, dont le sommet est placé au km 152, à 1154 m. La descente mène à Grenoble, au km 165,5, puis à Saint-Martin-d'Hères. Depuis Uriage-les-Bains, au km 177 et à 420 m, la route monte jusqu'à Chamrousse, où l'arrivée est jugée au km 197,5, à 1730 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.719Z",
+    "facts_hash": "19df74cb2420f8ee",
+    "usage": {
+     "input_tokens": 1349,
+     "output_tokens": 1022
+    },
+    "cost_usd": 0.01292,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 19 juillet 2014, la 14e étape du Tour de France relie Grenoble à Risoul. Le profil de l'étape indique une longueur de 177 km. Le départ est donné à Grenoble, à 312 mètres d'altitude. La course file d'abord vers Vizille, atteinte au km 8,5, puis remonte la vallée jusqu'à La Paute et Le Bourg-d'Oisans, au km 41,5, à 718 mètres.\n\nLa route s'élève ensuite par Le Freney-d'Oisans et La Grave, perchée à 1456 mètres au km 70,5. Elle conduit au col du Lautaret, franchi au km 82 à 2058 mètres. Après la descente vers Le Monêtier-les-Bains, le parcours aborde le point culminant de la journée : le col d'Izoard, au km 132,5, à 2360 mètres d'altitude.\n\nLa descente traverse Arvieux, puis gagne Guillestre, au km 161,5, à 1095 mètres. Il reste alors la montée finale vers Risoul, où l'arrivée est jugée au km 177, à 1855 mètres d'altitude. L'étape se termine ainsi en altitude, au bout d'un parcours entièrement alpestre.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.720Z",
+    "facts_hash": "101e649db69dd2d3",
+    "usage": {
+     "input_tokens": 1277,
+     "output_tokens": 1035
+    },
+    "cost_usd": 0.01291,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 22 juillet 2014, l'étape 16 du Tour de France 2014 relie Carcassonne à Bagnères-de-Luchon. Le profil de l'étape indique une longueur de 237,5 km. Le départ est donné à Carcassonne, à 130 m d'altitude, puis la route file vers Montréal, au km 13, avant d'aborder la Côte de Fanjeaux, qui culmine à 348 m au km 25. Le parcours traverse ensuite Belpech, puis franchit la Côte de Pamiers, à 418 m, au km 71,5.\n\nAprès Pailhès, le peloton gagne Saint-Girons au km 123,5, puis Argein. Le relief se durcit alors avec le Col de Portet-d'Aspet, à 1069 m d'altitude au km 155, suivi du Col des Ares, à 815 m au km 176,5.\n\nLa route redescend ensuite vers Mauléon-Barousse, à 600 m, avant la dernière grande difficulté de la journée : le Port de Balès, point culminant de l'étape à 1755 m, atteint au km 216. Il ne reste alors qu'à plonger vers l'arrivée à Bagnères-de-Luchon, située à 632 m d'altitude, au km 237,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.720Z",
+    "facts_hash": "9fc58fb2ab9dd90a",
+    "usage": {
+     "input_tokens": 1329,
+     "output_tokens": 1160
+    },
+    "cost_usd": 0.01426,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 23 juillet 2014, la 17e étape du Tour de France relie Saint-Gaudens à Pla d'Adet. Le profil de l'étape affiche une distance de 124,5 km. Le départ est donné à Saint-Gaudens, à 378 mètres d'altitude, et la route s'élève progressivement par Barbazan, au km 13,5, puis Saint-Béat, au km 31, avant d'atteindre Bossòst, à 718 mètres, au km 48.\n\nLes choses sérieuses commencent alors avec le col du Portillon, franchi au km 57,5 à 1292 mètres. Le peloton enchaîne ensuite avec le col de Peyresourde, point culminant de ce début de parcours à 1569 mètres, au km 82. Après la descente vers Loudenvielle, située à 978 mètres au km 93, il faut repartir aussitôt vers le col de Val Louron-Azet, qui culmine à 1580 mètres au km 102,5.\n\nLa dernière descente mène à Saint-Lary-Soulan, à 878 mètres d'altitude, au km 112,5. De là, il reste l'ascension finale vers Pla d'Adet, où la ligne d'arrivée est jugée au km 124,5, à 1654 mètres. C'est le point le plus élevé de toute l'étape.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.721Z",
+    "facts_hash": "d522ba43f06950e6",
+    "usage": {
+     "input_tokens": 1189,
+     "output_tokens": 696
+    },
+    "cost_usd": 0.00934,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 24 juillet 2014, l'étape 18 du Tour de France relie Pau à Hautacam. Le profil de l'étape annonce 145,5 km. Le départ est donné à Pau, à 195 m d'altitude. Les coureurs traversent Nay au km 18, puis abordent une première difficulté au km 28 : la côte de Bénéjacq, qui culmine à 470 m. Après Ossun, la côte de Loucrup, au km 56, les mène à 530 m. La route rejoint ensuite Bagnères-de-Bigorre au km 65.\n\nLe cœur de la journée arrive ensuite. La montée passe par La Mongie, atteinte au km 90,5 à 1734 m, et se poursuit jusqu'au col du Tourmalet. Ce sommet de l'étape, à 2115 m, est franchi au km 95,5. La longue descente traverse Barèges, à 1300 m, puis Luz-Saint-Sauveur, au km 114, à 741 m.\n\nAprès Ayros-Arbouix, au km 131,5, commence l'ascension finale. L'arrivée est jugée au sommet d'Hautacam, au km 145,5, à 1520 m d'altitude. Elle conclut une étape courte mais très montagneuse.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.721Z",
+    "facts_hash": "11840ea8e9272433",
+    "usage": {
+     "input_tokens": 3863,
+     "output_tokens": 1742
+    },
+    "cost_usd": 0.02515,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 26 juillet 2014, l'étape 20 du Tour de France se court contre la montre entre Bergerac et Périgueux. Le profil de l'étape indique une distance de 54 km. Les coureurs s'élancent de Bergerac, à 41 m d'altitude, puis passent par le lieu-dit Les Sarrazies au km 7 et par Le Bost au km 11.\n\nLe terrain s'élève ensuite progressivement. Au km 15, le lieu-dit Lagudal se trouve à 158 m. Le parcours traverse Beleymas au km 19 et Villamblard au km 23, avant de remonter vers Sargaillou, à 197 m au km 28. Font-de-Meaux, au km 39, marque le point le plus élevé parmi les lieux portés sur le profil, à 212 m.\n\nLa fin du parcours redescend vers Les Crouchaux, au km 46,5, à 121 m d'altitude. Au km 48 se présente la côte de Coulounieix-Chamiers, dernière difficulté inscrite sur le profil avant l'arrivée. L'étape se termine à Périgueux, au km 54, à 110 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.722Z",
+    "facts_hash": "39ee80b553344abb",
+    "usage": {
+     "input_tokens": 3502,
+     "output_tokens": 1484
+    },
+    "cost_usd": 0.02185,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Peu"
+     ]
+    ],
+    "lot": true
+   },
+   "21": {
+    "text": "Le 27 juillet 2014, l'étape 21 du Tour de France s'élance d'Évry, à 77 m d'altitude, pour rejoindre Paris Champs-Élysées. Le profil de l'étape annonce 137,5 km, avec un tracé qui sillonne les villes du sud de la capitale avant d'y entrer.\n\nAprès Arpajon, atteint au km 17, la route s'élève vers la Côte de Briis-sous-Forges, point culminant du parcours à 172 m, au km 31. Le peloton traverse ensuite Orsay au km 40, Vauhallan au km 50,5 et Châtenay-Malabry au km 60,5. Il remonte vers Clamart, à 168 m au km 65, puis redescend sur Issy-les-Moulineaux, à 41 m, au km 71.\n\nL'entrée dans Paris se fait au km 73,5, au point le plus bas de la journée, à 30 m. Au km 81,5, les coureurs arrivent à l'entrée du circuit, et les Champs-Élysées se présentent au km 83. La suite de l'étape se dispute sur ce terrain plat, à 38 m d'altitude, jusqu'à la ligne d'arrivée tracée sur Paris Champs-Élysées, au km 137,5.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T08:58:17.723Z",
+    "facts_hash": "bad499cefdb3e62d",
+    "usage": {
+     "input_tokens": 1289,
+     "output_tokens": 1327
+    },
+    "cost_usd": 0.01585,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   }
   }
  }
 }
