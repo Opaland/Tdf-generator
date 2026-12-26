@@ -6319,7 +6319,7 @@ transcrit fait référence, et le moteur le trace (suite de l'issue #698 et
 de la story 39.6, en attente depuis le 31/10). Réversible : les tracés
 sont des fichiers à part, la transcription n'est pas modifiée.
 
-- [ ] 49.1 Tracer une étape transcrite (issue #957). Critères :
+- [x] 49.1 (PR #964) Tracer une étape transcrite (issue #957). Critères :
   `scripts/tracer-itineraires.js [année | année/étape …]` (réseau requis,
   relançable) route les lieux routables d'une étape — les mêmes que le
   contrôle de distance, circuit final exclu — en une requête BRouter par
@@ -6335,7 +6335,7 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   aucun appel réseau sous `node --test` (routeurs injectés) ; tests sur
   l'encodage (aller-retour), la simplification (écart borné), la
   localisation des lieux sur la ligne, le découpage sur refus, l'empreinte.
-- [ ] 49.2 La page d'édition trace la route (issue #957). Critères :
+- [x] 49.2 (PR #964) La page d'édition trace la route (issue #957). Critères :
   `npm run build:site` publie `data/trace-<année>.json` sans réseau, et
   `GET /api/traces/:annee` sert la même chose en local ; carte de
   l'édition et carte de l'étape : le tracé routé quand il existe, les
