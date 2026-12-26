@@ -85,29 +85,32 @@ const EFTrace = {
     return Number(t.etats[k - 1]) || 0;
   },
 
-  /** Raisons d'un tronçon incertain, en clair. */
-  raisons(e) {
-    const r = [];
-    if (e & EFTrace.VOITURE) r.push('routé en voiture (BRouter refuse cette route)');
-    if (e & EFTrace.SAUTE) r.push('saute un lieu non placé');
-    if (e & EFTrace.DOUTEUX) r.push('distance routée loin du km imprimé');
-    return r;
+  /** Lieux du profil que le tronçon arrivant au lieu k enjambe : ils
+   * sont entre ses deux bouts dans la liste, mais n'ont pas pu être placés. */
+  enjambes(t, k, points) {
+    const out = [];
+    for (let i = t.lieux[k - 1] + 1; i < t.lieux[k]; i++) if (points && points[i]) out.push(points[i]);
+    return out;
   },
 
-  /** Tronçon incertain, dessiné en pointillé : routé en voiture, ou dont
-   * la longueur contredit le km imprimé. Un tronçon qui saute un lieu non
-   * placé mais retrouve le km imprimé reste plein : la légende le compte. */
-  incertain(e) {
-    return (e & (EFTrace.VOITURE | EFTrace.DOUTEUX)) !== 0;
+  /** Tronçon incertain, dessiné en pointillé : routé en voiture, de
+   * longueur contraire au km imprimé, ou qui enjambe un col ou une côte du
+   * profil non placé — rien ne dit alors que la route calculée y monte.
+   * Enjamber un simple village non placé laisse le trait plein : la
+   * légende le nomme. */
+  incertain(t, k, points) {
+    const e = EFTrace.etat(t, k);
+    if (e & (EFTrace.VOITURE | EFTrace.DOUTEUX)) return true;
+    return (e & EFTrace.SAUTE) !== 0 && EFTrace.enjambes(t, k, points).some((p) => p.kind === 'col' || p.kind === 'côte');
   },
 
   /** Morceaux à dessiner : tronçons voisins de même sûreté réunis.
    * [{ sur: bool, points: [[lat, lon]] }] */
-  morceaux(t) {
+  morceaux(t, points) {
     const l = EFTrace.ligne(t.ligne);
     const out = [];
     for (let k = 1; k < t.rangs.length; k++) {
-      const sur = !EFTrace.incertain(EFTrace.etat(t, k));
+      const sur = !EFTrace.incertain(t, k, points);
       const pts = l.slice(t.rangs[k - 1], t.rangs[k] + 1);
       if (pts.length < 2) continue;
       const dernier = out[out.length - 1];
@@ -118,14 +121,19 @@ const EFTrace = {
   },
 
   /** Décompte des tronçons, pour la légende. */
-  bilan(t) {
-    const b = { troncons: t.etats.length, voiture: 0, saute: 0, douteux: 0, incertains: 0, km_incertains: 0 };
+  bilan(t, points) {
+    const b = { troncons: t.etats.length, voiture: 0, saute: 0, douteux: 0, sommets: 0, incertains: 0, km_incertains: 0, enjambes: [] };
     for (let k = 1; k < t.rangs.length; k++) {
       const e = EFTrace.etat(t, k);
       if (e & EFTrace.VOITURE) b.voiture++;
-      if (e & EFTrace.SAUTE) b.saute++;
+      if (e & EFTrace.SAUTE) {
+        b.saute++;
+        const l = EFTrace.enjambes(t, k, points);
+        b.enjambes.push(...l);
+        if (!(e & (EFTrace.VOITURE | EFTrace.DOUTEUX)) && l.some((p) => p.kind === 'col' || p.kind === 'côte')) b.sommets++;
+      }
       if (e & EFTrace.DOUTEUX) b.douteux++;
-      if (!EFTrace.incertain(e)) continue;
+      if (!EFTrace.incertain(t, k, points)) continue;
       b.incertains++;
       b.km_incertains += t.lieux_km[k] - t.lieux_km[k - 1];
     }
@@ -135,19 +143,24 @@ const EFTrace = {
   /** Légende de la carte d'une étape : ce que le tracé est, et ses limites.
    * Texte seul (posé par textContent). */
   legendeTexte(t, s) {
-    const b = EFTrace.bilan(t);
+    const pts = (s && s.points) || [];
+    const b = EFTrace.bilan(t, pts);
     const n = (x, un, des) => `${x} ${x > 1 ? des : un}`;
     const details = [];
     if (b.voiture) details.push(`${n(b.voiture, 'routé', 'routés')} en voiture, sans relief`);
     if (b.douteux) details.push(`${n(b.douteux, 'contredit', 'contredisent')} le km imprimé`);
+    if (b.sommets) details.push(`${n(b.sommets, 'enjambe', 'enjambent')} un col ou une côte non placé`);
     const incertain = b.incertains
       ? ` En pointillé : ${n(b.incertains, 'tronçon incertain', 'tronçons incertains')} sur ${b.troncons} (${EF.dec(Math.round(b.km_incertains))} km ; ${details.join(', ')}).`
       : '';
-    const saute = b.saute ? ` ${n(b.saute, 'tronçon passe', 'tronçons passent')} par-dessus un lieu du profil qui n'a pas pu être placé.` : '';
+    // Les lieux enjambés sont nommés : rien ne dit que la route y passe.
+    const noms = b.enjambes.slice(0, 6).map((p) => p.label).join(', ');
+    const saute = b.enjambes.length
+      ? ` ${n(b.enjambes.length, 'lieu du profil n\'a', 'lieux du profil n\'ont')} pas pu être placé${b.enjambes.length > 1 ? 's' : ''}, et rien ne dit que le tracé y passe : ${noms}${b.enjambes.length > 6 ? `, et ${b.enjambes.length - 6} autre${b.enjambes.length > 7 ? 's' : ''}` : ''}.`
+      : '';
     const circuit = t.circuit && s && s.circuit_km != null ? ` Le circuit final (à partir du km ${EF.dec(s.circuit_km)}) n'est pas tracé.` : '';
     // Bouts manquants : un départ ou une arrivée non placés ne sont pas
     // reliés, et un lieu que la route calculée n'atteint pas est dit.
-    const pts = (s && s.points) || [];
     const lieu = (k) => pts[t.lieux[k]];
     let bouts = '';
     if (t.lieux[0] > 0 && lieu(0)) bouts += ` Il commence à ${lieu(0).label} (km ${EF.dec(lieu(0).km)} du profil) : le départ n'a pas pu être placé.`;
@@ -178,6 +191,16 @@ const EFTrace = {
       const p = points[i];
       if (!p) return;
       reperes.push({ km: t.lieux_km[k], p });
+      // Lieux enjambés jusqu'au lieu suivant : posés d'après leur km
+      // imprimé, entre les deux lieux qui les encadrent (position estimée).
+      const j = t.lieux[k + 1];
+      const q = j == null ? null : points[j];
+      if (!q || !Number.isFinite(p.km) || !Number.isFinite(q.km) || !(q.km > p.km)) return;
+      for (let m = i + 1; m < j; m++) {
+        const e = points[m];
+        if (!e || !Number.isFinite(e.km) || e.km < p.km || e.km > q.km) continue;
+        reperes.push({ km: t.lieux_km[k] + ((e.km - p.km) / (q.km - p.km)) * (t.lieux_km[k + 1] - t.lieux_km[k]), p: e, estime: true });
+      }
     });
     const imprimes = reperes.filter((r) => r.p.altitude_m != null);
     const toutes = [...connus.map((p) => p.alt), ...imprimes.map((r) => r.p.altitude_m)];
@@ -221,10 +244,10 @@ const EFTrace = {
       pris.push({ cx, large });
       const ancre = cx < pad.l + large ? 'start' : cx > W - pad.r - large ? 'end' : 'middle';
       noms += `<line class="trace-rappel" x1="${cx.toFixed(1)}" y1="${(y(r.alt) - 5).toFixed(1)}" x2="${cx.toFixed(1)}" y2="22"/>` +
-        `<text class="trace-nom" x="${cx.toFixed(1)}" y="16" text-anchor="${ancre}">${EF.esc(r.p.label.length > 28 ? `${r.p.label.slice(0, 27)}…` : r.p.label)}</text>`;
+        `<text class="trace-nom" x="${cx.toFixed(1)}" y="16" text-anchor="${ancre}">${r.estime ? '≈ ' : ''}${EF.esc(r.p.label.length > 28 ? `${r.p.label.slice(0, 27)}…` : r.p.label)}</text>`;
     }
-    const pastilles = imprimes.map((r) => `<circle class="trace-imprime${r.p.altitude_doubtful ? ' douteux' : ''}" cx="${x(r.km).toFixed(1)}" cy="${y(r.p.altitude_m).toFixed(1)}" r="3.5">` +
-      `<title>${EF.esc(r.p.label)} — km ${EF.esc(EF.dec(r.km))} du tracé, ${r.p.altitude_m} m imprimés${r.p.altitude_doubtful ? ' (peu lisible)' : ''}</title></circle>`).join('');
+    const pastilles = imprimes.map((r) => `<circle class="trace-imprime${r.p.altitude_doubtful ? ' douteux' : ''}${r.estime ? ' estime' : ''}" cx="${x(r.km).toFixed(1)}" cy="${y(r.p.altitude_m).toFixed(1)}" r="3.5">` +
+      `<title>${EF.esc(r.p.label)} — km ${EF.esc(EF.dec(r.km))} du tracé, ${r.p.altitude_m} m imprimés${r.p.altitude_doubtful ? ' (peu lisible)' : ''}${r.estime ? ' ; lieu non placé, posé d\'après son km imprimé' : ''}</title></circle>`).join('');
     const bas = Math.min(...connus.map((p) => p.alt));
     const haut = Math.max(...connus.map((p) => p.alt));
     return `<svg class="trace-profil" viewBox="0 0 ${W} ${H}" role="img" aria-label="Relief le long du tracé : de ${bas} à ${haut} m sur ${EF.esc(EF.dec(t.km))} km` +
@@ -248,11 +271,11 @@ const EFTrace = {
   chiffresTexte(t, pasM) {
     const connus = EFTrace.altitudes(t, pasM).filter((p) => p.alt != null).map((p) => p.alt);
     if (connus.length < 2) return '';
-    const partiel = Array.isArray(t.alt_trous) && t.alt_trous.length ? ' (hors tronçons en voiture, sans relief)' : '';
+    const partiel = Array.isArray(t.alt_trous) && t.alt_trous.length ? ' (relief incomplet : une partie du tracé est sans altitude)' : '';
     return `Tracé : ${EF.dec(t.km)} km · point haut ${Math.max(...connus)} m · point bas ${Math.min(...connus)} m` +
       `${Number.isFinite(t.d_plus) ? ` · environ ${EFTrace.arrondi(t.d_plus)} m de dénivelé positif${partiel}` : ''}. ` +
       'Ligne : relief d\'aujourd\'hui le long du tracé (modèle de terrain SRTM, au pas de ' +
-      `${pasM} m). Points : altitudes imprimées sur le profil officiel.`;
+      `${pasM} m). Points : altitudes imprimées sur le profil officiel ; cercle vide et « ≈ » : lieu non placé, posé d'après son km imprimé.`;
   },
 
   xml(s) {
@@ -298,7 +321,7 @@ const EFTrace = {
       `${s.distance_km != null ? ` pour ${EF.dec(s.distance_km)} km au profil` : ''}). Ce n'est pas le tracé officiel de l'époque : ` +
       'les routes ont changé, certains tronçons sont incertains. Routage BRouter, données © les contributeurs d\'OpenStreetMap (ODbL), relief SRTM. ÉtapeForge, site indépendant, non affilié à ASO.';
     const x = EFTrace.xml;
-    const wpts = t.lieux.map((i) => s.points[i]).filter((p) => p && p.placed && Number.isFinite(p.lat) && Number.isFinite(p.lon))
+    const wpts = t.lieux.map((i) => s.points[i]).filter((p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lon))
       .map((p) => `  <wpt lat="${p.lat.toFixed(5)}" lon="${p.lon.toFixed(5)}">${p.altitude_m != null && !p.altitude_doubtful ? `<ele>${p.altitude_m}</ele>` : ''}` +
         `<name>${x(p.label)}</name><desc>${x(`km ${EF.dec(p.km)} au profil${p.kind ? `, ${p.kind}` : ''}`)}</desc></wpt>`).join('\n');
     const trkpts = l.map((p, i) => {

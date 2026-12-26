@@ -70,12 +70,19 @@ test('EFTrace.altitudes : une plage sans mesure rend null, jamais 0 (règle 10)'
 
 test('EFTrace.morceaux : pointillé pour la voiture et le douteux, plein sinon ; la ligne reste continue', () => {
   const { t } = exemple();
-  const m = EFTrace.morceaux(t);
+  const { s } = exemple();
+  const m = EFTrace.morceaux(t, s.points);
   assert.deepStrictEqual(m.map((x) => x.sur), [true, false]);
   assert.deepStrictEqual(m[0].points[m[0].points.length - 1], m[1].points[0]);
-  // Un tronçon qui saute seulement un lieu non placé reste plein.
+  // Un tronçon qui enjambe un village non placé reste plein…
   const t2 = { ...t, etats: `0${T.SAUTE}0` };
-  assert.deepStrictEqual(EFTrace.morceaux(t2).map((x) => x.sur), [true]);
+  assert.deepStrictEqual(EFTrace.morceaux(t2, s.points).map((x) => x.sur), [true]);
+  // … mais pas s'il enjambe un col ou une côte : rien ne dit que la route y monte.
+  for (const kind of ['col', 'côte']) {
+    const pts = s.points.map((p, i) => (i === 2 ? { ...p, kind, label: 'Ballon' } : p));
+    assert.deepStrictEqual(EFTrace.morceaux(t2, pts).map((x) => x.sur), [true, false, true]);
+    assert.match(EFTrace.legendeTexte(t2, { ...s, points: pts }), /1 tronçon incertain sur 3 \(\d+ km ; 1 enjambe un col ou une côte non placé\)/);
+  }
 });
 
 test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains et ses bouts manquants', () => {
@@ -87,7 +94,7 @@ test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains 
   assert.match(l, /2 tronçons incertains sur 3/);
   assert.match(l, /1 routé en voiture/);
   assert.match(l, /1 contredit le km imprimé/);
-  assert.match(l, /1 tronçon passe par-dessus un lieu/);
+  assert.match(l, /1 lieu du profil n'a pas pu être placé, et rien ne dit que le tracé y passe : Hameau\./);
   assert.match(l, /Il s'arrête à Arrivée & B \(km 25 du profil\)/);
   // Circuit final : dit, et la fin manquante ne l'est pas deux fois.
   const lc = EFTrace.legendeTexte({ ...t, circuit: true }, { ...s, circuit_km: 25 });
@@ -100,7 +107,7 @@ test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains 
   assert.match(EFTrace.legendeTexte({ ...t, lieux: t.lieux.map((i) => i + 1) }, sd), /Il commence à Départ <A>/);
   // Tracé sans rien à signaler : pas de phrase de trop.
   const net = EFTrace.legendeTexte({ ...t, etats: '000', lieux: [0, 1, 3, 5] }, s);
-  assert.doesNotMatch(net, /pointillé|par-dessus|Il s'arrête/);
+  assert.doesNotMatch(net, /pointillé|pas pu être placé|Il s'arrête/);
 });
 
 test('EFTrace.profilSvg : courbe coupée aux trous, altitudes imprimées en repère, libellés échappés', () => {
@@ -114,6 +121,14 @@ test('EFTrace.profilSvg : courbe coupée aux trous, altitudes imprimées en rep�
   assert.strictEqual((svg.match(/trace-imprime douteux/g) || []).length, 1);
   assert.match(svg, /Col du &quot;Test&quot;/);
   assert.doesNotMatch(svg, /<A>|"Test"/);
+  // Un lieu non placé qui porte une altitude imprimée reste sur le profil,
+  // posé d'après son km imprimé et marqué comme estimé (km 15 entre 11 et 22).
+  assert.doesNotMatch(svg, /estime/);
+  const pe = s.points.map((p, i) => (i === 2 ? { ...p, kind: 'col', label: 'Col caché', altitude_m: 420 } : p));
+  const svge = EFTrace.profilSvg(t, T.PAS_ALT_M, pe, 900);
+  assert.strictEqual((svge.match(/class="trace-imprime/g) || []).length, 5);
+  assert.match(svge, /class="trace-imprime estime"[^>]*><title>Col caché — km 1[4-6][^<]*420 m imprimés ; lieu non placé/);
+  assert.match(svge, />≈ Col caché</);
   // Largeur d'un téléphone : le viewBox suit, le texte reste à sa taille.
   assert.match(EFTrace.profilSvg(t, T.PAS_ALT_M, s.points, 335), /viewBox="0 0 335 220"/);
   // Aucune altitude : pas de profil inventé.
@@ -125,7 +140,7 @@ test('EFTrace.chiffresTexte : dénivelé arrondi à 50 m, dit partiel quand un t
   const { t } = exemple();
   const c = EFTrace.chiffresTexte(t, T.PAS_ALT_M);
   assert.match(c, /point haut 700 m · point bas 100 m/);
-  assert.match(c, /environ \d+ m de dénivelé positif \(hors tronçons en voiture, sans relief\)/);
+  assert.match(c, /environ \d+ m de dénivelé positif \(relief incomplet : une partie du tracé est sans altitude\)/);
   assert.strictEqual(EFTrace.arrondi(2598), 2600);
   // Dénivelé inconnu (null) : pas de « 0 m ».
   assert.doesNotMatch(EFTrace.chiffresTexte({ ...t, d_plus: null }, T.PAS_ALT_M), /dénivelé/);
@@ -151,6 +166,10 @@ test('EFTrace.gpx : XML bien formé, trace et points de passage, avertissement e
   assert.strictEqual(wpts.length, 4);
   assert.match(wpts[0], /<ele>100<\/ele>/);
   assert.doesNotMatch(wpts[1], /<ele>/);
+  // Un lieu relié sans être « placé » (côte rattachée à son village) reste
+  // un point de passage : il est sur le tracé.
+  const sv = { ...s, points: s.points.map((p, i) => (i === 1 ? { ...p, placed: false, at_village: true } : p)) };
+  assert.strictEqual(EFTrace.gpx(1975, sv, t, T.PAS_ALT_M).match(/<wpt /g).length, wpts.length);
   // Balises équilibrées.
   for (const b of ['gpx', 'metadata', 'trk', 'trkseg', 'name', 'desc']) {
     assert.strictEqual((g.match(new RegExp(`<${b}[ >]`, 'g')) || []).length, (g.match(new RegExp(`</${b}>`, 'g')) || []).length, b);

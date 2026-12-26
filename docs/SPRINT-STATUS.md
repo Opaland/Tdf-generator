@@ -6272,8 +6272,9 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   `GET /api/traces/:annee` sert la même chose en local ; carte de
   l'édition et carte de l'étape : le tracé routé quand il existe, les
   lignes droites sinon, et la légende dit lequel ; un tronçon en voiture,
-  douteux ou qui saute un lieu non placé est en pointillé, légende à
-  l'appui ; profil du relief le long du tracé, les altitudes imprimées en
+  douteux ou qui enjambe un col ou une côte non placé est en pointillé ;
+  un village non placé enjambé laisse le trait plein mais la légende le
+  nomme (décision du 27/12 : tout pointiller rendait la carte illisible) ; profil du relief le long du tracé, les altitudes imprimées en
   repère ; bouton « Télécharger le GPX » (fichier fabriqué dans le
   navigateur : trace, lieux placés en points de passage, mention
   « reconstitution sur les routes d'aujourd'hui, pas le tracé officiel »,

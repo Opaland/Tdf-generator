@@ -609,7 +609,7 @@ async function main() {
         boite: document.getElementById('stage-profile').clientWidth,
         police: parseFloat(getComputedStyle(document.querySelector('#stage-profile .trace-axe') || document.body).fontSize),
         gpxCache: document.getElementById('stage-gpx').hidden,
-        chemins: document.querySelectorAll('#map path.leaflet-interactive').length,
+        chemins: document.querySelectorAll('#map path[fill="none"]').length,
         deborde: document.documentElement.scrollWidth - window.innerWidth,
       }));
       /* eslint-enable no-undef */
@@ -628,6 +628,20 @@ async function main() {
           if (!/^<\?xml/.test(gpx) || (gpx.match(/<trkpt /g) || []).length < 100 || !/OpenStreetMap/.test(gpx)) errs.push('GPX incomplet');
         }
       }
+      // Fichier de tracés en panne : retour aux lignes droites, et le
+      // bouton GPX disparaît vraiment (visibilité, pas l'attribut seul).
+      await page.route('**/data/trace-1951.json', (route) => route.fulfill({ status: 404, body: '' }));
+      await page.reload({ waitUntil: 'load' });
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      await page.waitForFunction(() => document.getElementById('stage-map-legende').textContent.length > 0, null, { timeout: 8000 }).catch(() => {});
+      const sans = await page.evaluate(() => ({
+        legende: document.getElementById('stage-map-legende').textContent,
+        gpxVisible: document.getElementById('stage-gpx').getClientRects().length > 0,
+        svg: !!document.querySelector('#stage-profile svg.trace-profil'),
+      }));
+      /* eslint-enable no-undef */
+      if (sans.gpxVisible) errs.push('sans tracé : bouton GPX encore visible');
+      if (sans.svg || /routes d'aujourd'hui/.test(sans.legende)) errs.push(`sans tracé : la page parle encore d'un tracé (${sans.legende.slice(0, 60)})`);
       if (errs.length) failures.push(`tracé routé (${largeur} px)\n    ${errs.join('\n    ')}`);
       else console.log(`✔ tracé routé à ${largeur} px : route, relief à la largeur, GPX téléchargé`);
       await ctx.close();

@@ -360,7 +360,7 @@ if (typeof document !== 'undefined') {
   function dessinerEtape(s, cible, surLigne) {
     const t = traceDe(s);
     const tous = [];
-    const morceaux = t ? EFTrace.morceaux(t) : EFEdition.runs(s.points).map((points) => ({ sur: true, points }));
+    const morceaux = t ? EFTrace.morceaux(t, s.points) : EFEdition.runs(s.points).map((points) => ({ sur: true, points }));
     for (const m of morceaux) {
       // Liseré sombre sous le tracé (issue #704) : lisible sur les tuiles.
       L.polyline(m.points, { color: '#141414', weight: 6, opacity: m.sur ? 0.85 : 0.35, interactive: false }).addTo(cible);
