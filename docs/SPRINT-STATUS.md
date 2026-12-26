@@ -5762,7 +5762,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   à la source des altitudes aberrantes (pipeline, puis régénération du
   catalogue) reste à faire : story 46.5.
 
-- [ ] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, trouvaille
+- [x] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, PR #920, trouvaille
   des deux audits : la page commençait par « couverture », « points
   placés » et « écart », avant de dire quel Tour on regarde). Critères :
   h1 et titre d'onglet « Tour de France AAAA » ; sous le titre, les dates
@@ -5778,6 +5778,25 @@ cette demande, chacune dans sa PR, donc réversibles.
   d'étape, dans « Qualité de la transcription » ; note de curation repliée
   sous « Note de transcription ». Tests : `test/editionPage.test.js`
   (#917), schéma publié documenté.
+
+- [ ] 46.4 Fiches de col : les arrivées au sommet comptées (issue #919 :
+  L'Alpe d'Huez annonçait « 4 passages, de 1982 à 2011 » pour une
+  trentaine d'arrivées depuis 1952). Critères : une fiche de col porte, à
+  part de ses `passages` (inchangés : les récits et le toit du Tour s'y
+  fient), ses `arrivees` — étapes dont le dernier point, ni col ni côte, a
+  la même clé de nom que la fiche (même position à `COL_MERGE_KM` près
+  quand les deux en ont une ; sans position, seulement si le nom n'a
+  qu'une fiche) ou, à défaut, se trouve à moins de 100 m de cette seule
+  fiche (« Sestriere », « Morzine-Avoriaz »), hors étapes où le col est
+  déjà relevé ; jamais sur une fiche de côte (arrivée en ville homonyme) ;
+  altitude et catégorie imprimées gardées ; fiche, liste, frise, page de
+  partage et serveur MCP disent les deux nombres sans les confondre
+  (« 4 passages relevés comme col et 29 arrivées d'étape ») ; tests sur
+  les données réelles et sur des homonymes ; schéma publié documenté.
+  Mesure : 20 fiches, 89 arrivées. Reste hors story : les fiches scindées
+  par leur libellé (Pla d'Adet et « Saint-Lary-Soulan (Pla d'Adet) », Puy
+  de Dôme, Mûr-de-Bretagne en cinq fiches) — story 46.6 ; les faits des
+  récits de col, qui ne lisent que les passages.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

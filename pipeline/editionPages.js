@@ -303,6 +303,9 @@ const FIRST_TOUR = 1903;
  * façon moins sûre qu'une ville (sommet, village éponyme) : marge plus
  * large que MERGE_KM. */
 const COL_MERGE_KM = 5;
+/** Une arrivée d'étape sous un autre libellé rejoint la fiche de col posée
+ * au même point (issue #919). */
+const ARRIVEE_KM = 0.1;
 
 /** Nom comparable : sans accents, ligatures, casse ni ponctuation. */
 function foldName(s) {
@@ -401,6 +404,37 @@ function colsCompute(editions) {
     if (!g) g = make(e, null);
     join(e, g);
   }
+  // Arrivées d'étape au lieu d'une fiche de col (issue #919) : une arrivée
+  // au sommet est le plus souvent transcrite comme dernier point de
+  // l'étape, « ville » ou « lieu-dit » — L'Alpe d'Huez n'avait que 4
+  // passages. Elles sont rangées à part des passages. Fiches « col »
+  // seulement : une côte est souvent placée au centre de la commune
+  // éponyme, où une arrivée en ville n'est pas une ascension (relecture
+  // adverse : Nogent-sur-Marne). Par le nom d'abord (position à
+  // COL_MERGE_KM près quand les deux en ont une ; sinon seulement si le nom
+  // n'a qu'une fiche) ; à défaut, par le lieu : une seule fiche de col à
+  // moins d'ARRIVEE_KM (« Sestriere », « Morzine-Avoriaz »,
+  // « Luchon-Superbagnères » : même point, autre libellé).
+  const colGroups = groups.filter((c) => c.kind === 'col');
+  for (const y of years) {
+    const st = editions[y].stages || {};
+    for (const k of stageOrder(Object.keys(st))) {
+      const towns = st[k].towns || [];
+      const t = towns[towns.length - 1];
+      if (!t || t.kind === 'col' || t.kind === 'côte' || typeof t.label !== 'string') continue;
+      const same = (byKey.get(colKey(t.label)) || []).filter((c) => c.kind === 'col');
+      const pos = Number.isFinite(t.lat) && Number.isFinite(t.lon);
+      let g = same.find((c) => pos && c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= COL_MERGE_KM)
+        || (same.length === 1 && !(pos && same[0].ref) ? same[0] : null);
+      if (!g && pos) {
+        const pres = colGroups.filter((c) => c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= ARRIVEE_KM);
+        if (pres.length === 1) [g] = pres;
+      }
+      if (!g || g.items.some((e) => e.y === Number(y) && e.k === k)) continue;
+      const note = t.note || '';
+      (g.arrivees = g.arrivees || []).push({ year: Number(y), stage: k, altitude_m: printedAltitude(note), category: printedCategory(note) });
+    }
+  }
   // Identifiants
   const used = new Set();
   for (const g of groups) {
@@ -426,6 +460,7 @@ function colsCompute(editions) {
       const note = t.note || '';
       return { year: y, stage: k, km: t.km, km_printed: kmIsPrinted(note), altitude_m: printedAltitude(note), category: printedCategory(note) };
     });
+    c.arrivees = g.arrivees || [];
     c._first = g.items[0].seq;
     return c;
   }).sort((a, b) => a._first - b._first);

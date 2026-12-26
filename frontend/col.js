@@ -34,17 +34,43 @@ const EFCol = {
       .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   },
 
-  /** Cols dont le nom contient la recherche, du plus franchi au moins franchi. */
+  /** Cols dont le nom contient la recherche, du plus visité au moins visité (passages et arrivées). */
   search(cols, q) {
     const f = EFCol.fold(q);
     const hit = f ? cols.filter((c) => ` ${EFCol.fold(c.name)} `.includes(` ${f}`)) : cols.slice();
-    return hit.sort((a, b) => b.passages.length - a.passages.length || a.name.localeCompare(b.name, 'fr'));
+    return hit.sort((a, b) => EFCol.venues(b) - EFCol.venues(a) || a.name.localeCompare(b.name, 'fr'));
+  },
+
+  /** Arrivées d'étape jugées au nom du col (issue #919), à part des
+   * passages relevés comme col ou côte ; [] pour un fichier d'avant. */
+  arrivees(col) {
+    return Array.isArray(col.arrivees) ? col.arrivees : [];
+  },
+
+  /** Passages relevés et arrivées d'étape, ensemble. */
+  venues(col) {
+    return col.passages.length + EFCol.arrivees(col).length;
+  },
+
+  /** Années de tous les passages et arrivées. */
+  annees(col) {
+    return [...col.passages, ...EFCol.arrivees(col)].map((p) => p.year);
+  },
+
+  /** « 4 passages relevés comme col et 29 arrivées d'étape » : les deux
+   * nombres, jamais additionnés sans le dire. */
+  comptesText(col) {
+    const n = col.passages.length;
+    const a = EFCol.arrivees(col).length;
+    const quoi = col.kind === 'côte' ? 'côte' : 'col';
+    const passages = `${n} passage${n > 1 ? 's' : ''} relevé${n > 1 ? 's' : ''} comme ${quoi}`;
+    return a ? `${passages} et ${a} arrivée${a > 1 ? 's' : ''} d'étape` : passages;
   },
 
   /** Altitudes imprimées distinctes, de la plus fréquente à la plus rare. */
   altitudes(col) {
     const n = new Map();
-    for (const p of col.passages) if (p.altitude_m != null) n.set(p.altitude_m, (n.get(p.altitude_m) || 0) + 1);
+    for (const p of [...col.passages, ...EFCol.arrivees(col)]) if (p.altitude_m != null) n.set(p.altitude_m, (n.get(p.altitude_m) || 0) + 1);
     return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([a]) => a);
   },
 
@@ -54,7 +80,7 @@ const EFCol = {
     const curated = new Set(idx.years);
     const noTour = new Set(idx.no_tour);
     const by = new Map();
-    for (const p of col.passages) {
+    for (const p of [...col.passages, ...EFCol.arrivees(col).map((a) => ({ ...a, arrivee: true }))]) {
       if (!by.has(p.year)) by.set(p.year, []);
       by.get(p.year).push(p);
     }
@@ -91,13 +117,15 @@ const EFCol = {
     const crossed = cells.filter((c) => c.state === 'crossed').length;
     const curated = cells.filter((c) => c.state === 'crossed' || c.state === 'curated').length;
     const unknown = cells.filter((c) => c.state === 'uncurated').length;
-    return `Franchi lors de ${crossed} édition${crossed > 1 ? 's' : ''} sur les ${curated} éditions transcrites (${idx.years[0]} à ${idx.last}) ; ` +
+    return `${EFCol.arrivees(col).length ? 'Franchi ou arrivée d\'étape' : 'Franchi'} lors de ${crossed} édition${crossed > 1 ? 's' : ''} sur les ${curated} éditions transcrites (${idx.years[0]} à ${idx.last}) ; ` +
       `${unknown} édition${unknown > 1 ? 's' : ''} depuis ${idx.first} pas encore transcrite${unknown > 1 ? 's' : ''} : le col a pu y passer.`;
   },
 
   cellHtml(c) {
-    const extra = c.passages.length ? ` (étape ${c.passages.map((p) => `${p.stage}, km ${EFCol.kmText(p)}`).join(' ; étape ')})` : '';
-    const label = `${c.year} : ${EFCol.STATE_TEXT[c.state]}${extra}`;
+    const extra = c.passages.length ? ` (étape ${c.passages.map((p) => `${p.stage}, ${p.arrivee ? 'arrivée' : `km ${EFCol.kmText(p)}`}`).join(' ; étape ')})` : '';
+    // Année sans passage relevé comme col : c'est une arrivée d'étape (#919).
+    const quoi = c.state === 'crossed' && c.passages.length && c.passages.every((p) => p.arrivee) ? 'arrivée d\'étape' : EFCol.STATE_TEXT[c.state];
+    const label = `${c.year} : ${quoi}${extra}`;
     const inner = `<span aria-hidden="true">${EFCol.STATE_GLYPH[c.state]}</span><span class="sr-only">${EF.esc(label)}</span>`;
     // Une case franchie mène à l'étape (la première si plusieurs) — issue #697.
     if (c.state === 'crossed' && c.passages.length) {
@@ -122,10 +150,11 @@ const EFCol = {
   },
 
   rowHtml(c) {
-    const ys = c.passages.map((p) => p.year);
+    const ys = EFCol.annees(c);
     const alt = EFCol.altitudes(c);
+    const a = EFCol.arrivees(c).length;
     return `<tr><td><a href="/col.html?id=${encodeURIComponent(c.id)}">${EF.esc(c.name)}</a></td>` +
-      `<td>${alt.length ? `${EF.esc(alt[0])} m` : '—'}</td><td>${c.passages.length}</td>` +
+      `<td>${alt.length ? `${EF.esc(alt[0])} m` : '—'}</td><td>${EFCol.venues(c)}${a ? ` <span class="meta-line">dont ${a} arrivée${a > 1 ? 's' : ''}</span>` : ''}</td>` +
       `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
   },
 
@@ -134,6 +163,24 @@ const EFCol = {
     const q = p.premier_au_sommet;
     if (!q || !/^https:\/\//.test(q.source || '')) return '—';
     return `<a href="${EF.esc(q.source)}">${EF.esc(q.nom)} (${EF.esc(q.pays)})</a>`;
+  },
+
+  /** Ligne d'une arrivée d'étape : pas de km de passage (c'est la fin de
+   * l'étape) ; altitude et catégorie quand le profil les imprime. */
+  arriveeHtml(p, avecPremier = false) {
+    const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
+    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>` +
+      `<td>arrivée de l'étape</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
+      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td>${avecPremier ? '<td>—</td>' : ''}</tr>`;
+  },
+
+  /** Passages et arrivées dans l'ordre des éditions. */
+  lignesHtml(col, avecPremier = false) {
+    const ordre = (k) => { const m = String(k).match(/^(\d+)(.*)$/); return m ? [Number(m[1]), m[2]] : [1e9, String(k)]; };
+    return [...col.passages.map((p) => ({ p, html: EFCol.passageHtml(p, avecPremier) })),
+      ...EFCol.arrivees(col).map((p) => ({ p, html: EFCol.arriveeHtml(p, avecPremier) }))]
+      .sort((x, y) => x.p.year - y.p.year || ordre(x.p.stage)[0] - ordre(y.p.stage)[0] || (ordre(x.p.stage)[1] < ordre(y.p.stage)[1] ? -1 : 1))
+      .map((x) => x.html).join('');
   },
 
   passageHtml(p, avecPremier = false) {
@@ -156,7 +203,7 @@ if (typeof document !== 'undefined') {
     document.querySelector('#col-list-table tbody').innerHTML = shown.map(EFCol.rowHtml).join('');
     EF.labelCells(document.getElementById('col-list-table')); // colonnes .num (issue #706)
     status(rows.length
-      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus franchi au moins franchi)` : ''}.`
+      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus visité au moins visité, passages et arrivées d'étape réunis)` : ''}.`
       : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
   }
 
@@ -164,10 +211,10 @@ if (typeof document !== 'undefined') {
     document.title = `ÉtapeForge — ${col.name}`;
     document.getElementById('col-title').textContent = col.name;
     const alt = EFCol.altitudes(col);
-    const ys = col.passages.map((p) => p.year);
+    const ys = EFCol.annees(col);
     document.getElementById('col-facts').textContent =
       `${col.kind === 'côte' ? 'Côte' : 'Col'} — altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'} ; ` +
-      `${col.passages.length} passage${col.passages.length > 1 ? 's' : ''} dans les étapes curées, de ${Math.min(...ys)} à ${Math.max(...ys)}.`;
+      `${EFCol.comptesText(col)} dans les étapes transcrites, ${Math.min(...ys) === Math.max(...ys) ? `en ${Math.min(...ys)}` : `de ${Math.min(...ys)} à ${Math.max(...ys)}`}.`;
     document.getElementById('frise-summary').textContent = EFCol.summary(col, idx);
     EFCol.remplirHistoire(document, null);
     if (col.passages.length >= EFCol.PASSAGES_MIN_HISTOIRE) {
@@ -184,7 +231,8 @@ if (typeof document !== 'undefined') {
     if (th) th.remove();
     if (avecPremier) entete.insertAdjacentHTML('beforeend', '<th class="col-premier">Premier au sommet</th>');
     document.getElementById('col-premier-note').hidden = !avecPremier;
-    document.querySelector('#col-passages tbody').innerHTML = col.passages.map((p) => EFCol.passageHtml(p, avecPremier)).join('');
+    document.querySelector('#col-passages tbody').innerHTML = EFCol.lignesHtml(col, avecPremier);
+    document.getElementById('col-arrivees-note').hidden = !EFCol.arrivees(col).length;
     EF.labelCells(document.getElementById('col-passages')); // colonnes .num (issue #706)
     const box = document.getElementById('col-map-box');
     if (col.lat == null) {
