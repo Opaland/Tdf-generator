@@ -8,16 +8,16 @@
   --chart-axis: #5f5134;
   --chart-grid: #e8dfc9;
   --jaune: #ffd320;
-  --noir: #141414;
+  --noir: #16243a;
   /* Anneau de focus (issue #709) : ≥ 3:1 sur --fond, --carte et --sable
      (le jaune n'y faisait que 1,35:1) ; jaune sur la barre noire. */
   --focus: #1f3a93;
-  --sable: #ead9b0;
-  --fond: #faf7f0;
-  --carte: #ffffff;
-  --bord: #ddd5c2;
-  --texte: #222;
-  --texte2: #6b6b6b;
+  --sable: #ece4d3;
+  --fond: #f6f1e7;
+  --carte: #fffdf8;
+  --bord: #d8cfbc;
+  --texte: #1c2430;
+  --texte2: #5a5f66;
   --ok: #27764a;
   --warn: #a15818;
   --fail: #b01c2f;
@@ -47,12 +47,12 @@
   --ok-fond: #d9efe1;
   --fail-fond: #fbdcdc;
   --neutre-fond: #e8e8e8;
-  --ligne-survol: #f6f1e4;
+  --ligne-survol: #f3ecdc;
   --ligne-total: #f3ecd9;
   --gris-clair: #eee;
   --gris-moyen: #ccc;
-  --noir-survol: #333;
-  --nav-survol: #2a2a2a;
+  --noir-survol: #22344f;
+  --nav-survol: #22344f;
   --gris-fonce: #444;
   --jaune-clair: #ffce54;
   --jaune-fond: #fdf6dd;
@@ -67,6 +67,9 @@
   /* Mesure de lecture : au plus ~75 caractères par ligne. */
   --mesure: 68ch;
   --lh-texte: 1.55;
+  /* Direction « Carnet de route » (story 47.3) : titres en serif système,
+     aucune police à charger. */
+  --titres: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 * { box-sizing: border-box; }
 body {
@@ -210,12 +213,13 @@ header.topbar.nav-compact .offline-badge .long { display: none; }
 main { max-width: 1160px; margin: 0 auto; padding: 18px 20px 60px; }
 /* Hiérarchie (issue #928) : h1 > h2 > h3, en rem pour ne pas dépendre du
    conteneur — le h3 par défaut du navigateur dépassait le h2. */
-h1 { font-size: 1.75rem; line-height: 1.2; margin: var(--space-3) 0; }
+h1, h2, h3 { font-family: var(--titres); }
+h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; margin: var(--space-3) 0; }
 h3 { font-size: 1.08rem; line-height: 1.25; margin: var(--space-4) 0 var(--space-2); }
 /* Texte courant : mesure et interlignage (les lignes couraient sur
    1 120 px, sans interlignage). */
 main p, main dd { max-width: var(--mesure); line-height: var(--lh-texte); }
-h2 { font-size: 1.3rem; line-height: 1.25; margin: 22px 0 10px; border-bottom: 2px solid var(--jaune); padding-bottom: var(--space-1); }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 22px 0 10px; border-bottom: 1px solid var(--noir); padding-bottom: var(--space-1); }
 /* <details>/<summary> natif : divulgation progressive sans JS (archives.js
    par édition, archives.html pour la méthode de reconstitution — #22). */
 summary { cursor: pointer; font-weight: 700; padding: 6px 0; }

@@ -780,8 +780,8 @@ function tourToStandaloneHtml(editionId) {
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="${LEAFLET_SRI.css}" crossorigin="">
 <style>
   :root { --sable:#ede3cc; --trait:#8a6d3b; --jaune:#ffd320; }
-  body { font-family: system-ui, sans-serif; margin: 0; background:#faf7f0; color:#222; }
-  header { background:#111; color:var(--jaune); padding:14px 20px; }
+  body { font-family: system-ui, sans-serif; margin: 0; background:#f6f1e7; color:#1c2430; }
+  header { background:#16243a; color:var(--jaune); padding:14px 20px; }
   header h1 { margin:0; font-size:1.3em; }
   main { max-width: 1080px; margin: 0 auto; padding: 16px; }
   .stagecard { background:#fff; border:1px solid #ddd; border-radius:8px; margin:18px 0; padding:14px; }
@@ -889,8 +889,8 @@ function stageToStandaloneHtml(stageId) {
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="${LEAFLET_SRI.css}" crossorigin="">
 <style>
   :root { --sable:#ede3cc; --trait:#8a6d3b; --jaune:#ffd320; }
-  body { font-family: system-ui, sans-serif; margin: 0; background:#faf7f0; color:#222; }
-  header { background:#111; color:var(--jaune); padding:14px 20px; }
+  body { font-family: system-ui, sans-serif; margin: 0; background:#f6f1e7; color:#1c2430; }
+  header { background:#16243a; color:var(--jaune); padding:14px 20px; }
   header h1 { margin:0; font-size:1.3em; }
   main { max-width: 1080px; margin: 0 auto; padding: 16px; }
   .stagecard { background:#fff; border:1px solid #ddd; border-radius:8px; margin:18px 0; padding:14px; }
