@@ -4990,10 +4990,10 @@
        "label": "Grenoble",
        "km": 122,
        "kind": "ville",
-       "note": "214 m imprimés ; imprimé « GRENOBLE »",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "214 m imprimés ; imprimé « GRENOBLE » ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -5104,9 +5104,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 195.7,
+      "routed_km": 194.9,
       "profile_km": 192,
-      "delta_pct": 1.9,
+      "delta_pct": 1.5,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
@@ -19380,9 +19380,9 @@
        "label": "Grenoble",
        "km": 113,
        "kind": "ville",
-       "note": "214 m imprimés ; placé place Grenette, au centre de 1953 (l’hôtel de ville actuel date de 1967, règles 6 et 22, #876)",
-       "lat": 45.191,
-       "lon": 5.72752,
+       "note": "214 m imprimés ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -19554,9 +19554,9 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Saint-Chaffrey (km 3) est à 4,2 km à vol d'oiseau du point de Briançon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Saint-Chaffrey → Villeneuve (La Salle-les-Alpes) 4,4 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ce tronçon, sans autre cause établie. Hors tolérance (+5,6 % à vélo, 236,5 km routés pour 224, et +7,0 % en voiture, contrôles du 25/12/2026, Grenoble recalé place Grenette ; auparavant +6,1 % à vélo) ; pire tronçon Vienne → Saint-Symphorien-d'Ozon, 15,0 km routés pour 13 ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "note": "Départ vraisemblablement fictif : Saint-Chaffrey (km 3) est à 4,2 km à vol d'oiseau du point de Briançon ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Saint-Chaffrey → Villeneuve (La Salle-les-Alpes) 4,4 km à vol d'oiseau pour 3 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ce tronçon, sans autre cause établie. Hors tolérance (+5,6 % à vélo, 236,6 km routés pour 224, contrôle du 26/12/2026, Grenoble à l'hôtel de Lesdiguières ; +7,0 % en voiture le 25/12, avant ce déplacement) ; pire tronçon Vienne → Saint-Symphorien-d'Ozon, 15,0 km routés pour 13 ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
      "route_check": {
-      "routed_km": 236.5,
+      "routed_km": 236.6,
       "profile_km": 224,
       "delta_pct": 5.6,
       "tolerance_pct": 5,
@@ -25323,17 +25323,17 @@
        "label": "Grenoble",
        "km": 182,
        "kind": "ville",
-       "note": "214 m imprimés ; imprimé « GRENOBLE (STADE-VÉLODROME) » ; arrivée ; km imprimé « 182 » suivi de « k 5.. » peu lisible ; sous-titre « STADE-VÉLODROME » ; lieu d'arrivée imprimé non situé, point laissé à l'ancre de la ville (règle 22) ; aucun stade-vélodrome trouvé (Nominatim) (audit Mireille du 16/12/2026)",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "stage_towns",
+       "note": "214 m imprimés ; imprimé « GRENOBLE (STADE-VÉLODROME) » ; arrivée ; km imprimé « 182 » suivi de « k 5.. » peu lisible ; sous-titre « STADE-VÉLODROME » ; lieu d'arrivée imprimé non situé, point mis par défaut à l'hôtel de ville de l'époque (règle 22) ; aucun stade-vélodrome trouvé (Nominatim) (audit Mireille du 16/12/2026) ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 169.7,
+      "routed_km": 170.7,
       "profile_km": 168,
-      "delta_pct": 1,
+      "delta_pct": 1.6,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
@@ -25351,10 +25351,10 @@
        "label": "Grenoble",
        "km": 0,
        "kind": "ville",
-       "note": "214 m imprimés ; départ ; km 0 = graduation 0 ; relecture du 16/12 : km (agents mesuré 0, double lecture 0, retenu 0 : départ)",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "214 m imprimés ; départ ; km 0 = graduation 0 ; relecture du 16/12 : km (agents mesuré 0, double lecture 0, retenu 0 : départ) ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -25711,7 +25711,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Le Pont-de-Claix (km 5) est à 7,7 km à vol d'oiseau du point de Grenoble ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Départ vraisemblablement fictif : Le Pont-de-Claix (km 5) est à 8,0 km à vol d'oiseau du point de Grenoble ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1954/54_19.jpg",
@@ -39280,7 +39280,7 @@
        "label": "Gières",
        "km": 246,
        "kind": "ville",
-       "note": "220 m imprimés ; imprimé « GIERES » ; km peu lisible (247 ; mesuré ≈ 245,6-246) ; km tranché 246 (colonne mesurée ≈ 245,6-246) : Grenoble (250) est à 4,4 km à vol d'oiseau (règle 11)",
+       "note": "220 m imprimés ; imprimé « GIERES » ; km peu lisible (247 ; mesuré ≈ 245,6-246) ; km tranché 246 (colonne mesurée ≈ 245,6-246) : Grenoble (250), replacé à l'hôtel de Lesdiguières le 26/12/2026, est à 5,1 km à vol d'oiseau pour 4 au profil, 0,1 km au-delà de la marge (règle 11) : écart assumé, le chiffre restant illisible sur l'image de 156 px de haut (relue le 26/12/2026)",
        "lat": 45.17982,
        "lon": 5.79042,
        "how": "commune-ign",
@@ -39290,22 +39290,22 @@
        "label": "Grenoble",
        "km": 250,
        "kind": "ville",
-       "note": "arrivée ; aucun km imprimé : fin d'axe sur la graduation 250 (mesurée ≈ 249,5) ; altitude illisible ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "stage_towns",
+       "note": "arrivée ; aucun km imprimé : fin d'axe sur la graduation 250 (mesurée ≈ 249,5) ; altitude illisible ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 239.5,
+      "routed_km": 240.6,
       "profile_km": 233,
-      "delta_pct": 2.8,
+      "delta_pct": 3.3,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
       "legs": 20,
-      "suspect_legs": 0,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -39318,10 +39318,10 @@
        "label": "Grenoble",
        "km": 0,
        "kind": "ville",
-       "note": "214 m imprimés ; départ",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "214 m imprimés ; départ ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -56360,17 +56360,17 @@
        "label": "Grenoble",
        "km": 197,
        "kind": "ville",
-       "note": "212 m imprimés ; arrivée",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "stage_towns",
+       "note": "212 m imprimés ; arrivée ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 183.2,
+      "routed_km": 183.3,
       "profile_km": 190,
-      "delta_pct": -3.6,
+      "delta_pct": -3.5,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
@@ -65490,17 +65490,17 @@
        "label": "Grenoble",
        "km": 230,
        "kind": "ville",
-       "note": "210 m imprimés ; arrivée",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "stage_towns",
+       "note": "210 m imprimés ; arrivée ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 218.8,
+      "routed_km": 218.4,
       "profile_km": 216,
-      "delta_pct": 1.3,
+      "delta_pct": 1.1,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
@@ -65517,10 +65517,10 @@
        "label": "Grenoble",
        "km": 0,
        "kind": "ville",
-       "note": "213 m imprimés ; départ ; altitude peu lisible (213 ou 212)",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "213 m imprimés ; départ ; altitude peu lisible (213 ou 212) ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -71716,10 +71716,10 @@
        "label": "Grenoble",
        "km": 123,
        "kind": "ville",
-       "note": "210 m imprimés",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "210 m imprimés ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -71802,9 +71802,9 @@
      ],
      "note": "Total coupé au bord de l'image 1962_19.jpg : km de l'arrivée mesuré ≈ 204,5 en fin d'axe, non lu.",
      "route_check": {
-      "routed_km": 189.4,
+      "routed_km": 189.9,
       "profile_km": 197.5,
-      "delta_pct": -4.1,
+      "delta_pct": -3.9,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
@@ -75781,17 +75781,17 @@
        "label": "Grenoble",
        "km": 174.5,
        "kind": "ville",
-       "note": "210 m imprimés ; arrivée ; imprimé « GRENOBLE »",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "stage_towns",
+       "note": "210 m imprimés ; arrivée ; imprimé « GRENOBLE » ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 163.7,
+      "routed_km": 163.4,
       "profile_km": 160.5,
-      "delta_pct": 2,
+      "delta_pct": 1.8,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
@@ -75808,10 +75808,10 @@
        "label": "Grenoble",
        "km": 0,
        "kind": "ville",
-       "note": "214 m imprimés ; départ ; imprimé « GRENOBLE »",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "214 m imprimés ; départ ; imprimé « GRENOBLE » ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -86361,10 +86361,10 @@
        "label": "Grenoble",
        "km": 112,
        "kind": "ville",
-       "note": "214 m imprimés",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "214 m imprimés ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -86460,9 +86460,9 @@
      ],
      "note": "Départ : Briançon → Villeneuve-la-Salle 8,6 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 187.2,
+      "routed_km": 187.5,
       "profile_km": 188,
-      "delta_pct": -0.4,
+      "delta_pct": -0.3,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
@@ -92375,17 +92375,17 @@
        "label": "Grenoble",
        "km": 127.5,
        "kind": "ville",
-       "note": "214 m imprimés ; km peu lisible (lu « 127½ », mesuré ≈ 127,5)",
-       "lat": 45.18756,
-       "lon": 5.73578,
-       "how": "commune-ign",
+       "note": "214 m imprimés ; km peu lisible (lu « 127½ », mesuré ≈ 127,5) ; placé à l’hôtel de Lesdiguières, mairie jusqu’en 1967 (notice Mérimée PA38000046, règles 6 et 17, #905)",
+       "lat": 45.19276,
+       "lon": 5.72734,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
        "label": "Saint-Égrève",
        "km": 133,
        "kind": "ville",
-       "note": "201 m imprimés ; imprimé « St-ÉGRÈVE » ; km peu lisible (133 ou 132½, mesuré ≈ 133,0) ; Grenoble → Saint-Égrève : 6,5 km à vol d'oiseau pour 5,5 au profil, à la limite de +1 km ; Grenoble est au centre, le passage réel n'est pas situé (règle 11)",
+       "note": "201 m imprimés ; imprimé « St-ÉGRÈVE » ; km peu lisible (133 ou 132½, mesuré ≈ 133,0) ; Grenoble → Saint-Égrève : 5,7 km à vol d'oiseau pour 5,5 au profil ; Grenoble est au centre, le passage réel n'est pas situé (règle 11)",
        "lat": 45.23251,
        "lon": 5.68178,
        "how": "commune-ign",
@@ -92556,16 +92556,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance (+6,3 % à vélo, +11,8 % en voiture) : Brézins → Jarcieu 33,6 km pour 29 et Voreppe → Beaucroissant 16,4 pour 13,5, avec Sillans, Saint-Étienne-de-Saint-Geoirs, Marcilloles et Beaurepaire non placés (km illisibles sur une image de 142 px de haut).",
+     "note": "Hors tolérance (+5,7 % à vélo au 26/12/2026 ; +6,3 % à vélo et +11,8 % en voiture avant le déplacement de Grenoble) : Brézins → Jarcieu 33,6 km pour 29 et Voreppe → Beaucroissant 16,4 pour 13,5, avec Sillans, Saint-Étienne-de-Saint-Geoirs, Marcilloles et Beaurepaire non placés (km illisibles sur une image de 142 px de haut).",
      "route_check": {
-      "routed_km": 257.7,
+      "routed_km": 256.3,
       "profile_km": 242.5,
-      "delta_pct": 6.3,
+      "delta_pct": 5.7,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
       "legs": 22,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
