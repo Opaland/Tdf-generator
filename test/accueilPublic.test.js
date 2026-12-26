@@ -88,6 +88,11 @@ test('#923 frise des éditions : liens des années transcrites, états dits en t
   assert.strictEqual((f.match(/<a href=/g) || []).length, 3);
   assert.ok(f.indexOf('Années 2020') < f.indexOf('Années 1900'), 'la plus récente d’abord');
   assert.ok(f.indexOf('>1903<') > 0 && f.indexOf('>1902<') < 0 && f.indexOf('>2027<') < 0, 'bornes : 1903 → dernière édition transcrite');
+  // Relecture adverse : légende avant la frise, exemples tirés des données.
+  assert.ok(f.indexOf('annees-legende') < f.indexOf('<ol class="annees">'), 'légende avant la frise');
+  assert.match(f, /<span class="ok">2026<\/span> parcours transcrit village par village, en tout ou partie · <span>2025<\/span> pas encore transcrite · <span class="non">1940<\/span> pas de Tour\./);
+  const pleine = friseAccueil([2001, 2002], { premiere: 2001, sansTour: [] });
+  assert.doesNotMatch(pleine, /pas encore transcrite|pas de Tour/, 'pas d’état en légende sans année dans cet état');
   assert.strictEqual(friseAccueil([]), '');
   assert.strictEqual(friseAccueil(['<script>']), '', 'une année non entière ne passe pas');
 });
@@ -99,5 +104,6 @@ test('#923 accueil généré : frise présente sans script, plus de tuiles en do
   assert.strictEqual((html.match(/<a href="edition\.html\?annee=\d{4}">/g) || []).length, itin.length, 'une année liée par édition transcrite');
   assert.doesNotMatch(html, /Explorer aussi|class="hub tiles"/);
   assert.match(html, /<a href="explorer\.html">/);
-  assert.match(html, /pas encore transcrite/);
+  assert.match(html, /<li class="a-venir">/, 'au moins une case « pas encore transcrite »');
+  assert.match(html, /\.annees ol li a \{[^}]*min-height: 44px/, 'cible de 44 px sur le lien lui-même');
 });

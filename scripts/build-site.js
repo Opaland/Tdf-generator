@@ -73,9 +73,22 @@ function friseAccueil(annees, { premiere = 1903, sansTour = NO_TOUR } = {}) {
     if (absentes.has(y)) return `<li class="sans-tour"><span aria-hidden="true">${y}</span><span class="sr-only">${y} : pas de Tour</span></li>`;
     return `<li class="a-venir"><span aria-hidden="true">${y}</span><span class="sr-only">${y} : pas encore transcrite</span></li>`;
   };
+  // Légende avant la frise, et tirée des mêmes ensembles : un exemple par
+  // état réellement présent, jamais une année écrite en dur (relecture
+  // adverse : « 1925 pas encore transcrite » aurait survécu à sa
+  // transcription). « En tout ou partie » : une édition liée peut n'avoir
+  // qu'une partie de ses étapes transcrites.
+  const toutes = [...decennies.values()].flat();
+  const exemple = (test) => toutes.filter(test).pop();
+  const aVenir = exemple((y) => !transcrites.has(y) && !absentes.has(y));
+  const sans = exemple((y) => !transcrites.has(y) && absentes.has(y));
+  const legende = `<p class="annees-legende"><span class="ok">${derniere}</span> parcours transcrit village par village, en tout ou partie`
+    + (aVenir ? ` · <span>${aVenir}</span> pas encore transcrite` : '')
+    + (sans ? ` · <span class="non">${sans}</span> pas de Tour` : '') + '.</p>';
   // La décennie la plus récente d'abord : les éditions transcrites sont en
   // tête, pas sous cinquante années sans lien.
-  return `<ol class="annees">${[...decennies].reverse().map(([d, ys]) =>
+  return `${legende}
+  <ol class="annees">${[...decennies].reverse().map(([d, ys]) =>
     `<li class="annees-decennie"><span class="annees-label">Années ${d}</span><ol>${ys.map(cellule).join('')}</ol></li>`).join('\n    ')}</ol>`;
 }
 
@@ -409,12 +422,12 @@ function main() {
   .annees ol { display: flex; flex-wrap: wrap; gap: 4px; }
   .annees ol li { min-width: 3.4em; min-height: 44px; display: flex; align-items: center; justify-content: center;
                   box-sizing: border-box; border: 1px solid var(--bord); border-radius: var(--radius-md); font-variant-numeric: tabular-nums; }
-  .annees ol li a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px;
+  .annees ol li a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px;
                     background: var(--jaune); color: var(--noir); font-weight: 700; text-decoration: none; border-radius: var(--radius-md); }
   .annees ol li a:hover, .annees ol li a:focus-visible { text-decoration: underline; }
   .annees .a-venir { color: var(--texte2); background: transparent; }
   .annees .sans-tour { color: var(--texte2); border-style: dashed; text-decoration: line-through; }
-  .annees-legende { font-size: var(--fs-sm); color: var(--texte2); margin: 0 0 18px; }
+  .annees-legende { font-size: var(--fs-sm); color: var(--texte2); margin: 6px 0 12px; }
   .annees-legende span { display: inline-block; padding: 1px 8px; border: 1px solid var(--bord); border-radius: var(--radius-md); margin-right: 4px; }
   .annees-legende .ok { background: var(--jaune); color: var(--noir); font-weight: 700; }
   .annees-legende .non { border-style: dashed; text-decoration: line-through; }
@@ -445,9 +458,7 @@ function main() {
   </div>
   <h2 id="annees-titre">Une édition, une page</h2>
   ${friseAnnees}
-  <p class="annees-legende"><span class="ok">1989</span> parcours transcrit village par village ·
-    <span>1925</span> pas encore transcrite · <span class="non">1942</span> pas de Tour.
-    Villes de départ et d'arrivée de toutes les éditions : <a href="archives.html">Archives</a>.</p>
+  <p class="annees-legende">Villes de départ et d'arrivée de toutes les éditions : <a href="archives.html">Archives</a>.</p>
   <p><a href="explorer.html">Explorer l'histoire du Tour</a> : premières fois, départements, villes-étapes,
     victoires par pays, toit du Tour, et les tracés reconstitués.</p>
   <section class="card" id="creer-ses-etapes" aria-labelledby="creer-titre">
