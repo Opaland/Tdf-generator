@@ -59,6 +59,14 @@
   --jaune-bord: #e8d48a;
   --bleu-fond: #eef3fb;
   --bleu-bord: #b8cbe8;
+  /* Lisibilité (issue #928). --lien : ≥ 4,5:1 sur --fond, --carte et les
+     fonds d'encart ; --bord-fort : bord des champs, ≥ 3:1 sur --fond et
+     --carte (WCAG 1.4.11) — --bord n'y fait que 1,46:1 et reste au décor. */
+  --lien: #1b4b8f;
+  --bord-fort: #857c6a;
+  /* Mesure de lecture : au plus ~75 caractères par ligne. */
+  --mesure: 68ch;
+  --lh-texte: 1.55;
 }
 * { box-sizing: border-box; }
 body {
@@ -77,6 +85,10 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   outline-offset: 2px;
 }
 header.topbar :focus-visible { outline-color: var(--jaune); }
+/* Liens (issue #928) : le bleu par défaut du navigateur était la seule
+   couleur hors palette. Les liens-boutons, la barre et la frise ont leurs
+   propres règles, plus précises. */
+a { color: var(--lien); }
 /* Lien d'évitement (WCAG 2.4.1, issue #709) : premier Tab de chaque page,
    caché tant qu'il n'a pas le focus. */
 /* Site public (issue #694) : les blocs d'outil (import, génération, commandes)
@@ -196,8 +208,14 @@ header.topbar.nav-compact .offline-badge, header.topbar.nav-compact .user-badge 
    19/10/2026) ; le texte complet reste dans le title. */
 header.topbar.nav-compact .offline-badge .long { display: none; }
 main { max-width: 1160px; margin: 0 auto; padding: 18px 20px 60px; }
-h1 { font-size: 1.45em; margin: var(--space-3) 0; }
-h2 { font-size: 1.12em; margin: 22px 0 10px; border-bottom: 2px solid var(--jaune); padding-bottom: var(--space-1); }
+/* Hiérarchie (issue #928) : h1 > h2 > h3, en rem pour ne pas dépendre du
+   conteneur — le h3 par défaut du navigateur dépassait le h2. */
+h1 { font-size: 1.75rem; line-height: 1.2; margin: var(--space-3) 0; }
+h3 { font-size: 1.08rem; line-height: 1.25; margin: var(--space-4) 0 var(--space-2); }
+/* Texte courant : mesure et interlignage (les lignes couraient sur
+   1 120 px, sans interlignage). */
+main p, main dd { max-width: var(--mesure); line-height: var(--lh-texte); }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 22px 0 10px; border-bottom: 2px solid var(--jaune); padding-bottom: var(--space-1); }
 /* <details>/<summary> natif : divulgation progressive sans JS (archives.js
    par édition, archives.html pour la méthode de reconstitution — #22). */
 summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
@@ -236,8 +254,16 @@ details > :not(summary) { margin-left: 2px; }
 label.field { display: block; font-size: 0.82em; color: var(--texte2); margin-bottom: 10px; }
 label.field input, label.field select {
   display: block; width: 100%; margin-top: 3px; padding: 7px 9px;
-  border: 1px solid var(--bord); border-radius: var(--radius-sm); font-size: 1.05em; background: #fff;
+  border: 1px solid var(--bord-fort); border-radius: var(--radius-sm); background: #fff;
 }
+/* Champs (issue #928) : 16 px au moins (en dessous, iOS zoome à la saisie),
+   44 px de haut, bord visible. Cases, curseurs et fichiers gardent leur
+   taille ; la liste dense des points de l'éditeur aussi (.wp-list). */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea {
+  font-size: 1rem; min-height: 44px; border: 1px solid var(--bord-fort); border-radius: var(--radius-sm);
+  padding: 7px 9px; background: #fff; color: var(--texte); font-family: inherit;
+}
+.wp-list input, .wp-list select { min-height: 0; font-size: 0.85rem; }
 button, a.btn {
   background: var(--noir); color: var(--jaune); border: none; border-radius: var(--radius-sm);
   padding: var(--space-2) var(--space-4); font-size: 0.95em; cursor: pointer; text-decoration: none;
@@ -520,7 +546,7 @@ code, a.url { overflow-wrap: anywhere; }
 .aide-bulle[hidden] { display: none; }
 .glossaire-terme { margin: 0 0 var(--space-4); scroll-margin-top: 80px; }
 .glossaire-terme dt { font-weight: 700; }
-.glossaire-terme dd { margin: var(--space-1) 0 0; max-width: 46em; }
+.glossaire-terme dd { margin: var(--space-1) 0 0; }
 
 /* Vignette de lien, composant unique (issue #706) : entrées et « Explorer
    aussi » de l'accueil public (scripts/build-site.js). */
@@ -619,7 +645,7 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 /* Carte des départements (issue #769). */
 .dep-reglages fieldset { border: 0; margin: 0; padding: 0; }
 .dep-reglages fieldset label { display: block; min-height: 32px; }
-.dep-reglages select { min-height: 32px; }
+.dep-reglages select { min-height: 44px; }
 .dep-carte svg { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
 .dep-carte path { stroke: var(--texte2); stroke-width: 1.4; }
 .dep-tableau caption { text-align: left; padding: 4px 0; }

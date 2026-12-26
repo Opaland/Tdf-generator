@@ -408,7 +408,7 @@ function main() {
 <meta name="description" content="${esc(accroche)} Site indépendant, non affilié à ASO.">
 <link rel="stylesheet" href="style.css">
 <style>
-  .accroche { font-size: 1.05em; max-width: 46em; margin: 6px 0 4px; }
+  .accroche { font-size: 1.05em; margin: 6px 0 4px; }
   .independance { font-size: var(--fs-sm); color: var(--texte2); margin: 0 0 14px; }
   .chez-moi { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; background: var(--carte);
               border: 1px solid var(--bord); border-radius: 10px; padding: 14px; margin: 10px 0 18px; }
