@@ -154,6 +154,11 @@ header.topbar .nav-recherche {
 }
 header.topbar .nav-recherche:hover { background: var(--nav-survol); }
 header.topbar .nav-recherche ~ .offline-badge, header.topbar .nav-recherche ~ .user-badge { margin-left: 0; }
+/* Sous 960 px, la loupe seule : la nav publique tient sur une ligne dès
+   721 px (issue #693). Le libellé reste lu par les lecteurs d'écran. */
+@media (max-width: 960px) {
+  header.topbar .nav-recherche .lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 dialog.recherche {
   width: min(640px, calc(100vw - 24px)); max-height: min(80vh, 720px); margin-top: 8vh;
   padding: var(--space-4); border: 1px solid var(--bord); border-radius: var(--radius-md);
