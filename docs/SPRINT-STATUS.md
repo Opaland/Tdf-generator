@@ -6137,7 +6137,7 @@ cochés sur 53.
   l'assainissement en amont, n'ont pas de test propre ; une base
   corrompue fait encore planter la fiche sur une coordonnée ou une pente
   à null (déjà le cas avant).
-- [ ] 48.4 Durcissements restants de la revue de sécurité (issue #953).
+- [x] 48.4 (PR #954) Durcissements restants de la revue de sécurité (issue #953).
   Aucun n'a d'exploitation démontrée ; défense en profondeur. Critères :
   l'identifiant `?id=` de la fiche et de l'éditeur n'est concaténé dans
   un chemin d'API que s'il est fait de chiffres ; une catégorie de côte
