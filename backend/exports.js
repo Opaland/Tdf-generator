@@ -26,7 +26,10 @@ function loadExportable(stageId) {
 
 // Nombre affiché à la française dans les pages HTML générées (roadbook),
 // comme EF.dec côté interface (revue globale du 19/10/2026).
-const frDec = (v) => (v == null ? v : String(v).replace('.', ','));
+// Tout sauf un nombre ressort échappé : la sortie va telle quelle dans le
+// HTML généré (issue #949).
+const NOMBRE_RE = /^-?\d+(\.\d+)?$/;
+const frDec = (v) => (v == null ? v : NOMBRE_RE.test(String(v)) ? String(v).replace('.', ',') : esc(String(v).replace('.', ',')));
 // Jour AAAA-MM-JJ affiché JJ/MM/AAAA, comme EF.day (frontend/common.js).
 const frDay = (v) => {
   const m = typeof v === 'string' && v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -51,7 +54,9 @@ const ESC_HTML_JS = `function escHtml(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function frDec(v) {
-  return v == null ? v : String(v).replace('.', ',');
+  if (v == null) return v;
+  var s = String(v);
+  return /^-?\\d+(\\.\\d+)?$/.test(s) ? s.replace('.', ',') : escHtml(s.replace('.', ','));
 }
 function frDay(v) {
   const m = typeof v === 'string' && v.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
@@ -651,7 +656,7 @@ function stageToRoadbookHtml(stageId) {
       return `<tr><td>${frDec((p.distM / 1000).toFixed(1))}</td><td>${formatElapsed(p.distM)}</td>` +
         `<td>${esc(kindLabel(p))}</td>` +
         `<td>${esc(p.label)}${esc(bonusTxt)}</td>` +
-        `<td>${p.ele != null ? `${p.ele} m` : '—'}</td></tr>`;
+        `<td>${p.ele != null ? `${esc(p.ele)} m` : '—'}</td></tr>`;
     })
     .join('\n');
 
@@ -660,7 +665,7 @@ function stageToRoadbookHtml(stageId) {
         .map(
           (c) =>
             `<tr><td>${frDec(c.start_km)} → ${frDec(c.end_km)}</td><td>${esc(c.name)}</td><td>${esc(c.category)}</td>` +
-            `<td>${frDec(c.length_km)} km</td><td>${frDec(c.avg_gradient)} %</td><td>${frDec(c.max_gradient)} %</td><td>${c.summit_ele_m} m</td></tr>`
+            `<td>${frDec(c.length_km)} km</td><td>${frDec(c.avg_gradient)} %</td><td>${frDec(c.max_gradient)} %</td><td>${esc(c.summit_ele_m)} m</td></tr>`
         )
         .join('\n')
     : '<tr><td colspan="7">Aucune côte détectée (seuil : ≥ 1,5 km à ≥ 3 %).</td></tr>';

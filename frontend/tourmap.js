@@ -123,7 +123,7 @@ function renderStageList() {
     const cmp = typeof va === 'string' ? String(va).localeCompare(String(vb)) : va - vb;
     return statSort.asc ? cmp : -cmp;
   });
-  const fmt = (v, d) => (v == null ? '—' : typeof v === 'number' ? EF.dec(v.toFixed(d ?? 0)) : v);
+  const fmt = (v, d) => (v == null ? '—' : typeof v === 'number' ? EF.dec(v.toFixed(d ?? 0)) : EF.esc(v));
   document.querySelector('#tour-stages tbody').innerHTML = rows
     .map(
       (r) => `<tr>

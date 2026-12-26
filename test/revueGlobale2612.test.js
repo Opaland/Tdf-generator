@@ -95,3 +95,44 @@ test('aucune route ne convertit req.params.id elle-même (parseInt, Number, +, p
     assert.doesNotMatch(sansGarde, /(parseInt|parseFloat|Number)\(\s*(String\()?req\.params\.id|\+\s*req\.params\.id/, f);
   }
 });
+
+// Formatage des nombres : une chaîne arrivée dans une colonne numérique ne
+// doit pas ressortir en HTML — seule la garde de type de l'import de
+// sauvegarde l'empêchait d'y entrer.
+const HOSTILE = '<img src=x onerror=alert(1)>';
+
+test('EF.dec : un nombre garde sa forme, tout autre texte ressort échappé', () => {
+  global.window = {};
+  const EF = require('../frontend/common.js');
+  assert.strictEqual(EF.dec(12.3), '12,3');
+  assert.strictEqual(EF.dec('12.0'), '12,0');
+  assert.strictEqual(EF.dec(-0.125), '-0,13');
+  assert.strictEqual(EF.dec(null), null);
+  assert.strictEqual(EF.dec(HOSTILE), '&lt;img src=x onerror=alert(1)&gt;');
+  assert.strictEqual(EF.dec('1.5"><b>'), '1,5&quot;&gt;&lt;b&gt;');
+});
+
+test('roadbook et mini-site : une chaîne dans une colonne numérique ne sort pas en HTML', async () => {
+  const r = await json('POST', '/api/stages', { name: 'Nombres', waypoints: [{ label: 'A', kind: 'start', lat: 43, lon: 0 }, { label: 'B', kind: 'finish', lat: 43.1, lon: 0.1 }] });
+  const { id } = await r.json();
+  await require('../pipeline/generate').generateStage(id);
+  const db = require('../backend/db').getDb();
+  db.prepare('UPDATE stages SET generated_distance_km = ?, official_distance_km = ? WHERE id = ?').run(HOSTILE, HOSTILE, id);
+  // Une côte dont chaque nombre est une chaîne : toutes les cellules du
+  // tableau des côtes du roadbook.
+  db.prepare(`INSERT INTO climbs (stage_id, name, category, start_km, end_km, length_km, start_ele_m, summit_ele_m, avg_gradient, max_gradient)
+    VALUES (?, 'Côte test', '3', ?, ?, ?, ?, ?, ?, ?)`).run(id, HOSTILE, HOSTILE, HOSTILE, HOSTILE, HOSTILE, HOSTILE, HOSTILE);
+  assert.strictEqual(db.prepare('SELECT generated_distance_km AS d FROM stages WHERE id = ?').get(id).d, HOSTILE, 'SQLite garde le texte');
+  const roadbook = await (await fetch(`${base}/api/stages/${id}/roadbook.html`)).text();
+  assert.ok(roadbook.includes('&lt;img src=x onerror=alert(1)&gt;'), 'la valeur est rendue, échappée');
+  assert.ok(!roadbook.includes('<img src=x'), 'roadbook');
+  // Mini-site : la valeur voyage en JSON, puis passe par le frDec embarqué.
+  const site = await (await fetch(`${base}/api/stages/${id}/site`)).text();
+  assert.ok(!site.includes('<img src=x'), 'mini-site, couche HTML et JSON');
+  const src = /function escHtml\(s\) \{[\s\S]*?\n\}\nfunction frDec\(v\) \{[\s\S]*?\n\}/.exec(site);
+  assert.ok(src, 'fonctions embarquées trouvées');
+  const frDecEmbarque = new Function(`${src[0]}; return frDec;`)(); // eslint-disable-line no-new-func
+  assert.strictEqual(frDecEmbarque(12.5), '12,5');
+  assert.strictEqual(frDecEmbarque(null), null);
+  assert.strictEqual(frDecEmbarque(HOSTILE), '&lt;img src=x onerror=alert(1)&gt;');
+});
