@@ -6394,8 +6394,15 @@ n'exécute pas ces scripts.
     de l'accueil est servie.
   Hors périmètre, reporté : message de `col.html?id=inconnu`,
   `manifest.json` (décrit l'application locale).
-- [ ] 50.4 `passages.html?lieu=` : une recherche de commune a une adresse
-  partageable. Critères à préciser à l'ouverture de la story.
+- [ ] 50.4 Une recherche de commune a son adresse. `passages.html` lisait
+  `?q=` au chargement mais une recherche tapée dans la page ne changeait
+  ni l'adresse ni le titre : rien à partager, rien dans l'historique.
+  Critères (déclarés le 26/12, avant le code) : une recherche par nom
+  écrit `?q=` (`replaceState`, pas une entrée d'historique par recherche)
+  et le titre « Le Tour de France à « … » » ; une recherche par position
+  remet l'adresse nue — aucune coordonnée dans l'adresse ; tests des deux
+  fonctions et du câblage ; vérification au navigateur (recherche,
+  rechargement).
 
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub

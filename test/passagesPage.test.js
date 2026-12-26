@@ -118,3 +118,18 @@ test('CSS : l’alignement à droite des nombres reste une règle fermée, sans 
   assert.match(bloc, /\{\s*text-align:\s*right;\s*\}$/);
   assert.doesNotMatch(bloc, /passage-lieu/);
 });
+
+test('story 50.4 : une recherche par nom a une adresse partageable et un titre, jamais la position', () => {
+  assert.strictEqual(P.adresse('/passages.html', '  Saint-Gervais & co  '), '/passages.html?q=Saint-Gervais%20%26%20co');
+  assert.strictEqual(P.adresse('/Tdf-generator/passages.html', ''), '/Tdf-generator/passages.html');
+  assert.strictEqual(P.adresse('/passages.html', null), '/passages.html');
+  assert.strictEqual(P.adresse('/passages.html', 'x'.repeat(300)).length, '/passages.html?q='.length + 100);
+  assert.strictEqual(P.titre(' Briançon ', 'défaut'), 'Le Tour de France à « Briançon » — ÉtapeForge');
+  assert.strictEqual(P.titre('', 'défaut'), 'défaut');
+  // Câblage : la recherche par nom écrit l'adresse, la recherche par
+  // position la remet à nu (aucune coordonnée dans l'adresse).
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', 'passages.js'), 'utf8');
+  assert.match(src, /adresser\(q\);\n\s+show\(EFPassages\.byName/);
+  assert.match(src, /adresser\(''\);\n\s+show\(EFPassages\.near/);
+  assert.doesNotMatch(src, /replaceState\([^)]*(latitude|longitude|coords)/);
+});
