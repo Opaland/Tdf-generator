@@ -147,10 +147,14 @@ chuter deux catégories l'une sur l'autre sans qu'un test échoue.
 **Direction « Carnet de route » (story 47.3, décision de Cédric du
 26/12/2026, issue #707).** Papier ivoire, bleu nuit à la place du noir,
 titres `h1` à `h3` en serif système (`--titres` : Iowan Old Style, Palatino,
-Georgia — aucune police à charger), filet de `h2` fin et sombre, en-têtes de
-`table.stats` en petites capitales. Le jaune plein est réservé au logo, à
-l'entrée de menu active et aux boutons ; ailleurs il devient un liseré (les
-années de l'accueil public). Thème clair seulement : pas de thème sombre.
+Georgia — aucune police à charger), filet de `h2` fin et sombre. Les
+années de l'accueil public passent du pavé jaune à la case papier à liseré
+jaune ; le jaune plein reste à l'entrée de menu active, à l'onglet actif, à
+la case « col franchi » des frises, à la barre de progression et au cran
+fort de la carte des départements. Les petites capitales des en-têtes de
+tableau ont été essayées et écartées : elles dénaturaient les unités
+(« (m) » devenait « (M) ») et les en-têtes de ligne (noms de départements).
+Les mini-sites de tour exportés reprennent le bleu nuit et l'ivoire. Thème clair seulement : pas de thème sombre.
 
 Pile système uniquement (`"Segoe UI", system-ui, -apple-system, sans-serif`)
 — **pas de police distante**, même raisonnement que Rando-generator : l'app
@@ -158,7 +162,7 @@ promet que tout reste local, charger une webfont contredirait ça pour un
 gain cosmétique marginal.
 
 - `h1` : 2rem — titre de page, un seul par écran.
-- `h2` : 1.3rem, soulignement jaune (`border-bottom: 2px solid var(--jaune)`)
+- `h2` : 1.3rem, filet fin et sombre (`border-bottom: 1px solid var(--noir)`)
   — titres de section.
 - `h3` : 1.08rem. La hiérarchie `h1` > `h2` > `h3` est contrôlée par l'e2e
   (issue #928 : le `h3` par défaut du navigateur dépassait le `h2`). Tailles
@@ -202,7 +206,7 @@ et après. Un nouveau composant pioche d'abord dans ces jetons.
 
 ## Composants
 
-- **`.card`** : conteneur blanc, bord `--bord`, rayon 10px — unité de base de
+- **`.card`** : conteneur ivoire (`--carte`), bord `--bord`, rayon 10px — unité de base de
   toute mise en page. Classe `.u-ox-auto` (ou `.scrollx`) sur toute carte
   contenant un tableau qui peut dépasser en largeur (cols, comparateur,
   éditeur) — voir « Trois points de rupture mobile » plus bas pour pourquoi

@@ -5916,11 +5916,12 @@ aucun thème sombre.
   clair ; le thème sombre n'est pas retenu pour l'instant. Critères :
   papier ivoire et bleu nuit à la place du blanc et du noir (jetons de
   `:root`, aucune couleur en dur ajoutée) ; titres h1 à h3 en serif
-  système, sans police à charger ; filet de h2 fin et sombre ; en-têtes
-  de `table.stats` en petites capitales ; sur l'accueil public, les
-  années transcrites en cases papier à liseré jaune au lieu de pavés
-  jaunes ; le jaune plein reste au logo, à l'entrée de menu active et
-  aux boutons ; `test/contrast.test.js` vert sur les nouvelles valeurs ;
+  système, sans police à charger ; filet de h2 fin et sombre ; sur
+  l'accueil public, les années transcrites en cases papier à liseré
+  jaune au lieu de pavés jaunes ; mini-sites de tour exportés aux mêmes
+  couleurs ; petites capitales des en-têtes de tableau écartées après
+  relecture (unités et en-têtes de ligne dénaturés) ;
+  `test/contrast.test.js` vert sur les nouvelles valeurs ;
   aucun débordement à 375 px ; `docs/DESIGN_SYSTEM.md` à jour ; captures
   avant/après.
 
