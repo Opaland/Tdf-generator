@@ -291,11 +291,14 @@ point de bascule).
 
 ## Une duplication couleur qui reste volontaire : `EF.typeColors`
 
-`common.js` définit `EF.typeColors` (plaine `#2e8b57`, accidentée `#8a5a2b`,
-montagne `#3a3fa0`, clm `#2980b9`, clm par équipes `#8e44ad` — palette
+`common.js` définit `EF.typeColors` (plaine `#168b57`, accidentée `#7e5a07`,
+montagne `#224bd0`, clm `#008cc5`, clm par équipes `#8e4495` — palette
 disjointe de celle des catégories de col depuis l'issue #708 : l'orange et le
-rouge sont réservés aux catégories 2 et 1, écart OKLab ≥ 0,15 verrouillé par
-`test/couleursSens.test.js`) — des valeurs
+rouge sont réservés aux catégories 2 et 1 ; écart OKLab ≥ 0,15 en vision
+normale, ≥ 0,08 entre types et ≥ 0,05 avec les catégories en protanopie et
+deutéranopie simulées, verrouillés par `test/couleursSens.test.js`. Limite :
+en vision daltonienne l'écart reste faible, le type est donc toujours écrit
+en toutes lettres à côté de sa couleur) — des valeurs
 hexadécimales dupliquées en JavaScript plutôt que lues depuis les variables
 CSS. **Ce n'est pas un oubli** : ces couleurs habillent des tracés Leaflet
 (`L.polyline({ color: ... })`) et des SVG de profil, rendus en canvas/SVG où
@@ -303,10 +306,7 @@ CSS ne peut pas s'appliquer directement — il faudrait lire
 `getComputedStyle()` à l'exécution pour extraire une variable CSS en JS,
 complexité inutile pour des valeurs qui ne changent jamais dynamiquement.
 
-**Piège à ne pas retomber dedans** : `accidentée` vaut `#e67e22` — exactement
-l'**ancienne** valeur de `--warn` avant son assombrissement en PR #24 (voir
-plus haut). Coïncidence, pas un lien réel entre les deux : `--warn` est un
-statut (checks, badges), `accidentée` est un type d'étape sur la carte/les
-légendes. Les recolorer ensemble un jour parce qu'elles se ressemblaient
-serait une erreur — ce sont deux systèmes de couleur indépendants qui
-partagent une teinte par hasard.
+**Deux systèmes indépendants** : `--warn` est un statut (checks, badges), les
+couleurs de type habillent la carte et les légendes. Jusqu'à l'issue #708,
+`accidentée` valait `#e67e22`, l'ancienne valeur de `--warn` : une coïncidence,
+qui n'existe plus.
