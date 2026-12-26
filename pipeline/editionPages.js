@@ -376,7 +376,11 @@ function nommerFiches(groups, byKey) {
     // « Col d'Izoard ») ne change pas l'identifiant.
     const base = g.key.replace(/ /g, '-');
     let id = base;
-    if (byKey.get(g.key).length > 1) {
+    // Seule fiche placée de son nom : identifiant nu, même si des passages
+    // hors de portée forment à côté une fiche sans position (issue #930) —
+    // l'adresse de la fiche ne change pas.
+    const seulePlacee = g.ref && byKey.get(g.key).filter((c) => c.ref).length === 1;
+    if (byKey.get(g.key).length > 1 && !seulePlacee) {
       id = g.ref
         ? `${base}-${String(Math.round(g.ref[0] * 10)).replace('-', 's')}-${String(Math.round(g.ref[1] * 10)).replace('-', 'o')}`
         : `${base}-sans-position`;
@@ -417,6 +421,29 @@ function reunirFiches(groups, byKey, alias) {
     }
   }
   return groups.filter((g) => !absorbees.has(g));
+}
+
+/**
+ * Un passage sans position peut-il être au lieu `ref` ? Oui si un des deux
+ * voisins placés de l'étape (le plus proche avant, le plus proche après) est
+ * à portée : la distance à vol d'oiseau ne dépasse pas l'écart de km entre
+ * les deux points, plus PORTEE_KM (route sinueuse, km approché). Sans km des
+ * deux côtés, PORTEE_SANS_KM. Une étape sans aucun point placé ne permet pas
+ * de trancher : le nom décide, comme avant.
+ */
+const PORTEE_KM = 25;
+const PORTEE_SANS_KM = 60;
+function aPortee(towns, i, ref) {
+  const place = (t) => t && Number.isFinite(t.lat) && Number.isFinite(t.lon);
+  const voisins = [];
+  for (let j = i - 1; j >= 0; j--) if (place(towns[j])) { voisins.push(towns[j]); break; }
+  for (let j = i + 1; j < towns.length; j++) if (place(towns[j])) { voisins.push(towns[j]); break; }
+  if (!voisins.length) return true;
+  const km = towns[i].km;
+  return voisins.some((v) => {
+    const ecart = Number.isFinite(km) && Number.isFinite(v.km) ? Math.abs(v.km - km) + PORTEE_KM : PORTEE_SANS_KM;
+    return distKm(ref[0], ref[1], v.lat, v.lon) <= ecart;
+  });
 }
 
 function colsCompute(editions, alias) {
@@ -462,7 +489,10 @@ function colsCompute(editions, alias) {
   const placedCount = new Map([...byKey].map(([k, v]) => [k, v.length]));
   for (const e of entries.filter((x) => !x.hasPos)) {
     const same = byKey.get(e.key) || [];
-    let g = placedCount.get(e.key) === 1 ? same[0] : same.find((c) => !c.ref);
+    // Le nom seul ne suffit pas (issue #930) : la « côte de la Citadelle »
+    // de Bayonne (1964) rejoignait la fiche de Namur, à 900 km.
+    const proche = placedCount.get(e.key) === 1 && aPortee(editions[e.y].stages[e.k].towns, e.i, same[0].ref);
+    let g = proche ? same[0] : same.find((c) => !c.ref);
     if (!g) g = make(e, null);
     join(e, g);
   }
@@ -488,8 +518,13 @@ function colsCompute(editions, alias) {
       if (!t || t.kind === 'col' || t.kind === 'côte' || typeof t.label !== 'string') continue;
       const same = (byKey.get(colKey(t.label)) || []).filter((c) => c.kind === 'col');
       const pos = Number.isFinite(t.lat) && Number.isFinite(t.lon);
+      // « Une seule fiche du nom » : la fiche sans position née de passages
+      // hors de portée (issue #930) ne compte pas, sinon l'arrivée ne
+      // rejoindrait plus aucune fiche.
+      const places = same.filter((c) => c.ref);
+      const seule = same.length === 1 ? same[0] : (places.length === 1 && same.length === 2 ? places[0] : null);
       let g = same.find((c) => pos && c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= COL_MERGE_KM)
-        || (same.length === 1 && !(pos && same[0].ref) ? same[0] : null);
+        || (seule && !(pos && seule.ref) ? seule : null);
       if (!g && pos) {
         const pres = colGroups.filter((c) => c.ref && distKm(c.ref[0], c.ref[1], t.lat, t.lon) <= ARRIVEE_KM);
         if (pres.length === 1) [g] = pres;
