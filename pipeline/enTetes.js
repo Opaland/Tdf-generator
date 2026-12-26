@@ -14,20 +14,26 @@ const { esc } = require('../backend/exports');
 /** Description des pages qui n'en portent pas dans leur HTML. Une page qui
  * en porte une la garde : elle est écrite près de son contenu. */
 const DESCRIPTIONS = {
-  'index.html': 'Les parcours du Tour de France transcrits village par village depuis les profils officiels : chaque étape sur la carte et en profil, les cols édition après édition, et les étapes passées par votre commune.',
-  'edition.html': 'Le parcours du Tour de France, édition par édition : chaque étape village par village, avec les kilomètres et les altitudes imprimés sur le profil officiel, la carte et le contrôle par la route.',
+  'edition.html': 'Le parcours du Tour de France, édition par édition : les étapes transcrites village par village, avec les kilomètres et les altitudes que le profil officiel imprime, la carte et le contrôle par la route.',
   'col.html': 'Les cols et les côtes du Tour de France dans l’histoire : passages et arrivées d’étape année par année, altitudes et catégories telles que les profils officiels les impriment.',
   'passages.html': 'Le Tour de France est-il passé chez vous ? Cherchez une commune ou utilisez votre position : les étapes qui y sont passées, année par année, d’après les profils officiels transcrits.',
-  'cols.html': 'Catalogue des côtes détectées sur les étapes reconstituées du Tour de France : longueur, pente moyenne, dénivelé et catégorie calculés sur le tracé routé, à trier et à filtrer.',
-  'archives.html': 'Les éditions du Tour de France depuis 1903 : villes de départ et d’arrivée, distance officielle et tracé reconstitué de chaque étape sur le réseau routier d’aujourd’hui, avec l’écart entre les deux.',
+  'cols.html': 'Catalogue des côtes détectées sur les étapes reconstituées du Tour de France : sommet, longueur, pentes moyenne et maximale calculés sur le tracé routé, à trier et à filtrer.',
+  'archives.html': 'Les éditions du Tour de France depuis 1903 : villes de départ et d’arrivée, distance officielle de chaque étape et, pour les étapes reconstituées, tracé sur le réseau routier d’aujourd’hui avec l’écart entre les deux.',
   'compare.html': 'Comparer deux étapes reconstituées du Tour de France : distances, dénivelés, côtes et profils d’altitude côte à côte.',
   'stage.html': 'Fiche d’une étape reconstituée du Tour de France : tracé routé sur le réseau d’aujourd’hui, profil d’altitude, côtes détectées et écart avec la distance officielle.',
   'tour.html': 'Carte globale d’une édition reconstituée du Tour de France : toutes les étapes sur une seule carte, leurs distances et leurs côtes.',
 };
 
-/** Pages dont le contenu dépend d'un paramètre d'adresse (`?id=`) : pas
- * d'adresse de référence fixe, elle désignerait une page vide. */
-const SANS_CANONICAL = new Set(['stage.html', 'tour.html', 'compare.html']);
+/** Description du site public, pour son manifeste (celui du dépôt décrit
+ * l'application locale et le suivi de sorties). */
+const DESCRIPTION_SITE = 'Les parcours du Tour de France transcrits village par village depuis les profils officiels, les cols édition après édition, et les étapes passées par votre commune.';
+
+/** Pages dont le contenu dépend d'un paramètre d'adresse (`?id=`,
+ * `?annee=`, `?q=`) : ni adresse de référence ni `og:url` fixes. Un lien
+ * partagé vers `passages.html?q=Briançon` serait ramené à la page nue, et
+ * `edition.html` et `col.html` reçoivent leur adresse de référence du
+ * script (`EF.pageLisible`, story 50.1), sans concurrente dans le HTML. */
+const SANS_CANONICAL = new Set(['stage.html', 'tour.html', 'compare.html', 'edition.html', 'col.html', 'passages.html', 'villes.html']);
 
 const base = (site) => (String(site).endsWith('/') ? String(site) : `${site}/`);
 
@@ -63,4 +69,4 @@ function completerEnTete(html, fichier, site) {
   return html.replace(t[0], () => `${t[0]}\n${l.join('\n')}`);
 }
 
-module.exports = { DESCRIPTIONS, SANS_CANONICAL, completerEnTete };
+module.exports = { DESCRIPTIONS, DESCRIPTION_SITE, SANS_CANONICAL, completerEnTete };

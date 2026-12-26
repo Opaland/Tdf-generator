@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { DESCRIPTIONS, SANS_CANONICAL, completerEnTete } = require('../pipeline/enTetes');
+const { DESCRIPTIONS, DESCRIPTION_SITE, SANS_CANONICAL, completerEnTete } = require('../pipeline/enTetes');
 
 const SITE = 'https://exemple.test/site';
 const PAGE = '<!DOCTYPE html><html lang="fr"><head>\n<title>ÉtapeForge — Archives 1903→aujourd\'hui</title>\n</head><body></body></html>';
@@ -42,8 +42,10 @@ test('page à paramètre : pas d\'adresse de référence ; page inconnue : pas d
   for (const f of SANS_CANONICAL) {
     const html = completerEnTete(PAGE, f, SITE);
     assert.doesNotMatch(html, /rel="canonical"|og:url/, f);
-    assert.ok(meta(html, 'description'), f);
+    if (DESCRIPTIONS[f]) assert.strictEqual(meta(html, 'description'), DESCRIPTIONS[f], f);
   }
+  // Pages à paramètre : un lien partagé garde son paramètre (story 50.4).
+  for (const f of ['edition.html', 'col.html', 'passages.html', 'villes.html']) assert.ok(SANS_CANONICAL.has(f), f);
   const inconnue = completerEnTete(PAGE, 'nouvelle.html', SITE);
   assert.strictEqual(meta(inconnue, 'description'), null);
   assert.strictEqual(meta(inconnue, 'og:description'), null);
@@ -85,7 +87,8 @@ test('site construit : chaque page racine a une description, un titre OpenGraph,
       assert.strictEqual(un(html, /<link rel="canonical"/g), SANS_CANONICAL.has(f) ? 0 : 1, `${f} : adresse de référence`);
       if (!SANS_CANONICAL.has(f)) assert.match(html, new RegExp(`<link rel="canonical" href="https://exemple\\.test/site/${f === 'index.html' ? '' : f.replace('.', '\\.')}">`), f);
     }
-    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dist, 'manifest.json'), 'utf8')).description, DESCRIPTIONS['index.html']);
+    assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dist, 'manifest.json'), 'utf8')).description, DESCRIPTION_SITE);
+    assert.doesNotMatch(DESCRIPTION_SITE, /sorties|éditeur/);
     const accueil = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
     const images = [...accueil.matchAll(/<img class="cap" src="([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
     assert.ok(images.length >= 1);

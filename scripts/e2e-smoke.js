@@ -240,7 +240,7 @@ async function main() {
         // Issue #695 : nombres, cibles des boutons de ligne, tableaux d'étapes.
         /* eslint-disable no-undef -- exécuté dans le navigateur (page.evaluate) */
         const lisible = await page.evaluate(() => ({
-          decimales: (document.body.innerText.match(/\d[,.]\d{3,}/g) || []).slice(0, 3),
+          decimales: document.body.innerText.match(/\d[,.]\d{3,}/g) || [],
           petits: [...document.querySelectorAll('.row-toggle')].map((b) => b.getBoundingClientRect())
             .filter((r) => r.width > 0 && (r.width < 23.5 || r.height < 23.5)).length,
           larges: [...document.querySelectorAll('#edition-stages, #edition-controle-table, #tour-stages, #stage-points')]
@@ -295,7 +295,8 @@ async function main() {
         /* eslint-enable no-undef */
         // premieres.html : « 5,775 km » est la distance imprimée du prologue
         // de 1967, citée dans un texte sourcé — pas un flottant mal arrondi.
-        if (lisible.decimales.length && !url.startsWith('/premieres.html')) errs.push(`nombre à plus de 2 décimales : ${lisible.decimales.join(', ')}`);
+        const decimales = lisible.decimales.filter((v) => !(url.startsWith('/premieres.html') && v === '5,775')).slice(0, 3);
+        if (decimales.length) errs.push(`nombre à plus de 2 décimales : ${decimales.join(', ')}`);
         if (lisible.svgPetit) errs.push(`${lisible.svgPetit} texte(s) de profil sous 11 px rendus`);
         if (lisible.chevauche) errs.push(`${lisible.chevauche} chevauchement(s) d'étiquettes de sommet`);
         if (lisible.tuiles) errs.push('tuiles de carte non désaturées');

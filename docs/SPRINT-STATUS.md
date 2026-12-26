@@ -6376,7 +6376,7 @@ n'exécute pas ces scripts.
   test : un fichier modifié est relu ; durée de `build:site` mesurée avant
   et après.
 - [ ] 50.3 En-têtes des pages racine. Relevé le 26/12 : sur les pages
-  publiées, 9 n'ont aucune description (accueil, édition, col, passages,
+  publiées, 8 n'ont aucune description (édition, col, passages,
   catalogue, archives, comparateur, fiche, carte globale), aucune n'a
   d'adresse de référence ni de balises OpenGraph ; l'accueil affiche trois
   images cassées (les sous-dossiers de `docs/captures/` pris pour des
@@ -6392,8 +6392,18 @@ n'exécute pas ces scripts.
   - test sur un site réellement construit : une description, un titre
     OpenGraph et l'adresse de référence attendue par page ; chaque image
     de l'accueil est servie.
-  - le `manifest.json` du site public porte la description de l'accueil,
-    pas celle de l'application locale.
+  - le `manifest.json` du site public porte une description du site, pas
+    celle de l'application locale.
+  Relecture adverse (un passage, rien de bloquant) — corrigé : `canonical`
+  et `og:url` fixes sur `edition`, `col`, `passages` et `villes`, dont le
+  contenu dépend d'un paramètre (un lien `?q=` partagé aurait été ramené
+  à la page nue, et le `canonical` de 50.1 aurait eu une concurrente dans
+  le HTML) : retirés ; descriptions inexactes (« chaque étape » alors que
+  des étapes manquent, « tracé de chaque étape » aux Archives,
+  « dénivelé » absent du catalogue) ; manifeste dit « de l'accueil » alors
+  que le texte différait. Limites écrites : les mini-sites `tour-*.html`
+  (écrits par `backend/exports.js`) n'ont toujours ni description ni
+  OpenGraph ; l'accueil garde sa propre description (l'accroche).
 - [ ] 50.4 Une recherche de commune a son adresse. `passages.html` lisait
   `?q=` au chargement mais une recherche tapée dans la page ne changeait
   ni l'adresse ni le titre : rien à partager, rien dans l'historique.
@@ -6403,6 +6413,9 @@ n'exécute pas ces scripts.
   remet l'adresse nue — aucune coordonnée dans l'adresse ; tests des deux
   fonctions et du câblage ; vérification au navigateur (recherche,
   rechargement).
+  Limite écrite (relecture adverse) : le câblage dans le navigateur
+  (`replaceState`, titre) n'est tenu que par une lecture du source et une
+  vérification à la main dans Chromium, pas par un test automatique.
 
 - [ ] 50.5 Quatre pages publiques entrent dans l'e2e, et la CI n'use plus
   de minutes sur un commit dépassé. Relevé par l'audit d'architecture :

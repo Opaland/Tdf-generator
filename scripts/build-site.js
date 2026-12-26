@@ -25,7 +25,7 @@ const { editionIndex, editionPage, passagesIndex, colsIndex, NO_TOUR } = require
 const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
 const { pageEdition, pageCol, pageIndex, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
-const { completerEnTete, DESCRIPTIONS } = require('../pipeline/enTetes');
+const { completerEnTete, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
 const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'chiffres.html', 'departements.html', 'explorer.html'];
@@ -377,8 +377,8 @@ function main() {
       // réécrivage dédié plutôt que la simple copie du else ci-dessous.
       const manifest = JSON.parse(fs.readFileSync(srcPath, 'utf8'));
       // Le site public n'est pas l'application locale (« suivi de sorties
-      // réelles ») : sa description est celle de l'accueil (story 50.3).
-      manifest.description = DESCRIPTIONS['index.html'];
+      // réelles ») : il a sa propre description (story 50.3).
+      manifest.description = DESCRIPTION_SITE;
       manifest.start_url = '.';
       manifest.scope = './';
       for (const icon of manifest.icons) icon.src = icon.src.replace(/^\//, '');
