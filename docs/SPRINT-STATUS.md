@@ -6105,7 +6105,7 @@ cochés sur 53.
   (`routeId`, déjà strict) et les routes Claude (`idDe`, 400). Revue de sécurité de la même session : rien
   d'exploitable sur 162 points d'injection et 31 routes d'écriture ; six
   autres durcissements listés dans l'issue, non traités.
-- [ ] 48.3 Une chaîne dans une colonne numérique ne sort plus en HTML
+- [x] 48.3 (PR #951) Une chaîne dans une colonne numérique ne sort plus en HTML
   (issue #952 ; relevé dans #949 ; suites dans #953). SQLite garde un texte
   non numérique dans une colonne REAL ; l'interface et les exports
   interpolent ces colonnes sans échappement, et seule la garde de type
