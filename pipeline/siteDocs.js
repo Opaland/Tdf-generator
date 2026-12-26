@@ -72,6 +72,11 @@ const FICHIERS = [
     cles: { racine: ['years', 'stages', 'stage_names', 'places'] },
   },
   {
+    nom: 'reconstitutions.json', motif: /^reconstitutions\.json$/,
+    role: 'Pour chaque étape d’une édition transcrite, l’identifiant de sa fiche de reconstitution routée (`stage-<id>.json`). L’itinéraire transcrit du profil fait référence ; la reconstitution est un tracé indicatif, calculé à part.',
+    champs: '`{ "<année>": { "<étape>": id } }` — `<étape>` : clé de l’étape dans `itinerary-<année>.json` (« 16 », « 12a ») ; une étape sans fiche est absente.',
+  },
+  {
     nom: 'telecharger.json', motif: /^telecharger\.json$/,
     role: 'Manifeste des données ouvertes à télécharger (CSV, GeoJSON), servies dans le même dossier : licence, source et date de chaque fichier.',
     champs: '`{ exclus, fichiers: [{ nom, titre, note, lignes, octets, colonnes, licence, source, date }] }` — `nom` : fichier de `data/` (`etapes.csv`, `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`, `palmares.csv`, `victoires-pays.csv`) ; `colonnes` : en-têtes du CSV, ou propriétés de chaque point du GeoJSON ; `exclus` : ce qui n’est pas proposé au téléchargement, et pourquoi. CSV en UTF-8, séparateur virgule ; une position jugée douteuse est laissée vide.',

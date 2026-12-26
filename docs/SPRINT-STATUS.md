@@ -5322,6 +5322,42 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     sur un segment approximé, erreur du carnet isolée du reste de la fiche,
     saut de zone retirée, ville sur une borne, tests de chaque garde (17,
     chacun vérifié en faisant échouer sa garde).
+  - [ ] 41.11u Une seule vérité par étape (issue #698). Mandat de Cédric
+    du 26/12/2026 (« si tu as des décisions à prendre, fais-le sans me
+    demander », jusqu'au 27/12 18 h) ; décision prise : **l'itinéraire
+    transcrit du profil publié fait référence**, la reconstitution routée
+    est présentée comme un tracé indicatif. Critères (déclarés le 26/12,
+    avant le code) :
+    - le détail d'une étape d'`edition.html` renvoie à la fiche de sa
+      reconstitution quand elle existe (index `data/reconstitutions.json`,
+      `GET /api/reconstitutions` en local), et dit pourquoi elles peuvent
+      différer ;
+    - la fiche d'étape reconstituée dit que l'itinéraire transcrit fait
+      référence, à côté du lien qu'elle porte déjà ;
+    - l'index ne cite qu'une étape que `stageKey` reconnaît (édition
+      importée, masculine, date des faits) : test sur une base fabriquée ;
+    - le fichier est décrit dans `SCHEMA.md` et `llms.txt` ;
+    - Playwright à 1280 et 375 px, axe sans violation.
+    Fait : `itineraireDe`, `reconstitutions` (`backend/routes/recits.js`).
+    Trouvé en écrivant le test : un prologue non transcrit était lié à
+    une « étape 0 » qui retombait sur la première étape ; corrigé des
+    deux côtés. Relecture adverse (un passage) — bloquant corrigé :
+    l'index citait des étapes non générées (23 liens morts sur 24 dans
+    un site construit d'une base en brouillon) ; seules les étapes
+    `done` y entrent. Corrigé aussi : « sans tous ces villages » était
+    faux pour 5 étapes dont tous les points sont des vias ; « fait
+    référence pour le parcours » (le glossaire garde la distance
+    officielle comme référence de l'écart) ; test de la route et de la
+    fiche. Limites écrites : l'affichage du paragraphe dans
+    `edition.html` et de la phrase dans `stage.html` n'a pas de test
+    automatique (la base de démo de l'e2e, 1903, n'a pas d'itinéraire
+    transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
+    une base 1978 fabriquée, après les correctifs de la relecture ; la
+    route coûte environ 84 ms sur 2 425 étapes.
+    Même mandat, décision notée le 26/12 : les JSON du site qui portent
+    les transcriptions (`itinerary-<année>`, `passages`, `cols-history`)
+    **restent publiés** — les pages les lisent, la réserve est dans
+    `NOTICE.md`.
 ## Epic 43 — Apport du LLM : curation assistée et éditeur en langage naturel (04/12/2026)
 
 Décision de Cédric du 04/12/2026 (« ça me va ») sur la réflexion du même jour :
@@ -5639,7 +5675,7 @@ Sprint 44-C, cartes et réutilisation :
   lieux les plus visités en équivalent texte ; `data/departements-lieux.json`
   chargé à la demande, ≤ 400 Ko, documenté ; tests synthétiques et données
   réelles ; captures 1280 et 375 px.
-- [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
+- [x] 44.11 (PR #956) Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
   Décision de Cédric du 26/12/2026 : publier en excluant ce qui vient du
   Dico du Tour. Critères (déclarés le 26/12, avant le code) :
   - fichiers publiés : `etapes.csv` (toutes les étapes depuis 1903),

@@ -357,7 +357,8 @@ function renderFiche() {
       document.getElementById('st-meta').after(p);
     }
     p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
-      `Itinéraire curé de l'étape, village par village (${EF.esc(it.year)}, étape ${EF.esc(it.key)})</a>`;
+      `Itinéraire curé de l'étape, village par village (${EF.esc(it.year)}, étape ${EF.esc(it.key)})</a>` +
+      ' : transcrit du profil publié, il fait référence pour le parcours. Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.';
   }
 
   // Statistiques de la sortie — durée, vitesse moyenne/max (pipeline/rideStats.js) —

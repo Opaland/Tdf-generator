@@ -150,6 +150,15 @@ const EFEdition = {
     return EF.esc(p.label);
   },
 
+  /** Laquelle des deux vues fait référence (issue #698) : l'itinéraire
+   * transcrit ; la fiche de reconstitution, quand elle existe, est liée. */
+  referenceHtml(year, key, id) {
+    if (!Number.isInteger(id)) return '';
+    return 'Pour le parcours, cet itinéraire transcrit du profil publié fait référence. '
+      + `<a href="${EF.esc(`stage.html?id=${id}`)}">Tracé routé de l'étape ${EF.esc(key)} de ${EF.esc(year)}, avec son profil d'altitude</a> : `
+      + 'il est calculé à part, à partir d\'autres points de passage, et peut passer ailleurs ou donner une autre distance.';
+  },
+
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
   checkText(c) {
     if (!c) return 'non contrôlée';
@@ -316,6 +325,17 @@ if (typeof module !== 'undefined') module.exports = EFEdition;
 
 if (typeof document !== 'undefined') {
   let page = null;
+  // Fiches de reconstitution par année et par étape (issue #698), lues une
+  // fois ; sans elles la page reste entière, sans le renvoi.
+  let reconstitutions = {};
+  let etapeAffichee = null;
+  function majReference() {
+    const el = document.getElementById('stage-reference');
+    const ref = page && etapeAffichee != null ? EFEdition.referenceHtml(page.year, etapeAffichee, (reconstitutions[page.year] || {})[etapeAffichee]) : '';
+    el.innerHTML = ref;
+    el.hidden = !ref;
+  }
+  EF.api('/api/reconstitutions').then((r) => { reconstitutions = r && typeof r === 'object' ? r : {}; majReference(); }).catch(() => {});
   let map = null;
   let carteEdition = null;
 
@@ -436,6 +456,8 @@ if (typeof document !== 'undefined') {
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
     document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
       ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
+    etapeAffichee = s.key;
+    majReference();
     document.getElementById('stage-note').textContent = s.note || '';
     document.getElementById('stage-note-bloc').hidden = !s.note;
     document.getElementById('stage-profile').innerHTML = EFEdition.profileSvg(s.points);
