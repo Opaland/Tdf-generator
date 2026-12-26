@@ -6157,6 +6157,18 @@ aucun thème sombre.
   aucun débordement à 375 px ; `docs/DESIGN_SYSTEM.md` à jour ; captures
   avant/après.
 
+- [ ] 47.4 Millésime en grand sur la page d'une édition (issue #707, dernier
+  critère ouvert). Décision prise au titre du mandat de Cédric du
+  26/12/2026, dans la direction « Carnet de route » qu'il a validée
+  (47.3). Critères (déclarés le 26/12, avant le code) : sur
+  `edition.html`, le titre porte « Tour de France » en surtitre et
+  l'année en grand (au moins 2,5 fois le corps du h2, chiffres
+  `tabular-nums`) ; le texte du h1 reste « Tour de France <année> » pour
+  un lecteur d'écran et le titre de l'onglet ne change pas ; sans
+  édition chargée, le titre générique reste d'une seule taille ; aucun
+  débordement à 375 px ni à 200 % de texte (e2e) ; contraste du surtitre
+  au moins 4,5:1 ; captures avant/après à 1 280 et 375 px.
+
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
 En attente : à démarrer seulement quand toutes les autres stories seront
