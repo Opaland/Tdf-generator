@@ -190,7 +190,7 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
     }
     const facts = T.faits(cle);
     if (!facts) {
-      log(`${cle} : non curée, ignorée`);
+      log(`${cle} : non curée ou profil insuffisant, ignorée`);
       continue;
     }
     const hash = recits.factsHash(facts);

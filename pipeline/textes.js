@@ -49,7 +49,7 @@ function natureTexte(avant, apres) {
  * comme nombres simples, catégories imprimées. */
 function corpus(facts) {
   const c = { km: new Set(), alt: new Set(), cat: new Set(), plain: new Set(), etape: new Set(), pct: new Set(), words: new Set() };
-  const mots = (v) => { for (const w of fold(v).split(/[^a-z0-9]+/)) if (w) c.words.add(w); };
+  const mots = (v) => { for (const w of fold(v).split(/[^\p{L}\p{N}]+/u)) if (w) c.words.add(w); };
   const visite = (v, cle) => {
     if (v == null) return;
     if (Array.isArray(v)) { for (const x of v) visite(x, cle); return; }
