@@ -589,6 +589,31 @@ async function main() {
       await ctx.close();
     }
 
+    // Données ouvertes (story 44.11) : la section de la page Méthode liste
+    // les fichiers du manifeste, et chacun répond.
+    {
+      const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(`${BASE}/methode.html#telecharger`, { waitUntil: 'load' });
+      await page.waitForSelector('#telecharger:not([hidden])', { timeout: 5000 }).catch(() => errs.push('section absente'));
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      const liens = await page.evaluate(() => [...document.querySelectorAll('#telecharger-liste a[download]')].map((a) => a.href));
+      const deborde = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      /* eslint-enable no-undef */
+      if (liens.length !== 6) errs.push(`${liens.length} fichiers listés au lieu de 6`);
+      if (deborde > 1) errs.push(`débordement horizontal de ${deborde} px`);
+      for (const l of liens) {
+        const r = await fetch(l);
+        const t = await r.text();
+        if (r.status !== 200 || t.length < 500) errs.push(`${l} : ${r.status}, ${t.length} octets`);
+      }
+      if (errs.length) failures.push(`données ouvertes\n    ${errs.join('\n    ')}`);
+      else console.log('✔ données ouvertes : 6 fichiers listés et servis');
+      await ctx.close();
+    }
+
     // Index en panne une fois : le message reste à la frappe, et rouvrir
     // la recherche relit l'index (relecture adverse de la story 44.13).
     {

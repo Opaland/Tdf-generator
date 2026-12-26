@@ -1,0 +1,171 @@
+'use strict';
+// Données ouvertes téléchargeables (story 44.11, issue #775) : CSV et
+// GeoJSON tirés des mêmes sources que le site, chacun avec sa licence, sa
+// source et sa date (manifeste telecharger.json, section « Télécharger » de
+// la page Méthode).
+//
+// Décision du 26/12/2026 : rien de ce qui est transcrit du Dico du Tour
+// n'est redistribué en masse (NOTICE.md) — ni passages, ni cols, ni tracés
+// d'édition, ni les colonnes cols et côtes des chiffres. ORIGINES_EXCLUES
+// nomme ces sources ; un test refuse qu'un fichier en dépende.
+
+const fs = require('fs');
+const path = require('path');
+const { villesEtapes } = require('./villesEtapes');
+const { victoiresPays } = require('./victoiresPays');
+
+const DATA = path.join(__dirname, 'data');
+const lire = (nom) => JSON.parse(fs.readFileSync(path.join(DATA, nom), 'utf8'));
+
+/** Fichiers de pipeline/data jamais redistribués ici. */
+const ORIGINES_EXCLUES = ['stage_itineraries.json', 'cols_alias.json'];
+
+const WIKIPEDIA = 'CC BY-SA 4.0 (Wikipédia) ; coordonnées : IGN, Licence Ouverte 2.0, et © OpenStreetMap contributors, ODbL';
+const WIKIDATA = 'CC0 (Wikidata)';
+const SOURCE_ETAPES = 'Articles « année Tour de France » de la Wikipédia anglaise ; coordonnées : IGN/Géoplateforme et Nominatim (OpenStreetMap)';
+
+/** Un champ CSV. Un texte qui commencerait une formule dans un tableur
+ * (`=`, `+`, `-`, `@`, tabulation) est précédé d'une apostrophe ; un nombre
+ * reste un nombre. */
+function champ(v) {
+  if (v == null) return '';
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : '';
+  let s = String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function csv(colonnes, lignes) {
+  return [colonnes.join(','), ...lignes.map((l) => l.map(champ).join(','))].join('\n') + '\n';
+}
+
+/** Une position corrigée à la main d'après un profil (sa `note` le dit) :
+ * ses coordonnées ne sortent pas (relecture adverse : Auphelle pour « Lac de
+ * Vassivière », 1990 et 1995 ; terminal de Coquelles, 1994). Andorre (1964,
+ * 1993) reste publiée : sa note fonde la position sur Wikipédia et Wikidata,
+ * et ne fait que constater qu'un itinéraire donne le même point. */
+const NOTE_PROFIL = /dico|profil/i;
+const retenue = (p) => !!(p && p.note && NOTE_PROFIL.test(p.note));
+
+/** Les éditions, positions retenues sans coordonnées. */
+function sansProfils(editions) {
+  const lieu = (p) => (retenue(p) ? { ...p, lat: null, lon: null, confidence: 'non publiee' } : p);
+  return Object.fromEntries(Object.entries(editions).map(([cle, e]) =>
+    [cle, { ...e, stages: e.stages.map((s) => ({ ...s, start: lieu(s.start), finish: lieu(s.finish) })) }]));
+}
+
+/** Coordonnées d'un lieu ; une position « douteux » n'est jamais publiée. */
+function position(p) {
+  const ok = p && p.confidence !== 'douteux' && typeof p.lat === 'number' && typeof p.lon === 'number';
+  return [p ? p.label : null, ok ? p.lat : null, ok ? p.lon : null, p ? p.confidence || null : null];
+}
+
+function etapes(towns) {
+  // `ordre` : rang de l'étape dans l'édition ; (edition, ordre) désigne une
+  // seule ligne, deux demi-étapes portant le même numéro.
+  const colonnes = ['edition', 'ordre', 'annee', 'categorie', 'etape', 'prologue', 'date', 'distance_km',
+    'depart', 'depart_lat', 'depart_lon', 'depart_confiance', 'arrivee', 'arrivee_lat', 'arrivee_lon', 'arrivee_confiance', 'vainqueur'];
+  const lignes = [];
+  for (const cle of Object.keys(towns.editions).sort()) {
+    const e = towns.editions[cle];
+    for (const [i, s] of e.stages.entries()) {
+      lignes.push([cle, i + 1, Number(cle.slice(0, 4)), e.category, s.number, s.prologue ? 1 : 0, s.date, s.distanceKm,
+        ...position(s.start), ...position(s.finish), s.winner]);
+    }
+  }
+  return { colonnes, lignes };
+}
+
+function villes(v) {
+  const colonnes = ['id', 'nom', 'departement', 'lat', 'lon', 'homonyme_ambigu', 'departs', 'arrivees', 'accueils', 'accueils_femmes', 'premiere', 'derniere'];
+  return { colonnes, lignes: v.villes.map((x) => [x.id, x.nom, x.dep, x.lat, x.lon, x.ambigu ? 1 : 0, x.departs, x.arrivees, x.accueils, x.accueils_femmes, x.premiere, x.derniere]) };
+}
+
+function chiffres(c) {
+  const colonnes = ['annee', 'wikidata', 'distance_km', 'partants', 'arrivants', 'grand_depart', 'grand_depart_pays'];
+  const lignes = Object.keys(c.editions).sort().map((y) => {
+    const e = c.editions[y];
+    const g = e.grand_depart || {};
+    return [Number(y), e.qid, e.distance_km, e.partants, e.arrivants, g.nom, g.pays_nom];
+  });
+  return { colonnes, lignes };
+}
+
+const PLACES = ['vainqueur', 'deuxieme', 'troisieme', 'montagne', 'points', 'jeune'];
+function palmares(p) {
+  const colonnes = ['annee', 'wikidata', ...PLACES.flatMap((k) => [k, `${k}_wikidata`])];
+  const lignes = Object.keys(p.editions).sort().map((y) => {
+    const e = p.editions[y];
+    // Place vacante (déclassement) : « vacant », jamais le suivant.
+    return [Number(y), e.qid, ...PLACES.flatMap((k) => (e[k] && e[k].vacant ? ['vacant', null] : [e[k] ? e[k].nom : null, e[k] ? e[k].qid : null]))];
+  });
+  return { colonnes, lignes };
+}
+
+function victoires(v) {
+  const colonnes = ['pays', 'wikidata', 'total', ...v.decennies.map((d) => `annees_${d}`)];
+  return { colonnes, lignes: v.pays.map((p) => [p.nom, p.qid, p.total, ...v.decennies.map((d) => p.decennies[d] || 0)]) };
+}
+
+/**
+ * Les fichiers à publier : { nom, type, contenu, lignes, colonnes, licence,
+ * source, date, origines }. `origines` : fichiers de pipeline/data dont le
+ * contenu est tiré.
+ */
+function fichiers() {
+  const brut = lire('stage_towns.json');
+  const towns = { ...brut, editions: sansProfils(brut.editions) };
+  // Appel avec ses sources : sans cela villesEtapes() lit aussi la liste des
+  // années transcrites (stage_itineraries.json), inutile ici.
+  const v = villesEtapes({ editions: towns.editions, wiki: lire('villes_wikipedia.json') });
+  const out = [];
+  const pousser = (nom, t, meta) => out.push({ nom, type: 'text/csv; charset=utf-8', contenu: csv(t.colonnes, t.lignes), lignes: t.lignes.length, colonnes: t.colonnes, ...meta });
+
+  pousser('etapes.csv', etapes(towns), {
+    titre: 'Étapes du Tour de France et du Tour Femmes depuis 1903 : date, distance, départ, arrivée, vainqueur',
+    note: 'Une ligne par étape ou demi-étape ; (edition, ordre) désigne une seule ligne. La date est celle du relevé des étapes et des positions ; les vainqueurs viennent d’une relecture ultérieure des mêmes articles. Coordonnées laissées vides quand la position est jugée douteuse, ou corrigée d’après un profil non redistribué (confiance « non publiee »).',
+    licence: WIKIPEDIA, source: SOURCE_ETAPES, date: towns.generatedAt,
+    origines: ['stage_towns.json'],
+  });
+  if (v) {
+    const tv = villes(v);
+    const meta = {
+      licence: WIKIPEDIA, source: `${SOURCE_ETAPES} ; étapes regroupées par ville par ÉtapeForge`, date: towns.generatedAt,
+      note: `departs, arrivees et accueils : Tour de France masculin (accueils : nombre d’éditions) ; accueils_femmes : Tour Femmes ; premiere et derniere : les deux courses. Les ${v.exclus ? v.exclus.length : 0} lieux à la position douteuse ne sont pas comptés. homonyme_ambigu = 1 : plusieurs communes de ce nom, la plus peuplée retenue.`,
+      origines: ['stage_towns.json', 'villes_wikipedia.json'],
+    };
+    pousser('villes-etapes.csv', tv, { titre: 'Villes-étapes : départs, arrivées et accueils par ville', ...meta });
+    const geo = {
+      type: 'FeatureCollection', licence: meta.licence, source: meta.source, date: meta.date, note: meta.note,
+      features: v.villes.filter((x) => typeof x.lat === 'number' && typeof x.lon === 'number').map((x) => ({
+        type: 'Feature', geometry: { type: 'Point', coordinates: [x.lon, x.lat] },
+        properties: { id: x.id, nom: x.nom, departement: x.dep || null, homonyme_ambigu: !!x.ambigu, departs: x.departs, arrivees: x.arrivees, accueils: x.accueils, accueils_femmes: x.accueils_femmes, premiere: x.premiere, derniere: x.derniere },
+      })),
+    };
+    geo.note = `${meta.note} ${v.villes.length - geo.features.length} villes sans coordonnées n’y figurent pas.`;
+    out.push({ nom: 'villes-etapes.geojson', type: 'application/geo+json; charset=utf-8', contenu: JSON.stringify(geo), lignes: geo.features.length, colonnes: Object.keys(geo.features[0].properties), titre: 'Villes-étapes, en points sur une carte', ...meta, note: geo.note });
+  }
+  const c = lire('chiffres_wikidata.json');
+  pousser('chiffres.csv', chiffres(c), { titre: 'Chaque édition masculine en chiffres : distance, partants, arrivants, Grand Départ', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', date: c.generatedAt, origines: ['chiffres_wikidata.json'] });
+  const p = lire('palmares.json');
+  pousser('palmares.csv', palmares(p), { titre: 'Palmarès de chaque édition masculine : podium, grimpeur, points, jeune', note: '« vacant » : place déclarée vacante dans Wikidata (déclassement).', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', date: p.generatedAt, origines: ['palmares.json'] });
+  const vp = victoiresPays();
+  if (vp) pousser('victoires-pays.csv', victoires(vp), { titre: 'Victoires d’étape du Tour masculin par pays et par décennie', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', date: vp.lu, origines: ['victoires_pays.json'] });
+  return out;
+}
+
+let cache = null;
+function fichiersCache() {
+  if (!cache) cache = fichiers();
+  return cache;
+}
+
+/** Manifeste publié (telecharger.json) : tout sauf le contenu. */
+function manifeste() {
+  return {
+    exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
+    fichiers: fichiersCache().map((f) => ({ nom: f.nom, titre: f.titre, note: f.note || null, lignes: f.lignes, octets: Buffer.byteLength(f.contenu), colonnes: f.colonnes, licence: f.licence, source: f.source, date: f.date })),
+  };
+}
+
+module.exports = { fichiers: fichiersCache, manifeste, champ, csv, retenue, ORIGINES_EXCLUES };

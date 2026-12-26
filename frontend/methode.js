@@ -8,6 +8,27 @@ const EFMethode = {
     return glossaire.map((g) =>
       `<div class="glossaire-terme" id="${EF.esc(g.id)}"><dt>${EF.esc(g.terme)}</dt><dd>${EF.esc(g.def)}</dd></div>`).join('');
   },
+
+  /** Taille lisible d'un fichier. */
+  taille(octets) {
+    return octets >= 1e6 ? `${(octets / 1e6).toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(octets / 1000))} ko`;
+  },
+
+  dateFr(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
+  },
+
+  /** Liste « Télécharger » (issue #775) ; `base` : dossier des fichiers
+   * (API locale ou data/ du site statique). Une liste, pas un tableau : cinq
+   * colonnes débordaient de 176 px à 375 px. */
+  telechargerHtml(fichiers, base) {
+    return fichiers.map((f) =>
+      `<li><a href="${EF.esc(base + encodeURIComponent(f.nom))}" download>${EF.esc(f.nom)}</a> `
+      + `<span class="meta-line">${EF.esc(EFMethode.taille(f.octets))}, ${EF.esc(Number(f.lignes).toLocaleString('fr-FR'))} ${/\.geojson$/.test(f.nom) ? 'points' : 'lignes'}</span>`
+      + `<br>${EF.esc(f.titre)}.${f.note ? ` ${EF.esc(f.note)}` : ''}`
+      + `<br><span class="meta-line">Licence : ${EF.esc(f.licence)}. Source : ${EF.esc(f.source)}${EFMethode.dateFr(f.date) ? `, lue le ${EF.esc(EFMethode.dateFr(f.date))}` : ''}.</span></li>`).join('');
+  },
 };
 
 if (typeof document !== 'undefined') {
@@ -20,6 +41,14 @@ if (typeof document !== 'undefined') {
       if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
     } catch { /* ancre illisible */ }
     await EF.initChrome('methode');
+    // Données ouvertes : section montrée seulement si le manifeste répond.
+    try {
+      const m = await EF.api('/api/telecharger');
+      document.getElementById('telecharger-liste').innerHTML = EFMethode.telechargerHtml(m.fichiers, window.EF_STATIC ? 'data/' : '/api/telecharger/');
+      document.getElementById('telecharger-exclus').textContent = m.exclus;
+      document.getElementById('telecharger').hidden = false;
+      if (location.hash === '#telecharger') document.getElementById('telecharger').scrollIntoView();
+    } catch { /* la méthode reste lisible sans les téléchargements */ }
   });
 }
 

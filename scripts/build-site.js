@@ -326,6 +326,10 @@ function main() {
   if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
+  // Données ouvertes (story 44.11) : manifeste et fichiers à télécharger.
+  const ouvertes = require('../pipeline/donneesOuvertes');
+  writeJson('data/telecharger.json', ouvertes.manifeste());
+  for (const f of ouvertes.fichiers()) write(`data/${f.nom}`, f.contenu);
   // Recherche unique de l'en-tête (story 44.13).
   writeJson('data/recherche.json', require('../pipeline/recherche').rechercheIndex());
   // Fiches de cols et frise (story 41.8).

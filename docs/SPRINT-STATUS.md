@@ -5640,6 +5640,40 @@ Sprint 44-C, cartes et réutilisation :
   chargé à la demande, ≤ 400 Ko, documenté ; tests synthétiques et données
   réelles ; captures 1280 et 375 px.
 - [ ] 44.11 Données ouvertes CSV et GeoJSON, licence par fichier (issue #775).
+  Décision de Cédric du 26/12/2026 : publier en excluant ce qui vient du
+  Dico du Tour. Critères (déclarés le 26/12, avant le code) :
+  - fichiers publiés : `etapes.csv` (toutes les étapes depuis 1903),
+    `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`,
+    `palmares.csv`, `victoires-pays.csv` ;
+  - aucun fait transcrit du Dico du Tour : ni `passages.csv`, ni
+    `cols.csv`, ni tracé par édition (routé sur des points transcrits),
+    ni les colonnes cols et côtes des chiffres — un test échoue si une
+    colonne ou un fichier de cette origine entre dans la liste ;
+  - chaque fichier a sa licence, sa source et sa date dans un manifeste
+    `telecharger.json`, affichés dans une section « Télécharger » de la
+    page Méthode ; le GeoJSON les porte aussi dans le fichier ; les CSV
+    restent sans en-tête de commentaire, lisibles tels quels par un
+    tableur, pandas ou R ;
+  - les comptes de lignes égalent ceux des index du site (test) ;
+  - CSV : UTF-8, séparateur virgule, champs échappés ; un texte qui
+    commencerait par `=`, `+`, `-` ou `@` ne s'exécute pas dans un
+    tableur ; une position jugée douteuse sort sans coordonnées ;
+  - le manifeste est décrit dans `SCHEMA.md` et `llms.txt`, et
+    `NOTICE.md` dit ce qui est publié et ce qui ne l'est pas.
+  Fait : `pipeline/donneesOuvertes.js`, section « Télécharger » de la
+  page Méthode. Relecture adverse (un passage) — bloquant corrigé : les
+  coordonnées d'Auphelle (« Lac de Vassivière », 1990 et 1995) et du
+  terminal de Coquelles (1994) venaient d'un profil ; ces cinq positions
+  sortent sans coordonnées. Corrigé aussi : colonne `ordre` (103 demi-
+  étapes indiscernables), `homonyme_ambigu`, notes par fichier (comptes
+  masculins, lieux douteux non comptés, date des vainqueurs), source
+  complète dans le GeoJSON, colonnes en liste exacte dans le test.
+  Limites écrites : Andorre (1964, 1993) reste publiée, sa note la
+  fonde sur Wikipédia et Wikidata ; le test des lectures tolère trois
+  fichiers lus au chargement des modules ; CSV en UTF-8 sans BOM
+  (accents dans Excel non vérifiés) ; les JSON du site
+  (`itinerary-<année>`, `passages`, `cols-history`) publient toujours
+  les transcriptions — question posée à Cédric.
 - [x] 44.12 (PR #910, #911) Premier au sommet des cols, source ouverte seulement (issue #780).
   Critères (déclarés le 25/12, avant le code) : la colonne « First cyclist to
   summit » de la liste des toits de la Wikipédia anglaise est relevée avec le
@@ -5648,7 +5682,7 @@ Sprint 44-C, cartes et réutilisation :
   toit ; chaque valeur porte sa source, aucune sans source (test) ; affiché
   sur `col.html` avec l'attribution CC BY-SA, colonne absente sinon ; les
   autres passages restent sans valeur.
-- [ ] 44.13 Recherche unique sur le site (issue #778, après la décision #693).
+- [x] 44.13 (PR #955) Recherche unique sur le site (issue #778, après la décision #693).
   Critères (déclarés le 26/12, avant le code) :
   - un bouton « Rechercher » dans l'en-tête de chaque page, hors des
     cinq entrées de la navigation (#693), ouvre un champ unique ; la
@@ -5682,7 +5716,9 @@ Sprint 44-C, cartes et réutilisation :
   passe en menu jusqu'à 1 160 px environ (1 076 avant) ; « alpe
   dhuez » sans apostrophe ne trouve rien ; deux cols homonymes ont le
   même libellé ; une année non transcrite renvoie aux Archives sans
-  résultat propre ; pas de budget de taille testé sur l'index.
+  résultat propre ; pas de budget de taille testé sur l'index ; à
+  375 px avec le texte à 200 % et le badge hors-ligne, le logo est
+  tronqué (la CI relevait sinon 25 px de débordement).
 - [x] 44.R3 Relecture adverse dédiée, faite après coup, des PR #864 à #866
   (issue #886 ; PR #887). Critères (déclarés le 21/12, avant le code) :
   - chaque barre du graphique « Distance totale » dont la somme des
