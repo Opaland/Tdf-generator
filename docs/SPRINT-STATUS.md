@@ -6080,7 +6080,7 @@ CI verte, positionnement des textes cohérent, 5 dépendances directes et
 8 de développement inchangées, 31 routes d'écriture, backlog #10 à 47
 cochés sur 53.
 
-- [ ] 48.1 Dépendance de production vulnérable (issue #947) : `semver`
+- [x] 48.1 (PR #948) Dépendance de production vulnérable (issue #947) : `semver`
   7.8.5 (GHSA-rfgr-cjwv-66j6, modéré), tirée par `better-sqlite3` →
   `prebuild-install` → `node-abi`, appelée à l'installation seulement.
   Critères : `npm audit --omit=dev` rend 0 vulnérabilité ; `package.json`
@@ -6088,3 +6088,15 @@ cochés sur 53.
   `npm test` verts. Curation de dépendance, sans code : pas d'agent de
   relecture dédié (règle 11). Restent 4 modérées en développement
   (`minimatch`, `qs` par Stryker), dont le correctif rétrograde Stryker.
+- [ ] 48.2 Identifiants d'URL stricts sur toutes les routes (issue #949).
+  14 routes lisaient `req.params.id` avec `parseInt` :
+  `DELETE /api/stages/66%3Bdrop%20table` supprimait l'étape 66 (pas
+  d'injection SQL, mais une adresse malformée agissait sur une étape
+  réelle). Critères : une garde commune `idUrl` (`backend/apiHelpers.js`,
+  entier strictement positif, sinon 404 en JSON) lue par les 3 routes
+  d'étape, les 2 d'édition et les 9 d'export ; `stageId` (issue #837)
+  repose dessus ; l'adresse exacte répond comme avant ; un test échoue si
+  une route relit un paramètre d'URL avec `parseInt` ; tests échouant
+  sans le correctif. Revue de sécurité de la même session : rien
+  d'exploitable sur 162 points d'injection et 31 routes d'écriture ; six
+  autres durcissements listés dans l'issue, non traités.
