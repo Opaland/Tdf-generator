@@ -5352,7 +5352,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     `edition.html` et de la phrase dans `stage.html` n'a pas de test
     automatique (la base de démo de l'e2e, 1903, n'a pas d'itinéraire
     transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
-    une base 1978 fabriquée, avant les correctifs de la relecture ; la
+    une base 1978 fabriquée, après les correctifs de la relecture ; la
     route coûte environ 84 ms sur 2 425 étapes.
     Même mandat, décision notée le 26/12 : les JSON du site qui portent
     les transcriptions (`itinerary-<année>`, `passages`, `cols-history`)
