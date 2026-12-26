@@ -291,8 +291,11 @@ point de bascule).
 
 ## Une duplication couleur qui reste volontaire : `EF.typeColors`
 
-`common.js` définit `EF.typeColors` (plaine `#2e8b57`, accidentée `#e67e22`,
-montagne `#c0392b`, clm `#2980b9`, clm par équipes `#8e44ad`) — des valeurs
+`common.js` définit `EF.typeColors` (plaine `#2e8b57`, accidentée `#8a5a2b`,
+montagne `#3a3fa0`, clm `#2980b9`, clm par équipes `#8e44ad` — palette
+disjointe de celle des catégories de col depuis l'issue #708 : l'orange et le
+rouge sont réservés aux catégories 2 et 1, écart OKLab ≥ 0,15 verrouillé par
+`test/couleursSens.test.js`) — des valeurs
 hexadécimales dupliquées en JavaScript plutôt que lues depuis les variables
 CSS. **Ce n'est pas un oubli** : ces couleurs habillent des tracés Leaflet
 (`L.polyline({ color: ... })`) et des SVG de profil, rendus en canvas/SVG où

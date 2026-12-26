@@ -342,10 +342,15 @@ const EF = {
     return new URLSearchParams(location.search).get(name);
   },
 
+  // Palette disjointe de celle des catégories de col (issue #708) : l'orange
+  // et le rouge sont réservés aux catégories 2 et 1 ; « accidentée » est
+  // brun, « montagne » indigo. Écart OKLab ≥ 0,15 avec chaque catégorie et
+  // entre types (test/couleursSens.test.js). backend/exports.js lit cette
+  // table pour l'export HTML d'un tour.
   typeColors: {
     plaine: '#2e8b57',
-    'accidentée': '#e67e22',
-    montagne: '#c0392b',
+    'accidentée': '#8a5a2b',
+    montagne: '#3a3fa0',
     clm: '#2980b9',
     'clm par équipes': '#8e44ad',
   },
@@ -355,8 +360,8 @@ const EF = {
   // les couleurs ci-dessus restent celles des tracés et pastilles.
   typeTextColors: {
     plaine: '#1e6b43',
-    'accidentée': '#8a4208',
-    montagne: '#a52a1e',
+    'accidentée': '#754a1f',
+    montagne: '#2f3488',
     clm: '#1f6391',
     'clm par équipes': '#7a3a99',
   },

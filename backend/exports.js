@@ -504,6 +504,8 @@ ${climbPlacemarks}
 
 // Décimation partagée avec le frontend (profile.js expose aussi module.exports).
 const { decimate } = require('../frontend/profile');
+// Couleurs des types d'étape : la table du site, jamais une copie (issue #708).
+const TYPE_COLORS = require('../frontend/common.js').typeColors;
 
 // Valeur d'une colonne numérique telle qu'elle peut sortir en HTML : un
 // nombre fini, sinon null. SQLite garde un texte non numérique dans une
@@ -820,7 +822,7 @@ function tourToStandaloneHtml(editionId) {
 <script>${profileJs}</script>
 <script>
 const TOUR = ${JSON.stringify({ edition: { id: num(edition.id), name: edition.name, year: num(edition.year) }, stages: payloads }).replace(/</g, '\\u003c')};
-const TYPE_COLORS = { plaine:'#2e8b57', 'accidentée':'#e67e22', montagne:'#c0392b', clm:'#2980b9', 'clm par équipes':'#8e44ad' };
+const TYPE_COLORS = ${JSON.stringify(TYPE_COLORS)};
 ${ESC_HTML_JS}
 document.addEventListener('DOMContentLoaded', () => {
   // La carte dépend d'un CDN externe (unpkg.com) : si Leaflet ne charge pas
@@ -839,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const latlngs = st.track.coords.map(c => [c[1], c[0]]);
       latlngs.forEach(ll => bounds.push(ll));
       if (prevEnd) L.polyline([prevEnd, latlngs[0]], { color:'#888', dashArray:'6 8', weight:2 }).addTo(map);
-      const color = TYPE_COLORS[st.stage.stage_type] || '#c0392b';
+      const color = TYPE_COLORS[st.stage.stage_type] || '#555';
       L.polyline(latlngs, { color, weight: 3.5 }).addTo(map)
         .bindPopup('<b>' + escHtml(st.stage.name) + '</b><br>' + (frDec(st.stage.generated_distance_km) || '?') + ' km — D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m');
       prevEnd = latlngs[latlngs.length - 1];
