@@ -5911,10 +5911,18 @@ aucun thème sombre.
   intacts ; pas de colonne figée au-dessus de 640 px ; contrôle e2e ;
   captures avant/après.
 
-- [ ] 47.3 Direction visuelle « Carnet de route » sur une page pilote
-  (issue #707) — **en attente de décision de Cédric** sur captures
-  avant/après : serif des titres, bleu nuit à la place du noir, jaune
-  réservé à trois usages, thème sombre.
+- [ ] 47.3 Direction visuelle « Carnet de route », thème clair (issue
+  #707). Décision de Cédric du 26/12/2026 sur maquette : appliquer le
+  clair ; le thème sombre n'est pas retenu pour l'instant. Critères :
+  papier ivoire et bleu nuit à la place du blanc et du noir (jetons de
+  `:root`, aucune couleur en dur ajoutée) ; titres h1 à h3 en serif
+  système, sans police à charger ; filet de h2 fin et sombre ; en-têtes
+  de `table.stats` en petites capitales ; sur l'accueil public, les
+  années transcrites en cases papier à liseré jaune au lieu de pavés
+  jaunes ; le jaune plein reste au logo, à l'entrée de menu active et
+  aux boutons ; `test/contrast.test.js` vert sur les nouvelles valeurs ;
+  aucun débordement à 375 px ; `docs/DESIGN_SYSTEM.md` à jour ; captures
+  avant/après.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
