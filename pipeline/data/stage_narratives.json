@@ -1,6 +1,731 @@
 {
  "_notes": "Récits d'étapes rédigés par Claude à partir des faits curés (pipeline/recits.js) ; chaque nombre et chaque nom propre vérifié contre les faits ; facts_hash : empreinte des faits au moment de la rédaction (un récit dont les faits ont changé n'est plus affiché).",
  "narratives": {
+  "1953": {
+   "1": {
+    "text": "Le 3 juillet 1953, l'étape 1 du Tour de France s'élance de Strasbourg (Koenigshoffen), à 145 m d'altitude, pour rejoindre Metz au terme d'un parcours de 195 km selon le profil. La route quitte d'abord Strasbourg par Ittenheim et Furdenheim, puis traverse Marlenheim et Wasselonne avant d'atteindre Saverne, au km 36.\n\nC'est là que se dresse le point culminant du profil : le Col de Saverne, à 406 m. Une fois Phalsbourg passé, au km 47, le tracé gagne Sarre-Union et Sarralbe, puis Sarreguemines au km 97. Il traverse ensuite Sarrebruck (Saarbrücken), au km 114, puis Völklingen et Sarrelouis (Saarlouis), atteinte au km 137 à 175 m d'altitude.\n\nLa dernière partie ramène la course vers Metz par Villing, Téterchen et Boulay, au km 166. Après Condé-Northen et Les Étangs, le profil remonte jusqu'à 350 m au km 188. Il ne reste alors qu'à redescendre vers Metz, où l'arrivée est jugée au km 195, à 180 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.500Z",
+    "facts_hash": "ec466d30089f5719",
+    "usage": {
+     "input_tokens": 5946,
+     "output_tokens": 1606
+    },
+    "cost_usd": 0.02795,
+    "attempts": 2,
+    "rejets": [
+     [
+      "54",
+      "Moselle"
+     ]
+    ],
+    "lot": true
+   },
+   "2": {
+    "text": "Le 4 juillet 1953, l'étape 2 du Tour de France relie Metz à Liège. Le profil de l'étape lui attribue 227 km. Le départ est donné à Metz, à 144 m d'altitude, et la course file vers le nord par Maizières-lès-Metz, Hagondange puis Thionville, au km 25. Elle gagne ensuite Évrange, au km 44, et franchit la frontière entre la France et le Luxembourg.\n\nLa traversée du pays passe par la ville de Luxembourg, au km 57 et à 339 m, puis par Mersch et Ettelbruck. La route s'élève ensuite vers le nord : Hoscheid à 437 m au km 102, Marnach à 519 m au km 116, Heinerscheid à 530 m au km 122, puis Wemperhardt à 540 m. Le peloton passe en Belgique à Schmiede.\n\nCôté belge, le parcours descend vers Salmchâteau et Vielsalm, puis longe Grand-Halleux au km 157. Il remonte jusqu'à Francorchamps, à 488 m au km 177, avant de traverser Spa, au km 194, et Theux. Après Beaufays, à 287 m au km 217, l'étape s'achève à Liège, à 79 m d'altitude, au km 227.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.501Z",
+    "facts_hash": "e581524b81229399",
+    "usage": {
+     "input_tokens": 6061,
+     "output_tokens": 1901
+    },
+    "cost_usd": 0.03113,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Trois",
+      "Partis",
+      "Grand-Duché"
+     ]
+    ],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 5 juillet 1953, l'étape 3 du Tour de France relie Liège à Lille (Foire), sur 225 km selon le profil. Le départ est donné à Liège, à 148 m d'altitude. Les coureurs traversent Ans au km 1, puis Alleur au km 4,5, à 155 m, avant Heers au km 21, à 124 m. Ils descendent ensuite vers Saint-Trond (Sint-Truiden), atteint au km 32 à 54 m.\n\nLa route passe par Tirlemont (Tienen), Roosbeek au km 56, à 85 m, puis Louvain (Leuven) au km 69, à 21 m. Après Kortenberg, le peloton gagne Bruxelles au km 95, à 16 m. Il file ensuite vers Halle (Hal) et Enghien (Edingen), au km 125, puis vers Ath au km 145 et Leuze au km 158. Le profil ne mentionne ni col ni côte.\n\nAprès Péruwelz, la course franchit la douane de Bon-Secours, à 48 m, puis atteint Condé-sur-l'Escaut, à 13 m. Elle traverse Saint-Amand-les-Eaux et monte jusqu'à Bachy, à 72 m. Par Cysoing, Bouvines et Ascq, elle rejoint enfin Lille (Foire), au km 225, à 31 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.501Z",
+    "facts_hash": "10e4034ddcd07bd6",
+    "usage": {
+     "input_tokens": 2666,
+     "output_tokens": 1154
+    },
+    "cost_usd": 0.01687,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "4": {
+    "text": "Le 6 juillet 1953, l'étape 4 du Tour de France mène le peloton de Lille à Dieppe, sur une distance de 188 km selon le profil de l'étape. Le départ est donné à Lille, à 31 m d'altitude. La route file d'abord vers Seclin et Carvin, puis vers Lens, atteinte au km 28.\n\nAprès Liévin et Souchez, le parcours s'élève jusqu'à La Targette (Neuville-Saint-Vaast), à 100 m, puis redescend sur Arras au km 47. Il gagne ensuite le point le plus haut du profil, L'Arbret (Saint-Amand/Gaudiempré), à 188 m au km 66. Une descente conduit à Doullens, à 63 m. La route remonte ensuite par Fienvillers, à 157 m, et Bernaville, avant de plonger vers Saint-Riquier et Abbeville, atteinte au km 123 à 17 m seulement.\n\nLa dernière partie traverse Valines et Fressenneville, puis rejoint Eu au km 155 et Criel-sur-Mer. Les coureurs remontent alors par Tocqueville-sur-Eu et Biville-sur-Mer jusqu'à Saint-Martin-en-Campagne, à 127 m. Ils basculent enfin par Neuville-lès-Dieppe vers l'arrivée à Dieppe, à 10 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.502Z",
+    "facts_hash": "57745519e8322d79",
+    "usage": {
+     "input_tokens": 2561,
+     "output_tokens": 1317
+    },
+    "cost_usd": 0.01829,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "5": {
+    "text": "Le 7 juillet 1953, le Tour de France propose son étape 5, de Dieppe à Caen, sur une distance de 200 km selon le profil de l'étape. Le départ est donné à Dieppe, à 15 mètres d'altitude, et la route s'élève aussitôt par Saint-Aubin-sur-Scie, au km 5, puis vers le lieu-dit Bout-l'Abbé, à 139 mètres, au km 12.\n\nLe parcours traverse ensuite Tôtes, au km 28, à 165 mètres, et passe au lieu-dit Les Cambres, à 170 mètres. Il redescend ensuite par Malaunay vers Rouen, atteinte au km 56 à seulement 10 mètres. Une remontée mène au lieu-dit Les Essarts, à 118 mètres au km 68, puis la route plonge sur Elbeuf, au km 74, à 8 mètres. Le peloton rejoint ensuite Le Neubourg, Beaumont-le-Roger et Bernay, au km 121.\n\nDans la seconde moitié, Thiberville marque le point le plus haut relevé sur le profil, à 178 mètres au km 134. Après Lisieux, au km 151, le tracé remonte à Saint-Laurent-du-Mont, à 155 mètres, puis gagne Croissanville, Vimont et Cagny-Frénouville avant l'arrivée à Caen, au km 200, à 18 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.502Z",
+    "facts_hash": "831526726fc62354",
+    "usage": {
+     "input_tokens": 6022,
+     "output_tokens": 1927
+    },
+    "cost_usd": 0.03132,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 8 juillet 1953, l'étape 6 du Tour de France relie Caen au Mans. Le profil de l'étape annonce 206 km.\n\nLe départ est donné à Caen, à 10 m d'altitude. La route gagne Grainville-Langannerie au km 18, à 118 m, puis Potigny au km 23, à 158 m. Elle traverse ensuite Falaise au km 32, à 132 m, et le lieu-dit Saint-Clair (La Hoguette) au km 34, à 165 m. Après Occagnes, au km 49, la course atteint Argentan au km 55, à 180 m. Sées, au km 78, est perchée à 200 m. Alençon, au km 99, se trouve à 139 m.\n\nLe parcours passe ensuite par Mamers au km 124, à 120 m, puis par Bonnétable au km 148, à 100 m. Il rejoint Tuffé au km 159, à 98 m, et Connerré au km 166. Saint-Mars-la-Brière, au km 177, est à 55 m d'altitude. Après Changé au km 187 et Ruaudin au km 193, l'arrivée est jugée au Mans, au km 206, à 45 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.502Z",
+    "facts_hash": "b38e31e4533ec808",
+    "usage": {
+     "input_tokens": 4994,
+     "output_tokens": 1792
+    },
+    "cost_usd": 0.02791,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Aucun"
+     ]
+    ],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 9 juillet 1953, l'étape 7 du Tour de France relie Le Mans au vélodrome de Nantes. Le profil de l'étape annonce 181 km, sur un parcours de plaine sans col ni côte répertoriés, où l'altitude reste modeste d'un bout à l'autre.\n\nAu départ du Mans, à 52 m d'altitude, le peloton traverse Arnage au km 7, puis Guécélard au km 14, avant de rejoindre Cérans-Foulletourte au km 21. Le point le plus élevé du profil vient peu après, à La Fontaine-Saint-Martin, à 92 m. La route passe ensuite par La Flèche, puis Durtal au km 53 et Seiches-sur-le-Loir au km 68, avant de gagner Angers au km 87, à 20 m.\n\nLa dernière partie de l'étape enchaîne Saint-Georges-sur-Loire au km 105, Champtocé-sur-Loire au km 113 et Varades au km 126. Ancenis est atteint au km 139, à 15 m, puis Oudon au km 148, point bas du parcours à 10 m. Une ultime élévation conduit à La Seilleraye, à 70 m, au km 163. Les coureurs redescendent ensuite vers l'arrivée, jugée au vélodrome de Nantes, à 25 m d'altitude, au km 181.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.503Z",
+    "facts_hash": "8f8afdc67528ed1b",
+    "usage": {
+     "input_tokens": 5245,
+     "output_tokens": 1899
+    },
+    "cost_usd": 0.02948,
+    "attempts": 2,
+    "rejets": [
+     [
+      "23",
+      "178"
+     ]
+    ],
+    "lot": true
+   },
+   "8": {
+    "text": "Le 10 juillet 1953, l'étape 8 du Tour de France relie Nantes à Bordeaux. Le profil de l'étape lui attribue 345 km.\n\nAu départ de Nantes, au km 0, la course passe par Les Sorinières, Geneston, Saint-Philbert-de-Bouaine et Rocheservière, puis gagne La Roche-sur-Yon. Elle traverse ensuite Saint-Florent-des-Bois, Mareuil-sur-Lay et Luçon avant de passer par Moreilles, Chaillé-les-Marais et Marans pour atteindre La Rochelle. Le tracé se poursuit par Rochefort et Tonnay-Charente, puis par Saint-Porchaire, avant de rejoindre Saintes et Pons.\n\nLa dernière partie du parcours conduit la course à Marignac, Jonzac, Chartuzac et Montendre, puis à Cavignac, Saint-André-de-Cubzac et Cubzac-les-Ponts. Après La Grave-d'Ambarès, Carbon-Blanc et le lieu-dit de La Souys, à Floirac, le tracé emprunte le Pont de Pierre pour rejoindre l'arrivée à Bordeaux, au km 345.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.503Z",
+    "facts_hash": "7525462cc03d114a",
+    "usage": {
+     "input_tokens": 5796,
+     "output_tokens": 1679
+    },
+    "cost_usd": 0.02838,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Aucun"
+     ]
+    ],
+    "lot": true
+   },
+   "9": {
+    "text": "Le 12 juillet 1953, l'étape 9 du Tour de France relie Bordeaux à Pau. Le profil de l'étape indique 197 km. Après le départ de Bordeaux, la route passe par Le Bouscaut (Cadaujac), au km 2, à 15 m d'altitude. Elle enchaîne ensuite des villages à basse altitude : Portets au km 17, Podensac au km 24 à 15 m, Preignac au km 33 à 12 m, puis Langon au km 38, à 22 m.\n\nLe parcours s'élève ensuite doucement vers Bazas, au km 53, à 79 m. Il atteint Le Poteau, lieu-dit situé au km 81 à 135 m, avant de redescendre vers Roquefort, au km 99, à 66 m. Les coureurs traversent Mont-de-Marsan au km 121, à 41 m, puis Saint-Sever au km 135, à 39 m.\n\nLa fin de l'étape est plus vallonnée. La route monte à Aubagnan, au km 148 à 130 m, puis à Arzacq(-Arraziguet), au km 167 à 230 m, et à Méracq, au km 171, à 241 m, l'altitude la plus élevée du profil. Elle passe ensuite par Auga, au km 175, avant l'arrivée à Pau, au km 197, à 210 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.504Z",
+    "facts_hash": "a6f8086f57fd9444",
+    "usage": {
+     "input_tokens": 5165,
+     "output_tokens": 1799
+    },
+    "cost_usd": 0.02832,
+    "attempts": 2,
+    "rejets": [
+     [
+      "40",
+      "134"
+     ]
+    ],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 13 juillet 1953, la 10e étape du Tour de France relie Pau (Jurançon) à Cauterets. Le profil de l'étape annonce 100 km, sur un parcours qui gagne rapidement la montagne. Le départ est donné à 177 mètres d'altitude. La route traverse ensuite Gan, Rébénacq, Louvie-Juzon et Bielle avant d'atteindre Laruns, au km 35, à 525 mètres.\n\nDepuis Eaux-Bonnes, au km 41, la montée se poursuit vers le col d'Aubisque, col de 1re catégorie qui culmine à 1704 mètres au km 53. Le parcours rejoint ensuite le col du Soulor, à 1445 mètres, franchi au km 63. Il redescend alors vers Arrens(-Marsous), au km 71, à 877 mètres, puis Marsous.\n\nLa descente continue par Arras-en-Lavedan jusqu'à Argelès-Gazost, au km 83, à 462 mètres. Après Pierrefitte-Nestalas, au km 89, la dernière partie du parcours remonte vers Cauterets. L'arrivée y est jugée au km 100, à 934 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.504Z",
+    "facts_hash": "3148cb1c32df100d",
+    "usage": {
+     "input_tokens": 4280,
+     "output_tokens": 1711
+    },
+    "cost_usd": 0.02567,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Pyrénées",
+      "Classé"
+     ]
+    ],
+    "lot": true
+   },
+   "11": {
+    "text": "Le 14 juillet 1953, l'étape 11 du Tour de France relie Cauterets à Bagnères-de-Luchon. Le profil de l'étape indique 115 km. Le départ est donné à Cauterets, à 925 m d'altitude. La route descend d'abord vers Pierrefitte-Nestalas, à 490 m, avant de remonter vers Luz-Saint-Sauveur, atteint au km 21 à 711 m.\n\nLe parcours grimpe ensuite vers Barèges, au km 29 à 1238 m, puis jusqu'au Col du Tourmalet, classé en 1re catégorie, qui culmine à 2115 m. La descente conduit au lieu-dit Gripp, au km 52 à 1004 m, puis à Sainte-Marie-de-Campan, au km 56 à 845 m. La route franchit alors le Col d'Aspin, de 2e catégorie, au km 69 à 1489 m.\n\nAprès Arreau, au km 82 à 714 m, et Bordères-Louron, au km 87 à 850 m, le parcours aborde le Col de Peyresourde, lui aussi de 2e catégorie, qui s'élève à 1563 m. La descente traverse Garin, au km 106 à 1111 m, avant l'arrivée à Bagnères-de-Luchon, au km 115, à 628 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.504Z",
+    "facts_hash": "68ba2c7870330413",
+    "usage": {
+     "input_tokens": 4026,
+     "output_tokens": 1763
+    },
+    "cost_usd": 0.02568,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 15 juillet 1953, la 12e étape du Tour de France 1953 relie Bagnères-de-Luchon à Albi, avec une arrivée jugée sur le circuit automobile. Le profil de l'étape annonce 228 km. Le départ est donné à Bagnères-de-Luchon, à 630 m d'altitude. La route descend ensuite par Cierp(-Gaud), au km 16 à 500 m, puis Chaum, au km 17 à 470 m.\n\nLe peloton traverse Sauveterre-de-Comminges au km 33 et rejoint Saint-Gaudens au km 42, à 405 m. La descente se poursuit par Saint-Martory, au km 61 à 283 m, et Martres-Tolosane, au km 71 à 264 m. Après Noé et Muret, l'étape passe à Toulouse au km 131, point le plus bas du parcours relevé sur le profil, à 146 m.\n\nLa dernière partie de l'étape quitte la plaine par Beaupuy, au km 143 à 151 m, puis grimpe vers Le Ramel, au km 158 à 258 m. Elle redescend ensuite sur Lavaur, au km 168 à 148 m, et traverse Briatexte puis Graulhet. Le profil indique une dernière élévation à Fréjairolles, au km 219, à 308 m. Les coureurs plongent enfin vers Albi, où le circuit automobile accueille l'arrivée au km 228, à 174 m.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.505Z",
+    "facts_hash": "64854857c2d2cbd3",
+    "usage": {
+     "input_tokens": 2019,
+     "output_tokens": 788
+    },
+    "cost_usd": 0.01192,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 16 juillet 1953, l'étape 13 du Tour de France relie Albi à Béziers, avec une arrivée au stade. Le profil de l'étape annonce 189 km. Au départ d'Albi, à 174 m d'altitude, le peloton gagne Castres au km 41, avant que la route ne s'élève vers Vialavert, à 676 m, au km 56.\n\nLa partie la plus accidentée du parcours commence alors. Le col du Fauredon, classé en 3e catégorie, culmine à 880 m, avant le passage à Anglès, au km 76. La course franchit ensuite le col de Rieumajou, à 714 m, puis le col de Laouzas, à 789 m au km 97, et rejoint Murat-sur-Vèbre, à 842 m, au km 111. Après le col de la Croix de Mounis, au km 121, la descente mène à Saint-Gervais-sur-Mare.\n\nLe dernier grand obstacle se présente aussitôt : un col de 2e catégorie, à 600 m, au km 136. La route plonge ensuite vers Lamalou-les-Bains et Hérépian, franchit le col de Pétafy, à 350 m, puis traverse Murviel-lès-Béziers et Lignan-sur-Orb, au km 182, avant de rallier le stade de Béziers, au km 189.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.506Z",
+    "facts_hash": "a39d5fe7a55e4469",
+    "usage": {
+     "input_tokens": 5385,
+     "output_tokens": 2440
+    },
+    "cost_usd": 0.03517,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Treize",
+      "Parti",
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 17 juillet 1953, la 14e étape du Tour de France conduit le peloton de Béziers à Nîmes. Le profil de l'étape indique 214 km. Le départ est donné à Béziers, à 44 m d'altitude, et la course traverse d'abord des terres basses, par Valros, Pézenas et Bélarga, jusqu'à Gignac, atteinte au km 49.\n\nLe terrain change ensuite nettement. La route quitte Montpeyroux et s'élève vers Arboras, à 201 m, puis vers le Col du Vent, classé en 3e catégorie au km 66. Le tracé franchit ensuite La Vacquerie, gagne Saint-Maurice-Navacelles, à 588 m, et plonge vers Madières, à 223 m. La remontée mène alors au Col de la Roque, à 559 m, lui aussi classé en 3e catégorie, au km 96, avant la descente par Avèze vers Le Vigan.\n\nLa fin d'étape se déroule sur un terrain plus ondulé. Les coureurs passent à Ganges au km 124, à Saint-Hippolyte-du-Fort, puis à Monoblet, à 314 m, avant de rejoindre Anduze au km 157. Le parcours traverse ensuite Alès, Vézénobres et La Calmette, puis gagne Nîmes, terme de l'étape au km 214, à 39 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.506Z",
+    "facts_hash": "9a796b6308c5ae14",
+    "usage": {
+     "input_tokens": 5179,
+     "output_tokens": 1842
+    },
+    "cost_usd": 0.02878,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Passé"
+     ]
+    ],
+    "lot": true
+   },
+   "15": {
+    "text": "Le 18 juillet 1953, l'étape 15 du Tour de France relie Nîmes à Marseille sur 173 km, selon le profil de l'étape. Le départ est donné à Nîmes, à 39 m d'altitude. La route passe par Bellegarde, au km 16, puis Fourques, au km 27, avant de traverser Arles, à 9 m, puis Raphèle-lès-Arles et Saint-Martin-de-Crau, au km 46.\n\nLe parcours se poursuit par Miramas, au km 65, Saint-Chamas et La Fare-les-Oliviers, puis s'élève progressivement vers Aix-en-Provence, atteinte au km 106 à 177 m. La route gagne ensuite La Pomme, au km 126, à 318 m, puis redescend par La Bouilladisse et La Destrousse jusqu'à Aubagne, au km 141.\n\nLe final se dessine sur les hauteurs : après La Bédoule, à 280 m, les coureurs abordent le Col de la Gineste, classé en 3e catégorie, qui culmine à 327 m au km 162. La descente les conduit par Sainte-Marguerite jusqu'à Marseille, où l'arrivée est jugée au km 173, à 29 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.506Z",
+    "facts_hash": "c818d4df0e65b3f3",
+    "usage": {
+     "input_tokens": 1856,
+     "output_tokens": 1194
+    },
+    "cost_usd": 0.01565,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 19 juillet 1953, l'étape 16 de l'édition 1953 part de Marseille (La Barasse) pour rejoindre Monaco, au stade Louis-II. Le profil de l'étape annonce 236 km. Après un départ à 88 mètres d'altitude, la route traverse Aubagne puis franchit le Col de l'Ange, à 218 mètres au km 15. Elle grimpe ensuite jusqu'au Camp (Le Castellet), à 397 mètres au km 25.\n\nLe parcours redescend par Le Beausset et Ollioules jusqu'à Toulon, à 4 mètres d'altitude au km 51. Il longe ensuite le littoral par Hyères et La Londe-les-Maures, passe le Col de Gratteloup, puis gagne Cogolin, Sainte-Maxime et Fréjus, atteint au km 145. Les coureurs abordent alors le Col de l'Esterel, classé en 3e catégorie, à 314 mètres au km 159.\n\nAprès la descente vers Mandelieu (Les Termes), l'étape enchaîne Cannes, Antibes et Nice, au km 212. La difficulté majeure arrive en fin de parcours : le Col d'Èze, classé en 2e catégorie, culmine à 508 mètres au km 225. Le peloton traverse ensuite Èze et Cap-d'Ail avant l'arrivée au stade Louis-II de Monaco, à 15 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.507Z",
+    "facts_hash": "f8c6d837d131594c",
+    "usage": {
+     "input_tokens": 2237,
+     "output_tokens": 1234
+    },
+    "cost_usd": 0.01682,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 22 juillet 1953, l'étape 18 du Tour de France relie Gap à Briançon. Le profil de l'étape indique 165 km. Le départ est donné à Gap, à 743 m d'altitude. La route passe par La Bâtie-Neuve au km 9 et Chorges au km 16. La course descend ensuite au lieu-dit Grand Pré, à 705 m, puis gagne Ubaye, village noyé depuis par Serre-Ponçon, au km 32.\n\nLa course remonte ensuite la vallée par Le Lauzet-Ubaye et Revel, puis atteint Barcelonnette au km 61, à 1132 m. Le peloton traverse ensuite Jausiers et Saint-Paul-sur-Ubaye, au km 83, avant d'aborder le col de Vars, classé en 1re catégorie et culminant à 2111 m. La descente passe par Sainte-Marie-de-Vars, au km 98, puis Guillestre, avant la Maison du Roy au km 115.\n\nLa route s'élève alors vers le col d'Izoard, lui aussi de 1re catégorie. La montée traverse Arvieux, et le sommet est franchi au km 141, à 2360 m. La route redescend par Cervières, au km 151, et par Sainte-Catherine. L'arrivée est jugée à Briançon, au km 165, à 1321 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.507Z",
+    "facts_hash": "e1cd1958458a546a",
+    "usage": {
+     "input_tokens": 4773,
+     "output_tokens": 1792
+    },
+    "cost_usd": 0.02747,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 23 juillet 1953, l'étape 19 du Tour de France relie Briançon à Lyon sur 227 km, selon le profil de l'étape. Le départ est donné à 1326 m d'altitude. La route remonte aussitôt la vallée par Saint-Chaffrey et Le Monêtier-les-Bains, à 1488 m, avant d'atteindre au km 25 le col du Lautaret, classé en 2e catégorie et culminant à 2058 m.\n\nUne longue descente suit le sommet : La Grave au km 36, le barrage du Chambon, puis Le Bourg-d'Oisans au km 64, à 719 m. Par Livet, Séchilienne et Vizille, le peloton gagne Grenoble au km 113, à 214 m seulement.\n\nLa seconde partie du parcours reste vallonnée. La côte de Moirans, de 3e catégorie, se présente au km 137 à 263 m, puis le col du Blanchet culmine à 580 m au km 155. La route redescend ensuite par Saint-Jean-de-Bournay, Vienne et Saint-Symphorien-d'Ozon jusqu'à l'arrivée à Lyon, à 167 m, au km 227.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.508Z",
+    "facts_hash": "a9c1a0cb0ff00d97",
+    "usage": {
+     "input_tokens": 5752,
+     "output_tokens": 1716
+    },
+    "cost_usd": 0.02867,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 24 juillet 1953, l'étape 20 du Tour de France relie Tassin-la-Demi-Lune à Saint-Étienne, avec une arrivée jugée au stade Geoffroy-Guichard. Le profil de l'étape indique une distance de 70 km. Le départ est donné à 229 mètres d'altitude. La route traverse Saint-Genis-les-Ollières au km 4, puis Craponne au km 6, avant Brindas et Soucieu-en-Jarrest, atteint au km 16 à 365 mètres.\n\nLe parcours gagne ensuite de la hauteur par Mornant, au km 24 à 390 mètres, puis par Saint-Maurice-sur-Dargoire et Saint-Didier-sous-Riverie. À Riverie, au km 37, la course se trouve déjà à 700 mètres. Après Sainte-Catherine, elle franchit L'Aubépin, sur la commune de Larajasse, au km 43 à 829 mètres. Le But d'Arpin marque ensuite le point culminant du profil, à 910 mètres.\n\nSaint-Christo-en-Jarez est traversé au km 51, encore à 850 mètres, puis La Gachet au km 55, à 748 mètres. La route descend ensuite vers Grand Quartier, au km 62 à 534 mètres, puis vers La Talaudière, au km 65 à 484 mètres. L'arrivée est jugée au km 70, au stade Geoffroy-Guichard de Saint-Étienne, à 517 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.508Z",
+    "facts_hash": "1a839924a05aa8b4",
+    "usage": {
+     "input_tokens": 1681,
+     "output_tokens": 1248
+    },
+    "cost_usd": 0.01584,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "21": {
+    "text": "Le 25 juillet 1953, l'étape 21 du Tour de France relie Saint-Étienne à Montluçon, sur 210 km selon le profil de l'étape. Le départ est donné à Saint-Étienne, à 517 m d'altitude. La route descend ensuite vers Andrézieux, au km 14, puis traverse la plaine par Montbrison, au km 32, et Boën-sur-Lignon, au km 49.\n\nLe parcours remonte alors vers les hauteurs. Noirétable, au km 76, se trouve à 722 m, avant le passage par Chabreloche et La Monnerie-le-Montel. La descente par Thiers conduit à Pont-de-Dore, au km 106, à 304 m. Le tracé file ensuite à travers la plaine, par Maringues, au km 124, puis Combronde, au km 148.\n\nLa fin d'étape est plus accidentée. La Côte du Bois des Lapins, classée en 3e catégorie, se franchit au km 158 à 640 m. La route plonge ensuite vers le Pont de Menat, à 350 m, puis remonte vers la Côte de la Faye, elle aussi en 3e catégorie, au km 177 et à 637 m. Après Saint-Éloy-les-Mines, au km 182, et Néris-les-Bains, au km 202, l'arrivée est jugée à Montluçon, au km 210, à 207 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.508Z",
+    "facts_hash": "e3e7194f952b9962",
+    "usage": {
+     "input_tokens": 2310,
+     "output_tokens": 1187
+    },
+    "cost_usd": 0.01649,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "22": {
+    "text": "Le 26 juillet 1953, l'étape 22 du Tour de France relie Montluçon à Paris, avec une arrivée jugée au Parc des Princes. Le parcours traverse le centre de la France en direction de la capitale, au fil d'une longue succession de villes et de villages.\n\nAu départ de Montluçon, la route passe par Saint-Victor et Estivareilles, puis Meaulne et Urçay, avant d'atteindre Saint-Amand-Montrond. Le tracé file ensuite vers Bruère-Allichamps, Levet et Bourges, poursuit par Mehun-sur-Yèvre, Vignoux-sur-Barangeon et Vierzon, puis gagne Salbris, Nouan-le-Fuzelier, Lamotte-Beuvron et La Ferté-Saint-Aubin. Après Olivet et Orléans, le parcours remonte par Cercottes, Chevilly et Artenay, puis rejoint Toury, Angerville et Pussay.\n\nLa dernière partie conduit vers Authon-la-Plaine, Les Granges-le-Roi, Dourdan et Limours, puis par Les Molières, Saint-Rémy-lès-Chevreuse, Châteaufort, Toussus-le-Noble et Buc jusqu'à Versailles. La route descend enfin par Viroflay, Chaville et Sèvres, traverse Boulogne-Billancourt et atteint le Parc des Princes, terme de cette étape. Le profil ne mentionne aucun col ni aucune côte classée sur ce trajet entre Montluçon et Paris.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.509Z",
+    "facts_hash": "a8f235fbed785dc2",
+    "usage": {
+     "input_tokens": 5285,
+     "output_tokens": 1407
+    },
+    "cost_usd": 0.02464,
+    "attempts": 2,
+    "rejets": [
+     [
+      "328",
+      "vingt",
+      "Sologne"
+     ]
+    ],
+    "lot": true
+   }
+  },
+  "1954": {
+   "1": {
+    "text": "Le 8 juillet 1954, l'étape 1 du Tour de France part d'Amsterdam, à 2 mètres d'altitude, et rejoint Brasschaat après 216 km selon le profil de l'étape. La route traverse d'abord Haarlem, au km 18, puis Noordwijkerhout, Noordwijk-Binnen, Katwijk-Binnen et Wassenaar, avant d'atteindre Scheveningen au km 74.\n\nLe parcours entre ensuite dans La Haye, au km 82 et à 3 mètres d'altitude, puis passe par Delft et Rotterdam, au km 107. Après le carrefour sud-Dordrecht, au km 129, la course rejoint Breda, à 4 mètres d'altitude, puis Ginneken et Ulvenhout. Le profil ne mentionne aucun col ni aucune côte : tout le tracé reste au ras des basses terres.\n\nLa dernière partie gagne à peine en altitude. La route passe à Strijbeek, au km 172 et à 17 mètres, puis à Meerle, au km 175 et à 18 mètres. Elle atteint ensuite Hoogstraten, au km 184, à 28 mètres, le point le plus élevé indiqué sur le profil. Les coureurs traversent encore Brecht, au km 196 et à 25 mètres, puis Maria-ter-Heide, au km 207 et à 18 mètres. L'arrivée est jugée à Brasschaat, à 19 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.509Z",
+    "facts_hash": "5a3e2d84bf406944",
+    "usage": {
+     "input_tokens": 1860,
+     "output_tokens": 1332
+    },
+    "cost_usd": 0.01704,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "2": {
+    "text": "Le 9 juillet 1954, l'étape 2 du Tour de France relie Beveren-Waas à Lille, sur 255 km selon le profil de l'étape. Le départ est donné à Beveren-Waas, à 13 m d'altitude. La route file d'abord vers Saint-Nicolas (Sint-Niklaas) au km 9, puis Lokeren, avant d'atteindre Gand au km 42. Le parcours traverse ensuite Eeklo et Maldegem pour rejoindre Bruges au km 87.\n\nDepuis Bruges, la course gagne le littoral. Elle passe à Blankenberge au km 101, à Ostende au km 122, puis à Nieuport (Nieuwpoort) et à La Panne (De Panne), au km 152, à 5 m d'altitude. La frontière franco-belge est franchie au km 159, et le tracé longe encore la mer jusqu'à Dunkerque, au km 175.\n\nLa fin d'étape s'éloigne des terres basses. Après Bergues et Wormhout, la route s'élève jusqu'à Cassel, au km 204, à 155 m d'altitude. Le parcours redescend ensuite par Saint-Sylvestre-Cappel, à 55 m, puis par Bailleul et Armentières. Il traverse enfin Lomme avant l'arrivée à Lille, au km 255, à 28 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.510Z",
+    "facts_hash": "0bbcd30b82d3246e",
+    "usage": {
+     "input_tokens": 2392,
+     "output_tokens": 1239
+    },
+    "cost_usd": 0.01718,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "3": {
+    "text": "Le 10 juillet 1954, l'étape 3 du Tour de France conduit le peloton de Lille à Rouen, sur une distance de 219 km d'après le profil de l'étape. Le départ est donné à Lille, à 31 m d'altitude. La course traverse ensuite Seclin, Carvin puis Lens au km 28, avant Liévin et Souchez. Elle franchit le lieu-dit La Targette, à 100 m, puis atteint Arras au km 47.\n\nLe relief s'élève alors doucement : Beaumetz-lès-Loges à 140 m, puis le lieu-dit L'Arbret à 180 m au km 65. La route redescend ensuite vers Doullens, à 61 m au km 82. Elle remonte à Candas, à 148 m, puis à Vignacourt, à 128 m au km 101. Elle plonge ensuite vers Picquigny, à 17 m, avant de regagner Hornoy, à 166 m au km 137, puis Aumale au km 152.\n\nLa dernière partie de l'étape se déroule sur les hauteurs. Conteville, à 230 m au km 164, est l'un des points les plus élevés du parcours. Les coureurs passent ensuite par Forges-les-Eaux, à 161 m au km 177, puis par Bosc-Bordel, à 229 m au km 188. Après Buchy, Quincampoix et Bois-Guillaume, à 150 m au km 214, la course descend vers l'arrivée à Rouen, à 45 m d'altitude, au km 219.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.510Z",
+    "facts_hash": "90e15b72a59d7696",
+    "usage": {
+     "input_tokens": 2435,
+     "output_tokens": 1159
+    },
+    "cost_usd": 0.01646,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "5": {
+    "text": "Le 12 juillet 1954, l'étape 5 du Tour de France relie Caen à Saint-Brieuc, sur 224 km selon le profil de l'étape. Le départ est donné à Caen, à 8 m d'altitude. La route traverse Bretteville-sur-Odon et Verson, puis s'élève vers Noyers-Bocage, à 123 m au km 16, avant Villers-Bocage au km 24. Plus loin, Saint-Martin-des-Besaces, à 190 m, est le point le plus haut relevé sur le profil.\n\nLe parcours redescend ensuite vers Pont-Farcy, à 49 m au km 58, puis gagne Villedieu-les-Poêles au km 77 et Saint-Pience, à 164 m au km 88. Avranches, au km 99, précède Pontaubault, à 9 m au km 106. La course passe ensuite par Pontorson au km 121, puis par Dol-de-Bretagne.\n\nLa dernière partie de l'étape mène à Dinan, à 75 m au km 166, puis à Jugon-les-Lacs au km 188. Après Lamballe au km 205 et Yffiniac, à 25 m au km 218, les coureurs abordent Langueux, à 101 m au km 220. L'arrivée est jugée à Saint-Brieuc, à 96 m d'altitude, au km 224.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.511Z",
+    "facts_hash": "e04907b54db6a6fa",
+    "usage": {
+     "input_tokens": 1972,
+     "output_tokens": 1235
+    },
+    "cost_usd": 0.0163,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "6": {
+    "text": "Le 13 juillet 1954, l'étape 6 du Tour de France conduit les coureurs de Saint-Brieuc à Brest. Le profil de l'étape annonce 179 km et ne mentionne aucun col ni aucune côte classés. Le parcours enchaîne une longue série de villes traversées, sur un relief modeste mais rarement plat.\n\nLe départ est donné à Saint-Brieuc, à 99 m d'altitude. La route grimpe vers Plérin, au km 3, à 120 m, puis redescend par Pordic jusqu'à Binic, au km 12, à 15 m. Elle atteint ensuite Saint-Quay-Portrieux au km 18, à 12 m, avant de remonter vers Plouha, au km 27, à 103 m. Paimpol, au km 44, ramène le peloton à 15 m. Le peloton traverse ensuite Lézardrieux et Tréguier, puis rejoint Lannion au km 77, à 23 m.\n\nAprès Saint-Michel-en-Grève, au km 87, le tracé remonte à Plestin-les-Grèves, au km 94, à 114 m. Il passe par Lanmeur, puis par Morlaix au km 116, à 61 m. Saint-Thégonnec, au km 129, culmine à 102 m. La route se poursuit par Landivisiau et Landerneau, au km 155, à 21 m. Après la traversée de Guipavas, l'arrivée est jugée à Brest, au km 179, à 34 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.511Z",
+    "facts_hash": "76e1882afb65f8e8",
+    "usage": {
+     "input_tokens": 4773,
+     "output_tokens": 1938
+    },
+    "cost_usd": 0.02893,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "7": {
+    "text": "Le 14 juillet 1954, la septième étape du Tour de France relie Brest à Vannes. Le profil de l'étape annonce 211 km de route. Le départ est donné à Brest, à 34 m d'altitude, et le peloton traverse d'abord Loperhet au km 12, puis Daoulas au km 17, à 50 m.\n\nAprès L'Hôpital-Camfrout et Le Faou, la route s'élève jusqu'à Quimerch, à 169 m, au km 34. Elle redescend ensuite par Pont-de-Buis et Port-Launay vers Châteaulin, à 13 m, au km 49, avant de rejoindre Quimper au km 77, à 8 m d'altitude. Le tracé gagne alors Concarneau, puis Trégunc au km 106, Pont-Aven au km 115 et Riec-sur-Bélon au km 119, avant d'atteindre Quimperlé au km 132.\n\nLa dernière partie de l'étape conduit à Lorient au km 152, à 14 m, puis à Hennebont au km 162. Après Brandérion, à 47 m au km 169, et Landévant au km 176, la course traverse Auray, à 34 m. Elle s'achève à Vannes, à 22 m d'altitude, au km 211.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.512Z",
+    "facts_hash": "ca241367837bdd5e",
+    "usage": {
+     "input_tokens": 4553,
+     "output_tokens": 1496
+    },
+    "cost_usd": 0.02407,
+    "attempts": 2,
+    "rejets": [
+     [
+      "165",
+      "Cinq"
+     ]
+    ],
+    "lot": true
+   },
+   "8": {
+    "text": "Le 15 juillet 1954, l'étape 8 du Tour de France conduit le peloton de Vannes à Angers. Le profil de l'étape annonce 190 km d'un parcours de plaine, sans col ni côte répertoriés, où la route reste constamment proche du niveau de la mer.\n\nAu départ de Vannes, à 22 mètres, la course file vers Theix au km 8, puis Muzillac au km 23, avant de passer par La Roche-Bernard, à 40 mètres. Elle redescend ensuite vers Pontchâteau, à 7 mètres au km 59, puis gagne Campbon, Héric et Nort-sur-Erdre, atteinte au km 105 à 11 mètres seulement. La route remonte doucement par Riaillé, Saint-Mars-la-Jaille et Candé, traversée au km 146 à 43 mètres.\n\nLes derniers kilomètres offrent les seules ondulations notables du jour. Après le lieu-dit Le Saulé-la Veurière, à 78 mètres au km 156, le profil culmine à Brain-sur-Longuenée, à 87 mètres au km 168. Les coureurs passent ensuite La Membrolle-sur-Longuenée et Avrillé, au km 185, avant de plonger vers l'arrivée à Angers, à 20 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.512Z",
+    "facts_hash": "3ef8ad9a74ad17aa",
+    "usage": {
+     "input_tokens": 4556,
+     "output_tokens": 1551
+    },
+    "cost_usd": 0.02462,
+    "attempts": 2,
+    "rejets": [
+     [
+      "dizaines"
+     ]
+    ],
+    "lot": true
+   },
+   "9": {
+    "text": "Le 16 juillet 1954, la neuvième étape du Tour de France conduit le peloton d'Angers à Bordeaux. Le profil de l'étape indique une distance de 343,2 km, une très longue journée de selle qui traverse de nombreuses villes et bourgs entre la ville de départ et celle d'arrivée.\n\nAu sortir d'Angers, la route franchit Les Ponts-de-Cé, à 34 m d'altitude, puis file vers Brissac-Quincé et Doué-la-Fontaine. Après Le Puy-Notre-Dame, le parcours rejoint Thouars, puis Parthenay, et poursuit sa descente vers le sud par Saint-Maixent-l'École et Melle. La caravane passe ensuite à Brioux-sur-Boutonne, Aulnay et Matha.\n\nLa dernière partie de l'étape mène les coureurs à Cognac, puis à Archiac et Baignes-Sainte-Radegonde. Par Chevanceaux, Montlieu-la-Garde et Cavignac, l'itinéraire gagne Saint-André-de-Cubzac et Cubzac-les-Ponts, avant de traverser Carbon-Blanc. L'arrivée est jugée à Bordeaux, terme de cette interminable traversée.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.512Z",
+    "facts_hash": "722bdea4c9d2ed60",
+    "usage": {
+     "input_tokens": 2186,
+     "output_tokens": 1151
+    },
+    "cost_usd": 0.01588,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "10": {
+    "text": "Le 18 juillet 1954, l'étape 10 du Tour de France part de Bordeaux (Talence), à 15 mètres d'altitude, pour rejoindre Bayonne (vélodrome). Le profil de l'étape indique une distance de 202 km. La course traverse d'abord Gradignan, au km 4, puis s'élève doucement jusqu'à Le Barp, à 72 mètres, au km 27.\n\nLa route se poursuit ensuite par Belin et Liposthey avant d'atteindre Labouheyre, au km 73, à 70 mètres d'altitude. Le terrain reste très peu accidenté et le lieu-dit Souquet, au km 102, culmine à 82 mètres. La descente est ensuite progressive : Castets au km 114, Magescq au km 127, puis Saubusse au km 143, à seulement 10 mètres.\n\nLa fin de parcours est plus vallonnée. La course passe à Peyrehorade, à 8 mètres, puis à Bidache, au km 169, et monte ensuite vers Bardos. Le village, à 156 mètres au km 174, constitue le point le plus élevé du profil. La route traverse encore Briscous, au km 187, avant de plonger vers l'arrivée, jugée à Bayonne (vélodrome), à 5 mètres d'altitude, au km 202.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.513Z",
+    "facts_hash": "7ba7efc0579e65d7",
+    "usage": {
+     "input_tokens": 4791,
+     "output_tokens": 1869
+    },
+    "cost_usd": 0.02827,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Situé"
+     ]
+    ],
+    "lot": true
+   },
+   "11": {
+    "text": "Le 19 juillet 1954, l'étape 11 du Tour de France relie Bayonne à Pau sur 241 km, selon le profil de l'étape. Le départ est donné à Bayonne, à 5 m d'altitude. La route passe par Port-de-Lanne et Peyrehorade, puis gagne Orthez au km 64. Les coureurs traversent ensuite Lacq, Artix et Lescar avant de frôler Pau au Hameau, au km 108, à 248 m.\n\nAu lieu de rejoindre directement l'arrivée, le parcours s'en éloigne par Soumoulou et Pontacq pour atteindre Lourdes au km 144, à 416 m, puis Argelès-Gazost au km 157. La route s'élève alors vers Arras-en-Lavedan, à 676 m, puis Aucun, au km 166, à 857 m, et Arrens, au km 169. Elle franchit ensuite le col du Soulor, à 1445 m, et enchaîne avec le col d'Aubisque, point culminant de la journée, au km 187, à 1704 m.\n\nLa longue descente mène à Eaux-Bonnes, au km 199, à 733 m, puis à Laruns et à Bielle, à 455 m. Par Louvie-Juzon, Rébénacq et Gan, l'étape revient enfin vers Pau, où l'arrivée est jugée au km 241, à 210 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.513Z",
+    "facts_hash": "c24bc9b5c7857a66",
+    "usage": {
+     "input_tokens": 5235,
+     "output_tokens": 1700
+    },
+    "cost_usd": 0.02747,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Commence"
+     ]
+    ],
+    "lot": true
+   },
+   "12": {
+    "text": "Le 20 juillet 1954, l'étape 12 du Tour de France part de Pau, à 210 m d'altitude, pour rejoindre Bagnères-de-Luchon. Le profil de l'étape indique 161 km. La première partie du parcours traverse le piémont par Idron, Soumoulou et Pontacq, puis atteint Lourdes au km 37, à 410 m. Les coureurs remontent ensuite la vallée par Agos-Vidalos et Pierrefitte-Nestalas, au km 57.\n\nLa montagne commence à Luz-Saint-Sauveur, au km 68, à 711 m. La route s'élève par Barèges, à 1238 m, jusqu'au col du Tourmalet, classé en 1re catégorie, qui culmine à 2113 m au km 86. Après la descente par Gripp, le peloton retrouve Sainte-Marie-de-Campan, à 845 m, avant d'attaquer le col d'Aspin, en 2e catégorie, franchi à 1489 m au km 116.\n\nLa descente mène à Arreau, à 714 m. La route remonte ensuite par Bordères-Louron et Anéran-Camors vers le col de Peyresourde, classé en 2e catégorie, à 1563 m au km 146. La dernière descente passe par Garin et Cazaux-Larboust et conduit les coureurs à l'arrivée, à Bagnères-de-Luchon, à 628 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.514Z",
+    "facts_hash": "80e998b9b3769fcd",
+    "usage": {
+     "input_tokens": 1933,
+     "output_tokens": 1114
+    },
+    "cost_usd": 0.01501,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "13": {
+    "text": "Le 21 juillet 1954, l'étape 13 du Tour de France part de Bagnères-de-Luchon, à 628 m d'altitude, et rejoint le vélodrome de Toulouse au terme de 203 km selon le profil. Le parcours descend d'abord la vallée par Moustajon puis Cierp-Gaud, au km 14 (485 m). Il traverse ensuite Loures-Barousse et Labroquère avant d'atteindre Montréjeau au km 37, à 470 m.\n\nLa route remonte ensuite vers Pinas, à 603 m. Elle redescend par Monlong, au km 61, et Castelnau-Magnoac, au km 72, à 313 m. Les coureurs passent ensuite par Masseube et Seissan, puis rejoignent Auch au km 114, à 136 m d'altitude.\n\nLa dernière partie du parcours reste à basse altitude. Elle traverse Aubiet, Gimont et L'Isle-Jourdain, au km 158, puis Saint-Lys, au km 173, à 209 m. L'arrivée est jugée au vélodrome de Toulouse, au km 203, à 146 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.514Z",
+    "facts_hash": "6fa56e845af8d188",
+    "usage": {
+     "input_tokens": 5119,
+     "output_tokens": 1549
+    },
+    "cost_usd": 0.02573,
+    "attempts": 2,
+    "rejets": [
+     [
+      "15",
+      "24"
+     ]
+    ],
+    "lot": true
+   },
+   "14": {
+    "text": "Le 22 juillet 1954, la 14e étape du Tour de France relie Toulouse à Millau, sur 225 km selon le profil de l'étape. Le départ est donné à Toulouse, à 200 m d'altitude. Le peloton traverse ensuite Fonsegrives, Vallesvilles et Saussens, puis atteint Puylaurens au km 48 avant de rejoindre Soual et Castres.\n\nLe relief se durcit avec le col de la Fontasse, classé en 2e catégorie, franchi au km 85 à 676 m. Après Brassac, le col de la Bassine, de 3e catégorie, culmine à 885 m au km 108. La route mène ensuite à Lacaune puis au col de Sié, à 995 m au km 121.\n\nLe parcours redescend vers Belmont-sur-Rance, Vabres-l'Abbaye et Saint-Affrique, atteint au km 165. La côte de Tiergues, de 3e catégorie, s'élève à 594 m. Après Saint-Rome-de-Tarn et Montjaux, le col de Montjaux, en 2e catégorie, est franchi à 1030 m au km 193. Le col de Falguières, à 1040 m au km 199, est le point le plus haut de l'étape. La descente passe par Saint-Beauzély et Saint-Germain avant l'arrivée à Millau, au km 225, à 379 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.515Z",
+    "facts_hash": "21051088c77a5756",
+    "usage": {
+     "input_tokens": 2082,
+     "output_tokens": 1532
+    },
+    "cost_usd": 0.01948,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "15": {
+    "text": "Le 23 juillet 1954, l'étape 15 du Tour de France conduit les coureurs de Millau au Puy, sur une distance de 197 km selon le profil de l'étape. Le départ est donné à Millau, à 379 m d'altitude. La route passe d'abord par Aguessac et Rivière-sur-Tarn, puis atteint La Malène au km 42 et Sainte-Enimie au km 55, à 470 m.\n\nLa première vraie difficulté survient aussitôt : la côte du Causse de Sauveterre, classée en 2e catégorie, culmine à 1020 m au km 64. Le peloton redescend ensuite vers Balsièges et traverse Mende au km 83, avant de franchir le Col de la Tourette, à 835 m, au km 92. Après Laubert vient le Col de la Pierre Plantée, en 3e catégorie, point le plus élevé de la journée à 1264 m au km 106.\n\nLa course plonge alors sur Langogne, au km 133, puis attaque la Montée de Pradelles, également en 3e catégorie, qui atteint 1157 m au km 141. Par Saint-Paul-de-Tartas, Le Monastier-sur-Gazeille et Brives-Charensac, l'étape s'achève au Puy, à 610 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.515Z",
+    "facts_hash": "6888e923790e3cbe",
+    "usage": {
+     "input_tokens": 2165,
+     "output_tokens": 1207
+    },
+    "cost_usd": 0.0164,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "16": {
+    "text": "Le 24 juillet 1954, la 16e étape du Tour de France mène de Le Puy à Lyon, sur 194 km selon le profil de l'étape. Le départ est donné à 610 m d'altitude. Après Brives-Charensac et Blavozy, la route grimpe vers Saint-Hostien puis vers le col du Pertuis, classé en 3e catégorie, franchi au km 17 à 1026 m.\n\nLa course gagne ensuite Yssingeaux au km 25, puis Sainte-Sigolène et Monistrol-sur-Loire, à 602 m au km 54. Elle remonte vers Saint-Didier-en-Velay, à 855 m, avant de redescendre sur Firminy, à 473 m au km 79. Par Le Chambon-Feugerolles, La Ricamarie et le col de la Croix de l'Orme, elle atteint Saint-Étienne au km 89. La principale difficulté se présente ensuite : après Planfoy, à 977 m, le col de la République, classé en 2e catégorie, culmine à 1145 m au km 104.\n\nLa longue descente conduit à Bourg-Argental, à 534 m, puis par Peaugres jusqu'à Serrières, à 139 m au km 141. Le final, plus plat, traverse Le Péage-de-Roussillon, Vienne au km 167 et Feyzin au km 184, avant l'arrivée à Lyon, à 169 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.516Z",
+    "facts_hash": "c5ff6f60b5e2cd78",
+    "usage": {
+     "input_tokens": 6069,
+     "output_tokens": 1771
+    },
+    "cost_usd": 0.02985,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vient"
+     ]
+    ],
+    "lot": true
+   },
+   "17": {
+    "text": "Le 26 juillet 1954, l'étape 17 du Tour de France relie Lyon à Grenoble. Le profil de l'étape annonce 182 km. Au départ de Lyon, à 223 m d'altitude, les coureurs traversent Heyrieux au km 14, puis Saint-Jean-de-Bournay au km 34, à 369 m. La route ondule ensuite jusqu'à La Côte-Saint-André, au km 53, avant d'aborder les premières difficultés : le col de Toutes Aures, à 633 m, puis le col du Cognet, franchi au km 72 à 525 m.\n\nAprès la descente sur Saint-Marcellin, au km 87, et le passage à Saint-Gervais au km 103, à 220 m, se dresse le col de Romeyère. Le sommet de ce col de 2e catégorie, à 1074 m, est atteint au km 115. La course rejoint ensuite La Balme-de-Rencurel au km 123, puis Villard-de-Lans au km 135, à 1043 m.\n\nLe tracé passe par Lans-en-Vercors et s'élève jusqu'à Saint-Nizier-du-Moucherotte, au km 152, à 1180 m. La route plonge alors vers Seyssins, au km 165, puis Le Pont-de-Claix au km 171 et Eybens, avant l'arrivée à Grenoble, au km 182, à 214 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.516Z",
+    "facts_hash": "5e9748985b26fe08",
+    "usage": {
+     "input_tokens": 6141,
+     "output_tokens": 2462
+    },
+    "cost_usd": 0.0369,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Partis",
+      "Classé",
+      "Commence"
+     ]
+    ],
+    "lot": true
+   },
+   "18": {
+    "text": "Le 27 juillet 1954, l'étape 18 du Tour de France relie Grenoble à Briançon. Le profil de l'étape annonce 216 km. Le peloton quitte Grenoble, à 214 m d'altitude, et passe par Le Pont-de-Claix et Vizille. Il aborde ensuite la Côte de Laffrey, classée en 2e catégorie, dont le sommet, à 910 m, est franchi au km 21.\n\nLa route traverse ensuite La Mure, au km 35, puis Corps, au km 61, à 937 m. Au km 93 se dresse le Col Bayard, de 3e catégorie, qui culmine à 1245 m, avant la descente vers Gap. Le parcours enchaîne alors Chorges, Embrun et Guillestre, atteinte au km 161 à 1000 m.\n\nLa grande difficulté arrive en fin d'étape avec le Col de l'Izoard, classé en 1re catégorie. Après Arvieux, au km 182, et Brunissard, la route traverse la Casse Déserte, à 2235 m, puis atteint le sommet, à 2360 m, au km 192. La descente passe par Cervières, au km 202, puis par Sainte-Catherine. L'arrivée est jugée à Briançon, au km 216, à 1321 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.517Z",
+    "facts_hash": "2a7bab7c44bcde43",
+    "usage": {
+     "input_tokens": 2520,
+     "output_tokens": 1526
+    },
+    "cost_usd": 0.0203,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "19": {
+    "text": "Le 28 juillet 1954, la 19e étape du Tour de France relie Briançon à Aix-les-Bains. Le profil de l'étape indique 221 km. Le départ est donné à Briançon, à 1321 m d'altitude, et la route traverse Saint-Chaffrey et La Salle-les-Alpes avant Le Monêtier-les-Bains, à 1495 m. Le col du Lautaret est atteint au km 25, à 2058 m, puis le col du Galibier au km 32. Ce col de 1re catégorie culmine à 2556 m.\n\nLa course redescend ensuite vers Valloire, à 1430 m, franchit le col du Télégraphe au km 54, à 1570 m, et rejoint Saint-Michel-de-Maurienne au km 66, à 712 m. Elle passe ensuite par Saint-Jean-de-Maurienne, Épierre et Aiguebelle, à 323 m, puis par Cruet. Elle s'élève alors au col du Marocaz, un col de 2e catégorie, au km 143, à 960 m.\n\nLe col des Prés, de 3e catégorie, se présente au km 161, à 1142 m, avant Aillon-le-Jeune. Après Le Noyer vient le col de Plainpalais, lui aussi de 3e catégorie, au km 188, à 1172 m. La route descend par Les Déserts et Saint-Jean-d'Arvey vers Chambéry, au km 206. L'arrivée est jugée à Aix-les-Bains, à 260 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.517Z",
+    "facts_hash": "6bfa7b93704f4ea9",
+    "usage": {
+     "input_tokens": 5607,
+     "output_tokens": 1820
+    },
+    "cost_usd": 0.02942,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Classé"
+     ]
+    ],
+    "lot": true
+   },
+   "20": {
+    "text": "Le 29 juillet 1954, l'étape 20 du Tour de France conduit le peloton d'Aix-les-Bains à Besançon, sur un parcours de 243 km d'après le profil de l'étape. Les premiers kilomètres traversent La Biolle, Albens puis Rumilly, avant Frangy au km 41, à 323 m d'altitude. La route gagne ensuite Bellegarde-sur-Valserine au km 57, passe au pied de Fort l'Écluse, à 433 m, puis rejoint Saint-Genis-Pouilly et Gex, à 605 m, au km 96.\n\nC'est alors que commence la grande difficulté du jour : le col de la Faucille, classé en 2e catégorie, culmine à 1323 m au km 108. Les coureurs restent en altitude jusqu'aux Rousses, à 1140 m, puis plongent vers Morez, à 765 m. Après Morbier se dresse le col de la Savine, à 990 m, classé en 3e catégorie, avant Saint-Laurent-en-Grandvaux et la descente vers Champagnole, à 538 m au km 168.\n\nLa dernière partie passe par Vers-en-Montagne et Pont-d'Héry, puis bascule sur Salins-les-Bains, à 335 m. Par Quingey, Byans-sur-Doubs et Torpes, puis Grandfontaine et Franois, la course atteint enfin Besançon au km 243.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.518Z",
+    "facts_hash": "3690087cfff4e2de",
+    "usage": {
+     "input_tokens": 2584,
+     "output_tokens": 1174
+    },
+    "cost_usd": 0.01691,
+    "attempts": 1,
+    "rejets": [],
+    "lot": true
+   },
+   "22": {
+    "text": "Le 31 juillet 1954, l'étape 22 du Tour de France 1954 relie Nancy à Troyes, sur 216 km selon le profil de l'étape. Le tracé ne présente aucun col ni aucune côte répertoriés : c'est une longue route de plaine et de plateaux, ponctuée de nombreuses localités.\n\nAu départ de Nancy, le peloton rejoint Neuves-Maisons au km 8, à 222 m d'altitude, puis Allain au km 27, à 289 m. Il traverse Neufchâteau au km 56, à 289 m, avant de s'élever vers Prez-sous-Lafauche, au km 74, à 348 m, l'un des points les plus hauts du parcours. Andelot est franchi au km 89, à 264 m, puis Darmannes au km 101, à 343 m, avant le passage à Chaumont au km 112, à 314 m.\n\nLa seconde partie de l'étape mène à Lignol-le-Château au km 146, à 274 m. La route descend ensuite vers Bar-sur-Aube, atteinte au km 154, à 165 m. Le peloton gagne alors Brienne-le-Château au km 178, à 126 m, puis Lesmont au km 188 et Piney au km 197. Après le lieu-dit La Belle-Épine, au km 206, la course traverse Creney-près-Troyes et Pont-Sainte-Marie, avant l'arrivée à Troyes, au km 216, à 113 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.519Z",
+    "facts_hash": "223519ad00debd72",
+    "usage": {
+     "input_tokens": 6249,
+     "output_tokens": 2134
+    },
+    "cost_usd": 0.03384,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Deux",
+      "Viennent"
+     ]
+    ],
+    "lot": true
+   },
+   "23": {
+    "text": "Le 1er août 1954, la 23e étape du Tour de France relie Troyes à Paris (Parc des Princes). Le profil de l'étape indique 180 km. Le départ est donné à Troyes, à 113 m d'altitude. Les coureurs traversent Fontaine-les-Grès, au km 15, à 101 m, puis Romilly-sur-Seine, au km 35, à 75 m. Ils passent ensuite par Pont-sur-Seine et rejoignent Nogent-sur-Seine au km 53, à 65 m.\n\nAprès Sourdun et Provins, située à 92 m, la route atteint Vulaines-lès-Provins, imprimée « VULAINES-en-BRIE » sur le profil, au km 76, à 144 m. Maison-Rouge suit au km 81, à 145 m. Le parcours passe ensuite à Nangis, au km 92, à 130 m, puis par La Chapelle-Gauthier avant d'atteindre Melun, au km 118, à 54 m. Corbeil est franchie au km 136, à 38 m.\n\nLe tracé se poursuit par Sainte-Geneviève-des-Bois, au km 147, à 90 m, puis par Longjumeau et Champlan, au km 158, à 90 m. Après Igny et Bièvres, les coureurs passent au Petit-Clamart, au km 169, à 165 m, puis à Sèvres, au km 178, à 38 m. L'arrivée est jugée au Parc des Princes, au km 180, à 35 m d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.519Z",
+    "facts_hash": "1a390c769f5ebd45",
+    "usage": {
+     "input_tokens": 5850,
+     "output_tokens": 1944
+    },
+    "cost_usd": 0.03114,
+    "attempts": 2,
+    "rejets": [
+     [
+      "L'approche"
+     ]
+    ],
+    "lot": true
+   },
+   "21a": {
+    "text": "Le 30 juillet 1954, la demi-étape 21a du Tour de France relie Besançon à Épinal, sur 134 km selon le profil de l'étape. Le départ est donné à Besançon, à 260 mètres d'altitude. La course passe aussitôt par École-Valentin, au km 3, puis par Voray-sur-l'Ognon, au km 11, à 221 mètres.\n\nLa route gagne ensuite Rioz au km 21, puis s'élève jusqu'à Vellefaux, au km 36, à 346 mètres, avant de redescendre sur Vesoul, au km 45, à 220 mètres. Le peloton traverse Luxeuil-les-Bains au km 74, à 306 mètres, puis Fougerolles au km 83.\n\nLe terrain devient ensuite plus accidenté. Après Le Val-d'Ajol, au km 91 et à 525 mètres, puis le lieu-dit Faymont, au km 95 et à 383 mètres, les coureurs abordent le col du Peutet, classé en 3e catégorie et culminant à 640 mètres. La route redescend ensuite vers Remiremont, au km 107, à 400 mètres. La fin de parcours passe par Arches, au km 122, avant l'arrivée à Épinal, au km 134, à 340 mètres d'altitude.",
+    "model": "claude-opus-5-5",
+    "generated_at": "2026-12-26T06:30:57.518Z",
+    "facts_hash": "13e35586ed0f7773",
+    "usage": {
+     "input_tokens": 4793,
+     "output_tokens": 1581
+    },
+    "cost_usd": 0.0254,
+    "attempts": 2,
+    "rejets": [
+     [
+      "Vosges"
+     ]
+    ],
+    "lot": true
+   }
+  },
   "1978": {
    "2": {
     "text": "Le 1er juillet 1978, l'étape 2 du Tour de France part de Bruxelles, à 55 m d'altitude, pour rejoindre Saint-Amand-les-Eaux au terme d'un parcours de 199 km selon le profil. Les premiers kilomètres conduisent le peloton à Groenendaal, au km 6, puis par Genval et Lasne jusqu'à Genappe, à 125 m au km 27,5. Après Nivelles au km 39, la route ondule vers Croiseau, à 136 m, puis Henripont, à 160 m au km 51,5, avant de traverser Soignies et Ath.\n\nAu-delà de Flobecq, au km 103, le terrain s'anime. Le Carrefour Houppeberg, à 145 m, puis Louise-Marie, à 150 m au km 115, précèdent la descente sur Ronse, au km 120,5. Le Mont de la Croix, côte de 4e catégorie, se dresse ensuite et culmine à 110 m au km 123. Après un passage par Berchem, à 30 m, le Mont de l'Enclus, également classé en 4e catégorie, remonte à 110 m.\n\nLa fin d'étape traverse Anseroeul, au km 141,5, puis Tournai, à 20 m au km 159,5. Par Lesdain, Laplaigne et Bruille-Saint-Amand, au km 189,5, la course atteint Saint-Amand-les-Eaux, à 35 m, au km 199.",
