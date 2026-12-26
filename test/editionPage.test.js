@@ -120,3 +120,93 @@ test('EF.dec : arrondi exact (1,005 → 1,01) ; coordonnées gardées à 6 déci
   assert.match(src, /EF\.dec\(z\.lat, 6\)/);
   assert.match(src, /EF\.dec\(z\.lon, 6\)/);
 });
+
+// Story 46.3 (issue #917) : la page d'édition s'ouvre sur l'édition — dates,
+// vainqueurs d'étape, éditions voisines — avant la matière de curation.
+test('#917 dates : lues dans la chaîne ISO, jamais par Date', () => {
+  assert.strictEqual(E.dateText('2004-07-04'), '4 juillet');
+  assert.strictEqual(E.dateText('1978-07-01', true), '1er juillet 1978');
+  assert.strictEqual(E.dateText('2004-13-04'), '');
+  assert.strictEqual(E.dateText('4 July'), '');
+  assert.strictEqual(E.dateText(null), '');
+  assert.strictEqual(E.datesText([{ date: '2004-07-25' }, { date: '2004-07-04' }, {}]), 'du 4 au 25 juillet 2004');
+  assert.strictEqual(E.datesText([{ date: '1978-06-29' }, { date: '1978-07-23' }]), 'du 29 juin au 23 juillet 1978');
+  assert.strictEqual(E.datesText([{ date: '1978-06-29' }]), 'le 29 juin 1978');
+  assert.strictEqual(E.datesText([{}, { date: 'x' }]), '');
+});
+
+test('#917 vainqueur d’étape : échappé, équipe, arrivée partagée, victoire retirée dite', () => {
+  assert.strictEqual(E.vainqueurHtml(null), '—');
+  assert.strictEqual(E.vainqueurHtml({ coureurs: [] }), '—');
+  assert.strictEqual(E.vainqueurHtml({ coureurs: [{ nom: '<b>X</b>', pays: 'FRA' }] }), '&lt;b&gt;X&lt;/b&gt; <abbr class="pays">FRA</abbr>');
+  assert.match(E.vainqueurHtml({ coureurs: [{ nom: 'A', pays: 'BEL' }, { nom: 'B', pays: 'NED' }] }), /^A .*BEL.* et B .*NED/);
+  assert.doesNotMatch(E.vainqueurHtml({ coureurs: [{ nom: 'A', pays: '"><i>' }] }), /<i>/);
+  assert.match(E.vainqueurHtml({ equipe: 'TI–Raleigh' }), /^TI–Raleigh .*par équipes/);
+  const r = E.vainqueurHtml({ coureurs: [{ nom: 'Lance Armstrong', pays: 'USA' }], retiree: true });
+  assert.match(r, /<s>Lance Armstrong/);
+  assert.match(r, /victoire retirée depuis/);
+});
+
+test('#917 résumé : dates des étapes transcrites, vainqueur du palmarès, place vacante dite', () => {
+  const stages = [{ date: '2004-07-04' }, { date: '2004-07-25' }];
+  const coureur = { lignes: [{ cle: 'deuxieme', coureur: { nom: 'Autre' } }, { cle: 'vainqueur', coureur: { nom: 'Gino Bartali' } }] };
+  assert.strictEqual(E.resumeText({ stages, palmares: coureur }),
+    'Étapes transcrites courues du 4 au 25 juillet 2004 · 2 étapes transcrites village par village · vainqueur : Gino Bartali.');
+  assert.match(E.resumeText({ stages, palmares: { lignes: [{ cle: 'vainqueur', vacant: true }] } }), /victoire finale déclarée vacante\.$/);
+  // Sans date ni palmarès : rien d'inventé.
+  assert.strictEqual(E.resumeText({ stages: [{}], palmares: null }), '1 étape transcrite village par village.');
+});
+
+test('#917 éditions voisines et source : liens construits d’entiers et d’une URL vérifiée', () => {
+  assert.strictEqual(E.voisinesHtml({ precedente: 1977, suivante: 1979 }),
+    '<a href="edition.html?annee=1977" rel="prev">← 1977</a> <a href="edition.html?annee=1979" rel="next">1979 →</a>');
+  assert.strictEqual(E.voisinesHtml({ precedente: null, suivante: 1952 }), '<a href="edition.html?annee=1952" rel="next">1952 →</a>');
+  assert.strictEqual(E.voisinesHtml({ precedente: '"><script>', suivante: null }), '');
+  assert.match(E.sourceEtapesHtml('https://en.wikipedia.org/wiki/1978_Tour_de_France'), /Wikipédia \(en\)<\/a>, CC BY-SA/);
+  assert.strictEqual(E.sourceEtapesHtml('https://evil.example/wiki/1978_Tour_de_France'), '');
+  assert.strictEqual(E.sourceEtapesHtml('javascript:alert(1)'), '');
+  assert.strictEqual(E.sourceEtapesHtml(undefined), '');
+});
+
+test('#917 données : vainqueur lu d’une cellule Wikipédia, rien quand elle n’est pas sûre', () => {
+  const { vainqueurEtape, editionPage } = require('../pipeline/editionPages');
+  assert.deepStrictEqual(vainqueurEtape('Jan Raas (NED)'), { coureurs: [{ nom: 'Jan Raas', pays: 'NED' }] });
+  assert.deepStrictEqual(vainqueurEtape('A B (FRA) C D (BEL)'), { coureurs: [{ nom: 'A B', pays: 'FRA' }, { nom: 'C D', pays: 'BEL' }] });
+  assert.deepStrictEqual(vainqueurEtape('TI–Raleigh–McGregor'), { equipe: 'TI–Raleigh–McGregor' });
+  assert.deepStrictEqual(vainqueurEtape('Lance Armstrong (USA)', 'Lance Armstrong'), { coureurs: [{ nom: 'Lance Armstrong', pays: 'USA' }], retiree: true });
+  // Relecture adverse : la cellule nomme le reclassé — pas de mention ;
+  // cellule vide : le déchu est dit ; étape annulée : rien.
+  assert.deepStrictEqual(vainqueurEtape('Carlos Sastre (ESP)', 'Floyd Landis'), { coureurs: [{ nom: 'Carlos Sastre', pays: 'ESP' }] });
+  assert.deepStrictEqual(vainqueurEtape('no winner', 'Joaquim Agostinho'), { coureurs: [{ nom: 'Joaquim Agostinho' }], retiree: true });
+  assert.strictEqual(vainqueurEtape('Cancelled', 'X'), null);
+  assert.deepStrictEqual(vainqueurEtape('Team Jumbo–Visma (NED)'), { equipe: 'Team Jumbo–Visma' });
+  for (const vide of ['', '—', 'no winner', 'Cancelled', null, 'X (USA) puis du texte', 'Nom (texte libre)']) assert.strictEqual(vainqueurEtape(vide), null, String(vide));
+  // Données réelles : étape annulée sans vainqueur, victoire retirée dite,
+  // voisines et source présentes, date ISO.
+  const p78 = editionPage(1978);
+  assert.strictEqual(p78.precedente, 1977);
+  assert.strictEqual(p78.suivante, 1979);
+  assert.strictEqual(p78.source_etapes, 'https://en.wikipedia.org/wiki/1978_Tour_de_France');
+  assert.ok(p78.stages.every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.date)), 'chaque étape transcrite de 1978 est datée');
+  assert.strictEqual(p78.stages.find((s) => s.key === '12a').vainqueur, undefined);
+  assert.deepStrictEqual(p78.stages.find((s) => s.key === '4').vainqueur, { equipe: 'TI–Raleigh–McGregor' });
+  assert.strictEqual(editionPage(2004).stages.find((s) => s.key === '13').vainqueur.retiree, true);
+  // Les sept reclassés que la première version barrait à tort.
+  for (const [y, k, nom] of [[2006, '17', 'Carlos Sastre'], [2007, '13', 'Cadel Evans'], [2008, '4', 'Kim Kirchen'], [2008, '6', 'Alejandro Valverde'], [2008, '9', 'Vladimir Efimkin'], [2008, '10', 'Juan José Cobo'], [2009, '16', 'Sandy Casar']]) {
+    assert.deepStrictEqual(editionPage(y).stages.find((s) => s.key === k).vainqueur.coureurs.map((c) => c.nom), [nom], `${y}/${k}`);
+    assert.strictEqual(editionPage(y).stages.find((s) => s.key === k).vainqueur.retiree, undefined, `${y}/${k} n'est pas une victoire retirée`);
+  }
+  assert.deepStrictEqual(editionPage(1977).stages.find((s) => s.key === '18').vainqueur, { coureurs: [{ nom: 'Joaquim Agostinho' }], retiree: true });
+  assert.deepStrictEqual(editionPage(2019).stages.find((s) => s.key === '2').vainqueur, { equipe: 'Team Jumbo–Visma' });
+});
+
+test('#917 page : l’édition avant la curation, écart toujours dans le tableau des étapes', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '../frontend/edition.html'), 'utf8');
+  const ordre = ['id="edition-titre"', 'id="edition-map"', 'id="edition-palmares"', 'id="edition-stages"', 'id="stage-detail"', 'id="edition-qualite"', 'id="edition-comparaison"'].map((x) => html.indexOf(x));
+  assert.ok(ordre.every((i) => i > 0), 'tous les blocs présents');
+  assert.deepStrictEqual([...ordre].sort((a, b) => a - b), ordre, 'ordre de lecture');
+  const tete = html.slice(html.indexOf('id="edition-stages"'), html.indexOf('</thead>', html.indexOf('id="edition-stages"')));
+  assert.match(tete, /Vainqueur/);
+  assert.match(tete, /Écart/, 'règle 12 : l’écart reste visible sans rien déplier');
+  assert.match(html, /Ce n'est pas le\s+tracé de la route/);
+});

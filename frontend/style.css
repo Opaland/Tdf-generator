@@ -395,18 +395,19 @@ table.stats.aligne .txt { text-align: left; }
    de 333 px), et les points de passage, deviennent une pile de blocs : chaque valeur avec son intitulé
    (data-label, posé par EF.labelCells), comme le comparateur. */
 @media (max-width: 640px) {
-  #edition-stages thead, #stage-points thead { display: none; }
+  #edition-stages thead, #edition-controle-table thead, #stage-points thead { display: none; }
   /* tour.html : les en-têtes portent le tri — gardés, en pastilles
      (relecture adverse : le tri disparaissait sur téléphone). */
   #tour-stages thead, #tour-stages thead tr { display: flex; flex-wrap: wrap; gap: 6px; }
   #tour-stages thead th { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 1px solid var(--bord); border-radius: var(--radius-md); text-align: left !important; }
   #edition-stages, #edition-stages :is(tbody, tfoot, tr, td),
+  #edition-controle-table, #edition-controle-table :is(tbody, tr, td),
   #tour-stages, #tour-stages :is(tbody, tfoot, tr, td),
   #stage-points, #stage-points :is(tbody, tr, td) { display: block; width: 100%; }
-  #edition-stages tr, #tour-stages tr, #stage-points tr { border: 1px solid var(--bord); border-radius: var(--radius-md); margin: 10px 0; padding: var(--space-2) 10px; }
-  #edition-stages td, #tour-stages td, #stage-points td { border: none; padding: 3px 0; text-align: left !important; }
-  #edition-stages td:empty, #tour-stages td:empty, #stage-points td:empty { display: none; }
-  #edition-stages td[data-label]::before, #tour-stages td[data-label]::before, #stage-points td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
+  #edition-stages tr, #edition-controle-table tr, #tour-stages tr, #stage-points tr { border: 1px solid var(--bord); border-radius: var(--radius-md); margin: 10px 0; padding: var(--space-2) 10px; }
+  #edition-stages td, #edition-controle-table td, #tour-stages td, #stage-points td { border: none; padding: 3px 0; text-align: left !important; }
+  #edition-stages td:empty, #edition-controle-table td:empty, #tour-stages td:empty, #stage-points td:empty { display: none; }
+  #edition-stages td[data-label]::before, #edition-controle-table td[data-label]::before, #tour-stages td[data-label]::before, #stage-points td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
 }
 /* Comparateur (#cmp-table) : sur mobile, une vraie table à 3 colonnes (Métrique,
    Étape A, Étape B) fait sortir la colonne Étape B de l'écran — la moitié de la
@@ -637,3 +638,10 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .dep-cle.cran-3, .dep-carte .cran-3 { background: var(--jaune); fill: var(--jaune); }
 .dep-cle.cran-4, .dep-carte .cran-4 { background: color-mix(in srgb, var(--jaune) 60%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 60%, var(--texte)); }
 .dep-cle.cran-5, .dep-carte .cran-5 { background: color-mix(in srgb, var(--jaune) 25%, var(--texte)); fill: color-mix(in srgb, var(--jaune) 25%, var(--texte)); }
+
+/* Page d'édition (issue #917) : résumé sous le titre, éditions voisines. */
+.edition-resume { font-size: 1.05rem; margin: 4px 0 8px; }
+.edition-voisines { display: flex; gap: 16px; margin: 0 0 12px; }
+.edition-voisines a { display: inline-flex; align-items: center; min-height: 44px; }
+abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
+#edition-qualite > details > summary, #stage-note-bloc > summary { cursor: pointer; padding: 11px 0; font-weight: 600; }

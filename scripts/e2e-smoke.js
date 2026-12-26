@@ -182,7 +182,7 @@ async function main() {
           decimales: (document.body.innerText.match(/\d[,.]\d{3,}/g) || []).slice(0, 3),
           petits: [...document.querySelectorAll('.row-toggle')].map((b) => b.getBoundingClientRect())
             .filter((r) => r.width > 0 && (r.width < 23.5 || r.height < 23.5)).length,
-          larges: [...document.querySelectorAll('#edition-stages, #tour-stages, #stage-points')]
+          larges: [...document.querySelectorAll('#edition-stages, #edition-controle-table, #tour-stages, #stage-points')]
             .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
           // Issue #703 : texte des profils ≥ 11 px rendus, étiquettes sans chevauchement.
           svgPetit: [...document.querySelectorAll('#profile-box svg, #climbs svg, #overlay-box svg, svg.graph-annees')].flatMap((svg) => {

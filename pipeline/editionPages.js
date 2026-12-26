@@ -12,6 +12,7 @@ const fs = require('fs');
 const { liensEdition } = require('./editionLinks');
 const { palmaresEdition } = require('./palmares');
 const path = require('path');
+const { townsStageFor } = require('./placeSearch');
 
 const DATA_FILE = path.join(__dirname, 'data', 'stage_itineraries.json');
 const YEAR_RE = /^\d{4}$/;
@@ -115,6 +116,64 @@ function routeCheck(rc) {
   };
 }
 
+// Dates et vainqueurs d'étape (issue #917) : stage_towns.json, lu dans la
+// page Wikipédia (en) de chaque édition (CC BY-SA, #688) ; victoires
+// retirées : victoires_pays.json (Wikidata, CC0, story 44.4).
+let etapesWikipedia = null;
+function sourcesEtapes() {
+  if (!etapesWikipedia) {
+    const lire = (f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'data', f), 'utf8')); } catch { return {}; } };
+    // Clé « année/étape » → nom du coureur déchu : l'année et l'étape ne
+    // suffisent pas, la cellule de Wikipédia nomme parfois déjà le coureur
+    // reclassé (relecture adverse : Sastre, Evans, Kirchen… étaient barrés).
+    const retirees = new Map((lire('victoires_pays.json').exclues || [])
+      .filter((x) => x && x.motif === 'dechue' && x.coureur && typeof x.coureur.nom === 'string' && x.coureur.nom)
+      .map((x) => [`${x.annee}/${String(x.etape) === 'prologue' ? '0' : String(x.etape).replace(/^étape\s+/, '')}`, x.coureur.nom]));
+    etapesWikipedia = { towns: lire('stage_towns.json').editions || {}, retirees };
+  }
+  return etapesWikipedia;
+}
+
+/** Vainqueur d'une étape d'après la cellule de Wikipédia : `{ coureurs:
+ * [{ nom, pays }] }` pour un ou plusieurs « Nom (PAYS) » (arrivée
+ * partagée), `{ equipe }` pour un nom sans pays (contre-la-montre par
+ * équipes), null pour une cellule vide, « — », « no winner » ou une étape
+ * annulée. `dechu` : nom du coureur dont Wikidata déclare la victoire
+ * retirée. `retiree: true` seulement quand la cellule le nomme ; si elle
+ * nomme un autre coureur (le reclassé), celui-ci est rendu sans mention ;
+ * si elle est vide, le coureur déchu est rendu, victoire retirée — elle
+ * est dite, pas effacée. */
+function vainqueurEtape(cellule, dechu = null) {
+  const v = typeof cellule === 'string' ? cellule.trim() : '';
+  const fold = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  if (!v || !/\p{L}/u.test(v) || /^(no winner|none|cancel|annul)/i.test(v)) {
+    return dechu && !/^(cancel|annul)/i.test(v) ? { coureurs: [{ nom: dechu }], retiree: true } : null;
+  }
+  const coureurs = [...v.matchAll(/([^()]+?)\s*\(([A-Z]{3})\)/g)].map((m) => ({ nom: m[1].trim(), pays: m[2] }));
+  if (coureurs.length) {
+    // Tout le texte doit être fait de « Nom (PAYS) » : sinon, rien.
+    if (coureurs.map((c) => `${c.nom} (${c.pays})`).join(' ') !== v.replace(/\s+/g, ' ')) return null;
+    // « Team Jumbo–Visma (NED) » (2019/2) : une équipe suivie de son pays,
+    // pas un coureur — nom en « Team … » ou à tiret demi-cadratin.
+    if (coureurs.length === 1 && /^Team\s|–/.test(coureurs[0].nom)) return { equipe: coureurs[0].nom };
+    return dechu && coureurs.some((c) => fold(c.nom) === fold(dechu)) ? { coureurs, retiree: true } : { coureurs };
+  }
+  return /[()]/.test(v) ? null : { equipe: v };
+}
+
+/** Date ISO et vainqueur d'une étape transcrite, ou {} sans correspondance
+ * sûre dans stage_towns.json. */
+function etapeWikipedia(year, key) {
+  const { towns, retirees } = sourcesEtapes();
+  const st = townsStageFor((towns[String(year)] || {}).stages, key);
+  if (!st) return {};
+  const out = {};
+  if (/^\d{4}-\d{2}-\d{2}$/.test(st.date || '')) out.date = st.date;
+  const v = vainqueurEtape(st.winner, retirees.get(`${year}/${String(key).toLowerCase()}`) || null);
+  if (v) out.vainqueur = v;
+  return out;
+}
+
 function stage(key, s, ids = null, year = null) {
   const towns = s.towns || [];
   const first = towns[0];
@@ -135,6 +194,7 @@ function stage(key, s, ids = null, year = null) {
   if (s.partial) out.partial = true;
   if (s.note) out.note = s.note;
   out.placed = out.points.filter((p) => p.placed).length;
+  if (year != null) Object.assign(out, etapeWikipedia(year, key));
   return out;
 }
 
@@ -147,7 +207,16 @@ function editionPage(year, editions = readEditions()) {
   // Liens externes de l'édition (issue #774) : Wikidata (CC0), https
   // seulement ; { qid: null, liens: [] } sans correspondance.
   // Palmarès (issue #767) : Wikidata (CC0), null sans donnée.
-  return { year: Number(y), liens: liensEdition(y), palmares: palmaresEdition(y), stages: stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k], ids, Number(y))) };
+  const etapes = stageOrder(Object.keys(stages)).map((k) => stage(k, stages[k], ids, Number(y)));
+  const page = { year: Number(y), liens: liensEdition(y), palmares: palmaresEdition(y), stages: etapes };
+  // Source des dates et des vainqueurs d'étape, citée par la page (#917).
+  if (etapes.some((e) => e.date || e.vainqueur)) page.source_etapes = `https://en.wikipedia.org/wiki/${y}_Tour_de_France`;
+  // Éditions transcrites voisines : liens précédente / suivante.
+  const annees = Object.keys(editions).filter((k) => YEAR_RE.test(k)).map(Number).sort((a, b) => a - b);
+  const i = annees.indexOf(Number(y));
+  page.precedente = i > 0 ? annees[i - 1] : null;
+  page.suivante = i >= 0 && i < annees.length - 1 ? annees[i + 1] : null;
+  return page;
 }
 
 /** Index des éditions curées : année, étapes, points, points placés,
@@ -369,6 +438,6 @@ function colsCompute(editions) {
 
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
-  stageOrder, readEditions, editionPage, editionIndex, passagesIndex, distKm, MERGE_KM,
+  stageOrder, readEditions, editionPage, vainqueurEtape, editionIndex, passagesIndex, distKm, MERGE_KM,
   colsIndex, colIds, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM,
 };
