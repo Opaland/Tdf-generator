@@ -55,6 +55,18 @@ module.exports = function registerItineraries(app) {
     res.json(v);
   });
 
+  // Données ouvertes (issue #775) : manifeste et fichiers, mêmes contenus
+  // que data/telecharger.json et data/<fichier> du site statique.
+  app.get('/api/telecharger', (req, res) => {
+    res.json(require('../../pipeline/donneesOuvertes').manifeste());
+  });
+  app.get('/api/telecharger/:nom', (req, res) => {
+    const f = require('../../pipeline/donneesOuvertes').fichiers().find((x) => x.nom === req.params.nom);
+    if (!f) return res.status(404).json({ error: 'fichier inconnu' });
+    res.set('Content-Type', f.type);
+    res.set('Content-Disposition', `attachment; filename="${f.nom}"`);
+    res.send(f.contenu);
+  });
   // Recherche unique (issue #778) : même index que data/recherche.json.
   app.get('/api/recherche', (req, res) => {
     res.json(require('../../pipeline/recherche').rechercheIndex());

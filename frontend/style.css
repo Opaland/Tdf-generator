@@ -743,3 +743,8 @@ abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
 /* Fiche de col : libellé du profil sous le lien d'étape quand il n'est pas
    le nom de la fiche (issue #921) — largeur minimale : la colonne est étroite, un mot par ligne sinon. */
 .col-sous { display: block; min-width: 9em; }
+
+/* Données ouvertes de la page Méthode (story 44.11). */
+ul.telecharger { list-style: none; padding: 0; margin: 12px 0; }
+ul.telecharger li { padding: 10px 0; border-top: 1px solid var(--bord); overflow-wrap: anywhere; }
+ul.telecharger li > a { font-weight: 600; }

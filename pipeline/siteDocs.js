@@ -72,6 +72,12 @@ const FICHIERS = [
     cles: { racine: ['years', 'stages', 'stage_names', 'places'] },
   },
   {
+    nom: 'telecharger.json', motif: /^telecharger\.json$/,
+    role: 'Manifeste des données ouvertes à télécharger (CSV, GeoJSON), servies dans le même dossier : licence, source et date de chaque fichier.',
+    champs: '`{ exclus, fichiers: [{ nom, titre, lignes, octets, colonnes, licence, source, date }] }` — `nom` : fichier de `data/` (`etapes.csv`, `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`, `palmares.csv`, `victoires-pays.csv`) ; `colonnes` : en-têtes du CSV, ou propriétés de chaque point du GeoJSON ; `exclus` : ce qui n’est pas proposé au téléchargement, et pourquoi. CSV en UTF-8, séparateur virgule ; une position jugée douteuse est laissée vide.',
+    cles: { racine: ['exclus', 'fichiers'] },
+  },
+  {
     nom: 'recherche.json', motif: /^recherche\.json$/,
     role: 'Index de la recherche unique de l’en-tête : éditions transcrites, étapes, villes-étapes, cols et côtes, lieux traversés, tirés des autres fichiers.',
     champs: '`{ compte: { editions, etapes, villes, cols, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms]], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',

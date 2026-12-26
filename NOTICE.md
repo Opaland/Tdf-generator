@@ -149,6 +149,24 @@ issue #653).
   utilise qu'une partie : par exemple, le Dico du Tour figure aussi au
   pied d'une étape importée d'une trace GPS.
 
+## Données ouvertes à télécharger
+
+La page Méthode du site propose six fichiers (story 44.11, issue #775),
+écrits par `pipeline/donneesOuvertes.js`. Leur manifeste
+(`data/telecharger.json`) donne la licence, la source et la date de chacun.
+
+- **CC BY-SA 4.0** (Wikipédia), coordonnées IGN (Licence Ouverte 2.0) et
+  © OpenStreetMap contributors (ODbL) : `etapes.csv`, `villes-etapes.csv`,
+  `villes-etapes.geojson`, tirés de `stage_towns.json`.
+- **CC0** (Wikidata) : `chiffres.csv`, `palmares.csv`,
+  `victoires-pays.csv`.
+- **Non proposé** (décision du 26/12/2026) : tout ce qui est transcrit des
+  profils du Dico du Tour — lieux traversés, cols et côtes, kilomètres — et
+  les tracés d'édition routés sur ces points. Ces données restent lisibles
+  page par page sur le site, avec le lien vers leur profil ; elles ne sont
+  pas redistribuées en fichiers tant que le statut de cette compilation
+  n'est pas confirmé avec sa source.
+
 ## En résumé
 
 | | Licence | Redistribué par ce dépôt ? |
