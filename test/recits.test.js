@@ -433,8 +433,8 @@ test('GET /api/recits/:year : année invalide → 400 ; récits à jour seulemen
   assert.deepStrictEqual((await (await fetch(`${base}/api/recits/1903`)).json()), { recits: {}, edition: null, comparaison: null, comparaison_texte: null });
 });
 
-// Story 41.9k : faux rejets relevés dans les journaux du lot complet.
-test('verifyNarrative : un mot courant à majuscule n\'est pas un nom propre, un nom inventé reste refusé (41.9k)', () => {
+// Story 41.9s : faux rejets relevés dans les journaux du lot complet.
+test('verifyNarrative : un mot courant à majuscule n\'est pas un nom propre, un nom inventé reste refusé (41.9s)', () => {
   const f = recits.stageFacts(1978, '14');
   for (const mot of ['Vient', 'Peu', 'Viennent', 'Commence', 'Passé', 'Parti', 'Juste', "L'itinéraire", 'Suivent', 'Classée', "L'approche", 'Celui-ci', 'Jusque-là']) {
     assert.deepStrictEqual(recits.verifyNarrative(`${mot} la route.`, f).noms, [], mot);
@@ -447,7 +447,7 @@ test('verifyNarrative : un mot courant à majuscule n\'est pas un nom propre, un
   assert.deepStrictEqual(recits.verifyNarrative('Viennent deux côtes.', f).nombres, ['deux']);
 });
 
-test('verifyNarrative : un nom en « œ » ou « æ » présent dans les faits est reconnu (41.9k)', () => {
+test('verifyNarrative : un nom en « œ » ou « æ » présent dans les faits est reconnu (41.9s)', () => {
   const facts = { edition: 1978, points: [{ nom: 'Crèvecœur-le-Grand' }, { nom: 'Rœulx' }, { nom: 'Læken' }] };
   for (const t of ['Crèvecœur-le-Grand', 'Rœulx', 'Roeulx', 'Læken']) {
     assert.deepStrictEqual(recits.verifyNarrative(t, facts).noms, [], t);
@@ -455,12 +455,12 @@ test('verifyNarrative : un nom en « œ » ou « æ » présent dans les faits e
   assert.deepStrictEqual(recits.verifyNarrative('Jœuf', facts).noms, ['Jœuf']);
 });
 
-test('verifyNarrative : « Wikipédia » seulement si les faits portent sa distance (41.9k)', () => {
+test('verifyNarrative : « Wikipédia » seulement si les faits portent sa distance (41.9s)', () => {
   assert.ok(recits.verifyNarrative('Selon Wikipédia.', { edition: 1978, distance_wikipedia_km: 200, points: [] }).ok);
   assert.deepStrictEqual(recits.verifyNarrative('Selon Wikipédia.', { edition: 1978, points: [] }).noms, ['Wikipédia']);
 });
 
-test('stageFacts : une étape de moins de deux points n\'a pas de faits (41.9k)', () => {
+test('stageFacts : une étape de moins de deux points n\'a pas de faits (41.9s)', () => {
   assert.strictEqual(recits.stageFacts(1986, '0'), null);
   assert.strictEqual(recits.stageFacts(2026, '21'), null);
   assert.ok(recits.stageFacts(1952, '23'), 'deux points suffisent');

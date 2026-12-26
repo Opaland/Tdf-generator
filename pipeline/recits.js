@@ -98,7 +98,7 @@ function stageFacts(year, key) {
   if (!it) return null;
   const st = townsStageFor((towns[String(year)] || {}).stages, key) || {};
   const pts = it.towns || [];
-  // Un seul point (profil incomplet) ne fait pas un parcours : « 0 km » (41.9k).
+  // Un seul point (profil incomplet) ne fait pas un parcours : « 0 km » (41.9s).
   if (pts.length < 2) return null;
   const facts = {
     edition: Number(year),
@@ -146,7 +146,7 @@ function factsHash(facts) {
 
 // --- Vérification -----------------------------------------------------
 
-// « œ » et « æ » ne se décomposent pas en NFD (41.9k).
+// « œ » et « æ » ne se décomposent pas en NFD (41.9s).
 const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/œ/g, 'oe').replace(/æ/g, 'ae');
 
@@ -217,7 +217,7 @@ const COMMON = new Set(('le la les l un une des du de d au aux en dans sur sous 
   + 'contre montre clm long longue court courte celle celui ceux cela ca tandis quant '
   + 'kilometre kilometres metre metres altitude categorie categories hors finale final '
   + 'grimpe gravit franchit traverse rejoint longe quitte part monte descend termine '
-  // Mots rejetés à tort dans les journaux du lot complet (41.9k).
+  // Mots rejetés à tort dans les journaux du lot complet (41.9s).
   + 'vient viennent venait venaient commence commencait passe parti partis '
   + 'juste peu reste suit suivent classe classee franchi situe seule chaque quelques '
   + 'parmi faute point remarque aussitot sitot jusque se ci ultime effort approche '
@@ -247,7 +247,7 @@ function verifyNarrative(text, facts) {
   const nameRe = /\p{Lu}[\p{L}'’-]*/gu;
   while ((m = nameRe.exec(text))) {
     // « Aucun » est aussi un village près du Soulor : toléré seulement comme
-    // déterminant, en tête de phrase devant un mot en minuscule (41.9k).
+    // déterminant, en tête de phrase devant un mot en minuscule (41.9s).
     if (/^Aucune?$/.test(m[0]) && /(^|[.!?…]\s+|\n)$/.test(text.slice(0, m.index))
       && /^\s+\p{Ll}/u.test(text.slice(nameRe.lastIndex))) continue;
     for (const part of fold(m[0]).split(/['’-]/)) {
