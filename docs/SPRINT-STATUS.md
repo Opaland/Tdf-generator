@@ -5762,7 +5762,7 @@ cette demande, chacune dans sa PR, donc réversibles.
   à la source des altitudes aberrantes (pipeline, puis régénération du
   catalogue) reste à faire : story 46.5.
 
-- [ ] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, PR #920, trouvaille
+- [x] 46.3 La page d'édition s'ouvre sur l'édition (issue #917, PR #920, trouvaille
   des deux audits : la page commençait par « couverture », « points
   placés » et « écart », avant de dire quel Tour on regarde). Critères :
   h1 et titre d'onglet « Tour de France AAAA » ; sous le titre, les dates
