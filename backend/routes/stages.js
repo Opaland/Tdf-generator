@@ -6,7 +6,7 @@
 
 const { notifyGenerationFailure } = require('../notify');
 const { getDb } = require('../db');
-const { generateStage, loadStageFull } = require('../../pipeline/generate');
+const { generateStage, loadStageFull, nombresSurs } = require('../../pipeline/generate');
 const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
 
 const { isOffline } = require('../../pipeline/http');
@@ -100,6 +100,7 @@ module.exports = function register(app) {
       )
       .all()
       .map((s) => {
+        nombresSurs(db, 'stages', s); // la liste va dans du HTML (issue #949)
         let checks = null;
         try { checks = s.checks ? JSON.parse(s.checks) : null; } catch { /* checks corrompu : ignoré plutôt que de faire planter toute la liste */ }
         // Liste : résumé seulement ({ ok, offline }, seuls champs lus par les

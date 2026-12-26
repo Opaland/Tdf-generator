@@ -6105,18 +6105,27 @@ cochés sur 53.
   (`routeId`, déjà strict) et les routes Claude (`idDe`, 400). Revue de sécurité de la même session : rien
   d'exploitable sur 162 points d'injection et 31 routes d'écriture ; six
   autres durcissements listés dans l'issue, non traités.
-- [ ] 48.3 Formatage des nombres : seconde garde contre une chaîne en
-  colonne numérique (issue #949, deuxième durcissement de la revue).
-  `EF.dec`, `frDec` (serveur et mini-sites) et `fmt` (`tourmap.js`)
-  rendaient telle quelle une valeur non numérique, et leur sortie va
-  brute dans du HTML ; seule la garde de type de l'import de sauvegarde
-  l'empêchait d'entrer en base. Critères : un nombre garde sa forme
-  exacte ; tout autre texte ressort échappé ; les deux altitudes
-  interpolées brutes dans le roadbook (`p.ele`, `c.summit_ele_m`) sont
-  échappées ; test avec une chaîne écrite directement en base
-  (distances de l'étape, tous les nombres d'une côte) : absente du HTML
-  du roadbook et du mini-site ; test échouant sans le correctif. Limite
-  écrite : les colonnes numériques interpolées sans passer par ces
-  fonctions côté interface (`total_ascent_m`, `summit_ele_m` dans
-  `stage.js`, `cols.js`, `archives.js`, `tourmap.js`) restent tenues par
-  la seule garde d'import.
+- [ ] 48.3 Une chaîne dans une colonne numérique ne sort plus en HTML
+  (issue #949, deuxième durcissement de la revue). SQLite garde un texte
+  non numérique dans une colonne REAL ; l'interface et les exports
+  interpolent ces colonnes sans échappement, et seule la garde de type
+  de l'import de sauvegarde empêchait un tel texte d'entrer en base.
+  Première version : échapper `EF.dec`, `frDec` et `fmt`. Relecture
+  adverse : insuffisant — un cinquième formateur dans `profile.js`, des
+  colonnes interpolées sans formateur dans les mini-sites et le
+  roadbook, balise constatée dans le DOM rendu. Critères retenus : à la
+  lecture d'une étape (`loadStageFull`), dans les listes `/api/stages`
+  et `/api/climbs` et dans `stagePayload` (mini-sites, carte d'édition,
+  site statique), une colonne déclarée REAL ou INTEGER qui ne porte pas
+  un nombre ressort à null ; les formateurs échappent ce qui n'est pas
+  un nombre, et le roadbook, les mini-sites et le titre du profil
+  échappent leurs dernières interpolations brutes ; un nombre garde sa
+  forme exacte ; tests avec une chaîne écrite directement en base
+  (distances, dénivelé, tous les nombres d'une côte), échouant sans le
+  correctif ; contrôle Chromium du DOM rendu sur 12 pages (accueil,
+  archives, côtes, traces, éditeur, comparateur, cartes, fiche, deux
+  mini-sites, roadbook) : 0 balise injectée. Limite écrite : les
+  lectures qui ne passent pas par ces quatre points (éditions, matériel,
+  réglages, récits) ne sont pas assainies ; aucune n'a rendu de balise
+  dans ce contrôle, qui ne posait la chaîne que sur une étape et une
+  côte.

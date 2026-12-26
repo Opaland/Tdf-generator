@@ -505,48 +505,56 @@ ${climbPlacemarks}
 // Décimation partagée avec le frontend (profile.js expose aussi module.exports).
 const { decimate } = require('../frontend/profile');
 
-/** Données allégées d'une étape pour la page HTML autonome et les popups carte. */
+// Valeur d'une colonne numérique telle qu'elle peut sortir en HTML : un
+// nombre fini, sinon null. SQLite garde un texte non numérique dans une
+// colonne REAL ; les mini-sites, le profil embarqué et la carte d'édition
+// interpolent ces champs sans échappement (issue #949, relecture adverse :
+// échapper les fonctions de formatage n'en couvrait qu'une partie).
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+/** Données allégées d'une étape pour la page HTML autonome et les popups carte.
+ * Tout champ numérique passe par `num`. */
 function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
   const { stage, waypoints, track, samples, climbs, kmAnalysis } = full;
   return {
     stage: {
-      id: stage.id,
+      id: num(stage.id),
       name: stage.name,
       date: stage.date,
       stage_type: stage.stage_type,
       status: stage.status,
-      stage_order: stage.stage_order,
-      official_distance_km: stage.official_distance_km,
-      generated_distance_km: stage.generated_distance_km,
-      total_ascent_m: stage.total_ascent_m,
+      stage_order: num(stage.stage_order),
+      official_distance_km: num(stage.official_distance_km),
+      generated_distance_km: num(stage.generated_distance_km),
+      total_ascent_m: num(stage.total_ascent_m),
       state: stage.state,
       checks: stage.checks,
       source: stage.source,
       is_transfer: stage.is_transfer,
     },
     waypoints: waypoints.map((w) => ({
-      label: w.label, kind: w.kind, lat: w.lat, lon: w.lon, approximated: !!w.approximated,
+      label: w.label, kind: w.kind, lat: num(w.lat), lon: num(w.lon), approximated: !!w.approximated,
       bonus_sec: w.bonus_sec || null,
     })),
     track: track
       ? {
           coords: decimate(track.geojson.geometry.coordinates, maxTrack),
-          distance_m: track.distance_m,
+          distance_m: num(track.distance_m),
           router: track.router,
           approx_segments: track.approx_segments,
         }
       : null,
     profile: decimate(samples, maxSamples).map((s) => ({
-      d: Math.round(s.dist_m), e: s.ele_smooth_m, r: s.ele_raw_m, lat: s.lat, lon: s.lon,
+      d: num(Math.round(s.dist_m)), e: num(s.ele_smooth_m), r: num(s.ele_raw_m), lat: num(s.lat), lon: num(s.lon),
     })),
     climbs: climbs.map((c) => ({
-      name: c.name, category: c.category, score: c.score,
-      start_km: c.start_km, end_km: c.end_km, length_km: c.length_km,
-      start_ele_m: c.start_ele_m, summit_ele_m: c.summit_ele_m,
-      avg_gradient: c.avg_gradient, max_gradient: c.max_gradient,
+      name: c.name, category: c.category, score: num(c.score),
+      start_km: num(c.start_km), end_km: num(c.end_km), length_km: num(c.length_km),
+      start_ele_m: num(c.start_ele_m), summit_ele_m: num(c.summit_ele_m),
+      avg_gradient: num(c.avg_gradient), max_gradient: num(c.max_gradient),
       km_blocks: c.km_blocks,
     })),
-    kmAnalysis: (kmAnalysis || []).map((r) => ({ km: r.km, avg_gradient: r.avg_gradient })),
+    kmAnalysis: (kmAnalysis || []).map((r) => ({ km: num(r.km), avg_gradient: num(r.avg_gradient) })),
   };
 }
 
@@ -717,7 +725,7 @@ ${communes.communes.map((c) => `<tr><td>${frDec(Number(c.km).toFixed(1))}</td><t
 <body>
 <button class="no-print" type="button">Imprimer / enregistrer en PDF</button>
 <h1>${esc(stage.name)}</h1>
-<p class="meta">${editionLine}${stage.date ? `${esc(frDay(stage.date))} · ` : ''}${dist}${stage.total_ascent_m != null ? ` · D+ ${stage.total_ascent_m} m` : ''}</p>
+<p class="meta">${editionLine}${stage.date ? `${esc(frDay(stage.date))} · ` : ''}${dist}${stage.total_ascent_m != null ? ` · D+ ${esc(stage.total_ascent_m)} m` : ''}</p>
 
 <h2>Villes et points de passage</h2>
 <table>
@@ -809,7 +817,7 @@ function tourToStandaloneHtml(editionId) {
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="${LEAFLET_SRI.js}" crossorigin=""></script>
 <script>${profileJs}</script>
 <script>
-const TOUR = ${JSON.stringify({ edition: { id: edition.id, name: edition.name, year: edition.year }, stages: payloads }).replace(/</g, '\\u003c')};
+const TOUR = ${JSON.stringify({ edition: { id: num(edition.id), name: edition.name, year: num(edition.year) }, stages: payloads }).replace(/</g, '\\u003c')};
 const TYPE_COLORS = { plaine:'#2e8b57', 'accidentée':'#e67e22', montagne:'#c0392b', clm:'#2980b9', 'clm par équipes':'#8e44ad' };
 ${ESC_HTML_JS}
 document.addEventListener('DOMContentLoaded', () => {
@@ -831,7 +839,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (prevEnd) L.polyline([prevEnd, latlngs[0]], { color:'#888', dashArray:'6 8', weight:2 }).addTo(map);
       const color = TYPE_COLORS[st.stage.stage_type] || '#c0392b';
       L.polyline(latlngs, { color, weight: 3.5 }).addTo(map)
-        .bindPopup('<b>' + escHtml(st.stage.name) + '</b><br>' + (frDec(st.stage.generated_distance_km) || '?') + ' km — D+ ' + (st.stage.total_ascent_m || '?') + ' m');
+        .bindPopup('<b>' + escHtml(st.stage.name) + '</b><br>' + (frDec(st.stage.generated_distance_km) || '?') + ' km — D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m');
       prevEnd = latlngs[latlngs.length - 1];
     }
     if (bounds.length) map.fitBounds(bounds, { padding: [24, 24] });
@@ -849,7 +857,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : null;
     card.innerHTML = '<h2>' + escHtml(st.stage.name) + '</h2>' +
       '<div class="meta">' + [escHtml(frDay(st.stage.date)), escHtml(st.stage.stage_type),
-        (frDec(st.stage.generated_distance_km) || '?') + ' km', 'D+ ' + (st.stage.total_ascent_m || '?') + ' m',
+        (frDec(st.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m',
         delta != null ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
       ].filter(Boolean).join(' · ') + '</div>' +
       (st.profile.length ? EFProfile.renderProfileSVG(st, { width: 1000, height: 260 }) : '<em>non générée</em>');
@@ -949,12 +957,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const card = document.getElementById('stagecard');
   card.className = 'stagecard';
   card.innerHTML = '<div class="meta">' + [escHtml(frDay(STAGE.stage.date)), escHtml(STAGE.stage.stage_type),
-      (frDec(STAGE.stage.generated_distance_km) || '?') + ' km', 'D+ ' + (STAGE.stage.total_ascent_m || '?') + ' m',
+      (frDec(STAGE.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(STAGE.stage.total_ascent_m || '?') + ' m',
       delta != null ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
     ].filter(Boolean).join(' · ') + '</div>' +
     (STAGE.profile.length ? EFProfile.renderProfileSVG(STAGE, { width: 1000, height: 260 }) : '<em>non générée</em>') +
     STAGE.climbs.map(c => '<div class="climb"><b>' + escHtml(c.name) + '</b> — cat. ' + escHtml(c.category) +
-      ' · ' + frDec(c.length_km) + ' km à ' + frDec(c.avg_gradient) + ' % (max ' + frDec(c.max_gradient) + ' %) · sommet ' + c.summit_ele_m + ' m</div>').join('');
+      ' · ' + frDec(c.length_km) + ' km à ' + frDec(c.avg_gradient) + ' % (max ' + frDec(c.max_gradient) + ' %) · sommet ' + escHtml(c.summit_ele_m) + ' m</div>').join('');
 });
 </script>
 </body>

@@ -74,8 +74,9 @@
     return { color: CAT_COLORS[cat] || '#707070', text: CAT_TEXT[cat] || '#fff' };
   }
 
-  // Même règle qu'EF.dec (frontend/common.js) : profile.js est aussi chargé
-  // seul dans les exports HTML autonomes, sans common.js.
+  // Virgule décimale, comme EF.dec (frontend/common.js) : profile.js est
+  // aussi chargé seul dans les exports HTML autonomes, sans common.js.
+  // N'échappe pas : échapper au point d'insertion (`esc(dec(v))`).
   const dec = (v) => (v == null ? v : String(v).replace('.', ','));
 
   function esc(s) {
@@ -448,7 +449,7 @@
       const st = data.stage || {};
       const dist = st.generated_distance_km != null ? st.generated_distance_km : Math.round(totalM / 100) / 10;
       ann +=
-        `<text x="${W - M.r}" y="16" text-anchor="end" font-size="${fz(13, mini)}" font-weight="bold" fill="#222">${dec(dist)} km — D+ ${st.total_ascent_m != null ? st.total_ascent_m : '?'} m</text>`;
+        `<text x="${W - M.r}" y="16" text-anchor="end" font-size="${fz(13, mini)}" font-weight="bold" fill="#222">${esc(dec(dist))} km — D+ ${esc(st.total_ascent_m != null ? st.total_ascent_m : '?')} m</text>`;
     }
 
     return (

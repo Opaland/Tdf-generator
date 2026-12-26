@@ -316,10 +316,34 @@ async function generateStage(stageId, { onProgress } = {}) {
 }
 
 /** Charge une étape complète (fiche) : métadonnées, waypoints, tracé, profil, côtes, km, checks. */
+// Colonnes déclarées REAL ou INTEGER, par table (schéma lu une fois).
+const COLONNES_NUMERIQUES = new Map();
+function colonnesNumeriques(db, table) {
+  if (!COLONNES_NUMERIQUES.has(table)) {
+    COLONNES_NUMERIQUES.set(table, db.prepare(`PRAGMA table_info(${table})`).all()
+      .filter((c) => /^(REAL|INT)/i.test(c.type)).map((c) => c.name));
+  }
+  return COLONNES_NUMERIQUES.get(table);
+}
+/** Met à null, dans les lignes lues, toute colonne numérique qui ne porte
+ * pas un nombre. SQLite garde un texte non numérique dans une colonne REAL
+ * (base antérieure à la garde de type de l'import de sauvegarde, fichier
+ * modifié à la main), et l'interface comme les exports interpolent ces
+ * valeurs dans du HTML sans échappement (issue #949). */
+function nombresSurs(db, table, lignes) {
+  const cols = colonnesNumeriques(db, table);
+  for (const l of Array.isArray(lignes) ? lignes : [lignes]) {
+    if (!l) continue;
+    for (const c of cols) if (l[c] != null && typeof l[c] !== 'number') l[c] = null;
+  }
+  return lignes;
+}
+
 function loadStageFull(stageId) {
   const db = getDb();
   const stage = db.prepare('SELECT * FROM stages WHERE id = ?').get(stageId);
   if (!stage) return null;
+  nombresSurs(db, 'stages', stage);
   const waypoints = db.prepare('SELECT * FROM waypoints WHERE stage_id = ? ORDER BY idx').all(stageId);
   const track = db.prepare('SELECT * FROM tracks WHERE stage_id = ?').get(stageId);
   const samples = db
@@ -331,6 +355,12 @@ function loadStageFull(stageId) {
   // Dérivé de kmAnalysis à la lecture, pas persisté : déterministe et bon marché
   // à recalculer, pas besoin d'une table dédiée ni de la resynchroniser (backlog
   // issue #10, section C, "faux-plats classés à part du plat").
+  nombresSurs(db, 'waypoints', waypoints);
+  nombresSurs(db, 'tracks', track);
+  nombresSurs(db, 'elevation_samples', samples);
+  nombresSurs(db, 'climbs', climbs);
+  nombresSurs(db, 'descents', descents);
+  nombresSurs(db, 'km_analysis', kmAnalysis);
   const fauxPlats = detectFauxPlats(kmAnalysis, samples);
   const edition = stage.edition_id
     ? db.prepare('SELECT * FROM editions WHERE id = ?').get(stage.edition_id)
@@ -387,4 +417,4 @@ function loadStageFull(stageId) {
   };
 }
 
-module.exports = { generateStage, loadStageFull, setProgress, geocodeOptsFor, resetInterruptedGenerations, parseSurfaces, parseCommunes };
+module.exports = { generateStage, loadStageFull, nombresSurs, setProgress, geocodeOptsFor, resetInterruptedGenerations, parseSurfaces, parseCommunes };
