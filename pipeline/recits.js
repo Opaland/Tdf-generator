@@ -339,9 +339,29 @@ function readNarratives(file = NARRATIVES_FILE) {
   }
 }
 
+/** Récits lus pour l'affichage, gardés tant que le fichier ne change pas
+ * (taille et date de modification) : le build du site appelait
+ * `currentNarrative` une fois par étape et relisait 2,1 Mo à chaque fois
+ * (story 50.2 : 12 s sur 20). Lecture seule — une écriture passe par
+ * `readNarratives`, qui relit toujours le fichier. */
+let narrativesCache = null;
+function narrativesLues(file = NARRATIVES_FILE) {
+  let empreinte;
+  try {
+    const st = fs.statSync(file);
+    empreinte = `${st.size}:${st.mtimeMs}`;
+  } catch {
+    return { narratives: {} };
+  }
+  if (!narrativesCache || narrativesCache.file !== file || narrativesCache.empreinte !== empreinte) {
+    narrativesCache = { file, empreinte, doc: readNarratives(file) };
+  }
+  return narrativesCache.doc;
+}
+
 /** Récit affichable d'une étape : seulement si l'empreinte stockée est celle
  * des faits actuels (sinon les faits ont changé depuis la rédaction). */
-function currentNarrative(year, key, doc = readNarratives()) {
+function currentNarrative(year, key, doc = narrativesLues()) {
   const n = doc.narratives[String(year)] && doc.narratives[String(year)][String(key)];
   if (!n || typeof n.text !== 'string') return null;
   const facts = stageFacts(year, key);
@@ -377,6 +397,6 @@ module.exports = {
   // (pipeline/textes.js, issue #677).
   numberKind, NUMBER_WORDS, COMMON, fold, dateText, printedAltitude, printedCategory, sources,
   curatedKeys, stageFacts, stageDate, factsHash, numbersIn, verifyNarrative,
-  narrativeRequest, writeNarrative, costUsd, readNarratives, currentNarrative, narrativeState, staleNarratives,
+  narrativeRequest, writeNarrative, costUsd, readNarratives, narrativesLues, currentNarrative, narrativeState, staleNarratives,
   _resetCache: () => { cache = null; },
 };

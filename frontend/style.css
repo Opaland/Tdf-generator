@@ -752,3 +752,20 @@ abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
 ul.telecharger { list-style: none; padding: 0; margin: 12px 0; }
 ul.telecharger li { padding: 10px 0; border-top: 1px solid var(--bord); overflow-wrap: anywhere; }
 ul.telecharger li > a { font-weight: 600; }
+
+/* Pages à lire (story 50.1) : une édition, un col, sans JavaScript. */
+.page-lisible .fil { font-size: var(--fs-sm); color: var(--texte2); margin: 0 0 4px; }
+.page-lisible .chapo { font-size: 1.1em; max-width: 72ch; }
+.page-lisible .voisines { margin: 4px 0 12px; }
+.page-lisible .recit p { max-width: 72ch; }
+.page-lisible .etape-lisible { border-top: 1px solid var(--bord); padding-top: 12px; margin-top: 20px; }
+.page-lisible .etape-lisible h3 { margin-top: 0; }
+.page-lisible ol.lieux { list-style: none; padding: 0; margin: 8px 0 0; columns: 3 260px; column-gap: 28px; }
+.page-lisible ol.lieux li { break-inside: avoid; padding: 2px 0; line-height: 1.5; }
+.page-lisible ol.lieux .km { display: inline-block; min-width: 5.2em; color: var(--texte2); font-variant-numeric: tabular-nums; }
+.page-lisible ul.sommaire-editions { list-style: none; padding: 0; line-height: 2.2; }
+.page-lisible ul.sommaire-cols { list-style: none; padding: 0; columns: 3 240px; column-gap: 28px; }
+.page-lisible ul.sommaire-cols li { break-inside: avoid; padding: 3px 0; line-height: 1.5; }
+@media print {
+  .page-lisible header.topbar, .page-lisible a.btn { display: none; }
+}
