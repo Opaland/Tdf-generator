@@ -153,6 +153,10 @@ test('#919 fiche : deux nombres dits à part, frise et tableau avec les arrivée
   assert.match(C.summary(col, { years: [1952, 1953, 1982], first: 1952, last: 1982, no_tour: [] }), /^Franchi ou arrivée d'étape lors de 2 éditions/);
   const lignes = C.lignesHtml(col);
   assert.ok(lignes.indexOf('1952') < lignes.indexOf('Étape 3') && lignes.indexOf('Étape 3') < lignes.indexOf('Étape 16'), 'ordre des éditions puis des étapes');
+  // Premier au sommet : juste après l'étape, sur chaque ligne (issue #1010).
+  const avec = C.lignesHtml({ ...col, passages: [{ ...col.passages[0], premier_au_sommet: { nom: 'Coppi', pays: 'ITA', source: 'https://en.wikipedia.org/x' } }] }, true).split('</tr>').filter(Boolean);
+  assert.deepStrictEqual(avec.map((l) => [...l.matchAll(/<td>(.*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]*>/g, ''))[2]), ['—', '—', 'Coppi (ITA)']);
+  assert.ok(avec.every((l) => l.split('<td>').length === 7), 'six colonnes');
   assert.match(lignes, /arrivée de l'étape<\/td><td>1850 m<\/td><td>HC<\/td>/);
   assert.deepStrictEqual(C.altitudes(col).sort(), [1850, 1860], 'altitudes des arrivées comptées');
   assert.match(C.rowHtml(col), /3 <span class="meta-line">dont 2 arrivées<\/span>/);

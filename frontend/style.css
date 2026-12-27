@@ -311,6 +311,8 @@ button, a.btn {
 }
 /* `display` ci-dessus l'emporterait sur l'attribut hidden du navigateur. */
 button[hidden], a.btn[hidden] { display: none; }
+/* Deux boutons côte à côte, espacés aussi quand ils passent à la ligne. */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 button:hover, a.btn:hover { background: var(--noir-survol); }
 button.secondary, a.btn.secondary { background: var(--gris-clair); color: var(--noir-survol); border: 1px solid var(--gris-moyen); }
 button.danger { background: var(--fail); color: #fff; }
@@ -474,7 +476,7 @@ table.stats.aligne .txt { text-align: left; }
   .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) th { white-space: normal; vertical-align: bottom; }
   .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) th, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td { padding: 6px 5px; }
   /* Un lien d'étape, une altitude et son unité : jamais coupés en deux. */
-  #col-passages td:nth-child(2) a, #col-passages td:nth-child(4), #col-list-table td:nth-child(2) { white-space: nowrap; }
+  #col-passages td:nth-child(2) a, #col-passages td[data-label="Altitude imprimée"], #col-list-table td:nth-child(2) { white-space: nowrap; }
   .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td .meta-line { display: block; white-space: normal; }
   .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) th:first-child, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td:first-child { position: sticky; left: 0; z-index: 1; }
   /* Cache la marge de la carte, où le contenu qui défile réapparaîtrait à

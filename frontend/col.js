@@ -252,9 +252,9 @@ const EFCol = {
    * l'étape) ; altitude et catégorie quand le profil les imprime. */
   arriveeHtml(p, avecPremier = false) {
     const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
-    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>` +
+    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>${avecPremier ? '<td>—</td>' : ''}` +
       `<td>arrivée de l'étape</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
-      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td>${avecPremier ? '<td>—</td>' : ''}</tr>`;
+      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
   },
 
   /** Passages et arrivées dans l'ordre des éditions. */
@@ -270,10 +270,9 @@ const EFCol = {
     const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
     // Libellé du profil quand il n'est pas le nom de la fiche (#921).
     const sous = p.label ? ` <span class="meta-line col-sous">« ${EF.esc(p.label)} »</span>` : '';
-    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a>${sous}</td>` +
+    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a>${sous}</td>${avecPremier ? `<td>${EFCol.premierHtml(p)}</td>` : ''}` +
       `<td>${EF.esc(EFCol.kmText(p))}</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
-      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td>` +
-      `${avecPremier ? `<td>${EFCol.premierHtml(p)}</td>` : ''}</tr>`;
+      `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
   },
 };
 
@@ -336,12 +335,13 @@ if (typeof document !== 'undefined') {
         .catch(() => {});
     }
     document.getElementById('frise').innerHTML = EFCol.friseHtml(EFCol.frise(col, idx));
-    // Colonne « Premier au sommet » seulement si une valeur sourcée existe.
+    // Colonne « Premier au sommet » seulement si une valeur sourcée existe ;
+    // juste après l'étape : en dernier, un téléphone la cachait (issue #1010).
     const avecPremier = col.passages.some((p) => p.premier_au_sommet);
     const entete = document.querySelector('#col-passages thead tr');
     const th = entete.querySelector('.col-premier');
     if (th) th.remove();
-    if (avecPremier) entete.insertAdjacentHTML('beforeend', '<th class="col-premier">Premier au sommet</th>');
+    if (avecPremier) entete.children[1].insertAdjacentHTML('afterend', '<th class="col-premier">Premier au sommet</th>');
     document.getElementById('col-premier-note').hidden = !avecPremier;
     document.querySelector('#col-passages tbody').innerHTML = EFCol.lignesHtml(col, avecPremier);
     document.getElementById('col-arrivees-note').hidden = !EFCol.arrivees(col).length;
