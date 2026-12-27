@@ -691,6 +691,8 @@ async function main() {
       if (!/étapes? tracées? sur les routes d'aujourd'hui/.test(etat.legendeEdition)) errs.push(`légende de l'édition : ${etat.legendeEdition.slice(0, 80)}`);
       if (Math.abs(Number((etat.vb || '').split(' ')[2]) - etat.boite) > 2) errs.push(`profil dessiné à ${etat.vb} pour une boîte de ${etat.boite} px`);
       if (etat.gpxCache) errs.push('bouton GPX masqué');
+      // Carnet de route (41.11t-bis) : une étape tracée a ses tronçons.
+      if (!(await page.locator('#stage-carnet tbody tr').count())) errs.push('carnet de route vide sur une étape tracée');
       if (!(etat.chemins >= 2)) errs.push(`${etat.chemins} ligne(s) sur la carte`);
       if (etat.deborde > 1) errs.push(`débordement horizontal de ${etat.deborde} px`);
       if (!etat.gpxCache) {
