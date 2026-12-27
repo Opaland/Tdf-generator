@@ -643,6 +643,30 @@ async function main() {
       await page.context().close();
     }
 
+    // Adresse inconnue (story 49.18) : dite, pas remplacée en silence.
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      for (const [url, ou, attendu] of [
+        ['/col.html?id=col-inconnu', '#col-status', /« col-inconnu ».*\d+ cols ou côtes/],
+        ['/edition.html?annee=2010&etape=99', '#etape-absente', /L'étape 99 .* 2010 : la page montre l'étape 1\./],
+        ['/edition.html?annee=1915', '#annee-absente', /pas eu de Tour de France en 1915/],
+      ]) {
+        await page.goto(`${BASE}${url}`, { waitUntil: 'load' });
+        const texte = await page.waitForFunction((sel) => {
+          // eslint-disable-next-line no-undef -- exécuté dans le navigateur
+          const e = document.querySelector(sel);
+          return e && e.offsetHeight > 0 && e.textContent.trim();
+        }, ou, { timeout: 8000 }).then((h) => h.jsonValue()).catch(() => '');
+        if (!attendu.test(texte)) errs.push(`${url} : « ${texte} »`);
+      }
+      if (errs.length) failures.push(`adresse inconnue\n    ${errs.join('\n    ')}`);
+      else console.log('✔ adresse inconnue : col, étape et année sans Tour le disent');
+      await ctx.close();
+    }
+
     // Montées d'un col (story 49.7) : un profil par versant, à la largeur de
     // la page, sans débordement.
     for (const largeur of [1280, 375]) {
