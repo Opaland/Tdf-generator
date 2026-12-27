@@ -112,6 +112,27 @@ test/       node:test — détecteur de côtes (profils synthétiques) + parseur
 normalisée) : on ne géocode et n'échantillonne jamais deux fois la même chose.
 Chaque hôte a sa file d'attente avec délai minimal (rate limiting).
 
+## Tracé routé des étapes transcrites
+
+Chaque étape transcrite village par village
+(`pipeline/data/stage_itineraries.json`) peut être **tracée sur les routes
+d'aujourd'hui** : `node scripts/tracer-itineraires.js 1975` (réseau requis,
+relançable) relie ses lieux placés par BRouter — une requête par étape,
+altitudes comprises — et écrit `pipeline/data/traces/1975.json`. La page
+d'édition dessine alors la route à la place des lignes droites, le relief
+le long du tracé avec les altitudes imprimées en repère, et propose le GPX.
+
+- Un tronçon que BRouter refuse est routé en voiture (OSRM) et marqué ; un
+  tronçon dont la longueur contredit le km imprimé l'est aussi : pointillé
+  sur la carte.
+- Un tracé porte l'empreinte de la transcription dont il vient. Dès que
+  celle-ci change, il n'est plus servi (retour aux lignes droites) jusqu'à
+  la prochaine passe du script — jamais un tracé périmé.
+- La construction du site ne calcule rien : elle publie les fichiers
+  (`data/trace-<année>.json`), hors ligne.
+- Ce n'est pas le tracé officiel de l'époque : c'est la route d'aujourd'hui
+  entre les lieux que le profil imprime.
+
 ## Pipeline de génération (identique pour étape créée ou historique)
 
 1. **Géocodage** — France : `data.geopf.fr/geocodage/search` ; hors France :

@@ -25,6 +25,14 @@ licence, distincte du code qui les traite.
   kilomètres) sont repris, jamais les images. Coordonnées : IGN/Géoplateforme
   et Nominatim / OpenStreetMap (ODbL), ajoutées par
   `scripts/geocode-itineraries.js`.
+- **`pipeline/data/traces/<année>.json`** : tracé routé de chaque étape
+  transcrite, calculé par BRouter (brouter.de) entre les lieux de
+  `stage_itineraries.json` — géométrie des routes **dérivée
+  d'OpenStreetMap** (© les contributeurs d'OpenStreetMap, ODbL), altitudes
+  du modèle de terrain SRTM servi par BRouter. Écrit par
+  `scripts/tracer-itineraires.js` ; publié sur le site
+  (`data/trace-<année>.json`) et dans les GPX fabriqués par la page
+  d'édition, avec cette attribution.
 - **`pipeline/fixtures/*.html`** : extraits capturés de pages Wikipédia,
   utilisés uniquement pour les tests hors-ligne (1903, 2025, 2026).
 - **`pipeline/data/toit_wikipedia.json`** : toit (col, altitude, étape,
