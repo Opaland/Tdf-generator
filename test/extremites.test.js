@@ -78,3 +78,62 @@ test('fiche : avis en clair et échappé ; rien sans écart ni sur une donnée m
   assert.match(h, /Tracé à refaire\.<\/b> Il part à 12 km de <b>&lt;b&gt;A<\/b> et finit à 664 km de <b>B<\/b>/);
   for (const x of [undefined, null, [], 'x', [{ role: '<i>', lieu: 'A', km: 3 }], [{ role: 'arrivée', lieu: 'A', km: '9' }]]) assert.strictEqual(extremitesHtml(x), '');
 });
+
+// Story 44.22 : la génération part des positions vérifiées.
+const { generateStage } = require('../pipeline/generate');
+
+function etapeEnBase(custom, points) {
+  const db = getDb();
+  const ed = db.prepare('INSERT INTO editions (year, name, is_custom) VALUES (1994, ?, ?)').run(`G${custom}${Math.random()}`, custom).lastInsertRowid;
+  const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 11, 'Étape 11 : Cahors → Hautacam', '1994-07-13', 'draft')").run(ed).lastInsertRowid;
+  points.forEach((w, i) => db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon, geocode, altitude_hint_m) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(id, i, w.label, w.kind || 'via', w.lat ?? null, w.lon ?? null, w.geocode ? JSON.stringify(w.geocode) : null, w.alt ?? null));
+  return id;
+}
+const pointsDe = (id) => getDb().prepare('SELECT label, lat, lon, geocode, altitude_hint_m FROM waypoints WHERE stage_id = ? ORDER BY idx').all(id);
+const VRAI = X.positionsVerifiees(e(1994, '1994-07-13', 'Étape 11 : Cahors → Hautacam'));
+
+test('generateStage : positions vérifiées au départ et à l’arrivée, la fiche ne signale plus rien', async () => {
+  const id = etapeEnBase(0, [{ label: 'Cahors', kind: 'start' }, { label: 'Lourdes' }, { label: 'Hautacam', kind: 'finish' }]);
+  await generateStage(id);
+  const p = pointsDe(id);
+  assert.deepStrictEqual([p[0].lat, p[0].lon, p[2].lat, p[2].lon], [VRAI.depart.lat, VRAI.depart.lon, VRAI.arrivee.lat, VRAI.arrivee.lon]);
+  assert.deepStrictEqual(p.map((w) => JSON.parse(w.geocode).source === X.SOURCE), [true, false, true]);
+  assert.deepStrictEqual(loadStageFull(id).extremites, []);
+});
+
+test('generateStage : une position déjà posée reste ; une édition à la main est géocodée', async () => {
+  const pose = etapeEnBase(0, [{ label: 'Cahors', kind: 'start', lat: 44.5, lon: 1.5 }, { label: 'Hautacam', kind: 'finish' }]);
+  await generateStage(pose);
+  assert.deepStrictEqual([pointsDe(pose)[0].lat, pointsDe(pose)[0].geocode], [44.5, null]);
+  const main = etapeEnBase(1, [{ label: 'Cahors', kind: 'start' }, { label: 'Hautacam', kind: 'finish' }]);
+  await generateStage(main);
+  for (const w of pointsDe(main)) assert.notStrictEqual(JSON.parse(w.geocode).source, X.SOURCE);
+});
+
+test('reprise : seules les étapes mal placées par géocodage, une seule fois, positions curées gardées', () => {
+  const db = getDb();
+  const faite = (points, fin) => {
+    const id = etapeEnBase(0, points);
+    const ins = db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m) VALUES (?, ?, ?, ?, ?, 1, 1)');
+    ins.run(id, 0, 0, VRAI.depart.lat, VRAI.depart.lon);
+    ins.run(id, 1, 9, fin.lat, fin.lon);
+    db.prepare("UPDATE stages SET state = 'done' WHERE id = ?").run(id);
+    return id;
+  };
+  const tarbes = { lat: 43.256, lon: 0.0987 };
+  const g = (source, ele) => ({ lat: 1, lon: 1, source, ele });
+  const depart = { label: 'Cahors', lat: 44.45, lon: 1.44, geocode: g('geopf') };
+  const mal = faite([depart, { label: 'Curé', lat: 43.5, lon: 0.5 }, { label: 'Col', lat: 43.4, lon: 0.4, geocode: g('nominatim', 900), alt: 900 }, { label: 'Hautacam', ...tarbes, geocode: g('geopf'), alt: 1520 }], tarbes);
+  const bonne = faite([depart, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], VRAI.arrivee);
+  const curee = faite([depart, { label: 'Hautacam', ...tarbes }], tarbes);
+  const dejaReprise = faite([depart, { label: 'Hautacam', ...tarbes, geocode: g(X.SOURCE) }], tarbes);
+  const r = X.reprendreMalPlacees(db);
+  assert.ok(r.includes(mal), 'reprise');
+  for (const [nom, id] of Object.entries({ bonne, curee, dejaReprise })) assert.ok(!r.includes(id), nom);
+  const p = pointsDe(mal);
+  assert.deepStrictEqual(p.map((w) => [w.lat, w.geocode]), [[null, null], [43.5, null], [null, null], [null, null]]);
+  assert.deepStrictEqual(p.map((w) => w.altitude_hint_m), [null, null, null, 1520], 'altitude du mauvais géocodage oubliée, celle de l’import gardée');
+  assert.strictEqual(db.prepare('SELECT state FROM stages WHERE id = ?').get(mal).state, 'draft');
+  assert.deepStrictEqual(X.reprendreMalPlacees(db), [], 'une seconde relance ne reprend rien');
+});

@@ -28,6 +28,7 @@ const { getDb, DATA_DIR } = require('../backend/db');
 const { importAllEditions } = require('../pipeline/importer');
 const { removeSync } = require('../pipeline/fsPortable');
 const { generateStage } = require('../pipeline/generate');
+const { reprendreMalPlacees } = require('../pipeline/extremites');
 
 // Marqueur de fin de passe complète (voir .github/workflows/pages.yml,
 // step "Vérifier si le catalogue complet restauré est réellement terminé") :
@@ -117,6 +118,8 @@ async function main() {
   const db = getDb();
   removeSync(COMPLETE_MARKER);
   await importAll();
+  // Étapes déjà faites mais au mauvais endroit (issue #977) : elles seules.
+  console.log(`[${ts()}] Étapes reprises, départ ou arrivée mal placé : ${reprendreMalPlacees(db).length}.`);
   await generateAllRemaining(db);
   fs.writeFileSync(COMPLETE_MARKER, new Date().toISOString());
 }

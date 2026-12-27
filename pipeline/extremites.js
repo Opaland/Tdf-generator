@@ -13,6 +13,8 @@ const FILE = path.join(__dirname, 'data', 'stage_towns.json');
 /** Au-delà, l'extrémité est dite mal placée. En dessous, l'écart tient
  * souvent au point retenu dans la commune ou à une station voisine. */
 const SEUIL_KM = 10;
+/** Valeur de `source` dans le géocodage d'un waypoint posé d'ici. */
+const SOURCE = 'stage_towns';
 const FIABLES = new Set(['ok', 'verifie']);
 
 let cache = null;
@@ -61,4 +63,37 @@ function extremitesMalPlacees(etape, debut, fin, toutes) {
   return out;
 }
 
-module.exports = { SEUIL_KM, etapeRelevee, positionsVerifiees, extremitesMalPlacees };
+/**
+ * Remet en génération les étapes du Tour dont le tracé part ou arrive au
+ * mauvais endroit : tous leurs points géocodés sont à chercher de nouveau
+ * (chacun l'était près du précédent). Une position posée par la curation ou
+ * l'éditeur (sans géocodage) reste, et une étape dont l'extrémité fautive
+ * n'a pas été géocodée, ou l'a déjà été d'ici, n'est pas reprise : la
+ * relance ne tourne pas en rond. Rend les identifiants repris.
+ */
+function reprendreMalPlacees(db, toutes) {
+  const etapes = db.prepare(`SELECT s.id, s.name, s.date, e.year, e.category FROM stages s JOIN editions e ON e.id = s.edition_id
+    WHERE s.state = 'done' AND COALESCE(e.is_custom, 0) = 0 ORDER BY s.id`).all();
+  const bout = (ordre) => db.prepare(`SELECT lat, lon FROM elevation_samples WHERE stage_id = ? ORDER BY idx ${ordre} LIMIT 1`);
+  const debut = bout('ASC');
+  const fin = bout('DESC');
+  const lire = db.prepare('SELECT id, altitude_hint_m, geocode FROM waypoints WHERE stage_id = ? ORDER BY idx');
+  const vider = db.prepare('UPDATE waypoints SET lat = NULL, lon = NULL, geocode = NULL, altitude_hint_m = ? WHERE id = ?');
+  const brouillon = db.prepare("UPDATE stages SET state = 'draft' WHERE id = ?");
+  const reprises = [];
+  db.transaction(() => {
+    for (const s of etapes) {
+      const mal = extremitesMalPlacees({ annee: s.year, categorie: s.category, date: s.date, nom: s.name }, debut.get(s.id), fin.get(s.id), toutes);
+      if (!mal.length) continue;
+      const points = lire.all(s.id).map((w) => { let g = null; try { g = JSON.parse(w.geocode); } catch { /* illisible : comme absent */ } return { ...w, g }; });
+      const bouts = mal.map((m) => (m.role === 'départ' ? points[0] : points[points.length - 1]));
+      if (!bouts.some((w) => w && w.g && w.g.source !== SOURCE)) continue;
+      for (const w of points) if (w.g) vider.run(w.altitude_hint_m === w.g.ele ? null : w.altitude_hint_m, w.id);
+      brouillon.run(s.id);
+      reprises.push(s.id);
+    }
+  })();
+  return reprises;
+}
+
+module.exports = { SOURCE, reprendreMalPlacees, SEUIL_KM, etapeRelevee, positionsVerifiees, extremitesMalPlacees };

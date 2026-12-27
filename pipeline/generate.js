@@ -17,7 +17,7 @@ const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
 const { summarizeSurfaces } = require('./surface');
 const { inLatLonBounds } = require('./geo');
-const { extremitesMalPlacees } = require('./extremites');
+const { extremitesMalPlacees, positionsVerifiees, SOURCE: SOURCE_VERIFIEE } = require('./extremites');
 
 /**
  * Options de géocodage pour un waypoint : `near` (biais de proximité, point
@@ -148,6 +148,12 @@ async function generateStage(stageId, { onProgress } = {}) {
   try {
     // --- 1. Géocodage -----------------------------------------------------
     progress({ step: 'géocodage', detail: `${waypoints.length} waypoints`, percent: 0 });
+    // Départ et arrivée du Tour : position vérifiée avant tout géocodage
+    // (issue #977). Une position déjà posée (curation, éditeur) reste.
+    const edition = stage.edition_id ? db.prepare('SELECT year, category, is_custom FROM editions WHERE id = ?').get(stage.edition_id) : null;
+    const verifiees = edition && !edition.is_custom
+      ? positionsVerifiees({ annee: edition.year, categorie: edition.category, date: stage.date, nom: stage.name })
+      : { depart: null, arrivee: null };
     let prevPos = null; // biais de proximité : chaque waypoint est cherché près du précédent
     for (let i = 0; i < waypoints.length; i++) {
       const wp = waypoints[i];
@@ -157,7 +163,8 @@ async function generateStage(stageId, { onProgress } = {}) {
       if (i === waypoints.length - 1 && kind !== 'col') kind = 'finish';
       if (wp.lat == null || wp.lon == null) {
         const opts = geocodeOptsFor(wp, prevPos);
-        const res = kind === 'col' ? await geocodeCol(wp.label, opts) : await geocode(wp.label, opts);
+        const connue = i === 0 ? verifiees.depart : i === waypoints.length - 1 ? verifiees.arrivee : null;
+        const res = connue ? { lat: connue.lat, lon: connue.lon, label: connue.lieu, source: SOURCE_VERIFIEE, query: wp.label } : kind === 'col' ? await geocodeCol(wp.label, opts) : await geocode(wp.label, opts);
         // Le géocodeur sait parfois qu'un lieu est un sommet (ex. « Hautacam ») :
         // on le traite alors comme un col, même en position d'arrivée.
         if (res.kind === 'peak' && kind !== 'start') kind = 'col';
