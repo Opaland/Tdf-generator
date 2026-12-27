@@ -17,6 +17,9 @@ test('km « ≈ » quand il n’est pas imprimé, altitude « ? » quand douteus
   assert.strictEqual(E.kindText({ kind: 'col', category: '1' }), 'col (1re cat.)');
   assert.strictEqual(E.kindText({ kind: 'côte', category: 'HC' }), 'côte (HC)');
   assert.strictEqual(E.placedText({ placed: false, at_village: true }), 'au village éponyme');
+  // Story 49.17 : une valeur absente est marquée pour la vue téléphone.
+  assert.strictEqual(E.vide('199,5'), '');
+  assert.strictEqual(E.vide('—'), ' class="vide"');
 });
 
 test('écart affiché dans et hors tolérance, « non contrôlée » sans contrôle', () => {

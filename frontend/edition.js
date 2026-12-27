@@ -15,6 +15,12 @@ const EFEdition = {
     return `Voir l'étape ${s.key} ↓`;
   },
 
+  /** Classe d'une cellule sans valeur (« — ») : la vue téléphone, qui
+   * remplace l'intitulé par l'unité, le garde pour elle (story 49.17). */
+  vide(texte) {
+    return texte === '—' ? ' class="vide"' : '';
+  },
+
   /** km d'un point : « ≈ » quand il n'est pas imprimé sous le nom. */
   kmText(p) {
     if (p.km == null) return '—';
@@ -479,15 +485,22 @@ if (typeof document !== 'undefined') {
   }
 
   function renderStages(p) {
-    document.querySelector('#edition-stages tbody').innerHTML = p.stages.map((s) => `<tr>
+    const { vide } = EFEdition;
+    document.querySelector('#edition-stages tbody').innerHTML = p.stages.map((s) => {
+      const date = EFEdition.dateText(s.date) || '—';
+      const km = s.distance_km == null ? '—' : EF.dec(s.distance_km);
+      const dPlus = EFTrace.dPlusTexte(traceDe(s), s);
+      const vainqueur = EFEdition.vainqueurHtml(s.vainqueur);
+      return `<tr>
         <td><button type="button" class="row-toggle" data-key="${EF.esc(s.key)}" aria-label="Voir l'étape ${EF.esc(s.key)}">${EF.esc(s.key)}</button></td>
-        <td>${EF.esc(EFEdition.dateText(s.date) || '—')}</td>
+        <td${vide(date)}>${EF.esc(date)}</td>
         <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
-        <td>${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
-        <td>${EF.esc(EFTrace.dPlusTexte(traceDe(s), s))}</td>
-        <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
+        <td${vide(km)}>${EF.esc(km)}</td>
+        <td${vide(dPlus)}>${EF.esc(dPlus)}</td>
+        <td${vide(vainqueur)}>${vainqueur}</td>
         <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
-      </tr>`).join('');
+      </tr>`;
+    }).join('');
     EF.labelCells(document.getElementById('edition-stages'));
     document.getElementById('edition-denivele').textContent = EFTrace.dPlusEdition(p.stages.map((s) => [s.key, traceDe(s), s]), p.stages.length);
     document.querySelector('#edition-controle-table tbody').innerHTML = p.stages.map((s) => `<tr>
@@ -562,7 +575,7 @@ if (typeof document !== 'undefined') {
     if (carnet.length) EFCarnet.render(boiteCarnet, carnet, (v) => EF.dec(v), { titreKm: 'Km du tracé' });
     document.querySelector('#stage-points tbody').innerHTML = s.points.map((p) => `<tr${p.placed ? '' : ' style="color:var(--texte2)"'}>
         <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EFEdition.labelHtml(p)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
-        <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
+        <td${EFEdition.vide(EFEdition.altText(p))}>${EF.esc(EFEdition.altText(p))}</td><td${p.placed ? ' class="place"' : ''}>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
     EF.labelCells(document.getElementById('stage-points'));
     renderMap(s);
     showRecit(s.key);
