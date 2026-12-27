@@ -6756,9 +6756,9 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   dépliés par `EF.staticApi` sans que les pages le voient ; coordonnées à
   5 décimales dans les fiches, `mapdata` et mini-sites ; format décrit dans
   SCHEMA.md ; la construction dit le poids et avertit au-delà de 750 Mo.
-  Mesuré sur 16 fiches et 3 mini-sites publiés : −35 % et −17 %, soit
-  environ 670 Mo attendus.
-- [x] 49.16 Revue globale du 27/12 (issue #957). Critères : les liens de
+  Mesuré au déploiement du 27/12 : 707 Mo, 29 % sous la limite (670
+  estimés sur un échantillon de 16 fiches et 3 mini-sites).
+- [x] 49.16 (PR #1007) Revue globale du 27/12 (issue #957). Critères : les liens de
   coureurs des pages à lire d'édition mènent à la fiche (421 sortaient du
   site, 404 vérifié en ligne) et un test refuse toute adresse absolue dans
   `partage/` ; un fichier de tracés illisible arrête le traçage au lieu
