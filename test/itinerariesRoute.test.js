@@ -58,6 +58,6 @@ test('GET /api/cols-history : index des cols des itinéraires curés', async () 
   // Montées (story 49.7) : le fichier existe pour chaque fiche qui en annonce.
   const avec = idx.cols.find((c) => c.montees);
   const m = await (await fetch(`${base}/api/cols-history/${avec.id}/montees`)).json();
-  assert.strictEqual(m.versants.length, avec.montees);
+  assert.strictEqual(m.versants.length, avec.montees.length);
   for (const id of ['inconnu', 'constructor', '__proto__']) assert.strictEqual((await fetch(`${base}/api/cols-history/${id}/montees`)).status, 404, id);
 });

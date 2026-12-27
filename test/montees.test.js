@@ -150,20 +150,21 @@ test('page de col : versant en clair, dessin km par km, libellés échappés', (
 
 test('avecMontees : nombre de versants et montée la plus dure, sur les seules fiches qui en ont', () => {
   const idx = { cols: [{ id: 'a' }, { id: 'b' }] };
-  assert.deepStrictEqual(avecMontees(idx, { a: [
-    { longueur_km: 10, denivele_m: 600, pente_moyenne: 6 }, { longueur_km: 8, denivele_m: 640, pente_moyenne: 8 }, { longueur_km: 20, denivele_m: 700, pente_moyenne: 3.5 },
-  ] }).cols, [{ id: 'a', montees: 3, montee: { longueur_km: 8, pente: 8, durete: 51 } }, { id: 'b' }]);
+  const v = (longueur_km, denivele_m, pente_moyenne) => ({ longueur_km, denivele_m, pente_moyenne });
+  assert.deepStrictEqual(avecMontees(idx, { a: [v(10, 600, 6), v(8, 640, 8), v(20, 700, 3.5)] }).cols,
+    [{ id: 'a', montees: [[8, 8, 51], [10, 6, 36], [20, 3.5, 25]] }, { id: 'b' }]);
 });
 
-test('liste des cols : classée par montée, sans les cols qui n\'en ont pas ; clé inconnue ignorée', () => {
-  const c = (name, montee) => ({ id: name, name, kind: 'col', passages: [{ year: 1951, stage: '1' }], arrivees: [], ...(montee ? { montee } : {}) });
-  const l = [c('A', { longueur_km: 20, pente: 4, durete: 32 }), c('B'), c('D', { longueur_km: 9, pente: 9, durete: 73 })];
-  assert.deepStrictEqual(EFCol.trier(l, 'venues').map((x) => x.name), ['A', 'B', 'D']);
-  assert.deepStrictEqual(EFCol.trier(l, 'constructor').map((x) => x.name), ['A', 'B', 'D']);
-  assert.deepStrictEqual(EFCol.trier(l, 'durete').map((x) => x.name), ['D', 'A']);
-  assert.deepStrictEqual(EFCol.trier(l, 'longueur').map((x) => x.name), ['A', 'D']);
-  assert.deepStrictEqual(EFCol.trier(l, 'pente').map((x) => x.name), ['D', 'A']);
-  assert.match(EFCol.rowHtml(l[2]), /<td>9\u00a0km à 9\u00a0%<\/td>/);
+test('liste des cols : chaque classement prend le bon versant, sans les cols sans montée ; clé inconnue ignorée', () => {
+  const c = (name, montees) => ({ id: name, name, kind: 'col', passages: [{ year: 1951, stage: '1' }], arrivees: [], ...(montees ? { montees } : {}) });
+  // A : versant dur court, versant doux de 25 km ; D entre les deux.
+  const l = [c('A', [[9, 9, 73], [25, 3, 22], [2, 11, 24]]), c('B'), c('D', [[12, 10, 120]])];
+  const noms = (tri) => EFCol.trier(l, tri).map((x) => x.name).join('');
+  assert.deepStrictEqual(['venues', 'constructor', 'durete', 'longueur', 'pente'].map(noms), ['ABD', 'ABD', 'DA', 'AD', 'AD']);
+  const cellule = (tri) => /<td>([^<]*km à[^<]*)<\/td>/.exec(EFCol.rowHtml(l[0], tri))[1];
+  assert.strictEqual(cellule('venues'), '9\u00a0km à 9\u00a0%');
+  assert.strictEqual(cellule('longueur'), '25\u00a0km à 3\u00a0%');
+  assert.strictEqual(cellule('pente'), '2\u00a0km à 11\u00a0%');
   assert.match(EFCol.rowHtml(l[1]), /<td>—<\/td><td>1951/);
 });
 

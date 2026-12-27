@@ -6541,7 +6541,8 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   soit refait.
 - [x] 49.9 Classer les cols par leur montée (issue #957). La liste des cols
   n'avait qu'un ordre, le nombre de passages. Critères : colonne « Montée »
-  (versant le plus dur tracé : longueur, pente moyenne), classement par
+  (longueur et pente moyenne du versant qui répond au classement, le plus
+  dur par défaut), classement par
   dureté (dénivelé² ÷ longueur), longueur ou pente ; un classement par
   montée ne montre que les cols qui en ont une et la page le dit.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au

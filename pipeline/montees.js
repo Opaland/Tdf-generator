@@ -228,17 +228,15 @@ function monteesDuDepot() {
 /** Dureté : dénivelé au carré sur la longueur, comme pour choisir le pied. */
 const durete = (v) => (v.denivele_m * v.denivele_m) / (v.longueur_km * 1000);
 
-/** L'index des cols, avec sur chaque fiche qui en a `montees` (nombre de
- * versants : la page ne demande le fichier que s'il existe) et `montee`
- * (le plus dur : longueur, pente moyenne, dureté), pour la liste. */
+/** L'index des cols, avec `montees` sur chaque fiche qui en a : un triplet
+ * [longueur_km, pente_moyenne, dureté] par versant, le plus dur d'abord. La
+ * liste s'y classe ; la fiche ne demande son fichier que s'il existe. */
 function avecMontees(idx, m = monteesDuDepot()) {
   return {
     ...idx,
-    cols: idx.cols.map((c) => {
-      if (!m[c.id]) return c;
-      const v = m[c.id].reduce((a, b) => (durete(b) > durete(a) ? b : a));
-      return { ...c, montees: m[c.id].length, montee: { longueur_km: v.longueur_km, pente: v.pente_moyenne, durete: Math.round(durete(v)) } };
-    }),
+    cols: idx.cols.map((c) => (m[c.id]
+      ? { ...c, montees: m[c.id].map((v) => [v.longueur_km, v.pente_moyenne, Math.round(durete(v))]).sort((a, b) => b[2] - a[2]) }
+      : c)),
   };
 }
 
