@@ -328,6 +328,17 @@ entrée : on la marque « absorbée par … ».
     relecture adverse l'a trouvé. Quand une affirmation porte sur une
     personne, la jointure compare aussi le nom, et le test prend un cas où
     les deux sources ne nomment pas la même.
+48. **Un point cherché « à ±1 km » peut être un autre objet** (27/12/2026).
+    La montée du Glandon finissait au bord de la fenêtre, sur la route qui
+    monte vers la Croix-de-Fer ; « depuis Arvieux » nommait un village situé
+    à mi-pente. Les tests synthétiques passaient, les ordres de grandeur
+    aussi. Avant de publier une valeur calculée sur des données réelles :
+    lire la liste entière, triée par valeur extrême, et vérifier qu'un
+    maximum trouvé au bord d'une fenêtre est bien un maximum.
+49. **Un échec répété n'est pas forcément une panne** (27/12/2026). Trois
+    étapes échouaient à chaque passe chez BRouter ; je les ai comptées
+    « serveur surchargé ». Elles n'étaient transcrites que par leurs deux
+    bouts, à plus de 260 km. Avant de retenter : relire la demande envoyée.
 
 ## Enchaînement de la routine
 

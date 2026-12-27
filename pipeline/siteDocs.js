@@ -115,7 +115,7 @@ const FICHIERS = [
   {
     nom: 'communes-traversees.json', motif: /^communes-traversees\.json$/,
     role: 'Communes de France métropolitaine traversées par les étapes tracées (trace-<année>.json), y compris celles qu’aucun profil n’imprime.',
-    champs: '`{ source, date, traces, etapes: ["année/étape", …], communes: [[code INSEE, nom, lat, lon, [rang dans etapes, …]], …] }` — toutes les communes y figurent : liste vide, aucune étape tracée n’y passe. Traversée : au moins 200 m de la route calculée dans les limites actuelles de la commune ; tronçons douteux ou routés pour la voiture non comptés. La route est celle d’aujourd’hui entre les lieux transcrits, pas la route d’époque : une commune voisine a pu être traversée à la place. `date` : lecture des contours ; `traces` : empreinte des tracés croisés.',
+    champs: '`{ source, date, traces, etapes: ["année/étape", …], communes: [[code INSEE, nom, lat, lon, [rang dans etapes, …], [rang, …]?], …] }` — toutes les communes y figurent : liste vide, aucune étape tracée n’y passe. Traversée : au moins 200 m de la route calculée dans les limites actuelles de la commune ; les étapes qui n’y passent que par un tronçon incertain (km imprimé contredit, ou repli OSRM) sont dans le sixième élément, présent seulement s’il y en a. La route est celle d’aujourd’hui entre les lieux transcrits, pas la route d’époque : une commune voisine a pu être traversée à la place. `date` : lecture des contours ; `traces` : empreinte des tracés croisés.',
     cles: { racine: ['source', 'date', 'traces', 'etapes', 'communes'] },
   },
   {

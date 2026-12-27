@@ -609,8 +609,8 @@ async function main() {
       const noms = new Map();
       for (const c of d.communes) noms.set(c[1], (noms.get(c[1]) || 0) + 1);
       const seule = (f) => d.communes.find((c) => noms.get(c[1]) === 1 && f(c));
-      const passee = seule((c) => c[4].length === 1);
-      const jamais = seule((c) => !c[4].length);
+      const passee = seule((c) => c[4].length === 1 && !c[5]);
+      const jamais = seule((c) => !c[4].length && !c[5]);
       const page = await (await browser.newContext({ viewport: { width: 375, height: 800 } })).newPage();
       const errs = [];
       for (const [c, attendu] of [[passee, /1 étape tracée/], [jamais, /Aucune des \d+ étapes tracées n'y passe\. Commune traversée la plus proche/]]) {

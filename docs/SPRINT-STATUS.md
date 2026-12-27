@@ -6532,8 +6532,8 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   village traversé sans être imprimé était « introuvable ». Critères : la
   route calculée de chaque étape est croisée avec les contours officiels
   des communes de métropole (geo.api.gouv.fr, hors ligne ensuite) ; au
-  moins 200 m de route dans la commune ; tronçons douteux ou en voiture non
-  comptés ; la page cherche par nom et autour de soi, dit « aucune étape
+  moins 200 m de route dans la commune ; une étape qui n'y passe que par un
+  tronçon incertain est dite « peut-être » ; la page cherche par nom et autour de soi, dit « aucune étape
   tracée n'y passe » avec la commune traversée la plus proche, ne répète
   pas les étapes déjà listées pour le lieu transcrit, et rappelle que la
   route est celle d'aujourd'hui ; index demandé à la première recherche

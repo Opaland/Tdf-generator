@@ -38,19 +38,27 @@ test('metresParCommune : longueurs par commune ; tronçons douteux ou en voiture
   for (const [n, attendu] of [[0, 4000], [1, 6000], [2, 10000]]) assert.ok(Math.abs(m.get(n) - attendu) <= 100, `${n} : ${m.get(n)}`);
   for (const etat of [T.DOUTEUX, T.VOITURE, T.DOUTEUX | T.SAUTE]) {
     assert.deepStrictEqual([...C.metresParCommune(etape([0, etat]).t, C.indexer(l)).keys()], [0, 1]);
+    assert.deepStrictEqual([...C.metresParCommune(etape([0, etat]).t, C.indexer(l), { incertains: true }).keys()], [2]);
   }
 });
 
 test('communesTraversees : 200 m au moins ; une commune jamais traversée reste dans le fichier', () => {
   const fs = require('fs');
   const dir = fs.mkdtempSync(require('path').join(require('os').tmpdir(), 'ef-communes-'));
-  const { towns, t } = etape([0, 0]);
+  const { towns, t } = etape([0, T.DOUTEUX]);
   require('../scripts/tracer-itineraires').ecrireEdition(dir, '1951', { 1: t }, ['1']);
   const editions = { 1951: { stages: { 1: { towns } } } };
-  const l = [bande('00001', 'A', 0, 5), bande('00002', 'Frôlée', 5, 5.1), bande('00003', 'Petite', 5.1, 5.4), bande('00004', 'Loin', 0, 20, 3, 3.1)];
+  const l = [bande('00001', 'A', 0, 5), bande('00002', 'Frôlée', 5, 5.1), bande('00003', 'Petite', 5.1, 5.4), bande('00004', 'Loin', 0, 20, 3, 3.1), bande('00005', 'Limite', 9, 11), bande('00006', 'Doute', 12, 14)];
   const r = C.communesTraversees(l, { editions, dir });
   assert.deepStrictEqual(r.etapes, ['1951/1']);
-  assert.deepStrictEqual(r.communes.map((c) => [c[1], c[4]]), [['A', [0]], ['Frôlée', []], ['Petite', [0]], ['Loin', []]]);
+  assert.deepStrictEqual(r.communes.map((c) => [c[1], ...c.slice(4)]), [['A', [0]], ['Frôlée', []], ['Petite', [0]], ['Loin', []], ['Limite', [0]], ['Doute', [], [0]]]);
+  // L'empreinte suit aussi les km des lieux, dont le calcul dépend.
+  const avant = r.traces;
+  const f = require('path').join(dir, '1951.json');
+  const d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  Object.values(d.etapes)[0].lieux_km[1] += 1;
+  fs.writeFileSync(f, JSON.stringify(d));
+  assert.notStrictEqual(C.empreinteTraces({ editions, dir }), avant);
   assert.notStrictEqual(r.traces, C.empreinteTraces({ editions, dir: `${dir}-vide` }));
 });
 
@@ -59,6 +67,8 @@ test('fichier du dépôt : à jour des tracés, complet, rangs valides', () => {
   assert.strictEqual(d.traces, C.empreinteTraces(), 'tracés changés : relancer node scripts/communes-traversees.js');
   assert.ok(d.communes.length > 34000 && d.communes.length < 36000, `${d.communes.length} communes`);
   assert.strictEqual(new Set(d.communes.map((c) => c[0])).size, d.communes.length);
+  // Un département manquant passerait sous le total.
+  assert.deepStrictEqual([...new Set(d.communes.map((c) => c[0].slice(0, 2)))].sort(), require('../scripts/communes-traversees').DEPARTEMENTS);
   assert.ok(d.communes.every((c) => c[4].every((r, i) => d.etapes[r] && (!i || r > c[4][i - 1]))));
   assert.ok(d.communes.every((c) => c[2] > 41 && c[2] < 51.2 && c[3] > -5.3 && c[3] < 9.7));
   // 1951, étape 14 (Tarbes → Luchon) monte au Tourmalet : Bagnères-de-Bigorre.
@@ -84,7 +94,12 @@ test('page : étapes déjà listées non répétées, commune jamais traversée 
   assert.match(h, /Pau \(65\)/);
   assert.match(h, /3 étapes tracées, dont 1 déjà listée plus haut/);
   assert.ok(h.indexOf('1952') < h.indexOf('1951</b>') && !/etape=1"/.test(h));
+  // Citée par le profil, sans tronçon sûr : pas « aucune étape n'y passe ».
+  const doute = ['65003', 'Pau', 43.3, -0.37, [], [2]];
+  assert.match(P.communeHtml(idx, { commune: doute, distance: null }, vus), /n'ajoute aucune étape sûre[\s\S]*Peut-être aussi, par un tronçon incertain : [\s\S]*1952, étape 10/);
+  assert.doesNotMatch(P.communeHtml(idx, { commune: doute, distance: null }, new Set()), /Aucune des/);
+  assert.strictEqual(P.fold('Bœrsch'), P.fold('Boersch'));
   const jamais = P.communeHtml(idx, { commune: idx.communes[1], distance: null }, new Set());
-  assert.match(jamais, /Aucune des \d+ étapes tracées n'y passe[\s\S]*Pau&lt;b&gt;<\/a>, à [\d,]+ km/);
+  assert.match(jamais, /Aucune des \d+ étapes tracées n'y passe[\s\S]*Pau&lt;b&gt;<\/a> \(2A\), à [\d,]+ km/);
   assert.match(P.communeHtml(idx, { commune: idx.communes[2], distance: 1.25 }, new Set()), /Pau&lt;b&gt; \(2A\)[\s\S]*1 étape tracée · centre à 1,3 km/);
 });

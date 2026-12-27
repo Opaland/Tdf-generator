@@ -41,12 +41,14 @@ async function main(argv) {
   fs.mkdirSync(cache, { recursive: true });
   const communes = [];
   for (const d of DEPARTEMENTS) communes.push(...await communesDe(d, cache));
+  // Date de lecture des contours : celle du plus ancien fichier du cache.
+  const lu = new Date(Math.min(...DEPARTEMENTS.map((d) => fs.statSync(path.join(cache, `${d}.json`)).mtimeMs)));
   communes.sort((a, b) => (a.code < b.code ? -1 : 1));
   const r = C.communesTraversees(communes, { dir: opt('--traces', T.DIR) });
   const sortie = opt('--sortie', C.FICHIER);
   const { communes: l, ...tete } = r;
   // Une commune par ligne : un diff lisible.
-  const corps = `${JSON.stringify({ source: 'geo.api.gouv.fr (contours administratifs, licence ouverte)', date: new Date().toISOString().slice(0, 10), ...tete }).slice(0, -1)},"communes":[\n${l.map((c) => JSON.stringify(c)).join(',\n')}\n]}\n`;
+  const corps = `${JSON.stringify({ source: 'geo.api.gouv.fr (contours administratifs, licence ouverte)', date: lu.toISOString().slice(0, 10), ...tete }).slice(0, -1)},"communes":[\n${l.map((c) => JSON.stringify(c)).join(',\n')}\n]}\n`;
   fs.writeFileSync(sortie, corps);
   const n = l.filter((c) => c[4].length).length;
   console.log(`${r.etapes.length} étapes, ${n} communes traversées sur ${l.length} ; ${Math.round(corps.length / 1024)} Ko`);

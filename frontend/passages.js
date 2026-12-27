@@ -12,6 +12,7 @@ const EFPassages = {
   fold(s) {
     // « St »/« Ste » abrégés comme « Saint »/« Sainte » (relecture adverse).
     return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
       .replace(/[^a-z0-9]+/g, ' ').trim()
       .replace(/(^| )st(?= |$)/g, '$1saint').replace(/(^| )ste(?= |$)/g, '$1sainte');
   },
@@ -127,7 +128,8 @@ const EFPassages = {
       .sort((a, b) => b.year - a.year || a.stage.localeCompare(b.stage, 'fr', { numeric: true }));
   },
 
-  /** Étapes déjà montrées pour les lieux de même nom à moins de 10 km. */
+  /** Étapes déjà montrées au-dessus (`places` : lieux affichés) pour un lieu
+   * de même nom à moins de 10 km. */
   dejaVues(places, c) {
     const nom = EFPassages.fold(c[1]);
     return new Set(places.filter((p) => EFPassages.fold(p[0]) === nom && EFPassages.km(c[2], c[3], p[1], p[2]) <= 10)
@@ -143,10 +145,20 @@ const EFPassages = {
   communeHtml(idx, m, vus, names = {}) {
     const c = m.commune;
     const titre = `<h3>${EF.esc(c[1])} (${EF.esc(EFPassages.departement(c[0]))})</h3>`;
+    const doute = (c[5] || []).map((r) => idx.etapes[r]).filter((e) => e && !vus.has(e)).map((e) => {
+      const [year, stage] = e.split('/');
+      return `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(year)}&etape=${encodeURIComponent(stage)}`)}">${EF.esc(year)}, étape ${EF.esc(stage)}</a>`;
+    });
+    const peutEtre = doute.length ? `<p class="meta-line">Peut-être aussi, par un tronçon incertain : ${doute.join(' · ')}.</p>` : '';
+    // Le profil officiel cite la commune : la route calculée ne le dément pas.
+    if (!c[4].length && vus.size) {
+      return `<section class="passage-lieu">${titre}<p>La route calculée n'ajoute aucune étape sûre à celles listées plus haut.</p>${peutEtre}</section>`;
+    }
+    if (!c[4].length && peutEtre) return `<section class="passage-lieu">${titre}${peutEtre.replace('Peut-être aussi', 'Peut-être')}</section>`;
     if (!c[4].length) {
       const p = EFPassages.plusProche(idx.communes, c);
       return `<section class="passage-lieu">${titre}<p>Aucune des ${idx.etapes.length} étapes tracées n'y passe.` +
-        `${p ? ` Commune traversée la plus proche : <a href="${EF.esc(`/passages.html?q=${encodeURIComponent(p.commune[1])}`)}">${EF.esc(p.commune[1])}</a>, à ${EF.dec(Math.round(p.distance * 10) / 10)} km de centre à centre.` : ''}</p></section>`;
+        `${p ? ` Commune traversée la plus proche : <a href="${EF.esc(`/passages.html?q=${encodeURIComponent(p.commune[1])}`)}">${EF.esc(p.commune[1])}</a> (${EF.esc(EFPassages.departement(p.commune[0]))}), à ${EF.dec(Math.round(p.distance * 10) / 10)} km de centre à centre.` : ''}</p></section>`;
     }
     const etapes = EFPassages.etapesCommune(idx, c, vus);
     const dist = m.distance == null ? '' : ` · centre à ${EF.dec(Math.round(m.distance * 10) / 10)} km`;
@@ -158,7 +170,7 @@ const EFPassages = {
         `${route ? ` <span class="meta-line">${EF.esc(route)}</span>` : ''}</li>`;
     }).join('');
     return `<section class="passage-lieu">${titre}<p class="meta-line">${n} étape${n > 1 ? 's' : ''} tracée${n > 1 ? 's' : ''}${dist}` +
-      `${deja ? `, dont ${deja} déjà listée${deja > 1 ? 's' : ''} plus haut` : ''}</p>${items ? `<ul>${items}</ul>` : ''}</section>`;
+      `${deja ? `, dont ${deja} déjà listée${deja > 1 ? 's' : ''} plus haut` : ''}</p>${items ? `<ul>${items}</ul>` : ''}${peutEtre}</section>`;
   },
 
   /** Années de [from, to] absentes de `years`, en intervalles « 1903–1958 ». */
@@ -268,12 +280,12 @@ if (typeof document !== 'undefined') {
     });
   }
 
-  // Communes traversées (story 49.8) : 2 Mo, demandés à la première
+  // Communes traversées (story 49.8) : environ 2 Mo, demandés à la première
   // recherche seulement ; un échec laisse le reste de la page en place.
   let communesIdx = null;
   const MAX_COMMUNES = 30;
   let jetonCommunes = 0;
-  async function montrerCommunes(choisir) {
+  async function montrerCommunes(choisir, lieux, rien) {
     const t = ++jetonCommunes;
     const dire = (x) => { document.getElementById('communes-statut').textContent = x; };
     const liste = document.getElementById('communes-liste');
@@ -292,8 +304,8 @@ if (typeof document !== 'undefined') {
     const m = choisir(idx.communes);
     const vues = m.slice(0, MAX_COMMUNES);
     dire(m.length ? `${m.length} commune${m.length > 1 ? 's' : ''}${m.length > vues.length ? ` (${vues.length} premières affichées)` : ''}, sur ${idx.etapes.length} étapes tracées.`
-      : 'Aucune commune de France métropolitaine ne répond à cette recherche.');
-    liste.innerHTML = vues.map((x) => EFPassages.communeHtml(idx, x, x.distance == null ? EFPassages.dejaVues(index.places, x.commune) : new Set(), index.stage_names)).join('');
+      : idx.communes.length ? rien(idx.etapes.length) : 'Communes traversées pas encore calculées.');
+    liste.innerHTML = vues.map((x) => EFPassages.communeHtml(idx, x, EFPassages.dejaVues(lieux, x.commune), index.stage_names)).join('');
   }
 
   function show(matches, what, all = false) {
@@ -326,9 +338,13 @@ if (typeof document !== 'undefined') {
     more.onclick = () => show(matches, what, true);
   }
 
+  /** Lieux transcrits affichés d'emblée, dont les étapes ne se répètent pas. */
+  const affiches = (m) => m.slice(0, MAX_LIEUX).map((x) => x.place);
+
   function chercher(q) {
-    show(EFPassages.byName(index.places, q), `pour « ${q.trim()} »`);
-    montrerCommunes((l) => EFPassages.communesParNom(l, q));
+    const m = EFPassages.byName(index.places, q);
+    show(m, `pour « ${q.trim()} »`);
+    montrerCommunes((l) => EFPassages.communesParNom(l, q), affiches(m), () => 'Aucune commune de France métropolitaine ne porte ce nom.');
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
@@ -357,8 +373,10 @@ if (typeof document !== 'undefined') {
         (pos) => {
           const r = Number(document.getElementById('radius').value);
           const { latitude, longitude } = pos.coords;
-          show(EFPassages.near(index.places, latitude, longitude, r), `à moins de ${r} km de votre position`);
-          montrerCommunes((l) => EFPassages.communesPres(l, latitude, longitude, r));
+          const m = EFPassages.near(index.places, latitude, longitude, r);
+          show(m, `à moins de ${r} km de votre position`);
+          montrerCommunes((l) => EFPassages.communesPres(l, latitude, longitude, r), affiches(m),
+            (n) => `Aucune des ${n} étapes tracées ne traverse, de façon sûre, une commune dont le centre est à moins de ${r} km.`);
         },
         (err) => status(`Position indisponible : ${err.message}`),
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 }

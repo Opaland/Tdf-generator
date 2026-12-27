@@ -64,16 +64,16 @@ function indexer(communes) {
   };
 }
 
-/** Mètres de route par commune (rang dans l'index) pour un tracé servi. Les
- * tronçons douteux ou routés pour la voiture seule sont passés : la route y
- * est trop incertaine pour nommer un village. */
-function metresParCommune(t, ou) {
+/** Mètres de route par commune (rang dans l'index) pour un tracé servi :
+ * tronçons sûrs, ou (`incertains`) tronçons douteux ou routés par OSRM, où la
+ * route est trop incertaine pour affirmer une traversée. */
+function metresParCommune(t, ou, { incertains = false } = {}) {
   const ligne = T.decoderLigne(t.ligne);
   const c = T.cumuls(ligne);
   const total = c[c.length - 1];
   const f = t.km > 0 ? total / t.km : 0;
   const surs = [...t.etats].map((x, i) => ({ de: t.lieux_km[i] * f, a: t.lieux_km[i + 1] * f, etat: parseInt(x, 16) }))
-    .filter((s) => !(s.etat & (T.DOUTEUX | T.VOITURE)));
+    .filter((s) => Boolean(s.etat & (T.DOUTEUX | T.VOITURE)) === incertains);
   const out = new Map();
   let i = 1;
   for (const s of surs) {
@@ -94,32 +94,37 @@ function empreinteTraces({ editions = T.editionsTranscrites(), dir = T.DIR } = {
   const h = crypto.createHash('sha256');
   for (const y of Object.keys(editions).sort()) {
     const tr = (T.tracesEdition(y, { editions, dir }) || { etapes: {} }).etapes;
-    for (const k of Object.keys(tr).sort()) h.update(`${y}/${k}:${tr[k].etats}:${tr[k].ligne}\n`);
+    for (const k of Object.keys(tr).sort()) h.update(`${y}/${k}:${tr[k].km}:${tr[k].lieux_km.join()}:${tr[k].etats}:${tr[k].ligne}\n`);
   }
   return h.digest('hex').slice(0, 16);
 }
 
 /**
  * { etapes: ['1951/1', …], communes: [[code, nom, lat, lon, [rang d'étape…]], …] }
- * Toutes les communes y sont, même jamais traversées : « connue et jamais
+ * Un sixième élément, s'il existe : étapes qui n'y passent que par un
+ * tronçon incertain. Toutes les communes y sont, même jamais traversées : « connue et jamais
  * traversée » n'est pas « inconnue ». Étapes par année puis numéro.
  */
 function communesTraversees(communes, { editions = T.editionsTranscrites(), dir = T.DIR } = {}) {
   const ou = indexer(communes);
   const etapes = [];
   const passages = communes.map(() => []);
+  const peutEtre = communes.map(() => []);
   for (const y of Object.keys(editions).sort()) {
     const tr = (T.tracesEdition(y, { editions, dir }) || { etapes: {} }).etapes;
     for (const k of Object.keys(tr).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }))) {
       const r = etapes.push(`${y}/${k}`) - 1;
       for (const [n, m] of metresParCommune(tr[k], ou)) if (m >= TRAVERSEE_MIN_M) passages[n].push(r);
+      for (const [n, m] of metresParCommune(tr[k], ou, { incertains: true })) {
+        if (m >= TRAVERSEE_MIN_M && passages[n][passages[n].length - 1] !== r) peutEtre[n].push(r);
+      }
     }
   }
   const rond = (v) => Math.round(v * 1000) / 1000;
   return {
     traces: empreinteTraces({ editions, dir }),
     etapes,
-    communes: communes.map((c, n) => [c.code, c.nom, rond(c.lat), rond(c.lon), passages[n]]),
+    communes: communes.map((c, n) => [c.code, c.nom, rond(c.lat), rond(c.lon), passages[n], ...(peutEtre[n].length ? [peutEtre[n]] : [])]),
   };
 }
 
