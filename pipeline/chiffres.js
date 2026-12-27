@@ -168,10 +168,9 @@ let cache = null;
 /** Appel par défaut (route, site) : gardé tant que les sources ne changent pas. */
 function chiffres(opts) {
   if (opts) return construire(opts);
-  const fichiersTraces = fs.existsSync(T.DIR) ? fs.readdirSync(T.DIR).sort().map((f) => path.join(T.DIR, f)) : [];
-  const empreinte = [FILE, TOWNS, ITINERAIRES, ...fichiersTraces].map((f) => {
+  const empreinte = [FILE, TOWNS, ITINERAIRES].map((f) => {
     try { const st = fs.statSync(f); return `${st.mtimeMs}:${st.size}`; } catch { return '-'; }
-  }).join('|');
+  }).join('|') + `|${T.cleFichiers()}`;
   if (cache && cache.empreinte === empreinte) return cache.resultat;
   let itineraires = {};
   try { itineraires = readEditions(ITINERAIRES); } catch { /* pas d'itinéraires */ }

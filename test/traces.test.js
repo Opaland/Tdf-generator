@@ -555,6 +555,11 @@ test('traçage : fichier tronqué refusé (jamais réécrit avec une seule étap
     ecrireEdition(dir, '1975', { 1: { e: 'x' }, 2: { e: 'y' } }, ['1', '2']);
     assert.deepStrictEqual(Object.keys(tracesExistantes('1975', dir)), ['1', '2']);
     assert.deepStrictEqual(fs.readdirSync(dir), ['1975.json'], 'pas de fichier provisoire laissé');
+    const cle = T.cleFichiers(dir);
+    assert.match(cle, /^1975\.json:/);
+    fs.writeFileSync(path.join(dir, '1976.json.tmp'), '{');
+    assert.strictEqual(T.cleFichiers(dir), cle, 'fichier provisoire ignoré');
+    assert.strictEqual(T.cleFichiers(path.join(dir, 'absent')), '');
     const f = path.join(dir, '1975.json');
     fs.writeFileSync(f, fs.readFileSync(f, 'utf8').slice(0, 300));
     assert.throws(() => tracesExistantes('1975', dir), /1975\.json illisible/);
