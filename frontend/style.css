@@ -516,7 +516,7 @@ table.stats.aligne .txt { text-align: left; }
   table.carnet thead { display: none; }
   table.carnet, table.carnet :is(tbody, tr, td) { display: block; width: 100%; }
   table.carnet tr { border: 1px solid var(--bord); border-radius: var(--radius-md); margin: 10px 0; padding: var(--space-2) 10px; }
-  table.stats.carnet td { border: none; padding: 3px 0; text-align: left; white-space: normal; }
+  table.stats.carnet td:nth-child(n) { border: none; padding: 3px 0; text-align: left; white-space: normal; }
   table.carnet td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
 }
 /* Comparateur (#cmp-table) : sur mobile, une vraie table à 3 colonnes (Métrique,
