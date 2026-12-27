@@ -8,6 +8,7 @@
 const { editionIndex, passagesIndex, colsIndex, readEditions } = require('./editionPages');
 const { villesEtapes } = require('./villesEtapes');
 const { coureurs: lesCoureurs } = require('./coureurs');
+const { femmes: leTourFemmes } = require('./femmes');
 
 /** Types de lieu de passages.json qui ont déjà leur fiche de col. */
 const TYPES_COL = new Set(['col', 'côte']);
@@ -39,10 +40,14 @@ function rechercheIndex() {
   const lieux = [...parNom].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
   // Coureurs du palmarès et vainqueurs d'étape (issue #781).
   const c = lesCoureurs();
-  const coureurs = (c ? c.coureurs : []).map((x) => [x.id, x.nom, x.victoires, x.tours]);
+  const coureurs = (c ? c.coureurs : []).map((x) => (x.autres ? [x.id, x.nom, x.victoires, x.tours, x.autres] : [x.id, x.nom, x.victoires, x.tours]));
+  // Tour de France Femmes (issue #976) : éditions et coureuses.
+  const f = leTourFemmes();
+  const femmes = (f ? f.editions : []).map((e) => e.annee).sort((a, b) => a - b);
+  const coureuses = (f ? f.coureuses : []).map((x) => (x.autres ? [x.id, x.nom, x.victoires, x.tours, x.autres] : [x.id, x.nom, x.victoires, x.tours]));
   return {
-    compte: { editions: editions.length, etapes: etapes.length, villes: villes.length, cols: cols.length, coureurs: coureurs.length, lieux: lieux.length },
-    editions, etapes, villes, cols, coureurs, lieux,
+    compte: { editions: editions.length, etapes: etapes.length, villes: villes.length, cols: cols.length, coureurs: coureurs.length, femmes: femmes.length, coureuses: coureuses.length, lieux: lieux.length },
+    editions, etapes, villes, cols, coureurs, femmes, coureuses, lieux,
   };
 }
 
@@ -52,7 +57,7 @@ let cache = null;
 function rechercheIndexCache() {
   // editionIndex() rend un tableau neuf à chaque appel : sa source,
   // readEditions(), est la même tant que le fichier n'a pas changé.
-  const cles = [readEditions(), passagesIndex(), colsIndex(), villesEtapes(), lesCoureurs()];
+  const cles = [readEditions(), passagesIndex(), colsIndex(), villesEtapes(), lesCoureurs(), leTourFemmes()];
   if (!cache || cache.cles.some((k, i) => k !== cles[i])) cache = { cles, index: rechercheIndex() };
   return cache.index;
 }

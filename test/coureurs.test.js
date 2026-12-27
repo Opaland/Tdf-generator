@@ -132,7 +132,7 @@ test('fichier réel : comptes cohérents, aucun homonyme fusionné, lien d’ét
   const w = v.coureurs.find((c) => c.nom === 'Roger Walkowiak');
   assert.deepStrictEqual([w.victoires, w.tours, w.premiere], [0, 1, 1956]);
   // Aucune donnée personnelle hors périmètre dans la vue publiée.
-  assert.deepStrictEqual(Object.keys(merckx).sort(), ['derniere', 'etapes', 'id', 'nom', 'palmares', 'premiere', 'tours', 'victoires']);
+  assert.deepStrictEqual(Object.keys(merckx).sort(), ['autres', 'derniere', 'etapes', 'id', 'nom', 'palmares', 'premiere', 'tours', 'victoires']);
 });
 
 test('page : recherche sans accents, tri, rendu échappé', () => {
@@ -196,4 +196,70 @@ test('fiche : prologue avant l’étape 1 de son année, étapes dans l’ordre 
   const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'coureurs.html'), 'utf8');
   assert.ok(html.indexOf('id="coureur-fiche"') < html.indexOf('id="coureurs-intro"'));
   assert.match(html, /href="https:\/\/github\.com\/Opaland\/Tdf-generator\/issues"[^>]*>La signaler/);
+});
+
+test('alias : seuls les alias en forme de nom sont gardés, cherchés et jamais affichés (issue #970)', () => {
+  const garde = C.aliasGardes([
+    'Le Cannibale', 'L’Ogre de Tervuren', ' Eddy  Merckx ', 'EDDY MERCKX', 'eddy mérckx', 'Merckx, Eddy', 'Eddy Merckx (cyclist)', 'Edouard "Eddy" Merckx',
+    'Den bedst medicinere cykelrytter ved Tour de France i 1996.', 'Un deux trois quatre cinq six', 'X'.repeat(41), 'E. Merckx', 'Merckx Jr.', 'ab', 'Merckx 1969',
+    'LE  CANNIBALE', '<b>Eddy</b>', null, 42,
+  ], 'Eddy Merckx');
+  assert.deepStrictEqual(garde, ['E. Merckx', 'L’Ogre de Tervuren', 'Le Cannibale']);
+  // Relecture adverse : bien formé ne suffit pas (Wikidata porte aussi des
+  // insultes) — sans mot du nom ni place dans la liste relue, écarté.
+  assert.deepStrictEqual(C.aliasGardes(['Le Tricheur', 'Luigi', 'Jean Pierre Dupont'], 'Jean Dupont'), ['Jean Pierre Dupont']);
+  assert.deepStrictEqual(C.aliasGardes(['Luigi', 'Spartacus'], 'Fabian Cancellara'), ['Spartacus'], 'prénom seul écarté, surnom relu gardé');
+  // Un mot du nom, mais écarté nommément.
+  assert.deepStrictEqual(C.aliasGardes(['Affaire Rumsas'], 'Raimondas Rumšas'), []);
+  assert.deepStrictEqual(C.aliasGardes(undefined, 'A'), []);
+  assert.strictEqual(C.aliasGardes(['Aa', 'Ab', 'Ac', 'Ad', 'Ae', 'Af', 'Ag', 'Ah'].map((x) => `${x} Zorro`), 'Zorro').length, 6, 'six au plus');
+  // Jointure par élément ; le fichier n'est pas cru sur parole (filtre repassé).
+  const v = C.construire({
+    victoires: { coureurs: { Q1: { nom: 'Eddy Merckx', victoires: [[1969, 'étape 1']] }, Q2: { nom: 'Sans Alias', victoires: [[1969, 'étape 2']] } } },
+    alias: { alias: { Q1: ['Le Cannibale', 'phrase, avec virgule'], Q9: ['Inconnu'], Q2: 'pas une liste' } },
+  });
+  assert.deepStrictEqual(v.coureurs.find((c) => c.id === 'Q1').autres, ['Le Cannibale']);
+  assert.ok(!('autres' in v.coureurs.find((c) => c.id === 'Q2')));
+  // Filtre de la page et recherche de l'en-tête.
+  assert.deepStrictEqual(E.filtrer(v.coureurs, 'cannibale').map((c) => c.id), ['Q1']);
+  assert.deepStrictEqual(E.filtrer(v.coureurs, 'merckx cannibale').map((c) => c.id), ['Q1']);
+  const R = require('../frontend/recherche.js');
+  const g = R.chercher(R.entrees({ coureurs: [['Q1', 'Eddy Merckx', 34, 5, ['Le Cannibale']], ['Q2', 'Sans Alias', 1, 0]] }), 'cannibale');
+  assert.deepStrictEqual(g.map((x) => [x.groupe, x.items.map((i) => i.label)]), [['coureurs', ['Eddy Merckx']]]);
+  // Jamais affichés : ni la ligne, ni la fiche, ni un résultat de recherche.
+  const src = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'coureurs.js'), 'utf8');
+  assert.strictEqual(src.split('.autres').length - 1, 1, 'une seule lecture de `autres`, dans le filtre');
+  assert.ok(!/Cannibale/.test(R.resultatsHtml(g, 'cannibale', (x) => String(x))));
+  // Fichier réel : chaque alias passe le filtre, aucun n'égale le nom.
+  C._resetCache();
+  const reel = C.coureurs();
+  const doc = JSON.parse(fs.readFileSync(C.ALIAS_FILE, 'utf8'));
+  const noms = new Map(reel.coureurs.map((c) => [c.id, c.nom]));
+  assert.ok(Object.keys(doc.alias).length > 200);
+  for (const [q, liste] of Object.entries(doc.alias)) {
+    assert.ok(noms.has(q), `${q} n'est pas un coureur`);
+    assert.deepStrictEqual(C.aliasGardes(liste, noms.get(q)), liste, q);
+  }
+  assert.deepStrictEqual(reel.coureurs.find((c) => c.id === 'Q103756').autres, ['L’Ogre de Tervuren', 'Le Cannibale']);
+  // Jusqu'à l'index servi à la recherche de l'en-tête.
+  const index = require('../pipeline/recherche').rechercheIndex();
+  assert.deepStrictEqual(index.coureurs.find((c) => c[0] === 'Q103756')[4], ['L’Ogre de Tervuren', 'Le Cannibale']);
+  assert.ok(R.chercher(R.entrees(index), 'cannibale').some((x) => x.groupe === 'coureurs' && x.items.some((i) => i.label === 'Eddy Merckx')));
+});
+
+test('relevé des alias : lignes SPARQL filtrées, fichier jamais écrasé par une réponse courte', () => {
+  const S = require('../scripts/wikidata-vainqueurs');
+  const l = (w, a) => ({ w: { value: `http://www.wikidata.org/entity/${w}` }, a: { value: a } });
+  assert.deepStrictEqual(S.versAlias([l('Q20', 'Poupou'), l('Q3', 'Le Cannibale'), l('Q3', 'Merckx, Eddy'), l('Q99', 'Hors liste'), l('Q20', 'Raymond Poulidor'), { w: { value: 'x' } }], { Q3: 'Eddy Merckx', Q20: 'Raymond Poulidor', Q5: 'Sans' }),
+    { Q3: ['Le Cannibale'], Q20: ['Poupou'] });
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'alias-'));
+  const f = path.join(dir, 'a.json');
+  const doc = (n) => ({ alias: Object.fromEntries(Array.from({ length: n }, (_, i) => [`Q${i + 1}`, ['Alias']])) });
+  assert.strictEqual(S.ecrireAliasSansRecul(f, doc(10)), 10);
+  assert.throws(() => S.ecrireAliasSansRecul(f, doc(8)), /incomplète/);
+  assert.throws(() => S.ecrireAliasSansRecul(f, doc(0)), /incomplète/);
+  assert.strictEqual(Object.keys(JSON.parse(fs.readFileSync(f, 'utf8')).alias).length, 10);
+  assert.strictEqual(S.ecrireAliasSansRecul(f, doc(9)), 9);
+  assert.deepStrictEqual(S.aliasNouveaux(f, { alias: { Q1: ['Alias', 'Neuf'], Q50: ['Autre'] } }), [['Q1', 'Neuf'], ['Q50', 'Autre']]);
+  fs.rmSync(dir, { recursive: true });
 });
