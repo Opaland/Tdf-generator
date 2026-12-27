@@ -136,6 +136,26 @@ function victoires(v) {
   return { colonnes, lignes: v.pays.map((p) => [p.nom, p.qid, p.total, ...v.decennies.map((d) => p.decennies[d] || 0)]) };
 }
 
+/** Une ligne par victoire d'étape (issue #969), triée par année, puis par
+ * étape (prologue d'abord), puis par nom. `etape` : le numéro et sa lettre
+ * de demi-étape (« 8b »), 0 pour un prologue, vide pour un libellé que
+ * Wikidata écrit autrement. */
+function vainqueursEtapes(doc) {
+  const colonnes = ['annee', 'etape', 'prologue', 'coureur', 'wikidata'];
+  const lignes = [];
+  for (const [qid, c] of Object.entries((doc && doc.coureurs) || {})) {
+    if (!c || typeof c.nom !== 'string' || !Array.isArray(c.victoires)) continue;
+    for (const v of c.victoires) {
+      if (!Array.isArray(v) || !Number.isInteger(v[0]) || typeof v[1] !== 'string') continue;
+      const m = /^étape (\d{1,2})([a-c]?)$/.exec(v[1]);
+      const prologue = v[1] === 'prologue';
+      lignes.push({ rang: prologue ? 0 : m ? Number(m[1]) : 99, l: [v[0], prologue ? '0' : m ? `${Number(m[1])}${m[2]}` : null, prologue ? 1 : 0, c.nom, qid] });
+    }
+  }
+  lignes.sort((a, b) => a.l[0] - b.l[0] || a.rang - b.rang || String(a.l[1]).localeCompare(String(b.l[1])) || a.l[3].localeCompare(b.l[3], 'fr') || a.l[4].localeCompare(b.l[4]));
+  return { colonnes, lignes: lignes.map((x) => x.l) };
+}
+
 /**
  * Les fichiers à publier : { nom, type, contenu, lignes, colonnes, licence,
  * source, date, origines }. `origines` : fichiers de pipeline/data dont le
@@ -182,6 +202,12 @@ function fichiers() {
   pousser('palmares.csv', palmares(p), { titre: 'Palmarès de chaque édition masculine : podium, grimpeur, points, jeune', note: '« vacant » : place déclarée vacante dans Wikidata (déclassement).', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: p.generatedAt, origines: ['palmares.json'] });
   const vp = victoiresPays();
   if (vp) pousser('victoires-pays.csv', victoires(vp), { titre: 'Victoires d’étape du Tour masculin par pays et par décennie', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: vp.lu, origines: ['victoires_pays.json'] });
+  const ve = lire('vainqueurs_etapes.json');
+  pousser('vainqueurs-etapes.csv', vainqueursEtapes(ve), {
+    titre: 'Victoires d’étape du Tour masculin, coureur par coureur',
+    note: `Une ligne par victoire ; une arrivée partagée donne une ligne par coureur. etape : numéro de l’étape et lettre de demi-étape, 0 pour un prologue, vide quand Wikidata la nomme autrement. Les ${Number(ve.dechues) || 0} victoires que Wikidata déclare retirées n’y figurent pas, ni les contre-la-montre par équipes.`,
+    licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: ve.generatedAt, origines: ['vainqueurs_etapes.json'],
+  });
   return out;
 }
 
@@ -199,4 +225,4 @@ function manifeste() {
   };
 }
 
-module.exports = { fichiers: fichiersCache, manifeste, champ, csv, retenue, etapes, victoiresRetirees, ORIGINES_EXCLUES };
+module.exports = { fichiers: fichiersCache, manifeste, champ, csv, retenue, etapes, victoiresRetirees, vainqueursEtapes, ORIGINES_EXCLUES };

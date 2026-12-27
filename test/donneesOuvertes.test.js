@@ -28,7 +28,7 @@ const fichier = (nom) => D.fichiers().find((f) => f.nom === nom);
 
 test('fichiers : la liste déclarée, chacun avec licence, source et date', () => {
   assert.deepStrictEqual(D.fichiers().map((f) => f.nom),
-    ['etapes.csv', 'villes-etapes.csv', 'villes-etapes.geojson', 'chiffres.csv', 'palmares.csv', 'victoires-pays.csv']);
+    ['etapes.csv', 'villes-etapes.csv', 'villes-etapes.geojson', 'chiffres.csv', 'palmares.csv', 'victoires-pays.csv', 'vainqueurs-etapes.csv']);
   const m = D.manifeste();
   assert.ok(/Dico du Tour/.test(m.exclus));
   for (const f of m.fichiers) {
@@ -69,6 +69,7 @@ test('rien du Dico du Tour : ni origine, ni colonne, ni fichier', () => {
     'villes-etapes.geojson': 'id nom departement homonyme_ambigu departs arrivees accueils accueils_femmes premiere derniere',
     'chiffres.csv': 'annee wikidata distance_km partants arrivants grand_depart grand_depart_pays',
     'palmares.csv': 'annee wikidata vainqueur vainqueur_wikidata deuxieme deuxieme_wikidata troisieme troisieme_wikidata montagne montagne_wikidata points points_wikidata jeune jeune_wikidata',
+    'vainqueurs-etapes.csv': 'annee etape prologue coureur wikidata',
     'victoires-pays.csv': 'pays wikidata total annees_1900 annees_1910 annees_1920 annees_1930 annees_1940 annees_1950 annees_1960 annees_1970 annees_1980 annees_1990 annees_2000 annees_2010 annees_2020',
   });
 });
@@ -256,4 +257,34 @@ test('Télécharger : licences et sources en liens https, texte échappé', () =
   assert.strictEqual(EFMethode.liensHtml(undefined), '');
   assert.match(EFMethode.telechargerHtml([{ nom: 'a.csv', lignes: 1, octets: 1, liens: [{ texte: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' }] }], 'data/'), /Textes des licences et sources : <a href/);
   delete global.EF;
+});
+
+test('vainqueurs-etapes.csv : une ligne par victoire, autant que la page des coureurs (issue #969)', () => {
+  const D = require('../pipeline/donneesOuvertes');
+  const f = D.fichiers().find((x) => x.nom === 'vainqueurs-etapes.csv');
+  const l = lireCsv(f.contenu);
+  assert.deepStrictEqual(l[0], ['annee', 'etape', 'prologue', 'coureur', 'wikidata']);
+  const lignes = l.slice(1);
+  const vue = require('../pipeline/coureurs').coureurs();
+  assert.strictEqual(lignes.length, vue.compte.victoires);
+  assert.strictEqual(new Set(lignes.map((x) => x[4])).size, vue.compte.vainqueurs_etape);
+  assert.ok(lignes.every((x) => /^(19|20)\d\d$/.test(x[0]) && /^(\d{1,2}[a-c]?)?$/.test(x[1]) && /^[01]$/.test(x[2]) && x[3] && /^Q\d+$/.test(x[4])));
+  assert.ok(lignes.every((x) => (x[2] === '1') === (x[1] === '0')), 'prologue ⇔ étape 0');
+  assert.strictEqual(new Set(lignes.map((x) => x.join('|'))).size, lignes.length, 'aucun doublon');
+  // Triées : année, puis prologue avant l'étape 1, 10 après 2.
+  const annees = lignes.map((x) => Number(x[0]));
+  assert.deepStrictEqual(annees, [...annees].sort((a, b) => a - b));
+  // Victoires retirées absentes : Armstrong n'a que 1993 et 1995.
+  assert.deepStrictEqual(lignes.filter((x) => x[4] === 'Q2172').map((x) => `${x[0]}/${x[1]}`), ['1993/8', '1995/18']);
+  assert.match(f.note, /Les 31 victoires que Wikidata déclare retirées n’y figurent pas/);
+  assert.ok(/^CC0 /.test(f.licence) && f.liens.some((x) => x.url.includes('publicdomain/zero')));
+  // Fonction pure : entrées malformées ignorées, libellé inconnu gardé sans numéro.
+  const t = D.vainqueursEtapes({ coureurs: {
+    Q2: { nom: 'B', victoires: [[1950, 'étape 10'], [1950, 'prologue'], [1950, 'étape 2'], [1949, 'étape 8b'], [1949, 'étape 8a'], [1951, 'Stage 10 to Stage 20'], ['x', 'étape 1'], [1952]] },
+    Q1: { nom: 'A', victoires: [[1950, 'étape 2']] }, Q3: null, Q4: { nom: 'C' },
+  } });
+  assert.deepStrictEqual(t.lignes, [
+    [1949, '8a', 0, 'B', 'Q2'], [1949, '8b', 0, 'B', 'Q2'], [1950, '0', 1, 'B', 'Q2'], [1950, '2', 0, 'A', 'Q1'], [1950, '2', 0, 'B', 'Q2'], [1950, '10', 0, 'B', 'Q2'], [1951, null, 0, 'B', 'Q2'],
+  ]);
+  assert.deepStrictEqual(D.vainqueursEtapes(null).lignes, []);
 });

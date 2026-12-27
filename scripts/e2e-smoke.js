@@ -681,7 +681,9 @@ async function main() {
       const liens = await page.evaluate(() => [...document.querySelectorAll('#telecharger-liste a[download]')].map((a) => a.href));
       const deborde = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       /* eslint-enable no-undef */
-      if (liens.length !== 6) errs.push(`${liens.length} fichiers listés au lieu de 6`);
+      // Autant que le manifeste, et jamais moins que les six d'origine.
+      const attendus = (await (await fetch(`${BASE}/api/telecharger`)).json()).fichiers.length;
+      if (attendus < 6 || liens.length !== attendus) errs.push(`${liens.length} fichiers listés au lieu de ${attendus}`);
       if (deborde > 1) errs.push(`débordement horizontal de ${deborde} px`);
       for (const l of liens) {
         const r = await fetch(l);

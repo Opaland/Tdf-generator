@@ -171,7 +171,7 @@ La page Méthode du site propose six fichiers (story 44.11, issue #775),
   © OpenStreetMap contributors (ODbL) : `etapes.csv`, `villes-etapes.csv`,
   `villes-etapes.geojson`, tirés de `stage_towns.json`.
 - **CC0** (Wikidata) : `chiffres.csv`, `palmares.csv`,
-  `victoires-pays.csv`.
+  `victoires-pays.csv`, `vainqueurs-etapes.csv`.
 - **Non proposé** (décision du 26/12/2026) : tout ce qui est transcrit des
   profils du Dico du Tour — lieux traversés, cols et côtes, kilomètres — et
   les tracés d'édition routés sur ces points, ni les coordonnées de cinq
