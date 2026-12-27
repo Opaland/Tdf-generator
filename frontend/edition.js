@@ -246,6 +246,13 @@ const EFEdition = {
       `<path d="${line}" fill="none" stroke="#c0392b" stroke-width="2"/>${dots}</svg>`;
   },
 
+  /** Titre d'une édition (issue #707) : « Tour de France » en surtitre,
+   * l'année en grand. L'espace entre les deux garde au h1 le texte
+   * « Tour de France 1975 » pour un lecteur d'écran. */
+  titreHtml(year) {
+    return `<span class="surtitre">Tour de France</span> <span class="millesime">${EF.esc(String(year))}</span>`;
+  },
+
   /** Palmarès (issue #767) : nom en texte échappé, lié à la fiche du coureur
    * (issue #781 ; la fiche porte le lien Wikidata) ; une place vacante le
    * dit, jamais comblée. '' sans donnée (pas de section). */
@@ -418,7 +425,7 @@ if (typeof document !== 'undefined') {
   }
 
   function renderEntete(p) {
-    document.getElementById('edition-titre').textContent = `Tour de France ${p.year}`;
+    document.getElementById('edition-titre').innerHTML = EFEdition.titreHtml(p.year);
     document.title = `Tour de France ${p.year} — parcours village par village — ÉtapeForge`;
     document.getElementById('edition-resume').textContent = EFEdition.resumeText(p);
     document.getElementById('edition-voisines').innerHTML = EFEdition.voisinesHtml(p);
