@@ -27,7 +27,14 @@ const EFMethode = {
       `<li><a href="${EF.esc(base + encodeURIComponent(f.nom))}" download>${EF.esc(f.nom)}</a> `
       + `<span class="meta-line">${EF.esc(EFMethode.taille(f.octets))}, ${EF.esc(Number(f.lignes).toLocaleString('fr-FR'))} ${/\.geojson$/.test(f.nom) ? 'points' : 'lignes'}</span>`
       + `<br>${EF.esc(f.titre)}.${f.note ? ` ${EF.esc(f.note)}` : ''}`
-      + `<br><span class="meta-line">Licence : ${EF.esc(f.licence)}. Source : ${EF.esc(f.source)}${EFMethode.dateFr(f.date) ? `, lue le ${EF.esc(EFMethode.dateFr(f.date))}` : ''}.</span></li>`).join('');
+      + `<br><span class="meta-line">Licence : ${EF.esc(f.licence)}. Source : ${EF.esc(f.source)}${EFMethode.dateFr(f.date) ? `, lue le ${EF.esc(EFMethode.dateFr(f.date))}` : ''}.${EFMethode.liensHtml(f.liens)}</span></li>`).join('');
+  },
+
+  /** Textes des licences et pages des sources (issue #965) : liens https
+   * seulement, texte échappé ; '' sans lien valable. */
+  liensHtml(liens) {
+    const ok = (Array.isArray(liens) ? liens : []).filter((l) => l && typeof l.texte === 'string' && typeof l.url === 'string' && /^https:\/\/[a-z0-9.-]+\//.test(l.url));
+    return ok.length ? ` Textes des licences et sources : ${ok.map((l) => `<a href="${EF.esc(l.url)}" rel="noopener">${EF.esc(l.texte)}</a>`).join(', ')}.` : '';
   },
 };
 

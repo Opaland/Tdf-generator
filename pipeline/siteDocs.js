@@ -91,7 +91,7 @@ const FICHIERS = [
   {
     nom: 'telecharger.json', motif: /^telecharger\.json$/,
     role: 'Manifeste des données ouvertes à télécharger (CSV, GeoJSON), servies dans le même dossier : licence, source et date de chaque fichier.',
-    champs: '`{ exclus, fichiers: [{ nom, titre, note, lignes, octets, colonnes, licence, source, date }] }` — `nom` : fichier de `data/` (`etapes.csv`, `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`, `palmares.csv`, `victoires-pays.csv`) ; `colonnes` : en-têtes du CSV, ou propriétés de chaque point du GeoJSON ; `exclus` : ce qui n’est pas proposé au téléchargement, et pourquoi. CSV en UTF-8, séparateur virgule ; une position jugée douteuse est laissée vide.',
+    champs: '`{ exclus, fichiers: [{ nom, titre, note, lignes, octets, colonnes, liens: [{ texte, url }], licence, source, date }] }` — `liens` : textes des licences et pages des sources ; `nom` : fichier de `data/` (`etapes.csv`, `villes-etapes.csv`, `villes-etapes.geojson`, `chiffres.csv`, `palmares.csv`, `victoires-pays.csv`) ; `colonnes` : en-têtes du CSV, ou propriétés de chaque point du GeoJSON ; `exclus` : ce qui n’est pas proposé au téléchargement, et pourquoi. CSV en UTF-8, séparateur virgule ; une position jugée douteuse est laissée vide.',
     cles: { racine: ['exclus', 'fichiers'] },
   },
   {
