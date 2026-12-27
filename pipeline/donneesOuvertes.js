@@ -27,8 +27,9 @@ const WIKIDATA = 'CC0 (Wikidata)';
 // (issue #965 : une licence nommée sans lien vers son texte).
 const LIENS_WIKIPEDIA = [
   { texte: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr' },
-  { texte: 'Licence Ouverte 2.0', url: 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/' },
+  { texte: 'Licence Ouverte 2.0', url: 'https://www.data.gouv.fr/pages/legal/licences/etalab-2-0' },
   { texte: 'ODbL', url: 'https://opendatacommons.org/licenses/odbl/' },
+  { texte: '© OpenStreetMap', url: 'https://www.openstreetmap.org/copyright' },
   { texte: 'Wikipédia en anglais', url: 'https://en.wikipedia.org/wiki/Tour_de_France' },
 ];
 const LIENS_WIKIDATA = [
@@ -96,7 +97,7 @@ function etapes(towns, retirees = new Map()) {
     const e = towns.editions[cle];
     for (const [i, s] of e.stages.entries()) {
       const dechu = e.category === 'hommes' ? retirees.get(`${cle.slice(0, 4)}/${s.number}`) || null : null;
-      const v = s.winner ? vainqueurEtape(s.winner, dechu) : null;
+      const v = vainqueurEtape(s.winner, dechu);
       lignes.push([cle, i + 1, Number(cle.slice(0, 4)), e.category, s.number, s.prologue ? 1 : 0, s.date, s.distanceKm,
         ...position(s.start), ...position(s.finish), s.winner, v && v.retiree ? 1 : 0]);
     }

@@ -244,7 +244,7 @@ test('Télécharger : licences et sources en liens https, texte échappé', () =
     assert.ok(f.liens.length >= 2, f.nom);
     assert.ok(f.liens.every((x) => /^https:\/\/[a-z0-9.-]+\//.test(x.url) && x.texte), f.nom);
     // Chaque licence nommée a son lien.
-    for (const [nom, hote] of [['CC BY-SA', 'creativecommons.org/licenses/by-sa'], ['CC0', 'creativecommons.org/publicdomain/zero'], ['ODbL', 'opendatacommons.org'], ['Licence Ouverte', 'etalab.gouv.fr']]) {
+    for (const [nom, hote] of [['CC BY-SA', 'creativecommons.org/licenses/by-sa'], ['CC0', 'creativecommons.org/publicdomain/zero'], ['ODbL', 'opendatacommons.org'], ['Licence Ouverte', 'data.gouv.fr/pages/legal/licences/etalab-2-0']]) {
       if (f.licence.includes(nom)) assert.ok(f.liens.some((x) => x.url.includes(hote)), `${f.nom} : ${nom}`);
     }
   }
