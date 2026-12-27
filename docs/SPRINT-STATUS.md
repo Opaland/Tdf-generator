@@ -6583,6 +6583,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   « Dénivelé (m) » du tableau des étapes (« — » sans tracé, « plus de »
   quand le relief a des trous), somme et étape la plus montagneuse sous le
   tableau, avec le nombre d'étapes comptées.
+- [x] 49.11 Dénivelé d'une étape tracée en partie (issue #957). Bologne
+  2024 ou Paris 2025, circuit final non tracé, s'affichaient « ≈ 800 m »
+  et « ≈ 300 m » comme des étapes entières. Critères : « plus de », arrondi
+  vers le bas, quand le circuit n'est pas tracé ou que plus de 5 % de la
+  longueur de l'étape manque ; même mention sous le profil.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026

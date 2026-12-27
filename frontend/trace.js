@@ -286,10 +286,11 @@ const EFTrace = {
   },
 
   /** Chiffres du tracé, sous le profil. Texte seul. */
-  chiffresTexte(t, pasM) {
+  chiffresTexte(t, pasM, etape) {
     const connus = EFTrace.altitudes(t, pasM).filter((p) => p.alt != null).map((p) => p.alt);
     if (connus.length < 2) return '';
-    const partiel = Array.isArray(t.alt_trous) && t.alt_trous.length ? ' (relief incomplet : une partie du tracé est sans altitude)' : '';
+    const partiel = Array.isArray(t.alt_trous) && t.alt_trous.length ? ' (relief incomplet : une partie du tracé est sans altitude)'
+      : EFTrace.dPlusPartiel(t, etape) ? ' sur la partie tracée seulement' : '';
     return `Tracé : ${EF.dec(t.km)} km · point haut ${Math.max(...connus)} m · point bas ${Math.min(...connus)} m` +
       `${Number.isFinite(t.d_plus) ? ` · environ ${EFTrace.arrondi(t.d_plus)} m de dénivelé positif${partiel}` : ''}. ` +
       'Ligne : relief d\'aujourd\'hui le long du tracé (modèle de terrain SRTM, au pas de ' +
@@ -301,28 +302,36 @@ const EFTrace = {
     return (plancher ? Math.floor(m / 50) * 50 : EFTrace.arrondi(m)).toLocaleString('fr-FR');
   },
 
+  /** Vrai si le dénivelé du tracé en oublie : relief troué, circuit final
+   * non tracé (`etape.circuit_km`, jamais routé), ou plus de 5 % de la
+   * longueur du profil (`etape.distance_km`) sans route. */
+  dPlusPartiel(t, etape = {}) {
+    return (Array.isArray(t.alt_trous) && t.alt_trous.length > 0) || t.circuit === true ||
+      Number.isFinite(etape.circuit_km) || (Number.isFinite(etape.distance_km) && t.km < etape.distance_km * 0.95);
+  },
+
   /** Dénivelé d'une étape dans un tableau : « ≈ 3 900 », « plus de » quand
-   * une partie du tracé est sans altitude, « — » sans tracé. */
-  dPlusTexte(t) {
+   * une partie de l'étape n'est pas mesurée, « — » sans tracé. */
+  dPlusTexte(t, etape) {
     if (!t || !Number.isFinite(t.d_plus)) return '—';
-    const trous = Array.isArray(t.alt_trous) && t.alt_trous.length > 0;
-    return `${trous ? 'plus de' : '≈'} ${EFTrace.auPlusPres(t.d_plus, trous)}`;
+    const partiel = EFTrace.dPlusPartiel(t, etape);
+    return `${partiel ? 'plus de' : '≈'} ${EFTrace.auPlusPres(t.d_plus, partiel)}`;
   },
 
   /** Phrase sous le tableau d'une édition : somme des étapes tracées et
    * étape la plus montagneuse (si la moitié au moins des étapes compte) ;
-   * vide en dessous de deux étapes. `traces` :
-   * [[clé, tracé], …], `total` : nombre d'étapes de l'édition. */
+   * vide en dessous de deux étapes. `traces` : [[clé, tracé, étape],
+   * …], `total` : nombre d'étapes de l'édition. */
   dPlusEdition(traces, total) {
     const l = traces.filter(([, t]) => t && Number.isFinite(t.d_plus));
     if (l.length < 2) return '';
     const somme = l.reduce((s, [, t]) => s + t.d_plus, 0);
-    const [k, max] = l.reduce((a, b) => (b[1].d_plus > a[1].d_plus ? b : a));
-    const trous = l.some(([, t]) => Array.isArray(t.alt_trous) && t.alt_trous.length);
-    return `Dénivelé positif : ${trous ? 'plus de' : 'environ'} ${EFTrace.auPlusPres(somme, trous)} m sur ` +
+    const [k, max, etape] = l.reduce((a, b) => (b[1].d_plus > a[1].d_plus ? b : a));
+    const partiel = l.some(([, t, d]) => EFTrace.dPlusPartiel(t, d));
+    return `Dénivelé positif : ${partiel ? 'plus de' : 'environ'} ${EFTrace.auPlusPres(somme, partiel)} m sur ` +
       `${l.length === total ? `les ${total} étapes` : `${l.length} des ${total} étapes, celles dont le relief est connu`}` +
       // Un superlatif sur une poignée d'étapes ne dirait rien de l'édition.
-      `${l.length * 2 >= total ? ` ; la plus montagneuse est l'étape ${k} (${EFTrace.dPlusTexte(max)} m)` : ''}. Relief d'aujourd'hui le long du tracé calculé.`;
+      `${l.length * 2 >= total ? ` ; la plus montagneuse est l'étape ${k} (${EFTrace.dPlusTexte(max, etape)} m)` : ''}. Relief d'aujourd'hui le long du tracé calculé.`;
   },
 
   xml(s) {
