@@ -1,5 +1,5 @@
 'use strict';
-/* global EFTrace */
+/* global EFTrace, EFCarnet */
 // Page d'une édition (story 46.3, issue #917) : l'année, ses dates, son
 // vainqueur, la carte de toutes ses étapes, puis le parcours village par
 // village (story 41.6, issue #631) :
@@ -554,6 +554,12 @@ if (typeof document !== 'undefined') {
     gpx.hidden = !t;
     gpx.onclick = t ? () => EFEdition.telecharger(EFTrace.nomFichier(page.year, s.key), EFTrace.gpx(page.year, s, t, traces.pas_alt_m)) : null;
     document.getElementById('stage-gpx-note').hidden = !t;
+    // Carnet de route (41.11t-bis) : seulement sur une étape tracée.
+    const carnet = t ? EFCarnet.tronconsTrace(t, EFTrace.altitudes(t, traces.pas_alt_m), s.points, EFTrace) : [];
+    document.getElementById('stage-carnet-bloc').hidden = !carnet.length;
+    const boiteCarnet = document.getElementById('stage-carnet');
+    boiteCarnet.textContent = '';
+    if (carnet.length) EFCarnet.render(boiteCarnet, carnet, (v) => EF.dec(v), { titreKm: 'Km du tracé' });
     document.querySelector('#stage-points tbody').innerHTML = s.points.map((p) => `<tr${p.placed ? '' : ' style="color:var(--texte2)"'}>
         <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EFEdition.labelHtml(p)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');

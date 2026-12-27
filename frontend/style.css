@@ -470,22 +470,22 @@ table.stats.aligne .txt { text-align: left; }
    sorties, matériel) n'en sont pas : leur ::before porte un intitulé, et un
    nom de sortie insécable les élargissait (relecture adverse). */
 @media (max-width: 640px) {
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) { font-size: 0.85em; }
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th { white-space: normal; vertical-align: bottom; }
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td { padding: 6px 5px; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) { font-size: 0.85em; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) th { white-space: normal; vertical-align: bottom; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) th, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td { padding: 6px 5px; }
   /* Un lien d'étape, une altitude et son unité : jamais coupés en deux. */
   #col-passages td:nth-child(2) a, #col-passages td:nth-child(4), #col-list-table td:nth-child(2) { white-space: nowrap; }
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td .meta-line { display: block; white-space: normal; }
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th:first-child, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td:first-child { position: sticky; left: 0; z-index: 1; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td .meta-line { display: block; white-space: normal; }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) th:first-child, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td:first-child { position: sticky; left: 0; z-index: 1; }
   /* Cache la marge de la carte, où le contenu qui défile réapparaîtrait à
      gauche de la colonne figée. */
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) th:first-child::before, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td:first-child::before {
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) th:first-child::before, .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td:first-child::before {
     content: ""; position: absolute; top: 0; bottom: 0; right: 100%;
     width: var(--space-4); background: var(--carte);
   }
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) td:first-child { background: var(--carte); }
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) tr:hover td:first-child { background: var(--ligne-survol); }
-  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points)) tfoot td:first-child { background: var(--ligne-total); }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) td:first-child { background: var(--carte); }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) tr:hover td:first-child { background: var(--ligne-survol); }
+  .scrollx table.stats.aligne:where(:not(#edition-stages, #edition-controle-table, #tour-stages, #stage-points, .carnet)) tfoot td:first-child { background: var(--ligne-total); }
 }
 /* Passé chez moi ? (issue #696) : un bloc par lieu, sans tableau à défiler. */
 .passage-lieu { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg); padding: 10px 14px; margin: 10px 0; }
@@ -512,6 +512,12 @@ table.stats.aligne .txt { text-align: left; }
   #edition-stages td, #edition-controle-table td, #tour-stages td, #stage-points td { border: none; padding: 3px 0; text-align: left !important; }
   #edition-stages td:empty, #edition-controle-table td:empty, #tour-stages td:empty, #stage-points td:empty { display: none; }
   #edition-stages td[data-label]::before, #edition-controle-table td[data-label]::before, #tour-stages td[data-label]::before, #stage-points td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
+  /* Carnet de route (41.11t-bis) : un bloc par tronçon. */
+  table.carnet thead { display: none; }
+  table.carnet, table.carnet :is(tbody, tr, td) { display: block; width: 100%; }
+  table.carnet tr { border: 1px solid var(--bord); border-radius: var(--radius-md); margin: 10px 0; padding: var(--space-2) 10px; }
+  table.stats.carnet td { border: none; padding: 3px 0; text-align: left; white-space: normal; }
+  table.carnet td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
 }
 /* Comparateur (#cmp-table) : sur mobile, une vraie table à 3 colonnes (Métrique,
    Étape A, Étape B) fait sortir la colonne Étape B de l'écran — la moitié de la
