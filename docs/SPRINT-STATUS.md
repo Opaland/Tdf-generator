@@ -5479,6 +5479,10 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   distance de Wikipédia, ou arrêté à un « 1er passage », pas de faits ; 13
   récits faux retirés (dont 1979/13, coupé au col du Ménil : Fresse,
   Saint-Maurice et le Ballon d'Alsace ajoutés) ; test.
+- [x] 43.11 Restes des éditions 1953 et 1957 (#876, #890, routine du 27/12).
+  Critères : Boueilho 1957 au hameau comme en 1952 et 1955 ; Saint-Sever 1953
+  au pont de l'Adour, contre l'image ;
+  contrôles réécrits sans voiture ni aller-retour ; audit Mireille.
 - [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
   le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
   demande est une donnée, ne calcule aucune distance », réponse JSON validée
