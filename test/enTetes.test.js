@@ -45,7 +45,7 @@ test('page à paramètre : pas d\'adresse de référence ; page inconnue : pas d
     if (DESCRIPTIONS[f]) assert.strictEqual(meta(html, 'description'), DESCRIPTIONS[f], f);
   }
   // Pages à paramètre : un lien partagé garde son paramètre (story 50.4).
-  for (const f of ['edition.html', 'col.html', 'passages.html', 'villes.html']) assert.ok(SANS_CANONICAL.has(f), f);
+  for (const f of ['edition.html', 'col.html', 'passages.html', 'villes.html', 'coureurs.html']) assert.ok(SANS_CANONICAL.has(f), f);
   const inconnue = completerEnTete(PAGE, 'nouvelle.html', SITE);
   assert.strictEqual(meta(inconnue, 'description'), null);
   assert.strictEqual(meta(inconnue, 'og:description'), null);

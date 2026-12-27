@@ -33,7 +33,7 @@ const DESCRIPTION_SITE = 'Les parcours du Tour de France transcrits village par 
  * partagé vers `passages.html?q=Briançon` serait ramené à la page nue, et
  * `edition.html` et `col.html` reçoivent leur adresse de référence du
  * script (`EF.pageLisible`, story 50.1), sans concurrente dans le HTML. */
-const SANS_CANONICAL = new Set(['stage.html', 'tour.html', 'compare.html', 'edition.html', 'col.html', 'passages.html', 'villes.html']);
+const SANS_CANONICAL = new Set(['stage.html', 'tour.html', 'compare.html', 'edition.html', 'col.html', 'passages.html', 'villes.html', 'coureurs.html']);
 
 const base = (site) => (String(site).endsWith('/') ? String(site) : `${site}/`);
 
