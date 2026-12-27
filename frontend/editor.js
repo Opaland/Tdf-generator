@@ -56,6 +56,7 @@ async function initDecris() {
       editingId = null;
       document.querySelector('main h1').textContent = 'Éditeur d\'étape';
       document.getElementById('btn-generate').textContent = 'Générer l\'étape ▶';
+      modeEnregistrer(null);
       document.getElementById('f-name').value = r.nom;
       waypoints = r.waypoints.map((w) => ({ label: w.label, kind: w.kind, lat: null, lon: null }));
       decrisCibles = r.cibles;
@@ -269,8 +270,8 @@ async function loadStages() {
       <td><a href="/stage.html?id=${s.id}">${EF.esc(s.name)}</a></td>
       <td>${EF.esc(s.edition_name || '—')}</td>
       <td><span style="color:${EF.typeTextColor(s.stage_type)}">${EF.esc(s.stage_type || '—')}</span></td>
-      <td>${s.generated_distance_km != null ? EF.dec(s.generated_distance_km) + ' km' : s.official_distance_km ? EF.dec(s.official_distance_km) + ' km (off.)' : '—'}</td>
-      <td>${s.total_ascent_m != null ? 'D+ ' + s.total_ascent_m + ' m' : '—'}</td>
+      <td>${EF.sansParcours(s) ? EF.dec(s.official_distance_km) + ' km (off.)' : s.generated_distance_km != null ? EF.dec(s.generated_distance_km) + ' km' : s.official_distance_km ? EF.dec(s.official_distance_km) + ' km (off.)' : '—'}</td>
+      <td>${s.total_ascent_m != null && !EF.sansParcours(s) ? 'D+ ' + s.total_ascent_m + ' m' : '—'}</td>
       <td>${EF.stateBadge(s.state, s.checks)}</td>
       <td><a class="btn secondary" href="/?id=${s.id}" title="modifier" aria-label="Modifier l'étape ${EF.esc(s.name)}">✎</a>
           ${s.state === 'done' ? `<a class="btn secondary" href="/compare.html?a=${s.id}" title="comparer avec une autre étape" aria-label="Comparer l'étape ${EF.esc(s.name)}">⇄</a>` : ''}
@@ -374,6 +375,69 @@ async function generate() {
   }
 }
 
+/** Étape ouverte telle que chargée : { trace, dateLue, points } ou null. */
+let charge = null;
+let remplacerTrace = null; // clic confirmé du bouton de génération, pour une trace
+
+/** Montre « Enregistrer sans régénérer » pour une étape déjà générée. */
+function modeEnregistrer(full) {
+  charge = full && full.track ? {
+    trace: full.track.router === 'trace',
+    dateLue: document.getElementById('f-date').value !== '',
+    points: JSON.stringify(waypoints),
+  } : null;
+  const save = document.getElementById('btn-save');
+  const gen = document.getElementById('btn-generate');
+  save.hidden = !charge;
+  gen.classList.toggle('secondary', !!charge);
+  remplacerTrace = null;
+  if (!charge || !charge.trace) return;
+  // Une trace importée ne se retrouve pas : la remplacer se confirme.
+  gen.textContent = 'Remplacer la trace par un tracé calculé ▶';
+  gen.dataset.armed = '0';
+  remplacerTrace = EF.confirmClick(gen, { confirmText: 'Confirmer : la trace importée sera perdue', confirmTitle: 'Cliquer à nouveau pour remplacer la trace', armedMs: 5000, onConfirm: generate });
+}
+
+/** Corps du PUT qui garde le tracé (#587) : tout sauf les points, qui
+ * demandent de régénérer. */
+function corpsSansRegenerer(form, dateLue) {
+  return {
+    name: form.name.trim() || null,
+    date: form.date || null,
+    stage_type: form.stage_type || null,
+    status: form.status,
+    edition_id: Number(form.edition_id) || null,
+    // null y veut dire « inchangé ». Une date illisible n'est pas « vidée ».
+    effacer: [...(!form.date && dateLue ? ['date'] : []), ...(form.edition_id === '' ? ['edition_id'] : [])],
+  };
+}
+
+async function enregistrer() {
+  const msg = document.getElementById('gen-msg');
+  const val = (id) => document.getElementById(id).value;
+  if (document.getElementById('f-date').validity.badInput) { msg.textContent = 'La date est incomplète : complétez-la ou effacez-la.'; return; }
+  if (val('f-edition') === '__new__') { msg.textContent = 'Terminez la création du tour, ou choisissez-en un autre.'; return; }
+  const pointsIgnores = JSON.stringify(waypoints) !== charge.points;
+  const body = corpsSansRegenerer({ name: val('f-name'), date: val('f-date'), stage_type: val('f-type'), status: val('f-status'), edition_id: val('f-edition') }, charge.dateLue);
+  const btn = document.getElementById('btn-save');
+  btn.disabled = true;
+  msg.textContent = 'Enregistrement…';
+  try {
+    await EF.api(`/api/stages/${editingId}`, { method: 'PUT', body });
+    // Des points encore à régénérer restent à l'écran : ne pas les recharger.
+    if (!pointsIgnores) await loadForEdit(editingId);
+    else charge.dateLue = !!body.date;
+    loadStages();
+    msg.textContent = pointsIgnores
+      ? 'Informations enregistrées, tracé gardé. Vos changements de points ne le sont pas : ils demandent de régénérer.'
+      : 'Enregistré. Le tracé n\'a pas changé.';
+  } catch (err) {
+    msg.textContent = 'Erreur : ' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 /** Mode édition : précharge une étape existante dans le formulaire. */
 async function loadForEdit(id) {
   const full = await EF.api(`/api/stages/${id}`);
@@ -391,6 +455,7 @@ async function loadForEdit(id) {
   waypoints = full.waypoints.map(keepProvenance);
   document.querySelector('main h1').textContent = `Modifier : ${st.name}`;
   document.getElementById('btn-generate').textContent = 'Mettre à jour et régénérer ▶';
+  modeEnregistrer(full);
   render();
 }
 
@@ -429,7 +494,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     waypoints.splice(waypoints.length - 1, 0, { label: '', kind: 'via', lat: null, lon: null });
     render();
   });
-  document.getElementById('btn-generate').addEventListener('click', generate);
+  document.getElementById('btn-save').addEventListener('click', enregistrer);
+  document.getElementById('btn-generate').addEventListener('click', () => (remplacerTrace || generate)());
   if (window.EF_STATIC) {
     const btn = document.getElementById('btn-generate');
     btn.disabled = true;
@@ -462,13 +528,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       o.textContent = name;
       sel.insertBefore(o, optNew);
       sel.value = id;
+      tourPrecedent = String(id);
       newBox.style.display = 'none';
     } catch (err) {
       newMsg.textContent = 'Erreur : ' + err.message;
     }
   }
+  let tourPrecedent = '';
+  sel.addEventListener('focus', () => { if (sel.value !== '__new__') tourPrecedent = sel.value; });
   sel.addEventListener('change', () => {
-    if (sel.value !== '__new__') return;
+    if (sel.value !== '__new__') { tourPrecedent = sel.value; newBox.style.display = 'none'; return; }
     newBox.style.display = '';
     newMsg.textContent = '';
     newName.value = '';
@@ -476,7 +545,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   document.getElementById('new-tour-cancel').addEventListener('click', () => {
     newBox.style.display = 'none';
-    sel.value = '';
+    // Le tour d'avant, pas « aucun » : l'étape en sortait à l'enregistrement.
+    sel.value = tourPrecedent;
   });
   document.getElementById('new-tour-ok').addEventListener('click', createTour);
   newName.addEventListener('keydown', (e) => {
@@ -522,4 +592,4 @@ function normalizeLon(lon) {
   return ((((lon + 180) % 360) + 360) % 360) - 180;
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { challengeIndexForDate, normalizeLon, keepProvenance, clearProvenance };
+if (typeof module !== 'undefined' && module.exports) module.exports = { challengeIndexForDate, normalizeLon, keepProvenance, clearProvenance, corpsSansRegenerer };

@@ -121,11 +121,11 @@ function stageRow(s) {
     <td>${EF.esc(EF.day(s.date) || '')}</td>
     <td>${EF.esc(s.stage_type || '—')}</td>
     <td>${s.official_distance_km ? EF.dec(s.official_distance_km) + ' km' : '—'}</td>
-    <td>${s.generated_distance_km != null
+    <td>${EF.sansParcours(s) ? '<span class="meta-line">non reconstitué</span>' : s.generated_distance_km != null
       ? `${EF.dec(s.generated_distance_km)} km${delta != null ? ` <span class="meta-line">(${EF.formatDelta(delta)})</span>` : ''}`
       : '—'}</td>
     <td>${EF.stateBadge(s.state, s.checks)} ${s.state === 'generating' && s.progress ? `<span class="meta-line">${EF.esc(s.progress.step || '')} ${Number(s.progress.percent) || 0}%</span>` : ''}</td>
-    <td>${s.state !== 'generating' && !isStatic() ? `<button class="secondary" data-gen="${s.id}"${s.state === 'done' ? ` title="Régénérer" aria-label="Régénérer l'étape ${EF.esc(s.name)}"` : ''}>${s.state === 'done' ? '↻' : '▶ Générer'}</button>` : ''}</td>
+    <td>${s.state !== 'generating' && !isStatic() && !(s.state === 'done' && s.source && s.source.trace) ? `<button class="secondary" data-gen="${s.id}"${s.state === 'done' ? ` title="Régénérer" aria-label="Régénérer l'étape ${EF.esc(s.name)}"` : ''}>${s.state === 'done' ? '↻' : '▶ Générer'}</button>` : ''}</td>
   </tr>`;
 }
 

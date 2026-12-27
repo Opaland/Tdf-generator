@@ -174,6 +174,16 @@ function etapeWikipedia(year, key) {
   return out;
 }
 
+/** Nom du coureur dont Wikidata déclare la victoire retirée sur cette étape
+ * du Tour, ou null : la règle de la page d'édition, pour la fiche (#986).
+ * `cellule` : vainqueur lu par l'import. */
+function victoireRetiree(edition, numero, cellule) {
+  if (!edition || edition.is_custom || (edition.category && edition.category !== 'hommes')) return null;
+  const dechu = sourcesEtapes().retirees.get(`${edition.year}/${numero}`) || null;
+  const v = dechu && vainqueurEtape(cellule, dechu);
+  return v && v.retiree ? dechu : null;
+}
+
 function stage(key, s, ids = null, year = null) {
   const towns = s.towns || [];
   const first = towns[0];
@@ -614,6 +624,6 @@ function colsCompute(editions, alias) {
 
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
-  stageOrder, readEditions, editionPage, vainqueurEtape, editionIndex, passagesIndex, distKm, MERGE_KM,
+  stageOrder, readEditions, editionPage, vainqueurEtape, victoireRetiree, editionIndex, passagesIndex, distKm, MERGE_KM,
   colsIndex, colIds, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM, ARRIVEE_KM, ALIAS_FILE,
 };

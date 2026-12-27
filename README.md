@@ -168,6 +168,7 @@ npm run generate -- --stage 12          # (re)génère l'étape n° 12
 npm run generate -- --edition 1903      # importe puis génère toute l'édition
 npm run generate -- --import 1903       # import seul
 # options : --offline (simulateur), --force (regénère les étapes déjà faites)
+node scripts/reprendre-mal-placees.js --lister   # étapes dont le tracé part ou arrive au mauvais endroit ; sans --lister : les regénère (réseau)
 ```
 
 ## Mode archives
@@ -365,6 +366,9 @@ exports) — la trace remplace le routage, le reste du pipeline est identique :
   Suunto, Strava, Garmin Connect, Komoot…). Les altitudes du fichier sont
   utilisées si présentes, sinon échantillonnées par les fournisseurs
   d'altimétrie. ![Mes traces](docs/captures/8-traces.png)
+- **Ranger ses traces dans un tour** : ouvrez la trace dans l'éditeur,
+  donnez-lui un nom, une date, un type et un tour, puis « Enregistrer sans
+  régénérer ». Le tracé du fichier est gardé.
 - **Connexion Suunto Cloud API** (optionnelle — le GPX suffit dans la plupart
   des cas) : OAuth2 vers votre compte Suunto, liste de vos sorties, import en
   un clic (export FIT décodé côté serveur). Nécessite une application
@@ -401,7 +405,9 @@ frontend complète (fiches avec profil 3D, carte globale, cols, comparateur…)
 branchée sur des données pré-générées **avec les vraies APIs** (routage BRouter
 sur le réseau routier réel, repli OSRM si BRouter échoue, altimétrie IGN) —
 repli automatique sur le simulateur
-hors-ligne si une API est indisponible, avec étiquetage du mode utilisé. La
+hors-ligne si une API est indisponible, avec étiquetage du mode utilisé. Lancé
+à la main avec `reprise`, il regénère seulement les étapes mal placées du
+catalogue. La
 création d'étapes reste réservée à la version locale (`npm start`).
 
 ## NAS Synology / Docker

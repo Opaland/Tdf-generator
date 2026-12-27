@@ -14,12 +14,13 @@ function clearLayers() {
 
 function stagePopupHtml(st) {
   const s = st.stage;
+  const sans = EF.sansParcours(s);
   const delta = EF.distanceDelta(s.official_distance_km, s.generated_distance_km);
   return (
     `<div style="min-width:340px"><b><a href="/stage.html?id=${s.id}">${EF.esc(s.name)}</a></b><br>` +
-    `<span style="color:#666;font-size:0.85em">${[EF.esc(EF.day(s.date)), EF.esc(s.stage_type), (EF.dec(s.generated_distance_km) || '?') + ' km', 'D+ ' + (s.total_ascent_m || '?') + ' m'].filter(Boolean).join(' · ')}</span>` +
-    (delta != null ? `<br><span style="font-size:0.8em">officielle ${EF.dec(s.official_distance_km)} km / reconstituée ${EF.dec(s.generated_distance_km)} km (${EF.formatDelta(delta)})</span>` : '') +
-    (st.profile && st.profile.length ? EFProfile.renderProfileSVG(st, { width: 340, height: 90, mini: true }) : '<em>non générée</em>') +
+    `<span style="color:#666;font-size:0.85em">${[EF.esc(EF.day(s.date)), EF.esc(s.stage_type), ...(sans ? [`${EF.dec(s.official_distance_km)} km`, 'parcours non reconstitué'] : [(EF.dec(s.generated_distance_km) || '?') + ' km', 'D+ ' + (s.total_ascent_m || '?') + ' m'])].filter(Boolean).join(' · ')}</span>` +
+    (delta != null && !sans ? `<br><span style="font-size:0.8em">officielle ${EF.dec(s.official_distance_km)} km / reconstituée ${EF.dec(s.generated_distance_km)} km (${EF.formatDelta(delta)})</span>` : '') +
+    (sans ? '' : st.profile && st.profile.length ? EFProfile.renderProfileSVG(st, { width: 340, height: 90, mini: true }) : '<em>non générée</em>') +
     `</div>`
   );
 }
@@ -88,7 +89,8 @@ function statTotals(rows) {
 function buildStatRows(data) {
   statRows = data.stages.map((st, i) => {
     const s = st.stage;
-    const climbs = st.climbs || [];
+    const sans = EF.sansParcours(s);
+    const climbs = sans ? [] : st.climbs || [];
     const maxCat = maxCategory(climbs);
     const delta = EF.distanceDelta(s.official_distance_km, s.generated_distance_km);
     return {
@@ -98,9 +100,9 @@ function buildStatRows(data) {
       date: s.date || '',
       type: s.stage_type || '',
       off: s.official_distance_km || null,
-      gen: s.generated_distance_km || null,
-      delta,
-      dplus: s.total_ascent_m || null,
+      gen: sans ? null : s.generated_distance_km || null,
+      delta: sans ? null : delta,
+      dplus: sans ? null : s.total_ascent_m || null,
       nclimbs: climbs.length,
       maxcat: maxCat,
       maxgrad: climbs.length ? Math.max(...climbs.map((c) => c.max_gradient)) : null,

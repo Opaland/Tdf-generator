@@ -84,7 +84,7 @@ const CIRCUIT_SAME_POINT_M = 500;
 /**
  * @returns { ok, items: [{id, label, status: 'ok'|'warn'|'fail', detail}] }
  */
-function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones }) {
+function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones, tunnels, transcrit = false, circuitNonTrace = null }) {
   const items = [];
   const kmGen = distanceM / 1000;
 
@@ -107,7 +107,9 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
   // ci-dessus). Ne s'applique qu'aux étapes déjà partiellement curées (plus
   // de 2 waypoints) : une étape non curée (départ+arrivée seuls) est déjà
   // signalée par le check distance, pas besoin d'un avertissement redondant.
-  if ((waypointsOnTrack || []).length > 2) {
+  // Un parcours transcrit relie tous les lieux imprimés sur le profil : il n'y
+  // a pas de point à ajouter (#984).
+  if (!transcrit && (waypointsOnTrack || []).length > 2) {
     for (const l of legs || []) {
       const alreadyFlaggedAsSuspect = l.roadM > 50000 && l.roadM > 5 * Math.max(1, l.straightM);
       if (l.straightM > VIA_GAP_WARN_M && !alreadyFlaggedAsSuspect) {
@@ -230,6 +232,15 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
     });
   }
 
+  if (circuitNonTrace) {
+    items.push({
+      id: 'circuit',
+      label: 'Circuit final non tracé',
+      status: 'warn',
+      detail: `le tracé s'arrête à l'entrée du circuit final (km ${frDec(circuitNonTrace.depuisKm)} du profil) : il manque ${frDec(circuitNonTrace.km)} km de tours`,
+    });
+  }
+
   // 2) Cols atteints.
   const cols = (waypointsOnTrack || []).filter((w) => w.kind === 'col' || w.kind === 'peak');
   for (const c of cols) {
@@ -320,6 +331,21 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
         (holeRatio > PROFIL_HOLE_FAIL_RATIO
           ? ' — D+ et côtes détectées non fiables sur cette étape'
           : ''),
+    });
+  }
+
+  // 5 bis) Tunnels (issue #729) : dits, puisque leur altitude est estimée. Un
+  // résultat sans tunnel est dit aussi : la reprise sait que c'est vérifié.
+  if (Array.isArray(tunnels)) {
+    items.push({
+      id: 'tunnels',
+      label: 'Tunnels',
+      status: tunnels.some((t) => t.col) ? 'warn' : 'ok',
+      detail: tunnels.length
+        ? tunnels.map((t) => `km ${fr1(t.fromM / 1000)}–${fr1(t.toM / 1000)} : ` + (t.col
+          ? `le tracé emprunte le tunnel sous ${t.col.nom} (${t.col.ele} m) ; si la course est passée par le col, le tracé est à reprendre`
+          : 'pente impossible pour une route, donc un tunnel ; altitude estimée en ligne droite entre ses deux têtes')).join(' ; ')
+        : 'aucun repéré',
     });
   }
 

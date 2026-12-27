@@ -4301,7 +4301,7 @@ dont 1 146 non placés, aucune étape sans URL de source.
     - Limites : le circuit final n'est pas parcouru (2003/20 : −89,7 % → −47,5 %) ;
       les points de 2003/19 donnent +16,3 %, déjà hors tolérance au contrôle des
       itinéraires (+14,4 %) ; le prologue reste à 0 km, ce que le contrôle « distance » signale déjà (39.8).
-  - [ ] Généralisation — **en attente de décision** de l'utilisateur (architecture).
+  - [ ] Généralisation : décidée par délégation le 27/12/2026, voir 44.27.
     Proposition, deux éditions à l'appui seulement : remplir les étapes sans via
     curée, ne pas remplacer les vias curées.
 - [x] 39.7 Cohérence après la revue — critères : le README ne porte plus de
@@ -5902,7 +5902,7 @@ Sprint 44-C, cartes et réutilisation :
   coureurs ; aucune des 31 victoires retirées ; servi en local en pièce
   jointe ; formules de tableur neutralisées). Limite : Jakob Piil 2003 a
   une étape vide, Wikidata l'écrivant « Stage 10 to Stage 20 ».
-- [ ] 44.19 Coureurs cherchables sous leurs autres noms (issue #970).
+- [x] 44.19 (PR #981) Coureurs cherchables sous leurs autres noms (issue #970).
   Critères (déclarés le 27/12, avant le code ; précisés le même jour
   après lecture des alias réels, avant le code) : `scripts/wikidata-
   vainqueurs.js --alias` lit les alias français et anglais de chaque
@@ -5926,7 +5926,7 @@ Sprint 44-C, cartes et réutilisation :
   fichier servi. Limite écrite : le résultat trouvé par un alias n'en dit pas la
   raison ; le branchement `--alias` lui-même n'a pas de test.
 
-- [ ] 44.20 Le Tour de France Femmes a sa page (issue #976, revue par
+- [x] 44.20 (PR #981) Le Tour de France Femmes a sa page (issue #976, revue par
   personas du 26/12). Décision prise au titre du mandat du 26/12/2026.
   Critères (déclarés le 27/12, avant le code) : `femmes.html` montre
   chaque édition de `stage_towns.json` (5 éditions, 42 étapes), avec
@@ -5938,6 +5938,118 @@ Sprint 44-C, cartes et réutilisation :
   palmarès lu par `scripts/wikidata-palmares.js --femmes`, fichier sans
   recul ; aucun débordement à 375 px, axe 0 ; contrôle e2e ; tests sans
   réseau.
+  Relecture adverse (un passage) : palmarès relu dans Wikidata, identique ;
+  échappement, 375 px et axe sans défaut. Corrigé : les éditions Femmes
+  prenaient la moitié des six places du groupe Éditions ; Niewiadoma
+  écrite de deux façons dans l'édition 2026 ; ancre `#edition-…` perdue
+  au rechargement ; tests renforcés. Limite : vainqueures d'étape lues
+  dans Wikipédia, non recoupées ; aucun lecteur d'écran réel essayé.
+
+- [ ] 44.21 Dire qu'un tracé reconstitué arrive au mauvais endroit (issue
+  #977, trouvé le 27/12 en vérifiant #700 sur le site public). Critères
+  (déclarés le 27/12) : `loadStageFull` compare les bouts du tracé aux
+  positions vérifiées de `stage_towns.json` (confiance `ok` ou
+  `verifie`) ; au-delà de 10 km, la fiche dit en tête que le tracé est à
+  refaire, de combien, et par rapport à quel lieu ; rien pour une étape
+  créée à la main ni pour une position douteuse ; même jour, deux
+  étapes : la bonne ; nombre d'étapes signalées sur le site mesuré ;
+  tests sans réseau.
+  Mesuré sur le site publié : 153 étapes. Relecture adverse : 2 faux avis
+  sur 155 (1903, départ et arrivée curés hors de Paris) corrigés. Limite :
+  30 étapes sur 2 423 ne sont pas appariées (date décalée d'un jour,
+  demi-étapes en circuit le même jour) et ne sont donc pas contrôlées.
+- [ ] 44.22 Générer depuis les positions vérifiées (issue #977). Critères
+  (déclarés le 27/12) : au départ et à l'arrivée, `generateStage` prend la
+  position vérifiée avant tout géocodage, si le point porte le nom de la
+  ville ; `scripts/reprendre-mal-placees.js` regénère les seules étapes
+  signalées par 44.21, en local ou par le workflow du site (`reprise`,
+  manuel) ; une étape qui échoue garde son ancien tracé.
+  Relecture adverse (un passage) : la première version déplaçait un
+  départ curé (Montgeron, 1903/1 ; col de Portet, 2021/17) ou changé dans
+  l'éditeur, et sa reprise, branchée sur l'import complet, ne reprenait
+  jamais rien. Corrigé : nom comparé, script à part. Essai sur les vrais
+  services le 27/12 : 1990 Mont Saint-Michel, 1972 Orcières-Merlette et
+  1994 Hautacam arrivent au bon endroit (Hautacam : D+ 1 141 → 2 434 m).
+
+- [ ] 44.23 Le profil passe dans le tunnel, pas sur la montagne (issue
+  #729, point 2 de #700). Constat du 27/12 sur les 1 656 étapes publiées
+  qui ont une côte : 169 traversent un tunnel (Mont-Blanc, Fréjus, Épine,
+  Chat, Envalira…) avec l'altitude du terrain au-dessus, d'où des côtes
+  fantômes et un dénivelé gonflé. Critères (déclarés le 27/12, avant le
+  code) : un passage que la pente rend impossible à une route (plus de
+  25 % à l'entrée et à la sortie, 80 m au moins au-dessus de la ligne qui
+  joint les deux, 15 km au plus) suit cette ligne ; il est dit dans les
+  contrôles de l'étape ; aucun vrai col modifié sur les profils publiés ;
+  la reprise de 44.22 regénère aussi ces étapes ; tests sans réseau.
+  Relecture adverse (un passage) : la première version rabotait les cols
+  dont le routeur prend le tunnel (Envalira 2016 : 2 426 → 2 103 m,
+  Puymorens, Galibier). Corrigé : sous huit cols routiers relevés dans OSM,
+  le terrain reste, plafonné à l'altitude du col, et la fiche dit que le
+  tracé prend le tunnel. Limites : le tracé lui-même n'est pas ramené sur
+  le col ; une trace importée sans altitude n'est pas corrigée, sa pente
+  peut être réelle (à pied).
+
+- [ ] 44.24 Les villes-étapes sans position fiable (issue #980). Constat du
+  27/12 : 57 départs ou arrivées, une vingtaine de lieux ; sur le site,
+  Vire est en Saône-et-Loire et Brest en Biélorussie. Critères (déclarés
+  le 27/12) : une position sourcée par lieu identifiable, dans
+  `stage_towns_overrides.json` ; « Le Saint » (1937) et « Brest Region »
+  (1939) rectifiés par `official_corrections.json` ; aucun départ sans
+  position ; restent douteux Vassivière 1985, Berlin 1987 et Gavarnie 2026,
+  au lieu exact non sourcé.
+  Audit Mireille (un passage) : les deux clés et les autres positions sans
+  défaut ; corrigé : arrivée de 2007/16 au col d'Aubisque et non à Gourette,
+  Vire à sa mairie, Arenberg devant la trouée, trois notes qui ne disaient
+  pas ce qu'elles prouvent.
+
+- [ ] 44.25 Une étape sans parcours reconstitué le dit (issue #982). Constat
+  du 27/12 : 147 fiches, presque toutes en circuit, affichent « 0,1 km ·
+  D+ 0 m ». Critères (déclarés le 27/12) : sous 5 % de la distance
+  officielle, la fiche donne la distance officielle et dit « Parcours non
+  reconstitué » ; profil, côtes, km par km et exports du tracé masqués ;
+  l'itinéraire transcrit reste lié ; même mention dans les archives et sur
+  la carte du Tour ; les autres étapes ne changent pas.
+  Relecture adverse (un passage) : le mini-site d'édition montrait encore la
+  fausse donnée, l'export HTML restait proposé, la tuile du dénivelé et le
+  total divergeaient, et la carte de la fiche traçait une route. Corrigés,
+  la liste de l'éditeur aussi. Le comparateur ne les propose plus et leur
+  GPX n'est plus publié.
+
+- [ ] 44.26 La porte avant commit garde de nouveau (issue #983). Critères
+  (déclarés le 27/12) : délai du hook à 300 s ; un test échoue sous 240 s ;
+  leçon écrite.
+
+- [ ] 44.27 La fiche suit les villages transcrits (issue #984 ; clôt 39.6,
+  décision prise par délégation). Constat du 27/12 : la reconstitution
+  ignore les 1 653 transcriptions ; 913 étapes publiées sur 2 423 sont à
+  moins de 10 % de la distance officielle. Critères (déclarés le 27/12) :
+  une étape du Tour qui a un tracé à jour (epic 49) le suit au lieu de
+  router départ → arrivée ; pas une étape déjà curée ou modifiée, ni un
+  tracé auquel il manque un bout ; montées nommées d'après les cols et
+  côtes transcrits ; tronçons incertains dits ; la fiche le dit ; la reprise
+  ciblée couvre ces étapes ; rien ne change hors ligne ; tests sans réseau.
+  Relecture adverse (un passage) : un point retapé dans l'éditeur était
+  ignoré ; 1951/5 (départ réel au Vésinet, pas à Paris) perdait son tracé à
+  la deuxième reprise ; un circuit final absent n'était pas dit ; 169 avis
+  « points espacés » sans objet. Corrigés. Limites : le circuit final reste
+  non tracé ; le revêtement n'est plus connu sur ces étapes.
+
+- [ ] 44.28 Modifier une étape sans perdre son tracé (issue #985, demande de
+  #587). Critères (déclarés le 27/12) : « Enregistrer sans régénérer » garde
+  le tracé et enregistre nom, date, type, statut et tour, y compris quand on
+  les vide ; des points modifiés et non enregistrés sont signalés ;
+  remplacer une trace importée se confirme ; la fiche d'une trace ne propose
+  plus « Régénérer », qui échouait sans rien dire.
+  Relecture adverse (un passage), corrigé : annuler « + nouveau tour… »
+  détachait l'étape ; une date incomplète effaçait la date ; réimporter une
+  édition effaçait les traces qui y sont rangées ; une trace remplacée
+  gardait sa commune de départ, sans masquage ; la carte du mini-site tombait
+  si une trace était entièrement masquée.
+
+- [ ] 44.29 Une victoire retirée est dite sur la fiche (issue #986 ; décision
+  de #688 prise par délégation). Critères (déclarés le 27/12) : même règle
+  que la page d'édition ; coureur barré et source citée ; un coureur
+  reclassé n'est pas barré ; champ décrit dans la documentation des données.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).

@@ -204,12 +204,14 @@ const CORRECTION_FIELDS = {
  * l'édition. Rien sans vainqueur connu, ni pour une étape d'une édition
  * créée à la main (pas de source). `source` et `edition` peuvent venir
  * d'une sauvegarde importée : tout est échappé, seule une année à 4
- * chiffres entre dans l'URL.
+ * chiffres entre dans l'URL. `retiree` : coureur dont Wikidata déclare la
+ * victoire retirée ; il est barré, pas effacé.
  */
-function vainqueurHtml(source, edition, stageType) {
+function vainqueurHtml(source, edition, stageType, retiree = null) {
   const v = source && typeof source.vainqueur === 'string' ? source.vainqueur.trim() : '';
   // Éditions masculines seulement : la page d'une autre catégorie a un autre titre.
-  if (!v || !edition || edition.is_custom || (edition.category && edition.category !== 'hommes') || !/^\d{4}$/.test(String(edition.year || ''))) return '';
+  const dechu = typeof retiree === 'string' && retiree;
+  if ((!v && !dechu) || !edition || edition.is_custom || (edition.category && edition.category !== 'hommes') || !/^\d{4}$/.test(String(edition.year || ''))) return '';
   // La cellule Wikipédia n'est pas toujours un coureur (relecture adverse) :
   // « — » (étape à venir), « no winner » (étape annulée), une équipe (contre-
   // la-montre par équipes). Un coureur s'écrit « Nom (PAYS) » ; une équipe
@@ -219,10 +221,24 @@ function vainqueurHtml(source, edition, stageType) {
   // Trousselier (FRA) », arrivée partagée) n'est pas un vainqueur unique.
   if (/\([A-Z]{3}\)$/.test(v) && (v.match(/\([A-Z]{3}\)/g) || []).length === 1 && !/^no winner/i.test(v)) libelle = 'Vainqueur de l\'étape';
   else if (stageType === 'clm par équipes' && /\p{L}/u.test(v) && !/^(no winner|none|cancel|annul)/i.test(v)) libelle = 'Équipe victorieuse';
-  else return '';
+  else {
+    // Wikipédia ne nomme personne (1977/18, « no winner ») : le nom vient alors
+    // de Wikidata, comme sur la page de l'édition.
+    return dechu ? `<div class="meta-line">Vainqueur de l'étape : <s>${EF.esc(dechu)}</s> <b>victoire retirée depuis</b> — source : Wikidata (CC0)</div>` : '';
+  }
   const url = `https://en.wikipedia.org/wiki/${edition.year}_Tour_de_France`;
-  return `<div class="meta-line">${libelle} : <b>${EF.esc(v)}</b> — source : ` +
+  return `<div class="meta-line">${libelle} : ${dechu ? `<s>${EF.esc(v)}</s> <b>victoire retirée depuis</b> (Wikidata, CC0)` : `<b>${EF.esc(v)}</b>`} — source : ` +
     `<a href="${EF.esc(url)}" rel="noopener">Wikipédia (en), « ${EF.esc(String(edition.year))} Tour de France »</a> (CC BY-SA)</div>`;
+}
+
+/** Avis quand le tracé ne part pas ou n'arrive pas où l'étape l'a fait
+ * (issue #977, pipeline/extremites.js) ; '' sinon. */
+function extremitesHtml(liste) {
+  const l = (Array.isArray(liste) ? liste : []).filter((x) => x && typeof x.lieu === 'string' && Number.isFinite(x.km) && (x.role === 'départ' || x.role === 'arrivée'));
+  if (!l.length) return '';
+  const ou = l.map((x) => `${x.role === 'départ' ? 'part' : 'finit'} à ${EF.esc(EF.dec(x.km, 0))} km de <b>${EF.esc(x.lieu)}</b>`).join(' et ');
+  return `<div class="note" id="st-extremites" role="note"><b>Tracé à refaire.</b> Il ${ou}. La carte, le profil et les côtes ne sont pas fiables pour cette étape. ` +
+    'Écart mesuré avec nos positions vérifiées des villes-étapes.</div>';
 }
 
 function correctionsHtml(source) {
@@ -331,23 +347,93 @@ function setupProfileMapHover(payload, map) {
   svg.addEventListener('pointercancel', leave);
 }
 
+/** Tracé reconstitué sur la carte : pente, segments approximés, bornes, sommets. */
+function drawTrack(map, track, coords, payload) {
+  // Tracé coloré par pente locale (lisible d'un coup d'œil, façon VeloViewer) :
+  // halo sombre + segments entre échantillons successifs, teintés par gradient.
+  // Liseré sombre sous les segments colorés (issue #704).
+  L.polyline(coords, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
+  const segs = decimate(FULL.samples, 700);
+  for (let i = 1; i < segs.length; i++) {
+    const a = segs[i - 1];
+    const b = segs[i];
+    const dd = b.dist_m - a.dist_m;
+    const g = dd > 0 ? ((b.ele_smooth_m - a.ele_smooth_m) / dd) * 100 : 0;
+    const color = g < 1 ? '#3fa34d' : EFProfile.gradStyle(g).color;
+    L.polyline([[a.lat, a.lon], [b.lat, b.lon]], { color, weight: 4, opacity: 0.95 })
+      .bindTooltip(`km ${EF.dec((b.dist_m / 1000).toFixed(1))} · ${Math.round(b.ele_smooth_m)} m · ${EF.dec(g.toFixed(1))} %`)
+      .addTo(map);
+  }
+  // segments approximés en surimpression
+  for (const seg of track.approx_segments || []) {
+    const sub = FULL.samples.filter((s) => s.dist_m >= seg.fromM && s.dist_m <= seg.toM).map((s) => [s.lat, s.lon]);
+    if (sub.length > 1) L.polyline(sub, { color: '#f08c00', weight: 4, dashArray: '6 6' }).addTo(map).bindTooltip('segment approximé : ' + EF.esc(seg.reason));
+  }
+  map.fitBounds(coords, { padding: [30, 30] });
+  PROFILE_MAP = map;
+  setupProfileMapHover(payload, map);
+
+  const totalM = track.distance_m;
+  const icon = (html, cls) => L.divIcon({ html, className: 'ef-marker ' + (cls || ''), iconSize: [26, 26], iconAnchor: [13, 13] });
+  // bornes 20/10/5 km
+  for (const kmLeft of [20, 10, 5]) {
+    const m = totalM - kmLeft * 1000;
+    if (m <= 0) continue;
+    const s = sampleAt(m);
+    L.marker([s.lat, s.lon], { icon: icon(`<div style="background:#fff;border:2px solid #c0392b;border-radius:4px;font-size:10px;font-weight:700;text-align:center;line-height:20px;color:#c0392b">${kmLeft}</div>`) })
+      .bindTooltip(`${EF.dec(kmLeft)} km de l'arrivée`).addTo(map);
+  }
+  // flamme rouge
+  const fr = sampleAt(totalM - 1000);
+  L.marker([fr.lat, fr.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🚩</div>') })
+    .bindTooltip('Flamme rouge — dernier kilomètre').addTo(map);
+  // damier arrivée
+  const fin = sampleAt(totalM);
+  L.marker([fin.lat, fin.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🏁</div>') })
+    .bindTooltip('Arrivée').addTo(map);
+  // départ
+  const dep = sampleAt(0);
+  L.marker([dep.lat, dep.lon], { icon: icon('<div style="font-size:18px;line-height:22px">🟢</div>') })
+    .bindTooltip('Départ').addTo(map);
+  // sommets
+  for (const c of FULL.climbs) {
+    const s = sampleAt(c.end_km * 1000);
+    // Trouvé en corrigeant le contraste WCAG des pastilles (backlog #63) :
+    // ce marqueur ne lisait pas CAT_TEXT, il forçait une couleur de texte
+    // blanche fixe — illisible sur cat.2/3/4 (jusqu'à 1.48:1 sur cat.3,
+    // jaune) quel que soit le contraste corrigé dans le reste du fichier,
+    // puisque ce point de rendu ne passait jamais par la table. Corrigé en
+    // passant par EFProfile.catStyle(), le seul endroit qui connaît
+    // CAT_COLORS/CAT_TEXT et leur repli — pas une nouvelle copie locale.
+    const { color: cc, text: tc } = EFProfile.catStyle(c.category);
+    L.marker([s.lat, s.lon], { icon: icon(`<div style="background:${cc};color:${tc};border-radius:50%;width:22px;height:22px;font-size:10px;font-weight:700;text-align:center;line-height:22px;border:2px solid #fff">${EF.esc(c.category)}</div>`) })
+      .bindTooltip(`${EF.esc(c.name)} — ${c.summit_ele_m} m`).addTo(map);
+  }
+}
+
 function renderFiche() {
   document.getElementById('loading').style.display = 'none';
   document.getElementById('fiche').style.display = 'block';
   const st = FULL.stage;
   document.title = `ÉtapeForge — ${st.name}`;
   document.getElementById('st-name').textContent = st.name;
+  const sansParcours = EF.sansParcours(st);
+  // Profil, côtes, km par km et exports du tracé : masqués (style.css).
+  document.getElementById('fiche').classList.toggle('sans-parcours', sansParcours);
 
   const meta = [
     EF.day(st.date), st.stage_type, st.status,
-    `${EF.dec(st.generated_distance_km)} km`, `D+ ${st.total_ascent_m} m`,
+    ...(sansParcours ? [`${EF.dec(st.official_distance_km)} km`] : [`${EF.dec(st.generated_distance_km)} km`, `D+ ${st.total_ascent_m} m`]),
     FULL.edition ? FULL.edition.name : null,
     // Nom du routeur : vocabulaire d'outil, gardé pour l'éditeur (issue #694).
-    FULL.track && !window.EF_STATIC ? `routage : ${FULL.track.router}` : null,
+    FULL.track && !window.EF_STATIC ? `routage : ${FULL.track.router === 'itineraire' ? 'par les villages transcrits' : FULL.track.router}` : null,
   ].filter(Boolean).join(' · ');
   document.getElementById('st-meta').textContent = meta;
   // Maillage (issue #697) : la reconstitution renvoie à l'itinéraire curé.
   const it = FULL.itineraire;
+  // Tracé qui passe par les villages transcrits (issue #984).
+  const circuit = ((st.checks && Array.isArray(st.checks.items) && st.checks.items) || []).find((c) => c && c.id === 'circuit' && typeof c.detail === 'string');
+  const parVillages = !!FULL.track && FULL.track.router === 'itineraire';
   if (it && it.year && it.key) {
     let p = document.getElementById('st-itineraire');
     if (!p) {
@@ -358,7 +444,9 @@ function renderFiche() {
     }
     p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
       `Itinéraire transcrit de l'étape, village par village (${EF.esc(it.year)}, étape ${EF.esc(it.key)})</a>` +
-      ' : transcrit du profil publié, il fait référence pour le parcours. Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.';
+      ' : transcrit du profil publié, il fait référence pour le parcours.' +
+      (sansParcours ? '' : parVillages ? ' Le tracé de cette page le suit.'
+        : ' Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.');
   }
 
   // Statistiques de la sortie — durée, vitesse moyenne/max (pipeline/rideStats.js) —
@@ -382,16 +470,20 @@ function renderFiche() {
 
   // Bandeau reconstruction historique.
   const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
-  let reconstruction = '';
-  if (delta != null) {
-    reconstruction =
-      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')} — ` +
+  let reconstruction = extremitesHtml(FULL.extremites);
+  if (sansParcours) {
+    reconstruction += `<div class="note" id="st-sans-parcours" role="note"><b>Parcours non reconstitué.</b> Distance officielle : ${EF.esc(EF.dec(st.official_distance_km))} km. ` +
+      'Cette page ne connaît que les lieux de départ et d’arrivée, trop proches pour en déduire la route : ni profil, ni côtes, ni dénivelé.' +
+      `${it && it.year && it.key ? ' L’itinéraire transcrit, ci-dessus, donne les lieux traversés.' : ''}</div>`;
+  } else if (delta != null) {
+    reconstruction +=
+      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? ', par les villages du profil officiel' : ''} — ` +
       `distance officielle ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
-      `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}</div>`;
+      `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;
   }
   reconstruction += correctionsHtml(st.source);
-  reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type);
+  reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type, FULL.victoire_retiree);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
 
   // Profil 2D + profil 3D interactif (rotation à la souris, relief étirable —
@@ -599,65 +691,14 @@ function renderFiche() {
     const mid = coords[Math.floor(coords.length / 2)];
     const map = L.map('map');
     EF.addBaseLayers(map, mid[0], mid[1]);
-    // Tracé coloré par pente locale (lisible d'un coup d'œil, façon VeloViewer) :
-    // halo sombre + segments entre échantillons successifs, teintés par gradient.
-    // Liseré sombre sous les segments colorés (issue #704).
-    L.polyline(coords, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
-    const segs = decimate(FULL.samples, 700);
-    for (let i = 1; i < segs.length; i++) {
-      const a = segs[i - 1];
-      const b = segs[i];
-      const dd = b.dist_m - a.dist_m;
-      const g = dd > 0 ? ((b.ele_smooth_m - a.ele_smooth_m) / dd) * 100 : 0;
-      const color = g < 1 ? '#3fa34d' : EFProfile.gradStyle(g).color;
-      L.polyline([[a.lat, a.lon], [b.lat, b.lon]], { color, weight: 4, opacity: 0.95 })
-        .bindTooltip(`km ${EF.dec((b.dist_m / 1000).toFixed(1))} · ${Math.round(b.ele_smooth_m)} m · ${EF.dec(g.toFixed(1))} %`)
-        .addTo(map);
-    }
-    // segments approximés en surimpression
-    for (const seg of track.approx_segments || []) {
-      const sub = FULL.samples.filter((s) => s.dist_m >= seg.fromM && s.dist_m <= seg.toM).map((s) => [s.lat, s.lon]);
-      if (sub.length > 1) L.polyline(sub, { color: '#f08c00', weight: 4, dashArray: '6 6' }).addTo(map).bindTooltip('segment approximé : ' + EF.esc(seg.reason));
-    }
-    map.fitBounds(coords, { padding: [30, 30] });
-    PROFILE_MAP = map;
-    setupProfileMapHover(payload, map);
-
-    const totalM = track.distance_m;
-    const icon = (html, cls) => L.divIcon({ html, className: 'ef-marker ' + (cls || ''), iconSize: [26, 26], iconAnchor: [13, 13] });
-    // bornes 20/10/5 km
-    for (const kmLeft of [20, 10, 5]) {
-      const m = totalM - kmLeft * 1000;
-      if (m <= 0) continue;
-      const s = sampleAt(m);
-      L.marker([s.lat, s.lon], { icon: icon(`<div style="background:#fff;border:2px solid #c0392b;border-radius:4px;font-size:10px;font-weight:700;text-align:center;line-height:20px;color:#c0392b">${kmLeft}</div>`) })
-        .bindTooltip(`${EF.dec(kmLeft)} km de l'arrivée`).addTo(map);
-    }
-    // flamme rouge
-    const fr = sampleAt(totalM - 1000);
-    L.marker([fr.lat, fr.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🚩</div>') })
-      .bindTooltip('Flamme rouge — dernier kilomètre').addTo(map);
-    // damier arrivée
-    const fin = sampleAt(totalM);
-    L.marker([fin.lat, fin.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🏁</div>') })
-      .bindTooltip('Arrivée').addTo(map);
-    // départ
-    const dep = sampleAt(0);
-    L.marker([dep.lat, dep.lon], { icon: icon('<div style="font-size:18px;line-height:22px">🟢</div>') })
-      .bindTooltip('Départ').addTo(map);
-    // sommets
-    for (const c of FULL.climbs) {
-      const s = sampleAt(c.end_km * 1000);
-      // Trouvé en corrigeant le contraste WCAG des pastilles (backlog #63) :
-      // ce marqueur ne lisait pas CAT_TEXT, il forçait une couleur de texte
-      // blanche fixe — illisible sur cat.2/3/4 (jusqu'à 1.48:1 sur cat.3,
-      // jaune) quel que soit le contraste corrigé dans le reste du fichier,
-      // puisque ce point de rendu ne passait jamais par la table. Corrigé en
-      // passant par EFProfile.catStyle(), le seul endroit qui connaît
-      // CAT_COLORS/CAT_TEXT et leur repli — pas une nouvelle copie locale.
-      const { color: cc, text: tc } = EFProfile.catStyle(c.category);
-      L.marker([s.lat, s.lon], { icon: icon(`<div style="background:${cc};color:${tc};border-radius:50%;width:22px;height:22px;font-size:10px;font-weight:700;text-align:center;line-height:22px;border:2px solid #fff">${EF.esc(c.category)}</div>`) })
-        .bindTooltip(`${EF.esc(c.name)} — ${c.summit_ele_m} m`).addTo(map);
+    if (sansParcours) {
+      // Seuls ces deux lieux sont connus : pas de ligne qui passerait pour la route.
+      const bout = (c, nom) => L.circleMarker(c, { radius: 8, color: '#141414', weight: 2, fillColor: '#ffd320', fillOpacity: 1 }).bindTooltip(nom).addTo(map);
+      bout(coords[0], 'Départ');
+      bout(coords[coords.length - 1], 'Arrivée');
+      map.setView(mid, 12);
+    } else {
+      drawTrack(map, track, coords, payload);
     }
   }
 
@@ -699,6 +740,9 @@ function renderFiche() {
   // courante. Erreur affichée au lieu d'un rejet non géré (revue globale du
   // 19/10/2026).
   const regen = document.getElementById('btn-regen');
+  // Une trace importée n'a pas de points de passage : la génération échouait
+  // sans rien dire (#985).
+  if (FULL && FULL.track && FULL.track.router === 'trace') regen.hidden = true;
   regen.addEventListener('click', EF.confirmClick(regen, {
     confirmText: '↻ confirmer : régénérer ?',
     onConfirm: async () => {
@@ -1192,7 +1236,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.
