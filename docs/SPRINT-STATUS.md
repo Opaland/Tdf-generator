@@ -5878,6 +5878,22 @@ Sprint 44-C, cartes et réutilisation :
   pures et contrôle e2e de la position du titre). Limites : Chromium
   seul, glisser réel de la barre et lecteur d'écran non essayés.
 
+- [ ] 44.18 Données ouvertes : victoires d'étape par coureur (issue #969).
+  Critères (déclarés le 27/12, avant le code) : `vainqueurs-etapes.csv`,
+  une ligne par victoire (annee, etape, prologue, coureur, wikidata),
+  autant de lignes que la page `coureurs.html` compte de victoires ;
+  licence CC0 et liens dans le manifeste ; victoires retirées absentes,
+  la note le dit avec leur nombre ; aucune origine du Dico du Tour ;
+  tests sans réseau ; `data.md` et `NOTICE.md` à jour.
+- [ ] 44.19 Coureurs cherchables sous leurs autres noms (issue #970).
+  Critères (déclarés le 27/12, avant le code) : `scripts/wikidata-
+  vainqueurs.js` lit les alias français et anglais de chaque coureur
+  (requête à part, sans recul du fichier si elle échoue) ; la recherche
+  de l'en-tête et le filtre de `coureurs.html` trouvent un coureur par un
+  autre nom ; la fiche les affiche ; un alias égal au nom (accents et
+  casse pliés) n'est pas gardé ; poids de `recherche.json` mesuré ; tests
+  sans réseau.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
