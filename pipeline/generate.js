@@ -18,6 +18,7 @@ const { consecutiveMountainDays, painIndex } = require('./pain');
 const { summarizeSurfaces } = require('./surface');
 const { inLatLonBounds, haversine } = require('./geo');
 const { parcoursTranscrit, ROUTEUR } = require('./parcoursTranscrit');
+const { victoireRetiree } = require('./editionPages');
 const { extremitesMalPlacees, positionsVerifiees, decrire, SOURCE: SOURCE_VERIFIEE, SEUIL_KM } = require('./extremites');
 
 /**
@@ -450,6 +451,9 @@ function loadStageFull(stageId) {
   const extremites = edition && !edition.is_custom && samples.length && !(track && track.router === ROUTEUR)
     ? extremitesMalPlacees(decrire(edition, stage, waypoints), samples[0], samples[samples.length - 1])
     : [];
+  // Victoire retirée depuis (Wikidata, #986) : dite sur la fiche comme sur la
+  // page de l'édition. Dérivée à la lecture.
+  const retiree = victoireRetiree(edition, stage.stage_order, stage.source ? (JSON.parse(stage.source) || {}).vainqueur : null);
   const pain = painIndex({ totalAscentM: stage.total_ascent_m, climbs, mountainStreak });
   return {
     stage: {
@@ -473,6 +477,7 @@ function loadStageFull(stageId) {
     kmAnalysis,
     fauxPlats,
     confidence,
+    ...(retiree ? { victoire_retiree: retiree } : {}),
     extremites,
     pain,
   };

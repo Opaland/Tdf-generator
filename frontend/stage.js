@@ -204,9 +204,10 @@ const CORRECTION_FIELDS = {
  * l'édition. Rien sans vainqueur connu, ni pour une étape d'une édition
  * créée à la main (pas de source). `source` et `edition` peuvent venir
  * d'une sauvegarde importée : tout est échappé, seule une année à 4
- * chiffres entre dans l'URL.
+ * chiffres entre dans l'URL. `retiree` : coureur dont Wikidata déclare la
+ * victoire retirée ; il est barré, pas effacé.
  */
-function vainqueurHtml(source, edition, stageType) {
+function vainqueurHtml(source, edition, stageType, retiree = null) {
   const v = source && typeof source.vainqueur === 'string' ? source.vainqueur.trim() : '';
   // Éditions masculines seulement : la page d'une autre catégorie a un autre titre.
   if (!v || !edition || edition.is_custom || (edition.category && edition.category !== 'hommes') || !/^\d{4}$/.test(String(edition.year || ''))) return '';
@@ -221,7 +222,8 @@ function vainqueurHtml(source, edition, stageType) {
   else if (stageType === 'clm par équipes' && /\p{L}/u.test(v) && !/^(no winner|none|cancel|annul)/i.test(v)) libelle = 'Équipe victorieuse';
   else return '';
   const url = `https://en.wikipedia.org/wiki/${edition.year}_Tour_de_France`;
-  return `<div class="meta-line">${libelle} : <b>${EF.esc(v)}</b> — source : ` +
+  const dechu = typeof retiree === 'string' && retiree;
+  return `<div class="meta-line">${libelle} : ${dechu ? `<s>${EF.esc(v)}</s> <b>victoire retirée depuis</b> (Wikidata, CC0)` : `<b>${EF.esc(v)}</b>`} — source : ` +
     `<a href="${EF.esc(url)}" rel="noopener">Wikipédia (en), « ${EF.esc(String(edition.year))} Tour de France »</a> (CC BY-SA)</div>`;
 }
 
@@ -477,7 +479,7 @@ function renderFiche() {
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;
   }
   reconstruction += correctionsHtml(st.source);
-  reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type);
+  reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type, FULL.victoire_retiree);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
 
   // Profil 2D + profil 3D interactif (rotation à la souris, relief étirable —

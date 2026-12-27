@@ -6033,6 +6033,11 @@ Sprint 44-C, cartes et réutilisation :
   gardait sa commune de départ, sans masquage ; la carte du mini-site tombait
   si une trace était entièrement masquée.
 
+- [ ] 44.29 Une victoire retirée est dite sur la fiche (issue #986 ; décision
+  de #688 prise par délégation). Critères (déclarés le 27/12) : même règle
+  que la page d'édition ; coureur barré et source citée ; un coureur
+  reclassé n'est pas barré ; champ décrit dans la documentation des données.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR

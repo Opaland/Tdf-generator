@@ -149,8 +149,8 @@ const FICHIERS = [
   {
     nom: 'stage-<id>.json', motif: /^stage-\d+\.json$/,
     role: 'Fiche complète d’une étape reconstituée.',
-    champs: '`{ stage, edition, waypoints, track, samples, climbs, descents, kmAnalysis, fauxPlats, confidence, extremites, pain, itineraire? }` — `extremites` : départ ou arrivée du tracé à plus de 10 km de sa position vérifiée, `[{ role, lieu, km }]` — `samples[]` : `{ idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m }` (distance en mètres depuis le départ, altitudes en mètres) ; `climbs[]` : côtes détectées sur le profil reconstitué (`category` calculée par le score longueur × pente, pas la catégorie imprimée) ; `itineraire` : `{ year, key }` de l’itinéraire transcrit de la même étape, s’il existe.',
-    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs', 'descents', 'kmAnalysis', 'fauxPlats', 'confidence', 'extremites', 'pain'], facultatives: ['itineraire'] },
+    champs: '`{ stage, edition, waypoints, track, samples, climbs, descents, kmAnalysis, fauxPlats, confidence, extremites, pain, itineraire?, victoire_retiree? }` — `victoire_retiree` : nom du coureur dont Wikidata (CC0) déclare la victoire retirée sur cette étape — `extremites` : départ ou arrivée du tracé à plus de 10 km de sa position vérifiée, `[{ role, lieu, km }]` — `samples[]` : `{ idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m }` (distance en mètres depuis le départ, altitudes en mètres) ; `climbs[]` : côtes détectées sur le profil reconstitué (`category` calculée par le score longueur × pente, pas la catégorie imprimée) ; `itineraire` : `{ year, key }` de l’itinéraire transcrit de la même étape, s’il existe.',
+    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs', 'descents', 'kmAnalysis', 'fauxPlats', 'confidence', 'extremites', 'pain'], facultatives: ['itineraire', 'victoire_retiree'] },
   },
   {
     // Pas un JSON : hors du contrôle « chaque .json publié est décrit ».
