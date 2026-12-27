@@ -6767,6 +6767,13 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   position non finie de BRouter refusée ; réponse vide de geo.api.gouv.fr
   jamais gardée au cache. Mesuré sans défaut : dépendances (0 alerte),
   échappement des pages à lire, traversée de chemin sur les routes de l'Epic.
+- [x] 49.17 Page d'une édition sur téléphone (issue #957). Constat : 2010,
+  étape 16, faisait 14 818 px de haut à 390 px, une ligne par cellule.
+  Critères : une étape et un lieu tiennent en un bloc serré (2 à 4
+  lignes de texte à 390 px), l'unité remplaçant l'intitulé là où la valeur se
+  comprend seule ; « placé : oui » n'est plus répété, tout le reste est dit ;
+  une valeur absente garde son intitulé, sans unité ; ni débordement ni chevauchement de
+  320 à 640 px, aucun nom coupé en texte à 200 % ; rien ne change au-dessus. Mesuré : 10 824 px (−27 %).
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
