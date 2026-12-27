@@ -57,14 +57,15 @@ test('versPalmares : place vacante gardée ; deux titulaires différents écart�
   assert.strictEqual(rejets.length, 2);
 });
 
-test('palmaresHtml : échappement, liens Wikidata seulement', () => {
+test('palmaresHtml : échappement, fiche du coureur pour un élément Wikidata seulement', () => {
   const h = EFEdition.palmaresHtml({ qid: 'Q1', source: 'https://www.wikidata.org/wiki/Q1', lignes: [
     { cle: 'vainqueur', libelle: '<b>V</b>', coureur: { nom: '<i>x</i>', url: 'https://www.wikidata.org/wiki/Q2' } },
     { cle: 'deuxieme', libelle: 'D', coureur: { nom: 'y', url: 'javascript:alert(1)' } },
   ] });
   assert.match(h, /&lt;b&gt;V&lt;\/b&gt;/);
-  assert.match(h, /&lt;i&gt;x&lt;\/i&gt;/);
+  assert.match(h, /<a href="\/coureurs\.html\?id=Q2">&lt;i&gt;x&lt;\/i&gt;<\/a>/);
   assert.doesNotMatch(h, /javascript:/);
+  assert.doesNotMatch(h, />y</, 'coureur sans élément Wikidata valide : ligne omise');
   assert.strictEqual(EFEdition.palmaresHtml({ source: 'https://evil.example/', lignes: [{ libelle: 'V', vacant: true }] }), '');
 });
 

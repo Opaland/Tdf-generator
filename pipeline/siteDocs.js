@@ -60,6 +60,12 @@ const FICHIERS = [
     cles: { racine: ['source', 'ecart_m', 'compte', 'annees'], element: ['annee', 'statut', 'notre', 'wikipedia'] },
   },
   {
+    nom: 'coureurs.json', motif: /^coureurs\.json$/,
+    role: 'Coureurs du palmarès ou vainqueurs d’étape du Tour masculin : victoires d’étape et places au palmarès de chacun, lues dans Wikidata (CC0), jointes par l’élément Wikidata du coureur. Ni temps, ni classement complet, ni nationalité.',
+    champs: '`{ source: { url, licence, lu }, compte: { coureurs, vainqueurs_etape, sans_victoire, victoires, dechues, sans_nom }, transcrites: [année], recoupement: { concordantes, ecarts: [{ annee, etape, id, wikidata, nous }] }, coureurs: [{ id, nom, victoires, tours, premiere, derniere, palmares: [{ cle, libelle, annees }], etapes: [{ annee, etape, cle? }] }] }` — `id` : élément Wikidata ; `tours` : victoires au classement général ; `cle` : présente quand l’étape est transcrite (lien vers `edition.html`) ; `transcrites` : années citées dont l’édition a sa page ; `recoupement` : victoires dont notre liste d’étapes (Wikipédia) donne le même vainqueur à l’étape du même numéro, et les autres (`nous` : le ou les noms de notre liste, `null` si l’étape n’y est pas retrouvée) ; victoire déchue non comptée (`dechues`).',
+    cles: { racine: ['source', 'compte', 'transcrites', 'recoupement', 'coureurs'] },
+  },
+  {
     nom: 'villes-etapes.json', motif: /^villes-etapes\.json$/,
     role: 'Villes-étapes du Tour depuis 1903 : départs, arrivées et accueils de chaque ville, tirés de la liste des étapes, recoupés avec la Wikipédia anglaise (CC BY-SA, attribuée).',
     champs: '`{ source: { titre, url, revision, lu, licence }, compte: { villes, exclus_douteux, exclus_lieux, ambigues }, exclus: [{ nom, points: [{ annee, etape, role }] }], recoupement: [{ nom, wikipedia, id, nous, ecart }], villes: [{ id, nom, noms, dep, lat, lon, ambigu, departs, arrivees, accueils, accueils_femmes, premiere, derniere, etapes: [{ annee, etape, role, prologue?, femmes?, transcrite? }] }] }` — booléens présents seulement quand vrais ; `accueils` : départs et arrivées du Tour masculin, une arrivée suivie du départ de l’étape suivante au même lieu, ou le départ et l’arrivée d’un circuit, comptant une fois (méthode de Wikipédia) ; `premiere`/`derniere` : années de toutes les venues, Tour Femmes compris ; `accueils_femmes` : même compte pour le Tour Femmes ; points géocodés « douteux » exclus (`compte.exclus_douteux`), et nommés dans `exclus` avec leurs venues (`compte.exclus_lieux` lieux).',
@@ -90,9 +96,9 @@ const FICHIERS = [
   },
   {
     nom: 'recherche.json', motif: /^recherche\.json$/,
-    role: 'Index de la recherche unique de l’en-tête : éditions transcrites, étapes, villes-étapes, cols et côtes, lieux traversés, tirés des autres fichiers.',
-    champs: '`{ compte: { editions, etapes, villes, cols, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms]], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',
-    cles: { racine: ['compte', 'editions', 'etapes', 'villes', 'cols', 'lieux'] },
+    role: 'Index de la recherche unique de l’en-tête : éditions transcrites, étapes, villes-étapes, cols et côtes, coureurs, lieux traversés, tirés des autres fichiers.',
+    champs: '`{ compte: { editions, etapes, villes, cols, coureurs, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms]], …], coureurs: [[id, nom, victoires d’étape, Tours gagnés], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `coureurs` : identifiants de `coureurs.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',
+    cles: { racine: ['compte', 'editions', 'etapes', 'villes', 'cols', 'coureurs', 'lieux'] },
   },
   {
     nom: 'cols-history.json', motif: /^cols-history\.json$/,
