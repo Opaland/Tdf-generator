@@ -11,7 +11,7 @@ const EFMethode = require('../frontend/methode.js');
 
 const FRONT = path.join(__dirname, '..', 'frontend');
 const lire = (f) => fs.readFileSync(path.join(FRONT, f), 'utf8');
-const TERMES = ['sources', 'reconstitution', 'itineraire', 'ecart', 'couverture', 'approx', 'place', 'categorie-imprimee', 'categories', 'score', 'fiets', 'recits'];
+const TERMES = ['sources', 'reconstitution', 'itineraire', 'trace', 'ecart', 'couverture', 'approx', 'place', 'categorie-imprimee', 'categories', 'score', 'fiets', 'recits'];
 
 test('le glossaire couvre les termes demandés, sans doublon', () => {
   const ids = EF.GLOSSAIRE.map((g) => g.id);

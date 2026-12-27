@@ -6306,6 +6306,84 @@ cochés sur 53.
   du build, non modifié.
   Décision de Cédric du 26/12/2026 : le message d'erreur brut reste.
 
+## Epic 49 — Le tracé réel de chaque étape (27/12/2026, issue #957)
+
+Demande de Cédric du 26/12/2026 au soir : audit libre, virage si
+nécessaire, décisions prises sans demander jusqu'au 27/12 à 18 h. Constat
+(site construit et parcouru) : le virage de l'Epic 41 tient ; le manque le
+plus visible est que 1 653 étapes transcrites s'affichent en **lignes
+droites**, sans relief ni fichier à emporter, alors que le moteur de
+routage du dépôt route déjà chacune d'elles pour le contrôle de distance —
+et jette la géométrie. Décision prise **par délégation** : l'itinéraire
+transcrit fait référence, et le moteur le trace (suite de l'issue #698 et
+de la story 39.6, en attente depuis le 31/10). Réversible : les tracés
+sont des fichiers à part, la transcription n'est pas modifiée.
+
+- [x] 49.1 (PR #964) Tracer une étape transcrite (issue #957). Critères :
+  `scripts/tracer-itineraires.js [année | année/étape …]` (réseau requis,
+  relançable) route les lieux routables d'une étape — les mêmes que le
+  contrôle de distance, circuit final exclu — en une requête BRouter par
+  étape (profil `fastbike`, altitudes comprises) ; un refus de BRouter
+  découpe la demande jusqu'au tronçon fautif, routé en voiture (OSRM) et
+  marqué ; le résultat s'écrit dans `pipeline/data/traces/<année>.json`,
+  une édition par fichier : ligne simplifiée (écart maximal écrit dans le
+  fichier), position de chaque lieu sur la ligne, altitudes par pas fixe
+  (une altitude absente reste absente, règle 10), état de chaque tronçon
+  (voiture, point non placé sauté, tronçon douteux au sens du contrôle),
+  empreinte des points routés ; un tracé dont l'empreinte ne correspond
+  plus à la transcription n'est jamais servi (`tracesEdition`), test ;
+  aucun appel réseau sous `node --test` (routeurs injectés) ; tests sur
+  l'encodage (aller-retour), la simplification (écart borné), la
+  localisation des lieux sur la ligne, le découpage sur refus, l'empreinte.
+- [x] 49.2 (PR #964) La page d'édition trace la route (issue #957). Critères :
+  `npm run build:site` publie `data/trace-<année>.json` sans réseau, et
+  `GET /api/traces/:annee` sert la même chose en local ; carte de
+  l'édition et carte de l'étape : le tracé routé quand il existe, les
+  lignes droites sinon, et la légende dit lequel ; un tronçon en voiture,
+  douteux ou qui enjambe un col ou une côte non placé est en pointillé ;
+  un village non placé enjambé laisse le trait plein mais la légende le
+  nomme (décision du 27/12 : tout pointiller rendait la carte illisible) ; profil du relief le long du tracé, les altitudes imprimées en
+  repère ; bouton « Télécharger le GPX » (fichier fabriqué dans le
+  navigateur : trace, lieux placés en points de passage, mention
+  « reconstitution sur les routes d'aujourd'hui, pas le tracé officiel »,
+  attribution OpenStreetMap) ; l'écart au kilométrage imprimé reste
+  affiché (règle 12) ; un circuit final non tracé est dit ; axe sans
+  violation ; captures avant/après à 1 280 et 375 px.
+- [ ] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
+  mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
+- [x] 49.5 (PR #964) Second avis : la route la plus proche des km imprimés
+  (issue #957). Constat du 27/12 sur 509 étapes tracées (1951-1973) :
+  le tracé médian dépasse de 2,8 % les km imprimés et 160 étapes sortent
+  de ±5 % ; sur Namur → Metz 1955, +24 % (277 km pour 223,5), parce que le
+  profil vélo de BRouter évite les grandes routes que la course suivait.
+  Critères : quand un tronçon mesurable dépasse son km imprimé d'au moins
+  1 km et 10 %, l'étape est routée une fois avec le profil voiture de
+  BRouter (`car-vario`, altitudes comprises) et chaque tronçon long garde
+  la route la plus proche de son km imprimé (gain d'au moins 0,3 km) ;
+  jamais d'autoroute ni de voie express (étiquettes OSM `highway=motorway`,
+  `motorway_link`, `motorroad=yes` lues dans la réponse) ; les deux routes
+  doivent passer au même point (30 m) aux deux bouts d'un tronçon pour être
+  cousues ; un tracé à moins de 70 % ou plus de 140 % des km imprimés
+  n'est pas publié (lignes droites gardées) ; un bout refusé
+  par la carte garde la route des vélos ; état 8 par tronçon, `etats` en
+  chiffres hexadécimaux ; la légende de la carte dit combien de tronçons
+  suivent la route des voitures, et donne toujours l'écart du tracé aux km
+  imprimés entre le premier et le dernier lieu reliés (règle 12) ; mesure
+  avant/après publiée dans la PR. Décision prise par délégation : le km
+  imprimé est le seul témoin d'époque, c'est lui qui départage.
+  Mesure sur les 45 étapes tracées de 1951 et 1952 : 175 tronçons longs,
+  dont 33 passent à la route des voitures (12 écartés pour autoroute ou
+  voie express, 10 pour jointure à plus de 30 m, 120 où la route des
+  voitures n'est pas plus proche du km imprimé) ; écart médian du tracé aux
+  km imprimés de +5,4 % à +4,7 %, étapes hors ±5 % de 26 à 24. Gain réel
+  mais modeste : le reste de l'écart ne vient pas du profil de routage
+  (lieux non placés enjambés, km imprimés mesurés à l'échelle) — c'est
+  pourquoi l'écart est affiché sur chaque carte.
+- [ ] 49.4 Suites, à déclarer une à une : fiche de col avec son profil
+  réel tiré des tracés ; « passé chez moi » au plus près de la route et
+  non du centre des communes ; tracés dans les données ouvertes (ODbL) ;
+  lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
+
 ## Epic 50 — Le site lisible sans JavaScript et trouvable (26/12/2026)
 
 Mandat de Cédric du 26/12/2026 (« si tu as des décisions à prendre, fais-le

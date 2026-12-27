@@ -128,6 +128,8 @@ async function main() {
       '/index.html', '/archives.html', '/cols.html', '/compare.html', '/diag.html', '/traces.html',
       `/stage.html?id=${done.id}`, `/tour.html?id=${editions[0].id}`,
       '/edition.html?annee=1965&etape=11',
+      // Édition tracée (story 49.2) : route, relief et bouton GPX.
+      '/edition.html?annee=1951&etape=14',
       // 1967 : « 9,300000000000004 » km au profil avant l'issue #695.
       '/edition.html?annee=1967',
       '/passages.html?q=Galibier',
@@ -597,6 +599,62 @@ async function main() {
       await page.waitForURL(/villes\.html\?id=saint-flour-15/, { timeout: 5000 }).catch(() => errs.push('Entrée n’ouvre pas le premier résultat'));
       if (errs.length) failures.push(`recherche unique (${largeur} px)\n    ${errs.join('\n    ')}`);
       else console.log(`✔ recherche unique à ${largeur} px : à la demande, clavier, axe`);
+      await ctx.close();
+    }
+
+    // Tracé routé (story 49.2) : sur une étape tracée, la carte porte la
+    // route, le relief est dessiné à la largeur de la page, et le bouton
+    // GPX rend un fichier ; sur un téléphone, rien ne déborde.
+    for (const largeur of [1280, 375]) {
+      const ctx = await browser.newContext({ viewport: { width: largeur, height: 800 }, acceptDownloads: true });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(`${BASE}/edition.html?annee=1951&etape=14`, { waitUntil: 'load' });
+      await page.waitForSelector('#stage-profile svg.trace-profil', { timeout: 8000 }).catch(() => errs.push('profil du tracé absent'));
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      const etat = await page.evaluate(() => ({
+        legende: document.getElementById('stage-map-legende').textContent,
+        legendeEdition: document.getElementById('edition-map-legende').textContent,
+        vb: (document.querySelector('#stage-profile svg') || { getAttribute: () => '' }).getAttribute('viewBox'),
+        boite: document.getElementById('stage-profile').clientWidth,
+        police: parseFloat(getComputedStyle(document.querySelector('#stage-profile .trace-axe') || document.body).fontSize),
+        gpxCache: document.getElementById('stage-gpx').hidden,
+        chemins: document.querySelectorAll('#map path[fill="none"]').length,
+        deborde: document.documentElement.scrollWidth - window.innerWidth,
+      }));
+      /* eslint-enable no-undef */
+      if (!/routes d'aujourd'hui/.test(etat.legende) || !/pas le tracé officiel/.test(etat.legende)) errs.push(`légende de l'étape : ${etat.legende.slice(0, 80)}`);
+      if (!/étapes? tracées? sur les routes d'aujourd'hui/.test(etat.legendeEdition)) errs.push(`légende de l'édition : ${etat.legendeEdition.slice(0, 80)}`);
+      if (Math.abs(Number((etat.vb || '').split(' ')[2]) - etat.boite) > 2) errs.push(`profil dessiné à ${etat.vb} pour une boîte de ${etat.boite} px`);
+      if (etat.gpxCache) errs.push('bouton GPX masqué');
+      if (!(etat.chemins >= 2)) errs.push(`${etat.chemins} ligne(s) sur la carte`);
+      if (etat.deborde > 1) errs.push(`débordement horizontal de ${etat.deborde} px`);
+      if (!etat.gpxCache) {
+        const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }).catch(() => null), page.click('#stage-gpx')]);
+        if (!dl) errs.push('aucun téléchargement au clic sur le bouton GPX');
+        else {
+          if (dl.suggestedFilename() !== 'tour-de-france-1951-etape-14.gpx') errs.push(`nom du fichier : ${dl.suggestedFilename()}`);
+          const gpx = require('fs').readFileSync(await dl.path(), 'utf8');
+          if (!/^<\?xml/.test(gpx) || (gpx.match(/<trkpt /g) || []).length < 100 || !/OpenStreetMap/.test(gpx)) errs.push('GPX incomplet');
+        }
+      }
+      // Fichier de tracés en panne : retour aux lignes droites, et le
+      // bouton GPX disparaît vraiment (visibilité, pas l'attribut seul).
+      await page.route('**/data/trace-1951.json', (route) => route.fulfill({ status: 404, body: '' }));
+      await page.reload({ waitUntil: 'load' });
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      await page.waitForFunction(() => document.getElementById('stage-map-legende').textContent.length > 0, null, { timeout: 8000 }).catch(() => {});
+      const sans = await page.evaluate(() => ({
+        legende: document.getElementById('stage-map-legende').textContent,
+        gpxVisible: document.getElementById('stage-gpx').getClientRects().length > 0,
+        svg: !!document.querySelector('#stage-profile svg.trace-profil'),
+      }));
+      /* eslint-enable no-undef */
+      if (sans.gpxVisible) errs.push('sans tracé : bouton GPX encore visible');
+      if (sans.svg || /routes d'aujourd'hui/.test(sans.legende)) errs.push(`sans tracé : la page parle encore d'un tracé (${sans.legende.slice(0, 60)})`);
+      if (errs.length) failures.push(`tracé routé (${largeur} px)\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ tracé routé à ${largeur} px : route, relief à la largeur, GPX téléchargé`);
       await ctx.close();
     }
 

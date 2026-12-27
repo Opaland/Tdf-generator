@@ -22,6 +22,7 @@ const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, NO_TOUR } = require('../pipeline/editionPages');
+const { tracesEdition } = require('../pipeline/traces');
 const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
 const { pageEdition, pageCol, pageIndex, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
@@ -311,6 +312,16 @@ function main() {
   const itineraries = editionIndex();
   writeJson('data/itineraries.json', itineraries);
   for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, editionPage(e.year));
+  // Tracés routés (Epic 49) : lus dans pipeline/data/traces/, jamais
+  // calculés ici (la construction reste hors ligne) ; une étape dont la
+  // transcription a changé depuis son tracé n'est pas publiée.
+  let etapesTracees = 0;
+  for (const e of itineraries) {
+    const t = tracesEdition(e.year);
+    if (!t) continue;
+    writeJson(`data/trace-${e.year}.json`, t);
+    etapesTracees += Object.keys(t.etapes).length;
+  }
   // Récits à jour par édition (issue #712) : un fichier par édition curée,
   // vide sans récit, lu par le détail d'étape d'edition.html.
   // Récits d'étape et récit de l'édition (#677), à jour seulement.
@@ -353,7 +364,7 @@ function main() {
   const communesTextes = communesAvecTexte(undefined, passages);
   writeJson('data/recits-communes.json', communesTextes);
   for (const id of Object.keys(communesTextes)) writeJson(`data/recit-commune-${id}.json`, recitCommune(id));
-  console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage, ${colsHistory.cols.length} cols`);
+  console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage, ${colsHistory.cols.length} cols, ${etapesTracees} étapes tracées`);
 
   // --- 2. Frontend copié avec chemins réécrits ---------------------------------
   // `withFileTypes` : sans ça, un sous-dossier (ex. icons/, PWA) fait planter
