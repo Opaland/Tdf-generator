@@ -30,8 +30,8 @@
   <div class="note" id="edition-erreur" role="alert" hidden></div>
   <div id="edition-contenu">
   <div class="carte-h460" id="edition-map" role="region" aria-label="Carte de l'édition"></div>
-  <p class="meta-line">Les lieux placés de chaque étape, reliés en ligne droite entre voisins placés. Ce n'est pas le
-    tracé de la route.<span data-aide="itineraire"></span> <span id="edition-map-absentes"></span>Un clic sur une ligne ouvre
+  <p class="meta-line"><span id="edition-map-legende">Les lieux placés de chaque étape, reliés en ligne droite entre voisins placés. Ce n'est pas le
+    tracé de la route.</span><span data-aide="trace"></span> <span id="edition-map-absentes"></span>Un clic sur une ligne ouvre
     l'étape ; le tableau ci-dessous les liste toutes.</p>
   <!-- Récit de l'édition rédigé par Claude (issue #677) : texte seul. -->
   <section id="edition-presentation" style="display:none" aria-labelledby="edition-presentation-titre">
@@ -47,7 +47,7 @@
   <h2>Étapes de l'édition</h2>
   <!-- Boutons « ? » hors des en-têtes : masqués en vue empilée (téléphone)
        et recopiés dans les libellés des cellules (issue #702). -->
-  <p class="meta-line">Villes, côtes et cols de chaque étape sont transcrits des profils officiels.
+  <p class="meta-line">Villes, côtes et cols de chaque étape sont transcrits des profils officiels.<span data-aide="itineraire"></span>
     Écart<span data-aide="ecart"></span> : entre les km du profil et le tracé recalculé sur les routes d'aujourd'hui, toujours affiché,
     même hors tolérance.</p>
   <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
@@ -74,10 +74,13 @@
       <p class="meta-line" id="stage-note"></p>
     </details>
     <div class="carte-h460" id="map"></div>
-    <p class="meta-line">Points placés reliés par des lignes droites entre voisins placés : ce n'est pas le tracé
-      de la route. Un point non placé coupe la ligne.</p>
-    <h3>Profil des altitudes imprimées</h3>
+    <p class="meta-line"><span id="stage-map-legende">Points placés reliés par des lignes droites entre voisins placés : ce n'est pas le tracé
+      de la route. Un point non placé coupe la ligne.</span><span data-aide="trace"></span></p>
+    <p class="trace-actions"><button type="button" class="secondary" id="stage-gpx" hidden>Télécharger le GPX</button>
+      <span class="meta-line" id="stage-gpx-note" hidden>Le tracé ci-dessus et les lieux du profil, pour un compteur ou une application de vélo. Routes d'aujourd'hui : à vérifier avant de rouler.</span></p>
+    <h3 id="stage-profile-titre">Profil des altitudes imprimées</h3>
     <div id="stage-profile"></div>
+    <p class="meta-line" id="stage-profile-note"></p>
     <h3>Village par village</h3>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Points de passage de l'étape (tableau défilant)">
       <table class="stats aligne" id="stage-points">
@@ -117,6 +120,7 @@
 </main>
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/common.js"></script>
+<script src="/trace.js"></script>
 <script src="/edition.js"></script>
 </body>
 </html>

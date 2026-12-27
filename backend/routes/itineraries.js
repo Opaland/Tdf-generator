@@ -83,6 +83,14 @@ module.exports = function registerItineraries(app) {
     if (!c) return res.status(404).json({ error: 'liste des étapes absente' });
     res.json(c);
   });
+  // Tracés routés d'une édition (Epic 49) : même vue que
+  // data/trace-<année>.json du site statique — seulement les étapes dont
+  // le tracé correspond encore à la transcription.
+  app.get('/api/traces/:year', (req, res) => {
+    const t = YEAR_RE.test(req.params.year) ? require('../../pipeline/traces').tracesEdition(req.params.year) : null;
+    if (!t) return res.status(404).json({ error: 'aucun tracé pour cette édition' });
+    res.json(t);
+  });
   app.get('/api/itineraries/:year', (req, res) => {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     const page = editionPage(req.params.year);
