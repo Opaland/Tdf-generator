@@ -214,6 +214,13 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
   l.push(LICENCE);
   if (attributions) { l.push(''); l.push(`Attributions : ${attributions}`); }
   l.push('');
+  // Pages complètes, lisibles sans JavaScript (story 50.1, issue #961).
+  l.push('## Pages à lire (HTML, sans JavaScript)');
+  l.push('');
+  l.push(`- [partage/index.html](${url('partage/index.html')}): sommaire de toutes les éditions transcrites et de tous les cols et côtes, en liens`);
+  l.push('- partage/edition-<année>.html: une édition entière — étapes, dates, vainqueurs, écart du contrôle, puis chaque étape village par village (km, altitudes imprimés)');
+  l.push('- partage/col-<id>.html: un col ou une côte — passages et arrivées d’étape, édition par édition, liés à l’étape concernée');
+  l.push('');
   l.push('## Données (JSON, CSV et GeoJSON, lecture seule)');
   l.push('');
   l.push(`- [data/SCHEMA.md](${url('data/SCHEMA.md')}): champs et unités de chaque fichier`);

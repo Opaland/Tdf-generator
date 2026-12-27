@@ -6383,3 +6383,88 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   réel tiré des tracés ; « passé chez moi » au plus près de la route et
   non du centre des communes ; tracés dans les données ouvertes (ODbL) ;
   lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
+
+## Epic 50 — Le site lisible sans JavaScript et trouvable (26/12/2026)
+
+Mandat de Cédric du 26/12/2026 (« si tu as des décisions à prendre, fais-le
+sans me demander », jusqu'au 27/12 18 h). Audit d'indexation et audit
+d'architecture de la session `claude/adoring-wright-lc8df1` ; trois
+sessions travaillent en parallèle sur le dépôt, les sujets sont répartis
+dans l'issue #960. Verdict de l'audit sur « l'application doit-elle prendre
+un virage » : pas de changement de pile ni de périmètre ; le virage est de
+**publier le contenu dans du HTML**, pas seulement dans des JSON que des
+scripts dessinent — le site d'histoire n'existait pour personne qui
+n'exécute pas ces scripts.
+
+- [ ] 50.1 De vraies pages pour les éditions et les cols (issue #961).
+  Décision prise par délégation : les adresses `partage/edition-<année>.html`
+  et `partage/col-<id>.html` (story 44.8) gardent leur adresse et leurs
+  balises OpenGraph mais deviennent des pages complètes ; la redirection
+  `meta refresh` disparaît (critère de 44.8 remplacé), sauf pour les
+  anciens identifiants de fiches réunies (46.6). Critères (déclarés le
+  26/12, avant la PR) :
+  - `build:site` écrit pour chaque édition transcrite une page qui porte,
+    sans script : résumé, tableau des étapes (date, villes, distance du
+    profil, vainqueur, écart du contrôle — jamais masqué, règle 12),
+    palmarès, récits à jour avec leur mention, et chaque étape village par
+    village (km, type, altitude imprimés) ; un col ou une côte mène à sa
+    page ;
+  - pour chaque col : comptes de passages et d'arrivées, altitudes
+    imprimées, autres noms, récit à jour, tableau des passages et
+    arrivées ; chaque ligne mène à l'ancre de l'étape dans la page de son
+    édition — test sur les données réelles : aucune ancre morte ;
+  - `partage/index.html` liste toutes les éditions et tous les cols ; le
+    sitemap le cite ;
+  - mêmes fonctions de texte que les pages interactives
+    (`frontend/edition.js`, `frontend/col.js`) : pas de second rendu à
+    maintenir ;
+  - `canonical`, OpenGraph, JSON-LD (`Article`, sujet `SportsEvent` ou
+    `Mountain`/`Place`) ; aucune balise `<script>` exécutable, aucune
+    redirection ; donnée hostile échappée dans le HTML, les attributs et le
+    JSON-LD (règle 1 : `</script>` dans un nom) — tests ;
+  - les pages interactives du site statique portent un `<noscript>` vers le
+    sommaire ; `edition.html` et `col.html` posent `canonical` et un lien
+    visible vers la page complète, sur le site statique seulement ;
+  - aucune requête réseau à la construction ; poids et durée de
+    construction mesurés et écrits ;
+  - Playwright à 1280 et 375 px, JavaScript désactivé : aucun débordement.
+  Fait : `pipeline/pagesLisibles.js`, `EF.pageLisible`. Mesures (base de
+  démonstration) : 2 354 fichiers dans `partage/`, `dist/` de 24,8 à
+  37,3 Mo (+12,4 Mo), construction de 19,4 s à 5,2 s avec 50.2.
+  Relecture adverse (un passage, rien de bloquant) — corrigé : dates du
+  JSON-LD fausses pour 24 éditions (celles des étapes transcrites, pas de
+  l'épreuve) : retirées ; notes de transcription absentes (1 265 étapes) ;
+  réserve et licence du « premier au sommet » perdues (colonne affichée
+  seulement si une valeur est sourcée, comme `col.html`) ; `edition.html`
+  sans `?annee=` se déclarait canonique de la dernière édition ; lien et
+  adresse de référence périmés après une erreur de chargement ; anciennes
+  adresses des fiches réunies redirigées vers la page complète ;
+  description « kilomètres et altitudes imprimés » trop large ; treize
+  mutations du câblage survivaient : test sur un site réellement
+  construit. Limites écrites : 49 titres identiques entre cols homonymes
+  (trois « Col de l'Ange ») que le sommaire ne distingue pas ; pas d'e2e
+  automatique de ces pages dans `ci.yml` (vérifié à la main, JavaScript
+  désactivé, axe sans violation) ; `pipeline/partage.js` ne sert plus
+  qu'aux redirections et au sitemap.
+- [ ] 50.2 Le build ne relit plus les récits à chaque étape. Mesuré par
+  l'audit : `currentNarrative` relisait et analysait
+  `pipeline/data/stage_narratives.json` à chaque appel (une fois par étape
+  et par édition). Critères : cache par taille et date de modification du
+  fichier (`narrativesLues`), `readNarratives` inchangé pour les écritures ;
+  test : un fichier modifié est relu ; durée de `build:site` mesurée avant
+  et après.
+- [ ] 50.3 En-têtes des pages racine : description, `canonical`, OpenGraph
+  sur chaque page publique (10 pages sans description relevées), sitemap
+  sans les pages d'outil, images cassées de l'accueil (`captures/`),
+  message de `col.html?id=inconnu`, `manifest.json` et `llms.txt` exacts.
+  Critères à préciser à l'ouverture de la story.
+- [ ] 50.4 `passages.html?lieu=` : une recherche de commune a une adresse
+  partageable. Critères à préciser à l'ouverture de la story.
+
+**À trancher par Cédric** (rien n'est fait sans réponse) :
+- les tracés publiés sur le site ne vivent que dans le cache de GitHub
+  Actions (audit d'architecture, A2) : les versionner, les publier en
+  artefact de release, ou accepter de les régénérer ;
+- le périmètre local (éditeur, import de traces, Strava) n'a plus évolué
+  depuis que le site d'histoire porte le projet : le geler, l'extraire ou
+  le garder tel quel.
