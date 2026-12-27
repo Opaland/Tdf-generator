@@ -59,7 +59,7 @@ async function importEdition(year, { category = 'hommes', onProgress, refuseIfGe
     if (!refuseIfGenerated) return;
     const prev = db.prepare(existingSql).get(year, category);
     const generated = prev
-      ? db.prepare("SELECT COUNT(*) AS n FROM stages WHERE edition_id = ? AND state IN ('done', 'generating')").get(prev.id).n
+      ? db.prepare("SELECT COUNT(*) AS n FROM stages WHERE edition_id = ? AND state IN ('done', 'generating') AND id NOT IN (SELECT stage_id FROM tracks WHERE router = 'trace')").get(prev.id).n
       : 0;
     if (generated > 0) {
       const s = generated > 1 ? 's' : '';
@@ -88,6 +88,9 @@ async function importEdition(year, { category = 'hommes', onProgress, refuseIfGe
     refuseIfStagesGenerated();
     const existing = db.prepare(existingSql).get(year, category);
     if (existing) {
+      // Une trace GPX rangée dans cette édition ne se recalcule pas : elle
+      // sort de l'édition au lieu d'être effacée (#985).
+      db.prepare("UPDATE stages SET edition_id = NULL WHERE edition_id = ? AND id IN (SELECT stage_id FROM tracks WHERE router = 'trace')").run(existing.id);
       db.prepare('DELETE FROM stages WHERE edition_id = ?').run(existing.id);
       db.prepare('DELETE FROM editions WHERE id = ?').run(existing.id);
     }

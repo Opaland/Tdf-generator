@@ -459,7 +459,7 @@ entrée : on la marque « absorbée par … ».
     liste produite par un outil : relire trois de ses notes à la main,
     appliquer la règle 4 avant toute recherche bornée, et corriger la donnée
     plutôt que desserrer le contrôle qui la signale.
-31. **Un texte généré « à jour » n'est pas un texte juste** (26/12/2026). Le
+48. **Un texte généré « à jour » n'est pas un texte juste** (26/12/2026). Le
     vérificateur des récits compare la phrase aux faits du profil, pas à
     l'étape : un profil d'un tour de circuit ou coupé avant l'arrivée
     donnait 13 récits annonçant une fausse arrivée, tous acceptés. Avant de
@@ -482,3 +482,8 @@ entrée : on la marque « absorbée par … ».
     débordait de 15 px en CI, dont la police est plus large. Vérifier aussi
     avec un interlettrage élargi (`letter-spacing: 0.12em`), et donner aux
     colonnes de texte `minmax(0, 1fr)` plutôt que `1fr`.
+35. **Un garde-fou qui expire laisse passer** (27/12/2026, issue #983). Le
+    hook de commit avait 60 s ; `npm test` en prend 78. Interrompu avant son
+    verdict, il ne refusait plus rien, et un commit rouge est passé. Un
+    contrôle se mesure contre son délai quand il grandit, et son succès se
+    lit (« npm test et eslint au vert »), il ne se déduit pas du silence.

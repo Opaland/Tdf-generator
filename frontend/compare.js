@@ -263,7 +263,8 @@ function extremites(full) {
 if (typeof document !== 'undefined') {
 document.addEventListener('DOMContentLoaded', async () => {
   await EF.initChrome('compare');
-  stages = (await EF.api('/api/stages')).filter((s) => s.state === 'done');
+  // Sans parcours reconstitué, rien à superposer (issue #982).
+  stages = (await EF.api('/api/stages')).filter((s) => s.state === 'done' && !EF.sansParcours(s));
   // Préselection depuis un lien "Comparer" (fiche étape, liste des étapes) —
   // ?a=<id> présélectionne l'étape A, ?b=<id> l'étape B (backlog issue #10,
   // section D : signaler qu'une trace importée peut se comparer à une étape
