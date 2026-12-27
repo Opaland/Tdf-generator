@@ -22,6 +22,10 @@ module.exports = function registerItineraries(app) {
   app.get('/api/cols-history', (req, res) => {
     res.json(require('../../pipeline/montees').avecMontees(require('../../pipeline/toitDuTour').colsAvecPremiers()));
   });
+  // Communes traversées par les étapes tracées (story 49.8).
+  app.get('/api/communes-traversees', (req, res) => {
+    res.json(require('../../pipeline/communesTraversees').lire());
+  });
   // Montées d'un col (story 49.7) : même contenu que data/montees-<id>.json.
   app.get('/api/cols-history/:id/montees', (req, res) => {
     const m = require('../../pipeline/montees').monteesDuDepot();

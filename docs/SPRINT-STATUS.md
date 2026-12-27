@@ -6527,8 +6527,19 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   transcrit fait foi ; versant nommé par le village du pied, sinon par un
   village de la montée ; la page dit que c'est la route et le
   relief d'aujourd'hui ; valeurs comparées en test à des montées connues.
-- [ ] 49.4 Suites, à déclarer une à une : « passé chez moi » au plus près de la route et
-  non du centre des communes ; tracés dans les données ouvertes (ODbL) ;
+- [x] 49.8 Communes traversées (issue #957). « Le Tour est-il passé chez
+  moi ? » ne connaissait que les lieux imprimés sur les profils : un
+  village traversé sans être imprimé était « introuvable ». Critères : la
+  route calculée de chaque étape est croisée avec les contours officiels
+  des communes de métropole (geo.api.gouv.fr, hors ligne ensuite) ; au
+  moins 200 m de route dans la commune ; tronçons douteux ou en voiture non
+  comptés ; la page cherche par nom et autour de soi, dit « aucune étape
+  tracée n'y passe » avec la commune traversée la plus proche, ne répète
+  pas les étapes déjà listées pour le lieu transcrit, et rappelle que la
+  route est celle d'aujourd'hui ; index demandé à la première recherche
+  seulement ; un test échoue si les tracés changent sans que le fichier
+  soit refait.
+- [ ] 49.4 Suites, à déclarer une à une : tracés dans les données ouvertes (ODbL) ;
   lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
 
 ## Epic 50 — Le site lisible sans JavaScript et trouvable (26/12/2026)

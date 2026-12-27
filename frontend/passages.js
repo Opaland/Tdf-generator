@@ -93,6 +93,74 @@ const EFPassages = {
       `<p class="meta-line">${n} passage${n > 1 ? 's' : ''}${dist}</p><ul>${items}</ul></section>`;
   },
 
+  /** Communes (story 49.8) dont le nom répond à la recherche : nom exact
+   * seul s'il existe (« Pau » ne doit pas sortir trente « Pau… »). */
+  communesParNom(communes, q) {
+    const m = EFPassages.byName(communes.map((c) => [c[1], c[2], c[3], c]), q);
+    const exacts = m.filter((x) => x.rank === 0);
+    return (exacts.length ? exacts : m).map((x) => ({ commune: x.place[3], distance: null }));
+  },
+
+  /** Communes traversées dont le centre est à moins de `radiusKm`. */
+  communesPres(communes, lat, lon, radiusKm) {
+    return communes.filter((c) => c[4].length)
+      .map((c) => ({ commune: c, distance: EFPassages.km(lat, lon, c[2], c[3]) }))
+      .filter((x) => x.distance <= radiusKm).sort((a, b) => a.distance - b.distance);
+  },
+
+  /** Commune traversée la plus proche d'une commune qui ne l'est pas. */
+  plusProche(communes, c) {
+    let best = null;
+    for (const x of communes) {
+      if (!x[4].length) continue;
+      const d = EFPassages.km(c[2], c[3], x[2], x[3]);
+      if (!best || d < best.distance) best = { commune: x, distance: d };
+    }
+    return best;
+  },
+
+  /** Étapes d'une commune, la plus récente d'abord ; `vus` : « année/étape »
+   * déjà montrées au-dessus pour le même lieu transcrit. */
+  etapesCommune(idx, c, vus = new Set()) {
+    return c[4].map((r) => idx.etapes[r]).filter((e) => e && !vus.has(e))
+      .map((e) => { const [year, stage] = e.split('/'); return { year, stage }; })
+      .sort((a, b) => b.year - a.year || a.stage.localeCompare(b.stage, 'fr', { numeric: true }));
+  },
+
+  /** Étapes déjà montrées pour les lieux de même nom à moins de 10 km. */
+  dejaVues(places, c) {
+    const nom = EFPassages.fold(c[1]);
+    return new Set(places.filter((p) => EFPassages.fold(p[0]) === nom && EFPassages.km(c[2], c[3], p[1], p[2]) <= 10)
+      .flatMap((p) => p[4].map(([y, k]) => `${y}/${k}`)));
+  },
+
+  departement(code) {
+    return /^\d{5}$/.test(code) || /^2[AB]/.test(code) ? code.slice(0, 2) : '';
+  },
+
+  /** Bloc d'une commune. Sans étape : la commune traversée la plus proche.
+   * Toutes déjà listées au-dessus : une ligne qui le dit. */
+  communeHtml(idx, m, vus, names = {}) {
+    const c = m.commune;
+    const titre = `<h3>${EF.esc(c[1])} (${EF.esc(EFPassages.departement(c[0]))})</h3>`;
+    if (!c[4].length) {
+      const p = EFPassages.plusProche(idx.communes, c);
+      return `<section class="passage-lieu">${titre}<p>Aucune des ${idx.etapes.length} étapes tracées n'y passe.` +
+        `${p ? ` Commune traversée la plus proche : <a href="${EF.esc(`/passages.html?q=${encodeURIComponent(p.commune[1])}`)}">${EF.esc(p.commune[1])}</a>, à ${EF.dec(Math.round(p.distance * 10) / 10)} km de centre à centre.` : ''}</p></section>`;
+    }
+    const etapes = EFPassages.etapesCommune(idx, c, vus);
+    const dist = m.distance == null ? '' : ` · centre à ${EF.dec(Math.round(m.distance * 10) / 10)} km`;
+    const n = c[4].length;
+    const deja = n - etapes.length;
+    const items = etapes.map((e) => {
+      const route = names[`${e.year}/${e.stage}`];
+      return `<li><a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(e.year)}&etape=${encodeURIComponent(e.stage)}`)}"><b>${EF.esc(e.year)}</b> — étape ${EF.esc(e.stage)}</a>` +
+        `${route ? ` <span class="meta-line">${EF.esc(route)}</span>` : ''}</li>`;
+    }).join('');
+    return `<section class="passage-lieu">${titre}<p class="meta-line">${n} étape${n > 1 ? 's' : ''} tracée${n > 1 ? 's' : ''}${dist}` +
+      `${deja ? `, dont ${deja} déjà listée${deja > 1 ? 's' : ''} plus haut` : ''}</p>${items ? `<ul>${items}</ul>` : ''}</section>`;
+  },
+
   /** Années de [from, to] absentes de `years`, en intervalles « 1903–1958 ». */
   nonCouvertes(years, from, to) {
     const have = new Set(years.map(Number));
@@ -200,6 +268,34 @@ if (typeof document !== 'undefined') {
     });
   }
 
+  // Communes traversées (story 49.8) : 2 Mo, demandés à la première
+  // recherche seulement ; un échec laisse le reste de la page en place.
+  let communesIdx = null;
+  const MAX_COMMUNES = 30;
+  let jetonCommunes = 0;
+  async function montrerCommunes(choisir) {
+    const t = ++jetonCommunes;
+    const dire = (x) => { document.getElementById('communes-statut').textContent = x; };
+    const liste = document.getElementById('communes-liste');
+    document.getElementById('communes').hidden = false;
+    liste.innerHTML = '';
+    dire('Recherche des communes traversées…');
+    let idx;
+    try {
+      if (!communesIdx) communesIdx = EF.api('/api/communes-traversees').catch((e) => { communesIdx = null; throw e; });
+      idx = await communesIdx;
+    } catch (err) {
+      if (t === jetonCommunes) dire(`Communes traversées indisponibles : ${err.message}`);
+      return;
+    }
+    if (t !== jetonCommunes) return;
+    const m = choisir(idx.communes);
+    const vues = m.slice(0, MAX_COMMUNES);
+    dire(m.length ? `${m.length} commune${m.length > 1 ? 's' : ''}${m.length > vues.length ? ` (${vues.length} premières affichées)` : ''}, sur ${idx.etapes.length} étapes tracées.`
+      : 'Aucune commune de France métropolitaine ne répond à cette recherche.');
+    liste.innerHTML = vues.map((x) => EFPassages.communeHtml(idx, x, x.distance == null ? EFPassages.dejaVues(index.places, x.commune) : new Set(), index.stage_names)).join('');
+  }
+
   function show(matches, what, all = false) {
     const groups = EFPassages.groups(matches, index.stage_names);
     const shown = all ? groups : groups.slice(0, MAX_LIEUX);
@@ -230,6 +326,11 @@ if (typeof document !== 'undefined') {
     more.onclick = () => show(matches, what, true);
   }
 
+  function chercher(q) {
+    show(EFPassages.byName(index.places, q), `pour « ${q.trim()} »`);
+    montrerCommunes((l) => EFPassages.communesParNom(l, q));
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     await EF.initChrome('passages');
     try {
@@ -247,7 +348,7 @@ if (typeof document !== 'undefined') {
       ev.preventDefault();
       const q = document.getElementById('q').value;
       if (EFPassages.fold(q).length < 2) return status('Saisissez au moins deux lettres.');
-      show(EFPassages.byName(index.places, q), `pour « ${q.trim()} »`);
+      chercher(q);
     });
     document.getElementById('btn-here').addEventListener('click', () => {
       if (!navigator.geolocation) return status('Ce navigateur ne donne pas la position de l’appareil.');
@@ -255,7 +356,9 @@ if (typeof document !== 'undefined') {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const r = Number(document.getElementById('radius').value);
-          show(EFPassages.near(index.places, pos.coords.latitude, pos.coords.longitude, r), `à moins de ${r} km de votre position`);
+          const { latitude, longitude } = pos.coords;
+          show(EFPassages.near(index.places, latitude, longitude, r), `à moins de ${r} km de votre position`);
+          montrerCommunes((l) => EFPassages.communesPres(l, latitude, longitude, r));
         },
         (err) => status(`Position indisponible : ${err.message}`),
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 }
@@ -264,7 +367,7 @@ if (typeof document !== 'undefined') {
     const q = EF.qs('q');
     if (q) {
       document.getElementById('q').value = q;
-      show(EFPassages.byName(index.places, q), `pour « ${q.trim()} »`);
+      chercher(q);
     }
   });
 }

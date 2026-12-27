@@ -113,6 +113,12 @@ const FICHIERS = [
     cles: { racine: ['recits', 'edition', 'comparaison', 'comparaison_texte'] },
   },
   {
+    nom: 'communes-traversees.json', motif: /^communes-traversees\.json$/,
+    role: 'Communes de France métropolitaine traversées par les étapes tracées (trace-<année>.json), y compris celles qu’aucun profil n’imprime.',
+    champs: '`{ source, date, traces, etapes: ["année/étape", …], communes: [[code INSEE, nom, lat, lon, [rang dans etapes, …]], …] }` — toutes les communes y figurent : liste vide, aucune étape tracée n’y passe. Traversée : au moins 200 m de la route calculée dans les limites actuelles de la commune ; tronçons douteux ou routés pour la voiture non comptés. La route est celle d’aujourd’hui entre les lieux transcrits, pas la route d’époque : une commune voisine a pu être traversée à la place. `date` : lecture des contours ; `traces` : empreinte des tracés croisés.',
+    cles: { racine: ['source', 'date', 'traces', 'etapes', 'communes'] },
+  },
+  {
     nom: 'montees-<id>.json', motif: /^montees-[a-z0-9][a-z0-9-]*\.json$/,
     role: 'Montées d’un col (`<id>` : identifiant de cols-history.json, dont `montees` donne le nombre de versants), lues sur le relief des étapes tracées (trace-<année>.json). Seulement les cols dont une montée est sûre.',
     champs: '`{ id, versants: [{ depuis, par, apres, longueur_km, denivele_m, pente_moyenne, pente_max_km, categorie, pied_m, sommet_m, alts, passages: [{ year, stage }], tracee: { year, stage } }] }` — un versant réunit les passages dont la montée la plus courte part de la route de la plus longue ; le plus emprunté d’abord. `alts` : altitudes en mètres au pied, puis à chaque km, puis au sommet (le dernier intervalle fait de 500 à 1 400 m). `pente_max_km` : pente du km le plus raide. `categorie` : calculée (longueur × pente), pas imprimée. `depuis` : village transcrit à moins de 1,5 km du pied, ou null ; `par` : à défaut, premier village (sinon col) transcrit à moins de 1 km de la montée, ou null ; `apres` : à défaut, col franchi à moins de 6 km avant le pied, ou null. `tracee` : étape dont la route donne le profil (la montée de longueur médiane du versant). Pied : point de l’approche qui rend maximal le dénivelé au carré divisé par la longueur. Relief SRTM le long des routes d’aujourd’hui ; un sommet à plus de 60 m de l’altitude imprimée est écarté.',

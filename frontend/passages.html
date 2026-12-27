@@ -35,6 +35,15 @@
   <div id="passages-results"></div>
   <div class="note" id="passages-vide" style="display:none"></div>
   <p><button type="button" class="secondary" id="btn-more" style="display:none">Afficher tous les lieux</button></p>
+  <!-- Communes traversées par la route calculée (story 49.8). -->
+  <section id="communes" hidden aria-labelledby="communes-titre">
+    <h2 id="communes-titre">Par la route calculée</h2>
+    <p class="meta-line">Communes traversées par le tracé calculé des étapes<span data-aide="trace"></span>, même si aucun profil ne les imprime.
+      C'est la route d'aujourd'hui entre les lieux transcrits, dans les limites actuelles des communes : le peloton a pu passer par le village voisin.
+      France métropolitaine seulement.</p>
+    <p id="communes-statut" role="status" aria-live="polite"></p>
+    <div id="communes-liste"></div>
+  </section>
 </main>
 <script src="/common.js"></script>
 <script src="/passages.js"></script>

@@ -601,6 +601,32 @@ async function main() {
       await ctx.close();
     }
 
+    // Communes traversées (story 49.8) : une commune qu'aucun profil
+    // n'imprime répond par son nom ; une autre, jamais traversée, renvoie à
+    // la plus proche.
+    {
+      const d = require('../pipeline/communesTraversees').lire();
+      const noms = new Map();
+      for (const c of d.communes) noms.set(c[1], (noms.get(c[1]) || 0) + 1);
+      const seule = (f) => d.communes.find((c) => noms.get(c[1]) === 1 && f(c));
+      const passee = seule((c) => c[4].length === 1);
+      const jamais = seule((c) => !c[4].length);
+      const page = await (await browser.newContext({ viewport: { width: 375, height: 800 } })).newPage();
+      const errs = [];
+      for (const [c, attendu] of [[passee, /1 étape tracée/], [jamais, /Aucune des \d+ étapes tracées n'y passe\. Commune traversée la plus proche/]]) {
+        await page.goto(`${BASE}/passages.html?q=${encodeURIComponent(c[1])}`, { waitUntil: 'load' });
+        await page.waitForSelector('#communes-liste h3', { timeout: 15000 }).catch(() => errs.push(`${c[1]} : pas de réponse`));
+        const texte = await page.textContent('#communes');
+        if (!attendu.test(texte)) errs.push(`${c[1]} : ${texte.replace(/\s+/g, ' ').slice(-200)}`);
+        // eslint-disable-next-line no-undef -- exécuté dans le navigateur
+        const trop = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        if (trop > 1) errs.push(`débordement horizontal de ${trop} px`);
+      }
+      if (errs.length) failures.push(`communes traversées\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ communes traversées : ${passee[1]} trouvée, ${jamais[1]} renvoyée à la plus proche`);
+      await page.context().close();
+    }
+
     // Montées d'un col (story 49.7) : un profil par versant, à la largeur de
     // la page, sans débordement.
     for (const largeur of [1280, 375]) {

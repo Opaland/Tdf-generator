@@ -204,6 +204,8 @@ const EF = {
     else if ((m = p.match(/^api\/cols-history\/([a-z0-9][a-z0-9-]{0,99})\/montees$/))) file = `data/montees-${m[1]}.json`;
     // « Le Tour chez moi » (#679) : index des communes qui ont un texte,
     // puis un fichier par texte.
+    // Communes traversées par la route calculée (story 49.8).
+    else if (p === 'api/communes-traversees') file = 'data/communes-traversees.json';
     else if (p === 'api/passages/recits') file = 'data/recits-communes.json';
     else if ((m = p.match(/^api\/passages\/recit\/([a-z0-9][a-z0-9-]{0,99})$/))) file = `data/recit-commune-${m[1]}.json`;
     else if ((m = p.match(/^api\/itineraries\/(\d{4})$/))) file = `data/itinerary-${m[1]}.json`;

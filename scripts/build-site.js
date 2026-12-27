@@ -348,6 +348,7 @@ function main() {
   if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();
   writeJson('data/passages.json', passages);
+  writeJson('data/communes-traversees.json', require('../pipeline/communesTraversees').lire());
   // Données ouvertes (story 44.11) : manifeste et fichiers à télécharger.
   const ouvertes = require('../pipeline/donneesOuvertes');
   writeJson('data/telecharger.json', ouvertes.manifeste());

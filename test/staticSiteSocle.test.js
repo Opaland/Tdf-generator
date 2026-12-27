@@ -192,6 +192,7 @@ test('itinéraires curés publiés : index et une page par édition', () => {
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'edition.html'), 'utf8'), /(href|src)="\/(?!\/)/, 'chemin absolu resté dans edition.html');
   // Story 41.8 : fiches de cols et frise.
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data/cols-history.json'), 'utf8')), require('../pipeline/montees').avecMontees(require('../pipeline/toitDuTour').colsAvecPremiers()));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data/communes-traversees.json'), 'utf8')), require('../pipeline/communesTraversees').lire());
   for (const [id, versants] of Object.entries(require('../pipeline/montees').monteesDuDepot())) {
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, `data/montees-${id}.json`), 'utf8')), { id, versants }, id);
   }
