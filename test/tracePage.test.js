@@ -96,6 +96,14 @@ test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains 
   assert.match(l, /1 contredit le km imprimé/);
   assert.match(l, /1 lieu du profil n'a pas pu être placé, et rien ne dit que le tracé y passe : Hameau\./);
   assert.match(l, /Il s'arrête à Arrivée & B \(km 25 du profil\)/);
+  // L'écart au km imprimé entre le premier et le dernier lieu reliés (25 km) est toujours dit.
+  assert.match(l, /Tracé de 33,4 km sur les routes d'aujourd'hui, pour 25 km imprimés entre ces lieux \(\+33,[0-9] %\)/);
+  assert.strictEqual(EFTrace.pourcent(-0.0204), '−2 %');
+  // Tronçon pris au profil voiture de BRouter (état 8, chiffre hexadécimal) : dit, jamais en pointillé.
+  const la = EFTrace.legendeTexte({ ...t, etats: '8c0' }, s);
+  assert.match(la, /2 tronçons suivent la route des voitures, hors autoroute et voie express/);
+  assert.match(la, /1 tronçon incertain sur 3/);
+  assert.deepStrictEqual(EFTrace.morceaux({ ...t, etats: '8c0' }, s.points).map((x) => x.sur), [true, false, true]);
   // Circuit final : dit, et la fin manquante ne l'est pas deux fois.
   const lc = EFTrace.legendeTexte({ ...t, circuit: true }, { ...s, circuit_km: 25 });
   assert.match(lc, /circuit final \(à partir du km 25\) n'est pas tracé/);

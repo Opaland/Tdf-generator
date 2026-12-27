@@ -12,6 +12,7 @@ const EFTrace = {
   SAUTE: 1,
   VOITURE: 2,
   DOUTEUX: 4,
+  AUTO: 8,
 
   /** Chaîne → suite d'entiers (écarts en varint, pipeline/traces.js). */
   entiers(s) {
@@ -82,7 +83,7 @@ const EFTrace = {
 
   /** État d'un tronçon (celui qui arrive au lieu k, k ≥ 1). */
   etat(t, k) {
-    return Number(t.etats[k - 1]) || 0;
+    return parseInt(t.etats[k - 1], 16) || 0;
   },
 
   /** Lieux du profil que le tronçon arrivant au lieu k enjambe : ils
@@ -122,10 +123,11 @@ const EFTrace = {
 
   /** Décompte des tronçons, pour la légende. */
   bilan(t, points) {
-    const b = { troncons: t.etats.length, voiture: 0, saute: 0, douteux: 0, sommets: 0, incertains: 0, km_incertains: 0, enjambes: [] };
+    const b = { troncons: t.etats.length, voiture: 0, saute: 0, douteux: 0, sommets: 0, auto: 0, incertains: 0, km_incertains: 0, enjambes: [] };
     for (let k = 1; k < t.rangs.length; k++) {
       const e = EFTrace.etat(t, k);
       if (e & EFTrace.VOITURE) b.voiture++;
+      if (e & EFTrace.AUTO) b.auto++;
       if (e & EFTrace.SAUTE) {
         b.saute++;
         const l = EFTrace.enjambes(t, k, points);
@@ -169,8 +171,15 @@ const EFTrace = {
     for (const [k, d] of Object.entries(t.ecarts && typeof t.ecarts === 'object' ? t.ecarts : {})) {
       if (lieu(Number(k)) && Number.isFinite(d)) bouts += ` La route calculée passe à ${EF.dec(Math.round(d / 10) * 10)} m de ${lieu(Number(k)).label}, sans l'atteindre.`;
     }
-    return `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui, calculé entre les lieux placés du profil ` +
-      `(BRouter, © les contributeurs d'OpenStreetMap). Ce n'est pas le tracé officiel de l'époque.${incertain}${saute}${bouts}${circuit}`;
+    // Le km imprimé entre le premier et le dernier lieu reliés : l'écart
+    // du tracé s'affiche toujours (règle 12).
+    const imprime = lieu(0) && lieu(fin) ? lieu(fin).km - lieu(0).km : NaN;
+    const ecart = Number.isFinite(imprime) && imprime > 0
+      ? `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre ces lieux (${EFTrace.pourcent(t.km / imprime - 1)})`
+      : '';
+    const auto = b.auto ? ` ${n(b.auto, 'tronçon suit', 'tronçons suivent')} la route des voitures, hors autoroute et voie express : elle est plus proche du km imprimé que celle des vélos.` : '';
+    return `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui${ecart}, calculé entre les lieux placés du profil ` +
+      `(BRouter, © les contributeurs d'OpenStreetMap). Ce n'est pas le tracé officiel de l'époque.${incertain}${auto}${saute}${bouts}${circuit}`;
   },
 
   /**
@@ -253,6 +262,12 @@ const EFTrace = {
     return `<svg class="trace-profil" viewBox="0 0 ${W} ${H}" role="img" aria-label="Relief le long du tracé : de ${bas} à ${haut} m sur ${EF.esc(EF.dec(t.km))} km` +
       `${Number.isFinite(t.d_plus) ? `, environ ${EFTrace.arrondi(t.d_plus)} m de dénivelé positif` : ''}">` +
       `${grille}${aires}${lignes}${noms}${pastilles}</svg>`;
+  },
+
+  /** Écart signé en %, à une décimale : « +4,9 % », « −2,0 % ». */
+  pourcent(r) {
+    const v = Math.round(r * 1000) / 10;
+    return `${v < 0 ? '−' : '+'}${EF.dec(Math.abs(v))} %`;
   },
 
   /** Altitude de la série au km donné (plus proche mesure), ou null. */

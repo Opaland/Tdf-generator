@@ -23,6 +23,10 @@ const ITIN_FILE = path.join(__dirname, 'data', 'stage_itineraries.json');
 /** Version du format et de la méthode : entre dans l'empreinte, pour qu'un
  * changement de méthode périme tous les tracés d'un coup. */
 const VERSION = 1;
+// Méthode de tracé : entre dans l'empreinte (pas dans la clé du cache des
+// routes). 2 : second avis au profil voiture (story 49.5) — un tracé de la
+// méthode 1 n'est plus servi tant qu'il n'est pas recalculé.
+const METHODE = 2;
 const PROFIL = 'fastbike';
 /** Écart maximal (m) entre la ligne simplifiée et la route reçue. */
 const TOLERANCE_M = 12;
@@ -35,6 +39,8 @@ const PAS_ALT_M = 200;
 const SAUTE = 1; // un lieu non placé est sauté : la route entre les deux est celle du routeur
 const VOITURE = 2; // BRouter a refusé, routé par OSRM (profil voiture, sans altitude)
 const DOUTEUX = 4; // la distance routée contredit le km imprimé (isSuspectLeg)
+const AUTO = 8; // profil voiture de BRouter, plus proche du km imprimé que le profil vélo (story 49.5)
+const PROFIL_AUTO = 'car-vario';
 
 const r5 = (x) => Math.round(x * 1e5) / 1e5;
 
@@ -82,7 +88,7 @@ function cleRoute(points, profil = PROFIL) {
  * les rangs désignaient les mauvais lieux.
  */
 function empreinte(points, { profil = PROFIL, circuit = false } = {}) {
-  const corps = JSON.stringify([cleRoute(points, profil), circuit ? 1 : 0, points.map((p) => [p.i, p.km, p.saute ? 1 : 0])]);
+  const corps = JSON.stringify([METHODE, cleRoute(points, profil), circuit ? 1 : 0, points.map((p) => [p.i, p.km, p.saute ? 1 : 0])]);
   return crypto.createHash('sha256').update(corps).digest('hex').slice(0, 16);
 }
 
@@ -316,7 +322,7 @@ function denivelePositif(alt, trous = [], seuilM = 10) {
 /**
  * Tracé d'une étape prêt à écrire.
  * @param points lieux reliés (pointsATracer), chacun avec `etat` du tronçon
- *   qui y arrive (0 pour le premier) — SAUTE, VOITURE, DOUTEUX additionnés
+ *   qui y arrive (0 pour le premier) — SAUTE, VOITURE, DOUTEUX, AUTO additionnés (un chiffre hexadécimal)
  * @param ligne route reçue [{lat, lon, ele}]
  * @param rangs rang de chaque lieu dans `ligne`
  */
@@ -333,7 +339,7 @@ function construireTrace(points, ligne, rangs, { profil = PROFIL, circuit = fals
     lieux: points.map((p) => p.i),
     rangs: rangs.map((r) => rangSimple.get(r)),
     lieux_km: rangs.map((r) => Math.round(c[r] / 10) / 100),
-    etats: points.slice(1).map((p) => String(p.etat || 0)).join(''),
+    etats: points.slice(1).map((p) => (p.etat || 0).toString(16)).join(''),
     alt: encoderEntiers(alt),
   };
   if (trous.length) trace.alt_trous = trous;
@@ -373,6 +379,21 @@ function editionsTranscrites(file = ITIN_FILE) {
   const editions = JSON.parse(fs.readFileSync(file, 'utf8')).editions || {};
   itinCache = { file, mtimeMs, size, editions };
   return editions;
+}
+
+/**
+ * Un tracé dont la longueur contredit en bloc les km imprimés entre son
+ * premier et son dernier lieu (moins de 70 % ou plus de 140 %) n'est pas
+ * une image de l'étape : il n'est pas publié, la page garde ses lignes
+ * droites. Cas type : un contre-la-montre transcrit par ses deux bouts
+ * (Versailles → Paris 1965, 37,8 km imprimés, 12,6 km par la route directe).
+ */
+const RAPPORT_MIN = 0.7;
+const RAPPORT_MAX = 1.4;
+function horsDeProportion(km, points) {
+  const imprime = points[points.length - 1].km - points[0].km;
+  if (!(imprime > 0) || !Number.isFinite(km)) return false;
+  return km / imprime < RAPPORT_MIN || km / imprime > RAPPORT_MAX;
 }
 
 /**
@@ -419,7 +440,7 @@ function etatTraces({ editions = editionsTranscrites(), dir = DIR } = {}) {
 }
 
 module.exports = {
-  DIR, VERSION, PROFIL, TOLERANCE_M, PAS_ALT_M, ECART_LIEU_M, cleRoute, SAUTE, VOITURE, DOUTEUX, YEAR_RE,
+  DIR, VERSION, METHODE, PROFIL, TOLERANCE_M, PAS_ALT_M, ECART_LIEU_M, cleRoute, horsDeProportion, RAPPORT_MIN, RAPPORT_MAX, SAUTE, VOITURE, DOUTEUX, AUTO, PROFIL_AUTO, YEAR_RE,
   pointsATracer, circuitCoupe, empreinte,
   encoderEntiers, decoderEntiers, encoderLigne, decoderLigne,
   distSegmentM, simplifier, cumuls, localiserVias, serieAltitudes, denivelePositif,

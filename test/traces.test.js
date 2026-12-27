@@ -10,7 +10,7 @@ const os = require('os');
 const path = require('path');
 
 const T = require('../pipeline/traces');
-const { routerEtape, tracerEtape, ecrireEdition, cacheDisque, lireRefus, etatsDesTroncons } = require('../scripts/tracer-itineraires');
+const { routerEtape, tracerEtape, ecrireEdition, cacheDisque, lireRefus, etatsDesTroncons, secondAvis, estLong, autoroutes } = require('../scripts/tracer-itineraires');
 const { buildItinerary } = require('../pipeline/placeSearch');
 const { measuredTowns, isSuspectLeg } = require('../scripts/check-itineraries');
 const { haversine } = require('../pipeline/geo');
@@ -331,7 +331,13 @@ test('fichiers de tracés du dépôt : format lisible, rangs cohérents, aucun l
       assert.strictEqual(t.rangs.length, t.lieux.length, ou);
       assert.strictEqual(t.lieux_km.length, t.lieux.length, ou);
       assert.strictEqual(t.etats.length, t.lieux.length - 1, ou);
-      assert.match(t.etats, /^[0-7]+$/, ou);
+      assert.match(t.etats, /^[0-9a-f]+$/, ou);
+      // Jamais à la fois OSRM et profil voiture de BRouter.
+      assert.ok([...t.etats].every((c) => (parseInt(c, 16) & 10) !== 10), ou);
+      // Un tracé à jour n'est jamais hors de proportion avec les km imprimés.
+      const st = DOC.editions[annee].stages[k];
+      const lieux = T.pointsATracer(st);
+      if (lieux.length >= 2 && t.e === T.empreinte(lieux, { circuit: T.circuitCoupe(st) })) assert.ok(!T.horsDeProportion(t.km, lieux), ou);
       assert.strictEqual(t.rangs[0], 0, ou);
       assert.strictEqual(t.rangs[t.rangs.length - 1], ligne.length - 1, ou);
       for (let i = 1; i < t.rangs.length; i++) assert.ok(t.rangs[i] >= t.rangs[i - 1] && t.lieux_km[i] >= t.lieux_km[i - 1], ou);
@@ -427,4 +433,157 @@ test('serieAltitudes : un segment dont un seul bout a une altitude reste un trou
   const { trous, alt } = T.serieAltitudes(ligne, 50);
   // Entre le point à 110 m et le point sans altitude : pas de palier inventé à 110 m.
   assert.ok(trous.length === 1 && trous[0][0] <= 3, JSON.stringify({ trous, alt }));
+});
+
+// ── Second avis : la route des voitures quand celle des vélos s'allonge (story 49.5) ──
+
+/** Route « des vélos » A…E : droite, sauf un détour de ~8 km avant chaque
+ * lieu de `detours`. Route « des voitures » : droite, sauf `detoursAuto`. */
+function routeAvecDetours(pts, detours) {
+  const ligne = [];
+  const rangs = [0];
+  for (let k = 1; k < pts.length; k++) {
+    const a = pts[k - 1];
+    const b = pts[k];
+    const bout = [a, ...(detours.includes(b.label) ? [{ lat: (a.lat + b.lat) / 2, lon: a.lon + 0.07 }] : []), b]
+      .map((p) => ({ lat: p.lat, lon: p.lon, ele: 300 }));
+    ligne.push(...bout.slice(ligne.length ? 1 : 0));
+    rangs[k] = ligne.length - 1;
+  }
+  return { ligne, rangs, voitures: [] };
+}
+
+function fauxAuto({ detours = [], autoroute = [], refus = [] } = {}) {
+  const appels = [];
+  const auto = async (pts) => {
+    appels.push(pts.map((p) => p.label).join('>'));
+    for (let k = 1; k < pts.length; k++) {
+      if (refus.includes(pts[k].label)) throw Object.assign(new Error('BRouter refuse : island'), { refus: true, section: k - 1 });
+    }
+    const r = routeAvecDetours(pts, detours);
+    pts.forEach((p, k) => { if (k > 0 && autoroute.includes(p.label)) r.ligne[r.rangs[k]].autoroute = true; });
+    return { ligne: r.ligne };
+  };
+  return { auto, appels };
+}
+
+test('estLong : au moins 1 km et 10 % de plus que le km imprimé', () => {
+  assert.strictEqual(estLong(11.2, 10), true);
+  assert.strictEqual(estLong(10.9, 10), false); // moins de 1 km
+  assert.strictEqual(estLong(52, 50), false); // moins de 10 %
+  assert.strictEqual(estLong(8, 10), false); // plus court : la voiture n'y changerait rien
+  assert.strictEqual(estLong(5, 0), false);
+});
+
+test('secondAvis : aucun tronçon long, aucune requête ; le premier tronçon depuis le km 0 ne compte pas', async () => {
+  const f = fauxAuto();
+  const net = await secondAvis(LIEUX, routeAvecDetours(LIEUX, []), f.auto);
+  assert.deepStrictEqual(net.autos, []);
+  const depart = await secondAvis(LIEUX, routeAvecDetours(LIEUX, ['B']), f.auto);
+  assert.deepStrictEqual(depart.autos, []);
+  assert.deepStrictEqual(f.appels, []);
+});
+
+test('secondAvis : le tronçon long prend la route des voitures quand elle colle mieux au km imprimé, lui seul', async () => {
+  const f = fauxAuto();
+  const brut = routeAvecDetours(LIEUX, ['C', 'E']);
+  const out = await secondAvis(LIEUX, brut, f.auto);
+  assert.deepStrictEqual(f.appels, ['A>B>C>D>E']);
+  assert.deepStrictEqual(out.autos, [2, 4]);
+  // Ligne recousue : un rang par lieu, croissant, chaque lieu à sa place.
+  assert.strictEqual(out.rangs.length, LIEUX.length);
+  out.rangs.forEach((r, k) => {
+    assert.ok(k === 0 || r > out.rangs[k - 1]);
+    assert.strictEqual(out.ligne[r].lat, LIEUX[k].lat);
+  });
+  assert.strictEqual(out.ligne.length, LIEUX.length); // plus aucun détour
+  // La route des voitures n'est pas meilleure : rien ne change.
+  const pareil = await secondAvis(LIEUX, brut, fauxAuto({ detours: ['C', 'E'] }).auto);
+  assert.deepStrictEqual(pareil.autos, []);
+  assert.strictEqual(pareil.ligne, brut.ligne);
+});
+
+test('secondAvis : jamais d\'autoroute, et un bout refusé par la carte garde la route des vélos', async () => {
+  const brut = routeAvecDetours(LIEUX, ['C', 'E']);
+  const mw = await secondAvis(LIEUX, brut, fauxAuto({ autoroute: ['C'] }).auto);
+  assert.deepStrictEqual(mw.autos, [4]);
+  const f = fauxAuto({ refus: ['E'] });
+  const refuse = await secondAvis(LIEUX, brut, f.auto);
+  assert.deepStrictEqual(refuse.autos, [2]);
+  // Une panne (pas un refus de la carte) remonte : l'étape sera retentée.
+  await assert.rejects(secondAvis(LIEUX, brut, async () => { throw new Error('délai dépassé'); }), /délai/);
+});
+
+test('tracerEtape : le tronçon pris au profil voiture porte l\'état AUTO, et le second avis est mis en cache', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-avis-'));
+  const cache = cacheDisque(dir);
+  const st = { towns: LIEUX.map((p) => ({ name: p.label, km: p.km, lat: p.lat, lon: p.lon })) };
+  const pts = T.pointsATracer(st);
+  assert.strictEqual(pts.length, LIEUX.length);
+  const velo = { brouter: async (q) => ({ ligne: routeAvecDetours(q.map((p, k) => ({ ...p, label: LIEUX[k].label })), ['C']).ligne }), osrm: async () => { throw new Error('inutile'); } };
+  const nommer = (fn) => (q) => fn(q.map((p, k) => ({ ...p, label: LIEUX[k].label })));
+  const f = fauxAuto();
+  const t = await tracerEtape(st, { ...velo, auto: nommer(f.auto) }, { isSuspectLeg, cache });
+  assert.strictEqual(t.etats, `0${T.AUTO.toString(16)}00`);
+  assert.strictEqual(f.appels.length, 1);
+  const t2 = await tracerEtape(st, { ...velo, auto: nommer(f.auto) }, { isSuspectLeg, cache });
+  assert.strictEqual(f.appels.length, 1);
+  assert.deepStrictEqual(t2, t);
+  // Sans routeur « auto » : la route des vélos, comme avant.
+  const sans = await tracerEtape(st, velo, { isSuspectLeg, cache });
+  assert.strictEqual(sans.etats, `0${T.DOUTEUX}00`);
+  assert.ok(sans.km > t.km + 3);
+});
+
+test('autoroutes : rangs des bouts d\'autoroute lus dans les messages de BRouter ; un bout introuvable condamne toute la ligne', () => {
+  const coords = [[2, 45, 100], [2.001, 45.001, 100], [2.002, 45.002, 100]];
+  const tete = ['Longitude', 'Latitude', 'Elevation', 'Distance', 'WayTags'];
+  const f = (rows) => ({ properties: { messages: [tete, ...rows] } });
+  assert.deepStrictEqual(autoroutes(f([['2001000', '45001000', '100', '10', 'highway=primary ref=N4'], ['2002000', '45002000', '100', '10', 'highway=motorway_link oneway=yes']]), coords), [2]);
+  assert.deepStrictEqual(autoroutes(f([['2001000', '45001000', '100', '10', 'highway=motorway']]), coords), [1]);
+  assert.deepStrictEqual(autoroutes(f([['2009000', '45001000', '100', '10', 'highway=motorway']]), coords), [0, 1, 2]);
+  // Voie express : pas plus d'époque qu'une autoroute. Une nationale classée trunk reste admise.
+  assert.deepStrictEqual(autoroutes(f([['2001000', '45001000', '100', '10', 'highway=trunk motorroad=yes']]), coords), [1]);
+  assert.deepStrictEqual(autoroutes(f([['2001000', '45001000', '100', '10', 'highway=trunk ref=N7']]), coords), []);
+  assert.deepStrictEqual(autoroutes({ properties: {} }, coords), []);
+});
+
+test('horsDeProportion : un tracé à moins de 70 % ou plus de 140 % des km imprimés n\'est pas publié', () => {
+  const pts = [{ km: 0 }, { km: 37.8 }];
+  assert.strictEqual(T.horsDeProportion(12.6, pts), true); // Versailles → Paris 1965
+  assert.strictEqual(T.horsDeProportion(53.1, pts), true);
+  assert.strictEqual(T.horsDeProportion(36, pts), false);
+  assert.strictEqual(T.horsDeProportion(50, pts), false);
+  // Sans km imprimés (tous à 0) : rien à comparer, on ne juge pas.
+  assert.strictEqual(T.horsDeProportion(12, [{ km: 0 }, { km: 0 }]), false);
+});
+
+test('secondAvis : une route des voitures qui ne passe pas au même point que celle des vélos à un bout n\'est pas cousue', async () => {
+  // La voiture s'arrête 2 km avant C (col fermé aux voitures) : plus courte,
+  // donc « plus proche du km imprimé » — mais la couture sauterait en ligne droite.
+  const brut = routeAvecDetours(LIEUX, ['C']);
+  const auto = async (pts) => {
+    const r = routeAvecDetours(pts, []);
+    r.ligne[r.rangs[2]] = { ...r.ligne[r.rangs[2]], lat: r.ligne[r.rangs[2]].lat - 0.018 };
+    return { ligne: r.ligne };
+  };
+  // routerEtape replace le rang de C au point le plus proche : le point décalé.
+  const out = await secondAvis(LIEUX, brut, auto);
+  assert.deepStrictEqual(out.autos, []);
+  assert.strictEqual(out.ligne, brut.ligne);
+});
+
+test('secondAvis : --cache-seul sans candidat en cache garde la route des vélos et le dit, sans échec', async () => {
+  const brut = routeAvecDetours(LIEUX, ['C']);
+  const dits = [];
+  const hors = Object.assign(() => { throw new Error('route absente du cache'); }, { horsReseau: true });
+  const out = await secondAvis(LIEUX, brut, hors, { journal: (m) => dits.push(m) });
+  assert.deepStrictEqual(out.autos, []);
+  assert.match(dits[0], /second avis absent du cache/);
+});
+
+test('empreinte : dépend de la méthode de tracé, pas la clé du cache des routes', () => {
+  assert.ok(T.METHODE >= 2);
+  const pts = [{ i: 0, km: 0, lat: 45, lon: 2 }, { i: 1, km: 10, lat: 45.1, lon: 2 }];
+  assert.notStrictEqual(T.empreinte(pts), T.cleRoute(pts));
 });

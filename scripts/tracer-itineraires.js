@@ -10,6 +10,8 @@
 //   sans --force : seulement les étapes jamais tracées ou dont la
 //     transcription a changé depuis (empreinte différente) ; --force
 //     redemande aussi la route au réseau, sans lire le cache ;
+//   --sans-second-avis : ne pas rejouer les tronçons longs avec le profil
+//     voiture de BRouter (story 49.5)
 //   --cache-seul : aucun appel réseau, seules les routes déjà en cache
 //     sont recalculées (après un changement de méthode) ;
 //   --cache : dossier où garder la route reçue, à pleine résolution (par
@@ -110,19 +112,99 @@ function lireRefus(err) {
  * (scripts/check-itineraries.js, isSuspectLeg), et comme lui sans le
  * premier tronçon quand il part du km 0 — le départ réel est souvent hors
  * de la ville de départ, ce tronçon n'est pas mesurable. */
-function etatsDesTroncons(pts, ligne, rangs, voitures, isSuspectLeg) {
+function etatsDesTroncons(pts, ligne, rangs, voitures, isSuspectLeg, autos = []) {
   const c = T.cumuls(ligne);
   const car = new Set(voitures);
+  const auto = new Set(autos);
   return pts.map((p, k) => {
     if (k === 0) return 0;
     const leg = { crowKm: haversine(pts[k - 1], p) / 1000, profileKm: p.km - pts[k - 1].km, routedKm: (c[rangs[k]] - c[rangs[k - 1]]) / 1000 };
     const mesurable = !(k === 1 && pts[0].km === 0);
-    return (p.saute ? T.SAUTE : 0) | (car.has(k) ? T.VOITURE : 0) | (mesurable && isSuspectLeg(leg) ? T.DOUTEUX : 0);
+    return (p.saute ? T.SAUTE : 0) | (car.has(k) ? T.VOITURE : 0) | (auto.has(k) ? T.AUTO : 0) | (mesurable && isSuspectLeg(leg) ? T.DOUTEUX : 0);
   });
 }
 
+/** Un tronçon est « long » quand la route des vélos dépasse le km imprimé
+ * d'au moins 1 km et 10 % : c'est là qu'un second avis vaut une requête. */
+const estLong = (routeKm, profilKm) => profilKm > 0 && routeKm - profilKm >= Math.max(1, 0.1 * profilKm);
+/** Gain minimal (km) pour préférer la route des voitures à celle des vélos. */
+const GAIN_MIN_KM = 0.3;
+/** Écart maximal (m) entre les points de passage des deux routes à un lieu. */
+const JOINTURE_MAX_M = 30;
+
+/**
+ * Second avis (story 49.5). Les étapes d'autrefois suivaient les grandes
+ * routes ; le profil vélo de BRouter les évite souvent aujourd'hui et
+ * allonge le tronçon. Quand un tronçon mesurable est long, l'étape est
+ * routée une fois avec le profil voiture, et chaque tronçon garde la route
+ * la plus proche de son km imprimé — le km imprimé est le seul témoin
+ * d'époque. Jamais d'autoroute : elles n'existaient pas, un tronçon qui en
+ * emprunte une garde la route des vélos. Un tronçon en voiture par OSRM
+ * (refusé aux vélos) n'est pas rejoué.
+ * Rend { ligne, rangs, voitures, autos } ; `autos` : rangs des lieux dont
+ * le tronçon d'arrivée vient du profil voiture.
+ */
+async function secondAvis(pts, brut, auto, { cache = null, sansCache = false, journal = null } = {}) {
+  const c = T.cumuls(brut.ligne);
+  const km = (k, cum, rangs) => (cum[rangs[k]] - cum[rangs[k - 1]]) / 1000;
+  const mesurable = (k) => !(k === 1 && pts[0].km === 0) && !brut.voitures.includes(k);
+  const longs = [];
+  for (let k = 1; k < pts.length; k++) if (mesurable(k) && estLong(km(k, c, brut.rangs), pts[k].km - pts[k - 1].km)) longs.push(k);
+  if (!longs.length) return { ...brut, autos: [] };
+  const cle = T.cleRoute(pts, T.PROFIL_AUTO);
+  let cand = cache && !sansCache ? cache.lire(cle) : null;
+  // --cache-seul sans second avis en cache : la route des vélos reste, et
+  // le journal le dit — l'étape n'échoue pas pour autant.
+  if (!cand && auto.horsReseau) {
+    if (journal) journal('second avis absent du cache : route des vélos gardée');
+    return { ...brut, autos: [] };
+  }
+  if (!cand) {
+    // Même découpe que pour les vélos quand la carte refuse un bout ; un
+    // tronçon refusé seul reçoit une ligne droite, marquée comme interdite.
+    const droit = async (p, q) => ({ ligne: [{ lat: p.lat, lon: p.lon }, { lat: q.lat, lon: q.lon }] });
+    const r = await routerEtape(pts, { brouter: auto, osrm: droit });
+    const bannis = r.voitures.map((k) => r.rangs[k]);
+    r.ligne.forEach((p, i) => { if (p.autoroute) bannis.push(i); });
+    cand = { ligne: r.ligne, rangs: r.rangs, voitures: bannis };
+    if (cache) cache.ecrire(cle, cand);
+  }
+  if (cand.ligne.length < 2) return { ...brut, autos: [] };
+  // `voitures` du candidat = rangs de ligne où finit un bout d'autoroute.
+  const interdit = new Set();
+  for (const j of cand.voitures) {
+    const k = cand.rangs.findIndex((r, i) => i > 0 && cand.rangs[i - 1] < j && j <= r);
+    if (k > 0) interdit.add(k);
+  }
+  const cc = T.cumuls(cand.ligne);
+  const autos = longs.filter((k) => {
+    if (interdit.has(k) || !(cand.rangs[k] > cand.rangs[k - 1])) return false;
+    // Les deux routes doivent passer au même endroit aux deux bouts du
+    // tronçon : sinon la couture sauterait de l'une à l'autre en ligne
+    // droite (col ou centre fermé aux voitures, route qui s'arrête avant).
+    const memeBout = (j) => haversine(cand.ligne[cand.rangs[j]], brut.ligne[brut.rangs[j]]) <= JOINTURE_MAX_M;
+    if (!memeBout(k - 1) || !memeBout(k)) return false;
+    const imprime = pts[k].km - pts[k - 1].km;
+    return Math.abs(km(k, cc, cand.rangs) - imprime) <= Math.abs(km(k, c, brut.rangs) - imprime) - GAIN_MIN_KM;
+  });
+  if (!autos.length) return { ...brut, autos: [] };
+  // Recoud la ligne tronçon par tronçon. Les deux routes passent au plus
+  // près du même lieu : la jointure est le point de la route retenue.
+  const pris = new Set(autos);
+  const ligne = [];
+  const rangs = [0];
+  for (let k = 1; k < pts.length; k++) {
+    const src = pris.has(k) ? cand : brut;
+    const bout = src.ligne.slice(src.rangs[k - 1], src.rangs[k] + 1);
+    for (let i = ligne.length ? 1 : 0; i < bout.length; i++) ligne.push(bout[i]);
+    if (!ligne.length) ligne.push(bout[0]);
+    rangs[k] = ligne.length - 1;
+  }
+  return { ligne, rangs, voitures: brut.voitures, autos };
+}
+
 /** Trace une étape transcrite ; null si elle a moins de deux lieux routables. */
-async function tracerEtape(st, routeurs, { isSuspectLeg, cache = null, sansCache = false } = {}) {
+async function tracerEtape(st, routeurs, { isSuspectLeg, cache = null, sansCache = false, journal = null } = {}) {
   const pts = T.pointsATracer(st);
   if (pts.length < 2) return null;
   // La route ne dépend que des positions : le cache est rangé par cleRoute.
@@ -132,8 +214,35 @@ async function tracerEtape(st, routeurs, { isSuspectLeg, cache = null, sansCache
     brut = await routerEtape(pts, routeurs);
     if (cache) cache.ecrire(cle, brut);
   }
-  const etats = etatsDesTroncons(pts, brut.ligne, brut.rangs, brut.voitures, isSuspectLeg);
+  if (routeurs.auto) brut = await secondAvis(pts, brut, routeurs.auto, { cache, sansCache, journal });
+  const etats = etatsDesTroncons(pts, brut.ligne, brut.rangs, brut.voitures, isSuspectLeg, brut.autos);
   return T.construireTrace(pts.map((p, k) => ({ ...p, etat: etats[k] })), brut.ligne, brut.rangs, { circuit: T.circuitCoupe(st) });
+}
+
+/**
+ * Rangs de la ligne où finit un bout d'autoroute, lus dans les
+ * « messages » de BRouter (une ligne par bout de voie : longitude et
+ * latitude en millionièmes de degré, puis ses étiquettes OSM). Un bout
+ * d'autoroute qu'on ne sait pas situer marque toute la ligne : le second
+ * avis de cette requête est alors écarté en entier (prudence).
+ */
+function autoroutes(feature, coords) {
+  const m = feature && feature.properties && feature.properties.messages;
+  if (!Array.isArray(m) || m.length < 2) return [];
+  const iLon = m[0].indexOf('Longitude');
+  const iLat = m[0].indexOf('Latitude');
+  const iTags = m[0].indexOf('WayTags');
+  if (iLon < 0 || iLat < 0 || iTags < 0) return [];
+  const rang = new Map();
+  coords.forEach((p, i) => rang.set(`${Math.round(p[0] * 1e6)},${Math.round(p[1] * 1e6)}`, i));
+  const out = [];
+  for (const r of m.slice(1)) {
+    if (!/(^| )(highway=motorway(_link)?|motorroad=yes)( |$)/.test(String(r[iTags]))) continue;
+    const i = rang.get(`${Number(r[iLon])},${Number(r[iLat])}`);
+    if (i === undefined) return coords.map((_, k) => k);
+    out.push(i);
+  }
+  return out;
 }
 
 /** Cache disque des routes reçues, une par empreinte, compressée. */
@@ -179,7 +288,7 @@ async function main() {
   const { stageOrder } = require('../pipeline/editionPages');
 
   const args = process.argv.slice(2);
-  const CONNUES = ['--tout', '--force', '--cache-seul', '--sortie', '--cache'];
+  const CONNUES = ['--tout', '--force', '--cache-seul', '--sans-second-avis', '--sortie', '--cache'];
   const AVEC_VALEUR = ['--sortie', '--cache'];
   const opts = {};
   const only = [];
@@ -202,19 +311,22 @@ async function main() {
   }
 
   const horsReseau = () => { throw new Error('route absente du cache (--cache-seul)'); };
-  const brouter = opts['--cache-seul'] ? horsReseau : async (pts) => {
+  const demander = (profil) => async (pts) => {
     const lonlats = pts.map((p) => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join('|');
     let json;
     try {
-      json = await httpJson(`${BROUTER_BASE}?lonlats=${lonlats}&profile=${T.PROFIL}&alternativeidx=0&format=geojson`,
+      json = await httpJson(`${BROUTER_BASE}?lonlats=${lonlats}&profile=${profil}&alternativeidx=0&format=geojson`,
         { minDelayMs: 1500, timeoutMs: 120000, retryIf: brouterSurcharge });
     } catch (err) {
       throw lireRefus(err) || err;
     }
     const coords = json.features?.[0]?.geometry?.coordinates;
     if (!Array.isArray(coords) || coords.length < 2) throw new Error('BRouter : réponse sans ligne');
-    return { ligne: coords.map(([lon, lat, ele]) => ({ lat, lon, ele: Number.isFinite(ele) ? ele : null })) };
+    const mw = new Set(autoroutes(json.features[0], coords));
+    return { ligne: coords.map(([lon, lat, ele], i) => ({ lat, lon, ele: Number.isFinite(ele) ? ele : null, ...(mw.has(i) ? { autoroute: true } : {}) })) };
   };
+  const brouter = opts['--cache-seul'] ? horsReseau : demander(T.PROFIL);
+  const auto = opts['--sans-second-avis'] ? null : opts['--cache-seul'] ? Object.assign(() => horsReseau(), { horsReseau: true }) : demander(T.PROFIL_AUTO);
   const osrm = async (a, b) => ({ ligne: (await routeLegOsrm(a, b)).points });
 
   const doc = JSON.parse(fs.readFileSync(ITIN_FILE, 'utf8'));
@@ -224,7 +336,7 @@ async function main() {
     const ed = T.YEAR_RE.test(an) ? doc.editions[an] : null;
     if (!ed || (et !== undefined && !(ed.stages || {})[et])) { console.error(`Cible inconnue : ${c}`); process.exit(2); }
   }
-  const bilan = { tracees: 0, a_jour: 0, echecs: 0, voitures: 0, douteux: 0, km: 0 };
+  const bilan = { sans_avis: 0, autos: 0, ecartees: 0, tracees: 0, a_jour: 0, echecs: 0, voitures: 0, douteux: 0, km: 0 };
   for (const annee of Object.keys(doc.editions).filter((k) => T.YEAR_RE.test(k)).sort()) {
     const stages = doc.editions[annee].stages || {};
     const ordre = stageOrder(Object.keys(stages));
@@ -243,14 +355,22 @@ async function main() {
       if (!force && etapes[k] && etapes[k].e === T.empreinte(pts, { circuit: T.circuitCoupe(stages[k]) })) { bilan.a_jour++; continue; }
       const t0 = Date.now();
       try {
-        const t = await tracerEtape(stages[k], { brouter, osrm }, { isSuspectLeg, cache, sansCache: force });
+        const t = await tracerEtape(stages[k], { brouter, osrm, auto }, { isSuspectLeg, cache, sansCache: force, journal: (m) => { bilan.sans_avis++; console.log(`${annee}/${k} : ${m}`); } });
+        if (T.horsDeProportion(t.km, pts)) {
+          if (etapes[k]) { delete etapes[k]; change = true; }
+          bilan.ecartees++;
+          console.log(`${annee}/${k} : écartée — ${t.km} km tracés pour ${Math.round((pts[pts.length - 1].km - pts[0].km) * 10) / 10} km imprimés`);
+          continue;
+        }
         t.le = new Date().toISOString().slice(0, 10);
         etapes[k] = t;
         change = true;
-        const nv = [...t.etats].filter((c) => Number(c) & T.VOITURE).length;
-        const nd = [...t.etats].filter((c) => Number(c) & T.DOUTEUX).length;
+        const nv = [...t.etats].filter((c) => parseInt(c, 16) & T.VOITURE).length;
+        const nd = [...t.etats].filter((c) => parseInt(c, 16) & T.DOUTEUX).length;
+        const na = [...t.etats].filter((c) => parseInt(c, 16) & T.AUTO).length;
+        bilan.autos += na;
         bilan.tracees++; bilan.voitures += nv; bilan.douteux += nd; bilan.km += t.km;
-        console.log(`${annee}/${k} : ${t.km} km, ${t.etats.length} tronçons${nv ? `, ${nv} en voiture` : ''}${nd ? `, ${nd} douteux` : ''}, D+ ${t.d_plus ?? '—'} m (${Date.now() - t0} ms)`);
+        console.log(`${annee}/${k} : ${t.km} km, ${t.etats.length} tronçons${nv ? `, ${nv} en voiture` : ''}${nd ? `, ${nd} douteux` : ''}${na ? `, ${na} au profil voiture` : ''}, D+ ${t.d_plus ?? '—'} m (${Date.now() - t0} ms)`);
       } catch (err) {
         bilan.echecs++;
         console.log(`${annee}/${k} : ÉCHEC — ${String(err.message).slice(0, 200)}`);
@@ -260,10 +380,10 @@ async function main() {
     }
     if (change) ecrireEdition(sortie, annee, etapes, ordre);
   }
-  console.log(`Bilan : ${bilan.tracees} étapes tracées (${Math.round(bilan.km)} km), ${bilan.a_jour} déjà à jour, ${bilan.echecs} échecs, ${bilan.voitures} tronçons en voiture, ${bilan.douteux} douteux.`);
+  console.log(`Bilan : ${bilan.tracees} étapes tracées (${Math.round(bilan.km)} km), ${bilan.a_jour} déjà à jour, ${bilan.ecartees} écartées (hors de proportion avec les km imprimés), ${bilan.echecs} échecs, ${bilan.voitures} tronçons en voiture (OSRM), ${bilan.autos} au profil voiture, ${bilan.sans_avis} étapes sans second avis en cache, ${bilan.douteux} douteux.`);
   if (bilan.echecs) process.exitCode = 1;
 }
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { routerEtape, tracerEtape, etatsDesTroncons, estRefus, lireRefus, cacheDisque, ecrireEdition };
+module.exports = { routerEtape, tracerEtape, secondAvis, estLong, autoroutes, etatsDesTroncons, estRefus, lireRefus, cacheDisque, ecrireEdition };
