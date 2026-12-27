@@ -5945,7 +5945,7 @@ Sprint 44-C, cartes et réutilisation :
   au rechargement ; tests renforcés. Limite : vainqueures d'étape lues
   dans Wikipédia, non recoupées ; aucun lecteur d'écran réel essayé.
 
-- [ ] 44.21 Dire qu'un tracé reconstitué arrive au mauvais endroit (issue
+- [x] 44.21 (PR #992) Dire qu'un tracé reconstitué arrive au mauvais endroit (issue
   #977, trouvé le 27/12 en vérifiant #700 sur le site public). Critères
   (déclarés le 27/12) : `loadStageFull` compare les bouts du tracé aux
   positions vérifiées de `stage_towns.json` (confiance `ok` ou
@@ -5958,7 +5958,7 @@ Sprint 44-C, cartes et réutilisation :
   sur 155 (1903, départ et arrivée curés hors de Paris) corrigés. Limite :
   30 étapes sur 2 423 ne sont pas appariées (date décalée d'un jour,
   demi-étapes en circuit le même jour) et ne sont donc pas contrôlées.
-- [ ] 44.22 Générer depuis les positions vérifiées (issue #977). Critères
+- [x] 44.22 (PR #992) Générer depuis les positions vérifiées (issue #977). Critères
   (déclarés le 27/12) : au départ et à l'arrivée, `generateStage` prend la
   position vérifiée avant tout géocodage, si le point porte le nom de la
   ville ; `scripts/reprendre-mal-placees.js` regénère les seules étapes
@@ -5971,7 +5971,7 @@ Sprint 44-C, cartes et réutilisation :
   services le 27/12 : 1990 Mont Saint-Michel, 1972 Orcières-Merlette et
   1994 Hautacam arrivent au bon endroit (Hautacam : D+ 1 141 → 2 434 m).
 
-- [ ] 44.23 Le profil passe dans le tunnel, pas sur la montagne (issue
+- [x] 44.23 (PR #992) Le profil passe dans le tunnel, pas sur la montagne (issue
   #729, point 2 de #700). Constat du 27/12 sur les 1 656 étapes publiées
   qui ont une côte : 169 traversent un tunnel (Mont-Blanc, Fréjus, Épine,
   Chat, Envalira…) avec l'altitude du terrain au-dessus, d'où des côtes
@@ -5989,7 +5989,7 @@ Sprint 44-C, cartes et réutilisation :
   le col ; une trace importée sans altitude n'est pas corrigée, sa pente
   peut être réelle (à pied).
 
-- [ ] 44.24 Les villes-étapes sans position fiable (issue #980). Constat du
+- [x] 44.24 (PR #992) Les villes-étapes sans position fiable (issue #980). Constat du
   27/12 : 57 départs ou arrivées, une vingtaine de lieux ; sur le site,
   Vire est en Saône-et-Loire et Brest en Biélorussie. Critères (déclarés
   le 27/12) : une position sourcée par lieu identifiable, dans
@@ -6002,7 +6002,7 @@ Sprint 44-C, cartes et réutilisation :
   Vire à sa mairie, Arenberg devant la trouée, trois notes qui ne disaient
   pas ce qu'elles prouvent.
 
-- [ ] 44.25 Une étape sans parcours reconstitué le dit (issue #982). Constat
+- [x] 44.25 (PR #992) Une étape sans parcours reconstitué le dit (issue #982). Constat
   du 27/12 : 147 fiches, presque toutes en circuit, affichent « 0,1 km ·
   D+ 0 m ». Critères (déclarés le 27/12) : sous 5 % de la distance
   officielle, la fiche donne la distance officielle et dit « Parcours non
@@ -6015,11 +6015,11 @@ Sprint 44-C, cartes et réutilisation :
   la liste de l'éditeur aussi. Le comparateur ne les propose plus et leur
   GPX n'est plus publié.
 
-- [ ] 44.26 La porte avant commit garde de nouveau (issue #983). Critères
+- [x] 44.26 (PR #992) La porte avant commit garde de nouveau (issue #983). Critères
   (déclarés le 27/12) : délai du hook à 300 s ; un test échoue sous 240 s ;
   leçon écrite.
 
-- [ ] 44.27 La fiche suit les villages transcrits (issue #984 ; clôt 39.6,
+- [x] 44.27 (PR #992) La fiche suit les villages transcrits (issue #984 ; clôt 39.6,
   décision prise par délégation). Constat du 27/12 : la reconstitution
   ignore les 1 653 transcriptions ; 913 étapes publiées sur 2 423 sont à
   moins de 10 % de la distance officielle. Critères (déclarés le 27/12) :
@@ -6034,7 +6034,7 @@ Sprint 44-C, cartes et réutilisation :
   « points espacés » sans objet. Corrigés. Limites : le circuit final reste
   non tracé ; le revêtement n'est plus connu sur ces étapes.
 
-- [ ] 44.28 Modifier une étape sans perdre son tracé (issue #985, demande de
+- [x] 44.28 (PR #992) Modifier une étape sans perdre son tracé (issue #985, demande de
   #587). Critères (déclarés le 27/12) : « Enregistrer sans régénérer » garde
   le tracé et enregistre nom, date, type, statut et tour, y compris quand on
   les vide ; des points modifiés et non enregistrés sont signalés ;
@@ -6046,10 +6046,18 @@ Sprint 44-C, cartes et réutilisation :
   gardait sa commune de départ, sans masquage ; la carte du mini-site tombait
   si une trace était entièrement masquée.
 
-- [ ] 44.29 Une victoire retirée est dite sur la fiche (issue #986 ; décision
+- [x] 44.29 (PR #992) Une victoire retirée est dite sur la fiche (issue #986 ; décision
   de #688 prise par délégation). Critères (déclarés le 27/12) : même règle
   que la page d'édition ; coureur barré et source citée ; un coureur
   reclassé n'est pas barré ; champ décrit dans la documentation des données.
+- [ ] 44.30 La reprise du site ne perd plus son travail (issue #996).
+  Critères (déclarés le 27/12) : elle ne commence plus d'étape après 240 min,
+  sous le délai du job (300) ; ce qui est fait est sauvé et publié ; elle dit
+  combien d'étapes restent ; relancée, elle continue sans refaire les autres.
+  Relecture adverse (un passage), corrigé : une étape commencée juste avant
+  l'arrêt pouvait durer plus d'une heure (abandonnée après 20 min) ; option
+  mal écrite acceptée sans limite ; arrêt invisible sur la page du run ; deux
+  tests qui ne discriminaient pas. Simulation : 2 454 étapes, aucune refaite.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
