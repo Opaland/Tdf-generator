@@ -552,7 +552,7 @@ function main() {
   const traversees = require('../pipeline/communesTraversees').lire();
   const communeDe = communesParLieu(traversees, passages, readEditions());
   const partages = [
-    ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), traces: tracesEdition(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
+    ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
     ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, montees: montees[c.id], site })),
     pageIndex({ editions: itineraries, cols: colsAvecPremier.cols, site }),
     // Story 50.8 : « Le Tour de France à <commune> », une page par ville

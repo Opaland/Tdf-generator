@@ -7067,5 +7067,8 @@ n'exécute pas ces scripts.
   Critères : légende et carnet ; test sur 2014/3.
 - [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots.
 
-51.1 à 51.3 livrées ensemble : 84 premiers tronçons passent en pointillé ;
-étapes dans la tolérance 1 162 sur 1 609 avec l'écart du tracé.
+51.1 à 51.3 livrées ensemble. Un seul écart publié par étape (page, pages à
+lire, index, données, MCP) : celui du tracé, sans le tronçon qui part du km 0
+(relecture adverse : le compter faisait passer 109 étapes hors tolérance à
+tort), et aucun sous 50 % de l'étape. 9 départs incohérents (15 km et 40 %)
+passent en pointillé. Dans la tolérance : 1 201 sur 1 610.

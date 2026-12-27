@@ -21,16 +21,24 @@ test('51.1 : l\'écart montré est celui du tracé affiché (1979/17)', () => {
   assert.strictEqual(e.delta_pct, 20.5);
   assert.strictEqual(e.within, false);
   assert.ok(EFTrace.legendeTexte(t, s).includes('+20,5 %'));
+  // La page, l'index et les données publient ce même écart.
+  assert.deepStrictEqual(s.check, e);
+  const { editionIndex } = require('../pipeline/editionPages');
+  const i = editionIndex().find((x) => x.year === 1979);
+  assert.strictEqual(i.within, editionPage(1979).stages.filter((x) => x.check && x.check.within).length);
   // Sans tracé : le contrôle, inchangé.
   assert.strictEqual(EFTrace.ecartAffiche(null, s), s.check);
   assert.strictEqual(EFTrace.ecartAffiche({ ligne: 1 }, s), s.check);
 });
 
-test('51.1 : la page à lire donne le même écart que la page interactive', () => {
-  const { pageEdition } = require('../pipeline/pagesLisibles');
-  const page = editionPage(1979);
-  const { html } = pageEdition({ page, traces: tracesEdition(1979), site: 'https://exemple.test/' });
-  assert.ok(html.includes('+20,5 % (hors tolérance)'));
+test('51.1 : départ fictif non compté, tracé trop court sans écart', () => {
+  const { s, t } = etape(2019, '6');
+  const e = EFTrace.ecartAffiche(t, s);
+  assert.strictEqual(e.depart_exclu, true);
+  assert.strictEqual(e.within, true);
+  assert.match(EFTrace.legendeTexte(t, s), /hors premier tronçon/);
+  const court = etape(2010, '20');
+  assert.strictEqual(EFTrace.ecartAffiche(court.t, court.s), null);
 });
 
 test('51.2 : un premier tronçon qui contredit le km imprimé est dit incertain (1977/17)', () => {

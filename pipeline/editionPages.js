@@ -12,6 +12,7 @@ const fs = require('fs');
 const { liensEdition } = require('./editionLinks');
 const { palmaresEdition } = require('./palmares');
 const path = require('path');
+const EFTrace = require('../frontend/trace.js');
 const { townsStageFor } = require('./placeSearch');
 
 const DATA_FILE = path.join(__dirname, 'data', 'stage_itineraries.json');
@@ -226,7 +227,13 @@ function editionPage(year, editions = readEditions()) {
   const i = annees.indexOf(Number(y));
   // Tracés routés (Epic 49) : la page ne les demande que s'ils existent —
   // un fichier absent ferait une erreur 404 dans la console du visiteur.
-  if (require('./traces').tracesEdition(y, { editions })) page.traces = true;
+  const traces = require('./traces').tracesEdition(y, { editions });
+  if (traces) {
+    page.traces = true;
+    // Un seul écart publié par étape : celui du tracé affiché (#1015), pour
+    // la page, les pages à lire, l'index, les données et le serveur MCP.
+    for (const s of etapes) if (traces.etapes[s.key]) s.check = EFTrace.ecartAffiche(traces.etapes[s.key], s);
+  }
   page.precedente = i > 0 ? annees[i - 1] : null;
   page.suivante = i >= 0 && i < annees.length - 1 ? annees[i + 1] : null;
   return page;

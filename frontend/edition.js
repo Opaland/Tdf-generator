@@ -197,7 +197,7 @@ const EFEdition = {
     if (!c) return 'non contrôlée';
     const d = EF.dec(c.delta_pct);
     const sign = c.delta_pct > 0 ? '+' : '';
-    const part = c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : '';
+    const part = `${c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : ''}${c.depart_exclu ? ', départ non compté' : ''}`;
     return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
       `${sign}${d} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
   },
@@ -456,17 +456,14 @@ if (typeof document !== 'undefined') {
     history.replaceState(null, '', u);
   }
 
-  /** Écart montré : celui du tracé affiché, sinon le contrôle (#1015). */
-  const ecartDe = (s) => EFTrace.ecartAffiche(traceDe(s), s);
-
   function renderStats(p) {
-    const checked = p.stages.map(ecartDe).filter(Boolean);
+    const checked = p.stages.filter((s) => s.check);
     const pts = p.stages.reduce((n, s) => n + s.points.length, 0);
     const placed = p.stages.reduce((n, s) => n + s.placed, 0);
     const tiles = [
       { v: p.stages.length, l: 'étapes transcrites' },
       { v: `${placed} / ${pts}`, l: 'points placés' },
-      { v: `${checked.filter((c) => c.within).length} / ${checked.length}`, l: 'étapes contrôlées dans la tolérance' },
+      { v: `${checked.filter((s) => s.check.within).length} / ${checked.length}`, l: 'étapes contrôlées dans la tolérance' },
     ];
     document.getElementById('edition-stats').innerHTML = tiles
       .map((t) => `<div class="stat"><div class="v">${EF.esc(t.v)}</div><div class="l">${EF.esc(t.l)}</div></div>`).join('');
@@ -521,15 +518,15 @@ if (typeof document !== 'undefined') {
         <td${vide(km)}>${EF.esc(km)}</td>
         <td${vide(dPlus)}>${EF.esc(dPlus)}</td>
         <td${vide(vainqueur)}>${vainqueur}</td>
-        <td>${EF.esc(EFEdition.deltaText(ecartDe(s)))}</td>
+        <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
       </tr>`;
     }).join('');
     EF.labelCells(document.getElementById('edition-stages'));
     document.getElementById('edition-denivele').textContent = EFTrace.dPlusEdition(p.stages.map((s) => [s.key, traceDe(s), s]), p.stages.length);
     document.querySelector('#edition-controle-table tbody').innerHTML = p.stages.map((s) => `<tr>
         <td>${EF.esc(s.key)}</td>
-        <td>${EF.esc(EFEdition.coverageText(ecartDe(s)))}</td>
-        <td>${EF.esc(EFEdition.deltaText(ecartDe(s)))}</td>
+        <td>${EF.esc(EFEdition.coverageText(s.check))}</td>
+        <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
         <td>${s.placed} / ${s.points.length}</td>
       </tr>`).join('');
     EF.labelCells(document.getElementById('edition-controle-table'));
@@ -572,7 +569,7 @@ if (typeof document !== 'undefined') {
     const src = EFEdition.sourceHtml(s.source_url);
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
     document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
-      ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(ecartDe(s)))}.${circuit}${src}</p>`;
+      ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
     etapeAffichee = s.key;
     document.getElementById('etape-absente').style.display = 'none'; // ne vaut que pour l'étape demandée
     const voir = document.getElementById('voir-etape');
