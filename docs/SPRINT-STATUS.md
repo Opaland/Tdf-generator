@@ -5326,6 +5326,18 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     sur un segment approximé, erreur du carnet isolée du reste de la fiche,
     saut de zone retirée, ville sur une borne, tests de chaque garde (17,
     chacun vérifié en faisant échouer sa garde).
+  - [x] 41.11t-bis Carnet de route des étapes transcrites (issue #685).
+    Critères (déclarés le 27/12, avant le code) : sur `edition.html`, une
+    étape tracée affiche ses tronçons, coupés à chaque col ou côte placé du
+    profil ; km le long du tracé, D+ et D− du tracé (une altitude absente
+    n'est jamais comptée 0), altitude imprimée du sommet (omise si peu
+    lisible), villes traversées, mention « tracé incertain » quand un
+    tronçon l'est ; rien sans tracé ; `textContent` seulement ; même
+    avertissement que la fiche ; tests qui échouent sans chaque garde. Le
+    texte rédigé par Claude attend des tracés stables (49.3, 49.5).
+    Relecture adverse (823 étapes tracées), corrigée : D+ sans le seuil de
+    bruit du total affiché ; circuit, départ, arrivée et cols manquants tus ;
+    relief troué dit complet ; colonne « Km » confondue avec celle du profil.
   - [x] 41.11u (PR #958) Une seule vérité par étape (issue #698). Mandat de Cédric
     du 26/12/2026 (« si tu as des décisions à prendre, fais-le sans me
     demander », jusqu'au 27/12 18 h) ; décision prise : **l'itinéraire
