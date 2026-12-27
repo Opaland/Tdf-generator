@@ -132,6 +132,8 @@ async function main() {
       '/edition.html?annee=1965&etape=11',
       // Édition tracée (story 49.2) : route, relief et bouton GPX.
       '/edition.html?annee=1951&etape=14',
+      // « Placé : au village éponyme » écrasait la colonne du lieu (49.17).
+      '/edition.html?annee=1963&etape=14',
       // 1967 : « 9,300000000000004 » km au profil avant l'issue #695.
       '/edition.html?annee=1967',
       '/passages.html?q=Galibier',
@@ -256,6 +258,7 @@ async function main() {
           decimales: document.body.innerText.match(/\d[,.]\d{3,}/g) || [],
           petits: [...document.querySelectorAll('.row-toggle')].map((b) => b.getBoundingClientRect())
             .filter((r) => r.width > 0 && (r.width < 23.5 || r.height < 23.5)).length,
+          lieuEcrase: [...document.querySelectorAll('#stage-points tbody td:nth-child(2)')].filter((c) => { const r = c.getBoundingClientRect(); return r.height > 0 && r.width < 80; }).length,
           larges: [...document.querySelectorAll('#edition-stages, #edition-controle-table, #tour-stages, #stage-points')]
             .filter((t) => t.closest('.card') && t.scrollWidth > t.closest('.card').clientWidth + 1).map((t) => t.id),
           // Issue #703 : texte des profils ≥ 11 px rendus, étiquettes sans chevauchement.
@@ -318,6 +321,7 @@ async function main() {
         if (lisible.colDeborde) errs.push('nom du col coupé par le bord de la carte');
         if (vp.width < 500 && lisible.decennies.length > 1 && new Set(lisible.decennies).size !== lisible.decennies.length) errs.push('frise : plusieurs décennies sur une même ligne');
         if (lisible.petits) errs.push(`${lisible.petits} bouton(s) de ligne de moins de 24×24 px`);
+        if (lisible.lieuEcrase) errs.push(`${lisible.lieuEcrase} lieu(x) à moins de 80 px de large`);
         if (vp.width < 500 && lisible.larges.length) errs.push(`tableau plus large que sa carte : ${lisible.larges.join(', ')}`);
         // Les marqueurs de carte se chevauchent selon le zoom (cible « partiellement
         // masquée ») : la règle target-size n'y a pas de sens, la liste des villes

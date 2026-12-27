@@ -178,7 +178,7 @@ test('dénivelé par étape et par édition : arrondi, relief incomplet dit, ét
   // Autant de cellules que d'en-têtes : une colonne ôtée décalerait les autres.
   const lire = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', f), 'utf8');
   const entetes = /id="edition-stages">[\s\S]*?<\/thead>/.exec(lire('edition.html'))[0].match(/<th[ >]/g).length;
-  const cellules = /#edition-stages tbody'\)[\s\S]*?<\/tr>`/.exec(lire('edition.js'))[0].match(/<td>/g).length;
+  const cellules = /#edition-stages tbody'\)[\s\S]*?<\/tr>`/.exec(lire('edition.js'))[0].match(/<td[$>]/g).length;
   assert.strictEqual(cellules, entetes);
 });
 

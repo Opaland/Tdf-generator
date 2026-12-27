@@ -514,6 +514,35 @@ table.stats.aligne .txt { text-align: left; }
   #edition-stages td, #edition-controle-table td, #tour-stages td, #stage-points td { border: none; padding: 3px 0; text-align: left !important; }
   #edition-stages td:empty, #edition-controle-table td:empty, #tour-stages td:empty, #stage-points td:empty { display: none; }
   #edition-stages td[data-label]::before, #edition-controle-table td[data-label]::before, #tour-stages td[data-label]::before, #stage-points td[data-label]::before { content: attr(data-label) " : "; color: var(--texte2); font-weight: 600; }
+  /* Édition et village par village (story 49.17) : une ligne serrée au lieu
+     d'un bloc par cellule — la page faisait 22 écrans de téléphone. L'unité
+     remplace l'intitulé là où la valeur se comprend seule. */
+  #edition-stages tr, #stage-points tr { border-width: 0 0 1px; border-radius: 0; margin: 0; position: relative; }
+  #edition-stages tr { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 9px 0 9px 2.6em; }
+  #edition-stages td { width: auto; padding: 0; color: var(--texte2); }
+  #edition-stages td:first-child { position: absolute; left: 0; top: 7px; font-weight: 700; color: var(--texte); }
+  #edition-stages td:nth-child(3) { order: -1; flex: 0 0 100%; font-weight: 600; color: var(--texte); }
+  #edition-stages td:nth-child(6) { color: var(--texte); }
+  /* Une valeur absente (« — », .vide) garde son intitulé et n'a pas d'unité. */
+  #edition-stages td:is(:nth-child(-n+4), :nth-child(6)):not(.vide)[data-label]::before { content: none; }
+  #edition-stages td:nth-child(4):not(.vide)::after { content: " km"; }
+  #edition-stages td:nth-child(5):not(.vide)[data-label]::before { content: "D+ "; font-weight: 400; }
+  #edition-stages td:nth-child(5):not(.vide)::after { content: " m"; }
+  /* Lignes souples plutôt qu'une grille : en texte agrandi (200 %, WCAG
+     1.4.4) le lieu passe dessous au lieu d'être coupé. */
+  #stage-points tr { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding: 6px 0; }
+  #stage-points td { width: auto; padding: 0; }
+  #stage-points td:nth-child(-n+4)[data-label]::before { content: none; }
+  #stage-points td:first-child { flex: 0 0 5.5em; white-space: nowrap; }
+  #stage-points td:first-child[data-label]::before { content: "km "; font-weight: 400; }
+  #stage-points td:nth-child(2) { flex: 1 1 6em; }
+  #stage-points td.vide[data-label]::before { content: "alt. "; font-weight: 400; }
+  /* Type et placement sous le lieu : 87 px = colonne du km à taille normale.
+     « au village éponyme » ne tient pas à côté du type. */
+  #stage-points td:nth-child(3), #stage-points td:nth-child(5) { order: 1; flex: 0 0 100%; padding-left: 87px; font-size: 0.9em; }
+  #stage-points td:nth-child(3) { color: var(--texte2); }
+  /* « Placé : oui » est le cas courant : seul le « non » se lit. */
+  #stage-points td.place { display: none; }
   /* Carnet de route (41.11t-bis) : un bloc par tronçon. */
   table.carnet thead { display: none; }
   table.carnet, table.carnet :is(tbody, tr, td) { display: block; width: 100%; }
