@@ -29,7 +29,7 @@ const { pageEdition, pageCol, pageIndex, DOSSIER: DOSSIER_LISIBLE } = require('.
 const { completerEnTete, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
-const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'coureurs.html', 'chiffres.html', 'departements.html', 'explorer.html'];
+const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'coureurs.html', 'femmes.html', 'chiffres.html', 'departements.html', 'explorer.html'];
 const { premieres } = require('../pipeline/premieres');
 // Tolérance de simplification des GPX publiés (issue #684), en mètres.
 const GPX_SIMPLIFIER_M = 10;
@@ -141,6 +141,7 @@ const TOKENS = [
   ['/toit.html', 'toit.html'],
   ['/villes.html', 'villes.html'],
   ['/coureurs.html', 'coureurs.html'],
+  ['/femmes.html', 'femmes.html'],
   ['/chiffres.html', 'chiffres.html'],
   ['/explorer.html', 'explorer.html'],
   ['/traces.html', 'traces.html'],
@@ -347,6 +348,9 @@ function main() {
   // Coureurs du palmarès et des victoires d'étape (issue #781).
   const lesCoureurs = require('../pipeline/coureurs').coureurs();
   if (lesCoureurs) writeJson('data/coureurs.json', lesCoureurs);
+  // Le Tour de France Femmes (issue #976).
+  const leTourFemmes = require('../pipeline/femmes').femmes();
+  if (leTourFemmes) writeJson('data/femmes.json', leTourFemmes);
   const lesChiffres = require('../pipeline/chiffres').chiffres();
   if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();

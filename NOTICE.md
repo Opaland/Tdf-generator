@@ -65,6 +65,9 @@ licence, distincte du code qui les traite.
   (vainqueur, 2e, 3e, meilleur grimpeur, classement par points, meilleur
   jeune), avec le Q-id de chaque coureur, lu dans Wikidata (CC0) par
   `scripts/wikidata-palmares.js` (issue #767).
+- **`pipeline/data/palmares_femmes.json`** : même relevé pour le Tour de
+  France Femmes (Wikidata, CC0, option `--femmes`, issue #976). Les étapes
+  de `femmes.html` viennent de `stage_towns.json` (Wikipédia, CC BY-SA).
 - **`pipeline/data/chiffres_wikidata.json`** : distance, partants, arrivants
   et Grand Départ de chaque édition, lus dans Wikidata (CC0) par
   `scripts/wikidata-chiffres.js` (issue #770).
@@ -83,6 +86,10 @@ licence, distincte du code qui les traite.
   coureur, lues dans Wikidata (CC0) par `scripts/wikidata-vainqueurs.js`
   (issue #781). Rien d'autre sur un coureur que son nom et l'identifiant de
   son élément Wikidata : ni nationalité, ni date de naissance, ni temps.
+- **`pipeline/data/coureurs_alias.json`** : autres noms des coureurs (alias
+  français et anglais de Wikidata, CC0), lus par
+  `scripts/wikidata-vainqueurs.js --alias` (issue #970). Ils servent à la
+  recherche et ne sont pas affichés : un alias Wikidata n'est pas vérifié.
 
 - **`pipeline/data/premieres.json`** : frise des « premières fois » du Tour
   (issue #776). Titres et phrases rédigés par ÉtapeForge ; chaque entrée cite

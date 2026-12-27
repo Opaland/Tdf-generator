@@ -24,7 +24,8 @@ const EFCoureurs = {
   filtrer(coureurs, q) {
     const mots = EFCoureurs.fold(q).split(' ').filter(Boolean);
     if (!mots.length) return coureurs;
-    return coureurs.filter((c) => { const n = EFCoureurs.fold(c.nom); return mots.every((m) => n.includes(m)); });
+    // Autres noms (issue #970) : cherchés, jamais affichés.
+    return coureurs.filter((c) => { const n = [c.nom, ...(c.autres || [])].map(EFCoureurs.fold).join(' | '); return mots.every((m) => n.includes(m)); });
   },
 
   trier(coureurs, sort) {

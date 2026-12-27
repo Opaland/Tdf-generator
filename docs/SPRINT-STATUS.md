@@ -5882,7 +5882,7 @@ Sprint 44-C, cartes et réutilisation :
   pures et contrôle e2e de la position du titre). Limites : Chromium
   seul, glisser réel de la barre et lecteur d'écran non essayés.
 
-- [ ] 44.18 Données ouvertes : victoires d'étape par coureur (issue #969).
+- [x] 44.18 (PR #978) Données ouvertes : victoires d'étape par coureur (issue #969).
   Critères (déclarés le 27/12, avant le code) : `vainqueurs-etapes.csv`,
   une ligne par victoire (annee, etape, prologue, coureur, wikidata),
   autant de lignes que la page `coureurs.html` compte de victoires ;
@@ -5894,13 +5894,41 @@ Sprint 44-C, cartes et réutilisation :
   jointe ; formules de tableur neutralisées). Limite : Jakob Piil 2003 a
   une étape vide, Wikidata l'écrivant « Stage 10 to Stage 20 ».
 - [ ] 44.19 Coureurs cherchables sous leurs autres noms (issue #970).
-  Critères (déclarés le 27/12, avant le code) : `scripts/wikidata-
-  vainqueurs.js` lit les alias français et anglais de chaque coureur
-  (requête à part, sans recul du fichier si elle échoue) ; la recherche
-  de l'en-tête et le filtre de `coureurs.html` trouvent un coureur par un
-  autre nom ; la fiche les affiche ; un alias égal au nom (accents et
-  casse pliés) n'est pas gardé ; poids de `recherche.json` mesuré ; tests
-  sans réseau.
+  Critères (déclarés le 27/12, avant le code ; précisés le même jour
+  après lecture des alias réels, avant le code) : `scripts/wikidata-
+  vainqueurs.js --alias` lit les alias français et anglais de chaque
+  coureur dans `pipeline/data/coureurs_alias.json` (requête à part, sans
+  recul du fichier si elle échoue) ; ne sont gardés que les alias en
+  forme de nom (lettres, 40 caractères et 5 mots au plus, ni virgule, ni
+  parenthèse, ni guillemet, ni point final), différents du nom une fois
+  accents et casse pliés ; la recherche de l'en-tête et le filtre de
+  `coureurs.html` trouvent un coureur par un alias ; les alias ne sont
+  pas affichés (surnom non vérifié, vandalisme possible : décision prise
+  seul, mandat du 26/12) ; poids de `recherche.json` et de
+  `coureurs.json` mesuré ; tests sans réseau.
+  Relecture adverse : bloquant corrigé avant publication — le filtre ne
+  jugeait que la forme, et laissait passer des insultes et des mentions
+  de dopage sur des coureurs vivants, servies dans
+  les données même sans affichage. Désormais, un alias partage un mot du
+  nom ou figure dans une liste relue ; deux exclus nommément ; les 386
+  alias du premier relevé lus un à un ; un alias nouveau est imprimé « à
+  relire » par le script. Corrigé aussi : test de l'index réellement
+  servi. Reste : 372 alias, 251 coureurs, environ 3 Ko compressés par
+  fichier servi. Limite écrite : le résultat trouvé par un alias n'en dit pas la
+  raison ; le branchement `--alias` lui-même n'a pas de test.
+
+- [ ] 44.20 Le Tour de France Femmes a sa page (issue #976, revue par
+  personas du 26/12). Décision prise au titre du mandat du 26/12/2026.
+  Critères (déclarés le 27/12, avant le code) : `femmes.html` montre
+  chaque édition de `stage_towns.json` (5 éditions, 42 étapes), avec
+  dates, podium et maillots (Wikidata, CC0) et étapes avec leur
+  vainqueure (Wikipédia, CC BY-SA), sources liées ; le nom affiché est
+  celui sous lequel la coureuse a couru l'édition ; la page dit qu'elle
+  ne couvre pas les courses féminines d'avant 2022 ; accès par
+  « Explorer » et par la recherche (« femmes 2022 », « Vollering ») ;
+  palmarès lu par `scripts/wikidata-palmares.js --femmes`, fichier sans
+  recul ; aucun débordement à 375 px, axe 0 ; contrôle e2e ; tests sans
+  réseau.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
