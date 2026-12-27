@@ -818,7 +818,7 @@ function tourToStandaloneHtml(editionId) {
 <header><h1>${esc(title)} — mini-site généré par ÉtapeForge</h1></header>
 <main>
   ${sourceInfo && sourceInfo.notes ? `<p class="note">${esc(sourceInfo.notes)}</p>` : ''}
-  <div id="map"></div>
+  <div id="map" role="region" aria-label="Carte des étapes du tour"></div>
   <div id="stages"></div>
 </main>
 <footer>${esc(ATTRIBUTIONS)} — ${INDEPENDENCE}</footer>
@@ -930,7 +930,7 @@ function stageToStandaloneHtml(stageId) {
     const src = JSON.parse(edition.source);
     return src.notes ? `<p class="note">${esc(src.notes)}</p>` : '';
   })() : ''}
-  <div id="map"></div>
+  <div id="map" role="region" aria-label="Carte de l'étape"></div>
   <div id="stagecard"></div>
 </main>
 <footer>${esc(ATTRIBUTIONS)} — ${INDEPENDENCE}</footer>

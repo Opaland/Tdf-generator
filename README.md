@@ -2,12 +2,18 @@
 
 ![CI](https://github.com/Opaland/Tdf-generator/actions/workflows/ci.yml/badge.svg)
 
-**Générateur d'étapes du Tour de France** — application web 100 % locale : Node.js + SQLite +
-Leaflet/SVG. Aucun compte par défaut, aucune dépendance cloud propriétaire au fonctionnement
-(récits d'étapes par Claude en option, générés hors serveur pour le site ;
-dans l'éditeur local, trois aides rédigées par Claude avec votre propre clé ; un mur d'accès
-email/mot de passe optionnel existe pour qui veut exposer son instance publiquement, voir
-[docs/DEPLOY-PUBLIC.md](docs/DEPLOY-PUBLIC.md)).
+**L'histoire du Tour de France, village par village**, et un générateur d'étapes. Deux usages :
+
+- **Consulter le site** : <https://opaland.github.io/Tdf-generator/>, sans installation ni compte.
+  Les parcours des éditions transcrites depuis les profils officiels, les cols, les communes
+  traversées, les coureurs. L'écart entre distance officielle et reconstitution y est toujours
+  affiché. Le site est statique : il n'appelle aucun service d'IA.
+- **Créer ses étapes chez soi** : application web 100 % locale (Node.js + SQLite + Leaflet/SVG),
+  aucun compte par défaut, aucune dépendance cloud propriétaire au fonctionnement. En option :
+  des aides rédigées par Claude avec votre propre clé, et un mur d'accès email/mot de passe pour
+  qui expose son instance (voir [docs/DEPLOY-PUBLIC.md](docs/DEPLOY-PUBLIC.md)).
+
+La suite de ce fichier décrit l'application locale et le développement.
 
 Positionnement : là où [la-flamme-rouge.eu](https://la-flamme-rouge.eu) est un éditeur de
 parcours qu'on trace à la souris, ÉtapeForge part d'une simple liste de lieux et laisse le
