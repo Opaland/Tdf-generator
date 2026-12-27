@@ -7022,11 +7022,19 @@ n'exécute pas ces scripts.
   lien « Voir l'étape N » à côté de la liste, au nom de l'étape choisie, y
   mène et y place le focus ; pas de défilement automatique ; atteignable au
   clavier ; rien ne déborde à 390 px.
+- [x] 50.17 (PR #1009) Aucun lien interne mort sur le site construit (issue #1008). 421
+  liens de coureurs étaient morts en ligne sans qu'un test le voie.
+  Critères : la suite échoue sur un fichier absent, une ancre absente ou une
+  adresse hors du site ; redirections et sitemap compris ; plus
+  de 130 000 liens vus ; le contrôle est
+  lui-même testé sur chaque sorte de lien mort.
 
 **À trancher par Cédric** (rien n'est fait sans réponse) :
-- les tracés publiés sur le site ne vivent que dans le cache de GitHub
-  Actions (audit d'architecture, A2) : les versionner, les publier en
-  artefact de release, ou accepter de les régénérer ;
+- les fiches d'étape publiées (`data/stage-N.json`, tracé et relief) ne
+  vivent que dans le cache de GitHub Actions (audit d'architecture, A2) :
+  les versionner, les publier en artefact de release, ou accepter de les
+  régénérer. Réduit au 27/12 : les tracés par édition de l'Epic 49 sont
+  dans le dépôt (`pipeline/data/traces/`) ;
 - le périmètre local (éditeur, import de traces, Strava) n'a plus évolué
   depuis que le site d'histoire porte le projet : le geler, l'extraire ou
   le garder tel quel.
