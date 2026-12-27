@@ -296,6 +296,28 @@ const EFTrace = {
       `${pasM} m). Points : altitudes imprimées sur le profil officiel ; cercle vide et « ≈ » : lieu non placé, posé d'après son km imprimé.`;
   },
 
+  /** Dénivelé d'une étape dans un tableau : « ≈ 3 900 », « plus de » quand
+   * une partie du tracé est sans altitude, « — » sans tracé. */
+  dPlusTexte(t) {
+    if (!t || !Number.isFinite(t.d_plus)) return '—';
+    const n = EFTrace.arrondi(t.d_plus).toLocaleString('fr-FR');
+    return Array.isArray(t.alt_trous) && t.alt_trous.length ? `plus de ${n}` : `≈ ${n}`;
+  },
+
+  /** Phrase sous le tableau d'une édition : somme des étapes tracées et
+   * étape la plus montagneuse ; vide en dessous de deux étapes. `traces` :
+   * [[clé, tracé], …], `total` : nombre d'étapes de l'édition. */
+  dPlusEdition(traces, total) {
+    const l = traces.filter(([, t]) => t && Number.isFinite(t.d_plus));
+    if (l.length < 2) return '';
+    const somme = l.reduce((s, [, t]) => s + t.d_plus, 0);
+    const [k, max] = l.reduce((a, b) => (b[1].d_plus > a[1].d_plus ? b : a));
+    const trous = l.some(([, t]) => Array.isArray(t.alt_trous) && t.alt_trous.length);
+    return `Dénivelé positif : ${trous ? 'plus de' : 'environ'} ${EFTrace.arrondi(somme).toLocaleString('fr-FR')} m sur ` +
+      `${l.length === total ? `les ${total} étapes` : `${l.length} des ${total} étapes, celles dont le relief est connu`} ; ` +
+      `la plus montagneuse est l'étape ${k} (${EFTrace.dPlusTexte(max)} m). Relief d'aujourd'hui le long du tracé calculé.`;
+  },
+
   xml(s) {
     return String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]))
       // Caractères de contrôle interdits en XML 1.0.

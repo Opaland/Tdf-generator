@@ -149,6 +149,17 @@ test('EFTrace.profilSvg : courbe coupée aux trous, altitudes imprimées en rep�
   assert.match(EFTrace.profilSvg(tv, T.PAS_ALT_M, s.points), /Relief indisponible/);
 });
 
+test('dénivelé par étape et par édition : arrondi, relief incomplet dit, étapes sans tracé comptées à part', () => {
+  const plat = (x) => x.replace(/[\u202f\u00a0]/g, ' ');
+  const e = (d_plus, alt_trous) => ({ d_plus, ...(alt_trous ? { alt_trous } : {}) });
+  assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912))), '≈ 3 900');
+  assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912, [[1, 2]]))), 'plus de 3 900');
+  for (const t of [null, undefined, e(null)]) assert.strictEqual(EFTrace.dPlusTexte(t), '—');
+  assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', e(4100)]], 2)), /environ 4 600 m sur les 2 étapes ; la plus montagneuse est l'étape 2 \(≈ 4 100 m\)/);
+  assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', null], ['3', e(900, [[0, 1]])]], 3)), /plus de 1 400 m sur 2 des 3 étapes, celles dont le relief est connu/);
+  assert.strictEqual(EFTrace.dPlusEdition([['1', e(500)], ['2', null]], 2), '');
+});
+
 test('EFTrace.chiffresTexte : dénivelé arrondi à 50 m, dit partiel quand un tronçon n\'a pas de relief', () => {
   const { t } = exemple();
   const c = EFTrace.chiffresTexte(t, T.PAS_ALT_M);

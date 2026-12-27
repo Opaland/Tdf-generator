@@ -6545,6 +6545,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   dur par défaut), classement par
   dureté (dénivelé² ÷ longueur), longueur ou pente ; un classement par
   montée ne montre que les cols qui en ont une et la page le dit.
+- [x] 49.10 Dénivelé de chaque étape dans l'édition (issue #957). Le relief
+  des tracés n'apparaissait qu'une étape à la fois. Critères : colonne
+  « Dénivelé (m) » du tableau des étapes (« — » sans tracé, « plus de »
+  quand le relief a des trous), somme et étape la plus montagneuse sous le
+  tableau, avec le nombre d'étapes comptées.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
