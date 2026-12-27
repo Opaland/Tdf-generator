@@ -71,8 +71,12 @@ test('captures chargées seulement à l’ouverture (loading=lazy)', () => {
 test('passages.html lance la recherche reçue en ?q= (formulaire de l’accueil)', () => {
   global.EF = require('../frontend/common.js');
   const src = fs.readFileSync(path.join(ROOT, 'frontend/passages.js'), 'utf8');
-  const i = src.indexOf("const q = EF.qs('q');");
-  assert.ok(i > 0, 'lecture de ?q=');
+  // Lue avant le chargement de l'index (story 50.10), cherchée après.
+  const lue = src.indexOf("const demande = EF.qs('q');");
+  assert.ok(lue > 0 && lue < src.indexOf("EF.api('/api/passages')"), 'lecture de ?q= avant l\'index');
+  assert.match(src.slice(lue, lue + 200), /getElementById\('q'\)\.value = demande/);
+  const i = src.indexOf('const q = demande;');
+  assert.ok(i > 0, 'recherche de ?q=');
   assert.match(src.slice(i, i + 300), /chercher\(q\)/);
   assert.match(src, /function chercher\(q\) \{\s+const m = EFPassages\.byName\(index\.places, q\);\s+show\(m,/);
 });

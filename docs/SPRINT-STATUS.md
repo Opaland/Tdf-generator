@@ -6660,7 +6660,7 @@ n'exécute pas ces scripts.
   fichier (`narrativesLues`), `readNarratives` inchangé pour les écritures ;
   test : un fichier modifié est relu ; durée de `build:site` mesurée avant
   et après.
-- [ ] 50.3 En-têtes des pages racine. Relevé le 26/12 : sur les pages
+- [x] 50.3 (PR #968) En-têtes des pages racine. Relevé le 26/12 : sur les pages
   publiées, 8 n'ont aucune description (édition, col, passages,
   catalogue, archives, comparateur, fiche, carte globale), aucune n'a
   d'adresse de référence ni de balises OpenGraph ; l'accueil affiche trois
@@ -6689,7 +6689,7 @@ n'exécute pas ces scripts.
   que le texte différait. Limites écrites : les mini-sites `tour-*.html`
   (écrits par `backend/exports.js`) n'ont toujours ni description ni
   OpenGraph ; l'accueil garde sa propre description (l'accroche).
-- [ ] 50.4 Une recherche de commune a son adresse. `passages.html` lisait
+- [x] 50.4 (PR #968) Une recherche de commune a son adresse. `passages.html` lisait
   `?q=` au chargement mais une recherche tapée dans la page ne changeait
   ni l'adresse ni le titre : rien à partager, rien dans l'historique.
   Critères (déclarés le 26/12, avant le code) : une recherche par nom
@@ -6702,7 +6702,7 @@ n'exécute pas ces scripts.
   (`replaceState`, titre) n'est tenu que par une lecture du source et une
   vérification à la main dans Chromium, pas par un test automatique.
 
-- [ ] 50.5 Quatre pages publiques entrent dans l'e2e, et la CI n'use plus
+- [x] 50.5 (PR #968) Quatre pages publiques entrent dans l'e2e, et la CI n'use plus
   de minutes sur un commit dépassé. Relevé par l'audit d'architecture :
   `departements.html`, `premieres.html`, `toit.html` et `victoires.html`
   sont publiées et liées depuis Explorer, mais aucune n'était ouverte par
@@ -6714,13 +6714,107 @@ n'exécute pas ces scripts.
   PR avec annulation, jamais sur `main` ; `test/docChiffres.test.js`
   compte toujours les mêmes checks requis.
 
-- [ ] 50.6 Cols homonymes distingués. Limite écrite de 50.1 : 49 titres
+- [x] 50.6 (PR #968) Cols homonymes distingués. Limite écrite de 50.1 : 49 titres
   de page identiques entre fiches de même nom (trois « Col de l'Ange »),
   que le sommaire ne distinguait pas. Critères : une fiche dont le nom
   est porté par une autre dit ses années dans son titre (« Col de l'Ange
   (1955–1970) ») ; chaque ligne du sommaire dit les années des venues ;
   un nom unique garde son titre ; test sur les données réelles : au plus
   5 titres encore identiques (homonymes venus les mêmes années).
+
+- [x] 50.7 (PR #991) Les pages à lire ont leur e2e, JavaScript désactivé. Limite
+  écrite de 50.1 : ces pages n'existent que sur le site construit, que
+  `npm run e2e` (serveur local) n'ouvre jamais. Critères :
+  `npm run e2e:lisible` construit le site dans un dossier temporaire, le
+  sert, et ouvre sans script, à 1440 et 375 px, la plus ancienne et la
+  plus récente édition, le col le plus visité, le sommaire et une page
+  interactive (bandeau `noscript`) ; échec si le contenu attendu n'est pas
+  dans la page, si une ressource locale échoue, si la page déborde, si
+  un lien interne mène à une page ou à une ancre absente, si un lien
+  attendu manque (édition → lieu, sommaire → lieux, lieu → étape), ou si axe
+  (WCAG 2.2 A/AA) relève une violation ; étape ajoutée au job `e2e` de
+  `ci.yml`, donc lue par `npm run porte` ; aucune requête externe.
+
+- [x] 50.8 (PR #991) « Le Tour de France à <commune> » : une page par lieu. La
+  question que pose l'accueil (« Le Tour est-il passé chez vous ? »)
+  n'avait de réponse que par un script lisant un index de 1,2 Mo ; aucune
+  adresse ne répondait pour une commune. Décision prise par délégation :
+  une page par ville ou lieu-dit relevé **au moins deux fois** (un seul
+  passage tient en une ligne de la page de son édition ; les cols et les
+  côtes ont déjà leur page). Critères (déclarés le 26/12, avant le code) :
+  - `partage/lieu-<id>.html` (identifiants de `communes()`, ceux des
+    textes de commune) : compte et années bornés aux éditions transcrites,
+    réserve « ce n'est pas la liste de tous les passages du Tour », chaque
+    passage lié à l'ancre de son étape, km imprimé ou « ≈ », texte de
+    commune à jour repris avec sa mention, lien vers la recherche ;
+  - `partage/lieux.html` : sommaire par initiale, homonymes distingués par
+    leur position ; lié depuis `partage/index.html`, cité au sitemap et
+    dans `llms.txt` ;
+  - dans la page d'une édition, un lieu qui a sa page y mène ;
+  - données réelles : identifiants uniques, aucune ancre ni lien mort ;
+    donnée hostile échappée ; `npm run e2e:lisible` ouvre le sommaire et
+    un lieu ; poids et durée mesurés et écrits.
+  Relecture adverse (27/12), corrigé avant la PR : une ville relevée en
+  plusieurs points de même nom à moins de 8 km n'a qu'une page (Bordeaux
+  en avait quatre, aux comptes partiels ; les écarts réels entre points
+  d'une même ville vont jusqu'à 7,1 km, le premier vrai homonyme est à
+  14,7 km) ; seuil et compte par **étape**, pas par point (un circuit en
+  donnait deux) ; « au Mans », « aux Sables-d'Olonne », et « Le Tour de
+  France : <nom> » pour un lieu-dit ou un libellé annoté ; homonymes
+  éloignés distingués par leur position, dans le titre et par des liens ;
+  texte de commune repris seulement si la page ne réunit qu'un point (ses
+  faits ne portent que sur lui). Mesuré par le relecteur, avant → après
+  (avant regroupement) : build 5,2 → 5,4 s ; `dist` 34,0 → 57,2 Mo
+  (gzip 7,7 → 9,2 Mo) ; 2 875 → 7 396 fichiers ; sitemap 2 279 → 6 800
+  adresses ; 136 804 liens et ancres depuis `partage/`, aucun mort.
+  Limites : le catalogue complet publié n'a pas été mesuré ; 87 des 2 167
+  communes éligibles à un texte ont une page réunie, qui ne l'affichera
+  pas (Bordeaux en tête : calculer leurs faits sur le groupe avant toute
+  génération payante) ; l'adresse d'une page réunie suit le point le plus
+  relevé et peut changer quand une édition s'ajoute ; trois passages à
+  plus de 8 km de leur ville (Lyon 1954/17, Chamonix 1966/19, Les Rousses
+  2010/7) n'y figurent pas.
+  Revue de 8 personas (27/12), corrigé avant publication : une page par
+  lieu quelle que soit la graphie (accents, article, traits d'union, nom
+  étranger, « (1er passage) », ville ou lieu-dit) — Bourg-d'Oisans et
+  l'Alpe d'Huez en avaient trois chacun ; 139 couples de variantes entre
+  villes et 42 entre ville et lieu-dit relus, tous le même lieu — autres
+  graphies citées ; accueils comme ville-étape depuis 1903, avec le lien
+  vers `villes.html`, sur 564 pages (Pau : 1930, quand ses passages
+  relevés commencent en 1952) ; sommaire découpé par initiale (une seule
+  page faisait 215 écrans de téléphone). 4535 pages de lieu au total.
+  Troisième relecture (27/12) : années et comptes des accueils limités au
+  Tour masculin (32 pages mêlaient les deux Tours : Genève « de 1913 à
+  2026 ») ; les noms d'une même ville-étape réunis (Luchon et
+  Bagnères-de-Luchon, Brive et Brive-la-Gaillarde, Digne, Châlons,
+  Pontoise), et deux alias écrits (Champs-Élysées, Antibes) ; accueils
+  aussi sur les stations relevées comme lieux-dits (Hautacam).
+
+- [x] 50.9 (PR #991) Les mini-sites `tour-*.html` ont leurs en-têtes. Limite écrite
+  de 50.3 : au sitemap, mais sans description ni aperçu de partage.
+  Critères : description (nom du tour, nombre d'étapes générées), adresse
+  de référence et OpenGraph sur le site construit, une seule fois ;
+  l'export hors ligne reste sans adresse publique ; nom hostile échappé.
+
+- [x] 50.10 (PR #991) De la recherche à la page de la commune. Revue des personas :
+  les résultats de `passages.html` ne mènent à aucune page de lieu.
+  Critères : sur le site construit, le nom d'un lieu qui a sa page y
+  mène ; en local, rien ne change ; aucun lien mort ; le champ porte la
+  requête `?q=` dès l'ouverture, avant le chargement de l'index.
+
+- [x] 50.11 (PR #991) « Galibier 1952 » trouve l'étape. Revue des personas : un nom
+  suivi d'une année ne rend rien dans la recherche générale. Critères :
+  l'année isolée de la requête ; les étapes de cette édition dont le
+  libellé contient le nom, et le lieu ou le col avec son année ; une
+  année seule garde son comportement ; aucun faux résultat si le nom est
+  absent. Lieux et villes ne portent pas leurs années dans l'index : sans
+  étape trouvée, leur fiche sort, dite « toutes années ».
+
+- [x] 50.12 (PR #991) Les « premières » se lisent sur leur étape. Revue des
+  personas : le lien n'existe que de `premieres.html` vers l'étape.
+  Critères : chaque première rattachée à une étape transcrite apparaît
+  sur cette étape dans la page à lire, avec sa source ; aucune étape
+  citée à tort.
 
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub

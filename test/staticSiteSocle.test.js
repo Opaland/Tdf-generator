@@ -165,6 +165,19 @@ test('pied de page public : mention ASO et sources', () => {
   assert.match(EF.footerHtml({ attributions: '<b>' }, true), /&lt;b&gt;/, 'attributions échappées');
 });
 
+test('mini-site d\'un tour : description, adresse de référence et OpenGraph, une seule fois (story 50.9)', () => {
+  const pages = fs.readdirSync(DIST).filter((f) => /^tour-.*\.html$/.test(f));
+  assert.ok(pages.length, 'au moins un mini-site');
+  for (const f of pages) {
+    const tete = fs.readFileSync(path.join(DIST, f), 'utf8').split('</head>')[0];
+    const donnees = JSON.parse(fs.readFileSync(path.join(DIST, `data/mapdata-${/-(\d+)\.html$/.exec(f)[1]}.json`), 'utf8'));
+    assert.strictEqual(Number(/content="[^"]+ : (\d+) étapes? sur une carte/.exec(tete)[1]), donnees.stages.length, `${f} : nombre d'étapes`);
+    for (const re of [/<meta name="description" content="[^"]+ : \d+ étapes? sur une carte, avec tracé, profil d'altitude et côtes détectées\."/g, /<link rel="canonical" href="[^"]+\/tour-[^"]+\.html"/g, /property="og:title"/g, /property="og:url"/g]) {
+      assert.strictEqual((tete.match(re) || []).length, 1, `${f} : ${re}`);
+    }
+  }
+});
+
 test('pages d’édition autonomes publiées : mention ASO et sources dans le pied', () => {
   const pages = fs.readdirSync(DIST).filter((f) => /^tour-.*\.html$/.test(f));
   assert.ok(pages.length > 0);
@@ -187,7 +200,17 @@ test('itinéraires curés publiés : index et une page par édition', () => {
   assert.deepStrictEqual(p, ep.editionPage(1965));
   for (const f of ['edition.html', 'edition.js']) assert.ok(fs.existsSync(path.join(DIST, f)), `${f} manquant`);
   // Story 41.7 : index des lieux de passage et page de recherche.
-  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data/passages.json'), 'utf8')), ep.passagesIndex());
+  const publie = JSON.parse(fs.readFileSync(path.join(DIST, 'data/passages.json'), 'utf8'));
+  // Branchements du site construit : premières (50.12), réunion par ville-étape (50.8).
+  assert.match(fs.readFileSync(path.join(DIST, 'partage/edition-1951.html'), 'utf8'), /class="premiere"/);
+  const luchon = publie.places.filter((x) => /^(Bagnères-de-)?Luchon$/.test(x[0]) && x[5]);
+  assert.ok(luchon.length >= 2);
+  assert.strictEqual(new Set(luchon.map((x) => x[5])).size, 1, 'Luchon : une seule page');
+  // Story 50.10 : 6e colonne, la page à lire du lieu, sur le site seulement.
+  const avecPage = publie.places.filter((x) => x.length === 6);
+  assert.ok(avecPage.length > 4000, `lieux liés à leur page : ${avecPage.length}`);
+  for (const x of avecPage) assert.ok(fs.existsSync(path.join(DIST, `partage/lieu-${x[5]}.html`)), x[5]);
+  assert.deepStrictEqual({ ...publie, places: publie.places.map((x) => x.slice(0, 5)) }, ep.passagesIndex());
   for (const f of ['passages.html', 'passages.js']) assert.ok(fs.existsSync(path.join(DIST, f)), `${f} manquant`);
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'edition.html'), 'utf8'), /(href|src)="\/(?!\/)/, 'chemin absolu resté dans edition.html');
   // Story 41.8 : fiches de cols et frise.

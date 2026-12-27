@@ -25,8 +25,8 @@ const { editionIndex, editionPage, passagesIndex, colsIndex, NO_TOUR } = require
 const { tracesEdition } = require('../pipeline/traces');
 const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
-const { pageEdition, pageCol, pageIndex, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
-const { completerEnTete, DESCRIPTION_SITE } = require('../pipeline/enTetes');
+const { pageEdition, pageCol, pageIndex, pageLieu, pagesLieux, villeEtapeDe, lieuxAvecPage, liensLieux, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
+const { completerEnTete, descriptionTour, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
 const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'coureurs.html', 'femmes.html', 'chiffres.html', 'departements.html', 'explorer.html'];
@@ -279,7 +279,9 @@ function main() {
       stages: ids.map((id) => stagePayload(exportOf(id), { maxSamples: 200, maxTrack: 500 })),
     });
     const file = `tour-${e.year || 'perso'}-${e.id}.html`;
-    write(file, tourToStandaloneHtml(e.id));
+    // Story 50.9 : description, adresse de référence et OpenGraph ; l'export
+    // hors ligne du même mini-site, lui, n'a pas d'adresse publique.
+    write(file, completerEnTete(tourToStandaloneHtml(e.id), file, process.env.ETAPEFORGE_SITE_URL || SITE_URL, descriptionTour(e, ids.length)));
     sitelinks[e.id] = file;
     console.log(`✔ ${file} + data édition ${e.id} (${ids.length} étapes)`);
   }
@@ -354,7 +356,11 @@ function main() {
   const lesChiffres = require('../pipeline/chiffres').chiffres();
   if (lesChiffres) writeJson('data/chiffres.json', lesChiffres);
   const passages = passagesIndex();
-  writeJson('data/passages.json', passages);
+  // Story 50.10 : un lieu qui a sa page à lire en porte l'identifiant en
+  // 6e colonne ; passages.html en fait un lien. L'index partagé n'est pas touché.
+  const lieuxPages = lieuxAvecPage(passages, require('../pipeline/textes').communes(passages).ids, villes && villes.villes);
+  const pageDuLieu = new Map(lieuxPages.flatMap((l) => l.sources.map(([, ps]) => [ps, l.id])));
+  writeJson('data/passages.json', { ...passages, places: passages.places.map((p) => (pageDuLieu.has(p[4]) ? [...p, pageDuLieu.get(p[4])] : p)) });
   writeJson('data/communes-traversees.json', require('../pipeline/communesTraversees').lire());
   // Données ouvertes (story 44.11) : manifeste et fichiers à télécharger.
   const ouvertes = require('../pipeline/donneesOuvertes');
@@ -539,10 +545,15 @@ function main() {
   // ancienne page de partage ; seules les anciennes adresses des fiches
   // réunies restent des redirections.
   const colsAvecPremier = require('../pipeline/toitDuTour').colsAvecPremiers(colsHistory);
+  const versLieux = liensLieux(lieuxPages);
   const partages = [
-    ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), textes: recitsEtEdition(e.year), site })),
+    ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
     ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, montees: montees[c.id], site })),
     pageIndex({ editions: itineraries, cols: colsAvecPremier.cols, site }),
+    // Story 50.8 : « Le Tour de France à <commune> », une page par ville
+    // ou lieu-dit traversé au moins deux fois, et leur sommaire.
+    ...lieuxPages.map((l) => pageLieu({ ...l, noms: passages.stage_names, annees: passages.years, recit: recitCommune(l.id).recit, ville: villeEtapeDe(l.place, villes && villes.villes), site })),
+    ...pagesLieux({ lieux: lieuxPages, site }),
     ...pagesPartage({ editions: [], cols: colsHistory.cols, site }).filter((pg) => pg.ancienne),
   ];
   for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));
