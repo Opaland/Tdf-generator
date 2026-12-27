@@ -769,6 +769,8 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 }
 .edition-resume { font-size: 1.05rem; margin: 4px 0 8px; }
 .edition-voisines { display: flex; gap: 16px; margin: 0 0 12px; }
+/* À côté de la liste des étapes (issue #1002) : aligné sur la liste. */
+.lien-etape:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-end; }
 .edition-voisines a { display: inline-flex; align-items: center; min-height: 44px; }
 abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
 #edition-qualite > details > summary, #stage-note-bloc > summary { cursor: pointer; padding: 11px 0; font-weight: 600; }
