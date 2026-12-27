@@ -5913,6 +5913,19 @@ Sprint 44-C, cartes et réutilisation :
   fichier servi. Limite écrite : le résultat trouvé par un alias n'en dit pas la
   raison ; le branchement `--alias` lui-même n'a pas de test.
 
+- [ ] 44.20 Le Tour de France Femmes a sa page (issue #976, revue par
+  personas du 26/12). Décision prise au titre du mandat du 26/12/2026.
+  Critères (déclarés le 27/12, avant le code) : `femmes.html` montre
+  chaque édition de `stage_towns.json` (5 éditions, 42 étapes), avec
+  dates, podium et maillots (Wikidata, CC0) et étapes avec leur
+  vainqueure (Wikipédia, CC BY-SA), sources liées ; le nom affiché est
+  celui sous lequel la coureuse a couru l'édition ; la page dit qu'elle
+  ne couvre pas les courses féminines d'avant 2022 ; accès par
+  « Explorer » et par la recherche (« femmes 2022 », « Vollering ») ;
+  palmarès lu par `scripts/wikidata-palmares.js --femmes`, fichier sans
+  recul ; aucun débordement à 375 px, axe 0 ; contrôle e2e ; tests sans
+  réseau.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
