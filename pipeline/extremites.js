@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { haversine, inLatLonBounds } = require('./geo');
+const { foldName } = require('./editionPages');
 
 const FILE = path.join(__dirname, 'data', 'stage_towns.json');
 /** Au-delà, l'extrémité est dite mal placée. En dessous, l'écart tient
@@ -43,11 +44,29 @@ function etapeRelevee({ annee, categorie, date, nom }, toutes = editions()) {
   return l.length === 1 ? l[0] : null;
 }
 
-/** { depart, arrivee } : { lieu, lat, lon } ou null, positions fiables seulement. */
+/** Même ville, à la précision près (« Nancy, France », « Paris: Eiffel Tower »). */
+function memeLieu(a, b) {
+  const n = (x) => foldName(String(x || '').split(/[,(:]/)[0]);
+  return !!n(a) && n(a) === n(b);
+}
+
+/**
+ * { depart, arrivee } : { lieu, lat, lon } ou null. Position fiable, et
+ * seulement si le point de l'étape (`depart`, `arrivee` : ses libellés)
+ * porte le nom de la ville : la curation part parfois d'ailleurs (Montgeron
+ * et non Paris en 1903, col de Portet et non Saint-Lary-Soulan en 2021), et
+ * l'éditeur peut changer un point.
+ */
 function positionsVerifiees(etape, toutes) {
   const s = etapeRelevee(etape, toutes);
-  const p = (x) => (x && FIABLES.has(x.confidence) && inLatLonBounds(x.lat, x.lon) ? { lieu: x.label, lat: x.lat, lon: x.lon } : null);
-  return { depart: s ? p(s.start) : null, arrivee: s ? p(s.finish) : null };
+  const p = (x, libelle) => (x && FIABLES.has(x.confidence) && inLatLonBounds(x.lat, x.lon) && memeLieu(x.label, libelle) ? { lieu: x.label, lat: x.lat, lon: x.lon } : null);
+  return { depart: s ? p(s.start, etape.depart) : null, arrivee: s ? p(s.finish, etape.arrivee) : null };
+}
+
+/** Description d'une étape en base pour les fonctions ci-dessus. */
+function decrire(edition, stage, waypoints) {
+  return { annee: edition.year, categorie: edition.category, date: stage.date, nom: stage.name,
+    depart: waypoints.length ? waypoints[0].label : null, arrivee: waypoints.length ? waypoints[waypoints.length - 1].label : null };
 }
 
 /** Extrémités du tracé à plus de SEUIL_KM de leur position vérifiée :
@@ -63,37 +82,56 @@ function extremitesMalPlacees(etape, debut, fin, toutes) {
   return out;
 }
 
+const geocodage = (w) => { try { return JSON.parse(w.geocode); } catch { return null; } };
+
 /**
- * Remet en génération les étapes du Tour dont le tracé part ou arrive au
- * mauvais endroit : tous leurs points géocodés sont à chercher de nouveau
- * (chacun l'était près du précédent). Une position posée par la curation ou
- * l'éditeur (sans géocodage) reste, et une étape dont l'extrémité fautive
- * n'a pas été géocodée, ou l'a déjà été d'ici, n'est pas reprise : la
- * relance ne tourne pas en rond. Rend les identifiants repris.
+ * Étapes du Tour faites, dont un bout est mal placé par la faute du
+ * géocodeur : [{ id, name, year, mal }]. Un bout posé à la main (sans
+ * géocodage) ou déjà placé d'ici n'est pas repris : relancer ne tourne pas
+ * en rond.
  */
-function reprendreMalPlacees(db, toutes) {
+function etapesAReprendre(db, toutes) {
   const etapes = db.prepare(`SELECT s.id, s.name, s.date, e.year, e.category FROM stages s JOIN editions e ON e.id = s.edition_id
-    WHERE s.state = 'done' AND COALESCE(e.is_custom, 0) = 0 ORDER BY s.id`).all();
+    WHERE s.state = 'done' AND e.is_custom = 0 ORDER BY s.id`).all();
   const bout = (ordre) => db.prepare(`SELECT lat, lon FROM elevation_samples WHERE stage_id = ? ORDER BY idx ${ordre} LIMIT 1`);
   const debut = bout('ASC');
   const fin = bout('DESC');
-  const lire = db.prepare('SELECT id, altitude_hint_m, geocode FROM waypoints WHERE stage_id = ? ORDER BY idx');
-  const vider = db.prepare('UPDATE waypoints SET lat = NULL, lon = NULL, geocode = NULL, altitude_hint_m = ? WHERE id = ?');
-  const brouillon = db.prepare("UPDATE stages SET state = 'draft' WHERE id = ?");
-  const reprises = [];
-  db.transaction(() => {
-    for (const s of etapes) {
-      const mal = extremitesMalPlacees({ annee: s.year, categorie: s.category, date: s.date, nom: s.name }, debut.get(s.id), fin.get(s.id), toutes);
-      if (!mal.length) continue;
-      const points = lire.all(s.id).map((w) => { let g = null; try { g = JSON.parse(w.geocode); } catch { /* illisible : comme absent */ } return { ...w, g }; });
-      const bouts = mal.map((m) => (m.role === 'départ' ? points[0] : points[points.length - 1]));
-      if (!bouts.some((w) => w && w.g && w.g.source !== SOURCE)) continue;
-      for (const w of points) if (w.g) vider.run(w.altitude_hint_m === w.g.ele ? null : w.altitude_hint_m, w.id);
-      brouillon.run(s.id);
-      reprises.push(s.id);
-    }
-  })();
-  return reprises;
+  const lire = db.prepare('SELECT label, geocode FROM waypoints WHERE stage_id = ? ORDER BY idx');
+  const out = [];
+  for (const s of etapes) {
+    const w = lire.all(s.id);
+    const mal = extremitesMalPlacees(decrire(s, s, w), debut.get(s.id), fin.get(s.id), toutes);
+    const fautif = mal.some((m) => { const g = geocodage(m.role === 'départ' ? w[0] : w[w.length - 1]); return g && g.source !== SOURCE; });
+    if (fautif) out.push({ id: s.id, name: s.name, year: s.year, mal });
+  }
+  return out;
 }
 
-module.exports = { SOURCE, reprendreMalPlacees, SEUIL_KM, etapeRelevee, positionsVerifiees, extremitesMalPlacees };
+/**
+ * Regénère une étape en oubliant ses positions géocodées (chaque point
+ * l'était près du précédent) ; une position posée à la main reste. Si la
+ * génération échoue, l'étape retrouve ses points et son état : l'ancien
+ * tracé, toujours en base, reste publié avec son avis.
+ */
+async function reprendre(db, id, generer) {
+  const points = db.prepare('SELECT id, lat, lon, kind, altitude_hint_m, geocode FROM waypoints WHERE stage_id = ?').all(id);
+  const stage = db.prepare('SELECT state, progress, error FROM stages WHERE id = ?').get(id);
+  const poser = db.prepare('UPDATE waypoints SET lat = ?, lon = ?, kind = ?, altitude_hint_m = ?, geocode = ? WHERE id = ?');
+  db.transaction(() => {
+    for (const w of points) {
+      const g = geocodage(w);
+      if (g) poser.run(null, null, w.kind, w.altitude_hint_m === g.ele ? null : w.altitude_hint_m, null, w.id);
+    }
+  })();
+  try {
+    await generer(id);
+  } catch (err) {
+    db.transaction(() => {
+      for (const w of points) poser.run(w.lat, w.lon, w.kind, w.altitude_hint_m, w.geocode, w.id);
+      db.prepare('UPDATE stages SET state = ?, progress = ?, error = ? WHERE id = ?').run(stage.state, stage.progress, stage.error, id);
+    })();
+    throw err;
+  }
+}
+
+module.exports = { SOURCE, SEUIL_KM, etapeRelevee, memeLieu, positionsVerifiees, decrire, extremitesMalPlacees, etapesAReprendre, reprendre };

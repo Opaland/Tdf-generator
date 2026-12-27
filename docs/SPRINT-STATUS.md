@@ -5925,6 +5925,12 @@ Sprint 44-C, cartes et réutilisation :
   palmarès lu par `scripts/wikidata-palmares.js --femmes`, fichier sans
   recul ; aucun débordement à 375 px, axe 0 ; contrôle e2e ; tests sans
   réseau.
+  Relecture adverse (un passage) : palmarès relu dans Wikidata, identique ;
+  échappement, 375 px et axe sans défaut. Corrigé : les éditions Femmes
+  prenaient la moitié des six places du groupe Éditions ; Niewiadoma
+  écrite de deux façons dans l'édition 2026 ; ancre `#edition-…` perdue
+  au rechargement ; tests renforcés. Limite : vainqueures d'étape lues
+  dans Wikipédia, non recoupées ; aucun lecteur d'écran réel essayé.
 
 - [ ] 44.21 Dire qu'un tracé reconstitué arrive au mauvais endroit (issue
   #977, trouvé le 27/12 en vérifiant #700 sur le site public). Critères
@@ -5935,11 +5941,22 @@ Sprint 44-C, cartes et réutilisation :
   créée à la main ni pour une position douteuse ; même jour, deux
   étapes : la bonne ; nombre d'étapes signalées sur le site mesuré ;
   tests sans réseau.
+  Mesuré sur le site publié : 153 étapes. Relecture adverse : 2 faux avis
+  sur 155 (1903, départ et arrivée curés hors de Paris) corrigés. Limite :
+  30 étapes sur 2 423 ne sont pas appariées (date décalée d'un jour,
+  demi-étapes en circuit le même jour) et ne sont donc pas contrôlées.
 - [ ] 44.22 Générer depuis les positions vérifiées (issue #977). Critères
   (déclarés le 27/12) : au départ et à l'arrivée, `generateStage` prend la
-  position vérifiée avant tout géocodage ; la reprise du catalogue
-  complet remet en génération les seules étapes signalées par 44.21 ;
-  la relance du catalogue complet reste manuelle.
+  position vérifiée avant tout géocodage, si le point porte le nom de la
+  ville ; `scripts/reprendre-mal-placees.js` regénère les seules étapes
+  signalées par 44.21, en local ou par le workflow du site (`reprise`,
+  manuel) ; une étape qui échoue garde son ancien tracé.
+  Relecture adverse (un passage) : la première version déplaçait un
+  départ curé (Montgeron, 1903/1 ; col de Portet, 2021/17) ou changé dans
+  l'éditeur, et sa reprise, branchée sur l'import complet, ne reprenait
+  jamais rien. Corrigé : nom comparé, script à part. Essai sur les vrais
+  services le 27/12 : 1990 Mont Saint-Michel, 1972 Orcières-Merlette et
+  1994 Hautacam arrivent au bon endroit (Hautacam : D+ 1 141 → 2 434 m).
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).

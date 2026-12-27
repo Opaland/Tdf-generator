@@ -19,6 +19,13 @@ on:
           manuel uniquement, jamais sur un push automatique.
         type: boolean
         default: false
+      reprise:
+        description: >-
+          Regénérer seulement les étapes dont le tracé part ou arrive au
+          mauvais endroit (~150 étapes, issue #977), à partir du catalogue
+          complet en cache. Échoue sans ce catalogue.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -33,7 +40,7 @@ permissions:
 # redéclenché deux fois (comportement voulu), mais un push ordinaire vers la
 # petite démo ne l'interrompt plus.
 concurrency:
-  group: pages-${{ github.event_name == 'workflow_dispatch' && inputs.full && 'full-v6' || 'demo' }}
+  group: pages-${{ github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise) && 'full-v6' || 'demo' }}
   cancel-in-progress: true
 
 jobs:
@@ -207,10 +214,10 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: data
-          key: etapeforge-data-${{ github.event_name == 'workflow_dispatch' && inputs.full && 'full-v6' || 'demo' }}-${{ github.run_id }}
+          key: etapeforge-data-${{ github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise) && 'full-v6' || 'demo' }}-${{ github.run_id }}
           restore-keys: |
             etapeforge-data-full-v6-
-            etapeforge-data-${{ github.event_name == 'workflow_dispatch' && inputs.full && 'full-v6' || 'demo' }}-
+            etapeforge-data-${{ github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise) && 'full-v6' || 'demo' }}-
       # Trouvaille de relecture adverse sur le correctif ci-dessus : le
       # préfixe de clé seul ("full-v6") ne dit rien de la COMPLÉTUDE du
       # cache restauré — un run "full" annulé ou en timeout sauvegarde quand
@@ -249,7 +256,7 @@ jobs:
       # est 'done') publierait un mélange catalogue-partiel + petite démo —
       # ni l'un ni l'autre, jamais ce que documente ce fichier.
       - name: Générer la démo avec les APIs réelles (routes et altimétrie vraies)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.full) && !(startsWith(steps.restore_data_cache.outputs.cache-matched-key, 'etapeforge-data-full-v6-') && steps.full_complete.outputs.complete == 'true') }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise)) && !(startsWith(steps.restore_data_cache.outputs.cache-matched-key, 'etapeforge-data-full-v6-') && steps.full_complete.outputs.complete == 'true') }}
         env:
           WIPE_PARTIAL_FULL_CACHE: ${{ startsWith(steps.restore_data_cache.outputs.cache-matched-key, 'etapeforge-data-full-v6-') && steps.full_complete.outputs.complete != 'true' }}
         run: |
@@ -286,6 +293,20 @@ jobs:
       # troisième run "full". Mitigation actuelle : purement opérationnelle
       # (surveiller un run "full" jusqu'à son terme avant d'en redéclencher
       # un autre), pas un garde-fou dans ce fichier.
+      # Reprise (issue #977) : jamais sans catalogue complet, qui serait sinon
+      # remplacé par une base vide ; le cache n'est sauvegardé qu'en cas de
+      # succès (une étape interrompue y perdrait ses points).
+      - name: Reprendre les étapes au départ ou à l'arrivée mal placé (déclenchement manuel)
+        id: reprise
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reprise && !inputs.full }}
+        env:
+          COMPLET: ${{ steps.full_complete.outputs.complete }}
+        run: |
+          if [ "$COMPLET" != "true" ]; then
+            echo "::error::Catalogue complet absent du cache : lancer d'abord un run « full »."
+            exit 1
+          fi
+          node scripts/reprendre-mal-placees.js
       - name: Importer et générer le catalogue complet (113 éditions, ~2-3h, déclenchement manuel)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
         run: node scripts/import-all-and-generate.js
@@ -296,11 +317,11 @@ jobs:
       # et une telle duplication gonflerait le cache du dépôt (10 Go
       # partagés, limite documentée GitHub) sans aucun bénéfice.
       - name: Sauvegarder le cache de données (même en cas d'échec/timeout, pour reprendre au prochain run)
-        if: ${{ always() && (github.event_name == 'workflow_dispatch' && inputs.full || !(startsWith(steps.restore_data_cache.outputs.cache-matched-key, 'etapeforge-data-full-v6-') && steps.full_complete.outputs.complete == 'true')) }}
+        if: ${{ always() && (github.event_name == 'workflow_dispatch' && inputs.full || steps.reprise.outcome == 'success' || !inputs.reprise && !(startsWith(steps.restore_data_cache.outputs.cache-matched-key, 'etapeforge-data-full-v6-') && steps.full_complete.outputs.complete == 'true')) }}
         uses: actions/cache/save@v6
         with:
           path: data
-          key: etapeforge-data-${{ github.event_name == 'workflow_dispatch' && inputs.full && 'full-v6' || 'demo' }}-${{ github.run_id }}
+          key: etapeforge-data-${{ github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise) && 'full-v6' || 'demo' }}-${{ github.run_id }}
       - name: Construire la démo statique
         run: npm run build:site
       # Taille du site généré, en clair dans les logs : GitHub Pages refuse

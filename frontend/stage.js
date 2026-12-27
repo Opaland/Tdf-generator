@@ -231,7 +231,7 @@ function extremitesHtml(liste) {
   const l = (Array.isArray(liste) ? liste : []).filter((x) => x && typeof x.lieu === 'string' && Number.isFinite(x.km) && (x.role === 'départ' || x.role === 'arrivée'));
   if (!l.length) return '';
   const ou = l.map((x) => `${x.role === 'départ' ? 'part' : 'finit'} à ${EF.esc(EF.dec(x.km, 0))} km de <b>${EF.esc(x.lieu)}</b>`).join(' et ');
-  return `<div class="note" id="st-extremites" role="note"><b>Tracé à refaire.</b> Il ${ou}. La carte, le profil et les côtes ne sont pas ceux de l'étape courue. ` +
+  return `<div class="note" id="st-extremites" role="note"><b>Tracé à refaire.</b> Il ${ou}. La carte, le profil et les côtes ne sont pas fiables pour cette étape. ` +
     'Écart mesuré avec nos positions vérifiées des villes-étapes.</div>';
 }
 

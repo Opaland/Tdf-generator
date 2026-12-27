@@ -29,7 +29,11 @@ const TOUTES = {
   ] },
   '2023-femmes': { stages: [{ date: '2023-07-29', start: p('Lannemezan', 43.12, 0.38), finish: p('Col du Tourmalet', 42.908, 0.145) }] },
 };
-const e = (annee, date, nom, categorie) => ({ annee, date, nom, categorie });
+// Points au nom des deux villes, sauf mention contraire.
+const e = (annee, date, nom, categorie) => {
+  const [depart, arrivee] = nom.replace(/^.* : /, '').split(' → ');
+  return { annee, date, nom, categorie, depart, arrivee };
+};
 
 test('arrivée à des centaines de km : signalée ; bonne à 10 km près : rien', () => {
   const q = e(1990, '1990-07-04', 'Étape 4 : Nantes → Mont Saint-Michel');
@@ -64,6 +68,7 @@ test('loadStageFull : signalée pour l’édition importée, jamais pour une éd
   const cree = (custom) => {
     const ed = db.prepare('INSERT INTO editions (year, name, is_custom) VALUES (1994, ?, ?)').run(`E${custom}`, custom).lastInsertRowid;
     const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 11, 'Étape 11 : Cahors → Hautacam', '1994-07-13', 'done')").run(ed).lastInsertRowid;
+    db.prepare("INSERT INTO waypoints (stage_id, idx, label, kind) VALUES (?, 0, 'Cahors', 'start'), (?, 1, 'Hautacam', 'finish')").run(id, id);
     const ins = db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m) VALUES (?, ?, ?, ?, ?, 100, 100)');
     ins.run(id, 0, 0, 44.446837, 1.434703);
     ins.run(id, 1, 264800, 43.256143, 0.098707);
@@ -111,29 +116,76 @@ test('generateStage : une position déjà posée reste ; une édition à la main
   for (const w of pointsDe(main)) assert.notStrictEqual(JSON.parse(w.geocode).source, X.SOURCE);
 });
 
-test('reprise : seules les étapes mal placées par géocodage, une seule fois, positions curées gardées', () => {
+test('un point qui ne porte pas le nom de la ville n’est ni déplacé ni signalé', async () => {
+  // Curation : départ réel ailleurs (Montgeron, 1903) ; éditeur : point changé.
+  const q = { ...e(1994, '1994-07-13', 'Étape 11 : Cahors → Hautacam'), depart: 'Toulouse' };
+  assert.deepStrictEqual(X.extremitesMalPlacees(q, { lat: 43.6, lon: 1.44 }, VRAI.arrivee), []);
+  const id = etapeEnBase(0, [{ label: 'Toulouse', kind: 'start' }, { label: 'Hautacam', kind: 'finish' }]);
+  await generateStage(id);
+  assert.notStrictEqual(JSON.parse(pointsDe(id)[0].geocode).source, X.SOURCE);
+  assert.strictEqual(JSON.parse(pointsDe(id)[1].geocode).source, X.SOURCE);
+  assert.ok(X.memeLieu('Nancy, France', 'Nancy') && X.memeLieu('Paris: Eiffel Tower', 'Paris') && !X.memeLieu('Paris', 'Montgeron') && !X.memeLieu('', ''));
+});
+
+test('arrivée au col : position vérifiée, altitude gardée', async () => {
+  const id = etapeEnBase(0, [{ label: 'Cahors', kind: 'start' }, { label: 'Hautacam', kind: 'col' }]);
+  await generateStage(id);
+  const w = pointsDe(id)[1];
+  assert.strictEqual(JSON.parse(w.geocode).source, X.SOURCE);
+  assert.deepStrictEqual(loadStageFull(id).extremites, []);
+});
+
+const faite = (points, fin, custom = 0) => {
   const db = getDb();
-  const faite = (points, fin) => {
-    const id = etapeEnBase(0, points);
-    const ins = db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m) VALUES (?, ?, ?, ?, ?, 1, 1)');
-    ins.run(id, 0, 0, VRAI.depart.lat, VRAI.depart.lon);
-    ins.run(id, 1, 9, fin.lat, fin.lon);
-    db.prepare("UPDATE stages SET state = 'done' WHERE id = ?").run(id);
-    return id;
+  const id = etapeEnBase(custom, points);
+  const ins = db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m) VALUES (?, ?, ?, ?, ?, 1, 1)');
+  ins.run(id, 0, 0, VRAI.depart.lat, VRAI.depart.lon);
+  ins.run(id, 1, 9, fin.lat, fin.lon);
+  db.prepare("UPDATE stages SET state = 'done' WHERE id = ?").run(id);
+  return id;
+};
+const TARBES = { lat: 43.256, lon: 0.0987 };
+const g = (source, ele) => ({ lat: 1, lon: 1, source, ele });
+const DEPART = { label: 'Cahors', lat: 44.45, lon: 1.44, geocode: g('geopf') };
+
+test('à reprendre : les seules étapes mal placées par le géocodeur', () => {
+  const mal = faite([DEPART, { label: 'Hautacam', ...TARBES, geocode: g('geopf') }], TARBES);
+  const non = {
+    bonne: faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], VRAI.arrivee),
+    'à 9 km': faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], { lat: VRAI.arrivee.lat + 0.08, lon: VRAI.arrivee.lon }),
+    curee: faite([DEPART, { label: 'Hautacam', ...TARBES }], TARBES),
+    'déjà reprise': faite([DEPART, { label: 'Hautacam', ...TARBES, geocode: g(X.SOURCE) }], TARBES),
+    'édition à la main': faite([DEPART, { label: 'Hautacam', ...TARBES, geocode: g('geopf') }], TARBES, 1),
   };
-  const tarbes = { lat: 43.256, lon: 0.0987 };
-  const g = (source, ele) => ({ lat: 1, lon: 1, source, ele });
-  const depart = { label: 'Cahors', lat: 44.45, lon: 1.44, geocode: g('geopf') };
-  const mal = faite([depart, { label: 'Curé', lat: 43.5, lon: 0.5 }, { label: 'Col', lat: 43.4, lon: 0.4, geocode: g('nominatim', 900), alt: 900 }, { label: 'Hautacam', ...tarbes, geocode: g('geopf'), alt: 1520 }], tarbes);
-  const bonne = faite([depart, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], VRAI.arrivee);
-  const curee = faite([depart, { label: 'Hautacam', ...tarbes }], tarbes);
-  const dejaReprise = faite([depart, { label: 'Hautacam', ...tarbes, geocode: g(X.SOURCE) }], tarbes);
-  const r = X.reprendreMalPlacees(db);
-  assert.ok(r.includes(mal), 'reprise');
-  for (const [nom, id] of Object.entries({ bonne, curee, dejaReprise })) assert.ok(!r.includes(id), nom);
-  const p = pointsDe(mal);
-  assert.deepStrictEqual(p.map((w) => [w.lat, w.geocode]), [[null, null], [43.5, null], [null, null], [null, null]]);
-  assert.deepStrictEqual(p.map((w) => w.altitude_hint_m), [null, null, null, 1520], 'altitude du mauvais géocodage oubliée, celle de l’import gardée');
-  assert.strictEqual(db.prepare('SELECT state FROM stages WHERE id = ?').get(mal).state, 'draft');
-  assert.deepStrictEqual(X.reprendreMalPlacees(db), [], 'une seconde relance ne reprend rien');
+  const presque = faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], { lat: VRAI.arrivee.lat + 0.12, lon: VRAI.arrivee.lon });
+  const ids = X.etapesAReprendre(getDb()).map((s) => s.id);
+  assert.ok(ids.includes(mal) && ids.includes(presque), 'à 33 km et à 13 km');
+  for (const [nom, id] of Object.entries(non)) assert.ok(!ids.includes(id), nom);
+  getDb().prepare("UPDATE stages SET state = 'draft'").run();
+});
+
+test('script de reprise : regénérée au bon endroit, points curés gardés ; un échec rend l’ancien tracé', async () => {
+  const { reprendreTout } = require('../scripts/reprendre-mal-placees');
+  const db = getDb();
+  const points = [DEPART, { label: 'Curé', lat: 43.5, lon: 0.5 }, { label: 'Lourdes', lat: 43.4, lon: 0.4, geocode: g('nominatim', 900), alt: 900 }, { label: 'Hautacam', ...TARBES, geocode: g('geopf'), alt: 1520 }];
+  const id = faite(points, TARBES);
+  const avant = pointsDe(id);
+  let vus = null;
+  const echec = await reprendreTout(db, { log: () => {}, generer: async (n) => { vus = pointsDe(n); db.prepare("UPDATE stages SET state = 'error', error = 'x' WHERE id = ?").run(n); throw new Error('panne'); } });
+  assert.deepStrictEqual([echec.reprises, echec.echecs, echec.restent], [0, [id], 1]);
+  assert.deepStrictEqual(vus.map((w) => [w.lat, w.altitude_hint_m]), [[null, null], [43.5, null], [null, null], [null, 1520]], 'altitude du mauvais géocodage oubliée, celle de l’import gardée');
+  assert.deepStrictEqual(pointsDe(id), avant);
+  assert.deepStrictEqual(db.prepare('SELECT state, error FROM stages WHERE id = ?').get(id), { state: 'done', error: null });
+  const ok = await reprendreTout(db, { log: () => {} });
+  assert.deepStrictEqual(ok, { reprises: 1, restent: 0, echecs: [] });
+  assert.strictEqual(pointsDe(id)[3].lat, VRAI.arrivee.lat);
+  assert.strictEqual(pointsDe(id)[1].lat, 43.5);
+  assert.deepStrictEqual(loadStageFull(id).extremites, []);
+});
+
+test('workflow : reprise manuelle, refusée sans catalogue complet, cache sauvé seulement en cas de succès', () => {
+  const y = require('fs').readFileSync(path.join(__dirname, '../.github/workflows/pages.yml'), 'utf8');
+  assert.match(y, /if \[ "\$COMPLET" != "true" \]; then[\s\S]*?exit 1[\s\S]*?node scripts\/reprendre-mal-placees\.js/);
+  assert.match(y, /steps\.reprise\.outcome == 'success' \|\| !inputs\.reprise && !\(/);
+  assert.strictEqual(y.split("(inputs.full || inputs.reprise) && 'full-v6'").length - 1, 4, 'groupe et clés de cache');
 });

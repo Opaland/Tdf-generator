@@ -102,6 +102,8 @@ function maskStage(full, zones) {
     climbs,
     pain: climbs.length === (full.climbs || []).length ? full.pain : null,
     descents: (full.descents || []).filter(byKm('start_km', 'end_km')),
+    // Une distance à une ville connue aiderait à retrouver un bout masqué.
+    extremites: [],
     fauxPlats: (full.fauxPlats || []).filter(byKm('fromKm', 'toKm')),
     kmAnalysis: (full.kmAnalysis || []).filter((r) => !touches((Number(r.km) - 1) * 1000, Number(r.km) * 1000)),
     track: {

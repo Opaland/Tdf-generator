@@ -16,8 +16,8 @@ const { isOffline } = require('./http');
 const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
 const { summarizeSurfaces } = require('./surface');
-const { inLatLonBounds } = require('./geo');
-const { extremitesMalPlacees, positionsVerifiees, SOURCE: SOURCE_VERIFIEE } = require('./extremites');
+const { inLatLonBounds, haversine } = require('./geo');
+const { extremitesMalPlacees, positionsVerifiees, decrire, SOURCE: SOURCE_VERIFIEE, SEUIL_KM } = require('./extremites');
 
 /**
  * Options de géocodage pour un waypoint : `near` (biais de proximité, point
@@ -131,6 +131,22 @@ function setProgress(stageId, progress) {
  * @param onProgress callback optionnel {step, detail, percent}
  * @returns l'étape complète (voir loadStageFull)
  */
+/**
+ * Point posé à sa position vérifiée. Un col garde l'altitude du géocodeur,
+ * et son sommet, quand celui-ci a trouvé le même col (à SEUIL_KM près) ; un
+ * géocodeur qui se trompe ou ne répond pas ne change rien.
+ */
+async function poserVerifiee(connue, libelle, kind, opts) {
+  const ici = { lat: connue.lat, lon: connue.lon, label: connue.lieu, source: SOURCE_VERIFIEE, query: libelle };
+  if (kind !== 'col') return ici;
+  try {
+    const col = await geocodeCol(libelle, { ...opts, near: { lat: connue.lat, lon: connue.lon } });
+    return haversine(connue, col) / 1000 <= SEUIL_KM ? { ...col, source: SOURCE_VERIFIEE } : ici;
+  } catch {
+    return ici;
+  }
+}
+
 async function generateStage(stageId, { onProgress } = {}) {
   const db = getDb();
   const stage = db.prepare('SELECT * FROM stages WHERE id = ?').get(stageId);
@@ -152,7 +168,7 @@ async function generateStage(stageId, { onProgress } = {}) {
     // (issue #977). Une position déjà posée (curation, éditeur) reste.
     const edition = stage.edition_id ? db.prepare('SELECT year, category, is_custom FROM editions WHERE id = ?').get(stage.edition_id) : null;
     const verifiees = edition && !edition.is_custom
-      ? positionsVerifiees({ annee: edition.year, categorie: edition.category, date: stage.date, nom: stage.name })
+      ? positionsVerifiees(decrire(edition, stage, waypoints))
       : { depart: null, arrivee: null };
     let prevPos = null; // biais de proximité : chaque waypoint est cherché près du précédent
     for (let i = 0; i < waypoints.length; i++) {
@@ -164,7 +180,7 @@ async function generateStage(stageId, { onProgress } = {}) {
       if (wp.lat == null || wp.lon == null) {
         const opts = geocodeOptsFor(wp, prevPos);
         const connue = i === 0 ? verifiees.depart : i === waypoints.length - 1 ? verifiees.arrivee : null;
-        const res = connue ? { lat: connue.lat, lon: connue.lon, label: connue.lieu, source: SOURCE_VERIFIEE, query: wp.label } : kind === 'col' ? await geocodeCol(wp.label, opts) : await geocode(wp.label, opts);
+        const res = connue ? await poserVerifiee(connue, wp.label, kind, opts) : kind === 'col' ? await geocodeCol(wp.label, opts) : await geocode(wp.label, opts);
         // Le géocodeur sait parfois qu'un lieu est un sommet (ex. « Hautacam ») :
         // on le traite alors comme un col, même en position d'arrivée.
         if (res.kind === 'peak' && kind !== 'start') kind = 'col';
@@ -412,7 +428,7 @@ function loadStageFull(stageId) {
   // Départ ou arrivée loin de sa position vérifiée (issue #977) : dit sur la
   // fiche. Éditions du Tour seulement ; dérivé à la lecture, pas persisté.
   const extremites = edition && !edition.is_custom && samples.length
-    ? extremitesMalPlacees({ annee: edition.year, categorie: edition.category, date: stage.date, nom: stage.name }, samples[0], samples[samples.length - 1])
+    ? extremitesMalPlacees(decrire(edition, stage, waypoints), samples[0], samples[samples.length - 1])
     : [];
   const pain = painIndex({ totalAscentM: stage.total_ascent_m, climbs, mountainStreak });
   return {
