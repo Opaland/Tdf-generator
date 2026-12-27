@@ -7022,7 +7022,7 @@ n'exécute pas ces scripts.
   lien « Voir l'étape N » à côté de la liste, au nom de l'étape choisie, y
   mène et y place le focus ; pas de défilement automatique ; atteignable au
   clavier ; rien ne déborde à 390 px.
-- [ ] 50.17 Aucun lien interne mort sur le site construit (issue #1008). 421
+- [x] 50.17 (PR #1009) Aucun lien interne mort sur le site construit (issue #1008). 421
   liens de coureurs étaient morts en ligne sans qu'un test le voie.
   Critères : la suite échoue sur un fichier absent, une ancre absente ou une
   adresse hors du site ; redirections et sitemap compris ; plus
