@@ -148,10 +148,30 @@ const EFEdition = {
     return index.map((e) => e.year).sort((a, b) => Math.abs(a - y) - Math.abs(b - y) || a - b).slice(0, n);
   },
 
+  /** Vrai pour une année sans Tour : avant 1903 ou pendant les guerres
+   * (mêmes années que NO_TOUR, pipeline/editionPages.js — un test compare). */
+  sansTour(annee) {
+    if (!/^\d{4}$/.test(annee)) return false;
+    const y = Number(annee);
+    return y < 1903 || (y >= 1915 && y <= 1918) || (y >= 1940 && y <= 1946);
+  },
+
+  /** Message d'une étape demandée par l'adresse et absente de l'édition. Texte seul. */
+  etapeAbsenteTexte(demandee, annee, cles, affichee) {
+    const demis = cles.filter((k) => k.slice(0, -1) === demandee && /[a-z]$/.test(k));
+    const constat = demis.length
+      ? `L'étape ${demandee} de ${annee} est transcrite en demi-étapes (${demis.join(', ')})`
+      : `L'étape ${demandee} n'est pas parmi les étapes transcrites de ${annee}`;
+    return `${constat} : la page montre l'étape ${affichee}.`;
+  },
+
   /** Message d'une année demandée mais pas transcrite, avec les plus proches. */
   anneeAbsenteHtml(asked, index) {
     const liens = EFEdition.prochesDe(asked, index).map((y) => `<a href="edition.html?annee=${y}">${y}</a>`).join(', ');
-    return `L'édition ${EF.esc(asked)} n'est pas encore transcrite village par village. Éditions les plus proches : ${liens}. ` +
+    const constat = EFEdition.sansTour(asked)
+      ? `Il n'y a pas eu de Tour de France en ${EF.esc(asked)}.`
+      : `L'édition ${EF.esc(asked)} n'est pas encore transcrite village par village.`;
+    return `${constat} Éditions les plus proches : ${liens}. ` +
       'Toutes les éditions depuis 1903 restent dans les <a href="archives.html">Archives</a>.';
   },
 
@@ -551,6 +571,7 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
       ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
     etapeAffichee = s.key;
+    document.getElementById('etape-absente').style.display = 'none'; // ne vaut que pour l'étape demandée
     const voir = document.getElementById('voir-etape');
     voir.textContent = EFEdition.voirEtapeTexte(s);
     voir.hidden = false;
@@ -795,6 +816,15 @@ if (typeof document !== 'undefined') {
         if (t) boite.innerHTML = EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s);
       }, 150);
     });
-    await loadYear(year, EF.qs('etape'));
+    const etape = EF.qs('etape');
+    await loadYear(year, etape);
+    // Étape inconnue de l'édition : dit, la première s'affichait sans un mot
+    // (story 49.18). Rien si l'année elle-même n'est pas couverte, ni si une
+    // autre édition a été choisie pendant le chargement.
+    if (etape && (couverte || !asked) && page && String(page.year) === year && !page.stages.some((s) => s.key === etape)) {
+      const note = document.getElementById('etape-absente');
+      note.textContent = EFEdition.etapeAbsenteTexte(etape, year, page.stages.map((s) => s.key), document.getElementById('sel-stage').value);
+      note.style.display = '';
+    }
   });
 }

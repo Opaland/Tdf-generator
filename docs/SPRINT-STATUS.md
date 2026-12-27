@@ -6774,6 +6774,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   comprend seule ; « placé : oui » n'est plus répété, tout le reste est dit ;
   une valeur absente garde son intitulé, sans unité ; ni débordement ni chevauchement de
   320 à 640 px, aucun nom coupé en texte à 200 % ; rien ne change au-dessus. Mesuré : 10 824 px (−27 %).
+- [x] 49.18 Adresses inconnues dites (issue #957). Critères : `col.html?id=`
+  inconnu garde son avertissement (le compte de la liste l'écrasait) ;
+  `edition.html?etape=` absente de l'édition le dit au lieu de montrer
+  l'étape 1 sans un mot ; une année sans Tour (avant 1903, guerres) n'est
+  plus dite « pas encore transcrite » ; contrôles e2e sur les trois.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026

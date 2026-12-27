@@ -22,6 +22,17 @@ test('année non couverte : message et éditions les plus proches', () => {
   assert.match(html, /1950 n'est pas encore transcrite/);
   assert.match(html, /href="edition\.html\?annee=1959"/);
   assert.match(E.anneeAbsenteHtml('<b>', idx), /&lt;b&gt;/);
+  // Année sans Tour (story 49.18) : « pas encore transcrite » laissait croire
+  // qu'une édition avait été courue.
+  assert.match(E.anneeAbsenteHtml('1915', idx), /^Il n'y a pas eu de Tour de France en 1915\. Éditions les plus proches/);
+  const { NO_TOUR } = require('../pipeline/editionPages');
+  const sans = [];
+  for (let y = 1903; y <= 2030; y++) if (E.sansTour(String(y))) sans.push(y);
+  assert.deepStrictEqual(sans, NO_TOUR);
+  assert.strictEqual(E.sansTour('1902'), true);
+  assert.strictEqual(E.sansTour('abc'), false);
+  assert.strictEqual(E.etapeAbsenteTexte('99', '2010', ['1', '2'], '1'), "L'étape 99 n'est pas parmi les étapes transcrites de 2010 : la page montre l'étape 1.");
+  assert.strictEqual(E.etapeAbsenteTexte('2', '1963', ['1', '2a', '2b', '12a'], '1'), "L'étape 2 de 1963 est transcrite en demi-étapes (2a, 2b) : la page montre l'étape 1.");
 });
 
 test('fiche introuvable : pas de renvoi à l’éditeur sur le site public', () => {

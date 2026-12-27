@@ -390,9 +390,12 @@ if (typeof document !== 'undefined') {
         document.getElementById('col-sheet').hidden = false;
         showSheet(idx, col);
       } else {
-        status('Ce col n\'est pas dans l\'index des étapes curées.');
         document.getElementById('col-list').hidden = false;
         showList(idx, '');
+        // Après showList, qui écrit son compte au même endroit : posé avant,
+        // l'avertissement n'était jamais lu (story 49.18).
+        const compte = document.getElementById('col-status').textContent;
+        status(`Aucun col à l'adresse « ${id} » : voici la liste. ${compte}`);
       }
     } else {
       document.getElementById('col-list').hidden = false;
