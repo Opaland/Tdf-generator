@@ -529,6 +529,17 @@ function communesParLieu(traversees, idx = null, editions = {}) {
   };
 }
 
+/** « 1951 à 1982, 1986, 2021 à 2026 » : jamais un trou caché. */
+function anneesParIntervalles(annees) {
+  const ys = [...new Set(annees)].sort((a, b) => a - b);
+  const out = [];
+  for (const y of ys) {
+    const d = out[out.length - 1];
+    if (d && d[1] === y - 1) d[1] = y; else out.push([y, y]);
+  }
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a} à ${b}`)).join(', ');
+}
+
 /** Étapes dont la route calculée traverse la commune et que le tableau des
  * passages imprimés ne donne pas (story 50.15) ; tronçons incertains à part. */
 function routeCalculeeHtml(commune, traversees, passages, noms) {
@@ -545,7 +556,7 @@ function routeCalculeeHtml(commune, traversees, passages, noms) {
   const imprime = (e) => (nonPlacees.has(e) ? ' <span class="meta-line">(imprimé sur le profil, position non établie)</span>' : '');
   const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, étape ${k}`)}${imprime(e)}`).join(' · ');
   return `<h2>${surs.length ? 'Aussi traversé' : 'Peut-être aussi traversé'}, d'après la route calculée</h2>
-<p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length}, de ${Math.min(...ys)} à ${Math.max(...ys)}.</p>
+<p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length} (${anneesParIntervalles(ys)}).</p>
 ${surs.length ? `<p>${surs.length} étape${surs.length > 1 ? 's' : ''} dont la route passe dans la commune (${esc(ligne[1])}) :</p>
 <ul>
 ${surs.map((e) => `<li>${lien(e, (y, k) => `${y}, étape ${k}`)}${noms[e] ? ` <span class="meta-line">${esc(noms[e])}</span>` : ''}${imprime(e)}</li>`).join('\n')}

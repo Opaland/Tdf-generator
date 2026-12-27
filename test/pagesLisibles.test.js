@@ -607,7 +607,7 @@ test('route calculée : les étapes que le profil n\'imprime pas, dites reconsti
   assert.match(bloc, /href="edition-1971\.html#etape-3">1971, étape 3</);
   assert.doesNotMatch(bloc, /1962, étape 11|1970, étape 2/, 'déjà au tableau, ou imprimée sous un autre libellé');
   assert.match(bloc, /Peut-être aussi, par un tronçon incertain : <a href="edition-1972\.html#etape-4b">/);
-  assert.match(bloc, /une reconstitution, pas une preuve\..* Étapes tracées à ce jour : 4, de 1962 à 1972/);
+  assert.match(bloc, /une reconstitution, pas une preuve\..* Étapes tracées à ce jour : 4 \(1962, 1970 à 1972\)\./);
   // Imprimé mais jamais placé : l'index l'écarte, la page le dit.
   const towns = [{ label: 'Pau', kind: 'ville', lat: null, lon: null }];
   const h2 = page(communesParLieu(traversees, idx, { 1971: { stages: { 3: { towns } } }, 1972: { stages: { '4b': { towns: [{ ...towns[0], kind: 'col' }] } } } })({ place }));
