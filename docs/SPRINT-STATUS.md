@@ -6544,8 +6544,13 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   (versant le plus dur tracé : longueur, pente moyenne), classement par
   dureté (dénivelé² ÷ longueur), longueur ou pente ; un classement par
   montée ne montre que les cols qui en ont une et la page le dit.
-- [ ] 49.4 Suites, à déclarer une à une : tracés dans les données ouvertes (ODbL) ;
-  lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
+- [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
+  plus près de la route : fait autrement et mieux, par commune (49.8).
+  Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
+  (`pipeline/donneesOuvertes.js`, `NOTICE.md`) exclut tout ce qui dérive des
+  itinéraires transcrits, tracés compris ; `communes_traversees.json` rejoint
+  la liste des sources exclues. Lien entre fiche reconstituée et itinéraire
+  transcrit (#698) : livré par la PR #958.
 
 ## Epic 50 — Le site lisible sans JavaScript et trouvable (26/12/2026)
 
