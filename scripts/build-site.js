@@ -601,7 +601,7 @@ function main() {
   // Poids du site (issue #998) : dit à chaque construction ; `::warning::`
   // remonte dans le résumé du workflow.
   const octets = fs.readdirSync(DIST, { recursive: true, withFileTypes: true })
-    .reduce((t, f) => t + (f.isFile() ? fs.statSync(path.join(f.parentPath, f.name)).size : 0), 0);
+    .reduce((t, f) => t + (f.isFile() ? fs.statSync(path.join(f.parentPath || f.path, f.name)).size : 0), 0);
   const alerte = alertePoids(octets);
   if (alerte) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : '⚠ '}${alerte}`);
   console.log(`✔ poids : ${(octets / 1e6).toFixed(0)} Mo`);

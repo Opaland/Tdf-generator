@@ -6729,7 +6729,7 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   fort dénivelé, liées à leur étape ; les éditions couvertes sont nommées,
   les autres dites absentes ; écartées, les étapes dont la route s'éloigne
   de plus de 10 % des km imprimés ; « plus de » pour un minimum.
-- [ ] 49.15 Le site publié reste loin de la limite de GitHub Pages (issue
+- [x] 49.15 (PR #1001) Le site publié reste loin de la limite de GitHub Pages (issue
   #998). 868 Mo publiés pour 1 Go permis, dont 462 Mo de fiches d'étape.
   Critères : échantillons des fiches écrits en lignes, clés une fois,
   dépliés par `EF.staticApi` sans que les pages le voient ; coordonnées à
