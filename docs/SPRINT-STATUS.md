@@ -6379,6 +6379,18 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   mais modeste : le reste de l'écart ne vient pas du profil de routage
   (lieux non placés enjambés, km imprimés mesurés à l'échelle) — c'est
   pourquoi l'écart est affiché sur chaque carte.
+- [x] 49.6 Ne pas tracer ce que la transcription ne dit pas (issue #957).
+  Constat du 27/12 : 1951/24, 1952/23 et 1953/22 échouaient à chaque passe ;
+  ce n'est pas la charge de BRouter seule, ces étapes ne sont transcrites
+  que par leurs deux bouts (Dijon → Paris 267 km à vol d'oiseau, Vichy →
+  Paris 315 km, Montluçon → Paris 279 km). Mesure
+  sur 1 646 étapes : 13 laissent plus de 100 km sans lieu placé (104 km et
+  plus), la suivante est à 75 km. Critères : ces étapes, et celles dont
+  tous les lieux sont au même point, ne sont ni demandées au routeur ni
+  publiées, le journal dit pourquoi, la page garde ses lignes droites ;
+  dès 40 km sans lieu placé, la légende le dit ; un refus de BRouter par
+  surcharge coupe la demande en deux, et un tronçon seul refusé ainsi
+  reste une panne à retenter, jamais une route en voiture ; tests.
 - [ ] 49.4 Suites, à déclarer une à une : fiche de col avec son profil
   réel tiré des tracés ; « passé chez moi » au plus près de la route et
   non du centre des communes ; tracés dans les données ouvertes (ODbL) ;

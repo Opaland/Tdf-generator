@@ -104,6 +104,11 @@ test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains 
   assert.match(la, /2 tronçons suivent la route des voitures, hors autoroute et voie express/);
   assert.match(la, /1 tronçon incertain sur 3/);
   assert.deepStrictEqual(EFTrace.morceaux({ ...t, etats: '8c0' }, s.points).map((x) => x.sur), [true, false, true]);
+  // Long trajet sans lieu placé (dès 40 km) : dit ; ici les trois font ~11 km.
+  assert.doesNotMatch(l, /plus long trajet/);
+  assert.doesNotMatch(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 20, 59.9, 80] }, s), /plus long trajet/);
+  assert.match(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 20, 60, 80] }, s), /placé fait 40 km/);
+  assert.match(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 11, 62.4, 80] }, s), /Le plus long trajet sans lieu placé fait 51 km/);
   // Circuit final : dit, et la fin manquante ne l'est pas deux fois.
   const lc = EFTrace.legendeTexte({ ...t, circuit: true }, { ...s, circuit_km: 25 });
   assert.match(lc, /circuit final \(à partir du km 25\) n'est pas tracé/);

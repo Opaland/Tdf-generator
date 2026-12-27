@@ -177,9 +177,12 @@ const EFTrace = {
     const ecart = Number.isFinite(imprime) && imprime > 0
       ? `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre ces lieux (${EFTrace.pourcent(t.km / imprime - 1)})`
       : '';
+    // Un long trou entre deux lieux : la route y est le seul choix du routeur.
+    const trou = Math.max(...t.lieux_km.slice(1).map((km, k) => km - t.lieux_km[k]));
+    const vide = trou >= 40 ? ` Le plus long trajet sans lieu placé fait ${EF.dec(Math.round(trou))} km : la route y est le seul choix du calcul.` : '';
     const auto = b.auto ? ` ${n(b.auto, 'tronçon suit', 'tronçons suivent')} la route des voitures, hors autoroute et voie express : elle est plus proche du km imprimé que celle des vélos.` : '';
     return `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui${ecart}, calculé entre les lieux placés du profil ` +
-      `(BRouter, © les contributeurs d'OpenStreetMap). Ce n'est pas le tracé officiel de l'époque.${incertain}${auto}${saute}${bouts}${circuit}`;
+      `(BRouter, © les contributeurs d'OpenStreetMap). Ce n'est pas le tracé officiel de l'époque.${incertain}${vide}${auto}${saute}${bouts}${circuit}`;
   },
 
   /**
