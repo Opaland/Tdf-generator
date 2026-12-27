@@ -210,3 +210,30 @@ test('#917 page : l’édition avant la curation, écart toujours dans le tablea
   assert.match(tete, /Écart/, 'règle 12 : l’écart reste visible sans rien déplier');
   assert.match(html, /Ce n'est pas le\s+tracé de la route/);
 });
+
+test('titre d’une édition : surtitre et millésime, texte du h1 inchangé (issue #707)', () => {
+  const h = E.titreHtml(1975);
+  assert.strictEqual(h, '<span class="surtitre">Tour de France</span> <span class="millesime">1975</span>');
+  // Texte lu : « Tour de France 1975 », l'espace entre les deux éléments compris.
+  assert.strictEqual(h.replace(/<[^>]+>/g, ''), 'Tour de France 1975');
+  assert.doesNotMatch(E.titreHtml('<b>'), /<b>/);
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const css = fs.readFileSync(path.join(__dirname, '../frontend/style.css'), 'utf8');
+  // Le millésime domine : au moins 2,5 fois le h2 (1,3 rem) à toute largeur.
+  const mill = /#edition-titre \.millesime \{[^}]*font-size: clamp\(([\d.]+)rem/.exec(css);
+  const h2 = /\nh2 \{ font-size: ([\d.]+)rem/.exec(css);
+  assert.ok(mill && h2 && Number(mill[1]) >= 2.5 * Number(h2[1]), `${mill && mill[1]} / ${h2 && h2[1]}`);
+  assert.match(css, /#edition-titre \.millesime \{[^}]*tabular-nums/);
+  // Surtitre : 4,5:1 au moins sur le fond de page.
+  const jeton = (n) => new RegExp(`\\n  --${n}: (#[0-9a-f]{6});`).exec(css)[1];
+  const lum = (x) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const [a, b] = [lum(jeton('texte2')), lum(jeton('fond'))].sort((x, y) => y - x);
+  assert.match(css, /#edition-titre \.surtitre \{[^}]*color: var\(--texte2\)/);
+  assert.ok((a + 0.05) / (b + 0.05) >= 4.5, `surtitre : ${((a + 0.05) / (b + 0.05)).toFixed(2)}`);
+  // La page pose ce titre par titreHtml, et l'erreur garde un titre simple.
+  const js = fs.readFileSync(path.join(__dirname, '../frontend/edition.js'), 'utf8');
+  assert.match(js, /getElementById\('edition-titre'\)\.innerHTML = EFEdition\.titreHtml\(p\.year\)/);
+  assert.match(js, /getElementById\('edition-titre'\)\.textContent = year \? `Tour de France \$\{year\}`/, 'erreur : titre en texte simple');
+  assert.strictEqual(js.split("getElementById('edition-titre')").length - 1, 2, 'deux écritures du titre, pas plus');
+});
