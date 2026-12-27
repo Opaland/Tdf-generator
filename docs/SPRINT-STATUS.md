@@ -6027,6 +6027,11 @@ Sprint 44-C, cartes et réutilisation :
   les vide ; des points modifiés et non enregistrés sont signalés ;
   remplacer une trace importée se confirme ; la fiche d'une trace ne propose
   plus « Régénérer », qui échouait sans rien dire.
+  Relecture adverse (un passage), corrigé : annuler « + nouveau tour… »
+  détachait l'étape ; une date incomplète effaçait la date ; réimporter une
+  édition effaçait les traces qui y sont rangées ; une trace remplacée
+  gardait sa commune de départ, sans masquage ; la carte du mini-site tombait
+  si une trace était entièrement masquée.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).

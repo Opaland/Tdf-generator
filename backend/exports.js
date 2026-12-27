@@ -841,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const bounds = [];
     let prevEnd = null;
     for (const st of TOUR.stages) {
-      if (!st.track) continue;
+      if (!st.track || !st.track.coords.length) continue; // trace entièrement masquée
       const latlngs = st.track.coords.map(c => [c[1], c[0]]);
       latlngs.forEach(ll => bounds.push(ll));
       if (prevEnd) L.polyline([prevEnd, latlngs[0]], { color:'#888', dashArray:'6 8', weight:2 }).addTo(map);

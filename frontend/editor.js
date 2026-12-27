@@ -415,6 +415,7 @@ function corpsSansRegenerer(form, dateLue) {
 async function enregistrer() {
   const msg = document.getElementById('gen-msg');
   const val = (id) => document.getElementById(id).value;
+  if (document.getElementById('f-date').validity.badInput) { msg.textContent = 'La date est incomplète : complétez-la ou effacez-la.'; return; }
   if (val('f-edition') === '__new__') { msg.textContent = 'Terminez la création du tour, ou choisissez-en un autre.'; return; }
   const pointsIgnores = JSON.stringify(waypoints) !== charge.points;
   const body = corpsSansRegenerer({ name: val('f-name'), date: val('f-date'), stage_type: val('f-type'), status: val('f-status'), edition_id: val('f-edition') }, charge.dateLue);
@@ -425,6 +426,7 @@ async function enregistrer() {
     await EF.api(`/api/stages/${editingId}`, { method: 'PUT', body });
     // Des points encore à régénérer restent à l'écran : ne pas les recharger.
     if (!pointsIgnores) await loadForEdit(editingId);
+    else charge.dateLue = !!body.date;
     loadStages();
     msg.textContent = pointsIgnores
       ? 'Informations enregistrées, tracé gardé. Vos changements de points ne le sont pas : ils demandent de régénérer.'
@@ -526,13 +528,16 @@ document.addEventListener('DOMContentLoaded', async () => {
       o.textContent = name;
       sel.insertBefore(o, optNew);
       sel.value = id;
+      tourPrecedent = String(id);
       newBox.style.display = 'none';
     } catch (err) {
       newMsg.textContent = 'Erreur : ' + err.message;
     }
   }
+  let tourPrecedent = '';
+  sel.addEventListener('focus', () => { if (sel.value !== '__new__') tourPrecedent = sel.value; });
   sel.addEventListener('change', () => {
-    if (sel.value !== '__new__') return;
+    if (sel.value !== '__new__') { tourPrecedent = sel.value; newBox.style.display = 'none'; return; }
     newBox.style.display = '';
     newMsg.textContent = '';
     newName.value = '';
@@ -540,7 +545,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   document.getElementById('new-tour-cancel').addEventListener('click', () => {
     newBox.style.display = 'none';
-    sel.value = '';
+    // Le tour d'avant, pas « aucun » : l'étape en sortait à l'enregistrement.
+    sel.value = tourPrecedent;
   });
   document.getElementById('new-tour-ok').addEventListener('click', createTour);
   newName.addEventListener('keydown', (e) => {

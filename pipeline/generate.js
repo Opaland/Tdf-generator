@@ -268,6 +268,12 @@ async function generateStage(stageId, { onProgress } = {}) {
       geometry: { type: 'LineString', coordinates: routed.points.map((p) => [p.lon, p.lat]) },
     };
     const save = db.transaction(() => {
+      // Le tracé calculé remplace une trace importée : l'étape n'est plus une
+      // sortie. Sa commune de départ, que plus aucune zone de confidentialité
+      // ne masquerait, ses durées et sa fréquence cardiaque partent avec (#985).
+      db.prepare(`UPDATE stages SET source = NULL, city_hint = NULL, region_hint = NULL, country_hint = NULL, gear_id = NULL,
+           elapsed_time_s = NULL, avg_speed_kmh = NULL, max_speed_kmh = NULL, avg_hr_bpm = NULL, max_hr_bpm = NULL
+         WHERE id = ? AND EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = stages.id AND t.router = 'trace')`).run(stageId);
       db.prepare(
         `INSERT OR REPLACE INTO tracks (stage_id, geojson, distance_m, approx_segments, router, surfaces)
          VALUES (?, ?, ?, ?, ?, ?)`

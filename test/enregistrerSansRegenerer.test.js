@@ -53,6 +53,27 @@ test('une trace importée reçoit nom, date, type, statut et tour : le tracé ne
   assert.deepStrictEqual([vide.date, vide.edition_id, vide.status, vide.name], [null, null, '', 'Bastia → Centuri']);
 });
 
+test('une trace rangée dans une édition du Tour survit à son réimport', async () => {
+  const id = await importer();
+  const db = require('../backend/db').getDb();
+  const ed = db.prepare("INSERT INTO editions (year, name, is_custom, category) VALUES (1903, 'Tour de France 1903', 0, 'hommes')").run().lastInsertRowid;
+  assert.strictEqual((await send('PUT', `/api/stages/${id}`, { edition_id: ed })).status, 200);
+  assert.strictEqual((await send('POST', '/api/editions/import', { year: 1903 })).status, 200, 'la trace ne bloque pas le réimport');
+  const apres = await lire(id);
+  assert.deepStrictEqual([apres.stage.state, apres.stage.edition_id, apres.track.router], ['done', null, 'trace']);
+});
+
+test('trace remplacée : l’étape n’est plus une sortie', async () => {
+  const id = await importer();
+  const db = require('../backend/db').getDb();
+  db.prepare("UPDATE stages SET city_hint = 'MonVillage', elapsed_time_s = 3600, avg_hr_bpm = 140 WHERE id = ?").run(id);
+  await send('PUT', `/api/stages/${id}`, { waypoints: [{ label: 'Pau', kind: 'start', lat: 43.3, lon: -0.37 }, { label: 'Tarbes', kind: 'finish', lat: 43.23, lon: 0.07 }] });
+  await require('../pipeline/generate').generateStage(id);
+  const { stage, track } = await lire(id);
+  assert.notStrictEqual(track.router, 'trace');
+  assert.deepStrictEqual([stage.source, stage.city_hint, stage.elapsed_time_s, stage.avg_hr_bpm], [null, null, null, null]);
+});
+
 test('effacer un champ inconnu : refus, sans rien écrire', async () => {
   const id = await importer();
   const nom = (await lire(id)).stage.name;
