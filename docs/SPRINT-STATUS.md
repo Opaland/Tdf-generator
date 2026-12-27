@@ -6178,7 +6178,7 @@ aucun thème sombre.
   aucun débordement à 375 px ; `docs/DESIGN_SYSTEM.md` à jour ; captures
   avant/après.
 
-- [ ] 47.4 Millésime en grand sur la page d'une édition (issue #707, dernier
+- [x] 47.4 (PR #971) Millésime en grand sur la page d'une édition (issue #707, dernier
   critère ouvert). Décision prise au titre du mandat de Cédric du
   26/12/2026, dans la direction « Carnet de route » qu'il a validée
   (47.3). Critères (déclarés le 26/12, avant le code) : sur
