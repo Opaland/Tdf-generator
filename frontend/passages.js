@@ -233,7 +233,7 @@ const EFPassages = {
     const href = `/edition.html?annee=${encodeURIComponent(r.year)}&etape=${encodeURIComponent(r.stage)}`;
     return `<tr><td>${EF.esc(r.label)}${r.kind && r.kind !== 'ville' ? ` <span class="meta-line">(${EF.esc(r.kind)})</span>` : ''}</td>` +
       `<td>${EF.esc(dist)}</td><td>${EF.esc(r.year)}</td>` +
-      `<td><a href="${EF.esc(href)}">Étape ${EF.esc(r.stage)}</a>${r.route ? ` <span class="meta-line">${EF.esc(r.route)}</span>` : ''}</td>` +
+      `<td><a href="${EF.esc(href)}">${EF.esc(EF.etapeNom(r.stage))}</a>${r.route ? ` <span class="meta-line">${EF.esc(r.route)}</span>` : ''}</td>` +
       `<td>${EF.esc(km)}</td></tr>`;
   },
 

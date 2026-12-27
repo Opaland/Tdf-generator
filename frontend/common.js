@@ -267,6 +267,11 @@ const EF = {
    * « 9,300000000000004 »), arrondi (issue #695). Une forme déjà fixée
    * (« 12.0 », toFixed) est gardée telle quelle. Une valeur qui n'est pas un
    * nombre ressort échappée pour le HTML. */
+  /** Nom d'une étape d'après sa clé : « 0 » est le prologue (#1028). */
+  etapeNom(key) {
+    return String(key) === '0' ? 'Prologue' : `Étape ${key}`;
+  },
+
   dec(v, max = 2) {
     if (v == null) return v;
     const s = String(v);

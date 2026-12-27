@@ -7078,7 +7078,10 @@ passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
 - [ ] #1030, #1031, #1033 (XS) — outillage. CA : « distance » ne se tait que si
   la note cite Wikipédia et sa distance en km ; « circuit » seul n'est pas un
   motif ; un run annulé n'annonce pas main en échec. Tests vus rouges.
-- [ ] #1026 à #1029, #1032 (XS) — pages et carnet.
+- [ ] #1026 à #1029, #1032 (XS) — pages et carnet. CA : « Prologue » pour
+  l'étape 0 ; numéros manquants dits ; « partielle » expliquée ; règle du
+  départ douteux décrite avec `etats` ; carnet : sommet à 150 m au moins
+  au-dessus du tracé dit. Tests vus rouges.
 - [ ] #1022 à #1025 (S) — pages sans JavaScript, type d'étape, communes, partage/.
 - [ ] #700, #1021 (M) — côtes impossibles ; reconstitutions très écartées.
 - [ ] #344 (L) — audit applicatif complet.

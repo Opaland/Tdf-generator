@@ -364,7 +364,13 @@ const EFEdition = {
     const v = p.palmares && Array.isArray(p.palmares.lignes) ? p.palmares.lignes.find((l) => l && l.cle === 'vainqueur') : null;
     if (v && v.vacant === true) morceaux.push('victoire finale déclarée vacante');
     else if (v && v.coureur && typeof v.coureur.nom === 'string') morceaux.push(`vainqueur : ${v.coureur.nom}`);
-    return `${morceaux.join(' · ')}.`;
+    // Un numéro qui manque est dit (#1029), jamais pris pour une erreur.
+    const nums = new Set((p.stages || []).map((s) => parseInt(s.key, 10)).filter((k) => k > 0));
+    const manquent = [];
+    for (let k = 1; k < Math.max(0, ...nums); k++) if (!nums.has(k)) manquent.push(k);
+    const absentes = manquent.length
+      ? ` Étape${manquent.length > 1 ? 's' : ''} non transcrite${manquent.length > 1 ? 's' : ''} : ${manquent.join(', ')}.` : '';
+    return `${morceaux.join(' · ')}.${absentes}`;
   },
 
   /** Liens vers les éditions transcrites voisines ; '' sans voisine. */
@@ -447,7 +453,7 @@ if (typeof document !== 'undefined') {
   // choisie dans la liste : setUrl l'écrit) ?
   let anneeDansLAdresse = false;
 
-  const stageLabel = (s) => `Étape ${s.key} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
+  const stageLabel = (s) => `${EF.etapeNom(s.key)} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
   function setUrl(year, key) {
     const u = new URL(location.href);
