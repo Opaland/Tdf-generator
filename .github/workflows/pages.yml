@@ -296,7 +296,7 @@ jobs:
       # Reprise (issue #977) : jamais sans catalogue complet, qui serait sinon
       # remplacé par une base vide ; le cache n'est sauvegardé qu'en cas de
       # succès (une étape interrompue y perdrait ses points).
-      - name: Reprendre les étapes au départ ou à l'arrivée mal placé (déclenchement manuel)
+      - name: Reprendre les étapes mal placées ou au tunnel (déclenchement manuel)
         id: reprise
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.reprise && !inputs.full }}
         env:

@@ -5960,7 +5960,7 @@ Sprint 44-C, cartes et réutilisation :
 
 - [ ] 44.23 Le profil passe dans le tunnel, pas sur la montagne (issue
   #729, point 2 de #700). Constat du 27/12 sur les 1 656 étapes publiées
-  qui ont une côte : 170 traversent un tunnel (Mont-Blanc, Fréjus, Épine,
+  qui ont une côte : 169 traversent un tunnel (Mont-Blanc, Fréjus, Épine,
   Chat, Envalira…) avec l'altitude du terrain au-dessus, d'où des côtes
   fantômes et un dénivelé gonflé. Critères (déclarés le 27/12, avant le
   code) : un passage que la pente rend impossible à une route (plus de
@@ -5968,6 +5968,13 @@ Sprint 44-C, cartes et réutilisation :
   joint les deux, 15 km au plus) suit cette ligne ; il est dit dans les
   contrôles de l'étape ; aucun vrai col modifié sur les profils publiés ;
   la reprise de 44.22 regénère aussi ces étapes ; tests sans réseau.
+  Relecture adverse (un passage) : la première version rabotait les cols
+  dont le routeur prend le tunnel (Envalira 2016 : 2 426 → 2 103 m,
+  Puymorens, Galibier). Corrigé : sous huit cols routiers relevés dans OSM,
+  le terrain reste, plafonné à l'altitude du col, et la fiche dit que le
+  tracé prend le tunnel. Limites : le tracé lui-même n'est pas ramené sur
+  le col ; une trace importée sans altitude n'est pas corrigée, sa pente
+  peut être réelle (à pied).
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).

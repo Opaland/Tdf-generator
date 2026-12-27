@@ -8,7 +8,7 @@ const { httpJson, isOffline } = require('./http');
 const { cached } = require('./cache');
 const { looksLikeFrance } = require('./geocode');
 const { resamplePolyline, movingAverageByDistance } = require('./geo');
-const { detecterTunnels, ecarterSentiers, altitudesDansTunnels } = require('./tunnels');
+const { profilTunnels } = require('./tunnels');
 const { simElevations } = require('./simulator');
 
 const GEOPF_BATCH = 150;
@@ -207,10 +207,8 @@ async function buildProfile(trackPoints, { onProgress, surfaceStretches, approxS
   const pts = stepM === 100 ? resampled : resamplePolyline(trackPoints, stepM);
 
   const raw = await sampleElevations(pts, { onProgress });
-  const terrain = pts.map((p, i) => ({ dist: p.dist, ele: raw[i] }));
   // Tunnel : l'altitude de la chaussée, pas celle de la montagne (issue #729).
-  const tunnels = ecarterSentiers(detecterTunnels(terrain), terrain, { surfaceStretches, approxSegments });
-  const eles = altitudesDansTunnels(terrain, tunnels);
+  const { eles, tunnels } = profilTunnels(pts.map((p, i) => ({ dist: p.dist, lat: p.lat, lon: p.lon, ele: raw[i] })), { surfaceStretches, approxSegments });
   const samples = pts.map((p, i) => ({ idx: i, dist: p.dist, lat: p.lat, lon: p.lon, ele: eles[i] }));
   // movingAverageByDistance additionne .ele directement (`sum += s.ele`) —
   // un trou `null` non comblé y serait coercé arithmétiquement en 0 (JS :
@@ -242,7 +240,7 @@ async function buildProfile(trackPoints, { onProgress, surfaceStretches, approxS
     })),
     stepM,
     totalAscentM: Math.round(ascent),
-    tunnels: tunnels.map((t) => ({ fromM: terrain[t.de].dist, toM: terrain[t.a].dist, hauteurM: Math.round(t.hauteurM) })),
+    tunnels,
   };
 }
 

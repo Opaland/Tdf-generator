@@ -62,10 +62,25 @@ test('sentier ou segment interpolé vers un col : pas un tunnel', () => {
   assert.strictEqual(garde({ approxSegments: [{ fromM: 3100, toM: 3500 }] }), 1);
 });
 
+test('tunnel sous un col routier : le col reste, plafonné à son altitude, et la fiche le dit', () => {
+  // Envalira : têtes à 2 115 et 2 092 m, terrain à 2 445 m, col à 2 408 m.
+  const eles = [2100, 2115, 2200, 2290, 2380, 2445, 2380, 2290, 2200, 2092, 2080];
+  const la = (lat, lon) => eles.map((ele, i) => ({ dist: i * 250, ele, lat, lon: lon + i * 0.003 }));
+  const sous = T.profilTunnels(la(42.5445, 1.704), {});
+  assert.deepStrictEqual(sous.tunnels.map((t) => t.col), [{ nom: 'Port d’Envalira', ele: 2408 }]);
+  assert.deepStrictEqual(sous.eles, eles.map((e) => Math.min(e, 2408)));
+  const ailleurs = T.profilTunnels(la(42.7, 1.704), {});
+  assert.strictEqual(ailleurs.tunnels[0].col, null);
+  assert.strictEqual(Math.max(...ailleurs.eles), 2115);
+  const it = runChecks({ stage: {}, distanceM: 1e4, waypointsOnTrack: [], climbs: [], tunnels: sous.tunnels }).items.find((i) => i.id === 'tunnels');
+  assert.strictEqual(it.status, 'warn');
+  assert.match(it.detail, /Port d’Envalira \(2408 m\).*à reprendre/);
+});
+
 test('contrôles de l’étape : tunnel dit avec ses km ; aucun sans donnée', () => {
   const base = { stage: {}, distanceM: 10000, waypointsOnTrack: [], climbs: [] };
   const item = (tunnels) => runChecks({ ...base, tunnels }).items.find((i) => i.id === 'tunnels');
-  assert.match(item([{ fromM: 500, toM: 3000, hauteurM: 700 }]).detail, /^km 0,5–3(,0)? : .*ligne droite/);
+  assert.match(item([{ fromM: 500, toM: 3000, col: null }]).detail, /^km 0,5–3(,0)? : .*ligne droite/);
   assert.strictEqual(item([]).detail, 'aucun repéré');
   assert.strictEqual(item(undefined), undefined);
 });

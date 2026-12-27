@@ -329,10 +329,11 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
     items.push({
       id: 'tunnels',
       label: 'Tunnels',
-      status: 'ok',
+      status: tunnels.some((t) => t.col) ? 'warn' : 'ok',
       detail: tunnels.length
-        ? tunnels.map((t) => `km ${fr1(t.fromM / 1000)}–${fr1(t.toM / 1000)}`).join(', ')
-          + ' : pente impossible pour une route, donc un tunnel ; altitude estimée en ligne droite entre ses deux têtes'
+        ? tunnels.map((t) => `km ${fr1(t.fromM / 1000)}–${fr1(t.toM / 1000)} : ` + (t.col
+          ? `le tracé emprunte le tunnel sous ${t.col.nom} (${t.col.ele} m) ; si la course est passée par le col, le tracé est à reprendre`
+          : 'pente impossible pour une route, donc un tunnel ; altitude estimée en ligne droite entre ses deux têtes')).join(' ; ')
         : 'aucun repéré',
     });
   }
