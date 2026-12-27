@@ -80,7 +80,7 @@ const FICHIERS = [
   {
     nom: 'passages.json', motif: /^passages\.json$/,
     role: 'Index des lieux de passage du Tour (recherche « passé chez moi »).',
-    champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …]], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon.',
+    champs: '`{ years, stages, stage_names: { "année/étape": "départ → arrivée" }, places: [[nom, lat, lon, type, [[année, étape, km, kmImprimé], …], page], …] }` — `years` : éditions indexées ; `stages` : nombre d’étapes indexées ; `kmImprimé` vaut 1 si le km est lu avec certitude sur le profil, 0 sinon ; `page` (absente pour un lieu sans page) : identifiant de sa page à lire, `partage/lieu-<page>.html`.',
     cles: { racine: ['years', 'stages', 'stage_names', 'places'] },
   },
   {
@@ -97,7 +97,7 @@ const FICHIERS = [
   {
     nom: 'recherche.json', motif: /^recherche\.json$/,
     role: 'Index de la recherche unique de l’en-tête : éditions transcrites, étapes, villes-étapes, cols et côtes, coureurs, lieux traversés, tirés des autres fichiers.',
-    champs: '`{ compte: { editions, etapes, villes, cols, coureurs, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms]], …], coureurs: [[id, nom, victoires d’étape, Tours gagnés], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `coureurs` : identifiants de `coureurs.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',
+    champs: '`{ compte: { editions, etapes, villes, cols, coureurs, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms], "année/étape …"], …], coureurs: [[id, nom, victoires d’étape, Tours gagnés], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `coureurs` : identifiants de `coureurs.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',
     cles: { racine: ['compte', 'editions', 'etapes', 'villes', 'cols', 'coureurs', 'lieux'] },
   },
   {
@@ -225,6 +225,8 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
   l.push('');
   l.push(`- [partage/index.html](${url('partage/index.html')}): sommaire de toutes les éditions transcrites et de tous les cols et côtes, en liens`);
   l.push('- partage/edition-<année>.html: une édition entière — étapes, dates, vainqueurs, écart du contrôle, puis chaque étape village par village (km, altitudes imprimés)');
+  l.push(`- [partage/lieux.html](${url('partage/lieux.html')}): sommaire des villes et lieux-dits traversés au moins deux fois, par ordre alphabétique`);
+  l.push('- partage/lieu-<id>.html: « Le Tour de France à <commune> » — chaque passage relevé sur un profil officiel, avec l’étape et le kilomètre');
   l.push('- partage/col-<id>.html: un col ou une côte — passages et arrivées d’étape, édition par édition, liés à l’étape concernée');
   l.push('');
   l.push('## Données (JSON, CSV et GeoJSON, lecture seule)');

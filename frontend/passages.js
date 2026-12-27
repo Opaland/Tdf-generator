@@ -68,9 +68,9 @@ const EFPassages = {
    * plus large que l'écran d'un téléphone). */
   groups(matches, names = {}) {
     return matches.map((m) => {
-      const [label, , , kind, passages] = m.place;
+      const [label, , , kind, passages, page] = m.place;
       return {
-        label, kind, distance: m.distance,
+        label, kind, page: typeof page === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(page) ? page : null, distance: m.distance,
         passages: [...passages].sort((a, b) => b[0] - a[0] || String(a[1]).localeCompare(String(b[1]), 'fr', { numeric: true }))
           .map(([year, stage, km, printed]) => ({ year, stage, km, printed: !!printed, route: names[`${year}/${stage}`] || null })),
       };
@@ -89,8 +89,10 @@ const EFPassages = {
       return `<li><a href="${EF.esc(href)}"><b>${EF.esc(p.year)}</b> — étape ${EF.esc(p.stage)}</a>` +
         `${p.route ? ` <span class="meta-line">${EF.esc(p.route)}</span>` : ''} · km ${EF.esc(km)}</li>`;
     }).join('');
+    // Page à lire du lieu : sur le site construit seulement (story 50.10).
+    const page = g.page ? ` · <a href="partage/lieu-${encodeURIComponent(g.page)}.html">Page du lieu : ${EF.esc(g.label)}</a>` : '';
     return `<section class="passage-lieu"><h3>${EF.esc(g.label)}${nature}</h3>` +
-      `<p class="meta-line">${n} passage${n > 1 ? 's' : ''}${dist}</p><ul>${items}</ul></section>`;
+      `<p class="meta-line">${n} passage${n > 1 ? 's' : ''}${dist}${page}</p><ul>${items}</ul></section>`;
   },
 
   /** Années de [from, to] absentes de `years`, en intervalles « 1903–1958 ». */
@@ -254,6 +256,10 @@ if (typeof document !== 'undefined') {
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
+    // La requête de l'adresse est dans le champ dès l'ouverture : l'index
+    // pèse plus d'un mégaoctet (revue des personas, 27/12).
+    const demande = EF.qs('q');
+    if (demande) document.getElementById('q').value = demande;
     await EF.initChrome('passages');
     try {
       index = await EF.api('/api/passages');
@@ -286,9 +292,8 @@ if (typeof document !== 'undefined') {
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 }
       );
     });
-    const q = EF.qs('q');
+    const q = demande;
     if (q) {
-      document.getElementById('q').value = q;
       document.title = EFPassages.titre(q, TITRE);
       show(EFPassages.byName(index.places, q), `pour « ${q.trim()} »`);
     }

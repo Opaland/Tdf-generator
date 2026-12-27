@@ -44,15 +44,16 @@ const texte = (s) => String(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').repl
  * En-tête complété d'une page publique : description (si la page n'en a
  * pas et que la table en donne une), adresse de référence, OpenGraph.
  * N'ajoute jamais une balise que la page porte déjà. `fichier` : nom à la
- * racine du site (« edition.html »).
+ * racine du site (« edition.html ») ; `parDefaut` : description d'une page
+ * que la table ne connaît pas (mini-site d'un tour).
  */
-function completerEnTete(html, fichier, site) {
+function completerEnTete(html, fichier, site, parDefaut = null) {
   const t = /<title>([^<]*)<\/title>/.exec(html);
   if (!t) return html;
   const url = `${base(site)}${fichier === 'index.html' ? '' : fichier}`;
   const titre = texte(t[1]).trim();
   const dejaDesc = /<meta\s+name="description"\s+content="([^"]*)"/.exec(html);
-  const description = dejaDesc ? texte(dejaDesc[1]) : DESCRIPTIONS[fichier] || null;
+  const description = dejaDesc ? texte(dejaDesc[1]) : DESCRIPTIONS[fichier] || parDefaut || null;
   const l = [];
   if (!dejaDesc && description) l.push(`<meta name="description" content="${esc(description)}">`);
   if (!/<link\s+rel="canonical"/.test(html) && !SANS_CANONICAL.has(fichier)) l.push(`<link rel="canonical" href="${esc(url)}">`);
@@ -69,4 +70,11 @@ function completerEnTete(html, fichier, site) {
   return html.replace(t[0], () => `${t[0]}\n${l.join('\n')}`);
 }
 
-module.exports = { DESCRIPTIONS, DESCRIPTION_SITE, SANS_CANONICAL, completerEnTete };
+/** Description du mini-site d'un tour (story 50.9) : son nom et le nombre
+ * d'étapes générées qu'il contient. */
+function descriptionTour(edition, etapes) {
+  const n = Number(etapes) || 0;
+  return `${edition.name} : ${n} étape${n > 1 ? 's' : ''} sur une carte, avec tracé, profil d'altitude et côtes détectées.`;
+}
+
+module.exports = { descriptionTour, DESCRIPTIONS, DESCRIPTION_SITE, SANS_CANONICAL, completerEnTete };
