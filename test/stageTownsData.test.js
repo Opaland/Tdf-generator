@@ -115,4 +115,7 @@ test('villes-étapes : toutes placées, et les lieux pris à un homonyme le sont
   assert.ok(brest.label === 'Brest' && brest.lon < -4, JSON.stringify(brest));
   assert.ok(haversine(de(1935, 20, 'start')[1], de(1935, 20, 'finish')[1]) < 60e3, 'Vire → Caen : 55 km');
   assert.ok(de(1996, 7, 'finish')[0].lat > 45, 'Les Arcs en Savoie');
+  // Audit : l'arrivée de 2007/16 est au col (1 709 m), pas au village de Gourette.
+  assert.ok(haversine(de(2007, 16, 'finish')[0], { lat: 42.97658, lon: -0.33979 }) < 100);
+  assert.ok(haversine(de(2022, 5, 'finish')[0], { lat: 50.38632, lon: 3.42595 }) < 100, 'devant la trouée');
 });

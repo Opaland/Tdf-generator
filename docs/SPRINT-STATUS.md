@@ -5984,6 +5984,10 @@ Sprint 44-C, cartes et réutilisation :
   (1939) rectifiés par `official_corrections.json` ; aucun départ sans
   position ; restent douteux Vassivière 1985, Berlin 1987 et Gavarnie 2026,
   au lieu exact non sourcé.
+  Audit Mireille (un passage) : les deux clés et les autres positions sans
+  défaut ; corrigé : arrivée de 2007/16 au col d'Aubisque et non à Gourette,
+  Vire à sa mairie, Arenberg devant la trouée, trois notes qui ne disaient
+  pas ce qu'elles prouvent.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).

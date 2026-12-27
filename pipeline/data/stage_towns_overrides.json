@@ -131,16 +131,16 @@
    "note": "ville de Valkenburg (OSM relation/2721361, town, 72 m) ; l'ancre était le centre de la commune, à Berg en Terblijt (Epic 33.22, issue #497 : ancre hors IGN jamais recalée, vérifiée par géocodage inverse et MNT)"
   },
   "Vire": {
-   "lat": 48.85175,
-   "lon": -0.88726,
+   "lat": 48.83785,
+   "lon": -0.8885,
    "how": "nominatim",
-   "note": "commune déléguée de Vire Normandie, Calvados (OSM relation/133945) : « Vire to Caen », 55 km (en.wikipedia, 1935) ; la commune n'est plus dans la base IGN et le géocodeur prenait Viré, en Saône-et-Loire (issue #980)"
+   "note": "hôtel de ville de Vire, Calvados (OSM way/273870028) : « Vire to Caen », 55 km en 1935 et 59 km en 1937 (en.wikipedia) ; la commune n'est plus dans la base IGN et le géocodeur prenait Viré, en Saône-et-Loire (issue #980)"
   },
   "Evian": {
    "lat": 46.40098,
    "lon": 6.58979,
    "how": "commune-ign",
-   "note": "« [[Évian-les-Bains|Evian]] » (en.wikipedia, 1928 Tour de France) ; même position que « Évian-les-Bains » (issue #980)"
+   "note": "Évian-les-Bains : en.wikipedia écrit « [[Evian]] », lien faux vers la marque d'eau ; en 1928, arrivée de la veille à « [[Évian-les-Bains|Evian]] » ; même position que « Évian-les-Bains » (issue #980)"
   },
   "Les Arcs": {
    "lat": 45.5734,
@@ -158,7 +158,7 @@
    "lat": 44.36976,
    "lon": 6.60276,
    "how": "nominatim",
-   "note": "station de Pra Loup 1600, Uvernet-Fours (OSM node/3775139281), à moins de 100 m du premier géocodage (issue #980)"
+   "note": "bureau de poste de la station de Pra Loup 1600, Uvernet-Fours (OSM node/3775139281) (issue #980)"
   },
   "Moûtiers": {
    "lat": 45.48499,
@@ -179,16 +179,16 @@
    "note": "château de Montgeoffroy, Mazé (OSM way/200485894) (issue #980)"
   },
   "Trouée d'Arenberg": {
-   "lat": 50.39237,
-   "lon": 3.41983,
-   "how": "nominatim",
-   "note": "trouée d'Arenberg, Wallers (OSM way/1285527394) (issue #980)"
+   "lat": 50.38632,
+   "lon": 3.42595,
+   "how": "manuel",
+   "note": "devant la trouée d'Arenberg, Wallers : fin du GPX officiel de 2022/5 (historic_routes.json) ; même lieu d'arrivée en 2010 et 2014 d'après fr.wikipedia (« comme en 2010 et en 2014 ») (issue #980)"
   },
   "Arenberg Trench": {
-   "lat": 50.39237,
-   "lon": 3.41983,
-   "how": "nominatim",
-   "note": "trouée d'Arenberg, Wallers (OSM way/1285527394) (issue #980)"
+   "lat": 50.38632,
+   "lon": 3.42595,
+   "how": "manuel",
+   "note": "devant la trouée d'Arenberg, Wallers : fin du GPX officiel de 2022/5 (historic_routes.json) ; même lieu d'arrivée en 2010 et 2014 d'après fr.wikipedia (« comme en 2010 et en 2014 ») (issue #980)"
   },
   "Brussels-Royal Palace of Brussels": {
    "lat": 50.84193,
@@ -203,10 +203,10 @@
    "note": "Pas de la Casa, Encamp (OSM node/64954437) (issue #980)"
   },
   "Gourette–Col d'Aubisque": {
-   "lat": 42.95796,
-   "lon": -0.33251,
+   "lat": 42.97658,
+   "lon": -0.33979,
    "how": "nominatim",
-   "note": "village de Gourette, Eaux-Bonnes (OSM node/534756054) (issue #980)"
+   "note": "col d'Aubisque (OSM node/308005311, 1 709 m) : « Stage 16 of the 2007 Tour de France finished at the summit of the Aubisque » (en.wikipedia, « Col d'Aubisque ») (issue #980)"
   },
   "Paris La Défense Arena": {
    "lat": 48.89568,
@@ -227,10 +227,10 @@
    "note": "hippodrome de la Prairie, Caen (OSM node/2022995512, arrêt « Hippodrome ») (issue #980)"
   },
   "Montjuïc circuit": {
-   "lat": 41.36476,
-   "lon": 2.15423,
+   "lat": 41.36625,
+   "lon": 2.15699,
    "how": "nominatim",
-   "note": "quartier de Montjuïc, Barcelone (OSM node/1710349120) (issue #980)"
+   "note": "panneau « Circuit de Montjuïc », avinguda de l'Estadi, Barcelone (OSM node/9119568317) ; ligne de départ exacte non sourcée (issue #980)"
   }
  },
  "occurrences": {
