@@ -99,3 +99,59 @@ test('reprise : une étape au profil faux revient une fois, avec ses points', as
   assert.deepStrictEqual(await reprendreTout(db, { log: () => {} }), { reprises: 1, restent: 0, echecs: [] });
   assert.deepStrictEqual(db.prepare('SELECT lat FROM waypoints WHERE stage_id = ? ORDER BY idx').all(id).map((w) => w.lat), [45, 45.1]);
 });
+
+test('reprise : arrêtée avant le délai du job, elle garde le fait et continue au lancement suivant', async () => {
+  const { getDb } = require('../backend/db');
+  const { reprendreTout, aReprendre } = require('../scripts/reprendre-mal-placees');
+  const db = getDb();
+  const ed = db.prepare("INSERT INTO editions (year, name) VALUES (1995, 'T')").run().lastInsertRowid;
+  for (let n = 1; n <= 10; n++) {
+    const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, ?, 'Étape : A → B', '1995-07-02', 'done')").run(ed, n).lastInsertRowid;
+    profil(MONTAGNE).forEach((p, i) => db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m) VALUES (?, ?, ?, 45, 6, ?, ?)').run(id, i, p.dist, p.ele, p.ele));
+  }
+  const total = aReprendre(db).length;
+  assert.strictEqual(total, 10);
+  let t = 1e12;
+  const vues = [];
+  const generer = async (id) => { vues.push(id); t += 60000; db.prepare(`UPDATE stages SET state = 'done', checks = '[{"id":"tunnels"}]' WHERE id = ?`).run(id); };
+  const lignes = [];
+  const un = await reprendreTout(db, { generer, minutes: 3, maintenant: () => t, log: (l) => lignes.push(l) });
+  assert.ok(un.reprises >= 3 && un.reprises < 10, `${un.reprises} reprises`);
+  assert.deepStrictEqual([un.restent, un.echecs], [10 - un.reprises, []]);
+  assert.match(lignes.at(-2), /^::warning::.*arrêt après 3 min : \d+ étape\(s\) non commencée/);
+  const deux = await reprendreTout(db, { generer, log: () => {} });
+  assert.deepStrictEqual([deux.reprises, deux.restent], [un.restent, 0]);
+  assert.strictEqual(new Set(vues).size, vues.length, 'aucune étape refaite');
+});
+
+test('reprise : une étape déjà commencée qui ne finit pas est abandonnée, son ancien tracé rendu', async () => {
+  const { getDb } = require('../backend/db');
+  const { reprendreTout } = require('../scripts/reprendre-mal-placees');
+  const db = getDb();
+  const ed = db.prepare("INSERT INTO editions (year, name) VALUES (1996, 'T')").run().lastInsertRowid;
+  const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 1, 'Étape : A → B', '1996-07-02', 'done')").run(ed).lastInsertRowid;
+  profil(MONTAGNE).forEach((p, i) => db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m) VALUES (?, ?, ?, 45, 6, ?, ?)').run(id, i, p.dist, p.ele, p.ele));
+  const generer = (n) => { db.prepare("UPDATE stages SET state = 'running' WHERE id = ?").run(n); return new Promise(() => {}); };
+  const lignes = [];
+  const r = await reprendreTout(db, { generer, minutes: 0.0005, grace: 0.0005, log: (l) => lignes.push(l) });
+  assert.deepStrictEqual(r, { reprises: 0, restent: 1, echecs: [id] });
+  assert.strictEqual(db.prepare('SELECT state FROM stages WHERE id = ?').get(id).state, 'done');
+  assert.ok(lignes.some((l) => /trop longue, abandonnée/.test(l)));
+  db.prepare('DELETE FROM stages WHERE id = ?').run(id);
+});
+
+test('reprise : la ligne de commande transmet le délai et refuse ce qu’elle ne comprend pas', async () => {
+  const { principal, lireArguments } = require('../scripts/reprendre-mal-placees');
+  const vus = [];
+  const reprise = (rep) => async (_, o) => { vus.push(o.minutes); return rep; };
+  assert.strictEqual(await principal(['--minutes', '240'], { reprise: reprise({ reprises: 3, restent: 1, echecs: [9] }) }), 0);
+  assert.strictEqual(await principal([], { reprise: reprise({ reprises: 0, restent: 1, echecs: [9] }) }), 1);
+  assert.deepStrictEqual(vus, [240, Infinity]);
+  for (const args of [['--minutes'], ['--minutes', 'x'], ['--minutes=240'], ['--minute', '240']]) assert.throws(() => lireArguments(args), /nombre positif|inconnu/);
+});
+
+test('workflow : la reprise s’arrête, étapes en cours comprises, au moins 30 minutes avant le délai du job', () => {
+  const y = require('fs').readFileSync(require('path').join(__dirname, '../.github/workflows/pages.yml'), 'utf8');
+  const reprise = Number(/reprendre-mal-placees\.js --minutes (\d+)/.exec(y)[1]);
+  assert.ok(Number(/timeout-minutes: (\d+)/.exec(y)[1]) - reprise - require('../scripts/reprendre-mal-placees').GRACE_MIN >= 30);
+});

@@ -307,7 +307,9 @@ jobs:
             echo "::error::Catalogue complet absent du cache : lancer d'abord un run « full »."
             exit 1
           fi
-          node scripts/reprendre-mal-placees.js
+          # Une heure de marge sous timeout-minutes (300) : coupée, la reprise ne
+          # sauverait rien (issue #996). Relancée, elle continue.
+          node scripts/reprendre-mal-placees.js --minutes 240
       - name: Importer et générer le catalogue complet (113 éditions, ~2-3h, déclenchement manuel)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
         run: node scripts/import-all-and-generate.js
