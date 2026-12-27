@@ -249,7 +249,8 @@ function main() {
     writeJson(`data/stage-${s.id}.json`, fiche);
     // GPX téléchargeable (issue #684) : même export masqué (zones de
     // confidentialité), tracé simplifié à 10 m, écart écrit dans le fichier.
-    if (fiche && Array.isArray(fiche.samples) && fiche.samples.length) {
+    // Aucun pour une étape sans parcours reconstitué (issue #982).
+    if (fiche && Array.isArray(fiche.samples) && fiche.samples.length && !EFCommon.sansParcours(fiche.stage)) {
       write(`data/etape-${s.id}.gpx`, stageToGpx(fiche, { simplifierM: GPX_SIMPLIFIER_M }));
     }
     const narrative = k ? currentNarrative(k.year, k.key) : null;

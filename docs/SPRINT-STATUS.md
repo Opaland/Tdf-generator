@@ -5999,8 +5999,8 @@ Sprint 44-C, cartes et réutilisation :
   Relecture adverse (un passage) : le mini-site d'édition montrait encore la
   fausse donnée, l'export HTML restait proposé, la tuile du dénivelé et le
   total divergeaient, et la carte de la fiche traçait une route. Corrigés,
-  la liste de l'éditeur aussi. Limites : ces étapes restent choisissables
-  dans le comparateur, et leur GPX est publié sans être lié.
+  la liste de l'éditeur aussi. Le comparateur ne les propose plus et leur
+  GPX n'est plus publié.
 
 - [ ] 44.26 La porte avant commit garde de nouveau (issue #983). Critères
   (déclarés le 27/12) : délai du hook à 300 s ; un test échoue sous 240 s ;
