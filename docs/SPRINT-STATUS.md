@@ -5893,7 +5893,7 @@ Sprint 44-C, cartes et réutilisation :
   coureurs ; aucune des 31 victoires retirées ; servi en local en pièce
   jointe ; formules de tableur neutralisées). Limite : Jakob Piil 2003 a
   une étape vide, Wikidata l'écrivant « Stage 10 to Stage 20 ».
-- [ ] 44.19 Coureurs cherchables sous leurs autres noms (issue #970).
+- [x] 44.19 (PR #981) Coureurs cherchables sous leurs autres noms (issue #970).
   Critères (déclarés le 27/12, avant le code ; précisés le même jour
   après lecture des alias réels, avant le code) : `scripts/wikidata-
   vainqueurs.js --alias` lit les alias français et anglais de chaque
@@ -5917,7 +5917,7 @@ Sprint 44-C, cartes et réutilisation :
   fichier servi. Limite écrite : le résultat trouvé par un alias n'en dit pas la
   raison ; le branchement `--alias` lui-même n'a pas de test.
 
-- [ ] 44.20 Le Tour de France Femmes a sa page (issue #976, revue par
+- [x] 44.20 (PR #981) Le Tour de France Femmes a sa page (issue #976, revue par
   personas du 26/12). Décision prise au titre du mandat du 26/12/2026.
   Critères (déclarés le 27/12, avant le code) : `femmes.html` montre
   chaque édition de `stage_towns.json` (5 éditions, 42 étapes), avec
