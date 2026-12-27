@@ -6062,7 +6062,7 @@ Sprint 44-C, cartes et réutilisation :
   de #688 prise par délégation). Critères (déclarés le 27/12) : même règle
   que la page d'édition ; coureur barré et source citée ; un coureur
   reclassé n'est pas barré ; champ décrit dans la documentation des données.
-- [ ] 44.30 La reprise du site ne perd plus son travail (issue #996).
+- [x] 44.30 (PR #999) La reprise du site ne perd plus son travail (issue #996).
   Critères (déclarés le 27/12) : elle ne commence plus d'étape après 240 min,
   sous le délai du job (300) ; ce qui est fait est sauvé et publié ; elle dit
   combien d'étapes restent ; relancée, elle continue sans refaire les autres.
@@ -7055,3 +7055,14 @@ n'exécute pas ces scripts.
 - le périmètre local (éditeur, import de traces, Strava) n'a plus évolué
   depuis que le site d'histoire porte le projet : le geler, l'extraire ou
   le garder tel quel.
+
+## Epic 51 — Retours de la revue des personas du 27/12/2026
+
+- [ ] 51.1 Un seul écart par étape, celui du tracé affiché (issue #1015, HIGH).
+  Critères : le tableau, la légende et la page à lire donnent le même chiffre,
+  ou deux colonnes nommées ; test sur 1979/17.
+- [ ] 51.2 Un premier tronçon incohérent est dit (issue #1016, HIGH). Critères :
+  pointillé et légende quand il contredit le km imprimé ; test sur 1977/17.
+- [ ] 51.3 Le tracé dit où il s'arrête avant un circuit (issue #1017, HIGH).
+  Critères : légende et carnet ; test sur 2014/3.
+- [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots.
