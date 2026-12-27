@@ -5799,7 +5799,7 @@ Sprint 44-C, cartes et réutilisation :
     de `stage-<id>.json` et `edition-<id>.json`).
   - Les trouvailles mineures vont dans la RAF #885.
 
-- [ ] 44.15 Pages coureur limitées aux vainqueurs (issue #781).
+- [x] 44.15 (PR #963) Pages coureur limitées aux vainqueurs (issue #781).
   Décision prise au titre du mandat de Cédric du 26/12/2026 (« si tu as
   des décisions à prendre, alors fais-le sans me demander ») : **oui, au
   périmètre étroit de l'issue**. Le site reste centré sur les parcours ;
@@ -6156,6 +6156,28 @@ aucun thème sombre.
   `test/contrast.test.js` vert sur les nouvelles valeurs ;
   aucun débordement à 375 px ; `docs/DESIGN_SYSTEM.md` à jour ; captures
   avant/après.
+
+- [ ] 47.4 Millésime en grand sur la page d'une édition (issue #707, dernier
+  critère ouvert). Décision prise au titre du mandat de Cédric du
+  26/12/2026, dans la direction « Carnet de route » qu'il a validée
+  (47.3). Critères (déclarés le 26/12, avant le code) : sur
+  `edition.html`, le titre porte « Tour de France » en surtitre et
+  l'année en grand (au moins 2,5 fois le corps du h2, chiffres
+  `tabular-nums`) ; le texte du h1 reste « Tour de France <année> » pour
+  un lecteur d'écran et le titre de l'onglet ne change pas ; sans
+  édition chargée, le titre générique reste d'une seule taille ; aucun
+  débordement à 375 px ni à 200 % de texte (e2e) ; contraste du surtitre
+  au moins 4,5:1 ; captures avant/après à 1 280 et 375 px.
+  Relecture adverse (un passage) : aucun défaut sur la page (axe 0,
+  aucun débordement de 320 à 1 280 px ni à 200 % sous 500 px, titre
+  qui suit le sélecteur, erreur en texte simple, impression) ; corrigé
+  — le test n'assertait pas le titre du chemin d'erreur. Limites
+  écrites : les regex du test ne lisent que la première règle CSS (une
+  règle `@media` contraire passerait) ; Chromium expose le nom du h1 en
+  capitales (« TOUR DE FRANCE 1975 »), aucun lecteur d'écran réel
+  essayé ; antérieur et non traité : débordement à 768 px avec le
+  texte à 200 %, titre d'onglet non remis à jour après un échec de
+  changement d'année.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
