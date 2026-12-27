@@ -551,7 +551,7 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-carnet-bloc').hidden = !carnet.length;
     const boiteCarnet = document.getElementById('stage-carnet');
     boiteCarnet.textContent = '';
-    if (carnet.length) EFCarnet.render(boiteCarnet, carnet, (v) => EF.dec(v));
+    if (carnet.length) EFCarnet.render(boiteCarnet, carnet, (v) => EF.dec(v), { titreKm: 'Km du tracé' });
     document.querySelector('#stage-points tbody').innerHTML = s.points.map((p) => `<tr${p.placed ? '' : ' style="color:var(--texte2)"'}>
         <td>${EF.esc(EFEdition.kmText(p))}</td><td>${EFEdition.labelHtml(p)}</td><td>${EF.esc(EFEdition.kindText(p))}</td>
         <td>${EF.esc(EFEdition.altText(p))}</td><td>${EF.esc(EFEdition.placedText(p))}</td></tr>`).join('');
