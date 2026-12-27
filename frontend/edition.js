@@ -10,6 +10,11 @@
 // chargé avant ce script).
 
 const EFEdition = {
+  /** Lien à côté de la liste des étapes (issue #1002). */
+  voirEtapeTexte(s) {
+    return `Voir l'étape ${s.key} ↓`;
+  },
+
   /** km d'un point : « ≈ » quand il n'est pas imprimé sous le nom. */
   kmText(p) {
     if (p.km == null) return '—';
@@ -533,6 +538,9 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
       ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
     etapeAffichee = s.key;
+    const voir = document.getElementById('voir-etape');
+    voir.textContent = EFEdition.voirEtapeTexte(s);
+    voir.hidden = false;
     majReference();
     document.getElementById('stage-note').textContent = s.note || '';
     document.getElementById('stage-note-bloc').hidden = !s.note;
@@ -745,6 +753,13 @@ if (typeof document !== 'undefined') {
       loadYear(sel.value, null);
     });
     document.getElementById('sel-stage').addEventListener('change', (ev) => showStage(ev.target.value, false));
+    // Le détail est loin sous la liste (issue #1002). Un lien plutôt qu'un
+    // défilement d'office : au clavier, chaque flèche déplacerait la page.
+    document.getElementById('voir-etape').addEventListener('click', (ev) => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      showStage(document.getElementById('sel-stage').value, true);
+    });
     // Le profil du tracé est dessiné à la largeur de la page : redessiné
     // quand elle change (rotation du téléphone), sans toucher au reste.
     let largeurVue = window.innerWidth;
