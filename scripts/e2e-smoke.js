@@ -232,7 +232,7 @@ async function main() {
             // figée ; au-dessus, pas de colonne figée.
             // Les tableaux empilés en blocs n'en sont pas (leur ::before porte
             // l'intitulé de la cellule).
-            tableaux: [...document.querySelectorAll('.scrollx table.stats.aligne:not(#edition-stages):not(#edition-controle-table):not(#tour-stages):not(#stage-points)')].filter(visible).filter((t) => {
+            tableaux: [...document.querySelectorAll('.scrollx table.stats.aligne:not(#edition-stages):not(#edition-controle-table):not(#tour-stages):not(#stage-points):not(.carnet)')].filter(visible).filter((t) => {
               const th = t.querySelector('th'); const un = t.querySelector('th:first-child, td:first-child');
               if (!th || !un) return false;
               const replie = getComputedStyle(th).whiteSpace === 'normal'; const fige = getComputedStyle(un).position === 'sticky';
@@ -240,7 +240,7 @@ async function main() {
               // replie ses en-têtes à toute largeur).
               return window.innerWidth <= 640 ? !(replie && fige) : fige;
             }).map((t) => t.id || t.className),
-            intitules: window.innerWidth <= 640 ? [...document.querySelectorAll('#edition-stages td[data-label], #edition-controle-table td[data-label], #tour-stages td[data-label], #stage-points td[data-label], #cmp-table td')].filter(visible).filter((c) => getComputedStyle(c, '::before').position !== 'static' || getComputedStyle(c).position === 'sticky').length : 0,
+            intitules: window.innerWidth <= 640 ? [...document.querySelectorAll('#edition-stages td[data-label], #edition-controle-table td[data-label], #tour-stages td[data-label], #stage-points td[data-label], .carnet td[data-label], #cmp-table td')].filter(visible).filter((c) => getComputedStyle(c, '::before').position !== 'static' || getComputedStyle(c).position === 'sticky').length : 0,
           };
         });
         /* eslint-enable no-undef */
