@@ -6626,10 +6626,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   violation ; captures avant/après à 1 280 et 375 px.
 - [ ] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
   mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
-  Au 27/12/2026 : 1951-1982, 1986/18 (PR #979) et 2024-2026 ; 763 étapes,
-  141 130 km, 15 tronçons en voiture et 477 douteux sur 15 236. Écartées :
-  2024/21 et 2026/1 (moins de 70 % des km imprimés) ; 2026/21 n'a pas deux
-  lieux placés. Restent 1983-2023, de la plus récente à la plus ancienne.
+  Au 27/12/2026 : 1951-1982, 1986/18 (PR #979) et 2022-2026 (PR #995) ;
+  802 étapes, 147 298 km, 18 tronçons en voiture et 500 douteux sur 15 856.
+  Écartées : 2022/1, 2024/21 et 2026/1 (moins de 70 % des km imprimés) ;
+  2026/21 n'a pas deux lieux placés ; 2023/1 et 2023/2 à relancer (BRouter
+  surchargé). Restent 1983-2021, de la plus récente à la plus ancienne.
 - [x] 49.5 (PR #964) Second avis : la route la plus proche des km imprimés
   (issue #957). Constat du 27/12 sur 509 étapes tracées (1951-1973) :
   le tracé médian dépasse de 2,8 % les km imprimés et 160 étapes sortent
@@ -6708,18 +6709,18 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   « Dénivelé (m) » du tableau des étapes (« — » sans tracé, « plus de »
   quand le relief a des trous), somme et étape la plus montagneuse sous le
   tableau, avec le nombre d'étapes comptées.
-- [x] 49.11 Dénivelé d'une étape tracée en partie (issue #957). Bologne
+- [x] 49.11 (PR #995) Dénivelé d'une étape tracée en partie (issue #957). Bologne
   2024 ou Paris 2025, circuit final non tracé, s'affichaient « ≈ 800 m »
   et « ≈ 300 m » comme des étapes entières. Critères : « plus de », arrondi
   vers le bas, quand le circuit n'est pas tracé ou que la route ne va pas
   du premier au dernier lieu du profil ; même mention sous le profil et
   dans son texte de remplacement.
-- [x] 49.12 Le relief des éditions, en graphique (issue #957). Critères :
+- [x] 49.12 (PR #995) Le relief des éditions, en graphique (issue #957). Critères :
   série « mètres de dénivelé par kilomètre » dans « Le Tour en chiffres »,
   seule mesure comparable quand des étapes manquent ; édition montrée si
   80 % au moins de sa distance est tracée ; km et étapes tracés dans le
   tableau ; la note dit que c'est le relief des routes d'aujourd'hui.
-- [x] 49.13 Suite de tests allégée de 66 s de calcul (issue #957) : recherche
+- [x] 49.13 (PR #995) Suite de tests allégée de 66 s de calcul (issue #957) : recherche
   de chaque lieu parmi ses seuls porteurs (38 s), plafond GPX éprouvé sur
   6 000 points au lieu de 20 000 (30 s). Critère : les deux tests échouent
   encore quand on casse le code qu'ils couvrent.
