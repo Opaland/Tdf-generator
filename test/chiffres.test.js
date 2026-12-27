@@ -29,6 +29,48 @@ test('une ligne par année, années sans Tour marquées, Tour Femmes à part', (
   assert.strictEqual(r.annees.find((x) => x.annee === 1920).etapes, 1, 'le Tour Femmes ne compte pas');
 });
 
+test('relief : dénivelé par km des étapes tracées, seulement si 80 % de la distance est tracée', () => {
+  const { relief } = require('../pipeline/chiffres');
+  const t = (km, d_plus) => ({ km, d_plus });
+  assert.deepStrictEqual(relief({ 1: t(100, 500), 2: t(300, 3500) }, 500), { denivele_km: 10, km_traces: 400, etapes_tracees: 2 });
+  assert.strictEqual(relief({ 1: t(100, 500), 2: t(299, 3500) }, 500), null);
+  // Une étape sans relief ne compte ni dans les mètres ni dans les km.
+  assert.strictEqual(relief({ 1: t(400, 4000), 2: t(100, null) }, 500).km_traces, 400);
+  // Relief troué (5 mesures manquantes, 1 km) : ces km ne comptent pas non plus.
+  assert.strictEqual(relief({ 1: { km: 401, d_plus: 4000, alt_trous: [[10, 14]] } }, 500).denivele_km, 10);
+  // Demi-étapes comptées une fois.
+  assert.strictEqual(relief({ '1a': t(200, 1000), '1b': t(100, 1000), 2: t(150, 500) }, 500).etapes_tracees, 2);
+  global.EF = require('../frontend/common.js');
+  const EFC = require('../frontend/chiffres.js');
+  assert.deepStrictEqual([EFC.nombre(11.3), EFC.nombre(4503), EFC.nombre('24 / 24')], ['11,3', '4503', '24 / 24']);
+  assert.strictEqual(relief({}, 500), null);
+  assert.strictEqual(relief({ 1: t(400, 4000) }, null), null);
+  const r = construire({ wikidata, towns, itineraires, traces: (y) => (y === '1920' ? { 1: t(500, 6000) } : {}) });
+  assert.strictEqual(r.annees.find((x) => x.annee === 1920).denivele_km, 12);
+  assert.ok(!('denivele_km' in r.annees.find((x) => x.annee === 1913)));
+});
+
+test('étapes les plus montagneuses : détours écartés, minimum dit, éditions couvertes nommées', () => {
+  const { montagneuses } = require('../pipeline/chiffres');
+  const lieu = (label, km) => ({ label, km, lat: 45 + km / 100, lon: 6, kind: 'ville' });
+  const st = (extra = {}) => ({ towns: [lieu('A', 0), lieu('B', 50), lieu('C', 100)], ...extra });
+  const its = { 1920: { stages: { 1: st(), 2: st(), 3: st({ circuit_km: 90 }), 4: st(), 5: { towns: [lieu('A', 0), { ...lieu('B', 50), kind: 'col', lat: null }, lieu('C', 100)] } } }, '1920-femmes': { stages: { 1: st() } } };
+  const t = (km, d_plus, lieux = [0, 1, 2]) => ({ km, d_plus, lieux, etats: '08' });
+  const tr = { 1: t(105, 3000), 2: t(111, 9000), 3: { ...t(50, 4000, [0, 1]), circuit: true, etats: '4' }, 4: t(100, null), 5: t(100, 2000, [0, 2]) };
+  const l = montagneuses(its, () => tr);
+  assert.deepStrictEqual(l.map((x) => [x.etape, x.nom, x.d_plus, x.partiel, x.incertain]), [['3', 'A → C', 4000, true, true], ['1', 'A → C', 3000, false, false], ['5', 'A → C', 2000, false, true]]);
+  global.EF = require('../frontend/common.js');
+  global.EFTrace = require('../frontend/trace.js');
+  const EFC = require('../frontend/chiffres.js');
+  const html = EFC.montagneusesHtml({ montagneuses: l, sources: {}, annees: [1920, 1921, 1923].map((annee) => ({ annee, denivele_km: 9 })) }).replace(/[\u00a0\u202f]/g, ' ');
+  assert.match(html, /éditions tracées : 1920-1921, 1923\./);
+  assert.match(html, /plus de 4 000/);
+  assert.strictEqual((html.match(/<\/a> \*<\/td>/g) || []).length, 2);
+  assert.match(html, /≈ 3 000/);
+  assert.match(html, /href="\/edition\.html\?annee=1920&amp;etape=3"/);
+  assert.strictEqual(EFC.montagneusesHtml({ montagneuses: [] }), '');
+});
+
 test('somme des étapes, nulle si une distance manque ; écart seulement au-delà de 1 %', () => {
   const r = construire({ wikidata, towns, itineraires });
   const a = (y) => r.annees.find((x) => x.annee === y);

@@ -6634,6 +6634,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   violation ; captures avant/après à 1 280 et 375 px.
 - [ ] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
   mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
+  Au 27/12/2026 : 1951-1982, 1986/18 (PR #979) et 2021-2026 (PR #995) ;
+  823 étapes, 150 720 km, 18 tronçons en voiture et 508 douteux sur 16 274.
+  Écartées : 2022/1, 2024/21 et 2026/1 (moins de 70 % des km imprimés) ;
+  2026/21 n'a pas deux lieux placés ; 2023/1 et 2023/2 à relancer (BRouter
+  surchargé). Restent 1983-2020, de la plus récente à la plus ancienne.
 - [x] 49.5 (PR #964) Second avis : la route la plus proche des km imprimés
   (issue #957). Constat du 27/12 sur 509 étapes tracées (1951-1973) :
   le tracé médian dépasse de 2,8 % les km imprimés et 160 étapes sortent
@@ -6662,7 +6667,7 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   mais modeste : le reste de l'écart ne vient pas du profil de routage
   (lieux non placés enjambés, km imprimés mesurés à l'échelle) — c'est
   pourquoi l'écart est affiché sur chaque carte.
-- [x] 49.6 Ne pas tracer ce que la transcription ne dit pas (issue #957).
+- [x] 49.6 (PR #979) Ne pas tracer ce que la transcription ne dit pas (issue #957).
   Constat du 27/12 : 1951/24, 1952/23 et 1953/22 échouaient à chaque passe ;
   ce n'est pas la charge de BRouter seule, ces étapes ne sont transcrites
   que par leurs deux bouts (Dijon → Paris 267 km à vol d'oiseau, Vichy →
@@ -6674,7 +6679,7 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   dès 40 km sans lieu placé, la légende le dit ; un refus de BRouter par
   surcharge coupe la demande en deux, et un tronçon seul refusé ainsi
   reste une panne à retenter, jamais une route en voiture ; tests.
-- [x] 49.7 La montée réelle de chaque col (issue #957). Une fiche de col dit
+- [x] 49.7 (PR #979) La montée réelle de chaque col (issue #957). Une fiche de col dit
   combien de fois le Tour est passé, jamais comment on y monte. Critères :
   sur la fiche (`col.html` et page lisible sans script), un bloc par versant
   emprunté — longueur, pente moyenne, km le plus raide, profil km par km
@@ -6689,7 +6694,7 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   village de la montée ; un km à plus de 15 % est une erreur du relief, la
   montée est écartée ; la page dit que c'est la route et le
   relief d'aujourd'hui ; valeurs comparées en test à des montées connues.
-- [x] 49.8 Communes traversées (issue #957). « Le Tour est-il passé chez
+- [x] 49.8 (PR #979) Communes traversées (issue #957). « Le Tour est-il passé chez
   moi ? » ne connaissait que les lieux imprimés sur les profils : un
   village traversé sans être imprimé était « introuvable ». Critères : la
   route calculée de chaque étape est croisée avec les contours officiels
@@ -6701,17 +6706,37 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   route est celle d'aujourd'hui ; index demandé à la première recherche
   seulement ; un test échoue si les tracés changent sans que le fichier
   soit refait.
-- [x] 49.9 Classer les cols par leur montée (issue #957). La liste des cols
+- [x] 49.9 (PR #979) Classer les cols par leur montée (issue #957). La liste des cols
   n'avait qu'un ordre, le nombre de passages. Critères : colonne « Montée »
   (longueur et pente moyenne du versant qui répond au classement, le plus
   dur par défaut), classement par
   dureté (dénivelé² ÷ longueur), longueur ou pente ; un classement par
   montée ne montre que les cols qui en ont une et la page le dit.
-- [x] 49.10 Dénivelé de chaque étape dans l'édition (issue #957). Le relief
+- [x] 49.10 (PR #979) Dénivelé de chaque étape dans l'édition (issue #957). Le relief
   des tracés n'apparaissait qu'une étape à la fois. Critères : colonne
   « Dénivelé (m) » du tableau des étapes (« — » sans tracé, « plus de »
   quand le relief a des trous), somme et étape la plus montagneuse sous le
   tableau, avec le nombre d'étapes comptées.
+- [x] 49.11 (PR #995) Dénivelé d'une étape tracée en partie (issue #957). Bologne
+  2024 ou Paris 2025, circuit final non tracé, s'affichaient « ≈ 800 m »
+  et « ≈ 300 m » comme des étapes entières. Critères : « plus de », arrondi
+  vers le bas, quand le circuit n'est pas tracé ou que la route ne va pas
+  du premier au dernier lieu du profil ; même mention sous le profil et
+  dans son texte de remplacement.
+- [x] 49.12 (PR #995) Le relief des éditions, en graphique (issue #957). Critères :
+  série « mètres de dénivelé par kilomètre » dans « Le Tour en chiffres »,
+  seule mesure comparable quand des étapes manquent ; édition montrée si
+  80 % au moins de sa distance est tracée ; km et étapes tracés dans le
+  tableau ; la note dit que c'est le relief des routes d'aujourd'hui.
+- [x] 49.13 (PR #995) Suite de tests allégée de 66 s de calcul (issue #957) : recherche
+  de chaque lieu parmi ses seuls porteurs (38 s), plafond GPX éprouvé sur
+  6 000 points au lieu de 20 000 (30 s). Critère : les deux tests échouent
+  encore quand on casse le code qu'ils couvrent.
+- [x] 49.14 (PR #995) Les étapes les plus montagneuses du Tour (issue #957).
+  Critères : dans « Le Tour en chiffres », les vingt étapes tracées au plus
+  fort dénivelé, liées à leur étape ; les éditions couvertes sont nommées,
+  les autres dites absentes ; écartées, les étapes dont la route s'éloigne
+  de plus de 10 % des km imprimés ; « plus de » pour un minimum.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
@@ -6944,6 +6969,15 @@ n'exécute pas ces scripts.
   Critères : chaque première rattachée à une étape transcrite apparaît
   sur cette étape dans la page à lire, avec sa source ; aucune étape
   citée à tort.
+
+- [x] 50.13 (PR #994) Les cartes ont un nom (issue #990). Revue des personas : sept
+  cartes Leaflet sur neuf n'ont ni rôle ni nom accessible. Critères :
+  `role="region"` et `aria-label` sur chaque conteneur de `L.map()`, pages
+  et mini-sites ; un test échoue si une carte ajoutée n'en a pas.
+
+- [x] 50.14 (PR #994) Le README dit les deux usages (issue #993). Revue globale du
+  27/12 : l'introduction ne citait pas le site public. Critères : lien du
+  site en tête, usage local décrit à part, aucun chiffre qui se périme.
 
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub

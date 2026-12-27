@@ -2,12 +2,18 @@
 
 ![CI](https://github.com/Opaland/Tdf-generator/actions/workflows/ci.yml/badge.svg)
 
-**Générateur d'étapes du Tour de France** — application web 100 % locale : Node.js + SQLite +
-Leaflet/SVG. Aucun compte par défaut, aucune dépendance cloud propriétaire au fonctionnement
-(récits d'étapes par Claude en option, générés hors serveur pour le site ;
-dans l'éditeur local, trois aides rédigées par Claude avec votre propre clé ; un mur d'accès
-email/mot de passe optionnel existe pour qui veut exposer son instance publiquement, voir
-[docs/DEPLOY-PUBLIC.md](docs/DEPLOY-PUBLIC.md)).
+**L'histoire du Tour de France, village par village**, et un générateur d'étapes. Deux usages :
+
+- **Consulter le site** : <https://opaland.github.io/Tdf-generator/>, sans installation ni compte.
+  Les parcours des éditions transcrites depuis les profils officiels, les cols, les communes
+  traversées, les coureurs. L'écart entre distance officielle et reconstitution y est toujours
+  affiché. Le site est statique : il n'appelle aucun service d'IA.
+- **Créer ses étapes chez soi** : application web 100 % locale (Node.js + SQLite + Leaflet/SVG),
+  aucun compte par défaut, aucune dépendance cloud propriétaire au fonctionnement. En option :
+  des aides rédigées par Claude avec votre propre clé, et un mur d'accès email/mot de passe pour
+  qui expose son instance (voir [docs/DEPLOY-PUBLIC.md](docs/DEPLOY-PUBLIC.md)).
+
+La suite de ce fichier décrit l'application locale et le développement.
 
 Positionnement : là où [la-flamme-rouge.eu](https://la-flamme-rouge.eu) est un éditeur de
 parcours qu'on trace à la souris, ÉtapeForge part d'une simple liste de lieux et laisse le
@@ -128,8 +134,12 @@ le long du tracé avec les altitudes imprimées en repère, et propose le GPX.
 - Un tracé porte l'empreinte de la transcription dont il vient. Dès que
   celle-ci change, il n'est plus servi (retour aux lignes droites) jusqu'à
   la prochaine passe du script — jamais un tracé périmé.
-- La construction du site ne calcule rien : elle publie les fichiers
-  (`data/trace-<année>.json`), hors ligne.
+- La construction du site publie ces fichiers (`data/trace-<année>.json`) et
+  en tire, hors ligne, la montée réelle des cols
+  (`pipeline/montees.js`), le dénivelé des étapes et des éditions.
+- Après tout changement de tracé, `node scripts/communes-traversees.js`
+  (réseau requis) refait `pipeline/data/communes_traversees.json`, les
+  communes traversées par chaque étape ; un test le réclame.
 - Ce n'est pas le tracé officiel de l'époque : c'est la route d'aujourd'hui
   entre les lieux que le profil imprime.
 
