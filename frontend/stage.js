@@ -425,6 +425,8 @@ function renderFiche() {
   document.getElementById('st-meta').textContent = meta;
   // Maillage (issue #697) : la reconstitution renvoie à l'itinéraire curé.
   const it = FULL.itineraire;
+  // Tracé qui passe par les villages transcrits (issue #984).
+  const parVillages = !!FULL.track && FULL.track.router === 'itineraire';
   if (it && it.year && it.key) {
     let p = document.getElementById('st-itineraire');
     if (!p) {
@@ -436,7 +438,8 @@ function renderFiche() {
     p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
       `Itinéraire transcrit de l'étape, village par village (${EF.esc(it.year)}, étape ${EF.esc(it.key)})</a>` +
       ' : transcrit du profil publié, il fait référence pour le parcours.' +
-      (sansParcours ? '' : ' Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.');
+      (sansParcours ? '' : parVillages ? ' Le tracé de cette page le suit.'
+        : ' Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.');
   }
 
   // Statistiques de la sortie — durée, vitesse moyenne/max (pipeline/rideStats.js) —
@@ -467,7 +470,7 @@ function renderFiche() {
       `${it && it.year && it.key ? ' L’itinéraire transcrit, ci-dessus, donne les lieux traversés.' : ''}</div>`;
   } else if (delta != null) {
     reconstruction +=
-      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')} — ` +
+      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? ', par les villages du profil officiel' : ''} — ` +
       `distance officielle ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}</div>`;

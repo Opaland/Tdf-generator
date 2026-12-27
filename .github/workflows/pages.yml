@@ -22,7 +22,8 @@ on:
       reprise:
         description: >-
           Regénérer seulement les étapes dont le tracé part ou arrive au
-          mauvais endroit, ou passe par-dessus un tunnel (issues #977, #729),
+          mauvais endroit ou passe par-dessus un tunnel, et celles qui ont
+          depuis un tracé village par village (issues #977, #729, #984),
           à partir du catalogue complet en cache. Échoue sans ce catalogue.
         type: boolean
         default: false

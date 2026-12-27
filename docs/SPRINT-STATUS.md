@@ -4297,7 +4297,7 @@ dont 1 146 non placés, aucune étape sans URL de source.
     - Limites : le circuit final n'est pas parcouru (2003/20 : −89,7 % → −47,5 %) ;
       les points de 2003/19 donnent +16,3 %, déjà hors tolérance au contrôle des
       itinéraires (+14,4 %) ; le prologue reste à 0 km, ce que le contrôle « distance » signale déjà (39.8).
-  - [ ] Généralisation — **en attente de décision** de l'utilisateur (architecture).
+  - [ ] Généralisation : décidée par délégation le 27/12/2026, voir 44.27.
     Proposition, deux éditions à l'appui seulement : remplir les étapes sans via
     curée, ne pas remplacer les vias curées.
 - [x] 39.7 Cohérence après la revue — critères : le README ne porte plus de
@@ -6005,6 +6005,16 @@ Sprint 44-C, cartes et réutilisation :
 - [ ] 44.26 La porte avant commit garde de nouveau (issue #983). Critères
   (déclarés le 27/12) : délai du hook à 300 s ; un test échoue sous 240 s ;
   leçon écrite.
+
+- [ ] 44.27 La fiche suit les villages transcrits (issue #984 ; clôt 39.6,
+  décision prise par délégation). Constat du 27/12 : la reconstitution
+  ignore les 1 653 transcriptions ; 913 étapes publiées sur 2 423 sont à
+  moins de 10 % de la distance officielle. Critères (déclarés le 27/12) :
+  une étape du Tour qui a un tracé à jour (epic 49) le suit au lieu de
+  router départ → arrivée ; pas une étape déjà curée ou modifiée, ni un
+  tracé auquel il manque un bout ; montées nommées d'après les cols et
+  côtes transcrits ; tronçons incertains dits ; la fiche le dit ; la reprise
+  ciblée couvre ces étapes ; rien ne change hors ligne ; tests sans réseau.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).

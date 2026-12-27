@@ -6,7 +6,7 @@
 
 const { getDb } = require('../backend/db');
 const { geocode, geocodeCol, reverseGeocode, isColQuery } = require('./geocode');
-const { routeStage } = require('./routing');
+const { routeStage, COL_TOLERANCE_M } = require('./routing');
 const { buildProfile } = require('./elevation');
 const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { detectDescents, nameDescents, reconcileDescentSummits } = require('./descents');
@@ -17,6 +17,7 @@ const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
 const { summarizeSurfaces } = require('./surface');
 const { inLatLonBounds, haversine } = require('./geo');
+const { parcoursTranscrit } = require('./parcoursTranscrit');
 const { extremitesMalPlacees, positionsVerifiees, decrire, SOURCE: SOURCE_VERIFIEE, SEUIL_KM } = require('./extremites');
 
 /**
@@ -211,20 +212,29 @@ async function generateStage(stageId, { onProgress } = {}) {
 
     // --- 2. Routage -------------------------------------------------------
     progress({ step: 'routage', detail: 'calcul du tracé', percent: 0 });
-    const routed = await routeStage(waypoints, { onProgress: progress, profile: stage.routing_profile || undefined });
+    // Une étape transcrite village par village et tracée suit ce tracé (#984) ;
+    // hors ligne, le simulateur garde la main (démo et tests sans réseau).
+    const transcrit = isOffline() ? null : parcoursTranscrit(db, stageId, waypoints);
+    const routed = transcrit || await routeStage(waypoints, { onProgress: progress, profile: stage.routing_profile || undefined });
 
     // --- 3. Altimétrie ----------------------------------------------------
     progress({ step: 'altimétrie', detail: 'échantillonnage du profil', percent: 0 });
-    const profile = await buildProfile(routed.points, { onProgress: progress, surfaceStretches: routed.surfaceStretches, approxSegments: routed.approxSegments });
+    const profile = await buildProfile(routed.points, { onProgress: progress, surfaceStretches: routed.surfaceStretches, 
+      // Les tronçons incertains d'un parcours transcrit suivent une vraie route :
+      // un tunnel y reste un tunnel (ecarterSentiers ne vise que l'interpolé).
+      approxSegments: transcrit ? [] : routed.approxSegments });
 
     // --- 4. Détection des côtes ------------------------------------------
     progress({ step: 'côtes', detail: 'détection et catégorisation', percent: 50 });
     const climbs = detectClimbs(profile.samples.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
-    await nameClimbs(climbs, routed.waypointsOnTrack, profile.samples, reverseGeocode);
+    // Un sommet que la route n'atteint pas (Puy de Dôme, à 916 m) ne donne pas
+    // son nom à la montée qui s'arrête en dessous (#984).
+    const passages = routed.waypointsOnTrack.filter((w) => !(w.offTrackM > COL_TOLERANCE_M));
+    await nameClimbs(climbs, passages, profile.samples, reverseGeocode);
 
     // --- 4b. Détection des descentes (symétrique, backlog #10) -----------
     const descents = detectDescents(profile.samples.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
-    await nameDescents(descents, climbs, routed.waypointsOnTrack, profile.samples, reverseGeocode);
+    await nameDescents(descents, climbs, passages, profile.samples, reverseGeocode);
     // Aligne l'altitude de sommet des descentes sur celle de la côte
     // correspondante — sans ça, le même col peut afficher deux altitudes
     // différentes selon la fiche (côte vs descente), trouvaille de
@@ -261,8 +271,8 @@ async function generateStage(stageId, { onProgress } = {}) {
          VALUES (?, ?, ?, ?, ?, ?)`
       ).run(
         stageId, JSON.stringify(geojson), routed.distanceM, JSON.stringify(routed.approxSegments), routed.router,
-        // Simulateur : aucun tag OSM, un résumé « 100 % inconnu » ne serait que du bruit sur la fiche.
-        routed.router === 'simulateur' ? null : JSON.stringify(summarizeSurfaces(routed.surfaceStretches || [], routed.distanceM))
+        // Simulateur : aucun tag OSM, un résumé « 100 % inconnu » ne serait que du bruit sur la fiche. Tracé transcrit : tags non conservés.
+        routed.router === 'simulateur' || transcrit ? null : JSON.stringify(summarizeSurfaces(routed.surfaceStretches || [], routed.distanceM))
       );
 
       db.prepare('DELETE FROM elevation_samples WHERE stage_id = ?').run(stageId);

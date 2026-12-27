@@ -2,7 +2,8 @@
 'use strict';
 // Regénère les seules étapes du Tour dont le tracé part ou arrive loin de sa
 // ville (issue #977, story 44.22), ou dont le profil passe par-dessus la
-// montagne au lieu du tunnel (issue #729, story 44.23), sans refaire le
+// montagne au lieu du tunnel (issue #729, story 44.23), ou qui a depuis un
+// tracé village par village à suivre (issue #984), sans refaire le
 // catalogue complet (2 à 3 heures). Une étape qui échoue garde son ancien
 // tracé. Mêmes services publics et même courtoisie que le reste du pipeline.
 //
@@ -12,6 +13,7 @@
 const { getDb } = require('../backend/db');
 const { generateStage } = require('../pipeline/generate');
 const { etapesAReprendre, reprendre } = require('../pipeline/extremites');
+const { etapesARetracer } = require('../pipeline/parcoursTranscrit');
 const { detecterTunnels } = require('../pipeline/tunnels');
 
 const CONCURRENCE = 4;
@@ -30,8 +32,11 @@ function etapesAuTunnel(db) {
 /** Une ligne par étape à reprendre ; une étape mal placée ne compte qu'une fois. */
 function aReprendre(db) {
   const mal = etapesAReprendre(db).map((s) => ({ ...s, oublier: true, motif: s.mal.map((m) => `${m.role} à ${m.km} km de ${m.lieu}`).join(', ') }));
-  const vues = new Set(mal.map((s) => s.id));
-  return [...mal, ...etapesAuTunnel(db).filter((s) => !vues.has(s.id)).map((s) => ({ ...s, oublier: false, motif: `${s.tunnels} tunnel(s) au profil faux` }))];
+  const out = [...mal,
+    ...etapesARetracer(db).map((s) => ({ ...s, oublier: false, motif: 'tracé village par village disponible' })),
+    ...etapesAuTunnel(db).map((s) => ({ ...s, oublier: false, motif: `${s.tunnels} tunnel(s) au profil faux` }))];
+  const vues = new Set();
+  return out.filter((s) => !vues.has(s.id) && vues.add(s.id));
 }
 
 /** Rend { reprises, restent, echecs }. `generer` : injectable. */
