@@ -6724,6 +6724,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   de chaque lieu parmi ses seuls porteurs (38 s), plafond GPX éprouvé sur
   6 000 points au lieu de 20 000 (30 s). Critère : les deux tests échouent
   encore quand on casse le code qu'ils couvrent.
+- [x] 49.14 (PR #995) Les étapes les plus montagneuses du Tour (issue #957).
+  Critères : dans « Le Tour en chiffres », les vingt étapes tracées au plus
+  fort dénivelé, liées à leur étape ; les éditions couvertes sont nommées,
+  les autres dites absentes ; écartées, les étapes dont la route s'éloigne
+  de plus de 10 % des km imprimés ; « plus de » pour un minimum.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026

@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { readEditions } = require('./editionPages');
 const T = require('./traces');
+const EFTrace = require('../frontend/trace.js');
 
 const FILE = path.join(__dirname, 'data', 'chiffres_wikidata.json');
 const TOWNS = path.join(__dirname, 'data', 'stage_towns.json');
@@ -43,6 +44,33 @@ const SOURCES = {
   itineraires: { nom: 'itinéraires transcrits par ÉtapeForge (stage_itineraries.json)' },
   traces: { nom: 'tracés calculés par ÉtapeForge sur les routes d’aujourd’hui (BRouter, relief SRTM, © OpenStreetMap)', licence: 'ODbL', url: 'https://www.openstreetmap.org/copyright' },
 };
+
+/** Étapes listées dans « les plus montagneuses ». */
+const MONTAGNEUSES = 20;
+/** Écart maximal entre la route et le profil imprimé pour y figurer : un
+ * détour de plus de 10 % ajouterait des mètres que la course n'a pas grimpés. */
+const MONTAGNEUSES_ECART = 0.1;
+
+/** Étapes tracées les plus montagneuses, toutes éditions. `partiel` : le
+ * dénivelé est un minimum (relief troué, circuit final non tracé, route qui
+ * n'atteint pas un bout du profil). */
+function montagneuses(itineraires, traces) {
+  const l = [];
+  for (const [y, ed] of Object.entries(itineraires)) {
+    if (!/^\d{4}$/.test(y)) continue;
+    const st = ed.stages || {};
+    for (const [k, t] of Object.entries(traces(y) || {})) {
+      const towns = (st[k] || {}).towns || [];
+      if (!Number.isFinite(t.d_plus) || towns.length < 2) continue;
+      const pts = T.pointsATracer(st[k]);
+      const imprime = pts.length > 1 ? pts[pts.length - 1].km - pts[0].km : NaN;
+      if (!(Math.abs(t.km - imprime) <= imprime * MONTAGNEUSES_ECART)) continue;
+      l.push({ annee: Number(y), etape: k, nom: `${towns[0].label} → ${towns[towns.length - 1].label}`, km: t.km, d_plus: t.d_plus,
+        partiel: EFTrace.dPlusPartiel(t, { circuit_km: st[k].circuit_km, points: towns }) });
+    }
+  }
+  return l.sort((a, b) => b.d_plus - a.d_plus || a.annee - b.annee).slice(0, MONTAGNEUSES);
+}
 
 function lireJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
@@ -125,6 +153,9 @@ function construire({ wikidata, towns, itineraires = {}, traces = () => ({}) }) 
       grand_depart_inconnu: tours.filter((x) => !x.grand_depart || x.grand_depart.france === null).map((x) => x.annee),
     },
     annees,
+    // Seules éditions candidates : celles dont le relief est donné, pour que
+    // la page nomme exactement ce qu'elle couvre.
+    montagneuses: montagneuses(Object.fromEntries(annees.filter((x) => x.denivele_km).map((x) => [x.annee, itineraires[x.annee]])), traces),
   };
 }
 
@@ -147,4 +178,4 @@ function chiffres(opts) {
   return resultat;
 }
 
-module.exports = { chiffres, construire, relief, FILE, QID, ECART_PCT };
+module.exports = { chiffres, construire, relief, montagneuses, FILE, QID, ECART_PCT };

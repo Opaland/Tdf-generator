@@ -1,4 +1,5 @@
 'use strict';
+/* global EFTrace */
 // Le Tour en chiffres (issue #770, story 44.7) : GET /api/chiffres en local,
 // data/chiffres.json sur le site statique (pipeline/chiffres.js). Un
 // graphique SVG par série, sa source nommée, et le tableau de ses données
@@ -126,6 +127,27 @@ const EFChiffres = {
     </section>`).join('');
   },
 
+  /** Étapes tracées les plus montagneuses : tableau, éditions couvertes dites. */
+  montagneusesHtml(d) {
+    const l = d.montagneuses || [];
+    if (!l.length) return '';
+    // Une édition sans tracé n'y figure pas : lesquelles y sont, en plages.
+    const plages = [];
+    for (const x of (d.annees || []).filter((a) => Number.isFinite(a.denivele_km))) {
+      const p = plages[plages.length - 1];
+      if (p && x.annee === p[1] + 1) p[1] = x.annee; else plages.push([x.annee, x.annee]);
+    }
+    const editions = plages.map(([a, b]) => (a === b ? `${a}` : `${a}-${b}`)).join(', ');
+    const lignes = l.map((x, i) => `<tr><td class="num">${i + 1}</td><td><a href="/edition.html?annee=${encodeURIComponent(x.annee)}&amp;etape=${encodeURIComponent(x.etape)}">${EF.esc(x.nom)}</a></td>`
+      + `<td class="num">${EF.esc(String(x.annee))}</td><td class="num">${EF.esc(EF.dec(x.km))}</td><td class="num">${EF.esc(EFTrace.dPlusTexte({ d_plus: x.d_plus, circuit: x.partiel }))}</td></tr>`).join('');
+    return `<section class="card" aria-labelledby="serie-montagneuses">
+      <h2 id="serie-montagneuses">Les étapes les plus montagneuses</h2>
+      <p class="meta-line">Parmi les éditions tracées : ${EF.esc(editions)}. Les autres n'y figurent pas encore. ${EFChiffres.sourceHtml(d, { source: ['traces'] })}
+        Dénivelé positif des routes d’aujourd’hui entre les lieux transcrits, arrondi : ce n’est pas le chiffre officiel. Écartées : les étapes dont la route s’éloigne de plus de 10 % des km imprimés.</p>
+      <div class="scrollx" tabindex="0" role="region" aria-label="Les étapes les plus montagneuses (tableau défilant)"><table class="stats aligne"><thead><tr><th scope="col" class="num">Rang</th><th scope="col">Étape</th><th scope="col" class="num">Année</th><th scope="col" class="num">Km tracés</th><th scope="col" class="num">Dénivelé (m)</th></tr></thead><tbody>${lignes}</tbody></table></div>
+    </section>`;
+  },
+
   intro(d) {
     const c = d.compte || {};
     const sans = c.sans_tour || [];
@@ -145,7 +167,7 @@ if (typeof document !== 'undefined') {
     try {
       const d = await EF.api('/api/chiffres');
       intro.textContent = EFChiffres.intro(d);
-      document.getElementById('chiffres-series').innerHTML = EFChiffres.html(d);
+      document.getElementById('chiffres-series').innerHTML = EFChiffres.html(d) + EFChiffres.montagneusesHtml(d);
     } catch (err) {
       intro.textContent = `Chiffres indisponibles : ${err.message}`;
     }
