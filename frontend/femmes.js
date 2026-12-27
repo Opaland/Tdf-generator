@@ -87,7 +87,7 @@ if (typeof document !== 'undefined') {
       $('femmes-editions').innerHTML = d.editions.map(EFFemmes.editionHtml).join('');
       document.querySelector('#coureuses-table tbody').innerHTML = EFFemmes.coureusesHtml(d.coureuses);
       $('femmes-coureuses').hidden = false;
-      $('femmes-source').textContent = 'Un nom est écrit comme la coureuse le portait dans l\'édition. Les distances sont celles de Wikipédia, additionnées pour le total.';
+      $('femmes-source').textContent = 'Un nom est écrit comme dans la liste des étapes de l\'édition, à défaut comme dans Wikidata. Les distances sont celles de Wikipédia, additionnées pour le total.';
 
       const id = EF.qs('coureuse');
       const annee = EF.qs('annee');
@@ -107,7 +107,8 @@ if (typeof document !== 'undefined') {
       }
       await EF.initChrome('femmes');
       // Après l'en-tête, inséré au-dessus : rien ne décale plus la page.
-      if (!id && annee) $(`edition-${annee}`)?.scrollIntoView();
+      const ancre = /^#edition-\d{4}$/.test(window.location.hash) ? window.location.hash.slice(1) : !id && annee ? `edition-${annee}` : '';
+      if (ancre) $(ancre)?.scrollIntoView();
       return;
     } catch (e) {
       $('femmes-intro').textContent = e.status === 404 ? 'Liste absente.' : `Erreur : ${e.message}`;

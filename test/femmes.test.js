@@ -32,6 +32,8 @@ test('noms : celui de la course, pas le nom actuel de Wikidata ; deux graphies, 
   const kn = d.coureuses.find((c) => c.id === 'katarzyna-niewiadoma');
   assert.deepStrictEqual([kn.tours, kn.victoires, kn.autres], [1, 1, ['Katarzyna Niewiadoma-Phinney']]);
   assert.strictEqual(d.editions[0].etapes[6].vainqueure.nom, 'Katarzyna Niewiadoma-Phinney', 'nom du relevé gardé à l’étape');
+  assert.strictEqual(d.editions[0].palmares[1].nom, 'Katarzyna Niewiadoma-Phinney', 'un seul nom par édition');
+  assert.strictEqual(d.editions[2].palmares[0].nom, 'Katarzyna Niewiadoma');
   // Une graphie nouvelle de plus (« Prénom Nom-Autre ») se verrait ici.
   const ids = d.coureuses.map((c) => c.id);
   assert.deepStrictEqual(ids.filter((a) => ids.some((b) => b !== a && a.startsWith(`${b}-`))), []);
@@ -61,9 +63,11 @@ test('requête : la série féminine, jamais les éditions masculines ; mêmes r
 });
 
 test('page : échappement, fiche, dates sans fuseau, limite dite avec sa source', () => {
-  const e = { ...d.editions[0], etapes: [{ numero: 1, date: '2026-08-01', depart: '<b>', arrivee: 'B', distance_km: 1.5, vainqueure: { nom: '<i>', pays: null, id: 'x"y' } }] };
+  const e = { ...d.editions[0], etapes: [{ numero: 1, date: '2026-08-01', depart: '<b>', arrivee: '<s>', distance_km: 1.5, vainqueure: { nom: '<i>', pays: '<u>', id: 'x"y' } }] };
   const h = P.editionHtml(e);
-  assert.ok(h.includes('&lt;b&gt;') && h.includes('&lt;i&gt;') && !h.includes('<b>') && h.includes('coureuse=x%22y') && h.includes('1er août'));
+  assert.ok(h.includes('&lt;b&gt;') && h.includes('&lt;i&gt;') && !/<[bius]>/.test(h) && h.includes('&lt;u&gt;') && h.includes('&lt;s&gt;') && h.includes('coureuse=x%22y') && h.includes('1er août'));
+  const f = P.ficheHtml({ palmares: [], etapes: [[2026, 1]] }, { ...d, editions: [e] });
+  assert.ok(f.includes('&lt;b&gt; → &lt;s&gt;') && !/<[bs]>/.test(f));
   const v = d.coureuses.find((c) => c.id === 'demi-vollering');
   assert.strictEqual(P.resume(v), "2 Tours Femmes gagnés, 6 victoires d'étape.");
   assert.match(P.ficheHtml(v, d), /Vainqueure<\/th><td><a href="\/femmes\.html\?annee=2023">2023<\/a>, <a[^>]*>2026/);
@@ -78,9 +82,18 @@ test('recherche : « femmes 2022 », « Vollering », l’autre graphie ; « 202
   assert.strictEqual(premier('phinney niewiadoma'), '/femmes.html?coureuse=katarzyna-niewiadoma');
   const editions = R.chercher(x, '2022').find((g) => g.groupe === 'editions').items.map((i) => i.label);
   assert.deepStrictEqual(editions, ['Tour de France 2022', 'Tour de France Femmes 2022']);
+  // Les six places du groupe restent aux éditions transcrites.
+  const g = R.chercher(x, 'tour de france').find((y) => y.groupe === 'editions').items.map((i) => i.label);
+  assert.ok(g.length === 6 && g.every((l) => !l.includes('Femmes')), g.join());
+  assert.match(R.chercher(x, 'vollering')[0].items[0].detail, /^Tour Femmes, 6 victoires d'étape, 2 Tours gagnés$/);
 });
 
 test('site statique : page, données et plan du site', () => {
-  const build = fs.readFileSync(path.join(__dirname, '../scripts/build-site.js'), 'utf8');
+  const lire = (x) => fs.readFileSync(path.join(__dirname, '..', x), 'utf8');
+  const build = lire('scripts/build-site.js');
+  assert.match(lire('frontend/common.js'), /p === 'api\/femmes'\) file = 'data\/femmes\.json'/);
+  assert.ok(global.EF.NAV_EXPLORER.includes('femmes'));
+  assert.ok(lire('frontend/explorer.html').includes('href="/femmes.html"') && lire('backend/routes/itineraries.js').includes("app.get('/api/femmes'"));
+  assert.match(lire('scripts/wikidata-palmares.js'), /femmes \? FILE_FEMMES : FILE;[\s\S]*ecrireSansRegression\(fichier, doc\)/);
   assert.ok(build.includes("['/femmes.html', 'femmes.html']") && build.includes("writeJson('data/femmes.json'") && /PAGES_SITEMAP = .*'femmes\.html'/.test(build));
 });

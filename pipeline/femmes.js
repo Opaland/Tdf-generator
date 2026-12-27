@@ -74,7 +74,11 @@ function construire(towns, doc) {
     });
     const p = palmaresEdition(annee, doc || {});
     const palmares = (p ? p.lignes : []).filter((l) => l.coureur).map((l) => {
-      const nom = NOM_DE_COURSE[l.coureur.qid] || l.coureur.nom;
+      const connu = NOM_DE_COURSE[l.coureur.qid] || l.coureur.nom;
+      // La graphie des étapes de la même édition d'abord : un seul nom par
+      // édition (relecture adverse, 2026).
+      const memeAnnee = etapes.find((s) => s.vainqueure && s.vainqueure.id === idDe(connu));
+      const nom = memeAnnee ? memeAnnee.vainqueure.nom : connu;
       fiche(nom).palmares.push([annee, l.cle]);
       return { cle: l.cle, libelle: LIBELLES[l.cle], nom, id: idDe(nom) };
     });

@@ -27,9 +27,10 @@ const EFRecherche = {
     for (const y of index.editions || []) {
       out.push({ groupe: 'editions', n: N(`${y} tour de france edition`), label: `Tour de France ${y}`, detail: 'parcours transcrit', href: `/edition.html?annee=${y}`, poids: y });
     }
-    // Demi-année : à égalité, l'édition masculine de la même année d'abord.
+    // Après toutes les éditions transcrites, quand rien d'autre ne les
+    // départage : « tour de france » perdait sinon la moitié de ses places.
     for (const y of index.femmes || []) {
-      out.push({ groupe: 'editions', n: N(`${y} tour de france femmes edition`), label: `Tour de France Femmes ${y}`, detail: 'podium et étapes', href: `/femmes.html?annee=${y}`, poids: y - 0.5 });
+      out.push({ groupe: 'editions', n: N(`${y} tour de france femmes edition`), label: `Tour de France Femmes ${y}`, detail: 'podium et étapes', href: `/femmes.html?annee=${y}`, poids: y - 10000 });
     }
     // `ordre` : rang dans l'index, qui suit la course — les étapes d'une
     // même année se lisent dans l'ordre, pas par nom (issue #966).
