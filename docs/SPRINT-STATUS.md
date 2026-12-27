@@ -5859,7 +5859,7 @@ Sprint 44-C, cartes et réutilisation :
   Limite : « Wikipédia en anglais » mène à l'article du Tour, pas à
   chaque article d'année.
 
-- [ ] 44.17 Arriver au bon endroit : lien d'étape, ordre des étapes dans la
+- [x] 44.17 (PR #975) Arriver au bon endroit : lien d'étape, ordre des étapes dans la
   recherche, fiche coureur (issue #966, revue par personas du 26/12).
   Critères (déclarés le 26/12, avant le code) : `edition.html?annee=1975
   &etape=15` montre le titre de l'étape dans le premier écran à 375 et
