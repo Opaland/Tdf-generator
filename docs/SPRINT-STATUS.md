@@ -6816,12 +6816,12 @@ n'exécute pas ces scripts.
   sur cette étape dans la page à lire, avec sa source ; aucune étape
   citée à tort.
 
-- [ ] 50.13 Les cartes ont un nom (issue #990). Revue des personas : sept
+- [x] 50.13 (PR #994) Les cartes ont un nom (issue #990). Revue des personas : sept
   cartes Leaflet sur neuf n'ont ni rôle ni nom accessible. Critères :
   `role="region"` et `aria-label` sur chaque conteneur de `L.map()`, pages
   et mini-sites ; un test échoue si une carte ajoutée n'en a pas.
 
-- [ ] 50.14 Le README dit les deux usages (issue #993). Revue globale du
+- [x] 50.14 (PR #994) Le README dit les deux usages (issue #993). Revue globale du
   27/12 : l'introduction ne citait pas le site public. Critères : lien du
   site en tête, usage local décrit à part, aucun chiffre qui se périme.
 
