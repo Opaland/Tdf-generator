@@ -5926,6 +5926,21 @@ Sprint 44-C, cartes et réutilisation :
   recul ; aucun débordement à 375 px, axe 0 ; contrôle e2e ; tests sans
   réseau.
 
+- [ ] 44.21 Dire qu'un tracé reconstitué arrive au mauvais endroit (issue
+  #977, trouvé le 27/12 en vérifiant #700 sur le site public). Critères
+  (déclarés le 27/12) : `loadStageFull` compare les bouts du tracé aux
+  positions vérifiées de `stage_towns.json` (confiance `ok` ou
+  `verifie`) ; au-delà de 10 km, la fiche dit en tête que le tracé est à
+  refaire, de combien, et par rapport à quel lieu ; rien pour une étape
+  créée à la main ni pour une position douteuse ; même jour, deux
+  étapes : la bonne ; nombre d'étapes signalées sur le site mesuré ;
+  tests sans réseau.
+- [ ] 44.22 Générer depuis les positions vérifiées (issue #977). Critères
+  (déclarés le 27/12) : au départ et à l'arrivée, `generateStage` prend la
+  position vérifiée avant tout géocodage ; la reprise du catalogue
+  complet remet en génération les seules étapes signalées par 44.21 ;
+  la relance du catalogue complet reste manuelle.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR

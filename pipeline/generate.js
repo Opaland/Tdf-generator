@@ -17,6 +17,7 @@ const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
 const { summarizeSurfaces } = require('./surface');
 const { inLatLonBounds } = require('./geo');
+const { extremitesMalPlacees } = require('./extremites');
 
 /**
  * Options de géocodage pour un waypoint : `near` (biais de proximité, point
@@ -401,6 +402,11 @@ function loadStageFull(stageId) {
   const mountainStreak = stage.state === 'done'
     ? consecutiveMountainDays(db, stage.edition_id, stage.stage_order)
     : 0;
+  // Départ ou arrivée loin de sa position vérifiée (issue #977) : dit sur la
+  // fiche. Éditions du Tour seulement ; dérivé à la lecture, pas persisté.
+  const extremites = edition && !edition.is_custom && samples.length
+    ? extremitesMalPlacees({ annee: edition.year, categorie: edition.category, date: stage.date, nom: stage.name }, samples[0], samples[samples.length - 1])
+    : [];
   const pain = painIndex({ totalAscentM: stage.total_ascent_m, climbs, mountainStreak });
   return {
     stage: {
@@ -424,6 +430,7 @@ function loadStageFull(stageId) {
     kmAnalysis,
     fauxPlats,
     confidence,
+    extremites,
     pain,
   };
 }

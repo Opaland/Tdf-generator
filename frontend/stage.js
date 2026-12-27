@@ -225,6 +225,16 @@ function vainqueurHtml(source, edition, stageType) {
     `<a href="${EF.esc(url)}" rel="noopener">Wikipédia (en), « ${EF.esc(String(edition.year))} Tour de France »</a> (CC BY-SA)</div>`;
 }
 
+/** Avis quand le tracé ne part pas ou n'arrive pas où l'étape l'a fait
+ * (issue #977, pipeline/extremites.js) ; '' sinon. */
+function extremitesHtml(liste) {
+  const l = (Array.isArray(liste) ? liste : []).filter((x) => x && typeof x.lieu === 'string' && Number.isFinite(x.km) && (x.role === 'départ' || x.role === 'arrivée'));
+  if (!l.length) return '';
+  const ou = l.map((x) => `${x.role === 'départ' ? 'part' : 'finit'} à ${EF.esc(EF.dec(x.km, 0))} km de <b>${EF.esc(x.lieu)}</b>`).join(' et ');
+  return `<div class="note" id="st-extremites" role="note"><b>Tracé à refaire.</b> Il ${ou}. La carte, le profil et les côtes ne sont pas ceux de l'étape courue. ` +
+    'Écart mesuré avec nos positions vérifiées des villes-étapes.</div>';
+}
+
 function correctionsHtml(source) {
   const list = source && Array.isArray(source.corrections) ? source.corrections : [];
   const items = list
@@ -382,9 +392,9 @@ function renderFiche() {
 
   // Bandeau reconstruction historique.
   const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
-  let reconstruction = '';
+  let reconstruction = extremitesHtml(FULL.extremites);
   if (delta != null) {
-    reconstruction =
+    reconstruction +=
       `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')} — ` +
       `distance officielle ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
@@ -1192,7 +1202,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.
