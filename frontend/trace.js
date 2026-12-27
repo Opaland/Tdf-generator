@@ -100,9 +100,50 @@ const EFTrace = {
    * Enjamber un simple village non placé laisse le trait plein : la
    * légende le nomme. */
   incertain(t, k, points) {
+    if (EFTrace.departDouteux(t, k, points)) return true;
     const e = EFTrace.etat(t, k);
     if (e & (EFTrace.VOITURE | EFTrace.DOUTEUX)) return true;
     return (e & EFTrace.SAUTE) !== 0 && EFTrace.enjambes(t, k, points).some((p) => p.kind === 'col' || p.kind === 'côte');
+  },
+
+  /** Premier tronçon depuis le km 0 : le calcul ne le juge pas (le départ
+   * réel est souvent hors de la ville, et le km 0 n'est pas la ville), mais
+   * à 15 km et 40 % d'écart ce n'est plus un départ fictif (#1016). */
+  departDouteux(t, k, points) {
+    if (k !== 1 || !points) return false;
+    const a = points[t.lieux[0]];
+    const b = points[t.lieux[1]];
+    if (!a || !b || a.km !== 0 || !(b.km > 0)) return false;
+    const route = t.lieux_km[1] - t.lieux_km[0];
+    const r = route / b.km;
+    return Math.abs(route - b.km) >= 15 && (r >= 1.4 || r <= 0.7);
+  },
+
+  /** Écart montré pour une étape tracée (#1015), même forme que `s.check` ;
+   * null quand le tracé couvre moins de la moitié de l'étape. Comme le
+   * contrôle, le tronçon qui part du km 0 ne compte pas (départ fictif),
+   * sauf s'il contredit franchement le km imprimé (#1016). Sans tracé
+   * utilisable : `s.check`. */
+  ecartAffiche(t, s) {
+    const pts = (s && s.points) || [];
+    if (!EFTrace.valide(t) || t.lieux.some((i) => !pts[i])) return s ? s.check : null;
+    const exclu = pts[t.lieux[0]].km === 0 && t.lieux.length > 2 && !EFTrace.departDouteux(t, 1, pts);
+    const de = exclu ? 1 : 0;
+    const imprime = pts[t.lieux[t.lieux.length - 1]].km - pts[t.lieux[de]].km;
+    const route = t.km - (exclu ? t.lieux_km[1] - t.lieux_km[0] : 0);
+    if (!(Number.isFinite(imprime) && imprime > 0)) return s.check;
+    const total = Number.isFinite(s.distance_km) && s.distance_km > 0 ? s.distance_km : pts[pts.length - 1].km;
+    const couvert = pts[t.lieux[t.lieux.length - 1]].km - pts[t.lieux[0]].km;
+    const part = total > 0 ? Math.min(100, Math.round((couvert / total) * 100)) : null;
+    if (part != null && part < 50) return null;
+    // `|| 0` : −0 devient 0, sinon le JSON publié diffère de l'objet.
+    const delta = Math.round((route / imprime - 1) * 1000) / 10 || 0;
+    return {
+      routed_km: Math.round(route * 10) / 10, profile_km: Math.round(imprime * 10) / 10, delta_pct: delta,
+      tolerance_pct: 5, coverage_pct: part, within: Math.abs(delta) <= 5,
+      car_legs: [...t.etats].filter((x) => parseInt(x, 16) & EFTrace.VOITURE).length,
+      ...(exclu ? { depart_exclu: true } : {}),
+    };
   },
 
   /** Morceaux à dessiner : tronçons voisins de même sûreté réunis.
@@ -151,6 +192,7 @@ const EFTrace = {
     const details = [];
     if (b.voiture) details.push(`${n(b.voiture, 'routé', 'routés')} en voiture, sans relief`);
     if (b.douteux) details.push(`${n(b.douteux, 'contredit', 'contredisent')} le km imprimé`);
+    if (EFTrace.departDouteux(t, 1, pts) && !(EFTrace.etat(t, 1) & EFTrace.DOUTEUX)) details.push('le départ contredit le km imprimé');
     if (b.sommets) details.push(`${n(b.sommets, 'enjambe', 'enjambent')} un col ou une côte non placé`);
     const incertain = b.incertains
       ? ` En pointillé : ${n(b.incertains, 'tronçon incertain', 'tronçons incertains')} sur ${b.troncons} (${EF.dec(Math.round(b.km_incertains))} km ; ${details.join(', ')}).`
@@ -168,15 +210,23 @@ const EFTrace = {
     if (t.lieux[0] > 0 && lieu(0)) bouts += ` Il commence à ${lieu(0).label} (km ${EF.dec(lieu(0).km)} du profil) : le départ n'a pas pu être placé.`;
     const fin = t.lieux.length - 1;
     if (!t.circuit && t.lieux[fin] < pts.length - 1 && lieu(fin)) bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EF.dec(lieu(fin).km)} du profil) : la fin de l'étape n'a pas pu être placée.`;
+    // Le tracé peut s'arrêter bien avant le circuit (#1017).
+    if (t.circuit && s && s.circuit_km != null && lieu(fin) && s.circuit_km - lieu(fin).km >= 2) {
+      bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EF.dec(lieu(fin).km)} du profil) : de là au circuit final, rien n'est tracé non plus.`;
+    }
     for (const [k, d] of Object.entries(t.ecarts && typeof t.ecarts === 'object' ? t.ecarts : {})) {
       if (lieu(Number(k)) && Number.isFinite(d)) bouts += ` La route calculée passe à ${EF.dec(Math.round(d / 10) * 10)} m de ${lieu(Number(k)).label}, sans l'atteindre.`;
     }
     // Le km imprimé entre le premier et le dernier lieu reliés : l'écart
     // du tracé s'affiche toujours (règle 12).
     const imprime = lieu(0) && lieu(fin) ? lieu(fin).km - lieu(0).km : NaN;
-    const ecart = Number.isFinite(imprime) && imprime > 0
-      ? `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre ces lieux (${EFTrace.pourcent(t.km / imprime - 1)})`
-      : '';
+    const c = EFTrace.ecartAffiche(t, s);
+    let ecart = '';
+    if (c && c.depart_exclu) {
+      ecart = ` ; hors premier tronçon (le départ réel est souvent hors de la ville), ${EF.dec(c.routed_km)} km pour ${EF.dec(c.profile_km)} km imprimés (${EFTrace.pourcent(c.delta_pct / 100)})`;
+    } else if (c && Number.isFinite(imprime) && imprime > 0) {
+      ecart = `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre ces lieux (${EFTrace.pourcent(c.delta_pct / 100)})`;
+    } else if (!c) ecart = ', sur moins de la moitié de l\'étape : trop peu pour un écart';
     // Un long trou entre deux lieux : la route y est le seul choix du routeur.
     const trou = Math.max(...t.lieux_km.slice(1).map((km, k) => km - t.lieux_km[k]));
     const vide = trou >= 40 ? ` Le plus long trajet sans lieu placé fait ${EF.dec(Math.round(trou))} km : la route y est le seul choix du calcul.` : '';

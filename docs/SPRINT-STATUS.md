@@ -7058,11 +7058,17 @@ n'exécute pas ces scripts.
 
 ## Epic 51 — Retours de la revue des personas du 27/12/2026
 
-- [ ] 51.1 Un seul écart par étape, celui du tracé affiché (issue #1015, HIGH).
+- [x] 51.1 Un seul écart par étape, celui du tracé affiché (issue #1015, HIGH).
   Critères : le tableau, la légende et la page à lire donnent le même chiffre,
   ou deux colonnes nommées ; test sur 1979/17.
-- [ ] 51.2 Un premier tronçon incohérent est dit (issue #1016, HIGH). Critères :
+- [x] 51.2 Un premier tronçon incohérent est dit (issue #1016, HIGH). Critères :
   pointillé et légende quand il contredit le km imprimé ; test sur 1977/17.
-- [ ] 51.3 Le tracé dit où il s'arrête avant un circuit (issue #1017, HIGH).
+- [x] 51.3 Le tracé dit où il s'arrête avant un circuit (issue #1017, HIGH).
   Critères : légende et carnet ; test sur 2014/3.
 - [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots.
+
+51.1 à 51.3 livrées ensemble. Un seul écart publié par étape (page, pages à
+lire, index, données, MCP) : celui du tracé, sans le tronçon qui part du km 0
+(relecture adverse : le compter faisait passer 109 étapes hors tolérance à
+tort), et aucun sous 50 % de l'étape. 9 départs incohérents (15 km et 40 %)
+passent en pointillé. Dans la tolérance : 1 201 sur 1 610.

@@ -53,6 +53,9 @@ test('troncons : départ, arrivée, col et circuit absents sont dits', () => {
     'non placé : Col du Test', 'tracé incertain']);
   const circuit = EFCarnet.tronconsTrace({ ...trace, circuit: true }, serie, points, EFTrace);
   assert.ok(circuit[2].mentions.includes('s\'arrête avant le circuit final, non tracé'));
+  const avecKm = points.map((p, i) => ({ ...p, km: i * 2 }));
+  assert.ok(EFCarnet.tronconsTrace({ ...trace, circuit: true }, serie, avecKm, EFTrace)[2].mentions
+    .includes('s\'arrête au km 8 du profil, avant le circuit final, non tracé'));
 });
 
 test('troncons : sur les tracés publiés, la somme des D+ redonne celui de l\'étape', () => {

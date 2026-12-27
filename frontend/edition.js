@@ -197,7 +197,7 @@ const EFEdition = {
     if (!c) return 'non contrôlée';
     const d = EF.dec(c.delta_pct);
     const sign = c.delta_pct > 0 ? '+' : '';
-    const part = c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : '';
+    const part = `${c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : ''}${c.depart_exclu ? ', départ non compté' : ''}`;
     return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
       `${sign}${d} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
   },
