@@ -144,6 +144,83 @@ const EFCarnet = (() => {
     return out;
   }
 
+  /** Dénivelés d'une série [{ km, alt }] répartis entre des tronçons finissant
+   * aux km `fins` : même seuil de 10 m contre le bruit du modèle de terrain
+   * que le total affiché sur la page (pipeline/traces.js, denivelePositif),
+   * compté en continu pour que la somme des tronçons le redonne. Une altitude
+   * absente n'est jamais comptée 0 : la série repart après, et le tronçon est
+   * dit partiel. */
+  function denivelesSerie(serie, fins, seuilM = 10) {
+    const out = fins.map(() => ({ plus: 0, moins: 0, vu: false, partiel: false }));
+    let ref = null;
+    let i = 0;
+    for (const p of serie) {
+      while (i < fins.length - 1 && p.km > fins[i]) i++;
+      const alt = num(p.alt);
+      if (alt == null) { ref = null; out[i].partiel = true; continue; }
+      if (ref == null) { ref = alt; continue; }
+      out[i].vu = true;
+      const d = alt - ref;
+      if (d >= seuilM) { out[i].plus += d; ref = alt; } else if (d <= -seuilM) { out[i].moins -= d; ref = alt; }
+    }
+    return out;
+  }
+
+  /** Tronçons d'une étape transcrite (41.11t-bis), à partir de son tracé
+   * (`lieux` : rangs des points placés du profil, `lieux_km` : leur km sur
+   * le tracé) et de la série d'altitudes du tracé [{ km, alt }] : coupés à
+   * chaque col ou côte placé. `mentions` dit ce que le tronçon ne couvre pas.
+   * `outils` : EFTrace. */
+  function tronconsTrace(t, serie, points, outils) {
+    if (!t || !Array.isArray(t.lieux) || !Array.isArray(t.lieux_km) || t.lieux.length < 2) return [];
+    const liste = Array.isArray(points) ? points : [];
+    const lieu = (k) => liste[t.lieux[k]] || {};
+    const fin = t.lieux.length - 1;
+    const sommet = (p) => p.kind === 'col' || p.kind === 'côte';
+    const bornes = [0];
+    for (let k = 1; k < fin; k++) if (sommet(lieu(k))) bornes.push(k);
+    bornes.push(fin);
+    const dens = denivelesSerie(Array.isArray(serie) ? serie : [], bornes.slice(1).map((k) => t.lieux_km[k]));
+    const out = [];
+    for (let i = 1; i < bornes.length; i++) {
+      const de = bornes[i - 1];
+      const a = bornes[i];
+      const d = dens[i - 1];
+      const villes = [];
+      const enjambes = [];
+      let incertain = false;
+      for (let k = de + 1; k <= a; k++) {
+        if (outils.incertain(t, k, liste)) incertain = true;
+        enjambes.push(...outils.enjambes(t, k, liste).filter(sommet).map((p) => p.label));
+        // Les bornes sont déjà nommées dans la colonne « Tronçon ».
+        if (k < a && !sommet(lieu(k)) && lieu(k).label) villes.push(String(lieu(k).label));
+      }
+      const mentions = [];
+      if (i === 1 && t.lieux[0] > 0) mentions.push('le départ, non placé, manque');
+      if (i === bornes.length - 1) {
+        if (t.circuit) mentions.push('s\'arrête avant le circuit final, non tracé');
+        else if (t.lieux[fin] < liste.length - 1) mentions.push('l\'arrivée, non placée, manque');
+      }
+      if (enjambes.length) mentions.push(`non placé${enjambes.length > 1 ? 's' : ''} : ${enjambes.join(', ')}`);
+      if (incertain) mentions.push('tracé incertain');
+      const l = lieu(a);
+      out.push({
+        de: String(lieu(de).label || 'Départ'),
+        a: String(l.label || 'Arrivée'),
+        km_debut: Math.round(t.lieux_km[de] * 10) / 10,
+        km_fin: Math.round(t.lieux_km[a] * 10) / 10,
+        distance_km: Math.round((t.lieux_km[a] - t.lieux_km[de]) * 10) / 10,
+        dplus_m: d.vu ? Math.round(d.plus) : null,
+        dmoins_m: d.vu ? Math.round(d.moins) : null,
+        partiel: d.partiel,
+        cote: sommet(l) ? { nom: String(l.label), altitude_m: l.altitude_doubtful ? null : num(l.altitude_m) } : null,
+        villes: [...new Set(villes)],
+        mentions,
+      });
+    }
+    return out;
+  }
+
   // Une étape historique reconstituée (distance officielle connue, tracé
   // routé et non trace importée) n'a pas le même avertissement qu'une trace
   // enregistrée ou une étape dessinée dans l'éditeur (story 41.11s).
@@ -161,7 +238,7 @@ const EFCarnet = (() => {
   }
 
   /** Rend le carnet dans `box` (élément DOM), en textContent seulement. */
-  function render(box, liste, fmt = (v) => String(v), { reconstitution = true } = {}) {
+  function render(box, liste, fmt = (v) => String(v), { reconstitution = true, titreKm = 'Km' } = {}) {
     box.textContent = '';
     const doc = box.ownerDocument;
     const avert = doc.createElement('p');
@@ -171,7 +248,8 @@ const EFCarnet = (() => {
     const table = doc.createElement('table');
     table.className = 'stats aligne carnet';
     const head = doc.createElement('tr');
-    for (const h of ['Tronçon', 'Km', 'Distance', 'D+ / D−', 'Montée finale', 'Villes traversées']) {
+    const entetes = ['Tronçon', titreKm, 'Distance', 'D+ / D−', 'Montée finale', 'Villes traversées'];
+    for (const h of entetes) {
       const th = doc.createElement('th');
       th.scope = 'col';
       th.textContent = h;
@@ -185,12 +263,14 @@ const EFCarnet = (() => {
       const tr = doc.createElement('tr');
       const c = t.cote;
       const cellules = [
-        `${t.de} → ${t.a}`,
+        `${t.de} → ${t.a}${t.mentions && t.mentions.length ? ` (${t.mentions.join(' ; ')})` : ''}`,
         `${fmt(t.km_debut)} → ${fmt(t.km_fin)}`,
         `${fmt(t.distance_km)} km`,
-        t.dplus_m == null ? 'altitude inconnue' : `+${t.dplus_m} m / −${t.dmoins_m} m`,
+        t.dplus_m == null ? 'altitude inconnue'
+          : `${t.partiel ? 'au moins ' : ''}+${t.dplus_m} m / −${t.dmoins_m} m`,
         c
           ? [c.nom, c.categorie ? `cat. ${c.categorie}` : null,
+            c.altitude_m != null ? `${c.altitude_m} m imprimés` : null,
             c.longueur_km != null ? `${fmt(c.longueur_km)} km` : null,
             c.pente_moy != null ? `${fmt(c.pente_moy)} % de moyenne` : null,
             c.pente_max != null ? `${fmt(c.pente_max)} % au plus` : null,
@@ -198,9 +278,11 @@ const EFCarnet = (() => {
           : '—',
         t.villes.length ? t.villes.join(', ') : '—',
       ];
-      for (const v of cellules) {
+      for (const [i, v] of cellules.entries()) {
         const td = doc.createElement('td');
         td.textContent = v;
+        // Sur téléphone, chaque valeur porte son intitulé (style.css).
+        if (td.setAttribute) td.setAttribute('data-label', entetes[i]);
         tr.appendChild(td);
       }
       tbody.appendChild(tr);
@@ -215,7 +297,7 @@ const EFCarnet = (() => {
     box.appendChild(wrap);
   }
 
-  return { troncons, render, projeter, denivele, estReconstitution, AVERTISSEMENT, AVERTISSEMENT_TRACE, ECART_MAX_KM };
+  return { troncons, tronconsTrace, render, projeter, denivele, estReconstitution, AVERTISSEMENT, AVERTISSEMENT_TRACE, ECART_MAX_KM };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = EFCarnet;
