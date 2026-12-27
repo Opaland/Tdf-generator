@@ -130,7 +130,14 @@ test('story 50.4 : une recherche par nom a une adresse partageable et un titre, 
   // Câblage : la recherche par nom écrit l'adresse, la recherche par
   // position la remet à nu (aucune coordonnée dans l'adresse).
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', 'passages.js'), 'utf8');
-  assert.match(src, /adresser\(q\);\n\s+show\(EFPassages\.byName/);
-  assert.match(src, /adresser\(''\);\n\s+show\(EFPassages\.near/);
+  assert.match(src, /adresser\(q\);\n\s+chercher\(q\)/);
+  assert.match(src, /adresser\(''\);\n\s+const \{ latitude, longitude \} = pos\.coords;\n\s+const m = EFPassages\.near/);
   assert.doesNotMatch(src, /replaceState\([^)]*(latitude|longitude|coords)/);
+});
+
+test('page du lieu : un lien si l\'index publié en donne une, rien en local ni pour un identifiant douteux (story 50.10)', () => {
+  const lieu = (...plus) => P.groupHtml(P.groups([{ place: ['Millau', 44.1, 3.07, 'ville', [[1990, '14', 100, 1]], ...plus] }])[0]);
+  assert.match(lieu('millau'), /<a href="partage\/lieu-millau\.html">Page du lieu : Millau<\/a>/);
+  assert.doesNotMatch(lieu(), /partage\//);
+  assert.doesNotMatch(lieu('../x"'), /partage\//);
 });

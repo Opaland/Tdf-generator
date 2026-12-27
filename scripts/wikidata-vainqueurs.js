@@ -7,11 +7,13 @@
 // une équipe ou sans vainqueur : hors fichier ; ex aequo : chaque vainqueur
 // compte. L'identité d'un coureur est son élément Wikidata, jamais son nom.
 //
-// Usage : node scripts/wikidata-vainqueurs.js   (réseau requis)
+// Usage : node scripts/wikidata-vainqueurs.js           (réseau requis)
+//         node scripts/wikidata-vainqueurs.js --alias   autres noms des
+//         coureurs → pipeline/data/coureurs_alias.json (issue #970)
 // La construction du site lit le fichier versionné, sans réseau.
 
 const fs = require('fs');
-const { FILE } = require('../pipeline/coureurs');
+const { FILE, ALIAS_FILE, aliasGardes, coureurs: lesCoureurs } = require('../pipeline/coureurs');
 const { QID, NOM } = require('../pipeline/palmares');
 const { sparql } = require('./lib/wikidata');
 const { ETAPES, libelleEtape } = require('./wikidata-victoires-pays');
@@ -72,6 +74,66 @@ function ecrireSansRecul(file, doc) {
   return n;
 }
 
+/** Alias français et anglais d'un lot d'éléments. */
+const ALIAS = (qids) => `SELECT ?w ?a WHERE { VALUES ?w { ${qids.map((q) => `wd:${q}`).join(' ')} } ?w skos:altLabel ?a FILTER(LANG(?a) IN ("fr", "en")) }`;
+
+/** Lignes SPARQL → { Q: [alias gardés] }, clés triées ; `noms` : élément →
+ * nom affiché (un alias égal au nom n'apprend rien). */
+function versAlias(lignes, noms) {
+  const bruts = {};
+  for (const b of lignes) {
+    const w = id(val(b, 'w'));
+    if (QID.test(w || '') && Object.prototype.hasOwnProperty.call(noms, w) && val(b, 'a')) (bruts[w] || (bruts[w] = [])).push(val(b, 'a'));
+  }
+  const out = {};
+  for (const q of Object.keys(bruts).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))) {
+    const gardes = aliasGardes(bruts[q], noms[q]);
+    if (gardes.length) out[q] = gardes;
+  }
+  return out;
+}
+
+/** N'écrase jamais le fichier d'alias par une réponse vide ou nettement plus courte. */
+function ecrireAliasSansRecul(file, doc) {
+  let avant;
+  try { avant = Object.keys(JSON.parse(fs.readFileSync(file, 'utf8')).alias || {}).length; } catch { avant = 0; }
+  const n = Object.keys(doc.alias || {}).length;
+  if (!n || n < avant * 0.9) throw new Error(`Réponse incomplète : ${n} coureurs avec alias contre ${avant} dans ${file} ; fichier non modifié.`);
+  fs.writeFileSync(file, JSON.stringify(doc) + '\n');
+  return n;
+}
+
+/** Alias absents du fichier en place : [[élément, alias]]. */
+function aliasNouveaux(file, doc) {
+  let avant;
+  try { avant = JSON.parse(fs.readFileSync(file, 'utf8')).alias || {}; } catch { avant = {}; }
+  return Object.entries(doc.alias || {}).flatMap(([q, l]) => l.filter((a) => !(avant[q] || []).includes(a)).map((a) => [q, a]));
+}
+
+async function mainAlias() {
+  const vue = lesCoureurs();
+  if (!vue) throw new Error('Aucun coureur : lancer d’abord le relevé des victoires.');
+  const noms = Object.fromEntries(vue.coureurs.map((c) => [c.id, c.nom]));
+  const ids = Object.keys(noms);
+  const lignes = [];
+  for (let i = 0; i < ids.length; i += 250) lignes.push(...await sparql(ALIAS(ids.slice(i, i + 250))));
+  const doc = {
+    _notes: [
+      'Autres noms des coureurs (alias français et anglais de Wikidata, CC0), lus par scripts/wikidata-vainqueurs.js --alias.',
+      'Servent à la recherche seulement, jamais affichés : un alias Wikidata n’est pas vérifié. Filtre : pipeline/coureurs.js, aliasGardes.',
+    ],
+    source: 'https://www.wikidata.org/',
+    licence: 'CC0',
+    generatedAt: new Date().toISOString().slice(0, 10),
+    alias: versAlias(lignes, noms),
+  };
+  // Un alias nouveau se relit avant d'être publié : il parle d'une personne.
+  const nouveaux = aliasNouveaux(ALIAS_FILE, doc);
+  const n = ecrireAliasSansRecul(ALIAS_FILE, doc);
+  for (const [q, a] of nouveaux) console.log(`À relire avant de commiter : ${noms[q]} (${q}) — ${a}`);
+  console.log(`${n} coureurs avec alias, ${Object.values(doc.alias).reduce((t, a) => t + a.length, 0)} alias gardés sur ${lignes.length} lus → ${ALIAS_FILE}`);
+}
+
 async function main() {
   const etapes = await sparql(ETAPES);
   const manquants = sansLibelle(etapes);
@@ -95,6 +157,6 @@ async function main() {
   console.log(`${n} victoires, ${Object.keys(doc.coureurs).length} coureurs, ${doc.dechues} déchues, ${doc.sans_nom} sans nom → ${FILE}`);
 }
 
-if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
+if (require.main === module) (process.argv.includes('--alias') ? mainAlias() : main()).catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { versCoureurs, sansLibelle, ecrireSansRecul };
+module.exports = { versCoureurs, sansLibelle, ecrireSansRecul, versAlias, ecrireAliasSansRecul, aliasNouveaux };

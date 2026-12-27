@@ -20,7 +20,17 @@ module.exports = function registerItineraries(app) {
   // Fiches de cols et frise (story 41.8) : même index que
   // data/cols-history.json du site statique.
   app.get('/api/cols-history', (req, res) => {
-    res.json(require('../../pipeline/toitDuTour').colsAvecPremiers());
+    res.json(require('../../pipeline/montees').avecMontees(require('../../pipeline/toitDuTour').colsAvecPremiers()));
+  });
+  // Communes traversées par les étapes tracées (story 49.8).
+  app.get('/api/communes-traversees', (req, res) => {
+    res.json(require('../../pipeline/communesTraversees').lire());
+  });
+  // Montées d'un col (story 49.7) : même contenu que data/montees-<id>.json.
+  app.get('/api/cols-history/:id/montees', (req, res) => {
+    const m = require('../../pipeline/montees').monteesDuDepot();
+    if (!Object.prototype.hasOwnProperty.call(m, req.params.id)) return res.status(404).json({ error: 'aucune montée tracée pour ce col' });
+    res.json({ id: req.params.id, versants: m[req.params.id] });
   });
   // Victoires d'étape par pays et par décennie (issue #777) : même vue que
   // data/victoires-pays.json du site statique.
@@ -83,6 +93,12 @@ module.exports = function registerItineraries(app) {
     const c = require('../../pipeline/coureurs').coureurs();
     if (!c) return res.status(404).json({ error: 'liste des vainqueurs absente' });
     res.json(c);
+  });
+  // Le Tour de France Femmes (issue #976) : même vue que data/femmes.json.
+  app.get('/api/femmes', (req, res) => {
+    const f = require('../../pipeline/femmes').femmes();
+    if (!f) return res.status(404).json({ error: 'éditions du Tour Femmes absentes' });
+    res.json(f);
   });
   // Le Tour en chiffres (issue #770) : même vue que data/chiffres.json.
   app.get('/api/chiffres', (req, res) => {

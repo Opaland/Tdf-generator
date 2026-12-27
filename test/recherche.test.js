@@ -23,7 +23,7 @@ test('index : mêmes comptes que les index du site', () => {
   const deCol = new Set(i.cols.flatMap((c) => [c[1], ...c[4]]));
   const garde = p.places.filter((x) => !(TYPES_COL.has(x[3]) && deCol.has(x[0])));
   assert.strictEqual(i.lieux.length, new Set(garde.map((x) => x[0])).size);
-  assert.deepStrictEqual(i.compte, { editions: i.editions.length, etapes: i.etapes.length, villes: i.villes.length, cols: i.cols.length, coureurs: i.coureurs.length, lieux: i.lieux.length });
+  assert.deepStrictEqual(i.compte, { editions: i.editions.length, etapes: i.etapes.length, villes: i.villes.length, cols: i.cols.length, coureurs: i.coureurs.length, femmes: i.femmes.length, coureuses: i.coureuses.length, lieux: i.lieux.length });
   // Coureurs (issue #781) : ceux de coureurs.json, identifiés par leur élément Wikidata.
   assert.strictEqual(i.coureurs.length, require('../pipeline/coureurs').coureurs().coureurs.length);
   assert.ok(i.coureurs.every((c) => /^Q\d+$/.test(c[0]) && typeof c[1] === 'string' && Number.isInteger(c[2]) && Number.isInteger(c[3])));
@@ -161,9 +161,35 @@ test('coureurs : trouvés par leur nom, détail en clair, fiche par élément Wi
   assert.strictEqual(R.chercher(e, 'walkowiak')[0].items[0].detail, "au palmarès, sans victoire d'étape, 1 Tour gagné");
   assert.strictEqual(R.chercher(e, 'dupont')[0].items[0].detail, "1 victoire d'étape");
   // Le groupe a son titre, et l'index réel trouve un coureur connu.
-  assert.ok(R.GROUPES.some(([k, t]) => k === 'coureurs' && t === 'Coureurs'));
+  assert.ok(R.GROUPES.some(([k, t]) => k === 'coureurs' && t === 'Coureurs et coureuses'));
   const reel = R.chercher(R.entrees(rechercheIndex()), 'darrigade').find((x) => x.groupe === 'coureurs');
   assert.ok(reel && reel.items[0].label === 'André Darrigade', JSON.stringify(reel));
+});
+
+test('col et année : les étapes de l\'année qui l\'ont passé, rien d\'inventé (story 50.11)', () => {
+  const e = R.entrees({ cols: [['galibier', 'Col du Galibier', 'col', 3, ['Le Galibier'], '1952/11 1979/17 1979/18'], ['x', 'Col X', 'col', 1, []]], etapes: [['1952/11', 'Briançon → Sestrières']] });
+  const r = R.chercher(e, 'Galibier 1952');
+  assert.deepStrictEqual(r.map((g) => [g.groupe, g.items.map((i) => [i.label, i.detail, i.href])]),
+    [['cols', [['Col du Galibier', '1952, étape 11', '/edition.html?annee=1952&etape=11']]]]);
+  assert.deepStrictEqual(R.chercher(e, '1979 galib')[0].items.map((i) => i.detail).sort(), ['1979, étape 17', '1979, étape 18'], 'ordre libre, début de mot');
+  assert.deepStrictEqual(R.chercher(e, 'Galibier 1953')[0].items.map((i) => [i.detail, i.href]), [['col, 3 passages, toutes années', '/col.html?id=galibier']], 'pas passé cette année-là : la fiche, sans rien affirmer de 1953');
+  assert.deepStrictEqual(R.chercher(e, 'Inconnu 1952'), []);
+  assert.deepStrictEqual(R.chercher(e, 'Galibier 1952 1979'), [], 'deux années');
+  assert.deepStrictEqual(R.chercher(e, 'Galibier')[0].items.map((i) => i.href), ['/col.html?id=galibier'], 'sans année : la fiche');
+  assert.deepStrictEqual(R.chercher(e, '1952').map((g) => g.groupe), ['etapes'], 'année seule : inchangé');
+  // Données réelles : chaque étape citée existe.
+  const i = rechercheIndex();
+  const etapes = new Set(i.etapes.map(([cle]) => cle));
+  assert.ok(i.cols.every((c) => c[5].split(' ').every((cle) => etapes.has(cle))));
+  const lien = (q) => R.chercher(R.entrees(i), q).flatMap((g) => g.items.map((x) => x.href));
+  assert.ok(lien('Sestrières 1952').includes('/edition.html?annee=1952&etape=11'), 'arrivée au col');
+  assert.ok(lien('Gap 1998').includes('/villes.html?id=gap-05'), 'la ville au nom exact, à côté du col de Wicklow Gap');
+  assert.ok(lien('Gap 1998').includes('/edition.html?annee=1998&etape=1'));
+  assert.ok(lien('Anquetil 2025').some((h) => h.startsWith('/coureurs.html')), 'le coureur, à côté de la côte');
+  assert.ok(!lien('Pau 1952').some((h) => h.startsWith('/coureurs.html')), 'pas Paul Duboc');
+  assert.ok(!lien('Galibier 1952').some((h) => /col\.html|villes\.html/.test(h)), 'nom exact daté : aucune fiche ajoutée');
+  assert.ok(lien('Briançon 1952').some((h) => h.startsWith('/passages.html?q=')), 'un lieu, toutes années');
+  assert.ok(R.chercher(R.entrees(i), 'Galibier 1952').some((g) => g.groupe === 'cols' && /annee=1952&etape=/.test(g.items[0].href)));
 });
 
 test('étapes d’une année : dans l’ordre de la course, pas par nom (issue #966)', () => {

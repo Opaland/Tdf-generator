@@ -51,5 +51,13 @@ test('GET /api/passages : index des lieux de passage (story 41.7)', async () => 
 test('GET /api/cols-history : index des cols des itinéraires curés', async () => {
   const res = await fetch(`${base}/api/cols-history`);
   assert.strictEqual(res.status, 200);
-  assert.deepStrictEqual(await res.json(), require('../pipeline/toitDuTour').colsAvecPremiers());
+  const idx = await res.json();
+  assert.deepStrictEqual(idx, require('../pipeline/montees').avecMontees(require('../pipeline/toitDuTour').colsAvecPremiers()));
+  // Communes traversées (story 49.8) : le fichier du dépôt, tel quel.
+  assert.deepStrictEqual(await (await fetch(`${base}/api/communes-traversees`)).json(), require('../pipeline/communesTraversees').lire());
+  // Montées (story 49.7) : le fichier existe pour chaque fiche qui en annonce.
+  const avec = idx.cols.find((c) => c.montees);
+  const m = await (await fetch(`${base}/api/cols-history/${avec.id}/montees`)).json();
+  assert.strictEqual(m.versants.length, avec.montees.length);
+  for (const id of ['inconnu', 'constructor', '__proto__']) assert.strictEqual((await fetch(`${base}/api/cols-history/${id}/montees`)).status, 404, id);
 });

@@ -770,6 +770,11 @@ ul.telecharger li > a { font-weight: 600; }
 
 /* Lien vers une étape (issue #966) : le titre ne colle pas au bord. */
 #stage-detail { scroll-margin-top: 12px; }
+/* Montée d'un col, un bloc par versant (story 49.7). */
+.versant { margin: 0 0 var(--space-4); }
+.versant h3 { margin: 0 0 4px; }
+.versant p { margin: 0 0 var(--space-2); }
+.versant-profil svg { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: var(--radius-sm); }
 /* Tracé routé d'une étape (Epic 49) : profil du relief et actions. */
 .trace-profil { width: 100%; height: auto; background: var(--chart-bg); border: 1px solid var(--bord); border-radius: var(--radius-sm); }
 .trace-profil .trace-aire { fill: var(--sable); }
@@ -799,3 +804,8 @@ ul.telecharger li > a { font-weight: 600; }
 @media print {
   .page-lisible header.topbar, .page-lisible a.btn { display: none; }
 }
+
+/* Tour de France Femmes (issue #976) : accès direct à une édition. */
+.femmes-annees { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
+.femmes-annees a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--bord); border-radius: var(--radius-sm); background: var(--carte); }
+.femmes-edition { scroll-margin-top: 12px; }

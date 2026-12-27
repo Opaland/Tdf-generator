@@ -104,6 +104,11 @@ test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains 
   assert.match(la, /2 tronçons suivent la route des voitures, hors autoroute et voie express/);
   assert.match(la, /1 tronçon incertain sur 3/);
   assert.deepStrictEqual(EFTrace.morceaux({ ...t, etats: '8c0' }, s.points).map((x) => x.sur), [true, false, true]);
+  // Long trajet sans lieu placé (dès 40 km) : dit ; ici les trois font ~11 km.
+  assert.doesNotMatch(l, /plus long trajet/);
+  assert.doesNotMatch(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 20, 59.9, 80] }, s), /plus long trajet/);
+  assert.match(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 20, 60, 80] }, s), /placé fait 40 km/);
+  assert.match(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 11, 62.4, 80] }, s), /Le plus long trajet sans lieu placé fait 51 km/);
   // Circuit final : dit, et la fin manquante ne l'est pas deux fois.
   const lc = EFTrace.legendeTexte({ ...t, circuit: true }, { ...s, circuit_km: 25 });
   assert.match(lc, /circuit final \(à partir du km 25\) n'est pas tracé/);
@@ -142,6 +147,24 @@ test('EFTrace.profilSvg : courbe coupée aux trous, altitudes imprimées en rep�
   // Aucune altitude : pas de profil inventé.
   const tv = { ...t, alt_trous: [[0, 1000]] };
   assert.match(EFTrace.profilSvg(tv, T.PAS_ALT_M, s.points), /Relief indisponible/);
+});
+
+test('dénivelé par étape et par édition : arrondi, relief incomplet dit, étapes sans tracé comptées à part', () => {
+  const plat = (x) => x.replace(/[\u202f\u00a0]/g, ' ');
+  const e = (d_plus, alt_trous) => ({ d_plus, ...(alt_trous ? { alt_trous } : {}) });
+  assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912))), '≈ 3 900');
+  assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912, [[1, 2]]))), 'plus de 3 900');
+  assert.strictEqual(plat(EFTrace.dPlusTexte(e(2598, [[1, 2]]))), 'plus de 2 550'); // jamais plus que mesuré
+  for (const t of [null, undefined, e(null)]) assert.strictEqual(EFTrace.dPlusTexte(t), '—');
+  assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', e(4100)], ['3', e(1000)]], 3)), /environ 5 600 m sur les 3 étapes ; la plus montagneuse est l'étape 2 \(≈ 4 100 m\)/);
+  assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', null], ['3', e(900, [[0, 1]])]], 3)), /plus de 1 400 m sur 2 des 3 étapes, celles dont le relief est connu/);
+  assert.doesNotMatch(EFTrace.dPlusEdition([['1', e(500)], ['2', e(900)]], 21), /montagneuse/);
+  assert.strictEqual(EFTrace.dPlusEdition([['1', e(500)], ['2', null]], 2), '');
+  // Autant de cellules que d'en-têtes : une colonne ôtée décalerait les autres.
+  const lire = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', f), 'utf8');
+  const entetes = /id="edition-stages">[\s\S]*?<\/thead>/.exec(lire('edition.html'))[0].match(/<th[ >]/g).length;
+  const cellules = /#edition-stages tbody'\)[\s\S]*?<\/tr>`/.exec(lire('edition.js'))[0].match(/<td>/g).length;
+  assert.strictEqual(cellules, entetes);
 });
 
 test('EFTrace.chiffresTexte : dénivelé arrondi à 50 m, dit partiel quand un tronçon n\'a pas de relief', () => {

@@ -328,6 +328,17 @@ entrée : on la marque « absorbée par … ».
     relecture adverse l'a trouvé. Quand une affirmation porte sur une
     personne, la jointure compare aussi le nom, et le test prend un cas où
     les deux sources ne nomment pas la même.
+48. **Un point cherché « à ±1 km » peut être un autre objet** (27/12/2026).
+    La montée du Glandon finissait au bord de la fenêtre, sur la route qui
+    monte vers la Croix-de-Fer ; « depuis Arvieux » nommait un village situé
+    à mi-pente. Les tests synthétiques passaient, les ordres de grandeur
+    aussi. Avant de publier une valeur calculée sur des données réelles :
+    lire la liste entière, triée par valeur extrême, et vérifier qu'un
+    maximum trouvé au bord d'une fenêtre est bien un maximum.
+49. **Un échec répété n'est pas forcément une panne** (27/12/2026). Trois
+    étapes échouaient à chaque passe chez BRouter ; je les ai comptées
+    « serveur surchargé ». Elles n'étaient transcrites que par leurs deux
+    bouts, à plus de 260 km. Avant de retenter : relire la demande envoyée.
 
 ## Enchaînement de la routine
 
@@ -454,3 +465,20 @@ entrée : on la marque « absorbée par … ».
     donnait 13 récits annonçant une fausse arrivée, tous acceptés. Avant de
     générer en lot : vérifier que les faits couvrent l'objet décrit
     (distance, arrivée), et écarter sinon.
+32. **Vérifier qui d'autre travaille avant de prendre une issue**
+    (26/12/2026). Trois sessions avaient reçu le même mandat sur ce dépôt.
+    J'ai refait l'issue #698 en entier avant de voir qu'une autre session
+    l'ouvrait en PR (#958) : travail jeté. Avant la première story, puis
+    avant chaque nouvelle : lire les PR ouvertes et l'issue de
+    coordination (#960), et y écrire ce que je prends.
+33. **Un index fait pour une recherche n'est pas une liste de pages**
+    (27/12/2026). L'index des passages sépare un nom à plus de 1 km, ce qui
+    convient à une recherche qui montre les blocs ensemble. J'en ai tiré
+    une page par bloc : quatre pages « Le Tour de France à Bordeaux »,
+    chacune avec un compte partiel. Avant de réutiliser un index pour un
+    autre usage, relire son grain et compter les doublons de nom.
+34. **Une police locale ne prouve pas l'absence de débordement**
+    (27/12/2026). La frise des premières tenait ici à 200 % de texte et
+    débordait de 15 px en CI, dont la police est plus large. Vérifier aussi
+    avec un interlettrage élargi (`letter-spacing: 0.12em`), et donner aux
+    colonnes de texte `minmax(0, 1fr)` plutôt que `1fr`.

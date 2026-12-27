@@ -20,6 +20,8 @@ const EF = require('../frontend/common.js');
 if (!global.EF) global.EF = EF;
 const EFEdition = require('../frontend/edition.js');
 const EFCol = require('../frontend/col.js');
+const { distKm } = require('./editionPages');
+const { cleNom } = require('./villesEtapes');
 
 const DOSSIER = 'partage';
 const esc = EF.esc;
@@ -28,6 +30,11 @@ const base = (site) => (String(site).endsWith('/') ? String(site) : `${site}/`);
 const cheminEdition = (annee) => `${DOSSIER}/edition-${encodeURIComponent(annee)}.html`;
 const cheminCol = (id) => `${DOSSIER}/col-${encodeURIComponent(id)}.html`;
 const CHEMIN_INDEX = `${DOSSIER}/index.html`;
+const cheminLieu = (id) => `${DOSSIER}/lieu-${encodeURIComponent(id)}.html`;
+const CHEMIN_LIEUX = `${DOSSIER}/lieux.html`;
+/** Étapes minimum pour qu'un lieu ait sa page (story 50.8) : une seule
+ * étape tient en une ligne de la page de son édition. */
+const PASSAGES_MIN_LIEU = 2;
 /** Ancre d'une étape dans la page de son édition (« 12a » → etape-12a). */
 const ancreEtape = (cle) => `etape-${String(cle).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
 
@@ -99,11 +106,28 @@ ${interactive ? `<p><a class="btn" href="${esc(`../${interactive}`)}">${esc(lien
 `;
 }
 
-/** Nom d'un point d'une étape ; un col ou une côte mène à sa page. */
-function lieuHtml(p) {
-  const nom = (p.kind === 'col' || p.kind === 'côte') && typeof p.col_id === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(p.col_id)
-    ? `<a href="${esc(`col-${encodeURIComponent(p.col_id)}.html`)}">${esc(p.label)}</a>`
-    : esc(p.label);
+/** Clé d'un passage dans `liensLieux` : l'étape, le libellé et le km. */
+const clePassage = (annee, etape, label, km) => `${annee}/${etape}/${label}/${km}`;
+
+/** Passages des lieux qui ont une page → identifiant du lieu, pour que la
+ * page d'une édition y mène. `lieux` : [{ id, place }] (lieuxAvecPage). */
+function liensLieux(lieux) {
+  const m = new Map();
+  for (const { id, place, sources } of lieux || []) {
+    for (const [label, passages] of sources || [[place[0], place[4]]]) for (const [annee, etape, km] of passages) m.set(clePassage(annee, etape, label, km), id);
+  }
+  return m;
+}
+
+/** Nom d'un point d'une étape ; un col ou une côte mène à sa page, une
+ * ville ou un lieu-dit à la sienne s'il en a une (`lien` : identifiant). */
+function lieuHtml(p, lien = null) {
+  let nom = esc(p.label);
+  if ((p.kind === 'col' || p.kind === 'côte') && typeof p.col_id === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(p.col_id)) {
+    nom = `<a href="${esc(`col-${encodeURIComponent(p.col_id)}.html`)}">${esc(p.label)}</a>`;
+  } else if (typeof lien === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(lien)) {
+    nom = `<a href="${esc(`lieu-${encodeURIComponent(lien)}.html`)}">${esc(p.label)}</a>`;
+  }
   const details = [];
   if (p.kind && p.kind !== 'ville') details.push(esc(EFEdition.kindText(p)));
   if (p.altitude_m != null) details.push(esc(EFEdition.altText(p)));
@@ -112,8 +136,14 @@ function lieuHtml(p) {
 
 const titreEtape = (s) => `Étape ${s.key} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
+/** « Premières fois » (pipeline/premieres.js) d'une étape ou, sans étape,
+ * d'une édition : titre, phrase et source lue. */
+function premieresHtml(entrees) {
+  return entrees.map((e) => `<p class="premiere"><strong>Première :</strong> ${esc(e.titre)}. ${esc(e.texte)} <a href="${esc(e.source)}">Source</a> · <a href="../premieres.html">Toutes les premières</a></p>`).join('\n');
+}
+
 /** Une étape dans la page de son édition : en-tête, contrôle, récit, lieux. */
-function etapeHtml(page, s, recit) {
+function etapeHtml(page, s, recit, lieux, premieres = []) {
   const jour = EFEdition.dateText(s.date, true);
   const gagne = s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '';
   const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${esc(EF.dec(s.circuit_km))}.` : '';
@@ -121,10 +151,10 @@ function etapeHtml(page, s, recit) {
   const interactif = `../edition.html?annee=${encodeURIComponent(page.year)}&etape=${encodeURIComponent(s.key)}`;
   return `<section class="etape-lisible" id="${esc(ancreEtape(s.key))}">
 <h3>${esc(titreEtape(s))}${jour ? `, ${esc(jour)}` : ''}${partiel}</h3>
-${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
+${premieres.length ? `${premieresHtml(premieres)}\n` : ''}${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
 ${typeof s.note === 'string' && s.note.trim() ? `<p class="meta-line note-transcription"><strong>Note de transcription :</strong> ${esc(s.note)}</p>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 'des faits du profil de l\'étape', 'un nombre peut toutefois être rattaché au mauvais lieu.', 4)}
 <ol class="lieux">
-${s.points.map(lieuHtml).join('\n')}
+${s.points.map((p) => lieuHtml(p, lieux ? lieux.get(clePassage(page.year, s.key, p.label, p.km)) : null)).join('\n')}
 </ol>
 </section>`;
 }
@@ -137,12 +167,17 @@ function descriptionEdition(page) {
 
 /**
  * Page d'une édition. `page` : editionPage(année) ; `textes` : { recits:
- * { clé: récit }, edition: récit | null } (récits à jour seulement).
+ * { clé: récit }, edition: récit | null } (récits à jour seulement) ;
+ * `lieux` : Map de liensLieux, ou null (aucun lien de lieu) ; `premieres` :
+ * entrées de premieres.json, toutes années (celles de l'édition sont gardées).
  */
-function pageEdition({ page, textes = {}, site }) {
+function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) {
   site = base(site);
   const chemin = cheminEdition(page.year);
   const titre = `Tour de France ${page.year} : le parcours village par village`;
+  const premieresIci = premieres.filter((e) => e.annee === page.year);
+  // Sans étape, ou d'une étape que la page n'a pas : dite pour l'édition.
+  const premieresEdition = premieresIci.filter((e) => !page.stages.some((s) => s.key === e.etape));
   const an = (y) => (Number.isInteger(y) ? y : null);
   const voisines = [an(page.precedente) ? `<a href="edition-${an(page.precedente)}.html" rel="prev">← ${an(page.precedente)}</a>` : '',
     an(page.suivante) ? `<a href="edition-${an(page.suivante)}.html" rel="next">${an(page.suivante)} →</a>` : ''].filter(Boolean).join(' · ');
@@ -161,6 +196,7 @@ function pageEdition({ page, textes = {}, site }) {
 <h1>Tour de France ${esc(page.year)}</h1>
 <p class="chapo">${esc(EFEdition.resumeText(page))}</p>
 ${voisines ? `<p class="voisines">${voisines}</p>` : ''}
+${premieresEdition.length ? premieresHtml(premieresEdition) : ''}
 <p><a class="btn" href="${esc(`../edition.html?annee=${encodeURIComponent(page.year)}`)}">Carte et profils interactifs de ${esc(page.year)}</a></p>
 ${recitHtml(textes.edition, 'L\'édition en quelques lignes', 'des seuls faits transcrits de l\'édition (villes-étapes, cols imprimés, dates du programme)', 'un nombre peut toutefois être rattaché au mauvais lieu.')}
 <h2>Les étapes</h2>
@@ -176,7 +212,7 @@ ${lignes}
 ${palmares ? `<h2>Palmarès</h2>\n${palmares}` : ''}
 <h2>Village par village</h2>
 <p class="meta-line">Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.</p>
-${page.stages.map((s) => etapeHtml(page, s, recits[s.key])).join('\n')}`;
+${page.stages.map((s) => etapeHtml(page, s, recits[s.key], lieux, premieresIci.filter((e) => e.etape === s.key))).join('\n')}`;
   // Pas de dates dans les données structurées : celles des étapes
   // transcrites ne sont pas celles de l'épreuve quand un prologue ou une
   // dernière étape manque (relecture adverse : 24 éditions fausses).
@@ -228,9 +264,19 @@ function ligneCol(p, arrivee, avecPremier) {
     `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}</tr>`;
 }
 
+/** Montées du col (story 49.7), un versant par ligne ; vide sans tracé. */
+function monteesHtml(versants) {
+  if (!Array.isArray(versants) || !versants.length) return '';
+  return `<h2>${versants.length > 1 ? 'Les montées' : 'La montée'}</h2>
+<ul>
+${versants.map((v) => `<li><strong>${esc(EFCol.versantTitre(v, versants.length))}</strong> : ${esc(EFCol.versantTexte(v))}</li>`).join('\n')}
+</ul>
+<p class="meta-line">Relief lu sur les routes d'aujourd'hui (modèle de terrain SRTM), le long du tracé calculé des étapes : pas un relevé d'époque.</p>`;
+}
+
 /** Page d'un col. `col` : fiche de colsIndex ; `idx` : l'index (années
  * transcrites) ; `recit` : histoire du col à jour, ou null. */
-function pageCol({ col, idx, recit = null, site }) {
+function pageCol({ col, idx, recit = null, montees = null, site }) {
   site = base(site);
   const chemin = cheminCol(col.id);
   const double = idx && Array.isArray(idx.cols) && homonymes(idx.cols).has(col.name) && periode(col);
@@ -252,6 +298,7 @@ ${autres ? `<p>${esc(autres)}</p>` : ''}
 <p class="meta-line">${esc(EFCol.summary(col, idx))}</p>
 <p><a class="btn" href="${esc(`../col.html?id=${encodeURIComponent(col.id)}`)}">Frise et carte interactives</a></p>
 ${recitHtml(recit, 'Histoire du col', 'des seuls passages transcrits du col (éditions, étapes, altitudes et catégories imprimées)', 'un nombre peut toutefois être rattaché au mauvais passage.')}
+${monteesHtml(montees)}
 <h2>Passages et arrivées, édition par édition</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
 <table class="stats aligne">
@@ -279,6 +326,266 @@ ${avecPremier ? '<p class="meta-line">Premier au sommet : connu seulement pour l
   return { chemin, html: gabarit({ site, chemin, titre, description: descriptionCol(col), corps, donnees }) };
 }
 
+/** Rayon dans lequel deux points de même nom sont la même ville : l'index
+ * des passages sépare un nom à plus de 1 km (Bordeaux : quatre points,
+ * centre, lac, vélodrome…), ce qui convient à une recherche qui les montre
+ * ensemble, pas à une page qui annonce un compte par ville. */
+const RAYON_VILLE_KM = 8;
+const RAYON_LIEU_DIT_KM = 1;
+const ID_LIEU_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
+
+/** Étapes distinctes d'un lieu : un circuit ou un départ-arrivée le même
+ * jour donne plusieurs points pour une seule étape. */
+const etapesLieu = (p) => new Set(p[4].map((x) => `${x[0]}/${x[1]}`)).size;
+const anneesLieu = (p) => [...new Set(p[4].map((x) => x[0]))].sort((a, b) => a - b);
+
+/** Précision de circuit ajoutée au nom par la transcription, pas par le
+ * lieu : « L'Alpe d'Huez (1er passage) », « Troyes (arrivée) ». */
+const PRECISION_RE = /\s*\((?:\d+(?:er|e|ère|ème) passage|départ|arrivée)\)$/;
+const nomLieu = (label) => String(label).replace(PRECISION_RE, '');
+/** Noms qu'aucune règle ne rapproche et qui sont le même lieu, au même
+ * point dans l'index : l'avenue avec ou sans sa ville ; Juan-les-Pins,
+ * quartier de la commune d'Antibes. */
+const ALIAS_LIEU = new Map([['champs elysees', 'paris champs elysees'], ['antibes juan les pins', 'antibes']]);
+/** Clé d'un lieu : sans accents, article, traits d'union ni précision, et
+ * nom étranger ramené au français (« Le Bourg-d'Oisans » = « Bourg d'Oisans »). */
+const cleLieuPage = (label) => {
+  const cle = cleNom(nomLieu(label)) || String(label);
+  return ALIAS_LIEU.get(cle) || cle;
+};
+
+/** Fiches de villes-étapes par clé de nom (tous leurs noms), lues une fois. */
+const fichesMemo = new WeakMap();
+function fichesParCle(villes) {
+  if (!villes) return new Map();
+  if (fichesMemo.has(villes)) return fichesMemo.get(villes);
+  const m = new Map();
+  for (const v of villes) {
+    if (v.ambigu || !Number.isFinite(v.lat) || !Number.isFinite(v.lon)) continue;
+    for (const cle of new Set([v.nom, ...(v.noms || [])].map(cleNom))) {
+      if (!m.has(cle)) m.set(cle, []);
+      m.get(cle).push(v);
+    }
+  }
+  fichesMemo.set(villes, m);
+  return m;
+}
+
+/** Ville-étape (pipeline/villesEtapes.js) qui est ce lieu : un de ses noms,
+ * à moins de RAYON_VILLE_KM, une seule, non signalée ambiguë ; sinon null —
+ * un homonyme ne reçoit pas les chiffres d'un autre. */
+function villeEtapeDe(place, villes) {
+  const v = (fichesParCle(villes).get(cleLieuPage(place[0])) || []).filter((x) => distKm(x.lat, x.lon, place[1], place[2]) <= RAYON_VILLE_KM);
+  return v.length === 1 ? v[0] : null;
+}
+
+/** Phrase des accueils d'une ville-étape. Comptes et années du seul Tour
+ * masculin : `premiere` et `derniere` de la fiche couvrent aussi le Tour
+ * Femmes (relecture adverse : « Genève, 10 accueils, de 1913 à 2026 »). */
+function accueilsHtml(ville) {
+  if (!ville || !(ville.accueils > 0)) return '';
+  const ys = (ville.etapes || []).filter((e) => !e.femmes).map((e) => e.annee);
+  if (!ys.length) return '';
+  const [a, b] = [Math.min(...ys), Math.max(...ys)];
+  const pl = (n, mot) => `${esc(n)} ${mot}${n > 1 ? 's' : ''}`;
+  return `<p>Ville-étape : <b>${pl(ville.accueils, 'accueil')}</b> du Tour masculin${a === b ? `, en ${esc(a)}` : `, de ${esc(a)} à ${esc(b)}`} (${pl(ville.departs, 'départ')}, ${pl(ville.arrivees, 'arrivée')}). <a href="${esc(`../villes.html?id=${encodeURIComponent(ville.id)}`)}">Voir chaque départ et arrivée depuis 1903</a></p>\n`;
+}
+
+/**
+ * Lieux qui ont une page : villes et lieux-dits (un col ou une côte a déjà
+ * la sienne) relevés dans au moins PASSAGES_MIN_LIEU étapes. Les points
+ * d'une ville de même clé (`cleLieuPage`) à moins de RAYON_VILLE_KM, de
+ * proche en proche, font une seule page, sous le nom et l'identifiant du
+ * point le plus relevé. `villes` (fiches de villesEtapes.js) réunit aussi les
+ * noms d'une même ville-étape : Luchon et Bagnères-de-Luchon, Brive et
+ * Brive-la-Gaillarde. `ids` : Map lieu → identifiant (pipeline/textes.js,
+ * `communes`). Rend [{ id, place, points, sources, graphies, homonymes }] :
+ * `points`, nombre de points de l'index réunis ; `sources`, [[libellé,
+ * passages], …] tels que dans l'index ; `graphies`, autres noms imprimés ;
+ * `homonymes`, [{ id, lat, lon }] des autres pages de même clé.
+ */
+function lieuxAvecPage(idx, ids, villes = null) {
+  // Les villes d'abord : un lieu-dit rejoint la ville de même clé (« Nice
+  // (arrivée) », « La Plagne » : transcrits tantôt l'un, tantôt l'autre).
+  // Entre lieux-dits, 1 km : deux « Le Pont » voisins sont deux ponts.
+  const parCle = new Map();
+  const lieux = idx.places.filter((p) => p[3] === 'ville' || p[3] === 'lieu-dit');
+  for (const p of [...lieux.filter((x) => x[3] === 'ville'), ...lieux.filter((x) => x[3] !== 'ville')]) {
+    const fiche = villeEtapeDe(p, villes);
+    const cle = fiche ? `@${fiche.id}` : cleLieuPage(p[0]);
+    if (!parCle.has(cle)) parCle.set(cle, []);
+    const groupes = parCle.get(cle);
+    const rayon = (q) => (p[3] === 'ville' || q[3] === 'ville' ? RAYON_VILLE_KM : RAYON_LIEU_DIT_KM);
+    const proches = groupes.filter((g) => g.some((q) => distKm(q[1], q[2], p[1], p[2]) <= rayon(q)));
+    if (!proches.length) { groupes.push([p]); continue; }
+    // Un lieu-dit rejoint un groupe, il n'en relie pas deux.
+    proches[0].push(p);
+    if (p[3] !== 'ville') continue;
+    for (const g of proches.slice(1)) { proches[0].push(...g); groupes.splice(groupes.indexOf(g), 1); }
+  }
+  const pages = [];
+  for (const groupes of parCle.values()) {
+    for (const g of groupes) {
+      const principal = g.reduce((a, b) => (b[4].length > a[4].length ? b : a));
+      const id = ids.get(principal);
+      const nom = nomLieu(principal[0]);
+      const type = g.some((q) => q[3] === 'ville') ? 'ville' : principal[3];
+      const place = [nom, principal[1], principal[2], type, g.flatMap((q) => q[4])];
+      if (typeof id !== 'string' || !ID_LIEU_RE.test(id) || etapesLieu(place) < PASSAGES_MIN_LIEU) continue;
+      const graphies = [...new Set(g.map((q) => nomLieu(q[0])))].filter((n) => n !== nom).sort();
+      pages.push({ id, place, points: g.length, sources: g.map((q) => [q[0], q[4]]), graphies });
+    }
+  }
+  // Homonymes : les autres pages de même nom, graphies comprises.
+  const parNom = new Map();
+  for (const pg of pages) {
+    const cle = cleLieuPage(pg.place[0]);
+    if (!parNom.has(cle)) parNom.set(cle, []);
+    parNom.get(cle).push(pg);
+  }
+  return pages.map((pg) => ({ ...pg, homonymes: parNom.get(cleLieuPage(pg.place[0])).filter((x) => x !== pg).map((x) => ({ id: x.id, lat: x.place[1], lon: x.place[2] })) }));
+}
+
+/** « 45,12° N 0,51° O » : ce qui distingue deux lieux de même nom. */
+const position = (lat, lon) => `${EF.dec(Math.abs(lat).toFixed(2))}° ${lat < 0 ? 'S' : 'N'} ${EF.dec(Math.abs(lon).toFixed(2))}° ${lon < 0 ? 'O' : 'E'}`;
+
+/** Libellé qui commence par un nom commun : « à Station des Rousses » serait
+ * fautif. Suivi d'une espace ou seul : « Château-Thierry » n'en est pas un. */
+const NOM_COMMUN_RE = /^(Station|Lac|Domaine|Futuroscope|Parc|Stade|Vélodrome|Autodrome|Circuit|Carrefour|Aéroport|Château|Barrage|Plateau|Pont|Pas|Gare|Champs-Élysées)(?= |$)/;
+
+/** Titre d'un lieu : « à Metz », « au Mans », « aux Sables-d'Olonne » ; un
+ * lieu-dit ou un libellé annoté (« Autodrome (Albi) », « Carrefour N 41 »)
+ * n'entre pas dans une phrase : « Le Tour de France : <nom> ». */
+function titreLieu(nom, type) {
+  if (type !== 'ville' || /[()\d]/.test(nom) || NOM_COMMUN_RE.test(nom)) return `Le Tour de France : ${nom}`;
+  if (/^Les /.test(nom)) return `Le Tour de France aux ${nom.slice(4)}`;
+  if (/^Le /.test(nom)) return `Le Tour de France au ${nom.slice(3)}`;
+  return `Le Tour de France à ${nom}`;
+}
+
+/** Phrase de tête d'un lieu : étapes et années, bornées aux éditions transcrites. */
+function resumeLieu(p) {
+  const ys = anneesLieu(p);
+  const n = etapesLieu(p);
+  const quand = ys.length > 1 ? `de ${ys[0]} à ${ys[ys.length - 1]}` : `en ${ys[0]}`;
+  return `Relevé sur le profil officiel de ${n} étape${n > 1 ? 's' : ''}, ${quand}, dans ${ys.length} édition${ys.length > 1 ? 's' : ''} transcrite${ys.length > 1 ? 's' : ''}`;
+}
+
+/**
+ * Page d'un lieu (story 50.8) : « Le Tour de France à Metz ». `place` :
+ * ligne de l'index des passages [nom, lat, lon, type, [[année, étape, km,
+ * imprimé], …]] ; `noms` : index.stage_names ; `annees` : éditions
+ * transcrites ; `recit` : texte de la commune à jour, ou null ; `points` et
+ * `homonymes` : voir lieuxAvecPage. Les faits du texte d'une commune portent
+ * sur un seul point de l'index : une page qui en réunit plusieurs ne le
+ * reprend pas, ses comptes contrediraient les siens. `ville` : sa fiche de
+ * ville-étape (villeEtapeDe), qui couvre les départs et arrivées depuis 1903.
+ */
+function pageLieu({ id, place, noms = {}, annees = [], recit = null, points = 1, homonymes = [], graphies = [], ville = null, site }) {
+  site = base(site);
+  const chemin = cheminLieu(id);
+  const [nom, lat, lon, type, passages] = place;
+  // Deux pages du même nom (homonymes éloignés) : la position les distingue.
+  const titre = `${titreLieu(nom, type)}${homonymes.length ? ` (${position(lat, lon)})` : ''}`;
+  const tries = [...passages].sort((a, b) => b[0] - a[0] || String(a[1]).localeCompare(String(b[1]), 'fr', { numeric: true }));
+  const lignes = tries.map(([year, stage, km, imprime]) => {
+    const route = noms[`${year}/${stage}`];
+    return `<tr><td>${esc(year)}</td><td><a href="${esc(`edition-${encodeURIComponent(year)}.html#${ancreEtape(stage)}`)}">Étape ${esc(stage)}</a>` +
+      `${route ? ` <span class="meta-line">${esc(route)}</span>` : ''}</td><td class="num">${imprime ? '' : '≈ '}${esc(EF.dec(km))}</td></tr>`;
+  }).join('\n');
+  const ys = annees.map(Number).filter(Number.isFinite);
+  const couverture = ys.length ? ` Les éditions transcrites vont de ${Math.min(...ys)} à ${Math.max(...ys)} (${ys.length} éditions)` : '';
+  const description = `${titre}. ${resumeLieu(place)}, avec l'étape et le kilomètre de chaque passage.`;
+  const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="lieux.html">Villes et lieux traversés</a></p>
+<h1>${esc(titre)}</h1>
+<p class="chapo">${esc(resumeLieu(place))}.${type !== 'ville' ? ` <span class="meta-line">(${esc(type)})</span>` : ''}</p>
+<p class="meta-line">Ce n'est pas la liste de tous les passages du Tour : seuls les lieux imprimés sur les profils officiels sont relevés.${esc(couverture)} ; les autres éditions ne sont pas couvertes.</p>
+${accueilsHtml(ville)}${graphies.length ? `<p class="meta-line">Aussi imprimé : ${graphies.map(esc).join(', ')}.</p>\n` : ''}${points > 1 ? `<p class="meta-line">${points} points relevés pour ce lieu, chacun à moins de ${RAYON_VILLE_KM} km d'un autre (centre, départ ou arrivée hors du centre) sont réunis ici.</p>\n` : ''}${homonymes.length ? `<p class="meta-line">Autres lieux du même nom : ${homonymes.map((h) => `<a href="lieu-${encodeURIComponent(h.id)}.html">${esc(position(h.lat, h.lon))}</a>`).join(', ')}.</p>\n` : ''}<p><a class="btn" href="${esc(`../passages.html?q=${encodeURIComponent(nom)}`)}">Chercher « ${esc(nom)} » parmi tous les lieux relevés</a></p>
+${recitHtml(points > 1 ? null : recit, titreLieu(nom, type).replace('Le Tour de France', 'Le Tour'), 'des seuls passages transcrits de la commune (éditions, étapes, rôle de la commune, km imprimés, cols proches)', 'un nombre peut toutefois être rattaché au mauvais passage.')}
+<h2>Passages, du plus récent au plus ancien</h2>
+<div class="card scrollx" tabindex="0" role="region" aria-label="Passages du Tour dans ce lieu (tableau défilant)">
+<table class="stats aligne">
+<thead><tr><th>Année</th><th>Étape</th><th class="num">Kilomètre de l'étape</th></tr></thead>
+<tbody>
+${lignes}
+</tbody>
+</table>
+</div>
+<p class="meta-line">Une ligne par point relevé : une étape qui part et arrive dans le lieu, ou y repasse, en a plusieurs. Kilomètre tel que le profil de l'étape l'imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom. Km 0 : ville de départ.</p>`;
+  const donnees = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: titre,
+    inLanguage: 'fr',
+    url: `${site}${chemin}`,
+    isAccessibleForFree: true,
+    about: {
+      '@type': 'Place',
+      name: nom,
+      ...(typeof lat === 'number' && typeof lon === 'number' ? { geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon } } : {}),
+    },
+  };
+  return { chemin, html: gabarit({ site, chemin, titre, description, corps, donnees }) };
+}
+
+const LIEUX_EN_TETE = 40;
+const cleTri = (nom) => String(nom).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+
+/**
+ * Sommaire des lieux : une page d'entrée (les plus relevés, puis les
+ * lettres) et une page par initiale — 4 500 liens sur une seule page
+ * faisaient 215 écrans de téléphone. `lieux` : lieuxAvecPage. Rend la
+ * liste des pages.
+ */
+function pagesLieux({ lieux, site }) {
+  site = base(site);
+  const tries = [...lieux].sort((a, b) => cleTri(a.place[0]).localeCompare(cleTri(b.place[0]), 'fr') || (a.id < b.id ? -1 : 1));
+  const parLettre = new Map();
+  for (const l of tries) {
+    const c = /^[A-Z]/.test(cleTri(l.place[0])) ? cleTri(l.place[0])[0].toLowerCase() : 'autres';
+    if (!parLettre.has(c)) parLettre.set(c, []);
+    parLettre.get(c).push(l);
+  }
+  const nomLettre = (c) => (c === 'autres' ? 'Autres' : c.toUpperCase());
+  const fichier = (c) => `lieux-${c}.html`;
+  const ligne = (l) => {
+    const n = etapesLieu(l.place);
+    const ys = anneesLieu(l.place);
+    // Homonymes : la position, au centième de degré, les distingue.
+    const ou = (l.homonymes || []).length ? `, ${esc(position(l.place[1], l.place[2]))}` : '';
+    return `<li><a href="lieu-${encodeURIComponent(l.id)}.html">${esc(l.place[0])}</a> <span class="meta-line">${n} étapes, ${esc(ys.length > 1 ? `${ys[0]}–${ys[ys.length - 1]}` : ys[0])}${ou}</span></li>`;
+  };
+  const lettres = (active) => `<nav aria-label="Lieux par initiale"><p>${[...parLettre.keys()].map((c) => (c === active
+    ? `<b aria-current="page">${esc(nomLettre(c))}</b>` : `<a href="${esc(fichier(c))}">${esc(nomLettre(c))}</a>`)).join(' · ')}</p></nav>`;
+  const titre = 'Le Tour de France, ville par ville : les lieux traversés';
+  const description = `${lieux.length.toLocaleString('fr-FR')} villes et lieux-dits relevés sur le profil d'au moins ${PASSAGES_MIN_LIEU} étapes du Tour de France dans les éditions transcrites village par village, chacun avec la liste de ses passages.`;
+  const premiers = [...tries].sort((a, b) => etapesLieu(b.place) - etapesLieu(a.place)).slice(0, LIEUX_EN_TETE);
+  const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="index.html">Éditions et cols</a></p>
+<h1>Villes et lieux traversés</h1>
+<p class="chapo">${esc(description)}</p>
+<p class="meta-line">Un lieu relevé dans une seule étape se lit dans la page de son édition ; la <a href="../passages.html">recherche par commune</a> les trouve tous. Les cols et les côtes ont leurs pages dans le <a href="index.html">sommaire des éditions et des cols</a>.</p>
+<h2>Par initiale</h2>
+${lettres(null)}
+<h2>Les plus relevés</h2>
+<ul class="sommaire-cols">
+${premiers.map(ligne).join('\n')}
+</ul>`;
+  const out = [{ chemin: CHEMIN_LIEUX, html: gabarit({ site, chemin: CHEMIN_LIEUX, titre, description, corps }) }];
+  for (const [c, ls] of parLettre) {
+    const chemin = `${DOSSIER}/${fichier(c)}`;
+    const t = c === 'autres' ? 'Lieux traversés par le Tour de France : autres initiales' : `Lieux traversés par le Tour de France : ${nomLettre(c)}`;
+    out.push({ chemin, html: gabarit({ site, chemin, titre: t,
+      description: `${ls.length > 1 ? `${ls.length} lieux par ordre alphabétique (premier : ${ls[0].place[0]} ; dernier : ${ls[ls.length - 1].place[0]})` : `Un lieu : ${ls[0].place[0]}`}, avec le nombre d'étapes et les années où le Tour de France y est passé dans les éditions transcrites.`,
+      corps: `<p class="fil"><a href="../index.html">Accueil</a> › <a href="lieux.html">Villes et lieux traversés</a></p>
+<h1>${esc(t)}</h1>
+${lettres(c)}
+<ul class="sommaire-cols">
+${ls.map(ligne).join('\n')}
+</ul>` }) });
+  }
+  return out;
+}
+
 /** Sommaire : toutes les éditions transcrites et tous les cols, en liens. */
 function pageIndex({ editions, cols, site }) {
   site = base(site);
@@ -300,6 +607,7 @@ function pageIndex({ editions, cols, site }) {
   const corps = `<p class="fil"><a href="../index.html">Accueil</a></p>
 <h1>Éditions et cols, en pages à lire</h1>
 <p class="chapo">${esc(description)}</p>
+<p><a class="btn secondary" href="lieux.html">Villes et lieux traversés, par ordre alphabétique</a></p>
 <h2>Les éditions transcrites</h2>
 <ul class="sommaire-editions">
 ${frise}
@@ -311,4 +619,4 @@ ${liste}
   return { chemin: CHEMIN_INDEX, html: gabarit({ site, chemin: CHEMIN_INDEX, titre, description, corps }) };
 }
 
-module.exports = { DOSSIER, CHEMIN_INDEX, cheminEdition, cheminCol, ancreEtape, jsonLd, pageEdition, pageCol, pageIndex, descriptionEdition, descriptionCol };
+module.exports = { titreLieu, RAYON_VILLE_KM, liensLieux, CHEMIN_LIEUX, PASSAGES_MIN_LIEU, cheminLieu, lieuxAvecPage, pageLieu, pagesLieux, villeEtapeDe, resumeLieu, DOSSIER, CHEMIN_INDEX, cheminEdition, cheminCol, ancreEtape, jsonLd, pageEdition, pageCol, pageIndex, descriptionEdition, descriptionCol };

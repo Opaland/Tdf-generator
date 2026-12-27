@@ -70,6 +70,7 @@ const READY = {
   '/methode.html': '#glossaire .glossaire-terme',
   '/villes.html': '#villes-table tbody tr',
   '/coureurs.html': '#coureurs-table tbody tr',
+  '/femmes.html': '.femmes-edition tbody tr',
   '/chiffres.html': '#chiffres-series svg',
   // Rendu par le script commun : menu avec l'entrée courante (#693).
   '/explorer.html': 'header.topbar nav a[aria-current="page"]',
@@ -142,7 +143,7 @@ async function main() {
       // Villes-étapes (#768) : classement, puis fiche d'une ville.
       '/villes.html', '/villes.html?id=paris-75', '/chiffres.html',
       // Vainqueurs (#781) : liste, puis fiche d'un coureur (Eddy Merckx).
-      '/coureurs.html', '/coureurs.html?id=Q103756',
+      '/coureurs.html', '/coureurs.html?id=Q103756', '/femmes.html', '/femmes.html?coureuse=demi-vollering',
       // Page de regroupement du menu (#693).
       '/explorer.html',
       // Départements, premières fois, toit du Tour, victoires par pays
@@ -609,6 +610,58 @@ async function main() {
       await page.waitForURL(/villes\.html\?id=saint-flour-15/, { timeout: 5000 }).catch(() => errs.push('Entrée n’ouvre pas le premier résultat'));
       if (errs.length) failures.push(`recherche unique (${largeur} px)\n    ${errs.join('\n    ')}`);
       else console.log(`✔ recherche unique à ${largeur} px : à la demande, clavier, axe`);
+      await ctx.close();
+    }
+
+    // Communes traversées (story 49.8) : une commune qu'aucun profil
+    // n'imprime répond par son nom ; une autre, jamais traversée, renvoie à
+    // la plus proche.
+    {
+      const d = require('../pipeline/communesTraversees').lire();
+      const noms = new Map();
+      for (const c of d.communes) noms.set(c[1], (noms.get(c[1]) || 0) + 1);
+      const seule = (f) => d.communes.find((c) => noms.get(c[1]) === 1 && f(c));
+      const passee = seule((c) => c[4].length === 1 && !c[5]);
+      const jamais = seule((c) => !c[4].length && !c[5]);
+      const page = await (await browser.newContext({ viewport: { width: 375, height: 800 } })).newPage();
+      const errs = [];
+      for (const [c, attendu] of [[passee, /1 étape tracée/], [jamais, /Aucune des \d+ étapes tracées n'y passe\. Commune traversée la plus proche/]]) {
+        await page.goto(`${BASE}/passages.html?q=${encodeURIComponent(c[1])}`, { waitUntil: 'load' });
+        await page.waitForSelector('#communes-liste h3', { timeout: 15000 }).catch(() => errs.push(`${c[1]} : pas de réponse`));
+        const texte = await page.textContent('#communes');
+        if (!attendu.test(texte)) errs.push(`${c[1]} : ${texte.replace(/\s+/g, ' ').slice(-200)}`);
+        // eslint-disable-next-line no-undef -- exécuté dans le navigateur
+        const trop = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        if (trop > 1) errs.push(`débordement horizontal de ${trop} px`);
+      }
+      if (errs.length) failures.push(`communes traversées\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ communes traversées : ${passee[1]} trouvée, ${jamais[1]} renvoyée à la plus proche`);
+      await page.context().close();
+    }
+
+    // Montées d'un col (story 49.7) : un profil par versant, à la largeur de
+    // la page, sans débordement.
+    for (const largeur of [1280, 375]) {
+      const ctx = await browser.newContext({ viewport: { width: largeur, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(`${BASE}/col.html?id=col-tourmalet`, { waitUntil: 'load' });
+      await page.waitForSelector('#col-montees .versant-profil svg', { timeout: 8000 }).catch(() => errs.push('aucun profil de montée'));
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      const etat = await page.evaluate(() => ({
+        versants: document.querySelectorAll('#col-montees .versant').length,
+        dessins: [...document.querySelectorAll('.versant-profil')].map((b) => [b.clientWidth, Number((b.querySelector('svg') || { getAttribute: () => '' }).getAttribute('viewBox').split(' ')[2])]),
+        texte: document.getElementById('col-montees').textContent,
+        deborde: document.documentElement.scrollWidth - window.innerWidth,
+      }));
+      /* eslint-enable no-undef */
+      if (etat.versants < 2) errs.push(`${etat.versants} versant(s) du Tourmalet`);
+      if (etat.dessins.some(([boite, vb]) => Math.abs(vb - Math.min(1000, boite)) > 2)) errs.push(`dessins hors largeur : ${JSON.stringify(etat.dessins)}`);
+      if (!/Depuis Luz/.test(etat.texte) || !/pas un relevé d'époque/.test(etat.texte)) errs.push('texte des montées incomplet');
+      if (etat.deborde > 1) errs.push(`débordement horizontal de ${etat.deborde} px`);
+      if (errs.length) failures.push(`montées de col (${largeur} px)\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ montées de col à ${largeur} px : ${etat.versants} versants, dessinés à la largeur`);
       await ctx.close();
     }
 
