@@ -16757,10 +16757,10 @@
        "label": "Saint-Sever",
        "km": 135,
        "kind": "ville",
-       "note": "39 m imprimés ; imprimé « St-SEVER »",
-       "lat": 43.75746,
-       "lon": -0.57419,
-       "how": "commune-ign",
+       "note": "39 m imprimés ; imprimé « St-SEVER » ; placé au pont de la D 924 sur l’Adour (37 m au MNT), au pied de la ville, là où la courbe est basse avant de monter à 90 m (règle 14, BD TOPO, #876)",
+       "lat": 43.7721,
+       "lon": -0.56666,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -16851,16 +16851,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Le Bouscaut (Cadaujac) (km 2) est à 10,5 km à vol d'oiseau du point de Bordeaux ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Le Poteau → Roquefort 19,5 km à vol d'oiseau pour 18 ; Mont-de-Marsan → Saint-Sever 16,0 km à vol d'oiseau pour 14 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ces tronçons, sans autre cause établie. Le profil imprime « Départ à 9 km Sud » de Bordeaux : le km 0 est hors de la ville, au sud.",
+     "note": "Départ vraisemblablement fictif : Le Bouscaut (Cadaujac) (km 2) est à 10,5 km à vol d'oiseau du point de Bordeaux ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Le Poteau → Roquefort 19,5 km à vol d'oiseau pour 18 ; mairie essayée sans changement pour les points de commune (règle 17), le profil compte court sur ce tronçon, sans autre cause établie. Le profil imprime « Départ à 9 km Sud » de Bordeaux : le km 0 est hors de la ville, au sud.",
      "route_check": {
-      "routed_km": 204.1,
+      "routed_km": 203.6,
       "profile_km": 195,
-      "delta_pct": 4.7,
+      "delta_pct": 4.4,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
       "legs": 24,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -45134,7 +45134,7 @@
        "label": "Carrefour N 134-N 344",
        "km": 19,
        "kind": "lieu-dit",
-       "note": "236 m imprimés ; imprimé « Carrefour N.134-N.344 » ; non placé : recherche bornée du 05/12/2026 entre Navailles-Angos (13) et Boueilho (26) : « Carrefour RN 134 » (highway/bus_stop) existe mais ne tient pas entre les voisins (0,8 km et 14,2 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
+       "note": "236 m imprimés ; imprimé « Carrefour N.134-N.344 » ; non placé : recherche bornée du 05/12/2026 entre Navailles-Angos (13) et Boueilho (26) : « Carrefour RN 134 » (highway/bus_stop) existe mais ne tient pas entre les voisins (0,8 km et 12,2 km à vol d’oiseau, rejouée le 27/12/2026 après le déplacement de Boueilho) : lecture du nom ou du km à refaire (règle 23)",
        "confidence": "non-place"
       },
       {
@@ -45148,10 +45148,10 @@
        "label": "Boueilho",
        "km": 26,
        "kind": "ville",
-       "note": "242 m imprimés ; imprimé « BOUEILHO » ; « 207 m. » (sans nom) imprimé vers le km 28 sans km",
-       "lat": 43.5435,
-       "lon": -0.31472,
-       "how": "nominatim",
+       "note": "242 m imprimés ; imprimé « BOUEILHO » ; « 207 m. » (sans nom) imprimé vers le km 28 sans km ; placé au hameau de Boueilho, point de 1952/19 et 1955/19 (règles 6 et 15, #890)",
+       "lat": 43.52329,
+       "lon": -0.30578,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -45308,18 +45308,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 190.1,
+      "routed_km": 187.4,
       "profile_km": 180.5,
-      "delta_pct": 5.3,
+      "delta_pct": 3.8,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
       "legs": 12,
-      "suspect_legs": 3,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,3 %), cause non tranchée : Navailles-Angos (point à sa mairie) → Boueilho fait 14,6 km à vol d'oiseau (17,9 en voiture) pour 13 au profil, km 26 de Boueilho mesuré sur l'image le 05/12/2026 (la double lecture lit 24) ; le point de Boueilho, dans la commune fusionnée de Boueilh-Boueilho-Lasque, n'est pas vérifié au village. Le Bouscaut → Bordeaux fait 15,5 km en voiture pour 11,5 (arrivée réelle non située). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Navailles-Angos (13) → Boueilho (26) 14,6 km pour 13 ; Aire-sur-l'Adour (48) → Saint-Gein (62) 15,3 km pour 14 ; Langon (146) → Preignac (150) 5,4 km pour 4."
+     "note": "Dans la tolérance (+3,8 % à vélo, 27/12/2026) depuis que Boueilho est au hameau (règles 6 et 15, #890 ; +5,3 % avant). Le Bouscaut → Bordeaux fait 15,5 km en voiture pour 11,5 (arrivée réelle non située). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Aire-sur-l'Adour (48) → Saint-Gein (62) 15,3 km pour 14 ; Langon (146) → Preignac (150) 5,4 km pour 4."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_20.jpg",
