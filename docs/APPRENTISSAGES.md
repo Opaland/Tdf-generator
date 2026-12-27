@@ -454,3 +454,8 @@ entrée : on la marque « absorbée par … ».
     donnait 13 récits annonçant une fausse arrivée, tous acceptés. Avant de
     générer en lot : vérifier que les faits couvrent l'objet décrit
     (distance, arrivée), et écarter sinon.
+32. **Un garde-fou qui expire laisse passer** (27/12/2026, issue #983). Le
+    hook de commit avait 60 s ; `npm test` en prend 78. Interrompu avant son
+    verdict, il ne refusait plus rien, et un commit rouge est passé. Un
+    contrôle se mesure contre son délai quand il grandit, et son succès se
+    lit (« npm test et eslint au vert »), il ne se déduit pas du silence.

@@ -6002,6 +6002,10 @@ Sprint 44-C, cartes et réutilisation :
   la liste de l'éditeur aussi. Limites : ces étapes restent choisissables
   dans le comparateur, et leur GPX est publié sans être lié.
 
+- [ ] 44.26 La porte avant commit garde de nouveau (issue #983). Critères
+  (déclarés le 27/12) : délai du hook à 300 s ; un test échoue sous 240 s ;
+  leçon écrite.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
