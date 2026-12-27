@@ -362,6 +362,9 @@ exports) — la trace remplace le routage, le reste du pipeline est identique :
   Suunto, Strava, Garmin Connect, Komoot…). Les altitudes du fichier sont
   utilisées si présentes, sinon échantillonnées par les fournisseurs
   d'altimétrie. ![Mes traces](docs/captures/8-traces.png)
+- **Ranger ses traces dans un tour** : ouvrez la trace dans l'éditeur,
+  donnez-lui un nom, une date, un type et un tour, puis « Enregistrer sans
+  régénérer ». Le tracé du fichier est gardé.
 - **Connexion Suunto Cloud API** (optionnelle — le GPX suffit dans la plupart
   des cas) : OAuth2 vers votre compte Suunto, liste de vos sorties, import en
   un clic (export FIT décodé côté serveur). Nécessite une application

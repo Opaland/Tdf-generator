@@ -6021,6 +6021,13 @@ Sprint 44-C, cartes et réutilisation :
   « points espacés » sans objet. Corrigés. Limites : le circuit final reste
   non tracé ; le revêtement n'est plus connu sur ces étapes.
 
+- [ ] 44.28 Modifier une étape sans perdre son tracé (issue #985, demande de
+  #587). Critères (déclarés le 27/12) : « Enregistrer sans régénérer » garde
+  le tracé et enregistre nom, date, type, statut et tour, y compris quand on
+  les vide ; des points modifiés et non enregistrés sont signalés ;
+  remplacer une trace importée se confirme ; la fiche d'une trace ne propose
+  plus « Régénérer », qui échouait sans rien dire.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR

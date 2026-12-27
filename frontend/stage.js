@@ -734,6 +734,9 @@ function renderFiche() {
   // courante. Erreur affichée au lieu d'un rejet non géré (revue globale du
   // 19/10/2026).
   const regen = document.getElementById('btn-regen');
+  // Une trace importée n'a pas de points de passage : la génération échouait
+  // sans rien dire (#985).
+  if (FULL && FULL.track && FULL.track.router === 'trace') regen.hidden = true;
   regen.addEventListener('click', EF.confirmClick(regen, {
     confirmText: '↻ confirmer : régénérer ?',
     onConfirm: async () => {

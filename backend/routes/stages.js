@@ -75,6 +75,9 @@ function insertWaypoints(db, stageId, waypoints) {
   );
 }
 
+/** Champs que le PUT peut vider : null y veut dire « inchangé » (COALESCE). */
+const EFFACABLES = ['date', 'edition_id'];
+
 module.exports = function register(app) {
   // Générations en cours (une par étape).
   const running = new Map(); // stageId -> Promise
@@ -171,6 +174,8 @@ module.exports = function register(app) {
       }
       waypoints = parseWaypoints(body.waypoints);
     }
+    const effacer = body.effacer ?? [];
+    if (!Array.isArray(effacer) || effacer.some((c) => !EFFACABLES.includes(c))) throw httpError(400, `effacer : une liste parmi ${EFFACABLES.join(', ')} est attendue`);
     db.transaction(() => {
       db.prepare(
         `UPDATE stages SET name = COALESCE(?, name), date = COALESCE(?, date),
@@ -178,6 +183,7 @@ module.exports = function register(app) {
            edition_id = COALESCE(?, edition_id), stage_order = COALESCE(?, stage_order),
            updated_at = datetime('now') WHERE id = ?`
       ).run(name, date, stage_type, status, edition_id, stage_order, id);
+      for (const champ of EFFACABLES) if (effacer.includes(champ)) db.prepare(`UPDATE stages SET ${champ} = NULL WHERE id = ?`).run(id);
       if (waypoints) {
         db.prepare('DELETE FROM waypoints WHERE stage_id = ?').run(id);
         insertWaypoints(db, id, waypoints);
