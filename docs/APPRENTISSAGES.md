@@ -459,31 +459,36 @@ entrée : on la marque « absorbée par … ».
     liste produite par un outil : relire trois de ses notes à la main,
     appliquer la règle 4 avant toute recherche bornée, et corriger la donnée
     plutôt que desserrer le contrôle qui la signale.
-48. **Un texte généré « à jour » n'est pas un texte juste** (26/12/2026). Le
+50. **Un texte généré « à jour » n'est pas un texte juste** (26/12/2026). Le
     vérificateur des récits compare la phrase aux faits du profil, pas à
     l'étape : un profil d'un tour de circuit ou coupé avant l'arrivée
     donnait 13 récits annonçant une fausse arrivée, tous acceptés. Avant de
     générer en lot : vérifier que les faits couvrent l'objet décrit
     (distance, arrivée), et écarter sinon.
-32. **Vérifier qui d'autre travaille avant de prendre une issue**
+51. **Vérifier qui d'autre travaille avant de prendre une issue**
     (26/12/2026). Trois sessions avaient reçu le même mandat sur ce dépôt.
     J'ai refait l'issue #698 en entier avant de voir qu'une autre session
     l'ouvrait en PR (#958) : travail jeté. Avant la première story, puis
     avant chaque nouvelle : lire les PR ouvertes et l'issue de
     coordination (#960), et y écrire ce que je prends.
-33. **Un index fait pour une recherche n'est pas une liste de pages**
+52. **Un index fait pour une recherche n'est pas une liste de pages**
     (27/12/2026). L'index des passages sépare un nom à plus de 1 km, ce qui
     convient à une recherche qui montre les blocs ensemble. J'en ai tiré
     une page par bloc : quatre pages « Le Tour de France à Bordeaux »,
     chacune avec un compte partiel. Avant de réutiliser un index pour un
     autre usage, relire son grain et compter les doublons de nom.
-34. **Une police locale ne prouve pas l'absence de débordement**
+53. **Une police locale ne prouve pas l'absence de débordement**
     (27/12/2026). La frise des premières tenait ici à 200 % de texte et
     débordait de 15 px en CI, dont la police est plus large. Vérifier aussi
     avec un interlettrage élargi (`letter-spacing: 0.12em`), et donner aux
     colonnes de texte `minmax(0, 1fr)` plutôt que `1fr`.
-35. **Un garde-fou qui expire laisse passer** (27/12/2026, issue #983). Le
+54. **Un garde-fou qui expire laisse passer** (27/12/2026, issue #983). Le
     hook de commit avait 60 s ; `npm test` en prend 78. Interrompu avant son
     verdict, il ne refusait plus rien, et un commit rouge est passé. Un
     contrôle se mesure contre son délai quand il grandit, et son succès se
     lit (« npm test et eslint au vert »), il ne se déduit pas du silence.
+55. **Un chiffre déjà affiché ne se recalcule pas autrement** (27/12/2026).
+    Le carnet de route additionnait le dénivelé brut alors que la page
+    donne celui à seuil de 10 m : « 0 m » dans la note, « +279 m » juste
+    dessous. Avant de calculer une grandeur que la page montre déjà,
+    reprendre sa règle et tester l'égalité sur les données réelles.
