@@ -6669,7 +6669,7 @@ n'exécute pas ces scripts.
   un nom unique garde son titre ; test sur les données réelles : au plus
   5 titres encore identiques (homonymes venus les mêmes années).
 
-- [ ] 50.7 Les pages à lire ont leur e2e, JavaScript désactivé. Limite
+- [x] 50.7 (PR #991) Les pages à lire ont leur e2e, JavaScript désactivé. Limite
   écrite de 50.1 : ces pages n'existent que sur le site construit, que
   `npm run e2e` (serveur local) n'ouvre jamais. Critères :
   `npm run e2e:lisible` construit le site dans un dossier temporaire, le
@@ -6682,7 +6682,7 @@ n'exécute pas ces scripts.
   (WCAG 2.2 A/AA) relève une violation ; étape ajoutée au job `e2e` de
   `ci.yml`, donc lue par `npm run porte` ; aucune requête externe.
 
-- [ ] 50.8 « Le Tour de France à <commune> » : une page par lieu. La
+- [x] 50.8 (PR #991) « Le Tour de France à <commune> » : une page par lieu. La
   question que pose l'accueil (« Le Tour est-il passé chez vous ? »)
   n'avait de réponse que par un script lisant un index de 1,2 Mo ; aucune
   adresse ne répondait pour une commune. Décision prise par délégation :
@@ -6737,19 +6737,19 @@ n'exécute pas ces scripts.
   Pontoise), et deux alias écrits (Champs-Élysées, Antibes) ; accueils
   aussi sur les stations relevées comme lieux-dits (Hautacam).
 
-- [ ] 50.9 Les mini-sites `tour-*.html` ont leurs en-têtes. Limite écrite
+- [x] 50.9 (PR #991) Les mini-sites `tour-*.html` ont leurs en-têtes. Limite écrite
   de 50.3 : au sitemap, mais sans description ni aperçu de partage.
   Critères : description (nom du tour, nombre d'étapes générées), adresse
   de référence et OpenGraph sur le site construit, une seule fois ;
   l'export hors ligne reste sans adresse publique ; nom hostile échappé.
 
-- [ ] 50.10 De la recherche à la page de la commune. Revue des personas :
+- [x] 50.10 (PR #991) De la recherche à la page de la commune. Revue des personas :
   les résultats de `passages.html` ne mènent à aucune page de lieu.
   Critères : sur le site construit, le nom d'un lieu qui a sa page y
   mène ; en local, rien ne change ; aucun lien mort ; le champ porte la
   requête `?q=` dès l'ouverture, avant le chargement de l'index.
 
-- [ ] 50.11 « Galibier 1952 » trouve l'étape. Revue des personas : un nom
+- [x] 50.11 (PR #991) « Galibier 1952 » trouve l'étape. Revue des personas : un nom
   suivi d'une année ne rend rien dans la recherche générale. Critères :
   l'année isolée de la requête ; les étapes de cette édition dont le
   libellé contient le nom, et le lieu ou le col avec son année ; une
@@ -6757,7 +6757,7 @@ n'exécute pas ces scripts.
   absent. Lieux et villes ne portent pas leurs années dans l'index : sans
   étape trouvée, leur fiche sort, dite « toutes années ».
 
-- [ ] 50.12 Les « premières » se lisent sur leur étape. Revue des
+- [x] 50.12 (PR #991) Les « premières » se lisent sur leur étape. Revue des
   personas : le lien n'existe que de `premieres.html` vers l'étape.
   Critères : chaque première rattachée à une étape transcrite apparaît
   sur cette étape dans la page à lire, avec sa source ; aucune étape
