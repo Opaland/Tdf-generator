@@ -29,7 +29,7 @@ test('51.1 : l\'écart montré est celui du tracé affiché (1979/17)', () => {
 test('51.1 : la page à lire donne le même écart que la page interactive', () => {
   const { pageEdition } = require('../pipeline/pagesLisibles');
   const page = editionPage(1979);
-  const html = pageEdition({ page, traces: tracesEdition(1979), site: 'https://exemple.test/' });
+  const { html } = pageEdition({ page, traces: tracesEdition(1979), site: 'https://exemple.test/' });
   assert.ok(html.includes('+20,5 % (hors tolérance)'));
 });
 
