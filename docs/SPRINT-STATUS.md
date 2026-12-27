@@ -6648,10 +6648,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
   Fait au 27/12/2026, de 1951 à 2026 : 1 609 étapes sur 1 653, 283 604 km,
   21 tronçons en voiture et 1 018 douteux sur 27 483 (PR #979, #995, #1007,
-  #1013 et la dernière, 1983-1996). Sans tracé, 44 : hors de proportion avec
-  les km imprimés, ou moins de deux lieux placés (contre-la-montre en
-  boucle, circuits d'arrivée). Elles restent en traits droits, sans route
-  inventée ; mieux placer leurs lieux les rendrait traçables.
+  #1013 et #1014). Sans tracé, 44 : 15 hors de proportion avec les km
+  imprimés ; 13 avec plus de 100 km à vol d'oiseau sans lieu placé ; 9 dont
+  tous les lieux sont au même point ; 7 avec moins de deux lieux placés.
+  Elles restent en traits droits, sans route inventée ; mieux placer leurs
+  lieux les rendrait traçables. Liste : `node scripts/tracer-itineraires.js`.
 - [x] 49.5 (PR #964) Second avis : la route la plus proche des km imprimés
   (issue #957). Constat du 27/12 sur 509 étapes tracées (1951-1973) :
   le tracé médian dépasse de 2,8 % les km imprimés et 160 étapes sortent
