@@ -540,7 +540,7 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-map-legende').textContent = t ? EFTrace.legendeTexte(t, s) : EFEdition.LEGENDE_DROITES;
     document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : 'Profil des altitudes imprimées';
     const boite = document.getElementById('stage-profile');
-    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth) : EFEdition.profileSvg(s.points);
+    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s) : EFEdition.profileSvg(s.points);
     document.getElementById('stage-profile-note').textContent = t ? EFTrace.chiffresTexte(t, traces.pas_alt_m, s) : '';
     const gpx = document.getElementById('stage-gpx');
     gpx.hidden = !t;
@@ -757,7 +757,7 @@ if (typeof document !== 'undefined') {
         const s = page && page.stages.find((x) => x.key === document.getElementById('sel-stage').value);
         const t = s && traceDe(s);
         const boite = document.getElementById('stage-profile');
-        if (t) boite.innerHTML = EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth);
+        if (t) boite.innerHTML = EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s);
       }, 150);
     });
     await loadYear(year, EF.qs('etape'));

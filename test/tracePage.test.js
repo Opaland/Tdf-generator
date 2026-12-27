@@ -155,17 +155,21 @@ test('dénivelé par étape et par édition : arrondi, relief incomplet dit, ét
   assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912))), '≈ 3 900');
   assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912, [[1, 2]]))), 'plus de 3 900');
   assert.strictEqual(plat(EFTrace.dPlusTexte(e(2598, [[1, 2]]))), 'plus de 2 550'); // jamais plus que mesuré
-  // Circuit final non tracé (Paris 2025), ou route qui s'arrête avant
-  // l'arrivée : le dénivelé en oublie, « plus de ».
-  const complet = { ...e(1070), km: 191 };
-  assert.strictEqual(plat(EFTrace.dPlusTexte(complet, { distance_km: 200 })), '≈ 1 050');
-  assert.strictEqual(plat(EFTrace.dPlusTexte({ ...complet, km: 189 }, { distance_km: 200 })), 'plus de 1 050');
-  assert.strictEqual(plat(EFTrace.dPlusTexte({ ...complet, circuit: true }, { distance_km: 191 })), 'plus de 1 050');
-  assert.strictEqual(plat(EFTrace.dPlusTexte(complet, { distance_km: null })), '≈ 1 050');
+  // Circuit final non tracé (Paris 2025), ou bout de l'étape sans route : le
+  // dénivelé en oublie, « plus de ».
+  const complet = { ...e(1070), km: 191, lieux: [0, 2, 3] };
+  const points = [{}, {}, {}, {}];
+  assert.strictEqual(plat(EFTrace.dPlusTexte(complet, { points })), '≈ 1 050');
+  assert.strictEqual(plat(EFTrace.dPlusTexte({ ...complet, lieux: [1, 2, 3] }, { points })), 'plus de 1 050');
+  assert.strictEqual(plat(EFTrace.dPlusTexte({ ...complet, lieux: [0, 2] }, { points })), 'plus de 1 050');
+  assert.strictEqual(plat(EFTrace.dPlusTexte({ ...complet, circuit: true }, { points })), 'plus de 1 050');
   // Bologne 2024 : le profil s'arrête à l'entrée du circuit, aucun lieu n'est écarté.
-  assert.strictEqual(plat(EFTrace.dPlusTexte(complet, { distance_km: 191, circuit_km: 191 })), 'plus de 1 050');
-  assert.match(EFTrace.chiffresTexte({ km: 191, d_plus: 1070, alt: T.encoderEntiers([100, 200]), alt_trous: [] }, T.PAS_ALT_M, { circuit_km: 191 }), /m de dénivelé positif sur la partie tracée seulement/);
-  assert.match(plat(EFTrace.dPlusEdition([['1', complet, { distance_km: 191 }], ['2', { ...complet, km: 100 }, { distance_km: 191 }]], 2)), /plus de 2 100 m/);
+  assert.strictEqual(plat(EFTrace.dPlusTexte(complet, { points, circuit_km: 191 })), 'plus de 1 050');
+  // Une route plus courte que le km imprimé n'est pas un minimum.
+  assert.strictEqual(plat(EFTrace.dPlusTexte(complet, { points, distance_km: 220 })), '≈ 1 050');
+  const relief = { ...complet, alt: T.encoderEntiers([100, 200]), alt_trous: [], lieux_km: [0, 0.1, 0.2], ecarts: {} };
+  assert.match(EFTrace.chiffresTexte(relief, T.PAS_ALT_M, { circuit_km: 191 }), /m de dénivelé positif sur la partie tracée seulement/);
+  assert.match(plat(EFTrace.dPlusEdition([['1', complet, { points }], ['2', { ...complet, lieux: [0, 2] }, { points }]], 2)), /plus de 2 100 m/);
   for (const t of [null, undefined, e(null)]) assert.strictEqual(EFTrace.dPlusTexte(t), '—');
   assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', e(4100)], ['3', e(1000)]], 3)), /environ 5 600 m sur les 3 étapes ; la plus montagneuse est l'étape 2 \(≈ 4 100 m\)/);
   assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', null], ['3', e(900, [[0, 1]])]], 3)), /plus de 1 400 m sur 2 des 3 étapes, celles dont le relief est connu/);

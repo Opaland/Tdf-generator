@@ -33,6 +33,12 @@ const EFChiffres = {
       traces: [{ k: 'cols', nom: 'Cols' }, { k: 'cotes', nom: 'Côtes' }], colonnes: [['cols', 'Cols'], ['cotes', 'Côtes'], ['transcription', 'Étapes transcrites']],
       note: () => 'Une édition transcrite en partie ne donne qu’une partie de ses cols : voir la colonne « Étapes transcrites ».',
       filtre: (x) => x.transcrite },
+    { id: 'relief', titre: 'Relief : mètres de dénivelé par kilomètre', source: ['traces'],
+      traces: [{ k: 'denivele_km', nom: 'Dénivelé positif (m) par km' }],
+      colonnes: [['denivele_km', 'Dénivelé (m) par km'], ['km_traces', 'Km tracés'], ['etapes_tracees', 'Étapes tracées']],
+      note: () => 'Dénivelé positif des étapes tracées, divisé par leur longueur ; éditions tracées sur 80 % de leur distance au moins. '
+        + 'C’est le relief des routes d’aujourd’hui entre les lieux transcrits, circuits finaux non compris.',
+      filtre: (x) => Number.isFinite(x.denivele_km) },
   ],
 
   /** Ligne aplatie pour les séries et les tableaux. */

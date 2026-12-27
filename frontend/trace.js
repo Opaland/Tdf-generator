@@ -190,7 +190,7 @@ const EFTrace = {
    * d'aujourd'hui (modèle SRTM de BRouter), les points sont les altitudes
    * imprimées sur le profil officiel, posées à leur km sur le tracé.
    */
-  profilSvg(t, pasM, points, largeur = 900) {
+  profilSvg(t, pasM, points, largeur = 900, etape) {
     const serie = EFTrace.altitudes(t, pasM);
     const connus = serie.filter((p) => p.alt != null);
     if (connus.length < 2) return '<p class="meta-line">Relief indisponible pour ce tracé.</p>';
@@ -263,7 +263,7 @@ const EFTrace = {
     const bas = Math.min(...connus.map((p) => p.alt));
     const haut = Math.max(...connus.map((p) => p.alt));
     return `<svg class="trace-profil" viewBox="0 0 ${W} ${H}" role="img" aria-label="Relief le long du tracé : de ${bas} à ${haut} m sur ${EF.esc(EF.dec(t.km))} km` +
-      `${Number.isFinite(t.d_plus) ? `, environ ${EFTrace.arrondi(t.d_plus)} m de dénivelé positif` : ''}">` +
+      `${Number.isFinite(t.d_plus) ? `, ${EFTrace.dPlusPartiel(t, etape) ? 'plus de' : 'environ'} ${EFTrace.auPlusPres(t.d_plus, EFTrace.dPlusPartiel(t, etape))} m de dénivelé positif` : ''}">` +
       `${grille}${aires}${lignes}${noms}${pastilles}</svg>`;
   },
 
@@ -303,11 +303,13 @@ const EFTrace = {
   },
 
   /** Vrai si le dénivelé du tracé en oublie : relief troué, circuit final
-   * non tracé (`etape.circuit_km`, jamais routé), ou plus de 5 % de la
-   * longueur du profil (`etape.distance_km`) sans route. */
+   * non tracé (`etape.circuit_km`, jamais routé), ou route qui ne va pas du
+   * premier au dernier lieu du profil. Une route seulement plus courte que
+   * le km imprimé n'est pas un minimum : elle ne compte pas ici. */
   dPlusPartiel(t, etape = {}) {
     return (Array.isArray(t.alt_trous) && t.alt_trous.length > 0) || t.circuit === true ||
-      Number.isFinite(etape.circuit_km) || (Number.isFinite(etape.distance_km) && t.km < etape.distance_km * 0.95);
+      Number.isFinite(etape.circuit_km) ||
+      (Array.isArray(etape.points) && Array.isArray(t.lieux) && (t.lieux[0] > 0 || t.lieux[t.lieux.length - 1] < etape.points.length - 1));
   },
 
   /** Dénivelé d'une étape dans un tableau : « ≈ 3 900 », « plus de » quand

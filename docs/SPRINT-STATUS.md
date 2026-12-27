@@ -6586,8 +6586,14 @@ sont des fichiers à part, la transcription n'est pas modifiée.
 - [x] 49.11 Dénivelé d'une étape tracée en partie (issue #957). Bologne
   2024 ou Paris 2025, circuit final non tracé, s'affichaient « ≈ 800 m »
   et « ≈ 300 m » comme des étapes entières. Critères : « plus de », arrondi
-  vers le bas, quand le circuit n'est pas tracé ou que plus de 5 % de la
-  longueur de l'étape manque ; même mention sous le profil.
+  vers le bas, quand le circuit n'est pas tracé ou que la route ne va pas
+  du premier au dernier lieu du profil ; même mention sous le profil et
+  dans son texte de remplacement.
+- [x] 49.12 Le relief des éditions, en graphique (issue #957). Critères :
+  série « mètres de dénivelé par kilomètre » dans « Le Tour en chiffres »,
+  seule mesure comparable quand des étapes manquent ; édition montrée si
+  80 % au moins de sa distance est tracée ; km et étapes tracés dans le
+  tableau ; la note dit que c'est le relief des routes d'aujourd'hui.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026

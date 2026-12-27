@@ -29,6 +29,20 @@ test('une ligne par année, années sans Tour marquées, Tour Femmes à part', (
   assert.strictEqual(r.annees.find((x) => x.annee === 1920).etapes, 1, 'le Tour Femmes ne compte pas');
 });
 
+test('relief : dénivelé par km des étapes tracées, seulement si 80 % de la distance est tracée', () => {
+  const { relief } = require('../pipeline/chiffres');
+  const t = (km, d_plus) => ({ km, d_plus });
+  assert.deepStrictEqual(relief({ 1: t(100, 500), 2: t(300, 3500) }, 500), { denivele_km: 10, km_traces: 400, etapes_tracees: 2 });
+  assert.strictEqual(relief({ 1: t(100, 500), 2: t(299, 3500) }, 500), null);
+  // Une étape sans relief ne compte ni dans les mètres ni dans les km.
+  assert.strictEqual(relief({ 1: t(400, 4000), 2: t(100, null) }, 500).km_traces, 400);
+  assert.strictEqual(relief({}, 500), null);
+  assert.strictEqual(relief({ 1: t(400, 4000) }, null), null);
+  const r = construire({ wikidata, towns, itineraires, traces: (y) => (y === '1920' ? { 1: t(500, 6000) } : {}) });
+  assert.strictEqual(r.annees.find((x) => x.annee === 1920).denivele_km, 12);
+  assert.ok(!('denivele_km' in r.annees.find((x) => x.annee === 1913)));
+});
+
 test('somme des étapes, nulle si une distance manque ; écart seulement au-delà de 1 %', () => {
   const r = construire({ wikidata, towns, itineraires });
   const a = (y) => r.annees.find((x) => x.annee === y);
