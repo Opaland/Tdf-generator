@@ -64,9 +64,9 @@ test('monteeVers : un dernier bout de moins de 500 m se fond dans le km d\'avant
 
 /** Éditions et tracés synthétiques : une route droite plein nord, un village
  * au km `village` (pied de la montée : 15) et un col au sommet, au km 25. */
-function monde({ village = 14, arrivee = false, avantCol = false, nom = 'Piedville', circuit = false, geocodeAs, etats = '00', imprimee = 1275, ecarts, lon = 2, annees = ['1951', '1952'] } = {}) {
+function monde({ village = 14, arrivee = false, avantCol = false, nom = 'Piedville', circuit = false, pente = 8, geocodeAs, etats = '00', imprimee = 1275, ecarts, lon = 2, annees = ['1951', '1952'] } = {}) {
   const pt = (km, l = lon) => ({ lat: 45 + km / 111.195, lon: l });
-  const alt = relief(400, [15, 0.5], [10, 8]);
+  const alt = relief(400, [15, 0.5], [10, pente]);
   const editions = {};
   const fichiers = {};
   annees.forEach((y, i) => {
@@ -118,6 +118,11 @@ test('montees : « depuis » au pied seulement, « par » un village de la mont�
 test('montees : une arrivée au sommet compte, pas si un circuit la suit', () => {
   assert.strictEqual(montees(monde({ arrivee: true }))['col-test'][0].passages.length, 2);
   assert.strictEqual(montees(monde({ arrivee: true, circuit: true }))['col-test'][0].passages.length, 1);
+});
+
+test('montees : un km à plus de 15 % est une erreur du relief, la montée est écartée', () => {
+  assert.strictEqual(montees(monde({ pente: 15, imprimee: 1975 }))['col-test'][0].pente_max_km, 15);
+  assert.deepStrictEqual(montees(monde({ pente: 15.5, imprimee: 2025 })), {});
 });
 
 test('montees : tronçon douteux ou en voiture, lieu non atteint, altitude imprimée contredite : rien', () => {
@@ -175,6 +180,7 @@ test('montées réelles du dépôt : valeurs plausibles, et proches des montées
       const ou = `${id} depuis ${v.depuis}`;
       assert.ok(v.longueur_km >= 1 && v.longueur_km <= 40, ou);
       assert.ok(v.pente_moyenne >= 3 && v.pente_moyenne <= 16, ou);
+      assert.ok(v.pente_max_km <= 15 && v.pente_max_km >= v.pente_moyenne - 0.1, ou);
       assert.strictEqual(v.alts[v.alts.length - 1] - v.alts[0], v.denivele_m, ou);
       assert.ok(v.passages.length >= 1, ou);
     }

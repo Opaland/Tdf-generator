@@ -6529,7 +6529,8 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   en voiture sur la montée, lieu non atteint, relief inconnu, sommet à plus
   de 60 m de l'altitude imprimée ; quand la route monte encore après le col, le lieu
   transcrit fait foi ; versant nommé par le village du pied, sinon par un
-  village de la montée ; la page dit que c'est la route et le
+  village de la montée ; un km à plus de 15 % est une erreur du relief, la
+  montée est écartée ; la page dit que c'est la route et le
   relief d'aujourd'hui ; valeurs comparées en test à des montées connues.
 - [x] 49.8 Communes traversées (issue #957). « Le Tour est-il passé chez
   moi ? » ne connaissait que les lieux imprimés sur les profils : un

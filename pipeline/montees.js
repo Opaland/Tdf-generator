@@ -27,6 +27,13 @@ const PENTE_MIN = 3;
 /** Écart toléré entre le sommet lu sur le relief et l'altitude imprimée :
  * au-delà, la route calculée ne monte pas au col (ou l'altitude est fausse). */
 const ECART_SOMMET_M = 60;
+/** Au-delà de 15 % sur un km entier, c'est le relief SRTM qui se trompe (un
+ * km à 23 % au col de la Morte), pas la route. */
+const PENTE_KM_MAX = 15;
+/** Pente de chaque km d'une montée, en % ; le dernier bout, à sa longueur. */
+function pentesParKm({ alts, longueur_m: long }) {
+  return alts.slice(1).map((a, i) => ((a - alts[i]) / (i === alts.length - 2 ? long - i * 1000 : 1000)) * 100);
+}
 /** Même versant : le pied de la montée la plus courte est sur la route de
  * la plus longue (à 700 m près : la route est relevée tous les km). Gripp et
  * Sainte-Marie-de-Campan sont sur la même montée du Tourmalet. */
@@ -161,7 +168,7 @@ function montees({ editions = T.editionsTranscrites(), dir = T.DIR } = {}) {
         // Une côte posée à son village n'est pas sur sa route.
         if (!col || towns[rang].geocodeAs) return;
         const m = monteeVers(alt, t.lieux_km[j], { pasM: doc.pas_alt_m || T.PAS_ALT_M, trous: t.alt_trous || [] });
-        if (!m) return;
+        if (!m || Math.max(...pentesParKm(m)) > PENTE_KM_MAX) return;
         const imprimees = col.passages.map((p) => p.altitude_m).filter(Number.isFinite).sort((a, b) => a - b);
         const ref = imprimees.length ? imprimees[imprimees.length >> 1] : null;
         const sommet = alt[m.sommet];
@@ -199,7 +206,7 @@ function montees({ editions = T.editionsTranscrites(), dir = T.DIR } = {}) {
       const { longueur_m: long, denivele_m: d, alts } = tete.m;
       const km = long / 1000;
       const pente = (d / long) * 100;
-      const pentes = alts.slice(1).map((a, i) => ((a - alts[i]) / (i === alts.length - 2 ? long - i * 1000 : 1000)) * 100);
+      const pentes = pentesParKm(tete.m);
       const r1 = (v) => Math.round(v * 10) / 10;
       return {
         ...nommerVersant(tete.route, tous.flatMap((e) => e.lieux), tete.avant),
@@ -240,4 +247,4 @@ function avecMontees(idx, m = monteesDuDepot()) {
   };
 }
 
-module.exports = { monteeVers, montees, monteesDuDepot, avecMontees, SOMMET_M, APPROCHE_MAX_M, REDESCENTE_M, LONGUEUR_MIN_M, PENTE_MIN, ECART_SOMMET_M, VERSANT_M };
+module.exports = { monteeVers, pentesParKm, montees, monteesDuDepot, avecMontees, SOMMET_M, APPROCHE_MAX_M, REDESCENTE_M, LONGUEUR_MIN_M, PENTE_MIN, ECART_SOMMET_M, VERSANT_M };
