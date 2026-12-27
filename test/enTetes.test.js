@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { DESCRIPTIONS, DESCRIPTION_SITE, SANS_CANONICAL, completerEnTete } = require('../pipeline/enTetes');
+const { descriptionTour, DESCRIPTIONS, DESCRIPTION_SITE, SANS_CANONICAL, completerEnTete } = require('../pipeline/enTetes');
 
 const SITE = 'https://exemple.test/site';
 const PAGE = '<!DOCTYPE html><html lang="fr"><head>\n<title>ÉtapeForge — Archives 1903→aujourd\'hui</title>\n</head><body></body></html>';
@@ -70,6 +70,17 @@ test('toute page publiée sans description dans son HTML en reçoit une de la ta
     assert.ok(d.length >= 80 && d.length <= 220, `${f} : ${d.length} caractères`);
     assert.doesNotMatch(d, /\d{2,}\s(éditions|cols|étapes)/, `${f} : pas de nombre qui vieillit`);
   }
+});
+
+test('mini-site : description par défaut échappée, export hors ligne sans adresse publique (story 50.9)', () => {
+  assert.strictEqual(descriptionTour({ name: 'Tour 1903' }, 1), "Tour 1903 : 1 étape sur une carte, avec tracé, profil d'altitude et côtes détectées.");
+  const nom = '"><script>alert(1)</script>$&';
+  const html = completerEnTete('<head><title>x</title></head>', 'tour-1903-1.html', SITE, descriptionTour({ name: nom }, 6));
+  assert.doesNotMatch(html, /<script/);
+  assert.match(html, /content="&quot;&gt;&lt;script&gt;alert\(1\)&lt;\/script&gt;\$&amp; : 6 étapes sur/);
+  // La table l'emporte sur la description par défaut.
+  assert.ok(!completerEnTete('<head><title>x</title></head>', 'cols.html', SITE, 'autre').includes('autre'));
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', 'backend', 'exports.js'), 'utf8'), /completerEnTete|rel="canonical"/);
 });
 
 test('site construit : chaque page racine a une description, un titre OpenGraph, et les images de l\'accueil existent', () => {
