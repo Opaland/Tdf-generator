@@ -5799,7 +5799,7 @@ Sprint 44-C, cartes et réutilisation :
     de `stage-<id>.json` et `edition-<id>.json`).
   - Les trouvailles mineures vont dans la RAF #885.
 
-- [ ] 44.15 Pages coureur limitées aux vainqueurs (issue #781).
+- [x] 44.15 (PR #963) Pages coureur limitées aux vainqueurs (issue #781).
   Décision prise au titre du mandat de Cédric du 26/12/2026 (« si tu as
   des décisions à prendre, alors fais-le sans me demander ») : **oui, au
   périmètre étroit de l'issue**. Le site reste centré sur les parcours ;
