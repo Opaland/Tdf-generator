@@ -479,10 +479,12 @@ if (typeof document !== 'undefined') {
         <td>${EF.esc(EFEdition.dateText(s.date) || '—')}</td>
         <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
         <td>${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
+        <td>${EF.esc(EFTrace.dPlusTexte(traceDe(s)))}</td>
         <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
         <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
       </tr>`).join('');
     EF.labelCells(document.getElementById('edition-stages'));
+    document.getElementById('edition-denivele').textContent = EFTrace.dPlusEdition(p.stages.map((s) => [s.key, traceDe(s)]), p.stages.length);
     document.querySelector('#edition-controle-table tbody').innerHTML = p.stages.map((s) => `<tr>
         <td>${EF.esc(s.key)}</td>
         <td>${EF.esc(EFEdition.coverageText(s.check))}</td>

@@ -130,8 +130,8 @@ test('story 50.4 : une recherche par nom a une adresse partageable et un titre, 
   // Câblage : la recherche par nom écrit l'adresse, la recherche par
   // position la remet à nu (aucune coordonnée dans l'adresse).
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', 'passages.js'), 'utf8');
-  assert.match(src, /adresser\(q\);\n\s+show\(EFPassages\.byName/);
-  assert.match(src, /adresser\(''\);\n\s+show\(EFPassages\.near/);
+  assert.match(src, /adresser\(q\);\n\s+chercher\(q\)/);
+  assert.match(src, /adresser\(''\);\n\s+const \{ latitude, longitude \} = pos\.coords;\n\s+const m = EFPassages\.near/);
   assert.doesNotMatch(src, /replaceState\([^)]*(latitude|longitude|coords)/);
 });
 

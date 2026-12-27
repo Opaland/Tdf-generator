@@ -19,7 +19,7 @@ const DATA = path.join(__dirname, 'data');
 const lire = (nom) => JSON.parse(fs.readFileSync(path.join(DATA, nom), 'utf8'));
 
 /** Fichiers de pipeline/data jamais redistribués ici. */
-const ORIGINES_EXCLUES = ['stage_itineraries.json', 'cols_alias.json'];
+const ORIGINES_EXCLUES = ['stage_itineraries.json', 'cols_alias.json', 'communes_traversees.json'];
 
 const WIKIPEDIA = 'CC BY-SA 4.0 (Wikipédia) ; coordonnées : IGN, Licence Ouverte 2.0, et © OpenStreetMap contributors, ODbL';
 const WIKIDATA = 'CC0 (Wikidata)';

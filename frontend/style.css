@@ -778,6 +778,11 @@ ul.telecharger li > a { font-weight: 600; }
 
 /* Lien vers une étape (issue #966) : le titre ne colle pas au bord. */
 #stage-detail { scroll-margin-top: 12px; }
+/* Montée d'un col, un bloc par versant (story 49.7). */
+.versant { margin: 0 0 var(--space-4); }
+.versant h3 { margin: 0 0 4px; }
+.versant p { margin: 0 0 var(--space-2); }
+.versant-profil svg { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: var(--radius-sm); }
 /* Tracé routé d'une étape (Epic 49) : profil du relief et actions. */
 .trace-profil { width: 100%; height: auto; background: var(--chart-bg); border: 1px solid var(--bord); border-radius: var(--radius-sm); }
 .trace-profil .trace-aire { fill: var(--sable); }

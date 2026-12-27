@@ -60,13 +60,24 @@ async function routerEtape(pts, { brouter, osrm }) {
     for (let k = ligne.length ? 1 : 0; k < morceau.length; k++) ligne.push(morceau[k]);
     for (let k = 1; k < rangsMorceau.length; k++) rangs[premierLieu + k] = base + rangsMorceau[k];
   };
-  const faire = async (a, b) => {
+  const faire = async (a, b, coupes = 0) => {
     // Lieux a..b (rangs dans pts), b > a.
     try {
       const r = await brouter(pts.slice(a, b + 1));
       ajouter(r.ligne, T.localiserVias(r.ligne, pts.slice(a, b + 1)), a);
       return;
     } catch (err) {
+      // Serveur chargé (BRouter coupe une longue demande au bout d'une
+      // seconde), encore après les reprises de httpJson : deux demandes plus
+      // courtes passent souvent. Un tronçon seul refusé ainsi reste une
+      // panne : il n'est ni routé en voiture ni écrit, on le retentera. Deux
+      // coupes au plus : un serveur en panne ne reçoit pas dix fois la demande.
+      if (err && err.serviceBusy && b - a > 1 && coupes < 2) {
+        const m = a + Math.floor((b - a) / 2);
+        await faire(a, m, coupes + 1);
+        await faire(m, b, coupes + 1);
+        return;
+      }
       if (!estRefus(err)) throw err;
       if (b - a === 1) {
         const r = await osrm(pts[a], pts[b]);
@@ -336,7 +347,7 @@ async function main() {
     const ed = T.YEAR_RE.test(an) ? doc.editions[an] : null;
     if (!ed || (et !== undefined && !(ed.stages || {})[et])) { console.error(`Cible inconnue : ${c}`); process.exit(2); }
   }
-  const bilan = { sans_avis: 0, autos: 0, ecartees: 0, tracees: 0, a_jour: 0, echecs: 0, voitures: 0, douteux: 0, km: 0 };
+  const bilan = { non_tracables: 0, sans_avis: 0, autos: 0, ecartees: 0, tracees: 0, a_jour: 0, echecs: 0, voitures: 0, douteux: 0, km: 0 };
   for (const annee of Object.keys(doc.editions).filter((k) => T.YEAR_RE.test(k)).sort()) {
     const stages = doc.editions[annee].stages || {};
     const ordre = stageOrder(Object.keys(stages));
@@ -347,9 +358,11 @@ async function main() {
     let change = false;
     for (const k of cibles) {
       const pts = T.pointsATracer(stages[k]);
-      if (pts.length < 2) {
+      const non = T.nonTracable(pts);
+      if (non) {
+        bilan.non_tracables++;
         if (etapes[k]) { delete etapes[k]; change = true; }
-        console.log(`${annee}/${k} : non traçable (moins de deux lieux placés)`);
+        console.log(`${annee}/${k} : non traçable (${non})`);
         continue;
       }
       if (!force && etapes[k] && etapes[k].e === T.empreinte(pts, { circuit: T.circuitCoupe(stages[k]) })) { bilan.a_jour++; continue; }
@@ -380,7 +393,7 @@ async function main() {
     }
     if (change) ecrireEdition(sortie, annee, etapes, ordre);
   }
-  console.log(`Bilan : ${bilan.tracees} étapes tracées (${Math.round(bilan.km)} km), ${bilan.a_jour} déjà à jour, ${bilan.ecartees} écartées (hors de proportion avec les km imprimés), ${bilan.echecs} échecs, ${bilan.voitures} tronçons en voiture (OSRM), ${bilan.autos} au profil voiture, ${bilan.sans_avis} étapes sans second avis en cache, ${bilan.douteux} douteux.`);
+  console.log(`Bilan : ${bilan.tracees} étapes tracées (${Math.round(bilan.km)} km), ${bilan.a_jour} déjà à jour, ${bilan.non_tracables} non traçables, ${bilan.ecartees} écartées (hors de proportion avec les km imprimés), ${bilan.echecs} échecs, ${bilan.voitures} tronçons en voiture (OSRM), ${bilan.autos} au profil voiture, ${bilan.sans_avis} étapes sans second avis en cache, ${bilan.douteux} douteux.`);
   if (bilan.echecs) process.exitCode = 1;
 }
 
