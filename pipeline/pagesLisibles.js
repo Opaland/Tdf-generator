@@ -20,6 +20,7 @@ const EF = require('../frontend/common.js');
 if (!global.EF) global.EF = EF;
 const EFEdition = require('../frontend/edition.js');
 const EFCol = require('../frontend/col.js');
+const EFTrace = require('../frontend/trace.js');
 const { distKm } = require('./editionPages');
 const { cleNom } = require('./villesEtapes');
 
@@ -143,7 +144,7 @@ function premieresHtml(entrees) {
 }
 
 /** Une étape dans la page de son édition : en-tête, contrôle, récit, lieux. */
-function etapeHtml(page, s, recit, lieux, premieres = []) {
+function etapeHtml(page, s, recit, lieux, premieres = [], trace = null) {
   const jour = EFEdition.dateText(s.date, true);
   const gagne = s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '';
   const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${esc(EF.dec(s.circuit_km))}.` : '';
@@ -151,7 +152,7 @@ function etapeHtml(page, s, recit, lieux, premieres = []) {
   const interactif = `../edition.html?annee=${encodeURIComponent(page.year)}&etape=${encodeURIComponent(s.key)}`;
   return `<section class="etape-lisible" id="${esc(ancreEtape(s.key))}">
 <h3>${esc(titreEtape(s))}${jour ? `, ${esc(jour)}` : ''}${partiel}</h3>
-${premieres.length ? `${premieresHtml(premieres)}\n` : ''}${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
+${premieres.length ? `${premieresHtml(premieres)}\n` : ''}${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(EFTrace.ecartAffiche(trace, s)))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
 ${typeof s.note === 'string' && s.note.trim() ? `<p class="meta-line note-transcription"><strong>Note de transcription :</strong> ${esc(s.note)}</p>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 'des faits du profil de l\'étape', 'un nombre peut toutefois être rattaché au mauvais lieu.', 4)}
 <ol class="lieux">
 ${s.points.map((p) => lieuHtml(p, lieux ? lieux.get(clePassage(page.year, s.key, p.label, p.km)) : null)).join('\n')}
@@ -171,7 +172,9 @@ function descriptionEdition(page) {
  * `lieux` : Map de liensLieux, ou null (aucun lien de lieu) ; `premieres` :
  * entrées de premieres.json, toutes années (celles de l'édition sont gardées).
  */
-function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) {
+function pageEdition({ page, textes = {}, lieux = null, premieres = [], site, traces = null }) {
+  // Même écart que la page interactive : celui du tracé quand il y en a un.
+  const trace = (s) => (traces && traces.etapes ? traces.etapes[s.key] : null);
   site = base(site);
   const chemin = cheminEdition(page.year);
   const titre = `Tour de France ${page.year} : le parcours village par village`;
@@ -187,7 +190,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) 
 <td>${esc(s.depart || '?')} → ${esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
 <td class="num">${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
 <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
-<td class="num">${esc(EFEdition.deltaText(s.check))}</td>
+<td class="num">${esc(EFEdition.deltaText(EFTrace.ecartAffiche(trace(s), s)))}</td>
 </tr>`).join('\n');
   // Ses liens de coureurs partent de la racine du serveur local ; ici la page
   // est dans partage/, sous l'adresse du site (421 liens morts le 27/12).
@@ -204,17 +207,17 @@ ${recitHtml(textes.edition, 'L\'édition en quelques lignes', 'des seuls faits t
 <h2>Les étapes</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
 <table class="stats aligne">
-<thead><tr><th>Étape</th><th>Date</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th>Vainqueur</th><th class="num">Écart du contrôle</th></tr></thead>
+<thead><tr><th>Étape</th><th>Date</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th>Vainqueur</th><th class="num">Écart</th></tr></thead>
 <tbody>
 ${lignes}
 </tbody>
 </table>
 </div>
-<p class="meta-line">Écart du contrôle : les lieux placés de l'étape, reliés par la route, comparés aux kilomètres du profil — affiché tel quel, hors tolérance compris. ${sourceEtapes}</p>
+<p class="meta-line">Écart : la route calculée entre les lieux placés de l'étape, comparée aux kilomètres du profil — affiché tel quel, hors tolérance compris. ${sourceEtapes}</p>
 ${palmares ? `<h2>Palmarès</h2>\n${palmares}` : ''}
 <h2>Village par village</h2>
 <p class="meta-line">Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.</p>
-${page.stages.map((s) => etapeHtml(page, s, recits[s.key], lieux, premieresIci.filter((e) => e.etape === s.key))).join('\n')}`;
+${page.stages.map((s) => etapeHtml(page, s, recits[s.key], lieux, premieresIci.filter((e) => e.etape === s.key), trace(s))).join('\n')}`;
   // Pas de dates dans les données structurées : celles des étapes
   // transcrites ne sont pas celles de l'épreuve quand un prologue ou une
   // dernière étape manque (relecture adverse : 24 éditions fausses).

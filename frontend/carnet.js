@@ -198,7 +198,10 @@ const EFCarnet = (() => {
       const mentions = [];
       if (i === 1 && t.lieux[0] > 0) mentions.push('le départ, non placé, manque');
       if (i === bornes.length - 1) {
-        if (t.circuit) mentions.push('s\'arrête avant le circuit final, non tracé');
+        if (t.circuit) {
+          const km = num(lieu(fin).km);
+          mentions.push(`s'arrête ${km == null ? '' : `au km ${String(km).replace('.', ',')} du profil, `}avant le circuit final, non tracé`);
+        }
         else if (t.lieux[fin] < liste.length - 1) mentions.push('l\'arrivée, non placée, manque');
       }
       if (enjambes.length) mentions.push(`non placé${enjambes.length > 1 ? 's' : ''} : ${enjambes.join(', ')}`);
