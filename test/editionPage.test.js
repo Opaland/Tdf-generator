@@ -246,7 +246,16 @@ test('lien vers une étape : saut direct, recalage une fois sauf défilement du 
   assert.match(js, /showStage\(sel\.value, lien \? 'direct' : false\);\s+if \(lien\) suivreArrivee\(\);/);
   // Le recalage suit le chargement du récit, et ne se fait pas si le visiteur a bougé.
   assert.match(js, /afficherComparaison\(recits\.comparaison, recits\.comparaisonTexte\);\s+recaler\(\);/);
-  assert.match(js, /if \(etat && !etat\.bouge\) document\.getElementById\('stage-detail'\)\.scrollIntoView\(\);/);
+  assert.match(js, /if \(!etat\.bouge\) document\.getElementById\('stage-detail'\)\.scrollIntoView\(\);/);
+  // Retour arrière ou rechargement : le navigateur rend sa position au visiteur.
+  assert.strictEqual(E.arriveeParLien('navigate'), true);
+  assert.strictEqual(E.arriveeParLien('back_forward'), false);
+  assert.strictEqual(E.arriveeParLien('reload'), false);
+  assert.match(js, /EFEdition\.arriveeParLien\(premierChargement && nav \? nav\.type : 'navigate'\)/);
+  // Défilement sans molette ni touche : le titre a bougé, la page non.
+  assert.strictEqual(E.aDefile({ hauteur: 9000, haut: 12 }, { hauteur: 9000, haut: -300 }), true);
+  assert.strictEqual(E.aDefile({ hauteur: 9000, haut: 12 }, { hauteur: 10250, haut: 1262 }), false, 'bloc chargé au-dessus');
+  assert.strictEqual(E.aDefile({ hauteur: 9000, haut: 12 }, { hauteur: 9000, haut: 13 }), false);
   assert.match(js, /for \(const ev of \['wheel', 'touchmove', 'keydown', 'pointerdown'\]\)/);
   const css = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'style.css'), 'utf8');
   assert.match(css, /#stage-detail \{ scroll-margin-top: 12px; \}/);

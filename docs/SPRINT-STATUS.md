@@ -5870,6 +5870,13 @@ Sprint 44-C, cartes et réutilisation :
   année, la fiche précède l'introduction, et une ligne dit où signaler
   une erreur ; `stage.html` dit « itinéraire transcrit ». Hors périmètre,
   noté : les éditions Femmes dans la recherche (pas de page d'édition).
+  Relecture adverse : corrigé — un défilement sans molette ni touche
+  (barre, recherche dans la page) n'était pas vu, le visiteur était
+  ramené (mesuré : y 0 → 6 825 ; après : reste à 0) ; retour arrière et
+  rechargement renvoyaient au détail (6 825 ; après : 449, position
+  rendue par le navigateur) ; test de comportement ajouté (fonctions
+  pures et contrôle e2e de la position du titre). Limites : Chromium
+  seul, glisser réel de la barre et lecteur d'écran non essayés.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
