@@ -164,6 +164,7 @@ npm run generate -- --stage 12          # (re)génère l'étape n° 12
 npm run generate -- --edition 1903      # importe puis génère toute l'édition
 npm run generate -- --import 1903       # import seul
 # options : --offline (simulateur), --force (regénère les étapes déjà faites)
+node scripts/reprendre-mal-placees.js --lister   # étapes dont le tracé part ou arrive au mauvais endroit ; sans --lister : les regénère (réseau)
 ```
 
 ## Mode archives
@@ -397,7 +398,9 @@ frontend complète (fiches avec profil 3D, carte globale, cols, comparateur…)
 branchée sur des données pré-générées **avec les vraies APIs** (routage BRouter
 sur le réseau routier réel, repli OSRM si BRouter échoue, altimétrie IGN) —
 repli automatique sur le simulateur
-hors-ligne si une API est indisponible, avec étiquetage du mode utilisé. La
+hors-ligne si une API est indisponible, avec étiquetage du mode utilisé. Lancé
+à la main avec `reprise`, il regénère seulement les étapes mal placées du
+catalogue. La
 création d'étapes reste réservée à la version locale (`npm start`).
 
 ## NAS Synology / Docker
