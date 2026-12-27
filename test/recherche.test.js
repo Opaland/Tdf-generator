@@ -33,7 +33,15 @@ test('index : mêmes comptes que les index du site', () => {
   assert.strictEqual(i.lieux.reduce((t, l) => t + l[1], 0), garde.reduce((t, x) => t + x[4].length, 0));
   // Aucun nom de lieu de passages.json n'est introuvable : fiche de col ou lieu.
   const e = R.entrees(i);
-  const perdus = [...new Set(p.places.map((x) => x[0]))].filter((nom) => !R.chercher(e, nom, 1e9).some((g) => (g.groupe === 'lieux' || g.groupe === 'cols') && g.items.some((x) => x.label === nom || x.n === R.norme(nom) || (x.autres || []).includes(R.norme(nom)))));
+  // `chercher` retient chaque entrée sans regarder les autres : la soumettre
+  // aux seules entrées qui portent ce nom suffit, et évite de relire tout
+  // l'index pour chaque lieu (38 s le 27/12/2026).
+  const porteurs = new Map();
+  for (const x of e) {
+    if (x.groupe !== 'lieux' && x.groupe !== 'cols') continue;
+    for (const n of new Set([x.n, ...(x.autres || [])])) porteurs.set(n, [...(porteurs.get(n) || []), x]);
+  }
+  const perdus = [...new Set(p.places.map((x) => x[0]))].filter((nom) => !R.chercher(porteurs.get(R.norme(nom)) || [], nom, 1e9).length);
   assert.deepStrictEqual(perdus.slice(0, 5), [], `${perdus.length} noms introuvables`);
   // Autres noms des fiches : ceux que col.html et villes.html cherchent déjà.
   const col = colsIndex().cols.find((c) => (c.autres_noms || []).length);
