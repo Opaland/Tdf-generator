@@ -5885,6 +5885,10 @@ Sprint 44-C, cartes et réutilisation :
   licence CC0 et liens dans le manifeste ; victoires retirées absentes,
   la note le dit avec leur nombre ; aucune origine du Dico du Tour ;
   tests sans réseau ; `data.md` et `NOTICE.md` à jour.
+  Relecture adverse : aucun défaut (2 348 lignes, égales à la page des
+  coureurs ; aucune des 31 victoires retirées ; servi en local en pièce
+  jointe ; formules de tableur neutralisées). Limite : Jakob Piil 2003 a
+  une étape vide, Wikidata l'écrivant « Stage 10 to Stage 20 ».
 - [ ] 44.19 Coureurs cherchables sous leurs autres noms (issue #970).
   Critères (déclarés le 27/12, avant le code) : `scripts/wikidata-
   vainqueurs.js` lit les alias français et anglais de chaque coureur
@@ -6231,9 +6235,11 @@ aucun thème sombre.
   écrites : les regex du test ne lisent que la première règle CSS (une
   règle `@media` contraire passerait) ; Chromium expose le nom du h1 en
   capitales (« TOUR DE FRANCE 1975 »), aucun lecteur d'écran réel
-  essayé ; antérieur et non traité : débordement à 768 px avec le
-  texte à 200 %, titre d'onglet non remis à jour après un échec de
+  essayé ; antérieur et non traité : titre d'onglet non remis à jour après un échec de
   changement d'année.
+  Rectifié le 27/12 : le débordement à 768 px en texte 200 % relevé en
+  relecture était un artefact (texte grossi après le chargement) ; grossi
+  dès l'ouverture, 0 px à 768, 1 024 et 1 280 px sur six pages.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
