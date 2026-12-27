@@ -11,6 +11,7 @@ const fs = require('fs');
 const { execFileSync } = require('child_process');
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
+const { liensInternes } = require('./helpers/liensInternes');
 
 const ROOT = path.join(__dirname, '..');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-site-socle-'));
@@ -379,4 +380,12 @@ test('partage : une page OpenGraph par édition et par col, listée dans le site
   }
   for (const c of cols) assert.ok(fs.existsSync(path.join(DIST, `partage/col-${encodeURIComponent(c.id)}.html`)), c.id);
   assert.strictEqual(locs.size, [...xml.matchAll(/<loc>/g)].length, 'adresse en double');
+});
+
+// Story 50.17 (issue #1008) : fichier absent, ancre absente ou adresse qui
+// sort du site ; 421 liens de coureurs étaient morts en ligne.
+test('aucun lien interne mort dans le site construit', () => {
+  const { liens, morts } = liensInternes(DIST, 'https://opaland.github.io/Tdf-generator/');
+  assert.ok(liens > 130000, `${liens} liens vus`);
+  assert.deepStrictEqual(morts.slice(0, 10), [], `${morts.length} liens morts`);
 });
