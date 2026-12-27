@@ -6971,7 +6971,7 @@ n'exécute pas ces scripts.
   27/12 : l'introduction ne citait pas le site public. Critères : lien du
   site en tête, usage local décrit à part, aucun chiffre qui se périme.
 
-- [ ] 50.15 La page d'une commune dit aussi les étapes de la route calculée (issue #997).
+- [x] 50.15 (PR #1000) La page d'une commune dit aussi les étapes de la route calculée (issue #997).
   Les stories 49.3 et 49.8 donnent les communes traversées par les étapes
   tracées ; « Chez moi » les montre, pas la page à lire. Critères : étapes
   que le tableau ne donne pas déjà, tronçons incertains à part, dites comme
