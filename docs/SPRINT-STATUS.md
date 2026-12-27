@@ -6644,15 +6644,14 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   attribution OpenStreetMap) ; l'écart au kilométrage imprimé reste
   affiché (règle 12) ; un circuit final non tracé est dit ; axe sans
   violation ; captures avant/après à 1 280 et 375 px.
-- [ ] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
+- [x] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
   mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
-  Au 27/12/2026 : 1951-1982, 1986/18 (PR #979), 2021-2026 (PR #995) et
-  2007-2020 (PR #1007), 1997-2006 ; 1 306 étapes, 232 013 km, 18 tronçons
-  en voiture et 805 douteux sur 22 397. Écartées, moins de 70 % des km
-  imprimés : 1998/20, 2000/1, 2000/21, 2007/13, 2009/1, 2015/1, 2015/21,
-  2022/1, 2024/21 et 2026/1 ; 2026/21 n'a pas deux lieux placés ; à
-  relancer, BRouter surchargé : 2020/1, 2023/1 et 2023/2. Restent
-  1983-1996, de la plus récente à la plus ancienne.
+  Fait au 27/12/2026, de 1951 à 2026 : 1 609 étapes sur 1 653, 283 604 km,
+  21 tronçons en voiture et 1 018 douteux sur 27 483 (PR #979, #995, #1007,
+  #1013 et la dernière, 1983-1996). Sans tracé, 44 : hors de proportion avec
+  les km imprimés, ou moins de deux lieux placés (contre-la-montre en
+  boucle, circuits d'arrivée). Elles restent en traits droits, sans route
+  inventée ; mieux placer leurs lieux les rendrait traçables.
 - [x] 49.5 (PR #964) Second avis : la route la plus proche des km imprimés
   (issue #957). Constat du 27/12 sur 509 étapes tracées (1951-1973) :
   le tracé médian dépasse de 2,8 % les km imprimés et 160 étapes sortent
