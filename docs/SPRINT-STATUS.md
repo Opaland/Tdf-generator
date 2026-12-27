@@ -6995,7 +6995,7 @@ n'exécute pas ces scripts.
   Relecture (27/12) : la première version niait que le profil imprime la
   commune ; faux pour 521 couples page-étape, dont le point n'est pas
   placé. Ces étapes sont maintenant dites imprimées sur le profil.
-- [ ] 50.16 Choisir une étape dans la liste d'une édition se voit (issue
+- [x] 50.16 (PR #1006) Choisir une étape dans la liste d'une édition se voit (issue
   #1002). Le détail change environ 2 300 px sous la liste. Critères : un
   lien « Voir l'étape N » à côté de la liste, au nom de l'étape choisie, y
   mène et y place le focus ; pas de défilement automatique ; atteignable au
