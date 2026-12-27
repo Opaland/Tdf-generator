@@ -5799,7 +5799,7 @@ Sprint 44-C, cartes et réutilisation :
     de `stage-<id>.json` et `edition-<id>.json`).
   - Les trouvailles mineures vont dans la RAF #885.
 
-- [ ] 44.15 Pages coureur limitées aux vainqueurs (issue #781).
+- [x] 44.15 (PR #963) Pages coureur limitées aux vainqueurs (issue #781).
   Décision prise au titre du mandat de Cédric du 26/12/2026 (« si tu as
   des décisions à prendre, alors fais-le sans me demander ») : **oui, au
   périmètre étroit de l'issue**. Le site reste centré sur les parcours ;
@@ -5837,6 +5837,46 @@ Sprint 44-C, cartes et réutilisation :
   reconnu reste en anglais (un seul : 2003, Jakob Piil) ; 2 victoires de
   1967-1968 non liées (étape « 1 » chez Wikidata, « 1b » ici) ; une
   édition non transcrite n'a pas de lien ; correctifs sans second passage.
+
+- [x] 44.16 (PR #972) Données ouvertes : victoires retirées dites, licences en liens
+  (issue #965, revue par personas du 26/12). Critères (déclarés le
+  26/12, avant le code) : `etapes.csv` porte une colonne
+  `victoire_retiree` (1 quand Wikidata déclare une victoire retirée sur
+  l'étape et que la ligne nomme le coureur déchu ou aucun vainqueur,
+  même règle que `vainqueurEtape` de la page d'édition ; 0 sinon) ;
+  les 20 lignes d'Armstrong de 1999 à 2005 ne sortent plus sans
+  mention là où la page d'édition en porte une ; la note du fichier le
+  dit ; dans « Télécharger », la licence et la source de chaque fichier
+  sont des liens (texte de la licence, page source), en local comme sur
+  le site ; tests sans réseau ; aucun débordement à 375 px.
+  Relecture adverse (un passage) : 1 653 étapes des 76 éditions
+  comparées à la page d'édition, 0 écart ; 24 des 31 victoires déchues
+  marquées, les 7 autres nomment déjà le reclassé. Corrigé : cellule
+  vide traitée comme sur la page, lien © OpenStreetMap. Les six adresses
+  de licence et de source ouvertes le 27/12 : celle de la Licence
+  Ouverte (etalab.gouv.fr) ne menait plus qu'à l'accueil de data.gouv.fr
+  — remplacée ici et dans le crédit des cartes (`frontend/common.js`).
+  Limite : « Wikipédia en anglais » mène à l'article du Tour, pas à
+  chaque article d'année.
+
+- [ ] 44.17 Arriver au bon endroit : lien d'étape, ordre des étapes dans la
+  recherche, fiche coureur (issue #966, revue par personas du 26/12).
+  Critères (déclarés le 26/12, avant le code) : `edition.html?annee=1975
+  &etape=15` montre le titre de l'étape dans le premier écran à 375 et
+  1 280 px une fois la page chargée (récit compris), sans déplacer un
+  visiteur qui a déjà fait défiler ; la recherche « 1975 » rend les
+  étapes dans l'ordre de la course ; le libellé du champ nomme étapes et
+  coureurs ; sur une fiche coureur, le prologue précède l'étape 1 de son
+  année, la fiche précède l'introduction, et une ligne dit où signaler
+  une erreur ; `stage.html` dit « itinéraire transcrit ». Hors périmètre,
+  noté : les éditions Femmes dans la recherche (pas de page d'édition).
+  Relecture adverse : corrigé — un défilement sans molette ni touche
+  (barre, recherche dans la page) n'était pas vu, le visiteur était
+  ramené (mesuré : y 0 → 6 825 ; après : reste à 0) ; retour arrière et
+  rechargement renvoyaient au détail (6 825 ; après : 449, position
+  rendue par le navigateur) ; test de comportement ajouté (fonctions
+  pures et contrôle e2e de la position du titre). Limites : Chromium
+  seul, glisser réel de la barre et lecteur d'écran non essayés.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
@@ -6156,6 +6196,28 @@ aucun thème sombre.
   `test/contrast.test.js` vert sur les nouvelles valeurs ;
   aucun débordement à 375 px ; `docs/DESIGN_SYSTEM.md` à jour ; captures
   avant/après.
+
+- [x] 47.4 (PR #971) Millésime en grand sur la page d'une édition (issue #707, dernier
+  critère ouvert). Décision prise au titre du mandat de Cédric du
+  26/12/2026, dans la direction « Carnet de route » qu'il a validée
+  (47.3). Critères (déclarés le 26/12, avant le code) : sur
+  `edition.html`, le titre porte « Tour de France » en surtitre et
+  l'année en grand (au moins 2,5 fois le corps du h2, chiffres
+  `tabular-nums`) ; le texte du h1 reste « Tour de France <année> » pour
+  un lecteur d'écran et le titre de l'onglet ne change pas ; sans
+  édition chargée, le titre générique reste d'une seule taille ; aucun
+  débordement à 375 px ni à 200 % de texte (e2e) ; contraste du surtitre
+  au moins 4,5:1 ; captures avant/après à 1 280 et 375 px.
+  Relecture adverse (un passage) : aucun défaut sur la page (axe 0,
+  aucun débordement de 320 à 1 280 px ni à 200 % sous 500 px, titre
+  qui suit le sélecteur, erreur en texte simple, impression) ; corrigé
+  — le test n'assertait pas le titre du chemin d'erreur. Limites
+  écrites : les regex du test ne lisent que la première règle CSS (une
+  règle `@media` contraire passerait) ; Chromium expose le nom du h1 en
+  capitales (« TOUR DE FRANCE 1975 »), aucun lecteur d'écran réel
+  essayé ; antérieur et non traité : débordement à 768 px avec le
+  texte à 200 %, titre d'onglet non remis à jour après un échec de
+  changement d'année.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 

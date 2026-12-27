@@ -27,9 +27,11 @@ const EFRecherche = {
     for (const y of index.editions || []) {
       out.push({ groupe: 'editions', n: N(`${y} tour de france edition`), label: `Tour de France ${y}`, detail: 'parcours transcrit', href: `/edition.html?annee=${y}`, poids: y });
     }
-    for (const [cle, nom] of index.etapes || []) {
+    // `ordre` : rang dans l'index, qui suit la course — les étapes d'une
+    // même année se lisent dans l'ordre, pas par nom (issue #966).
+    for (const [i, [cle, nom]] of (index.etapes || []).entries()) {
       const [y, e] = String(cle).split('/');
-      out.push({ groupe: 'etapes', n: N(`${y} etape ${e} ${nom}`), label: nom, detail: `${y}, étape ${e}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0 });
+      out.push({ groupe: 'etapes', n: N(`${y} etape ${e} ${nom}`), label: nom, detail: `${y}, étape ${e}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0, ordre: i });
     }
     // `autres` : texte cherché en plus du nom (anciens noms, graphies).
     for (const [id, nom, dep, accueils, noms] of index.villes || []) {
@@ -77,7 +79,7 @@ const EFRecherche = {
     for (const [groupe, titre] of EFRecherche.GROUPES) {
       const l = par.get(groupe);
       if (!l) continue;
-      l.sort((a, b) => rang(a) - rang(b) || b.poids - a.poids || a.label.localeCompare(b.label, 'fr'));
+      l.sort((a, b) => rang(a) - rang(b) || b.poids - a.poids || (a.ordre ?? 0) - (b.ordre ?? 0) || a.label.localeCompare(b.label, 'fr'));
       out.push({ groupe, titre, total: l.length, items: l.slice(0, max), rang: rang(l[0]) });
     }
     // Le groupe qui porte le nom exact passe devant (« Pau » : la ville ;
@@ -90,7 +92,7 @@ const EFRecherche = {
   resultatsHtml(groupes, saisie, esc) {
     if (!groupes.length) {
       return EFRecherche.norme(saisie).length < 2
-        ? '<p class="meta-line">Une édition, une ville, un col, un village : deux lettres au moins.</p>'
+        ? '<p class="meta-line">Une édition, une étape, une ville, un col, un coureur, un village : deux lettres au moins.</p>'
         : `<p class="meta-line">Rien pour « ${esc(String(saisie).trim())} ».${/^\s*(19|20)\d{2}\s*$/.test(saisie)
           ? ' Cette année n’est pas transcrite ville par ville : voir les <a href="/archives.html">Archives depuis 1903</a>.' : ''}</p>`;
     }
@@ -136,7 +138,7 @@ if (typeof document !== 'undefined') {
            <button class="close-btn" type="submit" aria-label="Fermer la recherche">×</button>
          </form>
          <form id="recherche-form" role="search">
-           <label for="recherche-q">Édition, ville, col ou lieu traversé</label>
+           <label for="recherche-q">Édition, étape, ville, col, coureur ou lieu traversé</label>
            <input id="recherche-q" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Galibier, 1975, St-Flour…">
          </form>
          <p id="recherche-annonce" class="sr-only" role="status" aria-live="polite"></p>

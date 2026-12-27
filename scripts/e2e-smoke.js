@@ -185,6 +185,13 @@ async function main() {
         }
         if (server.exitCode !== null) errs.push(`le serveur s'est arrêté (code ${server.exitCode})`);
         await page.waitForTimeout(GRACE_MS); // erreurs tardives (timers, rendus différés)
+        // Lien vers une étape : son titre est dans l'écran une fois la page
+        // chargée, récit compris (issue #966 ; à 1 251 px sous le haut avant).
+        if (url === '/edition.html?annee=1965&etape=11') {
+          // eslint-disable-next-line no-undef -- exécuté dans le navigateur (page.evaluate)
+          const haut = await page.evaluate(() => Math.round(document.getElementById('stage-title').getBoundingClientRect().top));
+          if (haut < 0 || haut > vp.height / 2) errs.push(`lien d'étape : titre de l'étape à ${haut} px du haut de l'écran`);
+        }
         // eslint-disable-next-line no-undef -- exécuté dans le navigateur (page.evaluate)
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         if (overflow > 1) errs.push(`débordement horizontal de ${overflow} px`);

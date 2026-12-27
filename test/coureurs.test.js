@@ -78,7 +78,7 @@ test('construire : jointure par élément Wikidata, homonymes séparés, entrée
   ]);
   const d = v.coureurs[0];
   assert.deepStrictEqual(d.etapes, [
-    { annee: 1949, etape: 'étape 3' }, { annee: 1950, etape: 'étape 12a', cle: '12a' }, { annee: 1950, etape: 'prologue', cle: '0' }, { annee: 1951, etape: 'Stage 10 to Stage 20' },
+    { annee: 1949, etape: 'étape 3' }, { annee: 1950, etape: 'prologue', cle: '0' }, { annee: 1950, etape: 'étape 12a', cle: '12a' }, { annee: 1951, etape: 'Stage 10 to Stage 20' },
   ]);
   assert.deepStrictEqual(d.palmares, [
     { cle: 'vainqueur', libelle: 'Vainqueur', annees: [1949, 1950] }, { cle: 'points', libelle: 'Classement par points', annees: [1950] },
@@ -179,4 +179,21 @@ test('page : phrases de résumé et de recoupement', () => {
   assert.match(t, /Les 103 autres/);
   assert.doesNotMatch(E.recoupementTexte({ concordantes: 3, ecarts: [] }, 3), /autres/);
   assert.match(E.introTexte({ coureurs: 914, vainqueurs_etape: 867, sans_victoire: 47, victoires: 2348, dechues: 31 }), /914 coureurs : les 867 vainqueurs.*47 coureurs du palmarès.*31 victoires déchues/);
+});
+
+test('fiche : prologue avant l’étape 1 de son année, étapes dans l’ordre (issue #966)', () => {
+  const v = C.construire({
+    victoires: { coureurs: { Q1: { nom: 'A', victoires: [[1970, 'étape 23'], [1970, 'prologue'], [1970, 'étape 3'], [1970, 'étape 10'], [1969, 'étape 8b'], [1969, 'étape 8a'], [1970, 'Stage 10 to Stage 20']] } } },
+    palmares: { editions: {} }, editions: {}, transcrites: () => [],
+  });
+  assert.deepStrictEqual(v.coureurs[0].etapes.map((e) => `${e.annee} ${e.etape}`),
+    ['1969 étape 8a', '1969 étape 8b', '1970 prologue', '1970 étape 3', '1970 étape 10', '1970 étape 23', '1970 Stage 10 to Stage 20']);
+  C._resetCache();
+  const merckx = C.coureurs().coureurs.find((c) => c.id === 'Q103756');
+  const de1970 = merckx.etapes.filter((e) => e.annee === 1970).map((e) => e.etape);
+  assert.strictEqual(de1970[0], 'prologue');
+  // Page : la fiche précède l'introduction, et dit où signaler une erreur.
+  const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'coureurs.html'), 'utf8');
+  assert.ok(html.indexOf('id="coureur-fiche"') < html.indexOf('id="coureurs-intro"'));
+  assert.match(html, /href="https:\/\/github\.com\/Opaland\/Tdf-generator\/issues"[^>]*>La signaler/);
 });

@@ -514,7 +514,7 @@ const EF = {
     // la fiche de chaque couche (cartes.gouv.fr) donne les deux (relecture
     // adverse). minZoom aligné sur la matrice de tuiles : en dessous, le
     // service répond 404 pour chaque tuile.
-    const LICENCE = '<a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte</a>';
+    const LICENCE = '<a href="https://www.data.gouv.fr/pages/legal/licences/etalab-2-0">Licence Ouverte</a>';
     const wmts = (layer, matrixSet, format, minZoom, maxNativeZoom, label, dataset) =>
       L.tileLayer(
         'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0' +
