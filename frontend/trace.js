@@ -296,16 +296,22 @@ const EFTrace = {
       `${pasM} m). Points : altitudes imprimées sur le profil officiel ; cercle vide et « ≈ » : lieu non placé, posé d'après son km imprimé.`;
   },
 
+  /** Dénivelé écrit à 50 m près ; vers le bas quand on dit « plus de ». */
+  auPlusPres(m, plancher) {
+    return (plancher ? Math.floor(m / 50) * 50 : EFTrace.arrondi(m)).toLocaleString('fr-FR');
+  },
+
   /** Dénivelé d'une étape dans un tableau : « ≈ 3 900 », « plus de » quand
    * une partie du tracé est sans altitude, « — » sans tracé. */
   dPlusTexte(t) {
     if (!t || !Number.isFinite(t.d_plus)) return '—';
-    const n = EFTrace.arrondi(t.d_plus).toLocaleString('fr-FR');
-    return Array.isArray(t.alt_trous) && t.alt_trous.length ? `plus de ${n}` : `≈ ${n}`;
+    const trous = Array.isArray(t.alt_trous) && t.alt_trous.length > 0;
+    return `${trous ? 'plus de' : '≈'} ${EFTrace.auPlusPres(t.d_plus, trous)}`;
   },
 
   /** Phrase sous le tableau d'une édition : somme des étapes tracées et
-   * étape la plus montagneuse ; vide en dessous de deux étapes. `traces` :
+   * étape la plus montagneuse (si la moitié au moins des étapes compte) ;
+   * vide en dessous de deux étapes. `traces` :
    * [[clé, tracé], …], `total` : nombre d'étapes de l'édition. */
   dPlusEdition(traces, total) {
     const l = traces.filter(([, t]) => t && Number.isFinite(t.d_plus));
@@ -313,9 +319,10 @@ const EFTrace = {
     const somme = l.reduce((s, [, t]) => s + t.d_plus, 0);
     const [k, max] = l.reduce((a, b) => (b[1].d_plus > a[1].d_plus ? b : a));
     const trous = l.some(([, t]) => Array.isArray(t.alt_trous) && t.alt_trous.length);
-    return `Dénivelé positif : ${trous ? 'plus de' : 'environ'} ${EFTrace.arrondi(somme).toLocaleString('fr-FR')} m sur ` +
-      `${l.length === total ? `les ${total} étapes` : `${l.length} des ${total} étapes, celles dont le relief est connu`} ; ` +
-      `la plus montagneuse est l'étape ${k} (${EFTrace.dPlusTexte(max)} m). Relief d'aujourd'hui le long du tracé calculé.`;
+    return `Dénivelé positif : ${trous ? 'plus de' : 'environ'} ${EFTrace.auPlusPres(somme, trous)} m sur ` +
+      `${l.length === total ? `les ${total} étapes` : `${l.length} des ${total} étapes, celles dont le relief est connu`}` +
+      // Un superlatif sur une poignée d'étapes ne dirait rien de l'édition.
+      `${l.length * 2 >= total ? ` ; la plus montagneuse est l'étape ${k} (${EFTrace.dPlusTexte(max)} m)` : ''}. Relief d'aujourd'hui le long du tracé calculé.`;
   },
 
   xml(s) {

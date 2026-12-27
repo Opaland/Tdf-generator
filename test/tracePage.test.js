@@ -154,10 +154,17 @@ test('dénivelé par étape et par édition : arrondi, relief incomplet dit, ét
   const e = (d_plus, alt_trous) => ({ d_plus, ...(alt_trous ? { alt_trous } : {}) });
   assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912))), '≈ 3 900');
   assert.strictEqual(plat(EFTrace.dPlusTexte(e(3912, [[1, 2]]))), 'plus de 3 900');
+  assert.strictEqual(plat(EFTrace.dPlusTexte(e(2598, [[1, 2]]))), 'plus de 2 550'); // jamais plus que mesuré
   for (const t of [null, undefined, e(null)]) assert.strictEqual(EFTrace.dPlusTexte(t), '—');
-  assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', e(4100)]], 2)), /environ 4 600 m sur les 2 étapes ; la plus montagneuse est l'étape 2 \(≈ 4 100 m\)/);
+  assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', e(4100)], ['3', e(1000)]], 3)), /environ 5 600 m sur les 3 étapes ; la plus montagneuse est l'étape 2 \(≈ 4 100 m\)/);
   assert.match(plat(EFTrace.dPlusEdition([['1', e(500)], ['2', null], ['3', e(900, [[0, 1]])]], 3)), /plus de 1 400 m sur 2 des 3 étapes, celles dont le relief est connu/);
+  assert.doesNotMatch(EFTrace.dPlusEdition([['1', e(500)], ['2', e(900)]], 21), /montagneuse/);
   assert.strictEqual(EFTrace.dPlusEdition([['1', e(500)], ['2', null]], 2), '');
+  // Autant de cellules que d'en-têtes : une colonne ôtée décalerait les autres.
+  const lire = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', f), 'utf8');
+  const entetes = /id="edition-stages">[\s\S]*?<\/thead>/.exec(lire('edition.html'))[0].match(/<th[ >]/g).length;
+  const cellules = /#edition-stages tbody'\)[\s\S]*?<\/tr>`/.exec(lire('edition.js'))[0].match(/<td>/g).length;
+  assert.strictEqual(cellules, entetes);
 });
 
 test('EFTrace.chiffresTexte : dénivelé arrondi à 50 m, dit partiel quand un tronçon n\'a pas de relief', () => {
