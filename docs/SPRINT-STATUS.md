@@ -7028,7 +7028,7 @@ n'exécute pas ces scripts.
   adresse hors du site ; redirections et sitemap compris ; plus
   de 130 000 liens vus ; le contrôle est
   lui-même testé sur chaque sorte de lien mort.
-- [ ] 50.18 Sur téléphone, le premier au sommet se voit (issue #1010). 71
+- [x] 50.18 (PR #1012) Sur téléphone, le premier au sommet se voit (issue #1010). 71
   passages de 15 cols donnent le coureur passé en tête, dans la dernière
   colonne, coupée à 390 px. Critères : la colonne suit l'étape et tient à
   l'écran à 375 px, sur la fiche du col et la page à lire ; les deux
