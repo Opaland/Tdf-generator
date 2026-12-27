@@ -6647,11 +6647,12 @@ sont des fichiers à part, la transcription n'est pas modifiée.
 - [ ] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
   mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
   Au 27/12/2026 : 1951-1982, 1986/18 (PR #979), 2021-2026 (PR #995) et
-  2013-2020 ; 987 étapes, 177 307 km, 18 tronçons en voiture et 599 douteux
-  sur 18 470. Écartées, moins de 70 % des km imprimés : 2015/1, 2015/21,
+  2007-2020 (PR #1007) ; 1 108 étapes, 197 577 km, 18 tronçons en voiture et
+  660 douteux sur 19 721. Écartées, moins de 70 % des km imprimés :
+  2007/13, 2009/1, 2015/1, 2015/21,
   2022/1, 2024/21 et 2026/1 ; 2026/21 n'a pas deux lieux placés ; à
   relancer, BRouter surchargé : 2020/1, 2023/1 et 2023/2. Restent
-  1983-2012, de la plus récente à la plus ancienne.
+  1983-2006, de la plus récente à la plus ancienne.
 - [x] 49.5 (PR #964) Second avis : la route la plus proche des km imprimés
   (issue #957). Constat du 27/12 sur 509 étapes tracées (1951-1973) :
   le tracé médian dépasse de 2,8 % les km imprimés et 160 étapes sortent
