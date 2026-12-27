@@ -47,3 +47,8 @@ test('un vrai échec reste annoncé, même à côté d\'un run en cours', { skip
   const texte = contexte([{ name: 'Surveillance', conclusion: '' }, { name: 'CI', conclusion: 'failure' }]);
   assert.match(texte, /^⚠ main EN ÉCHEC — Surveillance: en cours · CI: failure\./);
 });
+
+test('un run annulé par le suivant n\'annonce pas main en échec (#1033)', { skip: SANS_BASH }, () => {
+  const texte = contexte([{ name: 'Pages', conclusion: 'cancelled' }, { name: 'CI', conclusion: 'success' }]);
+  assert.strictEqual(texte, 'État de main : Pages: cancelled · CI: success');
+});

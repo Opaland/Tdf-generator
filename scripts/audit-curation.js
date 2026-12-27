@@ -18,8 +18,8 @@
 //                           sans note de départ réel (règle 25)
 //   sansControle           : étape sans route_check
 //   distance               : longueur du profil et de Wikipédia écartées de
-//                            plus de 25 % ; se tait quand la note d'étape,
-//                            écart expliqué, cite « Wikipédia » (story 43.7)
+//                            plus de 25 % ; se tait quand la note d'étape cite
+//                            « Wikipédia » et la distance qu'il donne (#1030)
 //   incomplet              : moins de deux points, ou longueur nulle (43.7)
 // Contrôle réseau (option --alti, France seulement) :
 //   altitude     règle 14 : MNT de la Géoplateforme au point contre l'altitude
@@ -45,7 +45,7 @@ const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
 // placé : … », « non placée », « introuvable », « circuit_km », une règle
 // citée avec sa raison, « retiré : … ») : seule une note muette sur la raison est
 // signalée. Le numéro d’une règle seul n’en est pas une (#860).
-const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|non identifi|non trouvé|non localisé|non routé|aucun lieu|rien à placer|candidat|ne connaît|circuit|km approché|homonyme|rattach/i;
+const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|non identifi|non trouvé|non localisé|non routé|aucun lieu|rien à placer|candidat|ne connaît|circuit_km|dans le circuit|en circuit|km approché|homonyme|rattach/i;
 const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
 const distKm = (a, b) => haversine(a, b) / 1000;
 
@@ -126,7 +126,9 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
       const journee = ancre && /[a-z]$/.test(cle) && String(ancre.number) === cle.slice(0, -1)
         && stageTowns.editions[annee].stages.filter((s) => String(s.number) === String(ancre.number)).length === 1;
       const wiki = ancre && !journee ? ancre.distanceKm : null;
-      if (wiki > 0 && longueur > 0 && Math.abs(longueur - wiki) / wiki > DISTANCE_ECART && !/Wikipédia/i.test(etape.note || '')) {
+      const note = etape.note || '';
+      const expliquee = /Wikipédia/i.test(note) && new RegExp(`(^|[^\\d,.])${String(wiki).replace('.', '[,.]')}(?![\\d]|[,.]\\d)`).test(note);
+      if (wiki > 0 && longueur > 0 && Math.abs(longueur - wiki) / wiki > DISTANCE_ECART && !expliquee) {
         ajoute('distance', id, `${longueur} km au profil, ${wiki} km sur Wikipédia`);
       }
       if (ancre) {

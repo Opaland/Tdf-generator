@@ -191,7 +191,7 @@ test('auditer : distance du profil contre Wikipédia, sauf note qui en parle (43
   const pt = (label, km) => ({ label, km, lat: 45, lon: 2 + km / 1000, note: '' });
   const itin = { editions: { 2000: { stages: {
     1: { towns: [pt('A', 0), pt('B', 23)] },
-    2: { towns: [pt('A', 0), pt('B', 23)], note: 'Wikipédia compte la boucle complète.' },
+    2: { towns: [pt('A', 0), pt('B', 23)], note: 'Wikipédia compte la boucle complète (207 km).' },
     3: { towns: [pt('A', 0), pt('B', 190)] },
   } } } };
   const towns = { editions: { 2000: { stages: ['1', '2', '3'].map((n) => ({ number: n, distanceKm: 207 })) } } };
@@ -249,4 +249,23 @@ test('auditer : citer une règle ne dit pas pourquoi le point n’est pas placé
   ];
   const { constats } = auditer(doc({ 1: { towns, route_check: controle(0) } }), null, 2000, 2000);
   assert.deepStrictEqual(constats.filter((c) => c.regle === 'sansMotif').map((c) => c.message), ['km 50 Graduation', 'km 55 Ajouté']);
+});
+
+test('auditer : citer Wikipédia sans donner sa distance ne fait pas taire « distance » (#1030)', () => {
+  const towns = (n) => [{ label: 'A', km: 0, lat: 45, lon: 1 }, { label: 'B', km: n, lat: 45.1, lon: 1 }];
+  const towns1951 = { editions: { 2000: { stages: [{ number: '1', distanceKm: 200 }, { number: '2', distanceKm: 200 }] } } };
+  const it = { editions: { 2000: { stages: {
+    1: { towns: towns(100), note: 'Date lue sur Wikipédia.' },
+    2: { towns: towns(100), note: 'Wikipédia donne 200 km ; le profil imprime 100.' },
+  } } } };
+  const d = auditer(it, towns1951, 2000, 2000).constats.filter((c) => c.regle === 'distance');
+  assert.deepStrictEqual(d.map((c) => c.etape), ['2000/1']);
+});
+
+test('auditer : « circuit » seul ne dit pas pourquoi un point n’est pas placé (#1031)', () => {
+  const it = (note) => ({ editions: { 2000: { stages: { 1: { towns: [{ label: 'A', km: 0, lat: 45, lon: 1 }, { label: 'B', km: 5, note }] } } } } });
+  const sans = (note) => auditer(it(note), { editions: {} }, 2000, 2000).constats.some((c) => c.regle === 'sansMotif');
+  assert.strictEqual(sans('2e passage sur le circuit final'), true);
+  assert.strictEqual(sans('dans le circuit final, hors mesure'), false);
+  assert.strictEqual(sans('entrée du circuit (circuit_km, règle 19)'), false);
 });

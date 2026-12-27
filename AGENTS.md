@@ -311,6 +311,15 @@ d'acceptation vérifiables), passée par la relecture adverse avant « done »,
 et cochée avec sa PR. On enchaîne la story actionnable suivante sans rendre
 la main tant qu'il en reste une.
 
+**Quota du passage de développement (décision de Cédric du 27/12/2026).** La
+routine « Backlog autonome » passe chaque jour et livre au plus, par jour :
+1 issue `taille:L`, 2 `taille:M`, 4 `taille:S` et 8 `taille:XS`. XS : moins de
+30 min, un point précis ; S : 30 min à 2 h, un défaut avec son test ; M : 2 à
+4 h, plusieurs fichiers ; L : une demi-journée ou plus. Toute nouvelle issue
+reçoit sa taille à sa création ; `bloquée` s'ajoute quand elle attend une
+décision ou une action externe. Ce qui est enfoui dans une liste de reste à
+faire est sorti en issue propre avant d'être pris.
+
 **Fusion par l'agent (décision du 22/10/2026, issue #481, reprise
 d'ISTQBFinder).** Une PR se fusionne en squash, sans attendre l'utilisateur,
 quand toutes ces conditions tiennent :

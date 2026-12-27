@@ -30,7 +30,8 @@ if [ -z "$etat" ] || [ "$etat" = "[]" ]; then
 fi
 
 # Un run en cours a pour conclusion "" (pas null) : ce n'est pas un échec.
-rouge=$(printf '%s' "$etat" | jq -r '[.[] | select((.conclusion // "") != "" and .conclusion != "success")] | length')
+# Un run annulé par le suivant ou sauté non plus (#1033).
+rouge=$(printf '%s' "$etat" | jq -r '[.[] | select((.conclusion // "") as $c | ["", "success", "cancelled", "skipped", "neutral"] | index($c) | not)] | length')
 resume=$(printf '%s' "$etat" | jq -r '[.[] | "\(.name): \(if (.conclusion // "") == "" then "en cours" else .conclusion end)"] | join(" · ")')
 
 if [ "$rouge" -gt 0 ]; then
