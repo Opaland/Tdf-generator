@@ -25,9 +25,15 @@ async function communesDe(dep, cache) {
   const f = path.join(cache, `${dep}.json`);
   if (!fs.existsSync(f)) {
     const rep = await httpJson(`${BASE}/departements/${dep}/communes?fields=nom,code,centre,contour&format=json`, { timeoutMs: 120000 });
+    // Vérifiée avant d'entrer au cache : une réponse vide y resterait.
+    const communes = verifier(rep, dep);
     fs.writeFileSync(f, JSON.stringify(rep));
+    return communes;
   }
-  const l = JSON.parse(fs.readFileSync(f, 'utf8'));
+  return verifier(JSON.parse(fs.readFileSync(f, 'utf8')), dep);
+}
+
+function verifier(l, dep) {
   if (!Array.isArray(l) || !l.length) throw new Error(`département ${dep} : aucune commune`);
   return l.map((c) => {
     if (!c.contour || !Array.isArray(c.contour.coordinates) || !c.centre) throw new Error(`${c.code} ${c.nom} : contour ou centre absent`);

@@ -407,8 +407,9 @@ function nonTracable(points) {
 const RAPPORT_MIN = 0.7;
 const RAPPORT_MAX = 1.4;
 function horsDeProportion(km, points) {
+  if (!Number.isFinite(km)) return true;
   const imprime = points[points.length - 1].km - points[0].km;
-  if (!(imprime > 0) || !Number.isFinite(km)) return false;
+  if (!(imprime > 0)) return false;
   return km / imprime < RAPPORT_MIN || km / imprime > RAPPORT_MAX;
 }
 

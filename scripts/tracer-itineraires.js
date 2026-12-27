@@ -288,7 +288,30 @@ function ecrireEdition(dir, annee, etapes, ordre) {
   };
   const lignes = ordre.filter((k) => etapes[k]).map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(etapes[k])}`);
   const corps = `${JSON.stringify(tete, null, 1).replace(/\n}$/, '')},\n "etapes": {\n${lignes.join(',\n')}\n }\n}\n`;
-  fs.writeFileSync(path.join(dir, `${annee}.json`), corps);
+  // Écrit à côté puis renommé : une interruption laisse l'ancien fichier.
+  const f = path.join(dir, `${annee}.json`);
+  fs.writeFileSync(`${f}.tmp`, corps);
+  fs.renameSync(`${f}.tmp`, f);
+}
+
+/** Tracés déjà écrits d'une édition. Un fichier présent mais illisible arrête
+ * tout : le tenir pour absent le réécrirait avec les seules étapes demandées. */
+function tracesExistantes(annee, dir) {
+  const d = T.lireFichier(annee, dir);
+  if (d && d.etapes) return d.etapes;
+  if (fs.existsSync(path.join(dir, `${annee}.json`))) throw new Error(`${path.join(dir, `${annee}.json`)} illisible : à rétablir (git checkout) ou à supprimer avant de retracer`);
+  return {};
+}
+
+/** Ligne d'une réponse BRouter ([lon, lat, altitude?]) ; toute position non
+ * finie est refusée plutôt que tracée. */
+function ligneBrouter(coords) {
+  if (!Array.isArray(coords) || coords.length < 2) throw new Error('BRouter : réponse sans ligne');
+  return coords.map((c) => {
+    const [lon, lat, ele] = Array.isArray(c) ? c : [];
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) throw new Error('BRouter : position illisible dans la ligne');
+    return { lat, lon, ele: Number.isFinite(ele) ? ele : null };
+  });
 }
 
 async function main() {
@@ -332,9 +355,9 @@ async function main() {
       throw lireRefus(err) || err;
     }
     const coords = json.features?.[0]?.geometry?.coordinates;
-    if (!Array.isArray(coords) || coords.length < 2) throw new Error('BRouter : réponse sans ligne');
+    const ligne = ligneBrouter(coords);
     const mw = new Set(autoroutes(json.features[0], coords));
-    return { ligne: coords.map(([lon, lat, ele], i) => ({ lat, lon, ele: Number.isFinite(ele) ? ele : null, ...(mw.has(i) ? { autoroute: true } : {}) })) };
+    return { ligne: ligne.map((p, i) => (mw.has(i) ? { ...p, autoroute: true } : p)) };
   };
   const brouter = opts['--cache-seul'] ? horsReseau : demander(T.PROFIL);
   const auto = opts['--sans-second-avis'] ? null : opts['--cache-seul'] ? Object.assign(() => horsReseau(), { horsReseau: true }) : demander(T.PROFIL_AUTO);
@@ -353,8 +376,7 @@ async function main() {
     const ordre = stageOrder(Object.keys(stages));
     const cibles = ordre.filter((k) => !only.length || only.includes(annee) || only.includes(`${annee}/${k}`));
     if (!cibles.length) continue;
-    const existant = T.lireFichier(annee, sortie);
-    const etapes = { ...(existant && existant.etapes) };
+    const etapes = { ...tracesExistantes(annee, sortie) };
     let change = false;
     for (const k of cibles) {
       const pts = T.pointsATracer(stages[k]);
@@ -399,4 +421,4 @@ async function main() {
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { routerEtape, tracerEtape, secondAvis, estLong, autoroutes, etatsDesTroncons, estRefus, lireRefus, cacheDisque, ecrireEdition };
+module.exports = { routerEtape, tracerEtape, secondAvis, estLong, autoroutes, etatsDesTroncons, estRefus, lireRefus, cacheDisque, ecrireEdition, tracesExistantes, ligneBrouter };

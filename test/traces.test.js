@@ -10,7 +10,7 @@ const os = require('os');
 const path = require('path');
 
 const T = require('../pipeline/traces');
-const { routerEtape, tracerEtape, ecrireEdition, cacheDisque, lireRefus, etatsDesTroncons, secondAvis, estLong, autoroutes } = require('../scripts/tracer-itineraires');
+const { routerEtape, tracerEtape, ecrireEdition, cacheDisque, lireRefus, etatsDesTroncons, secondAvis, estLong, autoroutes, tracesExistantes, ligneBrouter } = require('../scripts/tracer-itineraires');
 const { buildItinerary } = require('../pipeline/placeSearch');
 const { measuredTowns, isSuspectLeg } = require('../scripts/check-itineraries');
 const { haversine } = require('../pipeline/geo');
@@ -546,6 +546,24 @@ test('autoroutes : rangs des bouts d\'autoroute lus dans les messages de BRouter
   assert.deepStrictEqual(autoroutes(f([['2001000', '45001000', '100', '10', 'highway=trunk motorroad=yes']]), coords), [1]);
   assert.deepStrictEqual(autoroutes(f([['2001000', '45001000', '100', '10', 'highway=trunk ref=N7']]), coords), []);
   assert.deepStrictEqual(autoroutes({ properties: {} }, coords), []);
+});
+
+test('traçage : fichier tronqué refusé (jamais réécrit avec une seule étape), positions vérifiées, écriture entière', () => {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'traces-'));
+  try {
+    assert.deepStrictEqual(tracesExistantes('1975', dir), {});
+    ecrireEdition(dir, '1975', { 1: { e: 'x' }, 2: { e: 'y' } }, ['1', '2']);
+    assert.deepStrictEqual(Object.keys(tracesExistantes('1975', dir)), ['1', '2']);
+    assert.deepStrictEqual(fs.readdirSync(dir), ['1975.json'], 'pas de fichier provisoire laissé');
+    const f = path.join(dir, '1975.json');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').slice(0, 300));
+    assert.throws(() => tracesExistantes('1975', dir), /1975\.json illisible/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  assert.deepStrictEqual(ligneBrouter([[6, 45, 300], [6.1, 45.1]]), [{ lat: 45, lon: 6, ele: 300 }, { lat: 45.1, lon: 6.1, ele: null }]);
+  for (const c of [null, [[6, 45]], [[6, 45], [6.1]], [[6, 45], null], [[6, 45], ['6', 45]]]) assert.throws(() => ligneBrouter(c), /BRouter/);
+  // Une longueur non calculable n'est pas une étape publiable.
+  assert.strictEqual(T.horsDeProportion(null, [{ km: 0 }, { km: 10 }]), true);
+  assert.strictEqual(T.horsDeProportion(NaN, [{ km: 0 }, { km: 0 }]), true);
 });
 
 test('horsDeProportion : un tracé à moins de 70 % ou plus de 140 % des km imprimés n\'est pas publié', () => {

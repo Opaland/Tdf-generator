@@ -6745,6 +6745,14 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   SCHEMA.md ; la construction dit le poids et avertit au-delà de 750 Mo.
   Mesuré sur 16 fiches et 3 mini-sites publiés : −35 % et −17 %, soit
   environ 670 Mo attendus.
+- [x] 49.16 Revue globale du 27/12 (issue #957). Critères : les liens de
+  coureurs des pages à lire d'édition mènent à la fiche (421 sortaient du
+  site, 404 vérifié en ligne) et un test refuse toute adresse absolue dans
+  `partage/` ; un fichier de tracés illisible arrête le traçage au lieu
+  d'être réécrit avec les seules étapes demandées, écriture par renommage ;
+  position non finie de BRouter refusée ; réponse vide de geo.api.gouv.fr
+  jamais gardée au cache. Mesuré sans défaut : dépendances (0 alerte),
+  échappement des pages à lire, traversée de chemin sur les routes de l'Epic.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
