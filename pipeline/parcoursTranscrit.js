@@ -47,8 +47,16 @@ function complet({ trace, etape }) {
 }
 
 /** Une étape à deux points posés par l'import : la curation (vias) et les
- * points ajoutés dans l'éditeur priment sur la transcription. */
-const sansPassage = (waypoints) => waypoints.length === 2;
+ * points ajoutés ou changés dans l'éditeur priment sur la transcription. */
+const sansPassage = (waypoints) => waypoints.length === 2 && !waypoints.some((w) => w.source === 'éditeur');
+
+/** Circuit final que le tracé ne parcourt pas : { depuisKm, km } en km
+ * imprimés, ou null. */
+function circuitNonTrace({ trace, etape }) {
+  if (trace.circuit !== true) return null;
+  const fin = etape.towns[etape.towns.length - 1].km;
+  return fin > etape.circuit_km ? { depuisKm: etape.circuit_km, km: Math.round((fin - etape.circuit_km) * 10) / 10 } : null;
+}
 
 /**
  * Même forme que routeStage(). `waypointsOnTrack` porte les lieux transcrits
@@ -83,7 +91,7 @@ function enRoute({ trace, etape }) {
     ].filter(Boolean);
     if (motifs.length) approxSegments.push({ fromM: along[i - 1], toM: along[i], reason: `${a.label} → ${b.label} : ${motifs.join(', ')}` });
   }
-  return { points, distanceM: cum[cum.length - 1], waypointsOnTrack, approxSegments, legs, router: ROUTEUR, surfaceStretches: [] };
+  return { points, distanceM: cum[cum.length - 1], waypointsOnTrack, approxSegments, legs, router: ROUTEUR, surfaceStretches: [], circuitNonTrace: circuitNonTrace({ trace, etape }) };
 }
 
 /**
@@ -96,23 +104,21 @@ function parcoursTranscrit(db, stageId, waypoints, lire) {
   if (!x || !complet(x)) return null;
   const r = enRoute(x);
   const [d, f] = [r.waypointsOnTrack[0], r.waypointsOnTrack[r.waypointsOnTrack.length - 1]];
-  // Un géocodage trompeur (homonyme) ne doit pas écarter le bon tracé : seul
-  // un point posé sans géocodeur, ou à sa position vérifiée, fait foi.
+  // Seul un point placé par la curation (jamais géocodé) peut écarter le
+  // tracé. Pas un géocodage (homonyme), ni la ville-étape vérifiée : la course
+  // part parfois d'ailleurs (1951/5, « Paris », départ réel au Vésinet, 16 km).
   const loin = (w, p) => faitFoi(w) && haversine(w, p) / 1000 > ECART_BOUT_KM;
   return loin(waypoints[0], d) || loin(waypoints[1], f) ? null : r;
 }
 
 function faitFoi(w) {
-  if (w.lat == null || w.lon == null) return false;
-  let g;
-  try { g = w.geocode ? JSON.parse(w.geocode) : null; } catch { g = null; }
-  return !g || g.source === 'stage_towns';
+  return w.lat != null && w.lon != null && !w.geocode;
 }
 
 /** Étapes faites, au tracé disponible, encore routées de bout en bout :
  * [{ id, name, year }]. */
 function etapesARetracer(db, lire) {
-  const points = db.prepare('SELECT lat, lon, geocode FROM waypoints WHERE stage_id = ? ORDER BY idx');
+  const points = db.prepare('SELECT lat, lon, geocode, source FROM waypoints WHERE stage_id = ? ORDER BY idx');
   return db.prepare(`SELECT s.id, s.name, e.year FROM stages s JOIN editions e ON e.id = s.edition_id JOIN tracks t ON t.stage_id = s.id
     WHERE s.state = 'done' AND e.is_custom = 0 AND t.router IS NOT ? ORDER BY s.id`).all(ROUTEUR)
     .filter((s) => parcoursTranscrit(db, s.id, points.all(s.id), lire));

@@ -420,12 +420,13 @@ function renderFiche() {
     ...(sansParcours ? [`${EF.dec(st.official_distance_km)} km`] : [`${EF.dec(st.generated_distance_km)} km`, `D+ ${st.total_ascent_m} m`]),
     FULL.edition ? FULL.edition.name : null,
     // Nom du routeur : vocabulaire d'outil, gardé pour l'éditeur (issue #694).
-    FULL.track && !window.EF_STATIC ? `routage : ${FULL.track.router}` : null,
+    FULL.track && !window.EF_STATIC ? `routage : ${FULL.track.router === 'itineraire' ? 'par les villages transcrits' : FULL.track.router}` : null,
   ].filter(Boolean).join(' · ');
   document.getElementById('st-meta').textContent = meta;
   // Maillage (issue #697) : la reconstitution renvoie à l'itinéraire curé.
   const it = FULL.itineraire;
   // Tracé qui passe par les villages transcrits (issue #984).
+  const circuit = ((st.checks && Array.isArray(st.checks.items) && st.checks.items) || []).find((c) => c && c.id === 'circuit' && typeof c.detail === 'string');
   const parVillages = !!FULL.track && FULL.track.router === 'itineraire';
   if (it && it.year && it.key) {
     let p = document.getElementById('st-itineraire');
@@ -473,7 +474,7 @@ function renderFiche() {
       `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? ', par les villages du profil officiel' : ''} — ` +
       `distance officielle ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
-      `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}</div>`;
+      `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;
   }
   reconstruction += correctionsHtml(st.source);
   reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type);

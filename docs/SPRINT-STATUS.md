@@ -6015,6 +6015,11 @@ Sprint 44-C, cartes et réutilisation :
   tracé auquel il manque un bout ; montées nommées d'après les cols et
   côtes transcrits ; tronçons incertains dits ; la fiche le dit ; la reprise
   ciblée couvre ces étapes ; rien ne change hors ligne ; tests sans réseau.
+  Relecture adverse (un passage) : un point retapé dans l'éditeur était
+  ignoré ; 1951/5 (départ réel au Vésinet, pas à Paris) perdait son tracé à
+  la deuxième reprise ; un circuit final absent n'était pas dit ; 169 avis
+  « points espacés » sans objet. Corrigés. Limites : le circuit final reste
+  non tracé ; le revêtement n'est plus connu sur ces étapes.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).

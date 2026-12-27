@@ -84,7 +84,7 @@ const CIRCUIT_SAME_POINT_M = 500;
 /**
  * @returns { ok, items: [{id, label, status: 'ok'|'warn'|'fail', detail}] }
  */
-function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones, tunnels }) {
+function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones, tunnels, transcrit = false, circuitNonTrace = null }) {
   const items = [];
   const kmGen = distanceM / 1000;
 
@@ -107,7 +107,9 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
   // ci-dessus). Ne s'applique qu'aux étapes déjà partiellement curées (plus
   // de 2 waypoints) : une étape non curée (départ+arrivée seuls) est déjà
   // signalée par le check distance, pas besoin d'un avertissement redondant.
-  if ((waypointsOnTrack || []).length > 2) {
+  // Un parcours transcrit relie tous les lieux imprimés sur le profil : il n'y
+  // a pas de point à ajouter (#984).
+  if (!transcrit && (waypointsOnTrack || []).length > 2) {
     for (const l of legs || []) {
       const alreadyFlaggedAsSuspect = l.roadM > 50000 && l.roadM > 5 * Math.max(1, l.straightM);
       if (l.straightM > VIA_GAP_WARN_M && !alreadyFlaggedAsSuspect) {
@@ -227,6 +229,15 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       label: 'Distance reconstituée',
       status: 'ok',
       detail: `${fr1(kmGen)} km (pas de distance cible : étape créée)`,
+    });
+  }
+
+  if (circuitNonTrace) {
+    items.push({
+      id: 'circuit',
+      label: 'Circuit final non tracé',
+      status: 'warn',
+      detail: `le tracé s'arrête à l'entrée du circuit final (km ${frDec(circuitNonTrace.depuisKm)} du profil) : il manque ${frDec(circuitNonTrace.km)} km de tours`,
     });
   }
 

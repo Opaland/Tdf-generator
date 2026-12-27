@@ -17,7 +17,7 @@ const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
 const { summarizeSurfaces } = require('./surface');
 const { inLatLonBounds, haversine } = require('./geo');
-const { parcoursTranscrit } = require('./parcoursTranscrit');
+const { parcoursTranscrit, ROUTEUR } = require('./parcoursTranscrit');
 const { extremitesMalPlacees, positionsVerifiees, decrire, SOURCE: SOURCE_VERIFIEE, SEUIL_KM } = require('./extremites');
 
 /**
@@ -257,6 +257,8 @@ async function generateStage(stageId, { onProgress } = {}) {
       tunnels: profile.tunnels,
       legs: routed.legs,
       backtrackZones,
+      transcrit: !!transcrit,
+      circuitNonTrace: routed.circuitNonTrace,
     });
 
     // --- Persistance ------------------------------------------------------
@@ -438,7 +440,8 @@ function loadStageFull(stageId) {
     : 0;
   // Départ ou arrivée loin de sa position vérifiée (issue #977) : dit sur la
   // fiche. Éditions du Tour seulement ; dérivé à la lecture, pas persisté.
-  const extremites = edition && !edition.is_custom && samples.length
+  // Un tracé qui suit la transcription part d'où la course est partie (#984).
+  const extremites = edition && !edition.is_custom && samples.length && !(track && track.router === ROUTEUR)
     ? extremitesMalPlacees(decrire(edition, stage, waypoints), samples[0], samples[samples.length - 1])
     : [];
   const pain = painIndex({ totalAscentM: stage.total_ascent_m, climbs, mountainStreak });

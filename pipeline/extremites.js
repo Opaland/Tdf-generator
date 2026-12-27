@@ -95,7 +95,8 @@ const geocodage = (w) => { try { return JSON.parse(w.geocode); } catch { return 
  */
 function etapesAReprendre(db, toutes) {
   const etapes = db.prepare(`SELECT s.id, s.name, s.date, e.year, e.category FROM stages s JOIN editions e ON e.id = s.edition_id
-    WHERE s.state = 'done' AND e.is_custom = 0 ORDER BY s.id`).all();
+    WHERE s.state = 'done' AND e.is_custom = 0
+      AND NOT EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'itineraire') ORDER BY s.id`).all();
   const bout = (ordre) => db.prepare(`SELECT lat, lon FROM elevation_samples WHERE stage_id = ? ORDER BY idx ${ordre} LIMIT 1`);
   const debut = bout('ASC');
   const fin = bout('DESC');

@@ -42,10 +42,10 @@ function creer({ custom = 0, vias = 0, depart = {}, router = 'brouter' } = {}) {
   // Neuf étapes, pour que l'étape 9 soit la neuvième de son édition.
   const ins = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 9, 'Étape 9 : Départ → Arrivée', ?, 'done')");
   const id = ins.run(ed, stageDate(1952, '9')).lastInsertRowid;
-  const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon, geocode) VALUES (?, ?, ?, ?, ?, ?, ?)');
-  w.run(id, 0, 'Départ', 'start', depart.lat ?? 45, 6, depart.geocode ?? null);
-  for (let i = 0; i < vias; i++) w.run(id, i + 1, `Via ${i}`, 'via', 45.1, 6, null);
-  w.run(id, vias + 1, 'Arrivée', 'finish', 45.3, 6, null);
+  const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon, geocode, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+  w.run(id, 0, 'Départ', 'start', depart.lat ?? 45, 6, depart.geocode ?? null, depart.source ?? 'wikipedia');
+  for (let i = 0; i < vias; i++) w.run(id, i + 1, `Via ${i}`, 'via', 45.1, 6, null, 'wikipedia');
+  w.run(id, vias + 1, 'Arrivée', 'finish', 45.3, 6, null, 'wikipedia');
   db.prepare("INSERT INTO tracks (stage_id, geojson, distance_m, router) VALUES (?, '{}', 1000, ?)").run(id, router);
   return id;
 }
@@ -72,7 +72,8 @@ test('routage ordinaire : étape curée, modifiée, à soi, sans tracé, ou trac
   assert.ok(suivre(creer(), lire), 'témoin');
   assert.strictEqual(suivre(creer({ vias: 1 }), lire), null, 'points de passage curés');
   assert.strictEqual(suivre(creer({ depart: { lat: 46 } }), lire), null, 'départ posé à la main, ailleurs');
-  assert.strictEqual(suivre(creer({ depart: { lat: 46, geocode: '{"source":"stage_towns"}' } }), lire), null, 'position vérifiée, ailleurs');
+  assert.ok(suivre(creer({ depart: { lat: 46, geocode: '{"source":"stage_towns"}' } }), lire), 'départ réel hors de la ville-étape (1951/5)');
+  assert.strictEqual(suivre(creer({ depart: { geocode: '{"source":"nominatim"}', source: 'éditeur' } }), lire), null, 'point retapé dans l’éditeur');
   assert.ok(suivre(creer({ depart: { lat: 46, geocode: '{"source":"nominatim"}' } }), lire), 'homonyme du géocodeur : le tracé a raison');
   assert.strictEqual(suivre(creer({ custom: 1 }), lire), null, 'édition personnelle');
   assert.strictEqual(suivre(creer(), () => null), null, 'édition sans tracé');
@@ -80,7 +81,11 @@ test('routage ordinaire : étape curée, modifiée, à soi, sans tracé, ou trac
   delete sansFin.towns[5].lat;
   assert.strictEqual(suivre(creer(), lireDe(sansFin, tracer(sansFin))), null, 'arrivée non placée');
   const circuit = { ...etape(), circuit_km: 26 };
-  assert.ok(suivre(creer({ }), lireDe(circuit, tracer(circuit))), 'circuit final non tracé : assumé');
+  const r = suivre(creer(), lireDe(circuit, tracer(circuit)));
+  assert.deepStrictEqual(r.circuitNonTrace, { depuisKm: 26, km: 4 }, 'circuit final non tracé : suivi, et dit');
+  const { items } = require('../pipeline/checks').runChecks({ stage: { official_distance_km: 30 }, ...r, climbs: [], samples: [], transcrit: true });
+  assert.match(items.find((i) => i.id === 'circuit').detail, /km 26 du profil\) : il manque 4 km/);
+  assert.ok(!items.some((i) => i.id.startsWith('via-gap')), 'pas d’avis « points espacés »');
 });
 
 test('reprise : une étape routée de bout en bout y passe, une étape déjà retracée non', () => {
@@ -123,6 +128,7 @@ test('generateStage : un tracé du dépôt donne la fiche, sans un appel au rout
     http.setOffline(true);
     global.fetch = vrai;
   }
+  assert.deepStrictEqual(aReprendre(db), [], 'déjà retracée : rien à reprendre');
   db.prepare('UPDATE tracks SET router = ? WHERE stage_id = ?').run('brouter', id);
   assert.deepStrictEqual(aReprendre(db).map((s) => [s.id, s.motif]), [[id, 'tracé village par village disponible']]);
 });
