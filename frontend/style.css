@@ -768,6 +768,8 @@ ul.telecharger { list-style: none; padding: 0; margin: 12px 0; }
 ul.telecharger li { padding: 10px 0; border-top: 1px solid var(--bord); overflow-wrap: anywhere; }
 ul.telecharger li > a { font-weight: 600; }
 
+/* Lien vers une étape (issue #966) : le titre ne colle pas au bord. */
+#stage-detail { scroll-margin-top: 12px; }
 /* Tracé routé d'une étape (Epic 49) : profil du relief et actions. */
 .trace-profil { width: 100%; height: auto; background: var(--chart-bg); border: 1px solid var(--bord); border-radius: var(--radius-sm); }
 .trace-profil .trace-aire { fill: var(--sable); }

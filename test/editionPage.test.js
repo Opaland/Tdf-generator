@@ -237,3 +237,27 @@ test('titre d’une édition : surtitre et millésime, texte du h1 inchangé (is
   assert.match(js, /getElementById\('edition-titre'\)\.textContent = year \? `Tour de France \$\{year\}`/, 'erreur : titre en texte simple');
   assert.strictEqual(js.split("getElementById('edition-titre')").length - 1, 2, 'deux écritures du titre, pas plus');
 });
+
+test('lien vers une étape : saut direct, recalage une fois sauf défilement du visiteur (issue #966)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'edition.js'), 'utf8');
+  assert.match(js, /scrollIntoView\(\{ behavior: scroll === 'direct' \? 'auto' : 'smooth' \}\)/);
+  assert.match(js, /showStage\(sel\.value, lien \? 'direct' : false\);\s+if \(lien\) suivreArrivee\(\);/);
+  // Le recalage suit le chargement du récit, et ne se fait pas si le visiteur a bougé.
+  assert.match(js, /afficherComparaison\(recits\.comparaison, recits\.comparaisonTexte\);\s+recaler\(\);/);
+  assert.match(js, /if \(!etat\.bouge\) document\.getElementById\('stage-detail'\)\.scrollIntoView\(\);/);
+  // Retour arrière ou rechargement : le navigateur rend sa position au visiteur.
+  assert.strictEqual(E.arriveeParLien('navigate'), true);
+  assert.strictEqual(E.arriveeParLien('back_forward'), false);
+  assert.strictEqual(E.arriveeParLien('reload'), false);
+  assert.match(js, /EFEdition\.arriveeParLien\(premierChargement && nav \? nav\.type : 'navigate'\)/);
+  // Défilement sans molette ni touche : le titre a bougé, la page non.
+  assert.strictEqual(E.aDefile({ hauteur: 9000, haut: 12 }, { hauteur: 9000, haut: -300 }), true);
+  assert.strictEqual(E.aDefile({ hauteur: 9000, haut: 12 }, { hauteur: 10250, haut: 1262 }), false, 'bloc chargé au-dessus');
+  assert.strictEqual(E.aDefile({ hauteur: 9000, haut: 12 }, { hauteur: 9000, haut: 13 }), false);
+  assert.match(js, /for \(const ev of \['wheel', 'touchmove', 'keydown', 'pointerdown'\]\)/);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'style.css'), 'utf8');
+  assert.match(css, /#stage-detail \{ scroll-margin-top: 12px; \}/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'frontend', 'stage.js'), 'utf8'), /Itinéraire transcrit de l'étape, village par village/);
+});

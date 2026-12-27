@@ -249,6 +249,20 @@ const EFEdition = {
   /** Titre d'une édition (issue #707) : « Tour de France » en surtitre,
    * l'année en grand. L'espace entre les deux garde au h1 le texte
    * « Tour de France 1975 » pour un lecteur d'écran. */
+  /** Faut-il emmener le visiteur à l'étape du lien ? Oui pour une arrivée
+   * ordinaire ; non pour un retour arrière ou un rechargement, où le
+   * navigateur rend sa position au visiteur (issue #966). */
+  arriveeParLien(typeNavigation) {
+    return typeNavigation !== 'back_forward' && typeNavigation !== 'reload';
+  },
+
+  /** Le visiteur a-t-il fait défiler lui-même depuis l'arrivée ? Vrai quand
+   * le titre a quitté sa place alors que la page n'a pas changé de hauteur
+   * (un bloc chargé au-dessus change la hauteur : ce n'est pas lui). */
+  aDefile(arrivee, maintenant) {
+    return maintenant.hauteur === arrivee.hauteur && Math.abs(maintenant.haut - arrivee.haut) > 4;
+  },
+
   titreHtml(year) {
     return `<span class="surtitre">Tour de France</span> <span class="millesime">${EF.esc(String(year))}</span>`;
   },
@@ -541,9 +555,38 @@ if (typeof document !== 'undefined') {
       // tableau ; on y va et on y place le focus (lecteurs d'écran, clavier).
       const titre = document.getElementById('stage-title');
       titre.setAttribute('tabindex', '-1');
-      document.getElementById('stage-detail').scrollIntoView({ behavior: 'smooth' });
+      // Arrivée par un lien : saut direct, un défilement animé est coupé par
+      // les blocs qui se chargent au-dessus (issue #966).
+      document.getElementById('stage-detail').scrollIntoView({ behavior: scroll === 'direct' ? 'auto' : 'smooth' });
       titre.focus({ preventScroll: true });
     }
+  }
+
+  // Lien vers une étape : les blocs chargés ensuite au-dessus (récit,
+  // comparaison) repoussent le détail. On y revient une fois, sauf si le
+  // visiteur a déjà fait défiler lui-même (issue #966).
+  let recalage = null;
+  let premierChargement = true;
+  const mesureArrivee = () => ({
+    hauteur: document.documentElement.scrollHeight,
+    haut: document.getElementById('stage-detail').getBoundingClientRect().top,
+  });
+  function suivreArrivee() {
+    const etat = { bouge: false, arrivee: mesureArrivee() };
+    const noter = () => { etat.bouge = true; };
+    for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) window.addEventListener(ev, noter, { once: true, passive: true });
+    // Barre de défilement, recherche dans la page, aide technique : aucun
+    // de ces événements, mais un défilement (relecture adverse).
+    etat.surDefilement = () => { if (EFEdition.aDefile(etat.arrivee, mesureArrivee())) etat.bouge = true; };
+    window.addEventListener('scroll', etat.surDefilement, { passive: true });
+    recalage = etat;
+  }
+  function recaler() {
+    const etat = recalage;
+    recalage = null;
+    if (!etat) return;
+    window.removeEventListener('scroll', etat.surDefilement);
+    if (!etat.bouge) document.getElementById('stage-detail').scrollIntoView();
   }
 
   // Récits de l'édition affichée, chargés une fois par année (issue #712).
@@ -653,8 +696,15 @@ if (typeof document !== 'undefined') {
       showRecit(sel.value);
       EFEdition.remplirPresentation(document, recits.edition);
       afficherComparaison(recits.comparaison, recits.comparaisonTexte);
+      recaler();
     });
-    showStage(sel.value, !!(key && sel.value === key));
+    const nav = typeof performance !== 'undefined' && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    const lien = !!(key && sel.value === key) && EFEdition.arriveeParLien(premierChargement && nav ? nav.type : 'navigate');
+    premierChargement = false;
+    if (recalage) window.removeEventListener('scroll', recalage.surDefilement);
+    recalage = null;
+    showStage(sel.value, lien ? 'direct' : false);
+    if (lien) suivreArrivee();
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
