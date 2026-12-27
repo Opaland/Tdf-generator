@@ -6749,6 +6749,14 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   fort dénivelé, liées à leur étape ; les éditions couvertes sont nommées,
   les autres dites absentes ; écartées, les étapes dont la route s'éloigne
   de plus de 10 % des km imprimés ; « plus de » pour un minimum.
+- [x] 49.15 (PR #1001) Le site publié reste loin de la limite de GitHub Pages (issue
+  #998). 868 Mo publiés pour 1 Go permis, dont 462 Mo de fiches d'étape.
+  Critères : échantillons des fiches écrits en lignes, clés une fois,
+  dépliés par `EF.staticApi` sans que les pages le voient ; coordonnées à
+  5 décimales dans les fiches, `mapdata` et mini-sites ; format décrit dans
+  SCHEMA.md ; la construction dit le poids et avertit au-delà de 750 Mo.
+  Mesuré sur 16 fiches et 3 mini-sites publiés : −35 % et −17 %, soit
+  environ 670 Mo attendus.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
