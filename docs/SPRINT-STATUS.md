@@ -5976,6 +5976,15 @@ Sprint 44-C, cartes et réutilisation :
   le col ; une trace importée sans altitude n'est pas corrigée, sa pente
   peut être réelle (à pied).
 
+- [ ] 44.24 Les villes-étapes sans position fiable (issue #980). Constat du
+  27/12 : 57 départs ou arrivées, une vingtaine de lieux ; sur le site,
+  Vire est en Saône-et-Loire et Brest en Biélorussie. Critères (déclarés
+  le 27/12) : une position sourcée par lieu identifiable, dans
+  `stage_towns_overrides.json` ; « Le Saint » (1937) et « Brest Region »
+  (1939) rectifiés par `official_corrections.json` ; aucun départ sans
+  position ; restent douteux Vassivière 1985, Berlin 1987 et Gavarnie 2026,
+  au lieu exact non sourcé.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR

@@ -129,6 +129,108 @@
    "how": "nominatim",
    "confidence": "verifie",
    "note": "ville de Valkenburg (OSM relation/2721361, town, 72 m) ; l'ancre était le centre de la commune, à Berg en Terblijt (Epic 33.22, issue #497 : ancre hors IGN jamais recalée, vérifiée par géocodage inverse et MNT)"
+  },
+  "Vire": {
+   "lat": 48.85175,
+   "lon": -0.88726,
+   "how": "nominatim",
+   "note": "commune déléguée de Vire Normandie, Calvados (OSM relation/133945) : « Vire to Caen », 55 km (en.wikipedia, 1935) ; la commune n'est plus dans la base IGN et le géocodeur prenait Viré, en Saône-et-Loire (issue #980)"
+  },
+  "Evian": {
+   "lat": 46.40098,
+   "lon": 6.58979,
+   "how": "commune-ign",
+   "note": "« [[Évian-les-Bains|Evian]] » (en.wikipedia, 1928 Tour de France) ; même position que « Évian-les-Bains » (issue #980)"
+  },
+  "Les Arcs": {
+   "lat": 45.5734,
+   "lon": 6.77879,
+   "how": "nominatim",
+   "note": "station d'Arc 1800, Savoie (OSM node/548638117), position retenue par l'itinéraire de 1996/7 ; le géocodeur prenait Les Arcs dans le Var. Station d'arrivée exacte non sourcée (issue #980)"
+  },
+  "Ciney": {
+   "lat": 50.29649,
+   "lon": 5.10087,
+   "how": "nominatim",
+   "note": "ville de Ciney, province de Namur (OSM relation/2255292), même position que l'itinéraire de 1970/8 (issue #980)"
+  },
+  "Pra-Loup": {
+   "lat": 44.36976,
+   "lon": 6.60276,
+   "how": "nominatim",
+   "note": "station de Pra Loup 1600, Uvernet-Fours (OSM node/3775139281), à moins de 100 m du premier géocodage (issue #980)"
+  },
+  "Moûtiers": {
+   "lat": 45.48499,
+   "lon": 6.53401,
+   "how": "nominatim",
+   "note": "Moûtiers, Savoie (OSM relation/129478) : départ vers Les Orres, Cluses et Bourg-en-Bresse (issue #980)"
+  },
+  "Bolquères Pyrenees 2000": {
+   "lat": 42.52104,
+   "lon": 2.05967,
+   "how": "nominatim",
+   "note": "station de Pyrénées 2000, Bolquère (OSM node/481886912) (issue #980)"
+  },
+  "Mazé–Château de Montgeoffroy": {
+   "lat": 47.46886,
+   "lon": -0.27592,
+   "how": "nominatim",
+   "note": "château de Montgeoffroy, Mazé (OSM way/200485894) (issue #980)"
+  },
+  "Trouée d'Arenberg": {
+   "lat": 50.39237,
+   "lon": 3.41983,
+   "how": "nominatim",
+   "note": "trouée d'Arenberg, Wallers (OSM way/1285527394) (issue #980)"
+  },
+  "Arenberg Trench": {
+   "lat": 50.39237,
+   "lon": 3.41983,
+   "how": "nominatim",
+   "note": "trouée d'Arenberg, Wallers (OSM way/1285527394) (issue #980)"
+  },
+  "Brussels-Royal Palace of Brussels": {
+   "lat": 50.84193,
+   "lon": 4.36227,
+   "how": "nominatim",
+   "note": "palais royal de Bruxelles (OSM relation/3299902) (issue #980)"
+  },
+  "El Pas de la Casa": {
+   "lat": 42.54471,
+   "lon": 1.73349,
+   "how": "nominatim",
+   "note": "Pas de la Casa, Encamp (OSM node/64954437) (issue #980)"
+  },
+  "Gourette–Col d'Aubisque": {
+   "lat": 42.95796,
+   "lon": -0.33251,
+   "how": "nominatim",
+   "note": "village de Gourette, Eaux-Bonnes (OSM node/534756054) (issue #980)"
+  },
+  "Paris La Défense Arena": {
+   "lat": 48.89568,
+   "lon": 2.22966,
+   "how": "nominatim",
+   "note": "salle Paris La Défense Arena, Nanterre (OSM relation/14479234) (issue #980)"
+  },
+  "Paris: Eiffel Tower": {
+   "lat": 48.85826,
+   "lon": 2.2945,
+   "how": "nominatim",
+   "note": "tour Eiffel (OSM way/5013364) (issue #980)"
+  },
+  "Circuit de la Prairie, Caen": {
+   "lat": 49.17807,
+   "lon": -0.36321,
+   "how": "nominatim",
+   "note": "hippodrome de la Prairie, Caen (OSM node/2022995512, arrêt « Hippodrome ») (issue #980)"
+  },
+  "Montjuïc circuit": {
+   "lat": 41.36476,
+   "lon": 2.15423,
+   "how": "nominatim",
+   "note": "quartier de Montjuïc, Barcelone (OSM node/1710349120) (issue #980)"
   }
  },
  "occurrences": {
@@ -294,6 +396,19 @@
    "how": "nominatim",
    "confidence": "verifie",
    "note": "arrivée à la station d'Avoriaz (OSM node/307509261, 1 820 m) — cyclingweekly.com, « sprint into the ski station of Avoriaz, above the Alpine town of Morzine » ; le départ du lendemain (2010/9) reste à Morzine (Epic 33.22, issue #497 : ancre hors IGN jamais recalée, vérifiée par géocodage inverse et MNT)"
+  },
+  "2009/16/start": {
+   "lat": 46.10312,
+   "lon": 7.07274,
+   "how": "nominatim",
+   "note": "ville de Martigny, Valais (OSM relation/1685332) (issue #980)"
+  },
+  "1939/4/start": {
+   "label": "Brest",
+   "lat": 48.39123,
+   "lon": -4.48511,
+   "how": "nominatim",
+   "note": "Brest, Finistère (OSM relation/1076124) : en.wikipedia (1939) écrit « [[Brest Region|Brest]] to Lorient », 174 km, lien faux vers la région de Brest, en Biélorussie (issue #980)"
   }
  }
 }
