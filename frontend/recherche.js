@@ -27,6 +27,11 @@ const EFRecherche = {
     for (const y of index.editions || []) {
       out.push({ groupe: 'editions', n: N(`${y} tour de france edition`), label: `Tour de France ${y}`, detail: 'parcours transcrit', href: `/edition.html?annee=${y}`, poids: y });
     }
+    // Après toutes les éditions transcrites, quand rien d'autre ne les
+    // départage : « tour de france » perdait sinon la moitié de ses places.
+    for (const y of index.femmes || []) {
+      out.push({ groupe: 'editions', n: N(`${y} tour de france femmes edition`), label: `Tour de France Femmes ${y}`, detail: 'podium et étapes', href: `/femmes.html?annee=${y}`, poids: y - 10000 });
+    }
     // `ordre` : rang dans l'index, qui suit la course — les étapes d'une
     // même année se lisent dans l'ordre, pas par nom (issue #966).
     for (const [i, [cle, nom]] of (index.etapes || []).entries()) {
@@ -41,9 +46,13 @@ const EFRecherche = {
     for (const [id, nom, type, passages, noms] of index.cols || []) {
       out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages });
     }
-    for (const [id, nom, victoires, tours] of index.coureurs || []) {
+    for (const [id, nom, victoires, tours, noms] of index.coureurs || []) {
       const detail = [victoires ? pl(victoires, "victoire d'étape", "victoires d'étape") : "au palmarès, sans victoire d'étape", tours ? pl(tours, 'Tour gagné', 'Tours gagnés') : ''].filter(Boolean).join(', ');
-      out.push({ groupe: 'coureurs', n: N(nom), label: nom, detail, href: `/coureurs.html?id=${encodeURIComponent(id)}`, poids: victoires + 10 * tours });
+      out.push({ groupe: 'coureurs', n: N(nom), autres: (noms || []).map(N), label: nom, detail, href: `/coureurs.html?id=${encodeURIComponent(id)}`, poids: victoires + 10 * tours });
+    }
+    for (const [id, nom, victoires, tours, noms] of index.coureuses || []) {
+      const detail = ['Tour Femmes', victoires ? pl(victoires, "victoire d'étape", "victoires d'étape") : 'au palmarès', tours ? pl(tours, 'Tour gagné', 'Tours gagnés') : ''].filter(Boolean).join(', ');
+      out.push({ groupe: 'coureurs', n: N(nom), autres: (noms || []).map(N), label: nom, detail, href: `/femmes.html?coureuse=${encodeURIComponent(id)}`, poids: victoires + 10 * tours });
     }
     for (const [nom, passages] of index.lieux || []) {
       out.push({ groupe: 'lieux', n: N(nom), label: nom, detail: pl(passages, 'passage', 'passages'), href: `/passages.html?q=${encodeURIComponent(nom)}`, poids: passages });
@@ -53,7 +62,7 @@ const EFRecherche = {
 
   GROUPES: [
     ['editions', 'Éditions'], ['cols', 'Cols et côtes'], ['villes', 'Villes-étapes'],
-    ['coureurs', 'Coureurs'], ['etapes', 'Étapes'], ['lieux', 'Lieux traversés'],
+    ['coureurs', 'Coureurs et coureuses'], ['etapes', 'Étapes'], ['lieux', 'Lieux traversés'],
   ],
 
   /**

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#16243a">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Le Tour de France Femmes</title>
+  <meta name="description" content="Le Tour de France Femmes depuis 2022 : podium, maillots et étapes de chaque édition, avec leurs vainqueures et leurs sources.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Le Tour de France Femmes</h1>
+  <section id="coureuse-fiche" class="card" hidden aria-labelledby="coureuse-titre">
+    <h2 id="coureuse-titre"></h2>
+    <p class="meta-line" id="coureuse-resume"></p>
+    <div id="coureuse-detail"></div>
+  </section>
+  <p class="meta-line" id="femmes-intro">Chargement…</p>
+  <p class="meta-line" id="femmes-avant"></p>
+  <nav id="femmes-annees" class="femmes-annees" aria-label="Éditions" hidden></nav>
+  <div id="femmes-editions"></div>
+  <section id="femmes-coureuses" hidden aria-labelledby="femmes-coureuses-titre">
+    <h2 id="femmes-coureuses-titre">Les coureuses</h2>
+    <p class="meta-line">Gagnantes d'étape et coureuses du palmarès. Un nom mène à sa fiche, en haut de cette page.</p>
+    <div class="card scrollx" tabindex="0" role="region" aria-label="Coureuses (tableau défilant)">
+      <table class="stats aligne" id="coureuses-table">
+        <thead><tr><th scope="col">Coureuse</th><th scope="col" class="num">Tours gagnés</th><th scope="col" class="num">Victoires d'étape</th><th scope="col" class="num">Autres places au palmarès</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="meta-line" id="femmes-source"></p>
+</main>
+<script src="/common.js"></script>
+<script src="/femmes.js"></script>
+</body>
+</html>

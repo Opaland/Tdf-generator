@@ -94,6 +94,12 @@ module.exports = function registerItineraries(app) {
     if (!c) return res.status(404).json({ error: 'liste des vainqueurs absente' });
     res.json(c);
   });
+  // Le Tour de France Femmes (issue #976) : même vue que data/femmes.json.
+  app.get('/api/femmes', (req, res) => {
+    const f = require('../../pipeline/femmes').femmes();
+    if (!f) return res.status(404).json({ error: 'éditions du Tour Femmes absentes' });
+    res.json(f);
+  });
   // Le Tour en chiffres (issue #770) : même vue que data/chiffres.json.
   app.get('/api/chiffres', (req, res) => {
     const c = require('../../pipeline/chiffres').chiffres();

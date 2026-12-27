@@ -70,6 +70,7 @@ const READY = {
   '/methode.html': '#glossaire .glossaire-terme',
   '/villes.html': '#villes-table tbody tr',
   '/coureurs.html': '#coureurs-table tbody tr',
+  '/femmes.html': '.femmes-edition tbody tr',
   '/chiffres.html': '#chiffres-series svg',
   // Rendu par le script commun : menu avec l'entrée courante (#693).
   '/explorer.html': 'header.topbar nav a[aria-current="page"]',
@@ -142,7 +143,7 @@ async function main() {
       // Villes-étapes (#768) : classement, puis fiche d'une ville.
       '/villes.html', '/villes.html?id=paris-75', '/chiffres.html',
       // Vainqueurs (#781) : liste, puis fiche d'un coureur (Eddy Merckx).
-      '/coureurs.html', '/coureurs.html?id=Q103756',
+      '/coureurs.html', '/coureurs.html?id=Q103756', '/femmes.html', '/femmes.html?coureuse=demi-vollering',
       // Page de regroupement du menu (#693).
       '/explorer.html',
       // Départements, premières fois, toit du Tour, victoires par pays
