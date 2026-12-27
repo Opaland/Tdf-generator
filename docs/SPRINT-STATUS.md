@@ -5878,7 +5878,7 @@ Sprint 44-C, cartes et réutilisation :
   pures et contrôle e2e de la position du titre). Limites : Chromium
   seul, glisser réel de la barre et lecteur d'écran non essayés.
 
-- [ ] 44.18 Données ouvertes : victoires d'étape par coureur (issue #969).
+- [x] 44.18 (PR #978) Données ouvertes : victoires d'étape par coureur (issue #969).
   Critères (déclarés le 27/12, avant le code) : `vainqueurs-etapes.csv`,
   une ligne par victoire (annee, etape, prologue, coureur, wikidata),
   autant de lignes que la page `coureurs.html` compte de victoires ;
