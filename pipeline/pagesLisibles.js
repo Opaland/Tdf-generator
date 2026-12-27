@@ -199,6 +199,26 @@ function descriptionCol(c) {
   return `${c.name} dans le Tour de France : ${EFCol.comptesText(c)} ${quand}, dans les éditions transcrites village par village depuis les profils officiels.`;
 }
 
+/** « 1955 » ou « 1955–1970 » : années des venues d'un col. */
+function periode(c) {
+  const ys = EFCol.annees(c);
+  if (!ys.length) return '';
+  const [a, b] = [Math.min(...ys), Math.max(...ys)];
+  return a === b ? String(a) : `${a}–${b}`;
+}
+
+/** Noms portés par plusieurs fiches (trois « Col de l'Ange ») : leur titre
+ * et leur ligne du sommaire disent les années, pour les distinguer. */
+const HOMONYMES = new WeakMap();
+function homonymes(cols) {
+  if (HOMONYMES.has(cols)) return HOMONYMES.get(cols);
+  const n = new Map();
+  for (const c of cols || []) n.set(c.name, (n.get(c.name) || 0) + 1);
+  const s = new Set([...n].filter(([, k]) => k > 1).map(([nom]) => nom));
+  HOMONYMES.set(cols, s);
+  return s;
+}
+
 /** Ligne d'un passage ou d'une arrivée, liée à l'étape de la page d'édition. */
 function ligneCol(p, arrivee, avecPremier) {
   const href = `edition-${encodeURIComponent(p.year)}.html#${ancreEtape(p.stage)}`;
@@ -213,7 +233,8 @@ function ligneCol(p, arrivee, avecPremier) {
 function pageCol({ col, idx, recit = null, site }) {
   site = base(site);
   const chemin = cheminCol(col.id);
-  const titre = `${col.name} dans l'histoire du Tour de France`;
+  const double = idx && Array.isArray(idx.cols) && homonymes(idx.cols).has(col.name) && periode(col);
+  const titre = `${col.name}${double ? ` (${periode(col)})` : ''} dans l'histoire du Tour de France`;
   // Colonne « Premier au sommet » seulement si une valeur sourcée existe,
   // avec la réserve et la licence de col.html.
   const avecPremier = col.passages.some((p) => p.premier_au_sommet);
@@ -272,7 +293,7 @@ function pageIndex({ editions, cols, site }) {
   const tries = [...cols].sort((a, b) => EFCol.venues(b) - EFCol.venues(a) || String(a.name).localeCompare(String(b.name), 'fr'));
   const liste = tries.map((c) => {
     const n = EFCol.venues(c);
-    return `<li><a href="col-${encodeURIComponent(c.id)}.html">${esc(c.name)}</a> <span class="meta-line">${n} venue${n > 1 ? 's' : ''}</span></li>`;
+    return `<li><a href="col-${encodeURIComponent(c.id)}.html">${esc(c.name)}</a> <span class="meta-line">${n} venue${n > 1 ? 's' : ''}${periode(c) ? `, ${esc(periode(c))}` : ''}</span></li>`;
   }).join('\n');
   const titre = 'Toutes les éditions et tous les cols du Tour de France, en pages à lire';
   const description = `${editions.length} éditions du Tour de France transcrites village par village et ${cols.length.toLocaleString('fr-FR')} cols et côtes, chacun sur une page complète : étapes, lieux traversés, kilomètres et altitudes imprimés, passages année par année.`;
