@@ -668,7 +668,7 @@ async function main() {
     // Liste des étapes d'une édition (issue #1002) : choisir ne déplace pas
     // la page, le lien voisin nomme l'étape et mène à son détail.
     for (const largeur of [1280, 390]) {
-      const ctx = await browser.newContext({ viewport: { width: largeur, height: 800 }, reducedMotion: 'reduce' });
+      const ctx = await browser.newContext({ viewport: { width: largeur, height: 800 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
       const page = await ctx.newPage();
       await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
       const errs = [];
@@ -697,6 +697,11 @@ async function main() {
       if (avant.bas > 800) errs.push('lien hors de l\'écran');
       if (avant.deborde > 1) errs.push(`débordement horizontal de ${avant.deborde} px`);
       if (!arrive || !/^Étape 14 /.test(titre)) errs.push(`le lien ne mène pas à l'étape (${titre})`);
+      // Édition en erreur : le lien de l'ancienne année ne reste pas.
+      await page.route((u) => u.href.startsWith(BASE) && /1975/.test(u.href), (route) => route.fulfill({ status: 500, body: '{}' }));
+      await page.selectOption('#sel-year', '1975');
+      await page.waitForSelector('#edition-erreur:not([hidden])', { timeout: 15000 }).catch(() => errs.push('erreur non affichée'));
+      if (await page.isVisible('#voir-etape')) errs.push('lien périmé à côté d\'une édition en erreur');
       if (errs.length) failures.push(`liste des étapes (${largeur} px)\n    ${errs.join('\n    ')}`);
       else console.log(`✔ liste des étapes à ${largeur} px : le lien nomme l'étape et y mène`);
       await ctx.close();

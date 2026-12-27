@@ -652,6 +652,7 @@ if (typeof document !== 'undefined') {
    * autre édition ne reste pas dessous (relecture adverse #917 : le titre
    * et le vainqueur de l'année précédente restaient affichés). */
   function showError(err, year) {
+    document.getElementById('voir-etape').hidden = true; // son étape n'est plus affichée
     const box = document.getElementById('edition-erreur');
     box.textContent = `Données indisponibles${year ? ` pour l'édition ${year}` : ''} : ${err.message}`;
     box.hidden = false;
