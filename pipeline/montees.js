@@ -7,8 +7,6 @@
 // Module pur : aucun appel réseau. Tout vient des fichiers de tracés du
 // dépôt ; un col sans tracé sûr n'a simplement pas de montée.
 
-const fs = require('fs');
-const path = require('path');
 const T = require('./traces');
 const { haversine } = require('./geo');
 const { categorize } = require('./climbs');
@@ -225,9 +223,7 @@ function montees({ editions = T.editionsTranscrites(), dir = T.DIR } = {}) {
 let cache = null;
 function monteesDuDepot() {
   const editions = T.editionsTranscrites();
-  let fichiers = [];
-  try { fichiers = fs.readdirSync(T.DIR).sort(); } catch { /* aucun tracé */ }
-  const cle = fichiers.map((f) => { const { mtimeMs, size } = fs.statSync(path.join(T.DIR, f)); return `${f}:${mtimeMs}:${size}`; }).join('|');
+  const cle = T.cleFichiers();
   if (!cache || cache.editions !== editions || cache.cle !== cle) cache = { editions, cle, m: montees({ editions }) };
   return cache.m;
 }

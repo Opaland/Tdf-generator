@@ -189,7 +189,9 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) 
 <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
 <td class="num">${esc(EFEdition.deltaText(s.check))}</td>
 </tr>`).join('\n');
-  const palmares = EFEdition.palmaresHtml(page.palmares);
+  // Ses liens de coureurs partent de la racine du serveur local ; ici la page
+  // est dans partage/, sous l'adresse du site (421 liens morts le 27/12).
+  const palmares = EFEdition.palmaresHtml(page.palmares).replace(/href="\//g, 'href="../');
   const sourceEtapes = EFEdition.sourceEtapesHtml(page.source_etapes);
   const recits = textes.recits || {};
   const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="index.html">Éditions et cols</a></p>

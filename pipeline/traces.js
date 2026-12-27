@@ -372,6 +372,15 @@ function lireFichier(annee, dir = DIR) {
   }
 }
 
+/** Empreinte des fichiers de tracés (nom, date, taille), pour savoir si un
+ * calcul gardé en mémoire vaut encore. Seulement `<année>.json` : un fichier
+ * provisoire de scripts/tracer-itineraires.js peut disparaître entre-temps. */
+function cleFichiers(dir = DIR) {
+  let noms = [];
+  try { noms = fs.readdirSync(dir).filter((f) => /^\d{4}\.json$/.test(f)).sort(); } catch { /* aucun tracé */ }
+  return noms.map((f) => { const { mtimeMs, size } = fs.statSync(path.join(dir, f)); return `${f}:${mtimeMs}:${size}`; }).join('|');
+}
+
 let itinCache = null;
 function editionsTranscrites(file = ITIN_FILE) {
   const { mtimeMs, size } = fs.statSync(file);
@@ -407,8 +416,9 @@ function nonTracable(points) {
 const RAPPORT_MIN = 0.7;
 const RAPPORT_MAX = 1.4;
 function horsDeProportion(km, points) {
+  if (!Number.isFinite(km)) return true;
   const imprime = points[points.length - 1].km - points[0].km;
-  if (!(imprime > 0) || !Number.isFinite(km)) return false;
+  if (!(imprime > 0)) return false;
   return km / imprime < RAPPORT_MIN || km / imprime > RAPPORT_MAX;
 }
 
@@ -436,7 +446,7 @@ function tracesEdition(annee, { editions = editionsTranscrites(), dir = DIR } = 
 }
 
 module.exports = {
-  DIR, VERSION, METHODE, PROFIL, TOLERANCE_M, PAS_ALT_M, ECART_LIEU_M, cleRoute, editionsTranscrites, nonTracable, TROU_MAX_KM, horsDeProportion, RAPPORT_MIN, RAPPORT_MAX, SAUTE, VOITURE, DOUTEUX, AUTO, PROFIL_AUTO, YEAR_RE,
+  DIR, VERSION, METHODE, PROFIL, TOLERANCE_M, PAS_ALT_M, ECART_LIEU_M, cleRoute, cleFichiers, editionsTranscrites, nonTracable, TROU_MAX_KM, horsDeProportion, RAPPORT_MIN, RAPPORT_MAX, SAUTE, VOITURE, DOUTEUX, AUTO, PROFIL_AUTO, YEAR_RE,
   pointsATracer, circuitCoupe, empreinte,
   encoderEntiers, decoderEntiers, encoderLigne, decoderLigne,
   distSegmentM, simplifier, cumuls, localiserVias, serieAltitudes, denivelePositif,
