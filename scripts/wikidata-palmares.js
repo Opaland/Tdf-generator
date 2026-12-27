@@ -6,23 +6,28 @@
 // « déclarée vacante » (P1534 = Q45123627) est gardée vacante. Jamais de
 // complément depuis ProCyclingStats ni FirstCycling (Epic 44).
 //
-// Usage : node scripts/wikidata-palmares.js   (réseau requis, une requête)
+// Usage : node scripts/wikidata-palmares.js            (réseau requis, une requête)
+//         node scripts/wikidata-palmares.js --femmes   Tour de France Femmes
+//           → pipeline/data/palmares_femmes.json (issue #976)
 // La construction du site lit le fichier versionné, sans réseau.
 
 const { CLASSEMENTS, QID, NOM, FILE } = require('../pipeline/palmares');
+const { FILE: FILE_FEMMES } = require('../pipeline/femmes');
 
 const { sparql, ecrireSansRegression } = require('./lib/wikidata');
 const VACANT = 'Q45123627';
 
-const QUERY = `SELECT ?l ?ed ?w ?wfr ?wen ?res ?fin WHERE {
-  ?ed wdt:P31 wd:Q33881; rdfs:label ?l .
-  FILTER(LANG(?l) = "en" && REGEX(?l, "^[0-9]{4} Tour de France$"))
+/** Éditions à lire : classe Wikidata et libellé anglais. */
+const requete = (femmes) => `SELECT ?l ?ed ?w ?wfr ?wen ?res ?fin WHERE {
+  ${femmes ? '?ed wdt:P361|wdt:P3450|wdt:P31 wd:Q1542952' : '?ed wdt:P31 wd:Q33881'}; rdfs:label ?l .
+  FILTER(LANG(?l) = "en" && REGEX(?l, "^[0-9]{4} Tour de France${femmes ? ' Femmes' : ''}$"))
   ?ed p:P1346 ?st . ?st ps:P1346 ?w; pq:P2501 ?res .
   VALUES ?res { ${CLASSEMENTS.flatMap(([, q]) => [].concat(q)).map((q) => `wd:${q}`).join(' ')} }
   OPTIONAL { ?st pq:P1534 ?fin }
   OPTIONAL { ?w rdfs:label ?wfr FILTER(LANG(?wfr) = "fr") }
   OPTIONAL { ?w rdfs:label ?wen FILTER(LANG(?wen) = "en") }
 }`;
+const QUERY = requete(false);
 
 const id = (v) => (typeof v === 'string' ? v.replace('http://www.wikidata.org/entity/', '') : null);
 
@@ -55,21 +60,23 @@ function versPalmares(bindings) {
 }
 
 async function main() {
-  const { editions, rejets } = versPalmares(await sparql(QUERY));
+  const femmes = process.argv.includes('--femmes');
+  const fichier = femmes ? FILE_FEMMES : FILE;
+  const { editions, rejets } = versPalmares(await sparql(requete(femmes)));
   const ordre = (e) => Object.fromEntries(['qid', ...CLASSEMENTS.map(([c]) => c)].filter((k) => k in e).map((k) => [k, e[k]]));
   const doc = {
-    _notes: 'Palmarès de chaque édition masculine (issue #767), lu dans Wikidata (CC0) par scripts/wikidata-palmares.js : vainqueur, 2e, 3e, '
+    _notes: `Palmarès de chaque édition ${femmes ? 'du Tour de France Femmes (issue #976)' : 'masculine (issue #767)'}, lu dans Wikidata (CC0) par scripts/wikidata-palmares.js : vainqueur, 2e, 3e, `
       + 'meilleur grimpeur, classement par points, meilleur jeune ; Q-id du coureur et nom (libellé français, sinon anglais). '
       + '{ vacant: true } : place déclarée vacante dans Wikidata (déclassement), jamais comblée par le suivant. Classements par équipes non repris.',
     source: 'Wikidata (CC0), query.wikidata.org',
     generatedAt: new Date().toISOString().slice(0, 10),
     editions: Object.fromEntries(Object.keys(editions).sort().map((y) => [y, ordre(editions[y])])),
   };
-  ecrireSansRegression(FILE, doc);
-  console.log(`${Object.keys(editions).length} éditions → ${FILE}`);
+  ecrireSansRegression(fichier, doc);
+  console.log(`${Object.keys(editions).length} éditions → ${fichier}`);
   if (rejets.length) console.log(`Écartés : ${rejets.join(' ; ')}`);
 }
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { QUERY, versPalmares };
+module.exports = { QUERY, requete, versPalmares };

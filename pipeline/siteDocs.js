@@ -60,6 +60,12 @@ const FICHIERS = [
     cles: { racine: ['source', 'ecart_m', 'compte', 'annees'], element: ['annee', 'statut', 'notre', 'wikipedia'] },
   },
   {
+    nom: 'femmes.json', motif: /^femmes\.json$/,
+    role: 'Tour de France Femmes depuis 2022 : étapes et vainqueures (Wikipédia en anglais, CC BY-SA, attribuée), podium et maillots (Wikidata, CC0). Les courses féminines antérieures n’y sont pas.',
+    champs: '`{ libelles: { classement: libellé }, editions: [{ annee, debut, fin, distance_km, source, wikidata, palmares: [{ cle, libelle, nom, id }], etapes: [{ numero, date, depart, arrivee, distance_km, vainqueure: { nom, pays, id } | null }] }], coureuses: [{ id, nom, autres?, victoires, tours, etapes: [[année, étape]], palmares: [[année, classement]] }] }`',
+    cles: { racine: ['libelles', 'editions', 'coureuses'] },
+  },
+  {
     nom: 'coureurs.json', motif: /^coureurs\.json$/,
     role: 'Coureurs du palmarès ou vainqueurs d’étape du Tour masculin : victoires d’étape et places au palmarès de chacun, lues dans Wikidata (CC0), jointes par l’élément Wikidata du coureur. Ni temps, ni classement complet, ni nationalité.',
     champs: '`{ source: { url, licence, lu }, compte: { coureurs, vainqueurs_etape, sans_victoire, victoires, dechues, sans_nom }, transcrites: [année], recoupement: { concordantes, ecarts: [{ annee, etape, id, wikidata, nous }] }, coureurs: [{ id, nom, autres?, victoires, tours, premiere, derniere, palmares: [{ cle, libelle, annees }], etapes: [{ annee, etape, cle? }] }] }` — `id` : élément Wikidata ; `autres` : alias français ou anglais de Wikidata, non vérifiés, pour la recherche seulement ; `tours` : victoires au classement général ; `cle` : présente quand l’étape est transcrite (lien vers `edition.html`) ; `transcrites` : années citées dont l’édition a sa page ; `recoupement` : victoires dont notre liste d’étapes (Wikipédia) donne le même vainqueur à l’étape du même numéro, et les autres (`nous` : le ou les noms de notre liste, `null` si l’étape n’y est pas retrouvée) ; victoire déchue non comptée (`dechues`).',
@@ -97,8 +103,8 @@ const FICHIERS = [
   {
     nom: 'recherche.json', motif: /^recherche\.json$/,
     role: 'Index de la recherche unique de l’en-tête : éditions transcrites, étapes, villes-étapes, cols et côtes, coureurs, lieux traversés, tirés des autres fichiers.',
-    champs: '`{ compte: { editions, etapes, villes, cols, coureurs, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms]], …], coureurs: [[id, nom, victoires d’étape, Tours gagnés, [autres noms]?], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `coureurs` : identifiants de `coureurs.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',
-    cles: { racine: ['compte', 'editions', 'etapes', 'villes', 'cols', 'coureurs', 'lieux'] },
+    champs: '`{ compte: { editions, etapes, villes, cols, coureurs, femmes, coureuses, lieux }, editions: [année, …], etapes: [["année/étape", "départ → arrivée"], …], villes: [[id, nom, département, accueils, [autres noms]], …], cols: [[id, nom, type, passages, [autres noms]], …], coureurs: [[id, nom, victoires d’étape, Tours gagnés, [autres noms]?], …], lieux: [[nom, passages], …] }` — `villes` : identifiants de `villes-etapes.json` ; `coureurs` : identifiants de `coureurs.json` ; `cols` : identifiants de `cols-history.json` ; `accueils` : venues du Tour masculin (0 : Tour Femmes seulement) ; autres noms d’un col : `autres_noms` et libellés imprimés de ses passages ; `lieux` : noms des lieux de `passages.json` qu’aucune fiche de col ne porte, un par nom, passages des homonymes additionnés.',
+    cles: { racine: ['compte', 'editions', 'etapes', 'villes', 'cols', 'coureurs', 'femmes', 'coureuses', 'lieux'] },
   },
   {
     nom: 'cols-history.json', motif: /^cols-history\.json$/,

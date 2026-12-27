@@ -65,6 +65,9 @@ licence, distincte du code qui les traite.
   (vainqueur, 2e, 3e, meilleur grimpeur, classement par points, meilleur
   jeune), avec le Q-id de chaque coureur, lu dans Wikidata (CC0) par
   `scripts/wikidata-palmares.js` (issue #767).
+- **`pipeline/data/palmares_femmes.json`** : même relevé pour le Tour de
+  France Femmes (Wikidata, CC0, option `--femmes`, issue #976). Les étapes
+  de `femmes.html` viennent de `stage_towns.json` (Wikipédia, CC BY-SA).
 - **`pipeline/data/chiffres_wikidata.json`** : distance, partants, arrivants
   et Grand Départ de chaque édition, lus dans Wikidata (CC0) par
   `scripts/wikidata-chiffres.js` (issue #770).
