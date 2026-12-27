@@ -113,7 +113,7 @@ test('sommaire : toutes les éditions et tous les cols, en liens', () => {
   assert.strictEqual(chemin, CHEMIN_INDEX);
   assert.match(html, /<a href="edition-1978\.html">1978<\/a>/);
   assert.match(html, /<a href="edition-1951\.html">1951<\/a>/);
-  assert.match(html, /<a href="col-col-du-soulor\.html">Col du Soulor<\/a> <span class="meta-line">1 venue<\/span>/);
+  assert.match(html, /<a href="col-col-du-soulor\.html">Col du Soulor<\/a> <span class="meta-line">1 venue, 1978<\/span>/);
 });
 
 test('données réelles : aucune ancre morte entre cols et éditions, aucun lien de col mort', () => {
@@ -269,4 +269,21 @@ test('site construit : sommaire, récits, redirections, renvois et llms.txt sont
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('cols homonymes : le titre et le sommaire disent les années (story 50.6)', () => {
+  const a = { ...COL, id: 'col-de-l-ange', name: 'Col de l\'Ange', passages: [{ year: 1955, stage: '9', km: 10 }, { year: 1970, stage: '3', km: 20 }] };
+  const b = { ...COL, id: 'col-de-l-ange-2', name: 'Col de l\'Ange', passages: [{ year: 1998, stage: '12', km: 5 }] };
+  const idx = { years: [1955, 1970, 1998, 1978], cols: [a, b, COL] };
+  const titre = (c) => /<title>([^<]*)<\/title>/.exec(pageCol({ col: c, idx, site: SITE }).html)[1];
+  assert.strictEqual(titre(a), 'Col de l\'Ange (1955–1970) dans l\'histoire du Tour de France — ÉtapeForge');
+  assert.strictEqual(titre(b), 'Col de l\'Ange (1998) dans l\'histoire du Tour de France — ÉtapeForge');
+  assert.strictEqual(titre(COL), 'Col du Soulor dans l\'histoire du Tour de France — ÉtapeForge', 'nom unique : titre inchangé');
+  assert.match(pageIndex({ editions: [], cols: idx.cols, site: SITE }).html, /Col de l'Ange<\/a> <span class="meta-line">2 venues, 1955–1970<\/span>/);
+  // Données réelles : moins de titres identiques qu'avant (49 relevés par la relecture).
+  const reel = colsAvecPremiers(colsIndex());
+  const titres = new Map();
+  for (const c of reel.cols) { const t = /<title>([^<]*)<\/title>/.exec(pageCol({ col: c, idx: reel, site: SITE }).html)[1]; titres.set(t, (titres.get(t) || 0) + 1); }
+  const doubles = [...titres].filter(([, n]) => n > 1);
+  assert.ok(doubles.length <= 5, `titres encore identiques : ${doubles.map(([t, n]) => `${n}× ${t}`).join(' | ')}`);
 });
