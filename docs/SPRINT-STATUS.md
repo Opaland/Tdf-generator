@@ -5326,7 +5326,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     sur un segment approximé, erreur du carnet isolée du reste de la fiche,
     saut de zone retirée, ville sur une borne, tests de chaque garde (17,
     chacun vérifié en faisant échouer sa garde).
-  - [x] 41.11t-bis Carnet de route des étapes transcrites (issue #685).
+  - [x] 41.11t-bis Carnet de route des étapes transcrites (issue #685, PR #1003).
     Critères (déclarés le 27/12, avant le code) : sur `edition.html`, une
     étape tracée affiche ses tronçons, coupés à chaque col ou côte placé du
     profil ; km le long du tracé, D+ et D− du tracé (une altitude absente
