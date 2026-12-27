@@ -253,13 +253,14 @@ test('auditer : citer une règle ne dit pas pourquoi le point n’est pas placé
 
 test('auditer : citer Wikipédia sans donner sa distance ne fait pas taire « distance » (#1030)', () => {
   const towns = (n) => [{ label: 'A', km: 0, lat: 45, lon: 1 }, { label: 'B', km: n, lat: 45.1, lon: 1 }];
-  const towns1951 = { editions: { 2000: { stages: [{ number: '1', distanceKm: 200 }, { number: '2', distanceKm: 200 }] } } };
+  const towns1951 = { editions: { 2000: { stages: [{ number: '1', distanceKm: 200 }, { number: '2', distanceKm: 200 }, { number: '3', distanceKm: 26 }] } } };
   const it = { editions: { 2000: { stages: {
     1: { towns: towns(100), note: 'Date lue sur Wikipédia.' },
     2: { towns: towns(100), note: 'Wikipédia donne 200 km ; le profil imprime 100.' },
+    3: { towns: towns(100), note: 'Wikipédia, relu le 26/12/2026.' },
   } } } };
   const d = auditer(it, towns1951, 2000, 2000).constats.filter((c) => c.regle === 'distance');
-  assert.deepStrictEqual(d.map((c) => c.etape), ['2000/1']);
+  assert.deepStrictEqual(d.map((c) => c.etape), ['2000/1', '2000/3']);
 });
 
 test('auditer : « circuit » seul ne dit pas pourquoi un point n’est pas placé (#1031)', () => {

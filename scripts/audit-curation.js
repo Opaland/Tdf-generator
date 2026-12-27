@@ -127,7 +127,7 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         && stageTowns.editions[annee].stages.filter((s) => String(s.number) === String(ancre.number)).length === 1;
       const wiki = ancre && !journee ? ancre.distanceKm : null;
       const note = etape.note || '';
-      const expliquee = /Wikipédia/i.test(note) && new RegExp(`(^|[^\\d,.])${String(wiki).replace('.', '[,.]')}(?![\\d]|[,.]\\d)`).test(note);
+      const expliquee = /Wikipédia/i.test(note) && new RegExp(`(^|[^\\d,.])${String(wiki).replace('.', '[,.]')}(?:[,.]0)?\\s*km`).test(note);
       if (wiki > 0 && longueur > 0 && Math.abs(longueur - wiki) / wiki > DISTANCE_ECART && !expliquee) {
         ajoute('distance', id, `${longueur} km au profil, ${wiki} km sur Wikipédia`);
       }

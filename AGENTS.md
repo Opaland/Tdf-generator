@@ -318,7 +318,9 @@ routine « Backlog autonome » passe chaque jour et livre au plus, par jour :
 4 h, plusieurs fichiers ; L : une demi-journée ou plus. Toute nouvelle issue
 reçoit sa taille à sa création ; `bloquée` s'ajoute quand elle attend une
 décision ou une action externe. Ce qui est enfoui dans une liste de reste à
-faire est sorti en issue propre avant d'être pris.
+faire est sorti en issue propre avant d'être pris. Pour cette routine, le
+quota prime sur « enchaîner tant qu'il reste une story » : quota atteint est un
+vrai arrêt.
 
 **Fusion par l'agent (décision du 22/10/2026, issue #481, reprise
 d'ISTQBFinder).** Une PR se fusionne en squash, sans attendre l'utilisateur,

@@ -7072,3 +7072,13 @@ lire, index, données, MCP) : celui du tracé, sans le tronçon qui part du km 0
 (relecture adverse : le compter faisait passer 109 étapes hors tolérance à
 tort), et aucun sous 50 % de l'étape. 9 départs incohérents (15 km et 40 %)
 passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
+
+## Lot quotidien du 27/12/2026 (quota par taille, AGENTS.md règle 15)
+
+- [ ] #1030, #1031, #1033 (XS) — outillage. CA : « distance » ne se tait que si
+  la note cite Wikipédia et sa distance en km ; « circuit » seul n'est pas un
+  motif ; un run annulé n'annonce pas main en échec. Tests vus rouges.
+- [ ] #1026 à #1029, #1032 (XS) — pages et carnet.
+- [ ] #1022 à #1025 (S) — pages sans JavaScript, type d'étape, communes, partage/.
+- [ ] #700, #1021 (M) — côtes impossibles ; reconstitutions très écartées.
+- [ ] #344 (L) — audit applicatif complet.
