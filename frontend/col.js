@@ -144,7 +144,7 @@ const EFCol = {
   },
 
   cellHtml(c) {
-    const extra = c.passages.length ? ` (étape ${c.passages.map((p) => `${p.stage}, ${p.arrivee ? 'arrivée' : `km ${EFCol.kmText(p)}`}`).join(' ; étape ')})` : '';
+    const extra = c.passages.length ? ` (${c.passages.map((p) => `${EF.etapeBas(p.stage)}, ${p.arrivee ? 'arrivée' : `km ${EFCol.kmText(p)}`}`).join(' ; ')})` : '';
     // Année sans passage relevé comme col : c'est une arrivée d'étape (#919).
     const quoi = c.state === 'crossed' && c.passages.length && c.passages.every((p) => p.arrivee) ? 'arrivée d\'étape' : EFCol.STATE_TEXT[c.state];
     const label = `${c.year} : ${quoi}${extra}`;
@@ -236,7 +236,7 @@ const EFCol = {
   /** Un versant : titre, chiffres, étapes qui l'ont emprunté. Le dessin est
    * posé à part, à la largeur réelle. */
   versantHtml(v, n) {
-    const etapes = v.passages.map((p) => `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`)}">${EF.esc(p.year)}, étape ${EF.esc(p.stage)}</a>`).join(' · ');
+    const etapes = v.passages.map((p) => `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`)}">${EF.esc(p.year)}, ${EF.esc(EF.etapeBas(p.stage))}</a>`).join(' · ');
     return `<div class="versant"><h3>${EF.esc(EFCol.versantTitre(v, n))}</h3><p>${EF.esc(EFCol.versantTexte(v))}</p>` +
       `<div class="versant-profil"></div><p class="meta-line">Étapes tracées par ce versant : ${etapes}.</p></div>`;
   },

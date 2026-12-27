@@ -210,10 +210,11 @@ const EFCarnet = (() => {
       // Un sommet que la route calculée n'atteint pas (#1032) : plus haut
       // point du relief à 2 km du lieu, 150 m au moins sous l'imprimé.
       if (sommet(l) && !l.altitude_doubtful && num(l.altitude_m) != null) {
+        // Un trou dans le relief autour : on ne sait pas, on ne dit rien.
         const autour = (Array.isArray(serie) ? serie : [])
-          .filter((p) => Math.abs(p.km - t.lieux_km[a]) <= 2 && num(p.alt) != null).map((p) => num(p.alt));
-        const haut = autour.length ? Math.max(...autour) : null;
-        if (haut != null && num(l.altitude_m) - haut >= 150) mentions.push(`le tracé n'y monte qu'à ${Math.round(haut)} m`);
+          .filter((p) => Math.abs(p.km - t.lieux_km[a]) <= 2).map((p) => num(p.alt));
+        const haut = autour.length && autour.every((v) => v != null) ? Math.max(...autour) : null;
+        if (haut != null && num(l.altitude_m) - haut >= 150) mentions.push(`le tracé, lui, y monte à ${Math.round(haut)} m`);
       }
       out.push({
         de: String(lieu(de).label || 'Départ'),

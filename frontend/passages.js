@@ -87,7 +87,7 @@ const EFPassages = {
     const items = g.passages.map((p) => {
       const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
       const km = `${p.printed ? '' : '≈ '}${EF.dec(p.km)}`;
-      return `<li><a href="${EF.esc(href)}"><b>${EF.esc(p.year)}</b> — étape ${EF.esc(p.stage)}</a>` +
+      return `<li><a href="${EF.esc(href)}"><b>${EF.esc(p.year)}</b> — ${EF.esc(EF.etapeBas(p.stage))}</a>` +
         `${p.route ? ` <span class="meta-line">${EF.esc(p.route)}</span>` : ''} · km ${EF.esc(km)}</li>`;
     }).join('');
     // Page à lire du lieu : sur le site construit seulement (story 50.10).
@@ -149,7 +149,7 @@ const EFPassages = {
     const titre = `<h3>${EF.esc(c[1])} (${EF.esc(EFPassages.departement(c[0]))})</h3>`;
     const doute = (c[5] || []).map((r) => idx.etapes[r]).filter((e) => e && !vus.has(e)).map((e) => {
       const [year, stage] = e.split('/');
-      return `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(year)}&etape=${encodeURIComponent(stage)}`)}">${EF.esc(year)}, étape ${EF.esc(stage)}</a>`;
+      return `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(year)}&etape=${encodeURIComponent(stage)}`)}">${EF.esc(year)}, ${EF.esc(EF.etapeBas(stage))}</a>`;
     });
     const peutEtre = doute.length ? `<p class="meta-line">Peut-être aussi, par un tronçon incertain : ${doute.join(' · ')}.</p>` : '';
     // Le profil officiel cite la commune : la route calculée ne le dément pas.
@@ -168,7 +168,7 @@ const EFPassages = {
     const deja = n - etapes.length;
     const items = etapes.map((e) => {
       const route = names[`${e.year}/${e.stage}`];
-      return `<li><a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(e.year)}&etape=${encodeURIComponent(e.stage)}`)}"><b>${EF.esc(e.year)}</b> — étape ${EF.esc(e.stage)}</a>` +
+      return `<li><a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(e.year)}&etape=${encodeURIComponent(e.stage)}`)}"><b>${EF.esc(e.year)}</b> — ${EF.esc(EF.etapeBas(e.stage))}</a>` +
         `${route ? ` <span class="meta-line">${EF.esc(route)}</span>` : ''}</li>`;
     }).join('');
     return `<section class="passage-lieu">${titre}<p class="meta-line">${n} étape${n > 1 ? 's' : ''} tracée${n > 1 ? 's' : ''}${dist}` +

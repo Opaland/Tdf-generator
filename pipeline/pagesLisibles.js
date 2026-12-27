@@ -182,7 +182,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) 
   const voisines = [an(page.precedente) ? `<a href="edition-${an(page.precedente)}.html" rel="prev">← ${an(page.precedente)}</a>` : '',
     an(page.suivante) ? `<a href="edition-${an(page.suivante)}.html" rel="next">${an(page.suivante)} →</a>` : ''].filter(Boolean).join(' · ');
   const lignes = page.stages.map((s) => `<tr>
-<td><a href="#${esc(ancreEtape(s.key))}">${esc(s.key)}</a></td>
+<td><a href="#${esc(ancreEtape(s.key))}">${s.key === '0' ? 'Prologue' : esc(s.key)}</a></td>
 <td>${esc(EFEdition.dateText(s.date) || '—')}</td>
 <td>${esc(s.depart || '?')} → ${esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
 <td class="num">${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
@@ -556,12 +556,12 @@ function routeCalculeeHtml(commune, traversees, passages, noms) {
   if (!surs.length && !doutes.length) return '';
   const ys = traversees.etapes.map((e) => Number(e.split('/')[0]));
   const imprime = (e) => (nonPlacees.has(e) ? ' <span class="meta-line">(imprimé sur le profil, position non établie)</span>' : '');
-  const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, étape ${k}`)}${imprime(e)}`).join(' · ');
+  const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, ${EF.etapeBas(k)}`)}${imprime(e)}`).join(' · ');
   return `<h2>${surs.length ? 'Aussi traversé' : 'Peut-être aussi traversé'}, d'après la route calculée</h2>
 <p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length} (${anneesParIntervalles(ys)}).</p>
 ${surs.length ? `<p>${surs.length} étape${surs.length > 1 ? 's' : ''} dont la route passe dans la commune (${esc(ligne[1])}) :</p>
 <ul>
-${surs.map((e) => `<li>${lien(e, (y, k) => `${y}, étape ${k}`)}${noms[e] ? ` <span class="meta-line">${esc(noms[e])}</span>` : ''}${imprime(e)}</li>`).join('\n')}
+${surs.map((e) => `<li>${lien(e, (y, k) => `${y}, ${EF.etapeBas(k)}`)}${noms[e] ? ` <span class="meta-line">${esc(noms[e])}</span>` : ''}${imprime(e)}</li>`).join('\n')}
 </ul>
 ` : ''}${doutes.length ? `<p class="meta-line">${surs.length ? 'Peut-être aussi, par' : 'Par'} un tronçon incertain : ${doutesHtml}.</p>
 ` : ''}`;

@@ -271,6 +271,14 @@ const EF = {
   etapeNom(key) {
     return String(key) === '0' ? 'Prologue' : `Étape ${key}`;
   },
+  /** La même dans une phrase : « prologue », « étape 5 ». */
+  etapeBas(key) {
+    return String(key) === '0' ? 'prologue' : `étape ${key}`;
+  },
+  /** Avec l'article : « le prologue », « l'étape 5 ». */
+  laEtape(key) {
+    return String(key) === '0' ? 'le prologue' : `l'étape ${key}`;
+  },
 
   dec(v, max = 2) {
     if (v == null) return v;

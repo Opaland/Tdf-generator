@@ -36,7 +36,7 @@ const EFRecherche = {
     // même année se lisent dans l'ordre, pas par nom (issue #966).
     for (const [i, [cle, nom]] of (index.etapes || []).entries()) {
       const [y, e] = String(cle).split('/');
-      out.push({ groupe: 'etapes', n: N(`${y} etape ${e} ${nom}`), label: nom, detail: `${y}, étape ${e}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0, ordre: i });
+      out.push({ groupe: 'etapes', n: N(`${y} etape ${e} ${nom}`), label: nom, detail: `${y}, ${String(e) === '0' ? 'prologue' : `étape ${e}`}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0, ordre: i });
     }
     // `autres` : texte cherché en plus du nom (anciens noms, graphies).
     for (const [id, nom, dep, accueils, noms] of index.villes || []) {
@@ -95,7 +95,7 @@ const EFRecherche = {
       if (!contientNom(e.n) && !(e.autres || []).some(contientNom)) continue;
       for (const cle of e.etapes) {
         const [y, etape] = cle.split('/');
-        if (y === annees[0]) garder({ ...e, detail: `${y}, étape ${etape}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(etape)}` });
+        if (y === annees[0]) garder({ ...e, detail: `${y}, ${String(etape) === '0' ? 'prologue' : `étape ${etape}`}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(etape)}` });
       }
     }
     // « Briançon 1952 » : l'index ne date que les cols et les étapes. Sans

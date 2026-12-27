@@ -424,7 +424,7 @@ const EFTrace = {
       if (!a || !b || a.alt == null || b.alt == null) return null;
       return a.alt + (b.alt - a.alt) * (f - Math.floor(f));
     };
-    const nom = `Tour de France ${annee}, étape ${s.key} : ${s.depart || '?'} – ${s.arrivee || '?'}`;
+    const nom = `Tour de France ${annee}, ${String(s.key) === '0' ? 'prologue' : `étape ${s.key}`} : ${s.depart || '?'} – ${s.arrivee || '?'}`;
     const desc = `Reconstitution sur les routes d'aujourd'hui entre les lieux du profil officiel (${EF.dec(t.km)} km tracés` +
       `${s.distance_km != null ? ` pour ${EF.dec(s.distance_km)} km au profil` : ''}). Ce n'est pas le tracé officiel de l'époque : ` +
       'les routes ont changé, certains tronçons sont incertains. Routage BRouter, données © les contributeurs d\'OpenStreetMap (ODbL), relief SRTM. ÉtapeForge, site indépendant, non affilié à ASO.';
