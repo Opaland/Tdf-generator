@@ -303,7 +303,7 @@ test('cols homonymes : le titre et le sommaire disent les années (story 50.6)',
 });
 
 // --- Story 50.8 : « Le Tour de France à <commune> » -------------------------
-const { pageLieu, pagesLieux, villeEtapeDe, lieuxAvecPage, liensLieux, titreLieu, RAYON_VILLE_KM, PASSAGES_MIN_LIEU } = require('../pipeline/pagesLisibles');
+const { pageLieu, pagesLieux, villeEtapeDe, communesParLieu, lieuxAvecPage, liensLieux, titreLieu, RAYON_VILLE_KM, PASSAGES_MIN_LIEU } = require('../pipeline/pagesLisibles');
 const { passagesIndex } = require('../pipeline/editionPages');
 const { communes } = require('../pipeline/textes');
 
@@ -591,4 +591,45 @@ test('« premières » lues sur leur étape, ou sur l\'édition sans étape conn
     assert.strictEqual(h.split(x.source).length - 1 >= 1, true, x.id);
     assert.strictEqual((h.match(/class="premiere"/g) || []).length, entrees.filter((y) => y.annee === x.annee).length, x.id);
   }
+});
+
+test('route calculée : les étapes que le profil n\'imprime pas, dites reconstituées ; rien pour un homonyme (story 50.15)', () => {
+  const traversees = { etapes: ['1962/11', '1970/2', '1971/3', '1972/4b'], communes: [
+    ['64445', 'Pau', 43.3, -0.36, [0, 1, 2], [3]], ['01001', 'Pau', 46, 5, [1]], ['02002', 'Deux', 45, 1, [1]], ['02003', 'Deux', 45.01, 1, [1]], ['03003', 'Rien', 44, 1, []]] };
+  const place = ['Pau', 43.3, -0.36, 'ville', [[1970, '2', 0, 1], [1975, '1', 0, 1]]];
+  const idx = { places: [place, ['Pau (circuit)', 43.31, -0.36, 'ville', [[1962, '11', 9, 1]]], ['Pauillac', 43.3, -0.36, 'ville', [[1971, '3', 1, 1]]]] };
+  const de = communesParLieu(traversees, idx);
+  const page = (commune, pl = place) => pageLieu({ id: 'pau', place: pl, noms: { '1971/3': MECHANT }, commune, traversees, site: SITE }).html;
+  const h = page(de({ place }));
+  const bloc = h.slice(h.indexOf('Aussi traversé'));
+  assert.match(bloc, /<p>1 étape dont la route passe dans la commune \(Pau\) :<\/p>/);
+  assert.doesNotMatch(bloc, /position non établie/);
+  assert.match(bloc, /href="edition-1971\.html#etape-3">1971, étape 3</);
+  assert.doesNotMatch(bloc, /1962, étape 11|1970, étape 2/, 'déjà au tableau, ou imprimée sous un autre libellé');
+  assert.match(bloc, /Peut-être aussi, par un tronçon incertain : <a href="edition-1972\.html#etape-4b">/);
+  assert.match(bloc, /une reconstitution, pas une preuve\..* Étapes tracées à ce jour : 4 \(1962, 1970 à 1972\)\./);
+  // Imprimé mais jamais placé : l'index l'écarte, la page le dit.
+  const towns = [{ label: 'Pau', kind: 'ville', lat: null, lon: null }];
+  const h2 = page(communesParLieu(traversees, idx, { 1971: { stages: { 3: { towns } } }, 1972: { stages: { '4b': { towns: [{ ...towns[0], kind: 'col' }] } } } })({ place }));
+  assert.match(h2, /1971, étape 3<\/a>.*\(imprimé sur le profil, position non établie\)/);
+  assert.strictEqual(h2.split('position non établie').length, 2, 'le col du même nom ne compte pas');
+  const avec = (y, k, town) => page(communesParLieu(traversees, idx, { [y]: { stages: { [k]: { towns: [{ ...towns[0], ...town }] } } } })({ place }));
+  assert.doesNotMatch(avec(1971, '3', { lat: 46, lon: 5 }), /position non établie/, 'un homonyme placé ailleurs ne compte pas');
+  assert.match(avec(1971, '3', { label: 'Pau (centre)' }), /1971, étape 3<\/a>.*position non établie/);
+  assert.match(avec(1972, '4b', {}), /1972, étape 4b<\/a>[^<]*<span class="meta-line">\(imprimé sur le profil/, 'tronçon incertain');
+  // Années : un trou d'un an se voit, une année en double ne compte qu'une fois.
+  const trous = pageLieu({ id: 'pau', place, noms: {}, commune: { ligne: ['64445', 'Pau', 43.3, -0.36, [1]] }, site: SITE,
+    traversees: { etapes: ['1960/1', '1960/2', '1961/1', '1963/1'], communes: [] } }).html;
+  assert.match(trous, /Étapes tracées à ce jour : 4 \(1960 à 1961, 1963\)\./);
+  // Seulement un tronçon incertain : titre au conditionnel.
+  const h3 = page(de({ place }), [...place.slice(0, 4), [[1970, '2', 0, 1], [1971, '3', 0, 1]]]);
+  assert.match(h3, /<h2>Peut-être aussi traversé, d'après la route calculée<\/h2>/);
+  assert.doesNotMatch(h3, /passe dans la commune/);
+  assert.doesNotMatch(h, /<img\b/);
+  assert.strictEqual(de({ place: ['Pau', 43.3, -0.36, 'lieu-dit', []] }), null);
+  assert.strictEqual(de({ place: ['Pau', 48, 2, 'ville', []] }), null, 'homonyme éloigné');
+  assert.strictEqual(de({ place: ['Deux', 45, 1, 'ville', []] }), null, 'deux candidates');
+  assert.doesNotMatch(page(de({ place: ['Rien', 44, 1, 'ville', []] })), /route calculée/);
+  assert.doesNotMatch(page(null), /route calculée/);
+  assert.strictEqual(communesParLieu({ etapes: [], communes: [] })({ place }), null, 'sans données');
 });
