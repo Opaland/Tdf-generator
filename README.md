@@ -174,7 +174,7 @@ npm run generate -- --stage 12          # (re)génère l'étape n° 12
 npm run generate -- --edition 1903      # importe puis génère toute l'édition
 npm run generate -- --import 1903       # import seul
 # options : --offline (simulateur), --force (regénère les étapes déjà faites)
-node scripts/reprendre-mal-placees.js --lister   # étapes dont le tracé part ou arrive au mauvais endroit ; sans --lister : les regénère (réseau)
+node scripts/reprendre-mal-placees.js --lister   # étapes dont le tracé part ou arrive au mauvais endroit ; sans --lister : les regénère (réseau) ; --minutes 240 : s'arrête après 4 h, relancer continue
 ```
 
 ## Mode archives
