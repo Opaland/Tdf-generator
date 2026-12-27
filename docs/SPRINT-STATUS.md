@@ -5859,7 +5859,7 @@ Sprint 44-C, cartes et réutilisation :
   Limite : « Wikipédia en anglais » mène à l'article du Tour, pas à
   chaque article d'année.
 
-- [ ] 44.17 Arriver au bon endroit : lien d'étape, ordre des étapes dans la
+- [x] 44.17 (PR #975) Arriver au bon endroit : lien d'étape, ordre des étapes dans la
   recherche, fiche coureur (issue #966, revue par personas du 26/12).
   Critères (déclarés le 26/12, avant le code) : `edition.html?annee=1975
   &etape=15` montre le titre de l'étape dans le premier écran à 375 et
@@ -5877,6 +5877,26 @@ Sprint 44-C, cartes et réutilisation :
   rendue par le navigateur) ; test de comportement ajouté (fonctions
   pures et contrôle e2e de la position du titre). Limites : Chromium
   seul, glisser réel de la barre et lecteur d'écran non essayés.
+
+- [ ] 44.18 Données ouvertes : victoires d'étape par coureur (issue #969).
+  Critères (déclarés le 27/12, avant le code) : `vainqueurs-etapes.csv`,
+  une ligne par victoire (annee, etape, prologue, coureur, wikidata),
+  autant de lignes que la page `coureurs.html` compte de victoires ;
+  licence CC0 et liens dans le manifeste ; victoires retirées absentes,
+  la note le dit avec leur nombre ; aucune origine du Dico du Tour ;
+  tests sans réseau ; `data.md` et `NOTICE.md` à jour.
+  Relecture adverse : aucun défaut (2 348 lignes, égales à la page des
+  coureurs ; aucune des 31 victoires retirées ; servi en local en pièce
+  jointe ; formules de tableur neutralisées). Limite : Jakob Piil 2003 a
+  une étape vide, Wikidata l'écrivant « Stage 10 to Stage 20 ».
+- [ ] 44.19 Coureurs cherchables sous leurs autres noms (issue #970).
+  Critères (déclarés le 27/12, avant le code) : `scripts/wikidata-
+  vainqueurs.js` lit les alias français et anglais de chaque coureur
+  (requête à part, sans recul du fichier si elle échoue) ; la recherche
+  de l'en-tête et le filtre de `coureurs.html` trouvent un coureur par un
+  autre nom ; la fiche les affiche ; un alias égal au nom (accents et
+  casse pliés) n'est pas gardé ; poids de `recherche.json` mesuré ; tests
+  sans réseau.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
@@ -6215,9 +6235,11 @@ aucun thème sombre.
   écrites : les regex du test ne lisent que la première règle CSS (une
   règle `@media` contraire passerait) ; Chromium expose le nom du h1 en
   capitales (« TOUR DE FRANCE 1975 »), aucun lecteur d'écran réel
-  essayé ; antérieur et non traité : débordement à 768 px avec le
-  texte à 200 %, titre d'onglet non remis à jour après un échec de
+  essayé ; antérieur et non traité : titre d'onglet non remis à jour après un échec de
   changement d'année.
+  Rectifié le 27/12 : le débordement à 768 px en texte 200 % relevé en
+  relecture était un artefact (texte grossi après le chargement) ; grossi
+  dès l'ouverture, 0 px à 768, 1 024 et 1 280 px sur six pages.
 
 ## Epic 40 — Diffusion de l'application sur les stores (issue #563)
 
