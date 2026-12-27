@@ -6513,8 +6513,21 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   dès 40 km sans lieu placé, la légende le dit ; un refus de BRouter par
   surcharge coupe la demande en deux, et un tronçon seul refusé ainsi
   reste une panne à retenter, jamais une route en voiture ; tests.
-- [ ] 49.4 Suites, à déclarer une à une : fiche de col avec son profil
-  réel tiré des tracés ; « passé chez moi » au plus près de la route et
+- [x] 49.7 La montée réelle de chaque col (issue #957). Une fiche de col dit
+  combien de fois le Tour est passé, jamais comment on y monte. Critères :
+  sur la fiche (`col.html` et page lisible sans script), un bloc par versant
+  emprunté — longueur, pente moyenne, km le plus raide, profil km par km
+  avec le dessin de côte existant, étapes tracées par ce versant ; tiré des
+  seuls tracés, au build, sans réseau ; pied : maximum du dénivelé au carré
+  sur la longueur, une redescente de plus de 40 m sépare deux montées ;
+  deux montées dont l'une part de la route de l'autre sont le même versant,
+  montré par la montée de longueur médiane ; écartés : tronçon douteux ou
+  en voiture sur la montée, lieu non atteint, relief inconnu, sommet à plus
+  de 60 m de l'altitude imprimée ; quand la route monte encore après le col, le lieu
+  transcrit fait foi ; versant nommé par le village du pied, sinon par un
+  village de la montée ; la page dit que c'est la route et le
+  relief d'aujourd'hui ; valeurs comparées en test à des montées connues.
+- [ ] 49.4 Suites, à déclarer une à une : « passé chez moi » au plus près de la route et
   non du centre des communes ; tracés dans les données ouvertes (ODbL) ;
   lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
 

@@ -191,7 +191,10 @@ test('itinéraires curés publiés : index et une page par édition', () => {
   for (const f of ['passages.html', 'passages.js']) assert.ok(fs.existsSync(path.join(DIST, f)), `${f} manquant`);
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'edition.html'), 'utf8'), /(href|src)="\/(?!\/)/, 'chemin absolu resté dans edition.html');
   // Story 41.8 : fiches de cols et frise.
-  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data/cols-history.json'), 'utf8')), require('../pipeline/toitDuTour').colsAvecPremiers());
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, 'data/cols-history.json'), 'utf8')), require('../pipeline/montees').avecMontees(require('../pipeline/toitDuTour').colsAvecPremiers()));
+  for (const [id, versants] of Object.entries(require('../pipeline/montees').monteesDuDepot())) {
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(DIST, `data/montees-${id}.json`), 'utf8')), { id, versants }, id);
+  }
   for (const f of ['col.html', 'col.js']) assert.ok(fs.existsSync(path.join(DIST, f)), `${f} manquant`);
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'col.html'), 'utf8'), /(href|src)="\/(?!\/)/, 'chemin absolu resté dans col.html');
   assert.doesNotMatch(fs.readFileSync(path.join(DIST, 'col.js'), 'utf8'), /href="\/col\.html/, 'lien absolu resté dans col.js');

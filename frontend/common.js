@@ -200,6 +200,8 @@ const EF = {
     else if (p === 'api/chiffres') file = 'data/chiffres.json';
     // Histoire d'un col (#678) : un fichier par col d'au moins 3 passages.
     else if ((m = p.match(/^api\/cols-history\/([a-z0-9][a-z0-9-]{0,99})\/recit$/))) file = `data/recit-col-${m[1]}.json`;
+    // Montées d'un col (story 49.7) : un fichier par col qui en a.
+    else if ((m = p.match(/^api\/cols-history\/([a-z0-9][a-z0-9-]{0,99})\/montees$/))) file = `data/montees-${m[1]}.json`;
     // « Le Tour chez moi » (#679) : index des communes qui ont un texte,
     // puis un fichier par texte.
     else if (p === 'api/passages/recits') file = 'data/recits-communes.json';

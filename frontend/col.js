@@ -1,3 +1,4 @@
+/* global EFProfile */
 'use strict';
 // Fiches de cols et frise 1903 → aujourd'hui (story 41.8, issue #643) : lit
 // l'index des cols des itinéraires curés (GET /api/cols-history,
@@ -183,6 +184,44 @@ const EFCol = {
       `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
   },
 
+  /** Titre d'un versant : « Depuis Laruns ». */
+  versantTitre(v, n) {
+    if (v.depuis) return `Depuis ${v.depuis}`;
+    if (v.par) return `Par ${v.par}`;
+    if (v.apres) return `En enchaînant après : ${v.apres}`;
+    return n > 1 ? 'Autre versant' : 'Versant emprunté par le Tour';
+  },
+
+  /** Montée en clair, sous le titre et pour les lecteurs d'écran. */
+  versantTexte(v) {
+    // Espace insécable : un nombre ne se sépare pas de son unité.
+    const u = (n, unite) => `${n}\u00a0${unite}`;
+    return `${u(EF.dec(v.longueur_km), 'km')} à ${u(EF.dec(v.pente_moyenne), '%')} de moyenne, de ${v.pied_m} à ${u(v.sommet_m, 'm')} ` +
+      `(${u(v.denivele_m, 'm')} de dénivelé) ; km le plus raide à ${u(EF.dec(v.pente_max_km), '%')}.`;
+  },
+
+  /** Côte au format de EFProfile.renderClimbSVG : un bloc par km. */
+  versantCote(v, nom) {
+    const n = v.alts.length - 1;
+    const total = v.longueur_km * 1000;
+    return {
+      name: nom, length_km: v.longueur_km, avg_gradient: v.pente_moyenne, max_gradient: v.pente_max_km,
+      category: v.categorie, start_ele_m: v.pied_m, summit_ele_m: v.sommet_m,
+      km_blocks: v.alts.slice(1).map((a, i) => {
+        const toM = i === n - 1 ? total : (i + 1) * 1000;
+        return { fromM: i * 1000, toM, ele0: v.alts[i], ele1: a, gradient: ((a - v.alts[i]) / (toM - i * 1000)) * 100 };
+      }),
+    };
+  },
+
+  /** Un versant : titre, chiffres, étapes qui l'ont emprunté. Le dessin est
+   * posé à part, à la largeur réelle. */
+  versantHtml(v, n) {
+    const etapes = v.passages.map((p) => `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`)}">${EF.esc(p.year)}, étape ${EF.esc(p.stage)}</a>`).join(' · ');
+    return `<div class="versant"><h3>${EF.esc(EFCol.versantTitre(v, n))}</h3><p>${EF.esc(EFCol.versantTexte(v))}</p>` +
+      `<div class="versant-profil"></div><p class="meta-line">Étapes tracées par ce versant : ${etapes}.</p></div>`;
+  },
+
   /** Cellule « Premier au sommet » : seulement si la source le donne. */
   premierHtml(p) {
     const q = p.premier_au_sommet;
@@ -234,6 +273,22 @@ if (typeof document !== 'undefined') {
       : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
   }
 
+  /** Montées du col : le texte d'abord, puis un profil par versant à la
+   * largeur de la page, redessiné quand elle change. */
+  function montrerMontees(col, versants) {
+    const liste = document.getElementById('col-montees-liste');
+    if (!Array.isArray(versants) || !versants.length) return;
+    liste.innerHTML = versants.map((v) => EFCol.versantHtml(v, versants.length)).join('');
+    document.getElementById('col-montees-titre').textContent = versants.length > 1 ? 'Les montées' : 'La montée';
+    document.getElementById('col-montees').hidden = false;
+    const dessiner = () => liste.querySelectorAll('.versant-profil').forEach((boite, i) => {
+      boite.innerHTML = EFProfile.renderClimbSVG(EFCol.versantCote(versants[i], col.name), { width: EFProfile.responsiveWidth(boite.clientWidth, 1000), height: 260 });
+    });
+    dessiner();
+    let attente = null;
+    window.addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(dessiner, 150); });
+  }
+
   function showSheet(idx, col) {
     document.title = `ÉtapeForge — ${col.name}`;
     document.getElementById('col-title').textContent = col.name;
@@ -253,6 +308,11 @@ if (typeof document !== 'undefined') {
       // Sans texte ou fichier absent : la section reste masquée.
       EF.api(`/api/cols-history/${encodeURIComponent(col.id)}/recit`)
         .then((r) => EFCol.remplirHistoire(document, r && r.recit))
+        .catch(() => {});
+    }
+    if (col.montees) {
+      EF.api(`/api/cols-history/${encodeURIComponent(col.id)}/montees`)
+        .then((r) => montrerMontees(col, r && r.versants))
         .catch(() => {});
     }
     document.getElementById('frise').innerHTML = EFCol.friseHtml(EFCol.frise(col, idx));

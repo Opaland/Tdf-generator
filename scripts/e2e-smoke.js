@@ -601,6 +601,32 @@ async function main() {
       await ctx.close();
     }
 
+    // Montées d'un col (story 49.7) : un profil par versant, à la largeur de
+    // la page, sans débordement.
+    for (const largeur of [1280, 375]) {
+      const ctx = await browser.newContext({ viewport: { width: largeur, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(`${BASE}/col.html?id=col-tourmalet`, { waitUntil: 'load' });
+      await page.waitForSelector('#col-montees .versant-profil svg', { timeout: 8000 }).catch(() => errs.push('aucun profil de montée'));
+      /* eslint-disable no-undef -- exécuté dans le navigateur */
+      const etat = await page.evaluate(() => ({
+        versants: document.querySelectorAll('#col-montees .versant').length,
+        dessins: [...document.querySelectorAll('.versant-profil')].map((b) => [b.clientWidth, Number((b.querySelector('svg') || { getAttribute: () => '' }).getAttribute('viewBox').split(' ')[2])]),
+        texte: document.getElementById('col-montees').textContent,
+        deborde: document.documentElement.scrollWidth - window.innerWidth,
+      }));
+      /* eslint-enable no-undef */
+      if (etat.versants < 2) errs.push(`${etat.versants} versant(s) du Tourmalet`);
+      if (etat.dessins.some(([boite, vb]) => Math.abs(vb - Math.min(1000, boite)) > 2)) errs.push(`dessins hors largeur : ${JSON.stringify(etat.dessins)}`);
+      if (!/Depuis Luz/.test(etat.texte) || !/pas un relevé d'époque/.test(etat.texte)) errs.push('texte des montées incomplet');
+      if (etat.deborde > 1) errs.push(`débordement horizontal de ${etat.deborde} px`);
+      if (errs.length) failures.push(`montées de col (${largeur} px)\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ montées de col à ${largeur} px : ${etat.versants} versants, dessinés à la largeur`);
+      await ctx.close();
+    }
+
     // Tracé routé (story 49.2) : sur une étape tracée, la carte porte la
     // route, le relief est dessiné à la largeur de la page, et le bouton
     // GPX rend un fichier ; sur un téléphone, rien ne déborde.
