@@ -6821,6 +6821,10 @@ n'exécute pas ces scripts.
   `role="region"` et `aria-label` sur chaque conteneur de `L.map()`, pages
   et mini-sites ; un test échoue si une carte ajoutée n'en a pas.
 
+- [ ] 50.14 Le README dit les deux usages (issue #993). Revue globale du
+  27/12 : l'introduction ne citait pas le site public. Critères : lien du
+  site en tête, usage local décrit à part, aucun chiffre qui se périme.
+
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub
   Actions (audit d'architecture, A2) : les versionner, les publier en
