@@ -26,6 +26,7 @@ const { tracesEdition } = require('../pipeline/traces');
 const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
 const { pageEdition, pageCol, pageIndex, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
+const { completerEnTete, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
 const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'coureurs.html', 'chiffres.html', 'departements.html', 'explorer.html'];
@@ -145,7 +146,7 @@ const TOKENS = [
   ['/traces.html', 'traces.html'],
   ['/diag.html', 'diag.html'],
 ];
-function rewrite(content, { html = false } = {}) {
+function rewrite(content, { html = false, fichier = null } = {}) {
   let out = content;
   for (const [from, to] of TOKENS) out = out.split(from).join(to);
   if (html) {
@@ -157,6 +158,8 @@ function rewrite(content, { html = false } = {}) {
     // Sans JavaScript, les pages interactives sont vides : elles renvoient
     // aux pages à lire (story 50.1).
     out = out.replace(/(<main\b[^>]*>)/, `$1\n<noscript><p class="note">Cette page a besoin de JavaScript pour dessiner ses cartes et ses tableaux. Sans script, chaque édition et chaque col se lit sur sa page complète : <a href="${DOSSIER_LISIBLE}/index.html">toutes les éditions et tous les cols</a>.</p></noscript>`);
+    // Description, adresse de référence et OpenGraph (story 50.3).
+    if (fichier) out = completerEnTete(out, fichier, process.env.ETAPEFORGE_SITE_URL || SITE_URL);
     // Pas d'en-têtes HTTP sur GitHub Pages : la CSP de l'application voyage
     // dans une balise <meta> (story 42.4, issue #566).
     out = withCspMeta(out, CSP);
@@ -384,7 +387,7 @@ function main() {
       continue;
     }
     const srcPath = path.join(FRONTEND, f.name);
-    if (f.name.endsWith('.html')) write(f.name, rewrite(fs.readFileSync(srcPath, 'utf8'), { html: true }));
+    if (f.name.endsWith('.html')) write(f.name, rewrite(fs.readFileSync(srcPath, 'utf8'), { html: true, fichier: f.name }));
     else if (f.name.endsWith('.js')) write(f.name, rewrite(fs.readFileSync(srcPath, 'utf8')));
     else if (f.name === 'manifest.json') {
       // PWA (backlog utilisateur, 18/09/2026) : start_url/scope et les
@@ -393,6 +396,9 @@ function main() {
       // sous un sous-chemin (opaland.github.io/Tdf-generator/), d'où ce
       // réécrivage dédié plutôt que la simple copie du else ci-dessous.
       const manifest = JSON.parse(fs.readFileSync(srcPath, 'utf8'));
+      // Le site public n'est pas l'application locale (« suivi de sorties
+      // réelles ») : il a sa propre description (story 50.3).
+      manifest.description = DESCRIPTION_SITE;
       manifest.start_url = '.';
       manifest.scope = './';
       for (const icon of manifest.icons) icon.src = icon.src.replace(/^\//, '');
@@ -416,7 +422,10 @@ function main() {
   copyDir(path.join(ROOT, 'docs', 'captures'), path.join(DIST, 'captures'));
 
   // --- 3. Page d'accueil (hub de la démo) --------------------------------------
-  const captures = fs.readdirSync(path.join(DIST, 'captures')).sort();
+  // Seulement les images de la racine : les sous-dossiers (captures de
+  // revue par story) donnaient trois images cassées sur l'accueil.
+  const captures = fs.readdirSync(path.join(DIST, 'captures'), { withFileTypes: true })
+    .filter((f) => f.isFile() && /\.(png|jpe?g|webp)$/i.test(f.name)).map((f) => f.name).sort();
   // Amorces en fichiers, pas en scripts en ligne : la CSP du site les
   // refuserait (story 42.4).
   // ef-static : masque les blocs .outil-local du site public (issue #694).
@@ -428,7 +437,7 @@ function main() {
   write('hub.js', "document.addEventListener('DOMContentLoaded', () => EF.initChrome('accueil'));\n");
   write(
     'index.html',
-    withCspMeta(`<!DOCTYPE html>
+    withCspMeta(completerEnTete(`<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -513,7 +522,7 @@ function main() {
 <script src="common.js"></script>
 <script src="hub.js"></script>
 </body>
-</html>`, CSP)
+</html>`, 'index.html', process.env.ETAPEFORGE_SITE_URL || SITE_URL), CSP)
   );
 
   // --- 3 bis. Pages de partage et sitemap (story 44.8, issue #779) -----------

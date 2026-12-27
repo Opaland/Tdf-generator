@@ -234,6 +234,20 @@ const EFPassages = {
       `<td><a href="${EF.esc(href)}">Étape ${EF.esc(r.stage)}</a>${r.route ? ` <span class="meta-line">${EF.esc(r.route)}</span>` : ''}</td>` +
       `<td>${EF.esc(km)}</td></tr>`;
   },
+
+  /** Adresse partageable d'une recherche par nom (story 50.4) : la page,
+   * suivie de `?q=`. Jamais la position de l'appareil : une recherche
+   * « autour de moi » remet l'adresse nue. */
+  adresse(pathname, q) {
+    const t = typeof q === 'string' ? q.trim().slice(0, 100) : '';
+    return t ? `${pathname}?q=${encodeURIComponent(t)}` : pathname;
+  },
+
+  /** Titre de l'onglet d'une recherche par nom ; sans recherche, `defaut`. */
+  titre(q, defaut) {
+    const t = typeof q === 'string' ? q.trim().slice(0, 100) : '';
+    return t ? `Le Tour de France à « ${t} » — ÉtapeForge` : defaut;
+  },
 };
 
 if (typeof module !== 'undefined') module.exports = EFPassages;
@@ -347,6 +361,15 @@ if (typeof document !== 'undefined') {
     montrerCommunes((l) => EFPassages.communesParNom(l, q), affiches(m), () => 'Aucune commune de France métropolitaine ne porte ce nom.');
   }
 
+  // Une recherche par nom a son adresse et son titre (story 50.4) : le
+  // lien se partage et se retrouve dans l'historique. replaceState : pas
+  // une entrée d'historique par recherche.
+  const TITRE = document.title;
+  function adresser(q) {
+    document.title = EFPassages.titre(q, TITRE);
+    try { window.history.replaceState(null, '', EFPassages.adresse(window.location.pathname, q)); } catch { /* adresse inchangée */ }
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     await EF.initChrome('passages');
     try {
@@ -364,6 +387,7 @@ if (typeof document !== 'undefined') {
       ev.preventDefault();
       const q = document.getElementById('q').value;
       if (EFPassages.fold(q).length < 2) return status('Saisissez au moins deux lettres.');
+      adresser(q);
       chercher(q);
     });
     document.getElementById('btn-here').addEventListener('click', () => {
@@ -372,6 +396,7 @@ if (typeof document !== 'undefined') {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const r = Number(document.getElementById('radius').value);
+          adresser('');
           const { latitude, longitude } = pos.coords;
           const m = EFPassages.near(index.places, latitude, longitude, r);
           show(m, `à moins de ${r} km de votre position`);
@@ -385,6 +410,7 @@ if (typeof document !== 'undefined') {
     const q = EF.qs('q');
     if (q) {
       document.getElementById('q').value = q;
+      document.title = EFPassages.titre(q, TITRE);
       chercher(q);
     }
   });
