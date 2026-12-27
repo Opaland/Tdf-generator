@@ -264,9 +264,19 @@ function ligneCol(p, arrivee, avecPremier) {
     `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}</tr>`;
 }
 
+/** Montées du col (story 49.7), un versant par ligne ; vide sans tracé. */
+function monteesHtml(versants) {
+  if (!Array.isArray(versants) || !versants.length) return '';
+  return `<h2>${versants.length > 1 ? 'Les montées' : 'La montée'}</h2>
+<ul>
+${versants.map((v) => `<li><strong>${esc(EFCol.versantTitre(v, versants.length))}</strong> : ${esc(EFCol.versantTexte(v))}</li>`).join('\n')}
+</ul>
+<p class="meta-line">Relief lu sur les routes d'aujourd'hui (modèle de terrain SRTM), le long du tracé calculé des étapes : pas un relevé d'époque.</p>`;
+}
+
 /** Page d'un col. `col` : fiche de colsIndex ; `idx` : l'index (années
  * transcrites) ; `recit` : histoire du col à jour, ou null. */
-function pageCol({ col, idx, recit = null, site }) {
+function pageCol({ col, idx, recit = null, montees = null, site }) {
   site = base(site);
   const chemin = cheminCol(col.id);
   const double = idx && Array.isArray(idx.cols) && homonymes(idx.cols).has(col.name) && periode(col);
@@ -288,6 +298,7 @@ ${autres ? `<p>${esc(autres)}</p>` : ''}
 <p class="meta-line">${esc(EFCol.summary(col, idx))}</p>
 <p><a class="btn" href="${esc(`../col.html?id=${encodeURIComponent(col.id)}`)}">Frise et carte interactives</a></p>
 ${recitHtml(recit, 'Histoire du col', 'des seuls passages transcrits du col (éditions, étapes, altitudes et catégories imprimées)', 'un nombre peut toutefois être rattaché au mauvais passage.')}
+${monteesHtml(montees)}
 <h2>Passages et arrivées, édition par édition</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
 <table class="stats aligne">

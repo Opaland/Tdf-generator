@@ -306,7 +306,6 @@ test('tracesEdition : sert les étapes à jour, écarte celles dont la transcrip
   // La transcription de l'étape 2 change : son tracé n'est plus servi.
   const modifie = { 1999: { stages: { ...editions[1999].stages, 2: etape(0.011) } } };
   assert.deepStrictEqual(Object.keys(T.tracesEdition(1999, { editions: modifie, dir }).etapes), ['1']);
-  assert.deepStrictEqual(T.etatTraces({ editions: modifie, dir }), [{ annee: 1999, tracables: 3, a_jour: 1, perimees: ['2'], absentes: ['3a'] }]);
 
   // Édition sans fichier, année inconnue ou malformée : null.
   assert.strictEqual(T.tracesEdition(1998, { editions: { 1998: editions[1999] }, dir }), null);
@@ -337,6 +336,7 @@ test('fichiers de tracés du dépôt : format lisible, rangs cohérents, aucun l
       // Un tracé à jour n'est jamais hors de proportion avec les km imprimés.
       const st = DOC.editions[annee].stages[k];
       const lieux = T.pointsATracer(st);
+      if (t.e === T.empreinte(lieux, { circuit: T.circuitCoupe(st) })) assert.strictEqual(T.nonTracable(lieux), null, ou);
       if (lieux.length >= 2 && t.e === T.empreinte(lieux, { circuit: T.circuitCoupe(st) })) assert.ok(!T.horsDeProportion(t.km, lieux), ou);
       assert.strictEqual(t.rangs[0], 0, ou);
       assert.strictEqual(t.rangs[t.rangs.length - 1], ligne.length - 1, ou);
@@ -586,4 +586,44 @@ test('empreinte : dépend de la méthode de tracé, pas la clé du cache des rou
   assert.ok(T.METHODE >= 2);
   const pts = [{ i: 0, km: 0, lat: 45, lon: 2 }, { i: 1, km: 10, lat: 45.1, lon: 2 }];
   assert.notStrictEqual(T.empreinte(pts), T.cleRoute(pts));
+});
+
+test('routerEtape : serveur chargé, la demande est coupée en deux ; un tronçon seul refusé reste une panne', async () => {
+  const chargee = () => Object.assign(new Error('HTTP 400 sur brouter.de — killed by thread-priority-watchdog'), { serviceBusy: true });
+  const r = fauxRouteurs();
+  const lourd = (max) => async (pts) => { if (pts.length > max) throw chargee(); return r.brouter(pts); };
+  const out = await routerEtape(LIEUX, { brouter: lourd(3), osrm: r.osrm });
+  assert.deepStrictEqual(r.appels.brouter, ['A>B>C', 'C>D>E']);
+  // Même ligne que d'un seul tenant, aucun repli en voiture.
+  const entier = await routerEtape(LIEUX, fauxRouteurs());
+  assert.deepStrictEqual(out, entier);
+  assert.deepStrictEqual(r.appels.osrm, []);
+  let demandes = 0;
+  const panne = async () => { demandes++; throw chargee(); };
+  await assert.rejects(routerEtape(Array.from({ length: 80 }, (_, i) => ({ ...LIEUX[0], lat: 45 + i / 100 })), { brouter: panne, osrm: r.osrm }), /watchdog/);
+  assert.strictEqual(demandes, 3); // l'étape, sa moitié, son quart : pas plus
+  assert.deepStrictEqual(r.appels.osrm, []);
+});
+
+test('nonTracable : un trou de plus de 100 km, moins de deux lieux ou un seul point ne se tracent pas', () => {
+  const p = (lat) => ({ lat, lon: 2, km: 0 });
+  assert.match(T.nonTracable([p(45)]), /moins de deux lieux/);
+  assert.match(T.nonTracable([p(45), p(45.1), p(47)]), /211 km à vol d'oiseau/);
+  assert.match(T.nonTracable([p(45), p(45)]), /même point/);
+  assert.strictEqual(T.nonTracable([p(45), p(45.7), p(45)]), null); // 78 km, boucle
+  // Le seuil lui-même : 99 km passe, 101 km non (111,2 km par degré).
+  assert.strictEqual(T.nonTracable([p(45), p(45 + 99 / 111.2)]), null);
+  assert.match(T.nonTracable([p(45), p(45 + 101 / 111.2)]), /101 km/);
+  // Règle appliquée aussi au moment de servir : un fichier d'avant la règle
+  // (ou hors de proportion) n'est pas publié.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-trou-'));
+  const edition = (lat, km) => ({ 1951: { stages: { 1: { towns: [{ label: 'A', km: 0, lat: 45, lon: 2 }, { label: 'B', km, lat, lon: 2 }] } } } });
+  const servi = (lat, km, trace) => {
+    const editions = edition(lat, km);
+    ecrireEdition(dir, '1951', { 1: { e: T.empreinte(T.pointsATracer(editions[1951].stages[1])), km: trace } }, ['1']);
+    return T.tracesEdition('1951', { editions, dir });
+  };
+  assert.ok(servi(45.5, 60, 62));
+  assert.strictEqual(servi(47, 230, 235), null);
+  assert.strictEqual(servi(45.5, 60, 100), null);
 });

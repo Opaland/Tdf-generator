@@ -382,6 +382,22 @@ function editionsTranscrites(file = ITIN_FILE) {
 }
 
 /**
+ * Pourquoi une étape ne se trace pas, ou null. Deux lieux voisins à plus de
+ * 100 km à vol d'oiseau : la route entre eux serait le seul choix du
+ * routeur (Dijon → Paris 1951, transcrite par ses deux bouts). Le seuil suit
+ * les données : 13 étapes sur 1 646 le dépassent (104 km et plus), la
+ * suivante est à 75 km.
+ */
+const TROU_MAX_KM = 100;
+function nonTracable(points) {
+  if (points.length < 2) return 'moins de deux lieux placés';
+  const pas = points.slice(1).map((p, k) => haversine(points[k], p) / 1000);
+  if (Math.max(...pas) > TROU_MAX_KM) return `${Math.round(Math.max(...pas))} km à vol d'oiseau sans lieu placé`;
+  if (Math.max(...pas) < 0.05) return 'tous les lieux au même point';
+  return null;
+}
+
+/**
  * Un tracé dont la longueur contredit en bloc les km imprimés entre son
  * premier et son dernier lieu (moins de 70 % ou plus de 140 %) n'est pas
  * une image de l'étape : il n'est pas publié, la page garde ses lignes
@@ -411,38 +427,18 @@ function tracesEdition(annee, { editions = editionsTranscrites(), dir = DIR } = 
     const t = doc.etapes[k];
     if (!t) continue;
     const pts = pointsATracer(st);
-    if (pts.length < 2 || empreinte(pts, { profil: doc.profil || PROFIL, circuit: circuitCoupe(st) }) !== t.e) continue;
+    if (nonTracable(pts) || empreinte(pts, { profil: doc.profil || PROFIL, circuit: circuitCoupe(st) }) !== t.e) continue;
+    if (horsDeProportion(t.km, pts)) continue;
     etapes[k] = t;
   }
   if (!Object.keys(etapes).length) return null;
   return { annee: Number(y), profil: doc.profil || PROFIL, tolerance_m: doc.tolerance_m, pas_alt_m: doc.pas_alt_m, etapes };
 }
 
-/** État des tracés de toutes les éditions transcrites : par édition, les
- * étapes traçables, tracées à jour, périmées et jamais tracées. */
-function etatTraces({ editions = editionsTranscrites(), dir = DIR } = {}) {
-  const out = [];
-  for (const y of Object.keys(editions).filter((k) => YEAR_RE.test(k)).sort()) {
-    const doc = lireFichier(y, dir);
-    const e = { annee: Number(y), tracables: 0, a_jour: 0, perimees: [], absentes: [] };
-    for (const [k, st] of Object.entries(editions[y].stages || {})) {
-      const pts = pointsATracer(st);
-      if (pts.length < 2) continue;
-      e.tracables++;
-      const t = doc && doc.etapes && doc.etapes[k];
-      if (!t) e.absentes.push(k);
-      else if (t.e === empreinte(pts, { profil: doc.profil || PROFIL, circuit: circuitCoupe(st) })) e.a_jour++;
-      else e.perimees.push(k);
-    }
-    out.push(e);
-  }
-  return out;
-}
-
 module.exports = {
-  DIR, VERSION, METHODE, PROFIL, TOLERANCE_M, PAS_ALT_M, ECART_LIEU_M, cleRoute, horsDeProportion, RAPPORT_MIN, RAPPORT_MAX, SAUTE, VOITURE, DOUTEUX, AUTO, PROFIL_AUTO, YEAR_RE,
+  DIR, VERSION, METHODE, PROFIL, TOLERANCE_M, PAS_ALT_M, ECART_LIEU_M, cleRoute, editionsTranscrites, nonTracable, TROU_MAX_KM, horsDeProportion, RAPPORT_MIN, RAPPORT_MAX, SAUTE, VOITURE, DOUTEUX, AUTO, PROFIL_AUTO, YEAR_RE,
   pointsATracer, circuitCoupe, empreinte,
   encoderEntiers, decoderEntiers, encoderLigne, decoderLigne,
   distSegmentM, simplifier, cumuls, localiserVias, serieAltitudes, denivelePositif,
-  construireTrace, tracesEdition, etatTraces, lireFichier,
+  construireTrace, tracesEdition, lireFichier,
 };
