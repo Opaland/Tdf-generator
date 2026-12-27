@@ -30,6 +30,8 @@ function numeroEtape(libelle) {
   return m ? { numero: Number(m[1]), cle: `${Number(m[1])}${m[2]}` } : null;
 }
 
+const rangEtape = (libelle) => { const n = numeroEtape(libelle); return n ? n.numero : 99; };
+
 /**
  * @param {object} opts
  * @param {object} opts.victoires doc de vainqueurs_etapes.json
@@ -96,7 +98,9 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
       tours: (f.palmares.vainqueur || []).length,
       premiere: Math.min(...annees), derniere: Math.max(...annees),
       palmares: lignes,
-      etapes: f.etapes.sort((a, b) => a.annee - b.annee || a.etape.localeCompare(b.etape, 'fr', { numeric: true })),
+      // Prologue avant l'étape 1 de son année (issue #966) ; libellé non
+      // reconnu : après les étapes numérotées.
+      etapes: f.etapes.sort((a, b) => a.annee - b.annee || rangEtape(a.etape) - rangEtape(b.etape) || a.etape.localeCompare(b.etape, 'fr', { numeric: true })),
     };
   }).sort((a, b) => b.victoires - a.victoires || b.tours - a.tours || a.nom.localeCompare(b.nom, 'fr'));
 

@@ -5842,7 +5842,7 @@ Sprint 44-C, cartes et réutilisation :
   1967-1968 non liées (étape « 1 » chez Wikidata, « 1b » ici) ; une
   édition non transcrite n'a pas de lien ; correctifs sans second passage.
 
-- [ ] 44.16 Données ouvertes : victoires retirées dites, licences en liens
+- [x] 44.16 (PR #972) Données ouvertes : victoires retirées dites, licences en liens
   (issue #965, revue par personas du 26/12). Critères (déclarés le
   26/12, avant le code) : `etapes.csv` porte une colonne
   `victoire_retiree` (1 quand Wikidata déclare une victoire retirée sur
@@ -5862,6 +5862,25 @@ Sprint 44-C, cartes et réutilisation :
   — remplacée ici et dans le crédit des cartes (`frontend/common.js`).
   Limite : « Wikipédia en anglais » mène à l'article du Tour, pas à
   chaque article d'année.
+
+- [ ] 44.17 Arriver au bon endroit : lien d'étape, ordre des étapes dans la
+  recherche, fiche coureur (issue #966, revue par personas du 26/12).
+  Critères (déclarés le 26/12, avant le code) : `edition.html?annee=1975
+  &etape=15` montre le titre de l'étape dans le premier écran à 375 et
+  1 280 px une fois la page chargée (récit compris), sans déplacer un
+  visiteur qui a déjà fait défiler ; la recherche « 1975 » rend les
+  étapes dans l'ordre de la course ; le libellé du champ nomme étapes et
+  coureurs ; sur une fiche coureur, le prologue précède l'étape 1 de son
+  année, la fiche précède l'introduction, et une ligne dit où signaler
+  une erreur ; `stage.html` dit « itinéraire transcrit ». Hors périmètre,
+  noté : les éditions Femmes dans la recherche (pas de page d'édition).
+  Relecture adverse : corrigé — un défilement sans molette ni touche
+  (barre, recherche dans la page) n'était pas vu, le visiteur était
+  ramené (mesuré : y 0 → 6 825 ; après : reste à 0) ; retour arrière et
+  rechargement renvoyaient au détail (6 825 ; après : 449, position
+  rendue par le navigateur) ; test de comportement ajouté (fonctions
+  pures et contrôle e2e de la position du titre). Limites : Chromium
+  seul, glisser réel de la barre et lecteur d'écran non essayés.
 
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
