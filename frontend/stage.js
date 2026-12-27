@@ -347,10 +347,13 @@ function renderFiche() {
   const st = FULL.stage;
   document.title = `ÉtapeForge — ${st.name}`;
   document.getElementById('st-name').textContent = st.name;
+  const sansParcours = EF.sansParcours(st);
+  // Profil, côtes, km par km et exports du tracé : masqués (style.css).
+  document.getElementById('fiche').classList.toggle('sans-parcours', sansParcours);
 
   const meta = [
     EF.day(st.date), st.stage_type, st.status,
-    `${EF.dec(st.generated_distance_km)} km`, `D+ ${st.total_ascent_m} m`,
+    ...(sansParcours ? [`${EF.dec(st.official_distance_km)} km`] : [`${EF.dec(st.generated_distance_km)} km`, `D+ ${st.total_ascent_m} m`]),
     FULL.edition ? FULL.edition.name : null,
     // Nom du routeur : vocabulaire d'outil, gardé pour l'éditeur (issue #694).
     FULL.track && !window.EF_STATIC ? `routage : ${FULL.track.router}` : null,
@@ -368,7 +371,8 @@ function renderFiche() {
     }
     p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
       `Itinéraire transcrit de l'étape, village par village (${EF.esc(it.year)}, étape ${EF.esc(it.key)})</a>` +
-      ' : transcrit du profil publié, il fait référence pour le parcours. Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.';
+      ' : transcrit du profil publié, il fait référence pour le parcours.' +
+      (sansParcours ? '' : ' Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.');
   }
 
   // Statistiques de la sortie — durée, vitesse moyenne/max (pipeline/rideStats.js) —
@@ -393,7 +397,11 @@ function renderFiche() {
   // Bandeau reconstruction historique.
   const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
   let reconstruction = extremitesHtml(FULL.extremites);
-  if (delta != null) {
+  if (sansParcours) {
+    reconstruction += `<div class="note" id="st-sans-parcours" role="note"><b>Parcours non reconstitué.</b> Distance officielle : ${EF.esc(EF.dec(st.official_distance_km))} km. ` +
+      'Cette page ne connaît que les lieux de départ et d’arrivée, trop proches pour en déduire la route : ni profil, ni côtes, ni dénivelé.' +
+      `${it && it.year && it.key ? ' L’itinéraire transcrit, ci-dessus, donne les lieux traversés.' : ''}</div>`;
+  } else if (delta != null) {
     reconstruction +=
       `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')} — ` +
       `distance officielle ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +

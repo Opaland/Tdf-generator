@@ -5989,6 +5989,14 @@ Sprint 44-C, cartes et réutilisation :
   Vire à sa mairie, Arenberg devant la trouée, trois notes qui ne disaient
   pas ce qu'elles prouvent.
 
+- [ ] 44.25 Une étape sans parcours reconstitué le dit (issue #982). Constat
+  du 27/12 : 147 fiches, presque toutes en circuit, affichent « 0,1 km ·
+  D+ 0 m ». Critères (déclarés le 27/12) : sous 5 % de la distance
+  officielle, la fiche donne la distance officielle et dit « Parcours non
+  reconstitué » ; profil, côtes, km par km et exports du tracé masqués ;
+  l'itinéraire transcrit reste lié ; même mention dans les archives et sur
+  la carte du Tour ; les autres étapes ne changent pas.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR

@@ -407,6 +407,16 @@ const EF = {
     if (!officialKm || !generatedKm) return null;
     return ((generatedKm - officialKm) / officialKm) * 100;
   },
+  /**
+   * Étape sans parcours reconstitué : le tracé fait moins de 5 % de la
+   * distance officielle. Presque toujours un circuit dont seul le lieu de
+   * départ et d'arrivée est connu (147 étapes le 27/12/2026, dont le site
+   * disait « 0,1 km · D+ 0 m »).
+   */
+  sansParcours(st) {
+    return !!st && st.official_distance_km > 0 && st.generated_distance_km != null
+      && st.generated_distance_km < 0.05 * st.official_distance_km;
+  },
   // "+X.X %" / "-X.X %" — même gabarit d'affichage répété à chaque site
   // qui utilise distanceDelta().
   formatDelta(delta) {

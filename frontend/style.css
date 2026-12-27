@@ -389,6 +389,14 @@ table.kmtable tr:nth-child(even) { background: var(--ligne-survol); }
   background: var(--jaune-fond); border: 1px solid var(--jaune-bord); border-radius: var(--radius-md);
   padding: 10px 14px; font-size: 0.88em; margin: 10px 0;
 }
+/* Étape sans parcours reconstitué (EF.sansParcours) : rien à montrer d'un
+ * tracé de 0,1 km. !important : ces sections reçoivent un display en ligne. */
+.sans-parcours [data-trace],
+.sans-parcours #pain-section,
+.sans-parcours #surface-section,
+.sans-parcours #communes-section,
+.sans-parcours #carnet-section,
+.sans-parcours #similar-section { display: none !important; }
 .reconstruction {
   background: var(--bleu-fond); border: 1px solid var(--bleu-bord); border-radius: var(--radius-md);
   padding: 10px 14px; font-size: var(--fs-md); margin: 10px 0;
