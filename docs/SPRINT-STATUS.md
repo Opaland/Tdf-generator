@@ -6763,6 +6763,11 @@ n'exécute pas ces scripts.
   sur cette étape dans la page à lire, avec sa source ; aucune étape
   citée à tort.
 
+- [ ] 50.13 Les cartes ont un nom (issue #990). Revue des personas : sept
+  cartes Leaflet sur neuf n'ont ni rôle ni nom accessible. Critères :
+  `role="region"` et `aria-label` sur chaque conteneur de `L.map()`, pages
+  et mini-sites ; un test échoue si une carte ajoutée n'en a pas.
+
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub
   Actions (audit d'architecture, A2) : les versionner, les publier en
