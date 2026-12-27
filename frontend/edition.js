@@ -479,12 +479,12 @@ if (typeof document !== 'undefined') {
         <td>${EF.esc(EFEdition.dateText(s.date) || '—')}</td>
         <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
         <td>${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
-        <td>${EF.esc(EFTrace.dPlusTexte(traceDe(s)))}</td>
+        <td>${EF.esc(EFTrace.dPlusTexte(traceDe(s), s))}</td>
         <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
         <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
       </tr>`).join('');
     EF.labelCells(document.getElementById('edition-stages'));
-    document.getElementById('edition-denivele').textContent = EFTrace.dPlusEdition(p.stages.map((s) => [s.key, traceDe(s)]), p.stages.length);
+    document.getElementById('edition-denivele').textContent = EFTrace.dPlusEdition(p.stages.map((s) => [s.key, traceDe(s), s]), p.stages.length);
     document.querySelector('#edition-controle-table tbody').innerHTML = p.stages.map((s) => `<tr>
         <td>${EF.esc(s.key)}</td>
         <td>${EF.esc(EFEdition.coverageText(s.check))}</td>
@@ -540,8 +540,8 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-map-legende').textContent = t ? EFTrace.legendeTexte(t, s) : EFEdition.LEGENDE_DROITES;
     document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : 'Profil des altitudes imprimées';
     const boite = document.getElementById('stage-profile');
-    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth) : EFEdition.profileSvg(s.points);
-    document.getElementById('stage-profile-note').textContent = t ? EFTrace.chiffresTexte(t, traces.pas_alt_m) : '';
+    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s) : EFEdition.profileSvg(s.points);
+    document.getElementById('stage-profile-note').textContent = t ? EFTrace.chiffresTexte(t, traces.pas_alt_m, s) : '';
     const gpx = document.getElementById('stage-gpx');
     gpx.hidden = !t;
     gpx.onclick = t ? () => EFEdition.telecharger(EFTrace.nomFichier(page.year, s.key), EFTrace.gpx(page.year, s, t, traces.pas_alt_m)) : null;
@@ -757,7 +757,7 @@ if (typeof document !== 'undefined') {
         const s = page && page.stages.find((x) => x.key === document.getElementById('sel-stage').value);
         const t = s && traceDe(s);
         const boite = document.getElementById('stage-profile');
-        if (t) boite.innerHTML = EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth);
+        if (t) boite.innerHTML = EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s);
       }, 150);
     });
     await loadYear(year, EF.qs('etape'));

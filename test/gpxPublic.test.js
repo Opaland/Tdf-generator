@@ -90,8 +90,9 @@ test('GPX d’une trace importée : pas présentée comme une reconstitution', (
 });
 
 test('GPX : plafond de points, tolérance relevée et écrite', () => {
-  // Zigzag de ±15 m à chaque point : à 10 m, rien ne se simplifie.
-  const dense = Array.from({ length: 20000 }, (_, i) => ({ lat: 45 + i * 0.0001, lon: 6 + (i % 2 ? 0.0004 : 0) }));
+  // Zigzag de ±15 m à chaque point : à 10 m, rien ne se simplifie
+  // (6 000 points : le pire cas est quadratique, 20 000 prenaient 30 s).
+  const dense = Array.from({ length: 6000 }, (_, i) => ({ lat: 45 + i * 0.0001, lon: 6 + (i % 2 ? 0.0004 : 0) }));
   const e = etape();
   e.track.geojson.geometry.coordinates = dense.map((p) => [p.lon, p.lat]);
   e.samples = dense.map((p, i) => ({ idx: i, dist_m: i * 11, lat: p.lat, lon: p.lon, ele_raw_m: 500 }));

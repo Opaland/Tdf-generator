@@ -134,8 +134,12 @@ le long du tracé avec les altitudes imprimées en repère, et propose le GPX.
 - Un tracé porte l'empreinte de la transcription dont il vient. Dès que
   celle-ci change, il n'est plus servi (retour aux lignes droites) jusqu'à
   la prochaine passe du script — jamais un tracé périmé.
-- La construction du site ne calcule rien : elle publie les fichiers
-  (`data/trace-<année>.json`), hors ligne.
+- La construction du site publie ces fichiers (`data/trace-<année>.json`) et
+  en tire, hors ligne, la montée réelle des cols
+  (`pipeline/montees.js`), le dénivelé des étapes et des éditions.
+- Après tout changement de tracé, `node scripts/communes-traversees.js`
+  (réseau requis) refait `pipeline/data/communes_traversees.json`, les
+  communes traversées par chaque étape ; un test le réclame.
 - Ce n'est pas le tracé officiel de l'époque : c'est la route d'aujourd'hui
   entre les lieux que le profil imprime.
 
