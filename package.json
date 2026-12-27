@@ -24,7 +24,8 @@
     "monkey": "node scripts/monkey.js",
     "mutation": "stryker run",
     "benchmark": "node scripts/benchmark.js",
-    "e2e": "node scripts/e2e-smoke.js"
+    "e2e": "node scripts/e2e-smoke.js",
+    "e2e:lisible": "node scripts/e2e-lisible.js"
   },
   "engines": {
     "node": ">=20"

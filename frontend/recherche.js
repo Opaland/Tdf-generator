@@ -43,8 +43,8 @@ const EFRecherche = {
       // Aucune venue du Tour masculin : la ville n'a reçu que le Tour Femmes.
       out.push({ groupe: 'villes', n: N(nom), autres: (noms || []).map(N), label: dep ? `${nom} (${dep})` : nom, detail: accueils > 0 ? pl(accueils, 'accueil', 'accueils') : 'au Tour Femmes seulement', href: `/villes.html?id=${encodeURIComponent(id)}`, poids: accueils });
     }
-    for (const [id, nom, type, passages, noms] of index.cols || []) {
-      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages });
+    for (const [id, nom, type, passages, noms, etapes] of index.cols || []) {
+      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages, etapes: etapes ? String(etapes).split(' ') : [] });
     }
     for (const [id, nom, victoires, tours, noms] of index.coureurs || []) {
       const detail = [victoires ? pl(victoires, "victoire d'étape", "victoires d'étape") : "au palmarès, sans victoire d'étape", tours ? pl(tours, 'Tour gagné', 'Tours gagnés') : ''].filter(Boolean).join(', ');
@@ -70,7 +70,9 @@ const EFRecherche = {
    * Chaque mot tapé doit commencer un mot du
    * nom. Dans un groupe : le nom exact, puis celui qui commence par la
    * saisie, puis les autres ; à égalité, le plus de passages d'abord.
-   * Moins de deux caractères : rien.
+   * Moins de deux caractères : rien. Une année tapée avec un nom de col
+   * (« Galibier 1952 ») mène aux étapes de l'année qui l'ont
+   * passé ; sans étape trouvée, aux fiches de ce nom, toutes années.
    */
   chercher(entrees, saisie, max = EFRecherche.MAX) {
     const q = EFRecherche.norme(saisie);
@@ -79,10 +81,37 @@ const EFRecherche = {
     const rang = (e) => (e.n === q || (e.autres || []).includes(q) ? 0 : e.n.startsWith(q) ? 1 : 2);
     const contient = (n) => { const t = ` ${n}`; return mots.every((m) => t.includes(m)); };
     const par = new Map();
-    for (const e of entrees) {
-      if (!contient(e.n) && !(e.autres || []).some(contient)) continue;
+    const garder = (e) => {
       if (!par.has(e.groupe)) par.set(e.groupe, []);
       par.get(e.groupe).push(e);
+    };
+    const annees = q.split(' ').filter((m) => /^(19|20)\d\d$/.test(m));
+    const nom = q.split(' ').filter((m) => m !== annees[0]).join(' ');
+    const motsNom = nom.split(' ').map((m) => ` ${m}`);
+    const contientNom = (n) => { const t = ` ${n}`; return motsNom.every((m) => t.includes(m)); };
+    for (const e of entrees) {
+      if (contient(e.n) || (e.autres || []).some(contient)) { garder(e); continue; }
+      if (annees.length !== 1 || nom.length < 2 || !(e.etapes || []).length) continue;
+      if (!contientNom(e.n) && !(e.autres || []).some(contientNom)) continue;
+      for (const cle of e.etapes) {
+        const [y, etape] = cle.split('/');
+        if (y === annees[0]) garder({ ...e, detail: `${y}, étape ${etape}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(etape)}` });
+      }
+    }
+    // « Briançon 1952 » : l'index ne date que les cols et les étapes. Sans
+    // résultat daté qui porte exactement ce nom, on ajoute les fiches du
+    // nom, dites « toutes années » : « Gap 1998 » ne rend pas le seul col
+    // de Wicklow Gap (relecture adverse).
+    let sansAnnee = [];
+    if (annees.length === 1 && nom.length >= 2) {
+      const exact = (e) => e.n === nom || (e.autres || []).includes(nom);
+      const dates = [...par.values()].flat();
+      if (!dates.some(exact)) {
+        const fiches = entrees.filter((e) => !['editions', 'etapes'].includes(e.groupe) && !par.has(e.groupe)
+          && (!dates.length || exact(e) || (e.groupe === 'coureurs' && ` ${e.n} `.includes(` ${nom} `))));
+        sansAnnee = EFRecherche.chercher(fiches, nom, max)
+          .map((g) => ({ ...g, items: g.items.map((e) => ({ ...e, detail: `${e.detail}, toutes années` })) }));
+      }
     }
     const out = [];
     for (const [groupe, titre] of EFRecherche.GROUPES) {
@@ -94,7 +123,7 @@ const EFRecherche = {
     // Le groupe qui porte le nom exact passe devant (« Pau » : la ville ;
     // « Galibier » : le col, avant la ville-étape du même nom).
     out.sort((a, b) => a.rang - b.rang);
-    return out;
+    return [...out, ...sansAnnee];
   },
 
   /** Liste des résultats ; `esc` échappe le texte venu des données. */
