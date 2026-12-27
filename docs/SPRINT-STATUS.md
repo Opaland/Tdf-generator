@@ -6946,6 +6946,15 @@ n'exécute pas ces scripts.
   27/12 : l'introduction ne citait pas le site public. Critères : lien du
   site en tête, usage local décrit à part, aucun chiffre qui se périme.
 
+- [ ] 50.15 La page d'une commune dit aussi les étapes de la route calculée (issue #997).
+  Les stories 49.3 et 49.8 donnent les communes traversées par les étapes
+  tracées ; « Chez moi » les montre, pas la page à lire. Critères : étapes
+  que le tableau ne donne pas déjà, tronçons incertains à part, dites comme
+  une reconstitution ; aucune commune homonyme ; aucun bloc sans étape.
+  Relecture (27/12) : la première version niait que le profil imprime la
+  commune ; faux pour 521 couples page-étape, dont le point n'est pas
+  placé. Ces étapes sont maintenant dites imprimées sur le profil.
+
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub
   Actions (audit d'architecture, A2) : les versionner, les publier en

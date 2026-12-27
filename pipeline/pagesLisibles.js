@@ -471,6 +471,89 @@ function resumeLieu(p) {
   return `Relevé sur le profil officiel de ${n} étape${n > 1 ? 's' : ''}, ${quand}, dans ${ys.length} édition${ys.length > 1 ? 's' : ''} transcrite${ys.length > 1 ? 's' : ''}`;
 }
 
+/** Un lieu imprimé qui porte le nom de la commune, jusqu'à cette distance de
+ * son centre, la cite (« Marseille (La Barasse) », à une dizaine de km). */
+const RAYON_IMPRIME_KM = 20;
+
+/**
+ * Commune (pipeline/communesTraversees.js) de chaque lieu : même nom, ou une
+ * graphie du lieu, à moins de RAYON_VILLE_KM, et une seule ; sinon null.
+ * Seulement pour une ville : un lieu-dit n'est pas la commune entière. Rend
+ * { ligne, imprimees } : `imprimees`, les étapes dont un lieu imprimé tout
+ * près porte le nom de la commune (`idx` : passagesIndex) ; `nonPlacees` :
+ * celles dont le profil l'imprime sans que sa position ait été établie
+ * (`editions` : readEditions).
+ */
+function communesParLieu(traversees, idx = null, editions = {}) {
+  // Points imprimés mais jamais placés : l'index des passages les écarte
+  // (relecture adverse : « Toulon n'est pas relevé » quand le profil l'imprime).
+  const nonPlaces = new Map();
+  for (const [y, ed] of Object.entries(editions)) {
+    for (const [k, st] of Object.entries(ed.stages || {})) {
+      for (const t of st.towns || []) {
+        if (t.kind !== 'ville' || (Number.isFinite(t.lat) && Number.isFinite(t.lon))) continue;
+        const cle = cleLieuPage(t.label);
+        if (!nonPlaces.has(cle)) nonPlaces.set(cle, new Set());
+        nonPlaces.get(cle).add(`${y}/${k}`);
+      }
+    }
+  }
+  // Lieux imprimés par mot de leur nom : « Pau (circuit) » ou « Entrée de
+  // Troyes » citent la commune sous un autre libellé que celui de la page.
+  const parMot = new Map();
+  for (const p of (idx && idx.places) || []) {
+    for (const m of new Set(cleNom(p[0]).split(' '))) {
+      if (!parMot.has(m)) parMot.set(m, []);
+      parMot.get(m).push(p);
+    }
+  }
+  const imprimees = (c) => {
+    const cle = cleNom(c[1]);
+    const rare = cle.split(' ').map((m) => parMot.get(m) || []).sort((a, b) => a.length - b.length)[0] || [];
+    return new Set(rare.filter((p) => ` ${cleNom(p[0])} `.includes(` ${cle} `) && distKm(c[2], c[3], p[1], p[2]) <= RAYON_IMPRIME_KM)
+      .flatMap((p) => p[4].map(([y, k]) => `${y}/${k}`)));
+  };
+  const parCle = new Map();
+  for (const c of (traversees && traversees.communes) || []) {
+    const cle = cleNom(c[1]);
+    if (!parCle.has(cle)) parCle.set(cle, []);
+    parCle.get(cle).push(c);
+  }
+  return ({ place, graphies = [] }) => {
+    if (place[3] !== 'ville') return null;
+    for (const nom of [place[0], ...graphies]) {
+      const v = (parCle.get(cleLieuPage(nom)) || []).filter((c) => distKm(c[2], c[3], place[1], place[2]) <= RAYON_VILLE_KM);
+      if (v.length) return v.length === 1 ? { ligne: v[0], imprimees: imprimees(v[0]), nonPlacees: nonPlaces.get(cleLieuPage(v[0][1])) } : null;
+    }
+    return null;
+  };
+}
+
+/** Étapes dont la route calculée traverse la commune et que le tableau des
+ * passages imprimés ne donne pas (story 50.15) ; tronçons incertains à part. */
+function routeCalculeeHtml(commune, traversees, passages, noms) {
+  if (!commune) return '';
+  const { ligne, imprimees = new Set(), nonPlacees = new Set() } = commune;
+  const vus = new Set([...imprimees, ...passages.map(([y, k]) => `${y}/${k}`)]);
+  const cles = (rangs) => (rangs || []).map((r) => traversees.etapes[r]).filter((e) => e && !vus.has(e))
+    .sort((a, b) => Number(b.split('/')[0]) - Number(a.split('/')[0]) || a.split('/')[1].localeCompare(b.split('/')[1], 'fr', { numeric: true }));
+  const lien = (e, texte) => { const [y, k] = e.split('/'); return `<a href="${esc(`edition-${encodeURIComponent(y)}.html#${ancreEtape(k)}`)}">${esc(texte(y, k))}</a>`; };
+  const surs = cles(ligne[4]);
+  const doutes = cles(ligne[5]);
+  if (!surs.length && !doutes.length) return '';
+  const ys = traversees.etapes.map((e) => Number(e.split('/')[0]));
+  const imprime = (e) => (nonPlacees.has(e) ? ' <span class="meta-line">(imprimé sur le profil, position non établie)</span>' : '');
+  const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, étape ${k}`)}${imprime(e)}`).join(' · ');
+  return `<h2>${surs.length ? 'Aussi traversé' : 'Peut-être aussi traversé'}, d'après la route calculée</h2>
+<p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length}, de ${Math.min(...ys)} à ${Math.max(...ys)}.</p>
+${surs.length ? `<p>${surs.length} étape${surs.length > 1 ? 's' : ''} dont la route passe dans la commune (${esc(ligne[1])}) :</p>
+<ul>
+${surs.map((e) => `<li>${lien(e, (y, k) => `${y}, étape ${k}`)}${noms[e] ? ` <span class="meta-line">${esc(noms[e])}</span>` : ''}${imprime(e)}</li>`).join('\n')}
+</ul>
+` : ''}${doutes.length ? `<p class="meta-line">${surs.length ? 'Peut-être aussi, par' : 'Par'} un tronçon incertain : ${doutesHtml}.</p>
+` : ''}`;
+}
+
 /**
  * Page d'un lieu (story 50.8) : « Le Tour de France à Metz ». `place` :
  * ligne de l'index des passages [nom, lat, lon, type, [[année, étape, km,
@@ -480,8 +563,10 @@ function resumeLieu(p) {
  * sur un seul point de l'index : une page qui en réunit plusieurs ne le
  * reprend pas, ses comptes contrediraient les siens. `ville` : sa fiche de
  * ville-étape (villeEtapeDe), qui couvre les départs et arrivées depuis 1903.
+ * `commune` : ce que rend communesParLieu, avec
+ * `traversees`, l'index entier.
  */
-function pageLieu({ id, place, noms = {}, annees = [], recit = null, points = 1, homonymes = [], graphies = [], ville = null, site }) {
+function pageLieu({ id, place, noms = {}, annees = [], recit = null, points = 1, homonymes = [], graphies = [], ville = null, commune = null, traversees = null, site }) {
   site = base(site);
   const chemin = cheminLieu(id);
   const [nom, lat, lon, type, passages] = place;
@@ -511,7 +596,8 @@ ${lignes}
 </tbody>
 </table>
 </div>
-<p class="meta-line">Une ligne par point relevé : une étape qui part et arrive dans le lieu, ou y repasse, en a plusieurs. Kilomètre tel que le profil de l'étape l'imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom. Km 0 : ville de départ.</p>`;
+<p class="meta-line">Une ligne par point relevé : une étape qui part et arrive dans le lieu, ou y repasse, en a plusieurs. Kilomètre tel que le profil de l'étape l'imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom. Km 0 : ville de départ.</p>
+${routeCalculeeHtml(commune, traversees, passages, noms)}`;
   const donnees = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -619,4 +705,4 @@ ${liste}
   return { chemin: CHEMIN_INDEX, html: gabarit({ site, chemin: CHEMIN_INDEX, titre, description, corps }) };
 }
 
-module.exports = { titreLieu, RAYON_VILLE_KM, liensLieux, CHEMIN_LIEUX, PASSAGES_MIN_LIEU, cheminLieu, lieuxAvecPage, pageLieu, pagesLieux, villeEtapeDe, resumeLieu, DOSSIER, CHEMIN_INDEX, cheminEdition, cheminCol, ancreEtape, jsonLd, pageEdition, pageCol, pageIndex, descriptionEdition, descriptionCol };
+module.exports = { titreLieu, RAYON_VILLE_KM, liensLieux, CHEMIN_LIEUX, PASSAGES_MIN_LIEU, cheminLieu, lieuxAvecPage, pageLieu, pagesLieux, villeEtapeDe, communesParLieu, resumeLieu, DOSSIER, CHEMIN_INDEX, cheminEdition, cheminCol, ancreEtape, jsonLd, pageEdition, pageCol, pageIndex, descriptionEdition, descriptionCol };

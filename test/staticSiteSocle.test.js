@@ -206,6 +206,7 @@ test('itinéraires curés publiés : index et une page par édition', () => {
   const luchon = publie.places.filter((x) => /^(Bagnères-de-)?Luchon$/.test(x[0]) && x[5]);
   assert.ok(luchon.length >= 2);
   assert.strictEqual(new Set(luchon.map((x) => x[5])).size, 1, 'Luchon : une seule page');
+  assert.match(fs.readFileSync(path.join(DIST, 'partage/lieu-adast.html'), 'utf8'), /Aussi traversé, d'après la route calculée/, 'story 50.15');
   // Story 50.10 : 6e colonne, la page à lire du lieu, sur le site seulement.
   const avecPage = publie.places.filter((x) => x.length === 6);
   assert.ok(avecPage.length > 4000, `lieux liés à leur page : ${avecPage.length}`);

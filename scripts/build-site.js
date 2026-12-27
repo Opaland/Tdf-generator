@@ -21,11 +21,11 @@ const { copyDir, removeSync } = require('../pipeline/fsPortable');
 const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
 const { CSP, withCspMeta } = require('../backend/csp');
-const { editionIndex, editionPage, passagesIndex, colsIndex, NO_TOUR } = require('../pipeline/editionPages');
+const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
 const { tracesEdition } = require('../pipeline/traces');
 const { victoiresPays } = require('../pipeline/victoiresPays');
 const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
-const { pageEdition, pageCol, pageIndex, pageLieu, pagesLieux, villeEtapeDe, lieuxAvecPage, liensLieux, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
+const { pageEdition, pageCol, pageIndex, pageLieu, pagesLieux, communesParLieu, villeEtapeDe, lieuxAvecPage, liensLieux, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
 const { completerEnTete, descriptionTour, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
@@ -547,13 +547,16 @@ function main() {
   // réunies restent des redirections.
   const colsAvecPremier = require('../pipeline/toitDuTour').colsAvecPremiers(colsHistory);
   const versLieux = liensLieux(lieuxPages);
+  // Story 50.15 : communes que la route calculée traverse.
+  const traversees = require('../pipeline/communesTraversees').lire();
+  const communeDe = communesParLieu(traversees, passages, readEditions());
   const partages = [
     ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
     ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, montees: montees[c.id], site })),
     pageIndex({ editions: itineraries, cols: colsAvecPremier.cols, site }),
     // Story 50.8 : « Le Tour de France à <commune> », une page par ville
     // ou lieu-dit traversé au moins deux fois, et leur sommaire.
-    ...lieuxPages.map((l) => pageLieu({ ...l, noms: passages.stage_names, annees: passages.years, recit: recitCommune(l.id).recit, ville: villeEtapeDe(l.place, villes && villes.villes), site })),
+    ...lieuxPages.map((l) => pageLieu({ ...l, noms: passages.stage_names, annees: passages.years, recit: recitCommune(l.id).recit, ville: villeEtapeDe(l.place, villes && villes.villes), commune: communeDe(l), traversees, site })),
     ...pagesLieux({ lieux: lieuxPages, site }),
     ...pagesPartage({ editions: [], cols: colsHistory.cols, site }).filter((pg) => pg.ancienne),
   ];
