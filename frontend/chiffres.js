@@ -35,11 +35,16 @@ const EFChiffres = {
       filtre: (x) => x.transcrite },
     { id: 'relief', titre: 'Relief : mètres de dénivelé par kilomètre', source: ['traces'],
       traces: [{ k: 'denivele_km', nom: 'Dénivelé positif (m) par km' }],
-      colonnes: [['denivele_km', 'Dénivelé (m) par km'], ['km_traces', 'Km tracés'], ['etapes_tracees', 'Étapes tracées']],
-      note: () => 'Dénivelé positif des étapes tracées, divisé par leur longueur ; éditions tracées sur 80 % de leur distance au moins. '
+      colonnes: [['denivele_km', 'Dénivelé (m) par km'], ['km_traces', 'Km mesurés'], ['etapes_tracees', 'Étapes tracées (demi-étapes comptées une fois)']],
+      note: () => 'Dénivelé positif des étapes tracées, divisé par leurs km dont le relief est connu ; éditions mesurées sur 80 % de leur distance au moins. '
         + 'C’est le relief des routes d’aujourd’hui entre les lieux transcrits, circuits finaux non compris.',
       filtre: (x) => Number.isFinite(x.denivele_km) },
   ],
+
+  /** Nombre à la française : virgule décimale, entier tel quel. */
+  nombre(v) {
+    return typeof v === 'number' && !Number.isInteger(v) ? EF.dec(v) : String(v);
+  },
 
   /** Ligne aplatie pour les séries et les tableaux. */
   aplatir(x) {
@@ -72,11 +77,11 @@ const EFChiffres = {
         const v = x[t.k];
         if (!Number.isFinite(v)) return;
         const doute = serie.doute ? serie.doute(x) : '';
-        barres += `<rect class="gbarre b${j}${doute ? ' doute' : ''}" x="${(x0 + j * largeur).toFixed(1)}" y="${y(v).toFixed(1)}" width="${largeur.toFixed(1)}" height="${(H - g.b - y(v)).toFixed(1)}"><title>${x.annee} — ${EF.esc(t.nom)} : ${v}${EF.esc(doute)}</title></rect>`;
+        barres += `<rect class="gbarre b${j}${doute ? ' doute' : ''}" x="${(x0 + j * largeur).toFixed(1)}" y="${y(v).toFixed(1)}" width="${largeur.toFixed(1)}" height="${(H - g.b - y(v)).toFixed(1)}"><title>${x.annee} — ${EF.esc(t.nom)} : ${EFChiffres.nombre(v)}${EF.esc(doute)}</title></rect>`;
       });
     });
     let axes = `<line class="axe" x1="${g.l}" y1="${H - g.b}" x2="${W - g.r}" y2="${H - g.b}"/>`;
-    if (!serie.binaire) axes += `<text x="${g.l - 4}" y="${y(max) + 4}" text-anchor="end">${max}</text><text x="${g.l - 4}" y="${H - g.b}" text-anchor="end">0</text>`;
+    if (!serie.binaire) axes += `<text x="${g.l - 4}" y="${y(max) + 4}" text-anchor="end">${EFChiffres.nombre(max)}</text><text x="${g.l - 4}" y="${H - g.b}" text-anchor="end">0</text>`;
     annees.forEach((x, i) => {
       if ((x.annee % 20 === 0 && x.annee - annees[0].annee > 18 && annees[n - 1].annee - x.annee > 12) || i === 0 || i === n - 1) {
         const ancre = i === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
@@ -85,7 +90,7 @@ const EFChiffres = {
       }
     });
     const presentes = annees.filter((x) => serie.traces.some((t) => Number.isFinite(x[t.k])));
-    const label = `${serie.titre}, de ${annees[0].annee} à ${annees[n - 1].annee} : ${presentes.length} années ${serie.binaire ? 'marquées' : `renseignées, maximum ${max}`}. `
+    const label = `${serie.titre}, de ${annees[0].annee} à ${annees[n - 1].annee} : ${presentes.length} années ${serie.binaire ? 'marquées' : `renseignées, maximum ${EFChiffres.nombre(max)}`}. `
       + 'Années sans Tour grisées. '
       + (serie.doute && annees.some((x) => serie.doute(x)) ? 'Barres claires cerclées de couleur : valeur contredite par une autre source, voir la note. ' : '')
       + 'Données détaillées dans le tableau qui suit.';
@@ -94,7 +99,7 @@ const EFChiffres = {
 
   tableHtml(annees, serie) {
     const lignes = annees.filter((x) => x.tour && (serie.filtre ? serie.filtre(x) : serie.colonnes.some(([k]) => x[k] !== null && x[k] !== undefined)));
-    const cell = (v) => (v === null || v === undefined ? '—' : EF.esc(String(v)));
+    const cell = (v) => (v === null || v === undefined ? '—' : EF.esc(EFChiffres.nombre(v)));
     const tete = `<tr><th scope="col">Année</th>${serie.colonnes.map(([, t]) => `<th scope="col" class="num">${EF.esc(t)}</th>`).join('')}</tr>`;
     const corps = lignes.map((x) => `<tr><th scope="row">${x.annee}</th>${serie.colonnes.map(([k]) => `<td class="num">${cell(x[k])}</td>`).join('')}</tr>`).join('');
     return `<table class="stats aligne"><caption>${EF.esc(serie.titre)} : ${lignes.length} lignes</caption><thead>${tete}</thead><tbody>${corps}</tbody></table>`;

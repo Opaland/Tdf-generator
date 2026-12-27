@@ -24,13 +24,16 @@ const RELIEF_PART_MIN = 0.8;
 
 /** Relief d'une édition : mètres de dénivelé par km tracé (seule mesure qui
  * se compare quand toutes les étapes ne sont pas tracées), ou null. `traces` :
- * { étape: { km, d_plus } } ; `km` : longueur de l'édition. */
+ * { étape: { km, d_plus, alt_trous } } ; les km sans altitude ne comptent pas,
+ * leurs mètres manquant ; `km` : longueur de l'édition. */
 function relief(traces, km) {
-  const l = Object.values(traces || {}).filter((t) => t && Number.isFinite(t.d_plus) && t.km > 0);
-  const total = l.reduce((s, t) => s + t.km, 0);
+  const l = Object.entries(traces || {}).filter(([, t]) => t && Number.isFinite(t.d_plus) && t.km > 0);
+  const mesures = (t) => t.km - ((t.alt_trous || []).reduce((s, [a, b]) => s + b - a + 1, 0) * T.PAS_ALT_M) / 1000;
+  const total = l.reduce((s, [, t]) => s + mesures(t), 0);
   if (!(km > 0) || total < km * RELIEF_PART_MIN) return null;
-  const d = l.reduce((s, t) => s + t.d_plus, 0);
-  return { denivele_km: Math.round((d / total) * 10) / 10, km_traces: Math.round(total), etapes_tracees: l.length };
+  const d = l.reduce((s, [, t]) => s + t.d_plus, 0);
+  return { denivele_km: Math.round((d / total) * 10) / 10, km_traces: Math.round(total), // Demi-étapes comptées une fois, comme `etapes`.
+    etapes_tracees: new Set(l.map(([k]) => k.replace(/[a-z]$/, ''))).size };
 }
 
 /** Sources nommées sous chaque graphique. */

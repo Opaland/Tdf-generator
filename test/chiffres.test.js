@@ -36,6 +36,13 @@ test('relief : dénivelé par km des étapes tracées, seulement si 80 % de la d
   assert.strictEqual(relief({ 1: t(100, 500), 2: t(299, 3500) }, 500), null);
   // Une étape sans relief ne compte ni dans les mètres ni dans les km.
   assert.strictEqual(relief({ 1: t(400, 4000), 2: t(100, null) }, 500).km_traces, 400);
+  // Relief troué (5 mesures manquantes, 1 km) : ces km ne comptent pas non plus.
+  assert.strictEqual(relief({ 1: { km: 401, d_plus: 4000, alt_trous: [[10, 14]] } }, 500).denivele_km, 10);
+  // Demi-étapes comptées une fois.
+  assert.strictEqual(relief({ '1a': t(200, 1000), '1b': t(100, 1000), 2: t(150, 500) }, 500).etapes_tracees, 2);
+  global.EF = require('../frontend/common.js');
+  const EFC = require('../frontend/chiffres.js');
+  assert.deepStrictEqual([EFC.nombre(11.3), EFC.nombre(4503), EFC.nombre('24 / 24')], ['11,3', '4503', '24 / 24']);
   assert.strictEqual(relief({}, 500), null);
   assert.strictEqual(relief({ 1: t(400, 4000) }, null), null);
   const r = construire({ wikidata, towns, itineraires, traces: (y) => (y === '1920' ? { 1: t(500, 6000) } : {}) });
