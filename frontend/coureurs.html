@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#16243a">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Les vainqueurs du Tour</title>
+  <meta name="description" content="Les coureurs du palmarès et les vainqueurs d'étape du Tour de France depuis 1903 : victoires d'étape liées à leur édition, places au palmarès, d'après Wikidata.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Les vainqueurs du Tour</h1>
+  <p class="meta-line" id="coureurs-intro">Chargement…</p>
+  <section id="coureur-fiche" class="card" hidden aria-labelledby="coureur-titre">
+    <h2 id="coureur-titre"></h2>
+    <p class="meta-line" id="coureur-resume"></p>
+    <div id="coureur-palmares"></div>
+    <h3 id="coureur-etapes-titre" hidden>Victoires d'étape</h3>
+    <ul id="coureur-etapes" class="colonnes"></ul>
+    <p class="meta-line" id="coureur-source"></p>
+  </section>
+  <p>
+    <label for="coureurs-q">Chercher un coureur</label>
+    <input id="coureurs-q" type="search" autocomplete="off" placeholder="ex. Merckx, Darrigade">
+    <span class="meta-line" id="coureurs-nb" aria-live="polite"></span>
+  </p>
+  <div class="card scrollx" tabindex="0" role="region" aria-label="Coureurs du palmarès et vainqueurs d'étape (tableau défilant)">
+    <table class="stats aligne" id="coureurs-table">
+      <thead><tr>
+        <th scope="col" data-k="nom">Coureur</th>
+        <th scope="col" class="num" data-k="victoires">Victoires d'étape</th>
+        <th scope="col" class="num" data-k="tours">Tours gagnés</th>
+        <th scope="col" class="num" data-k="premiere">Première année</th>
+        <th scope="col" class="num" data-k="derniere">Dernière année</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p id="coureurs-plus" hidden><button type="button" id="coureurs-tout"></button></p>
+  <h2>Recoupement avec notre liste d'étapes</h2>
+  <p class="meta-line" id="coureurs-recoupement"></p>
+  <details id="coureurs-ecarts" hidden>
+    <summary></summary>
+    <div class="card scrollx" tabindex="0" role="region" aria-label="Victoires au nom différent (tableau défilant)">
+      <table class="stats aligne">
+        <thead><tr><th scope="col">Étape</th><th scope="col">Selon Wikidata</th><th scope="col">Selon notre liste d'étapes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+  <p class="meta-line" id="coureurs-source"></p>
+</main>
+<script src="/common.js"></script>
+<script src="/coureurs.js"></script>
+</body>
+</html>

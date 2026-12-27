@@ -246,14 +246,15 @@ const EFEdition = {
       `<path d="${line}" fill="none" stroke="#c0392b" stroke-width="2"/>${dots}</svg>`;
   },
 
-  /** Palmarès (issue #767) : nom en texte échappé, lien Wikidata du coureur ;
-   * une place vacante le dit, jamais comblée. '' sans donnée (pas de section). */
+  /** Palmarès (issue #767) : nom en texte échappé, lié à la fiche du coureur
+   * (issue #781 ; la fiche porte le lien Wikidata) ; une place vacante le
+   * dit, jamais comblée. '' sans donnée (pas de section). */
   palmaresHtml(p) {
     const lignes = p && Array.isArray(p.lignes) ? p.lignes : [];
     const wd = (u) => typeof u === 'string' && /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(u);
     const rows = lignes.filter((l) => l && typeof l.libelle === 'string').map((l) => {
       const qui = l.vacant === true ? '<em>place déclarée vacante</em>'
-        : l.coureur && typeof l.coureur.nom === 'string' && wd(l.coureur.url) ? `<a href="${EF.esc(l.coureur.url)}" rel="noopener">${EF.esc(l.coureur.nom)}</a>` : null;
+        : l.coureur && typeof l.coureur.nom === 'string' && wd(l.coureur.url) ? `<a href="/coureurs.html?id=${EF.esc(l.coureur.url.slice(l.coureur.url.lastIndexOf('/') + 1))}">${EF.esc(l.coureur.nom)}</a>` : null;
       return qui ? `<tr><th scope="row">${EF.esc(l.libelle)}</th><td>${qui}</td></tr>` : '';
     }).join('');
     if (!rows || !wd(p.source)) return '';

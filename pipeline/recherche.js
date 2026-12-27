@@ -1,12 +1,13 @@
 'use strict';
 // Index de la recherche unique du site (story 44.13, issue #778) : un seul
 // fichier compact, construit des index déjà publiés — éditions transcrites,
-// étapes, villes-étapes, cols et côtes, lieux traversés. La recherche se
+// étapes, villes-étapes, cols et côtes, coureurs, lieux traversés. La recherche se
 // fait dans le navigateur (frontend/recherche.js), ici comme sur le site
 // statique (data/recherche.json).
 
 const { editionIndex, passagesIndex, colsIndex, readEditions } = require('./editionPages');
 const { villesEtapes } = require('./villesEtapes');
+const { coureurs: lesCoureurs } = require('./coureurs');
 
 /** Types de lieu de passages.json qui ont déjà leur fiche de col. */
 const TYPES_COL = new Set(['col', 'côte']);
@@ -33,9 +34,12 @@ function rechercheIndex() {
     parNom.set(nom, (parNom.get(nom) || 0) + passages.length);
   }
   const lieux = [...parNom].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+  // Coureurs du palmarès et vainqueurs d'étape (issue #781).
+  const c = lesCoureurs();
+  const coureurs = (c ? c.coureurs : []).map((x) => [x.id, x.nom, x.victoires, x.tours]);
   return {
-    compte: { editions: editions.length, etapes: etapes.length, villes: villes.length, cols: cols.length, lieux: lieux.length },
-    editions, etapes, villes, cols, lieux,
+    compte: { editions: editions.length, etapes: etapes.length, villes: villes.length, cols: cols.length, coureurs: coureurs.length, lieux: lieux.length },
+    editions, etapes, villes, cols, coureurs, lieux,
   };
 }
 
@@ -45,7 +49,7 @@ let cache = null;
 function rechercheIndexCache() {
   // editionIndex() rend un tableau neuf à chaque appel : sa source,
   // readEditions(), est la même tant que le fichier n'a pas changé.
-  const cles = [readEditions(), passagesIndex(), colsIndex(), villesEtapes()];
+  const cles = [readEditions(), passagesIndex(), colsIndex(), villesEtapes(), lesCoureurs()];
   if (!cache || cache.cles.some((k, i) => k !== cles[i])) cache = { cles, index: rechercheIndex() };
   return cache.index;
 }

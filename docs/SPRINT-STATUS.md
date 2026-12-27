@@ -5354,7 +5354,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     transcrit) — vérifié à la main dans Chromium à 1280 et 375 px sur
     une base 1978 fabriquée, après les correctifs de la relecture ; la
     route coûte environ 84 ms sur 2 425 étapes.
-  - [ ] 41.11v Une couleur, un sens : types d'étape et catégories de col
+  - [x] 41.11v (PR #959) Une couleur, un sens : types d'étape et catégories de col
     (issue #708). Mandat du 26/12/2026 ; décision prise : **une palette
     de types disjointe**, les catégories gardent la leur (du jaune au
     noir, lue sur tous les profils) ; le type reste écrit en toutes
@@ -5799,9 +5799,47 @@ Sprint 44-C, cartes et réutilisation :
     de `stage-<id>.json` et `edition-<id>.json`).
   - Les trouvailles mineures vont dans la RAF #885.
 
+- [ ] 44.15 Pages coureur limitées aux vainqueurs (issue #781).
+  Décision prise au titre du mandat de Cédric du 26/12/2026 (« si tu as
+  des décisions à prendre, alors fais-le sans me demander ») : **oui, au
+  périmètre étroit de l'issue**. Le site reste centré sur les parcours ;
+  une fiche coureur n'est qu'un index vers les éditions, jamais une
+  biographie ni un classement.
+  Critères (déclarés le 26/12, avant le code) :
+  - une source d'identité unique : l'élément Wikidata du coureur (CC0).
+    Victoires d'étape lues par `scripts/wikidata-vainqueurs.js` dans un
+    fichier versionné (`pipeline/data/vainqueurs_etapes.json`), mêmes
+    règles que la story 44.4 : victoire déchue non comptée, étape gagnée
+    par une équipe exclue, ex aequo comptés pour chacun. Maillots : ceux
+    de `palmares.json`, joints par l'élément, jamais par le nom ;
+  - `coureurs.html` : liste triable et cherchable, fiche par coureur
+    (`?id=Q…`) avec ses victoires d'étape, chacune liée à son étape
+    quand elle est transcrite (sinon l'année à son édition quand celle-ci
+    a sa page ; précisé le 26/12 après la relecture adverse),
+    ses places au palmarès, et le lien Wikidata. Aucun temps, aucun
+    classement complet, aucune nationalité, aucune date de naissance ;
+  - recoupement écrit sur la page : nombre de victoires dont notre liste
+    d'étapes (Wikipédia) donne le même vainqueur, et la liste des autres ;
+  - maillage : le palmarès d'une édition mène à la fiche, la recherche
+    unique trouve un coureur, la page figure dans « Explorer » ;
+  - même vue en local (`GET /api/coureurs`) et sur le site statique
+    (`data/coureurs.json`, documenté) ; tests sans réseau ; e2e et axe.
+  Relecture adverse (un passage, sur f155f4f) : aucun bloquant ; corrigé —
+  les 7 victoires de prologues transcrits n'étaient pas liées (clé `0`) ;
+  la recherche de la page ignorait ø et ł (« jorgen » ne trouvait rien) ;
+  262 fiches n'avaient aucun lien interne : l'année mène désormais à son
+  édition quand celle-ci a sa page, palmarès compris ; phrase de source.
+  Mesuré sans défaut : totaux égaux à ceux de `victoires_pays.json`
+  (2 325 + 23 ambiguës = 2 348), aucun doublon, aucun faux concordant,
+  échappement, vue publiée limitée à l'identité et aux résultats.
+  Limites écrites : un coureur ne se cherche que sous son libellé
+  Wikidata (Robert Millar y est Philippa York) ; un libellé d'étape non
+  reconnu reste en anglais (un seul : 2003, Jakob Piil) ; 2 victoires de
+  1967-1968 non liées (étape « 1 » chez Wikidata, « 1b » ici) ; une
+  édition non transcrite n'a pas de lien ; correctifs sans second passage.
+
 En attente de décision (proposition écrite dans l'issue, rien d'implémenté) :
 - [ ] 44.14 Photos d'époque du domaine public : copier ou lier (issue #773).
-- [ ] 44.15 Pages coureur limitées aux vainqueurs : périmètre (issue #781).
 - [x] 44.R Revue de fin de routine du 14/12/2026 (diff e1a21a4..main : PR
   #852, #853, #854). Critères (déclarés le 14/12, avant le code) : les
   trouvailles importantes corrigées, chacune avec un test qui échoue sans
