@@ -12,7 +12,7 @@
 const EFEdition = {
   /** Lien à côté de la liste des étapes (issue #1002). */
   voirEtapeTexte(s) {
-    return `Voir l'étape ${s.key} ↓`;
+    return `Voir ${EF.laEtape(s.key)} ↓`;
   },
 
   /** Classe d'une cellule sans valeur (« — ») : la vue téléphone, qui
@@ -162,7 +162,7 @@ const EFEdition = {
     const constat = demis.length
       ? `L'étape ${demandee} de ${annee} est transcrite en demi-étapes (${demis.join(', ')})`
       : `L'étape ${demandee} n'est pas parmi les étapes transcrites de ${annee}`;
-    return `${constat} : la page montre l'étape ${affichee}.`;
+    return `${constat} : la page montre ${EF.laEtape(affichee)}.`;
   },
 
   /** Message d'une année demandée mais pas transcrite, avec les plus proches. */
@@ -188,7 +188,7 @@ const EFEdition = {
   referenceHtml(year, key, id) {
     if (!Number.isInteger(id)) return '';
     return 'Pour le parcours, cet itinéraire transcrit du profil publié fait référence. '
-      + `<a href="${EF.esc(`stage.html?id=${id}`)}">Tracé routé de l'étape ${EF.esc(key)} de ${EF.esc(year)}, avec son profil d'altitude</a> : `
+      + `<a href="${EF.esc(`stage.html?id=${id}`)}">Tracé routé ${String(key) === '0' ? 'du prologue' : `de l'étape ${EF.esc(key)}`} de ${EF.esc(year)}, avec son profil d'altitude</a> : `
       + 'il est calculé à part, à partir d\'autres points de passage, et peut passer ailleurs ou donner une autre distance.';
   },
 
@@ -364,7 +364,14 @@ const EFEdition = {
     const v = p.palmares && Array.isArray(p.palmares.lignes) ? p.palmares.lignes.find((l) => l && l.cle === 'vainqueur') : null;
     if (v && v.vacant === true) morceaux.push('victoire finale déclarée vacante');
     else if (v && v.coureur && typeof v.coureur.nom === 'string') morceaux.push(`vainqueur : ${v.coureur.nom}`);
-    return `${morceaux.join(' · ')}.`;
+    // Un numéro qui manque est dit (#1029), jamais pris pour une erreur ;
+    // « au moins » : demi-étapes et fin d'édition ne se déduisent pas d'ici.
+    const nums = new Set((p.stages || []).map((s) => parseInt(s.key, 10)).filter((k) => k > 0));
+    const manquent = [];
+    for (let k = 1; k < Math.max(0, ...nums); k++) if (!nums.has(k)) manquent.push(k);
+    const absentes = manquent.length
+      ? ` Il manque au moins ${manquent.length > 1 ? `les étapes ${manquent.join(', ')}` : `l'étape ${manquent[0]}`}.` : '';
+    return `${morceaux.join(' · ')}.${absentes}`;
   },
 
   /** Liens vers les éditions transcrites voisines ; '' sans voisine. */
@@ -447,7 +454,7 @@ if (typeof document !== 'undefined') {
   // choisie dans la liste : setUrl l'écrit) ?
   let anneeDansLAdresse = false;
 
-  const stageLabel = (s) => `Étape ${s.key} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
+  const stageLabel = (s) => `${EF.etapeNom(s.key)} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
   function setUrl(year, key) {
     const u = new URL(location.href);
@@ -512,7 +519,7 @@ if (typeof document !== 'undefined') {
       const dPlus = EFTrace.dPlusTexte(traceDe(s), s);
       const vainqueur = EFEdition.vainqueurHtml(s.vainqueur);
       return `<tr>
-        <td><button type="button" class="row-toggle" data-key="${EF.esc(s.key)}" aria-label="Voir l'étape ${EF.esc(s.key)}">${EF.esc(s.key)}</button></td>
+        <td><button type="button" class="row-toggle" data-key="${EF.esc(s.key)}" aria-label="Voir ${EF.esc(EF.laEtape(s.key))}">${s.key === '0' ? 'Prologue' : EF.esc(s.key)}</button></td>
         <td${vide(date)}>${EF.esc(date)}</td>
         <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
         <td${vide(km)}>${EF.esc(km)}</td>

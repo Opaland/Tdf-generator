@@ -443,7 +443,7 @@ function renderFiche() {
       document.getElementById('st-meta').after(p);
     }
     p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
-      `Itinéraire transcrit de l'étape, village par village (${EF.esc(it.year)}, étape ${EF.esc(it.key)})</a>` +
+      `Itinéraire transcrit de l'étape, village par village (${EF.esc(it.year)}, ${EF.esc(EF.etapeBas(it.key))})</a>` +
       ' : transcrit du profil publié, il fait référence pour le parcours.' +
       (sansParcours ? '' : parVillages ? ' Le tracé de cette page le suit.'
         : ' Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.');

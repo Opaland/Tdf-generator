@@ -209,7 +209,7 @@ test('premier au sommet : données du dépôt, Galibier 2022 (12), Bonette 1993,
 
 test('premier au sommet : la colonne n’est émise que sur demande', () => {
   const C = require('../frontend/col.js');
-  global.EF = { esc: (s) => String(s), dec: (n) => String(n), aide: () => '' };
+  global.EF = { esc: (s) => String(s), dec: (n) => String(n), aide: () => '', etapeNom: (k) => `Étape ${k}`, etapeBas: (k) => `étape ${k}` };
   const p = { year: 2022, stage: '12', km: 33, altitude_m: null, category: null, premier_au_sommet: { nom: 'X', pays: 'FRA', source: 'https://exemple.org/w' } };
   assert.ok(C.passageHtml(p, true).includes('X (FRA)'));
   assert.ok(!C.passageHtml(p).includes('X (FRA)'));

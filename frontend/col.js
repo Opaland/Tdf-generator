@@ -144,7 +144,7 @@ const EFCol = {
   },
 
   cellHtml(c) {
-    const extra = c.passages.length ? ` (étape ${c.passages.map((p) => `${p.stage}, ${p.arrivee ? 'arrivée' : `km ${EFCol.kmText(p)}`}`).join(' ; étape ')})` : '';
+    const extra = c.passages.length ? ` (${c.passages.map((p) => `${EF.etapeBas(p.stage)}, ${p.arrivee ? 'arrivée' : `km ${EFCol.kmText(p)}`}`).join(' ; ')})` : '';
     // Année sans passage relevé comme col : c'est une arrivée d'étape (#919).
     const quoi = c.state === 'crossed' && c.passages.length && c.passages.every((p) => p.arrivee) ? 'arrivée d\'étape' : EFCol.STATE_TEXT[c.state];
     const label = `${c.year} : ${quoi}${extra}`;
@@ -236,7 +236,7 @@ const EFCol = {
   /** Un versant : titre, chiffres, étapes qui l'ont emprunté. Le dessin est
    * posé à part, à la largeur réelle. */
   versantHtml(v, n) {
-    const etapes = v.passages.map((p) => `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`)}">${EF.esc(p.year)}, étape ${EF.esc(p.stage)}</a>`).join(' · ');
+    const etapes = v.passages.map((p) => `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`)}">${EF.esc(p.year)}, ${EF.esc(EF.etapeBas(p.stage))}</a>`).join(' · ');
     return `<div class="versant"><h3>${EF.esc(EFCol.versantTitre(v, n))}</h3><p>${EF.esc(EFCol.versantTexte(v))}</p>` +
       `<div class="versant-profil"></div><p class="meta-line">Étapes tracées par ce versant : ${etapes}.</p></div>`;
   },
@@ -252,7 +252,7 @@ const EFCol = {
    * l'étape) ; altitude et catégorie quand le profil les imprime. */
   arriveeHtml(p, avecPremier = false) {
     const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
-    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a></td>${avecPremier ? '<td>—</td>' : ''}` +
+    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">${EF.esc(EF.etapeNom(p.stage))}</a></td>${avecPremier ? '<td>—</td>' : ''}` +
       `<td>arrivée de l'étape</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
       `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
   },
@@ -270,7 +270,7 @@ const EFCol = {
     const href = `/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`;
     // Libellé du profil quand il n'est pas le nom de la fiche (#921).
     const sous = p.label ? ` <span class="meta-line col-sous">« ${EF.esc(p.label)} »</span>` : '';
-    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">Étape ${EF.esc(p.stage)}</a>${sous}</td>${avecPremier ? `<td>${EFCol.premierHtml(p)}</td>` : ''}` +
+    return `<tr><td>${EF.esc(p.year)}</td><td><a href="${EF.esc(href)}">${EF.esc(EF.etapeNom(p.stage))}</a>${sous}</td>${avecPremier ? `<td>${EFCol.premierHtml(p)}</td>` : ''}` +
       `<td>${EF.esc(EFCol.kmText(p))}</td><td>${p.altitude_m != null ? `${EF.esc(p.altitude_m)} m` : '—'}</td>` +
       `<td>${p.category ? EF.esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
   },

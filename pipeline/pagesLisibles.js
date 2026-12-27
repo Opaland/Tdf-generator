@@ -134,7 +134,7 @@ function lieuHtml(p, lien = null) {
   return `<li><span class="km">km ${esc(EFEdition.kmText(p))}</span> ${nom}${details.length ? ` <span class="meta-line">${details.join(', ')}</span>` : ''}</li>`;
 }
 
-const titreEtape = (s) => `Étape ${s.key} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
+const titreEtape = (s) => `${EF.etapeNom(s.key)} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
 /** « Premières fois » (pipeline/premieres.js) d'une étape ou, sans étape,
  * d'une édition : titre, phrase et source lue. */
@@ -182,7 +182,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) 
   const voisines = [an(page.precedente) ? `<a href="edition-${an(page.precedente)}.html" rel="prev">← ${an(page.precedente)}</a>` : '',
     an(page.suivante) ? `<a href="edition-${an(page.suivante)}.html" rel="next">${an(page.suivante)} →</a>` : ''].filter(Boolean).join(' · ');
   const lignes = page.stages.map((s) => `<tr>
-<td><a href="#${esc(ancreEtape(s.key))}">${esc(s.key)}</a></td>
+<td><a href="#${esc(ancreEtape(s.key))}">${s.key === '0' ? 'Prologue' : esc(s.key)}</a></td>
 <td>${esc(EFEdition.dateText(s.date) || '—')}</td>
 <td>${esc(s.depart || '?')} → ${esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
 <td class="num">${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
@@ -210,7 +210,7 @@ ${lignes}
 </tbody>
 </table>
 </div>
-<p class="meta-line">Écart du contrôle : les lieux placés de l'étape, reliés par la route, comparés aux kilomètres du profil — affiché tel quel, hors tolérance compris. ${sourceEtapes}</p>
+<p class="meta-line">Écart du contrôle : les lieux placés de l'étape, reliés par la route, comparés aux kilomètres du profil — affiché tel quel, hors tolérance compris. ${page.stages.some((s) => s.partial) ? '« partielle » : une partie seulement du profil a pu être transcrite. ' : ''}${sourceEtapes}</p>
 ${palmares ? `<h2>Palmarès</h2>\n${palmares}` : ''}
 <h2>Village par village</h2>
 <p class="meta-line">Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.</p>
@@ -261,7 +261,7 @@ function homonymes(cols) {
 function ligneCol(p, arrivee, avecPremier) {
   const href = `edition-${encodeURIComponent(p.year)}.html#${ancreEtape(p.stage)}`;
   const sous = !arrivee && p.label ? ` <span class="meta-line col-sous">« ${esc(p.label)} »</span>` : '';
-  return `<tr><td>${esc(p.year)}</td><td><a href="${esc(href)}">Étape ${esc(p.stage)}</a>${sous}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}` +
+  return `<tr><td>${esc(p.year)}</td><td><a href="${esc(href)}">${esc(EF.etapeNom(p.stage))}</a>${sous}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}` +
     `<td>${arrivee ? 'arrivée de l\'étape' : `km ${esc(EFCol.kmText(p))}`}</td><td class="num">${p.altitude_m != null ? `${esc(p.altitude_m)} m` : '—'}</td>` +
     `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
 }
@@ -556,12 +556,12 @@ function routeCalculeeHtml(commune, traversees, passages, noms) {
   if (!surs.length && !doutes.length) return '';
   const ys = traversees.etapes.map((e) => Number(e.split('/')[0]));
   const imprime = (e) => (nonPlacees.has(e) ? ' <span class="meta-line">(imprimé sur le profil, position non établie)</span>' : '');
-  const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, étape ${k}`)}${imprime(e)}`).join(' · ');
+  const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, ${EF.etapeBas(k)}`)}${imprime(e)}`).join(' · ');
   return `<h2>${surs.length ? 'Aussi traversé' : 'Peut-être aussi traversé'}, d'après la route calculée</h2>
 <p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length} (${anneesParIntervalles(ys)}).</p>
 ${surs.length ? `<p>${surs.length} étape${surs.length > 1 ? 's' : ''} dont la route passe dans la commune (${esc(ligne[1])}) :</p>
 <ul>
-${surs.map((e) => `<li>${lien(e, (y, k) => `${y}, étape ${k}`)}${noms[e] ? ` <span class="meta-line">${esc(noms[e])}</span>` : ''}${imprime(e)}</li>`).join('\n')}
+${surs.map((e) => `<li>${lien(e, (y, k) => `${y}, ${EF.etapeBas(k)}`)}${noms[e] ? ` <span class="meta-line">${esc(noms[e])}</span>` : ''}${imprime(e)}</li>`).join('\n')}
 </ul>
 ` : ''}${doutes.length ? `<p class="meta-line">${surs.length ? 'Peut-être aussi, par' : 'Par'} un tronçon incertain : ${doutesHtml}.</p>
 ` : ''}`;
@@ -588,7 +588,7 @@ function pageLieu({ id, place, noms = {}, annees = [], recit = null, points = 1,
   const tries = [...passages].sort((a, b) => b[0] - a[0] || String(a[1]).localeCompare(String(b[1]), 'fr', { numeric: true }));
   const lignes = tries.map(([year, stage, km, imprime]) => {
     const route = noms[`${year}/${stage}`];
-    return `<tr><td>${esc(year)}</td><td><a href="${esc(`edition-${encodeURIComponent(year)}.html#${ancreEtape(stage)}`)}">Étape ${esc(stage)}</a>` +
+    return `<tr><td>${esc(year)}</td><td><a href="${esc(`edition-${encodeURIComponent(year)}.html#${ancreEtape(stage)}`)}">${esc(EF.etapeNom(stage))}</a>` +
       `${route ? ` <span class="meta-line">${esc(route)}</span>` : ''}</td><td class="num">${imprime ? '' : '≈ '}${esc(EF.dec(km))}</td></tr>`;
   }).join('\n');
   const ys = annees.map(Number).filter(Number.isFinite);
