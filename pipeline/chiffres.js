@@ -53,7 +53,10 @@ const MONTAGNEUSES_ECART = 0.1;
 
 /** Étapes tracées les plus montagneuses, toutes éditions. `partiel` : le
  * dénivelé est un minimum (relief troué, circuit final non tracé, route qui
- * n'atteint pas un bout du profil). */
+ * n'atteint pas un bout du profil). `incertain` : un col ou une côte du profil n'est
+ * pas placé, ou un tronçon contredit le km imprimé ou vient de la voiture.
+ * (Un village non placé, lui, est le cas courant : le dire partout ne
+ * dirait rien.) */
 function montagneuses(itineraires, traces) {
   const l = [];
   for (const [y, ed] of Object.entries(itineraires)) {
@@ -66,7 +69,9 @@ function montagneuses(itineraires, traces) {
       const imprime = pts.length > 1 ? pts[pts.length - 1].km - pts[0].km : NaN;
       if (!(Math.abs(t.km - imprime) <= imprime * MONTAGNEUSES_ECART)) continue;
       l.push({ annee: Number(y), etape: k, nom: `${towns[0].label} → ${towns[towns.length - 1].label}`, km: t.km, d_plus: t.d_plus,
-        partiel: EFTrace.dPlusPartiel(t, { circuit_km: st[k].circuit_km, points: towns }) });
+        partiel: EFTrace.dPlusPartiel(t, { circuit_km: st[k].circuit_km, points: towns }),
+        incertain: towns.some((x) => (x.kind === 'col' || x.kind === 'côte') && !Number.isFinite(x.lat))
+          || [...(t.etats || '')].some((c) => (parseInt(c, 16) & (T.VOITURE | T.DOUTEUX)) !== 0) });
     }
   }
   return l.sort((a, b) => b.d_plus - a.d_plus || a.annee - b.annee).slice(0, MONTAGNEUSES);
