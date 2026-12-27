@@ -158,7 +158,7 @@ test('site (tour) : édition sans source.notes -> aucun encart <p class="note">'
   // après <main> (sourceInfo.notes) — le catch d'échec de chargement
   // Leaflet en écrit un autre, inconditionnel, mais dans une chaîne de JS
   // client (jamais un vrai tag HTML côté serveur) : ne pas le confondre.
-  const mainBlock = html.match(/<main>([\s\S]*?)<div id="map">/)[1];
+  const mainBlock = html.match(/<main>([\s\S]*?)<div id="map"[^>]*>/)[1];
   assert.doesNotMatch(mainBlock, /<p class="note">/, 'une édition sans source.notes ne doit produire aucun encart <p class="note">');
 });
 
@@ -178,7 +178,7 @@ test('site (tour) : édition importée (source.notes réel) -> l\'encart <p clas
   assert.ok(notes, 'précondition : l\'édition 1903 importée doit avoir des notes (sinon ce test ne prouve rien)');
 
   const html = await (await fetch(`${base}/api/editions/${edition.id}/site`)).text();
-  const mainBlock = html.match(/<main>([\s\S]*?)<div id="map">/)[1];
+  const mainBlock = html.match(/<main>([\s\S]*?)<div id="map"[^>]*>/)[1];
   assert.match(mainBlock, /<p class="note">/, 'une édition avec source.notes doit afficher l\'encart');
   assert.match(mainBlock, /Points de passage d.après les parcours décrits sur Wikipédia/, 'le texte des notes doit apparaître (non tronqué, non vidé)');
 });
