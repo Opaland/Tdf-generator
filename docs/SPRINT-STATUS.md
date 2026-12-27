@@ -5859,7 +5859,7 @@ Sprint 44-C, cartes et réutilisation :
   Limite : « Wikipédia en anglais » mène à l'article du Tour, pas à
   chaque article d'année.
 
-- [ ] 44.17 Arriver au bon endroit : lien d'étape, ordre des étapes dans la
+- [x] 44.17 (PR #975) Arriver au bon endroit : lien d'étape, ordre des étapes dans la
   recherche, fiche coureur (issue #966, revue par personas du 26/12).
   Critères (déclarés le 26/12, avant le code) : `edition.html?annee=1975
   &etape=15` montre le titre de l'étape dans le premier écran à 375 et
@@ -5878,7 +5878,7 @@ Sprint 44-C, cartes et réutilisation :
   pures et contrôle e2e de la position du titre). Limites : Chromium
   seul, glisser réel de la barre et lecteur d'écran non essayés.
 
-- [ ] 44.18 Données ouvertes : victoires d'étape par coureur (issue #969).
+- [x] 44.18 (PR #978) Données ouvertes : victoires d'étape par coureur (issue #969).
   Critères (déclarés le 27/12, avant le code) : `vainqueurs-etapes.csv`,
   une ligne par victoire (annee, etape, prologue, coureur, wikidata),
   autant de lignes que la page `coureurs.html` compte de victoires ;
@@ -6641,7 +6641,7 @@ un virage » : pas de changement de pile ni de périmètre ; le virage est de
 scripts dessinent — le site d'histoire n'existait pour personne qui
 n'exécute pas ces scripts.
 
-- [ ] 50.1 De vraies pages pour les éditions et les cols (issue #961).
+- [x] 50.1 (PR #962) De vraies pages pour les éditions et les cols (issue #961).
   Décision prise par délégation : les adresses `partage/edition-<année>.html`
   et `partage/col-<id>.html` (story 44.8) gardent leur adresse et leurs
   balises OpenGraph mais deviennent des pages complètes ; la redirection
@@ -6691,20 +6691,74 @@ n'exécute pas ces scripts.
   automatique de ces pages dans `ci.yml` (vérifié à la main, JavaScript
   désactivé, axe sans violation) ; `pipeline/partage.js` ne sert plus
   qu'aux redirections et au sitemap.
-- [ ] 50.2 Le build ne relit plus les récits à chaque étape. Mesuré par
+- [x] 50.2 (PR #962) Le build ne relit plus les récits à chaque étape. Mesuré par
   l'audit : `currentNarrative` relisait et analysait
   `pipeline/data/stage_narratives.json` à chaque appel (une fois par étape
   et par édition). Critères : cache par taille et date de modification du
   fichier (`narrativesLues`), `readNarratives` inchangé pour les écritures ;
   test : un fichier modifié est relu ; durée de `build:site` mesurée avant
   et après.
-- [ ] 50.3 En-têtes des pages racine : description, `canonical`, OpenGraph
-  sur chaque page publique (10 pages sans description relevées), sitemap
-  sans les pages d'outil, images cassées de l'accueil (`captures/`),
-  message de `col.html?id=inconnu`, `manifest.json` et `llms.txt` exacts.
-  Critères à préciser à l'ouverture de la story.
-- [ ] 50.4 `passages.html?lieu=` : une recherche de commune a une adresse
-  partageable. Critères à préciser à l'ouverture de la story.
+- [ ] 50.3 En-têtes des pages racine. Relevé le 26/12 : sur les pages
+  publiées, 8 n'ont aucune description (édition, col, passages,
+  catalogue, archives, comparateur, fiche, carte globale), aucune n'a
+  d'adresse de référence ni de balises OpenGraph ; l'accueil affiche trois
+  images cassées (les sous-dossiers de `docs/captures/` pris pour des
+  images). Critères (déclarés le 26/12, avant le code) :
+  - `build:site` complète l'en-tête de chaque page racine
+    (`pipeline/enTetes.js`) : description (celle de la page si elle en a
+    une, sinon celle de la table), `canonical` et OpenGraph absolus ;
+    jamais deux fois la même balise ; les pages dont le contenu dépend de
+    `?id=` (fiche, carte globale, comparateur) n'ont pas de `canonical` ;
+  - une description ne porte aucun nombre qui vieillit ; un test refuse
+    une page publiée sans description ;
+  - l'accueil ne liste que les fichiers image de `docs/captures/` ;
+  - test sur un site réellement construit : une description, un titre
+    OpenGraph et l'adresse de référence attendue par page ; chaque image
+    de l'accueil est servie.
+  - le `manifest.json` du site public porte une description du site, pas
+    celle de l'application locale.
+  Relecture adverse (un passage, rien de bloquant) — corrigé : `canonical`
+  et `og:url` fixes sur `edition`, `col`, `passages` et `villes`, dont le
+  contenu dépend d'un paramètre (un lien `?q=` partagé aurait été ramené
+  à la page nue, et le `canonical` de 50.1 aurait eu une concurrente dans
+  le HTML) : retirés ; descriptions inexactes (« chaque étape » alors que
+  des étapes manquent, « tracé de chaque étape » aux Archives,
+  « dénivelé » absent du catalogue) ; manifeste dit « de l'accueil » alors
+  que le texte différait. Limites écrites : les mini-sites `tour-*.html`
+  (écrits par `backend/exports.js`) n'ont toujours ni description ni
+  OpenGraph ; l'accueil garde sa propre description (l'accroche).
+- [ ] 50.4 Une recherche de commune a son adresse. `passages.html` lisait
+  `?q=` au chargement mais une recherche tapée dans la page ne changeait
+  ni l'adresse ni le titre : rien à partager, rien dans l'historique.
+  Critères (déclarés le 26/12, avant le code) : une recherche par nom
+  écrit `?q=` (`replaceState`, pas une entrée d'historique par recherche)
+  et le titre « Le Tour de France à « … » » ; une recherche par position
+  remet l'adresse nue — aucune coordonnée dans l'adresse ; tests des deux
+  fonctions et du câblage ; vérification au navigateur (recherche,
+  rechargement).
+  Limite écrite (relecture adverse) : le câblage dans le navigateur
+  (`replaceState`, titre) n'est tenu que par une lecture du source et une
+  vérification à la main dans Chromium, pas par un test automatique.
+
+- [ ] 50.5 Quatre pages publiques entrent dans l'e2e, et la CI n'use plus
+  de minutes sur un commit dépassé. Relevé par l'audit d'architecture :
+  `departements.html`, `premieres.html`, `toit.html` et `victoires.html`
+  sont publiées et liées depuis Explorer, mais aucune n'était ouverte par
+  `npm run e2e` (erreurs JS, débordement, axe, texte à 200 %). `ci.yml`
+  n'avait pas de `concurrency` : chaque push d'une PR gardait le run du
+  commit précédent, alors que trois sessions poussent en parallèle (#960).
+  Critères : les quatre pages dans la liste et la table `READY` de
+  `scripts/e2e-smoke.js`, e2e vert à 1440 et 375 px ; `concurrency` par
+  PR avec annulation, jamais sur `main` ; `test/docChiffres.test.js`
+  compte toujours les mêmes checks requis.
+
+- [ ] 50.6 Cols homonymes distingués. Limite écrite de 50.1 : 49 titres
+  de page identiques entre fiches de même nom (trois « Col de l'Ange »),
+  que le sommaire ne distinguait pas. Critères : une fiche dont le nom
+  est porté par une autre dit ses années dans son titre (« Col de l'Ange
+  (1955–1970) ») ; chaque ligne du sommaire dit les années des venues ;
+  un nom unique garde son titre ; test sur les données réelles : au plus
+  5 titres encore identiques (homonymes venus les mêmes années).
 
 **À trancher par Cédric** (rien n'est fait sans réponse) :
 - les tracés publiés sur le site ne vivent que dans le cache de GitHub
