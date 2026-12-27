@@ -152,14 +152,15 @@ test('à reprendre : les seules étapes mal placées par le géocodeur', () => {
   const mal = faite([DEPART, { label: 'Hautacam', ...TARBES, geocode: g('geopf') }], TARBES);
   const non = {
     bonne: faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], VRAI.arrivee),
-    'à 9 km': faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], { lat: VRAI.arrivee.lat + 0.08, lon: VRAI.arrivee.lon }),
+    'à 3 km': faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], { lat: VRAI.arrivee.lat + 0.03, lon: VRAI.arrivee.lon }),
     curee: faite([DEPART, { label: 'Hautacam', ...TARBES }], TARBES),
     'déjà reprise': faite([DEPART, { label: 'Hautacam', ...TARBES, geocode: g(X.SOURCE) }], TARBES),
     'édition à la main': faite([DEPART, { label: 'Hautacam', ...TARBES, geocode: g('geopf') }], TARBES, 1),
   };
-  const presque = faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], { lat: VRAI.arrivee.lat + 0.12, lon: VRAI.arrivee.lon });
+  const presque = faite([DEPART, { label: 'Hautacam', lat: 43, lon: 0, geocode: g('geopf') }], { lat: VRAI.arrivee.lat + 0.05, lon: VRAI.arrivee.lon });
+  assert.deepStrictEqual(loadStageFull(presque).extremites, [], 'à 5,5 km : reprise, mais pas d’avis');
   const ids = X.etapesAReprendre(getDb()).map((s) => s.id);
-  assert.ok(ids.includes(mal) && ids.includes(presque), 'à 33 km et à 13 km');
+  assert.ok(ids.includes(mal) && ids.includes(presque), 'à 33 km et à 5,5 km');
   for (const [nom, id] of Object.entries(non)) assert.ok(!ids.includes(id), nom);
   getDb().prepare("UPDATE stages SET state = 'draft'").run();
 });

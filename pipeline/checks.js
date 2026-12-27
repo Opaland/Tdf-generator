@@ -84,7 +84,7 @@ const CIRCUIT_SAME_POINT_M = 500;
 /**
  * @returns { ok, items: [{id, label, status: 'ok'|'warn'|'fail', detail}] }
  */
-function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones }) {
+function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones, tunnels }) {
   const items = [];
   const kmGen = distanceM / 1000;
 
@@ -320,6 +320,20 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
         (holeRatio > PROFIL_HOLE_FAIL_RATIO
           ? ' — D+ et côtes détectées non fiables sur cette étape'
           : ''),
+    });
+  }
+
+  // 5 bis) Tunnels (issue #729) : dits, puisque leur altitude est estimée. Un
+  // résultat sans tunnel est dit aussi : la reprise sait que c'est vérifié.
+  if (Array.isArray(tunnels)) {
+    items.push({
+      id: 'tunnels',
+      label: 'Tunnels',
+      status: 'ok',
+      detail: tunnels.length
+        ? tunnels.map((t) => `km ${fr1(t.fromM / 1000)}–${fr1(t.toM / 1000)}`).join(', ')
+          + ' : pente impossible pour une route, donc un tunnel ; altitude estimée en ligne droite entre ses deux têtes'
+        : 'aucun repéré',
     });
   }
 

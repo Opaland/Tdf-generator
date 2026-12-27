@@ -215,7 +215,7 @@ async function generateStage(stageId, { onProgress } = {}) {
 
     // --- 3. Altimétrie ----------------------------------------------------
     progress({ step: 'altimétrie', detail: 'échantillonnage du profil', percent: 0 });
-    const profile = await buildProfile(routed.points, { onProgress: progress });
+    const profile = await buildProfile(routed.points, { onProgress: progress, surfaceStretches: routed.surfaceStretches, approxSegments: routed.approxSegments });
 
     // --- 4. Détection des côtes ------------------------------------------
     progress({ step: 'côtes', detail: 'détection et catégorisation', percent: 50 });
@@ -244,6 +244,7 @@ async function generateStage(stageId, { onProgress } = {}) {
       approxSegments: routed.approxSegments,
       climbs,
       samples: profile.samples,
+      tunnels: profile.tunnels,
       legs: routed.legs,
       backtrackZones,
     });

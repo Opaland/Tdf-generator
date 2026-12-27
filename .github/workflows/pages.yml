@@ -22,8 +22,8 @@ on:
       reprise:
         description: >-
           Regénérer seulement les étapes dont le tracé part ou arrive au
-          mauvais endroit (~150 étapes, issue #977), à partir du catalogue
-          complet en cache. Échoue sans ce catalogue.
+          mauvais endroit, ou passe par-dessus un tunnel (issues #977, #729),
+          à partir du catalogue complet en cache. Échoue sans ce catalogue.
         type: boolean
         default: false
 
