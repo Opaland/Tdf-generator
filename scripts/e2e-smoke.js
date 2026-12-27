@@ -653,10 +653,17 @@ async function main() {
         versants: document.querySelectorAll('#col-montees .versant').length,
         dessins: [...document.querySelectorAll('.versant-profil')].map((b) => [b.clientWidth, Number((b.querySelector('svg') || { getAttribute: () => '' }).getAttribute('viewBox').split(' ')[2])]),
         texte: document.getElementById('col-montees').textContent,
+        // Premier au sommet (issue #1010) : après l'étape, noms sous leur
+        // en-tête, et visible sans faire défiler le tableau.
+        entetes: [...document.querySelectorAll('#col-passages thead th')].map((t) => t.textContent.trim()),
+        premiers: [...document.querySelectorAll('#col-passages td[data-label="Premier au sommet"]')].filter((t) => t.querySelector('a')).map((t) => t.getBoundingClientRect().right),
+        cadre: document.getElementById('col-passages').parentElement.getBoundingClientRect().right,
         deborde: document.documentElement.scrollWidth - window.innerWidth,
       }));
       /* eslint-enable no-undef */
       if (etat.versants < 2) errs.push(`${etat.versants} versant(s) du Tourmalet`);
+      if (etat.entetes[2] !== 'Premier au sommet') errs.push(`colonnes des passages : ${etat.entetes.join(', ')}`);
+      if (!etat.premiers.length || etat.premiers.some((r) => r > etat.cadre)) errs.push(`premier au sommet hors du cadre ou sous un autre en-tête (${etat.premiers.length} noms)`);
       if (etat.dessins.some(([boite, vb]) => Math.abs(vb - Math.min(1000, boite)) > 2)) errs.push(`dessins hors largeur : ${JSON.stringify(etat.dessins)}`);
       if (!/Depuis Luz/.test(etat.texte) || !/pas un relevé d'époque/.test(etat.texte)) errs.push('texte des montées incomplet');
       if (etat.deborde > 1) errs.push(`débordement horizontal de ${etat.deborde} px`);
