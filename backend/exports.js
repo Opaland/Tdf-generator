@@ -61,6 +61,10 @@ function frDec(v) {
 function frDay(v) {
   const m = typeof v === 'string' && v.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
   return m ? m[3] + '/' + m[2] + '/' + m[1] : v;
+}
+// Même règle que EF.sansParcours (frontend/common.js, issue #982).
+function sansParcours(st) {
+  return st.official_distance_km > 0 && st.generated_distance_km != null && st.generated_distance_km < 0.05 * st.official_distance_km;
 }`;
 
 // Vitesse conventionnelle utilisée partout où ÉtapeForge synthétise un temps
@@ -843,7 +847,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (prevEnd) L.polyline([prevEnd, latlngs[0]], { color:'#888', dashArray:'6 8', weight:2 }).addTo(map);
       const color = TYPE_COLORS[st.stage.stage_type] || '#555';
       L.polyline(latlngs, { color, weight: 3.5 }).addTo(map)
-        .bindPopup('<b>' + escHtml(st.stage.name) + '</b><br>' + (frDec(st.stage.generated_distance_km) || '?') + ' km — D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m');
+        .bindPopup('<b>' + escHtml(st.stage.name) + '</b><br>' + (sansParcours(st.stage) ? frDec(st.stage.official_distance_km) + ' km — parcours non reconstitué' : (frDec(st.stage.generated_distance_km) || '?') + ' km — D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m'));
       prevEnd = latlngs[latlngs.length - 1];
     }
     if (bounds.length) map.fitBounds(bounds, { padding: [24, 24] });
@@ -861,10 +865,10 @@ document.addEventListener('DOMContentLoaded', () => {
       : null;
     card.innerHTML = '<h2>' + escHtml(st.stage.name) + '</h2>' +
       '<div class="meta">' + [escHtml(frDay(st.stage.date)), escHtml(st.stage.stage_type),
-        (frDec(st.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m',
-        delta != null ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
+        ...(sansParcours(st.stage) ? [frDec(st.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(st.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m']),
+        delta != null && !sansParcours(st.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
       ].filter(Boolean).join(' · ') + '</div>' +
-      (st.profile.length ? EFProfile.renderProfileSVG(st, { width: 1000, height: 260 }) : '<em>non générée</em>');
+      (sansParcours(st.stage) ? '' : st.profile.length ? EFProfile.renderProfileSVG(st, { width: 1000, height: 260 }) : '<em>non générée</em>');
     cont.appendChild(card);
   }
 });
@@ -961,10 +965,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const card = document.getElementById('stagecard');
   card.className = 'stagecard';
   card.innerHTML = '<div class="meta">' + [escHtml(frDay(STAGE.stage.date)), escHtml(STAGE.stage.stage_type),
-      (frDec(STAGE.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(STAGE.stage.total_ascent_m || '?') + ' m',
-      delta != null ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
+      ...(sansParcours(STAGE.stage) ? [frDec(STAGE.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(STAGE.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(STAGE.stage.total_ascent_m || '?') + ' m']),
+      delta != null && !sansParcours(STAGE.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
     ].filter(Boolean).join(' · ') + '</div>' +
-    (STAGE.profile.length ? EFProfile.renderProfileSVG(STAGE, { width: 1000, height: 260 }) : '<em>non générée</em>') +
+    (sansParcours(STAGE.stage) ? '' : STAGE.profile.length ? EFProfile.renderProfileSVG(STAGE, { width: 1000, height: 260 }) : '<em>non générée</em>') +
     STAGE.climbs.map(c => '<div class="climb"><b>' + escHtml(c.name) + '</b> — cat. ' + escHtml(c.category) +
       ' · ' + frDec(c.length_km) + ' km à ' + frDec(c.avg_gradient) + ' % (max ' + frDec(c.max_gradient) + ' %) · sommet ' + escHtml(c.summit_ele_m) + ' m</div>').join('');
 });

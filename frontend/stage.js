@@ -341,6 +341,70 @@ function setupProfileMapHover(payload, map) {
   svg.addEventListener('pointercancel', leave);
 }
 
+/** Tracé reconstitué sur la carte : pente, segments approximés, bornes, sommets. */
+function drawTrack(map, track, coords, payload) {
+  // Tracé coloré par pente locale (lisible d'un coup d'œil, façon VeloViewer) :
+  // halo sombre + segments entre échantillons successifs, teintés par gradient.
+  // Liseré sombre sous les segments colorés (issue #704).
+  L.polyline(coords, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
+  const segs = decimate(FULL.samples, 700);
+  for (let i = 1; i < segs.length; i++) {
+    const a = segs[i - 1];
+    const b = segs[i];
+    const dd = b.dist_m - a.dist_m;
+    const g = dd > 0 ? ((b.ele_smooth_m - a.ele_smooth_m) / dd) * 100 : 0;
+    const color = g < 1 ? '#3fa34d' : EFProfile.gradStyle(g).color;
+    L.polyline([[a.lat, a.lon], [b.lat, b.lon]], { color, weight: 4, opacity: 0.95 })
+      .bindTooltip(`km ${EF.dec((b.dist_m / 1000).toFixed(1))} · ${Math.round(b.ele_smooth_m)} m · ${EF.dec(g.toFixed(1))} %`)
+      .addTo(map);
+  }
+  // segments approximés en surimpression
+  for (const seg of track.approx_segments || []) {
+    const sub = FULL.samples.filter((s) => s.dist_m >= seg.fromM && s.dist_m <= seg.toM).map((s) => [s.lat, s.lon]);
+    if (sub.length > 1) L.polyline(sub, { color: '#f08c00', weight: 4, dashArray: '6 6' }).addTo(map).bindTooltip('segment approximé : ' + EF.esc(seg.reason));
+  }
+  map.fitBounds(coords, { padding: [30, 30] });
+  PROFILE_MAP = map;
+  setupProfileMapHover(payload, map);
+
+  const totalM = track.distance_m;
+  const icon = (html, cls) => L.divIcon({ html, className: 'ef-marker ' + (cls || ''), iconSize: [26, 26], iconAnchor: [13, 13] });
+  // bornes 20/10/5 km
+  for (const kmLeft of [20, 10, 5]) {
+    const m = totalM - kmLeft * 1000;
+    if (m <= 0) continue;
+    const s = sampleAt(m);
+    L.marker([s.lat, s.lon], { icon: icon(`<div style="background:#fff;border:2px solid #c0392b;border-radius:4px;font-size:10px;font-weight:700;text-align:center;line-height:20px;color:#c0392b">${kmLeft}</div>`) })
+      .bindTooltip(`${EF.dec(kmLeft)} km de l'arrivée`).addTo(map);
+  }
+  // flamme rouge
+  const fr = sampleAt(totalM - 1000);
+  L.marker([fr.lat, fr.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🚩</div>') })
+    .bindTooltip('Flamme rouge — dernier kilomètre').addTo(map);
+  // damier arrivée
+  const fin = sampleAt(totalM);
+  L.marker([fin.lat, fin.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🏁</div>') })
+    .bindTooltip('Arrivée').addTo(map);
+  // départ
+  const dep = sampleAt(0);
+  L.marker([dep.lat, dep.lon], { icon: icon('<div style="font-size:18px;line-height:22px">🟢</div>') })
+    .bindTooltip('Départ').addTo(map);
+  // sommets
+  for (const c of FULL.climbs) {
+    const s = sampleAt(c.end_km * 1000);
+    // Trouvé en corrigeant le contraste WCAG des pastilles (backlog #63) :
+    // ce marqueur ne lisait pas CAT_TEXT, il forçait une couleur de texte
+    // blanche fixe — illisible sur cat.2/3/4 (jusqu'à 1.48:1 sur cat.3,
+    // jaune) quel que soit le contraste corrigé dans le reste du fichier,
+    // puisque ce point de rendu ne passait jamais par la table. Corrigé en
+    // passant par EFProfile.catStyle(), le seul endroit qui connaît
+    // CAT_COLORS/CAT_TEXT et leur repli — pas une nouvelle copie locale.
+    const { color: cc, text: tc } = EFProfile.catStyle(c.category);
+    L.marker([s.lat, s.lon], { icon: icon(`<div style="background:${cc};color:${tc};border-radius:50%;width:22px;height:22px;font-size:10px;font-weight:700;text-align:center;line-height:22px;border:2px solid #fff">${EF.esc(c.category)}</div>`) })
+      .bindTooltip(`${EF.esc(c.name)} — ${c.summit_ele_m} m`).addTo(map);
+  }
+}
+
 function renderFiche() {
   document.getElementById('loading').style.display = 'none';
   document.getElementById('fiche').style.display = 'block';
@@ -617,65 +681,14 @@ function renderFiche() {
     const mid = coords[Math.floor(coords.length / 2)];
     const map = L.map('map');
     EF.addBaseLayers(map, mid[0], mid[1]);
-    // Tracé coloré par pente locale (lisible d'un coup d'œil, façon VeloViewer) :
-    // halo sombre + segments entre échantillons successifs, teintés par gradient.
-    // Liseré sombre sous les segments colorés (issue #704).
-    L.polyline(coords, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
-    const segs = decimate(FULL.samples, 700);
-    for (let i = 1; i < segs.length; i++) {
-      const a = segs[i - 1];
-      const b = segs[i];
-      const dd = b.dist_m - a.dist_m;
-      const g = dd > 0 ? ((b.ele_smooth_m - a.ele_smooth_m) / dd) * 100 : 0;
-      const color = g < 1 ? '#3fa34d' : EFProfile.gradStyle(g).color;
-      L.polyline([[a.lat, a.lon], [b.lat, b.lon]], { color, weight: 4, opacity: 0.95 })
-        .bindTooltip(`km ${EF.dec((b.dist_m / 1000).toFixed(1))} · ${Math.round(b.ele_smooth_m)} m · ${EF.dec(g.toFixed(1))} %`)
-        .addTo(map);
-    }
-    // segments approximés en surimpression
-    for (const seg of track.approx_segments || []) {
-      const sub = FULL.samples.filter((s) => s.dist_m >= seg.fromM && s.dist_m <= seg.toM).map((s) => [s.lat, s.lon]);
-      if (sub.length > 1) L.polyline(sub, { color: '#f08c00', weight: 4, dashArray: '6 6' }).addTo(map).bindTooltip('segment approximé : ' + EF.esc(seg.reason));
-    }
-    map.fitBounds(coords, { padding: [30, 30] });
-    PROFILE_MAP = map;
-    setupProfileMapHover(payload, map);
-
-    const totalM = track.distance_m;
-    const icon = (html, cls) => L.divIcon({ html, className: 'ef-marker ' + (cls || ''), iconSize: [26, 26], iconAnchor: [13, 13] });
-    // bornes 20/10/5 km
-    for (const kmLeft of [20, 10, 5]) {
-      const m = totalM - kmLeft * 1000;
-      if (m <= 0) continue;
-      const s = sampleAt(m);
-      L.marker([s.lat, s.lon], { icon: icon(`<div style="background:#fff;border:2px solid #c0392b;border-radius:4px;font-size:10px;font-weight:700;text-align:center;line-height:20px;color:#c0392b">${kmLeft}</div>`) })
-        .bindTooltip(`${EF.dec(kmLeft)} km de l'arrivée`).addTo(map);
-    }
-    // flamme rouge
-    const fr = sampleAt(totalM - 1000);
-    L.marker([fr.lat, fr.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🚩</div>') })
-      .bindTooltip('Flamme rouge — dernier kilomètre').addTo(map);
-    // damier arrivée
-    const fin = sampleAt(totalM);
-    L.marker([fin.lat, fin.lon], { icon: icon('<div style="font-size:20px;line-height:22px">🏁</div>') })
-      .bindTooltip('Arrivée').addTo(map);
-    // départ
-    const dep = sampleAt(0);
-    L.marker([dep.lat, dep.lon], { icon: icon('<div style="font-size:18px;line-height:22px">🟢</div>') })
-      .bindTooltip('Départ').addTo(map);
-    // sommets
-    for (const c of FULL.climbs) {
-      const s = sampleAt(c.end_km * 1000);
-      // Trouvé en corrigeant le contraste WCAG des pastilles (backlog #63) :
-      // ce marqueur ne lisait pas CAT_TEXT, il forçait une couleur de texte
-      // blanche fixe — illisible sur cat.2/3/4 (jusqu'à 1.48:1 sur cat.3,
-      // jaune) quel que soit le contraste corrigé dans le reste du fichier,
-      // puisque ce point de rendu ne passait jamais par la table. Corrigé en
-      // passant par EFProfile.catStyle(), le seul endroit qui connaît
-      // CAT_COLORS/CAT_TEXT et leur repli — pas une nouvelle copie locale.
-      const { color: cc, text: tc } = EFProfile.catStyle(c.category);
-      L.marker([s.lat, s.lon], { icon: icon(`<div style="background:${cc};color:${tc};border-radius:50%;width:22px;height:22px;font-size:10px;font-weight:700;text-align:center;line-height:22px;border:2px solid #fff">${EF.esc(c.category)}</div>`) })
-        .bindTooltip(`${EF.esc(c.name)} — ${c.summit_ele_m} m`).addTo(map);
+    if (sansParcours) {
+      // Seuls ces deux lieux sont connus : pas de ligne qui passerait pour la route.
+      const bout = (c, nom) => L.circleMarker(c, { radius: 8, color: '#141414', weight: 2, fillColor: '#ffd320', fillOpacity: 1 }).bindTooltip(nom).addTo(map);
+      bout(coords[0], 'Départ');
+      bout(coords[coords.length - 1], 'Arrivée');
+      map.setView(mid, 12);
+    } else {
+      drawTrack(map, track, coords, payload);
     }
   }
 

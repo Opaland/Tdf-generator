@@ -89,9 +89,9 @@ function statTotals(rows) {
 function buildStatRows(data) {
   statRows = data.stages.map((st, i) => {
     const s = st.stage;
-    const climbs = st.climbs || [];
-    const maxCat = maxCategory(climbs);
     const sans = EF.sansParcours(s);
+    const climbs = sans ? [] : st.climbs || [];
+    const maxCat = maxCategory(climbs);
     const delta = EF.distanceDelta(s.official_distance_km, s.generated_distance_km);
     return {
       id: s.id,
@@ -102,7 +102,7 @@ function buildStatRows(data) {
       off: s.official_distance_km || null,
       gen: sans ? null : s.generated_distance_km || null,
       delta: sans ? null : delta,
-      dplus: s.total_ascent_m || null,
+      dplus: sans ? null : s.total_ascent_m || null,
       nclimbs: climbs.length,
       maxcat: maxCat,
       maxgrad: climbs.length ? Math.max(...climbs.map((c) => c.max_gradient)) : null,
