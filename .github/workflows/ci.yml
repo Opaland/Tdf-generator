@@ -66,6 +66,8 @@ jobs:
         run: npm run demo
       - name: E2E navigateur (desktop 1440 px + mobile 375 px)
         run: npm run e2e
+      - name: E2E des pages à lire, JavaScript désactivé (site construit)
+        run: npm run e2e:lisible
 
   docker:
     runs-on: ubuntu-latest

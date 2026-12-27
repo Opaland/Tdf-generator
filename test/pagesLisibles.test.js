@@ -259,10 +259,24 @@ test('site construit : sommaire, récits, redirections, renvois et llms.txt sont
     assert.ok(ancienne.includes(`url=../partage/col-${reunie.id}.html"`));
     const sitemap = lire('sitemap.xml');
     assert.ok(sitemap.includes('partage/index.html') && !sitemap.includes(`partage/col-${reunie.alias[0]}.html`));
+    // Pages de lieu (story 50.8) : écrites, au sommaire, au sitemap, liées
+    // depuis la page d'édition ; récit de commune à jour repris.
+    const lieux = lire('partage/lieux.html');
+    const premier = /href="(lieu-[^"]+\.html)"/.exec(lieux)[1];
+    assert.match(lire(`partage/${premier}`), /<h1>Le Tour de France à /);
+    assert.ok(sitemap.includes('partage/lieux.html') && sitemap.includes(`partage/${premier}`));
+    assert.match(sommaire, /<a class="btn secondary" href="lieux\.html">/);
+    assert.match(lire('partage/edition-1978.html'), /<a href="lieu-[a-z0-9-]+\.html">/);
+    assert.match(lire('partage/lieu-pau.html'), /accueils<\/b> du Tour masculin, de 1930 à /);
+    const { communesAvecTexte } = require('../pipeline/textes');
+    const avecTexte = Object.keys(communesAvecTexte())[0];
+    if (avecTexte && fs.existsSync(path.join(dist, `partage/lieu-${avecTexte}.html`))) assert.match(lire(`partage/lieu-${avecTexte}.html`), /<h2>Le Tour (à|au|aux|:) /);
     // Renvois depuis les pages interactives et l'accueil ; llms.txt.
     assert.match(lire('index.html'), /<a href="partage\/index\.html">/);
     for (const f of ['edition.html', 'col.html', 'passages.html']) assert.match(lire(f), /<noscript><p class="note">[^<]*<a href="partage\/index\.html">/, f);
     assert.match(lire('llms.txt'), /## Pages à lire \(HTML, sans JavaScript\)\n\n- \[partage\/index\.html\]/);
+    assert.match(lire('llms.txt'), /- \[partage\/lieux\.html\]/);
+    assert.match(lire('llms.txt'), /- partage\/lieu-<id>\.html:/);
     // Les scripts des pages interactives appellent bien la fonction.
     assert.match(lire('edition.js'), /EF\.pageLisible\(document, `partage\/edition-\$\{p\.year\}\.html`/);
     assert.match(lire('col.js'), /EF\.pageLisible\(document, `partage\/col-/);
@@ -286,4 +300,295 @@ test('cols homonymes : le titre et le sommaire disent les années (story 50.6)',
   for (const c of reel.cols) { const t = /<title>([^<]*)<\/title>/.exec(pageCol({ col: c, idx: reel, site: SITE }).html)[1]; titres.set(t, (titres.get(t) || 0) + 1); }
   const doubles = [...titres].filter(([, n]) => n > 1);
   assert.ok(doubles.length <= 5, `titres encore identiques : ${doubles.map(([t, n]) => `${n}× ${t}`).join(' | ')}`);
+});
+
+// --- Story 50.8 : « Le Tour de France à <commune> » -------------------------
+const { pageLieu, pagesLieux, villeEtapeDe, lieuxAvecPage, liensLieux, titreLieu, RAYON_VILLE_KM, PASSAGES_MIN_LIEU } = require('../pipeline/pagesLisibles');
+const { passagesIndex } = require('../pipeline/editionPages');
+const { communes } = require('../pipeline/textes');
+
+const METZ = ['Metz', 49.1197, 6.1764, 'ville', [[1951, '1', 0, 1], [1964, '4', 291, 0], [2012, '6', 207.5, 1]]];
+
+test('page d\'un lieu : passages du plus récent au plus ancien, liés à l\'étape, réserve dite', () => {
+  const { chemin, html } = pageLieu({ id: 'metz', place: METZ, noms: { '2012/6': 'Épernay → Metz' }, annees: [1951, 1964, 2012, 2026], site: SITE });
+  assert.strictEqual(chemin, 'partage/lieu-metz.html');
+  assert.match(html, /<h1>Le Tour de France à Metz<\/h1>/);
+  assert.match(html, /Relevé sur le profil officiel de 3 étapes, de 1951 à 2012, dans 3 éditions transcrites\./);
+  assert.match(html, /Ce n'est pas la liste de tous les passages du Tour/);
+  assert.match(html, /de 1951 à 2026 \(4 éditions\)/);
+  const lignes = [...html.matchAll(/<tr><td>(\d{4})<\/td><td><a href="(edition-\d{4}\.html#etape-[a-z0-9]+)">/g)].map((m) => [m[1], m[2]]);
+  assert.deepStrictEqual(lignes, [['2012', 'edition-2012.html#etape-6'], ['1964', 'edition-1964.html#etape-4'], ['1951', 'edition-1951.html#etape-1']]);
+  assert.match(html, /Épernay → Metz<\/span><\/td><td class="num">207,5<\/td>/);
+  assert.match(html, /<td class="num">≈ 291<\/td>/, 'km non imprimé : dit');
+  assert.match(html, /href="\.\.\/passages\.html\?q=Metz">Chercher « Metz » parmi tous les lieux relevés</);
+  assert.deepStrictEqual(scripts(html), ['type="application/ld+json"']);
+  const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)[1]);
+  assert.deepStrictEqual(ld.about, { '@type': 'Place', name: 'Metz', geo: { '@type': 'GeoCoordinates', latitude: 49.1197, longitude: 6.1764 } });
+  // Un seul passage, une seule édition : accords.
+  assert.match(pageLieu({ id: 'x', place: ['X', 1, 2, 'lieu-dit', [[1970, '3', 5, 1]]], site: SITE }).html, /<h1>Le Tour de France : X<\/h1>[^]*Relevé sur le profil officiel de 1 étape, en 1970, dans 1 édition transcrite\. <span class="meta-line">\(lieu-dit\)/);
+});
+
+test('lieu hostile : nom, route et identifiant échappés', () => {
+  const html = pageLieu({ id: 'x', place: [MECHANT, 1, 2, 'ville', [[1970, '3"><b>', 5, 1], [1971, '1', 2, 1]]], noms: { '1970/3"><b>': MECHANT }, site: SITE }).html;
+  assert.deepStrictEqual(scripts(html).filter((t) => t !== 'type="application/ld+json"'), []);
+  assert.doesNotMatch(html, /<img\b|<b>/);
+  assert.strictEqual((html.match(/<\/script>/g) || []).length, 1);
+});
+
+test('lieux avec page : villes et lieux-dits d\'au moins deux passages, jamais un col', () => {
+  const idx = { places: [METZ, ['Seul', 1, 2, 'ville', [[1970, '3', 5, 1]]], ['Col X', 1, 2, 'col', [[1970, '3', 5, 1], [1971, '3', 5, 1]]], ['La Croix', 3, 4, 'lieu-dit', [[1970, '3', 5, 1], [1971, '3', 5, 1]]]] };
+  const ids = new Map([[idx.places[0], 'metz'], [idx.places[1], 'seul'], [idx.places[2], 'col-x'], [idx.places[3], 'la-croix']]);
+  const ls = lieuxAvecPage(idx, ids);
+  assert.strictEqual(PASSAGES_MIN_LIEU, 2);
+  assert.deepStrictEqual(ls.map((l) => l.id), ['metz', 'la-croix']);
+  // Identifiant refusé : pas de page plutôt qu'un chemin douteux.
+  assert.deepStrictEqual(lieuxAvecPage(idx, new Map([[idx.places[0], '../x']])), []);
+  // La page d'une édition mène à la page du lieu, par l'étape, le libellé et le km.
+  const liens = liensLieux(ls);
+  assert.strictEqual(liens.get('2012/6/Metz/207.5'), 'metz');
+  const page = { ...PAGE, year: 2012, stages: [{ ...PAGE.stages[0], key: '6', points: [{ label: 'Metz', km: 207.5, kind: 'ville' }, { label: 'Metz', km: 3, kind: 'ville' }] }] };
+  const html = pageEdition({ page, lieux: liens, site: SITE }).html;
+  assert.match(html, /km ≈ 207,5<\/span> <a href="lieu-metz\.html">Metz<\/a>/);
+  assert.match(html, /km ≈ 3<\/span> Metz</, 'autre passage du même nom, sans page : pas de lien');
+});
+
+test('sommaire des lieux : une entrée, une page par initiale sans accent, homonymes distingués', () => {
+  const lieu = (id, nom, lat, lon, a, b, homonymes = []) => ({ id, homonymes, place: [nom, lat, lon, 'ville', [[a, '3', 5, 1], [b, '3', 5, 1]]] });
+  const pages = pagesLieux({ site: SITE, lieux: [
+    lieu('saint-pierre-48p00-2p00', 'Saint-Pierre', 48, 2, 1990, 1991, [{ id: 'x', lat: 1, lon: 1 }]),
+    lieu('saint-pierre-45p12-m0p51', 'Saint-Pierre', 45.1234, -0.5123, 1970, 1971, [{ id: 'x', lat: 1, lon: 1 }]),
+    lieu('epinal', 'Épinal', 48.17, 6.45, 1970, 1985), lieu('s-hertogenbosch', '\'s-Hertogenbosch', 51.7, 5.3, 1996, 1997)] });
+  assert.deepStrictEqual(pages.map((p) => p.chemin), ['partage/lieux.html', 'partage/lieux-autres.html', 'partage/lieux-e.html', 'partage/lieux-s.html']);
+  const [entree, , e, s] = pages.map((p) => p.html);
+  for (const f of ['lieux-autres.html', 'lieux-e.html', 'lieux-s.html']) assert.ok(entree.includes(`<a href="${f}">`), f);
+  assert.match(e, /<a href="lieu-epinal\.html">Épinal<\/a> <span class="meta-line">2 étapes, 1970–1985<\/span>/);
+  assert.match(e, /<b aria-current="page">E<\/b>/);
+  assert.match(e, /name="description" content="Un lieu : Épinal, avec/);
+  assert.match(s, /content="2 lieux par ordre alphabétique \(premier : Saint-Pierre ; dernier : Saint-Pierre\)/);
+  const tete = pagesLieux({ site: SITE, lieux: [lieu('a', 'Aa', 1, 1, 1970, 1971), { ...lieu('b', 'Bb', 1, 1, 1970, 1971), place: ['Bb', 1, 1, 'ville', [[1970, '1', 0, 1], [1971, '1', 0, 1], [1972, '1', 0, 1]]] }] })[0].html;
+  assert.ok(tete.indexOf('lieu-b.html') < tete.indexOf('lieu-a.html'), 'le plus relevé d\'abord');
+  assert.match(s, /Saint-Pierre<\/a> <span class="meta-line">2 étapes, 1970–1971, 45,12° N 0,51° O<\/span>/);
+  assert.match(s, /Saint-Pierre<\/a> <span class="meta-line">2 étapes, 1990–1991, 48,00° N 2,00° E<\/span>/);
+});
+
+test('données réelles : chaque lieu a un identifiant unique et chaque passage mène à une ancre d\'étape', () => {
+  const idx = passagesIndex();
+  const ls = lieuxAvecPage(idx, communes(idx).ids);
+  assert.ok(ls.length > 3000, `lieux avec page : ${ls.length}`);
+  assert.strictEqual(new Set(ls.map((l) => l.id)).size, ls.length);
+  const ancres = new Map(editionIndex().map((e) => [e.year, new Set(editionPage(e.year).stages.map((s) => ancreEtape(s.key)))]));
+  let liens = 0;
+  for (const l of ls) {
+    for (const [annee, etape] of l.place[4]) {
+      liens++;
+      assert.ok(ancres.get(annee) && ancres.get(annee).has(ancreEtape(etape)), `${l.id} → ${annee}/${etape}`);
+    }
+  }
+  assert.ok(liens > 15000, `passages liés : ${liens}`);
+  // Dans l'autre sens : les liens de lieu d'une page d'édition existent tous.
+  const ids = new Set(ls.map((l) => l.id));
+  const html = pageEdition({ page: editionPage(1978), lieux: liensLieux(ls), site: SITE }).html;
+  const vers = [...html.matchAll(/href="lieu-([^"]+)\.html"/g)].map((m) => decodeURIComponent(m[1]));
+  assert.ok(vers.length > 100, `liens de lieu en 1978 : ${vers.length}`);
+  assert.deepStrictEqual(vers.filter((id) => !ids.has(id)), []);
+});
+
+// --- Relecture adverse de 50.8 ----------------------------------------------
+
+test('une ville relevée en plusieurs points proches n\'a qu\'une page ; un homonyme éloigné garde la sienne', () => {
+  // 0,05° de latitude ≈ 5,6 km : trois points en chaîne, puis un quatrième à ~110 km.
+  const a = ['Bordeaux', 44.84, -0.58, 'ville', [[1951, '1', 0, 1], [1952, '2', 10, 1], [1953, '3', 0, 1]]];
+  const b = ['Bordeaux', 44.89, -0.58, 'ville', [[1960, '4', 200, 1]]];
+  const c = ['Bordeaux', 44.94, -0.58, 'ville', [[1961, '5', 0, 1]]];
+  const loin = ['Bordeaux', 45.84, -0.58, 'ville', [[1970, '1', 5, 1], [1971, '1', 5, 1]]];
+  const ids = new Map([[a, 'bordeaux-a'], [b, 'bordeaux-b'], [c, 'bordeaux-c'], [loin, 'bordeaux-loin']]);
+  assert.ok(RAYON_VILLE_KM >= 6 && RAYON_VILLE_KM < 11, 'la chaîne a–b–c tient, a–c seuls non');
+  // Ordre c, a, loin, b : b relie deux groupes déjà formés.
+  const ls = lieuxAvecPage({ places: [c, a, loin, b] }, ids);
+  assert.deepStrictEqual(ls.map((l) => [l.id, l.points, l.place[4].length]).sort(), [['bordeaux-a', 3, 5], ['bordeaux-loin', 1, 2]]);
+  assert.deepStrictEqual(ls.find((l) => l.id === 'bordeaux-a').homonymes, [{ id: 'bordeaux-loin', lat: 45.84, lon: -0.58 }]);
+  const html = pageLieu({ ...ls.find((l) => l.id === 'bordeaux-a'), site: SITE }).html;
+  assert.match(html, /<h1>Le Tour de France à Bordeaux \(44,84° N 0,58° O\)<\/h1>/, 'titre distinct de l\'homonyme');
+  assert.match(html, /3 points relevés pour ce lieu, chacun à moins de \d+ km d'un autre/);
+  assert.match(html, /Autres lieux du même nom : <a href="lieu-bordeaux-loin\.html">45,84° N 0,58° O<\/a>/);
+  // Un lieu-dit n'est jamais réuni : deux carrefours de même nom restent deux lieux.
+  const x = ['Le Carrefour', 44.84, -0.58, 'lieu-dit', [[1951, '1', 0, 1], [1952, '2', 10, 1]]];
+  const y = ['Le Carrefour', 44.86, -0.58, 'lieu-dit', [[1951, '3', 0, 1], [1952, '4', 10, 1]]];
+  assert.strictEqual(lieuxAvecPage({ places: [x, y] }, new Map([[x, 'x'], [y, 'y']])).length, 2);
+  // Un lieu-dit rejoint la ville de même nom, même loin d'un kilomètre ou deux (La Plagne).
+  const v = ['La Plagne', 45.5, 6.67, 'ville', [[1984, '1', 0, 1], [1987, '2', 10, 1]]];
+  const d = ['La Plagne', 45.52, 6.67, 'lieu-dit', [[1995, '3', 0, 1], [2002, '4', 10, 1], [2021, '4', 10, 1]]];
+  assert.deepStrictEqual(lieuxAvecPage({ places: [d, v] }, new Map([[v, 'v'], [d, 'd']])).map((l) => [l.id, l.place[3], l.place[4].length]), [['d', 'ville', 5]]);
+});
+
+test('seuil et compte par étape : un circuit ou un départ-arrivée ne fait pas deux étapes', () => {
+  const circuit = ['Metz', 49.1, 6.1, 'ville', [[1999, '8', 0, 1], [1999, '8', 56.5, 1]]];
+  assert.deepStrictEqual(lieuxAvecPage({ places: [circuit] }, new Map([[circuit, 'metz']])), []);
+  const deux = ['Metz', 49.1, 6.1, 'ville', [[1999, '8', 0, 1], [1999, '8', 56.5, 1], [2002, '3', 0, 1]]];
+  const html = pageLieu({ id: 'metz', place: deux, site: SITE }).html;
+  assert.match(html, /Relevé sur le profil officiel de 2 étapes, de 1999 à 2002, dans 2 éditions transcrites\./);
+  assert.strictEqual((html.match(/<tr><td>1999<\/td>/g) || []).length, 2, 'les deux points restent listés');
+  assert.match(html, /Une ligne par point relevé/);
+  assert.match(pagesLieux({ lieux: [{ id: 'metz', place: deux }], site: SITE })[1].html, />2 étapes, 1999–2002</);
+});
+
+test('titre d\'un lieu : « au », « aux », et pas de phrase pour un lieu-dit ou un libellé annoté', () => {
+  assert.strictEqual(titreLieu('Le Mans', 'ville'), 'Le Tour de France au Mans');
+  assert.strictEqual(titreLieu('Les Sables-d\'Olonne', 'ville'), 'Le Tour de France aux Sables-d\'Olonne');
+  assert.strictEqual(titreLieu('La Rochelle', 'ville'), 'Le Tour de France à La Rochelle');
+  assert.strictEqual(titreLieu('L\'Isle-Jourdain', 'ville'), 'Le Tour de France à L\'Isle-Jourdain');
+  assert.strictEqual(titreLieu('Lessay', 'ville'), 'Le Tour de France à Lessay');
+  assert.strictEqual(titreLieu('Autodrome (Albi)', 'ville'), 'Le Tour de France : Autodrome (Albi)');
+  assert.strictEqual(titreLieu('Carrefour N 41-N 16', 'ville'), 'Le Tour de France : Carrefour N 41-N 16');
+  assert.strictEqual(titreLieu('Le Pont', 'lieu-dit'), 'Le Tour de France : Le Pont');
+  assert.strictEqual(titreLieu('Station des Rousses', 'ville'), 'Le Tour de France : Station des Rousses');
+  assert.strictEqual(titreLieu('Pas de la Case', 'ville'), 'Le Tour de France : Pas de la Case');
+  assert.strictEqual(titreLieu('Champs-Élysées', 'ville'), 'Le Tour de France : Champs-Élysées');
+  assert.strictEqual(titreLieu('Futuroscope', 'ville'), 'Le Tour de France : Futuroscope');
+  assert.strictEqual(titreLieu('Château-Thierry', 'ville'), 'Le Tour de France à Château-Thierry');
+  assert.strictEqual(titreLieu('Pontarlier', 'ville'), 'Le Tour de France à Pontarlier');
+});
+
+test('texte de commune repris avec sa mention ; texte et sommaire hostiles échappés', () => {
+  const html = pageLieu({ id: 'metz', place: METZ, recit: { text: 'Metz reçoit le Tour.\n\n' + MECHANT, model: 'modele-x' }, site: SITE }).html;
+  assert.match(html, /<h2>Le Tour à Metz<\/h2>\s*<p>Metz reçoit le Tour\.<\/p>/);
+  assert.match(html, /Rédigé par Claude \(modele-x\) à partir des seuls passages transcrits de la commune \(éditions, étapes, rôle de la commune, km imprimés, cols proches\)/);
+  assert.match(html, /un nombre peut toutefois être rattaché au mauvais passage\./);
+  assert.deepStrictEqual(scripts(html), ['type="application/ld+json"']);
+  assert.doesNotMatch(html, /<img\b/);
+  assert.doesNotMatch(pageLieu({ id: 'metz', place: METZ, recit: { text: '  ' }, site: SITE }).html, /class="recit"/);
+  const mans = { id: 'le-mans', place: ['Le Mans', ...METZ.slice(1)], recit: { text: 'Texte.', model: 'm' }, site: SITE };
+  assert.match(pageLieu(mans).html, /<h2>Le Tour au Mans<\/h2>/);
+  // Page qui réunit plusieurs points : les faits du texte n'en couvrent qu'un.
+  assert.doesNotMatch(pageLieu({ ...mans, points: 2 }).html, /class="recit"/);
+  for (const { html: som } of pagesLieux({ lieux: [{ id: 'x', place: [MECHANT, 1, 2, 'ville', [[1970, '3', 5, 1], [1971, '1', 2, 1]]] }], site: SITE })) {
+    assert.deepStrictEqual(scripts(som), []);
+    assert.doesNotMatch(som, /<img\b/);
+  }
+  const autre = pageLieu({ id: 'metz', place: METZ, graphies: [MECHANT], ville: { id: '"><b>', accueils: MECHANT, etapes: [{ annee: MECHANT }], departs: 1, arrivees: 1 }, site: SITE }).html;
+  assert.deepStrictEqual(scripts(autre), ['type="application/ld+json"']);
+  assert.doesNotMatch(autre, /<img\b|"><b>"/);
+});
+
+test('données réelles : aucun titre de lieu en double, aucune ville éclatée', () => {
+  const idx = passagesIndex();
+  const ls = lieuxAvecPage(idx, communes(idx).ids);
+  const titres = new Map();
+  for (const l of ls) {
+    const t = /<title>(.*?)<\/title>/.exec(pageLieu({ ...l, site: SITE }).html)[1];
+    titres.set(t, (titres.get(t) || 0) + 1);
+    assert.doesNotMatch(t, / à Les? (?!—)/, t); // « Les », commune du Val d'Aran : « à Les » est juste
+  }
+  assert.deepStrictEqual([...titres].filter(([, n]) => n > 1), []);
+  assert.ok(ls.filter((l) => l.points > 1).length > 100, 'des villes réunies');
+  const bordeaux = ls.filter((l) => l.place[0] === 'Bordeaux');
+  assert.strictEqual(bordeaux.length, 1, 'Bordeaux : une seule page');
+  assert.ok(bordeaux[0].place[4].length > 50);
+});
+
+// --- Revue des personas (27/12) : une page par lieu, quelle que soit la graphie
+
+test('graphies d\'un même lieu : une page, les autres noms cités, les liens d\'édition suivent', () => {
+  const a = ['Le Bourg-d\'Oisans', 45.055, 6.03, 'ville', [[1952, '10', 5, 1], [1966, '1', 5, 1]]];
+  const b = ['Bourg d\'Oisans', 45.056, 6.031, 'ville', [[1970, '2', 7, 1]]];
+  const c = ['Le Bourg-d\'Oisans (1er passage)', 45.055, 6.03, 'lieu-dit', [[1988, '12', 9, 1]]];
+  const ls = lieuxAvecPage({ places: [b, c, a] }, new Map([[a, 'le-bourg'], [b, 'bourg'], [c, 'premier']]));
+  assert.strictEqual(ls.length, 1);
+  assert.deepStrictEqual([ls[0].id, ls[0].place[0], ls[0].points, ls[0].graphies], ['le-bourg', 'Le Bourg-d\'Oisans', 3, ['Bourg d\'Oisans']]);
+  assert.match(pageLieu({ ...ls[0], site: SITE }).html, /<h1>Le Tour de France au Bourg-d'Oisans<\/h1>[^]*Aussi imprimé : Bourg d'Oisans\./);
+  const liens = liensLieux(ls);
+  assert.strictEqual(liens.get('1970/2/Bourg d\'Oisans/7'), 'le-bourg');
+  assert.strictEqual(liens.get('1988/12/Le Bourg-d\'Oisans (1er passage)/9'), 'le-bourg');
+  // Un nom qui en contient un autre reste un autre lieu.
+  const x = ['Valence', 44.93, 4.89, 'ville', a[4]];
+  const y = ['Bourg-lès-Valence', 44.95, 4.89, 'ville', a[4]];
+  assert.strictEqual(lieuxAvecPage({ places: [x, y] }, new Map([[x, 'x'], [y, 'y']])).length, 2);
+});
+
+test('ville-étape rapprochée par un de ses noms et par la position ; jamais un homonyme ni une fiche ambiguë', () => {
+  const pau = { id: 'pau-64', nom: 'Pau', noms: ['Pau', 'Pau-Ville'], lat: 43.29, lon: -0.37, ambigu: false, accueils: 77, departs: 69, arrivees: 1, premiere: 1930, derniere: 2028,
+    etapes: [{ annee: 1930 }, { annee: 2026 }, { annee: 1925, femmes: true }, { annee: 2028, femmes: true }] };
+  const place = ['Pau', 43.3, -0.36, 'ville', [[1952, '1', 0, 1], [1953, '1', 0, 1]]];
+  assert.strictEqual(villeEtapeDe(place, [pau]), pau);
+  assert.strictEqual(villeEtapeDe(['Pau-Ville', ...place.slice(1)], [pau]), pau, 'par un autre de ses noms');
+  assert.strictEqual(villeEtapeDe(['Hautacam', 43.3, -0.36, 'lieu-dit', []], [{ ...pau, nom: 'Hautacam', noms: [] }]).id, 'pau-64', 'une station relevée comme lieu-dit');
+  assert.strictEqual(villeEtapeDe(place, [{ ...pau, lat: 48 }]), null);
+  assert.strictEqual(villeEtapeDe(place, [{ ...pau, ambigu: true }]), null);
+  assert.strictEqual(villeEtapeDe(place, [pau, { ...pau, id: 'pau-2' }]), null, 'deux candidates : aucune');
+  assert.strictEqual(villeEtapeDe(place, null), null);
+  // Années du seul Tour masculin, comme les comptes.
+  const page = (v) => pageLieu({ id: 'pau', place, ville: v, site: SITE }).html;
+  assert.match(page(pau), /<b>77 accueils<\/b> du Tour masculin, de 1930 à 2026 \(69 départs, 1 arrivée\)/);
+  assert.match(page(pau), /href="\.\.\/villes\.html\?id=pau-64"/);
+  assert.match(page({ ...pau, accueils: 1, etapes: [{ annee: 1930 }] }), /<b>1 accueil<\/b> du Tour masculin, en 1930 /);
+  assert.doesNotMatch(page({ ...pau, accueils: 0 }), /Ville-étape/, 'Tour Femmes seulement');
+});
+
+test('noms d\'une même ville-étape réunis ; alias ; un lieu-dit rejoint sans relier', () => {
+  const ps = (a) => [[a, '1', 0, 1], [a + 1, '1', 0, 1]];
+  const ids = (...l) => new Map(l.map((p, i) => [p, `l${i}`]));
+  const luchon = ['Luchon', 42.79, 0.59, 'ville', ps(1960)];
+  const bagneres = ['Bagnères-de-Luchon', 42.79, 0.59, 'ville', [...ps(1951), [1955, '1', 0, 1]]];
+  const fiche = { id: 'luchon-31', nom: 'Luchon', noms: ['Luchon', 'Bagnères-de-Luchon'], lat: 42.79, lon: 0.59, ambigu: false, accueils: 58, etapes: [] };
+  assert.strictEqual(lieuxAvecPage({ places: [luchon, bagneres] }, ids(luchon, bagneres)).length, 2, 'sans fiche : rien ne les rapproche');
+  const [un, ...reste] = lieuxAvecPage({ places: [luchon, bagneres] }, ids(luchon, bagneres), [fiche]);
+  assert.deepStrictEqual([un.place[0], un.graphies, reste.length], ['Bagnères-de-Luchon', ['Luchon'], 0]);
+  const c1 = ['Champs-Élysées', 48.87, 2.3, 'lieu-dit', ps(1980)];
+  const c2 = ['Paris Champs-Élysées', 48.87, 2.3, 'ville', ps(1990)];
+  assert.strictEqual(lieuxAvecPage({ places: [c1, c2] }, ids(c1, c2)).length, 1);
+  // Deux villes de même nom à ~11 km, un lieu-dit entre les deux : il n'en fait pas une.
+  const v1 = ['Arcizac', 43.0, 0, 'ville', ps(1960)];
+  const v2 = ['Arcizac', 43.1, 0, 'ville', ps(1970)];
+  const milieu = ['Arcizac', 43.05, 0, 'lieu-dit', ps(1980)];
+  for (const places of [[v1, v2, milieu], [milieu, v1, v2]]) assert.strictEqual(lieuxAvecPage({ places }, ids(v1, v2, milieu)).length, 2);
+  // Deux lieux-dits à ~0,5 km, graphies différentes : le même.
+  const d1 = ['Moulin-Neuf', 43.0, 0, 'lieu-dit', ps(1960)];
+  const d2 = ['Moulin Neuf', 43.005, 0, 'lieu-dit', ps(1970)];
+  assert.strictEqual(lieuxAvecPage({ places: [d1, d2] }, ids(d1, d2)).length, 1);
+});
+
+test('données réelles : Bourg-d\'Oisans, Alpe d\'Huez, Nice et La Plagne ont une seule page ; aucun passage perdu', () => {
+  const idx = passagesIndex();
+  const ids = communes(idx).ids;
+  const villes = require('../pipeline/villesEtapes').villesEtapes().villes;
+  const ls = lieuxAvecPage(idx, ids, villes);
+  // Une fiche de ville-étape ne sert qu'une page.
+  const fiches = ls.map((l) => villeEtapeDe(l.place, villes)).filter(Boolean).map((v) => v.id);
+  assert.ok(fiches.length > 500);
+  assert.strictEqual(new Set(fiches).size, fiches.length);
+  for (const re of [/^(Paris[ ,(]*)?Champs-Élysées/, /Luchon$/, /^Brive(-la|$)/, /^Antibes/, /Bourg.d.Oisans/, /Alpe d.Huez/, /^Nice( |$)/, /^La Plagne/]) {
+    assert.strictEqual(ls.filter((l) => re.test(l.place[0])).length, 1, String(re));
+  }
+  for (const l of ls) assert.strictEqual(l.sources.reduce((n, [, ps]) => n + ps.length, 0), l.place[4].length, l.id);
+  // Un point de l'index n'entre que dans une page.
+  const vus = ls.flatMap((l) => l.sources.map(([, ps]) => ps));
+  assert.strictEqual(new Set(vus).size, vus.length);
+  const geneve = ls.find((l) => l.place[0] === 'Genève');
+  assert.match(pageLieu({ ...geneve, ville: villeEtapeDe(geneve.place, villes), site: SITE }).html, /du Tour masculin, de 1913 à 1990 /, '2026 : Tour Femmes');
+});
+
+test('« premières » lues sur leur étape, ou sur l\'édition sans étape connue ; pas ailleurs (story 50.12)', () => {
+  const e = (plus) => ({ annee: 1978, etape: '1', titre: 'Titre un', texte: 'Phrase un.', source: 'https://fr.wikipedia.org/wiki/X', ...plus });
+  const page = editionPage(1978);
+  const cle = page.stages[2].key;
+  const html = pageEdition({ page, site: SITE, premieres: [e({ etape: cle }), e({ etape: null, titre: 'Titre deux' }), e({ etape: '99', titre: 'Titre trois' }), e({ annee: 1979, titre: 'Titre quatre' }), e({ etape: cle, titre: MECHANT, texte: MECHANT })] }).html;
+  const etape = html.slice(html.indexOf(`id="${ancreEtape(cle)}"`));
+  assert.match(etape.slice(0, etape.indexOf('</section>')), /<strong>Première :<\/strong> Titre un\. Phrase un\. <a href="https:\/\/fr\.wikipedia\.org\/wiki\/X">Source<\/a>/);
+  const tete = html.slice(0, html.indexOf('<h2>Les étapes'));
+  assert.match(tete, /Titre deux/);
+  assert.match(tete, /Titre trois/, 'étape absente de la page : dite pour l\'édition');
+  assert.doesNotMatch(tete, /Titre un\b/);
+  assert.doesNotMatch(html, /Titre quatre/);
+  assert.doesNotMatch(html, /<img\b/);
+  // Données réelles : chaque première d'une édition transcrite est lue une fois.
+  const { premieres } = require('../pipeline/premieres');
+  const annees = new Set(editionIndex().map((x) => x.year));
+  const { entrees } = premieres();
+  const ici = entrees.filter((x) => annees.has(x.annee));
+  assert.ok(ici.length >= 6);
+  for (const x of ici) {
+    const h = pageEdition({ page: editionPage(x.annee), premieres: entrees, site: SITE }).html;
+    assert.strictEqual(h.split(x.source).length - 1 >= 1, true, x.id);
+    assert.strictEqual((h.match(/class="premiere"/g) || []).length, entrees.filter((y) => y.annee === x.annee).length, x.id);
+  }
 });
