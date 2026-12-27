@@ -203,6 +203,12 @@ test('itinéraires curés publiés : index et une page par édition', () => {
   const publie = JSON.parse(fs.readFileSync(path.join(DIST, 'data/passages.json'), 'utf8'));
   // Branchements du site construit : premières (50.12), réunion par ville-étape (50.8).
   assert.match(fs.readFileSync(path.join(DIST, 'partage/edition-1951.html'), 'utf8'), /class="premiere"/);
+  // Le site est servi sous un sous-chemin : une adresse qui part de la racine
+  // du domaine mène hors du site (421 liens de coureurs, 27/12/2026).
+  const absolus = fs.readdirSync(path.join(DIST, 'partage'))
+    .filter((f) => /\s(?:href|src)="\/(?!\/)/.test(fs.readFileSync(path.join(DIST, 'partage', f), 'utf8')));
+  assert.deepStrictEqual(absolus.slice(0, 5), [], `${absolus.length} pages`);
+  assert.match(fs.readFileSync(path.join(DIST, 'partage/edition-1964.html'), 'utf8'), /href="\.\.\/coureurs\.html\?id=Q\d+"/);
   const luchon = publie.places.filter((x) => /^(Bagnères-de-)?Luchon$/.test(x[0]) && x[5]);
   assert.ok(luchon.length >= 2);
   assert.strictEqual(new Set(luchon.map((x) => x[5])).size, 1, 'Luchon : une seule page');

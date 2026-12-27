@@ -6646,11 +6646,12 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   violation ; captures avant/après à 1 280 et 375 px.
 - [ ] 49.3 Les 76 éditions tracées, par lots (données, une PR par lot) ;
   mesure publiée : étapes tracées, km, tronçons en voiture et douteux.
-  Au 27/12/2026 : 1951-1982, 1986/18 (PR #979) et 2021-2026 (PR #995) ;
-  823 étapes, 150 720 km, 18 tronçons en voiture et 508 douteux sur 16 274.
-  Écartées : 2022/1, 2024/21 et 2026/1 (moins de 70 % des km imprimés) ;
-  2026/21 n'a pas deux lieux placés ; 2023/1 et 2023/2 à relancer (BRouter
-  surchargé). Restent 1983-2020, de la plus récente à la plus ancienne.
+  Au 27/12/2026 : 1951-1982, 1986/18 (PR #979), 2021-2026 (PR #995) et
+  2013-2020 ; 987 étapes, 177 307 km, 18 tronçons en voiture et 599 douteux
+  sur 18 470. Écartées, moins de 70 % des km imprimés : 2015/1, 2015/21,
+  2022/1, 2024/21 et 2026/1 ; 2026/21 n'a pas deux lieux placés ; à
+  relancer, BRouter surchargé : 2020/1, 2023/1 et 2023/2. Restent
+  1983-2012, de la plus récente à la plus ancienne.
 - [x] 49.5 (PR #964) Second avis : la route la plus proche des km imprimés
   (issue #957). Constat du 27/12 sur 509 étapes tracées (1951-1973) :
   le tracé médian dépasse de 2,8 % les km imprimés et 160 étapes sortent
@@ -6755,8 +6756,16 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   dépliés par `EF.staticApi` sans que les pages le voient ; coordonnées à
   5 décimales dans les fiches, `mapdata` et mini-sites ; format décrit dans
   SCHEMA.md ; la construction dit le poids et avertit au-delà de 750 Mo.
-  Mesuré sur 16 fiches et 3 mini-sites publiés : −35 % et −17 %, soit
-  environ 670 Mo attendus.
+  Mesuré au déploiement du 27/12 : 707 Mo, 29 % sous la limite (670
+  estimés sur un échantillon de 16 fiches et 3 mini-sites).
+- [x] 49.16 (PR #1007) Revue globale du 27/12 (issue #957). Critères : les liens de
+  coureurs des pages à lire d'édition mènent à la fiche (421 sortaient du
+  site, 404 vérifié en ligne) et un test refuse toute adresse absolue dans
+  `partage/` ; un fichier de tracés illisible arrête le traçage au lieu
+  d'être réécrit avec les seules étapes demandées, écriture par renommage ;
+  position non finie de BRouter refusée ; réponse vide de geo.api.gouv.fr
+  jamais gardée au cache. Mesuré sans défaut : dépendances (0 alerte),
+  échappement des pages à lire, traversée de chemin sur les routes de l'Epic.
 - [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
   plus près de la route : fait autrement et mieux, par commune (49.8).
   Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
