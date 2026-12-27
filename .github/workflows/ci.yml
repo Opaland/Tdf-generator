@@ -9,6 +9,14 @@ on:
     branches: [main]
   pull_request:
 
+# Un nouveau commit sur une PR annule le run du commit précédent : seul le
+# dernier compte pour la fusion (règle 15 : CI verte sur ce commit-là), et
+# plusieurs sessions poussent en parallèle (issue #960). Jamais sur main :
+# chaque fusion y garde son run entier (règle 12).
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
