@@ -71,7 +71,7 @@ test('colonnes .num : celles des anciennes règles nth-child', () => {
   const ATTENDU = {
     'edition.html#edition-stages': [4, 6], 'edition.html#edition-controle-table': [2, 3, 4], 'edition.html#stage-points': [1, 4],
     'tour.html#tour-stages': [1, 5, 6, 7, 8, 9, 11, 12], 'cols.html#cols-table': [3, 4, 5, 6, 7],
-    'col.html#col-list-table': [2, 3, 4, 5], 'col.html#col-passages': [1, 3, 4],
+    'col.html#col-list-table': [2, 3, 4, 5, 6], 'col.html#col-passages': [1, 3, 4],
   };
   for (const [cle, cols] of Object.entries(ATTENDU)) {
     const [f, id] = cle.split('#');

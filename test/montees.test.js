@@ -148,9 +148,23 @@ test('page de col : versant en clair, dessin km par km, libellés échappés', (
   assert.doesNotMatch(pageCol({ col, idx, site: 'https://e.test/' }).html, /La montée/);
 });
 
-test('avecMontees : le nombre de versants sur les seules fiches qui en ont', () => {
+test('avecMontees : nombre de versants et montée la plus dure, sur les seules fiches qui en ont', () => {
   const idx = { cols: [{ id: 'a' }, { id: 'b' }] };
-  assert.deepStrictEqual(avecMontees(idx, { a: [1, 2] }).cols, [{ id: 'a', montees: 2 }, { id: 'b' }]);
+  assert.deepStrictEqual(avecMontees(idx, { a: [
+    { longueur_km: 10, denivele_m: 600, pente_moyenne: 6 }, { longueur_km: 8, denivele_m: 640, pente_moyenne: 8 }, { longueur_km: 20, denivele_m: 700, pente_moyenne: 3.5 },
+  ] }).cols, [{ id: 'a', montees: 3, montee: { longueur_km: 8, pente: 8, durete: 51 } }, { id: 'b' }]);
+});
+
+test('liste des cols : classée par montée, sans les cols qui n\'en ont pas ; clé inconnue ignorée', () => {
+  const c = (name, montee) => ({ id: name, name, kind: 'col', passages: [{ year: 1951, stage: '1' }], arrivees: [], ...(montee ? { montee } : {}) });
+  const l = [c('A', { longueur_km: 20, pente: 4, durete: 32 }), c('B'), c('D', { longueur_km: 9, pente: 9, durete: 73 })];
+  assert.deepStrictEqual(EFCol.trier(l, 'venues').map((x) => x.name), ['A', 'B', 'D']);
+  assert.deepStrictEqual(EFCol.trier(l, 'constructor').map((x) => x.name), ['A', 'B', 'D']);
+  assert.deepStrictEqual(EFCol.trier(l, 'durete').map((x) => x.name), ['D', 'A']);
+  assert.deepStrictEqual(EFCol.trier(l, 'longueur').map((x) => x.name), ['A', 'D']);
+  assert.deepStrictEqual(EFCol.trier(l, 'pente').map((x) => x.name), ['D', 'A']);
+  assert.match(EFCol.rowHtml(l[2]), /<td>9\u00a0km à 9\u00a0%<\/td>/);
+  assert.match(EFCol.rowHtml(l[1]), /<td>—<\/td><td>1951/);
 });
 
 test('montées réelles du dépôt : valeurs plausibles, et proches des montées connues', () => {

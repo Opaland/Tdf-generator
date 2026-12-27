@@ -171,6 +171,19 @@ const EFCol = {
       `<ol class="frise-years">${cs.map(EFCol.cellHtml).join('')}</ol></li>`).join('');
   },
 
+  /** Tris de la liste (story 49.9) : clé, puis les plus visités. Un tri sur
+   * la montée ne montre que les cols qui en ont une. */
+  TRIS: {
+    venues: null,
+    durete: (c) => c.montee.durete,
+    longueur: (c) => c.montee.longueur_km,
+    pente: (c) => c.montee.pente,
+  },
+  trier(cols, tri) {
+    const cle = Object.prototype.hasOwnProperty.call(EFCol.TRIS, tri) ? EFCol.TRIS[tri] : null;
+    return cle ? cols.filter((c) => c.montee).sort((a, b) => cle(b) - cle(a)) : cols;
+  },
+
   rowHtml(c) {
     const ys = EFCol.annees(c);
     const alt = EFCol.altitudes(c);
@@ -181,6 +194,7 @@ const EFCol = {
     const aussi = n.length ? ` <span class="meta-line">aussi « ${n.slice(0, 2).map(EF.esc).join(' », « ')} »${n.length > 2 ? '…' : ''}</span>` : '';
     return `<tr><td><a href="/col.html?id=${encodeURIComponent(c.id)}">${EF.esc(c.name)}</a>${aussi}</td>` +
       `<td>${alt.length ? `${EF.esc(alt[0])} m` : '—'}</td><td>${EFCol.venues(c)}${a ? ` <span class="meta-line">dont ${a} arrivée${a > 1 ? 's' : ''}</span>` : ''}</td>` +
+      `<td>${c.montee ? `${EF.dec(c.montee.longueur_km)}\u00a0km à ${EF.dec(c.montee.pente)}\u00a0%` : '—'}</td>` +
       `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
   },
 
@@ -264,13 +278,14 @@ if (typeof document !== 'undefined') {
   const status = (t) => { document.getElementById('col-status').textContent = t; };
 
   function showList(idx, q) {
-    const rows = EFCol.search(idx.cols, q);
+    const tri = document.getElementById('col-tri').value;
+    const rows = EFCol.trier(EFCol.search(idx.cols, q), tri);
     const shown = rows.slice(0, EFCol.MAX_ROWS);
     document.querySelector('#col-list-table tbody').innerHTML = shown.map(EFCol.rowHtml).join('');
     EF.labelCells(document.getElementById('col-list-table')); // colonnes .num (issue #706)
     status(rows.length
-      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus visité au moins visité, passages et arrivées d'étape réunis)` : ''}.`
-      : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
+      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés${tri === 'venues' ? ", du plus visité au moins visité, passages et arrivées d'étape réunis" : ''})` : ''}${tri === 'venues' ? '' : ', parmi ceux dont la montée est connue'}.`
+      : tri !== 'venues' ? 'Aucun col ou côte de ce nom dont la montée soit connue.' : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
   }
 
   /** Montées du col : le texte d'abord, puis un profil par versant à la
@@ -373,6 +388,7 @@ if (typeof document !== 'undefined') {
       const q = EF.qs('q') || '';
       document.getElementById('col-q').value = q;
       showList(idx, q);
+      document.getElementById('col-tri').addEventListener('change', () => showList(idx, document.getElementById('col-q').value));
       document.getElementById('col-form').addEventListener('submit', (ev) => {
         ev.preventDefault();
         showList(idx, document.getElementById('col-q').value);

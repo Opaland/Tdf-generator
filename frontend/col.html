@@ -23,13 +23,23 @@
         <input id="col-q" autocomplete="off" placeholder="ex. Galibier, Tourmalet" maxlength="100">
       </label>
       <button type="submit">Chercher</button>
+      <label class="field u-m0">Classer
+        <select id="col-tri">
+          <option value="venues">les plus visités</option>
+          <option value="durete">les plus durs</option>
+          <option value="longueur">les plus longs</option>
+          <option value="pente">les plus raides en moyenne</option>
+        </select>
+      </label>
     </form>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Cols et côtes (tableau défilant)">
       <table class="stats aligne" id="col-list-table">
-        <thead><tr><th>Col ou côte</th><th class="num">Altitude imprimée</th><th class="num">Passages et arrivées</th><th class="num">Premier</th><th class="num">Dernier</th></tr></thead>
+        <thead><tr><th>Col ou côte</th><th class="num">Altitude imprimée</th><th class="num">Passages et arrivées</th><th class="num">Montée</th><th class="num">Premier</th><th class="num">Dernier</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
+    <p class="meta-line">Montée : le versant le plus dur parmi ceux des étapes tracées, lu sur le relief d'aujourd'hui<span data-aide="trace"></span> ; « — » : pas de montée sûre.
+      Dureté : dénivelé au carré divisé par la longueur. Ce classement ne porte donc que sur les cols déjà tracés.</p>
   </section>
 
   <section id="col-sheet" hidden>

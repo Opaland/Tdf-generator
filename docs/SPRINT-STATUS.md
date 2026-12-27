@@ -6539,6 +6539,11 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   route est celle d'aujourd'hui ; index demandé à la première recherche
   seulement ; un test échoue si les tracés changent sans que le fichier
   soit refait.
+- [x] 49.9 Classer les cols par leur montée (issue #957). La liste des cols
+  n'avait qu'un ordre, le nombre de passages. Critères : colonne « Montée »
+  (versant le plus dur tracé : longueur, pente moyenne), classement par
+  dureté (dénivelé² ÷ longueur), longueur ou pente ; un classement par
+  montée ne montre que les cols qui en ont une et la page le dit.
 - [ ] 49.4 Suites, à déclarer une à une : tracés dans les données ouvertes (ODbL) ;
   lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
 
