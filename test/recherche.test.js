@@ -165,3 +165,19 @@ test('coureurs : trouvés par leur nom, détail en clair, fiche par élément Wi
   const reel = R.chercher(R.entrees(rechercheIndex()), 'darrigade').find((x) => x.groupe === 'coureurs');
   assert.ok(reel && reel.items[0].label === 'André Darrigade', JSON.stringify(reel));
 });
+
+test('étapes d’une année : dans l’ordre de la course, pas par nom (issue #966)', () => {
+  const i = rechercheIndex();
+  const e = R.entrees(i);
+  const g = R.chercher(e, '1975', 1e9).find((x) => x.groupe === 'etapes');
+  const attendu = i.etapes.filter(([cle]) => cle.startsWith('1975/')).map(([cle]) => cle.split('/')[1]);
+  assert.ok(attendu.length > 15);
+  assert.deepStrictEqual(g.items.map((x) => x.detail.replace(/^1975, étape /, '')), attendu);
+  // Synthétique : 10 après 2, demi-étapes dans l'ordre de l'index.
+  const s = R.chercher(R.entrees({ etapes: [['1950/1', 'Zoug → Albi'], ['1950/2', 'Albi → Pau'], ['1950/10a', 'Pau → Dax'], ['1950/10b', 'Dax → Agen'], ['1951/1', 'Metz → Reims']] }), '195', 1e9)[0];
+  assert.deepStrictEqual(s.items.map((x) => x.detail), ['1951, étape 1', '1950, étape 1', '1950, étape 2', '1950, étape 10a', '1950, étape 10b']);
+  // Le libellé du champ et l'aide nomment ce qu'on peut chercher.
+  const src = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'recherche.js'), 'utf8');
+  assert.match(src, /<label for="recherche-q">Édition, étape, ville, col, coureur ou lieu traversé<\/label>/);
+  assert.match(R.resultatsHtml([], 'z', (x) => String(x)), /une étape, .*un coureur/);
+});
