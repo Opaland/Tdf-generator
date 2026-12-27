@@ -5838,7 +5838,7 @@ Sprint 44-C, cartes et réutilisation :
   1967-1968 non liées (étape « 1 » chez Wikidata, « 1b » ici) ; une
   édition non transcrite n'a pas de lien ; correctifs sans second passage.
 
-- [ ] 44.16 Données ouvertes : victoires retirées dites, licences en liens
+- [x] 44.16 (PR #972) Données ouvertes : victoires retirées dites, licences en liens
   (issue #965, revue par personas du 26/12). Critères (déclarés le
   26/12, avant le code) : `etapes.csv` porte une colonne
   `victoire_retiree` (1 quand Wikidata déclare une victoire retirée sur
