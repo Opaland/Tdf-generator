@@ -1,3 +1,4 @@
+/* global EFProfile */
 'use strict';
 // Fiches de cols et frise 1903 → aujourd'hui (story 41.8, issue #643) : lit
 // l'index des cols des itinéraires curés (GET /api/cols-history,
@@ -170,7 +171,25 @@ const EFCol = {
       `<ol class="frise-years">${cs.map(EFCol.cellHtml).join('')}</ol></li>`).join('');
   },
 
-  rowHtml(c) {
+  /** Classements de la liste (story 49.9) : rang du critère dans un versant
+   * [longueur, pente, dureté]. */
+  TRIS: { durete: 2, longueur: 0, pente: 1 },
+  /** Versant d'un col qui répond au classement : le plus long pour « les
+   * plus longs »… et le plus dur sans classement par montée. */
+  versantPour(c, tri) {
+    const k = Object.prototype.hasOwnProperty.call(EFCol.TRIS, tri) ? EFCol.TRIS[tri] : 2;
+    return Array.isArray(c.montees) && c.montees.length ? c.montees.reduce((a, b) => (b[k] > a[k] ? b : a)) : null;
+  },
+  /** Un classement par montée ne garde que les cols qui en ont une. */
+  trier(cols, tri) {
+    if (!Object.prototype.hasOwnProperty.call(EFCol.TRIS, tri)) return cols;
+    const k = EFCol.TRIS[tri];
+    return cols.filter((c) => EFCol.versantPour(c, tri))
+      .sort((a, b) => EFCol.versantPour(b, tri)[k] - EFCol.versantPour(a, tri)[k]);
+  },
+
+  rowHtml(c, tri) {
+    const v = EFCol.versantPour(c, tri);
     const ys = EFCol.annees(c);
     const alt = EFCol.altitudes(c);
     const a = EFCol.arrivees(c).length;
@@ -180,7 +199,46 @@ const EFCol = {
     const aussi = n.length ? ` <span class="meta-line">aussi « ${n.slice(0, 2).map(EF.esc).join(' », « ')} »${n.length > 2 ? '…' : ''}</span>` : '';
     return `<tr><td><a href="/col.html?id=${encodeURIComponent(c.id)}">${EF.esc(c.name)}</a>${aussi}</td>` +
       `<td>${alt.length ? `${EF.esc(alt[0])} m` : '—'}</td><td>${EFCol.venues(c)}${a ? ` <span class="meta-line">dont ${a} arrivée${a > 1 ? 's' : ''}</span>` : ''}</td>` +
+      `<td>${v ? `${EF.dec(v[0])}\u00a0km à ${EF.dec(v[1])}\u00a0%` : '—'}</td>` +
       `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
+  },
+
+  /** Titre d'un versant : « Depuis Laruns ». */
+  versantTitre(v, n) {
+    if (v.depuis) return `Depuis ${v.depuis}`;
+    if (v.par) return `Par ${v.par}`;
+    if (v.apres) return `En enchaînant après : ${v.apres}`;
+    return n > 1 ? 'Autre versant' : 'Versant emprunté par le Tour';
+  },
+
+  /** Montée en clair, sous le titre et pour les lecteurs d'écran. */
+  versantTexte(v) {
+    // Espace insécable : un nombre ne se sépare pas de son unité.
+    const u = (n, unite) => `${n}\u00a0${unite}`;
+    return `${u(EF.dec(v.longueur_km), 'km')} à ${u(EF.dec(v.pente_moyenne), '%')} de moyenne, de ${v.pied_m} à ${u(v.sommet_m, 'm')} ` +
+      `(${u(v.denivele_m, 'm')} de dénivelé) ; km le plus raide à ${u(EF.dec(v.pente_max_km), '%')}.`;
+  },
+
+  /** Côte au format de EFProfile.renderClimbSVG : un bloc par km. */
+  versantCote(v, nom) {
+    const n = v.alts.length - 1;
+    const total = v.longueur_km * 1000;
+    return {
+      name: nom, length_km: v.longueur_km, avg_gradient: v.pente_moyenne, max_gradient: v.pente_max_km,
+      category: v.categorie, start_ele_m: v.pied_m, summit_ele_m: v.sommet_m,
+      km_blocks: v.alts.slice(1).map((a, i) => {
+        const toM = i === n - 1 ? total : (i + 1) * 1000;
+        return { fromM: i * 1000, toM, ele0: v.alts[i], ele1: a, gradient: ((a - v.alts[i]) / (toM - i * 1000)) * 100 };
+      }),
+    };
+  },
+
+  /** Un versant : titre, chiffres, étapes qui l'ont emprunté. Le dessin est
+   * posé à part, à la largeur réelle. */
+  versantHtml(v, n) {
+    const etapes = v.passages.map((p) => `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(p.year)}&etape=${encodeURIComponent(p.stage)}`)}">${EF.esc(p.year)}, étape ${EF.esc(p.stage)}</a>`).join(' · ');
+    return `<div class="versant"><h3>${EF.esc(EFCol.versantTitre(v, n))}</h3><p>${EF.esc(EFCol.versantTexte(v))}</p>` +
+      `<div class="versant-profil"></div><p class="meta-line">Étapes tracées par ce versant : ${etapes}.</p></div>`;
   },
 
   /** Cellule « Premier au sommet » : seulement si la source le donne. */
@@ -225,13 +283,30 @@ if (typeof document !== 'undefined') {
   const status = (t) => { document.getElementById('col-status').textContent = t; };
 
   function showList(idx, q) {
-    const rows = EFCol.search(idx.cols, q);
+    const tri = document.getElementById('col-tri').value;
+    const rows = EFCol.trier(EFCol.search(idx.cols, q), tri);
     const shown = rows.slice(0, EFCol.MAX_ROWS);
-    document.querySelector('#col-list-table tbody').innerHTML = shown.map(EFCol.rowHtml).join('');
+    document.querySelector('#col-list-table tbody').innerHTML = shown.map((c) => EFCol.rowHtml(c, tri)).join('');
     EF.labelCells(document.getElementById('col-list-table')); // colonnes .num (issue #706)
     status(rows.length
-      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés, du plus visité au moins visité, passages et arrivées d'étape réunis)` : ''}.`
-      : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
+      ? `${rows.length} col${rows.length > 1 ? 's' : ''} ou côte${rows.length > 1 ? 's' : ''}${rows.length > shown.length ? ` (${shown.length} premiers affichés${tri === 'venues' ? ", du plus visité au moins visité, passages et arrivées d'étape réunis" : ''})` : ''}${tri === 'venues' ? '' : ', parmi ceux dont la montée est connue'}.`
+      : tri !== 'venues' ? 'Aucun col ou côte de ce nom dont la montée soit connue.' : 'Aucun col ou côte de ce nom dans les étapes curées — ce n\'est pas la preuve qu\'il n\'a jamais été franchi.');
+  }
+
+  /** Montées du col : le texte d'abord, puis un profil par versant à la
+   * largeur de la page, redessiné quand elle change. */
+  function montrerMontees(col, versants) {
+    const liste = document.getElementById('col-montees-liste');
+    if (!Array.isArray(versants) || !versants.length) return;
+    liste.innerHTML = versants.map((v) => EFCol.versantHtml(v, versants.length)).join('');
+    document.getElementById('col-montees-titre').textContent = versants.length > 1 ? 'Les montées' : 'La montée';
+    document.getElementById('col-montees').hidden = false;
+    const dessiner = () => liste.querySelectorAll('.versant-profil').forEach((boite, i) => {
+      boite.innerHTML = EFProfile.renderClimbSVG(EFCol.versantCote(versants[i], col.name), { width: EFProfile.responsiveWidth(boite.clientWidth, 1000), height: 260 });
+    });
+    dessiner();
+    let attente = null;
+    window.addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(dessiner, 150); });
   }
 
   function showSheet(idx, col) {
@@ -253,6 +328,11 @@ if (typeof document !== 'undefined') {
       // Sans texte ou fichier absent : la section reste masquée.
       EF.api(`/api/cols-history/${encodeURIComponent(col.id)}/recit`)
         .then((r) => EFCol.remplirHistoire(document, r && r.recit))
+        .catch(() => {});
+    }
+    if (col.montees) {
+      EF.api(`/api/cols-history/${encodeURIComponent(col.id)}/montees`)
+        .then((r) => montrerMontees(col, r && r.versants))
         .catch(() => {});
     }
     document.getElementById('frise').innerHTML = EFCol.friseHtml(EFCol.frise(col, idx));
@@ -293,6 +373,12 @@ if (typeof document !== 'undefined') {
     document.getElementById('col-coverage').textContent =
       `Cols et côtes imprimés sur les profils des ${idx.years.length} éditions dont le parcours a été transcrit village par village ` +
       `(${idx.cols.length} cols et côtes). Les autres éditions ne sont pas couvertes.`;
+    // Avant l'affichage : la liste sort aussi pour un identifiant inconnu.
+    document.getElementById('col-tri').addEventListener('change', () => showList(idx, document.getElementById('col-q').value));
+    document.getElementById('col-form').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      showList(idx, document.getElementById('col-q').value);
+    });
     const id = EF.qs('id');
     if (id) {
       const trouve = EFCol.trouver(idx.cols, id);
@@ -313,10 +399,6 @@ if (typeof document !== 'undefined') {
       const q = EF.qs('q') || '';
       document.getElementById('col-q').value = q;
       showList(idx, q);
-      document.getElementById('col-form').addEventListener('submit', (ev) => {
-        ev.preventDefault();
-        showList(idx, document.getElementById('col-q').value);
-      });
     }
     document.getElementById('col-main').dataset.ready = '1';
   });

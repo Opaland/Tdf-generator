@@ -361,6 +361,7 @@ function main() {
   const lieuxPages = lieuxAvecPage(passages, require('../pipeline/textes').communes(passages).ids, villes && villes.villes);
   const pageDuLieu = new Map(lieuxPages.flatMap((l) => l.sources.map(([, ps]) => [ps, l.id])));
   writeJson('data/passages.json', { ...passages, places: passages.places.map((p) => (pageDuLieu.has(p[4]) ? [...p, pageDuLieu.get(p[4])] : p)) });
+  writeJson('data/communes-traversees.json', require('../pipeline/communesTraversees').lire());
   // Données ouvertes (story 44.11) : manifeste et fichiers à télécharger.
   const ouvertes = require('../pipeline/donneesOuvertes');
   writeJson('data/telecharger.json', ouvertes.manifeste());
@@ -369,7 +370,11 @@ function main() {
   writeJson('data/recherche.json', require('../pipeline/recherche').rechercheIndex());
   // Fiches de cols et frise (story 41.8).
   const colsHistory = colsIndex();
-  writeJson('data/cols-history.json', require('../pipeline/toitDuTour').colsAvecPremiers(colsHistory));
+  // Montées tirées des tracés (story 49.7) : un fichier par col qui en a.
+  const { monteesDuDepot, avecMontees } = require('../pipeline/montees');
+  const montees = monteesDuDepot();
+  writeJson('data/cols-history.json', avecMontees(require('../pipeline/toitDuTour').colsAvecPremiers(colsHistory), montees));
+  for (const [id, versants] of Object.entries(montees)) writeJson(`data/montees-${id}.json`, { id, versants });
   // Histoire de chaque col d'au moins 3 passages (#678), à jour seulement :
   // un fichier par col, { recit: null } sans texte.
   for (const id of colsEligibles(colsHistory)) writeJson(`data/recit-col-${id}.json`, recitCol(id));
@@ -378,7 +383,7 @@ function main() {
   const communesTextes = communesAvecTexte(undefined, passages);
   writeJson('data/recits-communes.json', communesTextes);
   for (const id of Object.keys(communesTextes)) writeJson(`data/recit-commune-${id}.json`, recitCommune(id));
-  console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage, ${colsHistory.cols.length} cols, ${etapesTracees} étapes tracées`);
+  console.log(`✔ itinéraires curés : ${itineraries.length} éditions, ${passages.places.length} lieux de passage, ${colsHistory.cols.length} cols (${Object.keys(montees).length} avec leur montée), ${etapesTracees} étapes tracées`);
 
   // --- 2. Frontend copié avec chemins réécrits ---------------------------------
   // `withFileTypes` : sans ça, un sous-dossier (ex. icons/, PWA) fait planter
@@ -543,7 +548,7 @@ function main() {
   const versLieux = liensLieux(lieuxPages);
   const partages = [
     ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
-    ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, site })),
+    ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, montees: montees[c.id], site })),
     pageIndex({ editions: itineraries, cols: colsAvecPremier.cols, site }),
     // Story 50.8 : « Le Tour de France à <commune> », une page par ville
     // ou lieu-dit traversé au moins deux fois, et leur sommaire.

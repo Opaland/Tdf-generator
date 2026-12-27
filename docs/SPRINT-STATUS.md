@@ -6533,10 +6533,63 @@ sont des fichiers à part, la transcription n'est pas modifiée.
   mais modeste : le reste de l'écart ne vient pas du profil de routage
   (lieux non placés enjambés, km imprimés mesurés à l'échelle) — c'est
   pourquoi l'écart est affiché sur chaque carte.
-- [ ] 49.4 Suites, à déclarer une à une : fiche de col avec son profil
-  réel tiré des tracés ; « passé chez moi » au plus près de la route et
-  non du centre des communes ; tracés dans les données ouvertes (ODbL) ;
-  lien entre fiche reconstituée (Archives) et itinéraire transcrit (#698).
+- [x] 49.6 Ne pas tracer ce que la transcription ne dit pas (issue #957).
+  Constat du 27/12 : 1951/24, 1952/23 et 1953/22 échouaient à chaque passe ;
+  ce n'est pas la charge de BRouter seule, ces étapes ne sont transcrites
+  que par leurs deux bouts (Dijon → Paris 267 km à vol d'oiseau, Vichy →
+  Paris 315 km, Montluçon → Paris 279 km). Mesure
+  sur 1 646 étapes : 13 laissent plus de 100 km sans lieu placé (104 km et
+  plus), la suivante est à 75 km. Critères : ces étapes, et celles dont
+  tous les lieux sont au même point, ne sont ni demandées au routeur ni
+  publiées, le journal dit pourquoi, la page garde ses lignes droites ;
+  dès 40 km sans lieu placé, la légende le dit ; un refus de BRouter par
+  surcharge coupe la demande en deux, et un tronçon seul refusé ainsi
+  reste une panne à retenter, jamais une route en voiture ; tests.
+- [x] 49.7 La montée réelle de chaque col (issue #957). Une fiche de col dit
+  combien de fois le Tour est passé, jamais comment on y monte. Critères :
+  sur la fiche (`col.html` et page lisible sans script), un bloc par versant
+  emprunté — longueur, pente moyenne, km le plus raide, profil km par km
+  avec le dessin de côte existant, étapes tracées par ce versant ; tiré des
+  seuls tracés, au build, sans réseau ; pied : maximum du dénivelé au carré
+  sur la longueur, une redescente de plus de 40 m sépare deux montées ;
+  deux montées dont l'une part de la route de l'autre sont le même versant,
+  montré par la montée de longueur médiane ; écartés : tronçon douteux ou
+  en voiture sur la montée, lieu non atteint, relief inconnu, sommet à plus
+  de 60 m de l'altitude imprimée ; quand la route monte encore après le col, le lieu
+  transcrit fait foi ; versant nommé par le village du pied, sinon par un
+  village de la montée ; un km à plus de 15 % est une erreur du relief, la
+  montée est écartée ; la page dit que c'est la route et le
+  relief d'aujourd'hui ; valeurs comparées en test à des montées connues.
+- [x] 49.8 Communes traversées (issue #957). « Le Tour est-il passé chez
+  moi ? » ne connaissait que les lieux imprimés sur les profils : un
+  village traversé sans être imprimé était « introuvable ». Critères : la
+  route calculée de chaque étape est croisée avec les contours officiels
+  des communes de métropole (geo.api.gouv.fr, hors ligne ensuite) ; au
+  moins 200 m de route dans la commune ; une étape qui n'y passe que par un
+  tronçon incertain est dite « peut-être » ; la page cherche par nom et autour de soi, dit « aucune étape
+  tracée n'y passe » avec la commune traversée la plus proche, ne répète
+  pas les étapes déjà listées pour le lieu transcrit, et rappelle que la
+  route est celle d'aujourd'hui ; index demandé à la première recherche
+  seulement ; un test échoue si les tracés changent sans que le fichier
+  soit refait.
+- [x] 49.9 Classer les cols par leur montée (issue #957). La liste des cols
+  n'avait qu'un ordre, le nombre de passages. Critères : colonne « Montée »
+  (longueur et pente moyenne du versant qui répond au classement, le plus
+  dur par défaut), classement par
+  dureté (dénivelé² ÷ longueur), longueur ou pente ; un classement par
+  montée ne montre que les cols qui en ont une et la page le dit.
+- [x] 49.10 Dénivelé de chaque étape dans l'édition (issue #957). Le relief
+  des tracés n'apparaissait qu'une étape à la fois. Critères : colonne
+  « Dénivelé (m) » du tableau des étapes (« — » sans tracé, « plus de »
+  quand le relief a des trous), somme et étape la plus montagneuse sous le
+  tableau, avec le nombre d'étapes comptées.
+- [x] 49.4 Suites, passées en revue le 27/12/2026. « Passé chez moi » au
+  plus près de la route : fait autrement et mieux, par commune (49.8).
+  Tracés dans les données ouvertes : **écarté**, la décision du 26/12/2026
+  (`pipeline/donneesOuvertes.js`, `NOTICE.md`) exclut tout ce qui dérive des
+  itinéraires transcrits, tracés compris ; `communes_traversees.json` rejoint
+  la liste des sources exclues. Lien entre fiche reconstituée et itinéraire
+  transcrit (#698) : livré par la PR #958.
 
 ## Epic 50 — Le site lisible sans JavaScript et trouvable (26/12/2026)
 

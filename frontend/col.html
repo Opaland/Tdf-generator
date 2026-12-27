@@ -23,13 +23,23 @@
         <input id="col-q" autocomplete="off" placeholder="ex. Galibier, Tourmalet" maxlength="100">
       </label>
       <button type="submit">Chercher</button>
+      <label class="field u-m0">Classer
+        <select id="col-tri">
+          <option value="venues">les plus visités</option>
+          <option value="durete">les plus durs</option>
+          <option value="longueur">les plus longs</option>
+          <option value="pente">les plus raides en moyenne</option>
+        </select>
+      </label>
     </form>
     <div class="card scrollx" tabindex="0" role="region" aria-label="Cols et côtes (tableau défilant)">
       <table class="stats aligne" id="col-list-table">
-        <thead><tr><th>Col ou côte</th><th class="num">Altitude imprimée</th><th class="num">Passages et arrivées</th><th class="num">Premier</th><th class="num">Dernier</th></tr></thead>
+        <thead><tr><th>Col ou côte</th><th class="num">Altitude imprimée</th><th class="num">Passages et arrivées</th><th class="num">Montée</th><th class="num">Premier</th><th class="num">Dernier</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
+    <p class="meta-line">Montée : parmi les versants des étapes tracées, celui qui répond au classement (le plus dur par défaut), lu sur le relief d'aujourd'hui<span data-aide="trace"></span> ; « — » : pas de montée sûre.
+      Dureté : dénivelé au carré divisé par la longueur. Les classements par dureté, longueur et pente ne portent que sur les cols déjà tracés.</p>
   </section>
 
   <section id="col-sheet" hidden>
@@ -41,6 +51,12 @@
       <h2 id="col-histoire-titre">Histoire du col</h2>
       <div id="col-histoire-texte"></div>
       <p class="meta-line" id="col-histoire-meta"></p><p class="meta-line">Méthode des récits <span data-aide="recits"></span></p>
+    </section>
+    <!-- Montées lues sur les tracés routés (story 49.7). -->
+    <section id="col-montees" hidden aria-labelledby="col-montees-titre">
+      <h2 id="col-montees-titre">La montée</h2>
+      <div id="col-montees-liste"></div>
+      <p class="meta-line">Relief lu sur les routes d'aujourd'hui (modèle de terrain SRTM), le long du tracé calculé de l'étape<span data-aide="trace"></span> : pas un relevé d'époque. Couleur : pente de chaque km (jaune sous 5 %, orange de 5 à 8 %, rouge de 8 à 10 %, noir au-delà). Catégorie calculée<span data-aide="categories"></span>, pas celle imprimée sur le profil.</p>
     </section>
     <h2>Frise des éditions</h2>
     <p class="meta-line" id="frise-summary"></p>
@@ -69,6 +85,7 @@
 </main>
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/common.js"></script>
+<script src="/profile.js"></script>
 <script src="/col.js"></script>
 </body>
 </html>

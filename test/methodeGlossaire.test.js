@@ -77,7 +77,11 @@ test('chaque bouton « ? » du frontend vise un terme du glossaire', () => {
 // catégorie calculée (seuils de score) : relecture adverse.
 test('col.html : la catégorie imprimée a sa propre définition', () => {
   assert.match(lire('col.html'), /data-aide="categorie-imprimee"/);
-  assert.doesNotMatch(lire('col.html'), /data-aide="categories"/);
+  // La définition de la catégorie calculée ne sert qu'aux montées (story
+  // 49.7), dont la catégorie est calculée — jamais au tableau des passages.
+  const montees = /<section id="col-montees"[\s\S]*?<\/section>/.exec(lire('col.html'))[0];
+  assert.match(montees, /Catégorie calculée<span data-aide="categories">/);
+  assert.doesNotMatch(lire('col.html').replace(montees, ''), /data-aide="categories"/);
 });
 
 test('pied de page : lien vers la méthode, en public comme en local', () => {

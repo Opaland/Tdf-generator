@@ -177,9 +177,12 @@ const EFTrace = {
     const ecart = Number.isFinite(imprime) && imprime > 0
       ? `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre ces lieux (${EFTrace.pourcent(t.km / imprime - 1)})`
       : '';
+    // Un long trou entre deux lieux : la route y est le seul choix du routeur.
+    const trou = Math.max(...t.lieux_km.slice(1).map((km, k) => km - t.lieux_km[k]));
+    const vide = trou >= 40 ? ` Le plus long trajet sans lieu placé fait ${EF.dec(Math.round(trou))} km : la route y est le seul choix du calcul.` : '';
     const auto = b.auto ? ` ${n(b.auto, 'tronçon suit', 'tronçons suivent')} la route des voitures, hors autoroute et voie express : elle est plus proche du km imprimé que celle des vélos.` : '';
     return `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui${ecart}, calculé entre les lieux placés du profil ` +
-      `(BRouter, © les contributeurs d'OpenStreetMap). Ce n'est pas le tracé officiel de l'époque.${incertain}${auto}${saute}${bouts}${circuit}`;
+      `(BRouter, © les contributeurs d'OpenStreetMap). Ce n'est pas le tracé officiel de l'époque.${incertain}${vide}${auto}${saute}${bouts}${circuit}`;
   },
 
   /**
@@ -291,6 +294,35 @@ const EFTrace = {
       `${Number.isFinite(t.d_plus) ? ` · environ ${EFTrace.arrondi(t.d_plus)} m de dénivelé positif${partiel}` : ''}. ` +
       'Ligne : relief d\'aujourd\'hui le long du tracé (modèle de terrain SRTM, au pas de ' +
       `${pasM} m). Points : altitudes imprimées sur le profil officiel ; cercle vide et « ≈ » : lieu non placé, posé d'après son km imprimé.`;
+  },
+
+  /** Dénivelé écrit à 50 m près ; vers le bas quand on dit « plus de ». */
+  auPlusPres(m, plancher) {
+    return (plancher ? Math.floor(m / 50) * 50 : EFTrace.arrondi(m)).toLocaleString('fr-FR');
+  },
+
+  /** Dénivelé d'une étape dans un tableau : « ≈ 3 900 », « plus de » quand
+   * une partie du tracé est sans altitude, « — » sans tracé. */
+  dPlusTexte(t) {
+    if (!t || !Number.isFinite(t.d_plus)) return '—';
+    const trous = Array.isArray(t.alt_trous) && t.alt_trous.length > 0;
+    return `${trous ? 'plus de' : '≈'} ${EFTrace.auPlusPres(t.d_plus, trous)}`;
+  },
+
+  /** Phrase sous le tableau d'une édition : somme des étapes tracées et
+   * étape la plus montagneuse (si la moitié au moins des étapes compte) ;
+   * vide en dessous de deux étapes. `traces` :
+   * [[clé, tracé], …], `total` : nombre d'étapes de l'édition. */
+  dPlusEdition(traces, total) {
+    const l = traces.filter(([, t]) => t && Number.isFinite(t.d_plus));
+    if (l.length < 2) return '';
+    const somme = l.reduce((s, [, t]) => s + t.d_plus, 0);
+    const [k, max] = l.reduce((a, b) => (b[1].d_plus > a[1].d_plus ? b : a));
+    const trous = l.some(([, t]) => Array.isArray(t.alt_trous) && t.alt_trous.length);
+    return `Dénivelé positif : ${trous ? 'plus de' : 'environ'} ${EFTrace.auPlusPres(somme, trous)} m sur ` +
+      `${l.length === total ? `les ${total} étapes` : `${l.length} des ${total} étapes, celles dont le relief est connu`}` +
+      // Un superlatif sur une poignée d'étapes ne dirait rien de l'édition.
+      `${l.length * 2 >= total ? ` ; la plus montagneuse est l'étape ${k} (${EFTrace.dPlusTexte(max)} m)` : ''}. Relief d'aujourd'hui le long du tracé calculé.`;
   },
 
   xml(s) {

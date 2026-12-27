@@ -77,7 +77,8 @@ test('passages.html lance la recherche reçue en ?q= (formulaire de l’accueil)
   assert.match(src.slice(lue, lue + 200), /getElementById\('q'\)\.value = demande/);
   const i = src.indexOf('const q = demande;');
   assert.ok(i > 0, 'recherche de ?q=');
-  assert.match(src.slice(i, i + 300), /EFPassages\.byName\(index\.places, q\)/);
+  assert.match(src.slice(i, i + 300), /chercher\(q\)/);
+  assert.match(src, /function chercher\(q\) \{\s+const m = EFPassages\.byName\(index\.places, q\);\s+show\(m,/);
 });
 
 // Story 46.7 (issue #923) : entrer par une année depuis l'accueil.
