@@ -23,7 +23,10 @@ test('index : mêmes comptes que les index du site', () => {
   const deCol = new Set(i.cols.flatMap((c) => [c[1], ...c[4]]));
   const garde = p.places.filter((x) => !(TYPES_COL.has(x[3]) && deCol.has(x[0])));
   assert.strictEqual(i.lieux.length, new Set(garde.map((x) => x[0])).size);
-  assert.deepStrictEqual(i.compte, { editions: i.editions.length, etapes: i.etapes.length, villes: i.villes.length, cols: i.cols.length, lieux: i.lieux.length });
+  assert.deepStrictEqual(i.compte, { editions: i.editions.length, etapes: i.etapes.length, villes: i.villes.length, cols: i.cols.length, coureurs: i.coureurs.length, lieux: i.lieux.length });
+  // Coureurs (issue #781) : ceux de coureurs.json, identifiés par leur élément Wikidata.
+  assert.strictEqual(i.coureurs.length, require('../pipeline/coureurs').coureurs().coureurs.length);
+  assert.ok(i.coureurs.every((c) => /^Q\d+$/.test(c[0]) && typeof c[1] === 'string' && Number.isInteger(c[2]) && Number.isInteger(c[3])));
   assert.ok(i.editions.length > 50 && i.cols.length > 1000 && i.lieux.length > 5000, 'index non vide');
   assert.deepStrictEqual(i.editions, [...i.editions].sort((a, b) => a - b), 'éditions dans l’ordre');
   // Passages des homonymes additionnés.
@@ -148,4 +151,17 @@ test('en-tête : un bouton hors de la navigation ; script et index chargés à l
   assert.strictEqual(common.split("'recherche.js'").length - 1, 1, 'un seul point de chargement, dans ouvrirRecherche');
   assert.ok(!/EF\.api\([^)]*recherche/.test(common), 'l’index n’est lu que par recherche.js');
   assert.match(common, /p === 'api\/recherche'\) file = 'data\/recherche\.json'/);
+});
+
+test('coureurs : trouvés par leur nom, détail en clair, fiche par élément Wikidata', () => {
+  const e = R.entrees({ coureurs: [['Q103756', 'Eddy Merckx', 34, 5], ['Q1', 'Roger <b>Walkowiak</b>', 0, 1], ['Q2', 'André Darrigade', 22, 0], ['Q3', 'Jean Dupont', 1, 0]] });
+  const g = R.chercher(e, 'merckx');
+  assert.deepStrictEqual(g.map((x) => x.groupe), ['coureurs']);
+  assert.deepStrictEqual([g[0].items[0].label, g[0].items[0].detail, g[0].items[0].href], ['Eddy Merckx', "34 victoires d'étape, 5 Tours gagnés", '/coureurs.html?id=Q103756']);
+  assert.strictEqual(R.chercher(e, 'walkowiak')[0].items[0].detail, "au palmarès, sans victoire d'étape, 1 Tour gagné");
+  assert.strictEqual(R.chercher(e, 'dupont')[0].items[0].detail, "1 victoire d'étape");
+  // Le groupe a son titre, et l'index réel trouve un coureur connu.
+  assert.ok(R.GROUPES.some(([k, t]) => k === 'coureurs' && t === 'Coureurs'));
+  const reel = R.chercher(R.entrees(rechercheIndex()), 'darrigade').find((x) => x.groupe === 'coureurs');
+  assert.ok(reel && reel.items[0].label === 'André Darrigade', JSON.stringify(reel));
 });
