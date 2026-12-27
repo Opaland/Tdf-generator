@@ -64,7 +64,7 @@ test('rien du Dico du Tour : ni origine, ni colonne, ni fichier', () => {
   }
   // Colonnes : la liste exacte, pour qu'une colonne nouvelle soit un choix écrit ici.
   assert.deepStrictEqual(Object.fromEntries(D.fichiers().map((f) => [f.nom, f.colonnes.join(' ')])), {
-    'etapes.csv': 'edition ordre annee categorie etape prologue date distance_km depart depart_lat depart_lon depart_confiance arrivee arrivee_lat arrivee_lon arrivee_confiance vainqueur',
+    'etapes.csv': 'edition ordre annee categorie etape prologue date distance_km depart depart_lat depart_lon depart_confiance arrivee arrivee_lat arrivee_lon arrivee_confiance vainqueur victoire_retiree',
     'villes-etapes.csv': 'id nom departement lat lon homonyme_ambigu departs arrivees accueils accueils_femmes premiere derniere',
     'villes-etapes.geojson': 'id nom departement homonyme_ambigu departs arrivees accueils accueils_femmes premiere derniere',
     'chiffres.csv': 'annee wikidata distance_km partants arrivants grand_depart grand_depart_pays',
@@ -198,5 +198,62 @@ test('page Méthode : liste échappée, lien de téléchargement', () => {
   assert.strictEqual(EFMethode.taille(1.5e6), '1,5 Mo');
   assert.strictEqual(EFMethode.taille(12), '1 ko');
   assert.strictEqual(EFMethode.dateFr('n/a'), '');
+  delete global.EF;
+});
+
+test('etapes.csv : victoire retirée dite, comme sur la page d’édition (issue #965)', () => {
+  const D = require('../pipeline/donneesOuvertes');
+  const { editionPage } = require('../pipeline/editionPages');
+  const f = D.fichiers().find((x) => x.nom === 'etapes.csv');
+  const l = lireCsv(f.contenu);
+  const col = (n) => l[0].indexOf(n);
+  assert.strictEqual(l[0][l[0].length - 1], 'victoire_retiree');
+  const lignes = l.slice(1);
+  assert.ok(lignes.every((x) => x[col('victoire_retiree')] === '0' || x[col('victoire_retiree')] === '1'));
+  const marquees = lignes.filter((x) => x[col('victoire_retiree')] === '1');
+  // Armstrong : ses victoires de 1999 à 2005 marquées, celles de 1993 et 1995 non.
+  const arm = lignes.filter((x) => /Armstrong/.test(x[col('vainqueur')]));
+  assert.deepStrictEqual(arm.filter((x) => x[col('victoire_retiree')] === '0').map((x) => `${x[col('annee')]}/${x[col('etape')]}`), ['1993/8', '1995/18']);
+  assert.ok(arm.length >= 20 && marquees.length >= arm.length - 2 && marquees.length <= 31, `${arm.length} / ${marquees.length}`);
+  assert.ok(marquees.every((x) => x[col('categorie')] === 'hommes'));
+  // Même verdict que la page d'édition, étape par étape, sur une édition transcrite.
+  const p = editionPage(1999);
+  if (p) {
+    for (const s of p.stages) {
+      const ligne = lignes.find((x) => x[col('edition')] === '1999' && x[col('etape')] === String(s.key));
+      if (ligne && s.vainqueur) assert.strictEqual(ligne[col('victoire_retiree')], s.vainqueur.retiree ? '1' : '0', `1999/${s.key}`);
+    }
+  }
+  // Aucune demi-étape parmi les victoires retirées : la clé « année/numéro » suffit.
+  const vp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'pipeline', 'data', 'victoires_pays.json'), 'utf8'));
+  assert.ok(vp.exclues.filter((x) => x.motif === 'dechue').every((x) => /^(prologue|étape \d+)$/.test(x.etape)));
+  assert.strictEqual(D.victoiresRetirees(vp).get('1999/0'), 'Lance Armstrong');
+  // Fonction pure : cellule du reclassé non marquée, cellule vide marquée, Tour Femmes jamais.
+  const t = D.etapes({ editions: {
+    2010: { category: 'hommes', stages: [{ number: 1, winner: 'Déchu Un (USA)' }, { number: 2, winner: 'Reclassé Deux (FRA)' }, { number: 3, winner: 'no winner' }, { number: 4, winner: 'Propre Quatre (BEL)' }] },
+    '2010-femmes': { category: 'femmes', stages: [{ number: 1, winner: 'Déchu Un (USA)' }] },
+  } }, new Map([['2010/1', 'Déchu Un'], ['2010/2', 'Déchu Deux'], ['2010/3', 'Déchu Trois']]));
+  assert.deepStrictEqual(t.lignes.map((x) => x[x.length - 1]), [1, 0, 1, 0, 0]);
+  assert.match(f.note, /victoire_retiree vaut 1/);
+  assert.ok(f.origines.includes('victoires_pays.json'));
+});
+
+test('Télécharger : licences et sources en liens https, texte échappé', () => {
+  const D = require('../pipeline/donneesOuvertes');
+  for (const f of D.manifeste().fichiers) {
+    assert.ok(f.liens.length >= 2, f.nom);
+    assert.ok(f.liens.every((x) => /^https:\/\/[a-z0-9.-]+\//.test(x.url) && x.texte), f.nom);
+    // Chaque licence nommée a son lien.
+    for (const [nom, hote] of [['CC BY-SA', 'creativecommons.org/licenses/by-sa'], ['CC0', 'creativecommons.org/publicdomain/zero'], ['ODbL', 'opendatacommons.org'], ['Licence Ouverte', 'data.gouv.fr/pages/legal/licences/etalab-2-0']]) {
+      if (f.licence.includes(nom)) assert.ok(f.liens.some((x) => x.url.includes(hote)), `${f.nom} : ${nom}`);
+    }
+  }
+  global.EF = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
+  const src = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'methode.js'), 'utf8');
+  const EFMethode = new Function(`${src}; return EFMethode;`)();
+  const h = EFMethode.liensHtml([{ texte: '<b>CC0</b>', url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' }, { texte: 'x', url: 'javascript:alert(1)' }, { texte: 'y', url: 'http://exemple.fr/' }, null, { url: 'https://a.b/' }]);
+  assert.strictEqual(h, ' Textes des licences et sources : <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr" rel="noopener">&lt;b&gt;CC0&lt;/b&gt;</a>.');
+  assert.strictEqual(EFMethode.liensHtml(undefined), '');
+  assert.match(EFMethode.telechargerHtml([{ nom: 'a.csv', lignes: 1, octets: 1, liens: [{ texte: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/deed.fr' }] }], 'data/'), /Textes des licences et sources : <a href/);
   delete global.EF;
 });
