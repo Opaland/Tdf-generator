@@ -492,7 +492,7 @@ function communesParLieu(traversees, idx = null, editions = {}) {
     for (const [k, st] of Object.entries(ed.stages || {})) {
       for (const t of st.towns || []) {
         if (t.kind !== 'ville' || (Number.isFinite(t.lat) && Number.isFinite(t.lon))) continue;
-        const cle = cleLieuPage(t.label);
+        const cle = cleLieuPage(t.label.replace(/\s*\([^)]*\)/g, '')); // « Soissons (centre) »
         if (!nonPlaces.has(cle)) nonPlaces.set(cle, new Set());
         nonPlaces.get(cle).add(`${y}/${k}`);
       }

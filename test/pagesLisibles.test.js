@@ -613,6 +613,14 @@ test('route calculée : les étapes que le profil n\'imprime pas, dites reconsti
   const h2 = page(communesParLieu(traversees, idx, { 1971: { stages: { 3: { towns } } }, 1972: { stages: { '4b': { towns: [{ ...towns[0], kind: 'col' }] } } } })({ place }));
   assert.match(h2, /1971, étape 3<\/a>.*\(imprimé sur le profil, position non établie\)/);
   assert.strictEqual(h2.split('position non établie').length, 2, 'le col du même nom ne compte pas');
+  const avec = (y, k, town) => page(communesParLieu(traversees, idx, { [y]: { stages: { [k]: { towns: [{ ...towns[0], ...town }] } } } })({ place }));
+  assert.doesNotMatch(avec(1971, '3', { lat: 46, lon: 5 }), /position non établie/, 'un homonyme placé ailleurs ne compte pas');
+  assert.match(avec(1971, '3', { label: 'Pau (centre)' }), /1971, étape 3<\/a>.*position non établie/);
+  assert.match(avec(1972, '4b', {}), /1972, étape 4b<\/a>[^<]*<span class="meta-line">\(imprimé sur le profil/, 'tronçon incertain');
+  // Années : un trou d'un an se voit, une année en double ne compte qu'une fois.
+  const trous = pageLieu({ id: 'pau', place, noms: {}, commune: { ligne: ['64445', 'Pau', 43.3, -0.36, [1]] }, site: SITE,
+    traversees: { etapes: ['1960/1', '1960/2', '1961/1', '1963/1'], communes: [] } }).html;
+  assert.match(trous, /Étapes tracées à ce jour : 4 \(1960 à 1961, 1963\)\./);
   // Seulement un tronçon incertain : titre au conditionnel.
   const h3 = page(de({ place }), [...place.slice(0, 4), [[1970, '2', 0, 1], [1971, '3', 0, 1]]]);
   assert.match(h3, /<h2>Peut-être aussi traversé, d'après la route calculée<\/h2>/);
