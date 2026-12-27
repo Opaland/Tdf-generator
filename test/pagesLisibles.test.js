@@ -215,7 +215,13 @@ test('rien de ce que la page interactive dit n\'est perdu : note, écart, palmar
   assert.match(sans, /<td>1980<\/td><td><a href="edition-1980\.html#etape-13">Étape 13<\/a><\/td><td>arrivée de l'étape<\/td>/);
   assert.doesNotMatch(sans, /Premier au sommet/);
   const avec = pageCol({ col: { ...COL, passages: [{ ...COL.passages[0], premier_au_sommet: { nom: 'Michel Pollentier', url: 'https://en.wikipedia.org/wiki/Michel_Pollentier' } }] }, idx: IDX, site: SITE }).html;
-  assert.match(avec, /<th>Premier au sommet<\/th>/);
+  assert.match(avec, /<th>Étape<\/th><th>Premier au sommet<\/th><th>Kilomètre<\/th>/, 'visible sur un téléphone (issue #1010)');
+  const nombre = (h, b) => (h.match(new RegExp(`<${b}[ >]`, 'g')) || []).length;
+  const { passages: [p0] } = COL;
+  const mixte = pageCol({ col: { ...COL, passages: [{ ...p0, premier_au_sommet: { nom: 'Coppi', pays: 'ITA', source: 'https://en.wikipedia.org/x' } }], arrivees: [{ year: 1980, stage: '13', altitude_m: 1474 }] }, idx: IDX, site: SITE }).html;
+  assert.match(mixte, /<\/td><td><a href="https:\/\/en\.wikipedia\.org\/x">Coppi \(ITA\)<\/a><\/td><td>km /);
+  assert.match(mixte, /Étape 13<\/a><\/td><td>—<\/td><td>arrivée de l'étape<\/td>/);
+  assert.strictEqual(nombre(mixte, 'td'), 2 * nombre(mixte, 'th'), 'autant de cellules que de colonnes');
   assert.match(avec, /Wikipédia anglaise<\/a> \(CC BY-SA 4\.0\)\. « — » ne veut pas dire/);
 });
 

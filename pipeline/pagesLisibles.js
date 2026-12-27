@@ -261,9 +261,9 @@ function homonymes(cols) {
 function ligneCol(p, arrivee, avecPremier) {
   const href = `edition-${encodeURIComponent(p.year)}.html#${ancreEtape(p.stage)}`;
   const sous = !arrivee && p.label ? ` <span class="meta-line col-sous">« ${esc(p.label)} »</span>` : '';
-  return `<tr><td>${esc(p.year)}</td><td><a href="${esc(href)}">Étape ${esc(p.stage)}</a>${sous}</td>` +
+  return `<tr><td>${esc(p.year)}</td><td><a href="${esc(href)}">Étape ${esc(p.stage)}</a>${sous}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}` +
     `<td>${arrivee ? 'arrivée de l\'étape' : `km ${esc(EFCol.kmText(p))}`}</td><td class="num">${p.altitude_m != null ? `${esc(p.altitude_m)} m` : '—'}</td>` +
-    `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}</tr>`;
+    `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
 }
 
 /** Montées du col (story 49.7), un versant par ligne ; vide sans tracé. */
@@ -304,7 +304,7 @@ ${monteesHtml(montees)}
 <h2>Passages et arrivées, édition par édition</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
 <table class="stats aligne">
-<thead><tr><th>Année</th><th>Étape</th><th>Kilomètre</th><th class="num">Altitude imprimée</th><th>Catégorie</th>${avecPremier ? '<th>Premier au sommet</th>' : ''}</tr></thead>
+<thead><tr><th>Année</th><th>Étape</th>${avecPremier ? '<th>Premier au sommet</th>' : ''}<th>Kilomètre</th><th class="num">Altitude imprimée</th><th>Catégorie</th></tr></thead>
 <tbody>
 ${lignes}
 </tbody>

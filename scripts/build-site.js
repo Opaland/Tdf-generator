@@ -594,7 +594,7 @@ function main() {
   <h1>Page introuvable</h1>
   <p>Cette adresse ne correspond à aucune page du site. Le site a pu changer : les parcours, les cols et la
     recherche par commune restent accessibles depuis l'accueil.</p>
-  <p><a class="btn" href="index.html">Retour à l'accueil</a> <a class="btn secondary" href="passages.html">Le Tour est-il passé chez moi ?</a></p>
+  <p class="actions"><a class="btn" href="index.html">Retour à l'accueil</a> <a class="btn secondary" href="passages.html">Le Tour est-il passé chez moi ?</a></p>
 </main>
 <footer class="attrib">Site indépendant, non affilié à ASO ni au Tour de France.</footer>
 </body>
