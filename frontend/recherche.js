@@ -41,9 +41,9 @@ const EFRecherche = {
     for (const [id, nom, type, passages, noms] of index.cols || []) {
       out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages });
     }
-    for (const [id, nom, victoires, tours] of index.coureurs || []) {
+    for (const [id, nom, victoires, tours, noms] of index.coureurs || []) {
       const detail = [victoires ? pl(victoires, "victoire d'étape", "victoires d'étape") : "au palmarès, sans victoire d'étape", tours ? pl(tours, 'Tour gagné', 'Tours gagnés') : ''].filter(Boolean).join(', ');
-      out.push({ groupe: 'coureurs', n: N(nom), label: nom, detail, href: `/coureurs.html?id=${encodeURIComponent(id)}`, poids: victoires + 10 * tours });
+      out.push({ groupe: 'coureurs', n: N(nom), autres: (noms || []).map(N), label: nom, detail, href: `/coureurs.html?id=${encodeURIComponent(id)}`, poids: victoires + 10 * tours });
     }
     for (const [nom, passages] of index.lieux || []) {
       out.push({ groupe: 'lieux', n: N(nom), label: nom, detail: pl(passages, 'passage', 'passages'), href: `/passages.html?q=${encodeURIComponent(nom)}`, poids: passages });

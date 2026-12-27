@@ -12,6 +12,7 @@ const path = require('path');
 const { CLASSEMENTS, QID, NOM, FILE: PALMARES } = require('./palmares');
 
 const FILE = path.join(__dirname, 'data', 'vainqueurs_etapes.json');
+const ALIAS_FILE = path.join(__dirname, 'data', 'coureurs_alias.json');
 const VILLES = path.join(__dirname, 'data', 'stage_towns.json');
 const DATE = /^\d{4}-\d\d-\d\d$/;
 // Libellé d'étape : « étape 13 », « étape 17b », « prologue »…
@@ -39,7 +40,46 @@ const rangEtape = (libelle) => { const n = numeroEtape(libelle); return n ? n.nu
  * @param {object} [opts.editions] éditions de stage_towns.json (recoupement)
  * @param {(annee:number)=>string[]} [opts.transcrites] clés des étapes transcrites d'une année
  */
-function construire({ victoires, palmares = null, editions = null, transcrites = () => [] }) {
+// Alias sans aucun mot du nom : surnoms et translittérations relus un à un le
+// 27/12/2026. Tout autre alias de ce genre est écarté — la forme ne suffit
+// pas : Wikidata portait aussi des insultes et un nom de code de dopage
+// (relecture adverse), publiés avec les données même s'ils ne s'affichent pas.
+const ALIAS_RELUS = new Set([
+  'Le Cannibale', 'L’Ogre de Tervuren', 'Pogi', 'Spartacus', 'Froomey', 'The Eagle of Toledo', 'Éternel second', "L'éternel second", 'Poupou',
+  'Lo Squalo', 'AleJet', 'Tommeke', 'Luisle', 'Oscarito', 'El Pistolero', 'El Purito', 'Wiggo', 'El Tarangu', 'El Bisonte de La Pesa',
+  'Juanma', 'Samu', 'Il Piccolo Principe',
+  'Djamolidin Abdoesjaparov', 'Ferdinand Kuebler', 'Yan Ulrich', 'Aleksandr Vinokurov', 'Alexander Winokurow', 'Dmitri Konychev', 'Odiel Defraeye',
+  'Biniyam Ghirmay', 'Jon Insausti', 'Jon Izaguirre Insausti', 'Piotre Ugryumov', 'Pyotr Ugryumov', 'Serguei Gonchar', 'Serhij Hončar',
+  'Adolphus Braeckveldt', 'Eric Mächler', 'Ievgueni Berzine', 'Joseph Jacob', 'Jos De Schoenmaecker', 'Jozef De Schoenmaecker', 'Vyacheslav Vladimirovich Yekimov',
+].map(pli));
+// Contiennent un mot du nom mais désignent une affaire ou une moquerie.
+const ALIAS_ECARTES = new Set(['Affaire Rumsas', 'Andy Torticollis'].map(pli));
+const mots = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter((m) => m.length > 2);
+
+/** Alias gardés pour la recherche (issue #970) : en forme de nom — lettres,
+ * espaces, apostrophes, tirets, points d'initiale —, 40 caractères et 5 mots
+ * au plus, sans point final ; différents du nom et entre eux une fois pliés ;
+ * 6 au plus, triés. Un alias Wikidata peut être une phrase ou un vandalisme
+ * (lu le 27/12/2026 : « Den bedst medicinere cykelrytter ved Tour de France
+ * i 1996. ») : il n'est jamais affiché. Il doit partager un mot du nom, ou
+ * figurer dans ALIAS_RELUS. */
+function aliasGardes(bruts, nom) {
+  const vus = new Set([pli(nom)]);
+  const duNom = mots(nom);
+  const out = [];
+  for (const brut of [...new Set((Array.isArray(bruts) ? bruts : []).filter((a) => typeof a === 'string').map((a) => a.trim().replace(/\s+/g, ' ')))].sort((a, b) => a.localeCompare(b, 'fr'))) {
+    if (brut.length < 3 || brut.length > 40 || brut.split(' ').length > 5) continue;
+    if (!/^\p{L}[\p{L}\p{M} .'’-]*[\p{L}\p{M}]$/u.test(brut)) continue;
+    const p = pli(brut);
+    if (vus.has(p) || ALIAS_ECARTES.has(p)) continue;
+    if (!ALIAS_RELUS.has(p) && !mots(brut).some((m) => duNom.includes(m))) continue;
+    vus.add(p);
+    out.push(brut);
+  }
+  return out.slice(0, 6);
+}
+
+function construire({ victoires, palmares = null, editions = null, transcrites = () => [], alias = null }) {
   if (!victoires || !victoires.coureurs) return null;
   const par = new Map();
   const fiche = (qid, nom) => {
@@ -89,11 +129,16 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
     }
   }
 
+  // Filtre repassé à la lecture : le fichier versionné n'est pas cru sur parole.
+  const tousAlias = (alias && alias.alias && typeof alias.alias === 'object') ? alias.alias : {};
+  const autres = (qid, nom) => (Object.prototype.hasOwnProperty.call(tousAlias, qid) ? aliasGardes(tousAlias[qid], nom) : []);
   const coureurs = [...par.values()].filter((f) => f.etapes.length || Object.keys(f.palmares).length).map((f) => {
     const lignes = CLASSEMENTS.filter(([cle]) => f.palmares[cle]).map(([cle, , libelle]) => ({ cle, libelle, annees: f.palmares[cle].sort((a, b) => a - b) }));
     const annees = [...f.etapes.map((e) => e.annee), ...lignes.flatMap((l) => l.annees)];
     return {
       id: f.id, nom: f.nom,
+      // Autres noms, pour la recherche seulement (issue #970).
+      ...(autres(f.id, f.nom).length ? { autres: autres(f.id, f.nom) } : {}),
       victoires: f.etapes.length,
       tours: (f.palmares.vainqueur || []).length,
       premiere: Math.min(...annees), derniere: Math.max(...annees),
@@ -131,9 +176,9 @@ function coureurs() {
   const villes = lireJson(VILLES);
   let transcrites = () => [];
   try { transcrites = require('./recits').curatedKeys; } catch { /* pas d'itinéraires */ }
-  const vue = construire({ victoires, palmares: lireJson(PALMARES), editions: villes && villes.editions, transcrites });
+  const vue = construire({ victoires, palmares: lireJson(PALMARES), editions: villes && villes.editions, transcrites, alias: lireJson(ALIAS_FILE) });
   cache = { vue };
   return vue;
 }
 
-module.exports = { FILE, coureurs, construire, numeroEtape, pli, _resetCache: () => { cache = null; } };
+module.exports = { FILE, ALIAS_FILE, coureurs, construire, aliasGardes, numeroEtape, pli, _resetCache: () => { cache = null; } };

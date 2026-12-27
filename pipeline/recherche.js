@@ -36,7 +36,7 @@ function rechercheIndex() {
   const lieux = [...parNom].sort((a, b) => a[0].localeCompare(b[0], 'fr'));
   // Coureurs du palmarès et vainqueurs d'étape (issue #781).
   const c = lesCoureurs();
-  const coureurs = (c ? c.coureurs : []).map((x) => [x.id, x.nom, x.victoires, x.tours]);
+  const coureurs = (c ? c.coureurs : []).map((x) => (x.autres ? [x.id, x.nom, x.victoires, x.tours, x.autres] : [x.id, x.nom, x.victoires, x.tours]));
   return {
     compte: { editions: editions.length, etapes: etapes.length, villes: villes.length, cols: cols.length, coureurs: coureurs.length, lieux: lieux.length },
     editions, etapes, villes, cols, coureurs, lieux,

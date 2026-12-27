@@ -212,7 +212,9 @@ npm run generate -- --import 1903       # import seul
   palmarès de chaque édition (`pipeline/data/palmares.json`,
   `node scripts/wikidata-palmares.js`, issue #767), les victoires d'étape de
   chaque coureur (`pipeline/data/vainqueurs_etapes.json`,
-  `node scripts/wikidata-vainqueurs.js`, issue #781, page `coureurs.html`)
+  `node scripts/wikidata-vainqueurs.js`, issue #781, page `coureurs.html` ;
+  autres noms pour la recherche : `pipeline/data/coureurs_alias.json`,
+  option `--alias`, issue #970)
   et ses liens externes
   (`pipeline/data/edition_links.json`, `node scripts/build-edition-links.js`,
   issue #774) viennent de Wikidata (CC0). Ces scripts passent par

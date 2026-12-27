@@ -83,6 +83,10 @@ licence, distincte du code qui les traite.
   coureur, lues dans Wikidata (CC0) par `scripts/wikidata-vainqueurs.js`
   (issue #781). Rien d'autre sur un coureur que son nom et l'identifiant de
   son élément Wikidata : ni nationalité, ni date de naissance, ni temps.
+- **`pipeline/data/coureurs_alias.json`** : autres noms des coureurs (alias
+  français et anglais de Wikidata, CC0), lus par
+  `scripts/wikidata-vainqueurs.js --alias` (issue #970). Ils servent à la
+  recherche et ne sont pas affichés : un alias Wikidata n'est pas vérifié.
 
 - **`pipeline/data/premieres.json`** : frise des « premières fois » du Tour
   (issue #776). Titres et phrases rédigés par ÉtapeForge ; chaque entrée cite
