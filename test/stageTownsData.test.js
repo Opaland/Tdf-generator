@@ -94,3 +94,28 @@ test('demi-étapes : chacune gardée (Cholet, arrivée de 1936/19b, trouvée)', 
   const r = searchNear({ lat: 47.06, lon: -0.879 }, 5000, { tracked: [], waypointed: [] }).results.filter((x) => x.year === 1936);
   assert.ok(r.some((x) => /^19[bc]$/.test(x.stage)), JSON.stringify(r));
 });
+
+test('villes-étapes : toutes placées, et les lieux pris à un homonyme le sont au bon endroit (issue #980)', () => {
+  const sans = [];
+  const douteux = new Set();
+  for (const [key, ed] of Object.entries(doc.editions)) {
+    for (const s of ed.stages) {
+      for (const t of [s.start, s.finish]) {
+        if (t.lat === undefined) sans.push(`${key}/${s.number} ${t.label}`);
+        else if (t.confidence === 'douteux' || t.confidence === 'ambigu') douteux.add(t.label);
+      }
+    }
+  }
+  assert.deepStrictEqual(sans, []);
+  // Lieu exact non sourcé : exclu de la recherche, et de la reprise.
+  assert.deepStrictEqual([...douteux].sort(), ['Gavarnie-Gèdre', 'Lac de Vassivière', 'West Berlin']);
+  const de = (an, n, cote) => doc.editions[an].stages.filter((s) => s.number === n).map((s) => s[cote]);
+  assert.deepStrictEqual(de(1937, 17, 'start').map((t) => t.label), ['Bordeaux', 'Royan', 'Saintes']);
+  const [brest] = de(1939, 4, 'start');
+  assert.ok(brest.label === 'Brest' && brest.lon < -4, JSON.stringify(brest));
+  assert.ok(haversine(de(1935, 20, 'start')[1], de(1935, 20, 'finish')[1]) < 60e3, 'Vire → Caen : 55 km');
+  assert.ok(de(1996, 7, 'finish')[0].lat > 45, 'Les Arcs en Savoie');
+  // Audit : l'arrivée de 2007/16 est au col (1 709 m), pas au village de Gourette.
+  assert.ok(haversine(de(2007, 16, 'finish')[0], { lat: 42.97658, lon: -0.33979 }) < 100);
+  assert.ok(haversine(de(2022, 5, 'finish')[0], { lat: 50.38632, lon: 3.42595 }) < 100, 'devant la trouée');
+});

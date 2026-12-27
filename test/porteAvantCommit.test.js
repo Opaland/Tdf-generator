@@ -17,6 +17,13 @@ const SANS_BASH = spawnSync('bash', ['-c', 'command -v jq && test -r "$0"', HOOK
 const ENV = { HOME: '/home/moi' };
 const d = (commande, cwd = '/session') => dossiersCommit(commande, cwd, ENV, () => true);
 
+test('le délai du hook couvre la suite : expiré, il laisse passer le commit (issue #983)', () => {
+  const { hooks } = require('../.claude/settings.json');
+  const porte = hooks.PreToolUse.flatMap((h) => h.hooks).filter((h) => h.command.includes('porte-avant-commit.sh'));
+  assert.strictEqual(porte.length, 1);
+  assert.ok(porte[0].timeout >= 240, `délai de ${porte[0].timeout} s ; npm test en prenait 78 le 27/12/2026`);
+});
+
 test('sans cd, le commit se fait dans le cwd de la session', () => {
   assert.deepStrictEqual(d('git commit -m x'), ['/session']);
 });

@@ -31,6 +31,7 @@ global.EF = { day: (v) => { const m = typeof v === 'string' && v.match(/^(\d{4})
     if (!officialKm || !generatedKm) return null;
     return ((generatedKm - officialKm) / officialKm) * 100;
   },
+  sansParcours: require('../frontend/common.js').sansParcours,
   formatDelta(delta) {
     return `${delta >= 0 ? '+' : ''}${delta.toFixed(1).replace('.', ',')} %`;
   },
@@ -50,11 +51,13 @@ function baseStage(overrides) {
   };
 }
 
-test('stageRow() : distance reconstituée à 0 km (motif réel — ville départ = arrivée) → pas d\'exception, "0 km" affiché sans écart', () => {
+test('stageRow() : distance reconstituée à 0 km (motif réel — ville départ = arrivée) → pas d\'exception, « non reconstitué » et non « 0 km » (issue #982)', () => {
   const s = baseStage({ generated_distance_km: 0 });
   assert.doesNotThrow(() => stageRow(s));
   const html = stageRow(s);
-  assert.match(html, />0 km</, 'la valeur reconstituée réelle (0 km) doit rester affichée');
+  assert.match(html, />non reconstitué</);
+  assert.match(html, />184,9 km</, 'la distance officielle reste');
+  assert.doesNotMatch(html, />0 km/);
   assert.doesNotMatch(html, /NaN|undefined|null/);
 });
 

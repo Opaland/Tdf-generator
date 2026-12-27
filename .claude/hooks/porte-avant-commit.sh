@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Porte rapide avant tout commit (voir CLAUDE.md, règle 11).
 #
-# npm test + eslint (les deux tiennent largement sous la minute). npm run
+# npm test + eslint (une minute et demie le 27/12/2026 ; délai du hook : 300 s
+# dans settings.json — un hook qui expire laisse passer le commit). npm run
 # demo et la vérification visuelle restent dans /porte, nettement plus
 # lents (démo réseau simulée, Playwright) — les mettre ici rendrait chaque
 # commit plus lent pour un gain marginal, et un garde-fou qu'on désactive

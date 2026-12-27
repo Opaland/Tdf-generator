@@ -6,7 +6,7 @@
 
 const { getDb } = require('../backend/db');
 const { geocode, geocodeCol, reverseGeocode, isColQuery } = require('./geocode');
-const { routeStage } = require('./routing');
+const { routeStage, COL_TOLERANCE_M } = require('./routing');
 const { buildProfile } = require('./elevation');
 const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { detectDescents, nameDescents, reconcileDescentSummits } = require('./descents');
@@ -16,7 +16,10 @@ const { isOffline } = require('./http');
 const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
 const { summarizeSurfaces } = require('./surface');
-const { inLatLonBounds } = require('./geo');
+const { inLatLonBounds, haversine } = require('./geo');
+const { parcoursTranscrit, ROUTEUR } = require('./parcoursTranscrit');
+const { victoireRetiree } = require('./editionPages');
+const { extremitesMalPlacees, positionsVerifiees, decrire, SOURCE: SOURCE_VERIFIEE, SEUIL_KM } = require('./extremites');
 
 /**
  * Options de géocodage pour un waypoint : `near` (biais de proximité, point
@@ -130,6 +133,22 @@ function setProgress(stageId, progress) {
  * @param onProgress callback optionnel {step, detail, percent}
  * @returns l'étape complète (voir loadStageFull)
  */
+/**
+ * Point posé à sa position vérifiée. Un col garde l'altitude du géocodeur,
+ * et son sommet, quand celui-ci a trouvé le même col (à SEUIL_KM près) ; un
+ * géocodeur qui se trompe ou ne répond pas ne change rien.
+ */
+async function poserVerifiee(connue, libelle, kind, opts) {
+  const ici = { lat: connue.lat, lon: connue.lon, label: connue.lieu, source: SOURCE_VERIFIEE, query: libelle };
+  if (kind !== 'col') return ici;
+  try {
+    const col = await geocodeCol(libelle, { ...opts, near: { lat: connue.lat, lon: connue.lon } });
+    return haversine(connue, col) / 1000 <= SEUIL_KM ? { ...col, source: SOURCE_VERIFIEE } : ici;
+  } catch {
+    return ici;
+  }
+}
+
 async function generateStage(stageId, { onProgress } = {}) {
   const db = getDb();
   const stage = db.prepare('SELECT * FROM stages WHERE id = ?').get(stageId);
@@ -147,6 +166,12 @@ async function generateStage(stageId, { onProgress } = {}) {
   try {
     // --- 1. Géocodage -----------------------------------------------------
     progress({ step: 'géocodage', detail: `${waypoints.length} waypoints`, percent: 0 });
+    // Départ et arrivée du Tour : position vérifiée avant tout géocodage
+    // (issue #977). Une position déjà posée (curation, éditeur) reste.
+    const edition = stage.edition_id ? db.prepare('SELECT year, category, is_custom FROM editions WHERE id = ?').get(stage.edition_id) : null;
+    const verifiees = edition && !edition.is_custom
+      ? positionsVerifiees(decrire(edition, stage, waypoints))
+      : { depart: null, arrivee: null };
     let prevPos = null; // biais de proximité : chaque waypoint est cherché près du précédent
     for (let i = 0; i < waypoints.length; i++) {
       const wp = waypoints[i];
@@ -156,7 +181,8 @@ async function generateStage(stageId, { onProgress } = {}) {
       if (i === waypoints.length - 1 && kind !== 'col') kind = 'finish';
       if (wp.lat == null || wp.lon == null) {
         const opts = geocodeOptsFor(wp, prevPos);
-        const res = kind === 'col' ? await geocodeCol(wp.label, opts) : await geocode(wp.label, opts);
+        const connue = i === 0 ? verifiees.depart : i === waypoints.length - 1 ? verifiees.arrivee : null;
+        const res = connue ? await poserVerifiee(connue, wp.label, kind, opts) : kind === 'col' ? await geocodeCol(wp.label, opts) : await geocode(wp.label, opts);
         // Le géocodeur sait parfois qu'un lieu est un sommet (ex. « Hautacam ») :
         // on le traite alors comme un col, même en position d'arrivée.
         if (res.kind === 'peak' && kind !== 'start') kind = 'col';
@@ -187,20 +213,29 @@ async function generateStage(stageId, { onProgress } = {}) {
 
     // --- 2. Routage -------------------------------------------------------
     progress({ step: 'routage', detail: 'calcul du tracé', percent: 0 });
-    const routed = await routeStage(waypoints, { onProgress: progress, profile: stage.routing_profile || undefined });
+    // Une étape transcrite village par village et tracée suit ce tracé (#984) ;
+    // hors ligne, le simulateur garde la main (démo et tests sans réseau).
+    const transcrit = isOffline() ? null : parcoursTranscrit(db, stageId, waypoints);
+    const routed = transcrit || await routeStage(waypoints, { onProgress: progress, profile: stage.routing_profile || undefined });
 
     // --- 3. Altimétrie ----------------------------------------------------
     progress({ step: 'altimétrie', detail: 'échantillonnage du profil', percent: 0 });
-    const profile = await buildProfile(routed.points, { onProgress: progress });
+    const profile = await buildProfile(routed.points, { onProgress: progress, surfaceStretches: routed.surfaceStretches, 
+      // Les tronçons incertains d'un parcours transcrit suivent une vraie route :
+      // un tunnel y reste un tunnel (ecarterSentiers ne vise que l'interpolé).
+      approxSegments: transcrit ? [] : routed.approxSegments });
 
     // --- 4. Détection des côtes ------------------------------------------
     progress({ step: 'côtes', detail: 'détection et catégorisation', percent: 50 });
     const climbs = detectClimbs(profile.samples.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
-    await nameClimbs(climbs, routed.waypointsOnTrack, profile.samples, reverseGeocode);
+    // Un sommet que la route n'atteint pas (Puy de Dôme, à 916 m) ne donne pas
+    // son nom à la montée qui s'arrête en dessous (#984).
+    const passages = routed.waypointsOnTrack.filter((w) => !(w.offTrackM > COL_TOLERANCE_M));
+    await nameClimbs(climbs, passages, profile.samples, reverseGeocode);
 
     // --- 4b. Détection des descentes (symétrique, backlog #10) -----------
     const descents = detectDescents(profile.samples.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
-    await nameDescents(descents, climbs, routed.waypointsOnTrack, profile.samples, reverseGeocode);
+    await nameDescents(descents, climbs, passages, profile.samples, reverseGeocode);
     // Aligne l'altitude de sommet des descentes sur celle de la côte
     // correspondante — sans ça, le même col peut afficher deux altitudes
     // différentes selon la fiche (côte vs descente), trouvaille de
@@ -220,8 +255,11 @@ async function generateStage(stageId, { onProgress } = {}) {
       approxSegments: routed.approxSegments,
       climbs,
       samples: profile.samples,
+      tunnels: profile.tunnels,
       legs: routed.legs,
       backtrackZones,
+      transcrit: !!transcrit,
+      circuitNonTrace: routed.circuitNonTrace,
     });
 
     // --- Persistance ------------------------------------------------------
@@ -231,13 +269,19 @@ async function generateStage(stageId, { onProgress } = {}) {
       geometry: { type: 'LineString', coordinates: routed.points.map((p) => [p.lon, p.lat]) },
     };
     const save = db.transaction(() => {
+      // Le tracé calculé remplace une trace importée : l'étape n'est plus une
+      // sortie. Sa commune de départ, que plus aucune zone de confidentialité
+      // ne masquerait, ses durées et sa fréquence cardiaque partent avec (#985).
+      db.prepare(`UPDATE stages SET source = NULL, city_hint = NULL, region_hint = NULL, country_hint = NULL, gear_id = NULL,
+           elapsed_time_s = NULL, avg_speed_kmh = NULL, max_speed_kmh = NULL, avg_hr_bpm = NULL, max_hr_bpm = NULL
+         WHERE id = ? AND EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = stages.id AND t.router = 'trace')`).run(stageId);
       db.prepare(
         `INSERT OR REPLACE INTO tracks (stage_id, geojson, distance_m, approx_segments, router, surfaces)
          VALUES (?, ?, ?, ?, ?, ?)`
       ).run(
         stageId, JSON.stringify(geojson), routed.distanceM, JSON.stringify(routed.approxSegments), routed.router,
-        // Simulateur : aucun tag OSM, un résumé « 100 % inconnu » ne serait que du bruit sur la fiche.
-        routed.router === 'simulateur' ? null : JSON.stringify(summarizeSurfaces(routed.surfaceStretches || [], routed.distanceM))
+        // Simulateur : aucun tag OSM, un résumé « 100 % inconnu » ne serait que du bruit sur la fiche. Tracé transcrit : tags non conservés.
+        routed.router === 'simulateur' || transcrit ? null : JSON.stringify(summarizeSurfaces(routed.surfaceStretches || [], routed.distanceM))
       );
 
       db.prepare('DELETE FROM elevation_samples WHERE stage_id = ?').run(stageId);
@@ -401,6 +445,15 @@ function loadStageFull(stageId) {
   const mountainStreak = stage.state === 'done'
     ? consecutiveMountainDays(db, stage.edition_id, stage.stage_order)
     : 0;
+  // Départ ou arrivée loin de sa position vérifiée (issue #977) : dit sur la
+  // fiche. Éditions du Tour seulement ; dérivé à la lecture, pas persisté.
+  // Un tracé qui suit la transcription part d'où la course est partie (#984).
+  const extremites = edition && !edition.is_custom && samples.length && !(track && track.router === ROUTEUR)
+    ? extremitesMalPlacees(decrire(edition, stage, waypoints), samples[0], samples[samples.length - 1])
+    : [];
+  // Victoire retirée depuis (Wikidata, #986) : dite sur la fiche comme sur la
+  // page de l'édition. Dérivée à la lecture.
+  const retiree = victoireRetiree(edition, stage.stage_order, stage.source ? (JSON.parse(stage.source) || {}).vainqueur : null);
   const pain = painIndex({ totalAscentM: stage.total_ascent_m, climbs, mountainStreak });
   return {
     stage: {
@@ -424,6 +477,8 @@ function loadStageFull(stageId) {
     kmAnalysis,
     fauxPlats,
     confidence,
+    ...(retiree ? { victoire_retiree: retiree } : {}),
+    extremites,
     pain,
   };
 }
