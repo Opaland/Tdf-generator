@@ -237,3 +237,16 @@ test('ligne de commande : « --seuil=40 » refusé, jamais ignoré (43.7)', () =
   assert.strictEqual(r.status, 2);
   assert.match(r.stderr, /Argument inconnu : --seuil=40/);
 });
+
+test('auditer : citer une règle ne dit pas pourquoi le point n’est pas placé (#860)', () => {
+  const towns = [
+    { label: 'Départ', km: 0, ...nord(0) },
+    { label: 'Graduation', km: 50, note: '110 m imprimés ; km de la graduation (règle 4 précisée)', confidence: 'non-place' },
+    { label: 'Ajouté', km: 55, note: 'ajouté en tri (33.12, règle 18)', confidence: 'non-place' },
+    { label: 'Inconnu', km: 60, note: 'règle 18 ; lieu non identifié', confidence: 'non-place' },
+    { label: 'Cherché', km: 61, note: 'aucun lieu de ce nom compatible', confidence: 'non-place' },
+    { label: 'Sommet', km: 62, note: 'sommet non localisé', confidence: 'non-place' },
+  ];
+  const { constats } = auditer(doc({ 1: { towns, route_check: controle(0) } }), null, 2000, 2000);
+  assert.deepStrictEqual(constats.filter((c) => c.regle === 'sansMotif').map((c) => c.message), ['km 50 Graduation', 'km 55 Ajouté']);
+});

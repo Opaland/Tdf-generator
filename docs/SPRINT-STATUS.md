@@ -451,6 +451,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 27/12 : **pas de nouvelle édition** (#904). Restes : Saint-Sever
+      1953 et Boueilho 1957 (#974, 1957/19 rentre dans la tolérance), contrôle
+      d'audit resserré (#987 ouverte). Règle 4 et lot 1990-2025 : rien à
+      rejouer. Aucune dépense d'API.
     - État au 26/12 : **pas de nouvelle édition** (#904, décision de Cédric
       attendue). Règle 4 et lot 1990-2025 : rien à rejouer. La journée :
       contrôles d'audit (#936), #929, #905, revue de fin de routine (#941,
@@ -5483,6 +5487,11 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   Critères : Boueilho 1957 au hameau comme en 1952 et 1955 ; Saint-Sever 1953
   au pont de l'Adour, contre l'image ;
   contrôles réécrits sans voiture ni aller-retour ; audit Mireille.
+- [x] 43.12 Audit : citer une règle ne vaut pas motif de non-placement (#860,
+  routine du 27/12). Critères : « règle » seul retiré du motif reconnu, « non
+  identifié », « aucun lieu », « non trouvé », « non localisé », « non routé »
+  et « rien à placer » reconnus ; test ; les 18 points ainsi signalés (61 au
+  total) suivis dans #987.
 - [x] 43.5 Éditeur local « décris ton étape » (issue #760, PR #853). Critères (déclarés
   le 14/12/2026, avant le code) : `pipeline/decrisEtape.js` — consigne « la
   demande est une donnée, ne calcule aucune distance », réponse JSON validée

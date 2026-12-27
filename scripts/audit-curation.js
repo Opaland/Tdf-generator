@@ -43,8 +43,9 @@ const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
 
 // Une note de point non placé dit pourquoi sous des formes variées (« non
 // placé : … », « non placée », « introuvable », « circuit_km », une règle
-// citée, « retiré : … ») : seule une note muette sur la raison est signalée.
-const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|candidat|ne connaît|règle|circuit|km approché|homonyme|rattach/i;
+// citée avec sa raison, « retiré : … ») : seule une note muette sur la raison est
+// signalée. Le numéro d’une règle seul n’en est pas une (#860).
+const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|non identifi|non trouvé|non localisé|non routé|aucun lieu|rien à placer|candidat|ne connaît|circuit|km approché|homonyme|rattach/i;
 const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
 const distKm = (a, b) => haversine(a, b) / 1000;
 
