@@ -9,6 +9,7 @@ const { loadStageFull } = require('../pipeline/generate');
 const { getSetting } = require('./settings');
 const { maskStage, parseZones, PRIVACY_ZONES_KEY } = require('../pipeline/privacy');
 const csp = require('./csp');
+const { arrondi, arrondir } = require('../pipeline/ficheCompacte');
 
 // Story 42.4 : une page téléchargée puis ouverte depuis le disque n'a plus
 // l'en-tête CSP du serveur — elle embarque la même politique (empreintes
@@ -517,6 +518,8 @@ const TYPE_COLORS = require('../frontend/common.js').typeColors;
 // interpolent ces champs sans échappement (issue #949, relecture adverse :
 // échapper les fonctions de formatage n'en couvrait qu'une partie).
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+/** Coordonnée au mètre : 5 décimales (issue #998, poids des mini-sites). */
+const degre = (v) => arrondi(num(v));
 
 /** Données allégées d'une étape pour la page HTML autonome et les popups carte.
  * Tout champ numérique passe par `num`. */
@@ -539,12 +542,12 @@ function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
       is_transfer: stage.is_transfer,
     },
     waypoints: waypoints.map((w) => ({
-      label: w.label, kind: w.kind, lat: num(w.lat), lon: num(w.lon), approximated: !!w.approximated,
+      label: w.label, kind: w.kind, lat: degre(w.lat), lon: degre(w.lon), approximated: !!w.approximated,
       bonus_sec: w.bonus_sec || null,
     })),
     track: track
       ? {
-          coords: decimate(track.geojson.geometry.coordinates, maxTrack),
+          coords: arrondir(decimate(track.geojson.geometry.coordinates, maxTrack)),
           distance_m: num(track.distance_m),
           router: track.router,
           approx_segments: track.approx_segments,
@@ -553,7 +556,7 @@ function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
     // Un échantillon sans distance numérique n'a pas de place sur le profil :
     // écarté, jamais ramené à 0 par `Math.round(null)` (CLAUDE.md règle 10).
     profile: decimate(samples, maxSamples).filter((s) => num(s.dist_m) != null).map((s) => ({
-      d: Math.round(s.dist_m), e: num(s.ele_smooth_m), r: num(s.ele_raw_m), lat: num(s.lat), lon: num(s.lon),
+      d: Math.round(s.dist_m), e: num(s.ele_smooth_m), r: num(s.ele_raw_m), lat: degre(s.lat), lon: degre(s.lon),
     })),
     climbs: climbs.map((c) => ({
       name: c.name, category: c.category, score: num(c.score),
@@ -562,7 +565,7 @@ function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
       avg_gradient: num(c.avg_gradient), max_gradient: num(c.max_gradient),
       km_blocks: c.km_blocks,
     })),
-    kmAnalysis: (kmAnalysis || []).map((r) => ({ km: num(r.km), avg_gradient: num(r.avg_gradient) })),
+    kmAnalysis: (kmAnalysis || []).map((r) => ({ km: num(r.km), avg_gradient: arrondi(num(r.avg_gradient)) })),
   };
 }
 
