@@ -35,6 +35,15 @@ test('étape et prologue gagnés par le coureur déchu : barrés, avec la source
   }
 });
 
+test('Wikipédia ne nomme personne (1977/18) : le nom vient de Wikidata, échappé', () => {
+  for (const vainqueur of ['no winner', null]) {
+    const { html } = fiche({ year: 1977, numero: 18, vainqueur });
+    assert.match(html, /<s>Joaquim Agostinho<\/s> <b>victoire retirée depuis<\/b> — source : Wikidata/);
+    assert.doesNotMatch(html, /wikipedia/i);
+  }
+  assert.match(vainqueurHtml(null, { year: 1977 }, null, '<i>x'), /<s>&lt;i&gt;x<\/s>/);
+});
+
 test('coureur reclassé, autre étape, autre catégorie, tour personnel : rien', () => {
   const cas = [
     { year: 1999, numero: 8, vainqueur: 'Alex Zülle (SUI)' },

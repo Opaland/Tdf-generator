@@ -210,7 +210,8 @@ const CORRECTION_FIELDS = {
 function vainqueurHtml(source, edition, stageType, retiree = null) {
   const v = source && typeof source.vainqueur === 'string' ? source.vainqueur.trim() : '';
   // Éditions masculines seulement : la page d'une autre catégorie a un autre titre.
-  if (!v || !edition || edition.is_custom || (edition.category && edition.category !== 'hommes') || !/^\d{4}$/.test(String(edition.year || ''))) return '';
+  const dechu = typeof retiree === 'string' && retiree;
+  if ((!v && !dechu) || !edition || edition.is_custom || (edition.category && edition.category !== 'hommes') || !/^\d{4}$/.test(String(edition.year || ''))) return '';
   // La cellule Wikipédia n'est pas toujours un coureur (relecture adverse) :
   // « — » (étape à venir), « no winner » (étape annulée), une équipe (contre-
   // la-montre par équipes). Un coureur s'écrit « Nom (PAYS) » ; une équipe
@@ -220,9 +221,12 @@ function vainqueurHtml(source, edition, stageType, retiree = null) {
   // Trousselier (FRA) », arrivée partagée) n'est pas un vainqueur unique.
   if (/\([A-Z]{3}\)$/.test(v) && (v.match(/\([A-Z]{3}\)/g) || []).length === 1 && !/^no winner/i.test(v)) libelle = 'Vainqueur de l\'étape';
   else if (stageType === 'clm par équipes' && /\p{L}/u.test(v) && !/^(no winner|none|cancel|annul)/i.test(v)) libelle = 'Équipe victorieuse';
-  else return '';
+  else {
+    // Wikipédia ne nomme personne (1977/18, « no winner ») : le nom vient alors
+    // de Wikidata, comme sur la page de l'édition.
+    return dechu ? `<div class="meta-line">Vainqueur de l'étape : <s>${EF.esc(dechu)}</s> <b>victoire retirée depuis</b> — source : Wikidata (CC0)</div>` : '';
+  }
   const url = `https://en.wikipedia.org/wiki/${edition.year}_Tour_de_France`;
-  const dechu = typeof retiree === 'string' && retiree;
   return `<div class="meta-line">${libelle} : ${dechu ? `<s>${EF.esc(v)}</s> <b>victoire retirée depuis</b> (Wikidata, CC0)` : `<b>${EF.esc(v)}</b>`} — source : ` +
     `<a href="${EF.esc(url)}" rel="noopener">Wikipédia (en), « ${EF.esc(String(edition.year))} Tour de France »</a> (CC BY-SA)</div>`;
 }
