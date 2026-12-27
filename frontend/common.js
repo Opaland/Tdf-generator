@@ -217,7 +217,21 @@ const EF = {
     // status : comme EF.api(), pour qu'un appelant distingue un 404 (fiche
     // d'étape inexistante, stage.js) d'une panne — sur la démo statique aussi.
     if (!res.ok) throw Object.assign(new Error(`Donnée statique manquante (${file})`), { status: res.status });
-    return res.json();
+    const data = await res.json();
+    return /^data\/stage-/.test(file) ? EF.deplierFiche(data) : data;
+  },
+
+  /** Fiche d'étape du site publié : `samples` y est écrit en lignes, les clés
+   * une seule fois (issue #998, pipeline/ficheCompacte.js) ; rend les
+   * échantillons du serveur local. Une fiche déjà dépliée passe telle quelle. */
+  deplierFiche(fiche) {
+    const s = fiche && fiche.samples;
+    if (!s || !Array.isArray(s.colonnes) || !Array.isArray(s.lignes)) return fiche;
+    return { ...fiche, samples: s.lignes.map((l, idx) => {
+      const e = { idx };
+      s.colonnes.forEach((k, i) => { e[k] = l[i]; });
+      return e;
+    }) };
   },
 
   /** Catalogue des côtes : liste d'objets (serveur local) ou index en

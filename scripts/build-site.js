@@ -20,6 +20,7 @@ const { copyDir, removeSync } = require('../pipeline/fsPortable');
 // Racine du site publié (issue #712, page 404 servie à toute profondeur).
 const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
+const { compacterFiche, alertePoids } = require('../pipeline/ficheCompacte');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
 const { tracesEdition } = require('../pipeline/traces');
@@ -249,7 +250,7 @@ function main() {
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
     const fiche = fullWithoutHr(exportOf(s.id));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
-    writeJson(`data/stage-${s.id}.json`, fiche);
+    writeJson(`data/stage-${s.id}.json`, compacterFiche(fiche));
     // GPX téléchargeable (issue #684) : même export masqué (zones de
     // confidentialité), tracé simplifié à 10 m, écart écrit dans le fichier.
     // Aucun pour une étape sans parcours reconstitué (issue #982).
@@ -600,6 +601,13 @@ function main() {
 </html>`, CSP)
   );
 
+  // Poids du site (issue #998) : dit à chaque construction ; `::warning::`
+  // remonte dans le résumé du workflow.
+  const octets = fs.readdirSync(DIST, { recursive: true, withFileTypes: true })
+    .reduce((t, f) => t + (f.isFile() ? fs.statSync(path.join(f.parentPath || f.path, f.name)).size : 0), 0);
+  const alerte = alertePoids(octets);
+  if (alerte) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : '⚠ '}${alerte}`);
+  console.log(`✔ poids : ${(octets / 1e6).toFixed(0)} Mo`);
   console.log(`✔ dist/ : app statique (${stages.length} étapes, ${editions.length} tours, ${climbs.length} côtes, ${captures.length} captures)`);
 }
 
