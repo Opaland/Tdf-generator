@@ -322,6 +322,25 @@ d'autres protections :
   chaque récidive ;
 - un disjoncteur global, si une rafale arrive de plusieurs adresses.
 
+## Interroger le Tour (agent, avec votre clé)
+
+Une question en français, et un agent cherche la réponse dans les itinéraires
+transcrits avec les quatre outils du serveur MCP ci-dessous. La réponse n'est
+rendue que si au moins un outil a été lu et si ses nombres (années, km,
+altitudes) viennent de ces lectures ou de la question ; les comptes jusqu'à 20
+sont admis, et les noms de lieux ne sont pas contrôlés.
+
+```bash
+npm run demander -- "Quand le Tour est-il passé par Bressuire ?" --dry-run
+ETAPEFORGE_CLAUDE_REEL=1 ANTHROPIC_API_KEY=… npm run demander -- "Quand le Tour est-il passé par Bressuire ?"
+```
+
+Huit demandes au plus par question, 0,50 $ au plus (`--plafond`). La même
+question se pose dans l'éditeur local (zone « Interroger le Tour »), sous les
+mêmes protections que les autres appels, et dans le workflow manuel
+« Agent de curation » (champ « question »). Le site public n'appelle jamais
+Claude.
+
 ## Interroger l'histoire du Tour avec son assistant (serveur MCP local)
 
 `npm run mcp` lance un serveur [MCP](https://modelcontextprotocol.io) en

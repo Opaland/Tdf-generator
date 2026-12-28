@@ -83,6 +83,20 @@
       <div id="decris-bilan"></div>
     </section>
 
+    <section id="demander-section" hidden aria-labelledby="demander-titre">
+      <h2 id="demander-titre">Interroger le Tour</h2>
+      <p class="meta-line">Par exemple « Quand le Tour est-il passé par Bressuire ? ». Claude cherche avec votre clé dans
+        les itinéraires transcrits et ne répond qu'avec ce qu'il y lit.</p>
+      <label class="field">Votre question
+        <textarea id="demander-texte" rows="2" maxlength="500"></textarea>
+      </label>
+      <div class="toolbar">
+        <button type="button" id="btn-demander" class="secondary">Demander</button>
+        <span id="demander-msg" class="meta-line" role="status"></span>
+      </div>
+      <p id="demander-reponse" class="reponse-tour"></p>
+    </section>
+
     <h2>Waypoints (ordonnés)</h2>
     <p class="meta-line">Tapez un lieu (autocomplétion par géocodage) ou cliquez sur la carte pour ajouter
       un point (géocodage inverse). Marquez les cols pour garantir leur passage et leur vérification d'altitude.</p>
@@ -109,6 +123,7 @@
 <script src="/common.js"></script>
 <script src="/onboarding.js"></script>
 <script src="/decris.js"></script>
+<script src="/demander.js"></script>
 <script src="/editor.js"></script>
 </body>
 </html>

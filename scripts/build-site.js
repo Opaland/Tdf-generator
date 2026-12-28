@@ -177,7 +177,7 @@ function rewrite(content, { html = false, fichier = null } = {}) {
 // (index.html, plus bas) est la page d'entrée publique.
 const NOT_PUBLISHED = new Set([
   'index.html', 'traces.html', 'login.html', 'diag.html',
-  'editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js',
+  'editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js', 'demander.js',
 ]);
 
 function main() {

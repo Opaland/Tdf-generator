@@ -70,7 +70,8 @@ function creerSocle(o = {}) {
       if (!dispo()) throw httpError(503, 'Claude n’est pas configuré dans cet éditeur local (voir le README)');
     },
 
-    /** Fait rédiger `requete` (params, messages, verifier, relance) derrière
+    /** Fait rédiger `requete` (params, messages, verifier, relance ; avec
+     * `outils`, c'est la boucle d'agent) derrière
      * la Garde ; rend { text, model, cost_usd }. La dépense réelle est
      * débitée même en échec ; un registre en échec ne fait pas tomber
      * l'éditeur (illisible, la Garde refusera les appels suivants ;
@@ -79,7 +80,9 @@ function creerSocle(o = {}) {
     async executer(req, requete, { plafondUsd = 0.5, model = DEFAULT_MODEL } = {}) {
       this.exigerDisponible();
       const params = { ...requete.params, model };
-      const prevision = costUsd(model, { input_tokens: claude.jetonsEstimes(params, requete.messages), output_tokens: params.max_tokens });
+      // Une boucle d'agent enchaîne les demandes : son pire cas est le plafond.
+      const prevision = requete.outils ? plafondUsd
+        : costUsd(model, { input_tokens: claude.jetonsEstimes(params, requete.messages), output_tokens: params.max_tokens });
       try {
         garde.autoriser({ ip: req.ip, utilisateur: req.user && req.user.id != null ? String(req.user.id) : null, prevision });
       } catch (e) {
@@ -87,11 +90,12 @@ function creerSocle(o = {}) {
       }
       let usage = { input_tokens: 0, output_tokens: 0 };
       try {
-        const r = await claude.rediger(client(), {
+        const lancer = requete.outils ? claude.agir : claude.rediger;
+        const r = await lancer(client(), {
           ...requete, params, cout: (u) => costUsd(model, u), budget: new claude.Budget(plafondUsd),
         });
         usage = r.usage;
-        return { text: r.text, model: r.model, cost_usd: r.cost_usd };
+        return { text: r.text, model: r.model, cost_usd: r.cost_usd, appels: r.appels };
       } catch (e) {
         if (e.usage) usage = e.usage;
         // Code seulement : le message d'une erreur du SDK n'est pas relayé.
