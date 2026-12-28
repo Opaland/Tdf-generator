@@ -7106,7 +7106,7 @@ passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
 
 ## Release 2.0.0 (28/12/2026)
 
-- [ ] #1038 (M) — version en pied de page, 3 points au clic. CA : la version du
+- [x] #1038 (M) — version en pied de page, 3 points au clic. CA : la version du
   paquet a son entrée de changelog avec 3 points (testé) ; bouton sur les deux
   sites ; processus de release et maintenance mensuelle écrits dans AGENTS.md.
 
@@ -7137,7 +7137,7 @@ relecture adverse avant fusion pour tout code.
 
 ## Ménage des branches (demande de Cédric du 28/12/2026)
 
-- [x] #1058 (S) — CA : les 184 lectures de profils des 29 branches `lectures/`
+- [ ] #1058 (S, suppression des branches refusée, HTTP 403) — CA : les 184 lectures de profils des 29 branches `lectures/`
   sont sur main (`lectures/`, identiques à l'octet) ; récits des branches
   `recits/` vérifiés présents sur main ou retirés volontairement (#941, #929) ;
   `claude/donnees-ouvertes-775` non fusionnée (remplacée par #956) ; version
@@ -7149,4 +7149,10 @@ relecture adverse avant fusion pour tout code.
   #561, #860, #876, #870, #831), #756, #663, #1035, causes d'écart (#761).
   CA : chaque point sans position a son motif ; étapes retouchées retracées,
   remesurées à vélo sans repli voiture ; audit Mireille sans écart bloquant.
+
+## Revue de fin de routine du 28/12/2026
+
+- [x] La construction du site ne modifie plus la base (test
+  `buildSiteBaseIntacte`) ; texte du changelog 2.1.1 et story #1058 remis en
+  accord avec l'état du dépôt ; version 2.1.2.
 
