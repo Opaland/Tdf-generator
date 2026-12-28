@@ -242275,22 +242275,22 @@
        "label": "Hautacam",
        "km": 259.5,
        "kind": "lieu-dit",
-       "geocodeAs": "Beaucens",
-       "lat": 42.97978,
-       "lon": -0.06147,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "confidence": "ok",
+       "lat": 42.97052,
+       "lon": -0.00498,
+       "how": "nominatim",
+       "note": "station de Hautacam (Nominatim, winter_sports, way 1254207021, relu le 28/12/2026), arrivée ; était rattaché à la commune de Beaucens, donc arrêté dans la vallée sans la montée (règle 21, #728)"
       }
      ],
      "route_check": {
-      "routed_km": 242.4,
-      "profile_km": 233,
-      "delta_pct": 4.1,
+      "routed_km": 260.3,
+      "profile_km": 243.5,
+      "delta_pct": 6.9,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 13,
-      "suspect_legs": 0,
+      "legs": 14,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }

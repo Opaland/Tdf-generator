@@ -115,13 +115,28 @@ function faitFoi(w) {
   return w.lat != null && w.lon != null && !w.geocode;
 }
 
-/** Étapes faites, au tracé disponible, encore routées de bout en bout :
- * [{ id, name, year }]. */
+/** Écart toléré entre un bout du profil en base et celui du tracé. */
+const BOUT_PERIME_M = 1000;
+
+/** La fiche suit un tracé qui a changé depuis (issue #728) : un de ses bouts
+ * n'est plus celui du tracé publié. */
+function tracePerime(db, id, r) {
+  const bout = (ordre) => db.prepare(`SELECT lat, lon FROM elevation_samples WHERE stage_id = ? ORDER BY idx ${ordre} LIMIT 1`).get(id);
+  return [[bout('ASC'), r.points[0]], [bout('DESC'), r.points[r.points.length - 1]]]
+    .some(([enBase, trace]) => enBase && haversine(enBase, trace) > BOUT_PERIME_M);
+}
+
+/** Étapes faites, au tracé disponible, encore routées de bout en bout ou
+ * restées sur un tracé périmé : [{ id, name, year }]. */
 function etapesARetracer(db, lire) {
   const points = db.prepare('SELECT lat, lon, geocode, source FROM waypoints WHERE stage_id = ? ORDER BY idx');
-  return db.prepare(`SELECT s.id, s.name, e.year FROM stages s JOIN editions e ON e.id = s.edition_id JOIN tracks t ON t.stage_id = s.id
-    WHERE s.state = 'done' AND e.is_custom = 0 AND t.router IS NOT ? ORDER BY s.id`).all(ROUTEUR)
-    .filter((s) => parcoursTranscrit(db, s.id, points.all(s.id), lire));
+  return db.prepare(`SELECT s.id, s.name, e.year, t.router FROM stages s JOIN editions e ON e.id = s.edition_id JOIN tracks t ON t.stage_id = s.id
+    WHERE s.state = 'done' AND e.is_custom = 0 ORDER BY s.id`).all()
+    .filter((s) => {
+      const r = parcoursTranscrit(db, s.id, points.all(s.id), lire);
+      return r && (s.router !== ROUTEUR || tracePerime(db, s.id, r));
+    })
+    .map(({ id, name, year }) => ({ id, name, year }));
 }
 
 module.exports = { parcoursTranscrit, etapesARetracer, enRoute, complet, ROUTEUR };

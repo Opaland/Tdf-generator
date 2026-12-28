@@ -78,3 +78,60 @@ test('#700 : un profil publié avant le contrôle des tunnels est corrigé au bu
   assert.strictEqual(corrigerTunnels(db), 0, 'rien à refaire');
   assert.match(lire('scripts/build-site.js'), /corrigerTunnels\(db\)/);
 });
+
+test('#728 : 1994/11 arrive à la station de Hautacam, pas dans la vallée', () => {
+  const T = require('../pipeline/traces');
+  const { haversine } = require('../pipeline/geo');
+  const trace = T.tracesEdition(1994).etapes['11'];
+  assert.ok(trace, 'le tracé publié suit la transcription corrigée');
+  const fin = T.decoderLigne(trace.ligne).at(-1);
+  assert.ok(haversine(fin, { lat: 42.97052, lon: -0.00498 }) < 500, JSON.stringify(fin));
+});
+
+// Seuil de 4 km : deux rattachements plus proches restent (Val-Louron 1991,
+// voulu et expliqué dans sa note ; Futuroscope 1994/7, à reprendre en curation).
+test('#728 : aucune arrivée rattachée à une commune d’un autre nom, loin de la position vérifiée', () => {
+  const villes = require('../pipeline/data/stage_towns.json').editions;
+  const { editions } = require('../pipeline/data/stage_itineraries.json');
+  const { memeLieu } = require('../pipeline/extremites');
+  const { haversine } = require('../pipeline/geo');
+  const mal = [];
+  for (const [an, ed] of Object.entries(editions)) {
+    for (const [k, etape] of Object.entries(ed.stages)) {
+      const der = etape.towns.at(-1);
+      const v = (villes[an]?.stages || []).find((s) => String(s.number) === k)?.finish;
+      if (!der?.geocodeAs || !v || v.how.startsWith('commune') || !['ok', 'verifie'].includes(v.confidence)) continue;
+      if (!memeLieu(der.label, v.label) || memeLieu(der.geocodeAs, der.label) || !Number.isFinite(der.lat)) continue;
+      if (haversine(der, v) > 4000) mal.push(`${an}/${k} ${der.label} → ${der.geocodeAs}`);
+    }
+  }
+  assert.deepStrictEqual(mal, []);
+});
+
+test('#728 : une étape en cache qui suit un ancien tracé est retracée', () => {
+  const { etapesARetracer, ROUTEUR } = require('../pipeline/parcoursTranscrit');
+  const T = require('../pipeline/traces');
+  const { stageDate } = require('../pipeline/recits');
+  const st = require('../pipeline/data/stage_itineraries.json').editions[1994].stages['11'];
+  const trace = T.tracesEdition(1994).etapes['11'];
+  const creer = (fin) => {
+    // Une édition chacune : deux étapes 11 d'une même édition seraient 11a et 11b.
+    const ed = db.prepare("INSERT INTO editions (year, name, source) VALUES (1994, 'Tour 1994', '{}')").run().lastInsertRowid;
+    const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 11, 'É', ?, 'done')")
+      .run(ed, stageDate(1994, '11')).lastInsertRowid;
+    const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon) VALUES (?, ?, ?, ?, ?, ?)');
+    w.run(id, 0, 'Cahors', 'start', st.towns[0].lat, st.towns[0].lon);
+    w.run(id, 1, 'Hautacam', 'finish', 42.97052, -0.00498);
+    db.prepare("INSERT INTO tracks (stage_id, geojson, distance_m, router) VALUES (?, '{}', 1, ?)").run(id, ROUTEUR);
+    const s = db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon) VALUES (?, ?, ?, ?, ?)');
+    const debut = T.decoderLigne(trace.ligne)[0];
+    s.run(id, 0, 0, debut.lat, debut.lon);
+    s.run(id, 1, 1000, fin.lat, fin.lon);
+    return id;
+  };
+  const ancienne = creer({ lat: 42.97978, lon: -0.06147 });
+  const aJour = creer(T.decoderLigne(trace.ligne).at(-1));
+  const liste = etapesARetracer(db).map((s) => s.id);
+  assert.ok(liste.includes(ancienne));
+  assert.ok(!liste.includes(aJour));
+});
