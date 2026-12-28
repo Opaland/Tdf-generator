@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { nomLieu } = require('./affichage');
 const { villesEtapes } = require('./villesEtapes');
 const { victoiresPays } = require('./victoiresPays');
 const { vainqueurEtape } = require('./editionPages');
@@ -71,7 +72,7 @@ function sansProfils(editions) {
 /** Coordonnées d'un lieu ; une position « douteux » n'est jamais publiée. */
 function position(p) {
   const ok = p && p.confidence !== 'douteux' && typeof p.lat === 'number' && typeof p.lon === 'number';
-  return [p ? p.label : null, ok ? p.lat : null, ok ? p.lon : null, p ? p.confidence || null : null];
+  return [p ? nomLieu(p.label) : null, ok ? p.lat : null, ok ? p.lon : null, p ? p.confidence || null : null];
 }
 
 /** « année/numéro d'étape » → nom du coureur dont Wikidata déclare la

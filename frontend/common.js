@@ -115,8 +115,10 @@ const EF = {
       if (box) { fermer(); return; }
       box = document.createElement('div');
       box.className = 'version-notes';
+      box.id = 'version-notes';
       box.setAttribute('role', 'status');
       footer.appendChild(box);
+      b.setAttribute('aria-controls', box.id);
       b.setAttribute('aria-expanded', 'true');
       let html = '';
       try {

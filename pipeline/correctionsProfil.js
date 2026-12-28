@@ -11,13 +11,16 @@ const { fillNearestValid, movingAverageByDistance } = require('./elevation');
 const { detectClimbs } = require('./climbs');
 const { detectDescents } = require('./descents');
 const { analyzeByKm } = require('./kmanalysis');
+const { ROUTEUR } = require('./parcoursTranscrit');
 
 const lireJson = (t) => { try { return JSON.parse(t); } catch { return null; } };
 
 function corriger(db, stage) {
   const lignes = db.prepare('SELECT idx, dist_m AS dist, lat, lon, ele_raw_m AS ele FROM elevation_samples WHERE stage_id = ? ORDER BY idx').all(stage.id);
   const { eles, tunnels } = profilTunnels(lignes, {
-    approxSegments: lireJson(stage.approx_segments) || [],
+    // Comme à la génération (generate.js) : les tronçons incertains d'un
+    // parcours transcrit suivent une vraie route, un tunnel y reste un tunnel.
+    approxSegments: stage.router === ROUTEUR ? [] : lireJson(stage.approx_segments) || [],
     surfaceStretches: lireJson(stage.surfaces)?.stretches || [],
   });
   if (!tunnels.length) return false;
@@ -77,7 +80,7 @@ function corriger(db, stage) {
 /** Corrige les étapes routées jamais passées au contrôle des tunnels ; les
  * traces importées ne sont pas touchées. Rend le nombre d'étapes corrigées. */
 function corrigerTunnels(db) {
-  const etapes = db.prepare(`SELECT s.id, s.checks, t.approx_segments, t.surfaces FROM stages s JOIN tracks t ON t.stage_id = s.id
+  const etapes = db.prepare(`SELECT s.id, s.checks, t.router, t.approx_segments, t.surfaces FROM stages s JOIN tracks t ON t.stage_id = s.id
     WHERE s.state = 'done' AND t.router IS NOT 'trace'`).all()
     .filter((s) => !/"id":"tunnels/.test(s.checks || ''));
   return db.transaction(() => etapes.filter((s) => corriger(db, s)).length)();

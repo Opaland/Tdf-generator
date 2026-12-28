@@ -98,3 +98,34 @@ test('page du tour : pas de bouton « Régénérer » sur une trace importée', 
   assert.match(stageRow({ ...s, source: null }), /data-gen="3"/);
   assert.doesNotMatch(stageRow({ ...s, source: { trace: 'gpx' } }), /data-gen/);
 });
+
+test('#1070 : enregistrer une étape importée ne réécrit ni son nom ni son type traduits', async () => {
+  const db = require('../backend/db').getDb();
+  const id = db.prepare("INSERT INTO stages (name, stage_type, state, source) VALUES ('Étape 3 : Dunkirk → Ghent', 'Flat stage', 'done', ?)")
+    .run(JSON.stringify({ villes: 'wikipedia' })).lastInsertRowid;
+  const base_ = () => db.prepare('SELECT name, stage_type, status FROM stages WHERE id = ?').get(id);
+  const lu = (await lire(id)).stage;
+  assert.strictEqual(lu.name, 'Étape 3 : Dunkerque → Gand');
+  const r = await send('PUT', `/api/stages/${id}`, { name: lu.name, stage_type: lu.stage_type, status: 'projet' });
+  assert.strictEqual(r.status, 200, JSON.stringify(r.json));
+  assert.deepStrictEqual(base_(), { name: 'Étape 3 : Dunkirk → Ghent', stage_type: 'Flat stage', status: 'projet' });
+  // Un nom et un type changés à la main sont écrits.
+  await send('PUT', `/api/stages/${id}`, { name: 'Ma Gand', stage_type: 'montagne' });
+  assert.deepStrictEqual(base_(), { name: 'Ma Gand', stage_type: 'montagne', status: 'projet' });
+});
+
+test('A5 : la fiche d\'une étape importée montre les points en français, la base garde le libellé source', async () => {
+  const db = require('../backend/db').getDb();
+  const id = db.prepare("INSERT INTO stages (name, state, source) VALUES ('Étape 4', 'draft', ?)")
+    .run(JSON.stringify({ villes: 'wikipedia' })).lastInsertRowid;
+  const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind) VALUES (?, ?, ?, ?)');
+  w.run(id, 0, 'Geneva', 'start');
+  w.run(id, 1, 'Lyon', 'finish');
+  const lu = (await lire(id)).waypoints;
+  assert.deepStrictEqual(lu.map((p) => [p.label, p.label_affiche]), [['Geneva', 'Genève'], ['Lyon', undefined]]);
+  const EF = require('../frontend/common.js');
+  global.EF = Object.assign(Object.create(EF), { qs: () => null });
+  global.EFTrace = require('../frontend/trace.js');
+  const { pointsAffiches } = require('../frontend/stage.js');
+  assert.deepStrictEqual(pointsAffiches(lu).map((p) => p.label), ['Genève', 'Lyon']);
+});

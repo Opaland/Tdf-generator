@@ -77,6 +77,12 @@ test('#700 : un profil publié avant le contrôle des tunnels est corrigé au bu
   assert.match(st.checks, /"id":"tunnels-corriges"/);
   assert.strictEqual(corrigerTunnels(db), 0, 'rien à refaire');
   assert.match(lire('scripts/build-site.js'), /corrigerTunnels\(db\)/);
+  // Comme à la génération : sur un parcours transcrit, un tronçon incertain
+  // suit une vraie route, son tunnel est corrigé aussi (#1067).
+  const transcrite = creer('itineraire');
+  db.prepare('UPDATE tracks SET approx_segments = ? WHERE stage_id = ?').run(JSON.stringify([{ fromM: 0, toM: 3500 }]), transcrite);
+  assert.strictEqual(corrigerTunnels(db), 1);
+  assert.ok(haut(transcrite).m <= 1250, JSON.stringify(haut(transcrite)));
 });
 
 test('#728 : 1994/11 arrive à la station de Hautacam, pas dans la vallée', () => {

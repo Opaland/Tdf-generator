@@ -19,10 +19,15 @@ let kmSortAsc = true;
 
 const decimate = (arr, n) => EFProfile.decimate(arr, n);
 
+/** Les points tels qu'on les montre (étape importée : noms en français). */
+function pointsAffiches(waypoints) {
+  return (waypoints || []).map((w) => (w.label_affiche ? { ...w, label: w.label_affiche } : w));
+}
+
 function toPayload(full) {
   return {
     stage: full.stage,
-    waypoints: full.waypoints,
+    waypoints: pointsAffiches(full.waypoints),
     climbs: full.climbs,
     kmAnalysis: full.kmAnalysis,
     profile: decimate(full.samples, 900).map((s) => ({
@@ -267,11 +272,22 @@ function traceDeFiche(it, page, traces) {
 
 /** Bandeau d'une fiche sans reconstitution propre, quand le tracé routé
  * existe (issue #1042) : ce qu'il est, et ce qu'il n'est pas. */
-function noteTraceHtml(km, officielKm) {
-  return `<div class="note" id="st-sans-parcours" role="note"><b>Tracé routé de l'itinéraire transcrit : ${EF.esc(EF.dec(km))} km</b>${EF.aide('trace')} ` +
+function noteTraceHtml(km, officielKm, ecart) {
+  // `ecart` : celui de la page d'édition (sur la seule partie tracée) ; un
+  // circuit non tracé n'est pas un écart du tracé.
+  const d = ecart && Number.isFinite(ecart.delta_pct) ? ecart.delta_pct : null;
+  const fort = d != null && Math.abs(d) > EF.ECART_FORT_PCT;
+  return `<div class="note" id="st-sans-parcours" role="note">${fort ? `<b>Tracé peu fiable</b> : il s'écarte de ${EF.formatDelta(d)} du profil imprimé. ` : ''}<b>Tracé routé de l'itinéraire transcrit : ${EF.esc(EF.dec(km))} km</b>${EF.aide('trace')} ` +
     `(distance officielle : ${EF.esc(EF.dec(officielKm))} km). C'est une route d'aujourd'hui calculée entre les lieux transcrits, pas le tracé officiel de l'époque. ` +
     'La carte et le relief ci-dessous viennent de lui ; les contrôles de cohérence portent sur la reconstitution automatique de cette fiche, ' +
     'qui ne connaît que le départ et l’arrivée.</div>';
+}
+
+/** Une réserve de confiance. Son détail est le journal de la curation
+ * (essais, profils de routage) : replié et nommé comme tel. */
+function confianceHtml(c) {
+  return `<div><b>${EF.esc(c.claim)}</b> — confiance ${EF.esc(c.level)}` +
+    `${c.detail ? `<details><summary>Notes de vérification (journal de travail)</summary><p>${EF.esc(c.detail)}</p></details>` : ''}</div>`;
 }
 
 /** Détail d'un contrôle. Celui de la distance, parfois écrit en base avec un
@@ -305,7 +321,7 @@ async function loadTrace() {
   if (!r) return;
   const { s, t, pas } = r;
   const note = document.getElementById('st-sans-parcours');
-  if (note) note.outerHTML = noteTraceHtml(t.km, FULL.stage.official_distance_km);
+  if (note) note.outerHTML = noteTraceHtml(t.km, FULL.stage.official_distance_km, EFTrace.ecartAffiche(t, s));
   document.getElementById('trace-section').hidden = false;
   const boite = document.getElementById('trace-profil');
   const dessiner = () => { boite.innerHTML = EFTrace.profilSvg(t, pas, s.points, boite.clientWidth, s); };
@@ -655,8 +671,7 @@ function renderFiche() {
   for (const c of confidence) {
     const li = document.createElement('li');
     li.className = CONFIDENCE_CLASS[c.status] || 'warn';
-    li.innerHTML = `<span class="st">${CONFIDENCE_ICON[c.status] || '⚠'}</span>` +
-      `<b>${EF.esc(c.claim)}</b> — confiance ${EF.esc(c.level)}${c.detail ? ` · ${EF.esc(c.detail)}` : ''}`;
+    li.innerHTML = `<span class="st">${CONFIDENCE_ICON[c.status] || '⚠'}</span>${confianceHtml(c)}`;
     confList.appendChild(li);
   }
 
@@ -665,7 +680,7 @@ function renderFiche() {
   // Une erreur du carnet ne doit pas arrêter le reste de la fiche.
   if (carnetSec && typeof EFCarnet !== 'undefined') {
     try {
-      const troncons = EFCarnet.troncons(FULL);
+      const troncons = EFCarnet.troncons({ ...FULL, waypoints: pointsAffiches(FULL.waypoints) });
       carnetSec.hidden = !troncons.length;
       if (troncons.length) {
         EFCarnet.render(document.getElementById('carnet'), troncons, (v) => EF.dec(v), { reconstitution: EFCarnet.estReconstitution(FULL) });
@@ -1326,7 +1341,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.

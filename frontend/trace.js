@@ -383,7 +383,7 @@ const EFTrace = {
     return `Dénivelé positif : ${partiel ? 'plus de' : 'environ'} ${EFTrace.auPlusPres(somme, partiel)} m sur ` +
       `${l.length === total ? `les ${total} étapes` : `${l.length} des ${total} étapes, celles dont le relief est connu`}` +
       // Un superlatif sur une poignée d'étapes ne dirait rien de l'édition.
-      `${l.length * 2 >= total ? ` ; la plus montagneuse est l'étape ${k} (${EFTrace.dPlusTexte(max, etape)} m)` : ''}. Relief d'aujourd'hui le long du tracé calculé.`;
+      `${l.length * 2 >= total ? ` ; la plus montagneuse est ${EF.laEtape(k)} (${EFTrace.dPlusTexte(max, etape)} m)` : ''}. Relief d'aujourd'hui le long du tracé calculé.`;
   },
 
   xml(s) {
@@ -394,7 +394,8 @@ const EFTrace = {
   },
 
   nomFichier(annee, cle) {
-    return `tour-de-france-${String(annee).replace(/[^0-9]/g, '')}-etape-${String(cle).toLowerCase().replace(/[^a-z0-9]/g, '')}.gpx`;
+    const etape = String(cle) === '0' ? 'prologue' : `etape-${String(cle).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+    return `tour-de-france-${String(annee).replace(/[^0-9]/g, '')}-${etape}.gpx`;
   },
 
   /**
