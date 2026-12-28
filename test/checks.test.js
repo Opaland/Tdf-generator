@@ -294,7 +294,7 @@ test('distance : reconstitution quasi nulle avec départ/arrivée distincts mais
   const d = find(items, 'distance');
   assert.strictEqual(d.status, 'fail');
   assert.match(d.detail, /quasi nulle/);
-  assert.match(d.detail, /Lanester et Lorient sont deux communes distinctes/);
+  assert.match(d.detail, /les points connus \(Lanester, Lorient\) sont à .* km l'un de l'autre/);
   assert.match(d.detail, /à vol d'oiseau/);
   assert.doesNotMatch(d.detail, /départ = arrivée/);
 });

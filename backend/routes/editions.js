@@ -10,6 +10,7 @@ const { historicHighlights } = require('../../pipeline/wikipedia');
 const { stagePayload, loadExportable } = require('../exports');
 const { wrap, idUrl, requireString, optionalNumber } = require('../apiHelpers');
 const { nombresSurs } = require('../../pipeline/generate');
+const { notesPubliques } = require('../../pipeline/notesPubliques');
 
 /** Liste des éditions avec leurs comptes d'étapes — source unique de
  * `GET /api/editions` et de `data/editions.json` du site statique (issue
@@ -31,7 +32,14 @@ function listEditions(db) {
        GROUP BY e.id ORDER BY e.year, e.name`
     )
     .all()
-    .map((e) => ({ ...nombresSurs(db, 'editions', e), source: e.source ? JSON.parse(e.source) : null }));
+    .map((e) => ({ ...nombresSurs(db, 'editions', e), source: sourcePublique(e.source) }));
+}
+
+/** Source d'une édition, notes sans remarques de développement (#1041). */
+function sourcePublique(texte) {
+  if (!texte) return null;
+  const src = JSON.parse(texte);
+  return 'notes' in src ? { ...src, notes: notesPubliques(src.notes) } : src;
 }
 
 module.exports = function register(app) {

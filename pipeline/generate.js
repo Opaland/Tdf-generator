@@ -10,8 +10,8 @@ const { routeStage, COL_TOLERANCE_M } = require('./routing');
 const { buildProfile } = require('./elevation');
 const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { detectDescents, nameDescents, reconcileDescentSummits } = require('./descents');
-const { analyzeByKm, detectFauxPlats } = require('./kmanalysis');
-const { runChecks } = require('./checks');
+const { analyzeByKm, detectFauxPlats, kmDepuisEchantillons } = require('./kmanalysis');
+const { runChecks, assainirChecks } = require('./checks');
 const { isOffline } = require('./http');
 const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
@@ -405,7 +405,7 @@ function loadStageFull(stageId) {
     .all(stageId);
   const climbs = db.prepare('SELECT * FROM climbs WHERE stage_id = ? ORDER BY start_km').all(stageId);
   const descents = db.prepare('SELECT * FROM descents WHERE stage_id = ? ORDER BY start_km').all(stageId);
-  const kmAnalysis = db.prepare('SELECT * FROM km_analysis WHERE stage_id = ? ORDER BY km').all(stageId);
+  let kmAnalysis = db.prepare('SELECT * FROM km_analysis WHERE stage_id = ? ORDER BY km').all(stageId);
   // Dérivé de kmAnalysis à la lecture, pas persisté : déterministe et bon marché
   // à recalculer, pas besoin d'une table dédiée ni de la resynchroniser (backlog
   // issue #10, section C, "faux-plats classés à part du plat").
@@ -415,6 +415,7 @@ function loadStageFull(stageId) {
   nombresSurs(db, 'climbs', climbs);
   nombresSurs(db, 'descents', descents);
   nombresSurs(db, 'km_analysis', kmAnalysis);
+  kmAnalysis = kmDepuisEchantillons(stage.id, samples, kmAnalysis);
   const fauxPlats = detectFauxPlats(kmAnalysis, samples);
   const edition = stage.edition_id
     ? db.prepare('SELECT * FROM editions WHERE id = ?').get(stage.edition_id)
@@ -458,7 +459,7 @@ function loadStageFull(stageId) {
   return {
     stage: {
       ...stage,
-      checks: stage.checks ? JSON.parse(stage.checks) : null,
+      checks: assainirChecks(stage.checks ? JSON.parse(stage.checks) : null),
       progress: stage.progress ? JSON.parse(stage.progress) : null,
       source: stage.source ? JSON.parse(stage.source) : null,
     },

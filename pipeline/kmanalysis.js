@@ -82,6 +82,21 @@ function analyzeByKm(samples) {
   return rows;
 }
 
+/**
+ * Lignes km par km d'une fiche, recalculées à la lecture depuis les
+ * échantillons stockés : les lignes en cache peuvent dater d'un calcul
+ * corrigé depuis (#1040). Une altitude manquante : les lignes stockées.
+ */
+function kmDepuisEchantillons(stageId, samples, stockees) {
+  const saines = stockees.every((r) => Number.isFinite(r.ele_end_m) && Number.isFinite(r.cum_ascent_m));
+  if (!saines || !samples.length || !samples.every((s) => Number.isFinite(s.ele_smooth_m))) return stockees;
+  return analyzeByKm(samples.map((s) => ({ dist: s.dist_m, eleRaw: s.ele_raw_m, eleSmooth: s.ele_smooth_m })))
+    .map((r) => ({
+      stage_id: stageId, km: r.km, ele_start_m: r.eleStart, ele_end_m: r.eleEnd, avg_gradient: r.avgGradient,
+      max_gradient_100m: r.maxGradient100, ascent_m: r.ascent, cum_ascent_m: r.cumAscent,
+    }));
+}
+
 const { MIN_AVG_GRADIENT } = require('./climbs');
 
 // Faux-plat : portion longue et régulière sous le seuil de détection des
@@ -186,6 +201,7 @@ function detectFauxPlats(kmRows, samples) {
 }
 
 module.exports = {
+  kmDepuisEchantillons,
   analyzeByKm, detectFauxPlats, FAUXPLAT_MIN_GRADIENT, FAUXPLAT_MIN_LENGTH_KM,
   bearingDeg, compassLabel, segmentBearing,
 };

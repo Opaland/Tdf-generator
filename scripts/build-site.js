@@ -178,6 +178,15 @@ const NOT_PUBLISHED = new Set([
   'editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js',
 ]);
 
+/** Édition publiée : sans les remarques de développement (#1041). */
+function sansJargon(e) {
+  if (!e.source) return e;
+  const texte = typeof e.source === 'string';
+  const src = texte ? JSON.parse(e.source) : e.source;
+  const s = { ...src, notes: require('../pipeline/notesPubliques').notesPubliques(src.notes) };
+  return { ...e, source: texte ? JSON.stringify(s) : s };
+}
+
 function main() {
   removeSync(DIST);
   fs.mkdirSync(DIST, { recursive: true });
@@ -275,10 +284,10 @@ function main() {
       .map((s) => ({ ...s, ...hintsOf(s.id) }))
       .map(stageWithoutHr)
       .map((s) => ({ ...s, checks: s.checks ? JSON.parse(s.checks) : null, progress: null, source: s.source ? JSON.parse(s.source) : null }));
-    writeJson(`data/edition-${e.id}.json`, { ...e, stages: full });
+    writeJson(`data/edition-${e.id}.json`, { ...sansJargon(e), stages: full });
     const ids = full.filter((s) => s.state === 'done').map((s) => s.id);
     writeJson(`data/mapdata-${e.id}.json`, {
-      edition: e,
+      edition: sansJargon(e),
       stages: ids.map((id) => stagePayload(exportOf(id), { maxSamples: 200, maxTrack: 500 })),
     });
     const file = `tour-${e.year || 'perso'}-${e.id}.html`;
