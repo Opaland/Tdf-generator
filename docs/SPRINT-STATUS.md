@@ -7059,10 +7059,10 @@ n'exécute pas ces scripts.
   vivent que dans le cache de GitHub Actions (audit d'architecture, A2) :
   les versionner, les publier en artefact de release, ou accepter de les
   régénérer. Réduit au 27/12 : les tracés par édition de l'Epic 49 sont
-  dans le dépôt (`pipeline/data/traces/`) ;
-- le périmètre local (éditeur, import de traces, Strava) n'a plus évolué
-  depuis que le site d'histoire porte le projet : le geler, l'extraire ou
-  le garder tel quel.
+  dans le dépôt (`pipeline/data/traces/`).
+
+**Tranché par Cédric le 28/12/2026** : le périmètre local (éditeur, import
+de traces, Strava) reste tel quel, ni gelé, ni extrait.
 
 ## Epic 51 — Retours de la revue des personas du 27/12/2026
 
