@@ -1,0 +1,3 @@
+/* Chargé seulement sans JavaScript (issue #1022) : rien ne viendrait
+ * remplacer « Chargement… ». */
+.charge-js { display: none; }
