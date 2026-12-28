@@ -7135,6 +7135,39 @@ relecture adverse avant fusion pour tout code.
   CI verte sur main, tag vX.Y.Z et version GitHub créés une seule fois, avec
   les 3 points ; version 2.1.0.
 
+## Epic 52 — Agentique, PWA et mise à jour (demande de Cédric du 28/12/2026)
+
+Audit : `docs/AUDIT_AGENTIQUE_PWA_28_12.md`.
+
+- [x] 52.1 « Interroger le Tour » (M, #1062). CA : boucle d'outils bornée dans la
+  passerelle (tours, budget, erreurs d'outil rendues au modèle) ; réponse
+  refusée si aucun outil n'a été lu ou si un nombre n'en vient pas ;
+  commande et route locale sous Garde ; tests avec le double, puis un appel
+  réel par workflow manuel.
+- [x] 52.2 PWA (S, #1063). CA : service worker enregistré sur le site publié ; page
+  « hors ligne » quand le réseau manque, rien mis en cache ;
+  `id` au manifeste ; bouton d'installation, indication sur iPhone ; vérifié
+  dans Chromium.
+- [x] 52.3 Nouvelle version signalée (S, #1063). CA : `version.json` change quand le
+  contenu publié change ; bandeau avec « Recharger » et « Plus tard », jamais
+  de rechargement automatique ; vérifié dans Chromium.
+- [x] 52.4 Skill `release` (XS, #1064). CA : la procédure de la règle 15 en un skill,
+  intégrations Gemini regénérées.
+
+Vérifié le 28/12/2026 : appel réel par le workflow manuel (question sur
+Bressuire, réponse identique aux données de l'outil, 0,04 $) ; dans Chromium
+(375 px), sur le serveur local et le site construit : service worker actif,
+aucune erreur d'installabilité, page « hors ligne », bandeau puis
+rechargement, bouton d'installation (événement simulé). Non vérifié : une
+vraie installation sur téléphone.
+
+Relecture adverse du 28/12/2026 : cinq trouvailles, toutes corrigées avec un
+test (ordre garde/appel redevenu contrôlé, années de la liste des éditions et
+de la question exclues, résultat tronqué, iPad, exception `invite.prompt`
+resserrée). Reste connu : le vérificateur contrôle la présence des nombres,
+pas leur association ; fermer la page n'interrompt pas la boucle, bornée par
+son plafond.
+
 ## Ménage des branches (demande de Cédric du 28/12/2026)
 
 - [ ] #1058 (S, suppression des branches refusée, HTTP 403) — CA : les 184 lectures de profils des 29 branches `lectures/`

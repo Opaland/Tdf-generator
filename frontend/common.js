@@ -806,8 +806,103 @@ const EF = {
    * classique, jamais bloquante.
    */
   registerServiceWorker() {
-    if (window.EF_STATIC) return; // GitHub Pages : pas de /sw.js servi par ce dépôt
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    // Site publié : servi sous un sous-chemin, d'où l'adresse relative (les
+    // pages à scripts sont toutes à la racine).
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register(window.EF_STATIC ? 'sw.js' : '/sw.js').catch(() => {});
+  },
+
+  /** Ce que le pied de page dit de l'installation (story 52.2) : rien dans
+   * l'application déjà installée ; sur iPhone et iPad, qui n'ont pas
+   * d'invite, le geste à faire ; ailleurs un bouton si le navigateur propose. */
+  installationHtml(win, invite) {
+    if (win.navigator.standalone || (win.matchMedia && win.matchMedia('(display-mode: standalone)').matches)) return '';
+    if (invite) return ' · <button type="button" class="version-btn installer-btn">Installer l’application</button>';
+    const ua = win.navigator.userAgent || '';
+    // Depuis iPadOS 13, Safari s'annonce « Macintosh » : un Mac tactile est un iPad.
+    return /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && win.navigator.maxTouchPoints > 1)
+      ? ' · Sur iPhone et iPad : bouton Partager, puis « Sur l’écran d’accueil »' : '';
+  },
+
+  /** Invite d'installation retenue : le navigateur l'annonce souvent avant que
+   * le pied de page existe. */
+  invite: null,
+  poserInstallation(footer) {
+    const ancien = footer.querySelector('.installation');
+    if (ancien) ancien.remove();
+    const span = document.createElement('span');
+    span.className = 'installation';
+    span.innerHTML = EF.installationHtml(window, EF.invite);
+    footer.appendChild(span);
+    const b = span.querySelector('.installer-btn');
+    if (b) b.addEventListener('click', async () => {
+      const invite = EF.invite;
+      EF.invite = null;
+      span.remove();
+      try { await invite.prompt(); } catch { /* refusée par le navigateur */ }
+    });
+  },
+
+  VERSION_PERIODE_MS: 30 * 60 * 1000,
+
+  /** Suivi de l'empreinte publiée (story 52.3) : la première lecture fait
+   * référence, chaque empreinte nouvelle est signalée une fois. Un échec de
+   * lecture ne dit rien. */
+  suiviVersion({ lire, signaler }) {
+    let reference = null;
+    let signalee = null;
+    return {
+      async verifier() {
+        let v;
+        try { v = await lire(); } catch { return; }
+        if (!v || typeof v.build !== 'string') return;
+        if (!reference) { reference = v; return; }
+        if (v.build === reference.build || v.build === signalee) return;
+        signalee = v.build;
+        await signaler(reference, v);
+      },
+    };
+  },
+
+  /** Bandeau de mise à jour : les 3 points du numéro s'il a changé. */
+  majHtml(avant, apres, notes, isStatic) {
+    const resume = avant.version !== apres.version ? EF.resumeVersionHtml(notes, apres.version) : '';
+    return `<p><b>${isStatic ? 'Le site a été mis à jour.' : 'L’application a été mise à jour.'}</b></p>${resume}` +
+      '<p class="actions"><button type="button" class="maj-recharger">Recharger</button> ' +
+      '<button type="button" class="secondary maj-plus-tard">Plus tard</button></p>';
+  },
+
+  /** Jamais de rechargement sans un geste : une saisie en cours serait
+   * perdue. */
+  async afficherMaj(avant, apres) {
+    let notes = [];
+    try { notes = await (await fetch('release-notes.json', { cache: 'no-store' })).json(); } catch { /* sans les 3 points */ }
+    const ancien = document.querySelector('.maj-banner');
+    if (ancien) ancien.remove();
+    const box = document.createElement('section');
+    box.className = 'maj-banner';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Mise à jour disponible');
+    box.innerHTML = `<div role="status">${EF.majHtml(avant, apres, notes, !!window.EF_STATIC)}</div>`;
+    box.querySelector('.maj-recharger').addEventListener('click', () => location.reload());
+    box.querySelector('.maj-plus-tard').addEventListener('click', () => box.remove());
+    document.body.appendChild(box);
+  },
+
+  /** Relit version.json à l'ouverture, au retour sur la page, au retour du
+   * réseau et toutes les 30 minutes. */
+  surveillerVersion() {
+    const suivi = EF.suiviVersion({
+      lire: async () => {
+        const res = await fetch('version.json', { cache: 'no-store' });
+        return res.ok ? res.json() : null;
+      },
+      signaler: EF.afficherMaj,
+    });
+    const verifier = () => { if (document.visibilityState !== 'hidden') suivi.verifier(); };
+    document.addEventListener('visibilitychange', verifier);
+    window.addEventListener('online', verifier);
+    setInterval(verifier, EF.VERSION_PERIODE_MS);
+    suivi.verifier();
   },
 
   /** Recherche unique (issue #778) : le script et son index ne sont
@@ -940,6 +1035,9 @@ const EF = {
       // version locale est présentée une seule fois, en bas de l'accueil.
       footer.innerHTML = EF.footerHtml(st, !!window.EF_STATIC);
       EF.brancherVersion(footer, st.version);
+      EF.poserInstallation(footer);
+      window.addEventListener('beforeinstallprompt', () => EF.poserInstallation(footer));
+      EF.surveillerVersion();
       if (st.offline) { document.getElementById('offline-badge').style.display = 'inline-block'; EF.fitNav(header); }
       EF.status = st;
       EF.checkReleaseNotes(header, st.version);
@@ -1076,4 +1174,11 @@ const EF = {
 // document/window en dehors des méthodes elles-mêmes (appelées à la
 // demande, jamais au chargement du module) : sûr à charger tel quel côté
 // navigateur comme côté Node.
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    EF.invite = e;
+  });
+}
+
 if (typeof module !== 'undefined' && module.exports) module.exports = EF;

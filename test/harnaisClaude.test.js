@@ -44,7 +44,7 @@ const INTERDITS = [
 ];
 // Fichiers autorisés à charger la passerelle (consommateurs revus) ; un
 // nouveau consommateur s'ajoute ici, en connaissance de cause, dans sa PR.
-const CONSOMMATEURS = new Set(['pipeline/recits.js', 'scripts/generate-recits.js', 'scripts/agent-curate-stage.js', 'scripts/lire-profil.js']);
+const CONSOMMATEURS = new Set(['pipeline/recits.js', 'scripts/generate-recits.js', 'scripts/agent-curate-stage.js', 'scripts/lire-profil.js', 'scripts/demander.js']);
 // Les tests du harnais eux-mêmes, qui citent les motifs pour les contrôler.
 const SOI = new Set(['test/harnaisClaude.test.js', 'test/helpers/fauxClaude.js', 'test/workflowRecits.test.js', 'test/workflowAgentCuration.test.js', 'test/workflowLectureProfil.test.js']);
 const estJs = (f) => /\.(c|m)?js$/.test(f);
@@ -104,10 +104,12 @@ test('rien côté navigateur ne touche la clé ni l\'API', () => {
 test('toute route serveur qui peut faire rédiger Claude passe par la garde anti-abus', () => {
   for (const f of CODE.filter((x) => x.startsWith('backend/'))) {
     const src = sansCommentaires(lire(f));
-    if (!chargePasserelle(src) && !/\b(writeNarrative|rediger|clientReel)\s*\(/.test(src)) continue;
+    if (!chargePasserelle(src) && !/\b(writeNarrative|rediger|agir|clientReel)\s*\(/.test(src)) continue;
     assert.match(src, /new\s+(claude\.)?Garde\s*\(/, `${f} : construire une Garde`);
     const iAutorise = src.search(/\.autoriser\s*\(/);
-    const iAppel = src.search(/\b(writeNarrative|rediger)\s*\(/);
+    // L'appel direct, ou la fonction prise en référence pour être appelée.
+    const iAppel = src.search(/\b(writeNarrative|rediger|agir)\s*\(|\bclaude\.(writeNarrative|rediger|agir)\b/);
+    if (chargePasserelle(src)) assert.ok(iAppel >= 0 || !/\bclient\(\)/.test(src), `${f} : appel introuvable, l'ordre n'est pas contrôlé`);
     assert.ok(iAutorise >= 0 && (iAppel < 0 || iAutorise < iAppel), `${f} : garde.autoriser() avant toute demande`);
     assert.match(src, /\.debiter\s*\(/, `${f} : debiter() la dépense réelle`);
   }

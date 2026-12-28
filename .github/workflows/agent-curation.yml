@@ -1,6 +1,7 @@
 name: Agent de curation (lancement manuel)
 
-# Issue #676 : fait tourner scripts/agent-curate-stage.js avec la clé du
+# Issue #676 : fait tourner scripts/agent-curate-stage.js, ou « Interroger le
+# Tour » (scripts/demander.js, story 52.1) si une question est saisie, avec la clé du
 # dépôt, que seul ce workflow voit (et recits.yml). Lancement à la main
 # uniquement, depuis l'onglet Actions : l'appel réel est payant.
 #
@@ -16,12 +17,16 @@ name: Agent de curation (lancement manuel)
 on:
   workflow_dispatch:
     inputs:
+      question:
+        description: 'Question à « Interroger le Tour » (500 caractères au plus) ; vide : curation d’une étape'
+        required: false
+        default: ''
       annee:
-        description: 'Année de l’édition (ex. 1992)'
-        required: true
+        description: 'Curation : année de l’édition (ex. 1992)'
+        required: false
       etape:
-        description: 'Numéro de l’étape (ex. 13 ou 1a)'
-        required: true
+        description: 'Curation : numéro de l’étape (ex. 13 ou 1a)'
+        required: false
       plafond:
         description: 'Dépense maximale, en dollars (plus de 0, 5 au plus)'
         required: true
@@ -49,6 +54,7 @@ jobs:
     permissions:
       contents: read
     env:
+      QUESTION: ${{ inputs.question }}
       ANNEE: ${{ inputs.annee }}
       ETAPE: ${{ inputs.etape }}
       PLAFOND: ${{ inputs.plafond }}
@@ -65,32 +71,46 @@ jobs:
       - name: Valider les entrées
         run: |
           # [[ =~ ]] porte sur la chaîne entière.
-          if ! [[ "$ANNEE" =~ ^(19|20)[0-9]{2}$ ]]; then
-            echo "::error::année invalide (quatre chiffres)"; exit 1
-          fi
-          if ! [[ "$ETAPE" =~ ^[0-9]{1,2}[a-z]?$ ]]; then
-            echo "::error::étape invalide (ex. 13 ou 1a)"; exit 1
+          if [ -z "${QUESTION:-}" ]; then
+            if ! [[ "$ANNEE" =~ ^(19|20)[0-9]{2}$ ]]; then
+              echo "::error::année invalide (quatre chiffres)"; exit 1
+            fi
+            if ! [[ "$ETAPE" =~ ^[0-9]{1,2}[a-z]?$ ]]; then
+              echo "::error::étape invalide (ex. 13 ou 1a)"; exit 1
+            fi
+          elif [ "${#QUESTION}" -gt 500 ]; then
+            echo "::error::question trop longue (500 caractères au plus)"; exit 1
           fi
           if ! [[ "$PLAFOND" =~ ^[0-9](\.[0-9]{1,2})?$ ]] || [ "$(echo "$PLAFOND" | awk '{print ($1 > 0 && $1 <= 5)}')" != 1 ]; then
             echo "::error::plafond invalide (dollars, de plus de 0 à 5)"; exit 1
           fi
       - name: Essai à blanc
         if: ${{ inputs.essai_a_blanc }}
-        run: node scripts/agent-curate-stage.js --year "$ANNEE" --stage "$ETAPE" --plafond "$PLAFOND" --dry-run 2>&1 | tee journal.txt
+        run: |
+          if [ -n "${QUESTION:-}" ]; then
+            node scripts/demander.js "$QUESTION" --plafond "$PLAFOND" --dry-run 2>&1 | tee journal.txt
+          else
+            node scripts/agent-curate-stage.js --year "$ANNEE" --stage "$ETAPE" --plafond "$PLAFOND" --dry-run 2>&1 | tee journal.txt
+          fi
       - name: Lancement réel (payant)
         if: ${{ !inputs.essai_a_blanc }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Accord explicite d'appel payant, exigé par pipeline/claude.js.
           ETAPEFORGE_CLAUDE_REEL: '1'
-        run: node scripts/agent-curate-stage.js --year "$ANNEE" --stage "$ETAPE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
+        run: |
+          if [ -n "${QUESTION:-}" ]; then
+            node scripts/demander.js "$QUESTION" --plafond "$PLAFOND" 2>&1 | tee journal.txt
+          else
+            node scripts/agent-curate-stage.js --year "$ANNEE" --stage "$ETAPE" --plafond "$PLAFOND" 2>&1 | tee journal.txt
+          fi
       - name: Résumé
         if: ${{ always() }}
         run: |
           {
-            echo '## Agent de curation'
+            echo '## Agent'
             echo
-            echo 'Proposition rejouée par le pipeline réel, à vérifier et sourcer avant toute PR de curation.'
+            echo 'Curation : proposition rejouée par le pipeline réel, à vérifier et sourcer. Question : réponse tirée des itinéraires transcrits.'
             echo
             echo '```'
             # Sortie du modèle : une clôture de bloc ne doit pas en sortir.
