@@ -7093,15 +7093,14 @@ n'exécute pas ces scripts.
   l'écran à 375 px, sur la fiche du col et la page à lire ; les deux
   boutons de la page 404 ne se touchent plus.
 
-**À trancher par Cédric** (rien n'est fait sans réponse) :
-- les fiches d'étape publiées (`data/stage-N.json`, tracé et relief) ne
-  vivent que dans le cache de GitHub Actions (audit d'architecture, A2) :
-  les versionner, les publier en artefact de release, ou accepter de les
-  régénérer. Réduit au 27/12 : les tracés par édition de l'Epic 49 sont
-  dans le dépôt (`pipeline/data/traces/`).
-
-**Tranché par Cédric le 28/12/2026** : le périmètre local (éditeur, import
-de traces, Strava) reste tel quel, ni gelé, ni extrait.
+**Tranché par Cédric le 28/12/2026** :
+- le périmètre local (éditeur, import de traces, Strava) reste tel quel, ni
+  gelé, ni extrait ;
+- les fiches d'étape publiées (`data/stage-N.json`, tracé et relief) restent
+  dans le seul cache de GitHub Actions (audit d'architecture, A2) : s'il se
+  perd, on accepte de les régénérer (plusieurs heures). Ni versionnées, ni
+  publiées en artefact. Les tracés par édition de l'Epic 49 sont, eux, dans
+  le dépôt (`pipeline/data/traces/`).
 
 ## Epic 51 — Retours de la revue des personas du 27/12/2026
 
