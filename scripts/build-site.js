@@ -9,6 +9,24 @@
 
 const fs = require('fs');
 const path = require('path');
+// La correction des tunnels vaut pour le site construit, pas pour la base :
+// lancé en script, le build travaille sur une copie, sans verrou sur
+// l'originale (le serveur local peut tourner). Avant tout chargement de
+// backend/db, qui fige son chemin au premier require.
+if (require.main === module) {
+  const os = require('os');
+  const source = process.env.ETAPEFORGE_DB
+    || path.join(process.env.ETAPEFORGE_DATA_DIR || path.join(__dirname, '..', 'data'), 'etapeforge.sqlite');
+  if (fs.existsSync(source)) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-build-'));
+    process.on('exit', () => require('../pipeline/fsPortable').removeSync(tmp));
+    const Database = require('better-sqlite3');
+    const base = new Database(source, { readonly: true });
+    base.prepare('VACUUM INTO ?').run(path.join(tmp, 'etapeforge.sqlite'));
+    base.close();
+    process.env.ETAPEFORGE_DB = path.join(tmp, 'etapeforge.sqlite');
+  }
+}
 const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
@@ -624,13 +642,7 @@ function main() {
   console.log(`✔ dist/ : app statique (${stages.length} étapes, ${editions.length} tours, ${climbs.length} côtes, ${captures.length} captures)`);
 }
 
-// La correction des tunnels vaut pour le site construit, pas pour la base :
-// tout ce qu'elle écrit est annulé à la fin.
-if (require.main === module) {
-  const db = getDb();
-  db.exec('BEGIN');
-  try { main(); } finally { db.exec('ROLLBACK'); }
-}
+if (require.main === module) main();
 
 module.exports = { accrocheAccueil, friseAccueil };
 
