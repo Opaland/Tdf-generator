@@ -757,6 +757,8 @@ function etat(type, cle, doc = lireDoc(type)) {
   const facts = T.faits(cle);
   if (!facts) return 'sans_faits';
   if (!n || typeof n.text !== 'string') return 'absent';
+  // Récit d'étape d'avant le vainqueur (#688) : encore à jour.
+  if (type === 'etape') return recits.narrativeState(...cle.split('/'), doc);
   return recits.factsHash(facts) === n.facts_hash ? 'a_jour' : 'perime';
 }
 

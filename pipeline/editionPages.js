@@ -631,6 +631,6 @@ function colsCompute(editions, alias) {
 
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
-  stageOrder, readEditions, editionPage, vainqueurEtape, victoireRetiree, editionIndex, passagesIndex, distKm, MERGE_KM,
+  stageOrder, readEditions, editionPage, etapeWikipedia, vainqueurEtape, victoireRetiree, editionIndex, passagesIndex, distKm, MERGE_KM,
   colsIndex, colIds, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM, ARRIVEE_KM, ALIAS_FILE,
 };

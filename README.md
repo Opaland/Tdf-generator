@@ -248,7 +248,8 @@ node scripts/reprendre-mal-placees.js --lister   # étapes dont le tracé part o
 
 Une étape historique curée peut porter un court récit, rédigé par Claude à
 partir des seuls **faits** de son profil (villes, km, cols et côtes avec
-altitude et catégorie imprimées, date) : `pipeline/recits.js`. Les km mesurés
+altitude et catégorie imprimées, date, vainqueur d'après Wikipédia) :
+`pipeline/recits.js`. Les km mesurés
 à l'échelle, mal lus, et les altitudes peu lisibles n'entrent pas dans les
 faits. Contrôle automatique du texte : chaque nombre en chiffres doit être un
 fait de même nature (km, altitude, catégorie, ou année / jour / numéro
@@ -260,7 +261,8 @@ majuscule n'est pas détecté. Un texte qui échoue est redemandé une fois, pui
 dans `pipeline/data/stage_narratives.json` avec le modèle, les jetons, le
 coût et l'empreinte des faits, et la fiche d'étape les affiche (marqués
 « rédigé par Claude »). Un récit dont les faits ont changé n'est plus
-affiché.
+affiché ; un récit écrit avant l'ajout du vainqueur (#688) le reste, et il
+est réécrit quand son année ou son étape est relancée.
 
 Pour les récits du site, le serveur n'appelle jamais l'API : la génération est un script, payant,
 lancé à la main avec la clé du propriétaire (le SDK `@anthropic-ai/sdk` est

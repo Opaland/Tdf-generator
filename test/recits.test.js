@@ -26,7 +26,8 @@ const reply = (text, extra = {}) => ({
 });
 
 const GOOD_14 = "Le 14 juillet 1978, le contre-la-montre part de Besse-et-Saint-Anastaise.\n\n"
-  + 'Après Murol et La Garandie, il monte au Puy de Dôme, à 1 415 m, col de 1re catégorie, au bout de 52,5 km.';
+  + 'Après Murol et La Garandie, il monte au Puy de Dôme, à 1 415 m, col de 1re catégorie, au bout de 52,5 km. '
+  + 'Joop Zoetemelk remporte l\'étape.';
 
 test('stageFacts : faits structurés de 1978/14, sans les notes de curation', () => {
   const f = recits.stageFacts(1978, '14');
@@ -176,14 +177,18 @@ test('script : récit vérifié stocké avec son empreinte ; écarté sinon ; --
 
 test('fichier des récits du dépôt : tout récit affiché passe la vérification contre ses faits actuels', () => {
   const doc = recits.readNarratives();
+  let verifies = 0;
   for (const [year, stages] of Object.entries(doc.narratives)) {
     for (const [key, n] of Object.entries(stages)) {
-      const facts = recits.stageFacts(year, key);
-      if (!facts || recits.factsHash(facts) !== n.facts_hash) continue; // périmé : non affiché
+      const facts = recits.factsDuRecit(year, key, n.facts_hash);
+      if (!facts) continue; // périmé : non affiché
+      verifies++;
       const v = recits.verifyNarrative(n.text, facts);
       assert.ok(v.ok, `${year}/${key} : ${[...v.nombres, ...v.noms].join(', ')}`);
     }
   }
+  // Sans ce compte, un changement des faits ferait passer le test à vide.
+  assert.ok(verifies > 1000, `${verifies} récits vérifiés seulement`);
 });
 
 test('fiche d\'étape : le récit est inséré en texte seul, jamais par innerHTML', () => {
@@ -320,10 +325,12 @@ test('estimation : chaque constante de calibration correspond aux récits mesur�
   // une seule demande) fait échouer le test (relecture adverse).
   const doc = recits.readNarratives();
   const C = CALIBRATION;
-  const caracteres = (facts) => recits.SYSTEM.length + JSON.stringify(facts, null, 1).length;
+  // Chaque récit est mesuré avec la demande qui l'a produit : avant le
+  // vainqueur (#688), faits sans lui et consigne de 1 155 caractères.
+  const caracteres = (facts) => (facts.vainqueur ? recits.SYSTEM.length : 1155) + JSON.stringify(facts, null, 1).length;
   const unique = []; const seconde = []; let demandes = 0; let sortie = 0; let n = 0; let reel = 0; let attendu = 0;
   for (const [key, s] of Object.entries(doc.narratives['1978'] || {})) {
-    const facts = recits.stageFacts(1978, key);
+    const facts = recits.factsDuRecit(1978, key, s.facts_hash);
     // Les récits rédigés par lot (moitié prix) ne servent pas à calibrer
     // l'estimation au tarif plein.
     if (!facts || !s.usage || !(s.cost_usd > 0) || s.lot) continue;
@@ -360,7 +367,7 @@ test('script : motifs de rejet journalisés, récit retenu ou écarté (#673)', 
   const file = path.join(os.tmpdir(), `recits-rejets-${process.pid}.json`);
   try {
     const logs = [];
-    const client = fakeClient([reply(`${GOOD_14} Bernard Hinault.`), reply(GOOD_14), reply('Bernard Hinault.'), reply('Eddy Merckx.')]);
+    const client = fakeClient([reply(`${GOOD_14} Bernard Hinault.`), reply(GOOD_14), reply('Paul Wellens bat Bernard Hinault.'), reply('Paul Wellens bat Eddy Merckx.')]);
     await main(['1978/14', '1978/13'], { file, client, log: (l) => logs.push(l) });
     assert.ok(logs.some((l) => /^1978\/14 : récit vérifié .*rejets : \[Bernard, Hinault\]/.test(l)), logs.join(' | '));
     assert.ok(logs.some((l) => /^1978\/13 : écarté .*rejets : \[Bernard, Hinault\] puis \[Eddy, Merckx\]/.test(l)), logs.join(' | '));
@@ -514,4 +521,72 @@ test('story 50.2 : currentNarrative ne relit pas le fichier des récits à chaqu
     fsr.readFileSync = vrai;
   }
   assert.strictEqual(lectures, 0, 'le fichier ne change pas : aucune relecture');
+});
+
+// Issue #688 : le vainqueur dans les faits des récits.
+test('stageFacts : le vainqueur d\'un seul coureur « Nom (PAYS) », avec sa source (#688)', () => {
+  const f = recits.stageFacts(1978, '2');
+  assert.strictEqual(f.vainqueur, 'Jacques Esclassan');
+  assert.strictEqual(f.source_vainqueur, 'https://en.wikipedia.org/wiki/1978_Tour_de_France');
+  assert.strictEqual(recits.stageFacts(1978, '1a').vainqueur, 'Jan Raas');
+  assert.strictEqual(recits.stageFacts(1978, '1b').vainqueur, 'Walter Planckaert');
+});
+
+test('stageFacts : ni équipe, ni « no winner », ni victoire retirée (#688)', () => {
+  const ep = require('../pipeline/editionPages');
+  const vus = { equipe: 0, rien: 0, retiree: 0 };
+  for (const year of Object.keys(recits.sources().itineraries)) {
+    for (const key of recits.curatedKeys(year)) {
+      const facts = recits.stageFacts(year, key);
+      if (!facts) continue;
+      const v = ep.etapeWikipedia(year, key).vainqueur;
+      const cas = !v ? 'rien' : v.equipe ? 'equipe' : v.retiree ? 'retiree' : null;
+      if (!cas) continue;
+      vus[cas]++;
+      assert.ok(!('vainqueur' in facts) && !('source_vainqueur' in facts), `${year}/${key} (${cas}) : ${facts.vainqueur}`);
+    }
+  }
+  for (const [cas, n] of Object.entries(vus)) assert.ok(n > 0, `aucun cas « ${cas} » éprouvé`);
+});
+
+test('récit : la vérification exige le vainqueur des faits et refuse tout autre coureur (#688)', () => {
+  const facts = recits.stageFacts(1978, '14');
+  const { verifier } = recits.narrativeRequest(facts);
+  assert.deepStrictEqual(verifier(GOOD_14), { ok: true, ecarts: [] });
+  const autre = verifier(GOOD_14.replace('Joop Zoetemelk', 'Bernard Hinault'));
+  assert.strictEqual(autre.ok, false);
+  assert.ok(autre.ecarts.includes('Bernard') && autre.ecarts.includes('Hinault'), autre.ecarts.join(' | '));
+  const sans = verifier(GOOD_14.replace(' Joop Zoetemelk remporte l\'étape.', ''));
+  assert.deepStrictEqual(sans, { ok: false, ecarts: ['vainqueur non cité : Joop Zoetemelk'] });
+  assert.match(recits.SYSTEM, /champ vainqueur/);
+  assert.doesNotMatch(recits.SYSTEM, /Ne cite ni vainqueur/);
+});
+
+test('récit écrit avant le vainqueur : affiché, réécrit s\'il est visé, pas par --perimes (#688)', async () => {
+  const file = path.join(os.tmpdir(), `recits-ancien-${process.pid}.json`);
+  const { vainqueur, source_vainqueur, ...avant } = recits.stageFacts(1978, '14');
+  assert.ok(vainqueur && source_vainqueur);
+  const ancien = { text: 'Ancien récit.', model: 'm', generated_at: 't', facts_hash: recits.factsHash(avant) };
+  try {
+    fs.writeFileSync(file, JSON.stringify({ narratives: { 1978: { 14: ancien } } }));
+    const doc = recits.readNarratives(file);
+    assert.strictEqual(recits.currentNarrative(1978, '14', doc).text, 'Ancien récit.');
+    assert.strictEqual(recits.narrativeState(1978, '14', doc), 'a_jour');
+    assert.strictEqual(require('../pipeline/textes').etat('etape', '1978/14', doc), 'a_jour');
+    const aucun = fakeClient([]);
+    assert.strictEqual((await main(['--perimes'], { file, client: aucun, log: () => {} })).done, 0);
+    const logs = [];
+    const client = fakeClient([reply(GOOD_14)]);
+    assert.strictEqual((await main(['1978/14'], { file, client, log: (l) => logs.push(l) })).done, 1);
+    assert.ok(logs.includes('1 récit(s) sans le vainqueur parmi les cibles : réécrit(s).'), logs.join(' | '));
+    const n = JSON.parse(fs.readFileSync(file, 'utf8')).narratives['1978']['14'];
+    assert.strictEqual(n.text, GOOD_14);
+    // Réécrit : à jour, plus redemandé.
+    assert.strictEqual((await main(['1978/14'], { file, client: aucun, log: () => {} })).done, 0);
+    // Le vainqueur cité n'est plus celui des faits : périmé.
+    const autre = { ...recits.stageFacts(1978, '14'), vainqueur: 'Autre Coureur' };
+    assert.strictEqual(recits.factsDuRecit(1978, '14', recits.factsHash(autre)), null);
+  } finally {
+    fs.rmSync(file, { force: true });
+  }
 });
