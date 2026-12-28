@@ -817,7 +817,9 @@ const EF = {
   installationHtml(win, invite) {
     if (win.navigator.standalone || (win.matchMedia && win.matchMedia('(display-mode: standalone)').matches)) return '';
     if (invite) return ' · <button type="button" class="version-btn installer-btn">Installer l’application</button>';
-    return /iphone|ipad|ipod/i.test(win.navigator.userAgent || '')
+    const ua = win.navigator.userAgent || '';
+    // Depuis iPadOS 13, Safari s'annonce « Macintosh » : un Mac tactile est un iPad.
+    return /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && win.navigator.maxTouchPoints > 1)
       ? ' · Sur iPhone et iPad : bouton Partager, puis « Sur l’écran d’accueil »' : '';
   },
 

@@ -327,8 +327,10 @@ d'autres protections :
 Une question en français, et un agent cherche la réponse dans les itinéraires
 transcrits avec les quatre outils du serveur MCP ci-dessous. La réponse n'est
 rendue que si au moins un outil a été lu et si ses nombres (années, km,
-altitudes) viennent de ces lectures ou de la question ; les comptes jusqu'à 20
-sont admis, et les noms de lieux ne sont pas contrôlés.
+altitudes) viennent de ces lectures ou de la question (une année, des lectures
+seulement) ; les comptes jusqu'à 20 sont admis. C'est un contrôle de présence :
+les noms de lieux, l'association d'un nombre à une étape et les nombres écrits
+en lettres ne sont pas contrôlés.
 
 ```bash
 npm run demander -- "Quand le Tour est-il passé par Bressuire ?" --dry-run

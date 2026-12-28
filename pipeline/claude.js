@@ -257,9 +257,13 @@ async function agir(client, { params, messages, outils, verifier, relance, cout 
             retours.push({ type: 'tool_result', tool_use_id: bloc.id, content: r.erreur, is_error: true });
             continue;
           }
-          resultats.push(r.resultat);
-          const json = JSON.stringify(r.resultat);
-          retours.push({ type: 'tool_result', tool_use_id: bloc.id, content: json.length > RESULTAT_MAX ? `${json.slice(0, RESULTAT_MAX)}… (résultat tronqué : préciser la recherche)` : json });
+          let json = JSON.stringify(r.resultat);
+          // Coupé : le vérificateur ne reçoit, comme le modèle, que le début
+          // (sans le nombre que la coupure aurait entamé).
+          const coupe = json.length > RESULTAT_MAX;
+          if (coupe) json = json.slice(0, RESULTAT_MAX).replace(/[\d.]+$/, '');
+          resultats.push(coupe ? json : r.resultat);
+          retours.push({ type: 'tool_result', tool_use_id: bloc.id, content: coupe ? `${json}… (résultat tronqué : préciser la recherche)` : json });
         }
         fil.push({ role: 'user', content: retours });
         continue;

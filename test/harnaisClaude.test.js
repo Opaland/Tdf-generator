@@ -107,7 +107,9 @@ test('toute route serveur qui peut faire rédiger Claude passe par la garde anti
     if (!chargePasserelle(src) && !/\b(writeNarrative|rediger|agir|clientReel)\s*\(/.test(src)) continue;
     assert.match(src, /new\s+(claude\.)?Garde\s*\(/, `${f} : construire une Garde`);
     const iAutorise = src.search(/\.autoriser\s*\(/);
-    const iAppel = src.search(/\b(writeNarrative|rediger|agir)\s*\(/);
+    // L'appel direct, ou la fonction prise en référence pour être appelée.
+    const iAppel = src.search(/\b(writeNarrative|rediger|agir)\s*\(|\bclaude\.(writeNarrative|rediger|agir)\b/);
+    if (chargePasserelle(src)) assert.ok(iAppel >= 0 || !/\bclient\(\)/.test(src), `${f} : appel introuvable, l'ordre n'est pas contrôlé`);
     assert.ok(iAutorise >= 0 && (iAppel < 0 || iAutorise < iAppel), `${f} : garde.autoriser() avant toute demande`);
     assert.match(src, /\.debiter\s*\(/, `${f} : debiter() la dépense réelle`);
   }

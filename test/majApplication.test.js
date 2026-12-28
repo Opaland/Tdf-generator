@@ -95,3 +95,11 @@ test('serveur : /version.json sans cache', async (t) => {
   assert.strictEqual(cache, 'no-store');
   assert.deepStrictEqual(corps, versionPubliee(path.join(__dirname, '..', 'frontend')));
 });
+
+test('iPad qui s’annonce « Macintosh » : l’indication s’affiche ; un Mac n’en a pas', () => {
+  const EF = require('../frontend/common.js');
+  const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/18.0 Safari/605.1.15';
+  const win = (points) => ({ navigator: { userAgent: ua, maxTouchPoints: points }, matchMedia: () => ({ matches: false }) });
+  assert.match(EF.installationHtml(win(5), null), /Sur l’écran d’accueil/);
+  assert.strictEqual(EF.installationHtml(win(0), null), '');
+});

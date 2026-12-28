@@ -27,13 +27,22 @@ function nombres(texte) {
     .map((n) => n.replace(',', '.'));
 }
 
+/** Une année écrite dans la question (« 2000 m » est une altitude). */
+const ANNEE = /\b(?:19|20)\d{2}\b(?!\s*(?:m|km|mètres)(?![a-z]))/g;
+/** La liste des éditions transcrites accompagne chaque recherche : elle ne
+ * prouve aucun passage, ses années ne comptent pas. */
+const LISTE_EDITIONS = /"editions_transcrites":\[[\d,\s]*\]?/g;
+
 /** Vérificateur d'une réponse : au moins un outil lu, et chaque nombre lu
- * (tel quel ou arrondi), repris de la question, ou petit compte entier. */
+ * (tel quel ou arrondi), repris de la question (hors années), ou petit compte
+ * entier. Il contrôle la présence d'un nombre, pas ce à quoi la réponse
+ * l'attache, ni les nombres écrits en lettres. */
 function verificateur(question) {
   return (texte, resultats) => {
     if (!resultats.length) return { ok: false, ecarts: ['aucun outil consulté'] };
-    const lus = nombres(`${question} ${JSON.stringify(resultats)}`);
-    const connus = new Set(lus.map(Number));
+    const donnees = resultats.map((r) => (typeof r === 'string' ? r : JSON.stringify(r))).join(' ');
+    const lus = nombres(donnees.replace(LISTE_EDITIONS, ''));
+    const connus = new Set([...lus.map(Number), ...nombres(String(question).replace(ANNEE, '')).map(Number)]);
     const admis = (n) => {
       const v = Number(n);
       if (connus.has(v) || (Number.isInteger(v) && v <= COMPTE_MAX)) return true;

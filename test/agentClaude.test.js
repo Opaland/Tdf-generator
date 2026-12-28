@@ -73,3 +73,21 @@ test('budget vérifié avant chaque demande, refus du modèle levé', async () =
 test('sans vérificateur, rien ne part', async () => {
   await assert.rejects(claude.agir(fauxClient([]), { ...base, verifier: undefined }), (e) => e.code === 'HARNAIS');
 });
+
+test('résultat tronqué : le vérificateur ne voit que ce que le modèle a reçu', async () => {
+  const claude = require('../pipeline/claude');
+  const { fauxClient, reponse } = require('./helpers/fauxClaude');
+  const outils = [{ name: 'gros', description: 'd', inputSchema: { type: 'object' }, run: () => ({ debut: 111, remplissage: 'x'.repeat(50000), fin: 2645 }) }];
+  const client = fauxClient([
+    { stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 't', name: 'gros', input: {} }], usage: { input_tokens: 1, output_tokens: 1 } },
+    reponse('ok'),
+  ]);
+  let vus;
+  await claude.agir(client, {
+    params: { max_tokens: 10 }, messages: [{ role: 'user', content: 'q' }], outils,
+    verifier: (texte, resultats) => { vus = JSON.stringify(resultats); return { ok: true }; },
+    relance: () => '', cout: () => 0,
+  });
+  assert.match(vus, /111/);
+  assert.doesNotMatch(vus, /2645/);
+});

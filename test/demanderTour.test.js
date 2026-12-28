@@ -21,8 +21,17 @@ test('nombre absent des résultats : refusé et nommé', () => {
 });
 
 test('un nombre de la question peut être repris, et les petits comptes passent', () => {
-  const v = d.verificateur('Et en 1951 ?');
-  assert.strictEqual(v('Rien en 1951 parmi les 2 passages lus.', lus).ok, true);
+  const v = d.verificateur('Un col à plus de 2000 m ?');
+  assert.strictEqual(v('Au-dessus de 2000 m : aucun des 2 passages lus.', lus).ok, true);
+});
+
+test('une année ne vient que des passages lus : ni de la question, ni de la liste des éditions', () => {
+  const resultats = [{ passages: [{ edition: 1978 }], editions_transcrites: [1951, 1978] }];
+  assert.strictEqual(d.verificateur('Bressuire ?')('Passé en 1951.', resultats).ok, false);
+  assert.strictEqual(d.verificateur('Bressuire en 1911 ?')('Oui, en 1911.', resultats).ok, false);
+  const coupe = '{"passages":[{"edition":1966}],"editions_transcrites":[1951,1952';
+  assert.strictEqual(d.verificateur('q')('En 1952.', [coupe]).ok, false, 'liste coupée par la troncature');
+  assert.strictEqual(d.verificateur('q')('En 1966.', [coupe]).ok, true);
 });
 
 test('aucune donnée lue : aucune réponse', () => {
