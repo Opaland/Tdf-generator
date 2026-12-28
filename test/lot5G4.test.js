@@ -1,6 +1,6 @@
 'use strict';
-// Lot 5, groupe 4 : noms et types d'étape en français à la lecture (#1046).
-// Les noms saisis à la main
+// Lot 5, groupe 4 : noms et types d'étape en français à la lecture (#1046) et
+// type d'étape sur la page d'une édition (#1023). Les noms saisis à la main
 // ne sont jamais réécrits.
 
 const os = require('os');
@@ -27,6 +27,9 @@ test('#1046 : types anglais traduits, types inconnus laissés tels quels', () =>
   assert.strictEqual(EF.typeEtape('Team time trial'), 'clm par équipes');
   assert.strictEqual(EF.typeEtape('Étape mystère'), 'Étape mystère');
   assert.strictEqual(EF.typeEtape(null), null);
+  assert.strictEqual(EF.libelleType('clm'), 'contre-la-montre');
+  assert.strictEqual(EF.libelleType('clm par équipes'), 'contre-la-montre par équipes');
+  assert.strictEqual(EF.libelleType('plaine'), 'plaine');
 });
 
 test('#1046 : villes anglaises d’un nom d’étape importé', () => {
@@ -45,7 +48,23 @@ test('#1046 : traduit à la lecture une étape de Wikipédia, jamais une étape 
   assert.deepStrictEqual(A.etapeAffichee({ ...saisi, source: '{cassé' }).name, saisi.name);
 });
 
-test('#1046 : API et site construit', async () => {
+test('#1023 : type d’étape sur la page de l’édition, seulement quand la donnée le porte', () => {
+  global.EF = EF;
+  const E = require('../frontend/edition.js');
+  assert.match(E.typeHtml('clm'), />contre-la-montre</);
+  assert.strictEqual(E.typeHtml(undefined), '');
+  assert.doesNotMatch(E.typeHtml('<img>'), /<img>/);
+  const url = 'https://en.wikipedia.org/wiki/1978_Tour_de_France';
+  assert.match(E.sourceEtapesHtml(url, true), /types d'étape/);
+  assert.doesNotMatch(E.sourceEtapesHtml(url), /types d'étape/);
+  const { pageEdition } = require('../pipeline/pagesLisibles');
+  const page = require('../pipeline/editionPages').editionPage(1989);
+  page.stages[0].type = 'clm';
+  const { html } = pageEdition({ page, site: 'https://exemple.test/' });
+  assert.match(html, />contre-la-montre</);
+});
+
+test('#1046 et #1023 : API et site construit', async () => {
   const { getDb } = require('../backend/db');
   const db = getDb();
   // Étape 1 de 1989 telle que l'import l'écrit : la date la relie à la transcription.
@@ -70,6 +89,8 @@ test('#1046 : API et site construit', async () => {
     assert.strictEqual(fiche.stage.name, 'Étape 1 : Dunkerque → Gand');
     const edition = await get(`/api/editions/${ed}`);
     assert.strictEqual(edition.stages.find((s) => s.id === id).stage_type, 'demi-étape');
+    const itineraire = await get('/api/itineraries/1989');
+    assert.strictEqual(itineraire.stages.find((s) => s.key === '1').type, 'demi-étape');
   } finally {
     serveur.close();
   }
@@ -84,4 +105,7 @@ test('#1046 : API et site construit', async () => {
     assert.match(corps, /Étape 1 : Dunkerque → Gand/, f);
     assert.doesNotMatch(corps, /Dunkirk|Ghent|Half Stage/, f);
   }
+  const it = JSON.parse(lire('data/itinerary-1989.json'));
+  assert.strictEqual(it.stages.find((s) => s.key === '1').type, 'demi-étape');
+  assert.match(lire('partage/edition-1989.html'), />demi-étape</);
 });

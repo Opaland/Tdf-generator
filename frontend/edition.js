@@ -384,11 +384,16 @@ const EFEdition = {
       .filter(Boolean).join(' ');
   },
 
+  /** Type d'une étape (#1023), en pastille ; '' quand la donnée manque. */
+  typeHtml(type) {
+    return typeof type === 'string' && type ? ` <span class="badge">${EF.esc(EF.libelleType(type))}</span>` : '';
+  },
+
   /** Source des dates et des vainqueurs d'étape : lien Wikipédia (en)
    * vérifié, licence citée ; '' sinon. */
-  sourceEtapesHtml(url) {
+  sourceEtapesHtml(url, types = false) {
     if (typeof url !== 'string' || !/^https:\/\/en\.wikipedia\.org\/wiki\/\d{4}_Tour_de_France$/.test(url)) return '';
-    return `Dates et vainqueurs d'étape : <a href="${EF.esc(url)}" rel="noopener">Wikipédia (en)</a>, CC BY-SA. ` +
+    return `Dates${types ? ', types d\'étape' : ''} et vainqueurs d'étape : <a href="${EF.esc(url)}" rel="noopener">Wikipédia (en)</a>, CC BY-SA. ` +
       'Une victoire retirée depuis est signalée d\'après Wikidata (CC0).';
   },
 
@@ -490,7 +495,7 @@ if (typeof document !== 'undefined') {
     // Adresse de référence seulement si l'adresse désigne cette année :
     // `edition.html` nu reste la page d'entrée des éditions (sitemap).
     EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'), undefined, anneeDansLAdresse);
-    document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes);
+    document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes, p.stages.some((e) => e.type));
   }
 
   /** Carte de l'édition : une ligne par étape (lieux placés reliés en
@@ -526,7 +531,7 @@ if (typeof document !== 'undefined') {
       return `<tr>
         <td><button type="button" class="row-toggle" data-key="${EF.esc(s.key)}" aria-label="Voir ${EF.esc(EF.laEtape(s.key))}">${s.key === '0' ? 'Prologue' : EF.esc(s.key)}</button></td>
         <td${vide(date)}>${EF.esc(date)}</td>
-        <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
+        <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${EFEdition.typeHtml(s.type)}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
         <td${vide(km)}>${EF.esc(km)}</td>
         <td${vide(dPlus)}>${EF.esc(dPlus)}</td>
         <td${vide(vainqueur)}>${vainqueur}</td>
@@ -577,7 +582,8 @@ if (typeof document !== 'undefined') {
     setUrl(page.year, s.key);
     const jour = EFEdition.dateText(s.date, true);
     document.getElementById('stage-title').textContent = `${stageLabel(s)}${jour ? `, ${jour}` : ''}`;
-    const gagne = s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '';
+    const gagne = (s.type ? `<p><strong>Type d'étape :</strong> ${EF.esc(EF.libelleType(s.type))}</p>` : '') +
+      (s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '');
     const src = EFEdition.sourceHtml(s.source_url);
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
     document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +

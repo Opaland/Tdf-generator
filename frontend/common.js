@@ -448,6 +448,10 @@ const EF = {
     if (/plain|flat|plaine/.test(t)) return 'plaine';
     return text ? String(text).trim() : null;
   },
+  /** Le même, écrit en toutes lettres pour le lecteur (#1023). */
+  libelleType(t) {
+    return { clm: 'contre-la-montre', 'clm par équipes': 'contre-la-montre par équipes' }[t] || t || '';
+  },
   // Variantes foncées pour le TEXTE (contraste WCAG AA ≥ 4,5:1 sur le blanc,
   // le fond crème et l'en-tête de tableau #ead9b0 ; story 42.3, axe-core) :
   // les couleurs ci-dessus restent celles des tracés et pastilles.

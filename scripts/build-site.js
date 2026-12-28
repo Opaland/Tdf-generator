@@ -51,7 +51,7 @@ function climbsIndex(climbs) {
   return { colonnes: CLIMB_INDEX_COLS, lignes, etapes, editions };
 }
 const { jsonPublic } = require('../pipeline/textePublic');
-const { itineraireDe, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { itineraireDe, avecTypes, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
 const { etapeAffichee, ligneAffichee } = require('../pipeline/affichage');
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
@@ -324,7 +324,7 @@ function main() {
   // pipeline/data/stage_itineraries.json, jamais réécrits.
   const itineraries = editionIndex();
   writeJson('data/itineraries.json', itineraries);
-  for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, editionPage(e.year));
+  for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, avecTypes(db, editionPage(e.year)));
   // Tracés routés (Epic 49) : lus dans pipeline/data/traces/, jamais
   // calculés ici (la construction reste hors ligne) ; une étape dont la
   // transcription a changé depuis son tracé n'est pas publiée.
@@ -559,7 +559,7 @@ function main() {
   const traversees = require('../pipeline/communesTraversees').lire();
   const communeDe = communesParLieu(traversees, passages, readEditions());
   const partages = [
-    ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), traces: tracesEdition(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
+    ...itineraries.map((e) => pageEdition({ page: avecTypes(db, editionPage(e.year)), traces: tracesEdition(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
     ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, montees: montees[c.id], site })),
     pageIndex({ editions: itineraries, cols: colsAvecPremier.cols, site }),
     // Story 50.8 : « Le Tour de France à <commune> », une page par ville
