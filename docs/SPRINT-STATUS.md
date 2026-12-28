@@ -7134,3 +7134,11 @@ relecture adverse avant fusion pour tout code.
 - [ ] Workflow « Tag et version » (demande de Cédric du 28/12). CA : après une
   CI verte sur main, tag vX.Y.Z et version GitHub créés une seule fois, avec
   les 3 points ; version 2.1.0.
+
+## Ménage des branches (demande de Cédric du 28/12/2026)
+
+- [x] #1058 (S) — CA : les 184 lectures de profils des 29 branches `lectures/`
+  sont sur main (`lectures/`, identiques à l'octet) ; récits des branches
+  `recits/` vérifiés présents sur main ou retirés volontairement (#941, #929) ;
+  `claude/donnees-ouvertes-775` non fusionnée (remplacée par #956) ; version
+  2.1.1. Branches supprimées après la fusion.

@@ -1,0 +1,365 @@
+{
+ "year": "1958",
+ "stage": "12",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1502,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BORDEAUX",
+     "km": 0,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "CRADIGNAN",
+     "km": 3,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HOUSE",
+     "km": 6,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "JAUGE",
+     "km": 14,
+     "alt": 40,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BARP",
+     "km": 26,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VIGNOLLE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BELIET",
+     "km": 37,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BELIN",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MURET",
+     "km": null,
+     "alt": 40,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIPOSTHEY",
+     "km": 59,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "LABOUHEYRE",
+     "km": 71,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "CAP DE PIN",
+     "km": 79,
+     "alt": 74,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAHARIE",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "MIRIENX",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "ARJUZANX",
+     "km": 105,
+     "alt": 62,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENAVE",
+     "km": null,
+     "alt": 68,
+     "kind": "ville"
+    },
+    {
+     "label": "CANCRAND",
+     "km": 124,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "TARTAS",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDON",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GEOURS",
+     "km": 137,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTFORT",
+     "km": 142,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "HINX",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDRESSE",
+     "km": 154,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "DAX",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitude '19 m.' imprimée entre BELIN et LE MURET, au point bas proche de la limite Gironde/Landes, sans aucun nom associé : elle n'a pas été rattachée à un point.",
+    "BORDEAUX : le km 0 est l'origine de l'échelle graduée et non un kilométrage en italique imprimé spécifiquement sous le nom.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête à 160 et l'arrivée à DAX est légèrement au-delà, mais cette valeur n'est pas déduite.",
+    "LA VIGNOLLE : aucune altitude n'est imprimée sous ce nom (le '72 m.' voisin appartient à LE BARP).",
+    "CRADIGNAN : graphie imprimée conservée. Il s'agit probablement de Gradignan.",
+    "MIRIENX : lecture incertaine du nom imprimé.",
+    "CANCRAND : lecture incertaine du nom imprimé."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BORDEAUX",
+     "km": 0,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "CRADIGNAN",
+     "km": 3,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HOUSE",
+     "km": 6,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "JAUGE",
+     "km": 14,
+     "alt": 40,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BARP",
+     "km": 26,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VIGNOLLE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BELIET",
+     "km": 37,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BELIN",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MURET",
+     "km": null,
+     "alt": 40,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIPOSTHEY",
+     "km": 59,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "LABOUHEYRE",
+     "km": 71,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "CAP DE PIN",
+     "km": 79,
+     "alt": 74,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAHARIE",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "MIRIENX",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "ARJUZANX",
+     "km": 105,
+     "alt": 62,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENAVE",
+     "km": null,
+     "alt": 68,
+     "kind": "ville"
+    },
+    {
+     "label": "CANCRAND",
+     "km": 124,
+     "alt": 17,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TARTAS",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDON",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GEOURS",
+     "km": 137,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTFORT",
+     "km": 142,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "HINX",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDRESSE",
+     "km": 154,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "DAX",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête à la graduation 160 et Dax est placé légèrement au-delà, mais aucune valeur n'est donnée.",
+    "DAX : aucun km en italique n'est imprimé sous la ville d'arrivée (seule la graduation d'échelle 160 est voisine).",
+    "BORDEAUX : le 0 imprimé sous le nom est l'origine de l'échelle, retenu comme km de départ.",
+    "Altitude « 19 m. » imprimée vers le km 43 (limite Gironde/Landes, entre BELIN et LE MURET) sans aucun nom associé : non transcrite comme point.",
+    "LA VIGNOLLE : aucune altitude propre lisible, le nom partage la colonne voisine de LE BARP (72 m.).",
+    "CRADIGNAN : transcrit tel qu'imprimé, il s'agit probablement de Gradignan.",
+    "MIRIENX : lecture incertaine du nom imprimé, peut-être Morcenx.",
+    "CANCRAND : lecture incertaine du nom imprimé, localité non identifiée avec certitude."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": []
+ },
+ "confrontation": [
+  {
+   "trouves": 23,
+   "manques": [
+    "Gradignan"
+   ],
+   "enTrop": [
+    "CRADIGNAN"
+   ],
+   "kmDiff": [
+    {
+     "label": "Dax",
+     "cure": 161,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 23,
+   "manques": [
+    "Gradignan"
+   ],
+   "enTrop": [
+    "CRADIGNAN"
+   ],
+   "kmDiff": [
+    {
+     "label": "Dax",
+     "cure": 161,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

@@ -1,0 +1,627 @@
+{
+ "year": "1957",
+ "stage": "21",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1986,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LIBOURNE",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "LES EYQUEMS",
+     "km": null,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COUTRAS",
+     "km": null,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PEINTURES",
+     "km": null,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ÉGLISOTTES",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE CHALAIS",
+     "km": null,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "PARCOUL",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "CHALAIS",
+     "km": null,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTBOYER",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTMOREAU",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "près AIGNES",
+     "km": null,
+     "alt": 142,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VŒUIL et GIGET",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGOULÊME",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURRIERS",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "MANSLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES NÈGRES",
+     "km": null,
+     "alt": 90,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "près VILLEGATS",
+     "km": null,
+     "alt": 87,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RUFFEC",
+     "km": null,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ILE",
+     "km": null,
+     "alt": 90,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CIVRAY",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "VERNE",
+     "km": null,
+     "alt": 140,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SOMMIÈRES",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FERRIÈRE",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "GENÇAY",
+     "km": null,
+     "alt": 118,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VILLEDIEU DU CLAIN",
+     "km": null,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "POITIERS",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "MIGNÉ",
+     "km": null,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LES 8 VENTS",
+     "km": null,
+     "alt": 104,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VENDEUVRE",
+     "km": null,
+     "alt": 103,
+     "kind": "ville"
+    },
+    {
+     "label": "LENCLOITRE",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "RICHELIEU",
+     "km": null,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SAMARDIÈRE",
+     "km": null,
+     "alt": 82,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ÎLE BOUCHARD",
+     "km": null,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAPELLE",
+     "km": null,
+     "alt": 110,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AZAY le RIDEAU",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "ARTANNES",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTS",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les points : de petits chiffres en italique sont imprimés sous l'échelle kilométrique, mais ils sont trop flous pour être lus ou rattachés avec certitude à un nom. Tous les km sont donc mis à null, et aucun n'a été déduit de l'échelle.",
+    "total_km : l'échelle se termine vers 310–320, mais la longueur totale imprimée (petit chiffre sous TOURS) est illisible.",
+    "LIBOURNE : l'altitude « 28 m. » est imprimée dans une colonne voisine du nom. Son rattachement à Libourne est probable mais pas certain.",
+    "LES EYQUEMS : la lecture du nom est incertaine (texte vertical très flou).",
+    "MANSLE : l'altitude est illisible (« 40 m. » ou « 60 m. »).",
+    "L'ILE (entre Ruffec et Civray) : la lecture du nom est incertaine.",
+    "VERNE (entre Civray et Sommières) : la lecture du nom est incertaine.",
+    "LES 8 VENTS : la lecture est incertaine (« 8 » peut-être « 4 » ou « QUATRE »).",
+    "LA SAMARDIÈRE : la lecture du nom est incertaine.",
+    "TOURS : aucune altitude n'est clairement rattachée au nom. Les « 95 m. » et « 46 m. » qui précèdent apparaissent sans nom.",
+    "Plusieurs altitudes sont imprimées sans nom associé (environ 27 m., 193 m. au sommet avant Vœuil, 60 m., 105 m., 80 m., 112 m., 49 m., 95 m., 46 m.). Elles ne sont pas listées comme points, faute de nom imprimé."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LIBOURNE",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "LES EYMERIES",
+     "km": null,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COUTRAS",
+     "km": null,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "LES PEINTURES",
+     "km": null,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ÉGLISOTTES",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE CHALAIS",
+     "km": null,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "PARCOUL",
+     "km": null,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "CHALAIS",
+     "km": null,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTBOYER",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTMOREAU",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "près AIGNES",
+     "km": null,
+     "alt": 142,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VŒUIL et GIGET",
+     "km": null,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGOULÊME",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURRIERS",
+     "km": null,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "MANSLE",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "LES NÈGRES",
+     "km": null,
+     "alt": 90,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "près VILLEGATS",
+     "km": null,
+     "alt": 87,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RUFFEC",
+     "km": null,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ISLE",
+     "km": null,
+     "alt": 90,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CIVRAY",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "VERGNE",
+     "km": null,
+     "alt": 140,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SOMMIÈRES",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LA FERRIÈRE",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "GENÇAY",
+     "km": null,
+     "alt": 118,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VILLEDIEU-DU-CLAIN",
+     "km": null,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "POITIERS",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "MIGNÉ",
+     "km": null,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LES 4 VENTS",
+     "km": null,
+     "alt": 104,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VENDEUVRE",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "LENCLOÎTRE",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "RICHELIEU",
+     "km": null,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "LA SIMARDIÈRE",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ÎLE BOUCHARD",
+     "km": null,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAPELLE",
+     "km": null,
+     "alt": 110,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AZAY-le-RIDEAU",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "ARTANNES",
+     "km": null,
+     "alt": 58,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTS",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les km : la rangée de petits chiffres imprimés sous la barre d'échelle (kilométrages intermédiaires) est illisible à cette résolution et ne peut pas être rattachée avec certitude à chaque colonne. Seule l'échelle graduée (0 à 310) est lisible, et la consigne interdit d'en déduire un km.",
+    "total_km : le dernier chiffre imprimé, sous TOURS, est illisible.",
+    "TOURS : aucune altitude n'est lisible au-dessus du nom. Les valeurs « 95 m. » et « 46 m. » qui précèdent ne sont pas attribuables avec certitude.",
+    "LES ÉGLISOTTES : la lecture du nom est incertaine (texte très pixelisé).",
+    "L'ISLE : la lecture du nom est incertaine.",
+    "VERGNE : la lecture du nom est incertaine, de même que l'altitude (140 m).",
+    "POITIERS : l'altitude (70 m) est incertaine ; une valeur « 80 m. » sans nom la précède.",
+    "LES EYMERIES : la lecture du nom est incertaine.",
+    "Altitudes imprimées sans nom, donc non listées comme points : 27 m (entre Parcoul et Chalais), 193 m (point culminant après près Aignes), 60 m (après Angoulême), 105 m (après Ruffec), 80 m (avant Poitiers), 112 m (après Lencloître), 49 m (après Richelieu), 95 m et 46 m (avant Tours)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 33,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LES EYQUEMS",
+    "a": {
+     "label": "LES EYQUEMS",
+     "km": null,
+     "alt": 30,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "L'ILE",
+    "a": {
+     "label": "L'ILE",
+     "km": null,
+     "alt": 90,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "VERNE",
+    "a": {
+     "label": "VERNE",
+     "km": null,
+     "alt": 140,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LES 8 VENTS",
+    "a": {
+     "label": "LES 8 VENTS",
+     "km": null,
+     "alt": 104,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LA SAMARDIÈRE",
+    "a": {
+     "label": "LA SAMARDIÈRE",
+     "km": null,
+     "alt": 82,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LES EYMERIES",
+    "b": {
+     "label": "LES EYMERIES",
+     "km": null,
+     "alt": 30,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "L'ISLE",
+    "b": {
+     "label": "L'ISLE",
+     "km": null,
+     "alt": 90,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "VERGNE",
+    "b": {
+     "label": "VERGNE",
+     "km": null,
+     "alt": 140,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LES 4 VENTS",
+    "b": {
+     "label": "LES 4 VENTS",
+     "km": null,
+     "alt": 104,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA SIMARDIÈRE",
+    "b": {
+     "label": "LA SIMARDIÈRE",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "MANSLE",
+    "a": null,
+    "b": 60
+   },
+   {
+    "type": "altitude",
+    "label": "RUFFEC",
+    "a": 128,
+    "b": 108
+   },
+   {
+    "type": "altitude",
+    "label": "POITIERS",
+    "a": 90,
+    "b": 70
+   },
+   {
+    "type": "altitude",
+    "label": "L'ÎLE BOUCHARD",
+    "a": 79,
+    "b": 39
+   }
+  ]
+ }
+}

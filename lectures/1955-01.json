@@ -1,0 +1,179 @@
+{
+ "year": "1955",
+ "stage": "01",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1611,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LE HAVRE (La Brègue)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTIVILLIERS",
+     "km": 5,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPOUVILLE",
+     "km": 8,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "GODERVILLE",
+     "km": 22,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPREVILLE",
+     "km": 26,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "FÉCAMP",
+     "km": 33,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "CANY-BARVILLE",
+     "km": 58,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-VALERY-EN-CAUX",
+     "km": 68,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "VEULES-LES-ROSES",
+     "km": 83,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "R.N. 25",
+     "km": 91,
+     "alt": 75,
+     "kind": "autre"
+    },
+    {
+     "label": "C.D. 55",
+     "km": 95,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "DIEPPE (circuit)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LE HAVRE (La Brègue) : aucun km ni altitude imprimés sous le nom ; le 0 appartient à l'échelle.",
+    "DIEPPE (circuit) : aucun km ni altitude imprimés sous le nom. La cote « 79 m » au km 101 est proche de ce nom mais ne lui est pas explicitement rattachée.",
+    "total_km : aucune longueur totale n'est imprimée. 101 est seulement le dernier repère kilométrique.",
+    "Des altitudes sans nom ont été omises car ce ne sont pas des noms : 123 m (km 15), 112 m (km 38), 114 m (km 42), 100 m (km 48), 116 m (km 52), 104 m (km 62), 80 m (km 71), 65 m (km 76), 10 m (km 88) et 79 m (km 101)."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Le Havre (La Brègue)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Montivilliers",
+     "km": 5,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "Épouville",
+     "km": 8,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "Goderville",
+     "km": 22,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "Épreville",
+     "km": 26,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "Fécamp",
+     "km": 33,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "Cany-Barville",
+     "km": 58,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Valery-en-Caux",
+     "km": 68,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "Veules-les-Roses",
+     "km": 83,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "R.N. 25",
+     "km": 91,
+     "alt": 75,
+     "kind": "autre"
+    },
+    {
+     "label": "C.D. 55",
+     "km": 95,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "Dieppe (circuit)",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Veules-les-Roses : le nom et l'altitude 17 sont placés entre les km imprimés 76 et 83. 83 est retenu parce que la rangée compte 20 altitudes pour 20 km, rattachés un à un dans l'ordre. Mais 76 serait plus cohérent avec la position du nom et avec la géographie, et le 65 m serait alors à 76.",
+    "Le Havre (La Brègue) : aucun km n'est imprimé sous le nom dans la rangée des km (seul le 0 de l'échelle est présent), d'où null.",
+    "Dieppe (circuit) : aucune altitude ni aucun km propre n'est imprimé. Le dernier couple imprimé (79 m, km 101) se trouve juste avant le nom et ne lui a pas été attribué.",
+    "total_km : aucune longueur totale n'est imprimée. Le dernier km lisible est 101.",
+    "Altitudes et km imprimés sans nom, non listés comme points : 123 m (km 15), 112 m (km 38), 114 m (km 42), 100 m (km 48), 116 m (km 52), 104 m (km 62), 80 m (km 71), 65 m (km 76), 10 m (km 88), 79 m (km 101)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 12,
+  "desaccords": []
+ }
+}

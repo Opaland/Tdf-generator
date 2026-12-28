@@ -1,0 +1,416 @@
+{
+ "year": "1955",
+ "stage": "19",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3998,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "LAHITTE",
+     "km": 9,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NAVAILLES-ANGOS",
+     "km": 14,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ASTIS",
+     "km": 17,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N. 134-N. 644",
+     "km": null,
+     "alt": 236,
+     "kind": "autre"
+    },
+    {
+     "label": "LA LONGUETTE",
+     "km": 25,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOUEILHO",
+     "km": 27,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-AGNET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRE-SUR-ADOUR",
+     "km": 49,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GEIN",
+     "km": 61,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE-DE-MARSAN",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "PILLE-L'ARDIT",
+     "km": 78,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROQUEFORT",
+     "km": 86,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPTIEUX",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULAC",
+     "km": 124,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZAS",
+     "km": null,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "LANÇON",
+     "km": 147,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": 152,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSAC",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉRONS",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "PODENSAC",
+     "km": 161,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "VIRELADE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBANATS",
+     "km": 168,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTETS",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 173,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUSCAUT",
+     "km": 183,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA MAYE",
+     "km": 187,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX (vélodrome)",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PAU : le 0 placé sous le nom est l'origine de l'échelle. Aucun km en italique n'y est imprimé.",
+    "Longueur totale : aucune distance d'arrivée n'est imprimée. Le dernier km lisible est 187, sous PONT DE LA MAYE.",
+    "Plusieurs altitudes sont imprimées sans nom de lieu. Elles ne sont pas reprises : 207 m (vers km 32), 166 m (vers km 42), 80 m (vers km 54), 109 m (vers km 58), 95 m, 112 m, 127 m, 102 m, 110 m, 121 m et 29 m.",
+    "SAINT-GEIN : l'altitude imprimée à proximité est soit 95 m soit 80 m, je ne peux pas trancher. Le rattachement au km 61 est probable mais pas certain.",
+    "CAR. N. 134-N. 644, SARRON, SAINT-AGNET, VILLENEUVE-DE-MARSAN, CAPTIEUX, BAZAS, BARSAC, CÉRONS, VIRELADE, PORTETS : aucun km imprimé ne s'aligne clairement sous ces noms.",
+    "LA LONGUETTE (km 25), BOUEILHO (km 27), CASTRES (km 173) : le rattachement de ces km aux noms repose sur un alignement approximatif.",
+    "PRIGNAC : nom transcrit tel qu'il apparaît. Il s'agit probablement de Preignac (coquille ou lettre peu lisible).",
+    "LANÇON : imprimé « LANCON ». La cédille a été rétablie.",
+    "NAVAILLES-ANGOS, ARBANATS, VIRELADE, BOUSCAUT, PONT DE LA MAYE, CASTRES : aucune altitude lisible rattachée au nom."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "LAHITTE",
+     "km": 9,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NAVAILLES-ANGOS",
+     "km": 14,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ASTIS",
+     "km": 17,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N. 134-N. 644",
+     "km": null,
+     "alt": 236,
+     "kind": "autre"
+    },
+    {
+     "label": "LA LONGUETTE",
+     "km": 25,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOUEILHO",
+     "km": 27,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-AGNET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRE-SUR-ADOUR",
+     "km": 49,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GEIN",
+     "km": 61,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE-DE-MARSAN",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "PILLE-L'ARDIT",
+     "km": 78,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROQUEFORT",
+     "km": 86,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPTIEUX",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULAC",
+     "km": 124,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZAS",
+     "km": 132,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "LANCON",
+     "km": 147,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": 152,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSAC",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉRONS",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "PODENSAC",
+     "km": 161,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "VIRELADE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBANATS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTETS",
+     "km": 168,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 173,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUSCAUT",
+     "km": 183,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT DE LA MAYE",
+     "km": 187,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX (vélodrome)",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PAU : km 0 lu au départ du profil (graduation de l'axe, pas de km imprimé sous le nom)",
+    "BOUEILHO : rattachement de 242 m. au km 27 incertain, l'altitude étant imprimée entre BOUEILHO et le km 32 (207 m., point sans nom)",
+    "SAINT-GEIN : rattachement de 95 m. et du km 61 incertain (un 80 m. sans nom est imprimé juste après)",
+    "CAPTIEUX : le km 112 est aligné sur 102 m. (point sans nom), pas sur le nom ; km laissé à null",
+    "BAZAS : rattachement du km 132 incertain entre 110 m. et 79 m.",
+    "PRIGNAC / BARSAC : le km 152 est imprimé entre les deux noms",
+    "CASTRES : 29 m. imprimé à droite du nom, rattachement incertain ; altitude laissée à null",
+    "Total : aucune longueur totale imprimée, la rangée des km s'arrête à 187"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 29,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "SAINT-GEIN",
+    "a": null,
+    "b": 95
+   },
+   {
+    "type": "km",
+    "label": "BAZAS",
+    "a": null,
+    "b": 132
+   },
+   {
+    "type": "km",
+    "label": "ARBANATS",
+    "a": 168,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "PORTETS",
+    "a": null,
+    "b": 168
+   }
+  ]
+ }
+}

@@ -1,0 +1,613 @@
+{
+ "year": "1956",
+ "stage": "05",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.384,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-GERMAIN-LA-BLANCHE-HERBE",
+     "km": 4,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BRETTEVILLE-L'ORGUEILLEUSE",
+     "km": 15,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-CROIX-GRAND-TONNE",
+     "km": 18,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LÉGER",
+     "km": null,
+     "alt": 81,
+     "kind": "ville"
+    },
+    {
+     "label": "VIEUX-PONT",
+     "km": null,
+     "alt": 35,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAYEUX",
+     "km": 26,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTHIÉREL",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SUBLES",
+     "km": 33,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "DODIGNY",
+     "km": 37,
+     "alt": 105,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA VRÉQUIÈRE",
+     "km": 41,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BÉRIGNY",
+     "km": null,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CROIX-ROUGE",
+     "km": 53,
+     "alt": 155,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CALVAIRE",
+     "km": 55,
+     "alt": 140,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-LÔ",
+     "km": 66,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDOL",
+     "km": null,
+     "alt": 78,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-SAMSON",
+     "km": 72,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MESNIL-HERMAN",
+     "km": 75,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEBAUDON",
+     "km": 82,
+     "alt": 167,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR N. 799 - D. 238",
+     "km": 86,
+     "alt": 210,
+     "kind": "autre"
+    },
+    {
+     "label": "PERCY",
+     "km": 89,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BIGNON",
+     "km": null,
+     "alt": 141,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GOUPILLIÈRES",
+     "km": 95,
+     "alt": 133,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ÉPINE",
+     "km": 105,
+     "alt": 140,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-PIENCE",
+     "km": 107,
+     "alt": 166,
+     "kind": "ville"
+    },
+    {
+     "label": "LES FORGES",
+     "km": 114,
+     "alt": 58,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTS",
+     "km": 116,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "AVRANCHES",
+     "km": 119,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTAUBAULT",
+     "km": 126,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BUVETTE",
+     "km": null,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTORSON",
+     "km": null,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLE-CHEREL",
+     "km": null,
+     "alt": 11,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DOL",
+     "km": null,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FEUGLAS",
+     "km": null,
+     "alt": 46,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-MALO",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAEN : seul le « 0 » de l'échelle figure sous le nom, aucun km propre n'est imprimé, d'où km null.",
+    "SAINT-MALO : aucune altitude ni aucun km imprimés. L'échelle s'arrête vers 190, mais aucune longueur totale n'est imprimée, d'où total_km null.",
+    "Altitudes imprimées sans nom lisible : « 140 m. » vers le km 48-49, « 205 m. » vers le km 100-101, « 19 m. » vers le km 152-153 et « 12 m. » vers le km 171-172. Elles ne figurent pas dans les points pour ne pas inventer de nom. Les km en italique 49, 101, 153 et 172 semblent leur correspondre.",
+    "Le rattachement des km italiques aux noms se fait d'après leur position horizontale, souvent décalée. Cas incertains : MONTHIÉREL / SUBLES (33), DODIGNY (37), LA VRÉQUIÈRE (41), BÉRIGNY (49 ?), PERCY / LE BIGNON (89).",
+    "MONTHIÉREL : lecture incertaine du nom.",
+    "DODIGNY : lecture incertaine du nom.",
+    "LA VRÉQUIÈRE : lecture incertaine, peut-être « LA VACQUERIE ».",
+    "BÉRIGNY : lecture incertaine (« PRINGNY » ?) ; altitude 91 m peu nette.",
+    "GOUPILLIÈRES : lecture incertaine du nom.",
+    "VILLE-CHEREL : lecture incertaine du nom.",
+    "LE FEUGLAS : lecture incertaine du nom.",
+    "SAINT-LÉGER : altitude lue 81 m, peut-être 87 m.",
+    "CANDOL : altitude lue 78 m, peu nette.",
+    "VILLEBAUDON : altitude lue 167 m, peu nette.",
+    "LE BIGNON : altitude lue 141 m, peu nette."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-GERMAIN-LA-BLANCHE-HERBE",
+     "km": 4,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BRETTEVILLE-L'ORGUEILLEUSE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-CROIX-GRAND-TONNE",
+     "km": 15,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LÉGER",
+     "km": 18,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "VIEUX-PONT",
+     "km": null,
+     "alt": 35,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAYEUX",
+     "km": 26,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTMIREL",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SUBLES",
+     "km": 33,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "DODIGNY",
+     "km": 37,
+     "alt": 105,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA VACQUERIE",
+     "km": 41,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "FRAIGNY",
+     "km": null,
+     "alt": 91,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA CROIX-ROUGE",
+     "km": 53,
+     "alt": 155,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE CALVAIRE",
+     "km": 55,
+     "alt": 140,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-LÔ",
+     "km": 66,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDOL",
+     "km": null,
+     "alt": 18,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-SAMSON",
+     "km": 72,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MESNIL-HERMAN",
+     "km": 75,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEBAUDON",
+     "km": 82,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR N.799-D.238",
+     "km": 86,
+     "alt": 210,
+     "kind": "autre"
+    },
+    {
+     "label": "PERCY",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BIGNON",
+     "km": 89,
+     "alt": 145,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GOUPILLIÈRES",
+     "km": 95,
+     "alt": 133,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'ÉPINE",
+     "km": 105,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-PIENCE",
+     "km": 107,
+     "alt": 166,
+     "kind": "ville"
+    },
+    {
+     "label": "LES FORGES",
+     "km": 114,
+     "alt": 58,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTS",
+     "km": 116,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "AVRANCHES",
+     "km": 119,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTAUBAULT",
+     "km": 126,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BUVETTE",
+     "km": null,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTORSON",
+     "km": null,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLE-CHEREL",
+     "km": null,
+     "alt": 11,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DOL",
+     "km": null,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FOUGLAS",
+     "km": null,
+     "alt": 46,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-MALO",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale imprimée (l'échelle va jusqu'à 190, ce n'est pas un total explicite)",
+    "CAEN : le 0 est une graduation de l'échelle, pas un km imprimé ; altitude 8 peu nette",
+    "Moins de km imprimés que de noms : rattachement par colonne incertain pour BRETTEVILLE-L'ORGUEILLEUSE, STE-CROIX-GRAND-TONNE, SAINT-LÉGER, MONTMIREL, SUBLES, DODIGNY, LA VACQUERIE, FRAIGNY, PERCY",
+    "Altitudes sans nom non retenues : 140 m (km 49), 205 m (km 101), 19 m (km 153), 12 m (km 172)",
+    "MONTMIREL : nom et altitude incertains",
+    "SAINT-LÉGER : altitude 87 incertaine",
+    "FRAIGNY : altitude 91 ou 93",
+    "LA CROIX-ROUGE : altitude 155 ou 150",
+    "GOUPILLIÈRES : nom incertain",
+    "VILLE-CHEREL : nom incertain",
+    "LE FOUGLAS : nom incertain"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 31,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "MONTHIÉREL",
+    "a": {
+     "label": "MONTHIÉREL",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LA VRÉQUIÈRE",
+    "a": {
+     "label": "LA VRÉQUIÈRE",
+     "km": 41,
+     "alt": 180,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "BÉRIGNY",
+    "a": {
+     "label": "BÉRIGNY",
+     "km": null,
+     "alt": 91,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LE FEUGLAS",
+    "a": {
+     "label": "LE FEUGLAS",
+     "km": null,
+     "alt": 46,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MONTMIREL",
+    "b": {
+     "label": "MONTMIREL",
+     "km": null,
+     "alt": 80,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA VACQUERIE",
+    "b": {
+     "label": "LA VACQUERIE",
+     "km": 41,
+     "alt": 180,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "FRAIGNY",
+    "b": {
+     "label": "FRAIGNY",
+     "km": null,
+     "alt": 91,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LE FOUGLAS",
+    "b": {
+     "label": "LE FOUGLAS",
+     "km": null,
+     "alt": 46,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "BRETTEVILLE-L'ORGUEILLEUSE",
+    "a": 15,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BRETTEVILLE-L'ORGUEILLEUSE",
+    "a": 50,
+    "b": 30
+   },
+   {
+    "type": "km",
+    "label": "STE-CROIX-GRAND-TONNE",
+    "a": 18,
+    "b": 15
+   },
+   {
+    "type": "altitude",
+    "label": "STE-CROIX-GRAND-TONNE",
+    "a": 50,
+    "b": 30
+   },
+   {
+    "type": "km",
+    "label": "SAINT-LÉGER",
+    "a": null,
+    "b": 18
+   },
+   {
+    "type": "altitude",
+    "label": "CANDOL",
+    "a": 78,
+    "b": 18
+   },
+   {
+    "type": "km",
+    "label": "PERCY",
+    "a": 89,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LE BIGNON",
+    "a": null,
+    "b": 89
+   },
+   {
+    "type": "altitude",
+    "label": "L'ÉPINE",
+    "a": 140,
+    "b": 180
+   },
+   {
+    "type": "altitude",
+    "label": "PONTS",
+    "a": 33,
+    "b": 18
+   }
+  ]
+ }
+}

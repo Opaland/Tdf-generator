@@ -1,0 +1,340 @@
+{
+ "year": "1957",
+ "stage": "19",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2398,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Pau",
+     "km": 0,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "Lahitte",
+     "km": 9,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Navalles-Angos",
+     "km": 13,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "près Astis",
+     "km": null,
+     "alt": 191,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.134-N.344",
+     "km": 19,
+     "alt": 236,
+     "kind": "autre"
+    },
+    {
+     "label": "Lalonquette",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "Boueilho",
+     "km": 24,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "Sarron",
+     "km": 35,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "Aire-sur-Adour",
+     "km": 48,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Gein",
+     "km": 62,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "Villeneuve-de-Marsan",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "Pille-l'Ardit",
+     "km": 77,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Roquefort",
+     "km": 85,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "Captieux",
+     "km": 116,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaulac",
+     "km": 128,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "Bazas",
+     "km": 134,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "Langon",
+     "km": 146,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "Preignac",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "Barsac",
+     "km": 154,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "Podensac",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Portets",
+     "km": 167,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Bouscaut",
+     "km": 182,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Pont de la Maye",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Bordeaux",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Pau : le 0 sous le nom est celui de l'origine de l'échelle. Il est retenu comme km de départ, mais aucun km propre n'est imprimé sous le nom.",
+    "Navalles-Angos : orthographe lue telle qu'imprimée (probablement Navailles-Angos). Le km 13 est attribué par proximité, car il pourrait aussi correspondre à « près Astis ».",
+    "Lalonquette / Boueilho : un seul km (24) est imprimé pour ces deux points proches ; il est attribué à Boueilho par position.",
+    "Sarron : le km 35 est placé entre Sarron et la cote non nommée « 166 m. ». L'attribution à Sarron est incertaine.",
+    "Villeneuve-de-Marsan : aucun km lisible sous le nom. Le 77 voisin semble correspondre à Pille-l'Ardit.",
+    "Pille-l'Ardit : nom peu lisible, transcription incertaine.",
+    "Beaulac / Bazas : les km 128 et 134 sont attribués par position, mais pourraient concerner les cotes non nommées « 110 m. » et « 121 m. ».",
+    "Pont de la Maye : semble imprimé « BONT DE LA MAYE » (lecture incertaine, probablement Pont).",
+    "Bordeaux / total_km : aucun kilométrage final n'est imprimé (seule l'échelle, qui va jusqu'à 190). Les deux valeurs sont donc mises à null.",
+    "Cotes sans nom (207, 166, 109, 95, 112, 127, 110, 121, 29 m) : non transcrites, car ce ne sont pas des noms. Les km 54, 93 et 98 imprimés sous la ligne semblent leur appartenir."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "LAHITTE",
+     "km": 9,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NAVALLES-ANGOS",
+     "km": 13,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "près ASTIS",
+     "km": null,
+     "alt": 191,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.134-N.344",
+     "km": 19,
+     "alt": 236,
+     "kind": "autre"
+    },
+    {
+     "label": "LALONQUETTE",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUEILHO",
+     "km": 24,
+     "alt": 242,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SARRON",
+     "km": 35,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRE-SUR-ADOUR",
+     "km": 48,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GEIN",
+     "km": 62,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE-DE-MARSAN",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "PILLE-L'ARDIT",
+     "km": 77,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROQUEFORT",
+     "km": 85,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPTIEUX",
+     "km": 116,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULAC",
+     "km": 128,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZAS",
+     "km": 134,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGON",
+     "km": 146,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "PREIGNAC",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSAC",
+     "km": 154,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "PODENSAC",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTETS",
+     "km": 167,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOUSCAUT",
+     "km": 182,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT DE LA MAYE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PAU : le km 0 est le zéro de l'échelle au point de départ ; aucun km séparé n'est imprimé sous le nom.",
+    "NAVALLES-ANGOS : nom transcrit tel qu'imprimé (sans doute pour Navailles-Angos). Le « 191 m. » est imprimé avec « près ASTIS », pas avec ce nom, d'où alt null.",
+    "près ASTIS / Carrefour N.134-N.344 / LALONQUETTE / BOUEILHO : textes très serrés. Le rattachement des altitudes 191, 236, 130 et 242 et des km 19 et 24 est incertain.",
+    "AIRE-SUR-ADOUR : altitude illisible, lue « 30 m. » ou « 80 m. ». Elle est donc mise à null.",
+    "VILLENEUVE-DE-MARSAN : aucun km imprimé clairement sous le nom. Le « 77 » a été rattaché à PILLE-L'ARDIT, qui est plus proche.",
+    "BEAULAC / BAZAS : le rattachement des km 128 et 134 est incertain, car le « 110 m. » sans nom s'intercale entre les deux.",
+    "PREIGNAC / BARSAC / PODENSAC : le rattachement du km 154 est incertain (BARSAC ou PODENSAC).",
+    "Altitudes imprimées sans nom, non listées comme points : 207 m., 166 m., 109 m. (km 54 ?), 95 m. (km 93 ?), 112 m. (km 98 ?), 127 m., 110 m., 121 m., 29 m.",
+    "total_km : aucune longueur totale imprimée n'est lisible. L'échelle va au-delà de 190, mais rien n'est déduit de l'échelle."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "Aire-sur-Adour",
+    "a": 30,
+    "b": null
+   }
+  ]
+ }
+}

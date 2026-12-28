@@ -1,0 +1,447 @@
+{
+ "year": "1955",
+ "stage": "20",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3701,
+ "lectures": [
+  {
+   "total_km": 250,
+   "points": [
+    {
+     "label": "Bordeaux",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "Les 4-Pavillons",
+     "km": 5,
+     "alt": 18,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Beychac",
+     "km": 15,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Arveyres",
+     "km": 25,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "Libourne",
+     "km": 33,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Billaux",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Coutras",
+     "km": 47,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Peintures",
+     "km": 51,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Églisottes",
+     "km": 56,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Chalais",
+     "km": 74,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "Montboyer",
+     "km": 81,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "Montmoreau",
+     "km": 91,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Aignes-et-Puypéroux",
+     "km": 96,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "Vœuil",
+     "km": 116,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "Angoulême",
+     "km": 125,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "Montignac-Charente",
+     "km": 141,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "Vouharte",
+     "km": null,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "La Chapelle",
+     "km": 152,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "Marcillac-Lanville",
+     "km": 156,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "Aigre",
+     "km": null,
+     "alt": 69,
+     "kind": "ville"
+    },
+    {
+     "label": "Tusson",
+     "km": 165,
+     "alt": 117,
+     "kind": "ville"
+    },
+    {
+     "label": "Charmé",
+     "km": null,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "Courcôme",
+     "km": 175,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "Ruffec",
+     "km": 182,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "Civray",
+     "km": 198,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "Sommières",
+     "km": 213,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "La Ferrière",
+     "km": 219,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "Gençay",
+     "km": 225,
+     "alt": 118,
+     "kind": "ville"
+    },
+    {
+     "label": "La Villedieu",
+     "km": 234,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Roches-Prémaries",
+     "km": null,
+     "alt": 114,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Benoît",
+     "km": 245,
+     "alt": 77,
+     "kind": "ville"
+    },
+    {
+     "label": "Poitiers",
+     "km": null,
+     "alt": 114,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Bordeaux : aucun km en italique imprimé sous le nom ; seul le 0 de l'échelle figure à cet endroit, donc null.",
+    "Poitiers : aucun km en italique imprimé sous le nom ; seul le 250 de l'échelle figure à cet endroit, donc null.",
+    "total_km : aucune distance totale n'est imprimée explicitement ; la valeur 250 correspond à la dernière graduation de l'échelle, alignée sur Poitiers.",
+    "Libourne / Les Billaux : un seul km (33e) est imprimé pour ces deux noms rapprochés ; il est attribué à Libourne par position, ce qui reste incertain. Aucune altitude n'est lisible pour Les Billaux.",
+    "Coutras et Les Églisottes : aucune altitude n'est lisible à côté du nom.",
+    "Montboyer : deux altitudes sont imprimées près du nom (110 m. et 100 m.) ; 110 m est retenu, avec un risque d'inversion avec le point non nommé à 100 m (km 86e).",
+    "Vouharte / La Chapelle : un seul km (152e) est imprimé pour ces deux noms ; il est attribué à La Chapelle par position, ce qui reste incertain.",
+    "Aigre, Charmé, Les Roches-Prémaries : aucun km imprimé lisible sous ces noms.",
+    "Montignac-Charente : l'altitude 44 m. est imprimée juste après le nom et rattachée à celui-ci ; le « 110 m. » qui le précède semble appartenir à un point non nommé.",
+    "Altitudes imprimées sans nom (non transcrites comme points) : 53 m. (entre Les Églisottes et Chalais, sans km), 100 m. (km 86e), 193 m. (km 103e, sommet après Aignes-et-Puypéroux), 110 m. (km 135e, avant Montignac-Charente), 148 m. (km 192e, avant Civray).",
+    "Le km 108e est imprimé sans nom ni altitude correspondants."
+   ]
+  },
+  {
+   "total_km": 250,
+   "points": [
+    {
+     "label": "Bordeaux",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "Les 4-Pavillons",
+     "km": 5,
+     "alt": 18,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Beychac",
+     "km": 15,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Arveyres",
+     "km": 25,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "Libourne",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Billaux",
+     "km": 33,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Coutras",
+     "km": 47,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Peintures",
+     "km": 51,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Églisottes",
+     "km": 56,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Chalais",
+     "km": 74,
+     "alt": 89,
+     "kind": "ville"
+    },
+    {
+     "label": "Montboyer",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Montmoreau",
+     "km": 91,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Aignes-et-Puyperoux",
+     "km": 96,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "Vœuil",
+     "km": 116,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "Angoulême",
+     "km": 125,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "Montignac-Charente",
+     "km": 141,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "Vouharte",
+     "km": null,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "La Chapelle",
+     "km": 152,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "Marcillac-Lanville",
+     "km": 156,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "Aigre",
+     "km": null,
+     "alt": 69,
+     "kind": "ville"
+    },
+    {
+     "label": "Tusson",
+     "km": 165,
+     "alt": 117,
+     "kind": "ville"
+    },
+    {
+     "label": "Charme",
+     "km": null,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "Courcôme",
+     "km": 175,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "Ruffec",
+     "km": 182,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "Civray",
+     "km": 198,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "Sommières",
+     "km": 213,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "La Ferrière",
+     "km": 219,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "Gençay",
+     "km": 225,
+     "alt": 118,
+     "kind": "ville"
+    },
+    {
+     "label": "La Villedieu",
+     "km": 234,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Roches-Prémaries",
+     "km": null,
+     "alt": 114,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Benoît",
+     "km": 245,
+     "alt": 77,
+     "kind": "ville"
+    },
+    {
+     "label": "Poitiers",
+     "km": null,
+     "alt": 114,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Bordeaux et Poitiers : aucun km imprimé sous le nom, seules les graduations 0 et 250 de l'échelle ; total_km lu sur la graduation finale.",
+    "Libourne : un seul km (33) pour Libourne et Les Billaux, rattaché aux Billaux.",
+    "Montboyer : km 81 et 86 et altitude 110 m voisins, rattachement du km ambigu.",
+    "Vouharte : seulement 152 et 156 pour trois noms (Vouharte, La Chapelle, Marcillac-Lanville).",
+    "Aigre, Charme, Les Roches-Prémaries : aucun km imprimé dans leur colonne.",
+    "Montignac-Charente : le G peut se lire C (MONTICNAC).",
+    "Altitudes et km sans nom : 53 m (vers km 66), 110 m (km 81), km 86, 193 m (km 103), km 108, 110 m (km 135), 148 m (km 192), non transcrits."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 32,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "Libourne",
+    "a": 33,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Les Billaux",
+    "a": null,
+    "b": 33
+   },
+   {
+    "type": "km",
+    "label": "Montboyer",
+    "a": 81,
+    "b": null
+   }
+  ]
+ }
+}

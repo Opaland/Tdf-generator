@@ -1,0 +1,367 @@
+{
+ "year": "1957",
+ "stage": "9",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3628,
+ "lectures": [
+  {
+   "total_km": 185,
+   "points": [
+    {
+     "label": "Besançon",
+     "km": 0,
+     "alt": 244,
+     "kind": "ville"
+    },
+    {
+     "label": "Quingey",
+     "km": null,
+     "alt": 265,
+     "kind": "ville"
+    },
+    {
+     "label": "Samson",
+     "km": 25,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.83/N.467",
+     "km": null,
+     "alt": 253,
+     "kind": "autre"
+    },
+    {
+     "label": "Salins",
+     "km": 41,
+     "alt": 331,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Pasquier",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Champagnole",
+     "km": 66,
+     "alt": 538,
+     "kind": "ville"
+    },
+    {
+     "label": "La Billaude",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Le Pont de la Chaux",
+     "km": 75,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-Laurent",
+     "km": 84,
+     "alt": 915,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de la Savine",
+     "km": 92,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "Morez",
+     "km": null,
+     "alt": 685,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Rousses",
+     "km": null,
+     "alt": 1140,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Truffes",
+     "km": 115,
+     "alt": 1255,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de la Faucille",
+     "km": 127,
+     "alt": 1320,
+     "kind": "col"
+    },
+    {
+     "label": "Gex",
+     "km": null,
+     "alt": 605,
+     "kind": "ville"
+    },
+    {
+     "label": "Segny",
+     "km": null,
+     "alt": 470,
+     "kind": "ville"
+    },
+    {
+     "label": "Ferney-Voltaire",
+     "km": null,
+     "alt": 423,
+     "kind": "ville"
+    },
+    {
+     "label": "Grand Saconnex",
+     "km": null,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "Genève",
+     "km": 155,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "Asnières",
+     "km": 167,
+     "alt": 435,
+     "kind": "ville"
+    },
+    {
+     "label": "Douvaine",
+     "km": null,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "Sciez",
+     "km": null,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "Maretaz",
+     "km": null,
+     "alt": 419,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Thonon-les-Bains",
+     "km": 185,
+     "alt": 431,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Le Pasquier : aucun km ni altitude imprimés ; le km 51 imprimé n'est aligné sous aucun nom",
+    "La Billaude / Le Pont de la Chaux : un seul km imprimé (75) entre les deux noms, attribué au Pont de la Chaux ; aucune altitude imprimée",
+    "St-Laurent : km 84 légèrement décalé, attribution probable",
+    "Grand Saconnex : altitudes voisines 410 m et 452 m, 452 retenue ; 410 m semble appartenir à un point sans nom",
+    "Asnières : km 167 imprimé près de la frontière Suisse/Haute-Savoie, peut désigner la frontière",
+    "Thonon-les-Bains : km 185 partiellement coupé en bord d'image",
+    "Altitudes sans nom non transcrites : 380 m, 875 m, 410 m, 442 m"
+   ]
+  },
+  {
+   "total_km": 185,
+   "points": [
+    {
+     "label": "BESANÇON",
+     "km": 0,
+     "alt": 244,
+     "kind": "ville"
+    },
+    {
+     "label": "QUINGEY",
+     "km": null,
+     "alt": 265,
+     "kind": "ville"
+    },
+    {
+     "label": "SAMSON",
+     "km": 25,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.83/N.467",
+     "km": null,
+     "alt": 253,
+     "kind": "autre"
+    },
+    {
+     "label": "SALINS",
+     "km": 41,
+     "alt": 331,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PASQUIER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPAGNOLE",
+     "km": 66,
+     "alt": 538,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BILLAUDE",
+     "km": 75,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE PONT DE LA CHAUX",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-LAURENT",
+     "km": 84,
+     "alt": 915,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SAVINE",
+     "km": 92,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "MOREZ",
+     "km": null,
+     "alt": 685,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ROUSSES",
+     "km": null,
+     "alt": 1140,
+     "kind": "ville"
+    },
+    {
+     "label": "LES TRUFFES",
+     "km": 115,
+     "alt": 1255,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA FAUCILLE",
+     "km": 127,
+     "alt": 1320,
+     "kind": "col"
+    },
+    {
+     "label": "GEX",
+     "km": null,
+     "alt": 605,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉGNY",
+     "km": null,
+     "alt": 470,
+     "kind": "ville"
+    },
+    {
+     "label": "FERNEY-VOLTAIRE",
+     "km": null,
+     "alt": 423,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND SACONNEX",
+     "km": null,
+     "alt": 452,
+     "kind": "ville"
+    },
+    {
+     "label": "GENÈVE",
+     "km": 155,
+     "alt": 375,
+     "kind": "ville"
+    },
+    {
+     "label": "ASNIÈRES",
+     "km": null,
+     "alt": 435,
+     "kind": "ville"
+    },
+    {
+     "label": "DOUVAINE",
+     "km": 167,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "SCIEZ",
+     "km": null,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "MARETAZ",
+     "km": null,
+     "alt": 419,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "THONON-LES-BAINS",
+     "km": 185,
+     "alt": 431,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Les noms placés sur des graduations rondes de l'échelle (QUINGEY à 20, Carrefour N.83/N.467 à 30, LE PASQUIER à 60, LE PONT DE LA CHAUX à 80, MOREZ à 100, LES ROUSSES à 110, GEX à 140, FERNEY-VOLTAIRE à 150, etc.) n'ont pas de km propre imprimé. Seul le chiffre de l'échelle figure dessous, d'où km = null. BESANÇON reçoit 0 car c'est le départ.",
+    "Altitude « 380 m. » imprimée vers le km 10 sans aucun nom : elle n'est pas reprise dans les points.",
+    "Km « 51 » imprimé dans la rangée des chiffres sans nom lisible au-dessus : il n'est rattaché à aucun point.",
+    "« 875 m. » est imprimé entre St-LAURENT et COL DE LA SAVINE sans nom propre. Il correspond probablement au creux du km 90. Le rattachement de 915 m. à St-LAURENT et du km 84 à ce nom reste incertain.",
+    "GRAND SACONNEX : les altitudes « 410 m. » et « 452 m. » sont serrées dans cette zone. L'attribution de 452 m. est incertaine, et 410 m. pourrait être une altitude sans nom.",
+    "« 442 m. » est imprimé entre GENÈVE et ASNIÈRES sans nom associé clair.",
+    "GENÈVE (155) et DOUVAINE (167) : le rattachement de ces km en italique aux noms est incertain, car les colonnes sont très serrées dans ce secteur.",
+    "THONON-LES-BAINS : l'altitude « 431 m. » est imprimée à côté de MARETAZ en fin de profil. Elle est attribuée à l'arrivée par déduction.",
+    "total_km : le chiffre final est partiellement coupé en bord d'image (lu « 185 »)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "La Billaude",
+    "a": null,
+    "b": 75
+   },
+   {
+    "type": "km",
+    "label": "Le Pont de la Chaux",
+    "a": 75,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Asnières",
+    "a": 167,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Douvaine",
+    "a": null,
+    "b": 167
+   }
+  ]
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "year": "1953",
+ "stage": "6",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2194,
+ "lectures": [
+  {
+   "total_km": 206,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": 0,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAINVILLE",
+     "km": 18,
+     "alt": 118,
+     "kind": "ville"
+    },
+    {
+     "label": "POTIGNY",
+     "km": 23,
+     "alt": 176,
+     "kind": "ville"
+    },
+    {
+     "label": "SOULANGY",
+     "km": 26,
+     "alt": 138,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBIGNY",
+     "km": 29,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "FALAISE",
+     "km": 32,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "St-CLAIR",
+     "km": 34,
+     "alt": 185,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OCCAGNES",
+     "km": 49,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGENTAN",
+     "km": 55,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "MORTRÉE",
+     "km": null,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉES",
+     "km": 78,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "ALENÇON",
+     "km": 99,
+     "alt": 139,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHATEL-EN-S.",
+     "km": 114,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MAMERS",
+     "km": 124,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "St-REMY-DES-MONTS",
+     "km": 129,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPAISSANT St-COSMES",
+     "km": 136,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROUPERROUX",
+     "km": 142,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNETABLE",
+     "km": 148,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "PRÉVELLES",
+     "km": 153,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "TUFFÉ",
+     "km": 159,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "VOUVRAY",
+     "km": 163,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "CONNERÉ",
+     "km": 166,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARS-LA-BRIÈRE",
+     "km": 177,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANGÉ",
+     "km": 187,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "RUAUDIN",
+     "km": 193,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MANS (CIRCUIT)",
+     "km": 206,
+     "alt": 45,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GRAINVILLE : deux altitudes voisines (127 m et 118 m), attribution de 118 m incertaine",
+    "SOULANGY : altitudes voisines 128 m et 138 m, attribution de 138 m incertaine",
+    "St-CLAIR : altitudes voisines 185 m, 336 m (ou 236 m) et 213 m, attribution de 185 m incertaine ; nature exacte du lieu incertaine",
+    "MORTRÉE : aucun km imprimé sous ce nom (rien entre 55 et 78)",
+    "MAMERS : altitudes voisines 180 m et 160 m, attribution de 160 m incertaine",
+    "St-REMY-DES-MONTS : altitudes voisines 120 m et 100 m, attribution de 100 m incertaine",
+    "CONNERÉ : orthographe imprimée peu lisible (CONNERÉ ou CONNERRÉ) ; aucune altitude clairement associée (70 m et 100 m imprimés à proximité)",
+    "RUAUDIN : aucune altitude clairement associée (55 m, 50 m et 80 m imprimés à proximité)"
+   ]
+  },
+  {
+   "total_km": 206,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": 0,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAINVILLE",
+     "km": 18,
+     "alt": 118,
+     "kind": "ville"
+    },
+    {
+     "label": "POTIGNY",
+     "km": 23,
+     "alt": 176,
+     "kind": "ville"
+    },
+    {
+     "label": "SOULANGY",
+     "km": 26,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBIGNY",
+     "km": 29,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "FALAISE",
+     "km": 32,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "St-CLAIR",
+     "km": 34,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "OCCAGNES",
+     "km": 49,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGENTAN",
+     "km": 55,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "MORTRÉE",
+     "km": null,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉES",
+     "km": 78,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "ALENÇON",
+     "km": 99,
+     "alt": 139,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHÂTEL-EN-S.",
+     "km": 114,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MAMERS",
+     "km": 124,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RÉMY-DES-MONTS",
+     "km": 129,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPAISSANT St-COSMES",
+     "km": 136,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUPERROUX",
+     "km": 142,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNÉTABLE",
+     "km": 148,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "PRÉVELLES",
+     "km": 153,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "TUFFÉ",
+     "km": 159,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "VOUVRAY",
+     "km": 163,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "CONNERRÉ",
+     "km": 166,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARS-LA-BRIÈRE",
+     "km": 177,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANGÉ",
+     "km": 187,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "RUAUDIN",
+     "km": 193,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MANS (CIRCUIT)",
+     "km": 206,
+     "alt": 45,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "St-CLAIR : altitude lue 165 m, mais le chiffre pourrait être 185 m.",
+    "MORTRÉE : aucun km imprimé n'apparaît sous ce nom. Le « 78 » se rattache à SÉES. L'altitude 178 m est rattachée au nom, mais un « 202 m » sans nom figure juste avant.",
+    "SOULANGY : la colonne est serrée entre POTIGNY et AUBIGNY. Le rattachement de « 128 m » est incertain.",
+    "ROUPERROUX : la colonne est ambiguë entre « 70 m » et « 80 m ».",
+    "BONNÉTABLE : la colonne est ambiguë entre « 120 m » et « 100 m ».",
+    "CONNERRÉ : l'altitude 70 m est incertaine, car le « 100 m » est voisin. Le km 166 pourrait aussi se rattacher à VOUVRAY (163/166 accolés).",
+    "RUAUDIN : la colonne est ambiguë entre « 55 m » et « 50 m ».",
+    "Les altitudes imprimées sans nom (86, 127, 236, 213, 160, 202, 212, 164, 173, 150, 149, 136, 180, 200, 120, 145, 125, 80, 50 m…) n'ont pas été transcrites comme points, faute de nom."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CONNERÉ",
+    "a": {
+     "label": "CONNERÉ",
+     "km": 166,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CONNERRÉ",
+    "b": {
+     "label": "CONNERRÉ",
+     "km": 166,
+     "alt": 70,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "St-CLAIR",
+    "a": 185,
+    "b": 165
+   },
+   {
+    "type": "altitude",
+    "label": "RUAUDIN",
+    "a": null,
+    "b": 55
+   }
+  ]
+ }
+}

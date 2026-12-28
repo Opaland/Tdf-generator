@@ -1,0 +1,527 @@
+{
+ "year": "1953",
+ "stage": "5",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2917,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "DIEPPE",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AUBIN-sur-SCIE",
+     "km": 5,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "COTTEVILLE",
+     "km": null,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUT L'ABBÉ",
+     "km": 12,
+     "alt": 129,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ORMONVILLE",
+     "km": 14,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BENNETOT",
+     "km": 21,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "BIVILLE",
+     "km": 23,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TÔTES",
+     "km": 28,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "VARNEVILLE",
+     "km": 31,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "BUTOT",
+     "km": 34,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CAMBRES",
+     "km": 38,
+     "alt": 170,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MALAUNAY",
+     "km": 44,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "LE HOULME",
+     "km": 46,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "N.-D.-DE-BONDEVILLE",
+     "km": 49,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAROMME",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": 56,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ESSARTS",
+     "km": 68,
+     "alt": 118,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ORIVAL",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ELBEUF",
+     "km": 74,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "St-PIERRE-DES-FLEURS",
+     "km": null,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "AMFREVILLE",
+     "km": 83,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "LE NEUBOURG",
+     "km": 92,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMONT-LE-ROGER",
+     "km": 105,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "SERQUIGNY",
+     "km": 111,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAY",
+     "km": 121,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "THIBERVILLE",
+     "km": 134,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "LISIEUX",
+     "km": 151,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOISSIÈRE",
+     "km": 158,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "St-LAURENT",
+     "km": 165,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "CORBON St-JEAN",
+     "km": 168,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "CROISSANVILLE",
+     "km": 175,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULT-ARGENCES",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "VIMONT",
+     "km": 183,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAGNY-FRÉNOUVILLE",
+     "km": 188,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête à 200 et la mention « (CIRCUIT) » suggère une distance différente, donc null.",
+    "DIEPPE : aucun km n'est imprimé sous le nom. Le « 0 » appartient à l'échelle, donc null.",
+    "CAEN : aucun km n'est imprimé sous le nom, donc null. L'altitude 10 m est rattachée par proximité, parmi plusieurs cotes voisines (29 m, 5 m, 27 m, 10 m).",
+    "St-AUBIN-sur-SCIE : le rattachement de la cote 100 m est incertain. Une cote 30 m sans nom est imprimée juste à côté.",
+    "COTTEVILLE / BOUT L'ABBÉ / ORMONVILLE : trois noms pour deux km imprimés (12' et 14'). L'attribution est faite selon l'alignement horizontal et reste incertaine. La lecture « ORMONVILLE » est elle aussi incertaine (peut-être « OMONVILLE »).",
+    "BUTOT : la cote 163 m est imprimée à part, entre BUTOT et LES CAMBRES. Son rattachement à BUTOT est incertain.",
+    "MALAUNAY : la cote 155 m figure dans la colonne du nom, mais elle semble correspondre au sommet avant la descente. Rattachement incertain.",
+    "MAROMME, ORIVAL, St-PIERRE-DES-FLEURS : aucun km n'est imprimé exactement sous ces noms, donc null.",
+    "AMFREVILLE / LE NEUBOURG : l'attribution des km 83' et 92' se fonde sur l'alignement horizontal et reste incertaine.",
+    "MOULT-ARGENCES / VIMONT : les noms sont très proches. Le km 183' est attribué à VIMONT par alignement, sans certitude, et MOULT-ARGENCES est laissé à null.",
+    "CORBON St-JEAN : il pourrait s'agir de deux noms distincts (CORBON et St-JEAN) plutôt que d'un seul.",
+    "Plusieurs cotes sans nom (30, 20, 90, 128, 150, 158, 143, 95, 172, 131, 68 m, etc.) n'ont pas été listées, car elles ne correspondent à aucun nom imprimé."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "DIEPPE",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AUBIN-sur-SCIE",
+     "km": 5,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "COTTEVILLE",
+     "km": null,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUT L'ABBÉ",
+     "km": 12,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ORMONVILLE",
+     "km": 14,
+     "alt": 129,
+     "kind": "ville"
+    },
+    {
+     "label": "BENNETOT",
+     "km": 21,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "BIVILLE",
+     "km": 23,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TÔTES",
+     "km": 28,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "VARNEVILLE",
+     "km": 31,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "BUTOT",
+     "km": 34,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CAMBRES",
+     "km": 38,
+     "alt": 170,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MALAUNAY",
+     "km": 44,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "LE HOULME",
+     "km": 46,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "N.-D.-DE-BONDEVILLE",
+     "km": 49,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAROMME",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": 56,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ESSARTS",
+     "km": 68,
+     "alt": 118,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ORIVAL",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ELBEUF",
+     "km": 74,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "St-PIERRE-DES-FLEURS",
+     "km": 83,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "AMFREVILLE",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "LE NEUBOURG",
+     "km": 92,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMONT-LE-ROGER",
+     "km": 105,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "SERQUIGNY",
+     "km": 111,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNAY",
+     "km": 121,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "THIBERVILLE",
+     "km": 134,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "LISIEUX",
+     "km": 151,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOISSIÈRE",
+     "km": 158,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "St-LAURENT",
+     "km": 165,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "CORBON St-JEAN",
+     "km": 168,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "CROISSANVILLE",
+     "km": 175,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULT-ARGENCES",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "VIMONT",
+     "km": 183,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAGNY-FRÉNOUVILLE",
+     "km": 188,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN (CIRCUIT)",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "DIEPPE : aucun km imprimé dans la rangée des kilomètres. Seul le 0 de l'échelle figure sous le nom, donc km mis à null.",
+    "CAEN (CIRCUIT) : aucun km imprimé dans la rangée des kilomètres. Seul le 200 de l'échelle figure sous le nom, donc km mis à null. L'altitude 10 m est rattachée par proximité.",
+    "total_km : aucune longueur totale n'est imprimée en dehors de la graduation de l'échelle (qui s'arrête à 200), donc null.",
+    "St-AUBIN-sur-SCIE : les altitudes 100 m et 30 m sont imprimées côte à côte. 30 m est retenu, 100 m semblant correspondre à une bosse anonyme avant le village.",
+    "COTTEVILLE / BOUT L'ABBÉ / ORMONVILLE : trois noms pour seulement deux km imprimés (12 et 14). Le rattachement des colonnes et de l'altitude 129 m est incertain.",
+    "BUTOT / LES CAMBRES : les altitudes 163 m et 170 m sont serrées. Leur attribution respective est incertaine.",
+    "MALAUNAY : l'altitude 155 m est imprimée juste avant le nom. Elle peut correspondre à une hauteur précédant la ville, qui est située en vallée.",
+    "MAROMME / N.-D.-DE-BONDEVILLE : chiffres très serrés (33 m, peut-être 32 m), petits et peu lisibles. Altitude de N.-D.-DE-BONDEVILLE et km de MAROMME laissés à null.",
+    "St-PIERRE-DES-FLEURS / AMFREVILLE : le km 83 est imprimé entre les deux noms. Il est rattaché à St-PIERRE-DES-FLEURS, mais ce rattachement est incertain.",
+    "LA BOISSIÈRE : altitude lue 137 m, chiffre peu net (possiblement 132).",
+    "MOULT-ARGENCES / VIMONT : le km 183 est rattaché à VIMONT, mais le rattachement est incertain. Les altitudes voisines (68 m et 27 m) sont également difficiles à attribuer.",
+    "Altitudes imprimées sans nom, non reprises comme points : 20, 70, 128, 150, 158, 143, 95, 172, 131, 29, 5 et 27 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 34,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAEN",
+    "a": {
+     "label": "CAEN",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAEN (CIRCUIT)",
+    "b": {
+     "label": "CAEN (CIRCUIT)",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "St-AUBIN-sur-SCIE",
+    "a": 100,
+    "b": 30
+   },
+   {
+    "type": "altitude",
+    "label": "BOUT L'ABBÉ",
+    "a": 129,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "ORMONVILLE",
+    "a": null,
+    "b": 129
+   },
+   {
+    "type": "km",
+    "label": "St-PIERRE-DES-FLEURS",
+    "a": null,
+    "b": 83
+   },
+   {
+    "type": "km",
+    "label": "AMFREVILLE",
+    "a": 83,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SERQUIGNY",
+    "a": 85,
+    "b": 65
+   }
+  ]
+ }
+}

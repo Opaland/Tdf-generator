@@ -1,0 +1,203 @@
+{
+ "year": "1955",
+ "stage": "21",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1785,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CHATELLERAULT",
+     "km": 0,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "INGRANDES",
+     "km": 6,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "DANGE",
+     "km": 13,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ORMES",
+     "km": 18,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "PORT-DE-PILES",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CELLE-SAINT-ANDRÉ",
+     "km": 28,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINTE-MAURE",
+     "km": 35,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "SORIGNY",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTBAZON",
+     "km": 56,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 10 - D. 17",
+     "km": 57,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Carrefour D. 17 - N. 50",
+     "km": null,
+     "alt": 90,
+     "kind": "autre"
+    },
+    {
+     "label": "TOURS",
+     "km": null,
+     "alt": 54,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LA CELLE-SAINT-ANDRÉ : l'altitude 106 m et le km 28 sont imprimés légèrement à droite du nom. Leur rattachement à ce nom est probable mais pas certain.",
+    "LA CELLE-SAINT-ANDRÉ / SAINTE-MAURE : une altitude « 90 m. » et un km « 33 » sont imprimés entre les deux noms sans nom propre. Ils n'ont été attribués à aucun des deux.",
+    "SAINTE-MAURE : le km 35 est attribué par position, car les km 33 et 35 sont très rapprochés.",
+    "Points sans nom (115 m. vers le km 40, 82 m. au km 65) : ils ne sont pas transcrits, faute de nom imprimé.",
+    "PORT-DE-PILES et SORIGNY : aucun km n'est imprimé sous ces noms.",
+    "Carrefour N. 10 - D. 17 : aucune altitude n'est clairement imprimée. Le « 90 » semble appartenir à la colonne du Carrefour D. 17 - N. 50.",
+    "TOURS : aucun km d'arrivée n'est imprimé. Le « 65 » final semble correspondre au point à 82 m.",
+    "total_km : aucune longueur totale n'est imprimée sur le profil (l'échelle s'arrête vers 67-68 km, mais ce n'est pas une valeur imprimée)."
+   ]
+  },
+  {
+   "total_km": 65,
+   "points": [
+    {
+     "label": "Châtellerault",
+     "km": 0,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "Ingrandes",
+     "km": 6,
+     "alt": 52,
+     "kind": "ville"
+    },
+    {
+     "label": "Dangé",
+     "km": 13,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Ormes",
+     "km": 18,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "Port-de-Piles",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "La Celle-Saint-André",
+     "km": 28,
+     "alt": 106,
+     "kind": "ville"
+    },
+    {
+     "label": "Sainte-Maure",
+     "km": 35,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "Sorigny",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Montbazon",
+     "km": 56,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 10 - D. 17",
+     "km": 57,
+     "alt": 90,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour D. 17 - N. 50",
+     "km": null,
+     "alt": 82,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Tours",
+     "km": 65,
+     "alt": 54,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Port-de-Piles : aucun km imprimé sous le nom (seule la graduation 20 de l'échelle est proche), km laissé à null.",
+    "La Celle-Saint-André : l'altitude « 106 m. » et le km 28 sont légèrement décalés à droite du nom. Ils correspondent au sommet du profil et pourraient désigner un point sans nom. Le rattachement est donc incertain.",
+    "Sainte-Maure : deux valeurs voisines (« 90 m. » au km 33 et « 70 m. » au km 35). J'ai rattaché « 70 m. » et le km 35, qui sont alignés avec le nom. Le couple 90 m. / km 33 semble correspondre à un point non nommé, mais l'attribution inverse reste possible.",
+    "Altitude 115 m. imprimée vers le km 40 sans nom associé : non reprise comme point.",
+    "Sorigny : aucun km imprimé (50 est une graduation de l'échelle), km laissé à null.",
+    "Carrefour N. 10 - D. 17 : le chiffre « 90 » (sans « m. ») est imprimé au pied de la colonne du Carrefour D. 17 - N. 50. Je l'ai rattaché au premier carrefour par cohérence avec la séquence 38 / 90 / 82 / 54, mais l'attribution est incertaine.",
+    "Carrefour D. 17 - N. 50 : aucun km imprimé (60 est une graduation de l'échelle), km laissé à null."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 12,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "Carrefour N. 10 - D. 17",
+    "a": null,
+    "b": 90
+   },
+   {
+    "type": "km",
+    "label": "TOURS",
+    "a": null,
+    "b": 65
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 65
+   }
+  ]
+ }
+}

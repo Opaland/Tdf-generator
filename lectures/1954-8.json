@@ -1,0 +1,351 @@
+{
+ "year": "1954",
+ "stage": "8",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2334,
+ "lectures": [
+  {
+   "total_km": 190,
+   "points": [
+    {
+     "label": "VANNES",
+     "km": 0,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "THEIX",
+     "km": 8,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TRINITÉ",
+     "km": 13,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MUZILLAC",
+     "km": 23,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE-BERNARD",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-CHÂTEAU",
+     "km": 59,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMBBON",
+     "km": 69,
+     "alt": 47,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUVRON",
+     "km": 78,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "FAY-DE-BRETAGNE",
+     "km": 83,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉRIC",
+     "km": 93,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "NORT-sur-ERDRE",
+     "km": 105,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "JOUÉ-sur-ERDRE",
+     "km": 115,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "RIAILLÉ",
+     "km": 125,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARS-LA-JAILLE",
+     "km": 134,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "FREIGNÉ",
+     "km": 139,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDÉ",
+     "km": 146,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SAULE-LA VEURIÈRE",
+     "km": 156,
+     "alt": 78,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VERN",
+     "km": 162,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAIN-sur-L.",
+     "km": 168,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MEMBROLLE",
+     "km": 176,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "AVRILLÉ",
+     "km": 185,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGERS (CIRCUIT)",
+     "km": 190,
+     "alt": 20,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "VANNES / ANGERS (CIRCUIT) : aucun km en italique n'est imprimé sous ces noms. Les valeurs 0 et 190 sont les extrémités imprimées de l'échelle (« 0 » et « 190 km »), retenues comme départ et arrivée.",
+    "LA ROCHE-BERNARD : aucun km en italique n'est imprimé sous le nom. Le nom coïncide avec la graduation 40 de l'échelle (marquée d'un cercle), mais ce km n'a pas été retenu car il serait déduit de l'échelle.",
+    "LA TRINITÉ : aucune altitude ne semble rattachée à ce nom. Les cotes voisines (16 m., 43 m.) paraissent être des points intermédiaires non nommés.",
+    "MUZILLAC : l'attribution de « 26 m. » est incertaine, car la cote est légèrement décalée du nom (43 m. est aussi proche).",
+    "CAMBBON : transcrit tel qu'il semble imprimé. Il s'agit probablement de Campbon, mais le double B est difficile à confirmer à cette résolution.",
+    "LA MEMBROLLE : deux cotes sont voisines (92 m. et 78 m.). 92 m. a été retenu, car il paraît dans la même colonne que le nom.",
+    "Les cotes isolées sans nom (ex. 57 m., 5 m., 36 m., 14 m., 61 m., 75 m.…) ne sont pas des noms et n'ont donc pas été listées.",
+    "Les noms de départements imprimés sous l'échelle (MORBIHAN, LOIRE-INFÉRIEURE, MAINE-ET-LOIRE) délimitent des zones et non des points du profil. Ils n'ont pas été inclus."
+   ]
+  },
+  {
+   "total_km": 190,
+   "points": [
+    {
+     "label": "VANNES",
+     "km": 0,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "THEIX",
+     "km": 8,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TRINITÉ",
+     "km": 13,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MUZILLAC",
+     "km": 23,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE-BERNARD",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-CHÂTEAU",
+     "km": 59,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMBON",
+     "km": 69,
+     "alt": 47,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUVRON",
+     "km": 78,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "FAY-DE-BRETAGNE",
+     "km": 83,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉRIC",
+     "km": 93,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "NORT-sur-ERDRE",
+     "km": 105,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "JOUÉ-sur-ERDRE",
+     "km": 115,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "RIALLÉ",
+     "km": 125,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MARS-LA-JAILLE",
+     "km": 134,
+     "alt": 28,
+     "kind": "ville"
+    },
+    {
+     "label": "FREIGNÉ",
+     "km": 139,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDÉ",
+     "km": 146,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SAULE-LA VEURIÈRE",
+     "km": 156,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "VERN",
+     "km": 162,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAIN-sur-L.",
+     "km": 168,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MEMBROLLE",
+     "km": 176,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "AVRILLÉ",
+     "km": 185,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "ANGERS (CIRCUIT)",
+     "km": 190,
+     "alt": 20,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LA TRINITÉ : aucune altitude n'est imprimée dans sa colonne. Le « 16 m. » voisin est situé nettement à droite et semble correspondre à un point sans nom.",
+    "MUZILLAC : le « 26 m. » est imprimé un peu à gauche du nom. Le rattachement est probable mais pas certain.",
+    "LA ROCHE-BERNARD : aucun km en italique n'est imprimé sous le nom. Seul le repère cerclé « 40 » de l'échelle coïncide avec lui, donc km laissé à null.",
+    "VANNES / ANGERS : km 0 et 190 tirés des repères de départ (0 cerclé) et d'arrivée (« 190 km »), et non de la rangée des km en italique.",
+    "CAMBON : le nom imprimé ressemble à « CAMBBON ». Il s'agit vraisemblablement de Campbon (Loire-Inférieure).",
+    "Des altitudes sans nom (16, 43, 57, 5, 36, 14, 32, 34, 43, 49, 19, 15, 17, 27, 14, 20, 11, 37, 40, 30, 61, 20, 45, 24, 48, 67, 75, 92 m) ne sont pas listées comme points, faute de nom imprimé."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 20,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAMBBON",
+    "a": {
+     "label": "CAMBBON",
+     "km": 69,
+     "alt": 47,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "RIAILLÉ",
+    "a": {
+     "label": "RIAILLÉ",
+     "km": 125,
+     "alt": 33,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAMBON",
+    "b": {
+     "label": "CAMBON",
+     "km": 69,
+     "alt": 47,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "RIALLÉ",
+    "b": {
+     "label": "RIALLÉ",
+     "km": 125,
+     "alt": 33,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "LA MEMBROLLE",
+    "a": 92,
+    "b": 78
+   }
+  ]
+ }
+}

@@ -1,0 +1,487 @@
+{
+ "year": "1956",
+ "stage": "08",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3792,
+ "lectures": [
+  {
+   "total_km": 179,
+   "points": [
+    {
+     "label": "ANGERS",
+     "km": 0,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TRÉMELAYE",
+     "km": 6,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 161 D. 123",
+     "km": 11,
+     "alt": 50,
+     "kind": "autre"
+    },
+    {
+     "label": "BEAULIEU",
+     "km": 18,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "St-LAMBERT-DU-LATTAY",
+     "km": 21,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. N. 161 N. 161 bis",
+     "km": 32,
+     "alt": 90,
+     "kind": "autre"
+    },
+    {
+     "label": "CHEMILLÉ",
+     "km": 34,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GEORGES-DU-PUY-DE-LA-GARDE",
+     "km": 41,
+     "alt": 171,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉMENTINES",
+     "km": null,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "NUAILLÉ",
+     "km": 48,
+     "alt": 132,
+     "kind": "ville"
+    },
+    {
+     "label": "CHOLET",
+     "km": 56,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "MORTAGNE",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CHIRON",
+     "km": null,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 160 D. 27",
+     "km": 76,
+     "alt": 164,
+     "kind": "autre"
+    },
+    {
+     "label": "LES HERBIERS",
+     "km": null,
+     "alt": 109,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDRENNES",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "L'OIE",
+     "km": 96,
+     "alt": 107,
+     "kind": "ville"
+    },
+    {
+     "label": "St-VINCENT-STERLANGE",
+     "km": 99,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANTONNAY",
+     "km": 108,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAPPE",
+     "km": 116,
+     "alt": 82,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA FÉOLE",
+     "km": 119,
+     "alt": 65,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-HERMINE",
+     "km": 125,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JEAN-DE-BEUGNÉ",
+     "km": 129,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "LES QUATRE CHEMINS",
+     "km": 134,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 137 D. 10 E",
+     "km": 142,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CHAILLÉ-LES-MARAIS",
+     "km": 148,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SABLEAU",
+     "km": 152,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 137 N. 138 E",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MARANS",
+     "km": 159,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉRIGNY",
+     "km": 164,
+     "alt": 6,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR D. 20 D. 9",
+     "km": 168,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St-XANDRE",
+     "km": 174,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHELLE",
+     "km": 179,
+     "alt": 4,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MORTAGNE : le nom imprimé peut aussi se lire « MONTAGNE ». La lecture « MORTAGNE » (Mortagne-sur-Sèvre) est retenue d'après l'itinéraire.",
+    "CARREFOUR N. 160 D. 27 : le km 76 est imprimé entre ce carrefour et le sommet non nommé de 225 m. Son attribution à ce carrefour est incertaine.",
+    "LA CHAPPE : nom peu lisible. On pourrait aussi lire « LA CHAIPE » ou une variante.",
+    "LA FÉOLE : nom peu lisible. On pourrait aussi lire « LA FÉDLE ».",
+    "CHAILLÉ-LES-MARAIS : l'altitude est lue 19 m, mais elle pourrait être 10 m.",
+    "Point non nommé « 106 m. » (près de la limite Maine-et-Loire/Vendée, entre Cholet et Mortagne) : seule l'altitude est imprimée. Il n'est pas inclus dans la liste, faute de nom.",
+    "Point non nommé « 225 m. » (sommet entre Carrefour N. 160 D. 27 et Les Herbiers) : seule l'altitude est imprimée. Il n'est pas inclus dans la liste, faute de nom.",
+    "Pour Trémentines, Mortagne, Le Chiron, Les Herbiers, Vendrennes et Carrefour N. 137 N. 138 E, aucun km n'est imprimé sous le nom. Le km est donc null."
+   ]
+  },
+  {
+   "total_km": 179,
+   "points": [
+    {
+     "label": "ANGERS",
+     "km": 0,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TREMBLAYE",
+     "km": 6,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 161 D. 123",
+     "km": 11,
+     "alt": 50,
+     "kind": "autre"
+    },
+    {
+     "label": "BEAULIEU",
+     "km": 18,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "St-LAMBERT-DU-LATTAY",
+     "km": 21,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREF. N. 161 N. 161 bis",
+     "km": 32,
+     "alt": 90,
+     "kind": "autre"
+    },
+    {
+     "label": "CHEMILLÉ",
+     "km": 34,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GEORGES-DU-PUY-DE-LA-GARDE",
+     "km": 41,
+     "alt": 171,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉMENTINES",
+     "km": null,
+     "alt": 108,
+     "kind": "ville"
+    },
+    {
+     "label": "NUAILLÉ",
+     "km": 48,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "CHOLET",
+     "km": 56,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "MORTAGNE",
+     "km": null,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CHIRON",
+     "km": null,
+     "alt": 160,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 160 D. 27",
+     "km": 76,
+     "alt": 164,
+     "kind": "autre"
+    },
+    {
+     "label": "LES HERBIERS",
+     "km": null,
+     "alt": 109,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDRENNES",
+     "km": 96,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "L'OIE",
+     "km": null,
+     "alt": 107,
+     "kind": "ville"
+    },
+    {
+     "label": "St-VINCENT-STERLANGE",
+     "km": 99,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANTONNAY",
+     "km": 108,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAPPE",
+     "km": 116,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA FÉOLE",
+     "km": 119,
+     "alt": 65,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-HERMINE",
+     "km": 125,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JEAN-DE-BEUGNÉ",
+     "km": 129,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "LES QUATRE CHEMINS",
+     "km": 134,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 137 D. 10 E",
+     "km": 142,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CHAILLÉ-LES-MARAIS",
+     "km": 148,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "LE SABLEAU",
+     "km": 152,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARREFOUR N. 137 N. 138 E",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MARANS",
+     "km": 159,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉRIGNY",
+     "km": 164,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR D. 20 D. 9",
+     "km": 168,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "St-XANDRE",
+     "km": 174,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHELLE",
+     "km": 179,
+     "alt": 4,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CARREFOUR N. 161 D. 123 : numéro de la départementale peu lisible (123 ou 126)",
+    "St-LAMBERT-DU-LATTAY : altitude lue 35 m, chiffre des dizaines incertain",
+    "TRÉMENTINES / NUAILLÉ : un seul km imprimé (48) pour ces deux noms rapprochés ; attribué à NUAILLÉ d'après la position",
+    "CHOLET : altitude lue 111 m, dernier chiffre incertain (111 ou 113)",
+    "MORTAGNE : nom peu lisible (MORTAGNE ou MONTAGNE) et altitude 73 m incertaine",
+    "LE CHIRON : altitude lue 160 m, incertaine",
+    "Altitudes 106 m (vers km 63) et 225 m (vers km 77) imprimées sans nom associé : non reprises comme points",
+    "CARREFOUR N. 160 D. 27 : km 76 attribué d'après la position, il pourrait correspondre au sommet à 225 m",
+    "LES HERBIERS : aucun km imprimé sous ce nom",
+    "L'OIE / St-VINCENT-STERLANGE : km 99 attribué à St-VINCENT-STERLANGE d'après la position, attribution incertaine",
+    "LA CHAPPE : nom peu lisible",
+    "CARREFOUR N. 137 N. 138 E / MARANS : un seul km imprimé (159) pour ces deux noms rapprochés ; attribué à MARANS"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 32,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LA TRÉMELAYE",
+    "a": {
+     "label": "LA TRÉMELAYE",
+     "km": 6,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA TREMBLAYE",
+    "b": {
+     "label": "LA TREMBLAYE",
+     "km": 6,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "NUAILLÉ",
+    "a": 132,
+    "b": 112
+   },
+   {
+    "type": "altitude",
+    "label": "LE CHIRON",
+    "a": 180,
+    "b": 160
+   },
+   {
+    "type": "km",
+    "label": "VENDRENNES",
+    "a": null,
+    "b": 96
+   },
+   {
+    "type": "km",
+    "label": "L'OIE",
+    "a": 96,
+    "b": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,630 @@
+{
+ "year": "1954",
+ "stage": "22",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4966,
+ "lectures": [
+  {
+   "total_km": 216,
+   "points": [
+    {
+     "label": "NANCY",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVES-MAISONS",
+     "km": 8,
+     "alt": 222,
+     "kind": "ville"
+    },
+    {
+     "label": "BAINVILLE-sur-MADON",
+     "km": 11,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAIZIÈRES",
+     "km": 14,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THUILLEY-AUX-GROSEILLES",
+     "km": 21,
+     "alt": 384,
+     "kind": "ville"
+    },
+    {
+     "label": "ALLAIN",
+     "km": null,
+     "alt": 324,
+     "kind": "ville"
+    },
+    {
+     "label": "COLOMBEY-LES-BELLES",
+     "km": 27,
+     "alt": 327,
+     "kind": "ville"
+    },
+    {
+     "label": "AUTREVILLE",
+     "km": 36,
+     "alt": 297,
+     "kind": "ville"
+    },
+    {
+     "label": "MARTIGNY-LES-GERBONVAUX",
+     "km": 42,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "SOULOSSE",
+     "km": 49,
+     "alt": 287,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHÂTEAU",
+     "km": 56,
+     "alt": 289,
+     "kind": "ville"
+    },
+    {
+     "label": "LIFFOL-LE-GRAND",
+     "km": 66,
+     "alt": 313,
+     "kind": "ville"
+    },
+    {
+     "label": "LIFFOL-LE-PETIT",
+     "km": 72,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PRÉ-SOUS-LAFAUCHE",
+     "km": 76,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BLIN",
+     "km": null,
+     "alt": 348,
+     "kind": "ville"
+    },
+    {
+     "label": "RIMAUCOURT",
+     "km": 80,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ANDELOT",
+     "km": 83,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "DARMANNES",
+     "km": 101,
+     "alt": 347,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUMONT",
+     "km": 112,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "JONCHERY",
+     "km": 119,
+     "alt": 279,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAISY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "JUZENNECOURT",
+     "km": 127,
+     "alt": 302,
+     "kind": "ville"
+    },
+    {
+     "label": "COLOMBEY-LES-2-ÉGLISES",
+     "km": 139,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VILLENEUVE AUX FRÊNES",
+     "km": 143,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIGNOL-LE-CHÂTEAU",
+     "km": 146,
+     "alt": 274,
+     "kind": "ville"
+    },
+    {
+     "label": "BAR-sur-AUBE",
+     "km": 154,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AILLEVILLE",
+     "km": 157,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARSONVAL",
+     "km": 162,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON-NEUVE",
+     "km": 164,
+     "alt": 153,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOSSANCOURT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TRANNES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROTHIÈRE",
+     "km": 172,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIENNE LE CHÂTEAU",
+     "km": 178,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "LESMONT",
+     "km": 188,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "PINEY",
+     "km": 197,
+     "alt": 119,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BELLE-ÉPINE",
+     "km": 206,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CRENEY",
+     "km": 210,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-Ste-MARIE",
+     "km": 213,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TROYES (STADE)",
+     "km": 216,
+     "alt": 113,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "NANCY : aucun km imprimé dans la rangée des km de passage ; seul le 0 de l'échelle figure dessous, donc km laissé à null.",
+    "Altitudes imprimées sans nom (sommets ou points intermédiaires), non reprises comme points : 381, 286, 289, 338, 315, 361, 342, 322, 326, 290, 357, 275, 270, 382, 363 et 144 m. Leur rattachement aux noms voisins est incertain, notamment pour THUILLEY-AUX-GROSEILLES (384 ou 286), MARTIGNY-LES-GERBONVAUX (350 ou 315), ALLAIN/COLOMBEY-LES-BELLES (324/289/327) et JUZENNECOURT (302 ou 363).",
+    "St-BLIN / PRÉ-SOUS-LAFAUCHE : l'altitude 348 m est placée entre les deux noms, rattachement incertain. St-BLIN n'a pas de km lisible distinct (seuls 72, 76, 80 et 83 apparaissent pour quatre noms) ; l'attribution de 80 et 83 à RIMAUCOURT et ANDELOT est incertaine.",
+    "BLAISY / JUZENNECOURT : un seul km imprimé (127) pour les deux noms, attribution incertaine.",
+    "BAR-sur-AUBE : altitude illisible (165 ou 185 m ?).",
+    "ARSONVAL : altitude illisible (129 ou 139 m ?).",
+    "BOSSANCOURT / TRANNES : sept km imprimés (154, 157, 162, 164, 16?, 172, 178) pour huit noms entre BAR-sur-AUBE et BRIENNE LE CHÂTEAU. Le chiffre 16? (168 ou 169 ?) est illisible et pourrait appartenir à TRANNES ; attributions incertaines.",
+    "LA BELLE-ÉPINE : altitude illisible (128 ou 178 m ?).",
+    "TROYES : le 216 est imprimé en fin d'échelle et sert aussi de longueur totale ; le mot STADE est imprimé en petits caractères à côté de TROYES."
+   ]
+  },
+  {
+   "total_km": 216,
+   "points": [
+    {
+     "label": "NANCY",
+     "km": 0,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVES-MAISONS",
+     "km": 8,
+     "alt": 222,
+     "kind": "ville"
+    },
+    {
+     "label": "BAINVILLE-sur-MADON",
+     "km": 11,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAIZIÈRES",
+     "km": 14,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THUILLEY-AUX-GROSEILLES",
+     "km": 21,
+     "alt": 384,
+     "kind": "ville"
+    },
+    {
+     "label": "ALLAIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COLOMBEY-LES-BELLES",
+     "km": 27,
+     "alt": 327,
+     "kind": "ville"
+    },
+    {
+     "label": "AUTREVILLE",
+     "km": 36,
+     "alt": 297,
+     "kind": "ville"
+    },
+    {
+     "label": "MARTIGNY-LES-GERBONVAUX",
+     "km": 42,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SOULOSSE",
+     "km": 49,
+     "alt": 287,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUFCHÂTEAU",
+     "km": 55,
+     "alt": 289,
+     "kind": "ville"
+    },
+    {
+     "label": "LIFFOL-LE-GRAND",
+     "km": 66,
+     "alt": 313,
+     "kind": "ville"
+    },
+    {
+     "label": "LIFFOL-LE-PETIT",
+     "km": 72,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PRÉ-SOUS-LAFAUCHE",
+     "km": 74,
+     "alt": 348,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BLIN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RIMAUCOURT",
+     "km": 86,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ANDELOT",
+     "km": 89,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "DARMANNES",
+     "km": 101,
+     "alt": 347,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUMONT",
+     "km": 112,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "JONCHERY",
+     "km": 119,
+     "alt": 279,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAISY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "JUZENNECOURT",
+     "km": 127,
+     "alt": 302,
+     "kind": "ville"
+    },
+    {
+     "label": "COLOMBEY-LES-2-ÉGLISES",
+     "km": 139,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VILLENEUVE AUX FRÊNES",
+     "km": 142,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LIGNOL-LE-CHÂTEAU",
+     "km": 146,
+     "alt": 274,
+     "kind": "ville"
+    },
+    {
+     "label": "BAR-sur-AUBE",
+     "km": 154,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "AILLEVILLE",
+     "km": 157,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARSONVAL",
+     "km": 162,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON-NEUVE",
+     "km": 164,
+     "alt": 153,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOSSANCOURT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TRANNES",
+     "km": 170,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROTHIÈRE",
+     "km": 172,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIENNE LE CHÂTEAU",
+     "km": 178,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "LESMONT",
+     "km": 188,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "PINEY",
+     "km": 197,
+     "alt": 119,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BELLE-ÉPINE",
+     "km": 206,
+     "alt": 128,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CRENEY",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-Ste-MARIE",
+     "km": 213,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TROYES",
+     "km": 216,
+     "alt": 113,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ALLAIN : km non lisible sous le nom ; altitude ambiguë entre 324 et 289 m imprimés côte à côte",
+    "MARTIGNY-LES-GERBONVAUX : altitude ambiguë entre 350 et 315 m",
+    "St-BLIN : aucun km lisible sous le nom (seuls 86 et 89 apparaissent dans cette zone)",
+    "BLAISY : altitude ambiguë entre 382 et 302 m",
+    "ARSONVAL : altitude illisible (129 ou 179 m)",
+    "BOSSANCOURT : km illisible dans la série 162-178",
+    "TRANNES et LA ROTHIÈRE : km 170 et 172 peu nets",
+    "CRENEY : km illisible (211 probable mais incertain) ; PONT-Ste-MARIE 213 peu net",
+    "TROYES : petite mention illisible à côté du nom (Gt ADe ?)",
+    "Altitudes imprimées sans nom (381, 286, 324, 338, 350, 361, 342, 322, 336, 290, 357, 275, 363, 270, 382, 144 m) non transcrites faute de nom"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 38,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "TROYES (STADE)",
+    "a": {
+     "label": "TROYES (STADE)",
+     "km": 216,
+     "alt": 113,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "TROYES",
+    "b": {
+     "label": "TROYES",
+     "km": 216,
+     "alt": 113,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "NANCY",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "altitude",
+    "label": "ALLAIN",
+    "a": 324,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MARTIGNY-LES-GERBONVAUX",
+    "a": 350,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "NEUFCHÂTEAU",
+    "a": 56,
+    "b": 55
+   },
+   {
+    "type": "km",
+    "label": "PRÉ-SOUS-LAFAUCHE",
+    "a": 76,
+    "b": 74
+   },
+   {
+    "type": "altitude",
+    "label": "PRÉ-SOUS-LAFAUCHE",
+    "a": null,
+    "b": 348
+   },
+   {
+    "type": "altitude",
+    "label": "St-BLIN",
+    "a": 348,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "RIMAUCOURT",
+    "a": 80,
+    "b": 86
+   },
+   {
+    "type": "km",
+    "label": "ANDELOT",
+    "a": 83,
+    "b": 89
+   },
+   {
+    "type": "km",
+    "label": "LA VILLENEUVE AUX FRÊNES",
+    "a": 143,
+    "b": 142
+   },
+   {
+    "type": "altitude",
+    "label": "BAR-sur-AUBE",
+    "a": null,
+    "b": 165
+   },
+   {
+    "type": "km",
+    "label": "TRANNES",
+    "a": null,
+    "b": 170
+   },
+   {
+    "type": "altitude",
+    "label": "TRANNES",
+    "a": null,
+    "b": 142
+   },
+   {
+    "type": "altitude",
+    "label": "LA ROTHIÈRE",
+    "a": 142,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LA BELLE-ÉPINE",
+    "a": null,
+    "b": 128
+   },
+   {
+    "type": "km",
+    "label": "CRENEY",
+    "a": 210,
+    "b": null
+   }
+  ]
+ }
+}

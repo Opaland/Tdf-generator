@@ -1,0 +1,659 @@
+{
+ "year": "1953",
+ "stage": "17",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3593,
+ "lectures": [
+  {
+   "total_km": 262,
+   "points": [
+    {
+     "label": "MONACO",
+     "km": null,
+     "alt": 1,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULIEU-sur-MER",
+     "km": null,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEFRANCHE-sur-MER",
+     "km": 14,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "NICE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CROS DE CAGNES",
+     "km": 30,
+     "alt": 5,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VILLENEUVE-LOUBET",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "LE ROURET",
+     "km": 44,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GRASSE",
+     "km": 57,
+     "alt": 333,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU PILON",
+     "km": 66,
+     "alt": 786,
+     "kind": "col"
+    },
+    {
+     "label": "St-VALLIER",
+     "km": null,
+     "alt": 724,
+     "kind": "ville"
+    },
+    {
+     "label": "PAS DE LA FAYE",
+     "km": 73,
+     "alt": 981,
+     "kind": "col"
+    },
+    {
+     "label": "ESCRAGNOLLES",
+     "km": 85,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VALFERRIÈRE",
+     "km": 91,
+     "alt": 1148,
+     "kind": "col"
+    },
+    {
+     "label": "LE LOGIS DU PIN",
+     "km": 101,
+     "alt": 1050,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LUENS",
+     "km": null,
+     "alt": 1054,
+     "kind": "col"
+    },
+    {
+     "label": "LA GARDE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTELLANE",
+     "km": 116,
+     "alt": 724,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES LÈQUES",
+     "km": 129,
+     "alt": 1149,
+     "kind": "col"
+    },
+    {
+     "label": "SENEZ",
+     "km": 139,
+     "alt": 740,
+     "kind": "ville"
+    },
+    {
+     "label": "BARRÊME",
+     "km": 144,
+     "alt": 730,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUREDON",
+     "km": 162,
+     "alt": 698,
+     "kind": "ville"
+    },
+    {
+     "label": "DIGNE",
+     "km": 174,
+     "alt": 608,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BRUSQUET",
+     "km": 186,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA JAVIE",
+     "km": 189,
+     "alt": 802,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUJEU",
+     "km": 192,
+     "alt": 917,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU LABOURET",
+     "km": 205,
+     "alt": 1244,
+     "kind": "col"
+    },
+    {
+     "label": "LE VERNET",
+     "km": null,
+     "alt": 1127,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE MAURE",
+     "km": 216,
+     "alt": 1347,
+     "kind": "col"
+    },
+    {
+     "label": "SEYNE-les-ALPES",
+     "km": null,
+     "alt": 1230,
+     "kind": "ville"
+    },
+    {
+     "label": "SELONNET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "REMOLLON",
+     "km": 240,
+     "alt": 653,
+     "kind": "ville"
+    },
+    {
+     "label": "VALSERRES",
+     "km": 247,
+     "alt": 710,
+     "kind": "ville"
+    },
+    {
+     "label": "JARJAYES",
+     "km": 252,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SENTINELLE",
+     "km": 254,
+     "alt": 990,
+     "kind": "col"
+    },
+    {
+     "label": "GAP",
+     "km": 262,
+     "alt": 743,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Image basse résolution : la plupart des altitudes et kilomètres sont lus avec incertitude.",
+    "total_km : la valeur 262 (près de GAP) est peu lisible ; elle pourrait être 263.",
+    "MONACO : l'altitude « 1 m » est peu nette.",
+    "NICE : deux altitudes (17 m et 9 m) apparaissent près du nom, sans qu'on puisse attribuer laquelle.",
+    "CROS DE CAGNES / VILLENEUVE-LOUBET : il est incertain que le km 30 soit sous Cros de Cagnes plutôt que sous Villeneuve-Loubet.",
+    "VILLEFRANCHE-sur-MER : l'attribution du km 14 à Villefranche plutôt qu'à Beaulieu est incertaine.",
+    "LE ROURET : l'altitude est illisible.",
+    "GRASSE : le km 57 est peu lisible.",
+    "ESCRAGNOLLES : l'altitude est illisible.",
+    "LE LOGIS DU PIN : le km (101 ou 107) et l'altitude sont incertains.",
+    "CASTELLANE : le km 116 est peu lisible.",
+    "LE BRUSQUET, LA JAVIE, BEAUJEU : les km 186, 189 et 192 sont serrés et leur attribution est incertaine.",
+    "LE VERNET : le nom est partiellement lisible ; son altitude pourrait être 1127 ou 1147 m.",
+    "COL DE MAURE : le km 216 et l'altitude 1347 m sont incertains.",
+    "SELONNET : le nom est partiellement lisible et l'altitude est illisible.",
+    "JARJAYES : le nom est partiellement lisible (« …JAYES ») et l'altitude est illisible.",
+    "COL DE LA SENTINELLE : l'altitude 990 m est incertaine.",
+    "Plusieurs altitudes imprimées sans nom (91, 132, 240, 322, 402, 867, 1102, 942, 775, 596, 590, 664, 825 m environ) ne sont pas listées comme points."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "MONACO",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULIEU-sur-MER",
+     "km": null,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEFRANCHE-sur-MER",
+     "km": 14,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "NICE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CROS DE CAGNES",
+     "km": 30,
+     "alt": 3,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VILLENEUVE-LOUBET",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "LE ROURET",
+     "km": 44,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GRASSE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU PILON",
+     "km": null,
+     "alt": 786,
+     "kind": "col"
+    },
+    {
+     "label": "St-VALLIER",
+     "km": 68,
+     "alt": 724,
+     "kind": "ville"
+    },
+    {
+     "label": "PAS DE LA FAYE",
+     "km": 73,
+     "alt": 981,
+     "kind": "col"
+    },
+    {
+     "label": "ESCRAGNOLLES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VALFERRIÈRE",
+     "km": 91,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "LE LOGIS DU PIN",
+     "km": 103,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LUENS",
+     "km": null,
+     "alt": 1054,
+     "kind": "col"
+    },
+    {
+     "label": "LA GARDE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTELLANE",
+     "km": 116,
+     "alt": 724,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES LÈQUES",
+     "km": 129,
+     "alt": 1148,
+     "kind": "col"
+    },
+    {
+     "label": "SENEZ",
+     "km": 139,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BARRÊME",
+     "km": 144,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUREDON",
+     "km": 162,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DIGNE",
+     "km": 174,
+     "alt": 608,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BRUSQUET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA JAVIE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUJEU",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU LABOURET",
+     "km": 205,
+     "alt": 1244,
+     "kind": "col"
+    },
+    {
+     "label": "LE VERNET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE MAURE",
+     "km": 216,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "SEYNE-les-ALPES",
+     "km": null,
+     "alt": 1200,
+     "kind": "ville"
+    },
+    {
+     "label": "SELONNET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "REMOLLON",
+     "km": 240,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VALSERRES",
+     "km": 247,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "JARJAYES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LA SENTINELLE",
+     "km": null,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "GAP",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Image basse résolution : rattachement des km aux colonnes approximatif.",
+    "total_km : dernier km imprimé (vers 260-262) illisible.",
+    "MONACO : altitude (1 m ?) illisible.",
+    "VILLEFRANCHE-sur-MER : rattachement du km 14 incertain.",
+    "NICE : altitudes voisines 17 m et 9 m, attribution impossible.",
+    "Noms associés aux altitudes 91 m et 182 m illisibles, non transcrits.",
+    "LE ROURET : altitude illisible (391 m ?).",
+    "GRASSE : altitude (333 m ?) et km (47 ou 52) illisibles.",
+    "COL DU PILON : km illisible (64 ou 67).",
+    "ESCRAGNOLLES : km illisible (81 ou 85), altitude incertaine (867 m ?).",
+    "COL DE VALFERRIÈRE : altitude illisible (1148 ou 1169 m ?).",
+    "LE LOGIS DU PIN : altitude illisible (1050 ou 1102 m ?).",
+    "LA GARDE : altitude illisible (943 m ?).",
+    "SENEZ, BARRÊME : altitudes illisibles (environ 730-775 m).",
+    "CHÂTEAUREDON : altitude illisible.",
+    "LE BRUSQUET, LA JAVIE, BEAUJEU : km 186/187/189/191 non attribuables, ordre incertain.",
+    "COL DE MAURE : altitude illisible (1347 m ?).",
+    "Noms des points à 915 m (vers km 225) et 655 m (vers km 238) illisibles, non transcrits.",
+    "JARJAYES, COL DE LA SENTINELLE : km 252 et 254 non attribuables avec certitude.",
+    "GAP : altitude illisible (743 m ?).",
+    "Départements ALPES-MARITIMES, BASSES-ALPES, HAUTES-ALPES imprimés sous l'axe, non retenus comme points."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 35,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "MONACO",
+    "a": 1,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "VILLENEUVE-LOUBET",
+    "a": 35,
+    "b": 20
+   },
+   {
+    "type": "km",
+    "label": "GRASSE",
+    "a": 57,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "GRASSE",
+    "a": 333,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "COL DU PILON",
+    "a": 66,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "St-VALLIER",
+    "a": null,
+    "b": 68
+   },
+   {
+    "type": "km",
+    "label": "ESCRAGNOLLES",
+    "a": 85,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "COL DE VALFERRIÈRE",
+    "a": 1148,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LE LOGIS DU PIN",
+    "a": 101,
+    "b": 103
+   },
+   {
+    "type": "altitude",
+    "label": "LE LOGIS DU PIN",
+    "a": 1050,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SENEZ",
+    "a": 740,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BARRÊME",
+    "a": 730,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "CHÂTEAUREDON",
+    "a": 698,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LE BRUSQUET",
+    "a": 186,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA JAVIE",
+    "a": 189,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LA JAVIE",
+    "a": 802,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "BEAUJEU",
+    "a": 192,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BEAUJEU",
+    "a": 917,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LE VERNET",
+    "a": 1127,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "COL DE MAURE",
+    "a": 1347,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SEYNE-les-ALPES",
+    "a": 1230,
+    "b": 1200
+   },
+   {
+    "type": "altitude",
+    "label": "REMOLLON",
+    "a": 653,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "VALSERRES",
+    "a": 710,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "JARJAYES",
+    "a": 252,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "COL DE LA SENTINELLE",
+    "a": 254,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "COL DE LA SENTINELLE",
+    "a": 990,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "GAP",
+    "a": 262,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "GAP",
+    "a": 743,
+    "b": null
+   },
+   {
+    "type": "total",
+    "a": 262,
+    "b": null
+   }
+  ]
+ }
+}

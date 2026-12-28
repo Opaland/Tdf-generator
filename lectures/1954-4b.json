@@ -1,0 +1,337 @@
+{
+ "year": "1954",
+ "stage": "4b",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2054,
+ "lectures": [
+  {
+   "total_km": 131,
+   "points": [
+    {
+     "label": "ROUEN (CIRCUIT)",
+     "km": null,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND COURONNE",
+     "km": 7,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULINEAUX",
+     "km": 10.5,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "St-OUEN-DE-T.",
+     "km": 17,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-ACHARD",
+     "km": 22,
+     "alt": 135,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUGEMONTIERS",
+     "km": null,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AUDEMER",
+     "km": 45,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUTAINVILLE",
+     "km": 49,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MACLOU",
+     "km": 53,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "FIQUEFLEUR",
+     "km": 63,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LA RIVIÈRE",
+     "km": 67,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HONFLEUR",
+     "km": 69,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉQUEMAUVILLE",
+     "km": 73,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "PENNEDEPIE",
+     "km": 76,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERVILLE",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "TROUVILLE",
+     "km": 86,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "DEAUVILLE",
+     "km": 88,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉNERVILLE",
+     "km": null,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS",
+     "km": 94,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "HOULGATE",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "DIVES",
+     "km": 102,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "CABOURG",
+     "km": 104,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "VARAVILLE",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉROUVILLETTE",
+     "km": 117,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN (CIRCUIT)",
+     "km": 131,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ROUEN : seul le « 0 » de l'échelle graduée figure sous le nom, aucun km propre n'est imprimé, donc km mis à null.",
+    "St-OUEN-DE-T. : deux cotes voisines (128 m et 135 m). 128 m est retenu car il est aligné avec le nom, mais 135 m reste possible.",
+    "ÉQUEMAUVILLE : la cote 30 m est retenue, mais 24 m est imprimé tout près (entre Équemauville et Pennedepie).",
+    "VILLERVILLE : la cote 33 m est retenue, mais 45 m est imprimé juste à côté.",
+    "LA RIVIÈRE : aucune altitude n'est clairement associée au nom."
+   ]
+  },
+  {
+   "total_km": 131,
+   "points": [
+    {
+     "label": "ROUEN (CIRCUIT)",
+     "km": null,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND COURONNE",
+     "km": 7,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULINEAUX",
+     "km": 10.5,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "St.-OUEN-DE-T.",
+     "km": 17,
+     "alt": 128,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-ACHARD",
+     "km": 22,
+     "alt": 135,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUGEMONTIERS",
+     "km": null,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AUDEMER",
+     "km": 45,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUTAINVILLE",
+     "km": 49,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "St.-MACLOU",
+     "km": 53,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "FIQUEFLEUR",
+     "km": 63,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LA RIVIÈRE",
+     "km": 67,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HONFLEUR",
+     "km": 69,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉQUEMAUVILLE",
+     "km": 73,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "PENNEDEPIE",
+     "km": 76,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERVILLE",
+     "km": null,
+     "alt": 33,
+     "kind": "ville"
+    },
+    {
+     "label": "TROUVILLE",
+     "km": 86,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "DEAUVILLE",
+     "km": 88,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉNERVILLE",
+     "km": null,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS",
+     "km": 94,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "HOULGATE",
+     "km": null,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "DIVES",
+     "km": 102,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "CABOURG",
+     "km": 104,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "VARAVILLE",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "HÉROUVILLETTE",
+     "km": 117,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN (CIRCUIT)",
+     "km": 131,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ROUEN (CIRCUIT) : seul le « 0 » de l'échelle graduée figure sous le nom. Aucun km n'est imprimé dans la rangée des kilométrages, donc null.",
+    "St.-OUEN-DE-T. : deux altitudes voisines (128 m. et 135 m.). J'ai retenu 128 m., la plus proche de la colonne du nom et du km 17.",
+    "PENNEDEPIE : deux altitudes voisines (24 m. et 9 m.). J'ai retenu 9 m., alignée avec le nom et le km 76.",
+    "LA RIVIÈRE : aucune altitude n'est lisible dans sa colonne.",
+    "VILLERS : le km 94 est légèrement décalé à droite du nom ; le rattachement est probable mais pas certain.",
+    "Altitudes imprimées sans nom (points intermédiaires non transcrits) : 128 m. (vers km 3), 124 m. (vers km 13), 135 m. et 120 m. (entre St.-Ouen et Bourg-Achard), 120 m., 128 m., 26 m. et 28 m. (km 33 à 43), 102 m., 12 m. et 101 m. (entre St.-Maclou et Fiquefleur), 24 m., 45 m., 68 m., 75 m., 162 m., 57 m., 19 m. et 39 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": []
+ }
+}

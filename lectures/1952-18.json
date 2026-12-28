@@ -1,0 +1,423 @@
+{
+ "year": "1952",
+ "stage": "18",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2037,
+ "lectures": [
+  {
+   "total_km": 149,
+   "points": [
+    {
+     "label": "BAGNÈRES DE BIGORRE",
+     "km": 0,
+     "alt": 542,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUDÉAN",
+     "km": 4,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAN",
+     "km": 5,
+     "alt": 656,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPAN",
+     "km": 11,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "GRIPP",
+     "km": 15,
+     "alt": 1020,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 28,
+     "alt": 2115,
+     "kind": "col"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 39,
+     "alt": 1219,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ-St-SAUVEUR",
+     "km": 46,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": 58,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": 64,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRAS",
+     "km": 67,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": 73,
+     "alt": 862,
+     "kind": "ville"
+    },
+    {
+     "label": "MARSOUS",
+     "km": 74,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRENS",
+     "km": 76,
+     "alt": 878,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": 84,
+     "alt": 1465,
+     "kind": "col"
+    },
+    {
+     "label": "Bne DÉPARTt",
+     "km": 86,
+     "alt": 1359,
+     "kind": "autre"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": 94,
+     "alt": 1704,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 106,
+     "alt": 750,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": 112,
+     "alt": 531,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": 119,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIE-JUZON",
+     "km": 123,
+     "alt": 412,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉVIGNAC-MEYRAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉBÉNAC",
+     "km": 133,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": 141,
+     "alt": 202,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": 149,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BAGNÈRES DE BIGORRE : le km 0 correspond au départ et au « 0 » de l'échelle, sans mention « K » propre sous le nom.",
+    "ARRAS : l'altitude 837 m est imprimée seule, juste après le nom, sur un repère distinct. Elle n'a donc pas été attribuée à Arras.",
+    "MARSOUS : aucune altitude n'est imprimée sous ce nom.",
+    "Bne DÉPARTt : abréviation de « borne départementale », transcrite telle qu'imprimée.",
+    "SÉVIGNAC-MEYRAC : aucun km ni altitude n'est imprimé sous ce nom. Les 480 m voisins semblent appartenir à un repère sans nom.",
+    "GAN : les 229 m voisins semblent appartenir à un repère sans nom. L'altitude retenue est 202 m.",
+    "Altitudes imprimées sans nom, donc non listées : 1280, 1333, 1800, 1538, 600, 837, 1400, 480, 229 et 182 m."
+   ]
+  },
+  {
+   "total_km": 149,
+   "points": [
+    {
+     "label": "BAGNÈRES DE BIGORRE",
+     "km": null,
+     "alt": 542,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUDÉAN",
+     "km": 4,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAN",
+     "km": 5,
+     "alt": 656,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPAN",
+     "km": 11,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "GRIPP",
+     "km": 15,
+     "alt": 1020,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 28,
+     "alt": 2115,
+     "kind": "col"
+    },
+    {
+     "label": "BARÈGES",
+     "km": 39,
+     "alt": 1219,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZ-St-SAUVEUR",
+     "km": 46,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": 58,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS-GAZOST",
+     "km": 64,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRAS",
+     "km": 67,
+     "alt": 837,
+     "kind": "ville"
+    },
+    {
+     "label": "AUCUN",
+     "km": 73,
+     "alt": 862,
+     "kind": "ville"
+    },
+    {
+     "label": "MARSOUS",
+     "km": 74,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRENS",
+     "km": 76,
+     "alt": 878,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SOULOR",
+     "km": 84,
+     "alt": 1445,
+     "kind": "col"
+    },
+    {
+     "label": "Bre DÉPARTt",
+     "km": 86,
+     "alt": 1359,
+     "kind": "autre"
+    },
+    {
+     "label": "COL D'AUBISQUE",
+     "km": 94,
+     "alt": 1704,
+     "kind": "col"
+    },
+    {
+     "label": "EAUX-BONNES",
+     "km": 106,
+     "alt": 750,
+     "kind": "ville"
+    },
+    {
+     "label": "LARUNS",
+     "km": 112,
+     "alt": 531,
+     "kind": "ville"
+    },
+    {
+     "label": "BIELLE",
+     "km": 119,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVIE-JUZON",
+     "km": 123,
+     "alt": 412,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉVIGNAC-MEYRAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉBÉNAC",
+     "km": 133,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "GAN",
+     "km": 141,
+     "alt": 202,
+     "kind": "ville"
+    },
+    {
+     "label": "PAU",
+     "km": 149,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BAGNÈRES DE BIGORRE : aucun km n'est imprimé dans la rangée des km. Seul le « 0 » de l'échelle figure sous le nom, d'où km null (départ, km 0 implicite).",
+    "ARRAS : le nom est décalé vers la gauche de sa colonne. Le rattachement au km 67 et à l'altitude 837 m est probable mais pas certain.",
+    "AUCUN / MARSOUS : les noms et les altitudes sont serrés entre les km 73 et 74. J'ai attribué 862 m à AUCUN et laissé MARSOUS sans altitude.",
+    "MARSOUS : la lettre centrale est peu nette (« MARBOUS » possible à l'impression).",
+    "Bre DÉPARTt : abréviation imprimée, probablement la limite départementale entre Hautes- et Basses-Pyrénées. Le rattachement de 1359 m à ce repère est probable.",
+    "SÉVIGNAC-MEYRAC : aucun km n'est imprimé sous ce nom. L'altitude 480 m, imprimée juste à droite, semble correspondre au point haut sans nom situé avant RÉBÉNAC. Elle n'est donc pas attribuée à ce nom.",
+    "Altitudes imprimées sans nom, non reprises dans la liste : 1280 m, 1333 m, 1800 m, 1538 m, 600 m, 1400 m, 480 m, 229 m et 182 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "Bne DÉPARTt",
+    "a": {
+     "label": "Bne DÉPARTt",
+     "km": 86,
+     "alt": 1359,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Bre DÉPARTt",
+    "b": {
+     "label": "Bre DÉPARTt",
+     "km": 86,
+     "alt": 1359,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "km",
+    "label": "BAGNÈRES DE BIGORRE",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "ARRAS",
+    "a": null,
+    "b": 837
+   },
+   {
+    "type": "altitude",
+    "label": "COL DE SOULOR",
+    "a": 1465,
+    "b": 1445
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 22,
+   "manques": [
+    "Arras-en-Lavedan",
+    "Borne départementale (Hautes-Pyrénées / Basses-Pyrénées)",
+    "Sévignacq-Meyracq"
+   ],
+   "enTrop": [
+    "ARRAS",
+    "Bne DÉPARTt",
+    "SÉVIGNAC-MEYRAC"
+   ],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Col du Soulor",
+     "cure": 1445,
+     "lu": 1465
+    }
+   ]
+  },
+  {
+   "trouves": 22,
+   "manques": [
+    "Arras-en-Lavedan",
+    "Borne départementale (Hautes-Pyrénées / Basses-Pyrénées)",
+    "Sévignacq-Meyracq"
+   ],
+   "enTrop": [
+    "ARRAS",
+    "Bre DÉPARTt",
+    "SÉVIGNAC-MEYRAC"
+   ],
+   "kmDiff": [
+    {
+     "label": "Bagnères-de-Bigorre",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

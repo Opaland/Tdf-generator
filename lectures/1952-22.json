@@ -1,0 +1,231 @@
+{
+ "year": "1952",
+ "stage": "22",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1558,
+ "lectures": [
+  {
+   "total_km": 63,
+   "points": [
+    {
+     "label": "Clermont-Ferrand",
+     "km": 0,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "La Plaine",
+     "km": 3,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maison Blanche",
+     "km": 6,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Riom",
+     "km": 14,
+     "alt": 337,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Cheix",
+     "km": 22,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Aigueperse",
+     "km": null,
+     "alt": 355,
+     "kind": "ville"
+    },
+    {
+     "label": "Gannat",
+     "km": 39,
+     "alt": 337,
+     "kind": "ville"
+    },
+    {
+     "label": "Gognat",
+     "km": 48,
+     "alt": 356,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Car' N 9 A - G C 6",
+     "km": 55,
+     "alt": 330,
+     "kind": "autre"
+    },
+    {
+     "label": "G C 6 Charmeil",
+     "km": 59,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "Vichy (Stade Vélodrome)",
+     "km": 63,
+     "alt": 264,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Clermont-Ferrand : le km 0 est le chiffre de la graduation de l'échelle sous le départ, pas un repère « K » spécifique.",
+    "Maison Blanche : l'altitude 355 m est imprimée sur un trait vertical distinct, un peu à droite du nom (km 6). Je ne l'ai donc pas attribuée.",
+    "Le Cheix : l'altitude 328 m est imprimée sur le trait vertical du creux, juste à gauche du nom (km 22). L'attribution est incertaine, j'ai mis null.",
+    "Aigueperse : aucun km « K » n'est imprimé sous le nom ; seule la graduation 30 de l'échelle est proche.",
+    "Plusieurs altitudes sont imprimées sans nom (330, 362, 367, 380, 357, 360, 320, 310, 354, 280 m). Elles ne sont pas listées comme points.",
+    "PUY DE DÔME et ALLIER sont imprimés sous l'échelle comme noms de départements (Puy-de-Dôme jusqu'à environ 37 km, puis Allier). Ce ne sont pas des points du parcours, ils ne sont pas listés.",
+    "Car' N 9 A - G C 6 : il s'agit vraisemblablement du carrefour de la N 9 A et du GC 6 (abréviations transcrites telles qu'imprimées)."
+   ]
+  },
+  {
+   "total_km": 63,
+   "points": [
+    {
+     "label": "CLERMONT-FERRAND",
+     "km": 0,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PLAINE",
+     "km": 3,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MAISON BLANCHE",
+     "km": 6,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RIOM",
+     "km": 14,
+     "alt": 337,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CHEIX",
+     "km": 22,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "AIGUEPERSE",
+     "km": null,
+     "alt": 355,
+     "kind": "ville"
+    },
+    {
+     "label": "GANNAT",
+     "km": 39,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GOGNAT",
+     "km": 48,
+     "alt": 356,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR' N 9 A - G C 6",
+     "km": 55,
+     "alt": 330,
+     "kind": "autre"
+    },
+    {
+     "label": "G C 6 CHARMEIL",
+     "km": 59,
+     "alt": 264,
+     "kind": "autre"
+    },
+    {
+     "label": "VICHY (STADE VÉLODROME)",
+     "km": 63,
+     "alt": 264,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MAISON BLANCHE : aucune altitude n'est imprimée dans sa colonne. Le « 355m » placé juste à droite correspond à un sommet sans nom vers le km 7,5, donc alt = null.",
+    "LE CHEIX : le « 328m » est imprimé un peu à gauche du nom, au creux vers le km 21, alors que le nom est aligné sur 22K. Le rattachement de 328 m à Le Cheix est probable mais pas certain.",
+    "AIGUEPERSE : aucun km suivi de « K » n'est imprimé sous le nom. Le « 30 » aligné est une graduation de l'échelle, donc km = null.",
+    "GANNAT : le nom (39K, imprimé « .39K ») est encadré par « 360m » à gauche et « 337m » à droite. Ces deux chiffres semblent marquer des points sans nom avant et après la ville, donc alt = null.",
+    "Altitudes imprimées sans nom, non transcrites comme points : 355, 330, 362, 367, 380, 357, 360, 337, 320, 310, 354 et 280 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 11,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "Le Cheix",
+    "a": null,
+    "b": 328
+   },
+   {
+    "type": "altitude",
+    "label": "Gannat",
+    "a": 337,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 7,
+   "manques": [
+    "Cognat-Lyonne",
+    "Carrefour N 9A – GC 6",
+    "Charmeil",
+    "Vichy"
+   ],
+   "enTrop": [
+    "Gognat",
+    "Car' N 9 A - G C 6",
+    "G C 6 Charmeil",
+    "Vichy (Stade Vélodrome)"
+   ],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Le Cheix",
+     "cure": 328,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 7,
+   "manques": [
+    "Cognat-Lyonne",
+    "Carrefour N 9A – GC 6",
+    "Charmeil",
+    "Vichy"
+   ],
+   "enTrop": [
+    "GOGNAT",
+    "CAR' N 9 A - G C 6",
+    "G C 6 CHARMEIL",
+    "VICHY (STADE VÉLODROME)"
+   ],
+   "kmDiff": [],
+   "altDiff": [
+    {
+     "label": "Gannat",
+     "cure": 337,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

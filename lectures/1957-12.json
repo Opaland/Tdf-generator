@@ -1,0 +1,450 @@
+{
+ "year": "1957",
+ "stage": "12",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.407,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CANNES",
+     "km": 0,
+     "alt": 2,
+     "kind": "ville"
+    },
+    {
+     "label": "MANDELIEU",
+     "km": 6,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ESTÉREL",
+     "km": 19,
+     "alt": 314,
+     "kind": "col"
+    },
+    {
+     "label": "FRÉJUS",
+     "km": 34,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-AYGULF",
+     "km": 41,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VAL D'ESQUIÈRES",
+     "km": 47,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINTE-MAXIME",
+     "km": 55,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "COGOLIN",
+     "km": 68,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MOLE",
+     "km": 77,
+     "alt": 57,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE GRATTELOUP",
+     "km": 93,
+     "alt": 200,
+     "kind": "col"
+    },
+    {
+     "label": "LA LONDE DES MAURES",
+     "km": 101,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "HYÈRES",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BAYORRE",
+     "km": 113,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carr. des 4-CHEMINS",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA VALETTE DU VAR",
+     "km": 122,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Pied du MONT FARON",
+     "km": 126,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CÔTE 665",
+     "km": null,
+     "alt": 665,
+     "kind": "côte"
+    },
+    {
+     "label": "TOULON",
+     "km": 145,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "près OLLIOULES",
+     "km": 153,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BEAUSSET",
+     "km": 163,
+     "alt": 167,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-ANNE-DU-CAMP.",
+     "km": null,
+     "alt": 397,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CUGES-LES-PINS",
+     "km": 177,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE L'ANGE",
+     "km": null,
+     "alt": 217,
+     "kind": "col"
+    },
+    {
+     "label": "Carref. COULIN",
+     "km": null,
+     "alt": 125,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GÉMENOS",
+     "km": 184,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE L'ESPIGOULIER",
+     "km": 196,
+     "alt": 728,
+     "kind": "col"
+    },
+    {
+     "label": "AURIOL",
+     "km": 212,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": 228,
+     "alt": 109,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARASSE",
+     "km": 231,
+     "alt": 57,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEILLE",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : le chiffre final sous l'échelle est coupé (« 2… »), illisible.",
+    "CANNES : le 0 est celui de l'échelle, aucun km distinct imprimé sous le nom.",
+    "LA MOLE : l'altitude « 57 m. » est imprimée à droite du nom et non devant ; son rattachement est incertain.",
+    "COL DE GRATTELOUP : le km 93 est imprimé un peu après le sommet, sous une altitude isolée « 46 m. » sans nom. Le rattachement du km est incertain.",
+    "HYÈRES / LA BAYORRE : un seul km (113) imprimé pour ces deux noms rapprochés ; je l'attribue à La Bayorre.",
+    "Carr. des 4-CHEMINS / LA VALETTE DU VAR : un seul km (122) pour deux noms ; je l'attribue à La Valette.",
+    "CÔTE 665 : aucun km imprimé au sommet ; 665 est lu comme l'altitude d'après le nom.",
+    "Altitudes isolées sans nom (« 416 m. » près du sommet de Ste-Anne, « 350 m. » près du Col de l'Ange) : non transcrites comme points. Pour COL DE L'ANGE, l'attribution de 217 m. plutôt que 350 m. est incertaine.",
+    "AUBAGNE (228) et LA BARASSE (231) : chiffres petits et peu nets en basse résolution, lecture incertaine.",
+    "MARSEILLE : km d'arrivée coupé en bord d'image."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CANNES",
+     "km": 0,
+     "alt": 2,
+     "kind": "ville"
+    },
+    {
+     "label": "MANDELIEU",
+     "km": 6,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ESTÉREL",
+     "km": 16,
+     "alt": 314,
+     "kind": "autre"
+    },
+    {
+     "label": "FRÉJUS",
+     "km": 34,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-AYGULF",
+     "km": 41,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VAL D'ESQUIÈRES",
+     "km": 47,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINTE-MAXIME",
+     "km": 55,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "COGOLIN",
+     "km": 68,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MOLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE GRATTELOUP",
+     "km": null,
+     "alt": 200,
+     "kind": "col"
+    },
+    {
+     "label": "LA LONDE DES MAURES",
+     "km": 101,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "HYÈRES",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BAYORRE",
+     "km": 113,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carr. des 4-CHEMINS",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA VALETTE DU VAR",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Pied du MONT FARON",
+     "km": 122,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COTE 665",
+     "km": 126,
+     "alt": 665,
+     "kind": "côte"
+    },
+    {
+     "label": "TOULON",
+     "km": 145,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "près OLLIOULES",
+     "km": 153,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE BEAUSSET",
+     "km": 163,
+     "alt": 167,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-ANNE-DU-CAMP.",
+     "km": null,
+     "alt": 397,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CUGES-LES-PINS",
+     "km": 177,
+     "alt": 191,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE L'ANGE",
+     "km": null,
+     "alt": 217,
+     "kind": "col"
+    },
+    {
+     "label": "Carref. COULIN",
+     "km": null,
+     "alt": 125,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GÉMENOS",
+     "km": 184,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE L'ESPIGOULIER",
+     "km": 196,
+     "alt": 728,
+     "kind": "col"
+    },
+    {
+     "label": "AURIOL",
+     "km": 212,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": 228,
+     "alt": 109,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARASSE",
+     "km": 231,
+     "alt": 57,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MARSEILLE",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : le dernier chiffre de l'échelle et le km d'arrivée à MARSEILLE sont coupés au bord droit de l'image, illisibles.",
+    "MARSEILLE : km d'arrivée coupé au bord de l'image, mis à null.",
+    "LA MOLE : aucun km ni altitude imprimés dans sa colonne ; la colonne voisine porte « 57 m. » et le km 77 sans nom, possiblement rattachés à La Mole, non attribués.",
+    "COL DE GRATTELOUP : pas de km imprimé sous le nom ; la colonne voisine porte « 46 m. » et le km 93 sans nom, non attribués.",
+    "HYÈRES : pas de km imprimé dans sa colonne ; le km 113 a été rattaché à LA BAYORRE, plus proche.",
+    "LA VALETTE DU VAR / Pied du MONT FARON : le km 122 est imprimé entre les deux colonnes ; rattaché au Pied du Mont Faron, attribution incertaine.",
+    "COTE 665 : km lu « 126 », mais sa position sous le profil (vers le sommet, à droite) le rend peu cohérent ; chiffre peu lisible (126, 134 ou 136 ?). « 665 » est une cote d'altitude sans « m. » ; la nature (côte ou point coté) est incertaine.",
+    "Altitudes imprimées sans nom, non retenues comme points : « 57 m. » (km 77), « 46 m. » (km 93), « 416 m. » (sommet avant STE-ANNE-DU-CAMP.) et « 350 m. » (entre CUGES-LES-PINS et COL DE L'ANGE).",
+    "COL DE L'ANGE : groupe de chiffres serrés (350 m., 217 m., 125 m.) ; le rattachement de 217 au Col de l'Ange et de 125 au Carref. Coulin est incertain, 350 pouvant être l'altitude du col.",
+    "CUGES-LES-PINS / Carref. COULIN / GÉMENOS : les km 177 et 184 sont rattachés par proximité de colonne ; le Carref. Coulin n'a pas de km propre lisible.",
+    "près OLLIOULES : premier mot peu lisible (« près » ou « par »)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 30,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "L'ESTÉREL",
+    "a": 19,
+    "b": 16
+   },
+   {
+    "type": "km",
+    "label": "LA MOLE",
+    "a": 77,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LA MOLE",
+    "a": 57,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "COL DE GRATTELOUP",
+    "a": 93,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA VALETTE DU VAR",
+    "a": 122,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Pied du MONT FARON",
+    "a": 126,
+    "b": 122
+   },
+   {
+    "type": "km",
+    "label": "CÔTE 665",
+    "a": null,
+    "b": 126
+   }
+  ]
+ }
+}
