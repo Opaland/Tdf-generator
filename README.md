@@ -25,13 +25,13 @@ par étape, sans repasser chacune à la main. **Fiches côte-par-côte automatiq
 ## Prérequis : Node.js installé
 
 Les 3 commandes ci-dessous supposent que [Node.js](https://nodejs.org/) (version
-20 ou plus récente) est déjà installé. Pas développeur et jamais installé Node ?
+22 ou plus récente) est déjà installé. Pas développeur et jamais installé Node ?
 
 1. Téléchargez la version « LTS » sur [nodejs.org](https://nodejs.org/) (bouton
    principal de la page d'accueil) et lancez l'installeur — Windows, macOS et Linux.
 2. Vérifiez l'installation dans un terminal (invite de commandes) :
    ```bash
-   node --version   # doit afficher v20 ou plus
+   node --version   # doit afficher v22 ou plus
    npm --version
    ```
 3. Erreur `npm: command not found` (ou `'npm' n'est pas reconnu…` sous Windows) :

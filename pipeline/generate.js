@@ -13,7 +13,7 @@ const { detectDescents, nameDescents, reconcileDescentSummits } = require('./des
 const { analyzeByKm, detectFauxPlats, kmDepuisEchantillons } = require('./kmanalysis');
 const { runChecks, assainirChecks } = require('./checks');
 const { editionPublique } = require('./notesPubliques');
-const { etapeAffichee } = require('./affichage');
+const { etapeAffichee, deWikipedia, nomLieu } = require('./affichage');
 const { isOffline } = require('./http');
 const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
@@ -468,6 +468,8 @@ function loadStageFull(stageId) {
     edition: editionPublique(edition),
     waypoints: waypoints.map((w) => ({
       ...w,
+      // Nom en français à montrer ; `label`, lui, sert au géocodage.
+      ...(deWikipedia(stage.source) && nomLieu(w.label) !== w.label ? { label_affiche: nomLieu(w.label) } : {}),
       geocode: w.geocode ? JSON.parse(w.geocode) : null,
       bonus_sec: w.bonus_sec ? JSON.parse(w.bonus_sec) : null,
     })),

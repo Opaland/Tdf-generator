@@ -4402,6 +4402,11 @@ Mousse de Poche). Une PR par story, relecture adverse sur tout code.
   Critères : test de l'`ignore` vu rouge puis vert ; `npm test` et lint
   verts. Reste à décider : prise en charge de Node 20 (la 12.9 la rétablit
   mais perd Node 26).
+- [x] 42.7 Node 22 au minimum (issue #1066, décision de Cédric du
+  28/12/2026) : `engines`, README et docs alignés ; la CI teste 22 et 26.
+  Critères : `test/versionNode.test.js` vu rouge puis vert ; CI verte sur
+  les deux versions. Hors dépôt : contrôle obligatoire `test (20)` de `main`
+  à remplacer par `test (26)`.
 
 ## Epic 41 — Pivot : un site sur le Tour de France (étude du 10/11/2026)
 
@@ -7059,10 +7064,10 @@ n'exécute pas ces scripts.
   vivent que dans le cache de GitHub Actions (audit d'architecture, A2) :
   les versionner, les publier en artefact de release, ou accepter de les
   régénérer. Réduit au 27/12 : les tracés par édition de l'Epic 49 sont
-  dans le dépôt (`pipeline/data/traces/`) ;
-- le périmètre local (éditeur, import de traces, Strava) n'a plus évolué
-  depuis que le site d'histoire porte le projet : le geler, l'extraire ou
-  le garder tel quel.
+  dans le dépôt (`pipeline/data/traces/`).
+
+**Tranché par Cédric le 28/12/2026** : le périmètre local (éditeur, import
+de traces, Strava) reste tel quel, ni gelé, ni extrait.
 
 ## Epic 51 — Retours de la revue des personas du 27/12/2026
 
@@ -7215,3 +7220,37 @@ Sans image de profil pour les étapes dont le fichier source a répondu 403 le
   par une côte non routée ; ancre recalée et arrivée de 1986/17 au col du
   Granon ; 1980/11 sans cul-de-sac. Reste : les causes non établies citées
   dans les notes, et 1979/9 (inchangée).
+
+## Lot A du 28/12 — correctifs de code issus des relectures (#1067, #1070, #1018, #989)
+
+Critères d'acceptation : chaque correctif a un test vu rouge sans lui.
+
+- [x] A1 (XS) `etapes.csv` nomme les villes comme `villes-etapes.csv` (« Genève »).
+- [x] A2 (S) Enregistrer depuis l'éditeur une étape importée ne réécrit ni son nom
+  ni son type par leur traduction.
+- [x] A3 (S) Carnet : un sommet que le tracé n'atteint pas n'est plus donné en montée
+  finale ; l'altitude imprimée reste dite, comme non atteinte.
+- [x] A4 (XS) Carnet : « tracé incertain » dit sur combien de km quand ce n'est pas
+  tout le tronçon.
+- [x] A5 (S) Fiche locale d'une étape importée : points nommés en français ; les
+  libellés en base, qui servent au géocodage, ne changent pas.
+- [x] A6 (XS) Détails de confiance : les notes de travail sont repliées et nommées.
+- [x] A7 (XS) Contrôles : plus de « voir la note de curation », y compris stocké.
+- [x] A8 (S) Pages `partage/` : version et ses 3 points, sans script.
+- [x] A9 (XS) Relief : jamais « étape 0 » pour un prologue.
+- [x] A10 (XS) Tracé transcrit à plus de 20 % de la distance officielle : « Tracé peu
+  fiable ».
+- [x] A11 (XS) Bouton de version : `aria-controls` vers le bloc ouvert.
+- [x] A12 (XS) Correction des tunnels : mêmes segments approximés qu'à la génération.
+
+Vérifiés déjà corrigés avant ce lot : départ douteux dans les communes traversées
+(#1037), « circuit » dans l'audit de curation et « Wikipédia » (#1030, #1034).
+
+Non fait : `npm audit` (4 modérées, outils de développement) — `npm audit fix` en
+laisse 4 ; `typed-rest-client` fige `qs` 6.15.1 et `minimatch` demanderait de
+revenir à une ancienne version majeure de Stryker.
+
+Vérifié : les tests de A1 à A12 sont rouges sans les correctifs ; Playwright
+avant/après en 1440 et 375 px (A2, A5, A6, A8, A11). Non vérifié dans un
+navigateur : carnet d'une étape transcrite et fiche sans reconstitution (A3, A4,
+A9, A10, couverts par les tests seuls). Relecture adverse : à passer avant « done ».

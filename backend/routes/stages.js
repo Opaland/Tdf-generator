@@ -11,7 +11,7 @@ const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, o
 
 const { isOffline } = require('../../pipeline/http');
 const { itineraireDe } = require('./recits');
-const { ligneAffichee } = require('../../pipeline/affichage');
+const { ligneAffichee, etapeAffichee } = require('../../pipeline/affichage');
 const { communesAlong } = require('../../pipeline/communes');
 
 /** Waypoints reçus par POST/PUT /api/stages → lignes validées (règle 8).
@@ -148,18 +148,24 @@ module.exports = function register(app) {
   app.put('/api/stages/:id', wrap(async (req, res) => {
     const db = getDb();
     const id = stageId(req.params.id);
-    const stage = db.prepare('SELECT id FROM stages WHERE id = ?').get(id);
+    const stage = db.prepare('SELECT id, name, stage_type, source FROM stages WHERE id = ?').get(id);
     if (!stage) return res.status(404).json({ error: 'Étape introuvable' });
     // Un PUT pendant la génération était écrasé à la fin (l'étape repassait
     // « done » avec l'ancien tracé) ou faisait échouer la génération par
     // violation de clé étrangère (revue globale du 19/10/2026).
     if (running.has(id)) return res.status(409).json({ error: 'Génération en cours : modifiez l\'étape une fois la génération terminée' });
     const body = req.body || {};
-    const name = optionalString(body.name, 'name', MAX.name);
+    let name = optionalString(body.name, 'name', MAX.name);
     const date = optionalIsoDay(body.date, 'date');
     // '' (sélecteur de l'éditeur sans option correspondante, ex. type
     // Wikipédia brut) ne doit pas effacer le type stocké.
-    const stage_type = optionalString(body.stage_type, 'stage_type', MAX.stage_type) || null;
+    let stage_type = optionalString(body.stage_type, 'stage_type', MAX.stage_type) || null;
+    // Le nom et le type d'une étape importée sont traduits à la lecture
+    // (#1046) : l'éditeur les renvoie tels qu'il les a reçus. Inchangés,
+    // ils ne remplacent pas la valeur en base.
+    const lu = etapeAffichee(stage);
+    if (name === lu.name) name = null;
+    if (stage_type === lu.stage_type) stage_type = null;
     const status = optionalString(body.status, 'status', MAX.status);
     const edition_id = existingEditionId(getDb(), body.edition_id);
     const stage_order = optionalNumber(body.stage_order, 'stage_order');
