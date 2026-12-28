@@ -17,6 +17,11 @@ const EFPassages = {
       .replace(/(^| )st(?= |$)/g, '$1saint').replace(/(^| )ste(?= |$)/g, '$1sainte');
   },
 
+  /** Formes d'un nom plié, élisions collées comprises (#1048). */
+  formes(f) {
+    return (typeof EF !== 'undefined' ? EF : require('./common.js')).elisions(f);
+  },
+
   /** Distance en km (haversine). */
   km(lat1, lon1, lat2, lon2) {
     const r = Math.PI / 180;
@@ -32,10 +37,10 @@ const EFPassages = {
     if (f.length < 2) return [];
     const scored = [];
     for (const p of places) {
-      const n = EFPassages.fold(p[0]);
-      const i = ` ${n} `.indexOf(` ${f}`);
-      if (i < 0) continue;
-      scored.push({ place: p, rank: n === f ? 0 : i === 0 ? 1 : 2, distance: null });
+      const formes = EFPassages.formes(EFPassages.fold(p[0]));
+      const rangs = formes.filter((n) => ` ${n}`.includes(` ${f}`)).map((n) => (n === f ? 0 : n.startsWith(f) ? 1 : 2));
+      if (!rangs.length) continue;
+      scored.push({ place: p, rank: Math.min(...rangs), distance: null });
     }
     return scored.sort((a, b) => a.rank - b.rank || a.place[0].localeCompare(b.place[0], 'fr'));
   },

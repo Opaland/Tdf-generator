@@ -10,11 +10,16 @@ const EFVilles = {
       .replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   },
 
+  /** Formes d'un nom plié, élisions collées comprises (#1048). */
+  formes(f) {
+    return (typeof EF !== 'undefined' ? EF : require('./common.js')).elisions(f);
+  },
+
   /** Villes dont un des noms contient la recherche (sans accents). */
   filtrer(villes, q) {
     const f = EFVilles.fold(q);
     if (!f) return villes;
-    return villes.filter((v) => (v.noms || [v.nom]).some((n) => EFVilles.fold(n).includes(f)));
+    return villes.filter((v) => (v.noms || [v.nom]).some((n) => EFVilles.formes(EFVilles.fold(n)).some((x) => x.includes(f))));
   },
 
   /** Tri d'une colonne : texte en ordre alphabétique français, nombres absents en dernier. */

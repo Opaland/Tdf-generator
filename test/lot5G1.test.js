@@ -43,3 +43,21 @@ test('La recherche compte les arrivées à l’Alpe d’Huez (#1047)', () => {
   // Sans arrivée, rien de plus.
   assert.strictEqual(R.entrees({ cols: [['x', 'X', 'col', 2, [], '', 0]] })[0].detail, 'col, 2 passages');
 });
+
+test('Sans apostrophe, l’Alpe d’Huez se trouve partout (#1048)', () => {
+  const R = require('../frontend/recherche');
+  const e = R.entrees(require('../pipeline/recherche').rechercheIndex());
+  for (const q of ['alpe dhuez', 'lalpe d huez', 'lalpe dhuez', 'ALPE DHUEZ', 'alpe d’huez']) {
+    const g = R.chercher(e, q);
+    assert.ok(g.some((x) => x.groupe === 'cols' && x.items.some((i) => i.label === 'L\'Alpe d\'Huez')), `en-tête : ${q}`);
+    if (!q.startsWith('l')) assert.ok(g.some((x) => x.groupe === 'villes'), `ville : ${q}`);
+    assert.ok(fusion(q).some((m) => m.place[0] === 'L\'Alpe d\'Huez'), `Chez moi : ${q}`);
+    const EFCol = require('../frontend/col');
+    assert.ok(EFCol.search(require('../pipeline/editionPages').colsIndex().cols, q).some((c) => c.id === 'alpe-huez'), `cols : ${q}`);
+    const EFVilles = require('../frontend/villes');
+    if (!q.startsWith('l')) assert.ok(EFVilles.filtrer(require('../pipeline/villesEtapes').villesEtapes().villes, q).some((v) => v.id === 'alpe-d-huez'), `villes : ${q}`);
+  }
+  // Avec une année, et les communes traversées.
+  assert.ok(R.chercher(e, 'alpe dhuez 1952').some((x) => x.items.some((i) => i.detail === '1952, étape 10')));
+  assert.strictEqual(P.communesParNom([['38000', 'L’Alpe-d’Huez', 45, 6, [0]]], 'alpe dhuez').length, 1);
+});

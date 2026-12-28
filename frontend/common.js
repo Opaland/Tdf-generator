@@ -285,6 +285,13 @@ const EF = {
     });
   },
 
+  /** Formes d'un texte déjà plié (sans accents ni ponctuation) où « d » et
+   * « l » élidés se collent au mot suivant : « alpe dhuez » trouve « l alpe
+   * d huez » (issue #1048). La première forme est le texte lui-même. */
+  elisions(f) {
+    return [...new Set([f, ...[/(^| )(d) /g, /(^| )(l) /g, /(^| )([dl]) /g].map((r) => f.replace(r, '$1$2'))])];
+  },
+
   // Nombre affiché à la française : virgule décimale (revue globale du
   // 19/10/2026 : « 460.3 km » côtoyait « 12,3 km »). Pas de séparateur de
   // milliers, pour ne pas changer les entiers (« 1275 m »). null/undefined :
