@@ -47,7 +47,7 @@ jobs:
               echo "v$version existe déjà"
               continue
             fi
-            commit=$(git log -1 --format=%H -S"\"version\": \"$version\"" -- package.json)
+            commit=$(git log --reverse --format=%H -S"\"version\": \"$version\"" -- package.json | sed -n 1p)
             [ -n "$commit" ] || { echo "aucun commit ne pose $version"; continue; }
             verte=$(gh api "repos/$DEPOT/commits/$commit/check-runs?per_page=100" \
               --jq '[.check_runs[] | select(.name | test("^(test|lint|e2e|docker)"))] | length >= 5 and all(.[]; .conclusion == "success")')

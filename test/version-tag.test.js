@@ -26,3 +26,23 @@ test('le workflow ne publie qu\'après une CI verte d\'un push sur main de ce d�
   assert.match(yml, /commits\/\$commit\/check-runs/);
   assert.match(yml, /\[ "\$verte" = true \]/);
 });
+
+test('le commit tagué est celui qui pose le numéro, pas celui qui le retire', () => {
+  const os = require('os');
+  const { execFileSync } = require('child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-tag-'));
+  const git = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { cwd: dir, encoding: 'utf8' }).trim();
+  git('init', '-q');
+  const poser = (v) => {
+    fs.writeFileSync(path.join(dir, 'package.json'), `{\n  "version": "${v}"\n}\n`);
+    git('add', '-A');
+    git('commit', '-qm', v);
+    return git('rev-parse', 'HEAD');
+  };
+  const c200 = poser('2.0.0');
+  poser('2.1.0');
+  // La commande même du workflow.
+  const ligne = yml.split('\n').find((l) => l.trim().startsWith('commit=$('));
+  const sorti = execFileSync('bash', ['-c', `set -euo pipefail; version=2.0.0; ${ligne.trim()}; echo "$commit"`], { cwd: dir, encoding: 'utf8' }).trim();
+  assert.strictEqual(sorti, c200);
+});
