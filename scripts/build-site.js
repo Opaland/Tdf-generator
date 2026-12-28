@@ -624,7 +624,13 @@ function main() {
   console.log(`✔ dist/ : app statique (${stages.length} étapes, ${editions.length} tours, ${climbs.length} côtes, ${captures.length} captures)`);
 }
 
-if (require.main === module) main();
+// La correction des tunnels vaut pour le site construit, pas pour la base :
+// tout ce qu'elle écrit est annulé à la fin.
+if (require.main === module) {
+  const db = getDb();
+  db.exec('BEGIN');
+  try { main(); } finally { db.exec('ROLLBACK'); }
+}
 
 module.exports = { accrocheAccueil, friseAccueil };
 
