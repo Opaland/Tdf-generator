@@ -30,3 +30,12 @@ test('challengeIndexForDate : toujours dans les bornes [0, length)', () => {
 test('challengeIndexForDate : length=1 renvoie toujours 0', () => {
   assert.strictEqual(challengeIndexForDate(new Date(2026, 5, 15), 1), 0);
 });
+
+test('poserExtremite : remplace le départ ou l’arrivée sans toucher aux autres points', () => {
+  const { poserExtremite } = require('../frontend/editor.js');
+  const via = { label: 'V', kind: 'via' };
+  const a = poserExtremite([via], { label: 'D', kind: 'start' });
+  assert.deepStrictEqual(a.map((w) => w.label), ['D', 'V']);
+  const b = poserExtremite(a, { label: 'F', kind: 'finish' });
+  assert.deepStrictEqual(poserExtremite(b, { label: 'D2', kind: 'start' }).map((w) => w.label), ['D2', 'V', 'F']);
+});

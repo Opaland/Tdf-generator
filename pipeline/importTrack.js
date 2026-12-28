@@ -11,6 +11,8 @@ const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { analyzeByKm } = require('./kmanalysis');
 const { runChecks } = require('./checks');
 const { reverseGeocode } = require('./geocode');
+const { masque, parseZones, PRIVACY_ZONES_KEY } = require('./privacy');
+const { getSetting } = require('../backend/settings');
 const { isOffline } = require('./http');
 const { computeRideStats, elapsedAtSamples } = require('./rideStats');
 const { plausibleHr, hrSummary, hrAtSamples } = require('./heartRate');
@@ -161,6 +163,27 @@ async function parseFit(buffer) {
   return pointsFromFitRecords(data.records);
 }
 
+/** Commune d'un point d'une trace (géocodage inverse), ou null quand le
+ * géocodeur n'a que des coordonnées à rendre. */
+async function communeDe({ lat, lon }) {
+  const r = await reverseGeocode(lat, lon);
+  // Un label de repli « coordonnées brutes » (jamais une vraie ville)
+  // prend deux formes selon le chemin qui l'a produit : reverseGeocode()
+  // en mode réseau (`(lat, lon)`, provider 'aucun') ou
+  // simReverseGeocode() en mode hors-ligne (`Lieu (lat, lon)`, provider
+  // 'simulateur' — LE MÊME provider que pour un vrai lieu du gazetier
+  // trouvé, donc `provider` seul ne suffit pas à distinguer les deux).
+  // Trouvaille de relecture adverse (18/09/2026) : une première version
+  // de ce garde ne testait que `provider !== 'aucun'`, couvrant le
+  // repli réseau mais pas le repli hors-ligne (pourtant un chemin de
+  // production réel et documenté, README.md — pas qu'un artefact de
+  // test) — reproduit en direct (ETAPEFORGE_OFFLINE=1, point hors du
+  // corridor du gazetier simulé) : city_hint stockait littéralement
+  // "Lieu (0.000, 0.000)".
+  const isCoordinateLabel = /^(Lieu )?\(-?\d+\.\d+, -?\d+\.\d+\)$/.test(r.label || '');
+  return r.label && r.provider !== 'aucun' && !isCoordinateLabel ? r : null;
+}
+
 /**
  * Crée une étape depuis une trace et exécute le pipeline aval.
  * @param points [{lat, lon, ele?, time?, hr?}] bruts (≥ 2)
@@ -227,6 +250,8 @@ async function importTrackAsStage(points, meta = {}) {
     const { cum } = cumulativeDistances(points);
     const hrBySample = hrAtSamples(points, cum, resampled);
     const elapsedBySample = elapsedAtSamples(points, cum, resampled);
+    const zones = parseZones(getSetting(PRIVACY_ZONES_KEY));
+    let tues = 0; // altitudes non demandées à cause d'une zone
     let raw;
     if (withEle >= points.length * 0.8) {
       // Ré-interpolation des altitudes de la trace par abscisse curviligne.
@@ -250,7 +275,16 @@ async function importTrackAsStage(points, meta = {}) {
         return eles[si] + t * (eles[si + 1] - eles[si]);
       });
     } else {
-      raw = await sampleElevations(resampled);
+      // Rien ne part d'une zone de confidentialité : ces points restent sans
+      // altitude, comblés ci-dessous par le voisin.
+      const envoyes = resampled.filter((q) => !masque(q, zones));
+      if (!envoyes.length) {
+        throw Object.assign(new Error('Ce fichier n\'a pas d\'altitudes et tous ses points sont dans des zones de confidentialité (page Mes traces) : aucun n\'est envoyé au service d\'altimétrie.'), { status: 422 });
+      }
+      tues = resampled.length - envoyes.length;
+      const eles = await sampleElevations(envoyes);
+      let k = 0;
+      raw = resampled.map((q) => (masque(q, zones) ? null : eles[k++]));
     }
 
     const samples = resampled.map((p, i) => ({ idx: i, dist: p.dist, lat: p.lat, lon: p.lon, ele: raw[i] }));
@@ -279,7 +313,8 @@ async function importTrackAsStage(points, meta = {}) {
     }
 
     const climbs = detectClimbs(full.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
-    await nameClimbs(climbs, [], full, reverseGeocode);
+    // Sommet masqué : pas de géocodage, la côte garde son nom par défaut.
+    await nameClimbs(climbs, [], full, async (lat, lon) => (masque({ lat, lon }, zones) ? null : reverseGeocode(lat, lon)));
     const kmRows = analyzeByKm(full.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
     // detectBacktrackZones() a besoin de lat/lon (contrairement à
     // detectClimbs/analyzeByKm ci-dessus) : `full` les porte déjà, même
@@ -294,24 +329,8 @@ async function importTrackAsStage(points, meta = {}) {
     // ci-dessus, qui tolère déjà l'échec de reverseGeocodeFn par côte.
     let locationHints = { city: null, region: null, country: null };
     try {
-      const r = await reverseGeocode(full[0].lat, full[0].lon);
-      // Un label de repli « coordonnées brutes » (jamais une vraie ville)
-      // prend deux formes selon le chemin qui l'a produit : reverseGeocode()
-      // en mode réseau (`(lat, lon)`, provider 'aucun') ou
-      // simReverseGeocode() en mode hors-ligne (`Lieu (lat, lon)`, provider
-      // 'simulateur' — LE MÊME provider que pour un vrai lieu du gazetier
-      // trouvé, donc `provider` seul ne suffit pas à distinguer les deux).
-      // Trouvaille de relecture adverse (18/09/2026) : une première version
-      // de ce garde ne testait que `provider !== 'aucun'`, couvrant le
-      // repli réseau mais pas le repli hors-ligne (pourtant un chemin de
-      // production réel et documenté, README.md — pas qu'un artefact de
-      // test) — reproduit en direct (ETAPEFORGE_OFFLINE=1, point hors du
-      // corridor du gazetier simulé) : city_hint stockait littéralement
-      // "Lieu (0.000, 0.000)".
-      const isCoordinateLabel = /^(Lieu )?\(-?\d+\.\d+, -?\d+\.\d+\)$/.test(r.label || '');
-      if (r.provider !== 'aucun' && !isCoordinateLabel) {
-        locationHints = { city: r.label || null, region: r.department || null, country: r.country || null };
-      }
+      const r = masque(full[0], zones) ? null : await communeDe(full[0]);
+      if (r) locationHints = { city: r.label, region: r.department || null, country: r.country || null };
     } catch {
       // dégradation silencieuse : les tuiles/compteurs d'exploration
       // ignoreront simplement cette trace, jamais de fausse localisation.
@@ -319,7 +338,7 @@ async function importTrackAsStage(points, meta = {}) {
 
     const stage = db.prepare('SELECT * FROM stages WHERE id = ?').get(stageId);
     const checks = runChecks({
-      stage, distanceM: totalM, waypointsOnTrack: [], approxSegments: [], climbs, samples: full, backtrackZones,
+      stage, distanceM: totalM, waypointsOnTrack: [], approxSegments: [], climbs, samples: full, backtrackZones, altitudesEnZone: tues,
     });
 
     const geojson = {
@@ -360,9 +379,12 @@ async function importTrackAsStage(points, meta = {}) {
 
     return stageId;
   } catch (err) {
-    db.prepare(`UPDATE stages SET state = 'error', error = ? WHERE id = ?`).run(String(err.message || err), stageId);
+    // Import refusé (422 : fichier inexploitable) : rien à garder. Une panne,
+    // elle, laisse l'étape en erreur, qui la dit.
+    if (err.status === 422) db.prepare('DELETE FROM stages WHERE id = ?').run(stageId);
+    else db.prepare(`UPDATE stages SET state = 'error', error = ? WHERE id = ?`).run(String(err.message || err), stageId);
     throw err;
   }
 }
 
-module.exports = { parseGpx, pointsFromFitRecords, parseFit, importTrackAsStage };
+module.exports = { communeDe, parseGpx, pointsFromFitRecords, parseFit, importTrackAsStage };

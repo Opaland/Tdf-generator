@@ -120,7 +120,8 @@
   <div class="card" id="privacy-box">
     <p class="meta-line">Autour de chaque zone (domicile, travail…), les points de vos traces importées sont retirés
       des exports (GPX, TCX, KML, HTML, roadbook), des mini-sites et de la carte « Toutes mes traces ».
-      La trace reste complète dans l'application.</p>
+      L'application garde tous les points de la trace. À l'import, ceux d'une zone ne sont envoyés à aucun service
+      de géocodage ni d'altimétrie : pour un fichier sans altitude, ils reprennent celle du point voisin.</p>
     <ul class="fauxplat-list" id="privacy-zones"></ul>
     <form class="row" id="privacy-add">
       <label class="field">Latitude<input id="pz-lat" type="number" step="any" min="-90" max="90" required></label>

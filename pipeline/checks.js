@@ -84,7 +84,7 @@ const CIRCUIT_SAME_POINT_M = 500;
 /**
  * @returns { ok, items: [{id, label, status: 'ok'|'warn'|'fail', detail}] }
  */
-function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones, tunnels, transcrit = false, circuitNonTrace = null }) {
+function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs, samples, legs, backtrackZones, tunnels, transcrit = false, circuitNonTrace = null, altitudesEnZone = 0 }) {
   const items = [];
   const kmGen = distanceM / 1000;
 
@@ -329,6 +329,7 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       status: holeRatio > PROFIL_HOLE_FAIL_RATIO ? 'fail' : holes ? 'warn' : 'ok',
       detail:
         `${samples.length} points${holes ? `, ${holes} manquants (${Math.round(holeRatio * 100)} %)` : ''}` +
+        (altitudesEnZone ? `, dont ${altitudesEnZone} non demandés au service d'altimétrie (zone de confidentialité)` : '') +
         (holeRatio > PROFIL_HOLE_FAIL_RATIO
           ? ' — D+ et côtes détectées non fiables sur cette étape'
           : ''),
