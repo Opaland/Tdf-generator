@@ -135,6 +135,11 @@ if (!AUTH_REQUIRED) {
 require('./routes/itineraries')(app);
 require('./routes/exports')(app);
 
+// Aucune route ni fichier : JSON pour l'API, page en français sinon (#1053).
+app.use('/api', (req, res) => res.status(404).json({ error: 'Route inconnue' }));
+const PAGE_404 = require('./page404');
+app.use((req, res) => res.status(404).type('html').send(PAGE_404));
+
 // Gestionnaire d'erreur global (4 arguments — signature reconnue par Express
 // pour un middleware d'erreur) : filet de sécurité pour toute exception
 // synchrone non interceptée par une route (ex. requireString/optionalNumber

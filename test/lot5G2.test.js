@@ -109,3 +109,29 @@ test('#1050 : une ville inconnue est annoncée, dans la page et dans l’onglet'
     delete global.document;
   }
 });
+
+test('#1053 : adresse inconnue en local → page 404 en français avec la navigation', async () => {
+  const { app } = require('../backend/server');
+  const serveur = app.listen(0, '127.0.0.1');
+  await new Promise((ok) => serveur.once('listening', ok));
+  const base = `http://127.0.0.1:${serveur.address().port}`;
+  try {
+    for (const chemin of ['/zzz', '/a/b/c.html']) {
+      const res = await fetch(base + chemin);
+      const html = await res.text();
+      assert.strictEqual(res.status, 404);
+      assert.match(res.headers.get('content-type'), /text\/html/);
+      assert.match(html, /<html lang="fr">/);
+      assert.match(html, /Page introuvable/);
+      assert.match(html, /href="\/edition\.html"/);
+      assert.match(html, /href="\/traces\.html"/);
+      assert.match(html, /href="\/style\.css"/);
+      assert.doesNotMatch(html, /<script/);
+    }
+    const api = await fetch(`${base}/api/zzz`);
+    assert.strictEqual(api.status, 404);
+    assert.deepStrictEqual(await api.json(), { error: 'Route inconnue' });
+  } finally {
+    await new Promise((ok) => serveur.close(ok));
+  }
+});
