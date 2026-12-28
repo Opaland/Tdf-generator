@@ -32,6 +32,7 @@ global.EF = { day: (v) => { const m = typeof v === 'string' && v.match(/^(\d{4})
     return ((generatedKm - officialKm) / officialKm) * 100;
   },
   sansParcours: require('../frontend/common.js').sansParcours,
+  ecartFort: require('../frontend/common.js').ecartFort,
   formatDelta(delta) {
     return `${delta >= 0 ? '+' : ''}${delta.toFixed(1).replace('.', ',')} %`;
   },

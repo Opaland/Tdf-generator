@@ -507,6 +507,22 @@ const EF = {
     return !!st && st.official_distance_km > 0 && st.generated_distance_km != null
       && st.generated_distance_km < 0.05 * st.official_distance_km;
   },
+  /** Au-delà de cet écart à la distance officielle, le tracé n'est plus
+   * « imprécis » mais peu fiable (issue #1021). */
+  ECART_FORT_PCT: 20,
+  /** Étape reconstituée très écartée ; le parcours non reconstitué est dit à part. */
+  ecartFort(st) {
+    const d = st ? EF.distanceDelta(st.official_distance_km, st.generated_distance_km) : null;
+    return d != null && !EF.sansParcours(st) && Math.abs(d) > EF.ECART_FORT_PCT;
+  },
+  /** Avertissement de la fiche d'étape, ou '' (contenu sans donnée libre). */
+  ecartFortHtml(st) {
+    if (!EF.ecartFort(st)) return '';
+    const d = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
+    return `<div class="note" id="st-ecart-fort" role="note"><b>Tracé peu fiable.</b> La reconstitution s'écarte de ${EF.formatDelta(d)} ` +
+      `de la distance officielle (plus de ${EF.ECART_FORT_PCT} %) : le profil, les côtes et le dénivelé de cette page ` +
+      'ne peuvent pas être tenus pour ceux de l\'étape courue.</div>';
+  },
   // "+X.X %" / "-X.X %" — même gabarit d'affichage répété à chaque site
   // qui utilise distanceDelta().
   formatDelta(delta) {

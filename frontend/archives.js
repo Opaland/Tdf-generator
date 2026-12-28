@@ -122,7 +122,7 @@ function stageRow(s) {
     <td>${EF.esc(s.stage_type || '—')}</td>
     <td>${s.official_distance_km ? EF.dec(s.official_distance_km) + ' km' : '—'}</td>
     <td>${EF.sansParcours(s) ? '<span class="meta-line">non reconstitué</span>' : s.generated_distance_km != null
-      ? `${EF.dec(s.generated_distance_km)} km${delta != null ? ` <span class="meta-line">(${EF.formatDelta(delta)})</span>` : ''}`
+      ? `${EF.dec(s.generated_distance_km)} km${delta != null ? ` <span class="meta-line">(${EF.formatDelta(delta)})</span>` : ''}${EF.ecartFort(s) ? ' <span class="badge partial-badge">tracé peu fiable</span>' : ''}`
       : '—'}</td>
     <td>${EF.stateBadge(s.state, s.checks)} ${s.state === 'generating' && s.progress ? `<span class="meta-line">${EF.esc(s.progress.step || '')} ${Number(s.progress.percent) || 0}%</span>` : ''}</td>
     <td>${s.state !== 'generating' && !isStatic() && !(s.state === 'done' && s.source && s.source.trace) ? `<button class="secondary" data-gen="${s.id}"${s.state === 'done' ? ` title="Régénérer" aria-label="Régénérer l'étape ${EF.esc(s.name)}"` : ''}>${s.state === 'done' ? '↻' : '▶ Générer'}</button>` : ''}</td>
@@ -283,9 +283,13 @@ async function runLoadEditions() {
     const sourceBadge = fullySourced
       ? '<span class="badge sourced-badge">entièrement sourcé</span>'
       : `<span class="badge partial-badge">reconstruction partielle (${e.curated_stage_count || 0}/${e.stage_count} étapes sourcées)</span>`;
+    const loin = Number(e.far_stage_count) || 0;
+    const loinBadge = loin
+      ? ` <span class="badge partial-badge">${loin} étape${loin > 1 ? 's' : ''} à plus de ${EF.ECART_FORT_PCT} % de la distance officielle</span>`
+      : '';
     const resume = `
       <summary style="cursor:pointer;font-weight:700;padding:8px 0">${EF.esc(e.name)} — ${e.stage_count} étape${e.stage_count > 1 ? 's' : ''}
-        (${e.done_count || 0} ${isStatic() ? 'reconstituée' : 'générée'}${(e.done_count || 0) > 1 ? 's' : ''}) ${sourceBadge}</summary>`;
+        (${e.done_count || 0} ${isStatic() ? 'reconstituée' : 'générée'}${(e.done_count || 0) > 1 ? 's' : ''}) ${sourceBadge}${loinBadge}</summary>`;
     const corps = (f) => `
       <div class="card">
         ${f.source && f.source.notes ? `<div class="note">${EF.esc(f.source.notes)}</div>` : ''}

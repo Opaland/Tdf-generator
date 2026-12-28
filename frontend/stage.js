@@ -567,6 +567,7 @@ function renderFiche() {
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;
   }
+  reconstruction += EF.ecartFortHtml(st);
   reconstruction += correctionsHtml(st.source);
   reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type, FULL.victoire_retiree);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
