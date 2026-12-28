@@ -166597,15 +166597,18 @@
        "label": "Céran",
        "km": 31.5,
        "kind": "ville",
-       "note": "108 m imprimés ; imprimé CERAN ; non placé : la mairie de Céran est au même point que le centre de la commune et donne un aller-retour incertain de 1,1 km vers Castéljaloux (Montestruc-sur-Gers, non placé, sauté) (règles 9 et 17)",
+       "note": "108 m imprimés ; imprimé CERAN ; non placé : placé à sa mairie, le point donne un aller-retour de 1,1 km en voiture, avec ou sans Montestruc-sur-Gers à la suite (retesté le 28/12/2026, règles 9 et 24)",
        "confidence": "non-place"
       },
       {
        "label": "Montestruc-sur-Gers (carrefour D.240/N.21)",
        "km": 39,
        "kind": "lieu-dit",
-       "note": "101 m imprimés ; imprimé MONTESTRUC CARR D. 240/N. 21 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "101 m imprimés ; imprimé MONTESTRUC CARR D. 240/N. 21 ; placé au croisement D 240 × D 1021 (ancienne N 21) (BD TOPO), 101 m au MNT (numéro actuel déduit de la géométrie, non sourcé) ; bourg de Montestruc, comme en 1978/12a (28/12/2026)",
+       "confidence": "ok",
+       "lat": 43.79286,
+       "lon": 0.62862,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Castéljaloux",
@@ -166687,8 +166690,11 @@
        "label": "Carrefour D.40/D.128",
        "km": 101.5,
        "kind": "lieu-dit",
-       "note": "275 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "275 m imprimés ; placé au croisement D 40 × D 128 (BD TOPO), 274 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 43.35128,
+       "lon": 0.59641,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Manent-Montané",
@@ -166704,8 +166710,11 @@
        "label": "Carrefour D.9/D.9E",
        "km": 109,
        "kind": "lieu-dit",
-       "note": "273 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "273 m imprimés ; placé au croisement D 9 × D 9F (D.9E imprimée) (BD TOPO), 273 m au MNT (numéro actuel déduit de la géométrie, non sourcé) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 43.30199,
+       "lon": 0.63415,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Blajan",
@@ -166739,8 +166748,11 @@
        "label": "Carrefour D.9/D.92",
        "km": 135.5,
        "kind": "lieu-dit",
-       "note": "472 m imprimés ; km imprimé dans la rangée des graduations ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "472 m imprimés ; km imprimé dans la rangée des graduations ; placé au croisement D 9 × D 92 (BD TOPO), 473 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 43.13167,
+       "lon": 0.70618,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Saint-Gaudens",
@@ -166876,7 +166888,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Profil 79_1a.jpg ; Les (Espagne) au km 202 sans km imprimé. Tronçons suspects (règle 11) : Col du Portillon → Saint-Mamet 5,0 km à vol d'oiseau pour 4 et Saint-Mamet → Luchon 1,3 pour 6 : la somme tient (10,4 routés pour 10), km de Saint-Mamet vraisemblablement décalé sur le profil ou passage par le haut du village (hypothèse).",
+     "note": "Profil 79_1a.jpg ; Les (Espagne) au km 202 sans km imprimé. Tronçons suspects (règle 11) : Col du Portillon → Saint-Mamet 5,0 km à vol d'oiseau pour 4 et Saint-Mamet → Luchon 1,3 pour 6 : la somme tient (10,4 routés pour 10), km de Saint-Mamet vraisemblablement décalé sur le profil ou passage par le haut du village (hypothèse). 4 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 212.8,
       "profile_km": 217.5,
@@ -166954,8 +166966,11 @@
        "label": "Carrefour D.46/D.46A (L'Ourson)",
        "km": 14.5,
        "kind": "lieu-dit",
-       "note": "1062 m imprimés ; imprimé CARREFOUR D. 46/D. 46 A (L'OURSON) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "1062 m imprimés ; imprimé CARREFOUR D. 46/D. 46 A (L'OURSON) ; placé au croisement D 46 × D 46A (BD TOPO), 1090 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 42.74765,
+       "lon": 0.57195,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Superbagnères",
@@ -166968,7 +166983,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en montée Luchon → Superbagnères (23,750 km imprimés). Hors tolérance (+6,2 %) depuis que Montauban-de-Luchon et Juzet-de-Luchon sont placés (règle 4, 02/12/2026), qui font entrer le tour de Luchon dans la mesure : l'écart est dans la montée Pont de Ravi → Superbagnères, 13,6 km routés pour 12,3 au profil, autant en voiture (24,3 km pour 22,8 sur l'étape) ; cause non établie, la route d'aujourd'hui étant vraisemblablement plus longue que celle du profil.",
+     "note": "Contre-la-montre individuel en montée Luchon → Superbagnères (23,750 km imprimés). Hors tolérance (+6,2 %) depuis que Montauban-de-Luchon et Juzet-de-Luchon sont placés (règle 4, 02/12/2026), qui font entrer le tour de Luchon dans la mesure : l'écart est dans la montée Pont de Ravi → Superbagnères, 13,6 km routés pour 12,3 au profil, autant en voiture (24,3 km pour 22,8 sur l'étape) ; cause non établie, la route d'aujourd'hui étant vraisemblablement plus longue que celle du profil. 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 24.2,
       "profile_km": 22.75,
@@ -167109,8 +167124,11 @@
        "label": "Carrefour D.935/D.937",
        "km": 75.5,
        "kind": "lieu-dit",
-       "note": "458 m imprimés ; km imprimé dans la rangée des graduations ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "458 m imprimés ; km imprimé dans la rangée des graduations ; placé au croisement D 935 × D 937 (BD TOPO), 452 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 43.11672,
+       "lon": 0.1103,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Carrefour D.937/D.18 (Loucrup)",
@@ -167300,7 +167318,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Luchon → Saint-Aventin 4,1 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Départ : Luchon → Saint-Aventin 4,1 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 179.5,
       "profile_km": 176.5,
@@ -167341,15 +167359,21 @@
        "label": "Carrefour D.18/D.738",
        "km": 12.5,
        "kind": "lieu-dit",
-       "note": "97 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "97 m imprimés ; placé au croisement D 18 × D 738 (BD TOPO), 94 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 46.77969,
+       "lon": 0.13526,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Carrefour D.18/D.63",
        "km": 22.5,
        "kind": "lieu-dit",
-       "note": "90 m imprimés ; limite Vienne/Deux-Sèvres ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "90 m imprimés ; limite Vienne/Deux-Sèvres ; placé au croisement D 18 × D 63 (BD TOPO), 88 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 46.83045,
+       "lon": 0.04331,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Marnes",
@@ -167385,8 +167409,11 @@
        "label": "Carrefour D.37/D.172",
        "km": 42.5,
        "kind": "lieu-dit",
-       "note": "94 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "94 m imprimés ; placé au croisement D 37 × D 172 (BD TOPO), 85 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 46.95474,
+       "lon": -0.1441,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Thouars",
@@ -167402,8 +167429,11 @@
        "label": "Carrefour D.759/D.61",
        "km": 52.5,
        "kind": "lieu-dit",
-       "note": "km imprimé dans la rangée des graduations ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "km imprimé dans la rangée des graduations ; placé au croisement D 759 × D 61 (BD TOPO), 57 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 46.99798,
+       "lon": -0.2485,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Argenton-l'Église",
@@ -167429,8 +167459,11 @@
        "label": "Carrefour D.31/D.37",
        "km": 66,
        "kind": "lieu-dit",
-       "note": "km peu lisible (66 ou 68 ; 66 par l'échelle) ; km imprimé dans la rangée des graduations ; limite Deux-Sèvres/Maine-et-Loire ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "km peu lisible (66 ou 68 ; 66 par l'échelle) ; km imprimé dans la rangée des graduations ; limite Deux-Sèvres/Maine-et-Loire ; placé au croisement D 31 × D 37 (BD TOPO), 42 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.09288,
+       "lon": -0.23689,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Le Puy-Notre-Dame",
@@ -167560,7 +167593,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Neuville-de-Poitou → Bournezeau 8,5 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Angers, avenue Montaigne → Angers 1,5 km à vol d'oiseau pour 6,5 : arrivée au centre d'Angers (ancre stage_towns), lieu exact de l'arrivée non situé.",
+     "note": "Départ : Neuville-de-Poitou → Bournezeau 8,5 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Angers, avenue Montaigne → Angers 1,5 km à vol d'oiseau pour 6,5 : arrivée au centre d'Angers (ancre stage_towns), lieu exact de l'arrivée non situé. 5 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 134.5,
       "profile_km": 137.5,
@@ -167591,8 +167624,11 @@
        "label": "Les Landes (carrefour D.105/D.963)",
        "km": 8.5,
        "kind": "lieu-dit",
-       "note": "76 m imprimés ; imprimé LES LANDES / CARREFOUR D. 105/D. 963 sur deux lignes, une seule colonne ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "76 m imprimés ; imprimé LES LANDES / CARREFOUR D. 105/D. 963 sur deux lignes, une seule colonne ; placé au croisement D 105 × D 963 (BD TOPO), 71 m au MNT ; 10,9 km à vol d'oiseau du centre d'Angers pour 8,5 : départ réel hors du centre (règle 25) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.47257,
+       "lon": -0.69602,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Bécon-les-Granits",
@@ -167668,8 +167704,11 @@
        "label": "Carrefour D.772/D.36",
        "km": 82,
        "kind": "lieu-dit",
-       "note": "limite Loire-Atlantique/Ille-et-Vilaine ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "limite Loire-Atlantique/Ille-et-Vilaine ; placé au croisement D 772 × D 36 (BD TOPO), 66 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.78417,
+       "lon": -1.49904,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Les Croix Brault",
@@ -167765,7 +167804,7 @@
        "label": "Carrefour N.24/D.773",
        "km": 147.5,
        "kind": "lieu-dit",
-       "note": "70 m imprimés ; limite Morbihan/Ille-et-Vilaine ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
+       "note": "70 m imprimés ; limite Morbihan/Ille-et-Vilaine ; non placé : aucun croisement N 24 × D 773 dans la BD TOPO ; la D 773 croise la D 724 et la D 224, sans preuve de l'ancienne N 24 (28/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -167798,8 +167837,11 @@
        "label": "La Saudrais",
        "km": 165,
        "kind": "lieu-dit",
-       "note": "km imprimé dans la rangée des graduations ; lieu-dit ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "km imprimé dans la rangée des graduations ; lieu-dit ; hameau La Saudraie, Mauron (Nominatim, orthographe proche de l'imprimé) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.04941,
+       "lon": -2.26909,
+       "how": "nominatim-borne"
       },
       {
        "label": "Mauron",
@@ -167815,8 +167857,11 @@
        "label": "Carrefour D.304/D.303",
        "km": 174,
        "kind": "lieu-dit",
-       "note": "103 m imprimés ; limite Morbihan/Côtes-du-Nord ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "103 m imprimés ; limite Morbihan/Côtes-du-Nord ; placé au croisement D 304 × D 303 (BD TOPO), 85 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.11155,
+       "lon": -2.31582,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Illifaut",
@@ -167881,8 +167926,11 @@
        "label": "Carrefour D.765/D.28",
        "km": 219.5,
        "kind": "lieu-dit",
-       "note": "60 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "60 m imprimés ; placé au croisement D 765 × D 28 (BD TOPO), 59 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.42182,
+       "lon": -2.62732,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Carrefour de la Gare",
@@ -167920,7 +167968,7 @@
       }
      ],
      "circuit_km": 238.5,
-     "note": "Circuit final de Saint-Brieuc : 1er passage au km 238,5 (circuit_km, règle 19), arrivée au km 242,5. Départ : Angers → Bécon-les-Granits 19 km à vol d'oiseau pour 16,5 au profil, départ réel hors du centre, non situé (règle 25). Concoret → Mauron 6,3 km routés pour 10, détour non situé ; côte d'Yffiniac non placée (règle 21). Longueur : 242,5 km au profil, 239 dans stage_towns.",
+     "note": "Circuit final de Saint-Brieuc : 1er passage au km 238,5 (circuit_km, règle 19), arrivée au km 242,5. Départ : Angers → Les Landes 10,9 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25). Concoret → Mauron 6,3 km routés pour 10, détour non situé ; côte d'Yffiniac non placée (règle 21). Longueur : 242,5 km au profil, 239 dans stage_towns. 5 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 218,
       "profile_km": 222,
@@ -167951,8 +167999,11 @@
        "label": "Carrefour D.977/D.55/D.47",
        "km": 3.5,
        "kind": "lieu-dit",
-       "note": "103 m imprimés ; altitude 103 basse par rapport au départ (194), à vérifier ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "103 m imprimés ; altitude 103 basse par rapport au départ (194), à vérifier ; placé au croisement D 977 × D 55 (BD TOPO), 103 m au MNT ; la D 47 croise la D 977 à 0,5 km (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.60248,
+       "lon": -1.05574,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Mortain",
@@ -167968,8 +168019,11 @@
        "label": "Carrefour D.977/D.279",
        "km": 22,
        "kind": "lieu-dit",
-       "note": "240 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "240 m imprimés ; sur la D 977 face au débouché de la D 279 (270 m entre les deux voies dans la BD TOPO, sans extrémité commune), 246 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.70093,
+       "lon": -0.9412,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Sourdeval",
@@ -168042,8 +168096,11 @@
        "label": "Carrefour D.562/D.36A et D.1 (Le Fresne)",
        "km": 65,
        "kind": "lieu-dit",
-       "note": "247 m imprimés ; imprimé CARREFOUR D. 562/D. 36A ET D1 (LE FRESNE) sur deux lignes, une seule colonne ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "247 m imprimés ; imprimé CARREFOUR D. 562/D. 36A ET D1 (LE FRESNE) sur deux lignes, une seule colonne ; placé au croisement D 562 × D 36A × D 1 (BD TOPO), 195 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.88534,
+       "lon": -0.50393,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Clécy (près)",
@@ -168066,8 +168123,11 @@
        "label": "Carrefour D.23/D.6",
        "km": 81.5,
        "kind": "lieu-dit",
-       "note": "205 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "205 m imprimés ; placé au croisement D 23 × D 6 (BD TOPO), 202 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.96685,
+       "lon": -0.40226,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Cesny-Bois-Halbout",
@@ -168176,7 +168236,7 @@
        "label": "Mur de Saint-Laurent",
        "km": 154.5,
        "kind": "côte",
-       "note": "124 m imprimés ; 3e cat. ; lieu non identifié ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
+       "note": "124 m imprimés ; 3e cat. ; lieu non identifié ; non placé : rue du Moulin Saint-Laurent (Deauville) : 78 m au plus au MNT pour 124 imprimés, sommet non situé (28/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -168202,7 +168262,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−6,3 % ; −6,6 % en voiture, 137,4 km pour 147,1) : Blonville-sur-Mer → Deauville 3,9 km à vol d'oiseau pour 14,1, boucle finale par le Mur de Saint-Laurent non située ; Putot-en-Auge → Villers-sur-Mer 15,4 km en voiture pour 21 (côte de Houlgate non placée), détour non situé. Longueur : 161,1 km au profil, 158 dans stage_towns."
+     "note": "Hors tolérance (−6,3 % ; −6,6 % en voiture, 137,4 km pour 147,1) : Blonville-sur-Mer → Deauville 3,9 km à vol d'oiseau pour 14,1, boucle finale par le Mur de Saint-Laurent non située ; Putot-en-Auge → Villers-sur-Mer 15,4 km en voiture pour 21 (côte de Houlgate non placée), détour non situé. Longueur : 161,1 km au profil, 158 dans stage_towns. 4 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1979/79_8a.jpg",
@@ -168858,8 +168918,11 @@
        "label": "Hacquegnies (carrefour N.60/N.58)",
        "km": 37,
        "kind": "lieu-dit",
-       "note": "54 m imprimés ; imprimé CARREFOUR N. 60/N. 58 - HACQUEGUIES (lecture GUIES/GNIES incertaine) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "54 m imprimés ; imprimé CARREFOUR N. 60/N. 58 - HACQUEGUIES (lecture GUIES/GNIES incertaine) ; carrefour non situé : bourg de Hacquegnies, à son église (point de 1977/12), 57 m au MNT (EU-DEM) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 50.65257,
+       "lon": 3.59352,
+       "how": "adoption"
       },
       {
        "label": "Mainvault",
@@ -168904,8 +168967,11 @@
        "label": "Carrefour de Silly",
        "km": 64.5,
        "kind": "lieu-dit",
-       "note": "90 m imprimés ; imprimé CARREFOUR DE SILLY ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "90 m imprimés ; imprimé CARREFOUR DE SILLY ; carrefour non situé : bourg de Silly, à son église, 61 m au MNT (EU-DEM) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 50.64888,
+       "lon": 3.92349,
+       "how": "nominatim-borne"
       },
       {
        "label": "Labliau",
@@ -168921,8 +168987,11 @@
        "label": "Bourlotte",
        "km": 77.5,
        "kind": "lieu-dit",
-       "note": "imprimé BOURLOTTE; limite Hainaut/Brabant ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé BOURLOTTE; limite Hainaut/Brabant ; rue de la Bourlotte à Petit-Enghien (Nominatim) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 50.65774,
+       "lon": 4.06475,
+       "how": "nominatim-borne"
       },
       {
        "label": "Rebecq-Rognon",
@@ -168985,15 +169054,21 @@
        "label": "Côte du Beukenberg (Forest)",
        "km": 116,
        "kind": "côte",
-       "note": "100 m imprimés ; imprimé FOREST COTE DE BEUKENBERG (Forest et la côte sur une seule colonne); aucune catégorie imprimée sous cette colonne; km 116 en rangée haute ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "100 m imprimés ; imprimé FOREST COTE DE BEUKENBERG (Forest et la côte sur une seule colonne); aucune catégorie imprimée sous cette colonne; km 116 en rangée haute ; haut de la rue Beukenberg à Forest (Nominatim), 65 m au MNT (EU-DEM) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 50.80799,
+       "lon": 4.32423,
+       "how": "nominatim-borne"
       },
       {
        "label": "Côte de Mystère",
        "km": 117,
        "kind": "côte",
-       "note": "100 m imprimés ; imprimé COTE DE MYSTERE; 3e cat. (pastille entre Côte de Mystère et Bruxelles (La Bourse), plus proche de Mystère) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "100 m imprimés ; imprimé COTE DE MYSTERE; 3e cat. (pastille entre Côte de Mystère et Bruxelles (La Bourse), plus proche de Mystère) ; haut de la rue du Mystère à Forest (Nominatim), 80 m au MNT (EU-DEM) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 50.81296,
+       "lon": 4.32903,
+       "how": "nominatim-borne"
       },
       {
        "label": "Bruxelles (La Bourse)",
@@ -169016,7 +169091,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Roubaix → Leers 4,8 km à vol d'oiseau pour 2,7 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11) : Templeuve → Froyennes 5,7 km à vol d'oiseau pour 4 et Tournai → Thimougies 9,3 pour 7,5 : km imprimés incohérents avec la géographie, chiffres relus sur l'image (11, 15, 20,5, 28) : écart dans la source (hypothèse).",
+     "note": "Départ : Roubaix → Leers 4,8 km à vol d'oiseau pour 2,7 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11) : Templeuve → Froyennes 5,7 km à vol d'oiseau pour 4 et Tournai → Thimougies 9,3 pour 7,5 : km imprimés incohérents avec la géographie, chiffres relus sur l'image (11, 15, 20,5, 28) : écart dans la source (hypothèse). 5 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 118.6,
       "profile_km": 121.3,
@@ -169784,8 +169859,11 @@
        "label": "Douane suisse",
        "km": 75.5,
        "kind": "lieu-dit",
-       "note": "611 m imprimés ; imprimé DOUANE SUISSE ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "611 m imprimés ; imprimé DOUANE SUISSE ; arrêt « Biaufond Douane » (Nominatim), 612 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.16377,
+       "lon": 6.8584,
+       "how": "nominatim-borne"
       },
       {
        "label": "Côte de Biaufond",
@@ -170053,7 +170131,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Belfort → Châtenois-les-Forges 8,9 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). Longueur : 252,5 km au profil, 248 dans stage_towns.",
+     "note": "Départ : Belfort → Châtenois-les-Forges 8,9 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). Longueur : 252,5 km au profil, 248 dans stage_towns. 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 246.8,
       "profile_km": 245.5,
@@ -170134,8 +170212,11 @@
        "label": "Carrefour N.202/D.193",
        "km": 32.5,
        "kind": "lieu-dit",
-       "note": "imprimé CARREFOUR N. 202/D. 193 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé CARREFOUR N. 202/D. 193 ; placé au croisement D 193 × D 902 (ancienne N 202) (BD TOPO), 766 m au MNT (numéro actuel déduit de la géométrie, non sourcé) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 46.24376,
+       "lon": 6.64236,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Saint-Jean-d'Aulps",
@@ -170185,7 +170266,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel Évian → Morzine-Avoriaz (55,5 km imprimés). Départ : Évian-les-Bains → Amphion-les-Bains 4,1 km à vol d'oiseau pour 3,5 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Contre-la-montre individuel Évian → Morzine-Avoriaz (55,5 km imprimés). Départ : Évian-les-Bains → Amphion-les-Bains 4,1 km à vol d'oiseau pour 3,5 au profil, départ réel hors du centre, non situé (règle 25). 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 52.7,
       "profile_km": 52,
@@ -171656,8 +171737,11 @@
        "label": "Carrefour D 10 / D 104",
        "km": 5,
        "kind": "lieu-dit",
-       "note": "382 m imprimés ; imprimé CARREFOUR D. 10/D. 104 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "382 m imprimés ; imprimé CARREFOUR D. 10/D. 104 ; placé au croisement D 10 × D 104 (BD TOPO), 383 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.34993,
+       "lon": 4.90544,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Lantenay",
@@ -171673,8 +171757,11 @@
        "label": "Carrefour D 104 C / D 33",
        "km": 14.5,
        "kind": "lieu-dit",
-       "note": "imprimé CARREFOUR D. 104 C/D. 33 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé CARREFOUR D. 104 C/D. 33 ; placé au croisement D 104C × D 33 (BD TOPO), 335 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.32518,
+       "lon": 4.79897,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Mâlain",
@@ -171710,8 +171797,11 @@
        "label": "Carrefour D 905 / D 9",
        "km": 23.5,
        "kind": "lieu-dit",
-       "note": "466 m imprimés ; imprimé CARREFOUR D. 905/D. 9 ; altitude peu lisible (466 ou 468) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "466 m imprimés ; imprimé CARREFOUR D. 905/D. 9 ; altitude peu lisible (466 ou 468) ; placé au croisement D 905 × D 9 (BD TOPO), 462 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.30953,
+       "lon": 4.7286,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Côte de Sombernon",
@@ -171727,15 +171817,21 @@
        "label": "Carrefour D 7 / D 16",
        "km": 28.5,
        "kind": "lieu-dit",
-       "note": "imprimé CARREFOUR D. 7/D. 16 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé CARREFOUR D. 7/D. 16 ; placé au croisement D 7 × D 16 (BD TOPO), 586 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.33337,
+       "lon": 4.73888,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Carrefour D 16 / D 10",
        "km": 34,
        "kind": "lieu-dit",
-       "note": "imprimé CARREFOUR D. 16/D. 10 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé CARREFOUR D. 16/D. 10 ; placé au croisement D 16 × D 10 (BD TOPO), 572 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.36778,
+       "lon": 4.77504,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Pasques",
@@ -171751,8 +171847,11 @@
        "label": "Carrefour D 10 / D 104",
        "km": 43,
        "kind": "lieu-dit",
-       "note": "505 m imprimés ; imprimé CARREFOUR D. 10/D. 104 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "505 m imprimés ; imprimé CARREFOUR D. 10/D. 104 ; placé au croisement D 10 × D 104 (BD TOPO), 531 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.36845,
+       "lon": 4.87011,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Accès au circuit automobile",
@@ -171783,7 +171882,7 @@
       }
      ],
      "circuit_km": 46.1,
-     "note": "Contre-la-montre individuel Plombières-lès-Dijon → circuit de Dijon-Prenois : entrée au km 45, premier passage sur la ligne au km 46,1 (circuit_km, règle 19), arrivée au km 50. Un tronçon routé en voiture, inévitable : le routeur vélo refuse le point du circuit de Dijon-Prenois (HTTP 400, piste privée).",
+     "note": "Contre-la-montre individuel Plombières-lès-Dijon → circuit de Dijon-Prenois : entrée au km 45, premier passage sur la ligne au km 46,1 (circuit_km, règle 19), arrivée au km 50. Un tronçon routé en voiture, inévitable : le routeur vélo refuse le point du circuit de Dijon-Prenois (HTTP 400, piste privée). 6 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 36.5,
       "profile_km": 38.1,
@@ -171892,8 +171991,11 @@
        "label": "Carrefour D 996 / D 29",
        "km": 61,
        "kind": "lieu-dit",
-       "note": "imprimé CARREFOUR D. 996/D. 29 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé CARREFOUR D. 996/D. 29 ; placé au croisement D 996 × D 29 (BD TOPO), 294 m au MNT (28/12/2026)",
+       "confidence": "ok",
+       "lat": 47.7628,
+       "lon": 4.80153,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Voulaines-les-Templiers",
@@ -172077,7 +172179,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Dijon → Messigny-et-Vantoux 9,6 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Saint-Cyr-les-Colons → Saint-Bris-le-Vineux 7,9 km routés pour 11,5 (côte d'Irancy non placée), détour non situé.",
+     "note": "Départ : Dijon → Messigny-et-Vantoux 9,6 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Saint-Cyr-les-Colons → Saint-Bris-le-Vineux 7,9 km routés pour 11,5 (côte d'Irancy non placée), détour non situé. 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 186.4,
       "profile_km": 183,
@@ -172295,7 +172397,7 @@
        "label": "Carrefour D 216 / N 36",
        "km": 144.5,
        "kind": "lieu-dit",
-       "note": "114 m imprimés ; imprimé CARREFOUR D. 216/N. 36 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
+       "note": "114 m imprimés ; imprimé CARREFOUR D. 216/N. 36 ; non placé : la D 216 croise la D 436 (ancienne N 36 déduite) entre les voisins, mais le point donne un aller-retour de 1,2 km en voiture à Lumigny (règle 9) (28/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -172533,8 +172635,11 @@
        "label": "Carrefour D 149 / N 306",
        "km": 88.5,
        "kind": "lieu-dit",
-       "note": "175 m imprimés ; imprimé CARREFOUR D. 149/N. 306 ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "175 m imprimés ; imprimé CARREFOUR D. 149/N. 306 ; placé au croisement D 149 × D 906 (ancienne N 306) (BD TOPO), 173 m au MNT (numéro actuel déduit de la géométrie, non sourcé) (28/12/2026)",
+       "confidence": "ok",
+       "lat": 48.67657,
+       "lon": 1.98712,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Senlisse",
@@ -172671,7 +172776,7 @@
       }
      ],
      "circuit_km": 145,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−5,2 % ; −7,0 % avant le placement des 17 Tournants le 09/12/2026) mais pas en voiture avant le placement (−0,8 %, 132,4 km pour 133,5) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−5,2 % ; −7,0 % avant le placement des 17 Tournants le 09/12/2026) mais pas en voiture avant le placement (−0,8 %, 132,4 km pour 133,5) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court. 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
      "route_check": {
       "routed_km": 126.6,
       "profile_km": 133.5,
