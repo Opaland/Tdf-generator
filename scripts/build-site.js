@@ -14,6 +14,7 @@ const { getDb } = require('../backend/db');
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
 const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx } = require('../backend/exports');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
+const { corrigerTunnels } = require('../pipeline/correctionsProfil');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
 // (Epic 36.1, 36.2) : copie et suppression à la main.
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
@@ -185,6 +186,9 @@ function main() {
   removeSync(DIST);
   fs.mkdirSync(DIST, { recursive: true });
   const db = getDb();
+  // Base en cache : altitudes de tunnel corrigées avant publication (#700).
+  const tunnels = corrigerTunnels(db);
+  if (tunnels) console.log(`✔ ${tunnels} étape(s) au profil corrigé (tunnels)`);
   // Étape telle qu'elle peut sortir de l'application (zones de
   // confidentialité), calculée une fois par étape pour tout le site.
   const exportable = new Map();
