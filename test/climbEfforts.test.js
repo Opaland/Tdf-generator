@@ -126,3 +126,16 @@ test('même côte montée deux fois dans la sortie : deux passages numérotés',
   assert.deepStrictEqual(double.map((p) => p.ascent), [1, 2]);
   assert.ok(double.every((p) => Math.abs(p.timeS - 400) <= 25), JSON.stringify(double));
 });
+
+test('sans temps : aucun temps sur la sortie, ou heures inexploitables ici (31.4)', () => {
+  const climbs = [{ name: 'C', start_km: 1, end_km: 3, summit_ele_m: 500 }];
+  const road = (times) => Array.from({ length: 41 }, (_, i) => ({ dist_m: i * 100, lat: 45 + (i * 100) / M_PER_DEG, lon: 6, elapsed_s: times(i) }));
+  const reason = (times) => climbEfforts(
+    [{ id: 1, name: 'x', date: null }], new Map([[1, climbs]]), new Map([[1, road(times)]])
+  )[0].passages[0].reason;
+  // Sortie importée sans temps par point, ou heures qui reculent : rien sur toute la trace.
+  assert.strictEqual(reason(() => null), 'sans-temps');
+  assert.strictEqual(reason((i) => (i === 30 ? null : i * 20)), 'trou');
+  // Même heure au pied et au sommet : il n'en manque aucune, elles ne servent pas.
+  assert.strictEqual(reason(() => 5), 'trou');
+});

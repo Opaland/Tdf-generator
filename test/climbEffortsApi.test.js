@@ -13,7 +13,7 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 
 global.EF = { dec: (v) => (v == null ? v : String(v).replace('.', ',')), esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
-const { buildEffortRows } = require('../frontend/traces.js');
+const { buildEffortRows, buildEffortRetime, formatEffort } = require('../frontend/traces.js');
 
 let appServer;
 let base;
@@ -66,6 +66,59 @@ test('buildEffortRows : textes échappés, meilleur temps marqué, raison lisibl
   }]);
   assert.ok(!html.includes('<img') && !html.includes('<b>A</b>'));
   assert.match(html, /★/);
-  assert.match(html, /réimportez-la/);
+  assert.match(html, /pas de temps enregistré/);
   assert.match(html, /2 passages \(1 chronométré\)/);
+});
+
+test('formatEffort : à la seconde (31.4)', () => {
+  assert.strictEqual(formatEffort(45), '45 s');
+  assert.strictEqual(formatEffort(1085), '18 min 05 s');
+  assert.strictEqual(formatEffort(3600 + 62), '1 h 01 min 02 s');
+  assert.match(buildEffortRows([{ count: 1, timedCount: 1, bestTimeS: 1085, refLengthKm: 4, passages: [{ stageId: 1, stageName: 'A', timeS: 1085 }] }]), /18 min 05 s/);
+});
+
+test('buildEffortRetime : sorties sans temps listées une fois, échappées ; consigne sans risque (31.4)', () => {
+  const p = (stageId, stageName, reason) => ({ stageId, stageName, timeS: null, reason });
+  const climbs = [
+    { passages: [p(1, '<i>A</i>', 'sans-temps'), p(2, 'Trouée', 'trou')] },
+    { passages: [p(1, '<i>A</i>', 'sans-temps')] },
+  ];
+  const html = buildEffortRetime(climbs, true);
+  assert.strictEqual(html.match(/stage\.html\?id=1"/g).length, 1);
+  assert.ok(!html.includes('<i>') && !html.includes('Trouée'));
+  // Ni cause affirmée, ni « fichier » seul (Strava, Suunto, lien).
+  assert.ok(!/import ancien|leur fichier/.test(html), html);
+  assert.match(html, /Strava/);
+  assert.match(html, /seconde sortie/);
+  assert.match(html, /matériel/);
+  assert.match(html, /la plus haute des deux/);
+  // Sans droit de supprimer : aucune consigne de suppression à suivre soi-même.
+  const sansDroit = buildEffortRetime(climbs, false);
+  assert.ok(!/supprimez|la plus haute/.test(sansDroit), sansDroit);
+  assert.match(sansDroit, /administrateur/);
+  assert.strictEqual(buildEffortRetime([{ passages: [p(2, 'x', 'trou')] }], true), '');
+});
+
+test('« Étapes existantes » : après un réimport, l\'ancienne sortie est au-dessus de la nouvelle (31.4)', async () => {
+  const { importTrackAsStage } = require('../pipeline/importTrack');
+  const ancienne = await importTrackAsStage(ride(4, 20), { name: 'Même nom' });
+  const nouvelle = await importTrackAsStage(ride(4, 20), { name: 'Même nom' });
+  const ids = (await (await fetch(`${base}/api/stages`)).json()).map((x) => x.id);
+  assert.ok(ids.indexOf(Number(ancienne)) < ids.indexOf(Number(nouvelle)), ids.join(','));
+});
+
+test('sauvegarde JSON : elapsed_s fait l\'aller-retour, un texte est refusé sans rien toucher (31.4)', async () => {
+  const times = async () => (await (await fetch(`${base}/api/traces/climb-efforts`)).json()).climbs[0].passages.map((x) => x.timeS);
+  const avant = await times();
+  const dump = await (await fetch(`${base}/api/backup/export`)).json();
+  assert.ok(dump.tables.elevation_samples.some((s) => s.elapsed_s > 0));
+  const restore = (tables) => fetch(`${base}/api/backup/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirm: true, tables }) });
+  assert.strictEqual((await restore(dump.tables)).status, 200);
+  assert.deepStrictEqual(await times(), avant);
+  const forge = structuredClone(dump.tables);
+  forge.elevation_samples[3].elapsed_s = '<img src=x onerror=alert(1)>';
+  const r = await restore(forge);
+  assert.strictEqual(r.status, 400);
+  assert.match((await r.json()).error, /elapsed_s/);
+  assert.deepStrictEqual(await times(), avant);
 });
