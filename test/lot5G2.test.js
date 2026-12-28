@@ -83,3 +83,29 @@ test('#1049 : Échap ferme la bulle de version', async () => {
     delete global.document;
   }
 });
+
+test('#1050 : une ville inconnue est annoncée, dans la page et dans l’onglet', async () => {
+  const els = {};
+  const el = (id) => (els[id] = els[id] || { id, textContent: '', innerHTML: '', hidden: true, value: '', addEventListener() {}, setAttribute(k, v) { this[k] = v; } });
+  const doc = fauxDocument();
+  doc.getElementById = el;
+  doc.querySelector = el;
+  doc.title = 'ÉtapeForge — Les villes-étapes du Tour';
+  const stubs = { api: EF.api, qs: EF.qs, sortableHeaders: EF.sortableHeaders, initChrome: EF.initChrome };
+  global.document = doc;
+  Object.assign(EF, { api: async () => ({ villes: [] }), qs: () => 'zzz', sortableHeaders() {}, initChrome: async () => {} });
+  try {
+    delete require.cache[require.resolve('../frontend/villes.js')];
+    require('../frontend/villes.js');
+    await doc.ecouteurs.DOMContentLoaded[0]();
+    assert.strictEqual(el('ville-fiche').hidden, false);
+    assert.strictEqual(el('ville-titre').textContent, 'Ville inconnue');
+    assert.match(el('ville-resume').textContent, /identifiant « zzz »/);
+    assert.strictEqual(doc.title, 'ÉtapeForge — Ville inconnue');
+    // Annoncée aux lecteurs d'écran : la fiche arrive après le chargement.
+    assert.match(lire('frontend/villes.html'), /id="ville-resume"[^>]*role="status"/);
+  } finally {
+    Object.assign(EF, stubs);
+    delete global.document;
+  }
+});

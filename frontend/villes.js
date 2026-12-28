@@ -138,7 +138,8 @@ if (typeof document !== 'undefined') {
           document.title = `ÉtapeForge — ${v.nom}, ville-étape du Tour`;
         } else {
           document.getElementById('ville-titre').textContent = 'Ville inconnue';
-          document.getElementById('ville-resume').textContent = 'Aucune ville-étape ne porte cet identifiant ; cherchez-la dans le classement ci-dessous.';
+          document.getElementById('ville-resume').textContent = `Aucune ville-étape ne porte l'identifiant « ${id} » ; cherchez-la dans le classement ci-dessous.`;
+          document.title = 'ÉtapeForge — Ville inconnue';
         }
       }
 
