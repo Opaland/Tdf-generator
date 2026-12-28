@@ -5293,7 +5293,23 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     donc ce changement tant que les récits ne sont pas régénérés, et
     `recits.yml` ne les régénère qu'à partir d'une branche poussée, donc
     committée. Options écrites dans l'issue #688.
+    Partie 3 (28/12/2026, décision de Cédric : les récits citent le
+    vainqueur, essai payant ≤ 1 $), voie plus courte que l'option 1 de
+    l'issue, sans toucher au workflow. Critères : `stageFacts` donne
+    `vainqueur` et `source_vainqueur` pour un seul coureur « Nom (PAYS) »
+    dont la victoire n'est pas retirée (rien pour une équipe, « no winner »,
+    une arrivée partagée) ; la consigne le fait nommer, la vérification
+    l'exige et refuse tout autre coureur ; un récit écrit avant (empreinte
+    des faits sans vainqueur) reste affiché et vérifié contre ces faits-là ;
+    il est réécrit quand son année ou son étape est visée, jamais par
+    `--perimes` ; si le vainqueur d'un récit qui le cite change, il est
+    périmé. Ainsi aucun récit n'est retiré du site avant sa réécriture, et
+    la branche de code, au vert, se pousse puis passe à `recits.yml`.
+    Reste après l'essai : réécrire les autres récits (coût à décider).
 
+    Essai du 28/12 (autorisé par Cédric, plafond 1 $, lancement 52393140652) :
+    1979, 11 récits écrits et relus, 1979/5 écarté par le vérificateur,
+    0,46 $ dépensés. Le reste des récits n'est pas réécrit.
   - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
     #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
     étape publiée, depuis le même export masqué que sa fiche (zones de

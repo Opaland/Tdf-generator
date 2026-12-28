@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { townsStageFor } = require('./placeSearch');
-const { kmIsPrinted } = require('./editionPages');
+const { kmIsPrinted, etapeWikipedia } = require('./editionPages');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const NARRATIVES_FILE = path.join(DATA_DIR, 'stage_narratives.json');
@@ -142,7 +142,28 @@ function stageFacts(year, key) {
     source: it.source_url || null,
   };
   if (!facts.contre_la_montre) delete facts.contre_la_montre;
+  // Vainqueur (#688), ajouté en dernier (factsDuRecit le retire pour
+  // retrouver les faits d'avant) : un seul coureur, victoire non retirée —
+  // ni équipe, ni « no winner », ni arrivée partagée (règle 12).
+  const v = etapeWikipedia(year, key).vainqueur;
+  if (v && !v.retiree && v.coureurs && v.coureurs.length === 1) {
+    facts.vainqueur = v.coureurs[0].nom;
+    facts.source_vainqueur = `https://en.wikipedia.org/wiki/${Number(year)}_Tour_de_France`;
+  }
   return facts;
+}
+
+/** Faits contre lesquels un récit d'empreinte `hash` a été écrit : ceux
+ * d'aujourd'hui, ou les mêmes sans le vainqueur (récit d'avant #688, toujours
+ * vrai, il ne nomme personne). null si aucun ne correspond : périmé. */
+function factsDuRecit(year, key, hash) {
+  const facts = stageFacts(year, key);
+  if (!facts) return null;
+  if (factsHash(facts) === hash) return facts;
+  const avant = { ...facts };
+  delete avant.vainqueur;
+  delete avant.source_vainqueur;
+  return factsHash(avant) === hash ? avant : null;
 }
 
 /** Date ISO d'une étape d'après stage_towns.json (null si inconnue). */
@@ -186,7 +207,7 @@ function factCorpus(facts) {
   for (const k of [facts.distance_profil_km, facts.distance_wikipedia_km]) if (Number.isFinite(k)) km.add(k);
   const words = new Set();
   const addWords = (v) => { for (const w of fold(v).split(/[^\p{L}\p{N}]+/u)) if (w) words.add(w); };
-  for (const v of [facts.depart, facts.arrivee, facts.date_texte]) if (v) addWords(v);
+  for (const v of [facts.depart, facts.arrivee, facts.date_texte, facts.vainqueur]) if (v) addWords(v);
   for (const p of facts.points || []) {
     addWords(p.nom);
     if (Number.isFinite(p.km)) km.add(p.km);
@@ -277,7 +298,8 @@ Tu reçois les FAITS de l'étape en JSON : ce sont les seules informations dont 
 Règles strictes :
 - N'écris aucun nom de lieu, de personne ou d'équipe qui ne figure pas dans les faits.
 - N'écris aucun nombre (km, altitude, date, catégorie) qui ne figure pas dans les faits, et recopie-le tel quel (virgule décimale, km au dixième s'il est donné ainsi). N'arrondis pas, ne calcule rien (pas de différence, de somme ni de pente), n'écris aucun nombre en lettres.
-- Ne cite ni vainqueur, ni coureur, ni météo, ni anecdote, ni enjeu sportif : tu ne les connais pas par les faits.
+- Si les faits donnent un champ vainqueur, nomme-le comme vainqueur de l'étape, son nom recopié tel quel et en entier. Sans champ vainqueur, ne dis pas qui a gagné.
+- Ne cite aucun autre coureur, ni équipe, nationalité, écart, temps, météo, anecdote ou enjeu sportif : tu ne les connais pas par les faits.
 - distance_profil_km est la longueur imprimée sur le profil de l'étape ; distance_wikipedia_km vient de Wikipédia. Donne la distance du profil ; ne présente jamais l'une ou l'autre comme officielle.
 - Choisis les passages marquants (départ, arrivée, cols et côtes avec leur altitude et leur catégorie) ; ne recopie pas la liste entière.
 - 120 à 200 mots, deux ou trois paragraphes séparés par une ligne vide, texte brut sans titre, sans liste ni mise en forme.`;
@@ -310,9 +332,12 @@ function narrativeRequest(facts, { model = DEFAULT_MODEL, effort = 'medium' } = 
     messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
     verifier: (text) => {
       const v = verifyNarrative(text, facts);
-      return { ok: v.ok, ecarts: [...v.nombres, ...v.noms] };
+      const ecarts = [...v.nombres, ...v.noms];
+      // Un récit qui tairait le vainqueur serait stocké comme le citant.
+      if (facts.vainqueur && !fold(text).replace(/’/g, "'").includes(fold(facts.vainqueur).replace(/’/g, "'"))) ecarts.push(`vainqueur non cité : ${facts.vainqueur}`);
+      return { ok: !ecarts.length, ecarts };
     },
-    relance: (ecarts) => `Ce texte contient des éléments absents des faits : ${ecarts.join(', ')}. Réécris le récit entier sans eux, en respectant toutes les règles.`,
+    relance: (ecarts) => `Ce texte ne respecte pas les faits (éléments absents des faits, ou vainqueur non cité) : ${ecarts.join(', ')}. Réécris le récit entier en corrigeant ces écarts et en respectant toutes les règles.`,
   };
 }
 
@@ -360,12 +385,12 @@ function narrativesLues(file = NARRATIVES_FILE) {
 }
 
 /** Récit affichable d'une étape : seulement si l'empreinte stockée est celle
- * des faits actuels (sinon les faits ont changé depuis la rédaction). */
+ * des faits actuels, avec ou sans vainqueur (factsDuRecit) ; sinon les faits
+ * ont changé depuis la rédaction. */
 function currentNarrative(year, key, doc = narrativesLues()) {
   const n = doc.narratives[String(year)] && doc.narratives[String(year)][String(key)];
   if (!n || typeof n.text !== 'string') return null;
-  const facts = stageFacts(year, key);
-  if (!facts || factsHash(facts) !== n.facts_hash) return null;
+  if (!factsDuRecit(year, key, n.facts_hash)) return null;
   return { text: n.text, model: n.model, generated_at: n.generated_at };
 }
 
@@ -377,7 +402,7 @@ function narrativeState(year, key, doc = readNarratives()) {
   const facts = stageFacts(year, key);
   if (!n || typeof n.text !== 'string') return facts ? 'absent' : 'non_curee';
   if (!facts) return 'non_curee';
-  return factsHash(facts) === n.facts_hash ? 'a_jour' : 'perime';
+  return factsDuRecit(year, key, n.facts_hash) ? 'a_jour' : 'perime';
 }
 
 /** Récits stockés périmés et régénérables : [[année, étape], …]. */
@@ -396,7 +421,7 @@ module.exports = {
   // Briques de vérification partagées avec les autres types de texte
   // (pipeline/textes.js, issue #677).
   numberKind, NUMBER_WORDS, COMMON, fold, dateText, printedAltitude, printedCategory, sources,
-  curatedKeys, stageFacts, stageDate, factsHash, numbersIn, verifyNarrative,
+  curatedKeys, stageFacts, factsDuRecit, stageDate, factsHash, numbersIn, verifyNarrative,
   narrativeRequest, writeNarrative, costUsd, readNarratives, narrativesLues, currentNarrative, narrativeState, staleNarratives,
   _resetCache: () => { cache = null; },
 };

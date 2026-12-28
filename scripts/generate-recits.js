@@ -28,6 +28,8 @@
 // - --dry-run : montre les faits et un coût estimé, sans aucun appel à l'API.
 // - --plafond D : dépense maximale du lancement en dollars (2 par défaut, 20 au plus).
 // - --force : rédige même si un récit à jour existe (faits inchangés).
+// - Récit d'étape écrit avant le vainqueur (#688) : toujours affiché, mais
+//   réécrit dès que son année ou son étape est visée ; --perimes l'ignore.
 // - --batch : un lot de l'API Message Batches (#674), à moitié prix ; même
 //   vérification, un texte rejeté repart dans un second lot ; le lancement
 //   attend la fin des lots (5 h au plus au total, souvent moins d'une heure ;
@@ -165,6 +167,11 @@ async function main(argv = process.argv.slice(2), { client: injected, log = cons
   const count = (st) => states.filter((x) => x === st).length;
   const bilan = `Bilan avant lancement : ${count('perime')} périmé(s), ${count('absent')} absent(s), ${count('a_jour')} à jour.`;
   const list = args.perimes ? all.filter((_, i) => states[i] === 'perime') : all;
+  // Récits d'étape à jour mais d'avant le vainqueur (#688) : réécrits ici
+  // (empreinte des faits complets), dits avant tout appel payant.
+  const sansVainqueur = args.type !== 'etape' || args.perimes ? 0 : all.filter((cle, i) => states[i] === 'a_jour'
+    && T.lire(doc, cle).facts_hash !== recits.factsHash(T.faits(cle))).length;
+  if (sansVainqueur) log(`${sansVainqueur} récit(s) sans le vainqueur parmi les cibles : réécrit(s).`);
   const lot = [];
   const remise = args.batch ? claude.REMISE_LOT : 1;
   const stocker = (cle, hash, r) => {
