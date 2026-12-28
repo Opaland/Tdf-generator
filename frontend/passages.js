@@ -45,10 +45,13 @@ const EFPassages = {
     return scored.sort((a, b) => a.rank - b.rank || a.place[0].localeCompare(b.place[0], 'fr'));
   },
 
-  /** Écart au-delà duquel deux lieux de même nom restent des homonymes. Les
-   * arrivées d'une même ville se placent à plusieurs kilomètres (Paris :
-   * 12 km du Parc des Princes à Vincennes). */
-  MEME_LIEU_KM: 15,
+  /** Écart au-delà duquel deux lieux de même nom restent des homonymes. Deux
+   * communes voisines peuvent porter le même nom (les Templeuve, à 15 km). */
+  MEME_LIEU_KM: 3,
+  /** Sauf les villes aux sites d'arrivée éloignés (Paris : 12 km du Parc des
+   * Princes à Vincennes). */
+  VILLES_ETENDUES: ['paris', 'lyon', 'bordeaux', 'zolder', 'overijse', 'alpe d huez'],
+  ETENDUE_KM: 15,
 
   /** Titre comparable d'un lieu (issue #1045) : sans « 1er passage » ni
    * article élidé (« L'Alpe d'Huez » et « Alpe d'Huez »). */
@@ -63,8 +66,10 @@ const EFPassages = {
     const paquets = [];
     for (const m of matches) {
       const cle = EFPassages.cleTitre(m.place[0]);
+      const seuil = EFPassages.VILLES_ETENDUES.some((v) => cle === v || cle.startsWith(`${v} `))
+        ? EFPassages.ETENDUE_KM : EFPassages.MEME_LIEU_KM;
       const p = paquets.find((x) => x.cle === cle && x.membres.some((y) =>
-        EFPassages.km(y.place[1], y.place[2], m.place[1], m.place[2]) <= EFPassages.MEME_LIEU_KM));
+        EFPassages.km(y.place[1], y.place[2], m.place[1], m.place[2]) <= seuil));
       if (p) p.membres.push(m);
       else paquets.push({ cle, membres: [m] });
     }

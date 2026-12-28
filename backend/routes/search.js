@@ -3,6 +3,7 @@
 // ou ?lat=&lon=&label= une fois un homonyme choisi. Calcul dans
 // pipeline/placeSearch.js ; ici, résolution du lieu et lecture de la base.
 
+const { ligneAffichee } = require('../../pipeline/affichage');
 const { getDb } = require('../db');
 const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { wrap, httpError } = require('../apiHelpers');
@@ -32,7 +33,7 @@ function readDbStages(db) {
   const labelOf = stageLabelsById(db);
   // Éditions historiques seulement : ni tour personnalisé, ni trace personnelle.
   const tracked = db.prepare(
-    `SELECT s.id, s.stage_order, s.name, s.date, s.official_distance_km, s.generated_distance_km,
+    `SELECT s.id, s.stage_order, s.name, s.source AS etape_source, s.date, s.official_distance_km, s.generated_distance_km,
             e.year, e.category, t.geojson
      FROM stages s JOIN editions e ON e.id = s.edition_id JOIN tracks t ON t.stage_id = s.id
      WHERE e.year IS NOT NULL AND e.is_custom = 0 AND s.state = 'done' AND t.router != 'trace'`
@@ -40,12 +41,12 @@ function readDbStages(db) {
     aliasSurs(nombresSurs(db, 'stages', r), ['year']);
     let coords = [];
     try { coords = JSON.parse(r.geojson).geometry.coordinates || []; } catch { /* tracé illisible : ignoré */ }
-    return { year: r.year, category: r.category, stageOrder: r.stage_order, stage: labelOf.get(r.id), stageId: r.id, name: r.name, date: r.date,
+    return { year: r.year, category: r.category, stageOrder: r.stage_order, stage: labelOf.get(r.id), stageId: r.id, name: ligneAffichee(r).name, date: r.date,
       coords, officialKm: r.official_distance_km, generatedKm: r.generated_distance_km };
   }).filter((s) => Array.isArray(s.coords) && s.coords.length);
   const trackedIds = new Set(tracked.map((s) => s.stageId));
   const wps = db.prepare(
-    `SELECT s.id, s.stage_order, s.name, s.date, e.year, e.category, w.label, w.lat, w.lon
+    `SELECT s.id, s.stage_order, s.name, s.source AS etape_source, s.date, e.year, e.category, w.label, w.lat, w.lon
      FROM stages s JOIN editions e ON e.id = s.edition_id JOIN waypoints w ON w.stage_id = s.id
      WHERE e.year IS NOT NULL AND e.is_custom = 0 AND w.lat IS NOT NULL AND w.lon IS NOT NULL
      ORDER BY s.id, w.idx`
@@ -53,7 +54,7 @@ function readDbStages(db) {
   const byStage = new Map();
   for (const r of wps) {
     if (trackedIds.has(r.id)) continue;
-    if (!byStage.has(r.id)) byStage.set(r.id, { year: r.year, category: r.category, stageOrder: r.stage_order, stage: labelOf.get(r.id), stageId: r.id, name: r.name, date: r.date, waypoints: [] });
+    if (!byStage.has(r.id)) byStage.set(r.id, { year: r.year, category: r.category, stageOrder: r.stage_order, stage: labelOf.get(r.id), stageId: r.id, name: ligneAffichee(r).name, date: r.date, waypoints: [] });
     byStage.get(r.id).waypoints.push({ label: r.label, lat: r.lat, lon: r.lon });
   }
   return { tracked, waypointed: [...byStage.values()] };

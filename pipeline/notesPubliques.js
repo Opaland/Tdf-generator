@@ -37,8 +37,8 @@ function editionPublique(e) {
     return { ...e, source: null }; // source illisible : rien à publier
   }
   if ('notes' in src) src.notes = notesPubliques(src.notes, e.year, e.category);
-  if (src.points_de_passage) src.points_de_passage = src.points_de_passage.replace(' (historic_routes.json)', '').replace('parcours curés', 'parcours transcrits');
-  if (src.liste_etapes) src.liste_etapes = src.liste_etapes.replace('fixture locale', 'copie locale').replace(' — mode hors-ligne', '');
+  if (typeof src.points_de_passage === 'string') src.points_de_passage = src.points_de_passage.replace(' (historic_routes.json)', '').replace('parcours curés', 'parcours transcrits');
+  if (typeof src.liste_etapes === 'string') src.liste_etapes = src.liste_etapes.replace('fixture locale', 'copie locale').replace(' — mode hors-ligne', '');
   return { ...e, source: texte ? JSON.stringify(src) : src };
 }
 

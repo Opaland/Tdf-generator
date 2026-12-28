@@ -19,7 +19,7 @@ const EFVilles = {
   filtrer(villes, q) {
     const f = EFVilles.fold(q);
     if (!f) return villes;
-    return villes.filter((v) => (v.noms || [v.nom]).some((n) => EFVilles.formes(EFVilles.fold(n)).some((x) => x.includes(f))));
+    return villes.filter((v) => [v.nom, ...(v.noms || [])].some((n) => EFVilles.formes(EFVilles.fold(n)).some((x) => x.includes(f))));
   },
 
   /** Tri d'une colonne : texte en ordre alphabétique français, nombres absents en dernier. */

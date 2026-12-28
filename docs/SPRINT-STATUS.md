@@ -7094,3 +7094,14 @@ passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
   paquet a son entrée de changelog avec 3 points (testé) ; bouton sur les deux
   sites ; processus de release et maintenance mensuelle écrits dans AGENTS.md.
 
+## Cinq lots du 28/12/2026 (demande de Cédric)
+
+CA communs : un test par issue qui échoue sans son correctif ; porte verte ;
+relecture adverse avant fusion pour tout code.
+
+- [x] #344 (L) — audit applicatif : docs/AUDIT_APPLICATIF_28_12.md, issues #1040 à #1053.
+- [x] #1040, #1041, #1043 (S) — km par km recalculés, notes et contrôles publics filtrés.
+- [x] #1045 (S), #1047, #1048 (XS) — lieux réunis, arrivées comptées, recherche sans apostrophe.
+- [x] #1044, #1049, #1050, #1053 (XS) — année absente, Échap, ville inconnue, page 404.
+- [x] #1046 (S), #1023 (M) — noms et types d'étape en français.
+
