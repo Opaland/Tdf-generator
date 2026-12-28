@@ -7287,6 +7287,12 @@ aucun appel réel à l'IGN ni à OpenStreetMap). Cases à cocher après la relec
 adverse. Envois à l'import masqués aussi (`test/importZones.test.js`, vu rouge
 avant le code) ; une côte au sommet masqué s'appelle « Côte du km N ».
 
+Relecture adverse : six points corrigés (`test/relectureZones.test.js`, vu rouge)
+— communes traversées gardées quand rien ne part ; récit personnel filtré par
+les zones ; remplacement d'une trace sur demande explicite seulement, refusé si
+un point de passage est en zone ; import refusé sans étape laissée ; calendrier
+des dates futures ; textes.
+
 ## Version 2.3, petites tâches
 
 - [x] 23g.1 (S, #188) 2002/20 générée réellement. CA : base jetable, import neuf

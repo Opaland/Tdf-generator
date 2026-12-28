@@ -251,6 +251,7 @@ async function importTrackAsStage(points, meta = {}) {
     const hrBySample = hrAtSamples(points, cum, resampled);
     const elapsedBySample = elapsedAtSamples(points, cum, resampled);
     const zones = parseZones(getSetting(PRIVACY_ZONES_KEY));
+    let tues = 0; // altitudes non demandées à cause d'une zone
     let raw;
     if (withEle >= points.length * 0.8) {
       // Ré-interpolation des altitudes de la trace par abscisse curviligne.
@@ -280,6 +281,7 @@ async function importTrackAsStage(points, meta = {}) {
       if (!envoyes.length) {
         throw Object.assign(new Error('Ce fichier n\'a pas d\'altitudes et tous ses points sont dans des zones de confidentialité (page Mes traces) : aucun n\'est envoyé au service d\'altimétrie.'), { status: 422 });
       }
+      tues = resampled.length - envoyes.length;
       const eles = await sampleElevations(envoyes);
       let k = 0;
       raw = resampled.map((q) => (masque(q, zones) ? null : eles[k++]));
@@ -336,7 +338,7 @@ async function importTrackAsStage(points, meta = {}) {
 
     const stage = db.prepare('SELECT * FROM stages WHERE id = ?').get(stageId);
     const checks = runChecks({
-      stage, distanceM: totalM, waypointsOnTrack: [], approxSegments: [], climbs, samples: full, backtrackZones,
+      stage, distanceM: totalM, waypointsOnTrack: [], approxSegments: [], climbs, samples: full, backtrackZones, altitudesEnZone: tues,
     });
 
     const geojson = {
@@ -377,7 +379,10 @@ async function importTrackAsStage(points, meta = {}) {
 
     return stageId;
   } catch (err) {
-    db.prepare(`UPDATE stages SET state = 'error', error = ? WHERE id = ?`).run(String(err.message || err), stageId);
+    // Import refusé (422 : fichier inexploitable) : rien à garder. Une panne,
+    // elle, laisse l'étape en erreur, qui la dit.
+    if (err.status === 422) db.prepare('DELETE FROM stages WHERE id = ?').run(stageId);
+    else db.prepare(`UPDATE stages SET state = 'error', error = ? WHERE id = ?`).run(String(err.message || err), stageId);
     throw err;
   }
 }

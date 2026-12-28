@@ -439,10 +439,15 @@ const kmTexte = (km) => `${EF.dec(Math.round(km * 10) / 10)} km`;
 const jourTexte = (cle) => new Date(cle + 'T00:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' });
 
 /** Période du calendrier : une année civile, ou les `weeks` dernières semaines.
- * Jamais de jour après `today`. */
-function periodeCalendrier({ year = null, weeks = 52, today = new Date() } = {}) {
+ * L'année en cours s'arrête à `today`, ou à sa dernière sortie datée après (la
+ * date d'une étape se saisit à la main) ; une année future se montre entière. */
+function periodeCalendrier(daily, { year = null, weeks = 52, today = new Date() } = {}) {
   const jour = today.toISOString().slice(0, 10);
-  if (year) return { debut: `${year}-01-01`, fin: `${year}-12-31` < jour ? `${year}-12-31` : jour };
+  if (year) {
+    if (String(year) !== jour.slice(0, 4)) return { debut: `${year}-01-01`, fin: `${year}-12-31` };
+    const fin = daily.reduce((m, d) => (d.date.startsWith(jour.slice(0, 4)) && d.date > m ? d.date : m), jour);
+    return { debut: `${year}-01-01`, fin };
+  }
   const lundi = new Date(isoWeekKey(jour) + 'T00:00:00Z').getTime();
   return { debut: new Date(lundi - (weeks - 1) * 7 * 86400000).toISOString().slice(0, 10), fin: jour };
 }
@@ -457,7 +462,7 @@ function periodeCalendrier({ year = null, weeks = 52, today = new Date() } = {})
  * largeur d'un téléphone, le calendrier était illisible ; il défile.
  */
 function buildCalendarHeatmap(daily, options = {}) {
-  const { debut, fin } = periodeCalendrier(options);
+  const { debut, fin } = periodeCalendrier(daily, options);
   const dansPeriode = daily.filter((d) => d.date >= debut && d.date <= fin);
   const byDate = new Map(dansPeriode.map((d) => [d.date, d.distanceKm]));
   const maxDistance = Math.max(0, ...dansPeriode.map((d) => d.distanceKm));
@@ -504,7 +509,7 @@ function buildCalendarHeatmap(daily, options = {}) {
  * et liste des jours (lisibles sans survol). */
 function buildCalendarBlock(daily, { year = null, today = new Date() } = {}) {
   const annees = [...new Set(daily.map((d) => d.date.slice(0, 4)))].sort().reverse();
-  const { debut, fin } = periodeCalendrier({ year, today });
+  const { debut, fin } = periodeCalendrier(daily, { year, today });
   const jours = daily.filter((d) => d.date >= debut && d.date <= fin && d.distanceKm > 0);
   const max = jours.reduce((m, d) => (!m || d.distanceKm > m.distanceKm ? d : m), null);
   const titre = year ? `En ${year}` : 'Sur les 12 derniers mois';

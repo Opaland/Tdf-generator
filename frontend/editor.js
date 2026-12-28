@@ -342,7 +342,8 @@ async function generate() {
     } else {
       id = (await EF.api('/api/stages', { method: 'POST', body })).id;
     }
-    await EF.api(`/api/stages/${id}/generate`, { method: 'POST' });
+    // Pour une trace, on n'arrive ici que par le bouton confirmé « Remplacer ».
+    await EF.api(`/api/stages/${id}/generate`, { method: 'POST', body: charge?.trace ? { remplacerTrace: true } : undefined });
     // « Décris ton étape » (story 43.5) : le bilan des contraintes avant
     // d'ouvrir la fiche, calculé sur les chiffres du générateur.
     if (decrisCibles && typeof EFDecris !== 'undefined') {

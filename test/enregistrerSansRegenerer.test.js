@@ -68,7 +68,7 @@ test('trace remplacée : l’étape n’est plus une sortie', async () => {
   const db = require('../backend/db').getDb();
   db.prepare("UPDATE stages SET city_hint = 'MonVillage', elapsed_time_s = 3600, avg_hr_bpm = 140 WHERE id = ?").run(id);
   await send('PUT', `/api/stages/${id}`, { waypoints: [{ label: 'Pau', kind: 'start', lat: 43.3, lon: -0.37 }, { label: 'Tarbes', kind: 'finish', lat: 43.23, lon: 0.07 }] });
-  await require('../pipeline/generate').generateStage(id);
+  await require('../pipeline/generate').generateStage(id, { remplacerTrace: true });
   const { stage, track } = await lire(id);
   assert.notStrictEqual(track.router, 'trace');
   assert.deepStrictEqual([stage.source, stage.city_hint, stage.elapsed_time_s, stage.avg_hr_bpm], [null, null, null, null]);

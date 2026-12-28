@@ -12,6 +12,8 @@ const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { detectDescents, nameDescents, reconcileDescentSummits } = require('./descents');
 const { analyzeByKm, detectFauxPlats, kmDepuisEchantillons } = require('./kmanalysis');
 const { runChecks, assainirChecks } = require('./checks');
+const { masque, parseZones, PRIVACY_ZONES_KEY } = require('./privacy');
+const { getSetting } = require('../backend/settings');
 const { editionPublique } = require('./notesPubliques');
 const { etapeAffichee, deWikipedia, nomLieu } = require('./affichage');
 const { isOffline } = require('./http');
@@ -115,7 +117,13 @@ function resetInterruptedGenerations() {
     `UPDATE stages SET state = 'error', error = ?, progress = NULL, updated_at = datetime('now')
      WHERE state = 'generating' AND ? = EXISTS (SELECT 1 FROM waypoints w WHERE w.stage_id = stages.id)`
   );
+  // Remplacement d'une trace interrompu : elle n'a pas été touchée.
+  const trace = db.prepare(
+    `UPDATE stages SET state = 'done', error = NULL, progress = NULL, updated_at = datetime('now')
+     WHERE state = 'generating' AND EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = stages.id AND t.router = 'trace')`
+  );
   return db.transaction(() =>
+    trace.run().changes +
     reset.run('Génération interrompue (serveur redémarré pendant le calcul) — relancer la génération.', 1).changes +
     reset.run('Import interrompu (serveur redémarré pendant le calcul) — réimporter la trace.', 0).changes
   )();
@@ -151,12 +159,33 @@ async function poserVerifiee(connue, libelle, kind, opts) {
   }
 }
 
-async function generateStage(stageId, { onProgress } = {}) {
+/** Pourquoi une trace importée ne peut pas être remplacée par un tracé
+ * calculé (erreur 409), ou null. La trace ne se retrouve pas : le
+ * remplacement se demande (`remplacerTrace`), et aucun point de passage d'une
+ * zone de confidentialité ne part au routeur. */
+function refusRemplacementTrace(stageId, remplacerTrace) {
+  const db = getDb();
+  if (!db.prepare("SELECT 1 FROM tracks WHERE stage_id = ? AND router = 'trace'").get(stageId)) return null;
+  const refus = (message) => Object.assign(new Error(message), { status: 409 });
+  if (!remplacerTrace) {
+    return refus('Cette étape est une trace importée : la remplacer se confirme dans l\'éditeur (« Remplacer la trace par un tracé calculé »).');
+  }
+  const zones = parseZones(getSetting(PRIVACY_ZONES_KEY));
+  const points = db.prepare('SELECT lat, lon FROM waypoints WHERE stage_id = ?').all(stageId);
+  if (zones === null || points.some((p) => masque(p, zones))) {
+    return refus('Des points de passage sont dans une zone de confidentialité (ou le réglage des zones est illisible) : rien n\'est envoyé au routeur et la trace est gardée. Retirez ces points, puis recommencez.');
+  }
+  return null;
+}
+
+async function generateStage(stageId, { onProgress, remplacerTrace = false } = {}) {
   const db = getDb();
   const stage = db.prepare('SELECT * FROM stages WHERE id = ?').get(stageId);
   if (!stage) throw new Error(`Étape ${stageId} introuvable`);
   const waypoints = db.prepare('SELECT * FROM waypoints WHERE stage_id = ? ORDER BY idx').all(stageId);
   if (waypoints.length < 2) throw new Error('Il faut au moins deux waypoints (départ et arrivée).');
+  const refus = refusRemplacementTrace(stageId, remplacerTrace);
+  if (refus) throw refus;
 
   const progress = (p) => {
     setProgress(stageId, p);
@@ -488,4 +517,4 @@ function loadStageFull(stageId) {
   };
 }
 
-module.exports = { generateStage, loadStageFull, nombresSurs, aliasSurs, setProgress, geocodeOptsFor, resetInterruptedGenerations, parseSurfaces, parseCommunes };
+module.exports = { generateStage, refusRemplacementTrace, loadStageFull, nombresSurs, aliasSurs, setProgress, geocodeOptsFor, resetInterruptedGenerations, parseSurfaces, parseCommunes };

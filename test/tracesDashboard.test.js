@@ -169,3 +169,13 @@ test('buildCalendarBlock : choix des années avec sorties, phrase de résumé, l
   const vide = buildCalendarBlock(daily, { today });
   assert.ok(vide.includes('Sur les 12 derniers mois : aucun jour avec sortie.'), vide);
 });
+
+test('calendrier : une sortie datée après aujourd’hui est montrée, sans largeur négative', () => {
+  const today = new Date('2026-09-21T00:00:00Z');
+  for (const date of ['2027-03-01', '2026-12-01']) {
+    const html = buildCalendarBlock([day(date, 30, 0)], { year: Number(date.slice(0, 4)), today });
+    assert.ok(html.includes('1 jour avec sortie'), `${date} : ${html.slice(0, 400)}`);
+    assert.doesNotMatch(html, /(width|height|viewBox)="[^"]*-\d/);
+    assert.ok(html.includes(`${date.slice(8)}/${date.slice(5, 7)}/${date.slice(0, 4)} : 30 km</title>`));
+  }
+});

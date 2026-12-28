@@ -6,7 +6,7 @@
 
 const { notifyGenerationFailure } = require('../notify');
 const { getDb } = require('../db');
-const { generateStage, loadStageFull, nombresSurs, aliasSurs } = require('../../pipeline/generate');
+const { generateStage, refusRemplacementTrace, loadStageFull, nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
 
 const { isOffline } = require('../../pipeline/http');
@@ -197,7 +197,9 @@ module.exports = function register(app) {
       if (waypoints) {
         db.prepare('DELETE FROM waypoints WHERE stage_id = ?').run(id);
         insertWaypoints(db, id, waypoints);
-        db.prepare(`UPDATE stages SET state = 'draft' WHERE id = ?`).run(id);
+        // Une trace reste consultable tant qu'elle n'est pas remplacée.
+        db.prepare(`UPDATE stages SET state = 'draft' WHERE id = ?
+          AND NOT EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = stages.id AND t.router = 'trace')`).run(id);
       }
     })();
     res.json({ ok: true });
@@ -284,6 +286,15 @@ module.exports = function register(app) {
     if (!full.track || !full.samples?.length) throw Object.assign(new Error('Étape non générée : aucun tracé'), { status: 409 });
     if (communesRunning.has(id)) throw Object.assign(new Error('Calcul déjà en cours pour cette étape'), { status: 409 });
     if (running.has(id)) throw Object.assign(new Error('Génération en cours : relancer le calcul une fois l\'étape générée'), { status: 409 });
+    // Trace importée : aucun point d'une zone de confidentialité ne part. Rien
+    // à envoyer : la liste déjà calculée reste.
+    const zones = full.track.router === 'trace' ? parseZones(getSetting(PRIVACY_ZONES_KEY)) : [];
+    const envoyes = full.samples.filter((p) => !masque(p, zones));
+    if (!envoyes.length) {
+      throw httpError(422, zones === null
+        ? 'Zones de confidentialité illisibles (page Mes traces) : aucun point n\'est envoyé, la liste des communes est inchangée'
+        : 'Tous les points de la trace sont dans des zones de confidentialité : aucun n\'est envoyé, la liste des communes est inchangée');
+    }
     // Tracé exact sur lequel porte le calcul : une régénération pendant les
     // minutes d'attente remplace la ligne tracks — l'écriture finale est
     // conditionnée à ce même tracé, sinon la liste de l'ancien tracé serait
@@ -293,9 +304,7 @@ module.exports = function register(app) {
     try {
       let result;
       try {
-        // Trace importée : aucun point d'une zone de confidentialité ne part.
-        const zones = full.track.router === 'trace' ? parseZones(getSetting(PRIVACY_ZONES_KEY)) : [];
-        result = await communesAlong(full.samples.filter((p) => !masque(p, zones)));
+        result = await communesAlong(envoyes);
       } catch (err) {
         throw Object.assign(new Error(`geo.api.gouv.fr injoignable ou en erreur : ${err.message}`), { status: 502 });
       }
@@ -314,7 +323,12 @@ module.exports = function register(app) {
     // webhook à volonté (issue #837).
     if (!getDb().prepare('SELECT 1 FROM stages WHERE id = ?').get(id)) return res.status(404).json({ error: 'Étape introuvable' });
     if (running.has(id)) return res.status(202).json({ running: true });
-    const p = generateStage(id)
+    // Une trace importée ne se remplace que sur demande explicite ; refusé ici,
+    // avant le 202, plutôt qu'en échec de génération.
+    const remplacerTrace = req.body?.remplacerTrace === true;
+    const refus = refusRemplacementTrace(id, remplacerTrace);
+    if (refus) throw refus;
+    const p = generateStage(id, { remplacerTrace })
       .catch((err) => {
         console.error(`Génération étape ${id} :`, err.message);
         const stage = getDb().prepare('SELECT name FROM stages WHERE id = ?').get(id);
