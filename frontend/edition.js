@@ -161,7 +161,7 @@ const EFEdition = {
     const demis = cles.filter((k) => k.slice(0, -1) === demandee && /[a-z]$/.test(k));
     const constat = demis.length
       ? `L'étape ${demandee} de ${annee} est transcrite en demi-étapes (${demis.join(', ')})`
-      : `L'étape ${demandee} n'est pas parmi les étapes transcrites de ${annee}`;
+      : `${demandee === '0' ? 'Le prologue' : `L'étape ${demandee}`} n'est pas parmi les étapes transcrites de ${annee}`;
     return `${constat} : la page montre ${EF.laEtape(affichee)}.`;
   },
 
@@ -201,6 +201,15 @@ const EFEdition = {
     const part = `${c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : ''}${c.depart_exclu ? ', départ non compté' : ''}`;
     return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
       `${sign}${d} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
+  },
+
+  /** Étapes que la carte de l'édition ne montre pas ; '' s'il n'en manque pas. */
+  absentesCarteTexte(cles) {
+    if (!cles.length) return '';
+    const noms = cles.map((k) => (k === '0' ? 'prologue' : k));
+    const sujet = cles.length > 1 ? `Étapes ${noms.join(', ')} absentes`
+      : cles[0] === '0' ? 'Prologue absent' : `Étape ${cles[0]} absente`;
+    return `${sujet} de la carte (pas deux lieux placés voisins). `;
   },
 
   /** Part contrôlée : km routés pour les km du profil couverts. */
@@ -507,8 +516,7 @@ if (typeof document !== 'undefined') {
     const tous = [];
     // Étapes sans tracé ni deux lieux placés voisins : aucune ligne, et c'est dit.
     const sans = p.stages.filter((s) => !traceDe(s) && !EFEdition.runs(s.points).length).map((s) => s.key);
-    document.getElementById('edition-map-absentes').textContent = sans.length
-      ? `${sans.length > 1 ? `Étapes ${sans.join(', ')} absentes` : `Étape ${sans[0]} absente`} de la carte (pas deux lieux placés voisins). ` : '';
+    document.getElementById('edition-map-absentes').textContent = EFEdition.absentesCarteTexte(sans);
     document.getElementById('edition-map-legende').textContent = EFEdition.legendeCarteEdition(p.stages.length - sans.length, p.stages.filter((s) => traceDe(s)).length);
     for (const s of p.stages) {
       const ouvrir = () => {
@@ -541,7 +549,7 @@ if (typeof document !== 'undefined') {
     EF.labelCells(document.getElementById('edition-stages'));
     document.getElementById('edition-denivele').textContent = EFTrace.dPlusEdition(p.stages.map((s) => [s.key, traceDe(s), s]), p.stages.length);
     document.querySelector('#edition-controle-table tbody').innerHTML = p.stages.map((s) => `<tr>
-        <td>${EF.esc(s.key)}</td>
+        <td>${s.key === '0' ? 'Prologue' : EF.esc(s.key)}</td>
         <td>${EF.esc(EFEdition.coverageText(s.check))}</td>
         <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
         <td>${s.placed} / ${s.points.length}</td>

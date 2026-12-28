@@ -23,3 +23,19 @@ test('#182 : hors tolérance sans être « peu fiable », côtes et dénivelé s
   assert.strictEqual(EF.reliefTraceHtml(null), '');
   assert.match(lire('stage.js'), /EF\.reliefTraceHtml\(st\)/);
 });
+
+test('#1018 : le prologue n\'est jamais « étape 0 » sur la page d\'une édition', () => {
+  assert.strictEqual(E.etapeAbsenteTexte('0', '1994', ['1', '2'], '1'),
+    "Le prologue n'est pas parmi les étapes transcrites de 1994 : la page montre l'étape 1.");
+  assert.strictEqual(E.absentesCarteTexte(['0']), 'Prologue absent de la carte (pas deux lieux placés voisins). ');
+  assert.strictEqual(E.absentesCarteTexte(['5']), 'Étape 5 absente de la carte (pas deux lieux placés voisins). ');
+  assert.strictEqual(E.absentesCarteTexte(['0', '5']), 'Étapes prologue, 5 absentes de la carte (pas deux lieux placés voisins). ');
+  assert.strictEqual(E.absentesCarteTexte([]), '');
+  assert.doesNotMatch(lire('edition.js'), /<td>\$\{EF\.esc\(s\.key\)\}<\/td>/);
+});
+
+test('#1018 : la pastille des archives dit ce qui est sourcé, les points de passage', () => {
+  for (const f of ['archives.js', 'archives.html']) assert.doesNotMatch(lire(f), /entièrement sourcées?</);
+  assert.match(lire('archives.js'), /points de passage tous sourcés/);
+  assert.match(lire('archives.html'), /points de passage tous sourcés/);
+});

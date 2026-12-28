@@ -281,7 +281,7 @@ async function runLoadEditions() {
     det.open = openStates[e.id] !== undefined ? openStates[e.id] : String(e.year) === '1903';
     const full = fulls[i].value;
     const sourceBadge = fullySourced
-      ? '<span class="badge sourced-badge">entièrement sourcé</span>'
+      ? '<span class="badge sourced-badge">points de passage tous sourcés</span>'
       : `<span class="badge partial-badge">reconstruction partielle (${e.curated_stage_count || 0}/${e.stage_count} étapes sourcées)</span>`;
     const loin = Number(e.far_stage_count) || 0;
     const loinBadge = loin

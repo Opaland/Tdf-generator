@@ -7065,7 +7065,11 @@ n'exécute pas ces scripts.
   pointillé et légende quand il contredit le km imprimé ; test sur 1977/17.
 - [x] 51.3 Le tracé dit où il s'arrête avant un circuit (issue #1017, HIGH).
   Critères : légende et carnet ; test sur 2014/3.
-- [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots.
+- [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots. Lot 5 (28/12) :
+  « Prologue » aussi au tableau de contrôle, sous la carte et pour une étape
+  demandée absente ; la pastille des archives dit « points de passage tous
+  sourcés ». CA : test/lot5G13.test.js. Le reste de l'issue était déjà livré
+  (#1022 à #1029, #1021).
 - [x] 51.5 Relief d'une reconstitution hors tolérance (issue #182, point 3, part
   faisable) : entre 5 et 20 % d'écart, la fiche dit que côtes et dénivelé sont
   ceux du tracé. CA : test/lot5G13.test.js. Le tracé lui-même reste inchangé
