@@ -11,6 +11,8 @@ const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { analyzeByKm } = require('./kmanalysis');
 const { runChecks } = require('./checks');
 const { reverseGeocode } = require('./geocode');
+const { masque, parseZones, PRIVACY_ZONES_KEY } = require('./privacy');
+const { getSetting } = require('../backend/settings');
 const { isOffline } = require('./http');
 const { computeRideStats, elapsedAtSamples } = require('./rideStats');
 const { plausibleHr, hrSummary, hrAtSamples } = require('./heartRate');
@@ -248,6 +250,7 @@ async function importTrackAsStage(points, meta = {}) {
     const { cum } = cumulativeDistances(points);
     const hrBySample = hrAtSamples(points, cum, resampled);
     const elapsedBySample = elapsedAtSamples(points, cum, resampled);
+    const zones = parseZones(getSetting(PRIVACY_ZONES_KEY));
     let raw;
     if (withEle >= points.length * 0.8) {
       // Ré-interpolation des altitudes de la trace par abscisse curviligne.
@@ -271,7 +274,15 @@ async function importTrackAsStage(points, meta = {}) {
         return eles[si] + t * (eles[si + 1] - eles[si]);
       });
     } else {
-      raw = await sampleElevations(resampled);
+      // Rien ne part d'une zone de confidentialité : ces points restent sans
+      // altitude, comblés ci-dessous par le voisin.
+      const envoyes = resampled.filter((q) => !masque(q, zones));
+      if (!envoyes.length) {
+        throw Object.assign(new Error('Ce fichier n\'a pas d\'altitudes et tous ses points sont dans des zones de confidentialité (page Mes traces) : aucun n\'est envoyé au service d\'altimétrie.'), { status: 422 });
+      }
+      const eles = await sampleElevations(envoyes);
+      let k = 0;
+      raw = resampled.map((q) => (masque(q, zones) ? null : eles[k++]));
     }
 
     const samples = resampled.map((p, i) => ({ idx: i, dist: p.dist, lat: p.lat, lon: p.lon, ele: raw[i] }));
@@ -300,7 +311,8 @@ async function importTrackAsStage(points, meta = {}) {
     }
 
     const climbs = detectClimbs(full.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
-    await nameClimbs(climbs, [], full, reverseGeocode);
+    // Sommet masqué : pas de géocodage, la côte garde son nom par défaut.
+    await nameClimbs(climbs, [], full, async (lat, lon) => (masque({ lat, lon }, zones) ? null : reverseGeocode(lat, lon)));
     const kmRows = analyzeByKm(full.map((s) => ({ dist: s.dist, eleRaw: s.eleRaw, eleSmooth: s.eleSmooth })));
     // detectBacktrackZones() a besoin de lat/lon (contrairement à
     // detectClimbs/analyzeByKm ci-dessus) : `full` les porte déjà, même
@@ -315,7 +327,7 @@ async function importTrackAsStage(points, meta = {}) {
     // ci-dessus, qui tolère déjà l'échec de reverseGeocodeFn par côte.
     let locationHints = { city: null, region: null, country: null };
     try {
-      const r = await communeDe(full[0]);
+      const r = masque(full[0], zones) ? null : await communeDe(full[0]);
       if (r) locationHints = { city: r.label, region: r.department || null, country: r.country || null };
     } catch {
       // dégradation silencieuse : les tuiles/compteurs d'exploration

@@ -14,7 +14,7 @@ const { itineraireDe } = require('./recits');
 const { ligneAffichee, etapeAffichee } = require('../../pipeline/affichage');
 const { communesAlong } = require('../../pipeline/communes');
 const { communeDe } = require('../../pipeline/importTrack');
-const { inZone, parseZones, PRIVACY_ZONES_KEY } = require('../../pipeline/privacy');
+const { masque, parseZones, PRIVACY_ZONES_KEY } = require('../../pipeline/privacy');
 const { getSetting } = require('../settings');
 
 /** Waypoints reçus par POST/PUT /api/stages → lignes validées (règle 8).
@@ -243,7 +243,7 @@ module.exports = function register(app) {
     for (const [nom, p] of Object.entries(points)) {
       // Zone de confidentialité (ou réglage illisible) : les coordonnées ne
       // partent pas vers le géocodeur.
-      if (zones === null || inZone(p, zones)) { out[nom] = { masque: true }; continue; }
+      if (masque(p, zones)) { out[nom] = { masque: true }; continue; }
       const r = await communeDe(p).catch(() => null);
       out[nom] = r ? { label: r.label } : {};
     }
@@ -293,7 +293,9 @@ module.exports = function register(app) {
     try {
       let result;
       try {
-        result = await communesAlong(full.samples);
+        // Trace importée : aucun point d'une zone de confidentialité ne part.
+        const zones = full.track.router === 'trace' ? parseZones(getSetting(PRIVACY_ZONES_KEY)) : [];
+        result = await communesAlong(full.samples.filter((p) => !masque(p, zones)));
       } catch (err) {
         throw Object.assign(new Error(`geo.api.gouv.fr injoignable ou en erreur : ${err.message}`), { status: 502 });
       }

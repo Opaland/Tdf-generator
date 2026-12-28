@@ -7274,11 +7274,14 @@ au survol seulement). Une étape importée n'a aucun point de passage ; seul
   n'est écrit sinon, le nom de l'étape n'est pas touché ; accepter garde le
   tracé et l'état « done » ; une extrémité dans une zone de confidentialité
   n'est ni envoyée au géocodeur ni proposée, et une commune acceptée puis
-  masquée par une zone sort des exports.
+  masquée par une zone sort des exports ; la mention sous le bouton dit qu'un
+  récit personnel envoie à Claude les communes acceptées. À l'import et pour les
+  communes traversées d'une trace, aucun point en zone (ou réglage illisible) ne
+  part : commune de départ, nommage des côtes, altimétrie.
 
 2.3-A et 2.3-B sont écrites : critères vérifiés par `test/extremitesTrace.test.js`,
 `test/tracesDashboard.test.js`, `test/editor.test.js` (vus rouges avant le code)
 et par Playwright avant/après en 1440 et 375 px (géocodeur simulé, hors ligne ;
 aucun appel réel à l'IGN ni à OpenStreetMap). Cases à cocher après la relecture
-adverse. Constat hors périmètre : à l'import, le point de départ est envoyé au
-géocodeur même s'il est dans une zone de confidentialité.
+adverse. Envois à l'import masqués aussi (`test/importZones.test.js`, vu rouge
+avant le code) ; une côte au sommet masqué s'appelle « Côte du km N ».
