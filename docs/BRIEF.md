@@ -11,11 +11,12 @@ catégorisées fiables, demande aujourd'hui soit de le faire à la main
 côte ni catégorisation), soit de se contenter d'une carte tracée sur
 Wikipédia sans profil ni distance vérifiable.
 
-Personne ne fait la reconstruction **automatiquement** : donner une liste de
-villes et de cols d'une année, obtenir un tracé routé, une altimétrie
-échantillonnée et des côtes catégorisées HC/1/2/3/4, avec l'écart affiché
-entre distance officielle d'époque et distance reconstituée sur le réseau
-d'aujourd'hui.
+Ce que fait ÉtapeForge : donner une liste de villes et de cols d'une année,
+obtenir un tracé routé, une altimétrie échantillonnée et des côtes catégorisées
+HC/1/2/3/4, avec l'écart affiché entre distance officielle d'époque et distance
+reconstituée sur le réseau d'aujourd'hui. Ce n'est pas unique : au 28/12/2026,
+au moins un autre projet route automatiquement les étapes depuis 1903
+(`docs/ETUDE-CONCURRENTIELLE.md`).
 
 ## Pour qui
 
@@ -29,12 +30,14 @@ d'aujourd'hui.
   ses données chez lui, sans compte ni service tiers, et qui sait ce que
   « exposer un port LAN uniquement » veut dire.
 
-## Contre qui, et pourquoi ce créneau est libre
+## Contre qui
 
-Étude complète : [issue #14](https://github.com/Opaland/Tdf-generator/issues/14).
-Résumé, avec la mise en garde qu'elle porte elle-même : recherche web
-uniquement (WebFetch indisponible dans le sandbox où elle a été menée), à
-recouper avant d'agir dessus en cas de doute.
+Étude complète, sources et niveau de preuve :
+[`ETUDE-CONCURRENTIELLE.md`](ETUDE-CONCURRENTIELLE.md) (28/12/2026). Résumé :
+
+- **glandais/tdf-history** est le plus proche : carte de toutes les étapes
+  depuis 1903, routées entre des points sourcés, avec un niveau de précision
+  par étape. Détaillé surtout pour 1903 et les années 2000-2020 et au-delà.
 
 - **la-flamme-rouge.eu** est l'app la plus proche en apparence (parcours,
   profils, cols) — mais c'est un **éditeur manuel**. Roadbook, marqueurs de
@@ -53,8 +56,7 @@ recouper avant d'agir dessus en cas de doute.
   manque** — à ne pas « corriger » un jour en aspirant climbfinder.
 - **Strava, Komoot, RideWithGPS** sont généralistes, excellents sur
   l'enregistrement et la navigation, sans angle historique Tour de France.
-  Aucune reconstruction automatisée trouvée nulle part sur la période
-  1903→aujourd'hui.
+  Aucune reconstruction historique trouvée chez eux.
 - **VeloViewer** a inspiré l'habillage visuel (profils denses,
   catégorisation façon pastille, comparateur) — cité dans le README depuis
   le début, pas un concurrent direct (c'est un outil d'analyse Strava, pas un

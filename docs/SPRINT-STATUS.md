@@ -7113,3 +7113,8 @@ relecture adverse avant fusion pour tout code.
 - [x] #1044, #1049, #1050, #1053 (XS) — année absente, Échap, ville inconnue, page 404.
 - [x] #1046 (S), #1023 (M) — noms et types d'étape en français.
 
+## Veille et positionnement du 28/12/2026 (issues #14, #345, #347)
+
+- [x] #14 (S) — CA : chaque fait sur un concurrent porte une URL, la date et son
+  niveau de preuve ; les affirmations du projet devenues fausses sont corrigées.
+  `docs/ETUDE-CONCURRENTIELLE.md`, `docs/BRIEF.md`.
