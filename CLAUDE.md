@@ -19,7 +19,7 @@ npm run porte     # avant toute PR (/porte) : les commandes de ci.yml
   si `npm test` ou eslint échoue ; `etat-deploiement.sh` affiche l'état de
   la CI de `main` au démarrage.
 - Skills : `/porte` (avant toute PR), `/revue-sprint` (après chaque tâche),
-  `/revue-globale` (fin de session).
+  `/revue-globale` (fin de session), `/release` (sortir une version).
 - Agents : `relecteur-adverse`, `verificateur-de-tests`, `revue-personas`,
   et les personas métier `henri` (historien) et `mireille` (auditrice de
   curation). Un persona rend ses « Questions à choix » : les poser à

@@ -18,7 +18,7 @@ nouvelle de méthode s'y ajoute dans la PR qui la corrige.
 **Où est la méthode.** Source unique des agents : `.claude/agents/`
 (relecteurs et personas métier — Henri, historien ; Mireille, auditrice de
 curation) ; des skills : `.claude/skills/` (`porte`, `revue-sprint`,
-`revue-globale`). Fichiers **générés** par
+`revue-globale`, `release`). Fichiers **générés** par
 `node scripts/generer-integrations.js`, à ne jamais modifier à la main :
 `.github/agents/*.agent.md` et tout `.gemini/` (sous-agents `@henri`,
 commandes `/henri`, `/mireille`…). Sans les skills de Claude

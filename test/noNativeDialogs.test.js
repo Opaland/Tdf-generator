@@ -58,15 +58,25 @@ function calleeName(callee) {
   return null;
 }
 
+// Seule exception (story 52.2) : `invite.prompt()`, la méthode de l'événement
+// beforeinstallprompt. Elle ouvre la fenêtre d'installation du navigateur,
+// sur un clic, et n'est pas window.prompt. Limitée à common.js, sans
+// argument.
+function estInviteInstallation({ callee, arguments: args }) {
+  return args.length === 0 && callee.type === 'MemberExpression' && !callee.computed
+    && callee.object.type === 'Identifier' && callee.object.name === 'invite'
+    && callee.property.name === 'prompt';
+}
+
 /** [{name, line}] pour chaque appel réel à alert()/confirm()/prompt() dans le source. */
-function findDialogCalls(src) {
+function findDialogCalls(src, fichier) {
   const ast = espree.parse(src, { ecmaVersion: 2022, sourceType: 'script', loc: true });
   const found = [];
   (function walk(node) {
     if (!node || typeof node.type !== 'string') return;
     if (node.type === 'CallExpression') {
       const name = calleeName(node.callee);
-      if (name && DIALOG_NAMES.has(name)) found.push({ name, line: node.loc.start.line });
+      if (name && DIALOG_NAMES.has(name) && !(fichier === 'common.js' && estInviteInstallation(node))) found.push({ name, line: node.loc.start.line });
     }
     for (const key in node) {
       if (key === 'loc' || key === 'range' || key === 'parent') continue;
@@ -86,10 +96,17 @@ test('aucun appel réel à alert()/confirm()/prompt() dans frontend/*.js (hors c
   const offenders = [];
   for (const file of jsFiles()) {
     const src = fs.readFileSync(path.join(FRONTEND_DIR, file), 'utf8');
-    const calls = findDialogCalls(src);
+    const calls = findDialogCalls(src, file);
     if (calls.length) offenders.push(`${file} : ${calls.map((c) => `${c.name}() ligne ${c.line}`).join(', ')}`);
   }
   assert.deepStrictEqual(offenders, [], `dialogue(s) natif(s) trouvé(s) — ${offenders.join(' ; ')}`);
+});
+
+test('l’invite d’installation est admise, les autres prompt() restent détectés', () => {
+  assert.deepStrictEqual(findDialogCalls('invite.prompt();', 'common.js'), []);
+  assert.strictEqual(findDialogCalls('window.prompt(); e.prompt(); invite.alert(); prompt();', 'common.js').length, 4);
+  assert.strictEqual(findDialogCalls('const invite = window; invite.prompt("Nom ?");', 'common.js').length, 1);
+  assert.strictEqual(findDialogCalls('invite.prompt();', 'editeur.js').length, 1);
 });
 
 test('un appel en commentaire (ligne ou bloc) n\'est pas détecté', () => {

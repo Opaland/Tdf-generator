@@ -187,6 +187,105 @@ async function rediger(client, { params, messages, verifier, relance, cout = () 
   throw erreur('UNVERIFIED', `texte non vérifié après ${demandes} demandes : ${rejets[rejets.length - 1].join(', ')}`, { usage, rejets });
 }
 
+// --- Boucle d'agent (story 52.1) -------------------------------------------
+
+/** Demandes au plus par question : un agent qui tourne en rond est coupé. */
+const TOURS_MAX = 8;
+/** Taille au plus d'un résultat d'outil rendu au modèle (caractères). */
+const RESULTAT_MAX = 40000;
+
+/** Exécute un appel d'outil. Une entrée refusée revient au modèle en erreur ;
+ * une panne de l'outil aussi, sans son message (chemins du serveur). */
+function executerOutil(outils, bloc) {
+  const outil = outils.find((o) => o.name === bloc.name);
+  if (!outil) return { erreur: `outil inconnu : ${String(bloc.name).slice(0, 50)}` };
+  try {
+    return { resultat: outil.run(bloc.input || {}) };
+  } catch (e) {
+    return { erreur: e && e.entree ? String(e.message).slice(0, 300) : 'échec de l’outil' };
+  }
+}
+
+/**
+ * Agent borné : le modèle choisit ses appels d'outils, le code les exécute,
+ * et la réponse finale n'est rendue que vérifiée contre ce qu'ils ont lu.
+ * @param client  client du SDK (ou double) exposant beta.messages.create
+ * @param o.outils   [{ name, description, inputSchema, run(input) }] — run
+ *                   synchrone, en lecture seule
+ * @param o.verifier (texte, resultats) => { ok, ecarts } — obligatoire
+ * @param o.relance  (ecarts) => texte de l'unique seconde demande
+ * @param o.tours    demandes au plus, relance comprise
+ * Les autres options sont celles de rediger(). Rend { text, model, usage,
+ * cost_usd, appels, attempts, rejets } ; lève UNVERIFIED, REFUSAL ou BUDGET,
+ * l'usage réel joint à l'erreur.
+ */
+async function agir(client, { params, messages, outils, verifier, relance, cout = () => null, budget = null, tours = TOURS_MAX } = {}) {
+  if (typeof verifier !== 'function') throw erreur('HARNAIS', 'harnais : agir() exige un vérificateur');
+  if (typeof relance !== 'function') throw erreur('HARNAIS', 'harnais : agir() exige une relance');
+  if (!Array.isArray(outils) || !outils.length || outils.some((o) => !o || typeof o.run !== 'function')) {
+    throw erreur('HARNAIS', 'harnais : agir() exige des outils');
+  }
+  if (!client || !client.beta || !client.beta.messages || typeof client.beta.messages.create !== 'function') {
+    throw erreur('HARNAIS', 'harnais : client Claude invalide');
+  }
+  const tools = outils.map((o) => ({ name: o.name, description: o.description, input_schema: o.inputSchema }));
+  const fil = messages.slice();
+  const usage = { input_tokens: 0, output_tokens: 0 };
+  const rejets = [];
+  const resultats = [];
+  const appels = [];
+  try {
+    for (let tour = 1; tour <= tours; tour++) {
+      if (budget) {
+        budget.verifier(cout({ input_tokens: jetonsEstimes({ system: [params.system, tools] }, fil), output_tokens: params.max_tokens || 0 }));
+      }
+      const res = await client.beta.messages.create({ ...params, tools, messages: fil });
+      const u = { input_tokens: (res.usage && res.usage.input_tokens) || 0, output_tokens: (res.usage && res.usage.output_tokens) || 0 };
+      usage.input_tokens += u.input_tokens;
+      usage.output_tokens += u.output_tokens;
+      if (budget) budget.debiter(cout(u));
+      if (res.stop_reason === 'refusal') throw erreur('REFUSAL', 'refus du modèle');
+      // La réponse entière (réflexion comprise) repart telle quelle.
+      fil.push({ role: 'assistant', content: res.content });
+      if (res.stop_reason === 'pause_turn') continue;
+      if (res.stop_reason === 'tool_use') {
+        const retours = [];
+        for (const bloc of (res.content || []).filter((b) => b.type === 'tool_use')) {
+          const r = executerOutil(outils, bloc);
+          appels.push({ name: bloc.name, input: bloc.input, erreur: !!r.erreur });
+          if (r.erreur) {
+            retours.push({ type: 'tool_result', tool_use_id: bloc.id, content: r.erreur, is_error: true });
+            continue;
+          }
+          let json = JSON.stringify(r.resultat);
+          // Coupé : le vérificateur ne reçoit, comme le modèle, que le début
+          // (sans le nombre que la coupure aurait entamé).
+          const coupe = json.length > RESULTAT_MAX;
+          if (coupe) json = json.slice(0, RESULTAT_MAX).replace(/[\d.]+$/, '');
+          resultats.push(coupe ? json : r.resultat);
+          retours.push({ type: 'tool_result', tool_use_id: bloc.id, content: coupe ? `${json}… (résultat tronqué : préciser la recherche)` : json });
+        }
+        fil.push({ role: 'user', content: retours });
+        continue;
+      }
+      const text = texteDe(res.content);
+      const v = verifier(text, resultats) || { ok: false, ecarts: ['vérificateur sans verdict'] };
+      if (v.ok === true && text && res.stop_reason !== 'max_tokens') {
+        return { text, model: res.model || params.model, usage, cost_usd: cout(usage), appels, attempts: tour, rejets };
+      }
+      rejets.push(Array.isArray(v.ecarts) && v.ecarts.length ? v.ecarts : [res.stop_reason === 'max_tokens' ? 'texte tronqué' : 'texte vide']);
+      // Une seule seconde demande ; une réponse tronquée en plein appel
+      // d'outil ne se reprend pas (l'appel resterait sans résultat).
+      if (rejets.length > 1 || (res.content || []).some((b) => b.type === 'tool_use')) break;
+      fil.push({ role: 'user', content: relance(rejets[0]) });
+    }
+    const motif = rejets.length ? rejets[rejets.length - 1].join(', ') : `plus de ${tours} demandes sans réponse`;
+    throw erreur('UNVERIFIED', `réponse non vérifiée : ${motif}`);
+  } catch (e) {
+    throw Object.assign(e, { usage, rejets, appels });
+  }
+}
+
 // --- Garde contre l'abus --------------------------------------------------
 
 /** Remise de l'API Message Batches : moitié prix (#674). */
@@ -496,4 +595,4 @@ class Garde {
   }
 }
 
-module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, disponible, IMAGE_JETONS, Budget, Garde, clientReel, jetonsEstimes, rediger, redigerLot, REMISE_LOT, sousTest, texteDe };
+module.exports = { DELAI_MS, REPRISES, GARDE_DEFAUT, disponible, IMAGE_JETONS, Budget, Garde, clientReel, jetonsEstimes, rediger, redigerLot, agir, TOURS_MAX, REMISE_LOT, sousTest, texteDe };

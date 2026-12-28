@@ -64,6 +64,10 @@ app.use((req, res, next) => {
 // (voir backend/auth.js). En usage local/Synology par défaut, requireAuth ne fait
 // rien — le comportement historique « aucun compte » est inchangé.
 app.use('/api/auth', authRouter);
+// Empreinte de l'application servie (story 52.3), calculée au démarrage : une
+// page restée ouverte pendant une mise à jour la voit changer.
+const VERSION_SERVIE = require('../pipeline/versionPubliee').versionPubliee(path.join(__dirname, '..', 'frontend'));
+app.get('/version.json', (req, res) => res.set('Cache-Control', 'no-store').json(VERSION_SERVIE));
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 // Leaflet servi localement (aucune dépendance CDN pour l'application elle-même).
 app.use('/vendor/leaflet', express.static(path.join(__dirname, '..', 'node_modules', 'leaflet', 'dist')));
@@ -122,7 +126,7 @@ require('./routes/editions')(app);
 require('./routes/search')(app);
 require('./routes/recits')(app);
 // Usages B de Claude (écarts #681, récit de mon étape #682, points de
-// passage #683, « décris ton étape » #760) : éditeur local
+// passage #683, « décris ton étape » #760, « interroger le Tour » 52.1) : éditeur local
 // seulement, jamais sur un serveur public à comptes (la clé serait celle de
 // l'hôte). Socle unique : une seule Garde, un seul plafond par jour.
 if (!AUTH_REQUIRED) {
@@ -131,6 +135,7 @@ if (!AUTH_REQUIRED) {
   require('./routes/recitPerso')(app, { socle });
   require('./routes/viasProposees')(app, { socle });
   require('./routes/decris')(app, { socle });
+  require('./routes/demander')(app, { socle });
 }
 require('./routes/itineraries')(app);
 require('./routes/exports')(app);

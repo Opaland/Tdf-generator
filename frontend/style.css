@@ -859,3 +859,11 @@ ul.telecharger li > a { font-weight: 600; }
 .femmes-annees { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
 .femmes-annees a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--bord); border-radius: var(--radius-sm); background: var(--carte); }
 .femmes-edition { scroll-margin-top: 12px; }
+
+/* Réponse d'« Interroger le Tour » : listes et retours à la ligne gardés. */
+.reponse-tour { white-space: pre-wrap; }
+
+/* Nouvelle version (story 52.3) : au-dessus des contrôles de Leaflet (z 1000). */
+.maj-banner { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2000; max-width: 560px; margin: 0 auto;
+  max-height: 60vh; overflow: auto; padding: 4px 16px; border-radius: 10px; background: var(--carte);
+  border: 2px solid var(--noir); box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }

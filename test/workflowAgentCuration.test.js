@@ -37,9 +37,9 @@ test('validation : année, étape, plafond de 0 à 5 $ ; elle précède tout lan
   const v = noms.indexOf('Valider les entrées');
   assert.ok(v >= 0 && v < noms.indexOf('Essai à blanc') && v < noms.indexOf('Lancement réel (payant)'));
   const script = etape('Valider les entrées').split(/\n {8}run: \|\n/)[1].replace(/^ {10}/gm, '');
-  const essai = (ANNEE, ETAPE, PLAFOND = '1') => {
+  const essai = (ANNEE, ETAPE, PLAFOND = '1', QUESTION = '') => {
     try {
-      execFileSync('bash', ['-e', '-c', script], { env: { PATH: process.env.PATH, ANNEE, ETAPE, PLAFOND }, stdio: 'pipe' });
+      execFileSync('bash', ['-e', '-c', script], { env: { PATH: process.env.PATH, ANNEE, ETAPE, PLAFOND, QUESTION }, stdio: 'pipe' });
       return true;
     } catch {
       return false;
@@ -54,6 +54,11 @@ test('validation : année, étape, plafond de 0 à 5 $ ; elle précède tout lan
   assert.strictEqual(essai('1992', '13', '5.01'), false);
   assert.strictEqual(essai('1992', '13', '0'), false);
   assert.strictEqual(essai('1992', '13', '1;id'), false);
+  // Une question dispense de l'année et de l'étape, pas du plafond.
+  assert.strictEqual(essai('', '', '0.5', 'Le Tour à Pau ?'), true);
+  assert.strictEqual(essai('', '', '9', 'Le Tour à Pau ?'), false);
+  assert.strictEqual(essai('', '', '1', 'x'.repeat(501)), false);
+  assert.strictEqual(essai('', ''), false);
 });
 
 test('le résumé neutralise une clôture de bloc venue du modèle', () => {
@@ -67,5 +72,11 @@ test('le résumé neutralise une clôture de bloc venue du modèle', () => {
     assert.strictEqual((md.match(/```/g) || []).length, 2, md);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('la question ne part que par l’environnement, au même script que la commande', () => {
+  for (const nom of ['Essai à blanc', 'Lancement réel (payant)']) {
+    assert.match(etape(nom), /node scripts\/demander\.js "\$QUESTION" --plafond "\$PLAFOND"/);
   }
 });

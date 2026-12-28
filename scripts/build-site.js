@@ -9,6 +9,24 @@
 
 const fs = require('fs');
 const path = require('path');
+// La correction des tunnels vaut pour le site construit, pas pour la base :
+// lancé en script, le build travaille sur une copie, sans verrou sur
+// l'originale (le serveur local peut tourner). Avant tout chargement de
+// backend/db, qui fige son chemin au premier require.
+if (require.main === module) {
+  const os = require('os');
+  const source = process.env.ETAPEFORGE_DB
+    || path.join(process.env.ETAPEFORGE_DATA_DIR || path.join(__dirname, '..', 'data'), 'etapeforge.sqlite');
+  if (fs.existsSync(source)) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-build-'));
+    process.on('exit', () => require('../pipeline/fsPortable').removeSync(tmp));
+    const Database = require('better-sqlite3');
+    const base = new Database(source, { readonly: true });
+    base.prepare('VACUUM INTO ?').run(path.join(tmp, 'etapeforge.sqlite'));
+    base.close();
+    process.env.ETAPEFORGE_DB = path.join(tmp, 'etapeforge.sqlite');
+  }
+}
 const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
@@ -21,6 +39,7 @@ const { copyDir, removeSync } = require('../pipeline/fsPortable');
 // Racine du site publié (issue #712, page 404 servie à toute profondeur).
 const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
+const { versionPubliee, FICHIER: FICHIER_VERSION } = require('../pipeline/versionPubliee');
 const { compacterFiche, alertePoids } = require('../pipeline/ficheCompacte');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
@@ -177,7 +196,7 @@ function rewrite(content, { html = false, fichier = null } = {}) {
 // (index.html, plus bas) est la page d'entrée publique.
 const NOT_PUBLISHED = new Set([
   'index.html', 'traces.html', 'login.html', 'diag.html',
-  'editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js',
+  'editor.js', 'traces.js', 'login.js', 'diag.js', 'onboarding.js', 'decris.js', 'demander.js',
 ]);
 
 function main() {
@@ -426,6 +445,8 @@ function main() {
       manifest.description = DESCRIPTION_SITE;
       manifest.start_url = '.';
       manifest.scope = './';
+      // Identité de l'application installée, stable même si start_url change.
+      manifest.id = SITE_BASE;
       for (const icon of manifest.icons) icon.src = icon.src.replace(/^\//, '');
       write(f.name, JSON.stringify(manifest));
     } else {
@@ -613,6 +634,10 @@ function main() {
 </body>
 </html>`, CSP)
   );
+
+  // Empreinte du contenu publié (story 52.3), écrite en dernier : les pages
+  // ouvertes la relisent pour proposer de recharger.
+  write(FICHIER_VERSION, JSON.stringify(versionPubliee(DIST)));
 
   // Poids du site (issue #998) : dit à chaque construction ; `::warning::`
   // remonte dans le résumé du workflow.
