@@ -83,12 +83,41 @@ const EF = {
    */
   footerHtml(st, isStatic) {
     const sources = EF.esc(st.attributions);
-    return isStatic
+    const version = st.version
+      ? ` · <button type="button" class="version-btn" aria-expanded="false">version ${EF.esc(st.version)}</button>` : '';
+    return (isStatic
       ? `${sources} · Site indépendant, non affilié à ASO ni au Tour de France. · ` +
         '<a href="methode.html">méthode et glossaire</a> · ' +
         '<a href="https://github.com/Opaland/Tdf-generator/blob/main/NOTICE.md">sources et licences</a> · ' +
         '<a href="https://github.com/Opaland/Tdf-generator">code source (MIT)</a>'
-      : `${sources} · <a href="/methode.html">méthode et glossaire</a> · <a href="/diag.html">diagnostic APIs</a>`;
+      : `${sources} · <a href="/methode.html">méthode et glossaire</a> · <a href="/diag.html">diagnostic APIs</a>`) + version;
+  },
+
+  /** Les 3 points d'une version (release-notes.json), '' si inconnue. */
+  resumeVersionHtml(notes, version) {
+    const n = (Array.isArray(notes) ? notes : []).find((x) => x && x.version === version);
+    if (!n || !Array.isArray(n.resume) || !n.resume.length) return '';
+    return `<p><b>Version ${EF.esc(n.version)}</b></p><ul>${n.resume.map((p) => `<li>${EF.esc(p)}</li>`).join('')}</ul>`;
+  },
+
+  /** Au clic sur le numéro de version : son mini changelog, puis refermé. */
+  brancherVersion(footer, version) {
+    const b = footer.querySelector('.version-btn');
+    if (!b) return;
+    let box = null;
+    b.addEventListener('click', async () => {
+      if (box) { box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); return; }
+      box = document.createElement('div');
+      box.className = 'version-notes';
+      box.setAttribute('role', 'status');
+      footer.appendChild(box);
+      b.setAttribute('aria-expanded', 'true');
+      let html = '';
+      try {
+        html = EF.resumeVersionHtml(await (await fetch('release-notes.json')).json(), version);
+      } catch { /* non essentiel */ }
+      if (box) box.innerHTML = html || '<p>Changelog indisponible.</p>';
+    });
   },
 
   /**
@@ -844,6 +873,7 @@ const EF = {
       // Plus de bandeau d'installation sur le site public (issue #691) : la
       // version locale est présentée une seule fois, en bas de l'accueil.
       footer.innerHTML = EF.footerHtml(st, !!window.EF_STATIC);
+      EF.brancherVersion(footer, st.version);
       if (st.offline) { document.getElementById('offline-badge').style.display = 'inline-block'; EF.fitNav(header); }
       EF.status = st;
       EF.checkReleaseNotes(header, st.version);
