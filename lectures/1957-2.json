@@ -1,0 +1,489 @@
+{
+ "year": "1957",
+ "stage": "2",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2791,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "GRANVILLE",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "BRÉHAL",
+     "km": 8,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "MUNEVILLE",
+     "km": 13,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "QUETREVILLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "HIENVILLE",
+     "km": 17,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "COUTANCES",
+     "km": 27,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTSURVENT",
+     "km": null,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LESSAY",
+     "km": 47,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HAYE-DU-PUITS",
+     "km": 55,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "DOVILLE",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-SAUVEUR",
+     "km": 66,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LE GROS CHÊNE",
+     "km": 76,
+     "alt": 55,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRICQUEBEC",
+     "km": 84,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "RAUVILLE",
+     "km": null,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "OCTEVILLE",
+     "km": 98,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "CHERBOURG",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONT",
+     "km": null,
+     "alt": 60,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VALOGNES",
+     "km": 123,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTEBOURG",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-MÈRE-L'ÉGLISE",
+     "km": 141,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CARENTAN",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "AUVILLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ISIGNY",
+     "km": 162,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Carr. N.13/D.199",
+     "km": null,
+     "alt": 35,
+     "kind": "autre"
+    },
+    {
+     "label": "LONGUEVILLE",
+     "km": 175,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "FORMIGNY",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "MOSLES",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUR-EN-BESSIN",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYEUX",
+     "km": 198,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LÉGER",
+     "km": 204,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BRETTEVILLE",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-GERMAIN",
+     "km": 222,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MUNEVILLE : le km imprimé est lu « 13 », mais il pourrait s'agir de « 11 » (chiffre petit et flou).",
+    "MONTEBOURG : l'altitude imprimée (« 75 m. » ou « 25 m. » ?) est illisible.",
+    "CARENTAN : un km en italique est imprimé à proximité (« 158 » ou « 154 » ?), mais il est illisible.",
+    "OCTEVILLE / CHERBOURG : le km 98 est attribué à OCTEVILLE. Le km 108 semble aligné sur le sommet non nommé « 175 m. » plutôt que sur CHERBOURG, d'où km null pour CHERBOURG.",
+    "MONTSURVENT : le km 38 est aligné sur la cote non nommée « 35 m. » qui suit, et non sur MONTSURVENT.",
+    "Cotes imprimées sans nom, non listées comme points : 35 m. (après MONTSURVENT, km 38), 158 m. (avant RAUVILLE), 20 m. (avant OCTEVILLE), 175 m. (après CHERBOURG, km 108 ?), 50 m. (avant BRETTEVILLE).",
+    "total_km : aucune longueur totale ni aucun km n'est lisible sous CAEN."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "GRANVILLE",
+     "km": 0,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "BRÉHAL",
+     "km": 8,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "MUNEVILLE",
+     "km": 13,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "QUETREVILLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "HIENVILLE",
+     "km": 17,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "COUTANCES",
+     "km": 27,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTSURVENT",
+     "km": null,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LESSAY",
+     "km": 47,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HAYE DU PUITS",
+     "km": 53,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "DOVILLE",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-SAUVEUR",
+     "km": 66,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LE GROS CHÊNE",
+     "km": null,
+     "alt": 55,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRICQUEBEC",
+     "km": 76,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "RAUVILLE",
+     "km": 84,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "OCTEVILLE",
+     "km": 98,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "CHERBOURG",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FONT",
+     "km": null,
+     "alt": 60,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VALOGNES",
+     "km": 123,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTEBOURG",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-MÈRE-L'ÉGLISE",
+     "km": 141,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CARENTAN",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "AUVILLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ISIGNY",
+     "km": 162,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Carr. N.13/D.199",
+     "km": null,
+     "alt": 35,
+     "kind": "autre"
+    },
+    {
+     "label": "LONGUEVILLE",
+     "km": 175,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "FORMIGNY",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "MOSLES",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUR-EN-BESSIN",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYEUX",
+     "km": 198,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LÉGER",
+     "km": 204,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BRETTEVILLE",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-GERMAIN",
+     "km": 222,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GRANVILLE : le km 0 est celui de l'échelle graduée et non un km imprimé en italique sous le nom ; je le retiens car c'est le départ.",
+    "QUETREVILLE / HIENVILLE : un seul km imprimé (17) se trouve entre les deux noms. Je l'ai rattaché à HIENVILLE, mais il pourrait appartenir à QUETREVILLE.",
+    "MONTSURVENT : le km imprimé voisin (38) semble placé sous une altitude non nommée (35 m), d'où km null pour Montsurvent.",
+    "RAUVILLE : le km 84 pourrait se rapporter au sommet non nommé de 158 m situé juste avant.",
+    "OCTEVILLE / CHERBOURG : le km 98 est attribué à OCTEVILLE. Le km 108 semble correspondre au sommet non nommé de 175 m, d'où km null pour CHERBOURG.",
+    "MONTEBOURG : altitude imprimée illisible (chiffre effacé devant 'm.').",
+    "CARENTAN : le km imprimé à proximité est illisible (158 ou 152 ?), d'où null.",
+    "ST-GERMAIN : le km 222 pourrait se rapporter à CAEN ; aucune longueur totale n'est imprimée explicitement.",
+    "Altitudes imprimées sans nom, non retenues comme points : 35 m (après Montsurvent), 158 m (entre Bricquebec et Rauville), 20 m (avant Octeville), 175 m (après Cherbourg), 50 m (entre Saint-Léger et Bretteville)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 32,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LE PONT",
+    "a": {
+     "label": "LE PONT",
+     "km": null,
+     "alt": 60,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LE FONT",
+    "b": {
+     "label": "LE FONT",
+     "km": null,
+     "alt": 60,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "GRANVILLE",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "LA HAYE-DU-PUITS",
+    "a": 55,
+    "b": 53
+   },
+   {
+    "type": "km",
+    "label": "LE GROS CHÊNE",
+    "a": 76,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "BRICQUEBEC",
+    "a": 84,
+    "b": 76
+   },
+   {
+    "type": "km",
+    "label": "RAUVILLE",
+    "a": null,
+    "b": 84
+   }
+  ]
+ }
+}

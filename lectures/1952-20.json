@@ -1,0 +1,696 @@
+{
+ "year": "1952",
+ "stage": "20",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2377,
+ "lectures": [
+  {
+   "total_km": 228,
+   "points": [
+    {
+     "label": "BORDEAUX (4 Pavillons)",
+     "km": 0,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "BEYCHAC",
+     "km": 11,
+     "alt": 77,
+     "kind": "ville"
+    },
+    {
+     "label": "ARVEYRES",
+     "km": 21,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "LIBOURNE",
+     "km": 26,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MARCHE",
+     "km": 34,
+     "alt": 29,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TRIPOTEAU",
+     "km": 39,
+     "alt": 44,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-MÉDARD-DE-GUIZIÈRES",
+     "km": 46,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉNESPLET",
+     "km": 58,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPON",
+     "km": 63,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARTIAL",
+     "km": 67,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉNEVENT",
+     "km": null,
+     "alt": 49,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MUSSIDAN",
+     "km": 83,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "SOURZAC",
+     "km": null,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVIC",
+     "km": 91,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTANCEIX",
+     "km": 101,
+     "alt": 84,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RAZAC",
+     "km": 104,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARSAC",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉRIGUEUX",
+     "km": 115,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTONNE-ET-TRIGONANT",
+     "km": 123,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "SARLIAC",
+     "km": null,
+     "alt": 103,
+     "kind": "ville"
+    },
+    {
+     "label": "SORGES",
+     "km": 139,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "NÉGRONDES",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THIVIERS",
+     "km": 152,
+     "alt": 271,
+     "kind": "ville"
+    },
+    {
+     "label": "LA COQUILLE",
+     "km": 168,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "FIRBEIX",
+     "km": 175,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂLUS",
+     "km": 181,
+     "alt": 379,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉREILHAC",
+     "km": 196,
+     "alt": 330,
+     "kind": "ville"
+    },
+    {
+     "label": "AIXE",
+     "km": 203,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "D.20 - MAS DES LANDES",
+     "km": 206,
+     "alt": 298,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "D.71 - D.20 St-MARTIAL",
+     "km": 211,
+     "alt": 245,
+     "kind": "autre"
+    },
+    {
+     "label": "BELLEGARDE",
+     "km": 214,
+     "alt": 402,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. D.20 - D.35",
+     "km": 217,
+     "alt": 474,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR. D.15 - N.147",
+     "km": 224,
+     "alt": 334,
+     "kind": "autre"
+    },
+    {
+     "label": "LIMOGES (Stade Beaublanc)",
+     "km": 228,
+     "alt": 290,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BEYCHAC : km lu 11, mais le chiffre pourrait être 10 (impression peu nette).",
+    "ARVEYRES : deux altitudes proches (24 et 3) ; 3 retenu car placé sous le nom, 24 pouvant correspondre à un point non nommé.",
+    "MÉNESPLET : orthographe imprimée peu lisible (ressemble à MINESPLIT).",
+    "MUSSIDAN / SOURZAC : le km 83 est imprimé entre les deux noms ; attribution à Mussidan incertaine.",
+    "NEUVIC : deux altitudes voisines (73 et 75) ; 75 retenu sans certitude.",
+    "ANTONNE-ET-TRIGONANT : nom très peu lisible, restitué d'après la géographie du parcours.",
+    "NÉGRONDES : plusieurs altitudes serrées (192, 193 ou 185 ?) ; impossible de savoir laquelle correspond au nom.",
+    "FIRBEIX : altitudes 411 et 380 voisines ; 380 retenu.",
+    "CHÂLUS : altitudes 379 et 358 voisines ; 379 retenu sans certitude.",
+    "AIXE, D.20 - MAS DES LANDES, D.71 - D.20 St-MARTIAL, BELLEGARDE, CAR. D.20 - D.35 : altitudes et km très serrés et peu lisibles, attribution incertaine.",
+    "CAR. D.15 - N.147 : km 224 (ou 226 ?) et altitude 334 incertains.",
+    "Plusieurs altitudes imprimées sans nom (21, 24, 68, 134, 204, 235, 244, 272, 299, 411, 269…) n'ont pas été transcrites comme points."
+   ]
+  },
+  {
+   "total_km": 228,
+   "points": [
+    {
+     "label": "BORDEAUX (4 Pavillons)",
+     "km": 0,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "BEYCHAC",
+     "km": 11,
+     "alt": 77,
+     "kind": "ville"
+    },
+    {
+     "label": "ARVEYRES",
+     "km": 21,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "LIBOURNE",
+     "km": 26,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MARCHE",
+     "km": 34,
+     "alt": 29,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TRIPOTEAU",
+     "km": 39,
+     "alt": 44,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-MÉDARD-DE-GUIZIÈRES",
+     "km": 46,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "MINESPLIT",
+     "km": 58,
+     "alt": 65,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONTPON",
+     "km": 63,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MARTIAL",
+     "km": 67,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SENEVENT",
+     "km": null,
+     "alt": 49,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MUSSIDAN",
+     "km": 83,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "SOURZAC",
+     "km": null,
+     "alt": 68,
+     "kind": "ville"
+    },
+    {
+     "label": "NEUVIC",
+     "km": 91,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTANCEIX",
+     "km": 101,
+     "alt": 84,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RAZAC",
+     "km": 104,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARSAC",
+     "km": null,
+     "alt": 87,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉRIGUEUX",
+     "km": 115,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTONNE-ET-TRIGONANT",
+     "km": 123,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "SARLIAC",
+     "km": null,
+     "alt": 103,
+     "kind": "ville"
+    },
+    {
+     "label": "SORGES",
+     "km": 139,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "NÉGRONDES",
+     "km": 143,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "THIVIERS",
+     "km": 152,
+     "alt": 271,
+     "kind": "ville"
+    },
+    {
+     "label": "LA COQUILLE",
+     "km": 168,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "FIRBEIX",
+     "km": 175,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂLUS",
+     "km": 181,
+     "alt": 338,
+     "kind": "ville"
+    },
+    {
+     "label": "SÉREILHAC",
+     "km": 196,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "AIXE",
+     "km": 203,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "MAS DES LANDES (D.20)",
+     "km": 206,
+     "alt": 298,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-MARTIAL (D.71 – D.20)",
+     "km": 211,
+     "alt": 245,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BELLEGARDE",
+     "km": 214,
+     "alt": 402,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. D.20 – D.35",
+     "km": 217,
+     "alt": 474,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR. D.15 – N.147",
+     "km": 224,
+     "alt": 334,
+     "kind": "autre"
+    },
+    {
+     "label": "LIMOGES (Stade Beaublanc)",
+     "km": 228,
+     "alt": 290,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BORDEAUX : le km 0 est celui de l'origine imprimée de l'échelle, aucun km en italique n'est imprimé sous le nom.",
+    "ARVEYRES : deux altitudes (24 et 31) sont imprimées côte à côte. 31 est retenu car c'est la plus proche du nom, mais 24 est possible.",
+    "St-MARTIAL / SENEVENT : il peut s'agir d'un seul libellé sur deux lignes. Le rattachement du km 67 et de l'altitude 49 est incertain.",
+    "MUSSIDAN / SOURZAC : le km 83 est imprimé entre les deux noms. Il est rattaché à Mussidan, et Sourzac reste sans km.",
+    "SOURZAC / NEUVIC : trois altitudes (68, 72, 73) sont imprimées dans la zone. L'attribution de 68 à Sourzac et de 73 à Neuvic est incertaine.",
+    "MONTPON : l'altitude 93 est peu nette. 53 est possible.",
+    "ANTONNE-ET-TRIGONANT : le libellé est en partie illisible. La lecture est restituée d'après les lettres visibles.",
+    "NÉGRONDES : deux altitudes (192 et 185) sont superposées. 185 est retenu sans certitude.",
+    "FIRBEIX : deux altitudes (411 et 380) sont proches du nom. 380 est retenu sans certitude.",
+    "CHÂLUS : deux altitudes (379 et 338) sont proches du nom. 338 est retenu, mais la lecture est incertaine.",
+    "Section finale AIXE → LIMOGES : les noms et les km (203, 206, 211, 214, 217, 224) sont très serrés. Le rattachement colonne par colonne est probable mais pas certain.",
+    "MINESPLIT : la lecture du nom est incertaine."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 31,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "MÉNESPLET",
+    "a": {
+     "label": "MÉNESPLET",
+     "km": 58,
+     "alt": 65,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "D.20 - MAS DES LANDES",
+    "a": {
+     "label": "D.20 - MAS DES LANDES",
+     "km": 206,
+     "alt": 298,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "D.71 - D.20 St-MARTIAL",
+    "a": {
+     "label": "D.71 - D.20 St-MARTIAL",
+     "km": 211,
+     "alt": 245,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MINESPLIT",
+    "b": {
+     "label": "MINESPLIT",
+     "km": 58,
+     "alt": 65,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "MAS DES LANDES (D.20)",
+    "b": {
+     "label": "MAS DES LANDES (D.20)",
+     "km": 206,
+     "alt": 298,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "St-MARTIAL (D.71 – D.20)",
+    "b": {
+     "label": "St-MARTIAL (D.71 – D.20)",
+     "km": 211,
+     "alt": 245,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "ARVEYRES",
+    "a": 3,
+    "b": 31
+   },
+   {
+    "type": "altitude",
+    "label": "SOURZAC",
+    "a": 46,
+    "b": 68
+   },
+   {
+    "type": "altitude",
+    "label": "NÉGRONDES",
+    "a": null,
+    "b": 185
+   },
+   {
+    "type": "altitude",
+    "label": "CHÂLUS",
+    "a": 379,
+    "b": 338
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 21,
+   "manques": [
+    "Bordeaux (Les Quatre-Pavillons, Lormont)",
+    "Beychac-et-Caillau",
+    "Montpon-Ménestérol",
+    "Saint-Martial-d'Artenset",
+    "Bénivent",
+    "Razac-sur-l'Isle",
+    "Marsac-sur-l'Isle",
+    "Sarliac-sur-l'Isle",
+    "Aixe-sur-Vienne",
+    "Mas des Landes",
+    "Carrefour D 79 - D 20",
+    "Carrefour D 35 - N 147",
+    "Limoges (stade municipal)"
+   ],
+   "enTrop": [
+    "BORDEAUX (4 Pavillons)",
+    "BEYCHAC",
+    "MONTPON",
+    "St-MARTIAL",
+    "SÉNEVENT",
+    "RAZAC",
+    "MARSAC",
+    "SARLIAC",
+    "AIXE",
+    "D.20 - MAS DES LANDES",
+    "D.71 - D.20 St-MARTIAL",
+    "CAR. D.15 - N.147",
+    "LIMOGES (Stade Beaublanc)"
+   ],
+   "kmDiff": [
+    {
+     "label": "Sourzac",
+     "cure": 83,
+     "lu": null
+    },
+    {
+     "label": "Négrondes",
+     "cure": 144,
+     "lu": 143
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Arveyres",
+     "cure": 31,
+     "lu": 3
+    },
+    {
+     "label": "Ménesplet",
+     "cure": 45,
+     "lu": 65
+    },
+    {
+     "label": "Antonne-et-Trigonant",
+     "cure": 96,
+     "lu": 76
+    },
+    {
+     "label": "Négrondes",
+     "cure": 165,
+     "lu": null
+    },
+    {
+     "label": "Firbeix",
+     "cure": 360,
+     "lu": 380
+    },
+    {
+     "label": "Carrefour D 20 - D 35",
+     "cure": 436,
+     "lu": 474
+    }
+   ]
+  },
+  {
+   "trouves": 20,
+   "manques": [
+    "Bordeaux (Les Quatre-Pavillons, Lormont)",
+    "Beychac-et-Caillau",
+    "Ménesplet",
+    "Montpon-Ménestérol",
+    "Saint-Martial-d'Artenset",
+    "Bénivent",
+    "Razac-sur-l'Isle",
+    "Marsac-sur-l'Isle",
+    "Sarliac-sur-l'Isle",
+    "Aixe-sur-Vienne",
+    "Mas des Landes",
+    "Carrefour D 79 - D 20",
+    "Carrefour D 35 - N 147",
+    "Limoges (stade municipal)"
+   ],
+   "enTrop": [
+    "BORDEAUX (4 Pavillons)",
+    "BEYCHAC",
+    "MINESPLIT",
+    "MONTPON",
+    "St-MARTIAL",
+    "SENEVENT",
+    "RAZAC",
+    "MARSAC",
+    "SARLIAC",
+    "AIXE",
+    "MAS DES LANDES (D.20)",
+    "St-MARTIAL (D.71 – D.20)",
+    "CAR. D.15 – N.147",
+    "LIMOGES (Stade Beaublanc)"
+   ],
+   "kmDiff": [
+    {
+     "label": "Sourzac",
+     "cure": 83,
+     "lu": null
+    },
+    {
+     "label": "Négrondes",
+     "cure": 144,
+     "lu": 143
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Antonne-et-Trigonant",
+     "cure": 96,
+     "lu": 76
+    },
+    {
+     "label": "Négrondes",
+     "cure": 165,
+     "lu": 185
+    },
+    {
+     "label": "Firbeix",
+     "cure": 360,
+     "lu": 380
+    },
+    {
+     "label": "Châlus",
+     "cure": 376,
+     "lu": 338
+    },
+    {
+     "label": "Carrefour D 20 - D 35",
+     "cure": 436,
+     "lu": 474
+    }
+   ]
+  }
+ ]
+}

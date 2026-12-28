@@ -1,0 +1,354 @@
+{
+ "year": "1955",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2312,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "NARBONNE",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LAURENT",
+     "km": 19,
+     "alt": 121,
+     "kind": "ville"
+    },
+    {
+     "label": "TALAIRAN",
+     "km": 35,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEROUGE-TERMENÈS",
+     "km": 41,
+     "alt": 331,
+     "kind": "ville"
+    },
+    {
+     "label": "FÉLINES-TERMENÈS",
+     "km": 44,
+     "alt": 329,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BEDOS",
+     "km": null,
+     "alt": 485,
+     "kind": "col"
+    },
+    {
+     "label": "LAROQUE-DE-FA",
+     "km": 53,
+     "alt": 446,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT D'ORBIEU",
+     "km": 61,
+     "alt": 363,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU PARADIS",
+     "km": 67,
+     "alt": 622,
+     "kind": "col"
+    },
+    {
+     "label": "ARQUES",
+     "km": 71,
+     "alt": 358,
+     "kind": "ville"
+    },
+    {
+     "label": "SERRES",
+     "km": 77,
+     "alt": 271,
+     "kind": "ville"
+    },
+    {
+     "label": "COUIZA",
+     "km": 83,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPÉRAZA",
+     "km": null,
+     "alt": 239,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPAGNE-SUR-AUDE",
+     "km": null,
+     "alt": 256,
+     "kind": "ville"
+    },
+    {
+     "label": "QUILLAN",
+     "km": 96,
+     "alt": 285,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU PORTEL",
+     "km": 101,
+     "alt": 601,
+     "kind": "col"
+    },
+    {
+     "label": "CROIX DE SIMON",
+     "km": null,
+     "alt": 583,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE COUDONS",
+     "km": 109,
+     "alt": 890,
+     "kind": "col"
+    },
+    {
+     "label": "BELVIS",
+     "km": 115,
+     "alt": 901,
+     "kind": "ville"
+    },
+    {
+     "label": "ESPEZEL",
+     "km": 121,
+     "alt": 918,
+     "kind": "ville"
+    },
+    {
+     "label": "ROQUEFEUIL",
+     "km": null,
+     "alt": 941,
+     "kind": "ville"
+    },
+    {
+     "label": "BELCAIRE",
+     "km": 128,
+     "alt": 1002,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES 7-FRÈRES",
+     "km": 133,
+     "alt": 1280,
+     "kind": "col"
+    },
+    {
+     "label": "COL DE CHIOULA",
+     "km": 144,
+     "alt": 1449,
+     "kind": "col"
+    },
+    {
+     "label": "AX-THERMES",
+     "km": null,
+     "alt": 718,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "NARBONNE : seul le « 0 » de l'échelle figure sous le nom, aucun km de pointage imprimé, donc km mis à null.",
+    "Altitude « 103 m. » imprimée vers le km 7 sans aucun nom associé : point non transcrit faute de label.",
+    "Les km imprimés 7, 11 et 137 ne correspondent à aucun nom imprimé et n'ont pas été attribués.",
+    "SAINT-LAURENT (19) et TALAIRAN (35) : les noms sont imprimés décalés vers la droite par rapport à ces km, mais l'attribution reste la plus plausible.",
+    "COL DES 7-FRÈRES : km 133 retenu plutôt que 137 (proximité du sommet à 1.280 m), avec une légère incertitude.",
+    "Longueur totale non imprimée (l'échelle s'arrête vers 150 et aucun km n'est noté sous AX-THERMES)."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Narbonne",
+     "km": 0,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Laurent",
+     "km": null,
+     "alt": 121,
+     "kind": "ville"
+    },
+    {
+     "label": "Talairan",
+     "km": 35,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "Villerouge-Termenès",
+     "km": 41,
+     "alt": 331,
+     "kind": "ville"
+    },
+    {
+     "label": "Félines-Termenès",
+     "km": 44,
+     "alt": 329,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Bedos",
+     "km": null,
+     "alt": 485,
+     "kind": "col"
+    },
+    {
+     "label": "Laroque-de-Fa",
+     "km": 53,
+     "alt": 446,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont d'Orbieu",
+     "km": 61,
+     "alt": 363,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col du Paradis",
+     "km": 67,
+     "alt": 622,
+     "kind": "col"
+    },
+    {
+     "label": "Arques",
+     "km": 71,
+     "alt": 358,
+     "kind": "ville"
+    },
+    {
+     "label": "Serres",
+     "km": 77,
+     "alt": 271,
+     "kind": "ville"
+    },
+    {
+     "label": "Couiza",
+     "km": 83,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "Espéraza",
+     "km": null,
+     "alt": 239,
+     "kind": "ville"
+    },
+    {
+     "label": "Campagne-sur-Aude",
+     "km": null,
+     "alt": 256,
+     "kind": "ville"
+    },
+    {
+     "label": "Quillan",
+     "km": 96,
+     "alt": 285,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Portel",
+     "km": 101,
+     "alt": 601,
+     "kind": "col"
+    },
+    {
+     "label": "Croix de Simon",
+     "km": null,
+     "alt": 583,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de Coudons",
+     "km": 109,
+     "alt": 890,
+     "kind": "col"
+    },
+    {
+     "label": "Belvis",
+     "km": 115,
+     "alt": 901,
+     "kind": "ville"
+    },
+    {
+     "label": "Espezel",
+     "km": 121,
+     "alt": 918,
+     "kind": "ville"
+    },
+    {
+     "label": "Roquefeuil",
+     "km": null,
+     "alt": 941,
+     "kind": "ville"
+    },
+    {
+     "label": "Belcaire",
+     "km": 128,
+     "alt": 1002,
+     "kind": "ville"
+    },
+    {
+     "label": "Col des 7-Frères",
+     "km": 133,
+     "alt": 1280,
+     "kind": "col"
+    },
+    {
+     "label": "Col de Chioula",
+     "km": 144,
+     "alt": 1449,
+     "kind": "col"
+    },
+    {
+     "label": "Ax-Thermes",
+     "km": null,
+     "alt": 718,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Narbonne : aucun km n'est imprimé dans la rangée des chiffres. Le 0 retenu est celui de l'échelle, placé directement sous le nom de départ.",
+    "Saint-Laurent : aucun km n'est imprimé sous le nom. Le « 19e » de la rangée est situé nettement plus à gauche (vers 20 sur l'échelle) et n'a pas été rattaché.",
+    "Col de Bedos : aucun km n'est imprimé sous le nom, entre 44e et 53e.",
+    "Espéraza et Campagne-sur-Aude : aucun km n'est imprimé sous ces noms, entre 83e et 96e.",
+    "Croix de Simon : aucun km n'est imprimé sous le nom. Le 101e a été rattaché au Col du Portel, qui porte le pictogramme 3eC.",
+    "Roquefeuil : aucun km n'est imprimé sous le nom, entre 121e et 128e.",
+    "Col des 7-Frères : le nom est légèrement décalé à droite du sommet coté 1.280 m. Le rattachement au 133e plutôt qu'au 137e est incertain.",
+    "Ax-Thermes et total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête vers 152-153 km, mais ce chiffre n'est pas reporté car il serait déduit de l'échelle.",
+    "Points sans nom : l'altitude « 103 m. » (vers 7e/11e), ainsi que les km « 7e », « 11e », « 19e » et « 137e », figurent sans aucun nom imprimé. Ils n'ont pas été transcrits comme points, faute de nom."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "NARBONNE",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "SAINT-LAURENT",
+    "a": 19,
+    "b": null
+   }
+  ]
+ }
+}

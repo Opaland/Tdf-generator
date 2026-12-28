@@ -1,0 +1,740 @@
+{
+ "year": "1956",
+ "stage": "21",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2332,
+ "lectures": [
+  {
+   "total_km": 237,
+   "points": [
+    {
+     "label": "LYON",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TOURETTE",
+     "km": 4,
+     "alt": 251,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CRAPONNE",
+     "km": 6,
+     "alt": 293,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.?-D.?",
+     "km": 9,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Col de la Luère",
+     "km": 13,
+     "alt": 702,
+     "kind": "col"
+    },
+    {
+     "label": "LA BRÉVENNE",
+     "km": 22,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA GIRAUDIÈRE",
+     "km": 26,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.89-D.?",
+     "km": 29,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "STE-FOY-L'ARGENTIÈRE",
+     "km": 30,
+     "alt": 414,
+     "kind": "ville"
+    },
+    {
+     "label": "LES HALLES",
+     "km": 38,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MARTIN-LESTRA",
+     "km": 45,
+     "alt": 596,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.89-D.?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "FEURS",
+     "km": 56,
+     "alt": 355,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.?",
+     "km": 62,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "STE-AGATHE-?",
+     "km": 66,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.?-D.8",
+     "km": 76,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "ST-GERMAIN-LAVAL",
+     "km": 78,
+     "alt": 407,
+     "kind": "ville"
+    },
+    {
+     "label": "CREMEAUX",
+     "km": 88,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-JUST-EN-CHEVALET",
+     "km": 96,
+     "alt": 404,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-PRIEST-LA-PRUGNE",
+     "km": 108,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE ?",
+     "km": 114,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "FERRIÈRES",
+     "km": null,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRONNES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARDOISIÈRE",
+     "km": 136,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CUSSET",
+     "km": 144,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VICHY",
+     "km": 148,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "COGNAT",
+     "km": 162,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "GANNAT",
+     "km": null,
+     "alt": 277,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉBREUIL",
+     "km": 181,
+     "alt": 333,
+     "kind": "ville"
+    },
+    {
+     "label": "LALIZOLLE",
+     "km": 191,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOSSE",
+     "km": 195,
+     "alt": 717,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉCHASSIÈRES",
+     "km": 198,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LAPEYROUSE",
+     "km": 207,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARS-LES-FAVETS",
+     "km": 217,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "LARÉQUILLE",
+     "km": 225,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NÉRIS-LES-BAINS",
+     "km": null,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTLUÇON",
+     "km": 237,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LYON : l'altitude est imprimée verticalement contre l'axe, mais elle est illisible.",
+    "MONTLUÇON : l'altitude est imprimée contre l'axe droit, mais elle est illisible. Le km final et le total sont lus « 237 » avec une incertitude sur le chiffre central (227 possible).",
+    "Carrefours (km 9, 29, entre 45 et 56, 62, 76) : les numéros de routes sont illisibles. Seuls « N.89 » et « D.8 » semblent lisibles ; le km du carrefour situé avant Feurs n'a pas pu être distingué.",
+    "STE-AGATHE-? (km 66) : la fin du nom est illisible.",
+    "CREMEAUX : lecture incertaine du nom ; le km 88 est probable.",
+    "COL DE ? (km 114) : le nom du col et son altitude (env. 948 m ?) sont illisibles.",
+    "FERRIÈRES et ARRONNES : aucun km lisible sous ces noms. L'altitude 540 de Ferrières est incertaine.",
+    "L'ARDOISIÈRE : km 136 lu avec doute (130 possible).",
+    "GANNAT : km illisible (171 probable mais non confirmé). L'altitude 277 est incertaine.",
+    "LALIZOLLE : altitude imprimée (env. 334 m ?) illisible.",
+    "LA BOSSE et ÉCHASSIÈRES : les km 195 et 198 sont serrés et lus avec doute.",
+    "LARÉQUILLE : lecture du nom incertaine. NÉRIS-LES-BAINS : km non distinguable.",
+    "Les mentions de départements imprimées sous l'échelle (RHÔNE, LOIRE, PUY-DE-DÔME, ALLIER) et les catégories « 5C » ne sont pas reprises comme points."
+   ]
+  },
+  {
+   "total_km": 237,
+   "points": [
+    {
+     "label": "LYON",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TOURETTE",
+     "km": 4,
+     "alt": 291,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CRAPONNE",
+     "km": 6,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D. 11 - D. 70",
+     "km": 9,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Col de la LUÈRE",
+     "km": 13,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "LA BRÉVENNE",
+     "km": 22,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA GIRAUDIÈRE",
+     "km": 26,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N. 89 - D. 81",
+     "km": 29,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "STE-FOY-L'ARGENTIÈRE",
+     "km": 30,
+     "alt": 415,
+     "kind": "ville"
+    },
+    {
+     "label": "LES HALLES",
+     "km": 38,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MARTIN-LESTRA",
+     "km": 45,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 89 - D. 10",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "FEURS",
+     "km": 56,
+     "alt": 345,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D. 18",
+     "km": 62,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "STE-AGATHE-LA-BOUTERESSE",
+     "km": 66,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D. ? - D. ?",
+     "km": 76,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "ST-GERMAIN-LAVAL",
+     "km": 78,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CRÉMEAUX",
+     "km": 88,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-JUST-EN-CHEVALET",
+     "km": 96,
+     "alt": 454,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-PRIEST-LA-PRUGNE",
+     "km": 108,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BEAULOUIS",
+     "km": 114,
+     "alt": 948,
+     "kind": "col"
+    },
+    {
+     "label": "FERRIÈRES",
+     "km": null,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "ARRONNES",
+     "km": 130,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARDOISIÈRE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CUSSET",
+     "km": 144,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VICHY",
+     "km": 148,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "COGNAT",
+     "km": 162,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "GANNAT",
+     "km": 171,
+     "alt": 317,
+     "kind": "ville"
+    },
+    {
+     "label": "EBREUIL",
+     "km": 181,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "LALIZOLLE",
+     "km": 193,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOSSE",
+     "km": 195,
+     "alt": 717,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉCHASSIÈRES",
+     "km": 198,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LAPEYROUSE",
+     "km": 207,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARS-LES-FAVETS",
+     "km": 217,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMAIDS",
+     "km": 225,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "NÉRIS-LES-BAINS",
+     "km": null,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTLUÇON",
+     "km": 237,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LYON : petite altitude imprimée à gauche du nom, illisible (169 ?).",
+    "LA TOURETTE : nom et altitude (291 ?) peu lisibles.",
+    "Carrefour D. 11 - D. 70 : numéros de routes incertains.",
+    "Col de la LUÈRE : altitude imprimée illisible (700 ou 702 ?) ; catégorie 3C visible sur le profil.",
+    "Carrefour N. 89 - D. 81 : numéros de routes incertains.",
+    "STE-FOY-L'ARGENTIÈRE : km lu 30 mais pourrait être 33.",
+    "ST-MARTIN-LESTRA : altitude imprimée illisible (594 ?).",
+    "Carrefour N. 89 - D. 10 : aucun km lisible distinct de celui de FEURS (56) ; numéros de routes incertains.",
+    "STE-AGATHE-LA-BOUTERESSE : nom en partie illisible.",
+    "Carrefour D. ? - D. ? : numéros de routes illisibles.",
+    "ST-GERMAIN-LAVAL : altitude éventuelle illisible.",
+    "CRÉMEAUX : nom peu lisible.",
+    "COL DE BEAULOUIS : nom peu lisible (lecture probable) ; altitude 948 incertaine ; catégorie 3C visible sur le profil.",
+    "FERRIÈRES : aucun km imprimé lisible sous ce nom.",
+    "L'ARDOISIÈRE : aucun km imprimé lisible sous ce nom.",
+    "LALIZOLLE / LA BOSSE / ÉCHASSIÈRES : rattachement des km 193, 195 et 198 aux colonnes incertain.",
+    "ARS-LES-FAVETS / LAMAIDS / NÉRIS-LES-BAINS : rattachement des km 217 et 225 aux colonnes incertain ; pas de km lisible pour NÉRIS-LES-BAINS ; altitude de ARS-LES-FAVETS illisible.",
+    "MONTLUÇON : petite altitude imprimée à droite du nom, illisible (207 ?)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 29,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "Carrefour D.?-D.?",
+    "a": {
+     "label": "Carrefour D.?-D.?",
+     "km": 9,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Carrefour N.89-D.?",
+    "a": {
+     "label": "Carrefour N.89-D.?",
+     "km": 29,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Carrefour N.89-D.?",
+    "a": {
+     "label": "Carrefour N.89-D.?",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Carrefour D.?",
+    "a": {
+     "label": "Carrefour D.?",
+     "km": 62,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "STE-AGATHE-?",
+    "a": {
+     "label": "STE-AGATHE-?",
+     "km": 66,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Carrefour D.?-D.8",
+    "a": {
+     "label": "Carrefour D.?-D.8",
+     "km": 76,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "COL DE ?",
+    "a": {
+     "label": "COL DE ?",
+     "km": 114,
+     "alt": null,
+     "kind": "col"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LARÉQUILLE",
+    "a": {
+     "label": "LARÉQUILLE",
+     "km": 225,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour D. 11 - D. 70",
+    "b": {
+     "label": "Carrefour D. 11 - D. 70",
+     "km": 9,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N. 89 - D. 81",
+    "b": {
+     "label": "Carrefour N. 89 - D. 81",
+     "km": 29,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N. 89 - D. 10",
+    "b": {
+     "label": "Carrefour N. 89 - D. 10",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour D. 18",
+    "b": {
+     "label": "Carrefour D. 18",
+     "km": 62,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "STE-AGATHE-LA-BOUTERESSE",
+    "b": {
+     "label": "STE-AGATHE-LA-BOUTERESSE",
+     "km": 66,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour D. ? - D. ?",
+    "b": {
+     "label": "Carrefour D. ? - D. ?",
+     "km": 76,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "COL DE BEAULOUIS",
+    "b": {
+     "label": "COL DE BEAULOUIS",
+     "km": 114,
+     "alt": 948,
+     "kind": "col"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LAMAIDS",
+    "b": {
+     "label": "LAMAIDS",
+     "km": 225,
+     "alt": 430,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "LA TOURETTE",
+    "a": 251,
+    "b": 291
+   },
+   {
+    "type": "altitude",
+    "label": "CRAPONNE",
+    "a": 293,
+    "b": 320
+   },
+   {
+    "type": "altitude",
+    "label": "Col de la Luère",
+    "a": 702,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "ST-MARTIN-LESTRA",
+    "a": 596,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "ST-GERMAIN-LAVAL",
+    "a": 407,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "ST-JUST-EN-CHEVALET",
+    "a": 404,
+    "b": 454
+   },
+   {
+    "type": "km",
+    "label": "ARRONNES",
+    "a": null,
+    "b": 130
+   },
+   {
+    "type": "km",
+    "label": "L'ARDOISIÈRE",
+    "a": 136,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "GANNAT",
+    "a": null,
+    "b": 171
+   },
+   {
+    "type": "altitude",
+    "label": "GANNAT",
+    "a": 277,
+    "b": 317
+   },
+   {
+    "type": "altitude",
+    "label": "ÉBREUIL",
+    "a": 333,
+    "b": 310
+   },
+   {
+    "type": "km",
+    "label": "LALIZOLLE",
+    "a": 191,
+    "b": 193
+   },
+   {
+    "type": "altitude",
+    "label": "ARS-LES-FAVETS",
+    "a": 540,
+    "b": null
+   }
+  ]
+ }
+}

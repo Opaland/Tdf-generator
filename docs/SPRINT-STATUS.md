@@ -4395,6 +4395,13 @@ Mousse de Poche). Une PR par story, relecture adverse sur tout code.
   persistait, cd conditionnel suivi de « ; » ; `~autre`, motifs et
   accolades refusés ; `rm -rf data` limité à un dépôt ÉtapeForge où
   `data/` est ignoré ; refus explicites sans node ni jq.
+- [x] 42.6 Dependabot, suite (issue #1057) : les montées mineures de
+  better-sqlite3 ne sont plus proposées (la 12.10 retire les binaires de
+  Node 20 ; la PR #619 était passée en CI, qui compile sous Linux) et les PR
+  Dependabot ouvertes sont fusionnées par les routines (AGENTS.md, règle 15).
+  Critères : test de l'`ignore` vu rouge puis vert ; `npm test` et lint
+  verts. Reste à décider : prise en charge de Node 20 (la 12.9 la rétablit
+  mais perd Node 26).
 
 ## Epic 41 — Pivot : un site sur le Tour de France (étude du 10/11/2026)
 
@@ -7123,6 +7130,18 @@ relecture adverse avant fusion pour tout code.
   preuve ; idées proposées, rien d'implémenté.
 - [x] #347 (S) — CA : proposition à jour (site public, concurrents vérifiés),
   décisions nommées, rien de publié ni changé sur le site. `docs/MARKETING.md`.
+
+- [x] Workflow « Tag et version » (#1055, #1056) (demande de Cédric du 28/12). CA : après une
+  CI verte sur main, tag vX.Y.Z et version GitHub créés une seule fois, avec
+  les 3 points ; version 2.1.0.
+
+## Ménage des branches (demande de Cédric du 28/12/2026)
+
+- [x] #1058 (S) — CA : les 184 lectures de profils des 29 branches `lectures/`
+  sont sur main (`lectures/`, identiques à l'octet) ; récits des branches
+  `recits/` vérifiés présents sur main ou retirés volontairement (#941, #929) ;
+  `claude/donnees-ouvertes-775` non fusionnée (remplacée par #956) ; version
+  2.1.1. Branches supprimées après la fusion.
 
 ## Routine curation du 28/12/2026 (cinq fois le quota)
 

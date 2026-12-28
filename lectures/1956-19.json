@@ -1,0 +1,445 @@
+{
+ "year": "1956",
+ "stage": "19",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1768,
+ "lectures": [
+  {
+   "total_km": 173,
+   "points": [
+    {
+     "label": "GRENOBLE",
+     "km": 0,
+     "alt": 214,
+     "kind": "ville"
+    },
+    {
+     "label": "SASSENAGE",
+     "km": 6,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "VEUREY",
+     "km": 15,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "St-QUENTIN",
+     "km": 19,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "TULLINS",
+     "km": 25,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "RIVES",
+     "km": 35,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "SILLANS",
+     "km": 44,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "St-ÉTIENNE DE St-GEOIRS",
+     "km": 48,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BRÉZINS",
+     "km": 51,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "MARCILLOL",
+     "km": 61,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CONTENT",
+     "km": 65,
+     "alt": 285,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUREPAIRE",
+     "km": 71,
+     "alt": 295,
+     "kind": "ville"
+    },
+    {
+     "label": "LAPEYROUSE-MORNAY",
+     "km": 76,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "JARCIEU",
+     "km": null,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMALAUD",
+     "km": null,
+     "alt": 225,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHANAS",
+     "km": 87,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "SABLONS",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "SERRIÈRES",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMONY",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAVENAY",
+     "km": 108,
+     "alt": 158,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉLUSSIN",
+     "km": 116,
+     "alt": 425,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CROIX-DU-COLLET",
+     "km": null,
+     "alt": 1054,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE L'OEILLON",
+     "km": 126,
+     "alt": 1234,
+     "kind": "col"
+    },
+    {
+     "label": "COLOMBIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU BAUCHET",
+     "km": 138,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "BOURG-ARGENTAL",
+     "km": 145,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GRAND BOIS",
+     "km": 156,
+     "alt": 1160,
+     "kind": "col"
+    },
+    {
+     "label": "LES TOURS",
+     "km": null,
+     "alt": 1043,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLANFOY",
+     "km": 163,
+     "alt": 928,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ÉTIENNE",
+     "km": 173,
+     "alt": 516,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "St-ÉTIENNE DE St-GEOIRS : altitude illisible (peut-être 372 m)",
+    "CHAMALAUD : un km est imprimé vers cet endroit (84 ou 86), lecture et rattachement incertains",
+    "JARCIEU : aucun km lisible sous le nom, peut-être masqué par la graduation 80",
+    "COL DU BAUCHET : altitude illisible (peut-être 677 ou 877 m)",
+    "BOURG-ARGENTAL : altitude illisible (peut-être 535 m)",
+    "LES TOURS, PLANFOY, LA CROIX-DU-COLLET : altitudes en petits caractères, lecture probable mais non certaine",
+    "COLOMBIÈRES : aucune altitude visible"
+   ]
+  },
+  {
+   "total_km": 173,
+   "points": [
+    {
+     "label": "GRENOBLE",
+     "km": 0,
+     "alt": 214,
+     "kind": "ville"
+    },
+    {
+     "label": "SASSENAGE",
+     "km": 6,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "VEUREY",
+     "km": 15,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "St-QUENTIN",
+     "km": 19,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "TULLINS",
+     "km": 25,
+     "alt": 239,
+     "kind": "ville"
+    },
+    {
+     "label": "RIVES",
+     "km": 35,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "SILLANS",
+     "km": 44,
+     "alt": 400,
+     "kind": "ville"
+    },
+    {
+     "label": "St-ÉTIENNE DE St-GEOIRS",
+     "km": 48,
+     "alt": 372,
+     "kind": "ville"
+    },
+    {
+     "label": "BRÉZINS",
+     "km": 51,
+     "alt": 370,
+     "kind": "ville"
+    },
+    {
+     "label": "MARCILLOL",
+     "km": 61,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CONTENT",
+     "km": 65,
+     "alt": 285,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUREPAIRE",
+     "km": 71,
+     "alt": 295,
+     "kind": "ville"
+    },
+    {
+     "label": "LAPEYROUSE-MORNAY",
+     "km": 76,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "JARCIEU",
+     "km": null,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMALAUD",
+     "km": 84,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "CHANAS",
+     "km": 87,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "SABLONS",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "SERRIÈRES",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMONY",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAVANAY",
+     "km": 108,
+     "alt": 156,
+     "kind": "ville"
+    },
+    {
+     "label": "PÉLUSSIN",
+     "km": 116,
+     "alt": 425,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CROIX-DU-COLLET",
+     "km": null,
+     "alt": 1059,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE L'OEILLON",
+     "km": 126,
+     "alt": 1234,
+     "kind": "col"
+    },
+    {
+     "label": "COLOMBIÈRES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU BAUCHET",
+     "km": 138,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "BOURG-ARGENTAL",
+     "km": 148,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GRAND BOIS",
+     "km": 156,
+     "alt": 1160,
+     "kind": "col"
+    },
+    {
+     "label": "LES TOURS",
+     "km": null,
+     "alt": 1043,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLANFOY",
+     "km": 163,
+     "alt": 928,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ÉTIENNE",
+     "km": 173,
+     "alt": 516,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "JARCIEU : altitude lue 237 m, mais le dernier chiffre (237 ou 232) est peu net.",
+    "CHAMALAUD : altitude lue 225 m, mais le dernier chiffre (225 ou 223) est incertain.",
+    "CHAVANAY : altitude lue 156 m, mais le dernier chiffre (156 ou 158) est peu lisible.",
+    "COLOMBIÈRES : aucune altitude visible devant le nom.",
+    "COL DU BAUCHET : le nom est transcrit tel qu'imprimé (peut-être Banchet). L'altitude est illisible (6?7 m) ; le rattachement au km 138 repose sur la position de la colonne.",
+    "BOURG-ARGENTAL : le dernier chiffre de l'altitude est illisible (53? m).",
+    "LES TOURS / PLANFOY : les altitudes (1043 m et 928 m) sont peu nettes ; le km 163 est rattaché à PLANFOY d'après l'alignement des colonnes."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 29,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CHAVENAY",
+    "a": {
+     "label": "CHAVENAY",
+     "km": 108,
+     "alt": 158,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CHAVANAY",
+    "b": {
+     "label": "CHAVANAY",
+     "km": 108,
+     "alt": 156,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "St-ÉTIENNE DE St-GEOIRS",
+    "a": null,
+    "b": 372
+   },
+   {
+    "type": "km",
+    "label": "CHAMALAUD",
+    "a": null,
+    "b": 84
+   },
+   {
+    "type": "altitude",
+    "label": "CHANAS",
+    "a": 145,
+    "b": 165
+   },
+   {
+    "type": "km",
+    "label": "BOURG-ARGENTAL",
+    "a": 145,
+    "b": 148
+   }
+  ]
+ }
+}

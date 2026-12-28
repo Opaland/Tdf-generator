@@ -1,0 +1,63 @@
+name: Tag et version
+
+# Après une CI verte sur main : crée le tag vX.Y.Z et la version GitHub de
+# chaque numéro du changelog (avec ses 3 points) qui n'en a pas. Le tag porte
+# sur le commit qui a posé le numéro, et seulement si sa propre CI est verte.
+# Aussi lançable à la main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: read
+
+concurrency:
+  group: version
+  cancel-in-progress: false
+
+jobs:
+  version:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Créer les tags et versions manquants
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for version in $(node -p "require('./frontend/release-notes.json').filter((n) => n.resume).map((n) => n.version).reverse().join(' ')"); do
+            [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "numéro invalide"; exit 1; }
+            if gh release view "v$version" >/dev/null 2>&1; then
+              echo "v$version existe déjà"
+              continue
+            fi
+            # début-commit : le plus récent qui porte vraiment ce numéro (ni celui
+            # qui le retire, ni une pose annulée depuis).
+            commit=""
+            for c in $(git log --format=%H -S"\"version\": \"$version\"" -- package.json); do
+              if [ "$(git show "$c:package.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")" = "$version" ]; then commit=$c; break; fi
+            done
+            # fin-commit
+            [ -n "$commit" ] || { echo "aucun commit ne pose $version"; continue; }
+            verte=$(gh api "repos/$DEPOT/commits/$commit/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name | test("^(test|lint|e2e|docker)"))] | length >= 5 and all(.[]; .conclusion == "success")')
+            [ "$verte" = true ] || { echo "v$version : CI de $commit pas verte, rien créé"; continue; }
+            node scripts/notes-version.js "$version" > notes.md
+            gh release create "v$version" --target "$commit" --title "Version $version" --notes-file notes.md
+          done

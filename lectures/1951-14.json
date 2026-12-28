@@ -1,0 +1,357 @@
+{
+ "year": "1951",
+ "stage": "14",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2907,
+ "lectures": [
+  {
+   "total_km": 142,
+   "points": [
+    {
+     "label": "TARBES",
+     "km": 0,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "JUILLAN",
+     "km": null,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURDES",
+     "km": null,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 21 D 26",
+     "km": null,
+     "alt": 392,
+     "kind": "autre"
+    },
+    {
+     "label": "AGOS",
+     "km": null,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS GAZOST",
+     "km": 31.5,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": 37,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA REINE",
+     "km": null,
+     "alt": 600,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LUZ",
+     "km": 49,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "BARÈGES",
+     "km": null,
+     "alt": 1219,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA GAUBIE",
+     "km": 61,
+     "alt": 1538,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 67,
+     "alt": 2114,
+     "kind": "col"
+    },
+    {
+     "label": "LA MONGIE",
+     "km": null,
+     "alt": 1800,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARTIGUES",
+     "km": null,
+     "alt": 1280,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GRIPP",
+     "km": null,
+     "alt": 1020,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPANS",
+     "km": 84,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "PRADILLE",
+     "km": null,
+     "alt": 1002,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ESPIADET",
+     "km": null,
+     "alt": 1120,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 97,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": null,
+     "alt": 704,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 618 D 25",
+     "km": null,
+     "alt": 901,
+     "kind": "autre"
+    },
+    {
+     "label": "ESTARVIELLE",
+     "km": 121.5,
+     "alt": 950,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": 128.5,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "BAGNÈRES-DE-LUCHON",
+     "km": 142,
+     "alt": 630,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitudes imprimées sans nom (non retenues comme points) : 395 m et 421 m entre JUILLAN et LOURDES, 418 m entre CAR N 21 D 26 et AGOS, 1333 m entre LA MONGIE et ARTIGUES, 1104 m entre COL D'ASPIN et ARREAU, 1333 m entre ESTARVIELLE et COL DE PEYRESOURDE, 1156 m entre COL DE PEYRESOURDE et BAGNÈRES-DE-LUCHON.",
+    "Kilomètres imprimés 15, 23,5 et 73,5 : ils ne se trouvent sous aucun nom. Ils semblent alignés respectivement sur les altitudes sans nom 421 m, 418 m et 1333 m. Ils n'ont donc été attribués à aucun point.",
+    "AGOS : l'attribution de l'altitude (410 m ou 418 m) est incertaine, les deux chiffres étant proches de ce nom.",
+    "ARTIGUES / GRIPP : l'alignement des altitudes 1333, 1280 et 1020 m avec ces deux noms est incertain. J'ai retenu 1280 m pour ARTIGUES et 1020 m pour GRIPP.",
+    "TARBES : le km 0 est celui de l'échelle de départ ; aucun kilomètre en italique n'est imprimé sous ce nom.",
+    "Ste-MARIE DE CAMPANS : transcrit tel qu'imprimé (la graphie usuelle est Ste-Marie-de-Campan)."
+   ]
+  },
+  {
+   "total_km": 142,
+   "points": [
+    {
+     "label": "TARBES",
+     "km": 0,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "JUILLAN",
+     "km": null,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "LOURDES",
+     "km": null,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "CARr N 21 D 26",
+     "km": null,
+     "alt": 392,
+     "kind": "autre"
+    },
+    {
+     "label": "AGOS",
+     "km": null,
+     "alt": 410,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGELÈS GAZOST",
+     "km": 31,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "PIERREFITTE-NESTALAS",
+     "km": 37,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA REINE",
+     "km": null,
+     "alt": 600,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LUZ",
+     "km": 49,
+     "alt": 711,
+     "kind": "ville"
+    },
+    {
+     "label": "BARÈGES",
+     "km": null,
+     "alt": 1219,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA GAUBIE",
+     "km": 61,
+     "alt": 1538,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU TOURMALET",
+     "km": 67,
+     "alt": 2114,
+     "kind": "col"
+    },
+    {
+     "label": "LA MONGIE",
+     "km": 73.5,
+     "alt": 1800,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARTIGUES",
+     "km": null,
+     "alt": 1280,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GRIPP",
+     "km": null,
+     "alt": 1020,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-MARIE DE CAMPANS",
+     "km": 84,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "PRADILLE",
+     "km": null,
+     "alt": 1002,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ESPIADET",
+     "km": null,
+     "alt": 1120,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 97,
+     "alt": 1489,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": null,
+     "alt": 704,
+     "kind": "ville"
+    },
+    {
+     "label": "CARr N 618 D 25",
+     "km": null,
+     "alt": 901,
+     "kind": "autre"
+    },
+    {
+     "label": "ESTARVIELLE",
+     "km": 121.5,
+     "alt": 950,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE PEYRESOURDE",
+     "km": 128,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "BAGNÈRES-DE-LUCHON",
+     "km": 142,
+     "alt": 630,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "TARBES : aucun km en italique sous le nom ; le « 0 » retenu est l'origine de l'échelle, imprimée exactement sous le départ.",
+    "LOURDES : le km imprimé « 15k » tombe dans la colonne d'une altitude sans nom (421 m), à gauche de Lourdes (410 m), et non sous le nom. Km laissé à null.",
+    "AGOS : le km imprimé « 23k5 » tombe dans la colonne d'une altitude sans nom (418 m), entre le carrefour N 21/D 26 et Agos. Km laissé à null ; le rattachement de 410 m à Agos plutôt que de 418 m est à vérifier.",
+    "LA MONGIE : le km « 73k5 » est légèrement décalé à droite du nom, vers l'altitude sans nom de 1333 m. Le rattachement à La Mongie est probable mais pas certain.",
+    "ARTIGUES / GRIPP : trois altitudes (1333, 1280, 1020) pour deux noms. J'ai rattaché 1280 à Artigues et 1020 à Gripp d'après l'alignement des colonnes ; 1333 m reste sans nom.",
+    "Altitudes imprimées sans nom, non listées comme points : 395, 421 et 418 m (vers Lourdes), 1333 m (après La Mongie), 1104 m (descente de l'Aspin), 1333 m (montée de Peyresourde), 1156 m (descente de Peyresourde)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "LA MONGIE",
+    "a": null,
+    "b": 73.5
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 23,
+   "manques": [
+    "Sainte-Marie-de-Campan"
+   ],
+   "enTrop": [
+    "Ste-MARIE DE CAMPANS"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  },
+  {
+   "trouves": 23,
+   "manques": [
+    "Sainte-Marie-de-Campan"
+   ],
+   "enTrop": [
+    "Ste-MARIE DE CAMPANS"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  }
+ ]
+}

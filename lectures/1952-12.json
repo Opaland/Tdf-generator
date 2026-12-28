@@ -1,0 +1,878 @@
+{
+ "year": "1952",
+ "stage": "12",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2128,
+ "lectures": [
+  {
+   "total_km": 251,
+   "points": [
+    {
+     "label": "SESTRIERE",
+     "km": 0,
+     "alt": 2030,
+     "kind": "col"
+    },
+    {
+     "label": "PRAGELATO",
+     "km": 9,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POURRIERES",
+     "km": null,
+     "alt": 1413,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FENESTRELLE",
+     "km": 22,
+     "alt": 1154,
+     "kind": "ville"
+    },
+    {
+     "label": "ROURETO",
+     "km": 28,
+     "alt": 981,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PEROSA-ARGENTINA",
+     "km": 38,
+     "alt": 606,
+     "kind": "ville"
+    },
+    {
+     "label": "PINEROLO",
+     "km": 55,
+     "alt": 406,
+     "kind": "ville"
+    },
+    {
+     "label": "OSASCO",
+     "km": null,
+     "alt": 376,
+     "kind": "ville"
+    },
+    {
+     "label": "CAVOUR",
+     "km": 67,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "BIVIO S. PIETRO",
+     "km": null,
+     "alt": 277,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PO (FLEUVE)",
+     "km": null,
+     "alt": 276,
+     "kind": "autre"
+    },
+    {
+     "label": "SALUZZO",
+     "km": 86,
+     "alt": 315,
+     "kind": "ville"
+    },
+    {
+     "label": "VERZUOLO",
+     "km": 92,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "COSTIGLIOLE",
+     "km": 95,
+     "alt": 474,
+     "kind": "ville"
+    },
+    {
+     "label": "BUSCA",
+     "km": 101,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "CUNEO",
+     "km": 118,
+     "alt": 537,
+     "kind": "ville"
+    },
+    {
+     "label": "BORGO SAN DALMAZZO",
+     "km": 126,
+     "alt": 641,
+     "kind": "ville"
+    },
+    {
+     "label": "VERNANTE",
+     "km": 139,
+     "alt": 783,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMONE-PIEMONTE",
+     "km": 147,
+     "alt": 1010,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE (IT.-FR.)",
+     "km": 152,
+     "alt": 1300,
+     "kind": "col"
+    },
+    {
+     "label": "TUNNEL DU COL DE TENDE",
+     "km": 156,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "VIEVOLA",
+     "km": 158,
+     "alt": 990,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TENDE - LA ROYA",
+     "km": 160,
+     "alt": 785,
+     "kind": "ville"
+    },
+    {
+     "label": "St-DALMAS",
+     "km": 166,
+     "alt": 680,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAN",
+     "km": 173,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GIANDOLA",
+     "km": null,
+     "alt": 310,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE BROUIS",
+     "km": 189,
+     "alt": 880,
+     "kind": "col"
+    },
+    {
+     "label": "SOSPEL",
+     "km": 201,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE CASTILLON",
+     "km": 208,
+     "alt": 706,
+     "kind": "col"
+    },
+    {
+     "label": "MONTI",
+     "km": null,
+     "alt": 186,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MENTON",
+     "km": 223,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "RN 559",
+     "km": null,
+     "alt": 103,
+     "kind": "autre"
+    },
+    {
+     "label": "CD 48",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CD 37",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LA TURBIE",
+     "km": 242,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "CD 53",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "RN 564",
+     "km": null,
+     "alt": 170,
+     "kind": "autre"
+    },
+    {
+     "label": "MONACO (STADE)",
+     "km": 251,
+     "alt": 15,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution de l'image très faible : la plupart des chiffres (km en italique sous l'axe et altitudes) sont lus avec incertitude.",
+    "PRAGELATO : altitude illisible ; deux cotes (1611 ? / 1673 ?) apparaissent à proximité sans qu'on puisse les rattacher avec certitude ; km 9 incertain.",
+    "POURRIERES : altitude 1413 incertaine, aucun km lisible.",
+    "ROURETO : orthographe incertaine (peut-être ROURE).",
+    "PEROSA-ARGENTINA : plusieurs cotes voisines (770, 660, 606) ; rattachement de 606 incertain.",
+    "OSASCO, LA GIANDOLA, MONTI : aucun km imprimé lisible sous ces noms.",
+    "BIVIO S. PIETRO : libellé presque illisible, lecture reconstituée.",
+    "PO (FLEUVE) : aucun km lisible.",
+    "FRONTIÈRE (IT.-FR.) : deux cotes proches (1315 / 1300), rattachement incertain.",
+    "TUNNEL DU COL DE TENDE : altitude illisible, km 156 incertain.",
+    "VIEVOLA / TENDE - LA ROYA : km 158 et 160 incertains.",
+    "COL DE BROUIS : km 189 et altitude 880 incertains ; cotes voisines (744, 635) non rattachées.",
+    "Segment Menton–La Turbie : libellés routiers (RN 559, CD 48, CD 37, CD 53, RN 564) et leurs cotes très difficiles à lire ; d'autres libellés de ce secteur peuvent avoir été omis ou mal lus.",
+    "LA TURBIE : km 242 incertain."
+   ]
+  },
+  {
+   "total_km": 251,
+   "points": [
+    {
+     "label": "SESTRIERE",
+     "km": 0,
+     "alt": 2030,
+     "kind": "ville"
+    },
+    {
+     "label": "PRAGELATO",
+     "km": 9,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "POURRIERES",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FENESTRELLE",
+     "km": 22,
+     "alt": 1154,
+     "kind": "ville"
+    },
+    {
+     "label": "RORETO",
+     "km": 28,
+     "alt": 981,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PEROSA-ARGENTINA",
+     "km": 38,
+     "alt": 606,
+     "kind": "ville"
+    },
+    {
+     "label": "PINEROLO",
+     "km": 55,
+     "alt": 376,
+     "kind": "ville"
+    },
+    {
+     "label": "OSASCO",
+     "km": null,
+     "alt": 344,
+     "kind": "ville"
+    },
+    {
+     "label": "CAVOUR",
+     "km": null,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "BIVIO S. PIE BARI",
+     "km": null,
+     "alt": 277,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PO (FLEUVE)",
+     "km": null,
+     "alt": 276,
+     "kind": "autre"
+    },
+    {
+     "label": "SALUZZO",
+     "km": null,
+     "alt": 395,
+     "kind": "ville"
+    },
+    {
+     "label": "VERZUOLO",
+     "km": 92,
+     "alt": 420,
+     "kind": "ville"
+    },
+    {
+     "label": "COSTIGLIOLE",
+     "km": 95,
+     "alt": 474,
+     "kind": "ville"
+    },
+    {
+     "label": "BUSCA",
+     "km": 101,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "CUNEO",
+     "km": 118,
+     "alt": 537,
+     "kind": "ville"
+    },
+    {
+     "label": "BORGO SAN DALMAZZO",
+     "km": 126,
+     "alt": 641,
+     "kind": "ville"
+    },
+    {
+     "label": "VERNANTE",
+     "km": 138,
+     "alt": 785,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMONE-PIEMONTE",
+     "km": 147,
+     "alt": 1010,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE (IT.-FR.)",
+     "km": 152,
+     "alt": 1320,
+     "kind": "autre"
+    },
+    {
+     "label": "TUNNEL DU COL DE TENDE",
+     "km": null,
+     "alt": null,
+     "kind": "col"
+    },
+    {
+     "label": "VIEVOLA",
+     "km": 158,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TENDE - LA ROYA",
+     "km": 161,
+     "alt": 785,
+     "kind": "ville"
+    },
+    {
+     "label": "St-DALMAS",
+     "km": 166,
+     "alt": 680,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAN",
+     "km": 172,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "LA GIANDOLA",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE BROUIS",
+     "km": 189,
+     "alt": 880,
+     "kind": "col"
+    },
+    {
+     "label": "SOSPEL",
+     "km": 201,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE CASTILLON",
+     "km": 208,
+     "alt": 706,
+     "kind": "col"
+    },
+    {
+     "label": "MONTI",
+     "km": null,
+     "alt": 186,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MENTON",
+     "km": 221,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "RN 559",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CD 64",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CD 48",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CD 37",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LA TURBIE",
+     "km": 240,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "CD 53",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "RN 564",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "MONACO (STADE)",
+     "km": 251,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "PRAGELATO : altitude illisible (plusieurs chiffres serrés en tête de profil : 1611 / 1517 ?) ; rattachement incertain",
+    "POURRIERES : altitude et km illisibles (1412 ?)",
+    "OSASCO : km imprimé non identifiable sous la colonne",
+    "CAVOUR : un km est imprimé près de la colonne (61 ou 67 ?), rattachement incertain",
+    "BIVIO S. PIE BARI : pas de km lisible",
+    "PO (FLEUVE) / SALUZZO : un km '80' (ou '86') imprimé entre les deux colonnes, rattachement incertain",
+    "TUNNEL DU COL DE TENDE : altitude ambiguë (1315 / 1300) et km confondu avec celui de la frontière",
+    "VIEVOLA, TENDE - LA ROYA, St-DALMAS, FONTAN : km 158/161/166/172 rattachés par alignement de colonnes serrées, possible décalage",
+    "LA GIANDOLA : altitude (310 ou 337 ?) et km illisibles",
+    "COL DE BROUIS : chiffres voisins 744 / 786 imprimés à côté, altitude retenue 880 incertaine",
+    "MONTI : km illisible",
+    "RN 559, CD 64, CD 48, CD 37, CD 53, RN 564 : altitudes et km trop petits et serrés pour être lus de façon fiable",
+    "LA TURBIE : km lu 240 (un '245' semble aussi imprimé à proximité)",
+    "MONACO : altitude illisible (15 ?) ; total 251 lu en bout d'échelle, dernier chiffre peu net"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 36,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ROURETO",
+    "a": {
+     "label": "ROURETO",
+     "km": 28,
+     "alt": 981,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "BIVIO S. PIETRO",
+    "a": {
+     "label": "BIVIO S. PIETRO",
+     "km": null,
+     "alt": 277,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "RORETO",
+    "b": {
+     "label": "RORETO",
+     "km": 28,
+     "alt": 981,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "BIVIO S. PIE BARI",
+    "b": {
+     "label": "BIVIO S. PIE BARI",
+     "km": null,
+     "alt": 277,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CD 64",
+    "b": {
+     "label": "CD 64",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "POURRIERES",
+    "a": 1413,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "PINEROLO",
+    "a": 406,
+    "b": 376
+   },
+   {
+    "type": "altitude",
+    "label": "OSASCO",
+    "a": 376,
+    "b": 344
+   },
+   {
+    "type": "km",
+    "label": "CAVOUR",
+    "a": 67,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "SALUZZO",
+    "a": 86,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SALUZZO",
+    "a": 315,
+    "b": 395
+   },
+   {
+    "type": "km",
+    "label": "VERNANTE",
+    "a": 139,
+    "b": 138
+   },
+   {
+    "type": "altitude",
+    "label": "FRONTIÈRE (IT.-FR.)",
+    "a": 1300,
+    "b": 1320
+   },
+   {
+    "type": "km",
+    "label": "TUNNEL DU COL DE TENDE",
+    "a": 156,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "VIEVOLA",
+    "a": 990,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "TENDE - LA ROYA",
+    "a": 160,
+    "b": 161
+   },
+   {
+    "type": "km",
+    "label": "FONTAN",
+    "a": 173,
+    "b": 172
+   },
+   {
+    "type": "altitude",
+    "label": "LA GIANDOLA",
+    "a": 310,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MENTON",
+    "a": 223,
+    "b": 221
+   },
+   {
+    "type": "altitude",
+    "label": "RN 559",
+    "a": 103,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA TURBIE",
+    "a": 242,
+    "b": 240
+   },
+   {
+    "type": "altitude",
+    "label": "RN 564",
+    "a": 170,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MONACO (STADE)",
+    "a": 15,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 21,
+   "manques": [
+    "Pourrières (Usseaux)",
+    "Roreto (Roure)",
+    "Bivio San Pietro",
+    "Pont sur le Pô",
+    "Costigliole Saluzzo",
+    "Frontière franco-italienne (tunnel de Tende)",
+    "Tunnel du col de Tende (sortie sud)",
+    "Tende",
+    "Saint-Dalmas-de-Tende",
+    "La Giandola (Breil-sur-Roya)",
+    "Monti (Menton)",
+    "Carrefour N 559 - CD 48",
+    "Carrefour du CD 24",
+    "Carrefour du CD 37",
+    "Carrefour du CD 53",
+    "Carrefour de la RN 564",
+    "Monaco"
+   ],
+   "enTrop": [
+    "POURRIERES",
+    "ROURETO",
+    "BIVIO S. PIETRO",
+    "PO (FLEUVE)",
+    "COSTIGLIOLE",
+    "FRONTIÈRE (IT.-FR.)",
+    "TUNNEL DU COL DE TENDE",
+    "TENDE - LA ROYA",
+    "St-DALMAS",
+    "LA GIANDOLA",
+    "MONTI",
+    "RN 559",
+    "CD 48",
+    "CD 37",
+    "CD 53",
+    "RN 564",
+    "MONACO (STADE)"
+   ],
+   "kmDiff": [
+    {
+     "label": "Pragelato",
+     "cure": 11,
+     "lu": 9
+    },
+    {
+     "label": "Vernante",
+     "cure": 138,
+     "lu": 139
+    },
+    {
+     "label": "Limone Piemonte",
+     "cure": 145,
+     "lu": 147
+    },
+    {
+     "label": "Vievola",
+     "cure": 156,
+     "lu": 158
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Pragelato",
+     "cure": 1524,
+     "lu": null
+    },
+    {
+     "label": "Perosa Argentina",
+     "cure": 646,
+     "lu": 606
+    },
+    {
+     "label": "Pinerolo",
+     "cure": 376,
+     "lu": 406
+    },
+    {
+     "label": "Osasco",
+     "cure": 344,
+     "lu": 376
+    },
+    {
+     "label": "Saluzzo",
+     "cure": 395,
+     "lu": 315
+    },
+    {
+     "label": "Cuneo",
+     "cure": 587,
+     "lu": 537
+    }
+   ]
+  },
+  {
+   "trouves": 21,
+   "manques": [
+    "Pourrières (Usseaux)",
+    "Roreto (Roure)",
+    "Bivio San Pietro",
+    "Pont sur le Pô",
+    "Costigliole Saluzzo",
+    "Frontière franco-italienne (tunnel de Tende)",
+    "Tunnel du col de Tende (sortie sud)",
+    "Tende",
+    "Saint-Dalmas-de-Tende",
+    "La Giandola (Breil-sur-Roya)",
+    "Monti (Menton)",
+    "Carrefour N 559 - CD 48",
+    "Carrefour du CD 24",
+    "Carrefour du CD 37",
+    "Carrefour du CD 53",
+    "Carrefour de la RN 564",
+    "Monaco"
+   ],
+   "enTrop": [
+    "POURRIERES",
+    "RORETO",
+    "BIVIO S. PIE BARI",
+    "PO (FLEUVE)",
+    "COSTIGLIOLE",
+    "FRONTIÈRE (IT.-FR.)",
+    "TUNNEL DU COL DE TENDE",
+    "TENDE - LA ROYA",
+    "St-DALMAS",
+    "LA GIANDOLA",
+    "MONTI",
+    "RN 559",
+    "CD 64",
+    "CD 48",
+    "CD 37",
+    "CD 53",
+    "RN 564",
+    "MONACO (STADE)"
+   ],
+   "kmDiff": [
+    {
+     "label": "Pragelato",
+     "cure": 11,
+     "lu": 9
+    },
+    {
+     "label": "Cavour",
+     "cure": 67,
+     "lu": null
+    },
+    {
+     "label": "Saluzzo",
+     "cure": 86,
+     "lu": null
+    },
+    {
+     "label": "Limone Piemonte",
+     "cure": 145,
+     "lu": 147
+    },
+    {
+     "label": "Vievola",
+     "cure": 156,
+     "lu": 158
+    },
+    {
+     "label": "Fontan",
+     "cure": 173,
+     "lu": 172
+    },
+    {
+     "label": "Menton",
+     "cure": 223,
+     "lu": 221
+    },
+    {
+     "label": "La Turbie",
+     "cure": 242,
+     "lu": 240
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Pragelato",
+     "cure": 1524,
+     "lu": null
+    },
+    {
+     "label": "Perosa Argentina",
+     "cure": 646,
+     "lu": 606
+    },
+    {
+     "label": "Cuneo",
+     "cure": 587,
+     "lu": 537
+    },
+    {
+     "label": "Vievola",
+     "cure": 990,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

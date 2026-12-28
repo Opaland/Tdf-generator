@@ -336,7 +336,8 @@ de chaque passage quotidien qui a livré quelque chose :
    reste).
 4. Ménage : worktrees propres supprimés ; branches supprimées seulement quand
    leur PR est fusionnée. Toute autre branche est listée à Cédric.
-5. CI de `main` verte, puis tag `vX.Y.Z` sur ce commit. La version s'affiche
+5. CI de `main` verte : `.github/workflows/version.yml` crée alors le tag
+   `vX.Y.Z` et la version GitHub (l'agent ne pousse pas de tag). La version s'affiche
    en pied de page des pages de l'application ; au clic, ses 3 points.
 
 **Maintenance mensuelle (même décision)** : quatre tâches planifiées, CI le 5,
@@ -358,6 +359,13 @@ quand toutes ces conditions tiennent :
 4. `gh pr merge <n> --squash --match-head-commit <sha>` — le SHA vérifié
    vert, pour qu'un push arrivé entre-temps ne soit pas fusionné à
    l'aveugle.
+
+**PR Dependabot (décision de Cédric du 28/12/2026).** Chaque passage de
+routine (quotidienne ou maintenance) fusionne sans demander toute PR
+Dependabot ouverte, aux quatre conditions ci-dessus, une à la fois : après
+chaque fusion, la suivante reprend `main` à jour. Elles ne comptent ni dans
+le quota ni dans la règle « une PR par routine ». Une PR dont la CI est rouge
+reste ouverte et devient une issue.
 
 Après la fusion : vérifier la CI de `main` (règle 12), puis repartir de
 `main` à jour (règle 7).

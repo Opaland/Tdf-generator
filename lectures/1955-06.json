@@ -1,0 +1,480 @@
+{
+ "year": "1955",
+ "stage": "06",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.385,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "COLMAR",
+     "km": 0,
+     "alt": 189,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-CROIX-EN-PLAINE",
+     "km": 6,
+     "alt": 197,
+     "kind": "ville"
+    },
+    {
+     "label": "Croisem. C.D.18 b. - R.N.422",
+     "km": 13,
+     "alt": 204,
+     "kind": "autre"
+    },
+    {
+     "label": "MEYENHEIM",
+     "km": 18,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "RÉGUISHEIM",
+     "km": null,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "ENSISHEIM",
+     "km": 24,
+     "alt": 218,
+     "kind": "ville"
+    },
+    {
+     "label": "VITTENHEIM",
+     "km": 32,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "MULHOUSE",
+     "km": null,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "RIXHEIM",
+     "km": 41,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "SIERENTZ",
+     "km": 52,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAUSSÉE",
+     "km": 59,
+     "alt": 260,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-LOUIS",
+     "km": null,
+     "alt": 255,
+     "kind": "ville"
+    },
+    {
+     "label": "BURGFELDEN (frontière)",
+     "km": 68,
+     "alt": 279,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BASEL",
+     "km": 74,
+     "alt": 273,
+     "kind": "ville"
+    },
+    {
+     "label": "MUTTENZ",
+     "km": 81,
+     "alt": 295,
+     "kind": "ville"
+    },
+    {
+     "label": "RHEINFELDEN",
+     "km": 95,
+     "alt": 277,
+     "kind": "ville"
+    },
+    {
+     "label": "MOHLIN",
+     "km": 101,
+     "alt": 332,
+     "kind": "ville"
+    },
+    {
+     "label": "STEIN",
+     "km": 105,
+     "alt": 303,
+     "kind": "ville"
+    },
+    {
+     "label": "SISSELN",
+     "km": null,
+     "alt": 306,
+     "kind": "ville"
+    },
+    {
+     "label": "LAUFENBURG",
+     "km": 118,
+     "alt": 312,
+     "kind": "ville"
+    },
+    {
+     "label": "SCHWADERLOCH",
+     "km": 126,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "LEIBSTADT",
+     "km": null,
+     "alt": 342,
+     "kind": "ville"
+    },
+    {
+     "label": "KOBLENZ",
+     "km": 136,
+     "alt": 322,
+     "kind": "ville"
+    },
+    {
+     "label": "RUMIKON",
+     "km": 148,
+     "alt": 344,
+     "kind": "ville"
+    },
+    {
+     "label": "WEIACH",
+     "km": 154,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "GLATTFELDEN",
+     "km": 162,
+     "alt": 358,
+     "kind": "ville"
+    },
+    {
+     "label": "KREUZSTRASSE",
+     "km": null,
+     "alt": 422,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BULACH",
+     "km": null,
+     "alt": 425,
+     "kind": "ville"
+    },
+    {
+     "label": "BACHENBULACH",
+     "km": null,
+     "alt": 429,
+     "kind": "ville"
+    },
+    {
+     "label": "KLOTEN",
+     "km": null,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "BASSERSDORF",
+     "km": 178,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "NURENSDORF",
+     "km": 183,
+     "alt": 505,
+     "kind": "ville"
+    },
+    {
+     "label": "TAGELSWANDEN",
+     "km": null,
+     "alt": 514,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DUBENDORF",
+     "km": 193,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "ZURICH (vélodrome d'Œrlikon)",
+     "km": null,
+     "alt": 439,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale imprimée",
+    "BURGFELDEN (frontière) : le 68k est imprimé entre SAINT-LOUIS et BURGFELDEN, attribution incertaine",
+    "VITTENHEIM : le 32k pourrait correspondre à MULHOUSE",
+    "GLATTFELDEN : le 162k pourrait correspondre à KREUZSTRASSE",
+    "RUMIKON : deux altitudes voisines (344 m et 346 m), attribution incertaine",
+    "Altitudes imprimées sans nom, non transcrites comme points : 275 m (vers km 86), 334 m (entre KOBLENZ et RUMIKON), 346 m ou 344 m (près de RUMIKON)"
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "COLMAR",
+     "km": null,
+     "alt": 189,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-CROIX-EN-PLAINE",
+     "km": 6,
+     "alt": 197,
+     "kind": "ville"
+    },
+    {
+     "label": "Croisem. C.D.18 b.-R.N.422",
+     "km": 13,
+     "alt": 204,
+     "kind": "autre"
+    },
+    {
+     "label": "MEYENHEIM",
+     "km": 18,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "REGUISHEIM",
+     "km": null,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "ENSISHEIM",
+     "km": 24,
+     "alt": 218,
+     "kind": "ville"
+    },
+    {
+     "label": "VITTENHEIM",
+     "km": 32,
+     "alt": 225,
+     "kind": "ville"
+    },
+    {
+     "label": "MULHOUSE",
+     "km": null,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "RIXHEIM",
+     "km": 41,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "SIERENTZ",
+     "km": 52,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CHAUSSÉE",
+     "km": 59,
+     "alt": 260,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-LOUIS",
+     "km": 68,
+     "alt": 255,
+     "kind": "ville"
+    },
+    {
+     "label": "BURGFELDEN (frontière)",
+     "km": null,
+     "alt": 279,
+     "kind": "autre"
+    },
+    {
+     "label": "BASEL",
+     "km": 74,
+     "alt": 273,
+     "kind": "ville"
+    },
+    {
+     "label": "MUTTENZ",
+     "km": 81,
+     "alt": 295,
+     "kind": "ville"
+    },
+    {
+     "label": "RHEINFELDEN",
+     "km": 95,
+     "alt": 277,
+     "kind": "ville"
+    },
+    {
+     "label": "MOHLIN",
+     "km": 101,
+     "alt": 332,
+     "kind": "ville"
+    },
+    {
+     "label": "STEIN",
+     "km": 105,
+     "alt": 303,
+     "kind": "ville"
+    },
+    {
+     "label": "SISSELN",
+     "km": null,
+     "alt": 306,
+     "kind": "ville"
+    },
+    {
+     "label": "LAUFENBURG",
+     "km": 118,
+     "alt": 312,
+     "kind": "ville"
+    },
+    {
+     "label": "SCHWADERLOCH",
+     "km": 126,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "LEIBSTADT",
+     "km": null,
+     "alt": 342,
+     "kind": "ville"
+    },
+    {
+     "label": "KOBLENZ",
+     "km": 136,
+     "alt": 322,
+     "kind": "ville"
+    },
+    {
+     "label": "RUMIKON",
+     "km": 148,
+     "alt": 346,
+     "kind": "ville"
+    },
+    {
+     "label": "WEIACH",
+     "km": 154,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "GLATTFELDEN",
+     "km": 162,
+     "alt": 358,
+     "kind": "ville"
+    },
+    {
+     "label": "KREUZSTRASSE",
+     "km": null,
+     "alt": 422,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BULACH",
+     "km": null,
+     "alt": 425,
+     "kind": "ville"
+    },
+    {
+     "label": "BACHENBULACH",
+     "km": null,
+     "alt": 429,
+     "kind": "ville"
+    },
+    {
+     "label": "KLOTEN",
+     "km": null,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "BASSERSDORF",
+     "km": 178,
+     "alt": 463,
+     "kind": "ville"
+    },
+    {
+     "label": "NURENSDORF",
+     "km": 183,
+     "alt": 505,
+     "kind": "ville"
+    },
+    {
+     "label": "TAGELSWANDEN",
+     "km": null,
+     "alt": 514,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DUBENDORF",
+     "km": 193,
+     "alt": 440,
+     "kind": "ville"
+    },
+    {
+     "label": "ZURICH (vélodrome d'Œrlikon)",
+     "km": null,
+     "alt": 439,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Méthode : la rangée des km compte 24 valeurs (6, 13, 18, 24, 32, 41, 52, 59, 68, 74, 81, 86, 95, 101, 105, 118, 126, 136, 148, 154, 162, 178, 183, 193) pour 35 noms. Plusieurs noms n'ont donc aucun km imprimé et reçoivent null.",
+    "La rangée des altitudes compte 38 valeurs pour 35 noms. Trois altitudes n'ont aucun nom imprimé au-dessus : 275 m (au km imprimé 86, entre MUTTENZ et RHEINFELDEN), 334 m et 344 m (entre KOBLENZ et RUMIKON). Elles ne sont pas listées comme points.",
+    "COLMAR : seul le 0 de l'échelle figure sous le départ, aucun km de parcours n'est imprimé (null).",
+    "VITTENHEIM / MULHOUSE / RIXHEIM : le km 32 est placé entre VITTENHEIM et MULHOUSE, attribué à VITTENHEIM par proximité. Le km 41 est aligné sur RIXHEIM. MULHOUSE reste sans km, mais l'attribution reste incertaine.",
+    "SAINT-LOUIS / BURGFELDEN : le km 68 est attribué à SAINT-LOUIS. BURGFELDEN (frontière), à la limite HAUT-RHIN/SUISSE, n'a pas de km propre lisible.",
+    "RUMIKON : trois altitudes (334, 344, 346 m) sont rapprochées. 346 m est retenu comme le plus proche du nom, sans certitude.",
+    "GLATTFELDEN / KREUZSTRASSE : le km 162 se trouve entre les deux noms, attribué à GLATTFELDEN sans certitude.",
+    "NURENSDORF / TAGELSWANDEN : le km 183 se trouve entre les deux noms, attribué à NURENSDORF sans certitude.",
+    "total_km : aucune longueur totale n'est imprimée. Le dernier km lisible est 193 (DUBENDORF), aucun km n'est imprimé sous ZURICH."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 35,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "COLMAR",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "SAINT-LOUIS",
+    "a": null,
+    "b": 68
+   },
+   {
+    "type": "km",
+    "label": "BURGFELDEN (frontière)",
+    "a": 68,
+    "b": null
+   }
+  ]
+ }
+}

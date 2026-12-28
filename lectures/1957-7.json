@@ -1,0 +1,512 @@
+{
+ "year": "1957",
+ "stage": "7",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2706,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "JOUY-aux-ARCHES",
+     "km": 8,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "CORNY",
+     "km": 12,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPEY",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-à-MOUSSON",
+     "km": 28,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEULOUARD",
+     "km": null,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLEVILLE",
+     "km": null,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "MARBACHE",
+     "km": 42,
+     "alt": 208,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPIGNEULLES",
+     "km": 53,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCY",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "LANEUVEVILLE",
+     "km": 62,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSIÈRES",
+     "km": 77,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "DAMELEVIÈRES",
+     "km": null,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "XERMAMÉNIL",
+     "km": 85,
+     "alt": 235,
+     "kind": "ville"
+    },
+    {
+     "label": "GERBÉVILLER",
+     "km": 95,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "MAGNIÈRES",
+     "km": 105,
+     "alt": 255,
+     "kind": "ville"
+    },
+    {
+     "label": "ROVILLE-aux-CHÊNES",
+     "km": 112,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMBERVILLERS",
+     "km": null,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-HÉLÈNE",
+     "km": 126,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANDVILLERS",
+     "km": null,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUYÈRES",
+     "km": 137,
+     "alt": 478,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANGES-sur-VOLOGNE",
+     "km": 147,
+     "alt": 496,
+     "kind": "ville"
+    },
+    {
+     "label": "KICHOMPRÉ",
+     "km": 155,
+     "alt": 619,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NORD DE GÉRARDMER",
+     "km": 161,
+     "alt": 682,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "XONRUPT",
+     "km": null,
+     "alt": 749,
+     "kind": "ville"
+    },
+    {
+     "label": "LE COLLET",
+     "km": null,
+     "alt": 1109,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA SCHLUCHT",
+     "km": 175,
+     "alt": 1130,
+     "kind": "col"
+    },
+    {
+     "label": "Carrefour N.417/D.48",
+     "km": 185,
+     "alt": 583,
+     "kind": "autre"
+    },
+    {
+     "label": "COL DU WETTSTEIN",
+     "km": null,
+     "alt": 882,
+     "kind": "col"
+    },
+    {
+     "label": "COLLET DU LINGE",
+     "km": 194,
+     "alt": 983,
+     "kind": "col"
+    },
+    {
+     "label": "LES TROIS EPIS",
+     "km": 204,
+     "alt": 658,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TURCKHEIM",
+     "km": null,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "NIEDERMORSCHWIHR",
+     "km": 215,
+     "alt": 308,
+     "kind": "ville"
+    },
+    {
+     "label": "COLMAR",
+     "km": null,
+     "alt": 204,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CHAMPEY : aucun kilomètre imprimé lisible sous ce nom.",
+    "DIEULOUARD : aucun kilomètre imprimé lisible ; le « 28 » semble rattaché à PONT-à-MOUSSON.",
+    "BELLEVILLE : le chiffre imprimé (« 33 » ou « 38 ») est illisible à cette résolution.",
+    "NANCY : aucun kilomètre imprimé lisible ; le « 62 » semble rattaché à LANEUVEVILLE.",
+    "LANEUVEVILLE : nom partiellement illisible (« IANEUVILLE » à l'image) ; le rattachement du « 62 » est incertain.",
+    "DAMELEVIÈRES : aucun kilomètre imprimé lisible.",
+    "XERMAMÉNIL : nom peu lisible (« XERVAMENIL » à l'image) ; le rattachement du « 85 » est incertain.",
+    "RAMBERVILLERS : aucun kilomètre imprimé lisible.",
+    "SAINT-HÉLÈNE : le rattachement du « 126 » (Saint-Hélène ou Rambervillers) est incertain.",
+    "GRANDVILLERS : aucun kilomètre imprimé lisible.",
+    "NORD DE GÉRARDMER : le rattachement du « 161 » (Nord de Gérardmer ou Xonrupt) est incertain.",
+    "XONRUPT : aucun kilomètre imprimé lisible.",
+    "LE COLLET : aucun kilomètre imprimé lisible.",
+    "COL DE LA SCHLUCHT : le rattachement du « 175 » (Le Collet ou Col de la Schlucht) est incertain.",
+    "COL DU WETTSTEIN : aucun kilomètre imprimé lisible.",
+    "TURCKHEIM : aucun kilomètre imprimé lisible.",
+    "NIEDERMORSCHWIHR : le rattachement du « 215 » (Turckheim ou Niedermorschwihr) est incertain.",
+    "COLMAR : aucun kilomètre d'arrivée imprimé lisible, d'où total_km null."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 173,
+     "kind": "ville"
+    },
+    {
+     "label": "JOUY-aux-ARCHES",
+     "km": 8,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "CORNY",
+     "km": 12,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPEY",
+     "km": null,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-à-MOUSSON",
+     "km": 28,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEULOUARD",
+     "km": null,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLEVILLE",
+     "km": null,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "MARBACHE",
+     "km": 42,
+     "alt": 208,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPIGNEULLES",
+     "km": 53,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "NANCY",
+     "km": null,
+     "alt": 212,
+     "kind": "ville"
+    },
+    {
+     "label": "LANEUVEVILLE",
+     "km": 62,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSIÈRES",
+     "km": 75,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "DAMELEVIÈRES",
+     "km": null,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "XERMAMÉNIL",
+     "km": 85,
+     "alt": 235,
+     "kind": "ville"
+    },
+    {
+     "label": "GERBÉVILLER",
+     "km": 95,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "MAGNIÈRES",
+     "km": 105,
+     "alt": 255,
+     "kind": "ville"
+    },
+    {
+     "label": "ROVILLE-aux-CHÊNES",
+     "km": 112,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMBERVILLERS",
+     "km": null,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINTE-HÉLÈNE",
+     "km": 126,
+     "alt": 320,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANDVILLERS",
+     "km": null,
+     "alt": 380,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUYÈRES",
+     "km": 137,
+     "alt": 476,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANGES-sur-VOLOGNE",
+     "km": 147,
+     "alt": 496,
+     "kind": "ville"
+    },
+    {
+     "label": "KICHOMPRÉ",
+     "km": 155,
+     "alt": 619,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NORD DE GÉRARDMER",
+     "km": null,
+     "alt": 682,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "XONRUPT",
+     "km": 164,
+     "alt": 749,
+     "kind": "ville"
+    },
+    {
+     "label": "LE COLLET",
+     "km": null,
+     "alt": 1109,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LA SCHLUCHT",
+     "km": 173,
+     "alt": 1130,
+     "kind": "col"
+    },
+    {
+     "label": "Carrefour N.417/D.48",
+     "km": 185,
+     "alt": 583,
+     "kind": "autre"
+    },
+    {
+     "label": "COL DU WETTSTEIN",
+     "km": null,
+     "alt": 882,
+     "kind": "col"
+    },
+    {
+     "label": "COLLET DU LINGE",
+     "km": 194,
+     "alt": 983,
+     "kind": "col"
+    },
+    {
+     "label": "LES TROIS ÉPIS",
+     "km": 204,
+     "alt": 658,
+     "kind": "ville"
+    },
+    {
+     "label": "TURCKHEIM",
+     "km": null,
+     "alt": 237,
+     "kind": "ville"
+    },
+    {
+     "label": "NIEDERMORSCHWIHR",
+     "km": 215,
+     "alt": 308,
+     "kind": "ville"
+    },
+    {
+     "label": "COLMAR",
+     "km": null,
+     "alt": 204,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "METZ : aucun km en italique sous le nom ; le 0 retenu est celui du départ de la graduation (origine de l'étape).",
+    "CHAMPEY : aucun km lisible dans la rangée des chiffres sous cette colonne.",
+    "DIEULOUARD : aucun km lisible sous cette colonne ; le groupe « 33 42 » semble placé sous BELLEVILLE et MARBACHE.",
+    "BELLEVILLE : le chiffre sous la colonne se lit « 33 » ou « 38 », illisible avec certitude.",
+    "NANCY : aucun km lisible ; le « 62 » paraît rattaché à LANEUVEVILLE.",
+    "DAMELEVIÈRES : aucun km lisible sous cette colonne.",
+    "RAMBERVILLERS : aucun km lisible ; le « 126 » paraît rattaché à SAINTE-HÉLÈNE.",
+    "SAINTE-HÉLÈNE : graphie imprimée incertaine (« SAINT-HÉLÈNE » possible).",
+    "GRANDVILLERS : aucun km lisible ; le « 137 » paraît rattaché à BRUYÈRES.",
+    "NORD DE GÉRARDMER : aucun km lisible ; le « 164 » paraît rattaché à XONRUPT.",
+    "LE COLLET : aucun km lisible ; le « 173 » (lecture incertaine) paraît rattaché au COL DE LA SCHLUCHT.",
+    "COL DE LA SCHLUCHT : chiffre « 173 » peu net.",
+    "COL DU WETTSTEIN : aucun km lisible ; le « 194 » paraît rattaché au COLLET DU LINGE.",
+    "TURCKHEIM / NIEDERMORSCHWIHR : un seul km imprimé (« 215 ») entre les deux colonnes, rattachement incertain.",
+    "COLMAR : aucun km imprimé à l'arrivée ; la longueur totale n'est pas imprimée (total_km = null)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 33,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "SAINT-HÉLÈNE",
+    "a": {
+     "label": "SAINT-HÉLÈNE",
+     "km": 126,
+     "alt": 320,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "SAINTE-HÉLÈNE",
+    "b": {
+     "label": "SAINTE-HÉLÈNE",
+     "km": 126,
+     "alt": 320,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "ROSIÈRES",
+    "a": 77,
+    "b": 75
+   },
+   {
+    "type": "km",
+    "label": "NORD DE GÉRARDMER",
+    "a": 161,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "XONRUPT",
+    "a": null,
+    "b": 164
+   },
+   {
+    "type": "km",
+    "label": "COL DE LA SCHLUCHT",
+    "a": 175,
+    "b": 173
+   }
+  ]
+ }
+}

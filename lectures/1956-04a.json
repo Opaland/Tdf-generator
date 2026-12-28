@@ -1,0 +1,195 @@
+{
+ "year": "1956",
+ "stage": "04a",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.0977,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Le Nouveau Monde – Départ",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "R.N. 840 (pente 5%)",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Virage du Paradis",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Chemin de l'Étoile",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Virage de Beauval",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "C.D. 132",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Bretelle Nord",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "R.N. 138",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Bretelle Nord",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "C.D. 132 (pente 6%)",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Virage du Nouveau Monde",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "R.N. 840 (pente 5%)",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Ligne d'arrivée",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   ],
+   "doutes": [
+    "Virage du Paradis : une valeur entre parenthèses est imprimée sous le nom (peut-être « 109 m »). Elle est illisible à cette résolution, donc l'altitude est mise à null.",
+    "Virage de Beauval : une valeur entre parenthèses est imprimée sous le nom (peut-être « 133 m »). Elle est illisible, donc l'altitude est mise à null.",
+    "Le Nouveau Monde – Départ : le « 0 » visible appartient à l'échelle kilométrique graduée (0 à 15) et n'est pas imprimé sous le nom. Le km est donc mis à null.",
+    "Ligne d'arrivée : elle est placée vers la graduation 15 de l'échelle, mais aucun km n'est imprimé sous le nom. Le km est donc mis à null.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle dépasse 15 km, mais la valeur n'est pas déduite.",
+    "Les noms de routes (R.N., C.D., Chemin, Bretelle) sont des intitulés de tronçons imprimés sous l'échelle. Ils sont inclus en « autre », mais ce ne sont pas des points ponctuels.",
+    "Le profil ressemble à celui d'un circuit (virages du Nouveau Monde, du Paradis, de Beauval) plutôt qu'à une étape en ligne classique."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LE NOUVEAU MONDE DÉPART",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "R.N. 840 (PENTE 5%)",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Virage du Paradis",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHEMIN DE L'ÉTOILE",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Virage de Beauval",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "C.D. 132",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "BRETELLE NORD",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "R.N. 138",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "BRETELLE NORD",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "C.D. 132 (PENTE 6%)",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Virage du Nouveau Monde",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "R.N. 840 (PENTE 5%)",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "LIGNE D'ARRIVÉE",
+     "km": null,
+     "alt": null,
+     "kind": "autre"
+    }
+   ],
+   "doutes": [
+    "Méthode appliquée : la rangée des chiffres ne contient que les graduations de l'échelle (0 à 15). Aucun km n'est imprimé sous un nom en particulier, donc tous les km sont à null pour ne pas les déduire de l'échelle. Le départ coïncide visuellement avec la graduation 0 et l'arrivée se situe juste après 15, mais ce sont des lectures d'échelle.",
+    "total_km : aucune longueur totale n'est imprimée. Le profil représente vraisemblablement un tour de circuit routier (départ et arrivée au Nouveau Monde).",
+    "Virage du Paradis : une altitude est imprimée entre parenthèses (ressemble à « 108 m »), mais elle est illisible avec certitude à cette résolution, d'où alt = null.",
+    "Virage de Beauval : une altitude est imprimée entre parenthèses (ressemble à « 133 m » ou « 123 m »), mais elle est illisible avec certitude, d'où alt = null.",
+    "Les altitudes de l'axe vertical à gauche sont illisibles et n'ont pas été utilisées.",
+    "Les noms de routes imprimés sous l'échelle (R.N. 840, Chemin de l'Étoile, C.D. 132, Bretelle Nord, R.N. 138) désignent des tronçons et non des points. Ils sont inclus en « autre » et placés au début de leur tronçon. « R.N. 840 (PENTE 5%) » et « BRETELLE NORD » apparaissent chacun deux fois sur le profil."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 13,
+  "desaccords": []
+ }
+}

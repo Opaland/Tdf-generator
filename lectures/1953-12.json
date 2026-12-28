@@ -1,0 +1,500 @@
+{
+ "year": "1953",
+ "stage": "12",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2141,
+ "lectures": [
+  {
+   "total_km": 228,
+   "points": [
+    {
+     "label": "LUCHON",
+     "km": 0,
+     "alt": 630,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIGNAC",
+     "km": 2,
+     "alt": 605,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUSTAJON",
+     "km": 3,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONT DE CAZAUX",
+     "km": 8,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CIERP",
+     "km": 16,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUM",
+     "km": 17,
+     "alt": 471,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONSAC",
+     "km": 19,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St PÉ D'ARDET",
+     "km": 24,
+     "alt": 695,
+     "kind": "ville"
+    },
+    {
+     "label": "GÉNOS",
+     "km": 27,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUVETERRE",
+     "km": 33,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENTINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St GAUDENS",
+     "km": 42,
+     "alt": 405,
+     "kind": "ville"
+    },
+    {
+     "label": "LESTELLE",
+     "km": 58,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St MARTORY",
+     "km": 61,
+     "alt": 283,
+     "kind": "ville"
+    },
+    {
+     "label": "MANCIOUX",
+     "km": 65,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARTRES-TOLOSANE",
+     "km": 71,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "POULEJON",
+     "km": 78,
+     "alt": 261,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NOÉ",
+     "km": 98,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MURET",
+     "km": 111,
+     "alt": 189,
+     "kind": "ville"
+    },
+    {
+     "label": "TOULOUSE",
+     "km": 131,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTRABÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUPUY",
+     "km": 140,
+     "alt": 151,
+     "kind": "ville"
+    },
+    {
+     "label": "VERFEIL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE RAMEL",
+     "km": 158,
+     "alt": 258,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAVAUR",
+     "km": 168,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIATEXTE",
+     "km": 182,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAULHET",
+     "km": 189,
+     "alt": 164,
+     "kind": "ville"
+    },
+    {
+     "label": "LABOUTARIE",
+     "km": null,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "LOMBERS",
+     "km": 205,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "FRÉJAIROLLES",
+     "km": 219,
+     "alt": 288,
+     "kind": "ville"
+    },
+    {
+     "label": "ALBI (CIRCUIT AUTO)",
+     "km": 228,
+     "alt": 174,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ANTIGNAC / MOUSTAJON : noms très serrés en début d'étape ; l'attribution des km 2 et 3 à l'un ou l'autre est incertaine (petits chiffres peu lisibles).",
+    "CIERP / CHAUM / FRONSAC : km lus 16, 17 et 19, mais les petits caractères sont flous (le dernier pourrait être 18).",
+    "St PÉ D'ARDET : km lu 24, chiffre peu net.",
+    "SAUVETERRE : une altitude « 474 m » est imprimée dans une colonne voisine, sans nom (petite bosse vers le km 35) ; elle n'est pas attribuée à Sauveterre.",
+    "NOÉ : « 184 m » est imprimé juste à droite, dans une colonne distincte ; il n'est pas certain qu'il s'agisse de l'altitude de Noé.",
+    "MURET : km lu 111, chiffre peu net.",
+    "BEAUPUY : km lu 140, mais pourrait être 143 (chiffre flou).",
+    "BRIATEXTE : km lu 182, chiffre peu net.",
+    "LABOUTARIE / LOMBERS : le km 205 est imprimé sous LOMBERS, et LABOUTARIE n'a pas de km lisible. L'altitude 231 m est attribuée à LOMBERS avec réserve.",
+    "ALBI : l'altitude 174 m est la dernière cote imprimée avant l'arrivée ; elle est attribuée à ALBI avec réserve.",
+    "Cotes d'altitude imprimées sans nom, non reprises comme points : 313 m (vers km 56), 219 m (vers km 88), 149 m (vers km 125), 141 m et 125 m (après Lavaur), 204 m et 240 m (autour de Lombers), 228 m, 244 m, 208 m, 225 m, 191 m (avant Albi)."
+   ]
+  },
+  {
+   "total_km": 228,
+   "points": [
+    {
+     "label": "LUCHON",
+     "km": null,
+     "alt": 630,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIGNAC",
+     "km": 2,
+     "alt": 605,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUSTAJON",
+     "km": 2,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONT DE CAZAUX",
+     "km": 8,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CIERP",
+     "km": 16,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUM",
+     "km": 17,
+     "alt": 471,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONSAC",
+     "km": 18,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St. PÉ D'ARDET",
+     "km": 26,
+     "alt": 695,
+     "kind": "ville"
+    },
+    {
+     "label": "GENOS",
+     "km": 27,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAUVETERRE",
+     "km": 33,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VALENTINE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St. GAUDENS",
+     "km": 42,
+     "alt": 405,
+     "kind": "ville"
+    },
+    {
+     "label": "LESTELLE",
+     "km": 58,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St. MARTORY",
+     "km": 61,
+     "alt": 283,
+     "kind": "ville"
+    },
+    {
+     "label": "MANCIOUX",
+     "km": 65,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARTRES-TOLOSANE",
+     "km": 71,
+     "alt": 264,
+     "kind": "ville"
+    },
+    {
+     "label": "POULEJON",
+     "km": 78,
+     "alt": 261,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NOÉ",
+     "km": 98,
+     "alt": 184,
+     "kind": "ville"
+    },
+    {
+     "label": "MURET",
+     "km": 111,
+     "alt": 169,
+     "kind": "ville"
+    },
+    {
+     "label": "TOULOUSE",
+     "km": 131,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTRABÉ",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUPUY",
+     "km": 143,
+     "alt": 151,
+     "kind": "ville"
+    },
+    {
+     "label": "VERFEIL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE RAMEL",
+     "km": 158,
+     "alt": 258,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAVAUR",
+     "km": 168,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIATEXTE",
+     "km": 182,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAULHET",
+     "km": 189,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LABOUTARIÉ",
+     "km": null,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "LOMBERS",
+     "km": 205,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRÉJAIROLLES",
+     "km": 219,
+     "alt": 288,
+     "kind": "ville"
+    },
+    {
+     "label": "ALBI",
+     "km": 228,
+     "alt": 174,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LUCHON : aucun km imprimé sous le nom, seul le 0 de l'échelle apparaît ; km laissé à null conformément à la consigne.",
+    "ANTIGNAC / MOUSTAJON : deux petits chiffres serrés au début de la rangée ; la lecture « 2 » et « 2 » est incertaine (le second pourrait être 3) et leur attribution respective l'est aussi.",
+    "GENOS : la graphie est incertaine (peut-être « GÉNOS »).",
+    "SAUVETERRE : un « 474 m. » est imprimé dans la colonne voisine, sans qu'on sache s'il se rattache à ce nom ; altitude laissée à null.",
+    "POULEJON : la graphie du nom est peu lisible.",
+    "MURET : le km imprimé est lu « 111 », mais « 101 » n'est pas exclu.",
+    "GRAULHET : l'altitude est illisible (164 ou 184 m).",
+    "LOMBERS : l'altitude est illisible (221 ou 231 m).",
+    "LE RAMEL : l'altitude 258 est lue avec une légère incertitude sur le dernier chiffre.",
+    "Plusieurs colonnes ne portent qu'une altitude, sans nom : 474, 319, 219, 149, 143, 125, 204, 240, 228, 244, 248, 225 et 191 m. Elles ne sont pas listées comme points."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 30,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ALBI (CIRCUIT AUTO)",
+    "a": {
+     "label": "ALBI (CIRCUIT AUTO)",
+     "km": 228,
+     "alt": 174,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "ALBI",
+    "b": {
+     "label": "ALBI",
+     "km": 228,
+     "alt": 174,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "LUCHON",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MOUSTAJON",
+    "a": 3,
+    "b": 2
+   },
+   {
+    "type": "km",
+    "label": "FRONSAC",
+    "a": 19,
+    "b": 18
+   },
+   {
+    "type": "km",
+    "label": "St PÉ D'ARDET",
+    "a": 24,
+    "b": 26
+   },
+   {
+    "type": "altitude",
+    "label": "NOÉ",
+    "a": null,
+    "b": 184
+   },
+   {
+    "type": "altitude",
+    "label": "MURET",
+    "a": 189,
+    "b": 169
+   },
+   {
+    "type": "km",
+    "label": "BEAUPUY",
+    "a": 140,
+    "b": 143
+   },
+   {
+    "type": "altitude",
+    "label": "LAVAUR",
+    "a": 160,
+    "b": 140
+   },
+   {
+    "type": "altitude",
+    "label": "GRAULHET",
+    "a": 164,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LOMBERS",
+    "a": 231,
+    "b": null
+   }
+  ]
+ }
+}

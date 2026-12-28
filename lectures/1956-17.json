@@ -1,0 +1,579 @@
+{
+ "year": "1956",
+ "stage": "17",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3106,
+ "lectures": [
+  {
+   "total_km": 233,
+   "points": [
+    {
+     "label": "Gap",
+     "km": 0,
+     "alt": 735,
+     "kind": "ville"
+    },
+    {
+     "label": "La Bâtie-Neuve",
+     "km": 9,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "Chorges",
+     "km": 16,
+     "alt": 865,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Troussaneau",
+     "km": 23,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Savines",
+     "km": 35,
+     "alt": 770,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Grottes",
+     "km": null,
+     "alt": 820,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Embrun",
+     "km": 39,
+     "alt": 873,
+     "kind": "ville"
+    },
+    {
+     "label": "Châteauroux-les-Alpes",
+     "km": 46,
+     "alt": 955,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.94 et N.902",
+     "km": 54,
+     "alt": 877,
+     "kind": "autre"
+    },
+    {
+     "label": "Guillestre",
+     "km": 57,
+     "alt": 930,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-de-la-Pierre",
+     "km": 66,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.202 et 5E",
+     "km": 77,
+     "alt": 1230,
+     "kind": "autre"
+    },
+    {
+     "label": "Arvieux",
+     "km": 81,
+     "alt": 1361,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de l'Izoard",
+     "km": 91,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "Le Laus",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Cervières",
+     "km": 101,
+     "alt": 1858,
+     "kind": "ville"
+    },
+    {
+     "label": "Briançon",
+     "km": 113,
+     "alt": 1326,
+     "kind": "ville"
+    },
+    {
+     "label": "La Vachette",
+     "km": 117,
+     "alt": 1350,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col du Montgenèvre",
+     "km": null,
+     "alt": 1854,
+     "kind": "col"
+    },
+    {
+     "label": "Cesana Torinese",
+     "km": 135,
+     "alt": 1344,
+     "kind": "ville"
+    },
+    {
+     "label": "Champlas du Col",
+     "km": 141,
+     "alt": 1793,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Sestrières",
+     "km": 147,
+     "alt": 2030,
+     "kind": "col"
+    },
+    {
+     "label": "Fenestrelle",
+     "km": null,
+     "alt": 1150,
+     "kind": "ville"
+    },
+    {
+     "label": "Perosa Argentina",
+     "km": 185,
+     "alt": 418,
+     "kind": "ville"
+    },
+    {
+     "label": "Pinerolo",
+     "km": 202,
+     "alt": 376,
+     "kind": "ville"
+    },
+    {
+     "label": "Airasco",
+     "km": 215,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "None",
+     "km": null,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "Turin",
+     "km": 233,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Gap : l'altitude (735) est imprimée en très petit ; le dernier chiffre est incertain.",
+    "Le Troussaneau : le nom est mal lisible et la transcription est incertaine ; aucune altitude n'est visible.",
+    "Savines / Les Grottes : le km 35 est imprimé entre les deux noms ; son rattachement à Savines est incertain.",
+    "Carrefour N.94 et N.902 : l'altitude (877) et les numéros de routes sont peu lisibles.",
+    "Guillestre : le nom et l'altitude (930) sont partiellement illisibles.",
+    "Pont-de-la-Pierre : deux altitudes (990 m et 1050 m) apparaissent dans cette zone, sans attribution certaine ; altitude mise à null. Une autre localité à 990 m semble imprimée à proximité, mais son nom est illisible et elle n'a pas été listée.",
+    "Carrefour N.202 et 5E : l'intitulé de la route (« 5E ») est illisible.",
+    "Le Laus : aucun km ni aucune altitude lisible.",
+    "Col du Montgenèvre : aucun km n'est imprimé sous ce nom (le nom figure sous l'échelle, à la frontière).",
+    "Fenestrelle : aucun km n'est imprimé sous ce nom.",
+    "km 194 : ce km est imprimé sans nom lisible associé.",
+    "Airasco / None : le km 215 est attribué à Airasco ; None n'a pas de km lisible.",
+    "Turin : l'altitude imprimée à côté du nom est illisible.",
+    "total_km : le chiffre en bout d'échelle (233) est partiellement coupé."
+   ]
+  },
+  {
+   "total_km": 233,
+   "points": [
+    {
+     "label": "GAP",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BÂTIE-NEUVE",
+     "km": 9,
+     "alt": 800,
+     "kind": "ville"
+    },
+    {
+     "label": "CHORGES",
+     "km": 16,
+     "alt": 865,
+     "kind": "ville"
+    },
+    {
+     "label": "LE TOUSSANEAU",
+     "km": 23,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAVINES",
+     "km": null,
+     "alt": 770,
+     "kind": "ville"
+    },
+    {
+     "label": "LES GROTTES",
+     "km": 35,
+     "alt": 820,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "EMBRUN",
+     "km": 39,
+     "alt": 871,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUROUX-LES-ALPES",
+     "km": 46,
+     "alt": 955,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 94 - N. 94 D",
+     "km": 54,
+     "alt": 877,
+     "kind": "autre"
+    },
+    {
+     "label": "(nom illisible)",
+     "km": 57,
+     "alt": 930,
+     "kind": "autre"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 990,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-LA-PIERRE",
+     "km": 66,
+     "alt": 1050,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N. 202 (N. 94)",
+     "km": 77,
+     "alt": 1250,
+     "kind": "autre"
+    },
+    {
+     "label": "ARVIEUX",
+     "km": 81,
+     "alt": 1561,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de l'IZOARD",
+     "km": 91,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "LE LAUS",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CERVIÈRES",
+     "km": 101,
+     "alt": 1658,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": 113,
+     "alt": 1326,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VACHETTE",
+     "km": 117,
+     "alt": 1350,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col du MONTGENÈVRE",
+     "km": null,
+     "alt": 1854,
+     "kind": "col"
+    },
+    {
+     "label": "CÉSANE (CESANA)",
+     "km": 135,
+     "alt": 1344,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAMPLAS SEGUIN",
+     "km": 141,
+     "alt": 1793,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SESTRIÈRES",
+     "km": 147,
+     "alt": 2030,
+     "kind": "col"
+    },
+    {
+     "label": "FENESTRELLE",
+     "km": null,
+     "alt": 1150,
+     "kind": "ville"
+    },
+    {
+     "label": "PEROSA-ARGENTINA",
+     "km": 185,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PINEROLO",
+     "km": 202,
+     "alt": 376,
+     "kind": "ville"
+    },
+    {
+     "label": "AIRASCO",
+     "km": 215,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NONE",
+     "km": null,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "TURIN",
+     "km": 233,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Point 10 (km 57, 930 m) : le nom imprimé à côté de « 930 m » est illisible à cette résolution. Le label « (nom illisible) » est un marqueur, pas une lecture. Je n'ai pas proposé de nom (Guillestre, Mont-Dauphin…) pour ne pas en inventer un. Il est possible que « 930 m » et « GUILLESTRE » forment en réalité une seule colonne.",
+    "GAP : l'altitude imprimée à gauche (« 73? m ») est illisible avec certitude.",
+    "SAVINES : aucun km n'est lisible sous ce nom. La valeur 35 de la rangée inférieure semble se rattacher à LES GROTTES.",
+    "GUILLESTRE et PONT-DE-LA-PIERRE : l'attribution des altitudes 930/990/1050 aux colonnes voisines, très serrées, est incertaine.",
+    "Carrefour N. 94 - N. 94 D et Carrefour N. 202 (N. 94) : libellés lus partiellement, la numérotation des routes est incertaine.",
+    "LE LAUS : ni altitude ni km lisibles.",
+    "Col du MONTGENÈVRE : aucun km n'est imprimé dans la rangée inférieure. Aucune valeur n'a été déduite de l'échelle.",
+    "PEROSA-ARGENTINA : altitude illisible (« 419 » ou « 619 »).",
+    "Rangée des km : la valeur 194 n'a pu être rattachée à aucun nom lisible.",
+    "NONE : aucun km n'est imprimé sous ce nom. La valeur 215 semble se rattacher à AIRASCO.",
+    "TURIN : altitude imprimée illisible.",
+    "BÂTIE-NEUVE, LA VACHETTE, CHAMPLAS SEGUIN : lecture des noms et des altitudes probable mais non certaine, vu la petite taille des caractères."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 22,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "La Bâtie-Neuve",
+    "a": {
+     "label": "La Bâtie-Neuve",
+     "km": 9,
+     "alt": 800,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Le Troussaneau",
+    "a": {
+     "label": "Le Troussaneau",
+     "km": 23,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Carrefour N.94 et N.902",
+    "a": {
+     "label": "Carrefour N.94 et N.902",
+     "km": 54,
+     "alt": 877,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Carrefour N.202 et 5E",
+    "a": {
+     "label": "Carrefour N.202 et 5E",
+     "km": 77,
+     "alt": 1230,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Cesana Torinese",
+    "a": {
+     "label": "Cesana Torinese",
+     "km": 135,
+     "alt": 1344,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Champlas du Col",
+    "a": {
+     "label": "Champlas du Col",
+     "km": 141,
+     "alt": 1793,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "BÂTIE-NEUVE",
+    "b": {
+     "label": "BÂTIE-NEUVE",
+     "km": 9,
+     "alt": 800,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LE TOUSSANEAU",
+    "b": {
+     "label": "LE TOUSSANEAU",
+     "km": 23,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N. 94 - N. 94 D",
+    "b": {
+     "label": "Carrefour N. 94 - N. 94 D",
+     "km": 54,
+     "alt": 877,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "(nom illisible)",
+    "b": {
+     "label": "(nom illisible)",
+     "km": 57,
+     "alt": 930,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N. 202 (N. 94)",
+    "b": {
+     "label": "Carrefour N. 202 (N. 94)",
+     "km": 77,
+     "alt": 1250,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CÉSANE (CESANA)",
+    "b": {
+     "label": "CÉSANE (CESANA)",
+     "km": 135,
+     "alt": 1344,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CHAMPLAS SEGUIN",
+    "b": {
+     "label": "CHAMPLAS SEGUIN",
+     "km": 141,
+     "alt": 1793,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "Gap",
+    "a": 735,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Savines",
+    "a": 35,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Les Grottes",
+    "a": null,
+    "b": 35
+   },
+   {
+    "type": "km",
+    "label": "Guillestre",
+    "a": 57,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Guillestre",
+    "a": 930,
+    "b": 990
+   },
+   {
+    "type": "altitude",
+    "label": "Pont-de-la-Pierre",
+    "a": null,
+    "b": 1050
+   },
+   {
+    "type": "altitude",
+    "label": "Arvieux",
+    "a": 1361,
+    "b": 1561
+   },
+   {
+    "type": "altitude",
+    "label": "Cervières",
+    "a": 1858,
+    "b": 1658
+   },
+   {
+    "type": "altitude",
+    "label": "Perosa Argentina",
+    "a": 418,
+    "b": null
+   }
+  ]
+ }
+}

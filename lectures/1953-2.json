@@ -1,0 +1,592 @@
+{
+ "year": "1953",
+ "stage": "2",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3756,
+ "lectures": [
+  {
+   "total_km": 227,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "MAIZIÈRES",
+     "km": 9,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "HAGONDANGE",
+     "km": 13,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "RICHEMOND",
+     "km": 16,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "UCKANGE",
+     "km": 18,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THIONVILLE",
+     "km": 25,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "HETTANGE",
+     "km": 31,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUSSY-LE-VILLAGE",
+     "km": 38,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "EVRANGE",
+     "km": 41,
+     "alt": 255,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE LUXEMB.",
+     "km": 44,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "FRISANGE",
+     "km": 45,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HESPÉRANGE",
+     "km": 51,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "LUXEMBOURG",
+     "km": 57,
+     "alt": 336,
+     "kind": "ville"
+    },
+    {
+     "label": "WALFERDANGE",
+     "km": 63,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "LINTGEN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MERSCH",
+     "km": 73,
+     "alt": 224,
+     "kind": "ville"
+    },
+    {
+     "label": "COLMAR-BERG",
+     "km": 82,
+     "alt": 227,
+     "kind": "ville"
+    },
+    {
+     "label": "ETTELBRUCK",
+     "km": 85,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEKIRCH",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "HOSCHEID",
+     "km": 102,
+     "alt": 437,
+     "kind": "ville"
+    },
+    {
+     "label": "HOSINGEN",
+     "km": null,
+     "alt": 493,
+     "kind": "ville"
+    },
+    {
+     "label": "MARNACH",
+     "km": 115,
+     "alt": 515,
+     "kind": "ville"
+    },
+    {
+     "label": "HEINERSCHEID",
+     "km": null,
+     "alt": 532,
+     "kind": "ville"
+    },
+    {
+     "label": "WEISWAMPACH",
+     "km": 122,
+     "alt": 530,
+     "kind": "ville"
+    },
+    {
+     "label": "WEMPERHARDT",
+     "km": 127,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "SCHMIEDE",
+     "km": null,
+     "alt": 535,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SALMCHÂTEAU",
+     "km": 147,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "VIELSALM",
+     "km": 152,
+     "alt": 367,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND-HALLEUX",
+     "km": 157,
+     "alt": 319,
+     "kind": "ville"
+    },
+    {
+     "label": "TROIS-PONTS",
+     "km": 164,
+     "alt": 251,
+     "kind": "ville"
+    },
+    {
+     "label": "STAVELOT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRANCORCHAMPS",
+     "km": 177,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "RUY",
+     "km": 183,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN DE RUY",
+     "km": 185,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SPA",
+     "km": 194,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "THEUX",
+     "km": 202,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVEIGNÉ",
+     "km": 209,
+     "alt": 327,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUFAYS",
+     "km": 217,
+     "alt": 289,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÈGE (CIRCUIT)",
+     "km": 227,
+     "alt": 79,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les km : les chiffres en exposant qui suivent chaque km imprimé (probablement des fractions de km) sont illisibles. Seule la partie entière est donnée.",
+    "METZ et LIÈGE (CIRCUIT) : aucun km n'est imprimé dans la rangée des km. Les valeurs 0 et 227 sont les bornes imprimées de l'échelle, assimilées au départ et à l'arrivée.",
+    "RICHEMOND / UCKANGE : noms superposés et peu nets. La lecture « UCKANGE » est incertaine, l'attribution des km 16 et 18 est probable et les altitudes sont illisibles.",
+    "EVRANGE / FRISANGE : zone très serrée. L'altitude 255 m est incertaine et pourrait appartenir à FRISANGE. L'ordre FRONTIÈRE (44) puis FRISANGE (45) est probable.",
+    "HOSCHEID : plusieurs altitudes sans nom sont imprimées juste avant (475 m, environ 380 m). L'attribution de 437 m à HOSCHEID est probable.",
+    "HOSINGEN / MARNACH : altitudes serrées (523, 493, 515, 519 m environ). L'attribution est incertaine.",
+    "HEINERSCHEID / WEISWAMPACH / WEMPERHARDT : seuls trois km sont imprimés (115, 122, 127) pour cinq noms. L'attribution des km est déduite de l'alignement vertical, et l'altitude de WEMPERHARDT (499 ou 540 m) est incertaine.",
+    "Des altitudes sans nom sont imprimées (environ 495 m et 450 m avant SALMCHÂTEAU, environ 180 m et 281 m près de BEAUFAYS, environ 270 m avant LIÈGE). Elles ne sont pas listées comme points.",
+    "MOULIN DE RUY : le sommet est marqué « 540 m » avec un cercle « 3°C » (côte de 3e catégorie). Il est impossible de savoir si cette altitude et la côte se rapportent à MOULIN DE RUY ou à un sommet sans nom. L'altitude est donc laissée à null.",
+    "STAVELOT, LINTGEN, DIEKIRCH, HOSINGEN, HEINERSCHEID, SCHMIEDE : aucun km imprimé n'est lisible sous ces noms.",
+    "BEAUFAYS : la rangée des km montre 217 et 219 pour un seul nom identifiable. L'attribution de 217 est incertaine.",
+    "MOSELLE, LUXEMBOURG et BELGIQUE apparaissent en bas du profil comme bandeaux de régions et de pays, pas comme points de passage. Ils ne sont pas listés."
+   ]
+  },
+  {
+   "total_km": 227,
+   "points": [
+    {
+     "label": "METZ",
+     "km": 0,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "MAIZIÈRES",
+     "km": 9,
+     "alt": 165,
+     "kind": "ville"
+    },
+    {
+     "label": "HAGONDANGE",
+     "km": 13,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "RICHEMOND",
+     "km": 16,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "UCKANGE",
+     "km": 18,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THIONVILLE",
+     "km": 25,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "HETTANGE",
+     "km": 31,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUSSY-LE-VILLAGE",
+     "km": 38,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "EVRANGE",
+     "km": 41,
+     "alt": 251,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIÈRE LUXEMB.",
+     "km": 44,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "FRISANGE",
+     "km": 45,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HESPERANGE",
+     "km": 51,
+     "alt": 304,
+     "kind": "ville"
+    },
+    {
+     "label": "LUXEMBOURG",
+     "km": 57,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "WALFERDANGE",
+     "km": 63,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "LINTGEN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MERSCH",
+     "km": 73,
+     "alt": 224,
+     "kind": "ville"
+    },
+    {
+     "label": "COLMAR-BERG",
+     "km": 82,
+     "alt": 227,
+     "kind": "ville"
+    },
+    {
+     "label": "ETTELBRUCK",
+     "km": 85,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "DIEKIRCH",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "HOSCHEID",
+     "km": 102,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "HOSINGEN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARNACH",
+     "km": 115,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HEINERSCHEID",
+     "km": 122,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "WEISWAMPACH",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "WEMPERHARDT",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SCHMIEDE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SALMCHÂTEAU",
+     "km": 147,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "VIELSALM",
+     "km": 152,
+     "alt": 367,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND-HALLEUX",
+     "km": 157,
+     "alt": 319,
+     "kind": "ville"
+    },
+    {
+     "label": "TROIS-PONTS",
+     "km": 164,
+     "alt": 251,
+     "kind": "ville"
+    },
+    {
+     "label": "STAVELOT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRANCORCHAMPS",
+     "km": 177,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "RUY",
+     "km": 183,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN DE RUY",
+     "km": 185,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SPA",
+     "km": 194,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "THEUX",
+     "km": 202,
+     "alt": 149,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUVEIGNÉ",
+     "km": 209,
+     "alt": 327,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUFAYS",
+     "km": 217,
+     "alt": 281,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÈGE (CIRCUIT)",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Km de la rangée inférieure : la plupart portent un exposant (probablement une décimale) illisible ; seule la partie entière est reportée.",
+    "METZ : km 0 lu à l'origine de l'échelle, pas de km imprimé distinct sous le nom.",
+    "LIÈGE (CIRCUIT) : aucun km imprimé sous le nom ; 227 est la longueur totale en fin d'échelle.",
+    "UCKANGE : nom peu net (pourrait se lire VECKANGE).",
+    "EVRANGE : rattachement de l'altitude 251 m incertain (255 m possible, peut-être celle de FRISANGE).",
+    "LUXEMBOURG : altitude illisible (350 ou 356 m).",
+    "HOSINGEN, MARNACH, HEINERSCHEID, WEISWAMPACH, WEMPERHARDT, SCHMIEDE : altitudes trop serrées (493, 515, 519, 523, 530, 532, 535, 540, 499 m) pour un rattachement sûr aux noms.",
+    "WEISWAMPACH / WEMPERHARDT : km 127 imprimé entre les deux colonnes, rattachement incertain.",
+    "HEINERSCHEID : nom imprimé peu net (se lit HEIWERSCHEID).",
+    "SALMCHÂTEAU : km lu 147, le deuxième chiffre est incertain (141 possible).",
+    "LINTGEN, DIEKIRCH, HOSINGEN, STAVELOT : aucun km imprimé rattachable à leur colonne.",
+    "Altitudes imprimées sans nom, non listées : 475 m et 437 m autour de HOSCHEID, 495 m et 450 m avant SALMCHÂTEAU, 540 m au sommet classé 3e catégorie après MOULIN DE RUY, 180 m, 289 m et 270 m autour de BEAUFAYS.",
+    "Km 219 imprimé après BEAUFAYS sans nom clairement rattaché."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 39,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "LUXEMBOURG",
+    "a": 336,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "HOSCHEID",
+    "a": 437,
+    "b": 500
+   },
+   {
+    "type": "altitude",
+    "label": "HOSINGEN",
+    "a": 493,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MARNACH",
+    "a": 515,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "HEINERSCHEID",
+    "a": null,
+    "b": 122
+   },
+   {
+    "type": "altitude",
+    "label": "HEINERSCHEID",
+    "a": 532,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "WEISWAMPACH",
+    "a": 122,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "WEISWAMPACH",
+    "a": 530,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "WEMPERHARDT",
+    "a": 127,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "WEMPERHARDT",
+    "a": 540,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SCHMIEDE",
+    "a": 535,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LIÈGE (CIRCUIT)",
+    "a": 227,
+    "b": null
+   }
+  ]
+ }
+}

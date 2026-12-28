@@ -1,0 +1,546 @@
+{
+ "year": "1951",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2789,
+ "lectures": [
+  {
+   "total_km": 213,
+   "points": [
+    {
+     "label": "LUCHON",
+     "km": 0,
+     "alt": 630,
+     "kind": "ville"
+    },
+    {
+     "label": "CIERP",
+     "km": null,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUM",
+     "km": 17,
+     "alt": 479,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES ARES",
+     "km": 28,
+     "alt": 796,
+     "kind": "col"
+    },
+    {
+     "label": "CAZAUNOUS",
+     "km": 34,
+     "alt": 486,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BURET",
+     "km": null,
+     "alt": 602,
+     "kind": "col"
+    },
+    {
+     "label": "HENNE-MORTE",
+     "km": null,
+     "alt": 630,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE PORTET D'ASPET",
+     "km": null,
+     "alt": 1069,
+     "kind": "col"
+    },
+    {
+     "label": "AUGIREIN",
+     "km": null,
+     "alt": 806,
+     "kind": "ville"
+    },
+    {
+     "label": "ORGIBET",
+     "km": 61.5,
+     "alt": 627,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGEIN",
+     "km": null,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDRESSEIN",
+     "km": null,
+     "alt": 504,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIS",
+     "km": 75,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GIRONS",
+     "km": null,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLOC",
+     "km": null,
+     "alt": 438,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 119-VO",
+     "km": 91,
+     "alt": 479,
+     "kind": "autre"
+    },
+    {
+     "label": "LE SABART",
+     "km": null,
+     "alt": 335,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE MAS D'AZIL",
+     "km": null,
+     "alt": 292,
+     "kind": "ville"
+    },
+    {
+     "label": "SABARAT",
+     "km": 109,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "PAILHÈS",
+     "km": 118,
+     "alt": 287,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 119-D 110",
+     "km": null,
+     "alt": 296,
+     "kind": "autre"
+    },
+    {
+     "label": "PAMIERS",
+     "km": 134,
+     "alt": 278,
+     "kind": "ville"
+    },
+    {
+     "label": "MIREPOIX",
+     "km": null,
+     "alt": 303,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN NEUF",
+     "km": 163,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYREFITTE DU RAZE",
+     "km": null,
+     "alt": 381,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUPIA",
+     "km": null,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMOUX",
+     "km": null,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "CARCASSONNE",
+     "km": 213,
+     "alt": 111,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "COL DE BURET : le km imprimé « 41 » se trouve entre le Col de Buret et un point sans nom (503 m). Son rattachement est incertain, donc km laissé à null.",
+    "Km imprimé « 141,5 » : il est placé sous un point sans nom (bosse à 339 m, après Pamiers). Il n'est rattaché à aucun nom.",
+    "LE SABART : le nom est mal lisible sur l'image (lecture possible « LE SABRT » ou « LE SARRAT »).",
+    "HENNE-MORTE : l'altitude 630 est proche d'un autre chiffre (503) sans nom. L'attribution est probable mais pas certaine.",
+    "ORGIBET : le km « 61,5 » est imprimé entre Augirein et Orgibet. Il est attribué à Orgibet, le nom le plus proche.",
+    "SABARAT : le km « 109 » est imprimé entre Le Mas d'Azil et Sabarat. Il est attribué à Sabarat, le nom le plus proche.",
+    "MOULIN NEUF : le km « 163 » est imprimé entre Mirepoix et Moulin Neuf. Il est attribué à Moulin Neuf, le nom le plus proche.",
+    "PAMIERS : le km « 134 » est imprimé entre le sommet sans nom à 440 m et Pamiers. Il est attribué à Pamiers.",
+    "PEYREFITTE DU RAZE : le nom est transcrit tel qu'imprimé (forme usuelle : Peyrefitte-du-Razès).",
+    "Points d'altitude sans nom non listés : 602 (vers km 4), 617 (vers km 25), 503 (vers km 41), 480 (avant Moulis), 440 (vers km 130), 339 (vers km 141), 280 (vers km 147), 222 (vers km 186) et 125 (vers km 205)."
+   ]
+  },
+  {
+   "total_km": 215,
+   "points": [
+    {
+     "label": "LUCHON",
+     "km": 0,
+     "alt": 630,
+     "kind": "ville"
+    },
+    {
+     "label": "CIERP",
+     "km": null,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUM",
+     "km": 17,
+     "alt": 479,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES ARES",
+     "km": 28,
+     "alt": 796,
+     "kind": "col"
+    },
+    {
+     "label": "CAZAUNOUS",
+     "km": 34,
+     "alt": 486,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BURET",
+     "km": null,
+     "alt": 602,
+     "kind": "col"
+    },
+    {
+     "label": "HENNE-MORTE",
+     "km": null,
+     "alt": 630,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE PORTET D'ASPET",
+     "km": null,
+     "alt": 1069,
+     "kind": "col"
+    },
+    {
+     "label": "AUGIREIN",
+     "km": null,
+     "alt": 806,
+     "kind": "ville"
+    },
+    {
+     "label": "ORGIBET",
+     "km": null,
+     "alt": 627,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGEIN",
+     "km": 61.5,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDRESSEIN",
+     "km": null,
+     "alt": 504,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIS",
+     "km": null,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GIRONS",
+     "km": 75,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLOC",
+     "km": null,
+     "alt": 438,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 119 - V O",
+     "km": 91,
+     "alt": 479,
+     "kind": "autre"
+    },
+    {
+     "label": "LE SABET",
+     "km": null,
+     "alt": 335,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE MAS D'AZIL",
+     "km": null,
+     "alt": 292,
+     "kind": "ville"
+    },
+    {
+     "label": "SABARAT",
+     "km": 109,
+     "alt": 272,
+     "kind": "ville"
+    },
+    {
+     "label": "PAILHÈS",
+     "km": 116,
+     "alt": 287,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N 119 - D 110",
+     "km": null,
+     "alt": 296,
+     "kind": "autre"
+    },
+    {
+     "label": "PAMIERS",
+     "km": 134,
+     "alt": 278,
+     "kind": "ville"
+    },
+    {
+     "label": "MIREPOIX",
+     "km": null,
+     "alt": 300,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIN NEUF",
+     "km": 163,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "PEYREFITTE DU RAZÈS",
+     "km": null,
+     "alt": 381,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUPIA",
+     "km": null,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "LIMOUX",
+     "km": null,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "CARCASSONNE",
+     "km": 215,
+     "alt": 111,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LUCHON : le km 0 est celui de la graduation de l'échelle, pas un km imprimé dans la rangée des km de passage.",
+    "Altitudes imprimées sans nom associé, non transcrites comme points : 402 (juste après Luchon), 617 (avant le Col des Ares), 503 (km 41, creux avant Henne-Morte), 436 (entre Moulis et St-Girons), 440 (sommet vers km 130), 339 (km 141,5), 280 (après km 141,5), 222 (entre Loupia et Limoux) et 125 (avant Carcassonne).",
+    "Km 41 et 141,5 : imprimés sous des altitudes sans nom (503 et 339), donc non rattachés à un point.",
+    "ARGEIN : le km 61,5 se trouve entre les colonnes d'Orgibet et d'Argein ; son rattachement à Argein est incertain.",
+    "MOULIS : l'altitude 480 ou 436 peut lui appartenir ; 480 retenu, attribution incertaine.",
+    "LE SABET : lecture du nom incertaine (impression peu nette)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAR N 119-VO",
+    "a": {
+     "label": "CAR N 119-VO",
+     "km": 91,
+     "alt": 479,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LE SABART",
+    "a": {
+     "label": "LE SABART",
+     "km": null,
+     "alt": 335,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "PEYREFITTE DU RAZE",
+    "a": {
+     "label": "PEYREFITTE DU RAZE",
+     "km": null,
+     "alt": 381,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR N 119 - V O",
+    "b": {
+     "label": "CAR N 119 - V O",
+     "km": 91,
+     "alt": 479,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LE SABET",
+    "b": {
+     "label": "LE SABET",
+     "km": null,
+     "alt": 335,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "PEYREFITTE DU RAZÈS",
+    "b": {
+     "label": "PEYREFITTE DU RAZÈS",
+     "km": null,
+     "alt": 381,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "ORGIBET",
+    "a": 61.5,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ARGEIN",
+    "a": null,
+    "b": 61.5
+   },
+   {
+    "type": "km",
+    "label": "MOULIS",
+    "a": 75,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MOULIS",
+    "a": 436,
+    "b": 480
+   },
+   {
+    "type": "km",
+    "label": "St-GIRONS",
+    "a": null,
+    "b": 75
+   },
+   {
+    "type": "km",
+    "label": "PAILHÈS",
+    "a": 118,
+    "b": 116
+   },
+   {
+    "type": "km",
+    "label": "CARCASSONNE",
+    "a": 213,
+    "b": 215
+   },
+   {
+    "type": "total",
+    "a": 213,
+    "b": 215
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [
+    "Bagnères-de-Luchon",
+    "Le Saret",
+    "Peyrefitte-du-Razès"
+   ],
+   "enTrop": [
+    "LUCHON",
+    "LE SABART",
+    "PEYREFITTE DU RAZE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Pailhès",
+     "cure": 116,
+     "lu": 118
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 25,
+   "manques": [
+    "Bagnères-de-Luchon",
+    "Carrefour N119-VO",
+    "Le Saret"
+   ],
+   "enTrop": [
+    "LUCHON",
+    "CAR N 119 - V O",
+    "LE SABET"
+   ],
+   "kmDiff": [
+    {
+     "label": "Orgibet",
+     "cure": 61.5,
+     "lu": null
+    },
+    {
+     "label": "Moulis",
+     "cure": 75,
+     "lu": null
+    },
+    {
+     "label": "Carcassonne",
+     "cure": 213,
+     "lu": 215
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Moulis",
+     "cure": 436,
+     "lu": 480
+    }
+   ]
+  }
+ ]
+}

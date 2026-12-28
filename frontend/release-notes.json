@@ -1,5 +1,47 @@
 [
   {
+    "version": "2.1.1",
+    "date": "2026-12-28",
+    "title": "Ménage du dépôt",
+    "resume": [
+      "Les lectures de profils 1951-1958 sont archivées dans le dépôt.",
+      "Les branches terminées du dépôt sont retirées.",
+      "Aucun changement visible dans l'application."
+    ],
+    "application": {
+      "techniques": [
+        "Lectures de profils archivées dans le dépôt, branches terminées retirées."
+      ]
+    }
+  },
+  {
+    "version": "2.1.0",
+    "date": "2026-12-28",
+    "title": "Noms en français, recherche et fiches corrigées",
+    "resume": [
+      "Noms et types d'étape en français ; « Passé chez moi ? » réunit un même lieu et trouve « alpe dhuez ».",
+      "Sans reconstitution propre, la fiche montre le tracé transcrit ; un tracé peu fiable est signalé.",
+      "Chiffres corrigés : km par km, écarts affichés, arrivée 1994 à Hautacam (après la prochaine reprise du site)."
+    ],
+    "moteur": {
+      "bugs": [
+        "Km par km recalculés depuis le profil.",
+        "Altitudes de tunnel corrigées à la publication."
+      ]
+    },
+    "application": {
+      "features": [
+        "Noms et types d'étape en français.",
+        "Tracé transcrit sur la fiche quand elle n'a pas de reconstitution propre.",
+        "Mention « tracé peu fiable » au-delà de 20 % d'écart."
+      ],
+      "bugs": [
+        "Recherche et « Passé chez moi ? » : un bloc par lieu, apostrophes, arrivées comptées.",
+        "Notes de développement retirées des pages publiques."
+      ]
+    }
+  },
+  {
     "version": "2.0.0",
     "date": "2026-12-28",
     "title": "Le Tour village par village, sur les routes d'aujourd'hui",
