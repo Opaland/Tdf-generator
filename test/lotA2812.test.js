@@ -68,10 +68,14 @@ test('A9 : un prologue ne devient jamais une « étape 0 »', () => {
   assert.strictEqual(EFTrace.nomFichier(1975, '0'), 'tour-de-france-1975-prologue.gpx');
 });
 
-test('A10 : un tracé transcrit très écarté de la distance officielle est dit peu fiable', () => {
+test('A10 : un tracé transcrit très écarté du profil imprimé est dit peu fiable', () => {
   const { noteTraceHtml } = require('../frontend/stage.js');
-  assert.match(noteTraceHtml(100, 160), /Tracé peu fiable<\/b> : il s'écarte de -37,5 %/);
-  assert.doesNotMatch(noteTraceHtml(164.2, 165), /peu fiable/);
+  assert.match(noteTraceHtml(100, 160, { delta_pct: -37.5 }), /Tracé peu fiable<\/b> : il s'écarte de -37,5 %/);
+  assert.doesNotMatch(noteTraceHtml(164.2, 165, { delta_pct: -0.5 }), /peu fiable/);
+  // 1996/1 : 118,5 km tracés sur 209 officiels, le circuit final manque ; sur
+  // la partie tracée, -17,1 % : pas de verdict. Couverture trop faible : non plus.
+  assert.doesNotMatch(noteTraceHtml(118.5, 209, { delta_pct: -17.1 }), /peu fiable/);
+  assert.doesNotMatch(noteTraceHtml(50, 209, null), /peu fiable/);
 });
 
 test('A11 : le bouton de version désigne le bloc qu\'il ouvre', async () => {
