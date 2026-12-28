@@ -12,6 +12,7 @@ const { wrap, idUrl, requireString, optionalNumber } = require('../apiHelpers');
 const { nombresSurs } = require('../../pipeline/generate');
 const { editionPublique } = require('../../pipeline/notesPubliques');
 const { assainirChecks } = require('../../pipeline/checks');
+const { etapeAffichee, ligneAffichee } = require('../../pipeline/affichage');
 
 /** Liste des éditions avec leurs comptes d'étapes — source unique de
  * `GET /api/editions` et de `data/editions.json` du site statique (issue
@@ -58,10 +59,11 @@ module.exports = function register(app) {
    * encore (CLAUDE.md règle 9). */
   app.get('/api/suggest-next', (req, res) => {
     const db = getDb();
-    const done = db.prepare(`SELECT stage_type FROM stages WHERE state = 'done'`).all();
+    const done = db.prepare(`SELECT stage_type, source AS etape_source FROM stages WHERE state = 'done'`).all().map(ligneAffichee);
     const drafts = db
-      .prepare(`SELECT id, name, stage_type, edition_id FROM stages WHERE state = 'draft' ORDER BY id`)
-      .all();
+      .prepare(`SELECT id, name, stage_type, edition_id, source AS etape_source FROM stages WHERE state = 'draft' ORDER BY id`)
+      .all()
+      .map(ligneAffichee);
     if (!drafts.length) return res.json({ suggestion: null });
     if (!done.length) {
       return res.json({
@@ -120,7 +122,7 @@ module.exports = function register(app) {
     const stages = db
       .prepare('SELECT * FROM stages WHERE edition_id = ? ORDER BY stage_order, id')
       .all(edition.id)
-      .map((s) => ({
+      .map((s) => etapeAffichee({
         ...nombresSurs(db, 'stages', s),
         checks: assainirChecks(s.checks ? JSON.parse(s.checks) : null),
         progress: s.progress ? JSON.parse(s.progress) : null,

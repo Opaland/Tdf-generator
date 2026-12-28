@@ -435,6 +435,19 @@ const EF = {
     'clm par équipes': '#8e4495',
   },
   typeColor(t) { return EF.typeColors[t] || '#555'; },
+  /** Type d'étape ramené au vocabulaire du site (#1046) ; un libellé inconnu
+   * est rendu tel quel, jamais rangé au hasard. */
+  typeEtape(text) {
+    const t = String(text ?? '').toLowerCase();
+    // Contre-la-montre d'abord (« Mountain time trial ») ; moyenne montagne
+    // avant montagne.
+    if (/time trial|contre-la-montre|clm/.test(t)) return t.includes('team') || t.includes('équipes') ? 'clm par équipes' : 'clm';
+    if (/half[- ]stage|demi-étape/.test(t)) return 'demi-étape';
+    if (/hilly|accident|medium|intermediate|moyenne montagne/.test(t)) return 'accidentée';
+    if (/mountain|montagne/.test(t)) return 'montagne';
+    if (/plain|flat|plaine/.test(t)) return 'plaine';
+    return text ? String(text).trim() : null;
+  },
   // Variantes foncées pour le TEXTE (contraste WCAG AA ≥ 4,5:1 sur le blanc,
   // le fond crème et l'en-tête de tableau #ead9b0 ; story 42.3, axe-core) :
   // les couleurs ci-dessus restent celles des tracés et pastilles.

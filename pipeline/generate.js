@@ -13,6 +13,7 @@ const { detectDescents, nameDescents, reconcileDescentSummits } = require('./des
 const { analyzeByKm, detectFauxPlats, kmDepuisEchantillons } = require('./kmanalysis');
 const { runChecks, assainirChecks } = require('./checks');
 const { editionPublique } = require('./notesPubliques');
+const { etapeAffichee } = require('./affichage');
 const { isOffline } = require('./http');
 const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
@@ -459,7 +460,7 @@ function loadStageFull(stageId) {
   const pain = painIndex({ totalAscentM: stage.total_ascent_m, climbs, mountainStreak });
   return {
     stage: {
-      ...stage,
+      ...etapeAffichee(stage),
       checks: assainirChecks(stage.checks ? JSON.parse(stage.checks) : null),
       progress: stage.progress ? JSON.parse(stage.progress) : null,
       source: stage.source ? JSON.parse(stage.source) : null,

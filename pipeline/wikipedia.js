@@ -4,6 +4,7 @@
 // tableaux structurés, licence CC BY-SA). La provenance de chaque champ est stockée.
 // Recoupement manuel autorisé : bikeraceinfo.com. On ne scrape NI letour.fr NI lequipe.fr.
 
+const EF = require('../frontend/common.js');
 const fs = require('fs');
 const path = require('path');
 const { parse: parseHtml } = require('node-html-parser');
@@ -322,18 +323,9 @@ function parseDistanceKm(text) {
   return Number.isFinite(v) ? v : null;
 }
 
+/** Type d'étape : vocabulaire partagé avec l'affichage (EF.typeEtape). */
 function normalizeType(text) {
-  const t = String(text).toLowerCase();
-  // Contre-la-montre d'abord : « Mountain time trial » perdait son type clm.
-  // Puis moyenne montagne avant montagne : « Medium mountain stage » tombait
-  // dans la branche montagne, et `medium` ne servait jamais (revue globale du
-  // 19/10/2026). « Intermediate stage » est l'ancien libellé anglais des
-  // étapes accidentées.
-  if (/time trial|contre-la-montre|clm/.test(t)) return t.includes('team') || t.includes('équipes') ? 'clm par équipes' : 'clm';
-  if (/hilly|accident|medium|intermediate|moyenne montagne/.test(t)) return 'accidentée';
-  if (/mountain|montagne/.test(t)) return 'montagne';
-  if (/plain|flat|plaine/.test(t)) return 'plaine';
-  return text ? String(text).trim() : null;
+  return EF.typeEtape(text);
 }
 
 /**

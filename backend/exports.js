@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { getDb } = require('./db');
 const { loadStageFull } = require('../pipeline/generate');
+const { deWikipedia, nomLieu } = require('../pipeline/affichage');
 const { getSetting } = require('./settings');
 const { maskStage, parseZones, PRIVACY_ZONES_KEY } = require('../pipeline/privacy');
 const csp = require('./csp');
@@ -23,7 +24,11 @@ function withCspMeta(html) {
  * roadbook) : une trace importée y perd ses points situés dans une zone de
  * confidentialité (backlog 34.7). */
 function loadExportable(stageId) {
-  return maskStage(loadStageFull(stageId), parseZones(getSetting(PRIVACY_ZONES_KEY)));
+  const full = maskStage(loadStageFull(stageId), parseZones(getSetting(PRIVACY_ZONES_KEY)));
+  // Points d'une étape importée : leurs noms en français aussi (#1046), à la
+  // sortie seulement — l'éditeur garde les libellés qui servent au géocodage.
+  if (!full || !deWikipedia(full.stage.source)) return full;
+  return { ...full, waypoints: full.waypoints.map((w) => ({ ...w, label: nomLieu(w.label) })) };
 }
 
 // Nombre affiché à la française dans les pages HTML générées (roadbook),

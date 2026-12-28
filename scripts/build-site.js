@@ -52,6 +52,7 @@ function climbsIndex(climbs) {
 }
 const { jsonPublic } = require('../pipeline/textePublic');
 const { itineraireDe, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { etapeAffichee, ligneAffichee } = require('../pipeline/affichage');
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
 const { listEditions } = require('../backend/routes/editions');
@@ -229,12 +230,13 @@ function main() {
               CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx LIMIT 1) END AS start_lon,
               CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lat FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lat,
               CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lon,
-              s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year
+              s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year, s.source AS etape_source
        FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
        WHERE s.state = 'done'
        ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`
     )
-    .all();
+    .all()
+    .map(ligneAffichee);
   writeJson('data/stages.json', stages);
   // Fiche de reconstitution de chaque étape curée (issue #698) : la page
   // d'édition y renvoie.
@@ -276,6 +278,7 @@ function main() {
     const full = db.prepare('SELECT * FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(e.id)
       .map((s) => ({ ...s, ...hintsOf(s.id) }))
       .map(stageWithoutHr)
+      .map((s) => etapeAffichee(s))
       .map((s) => ({ ...s, checks: assainirChecks(s.checks ? JSON.parse(s.checks) : null), progress: null, source: s.source ? JSON.parse(s.source) : null }));
     writeJson(`data/edition-${e.id}.json`, { ...editionPublique(e), stages: full });
     const ids = full.filter((s) => s.state === 'done').map((s) => s.id);
@@ -295,14 +298,15 @@ function main() {
   const climbs = db
     .prepare(
       `SELECT c.*, s.name AS stage_name, s.date AS stage_date, s.state AS stage_state,
-              e.name AS edition_name, e.year AS edition_year, e.id AS edition_id
+              e.name AS edition_name, e.year AS edition_year, e.id AS edition_id, s.source AS etape_source
        FROM climbs c JOIN stages s ON s.id = c.stage_id
        LEFT JOIN editions e ON e.id = s.edition_id
        WHERE s.state = 'done' ORDER BY c.summit_ele_m DESC`
     )
     .all()
     // Seulement les côtes que l'export de leur étape garde.
-    .filter((c) => exportableClimbIds(c.stage_id).has(c.id));
+    .filter((c) => exportableClimbIds(c.stage_id).has(c.id))
+    .map(ligneAffichee);
   // Issue #705 : l'index ne garde que les colonnes du catalogue (4,5 Mo de
   // JSON avec les profils) ; les profils (km_blocks) vont dans un fichier par
   // étape, lu au dépliage d'une ligne.
