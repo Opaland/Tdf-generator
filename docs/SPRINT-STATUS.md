@@ -7195,6 +7195,32 @@ son plafond.
   accord avec l'état du dépôt ; version 2.1.2.
 
 
+## Lot B du 28/12 (curation : #1068, #1067, #989)
+
+Sans image de profil pour les étapes dont le fichier source a répondu 403 le
+28/12/2026 : rien n'y est relu, aucun km ni nom n'est changé.
+
+- [x] B.1 (S) Six tronçons droits de plus de 3 km (#1068). CA : chacun
+  corrigé sur une source, ou sa note dit d'où vient la ligne droite avec la
+  mesure à vélo du tronçon routé ; étapes retouchées retracées et remesurées.
+- [x] B.2 (S) Ancre « Serre Chevalier » de `stage_towns.json` (#1068). CA :
+  altitude mesurée, ancre corrigée par `stage_towns_overrides.json`, notes qui
+  citaient ses distances reprises ; arrivée de 1986/17 vérifiée.
+- [x] B.3 (S) Côte de Fieux, 1980/11 (#1067). CA : plus de cul-de-sac, ou le
+  motif écrit ; carrefour D 232 cherché à la BD TOPO ; étape remesurée.
+- [x] B.4 (M) Causes des étapes hors tolérance (#1067). CA : pour 1954/5,
+  1956/15, 1979/2, /7, /24, 1980/1a, /4, /6, /20, /21, note avec les tronçons
+  mesurés à vélo et en voiture et la cause, ou « non établie ».
+- [x] B.5 (XS) 1953/16, 1980/3, Grenoble d'avant 1967, vélodrome de 1954
+  (#989, #1067). CA : récit de 1953/16 non affiché (vérifié) ; écart de 1980/3
+  écrit ; ancre de Grenoble d'avant 1967 à l'hôtel de Lesdiguières ;
+  vélodrome sourcé ou laissé non situé.
+
+  Fait : 1991/11 corrigée (Petit-Guélen placé), cinq autres tronçons expliqués
+  par une côte non routée ; ancre recalée et arrivée de 1986/17 au col du
+  Granon ; 1980/11 sans cul-de-sac. Reste : les causes non établies citées
+  dans les notes, et 1979/9 (inchangée).
+
 ## Lot A du 28/12 — correctifs de code issus des relectures (#1067, #1070, #1018, #989)
 
 Critères d'acceptation : chaque correctif a un test vu rouge sans lui.

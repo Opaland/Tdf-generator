@@ -92,7 +92,7 @@ test('position corrigée d’après un profil : pas de coordonnées', () => {
       }
     });
   }
-  assert.strictEqual(retenues.length, 5, 'Vassivière ×4, Eurotunnel ×1');
+  assert.strictEqual(retenues.length, 7, 'Vassivière ×4, Eurotunnel ×1, Serre Chevalier (Villeneuve) ×2');
   // Toute autre note qui nomme un itinéraire transcrit est connue : Andorre,
   // fondée sur Wikipédia et Wikidata (voir donneesOuvertes.js).
   const autres = new Set();
