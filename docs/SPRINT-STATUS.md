@@ -7131,7 +7131,7 @@ relecture adverse avant fusion pour tout code.
 - [x] #347 (S) — CA : proposition à jour (site public, concurrents vérifiés),
   décisions nommées, rien de publié ni changé sur le site. `docs/MARKETING.md`.
 
-- [ ] Workflow « Tag et version » (demande de Cédric du 28/12). CA : après une
+- [x] Workflow « Tag et version » (#1055, #1056) (demande de Cédric du 28/12). CA : après une
   CI verte sur main, tag vX.Y.Z et version GitHub créés une seule fois, avec
   les 3 points ; version 2.1.0.
 
@@ -7142,3 +7142,11 @@ relecture adverse avant fusion pour tout code.
   `recits/` vérifiés présents sur main ou retirés volontairement (#941, #929) ;
   `claude/donnees-ouvertes-775` non fusionnée (remplacée par #956) ; version
   2.1.1. Branches supprimées après la fusion.
+
+## Routine curation du 28/12/2026 (cinq fois le quota)
+
+- [x] Reprises de curation 1953-1994 : points placés ou motivés (#987, #569,
+  #561, #860, #876, #870, #831), #756, #663, #1035, causes d'écart (#761).
+  CA : chaque point sans position a son motif ; étapes retouchées retracées,
+  remesurées à vélo sans repli voiture ; audit Mireille sans écart bloquant.
+
