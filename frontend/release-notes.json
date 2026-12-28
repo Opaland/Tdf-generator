@@ -5,7 +5,7 @@
     "title": "Noms en français, recherche et fiches corrigées",
     "resume": [
       "Noms et types d'étape en français ; « Passé chez moi ? » réunit un même lieu et trouve « alpe dhuez ».",
-      "La fiche d'étape montre le tracé transcrit quand il existe et dit quand un tracé est peu fiable.",
+      "Sans reconstitution propre, la fiche montre le tracé transcrit ; un tracé peu fiable est signalé.",
       "Chiffres corrigés : km par km, écarts affichés, arrivée 1994 à Hautacam (après la prochaine reprise du site)."
     ],
     "moteur": {
@@ -17,7 +17,7 @@
     "application": {
       "features": [
         "Noms et types d'étape en français.",
-        "Tracé transcrit sur la fiche d'étape.",
+        "Tracé transcrit sur la fiche quand elle n'a pas de reconstitution propre.",
         "Mention « tracé peu fiable » au-delà de 20 % d'écart."
       ],
       "bugs": [

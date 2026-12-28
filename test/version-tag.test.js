@@ -22,4 +22,7 @@ test('le workflow ne publie qu\'après une CI verte d\'un push sur main de ce d�
   assert.match(yml, /branches: \[main\]/);
   assert.match(yml, /contents: write/);
   assert.doesNotMatch(yml, /--force|git push -f/);
+  // Le commit tagué doit avoir sa propre CI verte, pas seulement le dernier.
+  assert.match(yml, /commits\/\$commit\/check-runs/);
+  assert.match(yml, /\[ "\$verte" = true \]/);
 });
