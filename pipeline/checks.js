@@ -184,6 +184,9 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
   if (stage.official_distance_km) {
     const target = stage.official_distance_km;
     const deltaPct = ((kmGen - target) / target) * 100;
+    // L'écart écrit part de la distance enregistrée (au dixième), comme le
+    // bandeau de la fiche : deux écarts différents sinon (#1051).
+    const deltaEcrit = ((Math.round(kmGen * 10) / 10 - target) / target) * 100;
     const ok = Math.abs(deltaPct) <= DIST_TOLERANCE_PCT;
     // Distance quasi nulle (< 10 % de l'officielle) : signal qualitativement
     // différent d'un simple écart de tracé. Cas typique — trouvaille en
@@ -212,7 +215,7 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       status: ok ? 'ok' : 'fail',
       detail: !nearZero
         ? `officielle ${frDec(target)} km / reconstitution ${fr1(kmGen)} km ` +
-          `(écart ${deltaPct >= 0 ? '+' : ''}${fr1(deltaPct)} %, tolérance ±${DIST_TOLERANCE_PCT} %)`
+          `(écart ${deltaEcrit >= 0 ? '+' : ''}${fr1(deltaEcrit)} %, tolérance ±${DIST_TOLERANCE_PCT} %)`
         : distinctCloseCities
         ? `reconstitution quasi nulle (${fr1(kmGen)} km pour ${frDec(target)} km officiels) — ` +
           `les points connus (${first.label}, ${last.label}) sont à ${fr1(straightM / 1000)} km l'un de l'autre ` +

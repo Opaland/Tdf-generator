@@ -253,6 +253,16 @@ function correctionsHtml(source) {
   return items.length ? `<p class="meta-line">Donnée officielle corrigée : ${items.join(' ; ')}</p>` : '';
 }
 
+/** Détail d'un contrôle. Celui de la distance, parfois écrit en base avec un
+ * point et un écart calculé avant arrondi, reprend l'écart du bandeau
+ * (issue #1051). */
+function detailControle(item, st) {
+  if (item.id !== 'distance' || typeof item.detail !== 'string') return item.detail;
+  const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
+  const detail = item.detail.replace(/(\d)\.(\d)/g, '$1,$2');
+  return delta == null ? detail : detail.replace(/\(écart [+-]?[\d,]+ %/, `(écart ${EF.formatDelta(delta)}`);
+}
+
 /** Récit publié à part : le site statique ne le demande que si la fiche
  * l'annonce (issue #1052, pas de 404 en console). */
 function recitADemander(full, statique) {
@@ -506,7 +516,7 @@ function renderFiche() {
     const li = document.createElement('li');
     li.className = item.status;
     li.innerHTML = `<span class="st">${item.status === 'ok' ? '✓' : item.status === 'warn' ? '⚠' : '✗'}</span>` +
-      `<b>${EF.esc(item.label)}</b> — ${EF.esc(item.detail)}`;
+      `<b>${EF.esc(item.label)}</b> — ${EF.esc(detailControle(item, st))}`;
     ul.appendChild(li);
   }
   if (checks.offline) {
@@ -1243,7 +1253,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.
