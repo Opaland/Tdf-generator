@@ -39,10 +39,12 @@ test('le commit tagué est celui qui pose le numéro, pas celui qui le retire', 
     git('commit', '-qm', v);
     return git('rev-parse', 'HEAD');
   };
+  poser('2.0.0'); // pose annulée ensuite
+  poser('1.9.0');
   const c200 = poser('2.0.0');
   poser('2.1.0');
-  // La commande même du workflow.
-  const ligne = yml.split('\n').find((l) => l.trim().startsWith('commit=$('));
-  const sorti = execFileSync('bash', ['-c', `set -euo pipefail; version=2.0.0; ${ligne.trim()}; echo "$commit"`], { cwd: dir, encoding: 'utf8' }).trim();
+  // Le bloc même du workflow.
+  const bloc = yml.split('# début-commit')[1].split('# fin-commit')[0].replace(/^[^\n]*\n[^\n]*\n/, '');
+  const sorti = execFileSync('bash', ['-c', `set -euo pipefail\nversion=2.0.0\n${bloc}\necho "$commit"`], { cwd: dir, encoding: 'utf8' }).trim();
   assert.strictEqual(sorti, c200);
 });
