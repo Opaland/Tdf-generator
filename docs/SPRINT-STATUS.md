@@ -7263,13 +7263,13 @@ Vérifié avant de déclarer : le calendrier en carte de chaleur existe déjà
 au survol seulement). Une étape importée n'a aucun point de passage ; seul
 `city_hint` garde la commune de départ (géocodée à l'import).
 
-- [ ] 2.3-A (#228) Calendrier des sorties lisible. Critères : on choisit les
+- [x] 2.3-A (#228) Calendrier des sorties lisible. Critères : on choisit les
   12 derniers mois ou une année ayant des sorties ; l'intensité est relative à
   la période affichée ; une phrase dit le nombre de jours avec sortie, la
   distance et la plus longue journée ; les jours sont listés en texte, sans
   survol ; à 375 px les cases gardent leur taille (le calendrier défile, pas la
   page) ; rien de nouveau dans les exports ni la démo ; aucune dépendance.
-- [ ] 2.3-B (#587) Communes de départ et d'arrivée d'une trace. Critères : dans
+- [x] 2.3-B (#587) Communes de départ et d'arrivée d'une trace. Critères : dans
   l'éditeur, pour une trace importée seulement, un bouton (rien sans clic) et
   la mention de ce qu'il envoie ; chaque proposition s'accepte séparément, rien
   n'est écrit sinon, le nom de l'étape n'est pas touché ; accepter garde le
@@ -7283,7 +7283,7 @@ au survol seulement). Une étape importée n'a aucun point de passage ; seul
 2.3-A et 2.3-B sont écrites : critères vérifiés par `test/extremitesTrace.test.js`,
 `test/tracesDashboard.test.js`, `test/editor.test.js` (vus rouges avant le code)
 et par Playwright avant/après en 1440 et 375 px (géocodeur simulé, hors ligne ;
-aucun appel réel à l'IGN ni à OpenStreetMap). Cases à cocher après la relecture
+aucun appel réel à l'IGN ni à OpenStreetMap). Cochées après la relecture
 adverse. Envois à l'import masqués aussi (`test/importZones.test.js`, vu rouge
 avant le code) ; une côte au sommet masqué s'appelle « Côte du km N ».
 

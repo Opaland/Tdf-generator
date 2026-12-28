@@ -10,7 +10,8 @@
     ],
     "moteur": {
       "bugs": [
-        "Import : les points en zone de confidentialité ne sont envoyés ni au géocodage ni à l'altimétrie."
+        "Import : les points en zone de confidentialité ne sont envoyés ni au géocodage ni à l'altimétrie.",
+        "Une trace importée n'est remplacée par un tracé calculé que sur confirmation."
       ]
     },
     "application": {
