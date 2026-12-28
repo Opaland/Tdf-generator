@@ -1,0 +1,322 @@
+{
+ "year": "1955",
+ "stage": "11",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2172,
+ "lectures": [
+  {
+   "total_km": 193,
+   "points": [
+    {
+     "label": "MARSEILLE",
+     "km": null,
+     "alt": 1,
+     "kind": "ville"
+    },
+    {
+     "label": "R.N. 8 - R.N. 113",
+     "km": 8,
+     "alt": 146,
+     "kind": "autre"
+    },
+    {
+     "label": "L'ASSASSIN",
+     "km": 14,
+     "alt": 289,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "C.D. 55",
+     "km": 29,
+     "alt": 4,
+     "kind": "autre"
+    },
+    {
+     "label": "LES GUIGUES",
+     "km": 41,
+     "alt": 47,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SÉNAS (R.N. 538 - R.N. 7)",
+     "km": 64,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "ORGON",
+     "km": 71,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "CAVAILLON",
+     "km": 76,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ISLE-SUR-SORGUE",
+     "km": 86,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "PERNES-LES-FONTAINES",
+     "km": 97,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉDOUIN",
+     "km": 116,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "MONT VENTOUX",
+     "km": 141,
+     "alt": 1820,
+     "kind": "col"
+    },
+    {
+     "label": "PRÉ-SAINT-MICHEL",
+     "km": 151,
+     "alt": 1171,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHAPELLE-D-PIZUD",
+     "km": 157,
+     "alt": 700,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MALEUCENE",
+     "km": 162,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "CARPENTRAS",
+     "km": 179,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTEUX",
+     "km": 184,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTET",
+     "km": null,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "AVIGNON",
+     "km": 193,
+     "alt": 11,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MARSEILLE : seul le 0 de l'échelle figure sous le nom, aucun kilomètre propre n'est imprimé, d'où km null.",
+    "C.D. 55 : le nom tombe entre les kilomètres imprimés 29 et 33. J'ai retenu 29, qui correspond au point bas à 4 m.",
+    "LES GUIGUES : le nom tombe entre les kilomètres imprimés 33 et 41. J'ai retenu 41, attribution incertaine.",
+    "Les kilomètres 18, 33, 46 et 52 sont imprimés sans nom correspondant certain. Le kilomètre 46 pourrait se rapporter à l'altitude isolée « 57 m. », qui n'a pas de nom.",
+    "Deux altitudes sont imprimées sans nom : « 57 m. » vers le km 46-52 et « 1.400 m. » au km 133 dans la montée du Ventoux. Elles ne figurent donc pas dans les points.",
+    "CARPENTRAS (premier passage) et LE PONTET : aucun kilomètre n'est imprimé sous ces noms.",
+    "SÉNAS : les mentions « R.N. 538 » et « R.N. 7 » sont imprimées sur la même verticale. Je les ai rattachées à ce point.",
+    "CHAPELLE-D-PIZUD et MALEUCENE : orthographe transcrite telle que lue (probablement Malaucène), lecture du premier nom incertaine.",
+    "MONT VENTOUX : l'altitude est imprimée « 1.820 m. » et transcrite telle quelle."
+   ]
+  },
+  {
+   "total_km": 193,
+   "points": [
+    {
+     "label": "Marseille",
+     "km": null,
+     "alt": 1,
+     "kind": "ville"
+    },
+    {
+     "label": "R.N. 8 - R.N. 113",
+     "km": 8,
+     "alt": 146,
+     "kind": "autre"
+    },
+    {
+     "label": "L'Assassin",
+     "km": 14,
+     "alt": 289,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "C.D. 55",
+     "km": 29,
+     "alt": 4,
+     "kind": "autre"
+    },
+    {
+     "label": "Les Guigues",
+     "km": 41,
+     "alt": 47,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Senas",
+     "km": 64,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "R.N. 538 - R.N. 7",
+     "km": 64,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Orgon",
+     "km": 71,
+     "alt": 92,
+     "kind": "ville"
+    },
+    {
+     "label": "Cavaillon",
+     "km": 76,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "L'Isle-sur-Sorgue",
+     "km": 86,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "Pernes-les-Fontaines",
+     "km": 97,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "Carpentras",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "Bedouin",
+     "km": 116,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "Mont Ventoux",
+     "km": 141,
+     "alt": 1820,
+     "kind": "col"
+    },
+    {
+     "label": "Pré-Saint-Michel",
+     "km": 151,
+     "alt": 1171,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Chapelle-d-Pizud",
+     "km": 157,
+     "alt": 700,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maleucène",
+     "km": 162,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "Carpentras",
+     "km": 179,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "Monteux",
+     "km": 184,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Pontet",
+     "km": null,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "Avignon",
+     "km": 193,
+     "alt": 11,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Marseille : aucun km imprimé dans la rangée des kilomètres ; seul le 0 de l'échelle figure sous le nom, donc km mis à null.",
+    "Les Guigues : le nom tombe entre les km imprimés 33 et 41 ; il est rattaché à 41, valeur la plus proche, ce qui laisse 33 sans nom.",
+    "R.N. 538 - R.N. 7 : imprimé dans la même colonne que Senas, sans altitude propre ; le km 64 de cette colonne lui est attribué.",
+    "Carpentras (1er passage) : aucun km imprimé dans sa colonne, entre 97 et 116.",
+    "Le Pontet : aucun km imprimé dans sa colonne ; le 193 final est attribué à Avignon.",
+    "Chapelle-d-Pizud : lecture incertaine du nom imprimé (petits caractères).",
+    "Maleucène : graphie imprimée conservée telle quelle (probable coquille pour Malaucène).",
+    "Bedouin : graphie imprimée conservée (pour Bédoin).",
+    "Altitudes imprimées sans nom, non listées comme points : 57 m (vers le km 46 ou 52) et 1.400 m (km 133, dans la montée du Ventoux).",
+    "Km imprimés sans nom associé : 18, 33 et 52 (ou 46, selon le rattachement des 57 m)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 19,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "SÉNAS (R.N. 538 - R.N. 7)",
+    "a": {
+     "label": "SÉNAS (R.N. 538 - R.N. 7)",
+     "km": 64,
+     "alt": 92,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Senas",
+    "b": {
+     "label": "Senas",
+     "km": 64,
+     "alt": 92,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "R.N. 538 - R.N. 7",
+    "b": {
+     "label": "R.N. 538 - R.N. 7",
+     "km": 64,
+     "alt": null,
+     "kind": "autre"
+    }
+   }
+  ]
+ }
+}

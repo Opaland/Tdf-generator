@@ -1,0 +1,661 @@
+{
+ "year": "1955",
+ "stage": "07",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3832,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ZURICH",
+     "km": 0,
+     "alt": 395,
+     "kind": "ville"
+    },
+    {
+     "label": "DIETIKON",
+     "km": 3,
+     "alt": 395,
+     "kind": "ville"
+    },
+    {
+     "label": "BREMGARTEN",
+     "km": 12,
+     "alt": 387,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLMERGEN",
+     "km": 19,
+     "alt": 437,
+     "kind": "ville"
+    },
+    {
+     "label": "FAHRWANGEN",
+     "km": 25,
+     "alt": 549,
+     "kind": "ville"
+    },
+    {
+     "label": "MOSEN",
+     "km": 31,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "BEROMUNSTER",
+     "km": 42,
+     "alt": 656,
+     "kind": "ville"
+    },
+    {
+     "label": "SURSEE",
+     "km": null,
+     "alt": 507,
+     "kind": "ville"
+    },
+    {
+     "label": "KOTTWILL",
+     "km": 56,
+     "alt": 531,
+     "kind": "ville"
+    },
+    {
+     "label": "WILLISAU",
+     "km": 62,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "GETTNAN",
+     "km": null,
+     "alt": 548,
+     "kind": "ville"
+    },
+    {
+     "label": "HUTTWILL",
+     "km": 77,
+     "alt": 644,
+     "kind": "ville"
+    },
+    {
+     "label": "HAUSERMOOS",
+     "km": 86,
+     "alt": 714,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SUMISWATD",
+     "km": 92,
+     "alt": 704,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMSEL",
+     "km": null,
+     "alt": 607,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RUEGSAUSCHACHEN",
+     "km": 102,
+     "alt": 574,
+     "kind": "ville"
+    },
+    {
+     "label": "BIGENTHAL",
+     "km": 112,
+     "alt": 670,
+     "kind": "ville"
+    },
+    {
+     "label": "WORB",
+     "km": 118,
+     "alt": 578,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNE (C.R.)",
+     "km": null,
+     "alt": 548,
+     "kind": "ville"
+    },
+    {
+     "label": "BUMPLIZ",
+     "km": 128,
+     "alt": 565,
+     "kind": "ville"
+    },
+    {
+     "label": "OBERWANGEN",
+     "km": null,
+     "alt": 570,
+     "kind": "ville"
+    },
+    {
+     "label": "FLAMATT",
+     "km": 138,
+     "alt": 547,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIAHILF",
+     "km": null,
+     "alt": 650,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FRIBOURG",
+     "km": 155,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "POSIEUX",
+     "km": 163,
+     "alt": 680,
+     "kind": "ville"
+    },
+    {
+     "label": "LEBRY",
+     "km": null,
+     "alt": 739,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VIUPPENS",
+     "km": 177,
+     "alt": 707,
+     "kind": "ville"
+    },
+    {
+     "label": "BULLE",
+     "km": null,
+     "alt": 766,
+     "kind": "ville"
+    },
+    {
+     "label": "SEMSALES",
+     "km": 196,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEL-St-DENIS",
+     "km": 202,
+     "alt": 812,
+     "kind": "ville"
+    },
+    {
+     "label": "VEVEY (C.R.)",
+     "km": 214,
+     "alt": 386,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTREUX",
+     "km": null,
+     "alt": 383,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE",
+     "km": 226,
+     "alt": 378,
+     "kind": "ville"
+    },
+    {
+     "label": "NOVILLE",
+     "km": null,
+     "alt": 381,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOUVERET",
+     "km": 238,
+     "alt": 390,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LOCUM (C.V.)",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉVIAN (C.V.)",
+     "km": 258,
+     "alt": 374,
+     "kind": "ville"
+    },
+    {
+     "label": "THONON les-BAINS",
+     "km": null,
+     "alt": 426,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les km : chaque kilomètre imprimé porte un petit chiffre en exposant (ex. 12⁵, 155⁶), probablement une décimale. Il est trop petit pour être lu de façon fiable, seule la partie entière est donnée.",
+    "Attribution des km : l'association entre les km imprimés sous l'axe et les noms se fait par proximité horizontale. Elle est incertaine notamment pour BIGENTHAL/WORB/BERNE et VILLENEUVE/NOVILLE.",
+    "Altitudes sans nom (non retenues comme points) : 555 m vers km 8, 666 m vers km 46, 615 m vers km 72 et 573 m après FLAMATT. Les km 8, 46 et 72 semblent se rapporter à ces points plutôt qu'à un nom.",
+    "SUMISWATD : transcrit tel qu'il semble imprimé, probablement pour SUMISWALD.",
+    "GETTNAN : transcrit tel qu'il semble imprimé, probablement pour GETTNAU.",
+    "LE LOCUM (C.V.) : aucune altitude imprimée.",
+    "total_km : aucune longueur totale imprimée. L'échelle s'arrête après 260 sans chiffre final.",
+    "THONON les-BAINS : pas de km imprimé à l'arrivée."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ZURICH",
+     "km": 0,
+     "alt": 395,
+     "kind": "ville"
+    },
+    {
+     "label": "DIETIKON",
+     "km": 3.8,
+     "alt": 395,
+     "kind": "ville"
+    },
+    {
+     "label": "BREMGARTEN",
+     "km": 12.5,
+     "alt": 387,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLMERGEN",
+     "km": 19.6,
+     "alt": 437,
+     "kind": "ville"
+    },
+    {
+     "label": "FAHRWANGEN",
+     "km": 25.8,
+     "alt": 549,
+     "kind": "ville"
+    },
+    {
+     "label": "MOSEN",
+     "km": 31.6,
+     "alt": 462,
+     "kind": "ville"
+    },
+    {
+     "label": "BEROMUNSTER",
+     "km": 42.8,
+     "alt": 656,
+     "kind": "ville"
+    },
+    {
+     "label": "SURSEE",
+     "km": null,
+     "alt": 507,
+     "kind": "ville"
+    },
+    {
+     "label": "KOTTWILL",
+     "km": 56.6,
+     "alt": 531,
+     "kind": "ville"
+    },
+    {
+     "label": "WILLISAU",
+     "km": 62.6,
+     "alt": 560,
+     "kind": "ville"
+    },
+    {
+     "label": "GETTNAU",
+     "km": null,
+     "alt": 548,
+     "kind": "ville"
+    },
+    {
+     "label": "HUTTWILL",
+     "km": 77.6,
+     "alt": 644,
+     "kind": "ville"
+    },
+    {
+     "label": "HAUSERMOOS",
+     "km": 86.8,
+     "alt": 714,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SUMISWALD",
+     "km": 92.8,
+     "alt": 704,
+     "kind": "ville"
+    },
+    {
+     "label": "RAMSEL",
+     "km": null,
+     "alt": 607,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RUEGSAUSCHACHEN",
+     "km": 102.6,
+     "alt": 574,
+     "kind": "ville"
+    },
+    {
+     "label": "BIGENTHAL",
+     "km": 112.5,
+     "alt": 670,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "WORB",
+     "km": 118.6,
+     "alt": 578,
+     "kind": "ville"
+    },
+    {
+     "label": "BERNE (C.R.)",
+     "km": null,
+     "alt": 548,
+     "kind": "ville"
+    },
+    {
+     "label": "BUMPLIZ",
+     "km": 128.6,
+     "alt": 565,
+     "kind": "ville"
+    },
+    {
+     "label": "OBERWANGEN",
+     "km": null,
+     "alt": 570,
+     "kind": "ville"
+    },
+    {
+     "label": "FLAMATT",
+     "km": 138.6,
+     "alt": 547,
+     "kind": "ville"
+    },
+    {
+     "label": "MARIAHILF",
+     "km": null,
+     "alt": 650,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FRIBOURG",
+     "km": 155.6,
+     "alt": 640,
+     "kind": "ville"
+    },
+    {
+     "label": "POSIEUX",
+     "km": 163.6,
+     "alt": 680,
+     "kind": "ville"
+    },
+    {
+     "label": "LEBRY",
+     "km": 177.5,
+     "alt": 739,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VIUPPENS",
+     "km": null,
+     "alt": 707,
+     "kind": "ville"
+    },
+    {
+     "label": "BULLE",
+     "km": null,
+     "alt": 766,
+     "kind": "ville"
+    },
+    {
+     "label": "SEMSALES",
+     "km": 196.5,
+     "alt": 857,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEL St-DENIS",
+     "km": 202.6,
+     "alt": 812,
+     "kind": "ville"
+    },
+    {
+     "label": "VEVEY (C.R.)",
+     "km": 214.6,
+     "alt": 386,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTREUX",
+     "km": null,
+     "alt": 383,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE",
+     "km": 226.5,
+     "alt": 378,
+     "kind": "ville"
+    },
+    {
+     "label": "NOVILLE",
+     "km": null,
+     "alt": 381,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOUVERET",
+     "km": 238.6,
+     "alt": 390,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LOCUM (C.V.)",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉVIAN (C.V.)",
+     "km": 258.5,
+     "alt": 374,
+     "kind": "ville"
+    },
+    {
+     "label": "THONON les-BAINS",
+     "km": null,
+     "alt": 426,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les km : les petits chiffres en exposant ont été lus comme des décimales (ex. 3⁸ = 3,8). Ils pourraient aussi être des abréviations de « km ». La valeur décimale reste donc incertaine.",
+    "BEROMUNSTER : l'exposant est lu 8, mais il pourrait s'agir d'un 6 (42,8 ou 42,6).",
+    "FRIBOURG : le km 155,6 est imprimé entre MARIAHILF et FRIBOURG. Il est rattaché à Fribourg.",
+    "LEBRY : le km 177,5 est imprimé entre LEBRY et VIUPPENS. Il est rattaché à Lebry.",
+    "LE BOUVERET : le km 238,6 est imprimé près de la frontière, entre LE BOUVERET et LE LOCUM. Il est rattaché au Bouveret.",
+    "MONTREUX : l'altitude est lue 383, mais il pourrait s'agir de 389.",
+    "SUMISWALD : le nom semble imprimé « SUMISWATD » (L mal formé).",
+    "LE LOCUM (C.V.) : aucune altitude n'est imprimée.",
+    "Altitudes imprimées sans nom, non listées comme points : 555 m (km 8,8), 666 m (km 46,4), 615 m (km 72,8) et 573 m (après Flamatt).",
+    "total_km : aucune distance totale n'est imprimée sous Thonon-les-Bains."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 36,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "GETTNAN",
+    "a": {
+     "label": "GETTNAN",
+     "km": null,
+     "alt": 548,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "SUMISWATD",
+    "a": {
+     "label": "SUMISWATD",
+     "km": 92,
+     "alt": 704,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "GETTNAU",
+    "b": {
+     "label": "GETTNAU",
+     "km": null,
+     "alt": 548,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "SUMISWALD",
+    "b": {
+     "label": "SUMISWALD",
+     "km": 92.8,
+     "alt": 704,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "DIETIKON",
+    "a": 3,
+    "b": 3.8
+   },
+   {
+    "type": "km",
+    "label": "VILLMERGEN",
+    "a": 19,
+    "b": 19.6
+   },
+   {
+    "type": "km",
+    "label": "FAHRWANGEN",
+    "a": 25,
+    "b": 25.8
+   },
+   {
+    "type": "km",
+    "label": "MOSEN",
+    "a": 31,
+    "b": 31.6
+   },
+   {
+    "type": "km",
+    "label": "BEROMUNSTER",
+    "a": 42,
+    "b": 42.8
+   },
+   {
+    "type": "km",
+    "label": "KOTTWILL",
+    "a": 56,
+    "b": 56.6
+   },
+   {
+    "type": "km",
+    "label": "WILLISAU",
+    "a": 62,
+    "b": 62.6
+   },
+   {
+    "type": "km",
+    "label": "HUTTWILL",
+    "a": 77,
+    "b": 77.6
+   },
+   {
+    "type": "km",
+    "label": "HAUSERMOOS",
+    "a": 86,
+    "b": 86.8
+   },
+   {
+    "type": "km",
+    "label": "RUEGSAUSCHACHEN",
+    "a": 102,
+    "b": 102.6
+   },
+   {
+    "type": "km",
+    "label": "WORB",
+    "a": 118,
+    "b": 118.6
+   },
+   {
+    "type": "km",
+    "label": "BUMPLIZ",
+    "a": 128,
+    "b": 128.6
+   },
+   {
+    "type": "km",
+    "label": "FLAMATT",
+    "a": 138,
+    "b": 138.6
+   },
+   {
+    "type": "km",
+    "label": "FRIBOURG",
+    "a": 155,
+    "b": 155.6
+   },
+   {
+    "type": "km",
+    "label": "POSIEUX",
+    "a": 163,
+    "b": 163.6
+   },
+   {
+    "type": "km",
+    "label": "LEBRY",
+    "a": null,
+    "b": 177.5
+   },
+   {
+    "type": "km",
+    "label": "VIUPPENS",
+    "a": 177,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CHÂTEL-St-DENIS",
+    "a": 202,
+    "b": 202.6
+   },
+   {
+    "type": "km",
+    "label": "VEVEY (C.R.)",
+    "a": 214,
+    "b": 214.6
+   },
+   {
+    "type": "km",
+    "label": "LE BOUVERET",
+    "a": 238,
+    "b": 238.6
+   }
+  ]
+ }
+}

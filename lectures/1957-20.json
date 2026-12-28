@@ -1,0 +1,228 @@
+{
+ "year": "1957",
+ "stage": "20",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.277,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BORDEAUX",
+     "km": 0,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "POMPIGNAC",
+     "km": 8,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "SALLEBŒUF",
+     "km": 12,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUPIED",
+     "km": null,
+     "alt": 60,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NÉRIGEAN",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "GÉNISSAC",
+     "km": 25,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULON",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BRANNE",
+     "km": 33,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINTE-TERRE",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTILLON-la-BATAILLE",
+     "km": 47,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉTIENNE-de-LISSE",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "St-LAURENT",
+     "km": 56,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ÉMILION",
+     "km": null,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "CATUSSEAU-POMEROL",
+     "km": null,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIBOURNE",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BORDEAUX : aucun km n'est imprimé en italique sous le nom ; la valeur 0 correspond au point de départ, aligné sur le 0 de l'échelle.",
+    "Entre BRANNE et SAINTE-TERRE, une altitude « 60 m. » est imprimée seule, sans nom, et semble correspondre au km 36 (sommet du profil). Ce point n'est pas listé car aucun nom n'est imprimé, et le km 36 n'est donc rattaché à aucun nom.",
+    "Les km imprimés en italique (8, 12, 25, 33, 47, 56) sont rattachés aux noms par proximité horizontale, car les colonnes de noms sont légèrement décalées par rapport aux graduations.",
+    "GÉNISSAC / MOULON : le km 25 se situe entre les deux colonnes et pourrait correspondre à MOULON plutôt qu'à GÉNISSAC.",
+    "ÉTIENNE-de-LISSE : le nom est imprimé sans le préfixe « St- » (probablement Saint-Étienne-de-Lisse) et est transcrit tel quel.",
+    "total_km : aucune distance totale n'est imprimée ; l'échelle s'arrête vers 66 km, mais cette valeur n'est pas déduite."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Bordeaux",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "Pompignac",
+     "km": 8,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "Sallebœuf",
+     "km": 12,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "Beaupied",
+     "km": null,
+     "alt": 60,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Nérigean",
+     "km": null,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "Génissac",
+     "km": 25,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Moulon",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "Branne",
+     "km": 33,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "Sainte-Terre",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "Castillon-la-Bataille",
+     "km": 47,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "Étienne-de-Lisse",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Laurent",
+     "km": 56,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Émilion",
+     "km": null,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "Catusseau-Pomerol",
+     "km": null,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Libourne",
+     "km": null,
+     "alt": 28,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Rangée des km : seuls 8, 12, 25, 33, 36, 47 et 56 sont imprimés pour 15 noms. Leur rattachement aux noms est déduit de l'alignement approximatif des colonnes, qui sont décalées vers la gauche par rapport aux repères.",
+    "Castillon-la-Bataille : le rattachement au km 47 est incertain, car la colonne est assez éloignée du repère.",
+    "Branne : le km 33 est retenu, mais le repère 33 est proche du km 36.",
+    "Une altitude de 60 m est imprimée seule, sans nom, entre Branne et Sainte-Terre, près du km 36. Elle correspond probablement à un sommet non nommé et n'a pas été ajoutée comme point.",
+    "Bordeaux : l'altitude 50 m est imprimée dans une colonne séparée à droite du nom. Le km 0 n'est indiqué que sur l'échelle, donc il est laissé à null.",
+    "Génissac : le « 8 m. » est légèrement décalé par rapport au nom, ce qui rend le rattachement probable mais pas certain.",
+    "Étienne-de-Lisse : le nom est imprimé sans « St » (« ETIENNE-de-LISSE ») et a été transcrit tel quel.",
+    "Catusseau-Pomerol : il est imprimé comme un seul libellé coupé par un trait d'union. Il pourrait s'agir de deux lieux distincts.",
+    "Total : aucune longueur totale n'est imprimée. L'échelle s'arrête vers 66 km, mais cette valeur n'a pas été reprise."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 15,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "BORDEAUX",
+    "a": 0,
+    "b": null
+   }
+  ]
+ }
+}

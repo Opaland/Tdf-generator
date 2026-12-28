@@ -1,0 +1,547 @@
+{
+ "year": "1954",
+ "stage": "3",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3646,
+ "lectures": [
+  {
+   "total_km": 219,
+   "points": [
+    {
+     "label": "LILLE",
+     "km": 0,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "L'AMITEUSE",
+     "km": 4,
+     "alt": 43,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SECLIN",
+     "km": 8,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPHIN",
+     "km": 13,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "CARVIN",
+     "km": 15,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "LENS",
+     "km": 28,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÉVIN",
+     "km": 32,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUCHEZ",
+     "km": 36,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TARGETTE",
+     "km": 40,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARRAS",
+     "km": 47,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ-LES-LOGES",
+     "km": 57,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARBRET",
+     "km": 65,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "POMMERA",
+     "km": 76,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "DOULLENS",
+     "km": 82,
+     "alt": 63,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNEUX",
+     "km": 85,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDAS",
+     "km": null,
+     "alt": 148,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTRELET",
+     "km": 93,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "CANAPLES",
+     "km": 96,
+     "alt": 57,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNACOURT",
+     "km": 104,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "PICQUIGNY",
+     "km": null,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUES",
+     "km": 117,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "RIENCOURT",
+     "km": 122,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "MOLLIENS-VIDAME",
+     "km": 127,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "HALLIVILLERS",
+     "km": 133,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "HORNOY",
+     "km": 137,
+     "alt": 166,
+     "kind": "ville"
+    },
+    {
+     "label": "ORIVAL",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MORVILLERS",
+     "km": 146,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "AUMALE",
+     "km": 152,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "HAUDRICOURT",
+     "km": 157,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUFRESNE",
+     "km": null,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "CONTEVILLE",
+     "km": 164,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "GAILLEFONTAINE",
+     "km": 169,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "FORGES-LES-EAUX",
+     "km": 177,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOSC-BORDEL",
+     "km": 188,
+     "alt": 229,
+     "kind": "ville"
+    },
+    {
+     "label": "BUCHY",
+     "km": 192,
+     "alt": 192,
+     "kind": "ville"
+    },
+    {
+     "label": "QUINCAMPOIX",
+     "km": 208,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "BOIS-GUILLAUME",
+     "km": 214,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": 219,
+     "alt": 45,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LILLE : km 0 lu sur le début de l'échelle et non sous le nom ; altitude « 31 m. » probable mais peu nette.",
+    "SECLIN : altitude lue « 30 m. », mais pourrait être « 20 m. ».",
+    "CARVIN : km lu « 15 », mais la séquence est peu lisible (13/15/16) ; altitude « 34 m. » incertaine (une mention « 30 m. » est voisine).",
+    "Plusieurs altitudes sont imprimées sans nom associé (« 23 m. », « 40 m. », « 123 m. », « 60 m. », « 159 m. », « 141 m. », « 75 m. », « 115 m. », « 225 m. », « 133 m. », « 123 m. », « 180 m. »). Elles sont omises car ce ne sont pas des noms ; leur rattachement aux villes voisines est parfois ambigu.",
+    "LA TARGETTE : altitude lue « 100 m. » ; le « 123 m. » voisin pourrait aussi lui correspondre.",
+    "L'ARBRET : altitude « 180 m. » incertaine ; un « 150 m. » est voisin.",
+    "DOULLENS / BAGNEUX : attribution entre « 141 m. », « 63 m. » et « 123 m. » incertaine.",
+    "CANDAS : aucun km clairement imprimé sous le nom ; les km 93 et 96 ont été attribués à MONTRELET et CANAPLES, avec un doute sur ce décalage.",
+    "MONTRELET : altitude « 80 m. » peu lisible.",
+    "PICQUIGNY : aucun km imprimé lisible sous le nom.",
+    "MOLLIENS-VIDAME : altitude « 49 m. » douteuse ; le « 115 m. » voisin pourrait lui correspondre.",
+    "ORIVAL : altitude illisible ou absente.",
+    "HAUDRICOURT : altitude illisible ; km 157 attribué par position, il pourrait revenir à BEAUFRESNE.",
+    "BEAUFRESNE : km non identifié.",
+    "GAILLEFONTAINE : altitude « 180 m. » peu nette.",
+    "FORGES-LES-EAUX : altitude illisible (« 1?3 m. », peut-être 183).",
+    "BOSC-BORDEL : altitude « 229 m. » probable ; un « 123 m. » est voisin."
+   ]
+  },
+  {
+   "total_km": 219,
+   "points": [
+    {
+     "label": "LILLE",
+     "km": 0,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "L'AMITEUSE",
+     "km": 4,
+     "alt": 43,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SECLIN",
+     "km": 8,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMPHIN",
+     "km": 13,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "CARVIN",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "LENS",
+     "km": 28,
+     "alt": 38,
+     "kind": "ville"
+    },
+    {
+     "label": "LIÉVIN",
+     "km": 32,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUCHEZ",
+     "km": 36,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TARGETTE",
+     "km": 41,
+     "alt": 100,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARRAS",
+     "km": 47,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUMETZ-LES-LOGES",
+     "km": 57,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARBRET",
+     "km": 65,
+     "alt": 180,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "POMMERA",
+     "km": 76,
+     "alt": 160,
+     "kind": "ville"
+    },
+    {
+     "label": "DOULLENS",
+     "km": 82,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNEUX",
+     "km": 85,
+     "alt": 122,
+     "kind": "ville"
+    },
+    {
+     "label": "CANDAS",
+     "km": null,
+     "alt": 148,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTRELET",
+     "km": 93,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CANAPLES",
+     "km": 96,
+     "alt": 57,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNACOURT",
+     "km": 104,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "PICQUIGNY",
+     "km": null,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUES",
+     "km": 117,
+     "alt": 27,
+     "kind": "ville"
+    },
+    {
+     "label": "RIENCOURT",
+     "km": 122,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "MOLLIENS-VIDAME",
+     "km": 127,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "HALLIVILLERS",
+     "km": 133,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "HORNOY",
+     "km": 137,
+     "alt": 164,
+     "kind": "ville"
+    },
+    {
+     "label": "ORIVAL",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MORVILLERS",
+     "km": 146,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "AUMALE",
+     "km": 152,
+     "alt": 131,
+     "kind": "ville"
+    },
+    {
+     "label": "HAUDRICOURT",
+     "km": 157,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUFRESNE",
+     "km": null,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "CONTEVILLE",
+     "km": 164,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "GAILLEFONTAINE",
+     "km": 169,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "FORGES-LES-EAUX",
+     "km": 177,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOSC-BORDEL",
+     "km": 188,
+     "alt": 229,
+     "kind": "ville"
+    },
+    {
+     "label": "BUCHY",
+     "km": 192,
+     "alt": 192,
+     "kind": "ville"
+    },
+    {
+     "label": "QUINCAMPOIX",
+     "km": 208,
+     "alt": 168,
+     "kind": "ville"
+    },
+    {
+     "label": "BOIS-GUILLAUME",
+     "km": 214,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": 219,
+     "alt": 45,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LILLE : altitude 31 m imprimée à l'extrême gauche sans nom accolé, rattachement probable mais incertain",
+    "CARVIN : km imprimé peu lisible (15 ou 16)",
+    "LIÉVIN : altitudes voisines serrées (48 m / 90 m), rattachement impossible",
+    "DOULLENS : altitudes voisines (141 m / 63 m), rattachement incertain",
+    "MONTRELET : altitude illisible (80 m ?)",
+    "MOLLIENS-VIDAME : altitudes voisines (49 m / 115 m), rattachement incertain",
+    "ORIVAL : aucune altitude lisible dans la colonne",
+    "HAUDRICOURT : altitude illisible (150 m ?)",
+    "FORGES-LES-EAUX : altitudes voisines (161 m / 183 m / 133 m), rattachement incertain",
+    "CANDAS, PICQUIGNY, BEAUFRESNE : aucun km imprimé sous le nom",
+    "Altitudes sans nom non reprises : 25, 23, 40, 123, 70, 150, 15, 225, 123, 180, 160, 180 m"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 38,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "CARVIN",
+    "a": 15,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LIÉVIN",
+    "a": 48,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LA TARGETTE",
+    "a": 40,
+    "b": 41
+   },
+   {
+    "type": "altitude",
+    "label": "DOULLENS",
+    "a": 63,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MONTRELET",
+    "a": 80,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "MOLLIENS-VIDAME",
+    "a": 49,
+    "b": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,363 @@
+{
+ "year": "1951",
+ "stage": "11",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1719,
+ "lectures": [
+  {
+   "total_km": 177,
+   "points": [
+    {
+     "label": "BRIVE",
+     "km": 0,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "NOAILLES",
+     "km": 6,
+     "alt": 292,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BATUT",
+     "km": 19,
+     "alt": 304,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA CROIX BLANCHE",
+     "km": null,
+     "alt": 252,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SOUILLAC",
+     "km": 36,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "LANZAC",
+     "km": null,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "PAYRAC",
+     "km": null,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "GOUNT",
+     "km": null,
+     "alt": 343,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE VIGAN",
+     "km": null,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "GOURDON",
+     "km": 63,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-CARRAL",
+     "km": 72,
+     "alt": 132,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SALVIAC",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZALS",
+     "km": 84,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTCLÉRA",
+     "km": 87.5,
+     "alt": 269,
+     "kind": "ville"
+    },
+    {
+     "label": "FRAISSINET LE GÉLAT",
+     "km": null,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "POMARÈDE",
+     "km": 96,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "PUY L'ÉVÊQUE",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "FUMEL",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "LIBOS",
+     "km": null,
+     "alt": 68,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-SYLVESTRE",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "COURBIAC",
+     "km": 142.5,
+     "alt": 68,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VILLENEUVE SUR LOT",
+     "km": 146.5,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "CAOULET",
+     "km": null,
+     "alt": 155,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AGEN",
+     "km": 177,
+     "alt": 48,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BRIVE : aucun km en italique n'est imprimé sous le nom ; le 0 retenu est l'origine de la graduation (départ), pas une valeur de la ligne des km de passage.",
+    "SOUILLAC / LANZAC : un seul km imprimé (36) se trouve entre les deux noms ; attribué à Souillac, mais il pourrait correspondre à Lanzac.",
+    "ST-SYLVESTRE / COURBIAC / VILLENEUVE SUR LOT : seulement deux km imprimés (142,5 et 146,5) pour trois noms rapprochés ; l'attribution à Courbiac et Villeneuve sur Lot est incertaine.",
+    "Les km 44, 115 et 157,5 sont imprimés sous des sommets sans nom (270 m, 117 m, 205 m). Ils ne sont donc rattachés à aucun point nommé. Les altitudes sans nom 219 m, 268 m et 40 m sont également omises."
+   ]
+  },
+  {
+   "total_km": 177,
+   "points": [
+    {
+     "label": "Brive",
+     "km": 0,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "Noailles",
+     "km": 6,
+     "alt": 292,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Batut",
+     "km": 19,
+     "alt": 304,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "La Croix Blanche",
+     "km": null,
+     "alt": 252,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Souillac",
+     "km": 36,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "Lanzac",
+     "km": null,
+     "alt": 96,
+     "kind": "ville"
+    },
+    {
+     "label": "Payrac",
+     "km": null,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "Gount",
+     "km": null,
+     "alt": 343,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Le Vigan",
+     "km": null,
+     "alt": 245,
+     "kind": "ville"
+    },
+    {
+     "label": "Gourdon",
+     "km": 63,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-Carral",
+     "km": 72,
+     "alt": 132,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Salviac",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "Cazals",
+     "km": 84,
+     "alt": 159,
+     "kind": "ville"
+    },
+    {
+     "label": "Montcléra",
+     "km": 87,
+     "alt": 269,
+     "kind": "ville"
+    },
+    {
+     "label": "Fraissinet le Gélat",
+     "km": null,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "Pomarède",
+     "km": 96,
+     "alt": 205,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Puy l'Évêque",
+     "km": null,
+     "alt": 86,
+     "kind": "ville"
+    },
+    {
+     "label": "Fumel",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "Libos",
+     "km": null,
+     "alt": 68,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Sylvestre",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "Courbiac",
+     "km": 142,
+     "alt": 68,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Villeneuve sur Lot",
+     "km": 146,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "Caoulet",
+     "km": null,
+     "alt": 155,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Agen",
+     "km": 177,
+     "alt": 48,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Brive : aucun km n'est imprimé dans la rangée en italique. Le 0 retenu est celui de l'origine de l'échelle, c'est-à-dire le départ de l'étape.",
+    "Souillac / Lanzac : le « 36 k » est imprimé entre les deux noms. Son rattachement à Souillac est incertain ; il pourrait appartenir à Lanzac.",
+    "St-Sylvestre / Courbiac : le « 142 k » est imprimé entre les deux noms. Son rattachement à Courbiac est incertain ; il pourrait appartenir à St-Sylvestre.",
+    "Gount : nom transcrit tel qu'imprimé, lecture incertaine (« Gourt » possible).",
+    "Six altitudes sont imprimées sans nom et n'ont pas été intégrées à la liste : 219 m (vers km 17), 268 m (vers km 22), 270 m (km 44 imprimé), 117 m (km 115 imprimé), 60 m (vers km 135) et 205 m (km 157 imprimé)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": []
+ },
+ "confrontation": [
+  {
+   "trouves": 22,
+   "manques": [
+    "Gouny",
+    "Frayssinet-le-Gélat"
+   ],
+   "enTrop": [
+    "GOUNT",
+    "FRAISSINET LE GÉLAT"
+   ],
+   "kmDiff": [
+    {
+     "label": "Lanzac",
+     "cure": 36,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 22,
+   "manques": [
+    "Gouny",
+    "Frayssinet-le-Gélat"
+   ],
+   "enTrop": [
+    "Gount",
+    "Fraissinet le Gélat"
+   ],
+   "kmDiff": [
+    {
+     "label": "Lanzac",
+     "cure": 36,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

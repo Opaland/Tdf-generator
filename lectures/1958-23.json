@@ -1,0 +1,356 @@
+{
+ "year": "1958",
+ "stage": "23",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2137,
+ "lectures": [
+  {
+   "total_km": 71,
+   "points": [
+    {
+     "label": "BESANÇON",
+     "km": 0,
+     "alt": 294,
+     "kind": "ville"
+    },
+    {
+     "label": "FRANOIS",
+     "km": 6,
+     "alt": 257,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS-BUZON",
+     "km": null,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "CORCONDRAY",
+     "km": 12,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "LANTENNE",
+     "km": null,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "JALLERANGE",
+     "km": null,
+     "alt": 204,
+     "kind": "ville"
+    },
+    {
+     "label": "THERVAY",
+     "km": null,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 459 - D. 112",
+     "km": null,
+     "alt": 215,
+     "kind": "autre"
+    },
+    {
+     "label": "CLÉRY",
+     "km": null,
+     "alt": 194,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTAILLER",
+     "km": 42.5,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉTEVAUX",
+     "km": null,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "BINGES",
+     "km": 55,
+     "alt": 211,
+     "kind": "ville"
+    },
+    {
+     "label": "ARC-SUR-TILLE",
+     "km": null,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "VAROIS",
+     "km": 66,
+     "alt": 218,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-APPOLINAIRE",
+     "km": null,
+     "alt": 249,
+     "kind": "ville"
+    },
+    {
+     "label": "DIJON",
+     "km": 71,
+     "alt": 259,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitudes de BESANÇON à JALLERANGE : les colonnes 'xxx m.' semblent décalées d'un cran par rapport aux noms. J'ai associé dans l'ordre les 16 altitudes aux 16 noms (294 → Besançon … 204 → Jallerange), ce que confirment le tracé du profil et la position de '259 m.' à droite de DIJON. L'association colonne par colonne donnerait un résultat différent.",
+    "Km 35.5 : ce kilomètre est imprimé entre JALLERANGE/THERVAY, mais sous aucun nom précis. Il correspond plutôt à la limite Jura / Côte-d'Or, ou peut-être à CLÉRY. Je ne l'ai attribué à aucun point.",
+    "Km 6 et 12 : je les ai attribués à FRANOIS et CORCONDRAY selon leur position. L'attribution à VILLERS-BUZON et LANTENNE n'est pas exclue.",
+    "Km 0 de BESANÇON : c'est l'origine de l'échelle imprimée, et non un chiffre distinct sous le nom."
+   ]
+  },
+  {
+   "total_km": 71,
+   "points": [
+    {
+     "label": "Besançon",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Franois",
+     "km": null,
+     "alt": 294,
+     "kind": "ville"
+    },
+    {
+     "label": "Villers-Buzon",
+     "km": 6,
+     "alt": 257,
+     "kind": "ville"
+    },
+    {
+     "label": "Corcondray",
+     "km": null,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "Lantenne",
+     "km": 12,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "Jallerange",
+     "km": null,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "Thervay",
+     "km": null,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N. 459 - D. 112",
+     "km": null,
+     "alt": 215,
+     "kind": "autre"
+    },
+    {
+     "label": "Clery",
+     "km": null,
+     "alt": 194,
+     "kind": "ville"
+    },
+    {
+     "label": "Pontailler",
+     "km": 42.5,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "Etevaux",
+     "km": null,
+     "alt": 201,
+     "kind": "ville"
+    },
+    {
+     "label": "Binges",
+     "km": 55,
+     "alt": 211,
+     "kind": "ville"
+    },
+    {
+     "label": "Arc-sur-Tille",
+     "km": null,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "Varois",
+     "km": null,
+     "alt": 218,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Appolinaire",
+     "km": 66,
+     "alt": 249,
+     "kind": "ville"
+    },
+    {
+     "label": "Dijon",
+     "km": 71,
+     "alt": 259,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Besançon : aucune altitude imprimée à côté du nom. Le km 0 est celui du départ, en tête de la rangée des chiffres.",
+    "Franois : la valeur « 294 m. » est imprimée sur la même ligne que le nom, mais elle pourrait correspondre à l'altitude du départ (Besançon). Je la rattache à Franois comme imprimé.",
+    "« 204 m. » : altitude imprimée entre Jallerange et Thervay sans aucun nom associé. Elle n'est pas listée comme point.",
+    "Thervay / Clery : le chiffre « 35.5 » est imprimé sous la zone de Thervay, mais sa valeur correspond plutôt à la position de Clery. Le rattachement est incertain, donc km = null pour les deux.",
+    "Saint-Appolinaire (66) et Dijon (71) : ces chiffres sont imprimés légèrement décalés à gauche de leur nom. Le rattachement est probable mais pas certain (66 pourrait aussi viser Varois).",
+    "Dijon / total_km : 71 est le dernier kilomètre imprimé. Il est repris comme longueur totale, faute de mention explicite d'un total."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 16,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "BESANÇON",
+    "a": 294,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "FRANOIS",
+    "a": 6,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "FRANOIS",
+    "a": 257,
+    "b": 294
+   },
+   {
+    "type": "km",
+    "label": "VILLERS-BUZON",
+    "a": null,
+    "b": 6
+   },
+   {
+    "type": "altitude",
+    "label": "VILLERS-BUZON",
+    "a": 226,
+    "b": 257
+   },
+   {
+    "type": "km",
+    "label": "CORCONDRAY",
+    "a": 12,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LANTENNE",
+    "a": null,
+    "b": 12
+   },
+   {
+    "type": "altitude",
+    "label": "JALLERANGE",
+    "a": 204,
+    "b": 228
+   },
+   {
+    "type": "km",
+    "label": "VAROIS",
+    "a": 66,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "SAINT-APPOLINAIRE",
+    "a": null,
+    "b": 66
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 15,
+   "manques": [
+    "Saint-Apollinaire"
+   ],
+   "enTrop": [
+    "SAINT-APPOLINAIRE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Villers-Buzon",
+     "cure": 6,
+     "lu": null
+    },
+    {
+     "label": "Lantenne",
+     "cure": 12,
+     "lu": null
+    },
+    {
+     "label": "Thervay",
+     "cure": 25.5,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Franois",
+     "cure": 294,
+     "lu": 257
+    },
+    {
+     "label": "Villers-Buzon",
+     "cure": 257,
+     "lu": 226
+    },
+    {
+     "label": "Jallerange",
+     "cure": 228,
+     "lu": 204
+    }
+   ]
+  },
+  {
+   "trouves": 15,
+   "manques": [
+    "Saint-Apollinaire"
+   ],
+   "enTrop": [
+    "Saint-Appolinaire"
+   ],
+   "kmDiff": [
+    {
+     "label": "Thervay",
+     "cure": 25.5,
+     "lu": null
+    },
+    {
+     "label": "Varois",
+     "cure": 66,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

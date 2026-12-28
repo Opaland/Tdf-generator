@@ -1,0 +1,409 @@
+{
+ "year": "1954",
+ "stage": "7",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1911,
+ "lectures": [
+  {
+   "total_km": 211,
+   "points": [
+    {
+     "label": "BREST",
+     "km": null,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "LOPERHET",
+     "km": 12,
+     "alt": 133,
+     "kind": "ville"
+    },
+    {
+     "label": "DAOULAS",
+     "km": 17,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "L'HÔPITAL-CAMFROULT",
+     "km": 22,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FAOU",
+     "km": null,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMERCH",
+     "km": 34,
+     "alt": 169,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-BUIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORT-LAUNAY",
+     "km": 46,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAULIN",
+     "km": 49,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMPER",
+     "km": 77,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "CARF N. 783 D. 44",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CONCARNEAU",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉGUNC",
+     "km": 106,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AVEN",
+     "km": 115,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RIEC",
+     "km": 117,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYE",
+     "km": 127,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMPERLÉ",
+     "km": 132,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "N. 165-5 CHEMINS",
+     "km": 142,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LORIENT",
+     "km": 152,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "HENNEBONT",
+     "km": 162,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "BRANDÉRION",
+     "km": 169,
+     "alt": 47,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDÉVANT",
+     "km": 176,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "AURAY",
+     "km": null,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "VANNES (VÉLODROME)",
+     "km": 211,
+     "alt": 22,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BREST : seul le 0 de l'échelle figure sous le nom, aucun km propre n'est imprimé, d'où null.",
+    "L'HÔPITAL-CAMFROULT : transcrit tel qu'imprimé (le nom correct est L'Hôpital-Camfrout).",
+    "LE FAOU : plusieurs cotes voisines (59 m., 10 m., 89 m.), l'attribution de 59 m. est incertaine.",
+    "CHÂTEAULIN : l'altitude est peu lisible, 53 m. ou 59 m.",
+    "PONT-AVEN : deux cotes voisines (22 m., 30 m.), l'attribution est impossible avec certitude.",
+    "RIEC : cotes voisines 48 m. et 49 m., j'ai retenu 48 m.",
+    "BAYE : altitude 65 m. incertaine (cotes voisines 71 m. et 53 m.).",
+    "N. 165-5 CHEMINS : cotes voisines 64 m. et 49 m., j'ai retenu 64 m.",
+    "CARF N. 783 D. 44 : intitulé et km peu lisibles."
+   ]
+  },
+  {
+   "total_km": 211,
+   "points": [
+    {
+     "label": "BREST",
+     "km": null,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "LOPERHET",
+     "km": 12,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DAOULAS",
+     "km": 17,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "L'HÔPITAL-CAMFROUT",
+     "km": 22,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FAOU",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMERCH",
+     "km": 34,
+     "alt": 169,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-BUIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORT-LAUNAY",
+     "km": 46,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAULIN",
+     "km": 49,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMPER",
+     "km": 77,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N. 783 D. 44",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CONCARNEAU",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉGUNC",
+     "km": 106,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AVEN",
+     "km": 115,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "RIEC",
+     "km": 117,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYE",
+     "km": 127,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMPERLÉ",
+     "km": 132,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "N. 165-5 CHEMINS",
+     "km": 142,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LORIENT",
+     "km": 152,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "HENNEBONT",
+     "km": 162,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "BRANDÉRION",
+     "km": 169,
+     "alt": 47,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDEVENT",
+     "km": 176,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "AURAY",
+     "km": null,
+     "alt": 36,
+     "kind": "ville"
+    },
+    {
+     "label": "VANNES (VÉLODROME)",
+     "km": 211,
+     "alt": 22,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BREST : aucun km imprimé dans la rangée des kilomètres. Seul le 0 de l'échelle figure sous le nom, donc km laissé à null.",
+    "PONT-AVEN : deux altitudes voisines (22 m. et 30 m.). Le rattachement est incertain, donc alt laissée à null.",
+    "LE FAOU : deux altitudes proches (59 m. et 10 m.). J'ai retenu 10 m., la valeur accolée au nom.",
+    "BAYE : altitudes voisines 71 m. et 23 m. J'ai retenu 23 m., la valeur accolée au nom, avec une incertitude.",
+    "CAR N. 783 D. 44 : abréviation de « Carrefour » partiellement lisible (CAR + exposant).",
+    "LOPERHET : l'altitude 133 m. est imprimée sur une colonne distincte (sommet avant Loperhet), donc non rattachée au nom.",
+    "LANDEVENT : orthographe conservée telle qu'imprimée (forme usuelle : Landévant)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 21,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "L'HÔPITAL-CAMFROULT",
+    "a": {
+     "label": "L'HÔPITAL-CAMFROULT",
+     "km": 22,
+     "alt": 31,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CARF N. 783 D. 44",
+    "a": {
+     "label": "CARF N. 783 D. 44",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LANDÉVANT",
+    "a": {
+     "label": "LANDÉVANT",
+     "km": 176,
+     "alt": 14,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "L'HÔPITAL-CAMFROUT",
+    "b": {
+     "label": "L'HÔPITAL-CAMFROUT",
+     "km": 22,
+     "alt": 31,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR N. 783 D. 44",
+    "b": {
+     "label": "CAR N. 783 D. 44",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LANDEVENT",
+    "b": {
+     "label": "LANDEVENT",
+     "km": 176,
+     "alt": 14,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "LOPERHET",
+    "a": 133,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "LE FAOU",
+    "a": 59,
+    "b": 10
+   },
+   {
+    "type": "altitude",
+    "label": "BAYE",
+    "a": 65,
+    "b": 23
+   }
+  ]
+ }
+}

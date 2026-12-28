@@ -1,0 +1,279 @@
+{
+ "year": "1955",
+ "stage": "16",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2025,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "AX-THERMES",
+     "km": 0,
+     "alt": 718,
+     "kind": "ville"
+    },
+    {
+     "label": "SAVIGNAC",
+     "km": 2,
+     "alt": 694,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZENAC",
+     "km": 9,
+     "alt": 598,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CABANNES",
+     "km": 15,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "SINSAT",
+     "km": 19,
+     "alt": 502,
+     "kind": "ville"
+    },
+    {
+     "label": "TARASCON",
+     "km": null,
+     "alt": 487,
+     "kind": "ville"
+    },
+    {
+     "label": "CARRABET",
+     "km": 32,
+     "alt": 500,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONCALLARD",
+     "km": null,
+     "alt": 433,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FOIX",
+     "km": 41,
+     "alt": 389,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-JEAN-LES-VERGES",
+     "km": 47,
+     "alt": 360,
+     "kind": "ville"
+    },
+    {
+     "label": "VARILHES",
+     "km": 52,
+     "alt": 332,
+     "kind": "ville"
+    },
+    {
+     "label": "PAMIERS",
+     "km": null,
+     "alt": 305,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VERNET",
+     "km": null,
+     "alt": 261,
+     "kind": "ville"
+    },
+    {
+     "label": "SAVERDUN",
+     "km": 76,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "AUTERIVE",
+     "km": 92,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "PINSACUEL",
+     "km": 106,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "R. N. 125-627",
+     "km": null,
+     "alt": 152,
+     "kind": "autre"
+    },
+    {
+     "label": "TOULOUSE (vélodrome)",
+     "km": null,
+     "alt": 139,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : aucune longueur totale n'est imprimée explicitement. L'arrivée coïncide avec la graduation 120 de l'échelle, mais il s'agit de l'échelle, pas d'un kilométrage imprimé.",
+    "AX-THERMES : seul le 0 de l'échelle figure sous le départ. Le km 0 retenu correspond au départ par définition.",
+    "TARASCON : le « 23 km » imprimé le plus proche semble aligné sur un trait vertical situé juste avant celui de Tarascon (creux du profil). Rattachement incertain, d'où km = null.",
+    "PINSACUEL / R. N. 125-627 : un seul repère « 106 km » est imprimé pour ces deux points très rapprochés. Il est attribué à Pinsacuel, et le km de la R. N. 125-627 reste null.",
+    "Des repères kilométriques imprimés (6, 87, 98) et des altitudes isolées (227, 199, 161) correspondent à des points du profil sans nom imprimé. Ils ne sont donc pas listés."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "AX-THERMES",
+     "km": 0,
+     "alt": 718,
+     "kind": "ville"
+    },
+    {
+     "label": "SAVIGNAC",
+     "km": 2,
+     "alt": 694,
+     "kind": "ville"
+    },
+    {
+     "label": "LUZENAC",
+     "km": 9,
+     "alt": 598,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CABANNES",
+     "km": 15,
+     "alt": 540,
+     "kind": "ville"
+    },
+    {
+     "label": "SINSAT",
+     "km": 19,
+     "alt": 502,
+     "kind": "ville"
+    },
+    {
+     "label": "TARASCON",
+     "km": 23,
+     "alt": 487,
+     "kind": "ville"
+    },
+    {
+     "label": "CARRABET",
+     "km": 32,
+     "alt": 500,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONCALLARD",
+     "km": null,
+     "alt": 433,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FOIX",
+     "km": 41,
+     "alt": 389,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-JEAN-LES-VERGES",
+     "km": 47,
+     "alt": 360,
+     "kind": "ville"
+    },
+    {
+     "label": "VARILHES",
+     "km": 52,
+     "alt": 332,
+     "kind": "ville"
+    },
+    {
+     "label": "PAMIERS",
+     "km": null,
+     "alt": 305,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VERNET",
+     "km": null,
+     "alt": 261,
+     "kind": "ville"
+    },
+    {
+     "label": "SAVERDUN",
+     "km": 76,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "AUTERIVE",
+     "km": 92,
+     "alt": 186,
+     "kind": "ville"
+    },
+    {
+     "label": "PINSAGUEL",
+     "km": 106,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "R. N. 125-627",
+     "km": null,
+     "alt": 152,
+     "kind": "autre"
+    },
+    {
+     "label": "TOULOUSE (vélodrome)",
+     "km": null,
+     "alt": 139,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "AX-THERMES : aucun km n'est imprimé en italique sous le nom. Le 0 retenu correspond au départ et coïncide avec l'origine de l'échelle.",
+    "TARASCON : le rattachement au km 23 imprimé est incertain. Le nom et l'altitude 487 semblent légèrement à droite de la colonne du km 23.",
+    "PINSAGUEL : le nom imprimé se lit « PINSACUEL ». Il s'agit probablement de Pinsaguel, avec un G mal imprimé.",
+    "TOULOUSE (vélodrome) : aucun km n'est imprimé à l'arrivée. Le 120 appartient à l'échelle, donc total_km et km sont laissés à null.",
+    "Sans nom : plusieurs colonnes portent des chiffres sans nom et ne sont pas listées. Il s'agit du km 6 (sommet de bosse sans altitude), de l'altitude 227 (vers le km 80, à la limite Ariège/Haute-Garonne, sans km imprimé), de 199 au km 87 et de 161 au km 98."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 17,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "PINSACUEL",
+    "a": {
+     "label": "PINSACUEL",
+     "km": 106,
+     "alt": 150,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "PINSAGUEL",
+    "b": {
+     "label": "PINSAGUEL",
+     "km": 106,
+     "alt": 150,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "TARASCON",
+    "a": null,
+    "b": 23
+   }
+  ]
+ }
+}

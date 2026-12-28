@@ -1,0 +1,423 @@
+{
+ "year": "1951",
+ "stage": "6",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4722,
+ "lectures": [
+  {
+   "total_km": 182,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "LAIZE",
+     "km": null,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "THURY-HARCOURT",
+     "km": null,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA MOUSSE",
+     "km": null,
+     "alt": 66,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CLÉCY",
+     "km": null,
+     "alt": 81,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FRESNE",
+     "km": null,
+     "alt": 196,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CONDÉ-SUR-NOIREAU",
+     "km": 47.5,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "FLERS",
+     "km": 54.5,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "DOMFRONT",
+     "km": 75,
+     "alt": 133,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GEORGES-DE-ROUELLÉ",
+     "km": 86.5,
+     "alt": 156,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JEAN-DU-CORAIL",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POINTON",
+     "km": null,
+     "alt": 103,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-HILAIRE-DU-HARCOURT",
+     "km": 106,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PLANTY",
+     "km": 116,
+     "alt": 141,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOUVIGNÉ DU DÉSERT",
+     "km": 119,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PLOCHAIS",
+     "km": null,
+     "alt": 163,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LANDÉAN",
+     "km": null,
+     "alt": 141,
+     "kind": "ville"
+    },
+    {
+     "label": "FOUGÈRES",
+     "km": null,
+     "alt": 97,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-ANNE",
+     "km": 139,
+     "alt": 158,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA CHAINE",
+     "km": null,
+     "alt": 119,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-JEAN-SUR-COUESNON",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AUBIN DU CORMIER",
+     "km": 155,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MOTTAIS",
+     "km": null,
+     "alt": 103,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIFFRÉ",
+     "km": 165,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "MI-FORÊT",
+     "km": null,
+     "alt": 110,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA VICTOIRE",
+     "km": null,
+     "alt": 67,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RENNES",
+     "km": 182,
+     "alt": 30,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAEN : le 0 est celui de l'échelle graduée, pas un kilométrage en italique propre au nom",
+    "THURY-HARCOURT : le '19 km' imprimé est décalé vers le sommet non nommé (166 m), non attribué",
+    "CLÉCY / LE FRESNE : le '37 km 5' (lecture incertaine, peut-être '31 km 5') est situé entre les deux noms, sous le sommet non nommé à 250 m ; non attribué",
+    "CONDÉ-SUR-NOIREAU : '47 km 5' légèrement décalé à droite du nom (sous le point 191 m), attribution incertaine",
+    "FLERS : deux kilométrages proches ('54 km 5' et '57 km 5') ; '54 km 5' retenu, '57 km 5' pourrait correspondre à Flers ou au point non nommé à 230 m",
+    "St-GEORGES-DE-ROUELLÉ : '86 km 5' plutôt aligné sur le point non nommé à 172 m, attribution incertaine",
+    "LE PLANTY : altitude lue 141 (le 170 voisin semble appartenir à un point non nommé) et km 116 attribué par proximité",
+    "FOUGÈRES : le '131 km' imprimé est sous le sommet non nommé à 191 m, avant Fougères ; aucun kilométrage clairement sous le nom",
+    "LIFFRÉ : '165 km' entre Liffré et Mi-Forêt, attribué à Liffré par proximité",
+    "total_km : dernier chiffre de '182' partiellement coupé au bord de l'image"
+   ]
+  },
+  {
+   "total_km": 182,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "LAIZE",
+     "km": null,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "THURY-HARCOURT",
+     "km": null,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT DE LA MOUSSE",
+     "km": null,
+     "alt": 66,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CLÉCY",
+     "km": 31.5,
+     "alt": 81,
+     "kind": "ville"
+    },
+    {
+     "label": "LE FRESNE",
+     "km": null,
+     "alt": 196,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CONDÉ-SUR-NOIREAU",
+     "km": 47.5,
+     "alt": 84,
+     "kind": "ville"
+    },
+    {
+     "label": "FLERS",
+     "km": 54.5,
+     "alt": 188,
+     "kind": "ville"
+    },
+    {
+     "label": "DOMFRONT",
+     "km": 75,
+     "alt": 133,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GEORGES-DE-ROUELLÉ",
+     "km": null,
+     "alt": 156,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JEAN-DU-CORAIL",
+     "km": null,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POINTON",
+     "km": null,
+     "alt": 103,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-HILAIRE-DU-HARCOURT",
+     "km": 106,
+     "alt": 94,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PLANTY",
+     "km": 116,
+     "alt": 141,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LOUVIGNÉ DU DÉSERT",
+     "km": 119,
+     "alt": 178,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PLOCHAIS",
+     "km": null,
+     "alt": 163,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LANDÉAN",
+     "km": null,
+     "alt": 141,
+     "kind": "ville"
+    },
+    {
+     "label": "FOUGÈRES",
+     "km": null,
+     "alt": 97,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-ANNE",
+     "km": 139,
+     "alt": 158,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA CHAINE",
+     "km": null,
+     "alt": 119,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-JEAN-SUR-COUESNON",
+     "km": 155,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "St-AUBIN DU CORMIER",
+     "km": null,
+     "alt": 111,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MOTTAIS",
+     "km": null,
+     "alt": 103,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LIFFRÉ",
+     "km": 165,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "MI-FORÊT",
+     "km": null,
+     "alt": 110,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA VICTOIRE",
+     "km": null,
+     "alt": 67,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RENNES",
+     "km": 182,
+     "alt": 30,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAEN : km 0 lu sur la graduation de départ, aucun km en italique imprimé sous le nom",
+    "CLÉCY : le km 31,5 est imprimé entre CLÉCY et le sommet non nommé à 250 m, rattachement incertain",
+    "FLERS : km 54,5 rattaché à l'altitude 188 ; le km 57,5 voisin semble correspondre au point non nommé à 230 m",
+    "St-GEORGES-DE-ROUELLÉ : le km 86,5 est plus proche du point non nommé à 172 m, laissé à null",
+    "LE PLANTY / LOUVIGNÉ DU DÉSERT : km 116 et 119 très serrés, attribution incertaine (le 116 peut correspondre au point non nommé à 170 m)",
+    "FOUGÈRES : aucun km clairement sous le nom ; le km 131 tombe sous le point non nommé à 191 m et le 139 plutôt sous Ste-ANNE",
+    "St-JEAN-SUR-COUESNON : km 155 imprimé entre St-JEAN-SUR-COUESNON (50 m), un point non nommé à 39 m et St-AUBIN DU CORMIER, attribution incertaine",
+    "Km 4 et 19 imprimés sous des points non nommés (67 m et 164 m), non attribués à LAIZE ni à THURY-HARCOURT"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "CLÉCY",
+    "a": null,
+    "b": 31.5
+   },
+   {
+    "type": "km",
+    "label": "St-GEORGES-DE-ROUELLÉ",
+    "a": 86.5,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "St-JEAN-SUR-COUESNON",
+    "a": null,
+    "b": 155
+   },
+   {
+    "type": "km",
+    "label": "St-AUBIN DU CORMIER",
+    "a": 155,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 26,
+   "manques": [
+    "Saint-Hilaire-du-Harcouët"
+   ],
+   "enTrop": [
+    "St-HILAIRE-DU-HARCOURT"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "Saint-Hilaire-du-Harcouët"
+   ],
+   "enTrop": [
+    "St-HILAIRE-DU-HARCOURT"
+   ],
+   "kmDiff": [
+    {
+     "label": "Saint-Aubin-du-Cormier",
+     "cure": 155,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

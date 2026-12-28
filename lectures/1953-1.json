@@ -1,0 +1,576 @@
+{
+ "year": "1953",
+ "stage": "1",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3965,
+ "lectures": [
+  {
+   "total_km": 195,
+   "points": [
+    {
+     "label": "STRASBOURG (KOENIGSHOFFEN)",
+     "km": 0,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "ITTENHEIM",
+     "km": 9,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FURDENHEIM",
+     "km": 12,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MARLENHEIM",
+     "km": 20,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "WASSELONNE",
+     "km": 22,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "MARMOUTIER",
+     "km": null,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "SAVERNE",
+     "km": 36,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SAVERNE",
+     "km": null,
+     "alt": 406,
+     "kind": "col"
+    },
+    {
+     "label": "DANNE",
+     "km": 44,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PHALSBOURG",
+     "km": 47,
+     "alt": 330,
+     "kind": "ville"
+    },
+    {
+     "label": "VESCHEIM",
+     "km": 51,
+     "alt": 250,
+     "kind": "ville"
+    },
+    {
+     "label": "DRULINGEN",
+     "km": null,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "GUNGWILLER",
+     "km": 63,
+     "alt": 354,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRE-UNION",
+     "km": 73,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "KESKASTEL",
+     "km": 78,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRALBE",
+     "km": 82,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "WILLERWALD",
+     "km": 85,
+     "alt": 246,
+     "kind": "ville"
+    },
+    {
+     "label": "HAMBACH",
+     "km": 89,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR' N. 61 - N. 74",
+     "km": 93,
+     "alt": 256,
+     "kind": "autre"
+    },
+    {
+     "label": "SARREGUEMINES",
+     "km": 97,
+     "alt": 200,
+     "kind": "ville"
+    },
+    {
+     "label": "SARREBRUCK",
+     "km": 114,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUISENTHAL",
+     "km": null,
+     "alt": 195,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VOLKLINGEN",
+     "km": 124,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUS",
+     "km": 129,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ENSDORF",
+     "km": 133,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRAULAUTERN",
+     "km": 135,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRELOUIS",
+     "km": 137,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "FELSBERG",
+     "km": 145,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLING",
+     "km": 151,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TROMBORN",
+     "km": 155,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TETERCHEN",
+     "km": 159,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULAY",
+     "km": 166,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "VOLMERANGE",
+     "km": null,
+     "alt": 209,
+     "kind": "ville"
+    },
+    {
+     "label": "CONDÉ",
+     "km": 172,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ÉTANGS",
+     "km": 177,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "MAZAGRAN",
+     "km": null,
+     "alt": 255,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR' N. 54 - N. 3",
+     "km": 188,
+     "alt": 250,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR' N. 3 - RUE DU PONT ROUGE",
+     "km": null,
+     "alt": 200,
+     "kind": "autre"
+    },
+    {
+     "label": "METZ",
+     "km": 195,
+     "alt": 180,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MARLENHEIM : le km imprimé (lu 20) est peu lisible ; un « 17 » imprimé à proximité semble correspondre à un point coté sans nom (203 m)",
+    "MARMOUTIER : aucun km clairement aligné sous le nom (le « 34 » voisin semble se rapporter au point coté 195 m) ; altitude 210 m attribuée par proximité",
+    "DANNE / PHALSBOURG : l'altitude 330 m est attribuée à Phalsbourg, rattachement incertain",
+    "DRULINGEN / GUNGWILLER : le km 63 est aligné sous Gungwiller ; Drulingen sans km lisible",
+    "KESKASTEL / SARRALBE : l'altitude 213 m est attribuée à Sarralbe, rattachement incertain",
+    "FELSBERG / VILLING : les altitudes voisines (275 m, 265 m) semblent appartenir à des points cotés sans nom",
+    "VOLMERANGE / CONDÉ : altitudes 209 m et 198 m rattachées par alignement de colonne, incertain"
+   ]
+  },
+  {
+   "total_km": 195,
+   "points": [
+    {
+     "label": "STRASBOURG (KOENIGSHOFFEN)",
+     "km": null,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "ITTENHEIM",
+     "km": 9,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "FURDENHEIM",
+     "km": 12,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "MARLENHEIM",
+     "km": 17,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "WASSELONNE",
+     "km": 22,
+     "alt": 210,
+     "kind": "ville"
+    },
+    {
+     "label": "MARMOUTIER",
+     "km": 34,
+     "alt": 218,
+     "kind": "ville"
+    },
+    {
+     "label": "SAVERNE",
+     "km": 36,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE SAVERNE",
+     "km": 44,
+     "alt": 406,
+     "kind": "col"
+    },
+    {
+     "label": "DANNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PHALSBOURG",
+     "km": 47,
+     "alt": 330,
+     "kind": "ville"
+    },
+    {
+     "label": "VESCHEIM",
+     "km": 51,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DRULINGEN",
+     "km": null,
+     "alt": 280,
+     "kind": "ville"
+    },
+    {
+     "label": "GUNGWILLER",
+     "km": 63,
+     "alt": 354,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRE-UNION",
+     "km": 73,
+     "alt": 232,
+     "kind": "ville"
+    },
+    {
+     "label": "KESKASTEL",
+     "km": 78,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRALBE",
+     "km": 82,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "WILLERWALD",
+     "km": 85,
+     "alt": 246,
+     "kind": "ville"
+    },
+    {
+     "label": "HAMBACH",
+     "km": 89,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR N. 61 - N. 74",
+     "km": 93,
+     "alt": 256,
+     "kind": "autre"
+    },
+    {
+     "label": "SARREGUEMINES",
+     "km": 97,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SARREBRUCK",
+     "km": 114,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUISENTHAL",
+     "km": null,
+     "alt": 195,
+     "kind": "ville"
+    },
+    {
+     "label": "VÖLKLINGEN",
+     "km": 124,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUS",
+     "km": 129,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ENSDORF",
+     "km": 133,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRAULAUTERN",
+     "km": 135,
+     "alt": 185,
+     "kind": "ville"
+    },
+    {
+     "label": "SARRELOUIS",
+     "km": 137,
+     "alt": 175,
+     "kind": "ville"
+    },
+    {
+     "label": "FELSBERG",
+     "km": 145,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLING",
+     "km": 151,
+     "alt": 265,
+     "kind": "ville"
+    },
+    {
+     "label": "TROMBORN",
+     "km": 155,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TETERCHEN",
+     "km": 159,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULAY",
+     "km": 166,
+     "alt": 226,
+     "kind": "ville"
+    },
+    {
+     "label": "VOLMERANGE",
+     "km": null,
+     "alt": 209,
+     "kind": "ville"
+    },
+    {
+     "label": "CONDÉ",
+     "km": 172,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "LES ÉTANGS",
+     "km": 177,
+     "alt": 248,
+     "kind": "ville"
+    },
+    {
+     "label": "MAZAGRAN",
+     "km": null,
+     "alt": 255,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N. 54 - N. 3",
+     "km": 188,
+     "alt": 250,
+     "kind": "autre"
+    },
+    {
+     "label": "CAR N. 3 - RUE DU PONT ROUGE",
+     "km": null,
+     "alt": 200,
+     "kind": "autre"
+    },
+    {
+     "label": "METZ",
+     "km": 195,
+     "alt": 180,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "STRASBOURG (KOENIGSHOFFEN) : aucun km n'est imprimé sous ce nom ; le 0 visible appartient à l'échelle graduée, il n'a donc pas été retenu.",
+    "Rattachement des km : la rangée des km imprimés (9, 12, 17, 22, 34, 36, 44, 47, 51, 63, 73, 78, 82, 85, 89, 93, 97, 114, 124, 129, 133, 135, 137, 145, 151, 155, 159, 166, 172, 177, 188, 195) compte 32 valeurs pour 38 noms hors Strasbourg. L'attribution par colonne est incertaine aux endroits où les chiffres sont décalés ou serrés.",
+    "Zone 124-137 : les chiffres sont serrés et partiellement superposés. Leur rattachement à VÖLKLINGEN, BOUS, ENSDORF, FRAULAUTERN et SARRELOUIS est incertain, et les valeurs 133 et 135 sont difficiles à lire.",
+    "MARMOUTIER / SAVERNE : rattachement des km 34 et 36 incertain. Les altitudes 218 et 215 sont lues dans des colonnes voisines d'autres cotes non nommées (232, 255, 195, 231 m).",
+    "FURDENHEIM : 195 m choisi parmi deux cotes voisines (195 et 180 m).",
+    "DANNE : aucun km ni altitude lisible dans sa colonne.",
+    "VESCHEIM : les cotes 350 m et 310 m sont proches, mais leur colonne n'est pas clairement celle du nom.",
+    "DRULINGEN : aucun km imprimé visible sous ce nom.",
+    "KESKASTEL / SARRALBE : la cote 213 m est placée entre les deux noms ; elle a été attribuée à SARRALBE.",
+    "SARREGUEMINES : la cote 200 m voisine semble appartenir à une colonne distincte non nommée.",
+    "FRAULAUTERN : chiffre de l'altitude peu net (185 ou 135).",
+    "FELSBERG : la cote 275 m est proche, mais son rattachement au nom est incertain.",
+    "TROMBORN et TETERCHEN : aucune altitude lisible dans leur colonne.",
+    "LOUISENTHAL, VOLMERANGE, MAZAGRAN et CAR N. 3 - RUE DU PONT ROUGE : aucun km imprimé visible sous ces noms."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 39,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "STRASBOURG (KOENIGSHOFFEN)",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "ITTENHEIM",
+    "a": null,
+    "b": 177
+   },
+   {
+    "type": "altitude",
+    "label": "FURDENHEIM",
+    "a": null,
+    "b": 195
+   },
+   {
+    "type": "km",
+    "label": "MARLENHEIM",
+    "a": 20,
+    "b": 17
+   },
+   {
+    "type": "km",
+    "label": "MARMOUTIER",
+    "a": null,
+    "b": 34
+   },
+   {
+    "type": "km",
+    "label": "COL DE SAVERNE",
+    "a": null,
+    "b": 44
+   },
+   {
+    "type": "km",
+    "label": "DANNE",
+    "a": 44,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "VESCHEIM",
+    "a": 250,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SARREGUEMINES",
+    "a": 200,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "VILLING",
+    "a": null,
+    "b": 265
+   }
+  ]
+ }
+}
