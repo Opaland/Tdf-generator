@@ -35,10 +35,10 @@ test('#1021 : la liste des éditions compte les étapes très écartées', () =>
   const ed = db.prepare("INSERT INTO editions (year, name, source) VALUES (1903, 'Tour 1903', '{}')").run().lastInsertRowid;
   const s = db.prepare("INSERT INTO stages (edition_id, stage_order, name, state, official_distance_km, generated_distance_km) VALUES (?, ?, 'É', ?, ?, ?)");
   s.run(ed, 1, 'done', 100, 121.8);
-  s.run(ed, 2, 'done', 100, 0.1); // non reconstituée : compte aussi
+  s.run(ed, 2, 'done', 100, 0.1); // non reconstituée : dite telle, pas « peu fiable »
   s.run(ed, 3, 'done', 100, 103);
   s.run(ed, 4, 'draft', 100, 200);
-  assert.strictEqual(listEditions(db).find((e) => e.id === ed).far_stage_count, 2);
+  assert.strictEqual(listEditions(db).find((e) => e.id === ed).far_stage_count, 1);
 });
 
 test('#1021 : fiche, archives, carte d’édition et mini-sites le signalent', () => {

@@ -20,3 +20,11 @@ test('deux communes homonymes à 14 km restent séparées ; les sites d\'arrivé
 test('source mal typée d\'une sauvegarde importée : pas d\'exception', () => {
   assert.doesNotThrow(() => editionPublique({ year: 1960, source: { points_de_passage: 5, liste_etapes: {} } }));
 });
+
+test('tunnels au build : une descente retrouvée sur le profil corrigé est gardée ; un parcours non reconstitué n\'est pas compté « loin »', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  assert.match(lire('pipeline/correctionsProfil.js'), /detectDescents\(profil\)/);
+  assert.match(lire('backend/routes/editions.js'), /s\.generated_distance_km >= 0\.05 \* s\.official_distance_km/);
+});

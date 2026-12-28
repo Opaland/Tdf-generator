@@ -30,6 +30,7 @@ function listEditions(db) {
               COUNT(DISTINCT CASE WHEN s.state = 'done' THEN s.id END) AS done_count,
               COUNT(DISTINCT CASE WHEN w.source = 'parcours curé' THEN s.id END) AS curated_stage_count,
               COUNT(DISTINCT CASE WHEN s.state = 'done' AND s.official_distance_km > 0
+                AND s.generated_distance_km >= 0.05 * s.official_distance_km
                 AND ABS(s.generated_distance_km - s.official_distance_km) > ? * s.official_distance_km THEN s.id END) AS far_stage_count
        FROM editions e
        LEFT JOIN stages s ON s.edition_id = e.id

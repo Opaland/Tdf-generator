@@ -9,6 +9,7 @@
 const { profilTunnels } = require('./tunnels');
 const { fillNearestValid, movingAverageByDistance } = require('./elevation');
 const { detectClimbs } = require('./climbs');
+const { detectDescents } = require('./descents');
 const { analyzeByKm } = require('./kmanalysis');
 
 const lireJson = (t) => { try { return JSON.parse(t); } catch { return null; } };
@@ -44,8 +45,16 @@ function corriger(db, stage) {
         n.avgGradient, n.maxGradient, n.irregularityIndex, JSON.stringify(n.kmBlocks), c.id);
     }
   }
+  const descentes = detectDescents(profil);
+  const majD = db.prepare(`UPDATE descents SET start_km = ?, end_km = ?, length_km = ?, top_ele_m = ?, bottom_ele_m = ?,
+    avg_gradient = ?, max_gradient = ?, irregularity_index = ?, km_blocks = ? WHERE id = ?`);
   for (const d of db.prepare('SELECT id, start_km, end_km FROM descents WHERE stage_id = ?').all(stage.id).filter(surTunnel)) {
-    db.prepare('DELETE FROM descents WHERE id = ?').run(d.id);
+    const n = descentes.find((m) => Math.abs(m.startM - d.start_km * 1000) <= 1000 || Math.abs(m.endM - d.end_km * 1000) <= 1000);
+    if (!n) db.prepare('DELETE FROM descents WHERE id = ?').run(d.id);
+    else {
+      majD.run(n.startM / 1000, n.endM / 1000, n.lengthKm, n.topEle, n.bottomEle, n.avgGradient, n.maxGradient,
+        n.irregularityIndex, JSON.stringify(n.kmBlocks), d.id);
+    }
   }
 
   db.prepare('DELETE FROM km_analysis WHERE stage_id = ?').run(stage.id);
