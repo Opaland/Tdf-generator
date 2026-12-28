@@ -253,6 +253,12 @@ function correctionsHtml(source) {
   return items.length ? `<p class="meta-line">Donnée officielle corrigée : ${items.join(' ; ')}</p>` : '';
 }
 
+/** Récit publié à part : le site statique ne le demande que si la fiche
+ * l'annonce (issue #1052, pas de 404 en console). */
+function recitADemander(full, statique) {
+  return !statique || !!(full && full.recit);
+}
+
 function drawProfile(payload, { onlyIfResized = false } = {}) {
   const profileBox = document.getElementById('profile-box');
   // Masqué (onglet 3D actif) : largeur 0, responsiveWidth renverrait 1080.
@@ -841,6 +847,7 @@ function similarItemHtml(s) {
 // (textContent) : jamais d'innerHTML pour un texte produit par un modèle.
 async function loadRecit() {
   // Site statique : le récit est publié à part, data/recit-<id>.json (build-site, #671).
+  if (!recitADemander(FULL, window.EF_STATIC)) return;
   try {
     const { narrative } = await EF.api(`/api/stages/${stageId}/recit`);
     if (!narrative || typeof narrative.text !== 'string') return;
@@ -1236,7 +1243,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.

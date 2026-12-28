@@ -296,7 +296,8 @@ test('mode statique : la route du récit lit le fichier de récit de l’étape,
   assert.deepStrictEqual(asked, ['data/recit-12.json']);
   const src = fs.readFileSync(path.join(ROOT, 'frontend/stage.js'), 'utf8');
   const corps = src.slice(src.indexOf('async function loadRecit'), src.indexOf('async function loadRecit') + 400);
-  assert.doesNotMatch(corps, /EF_STATIC/, 'loadRecit ne teste plus le mode statique');
+  // Le site statique ne saute le récit que si la fiche ne l'annonce pas (#1052).
+  assert.match(corps, /if \(!recitADemander\(FULL, window\.EF_STATIC\)\) return;/);
 });
 
 // Issue #712 : page 404 propre au site, sans script, navigation publique.
