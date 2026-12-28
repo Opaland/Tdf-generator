@@ -204,14 +204,17 @@ réaliste (profil négaté, valeur négative synthétique) pour que le test
 
 ## 11. Le protocole de développement
 
-Un item cohérent par PR. Commits en français, footer `Co-Authored-By:` de
+**Une PR par routine** (décision de Cédric du 28/12/2026) : chaque passage
+d'une routine (backlog, curation) livre une seule PR qui porte tous ses items,
+un commit au moins par issue et un `Closes #n` par issue dans la description.
+Hors routine, un item cohérent par PR. Commits en français, footer `Co-Authored-By:` de
 l'assistant et du modèle réellement utilisés (pas un nom recopié d'une
 session précédente). Jamais de push direct sur `main`.
 
 **Un problème = une issue GitHub** (constat, scénario reproductible, impact
 attendu), en plus de sa story dans `docs/SPRINT-STATUS.md` (règle 15) :
 l'issue dit ce qui ne va pas, la story dit ce qu'on livre et comment on le
-vérifie. **Un correctif = une PR** : une branche partie de `main` à jour
+vérifie. **Un correctif hors routine = une PR** : une branche partie de `main` à jour
 (règle 7) — ou de la branche de la PR dont elle dépend (règle 15) —, un seul sujet, `Closes #n` dans la description — la fusion ferme
 l'issue. Un corps d'issue ou de PR s'écrit dans un fichier
 (`--body-file`), jamais en ligne dans une commande shell : les backticks y
