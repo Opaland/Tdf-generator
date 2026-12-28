@@ -47,3 +47,12 @@ test('npm et Docker : les versions majeures restent à la main', () => {
       `${eco} : ignore des majeures attendu`);
   }
 });
+
+// better-sqlite3 12.10 ne publie plus de binaire pour Node 20 : une montée
+// mineure change les versions de Node qui s'installent sans compilateur, et
+// la CI (Linux, qui compile) reste verte. Elle se fait à la main.
+test('better-sqlite3 : les montées mineures restent à la main', () => {
+  const b = blocks().find((x) => x.eco === 'npm');
+  assert.match(b.body,
+    /^ {6}- dependency-name: "better-sqlite3"\n {8}update-types: \[\s*"version-update:semver-minor"\s*\]$/m);
+});

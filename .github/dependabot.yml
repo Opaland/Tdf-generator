@@ -20,6 +20,11 @@ updates:
       # unpkg avec son empreinte SRI (backend/exports.js, #844) ; une montée
       # de version se fait à la main, empreintes recalculées.
       - dependency-name: "leaflet"
+      # better-sqlite3 : une version mineure peut retirer les binaires d'une
+      # version de Node (la 12.10 a retiré ceux de Node 20) sans que la CI,
+      # qui compile sous Linux, le voie. Seuls les correctifs sont proposés.
+      - dependency-name: "better-sqlite3"
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

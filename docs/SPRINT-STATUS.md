@@ -4395,6 +4395,13 @@ Mousse de Poche). Une PR par story, relecture adverse sur tout code.
   persistait, cd conditionnel suivi de « ; » ; `~autre`, motifs et
   accolades refusés ; `rm -rf data` limité à un dépôt ÉtapeForge où
   `data/` est ignoré ; refus explicites sans node ni jq.
+- [x] 42.6 Dependabot, suite (issue #1057) : les montées mineures de
+  better-sqlite3 ne sont plus proposées (la 12.10 retire les binaires de
+  Node 20 ; la PR #619 était passée en CI, qui compile sous Linux) et les PR
+  Dependabot ouvertes sont fusionnées par les routines (AGENTS.md, règle 15).
+  Critères : test de l'`ignore` vu rouge puis vert ; `npm test` et lint
+  verts. Reste à décider : prise en charge de Node 20 (la 12.9 la rétablit
+  mais perd Node 26).
 
 ## Epic 41 — Pivot : un site sur le Tour de France (étude du 10/11/2026)
 
