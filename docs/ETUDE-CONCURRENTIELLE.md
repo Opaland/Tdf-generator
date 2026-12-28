@@ -108,3 +108,42 @@ ses tracés en JSON/GeoJSON ([exemple](https://glandais.github.io/tdf-history/da
 
 L'écart officiel/reconstitué affiché n'est **plus propre à nous** : tdf-history
 publie aussi la distance tracée à côté de la distance officielle.
+
+## 4. Randonnée et ski (#345)
+
+| App | Constat | Preuve |
+|---|---|---|
+| [Visorando](https://visorando.com/premium.html) | Premium 6 €/mois ou 25 €/an : cartes IGN hors ligne, 3D, carte des pentes, risque d'avalanche | [L] |
+| [AllTrails](https://www.alltrails.com/press/alltrails-expands-membership-offering-with-alltrails-peak) | offre Peak (annonce de mai 2025) : itinéraires sur mesure assistés par IA, conditions, fréquentation | [L] |
+| [Outdooractive](https://www.outdooractive.com/en/) | cartes, planificateur, navigation, hors ligne, offres Pro et Pro+ | [L] |
+| [Cartes IGN](https://www.ffrandonnee.fr/s-informer/actualites/l-appli-cartes-ign-de-precieuses-ressources-meme-en-hiver) | traces hivernales, carte des pentes LiDAR HD, sentiers balisés (article du 11/12/2026) | [L] |
+| [Skitourenguru](https://www.bluewin.ch/en/news/skitourenguru-tool-helps-to-choose-safe-ski-touring-routes-li.3069477) | note le risque d'avalanche d'un itinéraire à partir du terrain et du bulletin | [R] |
+| [FATMAP](https://techcrunch.com/2024/06/26/strava-to-shutter-3d-mapping-platform-fatmap-18-months-after-acquisition) | fermé par Strava le 01/10/2024 | [R] |
+| [Strava, carte d'hiver](https://support.strava.com/en-us/articles/17772591-what-do-the-lines-and-icons-on-the-winter-map-mean) | pistes, remontées, refuges ; segments de ski non traités par la page (lue en partie) | [L] |
+| [Camptocamp](https://www.camptocamp.org/articles/106726/fr/licences-des-contenus) | licences des contenus : page lue sans texte exploitable, **non vérifié** | — |
+
+Aucune de ces pages ne propose de reconstituer des itinéraires historiques.
+C'est un constat sur les pages lues, pas sur les applications entières.
+
+## 5. Reconstitution d'itinéraires historiques hors du Tour (#345)
+
+- [Itiner-e](https://itiner-e.org/about) [L] : atlas des voies romaines,
+  données ouvertes CC BY 4.0, export quotidien, chaque tronçon a une adresse
+  citable. Deux idées transposables : **une adresse stable par étape ou par
+  tronçon**, et un export complet daté (nous publions déjà CSV et JSON).
+- GitHub et GitLab : la recherche par l'API GitHub n'a rien rendu depuis cette
+  session, ce qui ne prouve rien ; la recherche publique de GitLab sur
+  « tourdefrance » et « tour-de-france » n'a montré aucun projet de parcours
+  historiques. Sur GitHub, le web a trouvé tdf-history (§1).
+
+## 6. Données pour recouper la curation (#345)
+
+| Jeu | Contenu | Réserve |
+|---|---|---|
+| [LeTourDataSet](https://github.com/thomascamminady/LeTourDataSet) [L] | CSV des étapes et coureurs 1903-2026, licence MIT du dépôt | copié de letour.fr : indépendant de Wikipédia, mais la licence du dépôt ne dit rien des droits de la source |
+| [Hotham, Zenodo](https://zenodo.org/records/24136625) [L] | villes géocodées, CC BY 4.0 | dérivé du précédent |
+| tdf-history | points de passage sourcés par étape | licence non indiquée : **lecture pour recoupement, aucune copie** |
+
+[CycleTrajectory](https://github.com/Ceciliawangwang/CycleTrajectory) [L, MIT]
+(recalage GPS avec OSRM et Overpass), relevé en octobre : sans objet depuis que
+le revêtement est lu dans la réponse de BRouter.

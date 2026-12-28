@@ -7118,3 +7118,5 @@ relecture adverse avant fusion pour tout code.
 - [x] #14 (S) — CA : chaque fait sur un concurrent porte une URL, la date et son
   niveau de preuve ; les affirmations du projet devenues fausses sont corrigées.
   `docs/ETUDE-CONCURRENTIELLE.md`, `docs/BRIEF.md`.
+- [x] #345 (S) — CA : rando, ski et reconstitutions hors Tour, mêmes règles de
+  preuve ; idées proposées, rien d'implémenté.
