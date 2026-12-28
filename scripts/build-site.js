@@ -14,6 +14,7 @@ const { getDb } = require('../backend/db');
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
 const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx } = require('../backend/exports');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
+const { corrigerTunnels } = require('../pipeline/correctionsProfil');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
 // (Epic 36.1, 36.2) : copie et suppression à la main.
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
@@ -185,6 +186,9 @@ function main() {
   removeSync(DIST);
   fs.mkdirSync(DIST, { recursive: true });
   const db = getDb();
+  // Base en cache : altitudes de tunnel corrigées avant publication (#700).
+  const tunnels = corrigerTunnels(db);
+  if (tunnels) console.log(`✔ ${tunnels} étape(s) au profil corrigé (tunnels)`);
   // Étape telle qu'elle peut sortir de l'application (zones de
   // confidentialité), calculée une fois par étape pour tout le site.
   const exportable = new Map();
@@ -249,12 +253,15 @@ function main() {
   // /api/stages/:id/recit), dans son propre fichier data/recit-<id>.json :
   // l'« Export JSON » de la fiche (data/stage-<id>.json) reste sans récit,
   // donc jamais sans l'avertissement qui l'accompagne à l'écran. Sans récit,
-  // pas de fichier : la fiche ne montre rien (404 avalé par loadRecit).
+  // pas de fichier, et la fiche ne le demande pas (`recit`, #1052).
   for (const s of stages) {
     const k = itineraireDe(db, s.id);
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
     const fiche = fullWithoutHr(exportOf(s.id));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
+    const narrative = k ? currentNarrative(k.year, k.key) : null;
+    // La fiche annonce son récit : sans lui, la page ne le demande pas (#1052).
+    if (narrative && fiche) fiche.recit = true;
     writeJson(`data/stage-${s.id}.json`, compacterFiche(fiche));
     // GPX téléchargeable (issue #684) : même export masqué (zones de
     // confidentialité), tracé simplifié à 10 m, écart écrit dans le fichier.
@@ -262,7 +269,6 @@ function main() {
     if (fiche && Array.isArray(fiche.samples) && fiche.samples.length && !EFCommon.sansParcours(fiche.stage)) {
       write(`data/etape-${s.id}.gpx`, stageToGpx(fiche, { simplifierM: GPX_SIMPLIFIER_M }));
     }
-    const narrative = k ? currentNarrative(k.year, k.key) : null;
     if (narrative) writeJson(`data/recit-${s.id}.json`, { narrative });
   }
 

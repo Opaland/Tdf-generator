@@ -13,6 +13,7 @@ const { nombresSurs } = require('../../pipeline/generate');
 const { editionPublique } = require('../../pipeline/notesPubliques');
 const { assainirChecks } = require('../../pipeline/checks');
 const { etapeAffichee, ligneAffichee } = require('../../pipeline/affichage');
+const { ECART_FORT_PCT } = require('../../frontend/common.js');
 
 /** Liste des éditions avec leurs comptes d'étapes — source unique de
  * `GET /api/editions` et de `data/editions.json` du site statique (issue
@@ -27,13 +28,16 @@ function listEditions(db) {
       `SELECT e.*,
               COUNT(DISTINCT s.id) AS stage_count,
               COUNT(DISTINCT CASE WHEN s.state = 'done' THEN s.id END) AS done_count,
-              COUNT(DISTINCT CASE WHEN w.source = 'parcours curé' THEN s.id END) AS curated_stage_count
+              COUNT(DISTINCT CASE WHEN w.source = 'parcours curé' THEN s.id END) AS curated_stage_count,
+              COUNT(DISTINCT CASE WHEN s.state = 'done' AND s.official_distance_km > 0
+                AND s.generated_distance_km >= 0.05 * s.official_distance_km
+                AND ABS(s.generated_distance_km - s.official_distance_km) > ? * s.official_distance_km THEN s.id END) AS far_stage_count
        FROM editions e
        LEFT JOIN stages s ON s.edition_id = e.id
        LEFT JOIN waypoints w ON w.stage_id = s.id
        GROUP BY e.id ORDER BY e.year, e.name`
     )
-    .all()
+    .all(ECART_FORT_PCT / 100)
     .map((e) => editionPublique({ ...nombresSurs(db, 'editions', e), source: e.source ? JSON.parse(e.source) : null }));
 }
 

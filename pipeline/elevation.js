@@ -274,4 +274,4 @@ function fillNearestValid(eles) {
   });
 }
 
-module.exports = { sampleElevations, buildProfile, fillNearestValid, plausibleEle, GEOPF_BATCH, OTD_BATCH };
+module.exports = { sampleElevations, buildProfile, fillNearestValid, movingAverageByDistance, plausibleEle, GEOPF_BATCH, OTD_BATCH };

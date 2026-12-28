@@ -161,8 +161,8 @@ const FICHIERS = [
   {
     nom: 'stage-<id>.json', motif: /^stage-\d+\.json$/,
     role: 'Fiche complète d’une étape reconstituée.',
-    champs: '`{ stage, edition, waypoints, track, samples, climbs, descents, kmAnalysis, fauxPlats, confidence, extremites, pain, itineraire?, victoire_retiree? }` — `victoire_retiree` : nom du coureur dont Wikidata (CC0) déclare la victoire retirée sur cette étape — `extremites` : départ ou arrivée du tracé à plus de 10 km de sa position vérifiée, `[{ role, lieu, km }]` — `samples` : `{ colonnes, lignes }`, chaque ligne étant un échantillon dans l’ordre de `colonnes` (`dist_m`, `lat`, `lon`, `ele_raw_m`, `ele_smooth_m` ; distance en mètres depuis le départ, altitudes en mètres) ; coordonnées à 5 décimales, soit un mètre ; `climbs[]` : côtes détectées sur le profil reconstitué (`category` calculée par le score longueur × pente, pas la catégorie imprimée) ; `itineraire` : `{ year, key }` de l’itinéraire transcrit de la même étape, s’il existe.',
-    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs', 'descents', 'kmAnalysis', 'fauxPlats', 'confidence', 'extremites', 'pain'], facultatives: ['itineraire', 'victoire_retiree'] },
+    champs: '`{ stage, edition, waypoints, track, samples, climbs, descents, kmAnalysis, fauxPlats, confidence, extremites, pain, itineraire?, recit?, victoire_retiree? }` — `recit` : `true` quand `recit-<id>.json` existe — `victoire_retiree` : nom du coureur dont Wikidata (CC0) déclare la victoire retirée sur cette étape — `extremites` : départ ou arrivée du tracé à plus de 10 km de sa position vérifiée, `[{ role, lieu, km }]` — `samples` : `{ colonnes, lignes }`, chaque ligne étant un échantillon dans l’ordre de `colonnes` (`dist_m`, `lat`, `lon`, `ele_raw_m`, `ele_smooth_m` ; distance en mètres depuis le départ, altitudes en mètres) ; coordonnées à 5 décimales, soit un mètre ; `climbs[]` : côtes détectées sur le profil reconstitué (`category` calculée par le score longueur × pente, pas la catégorie imprimée) ; `itineraire` : `{ year, key }` de l’itinéraire transcrit de la même étape, s’il existe.',
+    cles: { racine: ['stage', 'edition', 'waypoints', 'track', 'samples', 'climbs', 'descents', 'kmAnalysis', 'fauxPlats', 'confidence', 'extremites', 'pain'], facultatives: ['itineraire', 'recit', 'victoire_retiree'] },
   },
   {
     // Pas un JSON : hors du contrôle « chaque .json publié est décrit ».
@@ -184,14 +184,14 @@ const FICHIERS = [
   {
     nom: 'editions.json', motif: /^editions\.json$/,
     role: 'Éditions reconstituées (liste).',
-    champs: '`[{ id, year, name, category, source, stage_count, done_count, curated_stage_count, … }]` — `curated_stage_count` : étapes dont au moins un point de passage vient d’un parcours sourcé.',
-    cles: { element: ['id', 'year', 'name', 'stage_count', 'done_count', 'curated_stage_count'] },
+    champs: '`[{ id, year, name, category, source, stage_count, done_count, curated_stage_count, far_stage_count, … }]` — `curated_stage_count` : étapes dont au moins un point de passage vient d’un parcours sourcé ; `far_stage_count` : étapes reconstituées à plus de 20 % de la distance officielle (tracé peu fiable).',
+    cles: { element: ['id', 'year', 'name', 'stage_count', 'done_count', 'curated_stage_count', 'far_stage_count'] },
   },
   {
     nom: 'edition-<id>.json', motif: /^edition-\d+\.json$/,
     role: 'Une édition reconstituée et ses étapes.',
-    champs: '`{ id, year, name, category, source, is_custom, created_at, stage_count, done_count, curated_stage_count, stages: [ … ] }` — `category` : « hommes » ou « femmes » ; `is_custom` : 1 pour une édition créée dans l’éditeur, 0 pour une édition historique ; `stage_count`/`done_count` : étapes de l’édition et étapes générées ; toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
-    cles: { racine: ['id', 'year', 'name', 'category', 'source', 'is_custom', 'created_at', 'stage_count', 'done_count', 'curated_stage_count', 'stages'] },
+    champs: '`{ id, year, name, category, source, is_custom, created_at, stage_count, done_count, curated_stage_count, far_stage_count, stages: [ … ] }` — `category` : « hommes » ou « femmes » ; `is_custom` : 1 pour une édition créée dans l’éditeur, 0 pour une édition historique ; `stage_count`/`done_count` : étapes de l’édition et étapes générées ; toutes les étapes de l’édition, générées ou non (`state`), avec plus de champs que stages.json (contrôles, source, indices de lieu…).',
+    cles: { racine: ['id', 'year', 'name', 'category', 'source', 'is_custom', 'created_at', 'stage_count', 'done_count', 'curated_stage_count', 'far_stage_count', 'stages'] },
   },
   {
     nom: 'mapdata-<id>.json', motif: /^mapdata-\d+\.json$/,

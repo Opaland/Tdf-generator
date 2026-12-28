@@ -24,6 +24,16 @@
     <p class="meta-line" id="st-meta"></p>
     <div id="st-reconstruction"></div>
 
+    <section id="trace-section" hidden aria-labelledby="trace-titre">
+      <h2 id="trace-titre">Relief le long du tracé routé</h2>
+      <div class="card">
+        <div id="trace-profil"></div>
+        <p class="meta-line" id="trace-chiffres"></p>
+        <div class="trace-actions"><button type="button" class="btn secondary" id="trace-gpx">Télécharger le GPX du tracé</button>
+          <span class="meta-line">Tracé calculé, à vérifier avant de rouler. Données © les contributeurs d'OpenStreetMap (ODbL).</span></div>
+      </div>
+    </section>
+
     <section id="recit-section" style="display:none">
       <h2>Récit de l'étape</h2>
       <div id="recit-text"></div>
@@ -173,12 +183,14 @@
 
     <h2>Carte</h2>
     <div class="stagemap" id="map" role="region" aria-label="Carte de l'étape"></div>
+    <p class="meta-line" id="trace-legende" hidden></p>
     <p class="meta-line" data-trace>Bornes 20/10/5 km, flamme rouge au dernier kilomètre, damier à l'arrivée, sommets marqués.</p>
   </div>
 </main>
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/common.js"></script>
 <script src="/profile.js"></script>
+<script src="/trace.js"></script>
 <script src="/carnet.js"></script>
 <script src="/stage.js"></script>
 </body>
