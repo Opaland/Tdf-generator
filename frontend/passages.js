@@ -40,6 +40,42 @@ const EFPassages = {
     return scored.sort((a, b) => a.rank - b.rank || a.place[0].localeCompare(b.place[0], 'fr'));
   },
 
+  /** Écart au-delà duquel deux lieux de même nom restent des homonymes. Les
+   * arrivées d'une même ville se placent à plusieurs kilomètres (Paris :
+   * 12 km du Parc des Princes à Vincennes). */
+  MEME_LIEU_KM: 15,
+
+  /** Titre comparable d'un lieu (issue #1045) : sans « 1er passage » ni
+   * article élidé (« L'Alpe d'Huez » et « Alpe d'Huez »). */
+  cleTitre(nom) {
+    return EFPassages.fold(nom).replace(/ \d+ ?(er|re|e|eme) passage( sur la ligne)?$/, '').replace(/^l /, '');
+  },
+
+  /** Réunit les résultats d'un même lieu (issue #1045) : même titre
+   * comparable à moins de MEME_LIEU_KM. Le titre et la page sont ceux du
+   * lieu qui a le plus de passages ; `places` garde les lieux d'origine. */
+  regrouper(matches) {
+    const paquets = [];
+    for (const m of matches) {
+      const cle = EFPassages.cleTitre(m.place[0]);
+      const p = paquets.find((x) => x.cle === cle && x.membres.some((y) =>
+        EFPassages.km(y.place[1], y.place[2], m.place[1], m.place[2]) <= EFPassages.MEME_LIEU_KM));
+      if (p) p.membres.push(m);
+      else paquets.push({ cle, membres: [m] });
+    }
+    return paquets.map(({ membres }) => {
+      const places = membres.map((m) => m.place).sort((a, b) => b[4].length - a[4].length);
+      const passages = [...new Map(places.flatMap((p) => p[4]).map((x) => [`${x[0]}/${x[1]}/${x[2]}`, x])).values()];
+      const [nom, lat, lon, type] = places[0];
+      return {
+        place: [nom, lat, lon, type, passages, (places.find((p) => p[5]) || [])[5]],
+        places,
+        rank: Math.min(...membres.map((m) => m.rank)),
+        distance: membres[0].distance,
+      };
+    });
+  },
+
   /** Lieux à moins de `radiusKm` du point, du plus proche au plus loin. */
   near(places, lat, lon, radiusKm) {
     const out = [];
@@ -279,13 +315,13 @@ if (typeof document !== 'undefined') {
     }
     return recitsIdx;
   }
-  async function ajouterRecits(shown, matches, t) {
+  async function ajouterRecits(shown, lieux, t) {
     const ids = await chargerRecitsIdx();
     if (t !== jeton) return;
     const blocs = document.querySelectorAll('#passages-results .passage-lieu');
     let n = 0;
     shown.forEach((g, i) => {
-      const id = ids.get(EFPassages.cleLieu(matches[i].place));
+      const id = lieux[i].places.map((p) => ids.get(EFPassages.cleLieu(p))).find(Boolean);
       if (!id || !blocs[i] || n++ >= MAX_RECITS) return;
       if (!textes.has(id)) textes.set(id, EF.api(`/api/passages/recit/${encodeURIComponent(id)}`).catch((e) => { textes.delete(id); throw e; }));
       textes.get(id).then((r) => {
@@ -325,11 +361,12 @@ if (typeof document !== 'undefined') {
   }
 
   function show(matches, what, all = false) {
-    const groups = EFPassages.groups(matches, index.stage_names);
+    const lieux = EFPassages.regrouper(matches);
+    const groups = EFPassages.groups(lieux, index.stage_names);
     const shown = all ? groups : groups.slice(0, MAX_LIEUX);
     const n = groups.reduce((t, g) => t + g.passages.length, 0);
     document.getElementById('passages-results').innerHTML = shown.map(EFPassages.groupHtml).join('');
-    ajouterRecits(shown, matches, ++jeton);
+    ajouterRecits(shown, lieux, ++jeton);
     const vide = document.getElementById('passages-vide');
     if (!groups.length) {
       // État vide utile (issue #696) : ce qui n'est pas couvert, et quoi faire.
@@ -355,7 +392,7 @@ if (typeof document !== 'undefined') {
   }
 
   /** Lieux transcrits affichés d'emblée, dont les étapes ne se répètent pas. */
-  const affiches = (m) => m.slice(0, MAX_LIEUX).map((x) => x.place);
+  const affiches = (m) => EFPassages.regrouper(m).slice(0, MAX_LIEUX).flatMap((x) => x.places);
 
   function chercher(q) {
     const m = EFPassages.byName(index.places, q);
