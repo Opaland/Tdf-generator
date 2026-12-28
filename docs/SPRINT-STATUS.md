@@ -4969,7 +4969,8 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     CRLF, indentation à 4 et commentaires de clé lus ; signal et erreur
     de lancement dits dans le message d'échec.
   - [ ] 41.3d Workflow « sources publiques » qui ouvre une issue.
-  - [ ] 41.3e Budget de taille du premier écran.
+  - [x] 41.3e Budget de taille du premier écran (voir « Version 2.3, petites
+    tâches », 23g.2).
 - [x] 41.4 Récits d'étapes rédigés par Claude : le mécanisme (demande de
   l'utilisateur du 11/11/2026, « regarde pour implémenter Claude API dans le
   logiciel », en parallèle de la routine). Conception de l'étude (§ 4) :
@@ -7254,3 +7255,76 @@ Vérifié : les tests de A1 à A12 sont rouges sans les correctifs ; Playwright
 avant/après en 1440 et 375 px (A2, A5, A6, A8, A11). Non vérifié dans un
 navigateur : carnet d'une étape transcrite et fiche sans reconstitution (A3, A4,
 A9, A10, couverts par les tests seuls). Relecture adverse : à passer avant « done ».
+
+## Version 2.3 — calendrier des sorties et communes d'une trace (#228, #587)
+
+Vérifié avant de déclarer : le calendrier en carte de chaleur existe déjà
+(#228 phase 3, PR #238 : 52 dernières semaines, intensité par distance, détail
+au survol seulement). Une étape importée n'a aucun point de passage ; seul
+`city_hint` garde la commune de départ (géocodée à l'import).
+
+- [x] 2.3-A (#228) Calendrier des sorties lisible. Critères : on choisit les
+  12 derniers mois ou une année ayant des sorties ; l'intensité est relative à
+  la période affichée ; une phrase dit le nombre de jours avec sortie, la
+  distance et la plus longue journée ; les jours sont listés en texte, sans
+  survol ; à 375 px les cases gardent leur taille (le calendrier défile, pas la
+  page) ; rien de nouveau dans les exports ni la démo ; aucune dépendance.
+- [x] 2.3-B (#587) Communes de départ et d'arrivée d'une trace. Critères : dans
+  l'éditeur, pour une trace importée seulement, un bouton (rien sans clic) et
+  la mention de ce qu'il envoie ; chaque proposition s'accepte séparément, rien
+  n'est écrit sinon, le nom de l'étape n'est pas touché ; accepter garde le
+  tracé et l'état « done » ; une extrémité dans une zone de confidentialité
+  n'est ni envoyée au géocodeur ni proposée, et une commune acceptée puis
+  masquée par une zone sort des exports ; la mention sous le bouton dit qu'un
+  récit personnel envoie à Claude les communes acceptées. À l'import et pour les
+  communes traversées d'une trace, aucun point en zone (ou réglage illisible) ne
+  part : commune de départ, nommage des côtes, altimétrie.
+
+2.3-A et 2.3-B sont écrites : critères vérifiés par `test/extremitesTrace.test.js`,
+`test/tracesDashboard.test.js`, `test/editor.test.js` (vus rouges avant le code)
+et par Playwright avant/après en 1440 et 375 px (géocodeur simulé, hors ligne ;
+aucun appel réel à l'IGN ni à OpenStreetMap). Cochées après la relecture
+adverse. Envois à l'import masqués aussi (`test/importZones.test.js`, vu rouge
+avant le code) ; une côte au sommet masqué s'appelle « Côte du km N ».
+
+Relecture adverse : six points corrigés (`test/relectureZones.test.js`, vu rouge)
+— communes traversées gardées quand rien ne part ; récit personnel filtré par
+les zones ; remplacement d'une trace sur demande explicite seulement, refusé si
+un point de passage est en zone ; import refusé sans étape laissée ; calendrier
+des dates futures ; textes.
+
+## Version 2.3, petites tâches
+
+- [x] 23g.1 (S, #188) 2002/20 générée réellement. CA : base jetable, import neuf
+  (règle 26), BRouter public sans repli voiture ; distance comparée aux 144 km et
+  consignée ici.
+  Fait le 28/12/2026 : **151,2 km pour 144 km officiels (+5,0 %)**, 10 tronçons
+  tous routés par BRouter `fastbike`, aucun par OSRM. Chaque tour du circuit
+  mesure 7,32 km contre environ 6,5 km : l'excès vient du circuit, et le contrôle
+  « aller-retour » le signale à chaque tour (cause exacte non établie). La
+  vérification de l'étape reste en échec (seuil ±5 % dépassé de peu), dans la
+  tolérance de ±10 % de l'issue. Restent deux tronçons espacés (Lissy → Jossigny,
+  Champs-sur-Marne → Concorde) et la mention « non remesurée » de
+  `historic_routes.json` (2002/20), non modifiée ici.
+- [x] 23g.2 (S, = 41.3e) Budget de taille du premier écran. CA : un test sur le
+  site construit échoue si la page d'accueil et les fichiers qu'elle charge
+  dépassent le poids mesuré le 28/12/2026 augmenté d'une marge ; vu rouge.
+  Fait : `test/staticSiteSocle.test.js` ; 144 073 octets non compressés
+  (index.html, style.css, scripts, manifeste, icône), budget 158 000. Vu rouge
+  avec un budget nul. Mesure faite sur le jeu d'essai : la frise de l'accueil du
+  site réel est plus lourde et n'est pas mesurée ; les données lues après
+  l'affichage non plus.
+- [ ] 23g.3 (XS, #1067) Rattachements de 1991/13 et 1994/7. CA : corrigés sur une
+  source, ou motif écrit ici.
+  Non corrigés (motif) : les deux rattachements sont dans
+  `stage_itineraries.json`, hors du périmètre de ce lot. 1991/13 : Val-Louron
+  reste rattaché à Génos **à dessein** (placer le hameau crée un aller-retour de
+  1,2 km, note de l'étape). 1994/7 : « Futuroscope » est rattaché au centre de
+  Chasseneuil-du-Poitou, à environ 2,3 km de la position vérifiée de
+  `stage_towns.json` (géocodage + Nominatim) ; à reprendre en curation, avec
+  retraçage et mesure de l'étape.
+- [x] 23g.4 (XS) `npm audit` sans vulnérabilité ; `npm test` et lint verts.
+  Fait : `overrides` de `qs` (sous `typed-rest-client`) et de `minimatch` (sous
+  Stryker, qui fige `~10.2`), `minimatch` d'eslint remonté dans le verrou : 0
+  vulnérabilité. Stryker essayé sur un fichier avec `minimatch` 11 : lecture du
+  projet et passe initiale réussies.

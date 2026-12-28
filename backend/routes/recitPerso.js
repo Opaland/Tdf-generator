@@ -9,6 +9,16 @@ const { wrap, httpError } = require('../apiHelpers');
 const { creerSocle } = require('../claudeLocal');
 const { recitPersoFacts, requetePerso, empreinte, estHistorique } = require('../../pipeline/recitPerso');
 const { idDe } = require('./ecarts');
+const { maskStage, parseZones, PRIVACY_ZONES_KEY } = require('../../pipeline/privacy');
+
+/** Étape telle qu'elle peut partir à Claude : celle d'une trace passe par les
+ * zones de confidentialité, comme ses exports. */
+function pourClaude(full, zones) {
+  return maskStage(full, zones);
+}
+
+/** Départ ou arrivée masqué : le récit prendrait un autre point pour lui. */
+const boutMasque = (full, masquee) => [0, -1].some((i) => (full.waypoints || []).at(i) !== (masquee.waypoints || []).at(i));
 
 /**
  * @param o.socle     socle B partagé (server.js) ; sinon construit avec
@@ -20,14 +30,22 @@ function recitPersoRoutes(app, o = {}) {
   const socle = o.socle || creerSocle(o);
   const charger = o.charger || ((id) => require('../../pipeline/generate').loadStageFull(id));
   const base = () => o.db || require('../db').getDb();
+  const lire = (id) => {
+    const full = charger(id);
+    if (full?.track?.router !== 'trace') return { full, vue: full };
+    const vue = pourClaude(full, parseZones(require('../settings').getSetting(PRIVACY_ZONES_KEY)));
+    return { full, vue, masque: boutMasque(full, vue) };
+  };
+  const faitsDe = ({ vue, masque }) => (masque ? null : recitPersoFacts(vue));
 
   // Lecture seule, sans clé : le récit enregistré, s'il vaut encore.
   app.get('/api/stages/:id/recit-perso', (req, res) => {
     let id;
     try { id = idDe(req.params.id, 'étape'); } catch (e) { return res.status(400).json({ error: e.message }); }
-    const full = charger(id);
+    const lu = lire(id);
+    const { full } = lu;
     if (!full) return res.status(404).json({ error: 'Étape introuvable' });
-    const facts = recitPersoFacts(full);
+    const facts = faitsDe(lu);
     const ligne = base().prepare('SELECT facts_hash, text, model, created_at FROM user_stage_narratives WHERE stage_id = ?').get(id);
     const valide = Boolean(ligne && facts && ligne.facts_hash === empreinte(facts));
     res.json({
@@ -42,10 +60,12 @@ function recitPersoRoutes(app, o = {}) {
   app.post('/api/stages/:id/recit-perso', wrap(async (req, res) => {
     socle.verifierAppelant(req);
     const id = idDe(req.params.id, 'étape');
-    const full = charger(id);
+    const lu = lire(id);
+    const { full } = lu;
     if (!full) throw httpError(404, 'Étape introuvable');
     if (estHistorique(full)) throw httpError(409, 'étape historique : son récit est rédigé à part, à partir du profil officiel');
-    const facts = recitPersoFacts(full);
+    if (lu.masque) throw httpError(409, 'départ ou arrivée dans une zone de confidentialité (page Mes traces) : rien n’est envoyé à Claude');
+    const facts = faitsDe(lu);
     if (!facts) throw httpError(409, 'étape non générée : la générer d’abord (tracé et points de passage)');
     const r = await socle.executer(req, requetePerso(facts));
     base().prepare(`INSERT INTO user_stage_narratives (stage_id, facts_hash, text, model, cost_usd) VALUES (?, ?, ?, ?, ?)
@@ -57,3 +77,4 @@ function recitPersoRoutes(app, o = {}) {
 }
 
 module.exports = recitPersoRoutes;
+module.exports.pourClaude = pourClaude;

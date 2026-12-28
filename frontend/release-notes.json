@@ -1,5 +1,27 @@
 [
   {
+    "version": "2.3.0",
+    "date": "2026-12-28",
+    "title": "Calendrier des sorties et vie privée à l'import",
+    "resume": [
+      "Mes traces : calendrier des sorties par année, lisible sur téléphone.",
+      "Trace importée : un bouton propose les communes de départ et d'arrivée.",
+      "À l'import, aucun point d'une zone de confidentialité n'est plus envoyé."
+    ],
+    "moteur": {
+      "bugs": [
+        "Import : les points en zone de confidentialité ne sont envoyés ni au géocodage ni à l'altimétrie.",
+        "Une trace importée n'est remplacée par un tracé calculé que sur confirmation."
+      ]
+    },
+    "application": {
+      "features": [
+        "Calendrier des sorties : choix de l'année, résumé et liste des jours.",
+        "Éditeur : communes de départ et d'arrivée proposées, à accepter une par une."
+      ]
+    }
+  },
+  {
     "version": "2.2.2",
     "date": "2026-12-28",
     "title": "Trois étapes retracées",

@@ -435,51 +435,116 @@ function heatmapColor(level) {
   return `#${rgb.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 }
 
+const kmTexte = (km) => `${EF.dec(Math.round(km * 10) / 10)} km`;
+const jourTexte = (cle) => new Date(cle + 'T00:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' });
+
+/** Période du calendrier : une année civile, ou les `weeks` dernières semaines.
+ * L'année en cours s'arrête à `today`, ou à sa dernière sortie datée après (la
+ * date d'une étape se saisit à la main) ; une année future se montre entière. */
+function periodeCalendrier(daily, { year = null, weeks = 52, today = new Date() } = {}) {
+  const jour = today.toISOString().slice(0, 10);
+  if (year) {
+    if (String(year) !== jour.slice(0, 4)) return { debut: `${year}-01-01`, fin: `${year}-12-31` };
+    const fin = daily.reduce((m, d) => (d.date.startsWith(jour.slice(0, 4)) && d.date > m ? d.date : m), jour);
+    return { debut: `${year}-01-01`, fin };
+  }
+  const lundi = new Date(isoWeekKey(jour) + 'T00:00:00Z').getTime();
+  return { debut: new Date(lundi - (weeks - 1) * 7 * 86400000).toISOString().slice(0, 10), fin: jour };
+}
+
 /**
  * Heatmap calendaire façon GitHub (backlog #228, phase « Exploration ») :
  * une case par jour, semaines en colonnes (lundi en haut, dimanche en bas —
  * même convention ISO que isoWeekKey ci-dessus), intensité = distance du
  * jour relative au jour le plus actif de la période affichée (jamais une
  * échelle absolue en km, qui n'aurait aucun sens comparée d'un utilisateur
- * à l'autre). `today` injectable (tests) — par défaut la date réelle, pour
- * que la fenêtre affichée se termine toujours sur la semaine en cours,
- * comme GitHub.
+ * à l'autre). `today` injectable (tests). Taille fixe (width) : réduit à la
+ * largeur d'un téléphone, le calendrier était illisible ; il défile.
  */
-function buildCalendarHeatmap(daily, { weeks = 52, today = new Date() } = {}) {
-  const byDate = new Map(daily.map((d) => [d.date, d.distanceKm]));
-  const maxDistance = Math.max(0, ...daily.map((d) => d.distanceKm));
-  const todayKey = today.toISOString().slice(0, 10);
-  const mondayOfCurrentWeek = new Date(isoWeekKey(todayKey) + 'T00:00:00Z');
-  const startMonday = new Date(mondayOfCurrentWeek.getTime() - (weeks - 1) * 7 * 86400000);
+function buildCalendarHeatmap(daily, options = {}) {
+  const { debut, fin } = periodeCalendrier(daily, options);
+  const dansPeriode = daily.filter((d) => d.date >= debut && d.date <= fin);
+  const byDate = new Map(dansPeriode.map((d) => [d.date, d.distanceKm]));
+  const maxDistance = Math.max(0, ...dansPeriode.map((d) => d.distanceKm));
+  const debutMs = Date.parse(debut + 'T00:00:00Z');
+  const lundiMs = Date.parse(isoWeekKey(debut) + 'T00:00:00Z');
+  const weeks = Math.floor((Date.parse(fin + 'T00:00:00Z') - lundiMs) / (7 * 86400000)) + 1;
 
   const cell = 11;
   const gap = 3;
   const step = cell + gap;
-  const M = { l: 4, t: 16, r: 4, b: 4 };
+  const M = { l: 4, t: 16, r: 24, b: 4 };
   const W = M.l + weeks * step - gap + M.r;
   const H = M.t + 7 * step - gap + M.b;
 
   let cells = '';
   let labels = '';
   let lastMonth = null;
+  let lastLabelW = -9;
   for (let w = 0; w < weeks; w++) {
-    const colStart = new Date(startMonday.getTime() + w * 7 * 86400000);
-    const month = colStart.getUTCMonth();
-    if (month !== lastMonth) {
-      labels += `<text x="${M.l + w * step}" y="${M.t - 5}" font-size="9" fill="#5f5134">${EF.esc(colStart.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }))}</text>`;
+    const colMs = lundiMs + w * 7 * 86400000;
+    // La première colonne d'une année commence souvent en décembre.
+    const col = new Date(Math.max(colMs, debutMs));
+    const month = col.getUTCMonth();
+    // Deux mois à moins de trois colonnes se chevaucheraient.
+    if (month !== lastMonth && w - lastLabelW >= 3) {
+      labels += `<text x="${M.l + w * step}" y="${M.t - 5}" font-size="10" fill="#5f5134">${EF.esc(col.toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }))}</text>`;
       lastMonth = month;
+      lastLabelW = w;
     }
     for (let d = 0; d < 7; d++) {
-      const day = new Date(colStart.getTime() + d * 86400000);
-      const dateKey = day.toISOString().slice(0, 10);
-      if (day > today) continue; // jamais de case pour un jour futur
+      const dateKey = new Date(colMs + d * 86400000).toISOString().slice(0, 10);
+      if (dateKey < debut || dateKey > fin) continue;
       const distanceKm = byDate.get(dateKey) || 0;
       const level = distanceKm > 0 && maxDistance > 0 ? Math.max(1, Math.ceil((distanceKm / maxDistance) * 4)) : 0;
-      const label = `${EF.esc(new Date(dateKey + 'T00:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' }))} : ${distanceKm > 0 ? EF.dec(Math.round(distanceKm * 10) / 10) + ' km' : 'aucune sortie'}`;
+      const label = `${EF.esc(jourTexte(dateKey))} : ${distanceKm > 0 ? kmTexte(distanceKm) : 'aucune sortie'}`;
       cells += `<rect x="${M.l + w * step}" y="${M.t + d * step}" width="${cell}" height="${cell}" rx="2" fill="${heatmapColor(level)}"><title>${label}</title></rect>`;
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calendrier des sorties, ${weeks} dernières semaines">${labels}${cells}</svg>`;
+  const nom = options.year ? `année ${options.year}` : '12 derniers mois';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calendrier des sorties, ${nom}">${labels}${cells}</svg>`;
+}
+
+/** Calendrier complet : choix de la période, résumé en texte, grille, légende
+ * et liste des jours (lisibles sans survol). */
+function buildCalendarBlock(daily, { year = null, today = new Date() } = {}) {
+  const annees = [...new Set(daily.map((d) => d.date.slice(0, 4)))].sort().reverse();
+  const { debut, fin } = periodeCalendrier(daily, { year, today });
+  const jours = daily.filter((d) => d.date >= debut && d.date <= fin && d.distanceKm > 0);
+  const max = jours.reduce((m, d) => (!m || d.distanceKm > m.distanceKm ? d : m), null);
+  const titre = year ? `En ${year}` : 'Sur les 12 derniers mois';
+  const resume = max
+    ? `${titre} : ${jours.length} jour${jours.length > 1 ? 's' : ''} avec sortie, ${kmTexte(jours.reduce((t, d) => t + d.distanceKm, 0))} ; la plus longue journée : ${kmTexte(max.distanceKm)} le ${jourTexte(max.date)}.`
+    : `${titre} : aucun jour avec sortie.`;
+  const choix = [['', '12 derniers mois'], ...annees.map((a) => [a, a])]
+    .map(([v, l]) => `<option value="${EF.esc(v)}"${v === String(year || '') ? ' selected' : ''}>${EF.esc(l)}</option>`).join('');
+  const carre = (n) => `<svg width="11" height="11" aria-hidden="true"><rect width="11" height="11" rx="2" fill="${heatmapColor(n)}"/></svg>`;
+  return `<label class="field">Période du calendrier <select id="heatmap-year">${choix}</select></label>
+    <p class="meta-line">${EF.esc(resume)}</p>
+    <div class="u-ox-auto" id="heatmap-scroll" tabindex="0" role="region" aria-label="Calendrier (défilant)">${buildCalendarHeatmap(daily, { year, today })}</div>
+    <p class="meta-line">Distance du jour, de rien à la plus longue : <span style="white-space:nowrap">${[0, 1, 2, 3, 4].map(carre).join(' ')}</span></p>` +
+    (jours.length ? `<details><summary>Liste des jours avec sortie</summary><ul>${jours.map((d) => `<li>${jourTexte(d.date)} : ${kmTexte(d.distanceKm)}</li>`).join('')}</ul></details>` : '');
+}
+
+let heatmapYear = null;
+
+function renderCalendar(daily) {
+  const box = document.getElementById('summary-heatmap');
+  if (heatmapYear && !daily.some((d) => d.date.startsWith(heatmapYear))) heatmapYear = null;
+  box.innerHTML = buildCalendarBlock(daily, { year: heatmapYear });
+  box.querySelector('select').addEventListener('change', (e) => {
+    heatmapYear = e.target.value || null;
+    renderCalendar(daily);
+    calerCalendrier();
+    box.querySelector('select').focus();
+  });
+}
+
+/** Sur un écran étroit, les 12 derniers mois s'ouvrent sur les plus récents.
+ * À appeler une fois le bilan affiché (largeurs nulles sinon). */
+function calerCalendrier() {
+  const s = document.getElementById('heatmap-scroll');
+  if (s && !heatmapYear) s.scrollLeft = s.scrollWidth;
 }
 
 // Bilan personnel façon VeloViewer (backlog #228, phase fondations) : agrège
@@ -932,7 +997,7 @@ async function loadSummary() {
     document.getElementById('summary-exploration-tiles').innerHTML = explorationTiles
       .map((t) => `<div class="stat"><div class="v">${EF.esc(String(t.v))}</div><div class="l">${EF.esc(t.l)}</div></div>`)
       .join('');
-    document.getElementById('summary-heatmap').innerHTML = buildCalendarHeatmap(s.daily);
+    renderCalendar(s.daily);
     renderTraceMap(`${s.traceCount}:${s.totalDistanceKm}`).catch(() => {}); // non bloquant : le bilan reste utilisable sans la carte
     const citiesList = document.getElementById('summary-cities');
     citiesList.innerHTML = exploration.cities
@@ -957,6 +1022,7 @@ async function loadSummary() {
       </tr>`).join('') || '<tr><td colspan="6" class="meta-line">Aucune sortie.</td></tr>';
 
     box.style.display = 'block';
+    calerCalendrier();
   } catch {
     // Non essentiel : l'écran reste utilisable sans le bilan.
   }
@@ -1019,5 +1085,5 @@ document.addEventListener('DOMContentLoaded', async () => {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { eddington, eddingtonTiles, importTraceFiles, importFromLink, isoWeekKey, formatPeriodLabel, formatDuration, computeAwards, buildCumulativeChart, buildWeeklyBarChart, buildCalendarHeatmap, heatmapColor, buildGearRows, buildGearSelect, buildEffortRows };
+  module.exports = { eddington, eddingtonTiles, importTraceFiles, importFromLink, isoWeekKey, formatPeriodLabel, formatDuration, computeAwards, buildCumulativeChart, buildWeeklyBarChart, buildCalendarHeatmap, buildCalendarBlock, heatmapColor, buildGearRows, buildGearSelect, buildEffortRows };
 }

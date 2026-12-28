@@ -61,6 +61,10 @@ function parseZones(stored) {
 const inZone = (p, zones) =>
   p && Number.isFinite(p.lat) && Number.isFinite(p.lon) && zones.some((z) => haversine(p, z) <= z.radiusM);
 
+/** Rien ne part d'un point masqué vers un service extérieur : point dans une
+ * zone, ou réglage illisible (`zones === null`). */
+const masque = (p, zones) => zones === null || inZone(p, zones);
+
 /**
  * Copie d'une étape complète (loadStageFull) telle qu'elle peut sortir de
  * l'application. Ne touche qu'aux traces importées (`track.router ===
@@ -78,7 +82,7 @@ const inZone = (p, zones) =>
  */
 function maskStage(full, zones) {
   if (!full || full.track?.router !== 'trace' || (zones && !zones.length)) return full;
-  const hidden = (p) => zones === null || inZone(p, zones);
+  const hidden = (p) => masque(p, zones);
   const removed = full.samples.filter(hidden).map((sm) => sm.dist_m);
   if (!removed.length && zones !== null) return full;
   // Portion [aM, bM] recouvrant au moins un échantillon masqué.
@@ -118,4 +122,4 @@ function maskStage(full, zones) {
   };
 }
 
-module.exports = { PRIVACY_ZONES_KEY, validateZones, parseZones, inZone, maskStage, MAX_ZONES, MIN_RADIUS_M, MAX_RADIUS_M };
+module.exports = { PRIVACY_ZONES_KEY, validateZones, parseZones, inZone, masque, maskStage, MAX_ZONES, MIN_RADIUS_M, MAX_RADIUS_M };
