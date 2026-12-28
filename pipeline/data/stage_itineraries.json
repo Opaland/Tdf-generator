@@ -16100,11 +16100,14 @@
        "confidence": "ok"
       },
       {
-       "label": "La Roche (Savennières ?)",
+       "label": "La Roche",
        "km": 95,
        "kind": "lieu-dit",
-       "note": "pas d'altitude imprimée ; imprimé « LA ROCHE » ; 43 m. et 76 m. colonnes sans nom après ; non placé : le point Nominatim est sur des rochers (Pierre Bécherelle), pas sur un lieu habité, et faisait 10,4 km à vol d'oiseau depuis Angers pour 8 au profil (règles 7 et 11) ; la Haute Roche (Saint-Léger-de-Linières), à 8,3 km d'Angers, est un candidat non confirmé (audit Mireille du 17/12)",
-       "confidence": "non-place"
+       "note": "pas d'altitude imprimée ; imprimé « LA ROCHE » (relu sur l'image agrandie le 28/12/2026) ; 43 m. et 76 m. colonnes sans nom après ; placé à l'arrêt « La Roche » de l'ancienne route nationale, Saint-Jean-de-Linières (Nominatim, 28/12/2026, règle 21) : 8 km à vol d'oiseau d'Angers pour 8 au profil, 73 m au MNT (Géoplateforme) pour une courbe à 71 m juste avant le nom ; le rocher de Pierre Bécherelle, écarté le 17/12, n'est pas repris",
+       "confidence": "ok",
+       "lat": 47.4581136,
+       "lon": -0.6568769,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Saint-Georges-sur-Loire",
@@ -18624,7 +18627,7 @@
        "confidence": "non-place"
       },
       {
-       "label": "Monaco (stade Louis-II)",
+       "label": "Monaco (stade)",
        "km": 236,
        "kind": "ville",
        "note": "15 m imprimés ; imprimé « MONACO (STADE) » ; arrivée ; arrivée « (STADE) » ; altitude 15 m imprimée juste avant le nom ; « (STADE) » imprimé : stade Louis-II de 1939, emplacement non sourcé, arrivée laissée à l'ancre de Monaco (lieu imprimé non situé)",
@@ -20160,7 +20163,7 @@
        "confidence": "non-place"
       },
       {
-       "label": "?",
+       "label": "Nom illisible (« LA C?A?E »)",
        "km": 23.3,
        "kind": "lieu-dit",
        "note": "17? m imprimés ; imprimé « LA C?A?E » ; km imprimé illisible (rangée des km illisible, mesuré ≈ 23,3) ; non placé : km approché (règle 4) ; rangée des km illisible (chiffres de 3 px) : km mesuré à l'échelle 1,3875 px/km sur la colonne lue en rotation, présence d'un km imprimé non déterminable ; nom illisible (« LA CRAYE » / « LA CRÊTE » ?) ; Vallon-en-Sully attendu vers ce km sur la N144, non lu",
@@ -20209,14 +20212,14 @@
        "confidence": "non-place"
       },
       {
-       "label": "?",
+       "label": "Nom illisible (« ?ARIOLLE »)",
        "km": 63.6,
        "kind": "lieu-dit",
        "note": "pas d'altitude imprimée ; imprimé « ?ARIOLLE » ; km imprimé illisible (rangée des km illisible, mesuré ≈ 63,6) ; non placé : km approché (règle 4) ; rangée des km illisible (chiffres de 3 px) : km mesuré à l'échelle 1,3875 px/km sur la colonne lue en rotation, présence d'un km imprimé non déterminable ; nom illisible (« JARIOLLE » ?)",
        "confidence": "non-place"
       },
       {
-       "label": "?",
+       "label": "Nom illisible (« COU?R?N »)",
        "km": 68.6,
        "kind": "lieu-dit",
        "note": "pas d'altitude imprimée ; imprimé « COU?R?N » ; km imprimé illisible (rangée des km illisible, mesuré ≈ 68,6) ; non placé : km approché (règle 4) ; rangée des km illisible (chiffres de 3 px) : km mesuré à l'échelle 1,3875 px/km sur la colonne lue en rotation, présence d'un km imprimé non déterminable ; nom illisible (« COUDRON » ?) ; suivi d'une altitude sans nom 1?? m",
