@@ -7254,3 +7254,31 @@ Vérifié : les tests de A1 à A12 sont rouges sans les correctifs ; Playwright
 avant/après en 1440 et 375 px (A2, A5, A6, A8, A11). Non vérifié dans un
 navigateur : carnet d'une étape transcrite et fiche sans reconstitution (A3, A4,
 A9, A10, couverts par les tests seuls). Relecture adverse : à passer avant « done ».
+
+## Version 2.3 — calendrier des sorties et communes d'une trace (#228, #587)
+
+Vérifié avant de déclarer : le calendrier en carte de chaleur existe déjà
+(#228 phase 3, PR #238 : 52 dernières semaines, intensité par distance, détail
+au survol seulement). Une étape importée n'a aucun point de passage ; seul
+`city_hint` garde la commune de départ (géocodée à l'import).
+
+- [ ] 2.3-A (#228) Calendrier des sorties lisible. Critères : on choisit les
+  12 derniers mois ou une année ayant des sorties ; l'intensité est relative à
+  la période affichée ; une phrase dit le nombre de jours avec sortie, la
+  distance et la plus longue journée ; les jours sont listés en texte, sans
+  survol ; à 375 px les cases gardent leur taille (le calendrier défile, pas la
+  page) ; rien de nouveau dans les exports ni la démo ; aucune dépendance.
+- [ ] 2.3-B (#587) Communes de départ et d'arrivée d'une trace. Critères : dans
+  l'éditeur, pour une trace importée seulement, un bouton (rien sans clic) et
+  la mention de ce qu'il envoie ; chaque proposition s'accepte séparément, rien
+  n'est écrit sinon, le nom de l'étape n'est pas touché ; accepter garde le
+  tracé et l'état « done » ; une extrémité dans une zone de confidentialité
+  n'est ni envoyée au géocodeur ni proposée, et une commune acceptée puis
+  masquée par une zone sort des exports.
+
+2.3-A et 2.3-B sont écrites : critères vérifiés par `test/extremitesTrace.test.js`,
+`test/tracesDashboard.test.js`, `test/editor.test.js` (vus rouges avant le code)
+et par Playwright avant/après en 1440 et 375 px (géocodeur simulé, hors ligne ;
+aucun appel réel à l'IGN ni à OpenStreetMap). Cases à cocher après la relecture
+adverse. Constat hors périmètre : à l'import, le point de départ est envoyé au
+géocodeur même s'il est dans une zone de confidentialité.

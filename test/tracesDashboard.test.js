@@ -15,7 +15,7 @@ global.EF = { dec: (v) => (v == null ? v : String(v).replace('.', ',')), esc: (s
 
 const {
   isoWeekKey, formatPeriodLabel, formatDuration, computeAwards, buildCumulativeChart, buildWeeklyBarChart,
-  buildCalendarHeatmap, heatmapColor,
+  buildCalendarHeatmap, heatmapColor, buildCalendarBlock,
 } = require('../frontend/traces.js');
 
 function day(date, distanceKm, ascentM, elapsedTimeS) {
@@ -142,4 +142,30 @@ test('buildCalendarHeatmap : un jour connu apparaît avec sa distance dans l\'in
 test('buildCalendarHeatmap : distance totale nulle (toutes les sorties à 0 km) → jamais de division par zéro (NaN)', () => {
   const svg = buildCalendarHeatmap([day('2026-09-15', 0, 0, 0)], { today: new Date('2026-09-21T00:00:00Z'), weeks: 4 });
   assert.ok(!svg.includes('NaN'));
+});
+
+// Version 2.3 (#228) : choix de l'année et texte sans survol.
+test('buildCalendarHeatmap : une année choisie va du 1er janvier au 31 décembre, intensité relative à elle seule', () => {
+  const today = new Date('2026-09-21T00:00:00Z');
+  const daily = [day('2025-05-03', 40, 0), day('2026-09-15', 400, 0)];
+  const svg = buildCalendarHeatmap(daily, { year: 2025, today });
+  assert.ok(svg.includes('01/01/2025') && svg.includes('31/12/2025'));
+  assert.ok(!svg.includes('31/12/2024') && !svg.includes('/2026'));
+  assert.ok(svg.includes(`fill="${heatmapColor(4)}"><title>03/05/2025`), 'le maximum est celui de l’année affichée');
+  // Année en cours : rien après aujourd'hui.
+  assert.ok(!buildCalendarHeatmap(daily, { year: 2026, today }).includes('22/09/2026'));
+});
+
+test('buildCalendarBlock : choix des années avec sorties, phrase de résumé, liste des jours, largeur fixe', () => {
+  const today = new Date('2026-09-21T00:00:00Z');
+  const daily = [day('2024-02-01', 10, 0), day('2025-05-03', 40, 0), day('2025-07-14', 90.5, 0)];
+  const html = buildCalendarBlock(daily, { year: 2025, today });
+  assert.deepStrictEqual([...html.matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]), ['', '2025', '2024']);
+  assert.ok(html.includes('<option value="2025" selected>'));
+  assert.ok(html.includes('En 2025 : 2 jours avec sortie, 130,5 km ; la plus longue journée : 90,5 km le 14/07/2025.'), html);
+  assert.ok(html.includes('<li>14/07/2025 : 90,5 km</li>') && !html.includes('<li>01/02/2024'));
+  assert.match(html, /<svg[^>]* width="\d+"/, 'cases à taille fixe : le calendrier défile à 375 px');
+  assert.match(html, /role="region"[^>]*tabindex="0"|tabindex="0"[^>]*role="region"/);
+  const vide = buildCalendarBlock(daily, { today });
+  assert.ok(vide.includes('Sur les 12 derniers mois : aucun jour avec sortie.'), vide);
 });
