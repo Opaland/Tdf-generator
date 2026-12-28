@@ -672,10 +672,20 @@ cousin dont plusieurs idées de ce README/backlog sont directement reprises).
 | [issue #10](https://github.com/Opaland/Tdf-generator/issues/10) | Le backlog détaillé, par thème |
 | [issue #14](https://github.com/Opaland/Tdf-generator/issues/14) | L'étude concurrentielle — contre qui, quelles idées en retenir |
 
+## Application installable et mises à jour
+
+Le site public et l'application locale s'installent comme une application
+(bouton « Installer l'application » en pied de page ; sur iPhone et iPad,
+Partager puis « Sur l'écran d'accueil »). Rien n'est gardé en cache : sans
+réseau, une page « hors ligne » le dit. Quand le contenu publié change
+(`version.json`), une page restée ouverte propose de recharger, sans jamais le
+faire seule.
+
 ## Outils Claude Code du dépôt (`.claude/`)
 
-Pour qui développe ici avec Claude Code : trois skills (`/porte` avant PR,
-`/revue-sprint` après chaque tâche, `/revue-globale` en fin de session) et
+Pour qui développe ici avec Claude Code : quatre skills (`/porte` avant PR,
+`/revue-sprint` après chaque tâche, `/revue-globale` en fin de session,
+`/release` pour sortir une version) et
 trois agents de relecture (`relecteur-adverse` : technique, cherche ce qu'un diff a cassé ;
 `revue-personas` : 37 personas réparties en 5 familles (produit, domaine
 cyclisme/TDF, développement, QA, utilisateurs finaux) ;

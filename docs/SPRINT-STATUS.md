@@ -7132,17 +7132,24 @@ relecture adverse avant fusion pour tout code.
 
 Audit : `docs/AUDIT_AGENTIQUE_PWA_28_12.md`.
 
-- [ ] 52.1 « Interroger le Tour » (M). CA : boucle d'outils bornée dans la
+- [x] 52.1 « Interroger le Tour » (M). CA : boucle d'outils bornée dans la
   passerelle (tours, budget, erreurs d'outil rendues au modèle) ; réponse
   refusée si aucun outil n'a été lu ou si un nombre n'en vient pas ;
   commande et route locale sous Garde ; tests avec le double, puis un appel
   réel par workflow manuel.
-- [ ] 52.2 PWA (S). CA : service worker enregistré sur le site publié ; page
-  « hors ligne » quand le réseau manque, aucune donnée servie du cache ;
+- [x] 52.2 PWA (S). CA : service worker enregistré sur le site publié ; page
+  « hors ligne » quand le réseau manque, rien mis en cache ;
   `id` au manifeste ; bouton d'installation, indication sur iPhone ; vérifié
   dans Chromium.
-- [ ] 52.3 Nouvelle version signalée (S). CA : `version.json` change quand le
+- [x] 52.3 Nouvelle version signalée (S). CA : `version.json` change quand le
   contenu publié change ; bandeau avec « Recharger » et « Plus tard », jamais
   de rechargement automatique ; vérifié dans Chromium.
-- [ ] 52.4 Skill `release` (XS). CA : la procédure de la règle 15 en un skill,
+- [x] 52.4 Skill `release` (XS). CA : la procédure de la règle 15 en un skill,
   intégrations Gemini regénérées.
+
+Vérifié le 28/12/2026 : appel réel par le workflow manuel (question sur
+Bressuire, réponse identique aux données de l'outil, 0,04 $) ; dans Chromium
+(375 px), sur le serveur local et le site construit : service worker actif,
+aucune erreur d'installabilité, page « hors ligne », bandeau puis
+rechargement, bouton d'installation (événement simulé). Non vérifié : une
+vraie installation sur téléphone.

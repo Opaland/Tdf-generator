@@ -40,8 +40,8 @@ sur le site public (le site n'appelle jamais Claude).
 | Manifeste sans `id` | identité de l'application liée à `start_url` |
 | Aucun bouton d'installation, rien pour iPhone | l'installation reste cachée dans les menus |
 
-Correctifs : enregistrement sur les deux sites, page « hors ligne » seule mise
-en cache (aucune donnée servie d'un cache, décision de `sw.js` conservée),
+Correctifs : enregistrement sur les deux sites, page « hors ligne » écrite dans
+`sw.js` (rien n'est mis en cache, décision conservée),
 `id`, bouton d'installation et indication iPhone.
 
 Non fait : captures d'écran dans le manifeste, lecture hors ligne des pages
