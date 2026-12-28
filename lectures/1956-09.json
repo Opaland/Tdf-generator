@@ -1,0 +1,514 @@
+{
+ "year": "1956",
+ "stage": "09",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.4063,
+ "lectures": [
+  {
+   "total_km": 220,
+   "points": [
+    {
+     "label": "LA ROCHELLE",
+     "km": 0,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137-D.110",
+     "km": 15,
+     "alt": 18,
+     "kind": "autre"
+    },
+    {
+     "label": "Carrefour N.137-N.137C",
+     "km": 21,
+     "alt": 9,
+     "kind": "autre"
+    },
+    {
+     "label": "GRAND-VERGEROUX",
+     "km": 27,
+     "alt": 6,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROCHEFORT",
+     "km": 31,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137-N.739",
+     "km": null,
+     "alt": 21,
+     "kind": "autre"
+    },
+    {
+     "label": "TONNAY-CHARENTE",
+     "km": 37,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-AGNANT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE",
+     "km": 48,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.733-D.18",
+     "km": null,
+     "alt": 2,
+     "kind": "autre"
+    },
+    {
+     "label": "CADEUIL",
+     "km": null,
+     "alt": 17,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTREBEAU",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MÉDIS",
+     "km": 76,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "ROYAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DIDONNE",
+     "km": 88,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "COZES",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BASTILLE",
+     "km": 106,
+     "alt": 35,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LORIGNAC",
+     "km": null,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-CIERS-DU-TAILLON",
+     "km": 124,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-CIERS-SUR-GIRONDE",
+     "km": 142,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAUD-ET-ST-LOUIS",
+     "km": 147,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRONY",
+     "km": 155,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAYE",
+     "km": 162,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE",
+     "km": 168,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAYON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-SUR-GIRONDE",
+     "km": 176,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": 182,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-ANDRÉ-DE-CUBZAC",
+     "km": 185,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "CUBZAC-LES-PONTS",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-VINCENT-DE-PAUL",
+     "km": 191,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "LAGRAVE",
+     "km": 195,
+     "alt": 14,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARBON-BLANC",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-PIERRE",
+     "km": null,
+     "alt": 5,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": 220,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Mentions d'altitude sans nom lisible (14 m vers km 7, 13 m vers km 96, 56 m vers km 114, 45 m vers km 138) : non listées comme points car aucun nom n'est déchiffrable.",
+    "Carrefour N.137-N.739 : km imprimé illisible (zone 31/33/37 confuse).",
+    "SAINT-AGNANT / VILLENEUVE : le km 48 est placé entre les deux libellés, attribution à VILLENEUVE incertaine.",
+    "Carrefour N.733-D.18 : numéro de route et altitude (2 m) peu lisibles.",
+    "PONTREBEAU : orthographe incertaine (FONTREBEAU possible).",
+    "MÉDIS : nom peu lisible.",
+    "DIDONNE : nom peu lisible ; km lu 88 mais pourrait être 82.",
+    "COZES : aucun km lisible sous le nom ; le chiffre voisin (86 ou 96) semble rattaché à la mention 13 m.",
+    "LORIGNAC / ST-CIERS-DU-TAILLON : km 124 placé entre les deux, attribution incertaine ; nom LORIGNAC peu lisible.",
+    "PRIGNAC : orthographe incertaine (PEYRIGNAC possible).",
+    "CUBZAC-LES-PONTS, ST-VINCENT-DE-PAUL, LAGRAVE, CARBON-BLANC : kms imprimés (185 à 195) serrés et peu lisibles, attribution incertaine."
+   ]
+  },
+  {
+   "total_km": 220,
+   "points": [
+    {
+     "label": "LA ROCHELLE",
+     "km": 0,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137-D.110",
+     "km": 15,
+     "alt": 18,
+     "kind": "autre"
+    },
+    {
+     "label": "Carrefour N.137-N.137C",
+     "km": 21,
+     "alt": 9,
+     "kind": "autre"
+    },
+    {
+     "label": "GRAND-VERGEROUX",
+     "km": null,
+     "alt": 6,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROCHEFORT",
+     "km": 27,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.137-N.739",
+     "km": 33,
+     "alt": 21,
+     "kind": "autre"
+    },
+    {
+     "label": "TONNAY-CHARENTE",
+     "km": 37,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-AGNANT",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE",
+     "km": 48,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Carrefour N.733-D.18",
+     "km": null,
+     "alt": 2,
+     "kind": "autre"
+    },
+    {
+     "label": "CADEUIL",
+     "km": null,
+     "alt": 17,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FONTBEDEAU",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MÉDIS",
+     "km": 76,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "ROYAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "DIDONNE",
+     "km": 82,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "COZES",
+     "km": 96,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BASTILLE",
+     "km": 106,
+     "alt": 35,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LORIGNAC",
+     "km": null,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-CIERS-DU-TAILLON",
+     "km": 124,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-CIERS-SUR-GIRONDE",
+     "km": 142,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAUD-ET-ST-LOUIS",
+     "km": 147,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRONY",
+     "km": 155,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAYE",
+     "km": 162,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE",
+     "km": 168,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BAYON",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-SUR-GIRONDE",
+     "km": 176,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": 182,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-ANDRÉ-DE-CUBZAC",
+     "km": 185,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "CUBZAC-LES-PONTS",
+     "km": 188,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-VINCENT-DE-PAUL",
+     "km": 191,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "LAGRAVE",
+     "km": 195,
+     "alt": 14,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CARBON-BLANC",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-PIERRE",
+     "km": null,
+     "alt": 5,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": 220,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitudes « 14 m. » (km 7), « 13 m. » (vers km 96), « 56 m. » (vers km 114) et « 45 m. » (vers km 137) : imprimées sans nom lisible. Elles ne sont pas listées comme points.",
+    "GRAND-VERGEROUX / ROCHEFORT : un seul km imprimé (27) pour deux noms très proches. Il est rattaché à Rochefort. Les altitudes (6 m., 5 m.) sont peu lisibles.",
+    "Carrefour N.137-N.739 / TONNAY-CHARENTE : les km lus « 33 » et « 37 » sont incertains (le premier pourrait être 31). L'altitude de Tonnay-Charente (4 m.) est incertaine.",
+    "SAINT-AGNANT / VILLENEUVE (Charente-Maritime) : le km 48 est imprimé entre les deux noms. Il est rattaché à Villeneuve sans certitude. Aucune altitude n'est lisible pour Saint-Agnant.",
+    "Carrefour N.733-D.18 : l'intitulé et l'altitude (2 m.) sont peu lisibles.",
+    "MÉDIS : nom très flou (pourrait être lu « BERNON »). Lecture retenue par cohérence avec l'itinéraire Saujon–Royan.",
+    "ROYAN : aucun km ni aucune altitude lisible sous le nom.",
+    "COZES / LA BASTILLE : les km 96 et 106 sont décalés par rapport aux noms. Le rattachement est incertain.",
+    "LORIGNAC : nom flou (pourrait se lire « GORIGNAC ») ; aucun km lisible.",
+    "BRAUD-ET-ST-LOUIS, SAINT-ANDRONY, VILLENEUVE (Gironde), BAYON, PRIGNAC : altitudes illisibles. Pour Villeneuve et Bayon, un seul km (168) est lisible pour les deux noms.",
+    "Série 182 / 185 / 188 / 191 / 195 (Prignac à Lagrave) : chiffres serrés et flous, en particulier 188 et 191.",
+    "CARBON-BLANC et PONT-DE-PIERRE : aucun km imprimé lisible."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 33,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "PONTREBEAU",
+    "a": {
+     "label": "PONTREBEAU",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "FONTBEDEAU",
+    "b": {
+     "label": "FONTBEDEAU",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "GRAND-VERGEROUX",
+    "a": 27,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "ROCHEFORT",
+    "a": 31,
+    "b": 27
+   },
+   {
+    "type": "km",
+    "label": "Carrefour N.137-N.739",
+    "a": null,
+    "b": 33
+   },
+   {
+    "type": "km",
+    "label": "DIDONNE",
+    "a": 88,
+    "b": 82
+   },
+   {
+    "type": "km",
+    "label": "COZES",
+    "a": null,
+    "b": 96
+   },
+   {
+    "type": "km",
+    "label": "CUBZAC-LES-PONTS",
+    "a": null,
+    "b": 188
+   }
+  ]
+ }
+}

@@ -7106,7 +7106,7 @@ passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
 
 ## Release 2.0.0 (28/12/2026)
 
-- [ ] #1038 (M) — version en pied de page, 3 points au clic. CA : la version du
+- [x] #1038 (M) — version en pied de page, 3 points au clic. CA : la version du
   paquet a son entrée de changelog avec 3 points (testé) ; bouton sur les deux
   sites ; processus de release et maintenance mensuelle écrits dans AGENTS.md.
 
@@ -7131,7 +7131,7 @@ relecture adverse avant fusion pour tout code.
 - [x] #347 (S) — CA : proposition à jour (site public, concurrents vérifiés),
   décisions nommées, rien de publié ni changé sur le site. `docs/MARKETING.md`.
 
-- [ ] Workflow « Tag et version » (demande de Cédric du 28/12). CA : après une
+- [x] Workflow « Tag et version » (#1055, #1056) (demande de Cédric du 28/12). CA : après une
   CI verte sur main, tag vX.Y.Z et version GitHub créés une seule fois, avec
   les 3 points ; version 2.1.0.
 
@@ -7167,3 +7167,25 @@ de la question exclues, résultat tronqué, iPad, exception `invite.prompt`
 resserrée). Reste connu : le vérificateur contrôle la présence des nombres,
 pas leur association ; fermer la page n'interrompt pas la boucle, bornée par
 son plafond.
+
+## Ménage des branches (demande de Cédric du 28/12/2026)
+
+- [ ] #1058 (S, suppression des branches refusée, HTTP 403) — CA : les 184 lectures de profils des 29 branches `lectures/`
+  sont sur main (`lectures/`, identiques à l'octet) ; récits des branches
+  `recits/` vérifiés présents sur main ou retirés volontairement (#941, #929) ;
+  `claude/donnees-ouvertes-775` non fusionnée (remplacée par #956) ; version
+  2.1.1. Branches supprimées après la fusion.
+
+## Routine curation du 28/12/2026 (cinq fois le quota)
+
+- [x] Reprises de curation 1953-1994 : points placés ou motivés (#987, #569,
+  #561, #860, #876, #870, #831), #756, #663, #1035, causes d'écart (#761).
+  CA : chaque point sans position a son motif ; étapes retouchées retracées,
+  remesurées à vélo sans repli voiture ; audit Mireille sans écart bloquant.
+
+## Revue de fin de routine du 28/12/2026
+
+- [x] La construction du site ne modifie plus la base (test
+  `buildSiteBaseIntacte`) ; texte du changelog 2.1.1 et story #1058 remis en
+  accord avec l'état du dépôt ; version 2.1.2.
+

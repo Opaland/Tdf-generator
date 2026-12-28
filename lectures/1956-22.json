@@ -1,0 +1,62 @@
+{
+ "year": "1956",
+ "stage": "22",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.0638,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Montluçon",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Paris",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Montluçon : aucun km ni altitude lisible sous le nom. Le 0 visible appartient à la graduation de l'échelle, pas à une valeur imprimée sous le nom.",
+    "Paris : km et altitude illisibles, car le chiffre en bout de ligne est coupé ou flou à droite de la graduation 330.",
+    "total_km : aucune longueur totale lisible ; le dernier nombre à droite est tronqué.",
+    "Noms intermédiaires : une quarantaine de libellés verticaux (villes, côtes, lieux-dits) sont imprimés le long du profil, mais la résolution de l'image ne permet d'en lire aucun. Je ne les transcris pas pour éviter d'en inventer.",
+    "Kilomètres intermédiaires : une rangée de km est imprimée sous l'échelle. Les valeurs entrevues, toutes incertaines, sont environ 8, 19, 23, 27, 33, 45, 55, 57, 64, 75, 83, 93, 108, 123, 140, 142, 148, 158, 162, 173, 181, 191, 211, 233, 234, 236, 247, 258, 263, 268, 273, 288, 292, 302, 305, 333. Je ne peux pas les rattacher de façon fiable à des noms illisibles.",
+    "Altitudes : aucune altitude n'est lisible ; les éventuelles cotes en mètres le long des libellés sont illisibles à cette résolution."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Montluçon",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Paris",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution insuffisante : seuls « MONTLUCON » et « PARIS », imprimés en grand aux deux extrémités, sont lisibles. Les quelque 50 à 60 noms intermédiaires, imprimés verticalement en très petits caractères, sont illisibles. Ils n'ont pas été transcrits pour ne pas les inventer.",
+    "Altitudes : aucune altitude n'est lisible, ni sur la rangée des chiffres ni dans les colonnes des noms. Toutes valent null.",
+    "Rangée des km imprimés (italiques, sous l'échelle) : on distingue des nombres approximatifs (8, 13, 22, 27, 33, 45, 55, 57, 64, 75, 85, 93, 108, 123, 140, 142, 148, 158, 162, 173, 181, 191, 201, 233, 235, 238, 247, 258, 263, 273, 288, 292, 302, 306, 313…). Leur lecture est incertaine et, faute de noms lisibles, impossible à rattacher à une colonne. Ils n'ont donc pas été attribués.",
+    "Montluçon : aucun km imprimé lisible sous le nom. Le « 0 » visible appartient à l'échelle graduée et n'a pas été repris, conformément à la consigne.",
+    "Paris : le km final imprimé est coupé ou illisible (début « 33… » possible). La valeur est donc null.",
+    "total_km : la longueur totale imprimée n'est pas lisible (la fin de l'échelle est tronquée vers 330). La valeur est donc null."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 2,
+  "desaccords": []
+ }
+}

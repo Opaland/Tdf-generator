@@ -1,0 +1,341 @@
+{
+ "year": "1953",
+ "stage": "18",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.221,
+ "lectures": [
+  {
+   "total_km": 165,
+   "points": [
+    {
+     "label": "GAP",
+     "km": 0,
+     "alt": 743,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BÂTIE NEUVE",
+     "km": 9,
+     "alt": 858,
+     "kind": "ville"
+    },
+    {
+     "label": "CHORGES",
+     "km": 16,
+     "alt": 865,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND PRÉ",
+     "km": 22,
+     "alt": 705,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "UBAYE",
+     "km": 32,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LAUZET",
+     "km": null,
+     "alt": 901,
+     "kind": "ville"
+    },
+    {
+     "label": "REVEL",
+     "km": 48,
+     "alt": 972,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES THUILES",
+     "km": 54,
+     "alt": 1108,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BARCELONNETTE",
+     "km": 61,
+     "alt": 1132,
+     "kind": "ville"
+    },
+    {
+     "label": "JAUSIERS",
+     "km": 69,
+     "alt": 1309,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CONDAMINE-CHÂTELARD",
+     "km": 74,
+     "alt": 1310,
+     "kind": "ville"
+    },
+    {
+     "label": "St-PAUL-sur-UBAYE",
+     "km": 83,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VARS",
+     "km": null,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "Ste-MARIE-DE VARS",
+     "km": 98,
+     "alt": 1658,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VARS",
+     "km": null,
+     "alt": 1639,
+     "kind": "ville"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON DU ROY",
+     "km": 115,
+     "alt": 1047,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARVIEUX",
+     "km": 131,
+     "alt": 1544,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'IZOARD",
+     "km": 141,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "CERVIERS",
+     "km": 151,
+     "alt": 1745,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Ste-CATHERINE",
+     "km": null,
+     "alt": 1204,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": 165,
+     "alt": 1321,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GAP : aucun km en italique n'est imprimé sous le nom. Le « 0 » retenu est l'origine de la graduation, au départ de l'étape.",
+    "UBAYE : l'altitude « 770 m. » est imprimée juste à droite du nom, alors que les altitudes précèdent normalement les noms. L'attribution est incertaine, donc alt = null.",
+    "JAUSIERS : deux altitudes très rapprochées précèdent le nom (« 1214 m. » et « 1309 m. »). 1309 est la plus proche du nom, mais 1214 est possible.",
+    "Ste-MARIE-DE VARS / VARS : un seul km (98) est imprimé sous ces deux noms voisins. Il est attribué à Ste-MARIE-DE VARS, mais il pourrait correspondre à VARS.",
+    "COL DE VARS : aucun km imprimé n'est visible sous le col.",
+    "Altitudes imprimées sans nom, donc non transcrites comme points : 805, 682, 1169, 1286, 2090, 1225, 1215, 1466, 1755, 1609 m."
+   ]
+  },
+  {
+   "total_km": 165,
+   "points": [
+    {
+     "label": "GAP",
+     "km": null,
+     "alt": 743,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BÂTIE NEUVE",
+     "km": 9,
+     "alt": 858,
+     "kind": "ville"
+    },
+    {
+     "label": "CHORGES",
+     "km": 16,
+     "alt": 845,
+     "kind": "ville"
+    },
+    {
+     "label": "GRAND PRÉ",
+     "km": 22,
+     "alt": 705,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "UBAYE",
+     "km": 32,
+     "alt": 770,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LAUZET",
+     "km": null,
+     "alt": 901,
+     "kind": "ville"
+    },
+    {
+     "label": "REVEL",
+     "km": 48,
+     "alt": 972,
+     "kind": "ville"
+    },
+    {
+     "label": "LES THUILES",
+     "km": 54,
+     "alt": 1108,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONNETTE",
+     "km": 61,
+     "alt": 1132,
+     "kind": "ville"
+    },
+    {
+     "label": "JAUSIERS",
+     "km": 69,
+     "alt": 1309,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CONDAMINE-CHATELARD",
+     "km": 74,
+     "alt": 1310,
+     "kind": "ville"
+    },
+    {
+     "label": "St-PAUL-sur-UBAYE",
+     "km": 83,
+     "alt": 1470,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VARS",
+     "km": null,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "Ste-MARIE-DE VARS",
+     "km": null,
+     "alt": 1658,
+     "kind": "ville"
+    },
+    {
+     "label": "VARS",
+     "km": 98,
+     "alt": 1639,
+     "kind": "ville"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "MAISON DU ROY",
+     "km": 115,
+     "alt": 1047,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ARVIEUX",
+     "km": 131,
+     "alt": 1544,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'IZOARD",
+     "km": 141,
+     "alt": 2360,
+     "kind": "col"
+    },
+    {
+     "label": "CERVIERS",
+     "km": 151,
+     "alt": 1609,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-CATHERINE",
+     "km": null,
+     "alt": 1204,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": 165,
+     "alt": 1321,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "GAP : seul le « 0 » de l'échelle graduée figure sous le nom. Aucun km n'est imprimé dans la rangée des kilomètres en italique, d'où km = null.",
+    "LE LAUZET, COL DE VARS, Ste-MARIE-DE VARS, GUILLESTRE, Ste-CATHERINE : aucun km en italique n'est imprimé sous ces noms. J'ai mis null, sans déduire de valeur de l'échelle.",
+    "VARS / Ste-MARIE-DE VARS : les deux noms sont très rapprochés au-dessus du « 98 ». Je l'ai rattaché à VARS, le plus proche de la colonne, mais le rattachement reste incertain.",
+    "BRIANÇON : l'altitude 1321 m est imprimée seule en fin de profil, à côté du nom. Je l'ai rattachée à Briançon (km 165).",
+    "JAUSIERS : plusieurs altitudes sont serrées dans cette zone (1169, 1214, 1309 m). J'ai retenu 1309 m, imprimé dans la même colonne que le nom, mais la lecture reste incertaine.",
+    "CERVIERS : c'est la graphie lue sur l'image ; il s'agit probablement de « CERVIÈRES » (lettres peut-être illisibles à cette résolution).",
+    "Altitudes imprimées sans nom, non retenues comme points : 885, 682, 1169, 1214, 1286, 2090, 1225, 1215, 1466, 1755 et 1745 m.",
+    "Les mentions « HAUTES-ALPES » et « BASSES-ALPES » sous l'échelle sont des bandeaux de départements, pas des points du profil. Elles ne sont pas listées."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 22,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "GAP",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "CHORGES",
+    "a": 865,
+    "b": 845
+   },
+   {
+    "type": "altitude",
+    "label": "UBAYE",
+    "a": null,
+    "b": 770
+   },
+   {
+    "type": "km",
+    "label": "Ste-MARIE-DE VARS",
+    "a": 98,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "VARS",
+    "a": null,
+    "b": 98
+   },
+   {
+    "type": "altitude",
+    "label": "CERVIERS",
+    "a": 1745,
+    "b": 1609
+   }
+  ]
+ }
+}

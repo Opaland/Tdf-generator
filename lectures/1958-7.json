@@ -1,0 +1,417 @@
+{
+ "year": "1958",
+ "stage": "7",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3701,
+ "lectures": [
+  {
+   "total_km": 170,
+   "points": [
+    {
+     "label": "SAINT-BRIEUC",
+     "km": 0,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "TREMUSOIN",
+     "km": 5,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAINE",
+     "km": null,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTELAUDREN",
+     "km": 15,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "KERGUILLEN",
+     "km": null,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LANDREMEN",
+     "km": 24,
+     "alt": 126,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GUINGAMP",
+     "km": null,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "GRÂCES",
+     "km": 33,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUARGAT",
+     "km": 43,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLE-ISLE-EN-TERRE",
+     "km": null,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUNÉVEZ",
+     "km": 53,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "KERNAMANACH",
+     "km": null,
+     "alt": 182,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUNÉRIN",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUÉGAT",
+     "km": 66,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTHAU",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUIGNEAU",
+     "km": 73,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "MORLAIX",
+     "km": 84,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "TAULÉ",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "PENZÉ",
+     "km": 95,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-PAUL-DE-LÉON",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "LIBIRIL",
+     "km": 107,
+     "alt": 40,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CLÉDER",
+     "km": 113,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUESCAT",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LESNEVEN",
+     "km": 136,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "LE DRENNEC",
+     "km": 144,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "PLABENNEC",
+     "km": null,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "GOUESNOU",
+     "km": 156,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BREST",
+     "km": 170,
+     "alt": 34,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "SAINT-BRIEUC / BREST : aucun km spécifique n'est imprimé en italique ; 0 et 170 sont les graduations de début et de fin de l'échelle, exactement alignées sur le départ et l'arrivée. total_km = 170 repose sur la même lecture.",
+    "CLÉDER : le km 113 est imprimé entre une cote isolée « 60 m. » et la colonne CLÉDER (40 m.). Son rattachement à CLÉDER est probable mais incertain.",
+    "LESNEVEN : le km 136 est imprimé sous la cote isolée « 62 m. », légèrement à gauche de LESNEVEN (72 m.). Son rattachement à LESNEVEN est probable mais incertain.",
+    "Cotes sans nom imprimées le long du profil, non reprises comme points : 60 m. (vers km 113), 25 m. (vers km 128), 62 m. (vers km 136), 101 m. (vers km 168).",
+    "Noms de départements imprimés sous le profil, non repris comme points : COTES-DU-NORD (km 0 à ~63) et FINISTERE (~63 à 170)."
+   ]
+  },
+  {
+   "total_km": 170,
+   "points": [
+    {
+     "label": "SAINT-BRIEUC",
+     "km": 0,
+     "alt": 99,
+     "kind": "ville"
+    },
+    {
+     "label": "TREMUSOIN",
+     "km": 5,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "FONTAINE",
+     "km": null,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CHÂTELAUDREN",
+     "km": 15,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "KERGUILLEN",
+     "km": null,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LANDREMEN",
+     "km": 24,
+     "alt": 126,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GUINGAMP",
+     "km": null,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "GRÂCES",
+     "km": 33,
+     "alt": 123,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUARGAT",
+     "km": 43,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLE-ISLE-EN-TERRE",
+     "km": null,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUNEVEZ",
+     "km": 53,
+     "alt": 180,
+     "kind": "ville"
+    },
+    {
+     "label": "KERNAMANACH",
+     "km": null,
+     "alt": 182,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUNERIN",
+     "km": null,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUÉGAT",
+     "km": 66,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTHAU",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUIGNEAU",
+     "km": 73,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "MORLAIX",
+     "km": 84,
+     "alt": 61,
+     "kind": "ville"
+    },
+    {
+     "label": "TAULÉ",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "PENZÉ",
+     "km": 95,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-PAUL-DE-LÉON",
+     "km": null,
+     "alt": 31,
+     "kind": "ville"
+    },
+    {
+     "label": "LIBIRIL",
+     "km": 107,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "CLÉDER",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUESCAT",
+     "km": null,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LESNEVEN",
+     "km": null,
+     "alt": 72,
+     "kind": "ville"
+    },
+    {
+     "label": "LE DRENNEC",
+     "km": 144,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "PLABENNEC",
+     "km": null,
+     "alt": 82,
+     "kind": "ville"
+    },
+    {
+     "label": "GOUESNOU",
+     "km": 156,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "BREST",
+     "km": 170,
+     "alt": 34,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CLÉDER : l'altitude sous le nom paraît être 40 m, mais une colonne voisine sans nom porte 60 m et le km imprimé 113 tombe entre les deux ; CLÉDER pourrait correspondre à 60 m et au km 113.",
+    "LESNEVEN : l'altitude sous le nom paraît être 72 m, mais le km imprimé 136 est aligné sur une colonne voisine sans nom (62 m) ; LESNEVEN pourrait correspondre à 62 m et au km 136.",
+    "LE DRENNEC : le km imprimé 144 se trouve entre les colonnes de LESNEVEN et de LE DRENNEC ; rattachement à LE DRENNEC par proximité.",
+    "Altitudes imprimées sans nom (40 m, 25 m, 62 m, 101 m entre Plouescat et Brest) non transcrites, faute de nom.",
+    "LIBIRIL et SAINT-PAUL-DE-LÉON transcrits tels qu'imprimés (probablement Sibiril et Saint-Pol-de-Léon)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "CLÉDER",
+    "a": 113,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LESNEVEN",
+    "a": 136,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [
+    "Trémuson",
+    "Le Ponthou",
+    "Saint-Pol-de-Léon"
+   ],
+   "enTrop": [
+    "TREMUSOIN",
+    "LE PONTHAU",
+    "SAINT-PAUL-DE-LÉON"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  },
+  {
+   "trouves": 25,
+   "manques": [
+    "Trémuson",
+    "Le Ponthou",
+    "Saint-Pol-de-Léon"
+   ],
+   "enTrop": [
+    "TREMUSOIN",
+    "LE PONTHAU",
+    "SAINT-PAUL-DE-LÉON"
+   ],
+   "kmDiff": [],
+   "altDiff": []
+  }
+ ]
+}

@@ -1,0 +1,747 @@
+{
+ "year": "1956",
+ "stage": "02",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3686,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "LIÈGE",
+     "km": 0,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "JEHAY",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "FAIMES",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR",
+     "km": 26,
+     "alt": 115,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "WAMONT",
+     "km": 33,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "WANSIN",
+     "km": 37,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "JANDRAIN",
+     "km": null,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "JAUCHE",
+     "km": 44,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "JODOIGNE",
+     "km": null,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "LATHUY",
+     "km": 52,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR",
+     "km": 57,
+     "alt": 120,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GREZ-DOICEAU",
+     "km": 63,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "GASTUCHE",
+     "km": 68,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "WAVRE",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "OVERIJSCHE",
+     "km": 86,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "AUDERGHEM",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "BRUXELLES",
+     "km": null,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "ANDERLECHT",
+     "km": 106,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "SCHEPDAAL",
+     "km": 113,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "MEERBEKE",
+     "km": 122,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "NINOVE",
+     "km": 127,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "OUTER",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "VOORDE",
+     "km": 131,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "LIERDE STE MARIE",
+     "km": 138,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "NEDERBRAKEL",
+     "km": 146,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "MONT DE LA HOUPPE",
+     "km": null,
+     "alt": 152,
+     "kind": "côte"
+    },
+    {
+     "label": "RENAIX",
+     "km": 158,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "MAINVAULT",
+     "km": 165,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "QUARTES",
+     "km": 175,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURNAI",
+     "km": 185,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "CYSOING",
+     "km": 204,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "BOUVINES",
+     "km": 206,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ASCQ",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "LILLE",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution globale très faible : la plupart des noms verticaux et des altitudes sont lus avec incertitude.",
+    "LIÈGE : le « 0 » appartient peut-être seulement à la graduation de l'échelle et non au kilométrage d'étape.",
+    "JEHAY : nom et altitude (150 m) incertains ; aucun km imprimé lisible sous ce point.",
+    "FAIMES : le km imprimé dessous semble être « 12,6 », ce qui est incohérent avec sa position (≈ 18-19 km) ; mis à null.",
+    "CARREFOUR (km 26) : le complément du nom (numéros de routes, p. ex. « N. 3 – N. 28 ») est illisible.",
+    "WAMONT, WANSIN, JANDRAIN, JAUCHE : noms partiellement illisibles, lecture probable.",
+    "CARREFOUR (km 57) : le complément du nom (« N. 33 » ?) est illisible.",
+    "WAVRE : altitude (65 m ?) incertaine ; plusieurs altitudes isolées (≈ 135 m vers le km 75, ≈ 60 m vers le km 78) semblent sans nom lisible et n'ont pas été transcrites comme points.",
+    "LIERDE STE MARIE : nom imprimé difficilement lisible.",
+    "MONT DE LA HOUPPE : aucun km imprimé lisible sous ce point.",
+    "RENAIX : nom et altitude (37 m) incertains.",
+    "MAINVAULT, QUARTES : noms incertains, altitudes illisibles.",
+    "CYSOING, BOUVINES, ASCQ : noms et altitudes incertains ; l'attribution des km 204 et 206 à ces points est incertaine.",
+    "LILLE / total_km : le dernier chiffre imprimé à droite (« 207 » ?) est coupé et incohérent avec l'échelle (≈ 217 km) ; mis à null.",
+    "Les mentions « BELGIQUE » et « NORD » sont imprimées comme bandeaux de territoire sous l'échelle, pas comme points du profil ; elles n'ont donc pas été transcrites."
+   ]
+  },
+  {
+   "total_km": 217,
+   "points": [
+    {
+     "label": "LIÈGE",
+     "km": 0,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "Jemeppe",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "Faimes",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.3-N.28",
+     "km": 26,
+     "alt": 175,
+     "kind": "autre"
+    },
+    {
+     "label": "Hannut",
+     "km": 33,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "Wansin",
+     "km": 37,
+     "alt": 138,
+     "kind": "ville"
+    },
+    {
+     "label": "Jandrain",
+     "km": null,
+     "alt": 135,
+     "kind": "ville"
+    },
+    {
+     "label": "Énines",
+     "km": 44,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "Jodoigne",
+     "km": null,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "Lathuy",
+     "km": 52,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.33",
+     "km": 57,
+     "alt": 120,
+     "kind": "autre"
+    },
+    {
+     "label": "Grez-Doiceau",
+     "km": 63,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "Gastuche",
+     "km": 68,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "Wavre",
+     "km": 75,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "[illisible]",
+     "km": null,
+     "alt": 135,
+     "kind": "autre"
+    },
+    {
+     "label": "[illisible]",
+     "km": null,
+     "alt": 69,
+     "kind": "autre"
+    },
+    {
+     "label": "Overyssche",
+     "km": 86,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "Auderghem",
+     "km": null,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "Bruxelles",
+     "km": 106,
+     "alt": 56,
+     "kind": "ville"
+    },
+    {
+     "label": "Anderlecht",
+     "km": 113,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "Schepdaal",
+     "km": null,
+     "alt": 85,
+     "kind": "ville"
+    },
+    {
+     "label": "Meerbeke",
+     "km": 122,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "Ninove",
+     "km": 127,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "Outer",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "Voorde",
+     "km": 131,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "Lierde-Ste-Marie",
+     "km": 138,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "Nederbrakel",
+     "km": 146,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "Mont de la Houppe",
+     "km": 158,
+     "alt": 153,
+     "kind": "côte"
+    },
+    {
+     "label": "[illisible]",
+     "km": 161,
+     "alt": 27,
+     "kind": "autre"
+    },
+    {
+     "label": "[illisible]",
+     "km": 175,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "Quartes",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Tournai",
+     "km": 185,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "Cysoing",
+     "km": 206,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "Bouvines",
+     "km": 206,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Ascq",
+     "km": null,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LILLE",
+     "km": 217,
+     "alt": 21,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Image très basse résolution : la plupart des noms sont des lectures probables (Jemeppe, Faimes, Wansin, Jandrain, Énines, Lathuy, Gastuche, Schepdaal, Meerbeke, Outer, Voorde, Quartes, Cysoing, Bouvines, Ascq).",
+    "LIÈGE : km 0 pris sur la graduation de départ ; altitude 70 peu lisible.",
+    "Faimes : km sous le nom illisible (12,6 ?).",
+    "Carrefours : numéros de route incertains.",
+    "Entre Wavre et Overyssche : deux noms illisibles (135 m et 69 m).",
+    "Jandrain, Jodoigne, Auderghem, Schepdaal, Outer, Ascq : rattachement des km ambigu, mis à null.",
+    "Meerbeke/Ninove/Outer/Voorde : 4 noms pour 3 km (122, 127, 131), attribution incertaine.",
+    "Après le Mont de la Houppe : deux noms illisibles ; leurs km 161 et 175 sont incertains, et les altitudes de Quartes et du second nom sont illisibles.",
+    "Cysoing/Bouvines : 206 imprimé deux fois près de la frontière Belgique-Nord, attribution incertaine.",
+    "LILLE : km 217 lu en bout d'échelle, chiffre partiellement coupé."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "JEHAY",
+    "a": {
+     "label": "JEHAY",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CARREFOUR",
+    "a": {
+     "label": "CARREFOUR",
+     "km": 26,
+     "alt": 115,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "WAMONT",
+    "a": {
+     "label": "WAMONT",
+     "km": 33,
+     "alt": 140,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "JAUCHE",
+    "a": {
+     "label": "JAUCHE",
+     "km": 44,
+     "alt": 100,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CARREFOUR",
+    "a": {
+     "label": "CARREFOUR",
+     "km": 57,
+     "alt": 120,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "OVERIJSCHE",
+    "a": {
+     "label": "OVERIJSCHE",
+     "km": 86,
+     "alt": 110,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "RENAIX",
+    "a": {
+     "label": "RENAIX",
+     "km": 158,
+     "alt": 37,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "MAINVAULT",
+    "a": {
+     "label": "MAINVAULT",
+     "km": 165,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Jemeppe",
+    "b": {
+     "label": "Jemeppe",
+     "km": null,
+     "alt": 150,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N.3-N.28",
+    "b": {
+     "label": "Carrefour N.3-N.28",
+     "km": 26,
+     "alt": 175,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Hannut",
+    "b": {
+     "label": "Hannut",
+     "km": 33,
+     "alt": 140,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Énines",
+    "b": {
+     "label": "Énines",
+     "km": 44,
+     "alt": 130,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Carrefour N.33",
+    "b": {
+     "label": "Carrefour N.33",
+     "km": 57,
+     "alt": 120,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "[illisible]",
+    "b": {
+     "label": "[illisible]",
+     "km": null,
+     "alt": 135,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "[illisible]",
+    "b": {
+     "label": "[illisible]",
+     "km": null,
+     "alt": 69,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Overyssche",
+    "b": {
+     "label": "Overyssche",
+     "km": 86,
+     "alt": 110,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "[illisible]",
+    "b": {
+     "label": "[illisible]",
+     "km": 161,
+     "alt": 27,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "[illisible]",
+    "b": {
+     "label": "[illisible]",
+     "km": 175,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "FAIMES",
+    "a": 110,
+    "b": 140
+   },
+   {
+    "type": "altitude",
+    "label": "JANDRAIN",
+    "a": 115,
+    "b": 135
+   },
+   {
+    "type": "km",
+    "label": "WAVRE",
+    "a": null,
+    "b": 75
+   },
+   {
+    "type": "altitude",
+    "label": "WAVRE",
+    "a": 65,
+    "b": 85
+   },
+   {
+    "type": "km",
+    "label": "BRUXELLES",
+    "a": null,
+    "b": 106
+   },
+   {
+    "type": "km",
+    "label": "ANDERLECHT",
+    "a": 106,
+    "b": 113
+   },
+   {
+    "type": "km",
+    "label": "SCHEPDAAL",
+    "a": 113,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SCHEPDAAL",
+    "a": 65,
+    "b": 85
+   },
+   {
+    "type": "altitude",
+    "label": "MEERBEKE",
+    "a": 70,
+    "b": 29
+   },
+   {
+    "type": "altitude",
+    "label": "NINOVE",
+    "a": 35,
+    "b": 24
+   },
+   {
+    "type": "km",
+    "label": "MONT DE LA HOUPPE",
+    "a": null,
+    "b": 158
+   },
+   {
+    "type": "km",
+    "label": "QUARTES",
+    "a": 175,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CYSOING",
+    "a": 204,
+    "b": 206
+   },
+   {
+    "type": "altitude",
+    "label": "BOUVINES",
+    "a": 30,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LILLE",
+    "a": null,
+    "b": 217
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 217
+   }
+  ]
+ }
+}

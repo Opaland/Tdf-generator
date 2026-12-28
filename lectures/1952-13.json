@@ -1,0 +1,596 @@
+{
+ "year": "1952",
+ "stage": "13",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.199,
+ "lectures": [
+  {
+   "total_km": 214,
+   "points": [
+    {
+     "label": "MONACO (Frontière)",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "ÈZE",
+     "km": 6,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE CAIRE",
+     "km": null,
+     "alt": 248,
+     "kind": "col"
+    },
+    {
+     "label": "COL DE VILLEFRANCHE",
+     "km": null,
+     "alt": 182,
+     "kind": "col"
+    },
+    {
+     "label": "NICE",
+     "km": 19,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "CROS DE CAGNES",
+     "km": 27,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIBES",
+     "km": null,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "JUAN LES PINS",
+     "km": 42,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "CANNES",
+     "km": 51,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "LA NAPOULE",
+     "km": 59,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THÉOULE",
+     "km": 61,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "LE TRAYAS",
+     "km": 68,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANTHÉOR",
+     "km": 76,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AGAY",
+     "km": 81,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "LE DRAMONT",
+     "km": null,
+     "alt": 27,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOULOURIS",
+     "km": 87,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-RAPHAËL",
+     "km": 92,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "FRÉJUS",
+     "km": 95,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PUGET-s-ARGENS",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MUY",
+     "km": null,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "VIDAUBAN",
+     "km": 123,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LUC",
+     "km": 133,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "FLASSANS",
+     "km": 143,
+     "alt": 243,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIGNOLES",
+     "km": 157,
+     "alt": 215,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURVES",
+     "km": 167,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MAXIMIN",
+     "km": 176,
+     "alt": 318,
+     "kind": "ville"
+    },
+    {
+     "label": "POURCIEUX",
+     "km": 183,
+     "alt": 398,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUNEUF-LE-ROUGE",
+     "km": 201,
+     "alt": 227,
+     "kind": "ville"
+    },
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": 214,
+     "alt": 185,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MONACO : aucun km imprimé sous le nom (seul le 0 de l'échelle), km laissé à null",
+    "COL DE CAIRE : altitude lue 248, mais pourrait être 246 (impression floue)",
+    "COL DE VILLEFRANCHE : altitude 182 incertaine (chiffres serrés près de 98/45)",
+    "ANTIBES / JUAN LES PINS : le km 42 imprimé est situé entre les deux noms ; attribué à Juan les Pins, attribution incertaine",
+    "LA NAPOULE : altitude illisible (40 ou 33 ?), mise à null",
+    "LE TRAYAS : altitude illisible parmi plusieurs chiffres serrés (97, 17…), mise à null",
+    "ANTHÉOR : altitude illisible, mise à null",
+    "LE DRAMONT : nom imprimé lisible comme « LE DEAMONT », probablement « LE DRAMONT » ; aucun km imprimé identifiable",
+    "BOULOURIS : altitude illisible, mise à null",
+    "FRÉJUS : altitude illisible, mise à null",
+    "CHÂTEAUNEUF-LE-ROUGE : nom en petits caractères très flous, lecture et altitude 227 incertaines",
+    "AIX-EN-PROVENCE : altitude lue 185, chiffre peu net"
+   ]
+  },
+  {
+   "total_km": 214,
+   "points": [
+    {
+     "label": "MONACO (FRONTIÈRE)",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "EZE",
+     "km": 6,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE CAIRE",
+     "km": null,
+     "alt": 246,
+     "kind": "col"
+    },
+    {
+     "label": "COL DE VILLEFRANCHE",
+     "km": null,
+     "alt": 182,
+     "kind": "col"
+    },
+    {
+     "label": "NICE",
+     "km": 19,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "CROS DE CAGNES",
+     "km": 27,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIBES",
+     "km": null,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "JUAN LES PINS",
+     "km": 42,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "CANNES",
+     "km": 51,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "LA NAPOULE",
+     "km": 59,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THÉOULE",
+     "km": 61,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "LE TRAYAS",
+     "km": 68,
+     "alt": 17,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANTHÉOR",
+     "km": 74,
+     "alt": 14,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AGAY",
+     "km": 81,
+     "alt": 16,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE DRAMONT",
+     "km": null,
+     "alt": 27,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOULOURIS",
+     "km": 87,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St-RAPHAËL",
+     "km": 92,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "FRÉJUS",
+     "km": 95,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PUGET-s-ARGENS",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "LE MUY",
+     "km": null,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "VIDAUBAN",
+     "km": 123,
+     "alt": 54,
+     "kind": "ville"
+    },
+    {
+     "label": "LE LUC",
+     "km": 133,
+     "alt": 170,
+     "kind": "ville"
+    },
+    {
+     "label": "FLASSANS",
+     "km": 143,
+     "alt": 243,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIGNOLES",
+     "km": 157,
+     "alt": 315,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURVES",
+     "km": 167,
+     "alt": 290,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MAXIMIN",
+     "km": 176,
+     "alt": 318,
+     "kind": "ville"
+    },
+    {
+     "label": "POURCIEUX",
+     "km": 183,
+     "alt": 398,
+     "kind": "ville"
+    },
+    {
+     "label": "CHATEAUNEUF-LE-ROUGE",
+     "km": 201,
+     "alt": 227,
+     "kind": "ville"
+    },
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": 214,
+     "alt": 185,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "MONACO (FRONTIÈRE) : aucun km imprimé dans la rangée des km sous le nom (seul le 0 de l'échelle est présent), donc km laissé à null.",
+    "COL DE CAIRE / COL DE VILLEFRANCHE : les deux noms sont serrés près des cotes 246 et 182. L'attribution de chaque altitude à chaque col est incertaine.",
+    "ANTIBES / JUAN LES PINS : un seul km imprimé (42), placé sous Juan les Pins. Le rattachement à l'un ou l'autre nom est incertain, tout comme celui des cotes 24 et 10.",
+    "LA NAPOULE : plusieurs cotes voisines (40, 33). Impossible de déterminer laquelle se rapporte au nom, donc altitude à null.",
+    "ANTHÉOR : le km imprimé est peu lisible (74 ou 76).",
+    "LE TRAYAS : cotes voisines serrées (97, 13, 17). L'altitude 17 est retenue sous réserve.",
+    "BOULOURIS et FRÉJUS : les cotes proches sont illisibles ou ambiguës, donc altitudes à null.",
+    "LE LUC : le km imprimé est lu 133, mais il est peu net (133 ou 139).",
+    "BRIGNOLES : cotes voisines 325, 265 et 315. Le rattachement de 315 est incertain.",
+    "CHATEAUNEUF-LE-ROUGE : cotes voisines serrées (278, 271, 227, 238). Le rattachement de 227 est incertain."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 29,
+  "desaccords": [
+   {
+    "type": "altitude",
+    "label": "LE TRAYAS",
+    "a": null,
+    "b": 17
+   },
+   {
+    "type": "km",
+    "label": "ANTHÉOR",
+    "a": 76,
+    "b": 74
+   },
+   {
+    "type": "altitude",
+    "label": "ANTHÉOR",
+    "a": null,
+    "b": 14
+   },
+   {
+    "type": "altitude",
+    "label": "BRIGNOLES",
+    "a": 215,
+    "b": 315
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [
+    "Théoule-sur-Mer",
+    "Puget-sur-Argens",
+    "Flassans-sur-Issole",
+    "Saint-Maximin-la-Sainte-Baume"
+   ],
+   "enTrop": [
+    "THÉOULE",
+    "PUGET-s-ARGENS",
+    "FLASSANS",
+    "St-MAXIMIN"
+   ],
+   "kmDiff": [
+    {
+     "label": "Monaco (frontière)",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Tourves",
+     "cure": 169,
+     "lu": 167
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Èze",
+     "cure": 330,
+     "lu": 350
+    },
+    {
+     "label": "Col de Caire",
+     "cure": 182,
+     "lu": 248
+    },
+    {
+     "label": "Col de Villefranche",
+     "cure": 145,
+     "lu": 182
+    },
+    {
+     "label": "Cros-de-Cagnes",
+     "cure": 2,
+     "lu": 13
+    },
+    {
+     "label": "Antibes",
+     "cure": 10,
+     "lu": 24
+    },
+    {
+     "label": "La Napoule",
+     "cure": 35,
+     "lu": null
+    },
+    {
+     "label": "Le Trayas",
+     "cure": 17,
+     "lu": null
+    },
+    {
+     "label": "Anthéor",
+     "cure": 14,
+     "lu": null
+    },
+    {
+     "label": "Saint-Raphaël",
+     "cure": 6,
+     "lu": 18
+    },
+    {
+     "label": "Fréjus",
+     "cure": 16,
+     "lu": null
+    },
+    {
+     "label": "Pourcieux",
+     "cure": 298,
+     "lu": 398
+    },
+    {
+     "label": "Aix-en-Provence",
+     "cure": 146,
+     "lu": 185
+    }
+   ]
+  },
+  {
+   "trouves": 25,
+   "manques": [
+    "Théoule-sur-Mer",
+    "Puget-sur-Argens",
+    "Flassans-sur-Issole",
+    "Saint-Maximin-la-Sainte-Baume"
+   ],
+   "enTrop": [
+    "THÉOULE",
+    "PUGET-s-ARGENS",
+    "FLASSANS",
+    "St-MAXIMIN"
+   ],
+   "kmDiff": [
+    {
+     "label": "Monaco (frontière)",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Anthéor",
+     "cure": 76,
+     "lu": 74
+    },
+    {
+     "label": "Tourves",
+     "cure": 169,
+     "lu": 167
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Èze",
+     "cure": 330,
+     "lu": 350
+    },
+    {
+     "label": "Col de Caire",
+     "cure": 182,
+     "lu": 246
+    },
+    {
+     "label": "Col de Villefranche",
+     "cure": 145,
+     "lu": 182
+    },
+    {
+     "label": "Antibes",
+     "cure": 10,
+     "lu": 24
+    },
+    {
+     "label": "La Napoule",
+     "cure": 35,
+     "lu": null
+    },
+    {
+     "label": "Saint-Raphaël",
+     "cure": 6,
+     "lu": 18
+    },
+    {
+     "label": "Fréjus",
+     "cure": 16,
+     "lu": null
+    },
+    {
+     "label": "Brignoles",
+     "cure": 215,
+     "lu": 315
+    },
+    {
+     "label": "Pourcieux",
+     "cure": 298,
+     "lu": 398
+    },
+    {
+     "label": "Aix-en-Provence",
+     "cure": 146,
+     "lu": 185
+    }
+   ]
+  }
+ ]
+}

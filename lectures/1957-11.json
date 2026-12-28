@@ -1,0 +1,515 @@
+{
+ "year": "1957",
+ "stage": "11",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2513,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Briançon",
+     "km": 0,
+     "alt": 1210,
+     "kind": "ville"
+    },
+    {
+     "label": "Prelles",
+     "km": 4,
+     "alt": 1165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "L'Argentière",
+     "km": null,
+     "alt": 1050,
+     "kind": "ville"
+    },
+    {
+     "label": "La Roche",
+     "km": null,
+     "alt": 960,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-Crépin",
+     "km": null,
+     "alt": 935,
+     "kind": "ville"
+    },
+    {
+     "label": "Guillestre",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-Marie-de-Vars",
+     "km": null,
+     "alt": 1620,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de Vars",
+     "km": null,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "Condamine",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Barcelonnette",
+     "km": 83,
+     "alt": 1132,
+     "kind": "ville"
+    },
+    {
+     "label": "Col d'Allos",
+     "km": null,
+     "alt": 2243,
+     "kind": "col"
+    },
+    {
+     "label": "La Foux",
+     "km": null,
+     "alt": 1705,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Allos",
+     "km": null,
+     "alt": 1438,
+     "kind": "ville"
+    },
+    {
+     "label": "Colmars",
+     "km": null,
+     "alt": 1250,
+     "kind": "ville"
+    },
+    {
+     "label": "Beauvezer",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Thorame",
+     "km": null,
+     "alt": 1032,
+     "kind": "ville"
+    },
+    {
+     "label": "près La Mure",
+     "km": null,
+     "alt": 908,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Saint-André-des-Alpes",
+     "km": null,
+     "alt": 892,
+     "kind": "ville"
+    },
+    {
+     "label": "près Saint-Julien",
+     "km": null,
+     "alt": 923,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Castellane",
+     "km": null,
+     "alt": 721,
+     "kind": "ville"
+    },
+    {
+     "label": "près La Garde",
+     "km": null,
+     "alt": 928,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de Luens",
+     "km": null,
+     "alt": 1056,
+     "kind": "col"
+    },
+    {
+     "label": "Le Logis-du-Pin",
+     "km": null,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "près Séranon",
+     "km": null,
+     "alt": 1070,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de Valferrière",
+     "km": null,
+     "alt": 1169,
+     "kind": "col"
+    },
+    {
+     "label": "Mons",
+     "km": null,
+     "alt": 801,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.56/D.656",
+     "km": null,
+     "alt": 567,
+     "kind": "autre"
+    },
+    {
+     "label": "St-Cézaire",
+     "km": null,
+     "alt": 477,
+     "kind": "ville"
+    },
+    {
+     "label": "Spéracèdes",
+     "km": null,
+     "alt": 373,
+     "kind": "ville"
+    },
+    {
+     "label": "Cabris",
+     "km": null,
+     "alt": 356,
+     "kind": "ville"
+    },
+    {
+     "label": "Grasse",
+     "km": null,
+     "alt": 314,
+     "kind": "ville"
+    },
+    {
+     "label": "Mouans-Sartoux",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "La Roquette",
+     "km": null,
+     "alt": 145,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "La Bocca",
+     "km": null,
+     "alt": 3,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Cannes",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Kilomètres intermédiaires : sous l'axe figurent de petits chiffres en italique (environ 16, 23, 33, 44, 51, 62, 76, 108, 118, 127, 131, 156, 166, 174, 186, 197, 204, 213, 223, 233, 246, 255). Ils sont trop petits et flous pour être attribués avec certitude à chaque nom, d'où les null (seuls Prelles 4 et Barcelonnette 83 sont jugés lisibles).",
+    "Briançon : l'altitude 1.210 m est imprimée tout à gauche, mais son rattachement à Briançon plutôt qu'à un point voisin reste incertain.",
+    "Condamine : les altitudes voisines (1.230 m et 1.213 m ?) ne sont pas clairement rattachées à ce nom. La seconde correspond peut-être à un lieu dont le nom n'est pas imprimé ou est illisible.",
+    "Carrefour D.56/D.656 : le libellé est en petits caractères et la lecture est incertaine.",
+    "Altitudes imprimées sans nom, non retenues comme points : 1.220 m (près de Prelles), 890 m (après Saint-Julien), 1.103 m (après le Col de Luens), 330 m (avant St-Cézaire).",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle se termine peu après 260, ce qui ne constitue pas un total imprimé.",
+    "Le tronçon Saint-Crépin/Guillestre – Barcelonnette (Col de Vars) est barré à la main de lignes rouges, sans doute pour signaler une modification du parcours. Ces points sont transcrits tels qu'imprimés.",
+    "Les mentions '3 C' (catégorie de côte, vers les km 185 et 230) et 'PC' (sur les cols de Vars et d'Allos) ne sont pas des noms et ne figurent pas dans les points."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BRIANÇON",
+     "km": null,
+     "alt": 1310,
+     "kind": "ville"
+    },
+    {
+     "label": "PRELLES",
+     "km": null,
+     "alt": 1165,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ARGENTIÈRE",
+     "km": null,
+     "alt": 1050,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROCHE",
+     "km": null,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-CRÉPIN",
+     "km": null,
+     "alt": 935,
+     "kind": "ville"
+    },
+    {
+     "label": "GUILLESTRE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "STE-MARIE-DE-VARS",
+     "km": null,
+     "alt": 1620,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE VARS",
+     "km": null,
+     "alt": 2111,
+     "kind": "col"
+    },
+    {
+     "label": "CONDAMINE",
+     "km": null,
+     "alt": 1236,
+     "kind": "ville"
+    },
+    {
+     "label": "BARCELONNETTE",
+     "km": null,
+     "alt": 1132,
+     "kind": "ville"
+    },
+    {
+     "label": "COL D'ALLOS",
+     "km": null,
+     "alt": 2243,
+     "kind": "col"
+    },
+    {
+     "label": "LA FOUX",
+     "km": null,
+     "alt": 1708,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ALLOS",
+     "km": null,
+     "alt": 1438,
+     "kind": "ville"
+    },
+    {
+     "label": "COLMARS",
+     "km": null,
+     "alt": 1250,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAUVEZER",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "THORAME",
+     "km": null,
+     "alt": 1012,
+     "kind": "ville"
+    },
+    {
+     "label": "près LA MURE",
+     "km": null,
+     "alt": 908,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SAINT-ANDRÉ-DES-ALPES",
+     "km": null,
+     "alt": 892,
+     "kind": "ville"
+    },
+    {
+     "label": "près SAINT-JULIEN",
+     "km": null,
+     "alt": 923,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CASTELLANE",
+     "km": null,
+     "alt": 721,
+     "kind": "ville"
+    },
+    {
+     "label": "près LA GARDE",
+     "km": null,
+     "alt": 928,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE LUENS",
+     "km": null,
+     "alt": 1056,
+     "kind": "col"
+    },
+    {
+     "label": "LE LOGIS-DU-PIN",
+     "km": null,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "près SÉRANON",
+     "km": null,
+     "alt": 1070,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE VALFERRIÈRE",
+     "km": null,
+     "alt": 1169,
+     "kind": "col"
+    },
+    {
+     "label": "MONS",
+     "km": null,
+     "alt": 801,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour D.56/D.656",
+     "km": null,
+     "alt": 587,
+     "kind": "autre"
+    },
+    {
+     "label": "St-CÉZAIRE",
+     "km": null,
+     "alt": 477,
+     "kind": "ville"
+    },
+    {
+     "label": "SPÉRACÈDES",
+     "km": null,
+     "alt": 373,
+     "kind": "ville"
+    },
+    {
+     "label": "CABRIS",
+     "km": null,
+     "alt": 356,
+     "kind": "ville"
+    },
+    {
+     "label": "GRASSE",
+     "km": null,
+     "alt": 334,
+     "kind": "ville"
+    },
+    {
+     "label": "MOUANS-SARTOUX",
+     "km": null,
+     "alt": 125,
+     "kind": "ville"
+    },
+    {
+     "label": "LA ROQUETTE",
+     "km": null,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BOCCA",
+     "km": null,
+     "alt": 3,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CANNES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Tous les points : la rangée des km imprimés en petits chiffres sous l'échelle est trop floue à cette résolution pour être attribuée colonne par colonne avec certitude. Seule l'échelle graduée (0 à 260) est lisible et, conformément à la consigne, aucun km n'en a été déduit.",
+    "total_km : aucune longueur totale lisible n'est imprimée ; l'arrivée se situe au-delà de la graduation 260, mais la valeur n'est pas déduite.",
+    "BRIANÇON : l'altitude 1.310 m est imprimée dans la première colonne, juste après le nom vertical ; son rattachement à Briançon est probable mais pas certain.",
+    "Altitudes imprimées sans nom (1.220 m après Prelles, 1.213 m entre Condamine et Barcelonnette, 890 m après près Saint-Julien, 1.103 m après le Col de Luens, 330 m avant St-Cézaire) : non transcrites comme points, car il ne s'agit pas de noms.",
+    "STE-MARIE-DE-VARS : 1.620 m, lecture incertaine (le chiffre pourrait être 1.650).",
+    "COL D'ALLOS : 2.243 m, lecture incertaine (les deux derniers chiffres sont flous).",
+    "ALLOS : 1.438 m, lecture incertaine (le chiffre pourrait être 1.428).",
+    "BEAUVEZER : aucune altitude distincte n'est lisible ; l'orthographe imprimée pourrait être « BAUVEZER ».",
+    "THORAME : le nom semble suivi d'un trait d'union ; un complément éventuel est illisible.",
+    "GRASSE : 334 m, lecture incertaine (le chiffre pourrait être 314).",
+    "LA ROQUETTE / MOUANS-SARTOUX : les altitudes 145 m et 125 m sont floues ; l'ordre des colonnes a été conservé tel qu'imprimé.",
+    "Des traits rouges manuscrits barrent la section Saint-Crépin – Barcelonnette et gênent la lecture des chiffres de cette zone."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 35,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "Briançon",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Briançon",
+    "a": 1210,
+    "b": 1310
+   },
+   {
+    "type": "km",
+    "label": "Prelles",
+    "a": 4,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Condamine",
+    "a": null,
+    "b": 1236
+   },
+   {
+    "type": "km",
+    "label": "Barcelonnette",
+    "a": 83,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Thorame",
+    "a": 1032,
+    "b": 1012
+   },
+   {
+    "type": "altitude",
+    "label": "Carrefour D.56/D.656",
+    "a": 567,
+    "b": 587
+   },
+   {
+    "type": "altitude",
+    "label": "Grasse",
+    "a": 314,
+    "b": 334
+   }
+  ]
+ }
+}

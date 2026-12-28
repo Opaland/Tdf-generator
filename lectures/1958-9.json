@@ -1,0 +1,454 @@
+{
+ "year": "1958",
+ "stage": "9",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1858,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "QUIMPER",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N.783-D.44",
+     "km": 13,
+     "alt": 80,
+     "kind": "autre"
+    },
+    {
+     "label": "CONCARNEAU",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉGUNC",
+     "km": null,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AVEN",
+     "km": 37,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "RIEC-SUR-BELON",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYE",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMPERLÉ",
+     "km": 54,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CINQ-CHEMINS",
+     "km": 64,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LORIENT",
+     "km": 74,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "HENNEBONT",
+     "km": 84,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "BRANDÉRION",
+     "km": null,
+     "alt": 47,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDÉVANT",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N.165-D.16",
+     "km": null,
+     "alt": 29,
+     "kind": "autre"
+    },
+    {
+     "label": "AURAY",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "VANNES",
+     "km": null,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "près THEIX",
+     "km": null,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MUZILLAC",
+     "km": 144,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CORNE-DE-CERF",
+     "km": 153,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA ROCHE-BERNARD",
+     "km": 163,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "HERBIGNAC",
+     "km": 173,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LYPHARD",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRÉ-DES-EAUX",
+     "km": 194,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-NAZAIRE",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Altitudes imprimées sans nom associé (non transcrites comme points) : « 102 m. » (sommet vers le km 9), « 72 m. » (vers le km 33, au-dessus du chiffre 33 imprimé), « 7 m. » (avant Car. N.165-D.16) et « 7 m. » (avant Herbignac).",
+    "TRÉGUNC : le nom imprimé ressemble à « TREGUNE » à cause de la faible résolution ; lu comme Trégunc.",
+    "QUIMPER : le 0 lu sous le nom est le début de l'échelle graduée, pas un kilomètre imprimé propre au point ; il est retenu car il s'agit du départ.",
+    "HERBIGNAC : le 173 imprimé est proche à la fois du « 7 m. » sans nom et d'Herbignac ; son attribution à Herbignac est incertaine.",
+    "Car. N.165-D.16 : l'attribution de l'altitude (29 m., plutôt que 7 m.) est incertaine à cause de l'entassement des libellés.",
+    "HENNEBONT : l'attribution du 84 imprimé (Hennebont plutôt que Branderion) est déduite de la position ; elle est donc incertaine.",
+    "total_km : aucune longueur totale n'est imprimée ; l'échelle dépasse 200 km sans valeur finale lisible."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "QUIMPER",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N.783-D.44",
+     "km": 13,
+     "alt": 80,
+     "kind": "autre"
+    },
+    {
+     "label": "CONCARNEAU",
+     "km": null,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉGUNC",
+     "km": null,
+     "alt": 24,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AVEN",
+     "km": 37,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "RIEC-SUR-BELON",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYE",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "QUIMPERLÉ",
+     "km": 54,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CINQ-CHEMINS",
+     "km": 64,
+     "alt": 64,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LORIENT",
+     "km": 74,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "HENNEBONT",
+     "km": 84,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "BRANDÉRION",
+     "km": null,
+     "alt": 47,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDÉVANT",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N.165-D.16",
+     "km": null,
+     "alt": 7,
+     "kind": "autre"
+    },
+    {
+     "label": "AURAY",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "VANNES",
+     "km": null,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "près THEIX",
+     "km": null,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MUZILLAC",
+     "km": 153,
+     "alt": 26,
+     "kind": "ville"
+    },
+    {
+     "label": "LA CORNE-DE-CERF",
+     "km": 163,
+     "alt": 30,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LA ROCHE-BERNARD",
+     "km": null,
+     "alt": 19,
+     "kind": "ville"
+    },
+    {
+     "label": "HERBIGNAC",
+     "km": null,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LYPHARD",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRÉ-DES-EAUX",
+     "km": 194,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-NAZAIRE",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "QUIMPER : seul le 0 de l'échelle figure sous le nom, aucun km propre n'est imprimé ; km laissé à null.",
+    "Une altitude de 102 m est imprimée sans nom entre Quimper et le Car. N.783-D.44. Elle n'est pas reprise faute de nom.",
+    "TRÉGUNC : la dernière lettre est peu lisible et pourrait se lire « TREGUNE » ; la lecture « TRÉGUNC » est retenue.",
+    "Une altitude de 72 m est imprimée sans nom avant Pont-Aven, avec le km 33 en italique dessous. Elle n'est pas reprise faute de nom.",
+    "QUIMPERLÉ : le km en italique est lu « 54 », mais il est peu net.",
+    "Car. N.165-D.16 : rattachement incertain entre l'altitude « 7 m. » et l'altitude « 29 m. » voisine. Le 29 m. reste alors sans nom et n'est pas repris.",
+    "Le km 144 est imprimé en italique entre « près THEIX » et MUZILLAC, sans nom clairement associé. Il n'est rattaché à aucun point.",
+    "LA CORNE-DE-CERF / LA ROCHE-BERNARD : le km 163 est placé entre les deux noms. Il est rattaché à La Corne-de-Cerf, mais cela reste incertain.",
+    "Une altitude de 7 m est imprimée sans nom après La Roche-Bernard, avec le km 173 dessous. Elle n'est pas reprise faute de nom.",
+    "SAINT-ANDRÉ-DES-EAUX : le km 194 est légèrement décalé par rapport au nom, son rattachement est probable mais pas certain.",
+    "SAINT-NAZAIRE : aucun km d'arrivée ni longueur totale n'est imprimé (seule l'échelle va jusqu'à 200) ; total_km laissé à null."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 24,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "QUIMPER",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Car. N.165-D.16",
+    "a": 29,
+    "b": 7
+   },
+   {
+    "type": "km",
+    "label": "MUZILLAC",
+    "a": 144,
+    "b": 153
+   },
+   {
+    "type": "km",
+    "label": "LA CORNE-DE-CERF",
+    "a": 153,
+    "b": 163
+   },
+   {
+    "type": "km",
+    "label": "LA ROCHE-BERNARD",
+    "a": 163,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "HERBIGNAC",
+    "a": 173,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 22,
+   "manques": [
+    "Carrefour N 783-D 44",
+    "Carrefour N 165-D 16"
+   ],
+   "enTrop": [
+    "Car. N.783-D.44",
+    "Car. N.165-D.16"
+   ],
+   "kmDiff": [
+    {
+     "label": "Quimperlé",
+     "cure": 53,
+     "lu": 54
+    },
+    {
+     "label": "Muzillac",
+     "cure": 155,
+     "lu": 144
+    },
+    {
+     "label": "La Corne-de-Cerf",
+     "cure": 163,
+     "lu": 153
+    },
+    {
+     "label": "Herbignac",
+     "cure": 176,
+     "lu": 173
+    },
+    {
+     "label": "Saint-André-des-Eaux",
+     "cure": 193,
+     "lu": 194
+    },
+    {
+     "label": "Saint-Nazaire",
+     "cure": 206,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 22,
+   "manques": [
+    "Carrefour N 783-D 44",
+    "Carrefour N 165-D 16"
+   ],
+   "enTrop": [
+    "Car. N.783-D.44",
+    "Car. N.165-D.16"
+   ],
+   "kmDiff": [
+    {
+     "label": "Quimperlé",
+     "cure": 53,
+     "lu": 54
+    },
+    {
+     "label": "Muzillac",
+     "cure": 155,
+     "lu": 153
+    },
+    {
+     "label": "Herbignac",
+     "cure": 176,
+     "lu": null
+    },
+    {
+     "label": "Saint-André-des-Eaux",
+     "cure": 193,
+     "lu": 194
+    },
+    {
+     "label": "Saint-Nazaire",
+     "cure": 206,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

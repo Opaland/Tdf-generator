@@ -1,0 +1,400 @@
+{
+ "year": "1951",
+ "stage": "18",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3681,
+ "lectures": [
+  {
+   "total_km": 173,
+   "points": [
+    {
+     "label": "AVIGNON",
+     "km": 0,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "MORIÈRES",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUNEUF DE GADAGNE",
+     "km": null,
+     "alt": 114,
+     "kind": "ville"
+    },
+    {
+     "label": "LE THOR",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ISLE SUR LA SORGUE",
+     "km": null,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "COUSTELLET",
+     "km": null,
+     "alt": 106,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUMETTES",
+     "km": 36,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "N.-D. DE LUMIÈRES",
+     "km": null,
+     "alt": 129,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 100 - D 4",
+     "km": 48,
+     "alt": 204,
+     "kind": "autre"
+    },
+    {
+     "label": "APT",
+     "km": null,
+     "alt": 221,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POINTU",
+     "km": null,
+     "alt": 534,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CADENET",
+     "km": null,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-CHRISTOPHE",
+     "km": null,
+     "alt": 160,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 543 - D 15",
+     "km": null,
+     "alt": 311,
+     "kind": "autre"
+    },
+    {
+     "label": "LIGNANE",
+     "km": 94,
+     "alt": 254,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES PLÂTRIÈRES",
+     "km": 101,
+     "alt": 381,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": null,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARQUE",
+     "km": 113,
+     "alt": 198,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 96 - D 46",
+     "km": null,
+     "alt": 269,
+     "kind": "autre"
+    },
+    {
+     "label": "LA POMME",
+     "km": null,
+     "alt": 318,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR N 96 - N 560",
+     "km": null,
+     "alt": 173,
+     "kind": "autre"
+    },
+    {
+     "label": "PONT DE L'ÉTOILE",
+     "km": null,
+     "alt": 129,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": 138,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE CARPIAGNE",
+     "km": 159,
+     "alt": 327,
+     "kind": "col"
+    },
+    {
+     "label": "MARSEILLE",
+     "km": 173,
+     "alt": 48,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "AVIGNON : aucun km imprimé dans la ligne des kilomètres ; 0 correspond au départ et au 0 de l'échelle.",
+    "CHÂTEAUNEUF DE GADAGNE : deux altitudes sont empilées (112 et 114). Le km 8 imprimé semble correspondre au sommet non nommé à 112 m plutôt qu'à la localité.",
+    "BEAUMETTES : le km 36 tombe entre Beaumettes et N.-D. de Lumières ; il est attribué à Beaumettes, plus proche du trait pointillé.",
+    "APT / LE POINTU : les km 55 et 58 semblent correspondre aux points non nommés à 281 m et 581 m (sommet), et non à Apt ni au Pointu.",
+    "CADENET / ST-CHRISTOPHE : le km 77,5 imprimé tombe entre les deux noms ; il n'est attribué à aucun des deux.",
+    "CAR N 96 - D 46 : le km 121 est proche de ce carrefour, mais aussi du sommet non nommé à 378 m ; il n'est pas attribué.",
+    "Des km imprimés (8, 55, 58, 69, 71,5, 77,5, 89, 121, 157) et des altitudes isolées (112, 281, 581, 204, 234, 366, 307, 378, 212, 256) correspondent à des points sans nom ; ils ne sont pas listés comme points."
+   ]
+  },
+  {
+   "total_km": 173,
+   "points": [
+    {
+     "label": "AVIGNON",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "MORIÈRES",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTEAUNEUF DE GADAGNE",
+     "km": 8,
+     "alt": 112,
+     "kind": "ville"
+    },
+    {
+     "label": "LE THOR",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "L'ISLE SUR LA SORGUE",
+     "km": null,
+     "alt": 59,
+     "kind": "ville"
+    },
+    {
+     "label": "COUSTELLET",
+     "km": null,
+     "alt": 106,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BEAUMETTES",
+     "km": 36,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "N.-D. DE LUMIÈRES",
+     "km": null,
+     "alt": 129,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 100 - D 4",
+     "km": 48,
+     "alt": 204,
+     "kind": "autre"
+    },
+    {
+     "label": "APT",
+     "km": null,
+     "alt": 221,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POINTU",
+     "km": null,
+     "alt": 534,
+     "kind": "col"
+    },
+    {
+     "label": "CADENET",
+     "km": 77.5,
+     "alt": 157,
+     "kind": "ville"
+    },
+    {
+     "label": "St-CHRISTOPHE",
+     "km": null,
+     "alt": 160,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 543 - D 15",
+     "km": null,
+     "alt": 311,
+     "kind": "autre"
+    },
+    {
+     "label": "LIGNANE",
+     "km": 94,
+     "alt": 254,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES PLÂTRIÈRES",
+     "km": 101,
+     "alt": 381,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AIX-EN-PROVENCE",
+     "km": null,
+     "alt": 177,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARQUE",
+     "km": 113,
+     "alt": 198,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 96 - D 46",
+     "km": null,
+     "alt": 269,
+     "kind": "autre"
+    },
+    {
+     "label": "LA POMME",
+     "km": null,
+     "alt": 318,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAR. N 96 - N 560",
+     "km": null,
+     "alt": 173,
+     "kind": "autre"
+    },
+    {
+     "label": "PONT DE L'ÉTOILE",
+     "km": null,
+     "alt": 129,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUBAGNE",
+     "km": 138,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE CARPIAGNE",
+     "km": 159,
+     "alt": 327,
+     "kind": "col"
+    },
+    {
+     "label": "MARSEILLE",
+     "km": 173,
+     "alt": 48,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "AVIGNON : aucun km imprimé dans la rangée des km ; le « 0 » est une graduation de l'échelle, donc km laissé à null.",
+    "APT : les km 55 et 58 sont imprimés entre APT (221) et LE POINTU (534), au droit des altitudes sans nom 281 et 581 (sommet du profil). Leur rattachement à APT ou à LE POINTU est incertain, donc km laissé à null pour ces deux noms.",
+    "LE POINTU : même ambiguïté avec les km 55 et 58 ; le point culminant du profil est coté 581 sans nom, et LE POINTU est coté 534.",
+    "CADENET / St-CHRISTOPHE : le km 77,5 est imprimé entre les deux colonnes. Il est rattaché à CADENET, plus proche, mais sans certitude.",
+    "Altitudes et km imprimés sans nom, non listés comme points : 204 (km 69), 234 (km 71,5), 366 (km 89), 307, 378 (km 121), 212 et 256 (km 157)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "AVIGNON",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "CHÂTEAUNEUF DE GADAGNE",
+    "a": null,
+    "b": 8
+   },
+   {
+    "type": "km",
+    "label": "CADENET",
+    "a": null,
+    "b": 77.5
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Beaumettes",
+     "cure": 35,
+     "lu": 36
+    },
+    {
+     "label": "Saint-Christophe",
+     "cure": 77.5,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 25,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Avignon",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Beaumettes",
+     "cure": 35,
+     "lu": 36
+    },
+    {
+     "label": "Saint-Christophe",
+     "cure": 77.5,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

@@ -1,5 +1,62 @@
 [
   {
+    "version": "2.2.0",
+    "date": "2026-12-28",
+    "title": "Interroger le Tour, application installable",
+    "resume": [
+      "Éditeur local : posez une question sur les étapes transcrites, avec votre clé Claude.",
+      "Installation en application, avec une page « hors ligne » quand le réseau manque.",
+      "Un bandeau signale une nouvelle version et propose de recharger."
+    ],
+    "moteur": {
+      "features": [
+        "Agent « Interroger le Tour » : réponses tirées des itinéraires transcrits, nombres contrôlés, dépense plafonnée."
+      ]
+    },
+    "application": {
+      "features": [
+        "Question en français dans l'éditeur local.",
+        "Bouton d'installation, indication sur iPhone, page « hors ligne ».",
+        "Bandeau de nouvelle version, sans rechargement automatique."
+      ]
+    }
+  },
+  {
+    "version": "2.1.2",
+    "date": "2026-12-28",
+    "title": "Parcours historiques précisés",
+    "resume": [
+      "Parcours 1953-1981 : points de passage placés ou leur absence expliquée.",
+      "Tracés et écarts de distance remesurés à vélo.",
+      "Construire le site ne modifie plus la base locale."
+    ],
+    "moteur": {
+      "bugs": [
+        "La correction des tunnels n'écrit plus dans la base locale à la construction du site."
+      ]
+    },
+    "application": {
+      "features": [
+        "Points de passage des éditions 1953-1981 précisés, tracés recalculés."
+      ]
+    }
+  },
+  {
+    "version": "2.1.1",
+    "date": "2026-12-28",
+    "title": "Ménage du dépôt",
+    "resume": [
+      "Les lectures de profils 1951-1958 sont archivées dans le dépôt.",
+      "Les branches terminées restent à retirer : la suppression a été refusée.",
+      "Aucun changement visible dans l'application."
+    ],
+    "application": {
+      "techniques": [
+        "Lectures de profils archivées dans le dépôt."
+      ]
+    }
+  },
+  {
     "version": "2.1.0",
     "date": "2026-12-28",
     "title": "Noms en français, recherche et fiches corrigées",

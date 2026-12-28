@@ -1,0 +1,628 @@
+{
+ "year": "1957",
+ "stage": "10",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.491,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "THONON-LES-BAINS",
+     "km": 0,
+     "alt": 432,
+     "kind": "ville"
+    },
+    {
+     "label": "LULLY",
+     "km": 6,
+     "alt": 545,
+     "kind": "ville"
+    },
+    {
+     "label": "BONS",
+     "km": 16,
+     "alt": 627,
+     "kind": "ville"
+    },
+    {
+     "label": "MACHILLY",
+     "km": null,
+     "alt": 610,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-CERGUES",
+     "km": null,
+     "alt": 580,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNE-sur-MENOGE",
+     "km": null,
+     "alt": 520,
+     "kind": "ville"
+    },
+    {
+     "label": "CONTAMINE",
+     "km": 35,
+     "alt": 455,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNEVILLE",
+     "km": 43,
+     "alt": 465,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PETIT BORNAND",
+     "km": 53,
+     "alt": 790,
+     "kind": "ville"
+    },
+    {
+     "label": "ENTREMONT",
+     "km": null,
+     "alt": 805,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JEAN-de-SIXT",
+     "km": 64,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "LES VILLARDS",
+     "km": null,
+     "alt": 745,
+     "kind": "ville"
+    },
+    {
+     "label": "THÔNES",
+     "km": null,
+     "alt": 625,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CROPT",
+     "km": null,
+     "alt": 770,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU MARAIS",
+     "km": null,
+     "alt": 835,
+     "kind": "col"
+    },
+    {
+     "label": "SERRAVAL",
+     "km": null,
+     "alt": 765,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DES ESSÉRIEUX",
+     "km": 85,
+     "alt": 775,
+     "kind": "col"
+    },
+    {
+     "label": "St-FERRÉOL",
+     "km": null,
+     "alt": 520,
+     "kind": "ville"
+    },
+    {
+     "label": "FAVERGES",
+     "km": null,
+     "alt": 505,
+     "kind": "ville"
+    },
+    {
+     "label": "VERBENS",
+     "km": null,
+     "alt": 600,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FRONTENEX",
+     "km": null,
+     "alt": 650,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DE TAMIÉ",
+     "km": 104,
+     "alt": 920,
+     "kind": "col"
+    },
+    {
+     "label": "FRONTENEX",
+     "km": null,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-HÉLÈNE-sur-ISÈRE",
+     "km": null,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "Cote 304",
+     "km": null,
+     "alt": 304,
+     "kind": "autre"
+    },
+    {
+     "label": "AIGUEBELLE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPIERRE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.6/N.527",
+     "km": 156,
+     "alt": 448,
+     "kind": "autre"
+    },
+    {
+     "label": "St-JEAN-de-MAURIENNE",
+     "km": 167,
+     "alt": 565,
+     "kind": "ville"
+    },
+    {
+     "label": "St-MICHEL-de-MAURIENNE",
+     "km": 184,
+     "alt": 715,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU TÉLÉGRAPHE",
+     "km": 188,
+     "alt": 1570,
+     "kind": "col"
+    },
+    {
+     "label": "VALLOIRE",
+     "km": null,
+     "alt": 1408,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DU GALIBIER",
+     "km": null,
+     "alt": 2556,
+     "kind": "col"
+    },
+    {
+     "label": "COL DU LAUTARET",
+     "km": null,
+     "alt": 2063,
+     "kind": "col"
+    },
+    {
+     "label": "LE MONÊTIER",
+     "km": 234,
+     "alt": 1500,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLENEUVE",
+     "km": null,
+     "alt": 1380,
+     "kind": "ville"
+    },
+    {
+     "label": "St-CHAFFRAY",
+     "km": null,
+     "alt": 1328,
+     "kind": "ville"
+    },
+    {
+     "label": "BRIANÇON",
+     "km": null,
+     "alt": 1326,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "535 m et 460 m : altitudes imprimées sans nom lisible, non transcrites comme points",
+    "LE CROPT / THÔNES : km imprimé illisible (77 ou 72 ?) et rattachement incertain",
+    "COL DES ESSÉRIEUX : km 85 peut-être rattaché à SERRAVAL",
+    "FAVERGES : km imprimé illisible (90, 91 ou 96 ?)",
+    "FRONTENEX (650 m) : nom peu lisible, doublon possible avec FRONTENEX 340 m",
+    "FRONTENEX (340 m) : km imprimé illisible (113 ?)",
+    "Cote 304 : lecture incertaine (cote d'altitude ou nom)",
+    "AIGUEBELLE, ÉPIERRE : km imprimés illisibles (131 ? 143 ?)",
+    "VALLOIRE, COL DU GALIBIER, COL DU LAUTARET : km imprimés illisibles et rattachement incertain (206 ? 216 ?)",
+    "BRIANÇON / total_km : km final illisible (243 ou 247 ?)"
+   ]
+  },
+  {
+   "total_km": 243,
+   "points": [
+    {
+     "label": "Thonon-les-Bains",
+     "km": 0,
+     "alt": 432,
+     "kind": "ville"
+    },
+    {
+     "label": "Lully",
+     "km": null,
+     "alt": 545,
+     "kind": "ville"
+    },
+    {
+     "label": "Bons",
+     "km": 16,
+     "alt": 627,
+     "kind": "ville"
+    },
+    {
+     "label": "Machilly",
+     "km": null,
+     "alt": 610,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Cergues",
+     "km": null,
+     "alt": 580,
+     "kind": "ville"
+    },
+    {
+     "label": "Bonne-sur-Menoge",
+     "km": null,
+     "alt": 520,
+     "kind": "ville"
+    },
+    {
+     "label": "Contamine",
+     "km": 35,
+     "alt": 455,
+     "kind": "ville"
+    },
+    {
+     "label": "Bonneville",
+     "km": 43,
+     "alt": 445,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Petit Bornand",
+     "km": 55,
+     "alt": 790,
+     "kind": "ville"
+    },
+    {
+     "label": "Entremont",
+     "km": null,
+     "alt": 805,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Jean-de-Sixt",
+     "km": 64,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Villards",
+     "km": null,
+     "alt": 745,
+     "kind": "ville"
+    },
+    {
+     "label": "Thônes",
+     "km": 77,
+     "alt": 625,
+     "kind": "ville"
+    },
+    {
+     "label": "Le Cropt",
+     "km": null,
+     "alt": 770,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col du Marais",
+     "km": null,
+     "alt": 835,
+     "kind": "col"
+    },
+    {
+     "label": "Serraval",
+     "km": 85,
+     "alt": 765,
+     "kind": "ville"
+    },
+    {
+     "label": "Col des Esserieux",
+     "km": null,
+     "alt": 775,
+     "kind": "col"
+    },
+    {
+     "label": "St-Ferréol",
+     "km": null,
+     "alt": 520,
+     "kind": "ville"
+    },
+    {
+     "label": "Faverges",
+     "km": 96,
+     "alt": 505,
+     "kind": "ville"
+    },
+    {
+     "label": "Verrens",
+     "km": null,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "Frontenex",
+     "km": null,
+     "alt": 650,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Tamié",
+     "km": 104,
+     "alt": 920,
+     "kind": "col"
+    },
+    {
+     "label": "Frontenex",
+     "km": 113,
+     "alt": 340,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-Hélène-sur-Isère",
+     "km": null,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "Cote 304",
+     "km": null,
+     "alt": 304,
+     "kind": "autre"
+    },
+    {
+     "label": "Aiguebelle",
+     "km": 131,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Épierre",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.6/N.527",
+     "km": 156,
+     "alt": 448,
+     "kind": "autre"
+    },
+    {
+     "label": "St-Jean-de-Maurienne",
+     "km": 167,
+     "alt": 565,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Michel-de-Maurienne",
+     "km": 186,
+     "alt": 715,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Télégraphe",
+     "km": null,
+     "alt": 1570,
+     "kind": "col"
+    },
+    {
+     "label": "Valloire",
+     "km": 198,
+     "alt": 1408,
+     "kind": "ville"
+    },
+    {
+     "label": "Col du Galibier",
+     "km": 206,
+     "alt": 2556,
+     "kind": "col"
+    },
+    {
+     "label": "Col du Lautaret",
+     "km": 216,
+     "alt": 2043,
+     "kind": "col"
+    },
+    {
+     "label": "Le Monêtier",
+     "km": 234,
+     "alt": 1500,
+     "kind": "ville"
+    },
+    {
+     "label": "Villeneuve",
+     "km": null,
+     "alt": 1380,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Chaffray",
+     "km": null,
+     "alt": 1328,
+     "kind": "ville"
+    },
+    {
+     "label": "Briançon",
+     "km": 243,
+     "alt": 1326,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Lully : le km imprimé 6 se trouve entre une altitude sans nom lisible (535 m) et Lully ; rattachement incertain, laissé à null",
+    "Bonneville : le km 43 pourrait appartenir au point voisin '460 m.' dont le nom est absent ou illisible",
+    "Thônes : le km 77 tombe entre Thônes et Le Cropt ; rattachement incertain",
+    "Frontenex (650 m) : nom lu en double avec Frontenex (340 m) ; lecture du premier nom incertaine",
+    "Frontenex (340 m) : le km 113 pourrait appartenir à Ste-Hélène-sur-Isère",
+    "Cote 304 : petite inscription peu lisible, nature exacte incertaine",
+    "Valloire : le km imprimé (198 ou 188) est peu lisible et pourrait correspondre au Col du Télégraphe",
+    "Col du Galibier / Col du Lautaret : les km 206 et 216 sont proches des deux noms ; rattachement incertain"
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 37,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "VERBENS",
+    "a": {
+     "label": "VERBENS",
+     "km": null,
+     "alt": 600,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "Verrens",
+    "b": {
+     "label": "Verrens",
+     "km": null,
+     "alt": 600,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "LULLY",
+    "a": 6,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BONNEVILLE",
+    "a": 465,
+    "b": 445
+   },
+   {
+    "type": "km",
+    "label": "LE PETIT BORNAND",
+    "a": 53,
+    "b": 55
+   },
+   {
+    "type": "km",
+    "label": "THÔNES",
+    "a": null,
+    "b": 77
+   },
+   {
+    "type": "km",
+    "label": "SERRAVAL",
+    "a": null,
+    "b": 85
+   },
+   {
+    "type": "km",
+    "label": "COL DES ESSÉRIEUX",
+    "a": 85,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "FAVERGES",
+    "a": null,
+    "b": 96
+   },
+   {
+    "type": "km",
+    "label": "FRONTENEX",
+    "a": null,
+    "b": 113
+   },
+   {
+    "type": "km",
+    "label": "AIGUEBELLE",
+    "a": null,
+    "b": 131
+   },
+   {
+    "type": "km",
+    "label": "ÉPIERRE",
+    "a": null,
+    "b": 143
+   },
+   {
+    "type": "km",
+    "label": "St-MICHEL-de-MAURIENNE",
+    "a": 184,
+    "b": 186
+   },
+   {
+    "type": "km",
+    "label": "COL DU TÉLÉGRAPHE",
+    "a": 188,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "VALLOIRE",
+    "a": null,
+    "b": 198
+   },
+   {
+    "type": "km",
+    "label": "COL DU GALIBIER",
+    "a": null,
+    "b": 206
+   },
+   {
+    "type": "km",
+    "label": "COL DU LAUTARET",
+    "a": null,
+    "b": 216
+   },
+   {
+    "type": "altitude",
+    "label": "COL DU LAUTARET",
+    "a": 2063,
+    "b": 2043
+   },
+   {
+    "type": "km",
+    "label": "BRIANÇON",
+    "a": null,
+    "b": 243
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 243
+   }
+  ]
+ }
+}
