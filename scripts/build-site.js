@@ -21,6 +21,7 @@ const { copyDir, removeSync } = require('../pipeline/fsPortable');
 // Racine du site publié (issue #712, page 404 servie à toute profondeur).
 const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
+const { versionPubliee, FICHIER: FICHIER_VERSION } = require('../pipeline/versionPubliee');
 const { compacterFiche, alertePoids } = require('../pipeline/ficheCompacte');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
@@ -426,6 +427,8 @@ function main() {
       manifest.description = DESCRIPTION_SITE;
       manifest.start_url = '.';
       manifest.scope = './';
+      // Identité de l'application installée, stable même si start_url change.
+      manifest.id = SITE_BASE;
       for (const icon of manifest.icons) icon.src = icon.src.replace(/^\//, '');
       write(f.name, JSON.stringify(manifest));
     } else {
@@ -613,6 +616,10 @@ function main() {
 </body>
 </html>`, CSP)
   );
+
+  // Empreinte du contenu publié (story 52.3), écrite en dernier : les pages
+  // ouvertes la relisent pour proposer de recharger.
+  write(FICHIER_VERSION, JSON.stringify(versionPubliee(DIST)));
 
   // Poids du site (issue #998) : dit à chaque construction ; `::warning::`
   // remonte dans le résumé du workflow.

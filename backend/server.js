@@ -64,6 +64,10 @@ app.use((req, res, next) => {
 // (voir backend/auth.js). En usage local/Synology par défaut, requireAuth ne fait
 // rien — le comportement historique « aucun compte » est inchangé.
 app.use('/api/auth', authRouter);
+// Empreinte de l'application servie (story 52.3), calculée au démarrage : une
+// page restée ouverte pendant une mise à jour la voit changer.
+const VERSION_SERVIE = require('../pipeline/versionPubliee').versionPubliee(path.join(__dirname, '..', 'frontend'));
+app.get('/version.json', (req, res) => res.set('Cache-Control', 'no-store').json(VERSION_SERVIE));
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 // Leaflet servi localement (aucune dépendance CDN pour l'application elle-même).
 app.use('/vendor/leaflet', express.static(path.join(__dirname, '..', 'node_modules', 'leaflet', 'dist')));

@@ -58,6 +58,15 @@ function calleeName(callee) {
   return null;
 }
 
+// Seule exception (story 52.2) : `invite.prompt()`, la méthode de l'événement
+// beforeinstallprompt. Elle ouvre la fenêtre d'installation du navigateur,
+// sur un clic, et n'est pas window.prompt.
+function estInviteInstallation(callee) {
+  return callee.type === 'MemberExpression' && !callee.computed
+    && callee.object.type === 'Identifier' && callee.object.name === 'invite'
+    && callee.property.name === 'prompt';
+}
+
 /** [{name, line}] pour chaque appel réel à alert()/confirm()/prompt() dans le source. */
 function findDialogCalls(src) {
   const ast = espree.parse(src, { ecmaVersion: 2022, sourceType: 'script', loc: true });
@@ -66,7 +75,7 @@ function findDialogCalls(src) {
     if (!node || typeof node.type !== 'string') return;
     if (node.type === 'CallExpression') {
       const name = calleeName(node.callee);
-      if (name && DIALOG_NAMES.has(name)) found.push({ name, line: node.loc.start.line });
+      if (name && DIALOG_NAMES.has(name) && !estInviteInstallation(node.callee)) found.push({ name, line: node.loc.start.line });
     }
     for (const key in node) {
       if (key === 'loc' || key === 'range' || key === 'parent') continue;
@@ -90,6 +99,11 @@ test('aucun appel réel à alert()/confirm()/prompt() dans frontend/*.js (hors c
     if (calls.length) offenders.push(`${file} : ${calls.map((c) => `${c.name}() ligne ${c.line}`).join(', ')}`);
   }
   assert.deepStrictEqual(offenders, [], `dialogue(s) natif(s) trouvé(s) — ${offenders.join(' ; ')}`);
+});
+
+test('l’invite d’installation est admise, les autres prompt() restent détectés', () => {
+  assert.deepStrictEqual(findDialogCalls('invite.prompt();'), []);
+  assert.strictEqual(findDialogCalls('window.prompt(); e.prompt(); invite.alert(); prompt();').length, 4);
 });
 
 test('un appel en commentaire (ligne ou bloc) n\'est pas détecté', () => {
