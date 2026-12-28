@@ -1,6 +1,6 @@
 'use strict';
-// Fiche d'étape : un seul écart à la française (#1051), récit demandé
-// seulement s'il existe (#1052).
+// Fiche d'étape : tracé transcrit montré (#1042), un seul écart à la
+// française (#1051), récit demandé seulement s'il existe (#1052).
 
 const os = require('os');
 const path = require('path');
@@ -12,8 +12,42 @@ const assert = require('node:assert');
 const ROOT = path.join(__dirname, '..');
 const EF = require('../frontend/common.js');
 global.EF = Object.assign(Object.create(EF), { qs: () => null });
-const { detailControle, recitADemander } = require('../frontend/stage.js');
+global.EFTrace = require('../frontend/trace.js');
+const { traceDeFiche, noteTraceHtml, detailControle, recitADemander } = require('../frontend/stage.js');
+const { tracesEdition } = require('../pipeline/traces');
+const { editionPage } = require('../pipeline/editionPages');
 const { runChecks } = require('../pipeline/checks');
+
+test('#1042 : 2026, étape 14 — le tracé transcrit est retrouvé pour la fiche', () => {
+  const r = traceDeFiche({ year: 2026, key: '14' }, editionPage(2026), tracesEdition(2026));
+  assert.ok(r, 'tracé retrouvé');
+  assert.strictEqual(r.s.key, '14');
+  assert.ok(r.t.km > 100);
+});
+
+test('#1042 : rien sans tracé, étape inconnue, tracé invalide ou lieu manquant', () => {
+  const page = editionPage(2026);
+  const traces = tracesEdition(2026);
+  assert.strictEqual(traceDeFiche(null, page, traces), null);
+  assert.strictEqual(traceDeFiche({ year: 2026, key: '99' }, page, traces), null);
+  assert.strictEqual(traceDeFiche({ year: 2026, key: '14' }, page, null), null);
+  assert.strictEqual(traceDeFiche({ year: 2026, key: '14' }, page, { ...traces, pas_alt_m: 0 }), null);
+  assert.strictEqual(traceDeFiche({ year: 2026, key: '14' }, page, { ...traces, etapes: { 14: {} } }), null);
+  const sansPoints = { stages: page.stages.map((s) => ({ ...s, points: [] })) };
+  assert.strictEqual(traceDeFiche({ year: 2026, key: '14' }, sansPoints, traces), null);
+});
+
+test('#1042 : la note dit ce qu\'est le tracé, sans « non reconstitué »', () => {
+  const html = noteTraceHtml(164.2, 165);
+  assert.doesNotMatch(html, /non reconstitué/i);
+  assert.match(html, /tracé routé/i);
+  assert.match(html, /164,2 km/);
+  assert.match(html, /165 km/);
+  assert.match(html, /pas le tracé officiel/i);
+  const page = fs.readFileSync(path.join(ROOT, 'frontend/stage.html'), 'utf8');
+  assert.match(page, /<script src="\/trace\.js"><\/script>[\s\S]*<script src="\/stage\.js">/);
+  assert.match(page, /id="trace-section" hidden/);
+});
 
 test('#1051 : le contrôle affiché donne le même écart que le bandeau, à la virgule', () => {
   const st = { official_distance_km: 221.5, generated_distance_km: 224.5 };
