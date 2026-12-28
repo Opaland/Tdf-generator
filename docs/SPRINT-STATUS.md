@@ -4402,6 +4402,11 @@ Mousse de Poche). Une PR par story, relecture adverse sur tout code.
   Critères : test de l'`ignore` vu rouge puis vert ; `npm test` et lint
   verts. Reste à décider : prise en charge de Node 20 (la 12.9 la rétablit
   mais perd Node 26).
+- [x] 42.7 Node 22 au minimum (issue #1066, décision de Cédric du
+  28/12/2026) : `engines`, README et docs alignés ; la CI teste 22 et 26.
+  Critères : `test/versionNode.test.js` vu rouge puis vert ; CI verte sur
+  les deux versions. Hors dépôt : contrôle obligatoire `test (20)` de `main`
+  à remplacer par `test (26)`.
 
 ## Epic 41 — Pivot : un site sur le Tour de France (étude du 10/11/2026)
 
