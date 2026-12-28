@@ -31,3 +31,15 @@ test('Homonymes éloignés, lieux distincts et doublons exacts (#1045)', () => {
   assert.deepStrictEqual(r.map((x) => [x.place[0], x.place[4].length]), [['Saint-Martin', 1], ['Saint-Martin', 1], ['Étang', 2], ['Étang-Neuf', 1]]);
   assert.strictEqual(r[2].place[5], 'etang');
 });
+
+test('La recherche compte les arrivées à l’Alpe d’Huez (#1047)', () => {
+  const R = require('../frontend/recherche');
+  const col = require('../pipeline/editionPages').colsIndex().cols.find((c) => c.id === 'alpe-huez');
+  const total = col.passages.length + col.arrivees.length;
+  assert.ok(col.arrivees.length > col.passages.length);
+  const g = R.chercher(R.entrees(require('../pipeline/recherche').rechercheIndex()), 'alpe d’huez').find((x) => x.groupe === 'cols');
+  assert.strictEqual(g.items[0].detail, `col, ${total} passages dont ${col.arrivees.length} arrivées d'étape`);
+  assert.strictEqual(g.items[0].poids, total);
+  // Sans arrivée, rien de plus.
+  assert.strictEqual(R.entrees({ cols: [['x', 'X', 'col', 2, [], '', 0]] })[0].detail, 'col, 2 passages');
+});
