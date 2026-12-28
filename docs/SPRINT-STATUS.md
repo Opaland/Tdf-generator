@@ -7123,3 +7123,11 @@ relecture adverse avant fusion pour tout code.
   preuve ; idées proposées, rien d'implémenté.
 - [x] #347 (S) — CA : proposition à jour (site public, concurrents vérifiés),
   décisions nommées, rien de publié ni changé sur le site. `docs/MARKETING.md`.
+
+## Routine curation du 28/12/2026 (cinq fois le quota)
+
+- [x] Reprises de curation 1953-1994 : points placés ou motivés (#987, #569,
+  #561, #860, #876, #870, #831), #756, #663, #1035, causes d'écart (#761).
+  CA : chaque point sans position a son motif ; étapes retouchées retracées,
+  remesurées à vélo sans repli voiture ; audit Mireille sans écart bloquant.
+

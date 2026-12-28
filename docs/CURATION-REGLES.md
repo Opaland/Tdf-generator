@@ -99,7 +99,7 @@ dans la même PR que son correctif.
    Mireille du 07/12 : 0 sur ≈ 314 lisibles, ≈ 45 multiples de 5) ; en 1956, 0 sur
    445, et 55 multiples de 5 (10/12/2026 ; recompte de l'audit Mireille : 0 sur
    445, 54 multiples de 5) ; en 1955, 0 sur 383, et 47 multiples de 5
-   (13/12/2026) ; en 1954, 2 sur 591, Langueux (5, km 220, lecture à revoir) et
+   (13/12/2026) ; en 1954, 1 sur 591 (Langueux relu au km 221 le 28/12),
    l'arrivée d'Angers posée sur la dernière graduation (8), et 66 multiples de 5
    (16/12/2026, compte de l'audit Mireille ; l'étape 9, dont la rangée des km est
    illisible, n'en prend aucune) ; en 1953, 4 sur 469, quatre arrivées posées sur la
