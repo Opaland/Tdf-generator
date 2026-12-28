@@ -1,6 +1,7 @@
 'use strict';
 // Écran 2 : fiche d'étape — profil SVG style ASO, côte par côte, km par km,
 // mini-carte (IGN PLANIGNV2 en France / OSM sinon), exports JSON/GPX/PNG/CSV.
+/* global EFTrace */
 
 // Identifiant d'étape : chiffres seulement — il est concaténé dans des
 // chemins d'API et des noms de fichier (issue #953).
@@ -8,6 +9,7 @@
 // introuvable », comme avant, au lieu d'un retour muet à l'accueil.
 const stageId = /^\d{1,16}$/.test(EF.qs('id') || '') ? EF.qs('id') : (EF.qs('id') ? '0' : '');
 let FULL = null;
+let CARTE = null;
 // Carte de la fiche et marqueur du survol profil ↔ carte : gardés pour
 // redessiner le profil après un redimensionnement (35.22).
 let PROFILE_MAP = null;
@@ -64,7 +66,7 @@ async function poll() {
   } catch (err) { pollRetryAfterNetworkError(err); return; }
   poll.failures = 0;
   const st = full.stage;
-  if (st.state === 'done') { FULL = full; renderFiche(); loadSimilarStages(); loadRecit(); loadRecitPerso(); loadVias(); return; }
+  if (st.state === 'done') { FULL = full; renderFiche(); loadSimilarStages(); loadTrace(); loadRecit(); loadRecitPerso(); loadVias(); return; }
   if (st.state === 'error') {
     document.getElementById('pg-title').textContent = 'Échec de la génération';
     document.getElementById('pg-detail').textContent = st.error || 'erreur inconnue';
@@ -251,6 +253,89 @@ function correctionsHtml(source) {
       return `${EF.esc(name)} ${EF.esc(fmt(c.value))} au lieu de ${EF.esc(was)} (valeur lue dans en.wikipedia) — source : ${EF.esc(c.source)}`;
     });
   return items.length ? `<p class="meta-line">Donnée officielle corrigée : ${items.join(' ; ')}</p>` : '';
+}
+
+/** Tracé routé de l'étape transcrite que la fiche désigne, avec ses lieux
+ * (mêmes conditions que la page d'édition) ; null sinon. */
+function traceDeFiche(it, page, traces) {
+  if (!it || !traces || !traces.etapes || !(Number.isFinite(traces.pas_alt_m) && traces.pas_alt_m > 0)) return null;
+  const s = page && Array.isArray(page.stages) ? page.stages.find((x) => x.key === String(it.key)) : null;
+  const t = s ? traces.etapes[s.key] : null;
+  if (!s || !EFTrace.valide(t) || t.lieux.some((i) => !s.points[i])) return null;
+  return { s, t, pas: traces.pas_alt_m };
+}
+
+/** Bandeau d'une fiche sans reconstitution propre, quand le tracé routé
+ * existe (issue #1042) : ce qu'il est, et ce qu'il n'est pas. */
+function noteTraceHtml(km, officielKm) {
+  return `<div class="note" id="st-sans-parcours" role="note"><b>Tracé routé de l'itinéraire transcrit : ${EF.esc(EF.dec(km))} km</b>${EF.aide('trace')} ` +
+    `(distance officielle : ${EF.esc(EF.dec(officielKm))} km). C'est une route d'aujourd'hui calculée entre les lieux transcrits, pas le tracé officiel de l'époque. ` +
+    'La carte et le relief ci-dessous viennent de lui ; les contrôles de cohérence portent sur la reconstitution automatique de cette fiche, ' +
+    'qui ne connaît que le départ et l’arrivée.</div>';
+}
+
+/** Détail d'un contrôle. Celui de la distance, parfois écrit en base avec un
+ * point et un écart calculé avant arrondi, reprend l'écart du bandeau
+ * (issue #1051). */
+function detailControle(item, st) {
+  if (item.id !== 'distance' || typeof item.detail !== 'string') return item.detail;
+  const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
+  const detail = item.detail.replace(/(\d)\.(\d)/g, '$1,$2');
+  return delta == null ? detail : detail.replace(/\(écart [+-]?[\d,]+ %/, `(écart ${EF.formatDelta(delta)}`);
+}
+
+/** Récit publié à part : le site statique ne le demande que si la fiche
+ * l'annonce (issue #1052, pas de 404 en console). */
+function recitADemander(full, statique) {
+  return !statique || !!(full && full.recit);
+}
+
+/** Fiche sans reconstitution propre : montre le tracé routé de l'étape
+ * transcrite s'il existe (issue #1042). Facultatif : en cas d'échec, la
+ * fiche reste telle quelle. */
+async function loadTrace() {
+  const it = FULL.itineraire;
+  if (!it || !EF.sansParcours(FULL.stage)) return;
+  let r;
+  try {
+    const page = await EF.api(`/api/itineraries/${encodeURIComponent(it.year)}`);
+    if (!page || page.traces !== true) return;
+    r = traceDeFiche(it, page, await EF.api(`/api/traces/${encodeURIComponent(it.year)}`));
+  } catch { return; }
+  if (!r) return;
+  const { s, t, pas } = r;
+  const note = document.getElementById('st-sans-parcours');
+  if (note) note.outerHTML = noteTraceHtml(t.km, FULL.stage.official_distance_km);
+  document.getElementById('trace-section').hidden = false;
+  const boite = document.getElementById('trace-profil');
+  const dessiner = () => { boite.innerHTML = EFTrace.profilSvg(t, pas, s.points, boite.clientWidth, s); };
+  dessiner();
+  let largeur = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === largeur) return;
+    largeur = window.innerWidth;
+    dessiner();
+  });
+  document.getElementById('trace-chiffres').textContent = EFTrace.chiffresTexte(t, pas, s);
+  const legende = document.getElementById('trace-legende');
+  legende.textContent = EFTrace.legendeTexte(t, s);
+  legende.hidden = false;
+  document.getElementById('trace-gpx').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([EFTrace.gpx(it.year, s, t, pas)], { type: 'application/gpx+xml' }));
+    a.download = EFTrace.nomFichier(it.year, s.key);
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  if (!CARTE) return;
+  CARTE.couche.clearLayers();
+  const tous = [];
+  for (const m of EFTrace.morceaux(t, s.points)) {
+    L.polyline(m.points, { color: '#141414', weight: 6, opacity: m.sur ? 0.85 : 0.35, interactive: false }).addTo(CARTE.couche);
+    L.polyline(m.points, { color: '#c0392b', weight: 3, opacity: 1, dashArray: m.sur ? null : '2 7' }).addTo(CARTE.couche);
+    tous.push(...m.points);
+  }
+  if (tous.length) CARTE.map.fitBounds(tous, { padding: [24, 24] });
 }
 
 function drawProfile(payload, { onlyIfResized = false } = {}) {
@@ -482,6 +567,8 @@ function renderFiche() {
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;
   }
+  reconstruction += EF.ecartFortHtml(st);
+  reconstruction += EF.reliefTraceHtml(st);
   reconstruction += correctionsHtml(st.source);
   reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type, FULL.victoire_retiree);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
@@ -500,7 +587,7 @@ function renderFiche() {
     const li = document.createElement('li');
     li.className = item.status;
     li.innerHTML = `<span class="st">${item.status === 'ok' ? '✓' : item.status === 'warn' ? '⚠' : '✗'}</span>` +
-      `<b>${EF.esc(item.label)}</b> — ${EF.esc(item.detail)}`;
+      `<b>${EF.esc(item.label)}</b> — ${EF.esc(detailControle(item, st))}`;
     ul.appendChild(li);
   }
   if (checks.offline) {
@@ -693,7 +780,9 @@ function renderFiche() {
     EF.addBaseLayers(map, mid[0], mid[1]);
     if (sansParcours) {
       // Seuls ces deux lieux sont connus : pas de ligne qui passerait pour la route.
-      const bout = (c, nom) => L.circleMarker(c, { radius: 8, color: '#141414', weight: 2, fillColor: '#ffd320', fillOpacity: 1 }).bindTooltip(nom).addTo(map);
+      // Couche à part : le tracé routé la remplace s'il existe (#1042).
+      CARTE = { map, couche: L.layerGroup().addTo(map) };
+      const bout = (c, nom) => L.circleMarker(c, { radius: 8, color: '#141414', weight: 2, fillColor: '#ffd320', fillOpacity: 1 }).bindTooltip(nom).addTo(CARTE.couche);
       bout(coords[0], 'Départ');
       bout(coords[coords.length - 1], 'Arrivée');
       map.setView(mid, 12);
@@ -841,6 +930,7 @@ function similarItemHtml(s) {
 // (textContent) : jamais d'innerHTML pour un texte produit par un modèle.
 async function loadRecit() {
   // Site statique : le récit est publié à part, data/recit-<id>.json (build-site, #671).
+  if (!recitADemander(FULL, window.EF_STATIC)) return;
   try {
     const { narrative } = await EF.api(`/api/stages/${stageId}/recit`);
     if (!narrative || typeof narrative.text !== 'string') return;
@@ -1236,7 +1326,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.

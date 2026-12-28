@@ -1,4 +1,5 @@
 'use strict';
+const { editionPublique } = require('../pipeline/notesPubliques');
 const { haversine } = require('../pipeline/geo');
 // Exports : GPX du tracé, JSON complet, page HTML autonome par tour (mini-site).
 
@@ -6,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { getDb } = require('./db');
 const { loadStageFull } = require('../pipeline/generate');
+const { deWikipedia, nomLieu } = require('../pipeline/affichage');
 const { getSetting } = require('./settings');
 const { maskStage, parseZones, PRIVACY_ZONES_KEY } = require('../pipeline/privacy');
 const csp = require('./csp');
@@ -22,7 +24,11 @@ function withCspMeta(html) {
  * roadbook) : une trace importée y perd ses points situés dans une zone de
  * confidentialité (backlog 34.7). */
 function loadExportable(stageId) {
-  return maskStage(loadStageFull(stageId), parseZones(getSetting(PRIVACY_ZONES_KEY)));
+  const full = maskStage(loadStageFull(stageId), parseZones(getSetting(PRIVACY_ZONES_KEY)));
+  // Points d'une étape importée : leurs noms en français aussi (#1046), à la
+  // sortie seulement — l'éditeur garde les libellés qui servent au géocodage.
+  if (!full || !deWikipedia(full.stage.source)) return full;
+  return { ...full, waypoints: full.waypoints.map((w) => ({ ...w, label: nomLieu(w.label) })) };
 }
 
 // Nombre affiché à la française dans les pages HTML générées (roadbook),
@@ -511,6 +517,7 @@ ${climbPlacemarks}
 const { decimate } = require('../frontend/profile');
 // Couleurs des types d'étape : la table du site, jamais une copie (issue #708).
 const TYPE_COLORS = require('../frontend/common.js').typeColors;
+const { ECART_FORT_PCT } = require('../frontend/common.js');
 
 // Valeur d'une colonne numérique telle qu'elle peut sortir en HTML : un
 // nombre fini, sinon null. SQLite garde un texte non numérique dans une
@@ -793,7 +800,7 @@ function tourToStandaloneHtml(editionId) {
 
   const profileJs = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'profile.js'), 'utf8');
   const title = edition.name;
-  const sourceInfo = edition.source ? JSON.parse(edition.source) : null;
+  const sourceInfo = edition.source ? editionPublique({ ...edition, source: JSON.parse(edition.source) }).source : null;
 
   return withCspMeta(`<!DOCTYPE html>
 <html lang="fr">
@@ -869,7 +876,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.innerHTML = '<h2>' + escHtml(st.stage.name) + '</h2>' +
       '<div class="meta">' + [escHtml(frDay(st.stage.date)), escHtml(st.stage.stage_type),
         ...(sansParcours(st.stage) ? [frDec(st.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(st.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m']),
-        delta != null && !sansParcours(st.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
+        delta != null && !sansParcours(st.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
       ].filter(Boolean).join(' · ') + '</div>' +
       (sansParcours(st.stage) ? '' : st.profile.length ? EFProfile.renderProfileSVG(st, { width: 1000, height: 260 }) : '<em>non générée</em>');
     cont.appendChild(card);
@@ -930,7 +937,7 @@ function stageToStandaloneHtml(stageId) {
 <header><h1>${esc(title)} — fiche générée par ÉtapeForge</h1></header>
 <main>
   ${edition && edition.source ? (() => {
-    const src = JSON.parse(edition.source);
+    const src = editionPublique({ ...edition, source: typeof edition.source === 'string' ? JSON.parse(edition.source) : edition.source }).source;
     return src.notes ? `<p class="note">${esc(src.notes)}</p>` : '';
   })() : ''}
   <div id="map" role="region" aria-label="Carte de l'étape"></div>
@@ -969,7 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
   card.className = 'stagecard';
   card.innerHTML = '<div class="meta">' + [escHtml(frDay(STAGE.stage.date)), escHtml(STAGE.stage.stage_type),
       ...(sansParcours(STAGE.stage) ? [frDec(STAGE.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(STAGE.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(STAGE.stage.total_ascent_m || '?') + ' m']),
-      delta != null && !sansParcours(STAGE.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' : null
+      delta != null && !sansParcours(STAGE.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
     ].filter(Boolean).join(' · ') + '</div>' +
     (sansParcours(STAGE.stage) ? '' : STAGE.profile.length ? EFProfile.renderProfileSVG(STAGE, { width: 1000, height: 260 }) : '<em>non générée</em>') +
     STAGE.climbs.map(c => '<div class="climb"><b>' + escHtml(c.name) + '</b> — cat. ' + escHtml(c.category) +

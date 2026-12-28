@@ -14,6 +14,7 @@ const { getDb } = require('../backend/db');
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
 const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx } = require('../backend/exports');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
+const { corrigerTunnels } = require('../pipeline/correctionsProfil');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
 // (Epic 36.1, 36.2) : copie et suppression à la main.
 const { copyDir, removeSync } = require('../pipeline/fsPortable');
@@ -51,7 +52,8 @@ function climbsIndex(climbs) {
   return { colonnes: CLIMB_INDEX_COLS, lignes, etapes, editions };
 }
 const { jsonPublic } = require('../pipeline/textePublic');
-const { itineraireDe, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { itineraireDe, avecTypes, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { etapeAffichee, ligneAffichee } = require('../pipeline/affichage');
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
 const { listEditions } = require('../backend/routes/editions');
@@ -179,9 +181,14 @@ const NOT_PUBLISHED = new Set([
 ]);
 
 function main() {
+  const { editionPublique } = require('../pipeline/notesPubliques');
+  const { assainirChecks } = require('../pipeline/checks');
   removeSync(DIST);
   fs.mkdirSync(DIST, { recursive: true });
   const db = getDb();
+  // Base en cache : altitudes de tunnel corrigées avant publication (#700).
+  const tunnels = corrigerTunnels(db);
+  if (tunnels) console.log(`✔ ${tunnels} étape(s) au profil corrigé (tunnels)`);
   // Étape telle qu'elle peut sortir de l'application (zones de
   // confidentialité), calculée une fois par étape pour tout le site.
   const exportable = new Map();
@@ -227,12 +234,13 @@ function main() {
               CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx LIMIT 1) END AS start_lon,
               CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lat FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lat,
               CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lon,
-              s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year
+              s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year, s.source AS etape_source
        FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
        WHERE s.state = 'done'
        ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`
     )
-    .all();
+    .all()
+    .map(ligneAffichee);
   writeJson('data/stages.json', stages);
   // Fiche de reconstitution de chaque étape curée (issue #698) : la page
   // d'édition y renvoie.
@@ -245,12 +253,15 @@ function main() {
   // /api/stages/:id/recit), dans son propre fichier data/recit-<id>.json :
   // l'« Export JSON » de la fiche (data/stage-<id>.json) reste sans récit,
   // donc jamais sans l'avertissement qui l'accompagne à l'écran. Sans récit,
-  // pas de fichier : la fiche ne montre rien (404 avalé par loadRecit).
+  // pas de fichier, et la fiche ne le demande pas (`recit`, #1052).
   for (const s of stages) {
     const k = itineraireDe(db, s.id);
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
     const fiche = fullWithoutHr(exportOf(s.id));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
+    const narrative = k ? currentNarrative(k.year, k.key) : null;
+    // La fiche annonce son récit : sans lui, la page ne le demande pas (#1052).
+    if (narrative && fiche) fiche.recit = true;
     writeJson(`data/stage-${s.id}.json`, compacterFiche(fiche));
     // GPX téléchargeable (issue #684) : même export masqué (zones de
     // confidentialité), tracé simplifié à 10 m, écart écrit dans le fichier.
@@ -258,7 +269,6 @@ function main() {
     if (fiche && Array.isArray(fiche.samples) && fiche.samples.length && !EFCommon.sansParcours(fiche.stage)) {
       write(`data/etape-${s.id}.gpx`, stageToGpx(fiche, { simplifierM: GPX_SIMPLIFIER_M }));
     }
-    const narrative = k ? currentNarrative(k.year, k.key) : null;
     if (narrative) writeJson(`data/recit-${s.id}.json`, { narrative });
   }
 
@@ -274,11 +284,12 @@ function main() {
     const full = db.prepare('SELECT * FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(e.id)
       .map((s) => ({ ...s, ...hintsOf(s.id) }))
       .map(stageWithoutHr)
-      .map((s) => ({ ...s, checks: s.checks ? JSON.parse(s.checks) : null, progress: null, source: s.source ? JSON.parse(s.source) : null }));
-    writeJson(`data/edition-${e.id}.json`, { ...e, stages: full });
+      .map((s) => etapeAffichee(s))
+      .map((s) => ({ ...s, checks: assainirChecks(s.checks ? JSON.parse(s.checks) : null), progress: null, source: s.source ? JSON.parse(s.source) : null }));
+    writeJson(`data/edition-${e.id}.json`, { ...editionPublique(e), stages: full });
     const ids = full.filter((s) => s.state === 'done').map((s) => s.id);
     writeJson(`data/mapdata-${e.id}.json`, {
-      edition: e,
+      edition: editionPublique(e),
       stages: ids.map((id) => stagePayload(exportOf(id), { maxSamples: 200, maxTrack: 500 })),
     });
     const file = `tour-${e.year || 'perso'}-${e.id}.html`;
@@ -293,14 +304,15 @@ function main() {
   const climbs = db
     .prepare(
       `SELECT c.*, s.name AS stage_name, s.date AS stage_date, s.state AS stage_state,
-              e.name AS edition_name, e.year AS edition_year, e.id AS edition_id
+              e.name AS edition_name, e.year AS edition_year, e.id AS edition_id, s.source AS etape_source
        FROM climbs c JOIN stages s ON s.id = c.stage_id
        LEFT JOIN editions e ON e.id = s.edition_id
        WHERE s.state = 'done' ORDER BY c.summit_ele_m DESC`
     )
     .all()
     // Seulement les côtes que l'export de leur étape garde.
-    .filter((c) => exportableClimbIds(c.stage_id).has(c.id));
+    .filter((c) => exportableClimbIds(c.stage_id).has(c.id))
+    .map(ligneAffichee);
   // Issue #705 : l'index ne garde que les colonnes du catalogue (4,5 Mo de
   // JSON avec les profils) ; les profils (km_blocks) vont dans un fichier par
   // étape, lu au dépliage d'une ligne.
@@ -318,7 +330,7 @@ function main() {
   // pipeline/data/stage_itineraries.json, jamais réécrits.
   const itineraries = editionIndex();
   writeJson('data/itineraries.json', itineraries);
-  for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, editionPage(e.year));
+  for (const e of itineraries) writeJson(`data/itinerary-${e.year}.json`, avecTypes(db, editionPage(e.year)));
   // Tracés routés (Epic 49) : lus dans pipeline/data/traces/, jamais
   // calculés ici (la construction reste hors ligne) ; une étape dont la
   // transcription a changé depuis son tracé n'est pas publiée.
@@ -553,7 +565,7 @@ function main() {
   const traversees = require('../pipeline/communesTraversees').lire();
   const communeDe = communesParLieu(traversees, passages, readEditions());
   const partages = [
-    ...itineraries.map((e) => pageEdition({ page: editionPage(e.year), traces: tracesEdition(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
+    ...itineraries.map((e) => pageEdition({ page: avecTypes(db, editionPage(e.year)), traces: tracesEdition(e.year), textes: recitsEtEdition(e.year), lieux: versLieux, premieres: frise ? frise.entrees : [], site })),
     ...colsAvecPremier.cols.map((c) => pageCol({ col: c, idx: colsAvecPremier, recit: recitCol(c.id).recit, montees: montees[c.id], site })),
     pageIndex({ editions: itineraries, cols: colsAvecPremier.cols, site }),
     // Story 50.8 : « Le Tour de France à <commune> », une page par ville

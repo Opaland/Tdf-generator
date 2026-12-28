@@ -11,6 +11,7 @@ const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, o
 
 const { isOffline } = require('../../pipeline/http');
 const { itineraireDe } = require('./recits');
+const { ligneAffichee } = require('../../pipeline/affichage');
 const { communesAlong } = require('../../pipeline/communes');
 
 /** Waypoints reçus par POST/PUT /api/stages → lignes validées (règle 8).
@@ -97,7 +98,7 @@ module.exports = function register(app) {
                 CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx LIMIT 1) END AS start_lon,
                 CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lat FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lat,
                 CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lon,
-                s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year
+                s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year, s.source AS etape_source
          FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
          ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`
       )
@@ -115,7 +116,7 @@ module.exports = function register(app) {
         // pesait 5,2 Mo pour 251 ms, presque entièrement ce détail.
         // Toute autre forme (tableau, scalaire — jamais écrite par le pipeline) : null.
         checks = checks && typeof checks === 'object' && !Array.isArray(checks) ? { ok: checks.ok, offline: checks.offline } : null;
-        return { ...s, checks };
+        return ligneAffichee({ ...s, checks });
       });
     res.json(rows);
   });
@@ -302,7 +303,7 @@ module.exports = function register(app) {
 
     const candidates = db
       .prepare(
-        `SELECT s.id, s.name, s.stage_type, s.total_ascent_m, e.year AS edition_year, e.name AS edition_name
+        `SELECT s.id, s.name, s.stage_type, s.total_ascent_m, e.year AS edition_year, e.name AS edition_name, s.source AS etape_source
          FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
          WHERE s.state = 'done' AND s.id != ?
          ORDER BY s.id`
@@ -320,6 +321,7 @@ module.exports = function register(app) {
 
     const targetSig = stageSignature(target, climbsByStage);
     const ranked = candidates
+      .map(ligneAffichee)
       .map((c) => ({ ...c, signature: stageSignature({ id: c.id, total_ascent_m: c.total_ascent_m }, climbsByStage) }))
       .map((c) => ({ ...c, distance: signatureDistance(targetSig, c.signature) }))
       .sort((a, b) => a.distance - b.distance)

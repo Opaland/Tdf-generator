@@ -5,6 +5,8 @@
 // statique (scripts/build-site.js).
 
 const { editionIndex, editionPage, passagesIndex, YEAR_RE } = require('../../pipeline/editionPages');
+const { getDb } = require('../db');
+const { avecTypes } = require('./recits');
 const { victoiresPays } = require('../../pipeline/victoiresPays');
 const { premieres } = require('../../pipeline/premieres');
 
@@ -118,6 +120,6 @@ module.exports = function registerItineraries(app) {
     if (!YEAR_RE.test(req.params.year)) return res.status(400).json({ error: 'année invalide' });
     const page = editionPage(req.params.year);
     if (!page) return res.status(404).json({ error: 'édition sans itinéraire curé' });
-    res.json(page);
+    res.json(avecTypes(getDb(), page));
   });
 };

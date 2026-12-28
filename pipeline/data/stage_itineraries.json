@@ -242275,22 +242275,22 @@
        "label": "Hautacam",
        "km": 259.5,
        "kind": "lieu-dit",
-       "geocodeAs": "Beaucens",
-       "lat": 42.97978,
-       "lon": -0.06147,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "confidence": "ok",
+       "lat": 42.97052,
+       "lon": -0.00498,
+       "how": "nominatim",
+       "note": "station de Hautacam (Nominatim, winter_sports, way 1254207021, relu le 28/12/2026), arrivée ; était rattaché à la commune de Beaucens, donc arrêté dans la vallée sans la montée (règle 21, #728) ; ligne d'arrivée exacte non sourcée"
       }
      ],
      "route_check": {
-      "routed_km": 242.4,
-      "profile_km": 233,
-      "delta_pct": 4.1,
+      "routed_km": 260.3,
+      "profile_km": 243.5,
+      "delta_pct": 6.9,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 13,
-      "suspect_legs": 0,
+      "legs": 14,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -264941,7 +264941,7 @@
       }
      ],
      "circuit_km": 80,
-     "note": "Circuit des Champs-Élysées : le profil n'imprime pas les passages sur la ligne ; le sprint des Hauts des Champs (km 80) est le seul point du circuit, repris comme entrée du circuit (circuit_km) ; arrivée au km 140. Nombre de tours non sourcé (Epic 28.7). Départ : Melun → Lissy 9,9 km à vol d'oiseau pour 9,5 au profil, départ réel hors de la ville, non situé (règle 25). Non contrôlable : hors circuit, la partie mesurable ne couvre pas assez l'étape ; aucun écart n'est affiché."
+     "note": "Circuit des Champs-Élysées : le profil n'imprime pas les passages sur la ligne ; le sprint des Hauts des Champs (km 80) est le seul point du circuit, repris comme entrée du circuit (circuit_km) ; arrivée au km 140. 10 tours (RTE et Irish Times, lus le 28/12/2026) ; le circuit n'est pas tracé ici. Départ : Melun → Lissy 9,9 km à vol d'oiseau pour 9,5 au profil, départ réel hors de la ville, non situé (règle 25). Non contrôlable : hors circuit, la partie mesurable ne couvre pas assez l'étape ; aucun écart n'est affiché."
     }
    }
   },

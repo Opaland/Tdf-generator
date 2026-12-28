@@ -5,6 +5,7 @@
 // le même ordre par server.js.
 
 const { getDb } = require('../db');
+const { ligneAffichee } = require('../../pipeline/affichage');
 const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { ID_URL_RE } = require('../apiHelpers');
 
@@ -16,7 +17,7 @@ module.exports = function register(app) {
     const rows = db
       .prepare(
         `SELECT c.*, s.name AS stage_name, s.date AS stage_date, s.state AS stage_state, s.checks AS stage_checks,
-                e.name AS edition_name, e.year AS edition_year, e.id AS edition_id
+                e.name AS edition_name, e.year AS edition_year, e.id AS edition_id, s.source AS etape_source
          FROM climbs c
          JOIN stages s ON s.id = c.stage_id
          LEFT JOIN editions e ON e.id = s.edition_id
@@ -38,7 +39,7 @@ module.exports = function register(app) {
         let simulated = false;
         try { simulated = JSON.parse(c.stage_checks || '{}').offline === true; } catch { /* stage_checks absent/corrompu : simulated reste false, pas de crash */ }
         delete c.stage_checks; // détail d'implémentation, pas une donnée à exposer
-        return { ...c, km_blocks: c.km_blocks ? JSON.parse(c.km_blocks) : [], simulated };
+        return ligneAffichee({ ...c, km_blocks: c.km_blocks ? JSON.parse(c.km_blocks) : [], simulated });
       });
     res.json(rows);
   });

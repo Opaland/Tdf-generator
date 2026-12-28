@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { distKm, foldName, readEditions } = require('./editionPages');
+const { nomLieu } = require('./affichage');
 
 const TOWNS = path.join(__dirname, 'data', 'stage_towns.json');
 const WIKI = path.join(__dirname, 'data', 'villes_wikipedia.json');
@@ -185,8 +186,10 @@ function construire({ editions, wiki, transcrites = new Set() }) {
 
   const ids = new Map();
   const sortie = villes.map((v) => {
-    const nom = [...v.noms.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
-    let id = slug(nom) + (v.dep ? `-${String(v.dep).toLowerCase()}` : '');
+    const releve = [...v.noms.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    // Affiché en français (#1046) ; l'identifiant et `noms` gardent le relevé.
+    const nom = nomLieu(releve);
+    let id = slug(releve) + (v.dep ? `-${String(v.dep).toLowerCase()}` : '');
     const deja = ids.get(id) || 0;
     ids.set(id, deja + 1);
     if (deja) id += `-${deja + 1}`;

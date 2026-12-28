@@ -1520,7 +1520,7 @@
   },
   "2002": {
     "highlight": "Tour le plus court de l'histoire moderne — victoire d'Armstrong déclassée rétroactivement en 2012",
-    "notes": "Édition entièrement reconstruite depuis Wikipédia sans aucune curation avant ce correctif (issue #188, trouvaille de l'audit du 08/09/2026) : 13 des 21 étapes affichaient un écart de distance hors tolérance (±10 %), toutes imputables à cette absence de points de passage plutôt qu'à des bugs indépendants. Cols/côtes sourcés : bikeraceinfo.com (« The rated climbs », liste et kilométrage par étape — même source déjà utilisée pour curer le Tour 1992). Recoupement du calendrier et des distances officielles : Wikipédia (anglais, « 2002 Tour de France, Prologue to Stage 10 » et « Stage 11 to Stage 20 ») et ledicodutour.com. L'étape 9 (Lanester → Lorient) était documentée comme une hypothèse de contre-la-montre PAR ÉQUIPES dans l'audit initial (issue #189) — infirmé ici par recoupement de trois sources indépendantes (Wikipédia FR « 9e étape du Tour de France 2002 », procyclingstats.com, lorientlejour.com) : c'était un contre-la-montre INDIVIDUEL, remporté par Santiago Botero devant Armstrong (11 s). Restent sans point de passage sourcé, documentés comme trous de couverture volontairement non comblés plutôt qu'inventés : le prologue (étape 0), l'étape 4 (CLM par équipes Épernay → Château-Thierry), le tracé exact de l'étape 9, et la majorité de l'approche Melun → Paris de l'étape 20.",
+    "notes": "Édition entièrement reconstruite depuis Wikipédia sans aucune curation avant ce correctif (issue #188, trouvaille de l'audit du 08/09/2026) : 13 des 21 étapes affichaient un écart de distance hors tolérance (±10 %), toutes imputables à cette absence de points de passage plutôt qu'à des bugs indépendants. Cols/côtes sourcés : bikeraceinfo.com (« The rated climbs », liste et kilométrage par étape — même source déjà utilisée pour curer le Tour 1992). Recoupement du calendrier et des distances officielles : Wikipédia (anglais, « 2002 Tour de France, Prologue to Stage 10 » et « Stage 11 to Stage 20 ») et ledicodutour.com. L'étape 9 (Lanester → Lorient) était documentée comme une hypothèse de contre-la-montre PAR ÉQUIPES dans l'audit initial (issue #189) — infirmé ici par recoupement de trois sources indépendantes (Wikipédia FR « 9e étape du Tour de France 2002 », procyclingstats.com, lorientlejour.com) : c'était un contre-la-montre INDIVIDUEL, remporté par Santiago Botero devant Armstrong (11 s). Le prologue et les étapes 4, 9 et 20, longtemps sans point de passage, ont depuis été complétés depuis ledicodutour.com : l'état de chaque étape est dans sa propre entrée `confidence`.",
     "stages": {
       "0": {
         "start": { "label": "La Porte Neuve, Luxembourg", "country": "luxembourg" },
@@ -2075,14 +2075,22 @@
         "vias": [
           { "label": "Lissy", "kind": "via" },
           { "label": "Jossigny", "kind": "via" },
-          { "label": "Champs-sur-Marne", "kind": "sprint" }
+          { "label": "Champs-sur-Marne", "kind": "sprint" },
+          { "label": "Place de la Concorde, Paris", "kind": "via", "lat": 48.8655715, "lon": 2.3212248 },
+          { "label": "Rond-point des Champs-Élysées, Paris", "kind": "via", "lat": 48.869233, "lon": 2.311183 },
+          { "label": "Rue Arsène-Houssaye, Paris", "kind": "via", "lat": 48.874165, "lon": 2.29892 },
+          { "label": "Tunnel du Général-Lemonnier, Paris", "kind": "via", "lat": 48.862365, "lon": 2.331047 },
+          { "label": "Rue de Rivoli (avenue du Général-Lemonnier), Paris", "kind": "via", "lat": 48.8637, "lon": 2.3299 },
+          { "label": "Place de la Concorde, Paris", "kind": "via", "lat": 48.8655715, "lon": 2.3212248 }
         ],
+        "laps": { "count": 10, "from": 4 },
+        "finish": { "label": "Avenue des Champs-Élysées, Paris", "lat": 48.8698, "lon": 2.3075 },
         "confidence": [
           {
             "claim": "circuit final des Champs-Élysées",
             "status": "OK",
             "level": "haute",
-            "detail": "tracé du circuit des Champs-Élysées confirmé inchangé de 1975 à 2012 (avant le passage par la place Charles-de-Gaulle introduit en 2013) — même source déjà utilisée pour l'entrée 1992/21 : fr.wikipedia.org/wiki/Étape_des_Champs-Élysées_du_Tour_de_France. Nombre de tours effectués en 2002 non retrouvé par une source consultée (contrairement à 1992, où 10 tours sont sourcés)."
+            "detail": "tracé du circuit des Champs-Élysées confirmé inchangé de 1975 à 2012 (avant le passage par la place Charles-de-Gaulle introduit en 2013) — même source déjà utilisée pour l'entrée 1992/21 : fr.wikipedia.org/wiki/Étape_des_Champs-Élysées_du_Tour_de_France. Nombre de tours : 10, voir l’entrée suivante. Coordonnées du tour reprises de 1992/21."
           },
           {
             "claim": "parcours d'approche Melun → Champs-sur-Marne (km 0 à 54)",
@@ -2091,13 +2099,19 @@
             "detail": "sourcé cette session via le profil ledicodutour.com (2002-20a.jpg, désormais accessible) : Lissy (km 9,5), Jossigny (km 39,5), Champs-sur-Marne (km 54, sprint) — 3 communes sans homonyme lointain, distances routées cohérentes avec l'image (~10-13 km par leg, ordre de grandeur des écarts kilométriques image). Nuance trouvée en relecture adverse : pour chacune, la Géoplateforme renvoie deux candidats exact-match « commune » (un centroïde adresse, un doublon index POI, à 500-900 m l'un de l'autre) — pickFeature() retient systématiquement le plus proche du waypoint précédent, pas le mieux noté ; les deux restent dans la bonne commune (écart négligeable, <1 km cumulé), donc pas une vraie erreur, mais « sans ambiguïté » était une formulation trop forte. Un 4e point du profil, « Hauts des Champs » (km 80, sprint), a été omis : aucun résultat de géocodage plausible trouvé (testé en requête isolée et avec plusieurs `near` le long de la route réelle, en relecture adverse incluse) — semble être un nom descriptif plutôt qu'un toponyme officiel, aucune alternative fiable trouvée."
           },
           {
-            "claim": "écart résiduel de distance de l'étape (généré 74,8 km vs officiel 144 km, -48,0 %)",
+            "claim": "10 tours du circuit final en 2002 : sourcés, tracés seulement après la prochaine génération de l’étape",
+            "status": "OK",
+            "level": "haute",
+            "detail": "deux comptes rendus du 28-29/07/2002, lus le 28/12/2026, concordent : RTE (rte.ie/sport/cycling/2002/0728/165767-tourdefrance, « finished the 144km stage after 10 laps of the Champs Elysees ») et l’Irish Times (irishtimes.com/sport/mcewen-provides-suspense-1.1090129, « after 10 laps of the Champs Elysees »). Le tour part de la place de la Concorde : le profil 2002-20a n’imprime aucun passage sur la ligne, le km d’entrée sur le circuit n’est donc pas sourcé."
+          },
+          {
+            "claim": "distance reconstituée vs 144 km officiels",
             "status": "UNSURE",
             "level": "basse",
-            "detail": "hors tolérance ±10 %, mais explicable par une limitation architecturale déjà documentée (issue #251, « pas de notion de nombre de tours », vérifiée réelle en relecture adverse) plutôt que par un trou de sourcing sur cette session : en ajoutant 10 tours × 6,5 km (65 km, chiffre sourcé pour 1992/21) à la distance brute reconstituée (74,835 km), on obtient 139,8 km contre 144 km officiels — écart de 2,9 %, dans la tolérance ±10 %, confirmé en relecture adverse par un calcul indépendant. L'arithmétique colle bien, ce qui rend peu probable qu'un autre via manquant ou mal positionné explique une part significative du déficit plutôt que les tours de circuit non modélisés. Avant cette session l'écart était de -66,4 % (point d'approche totalement absent) ; il reste hors tolérance après l'ajout des 3 points d'approche sourcés ci-dessus, pour une cause structurelle hors du périmètre d'une PR de curation de données (CLAUDE.md, « un item cohérent par PR » ; voir issue #251 pour le correctif d'architecture)."
+            "detail": "non remesurée depuis l’ajout des 10 tours (aucun routage lancé). Dernière mesure connue, sans le circuit : 74,8 km (-48,0 %). Avec les mêmes points de circuit, 1992/21 compte environ 7,2 km par tour en BRouter fastbike contre 6,5 : un excès est possible."
           }
         ],
-        "note": "Melun → Paris/Champs-Élysées, étape finale (144 km, 28 juillet 2002, victoire de Robbie McEwen). Approche sourcée : Lissy (km 9,5), Jossigny (km 39,5), Champs-sur-Marne (km 54, sprint) — ledicodutour.com (profil d'étape 2002-20a.jpg). Circuit final identique à celui documenté pour 1992 (voir 1992/21) mais nombre de tours non confirmé pour cette édition précise, et non modélisé par le pipeline (issue #251)."
+        "note": "Melun → Paris/Champs-Élysées, étape finale (144 km, 28 juillet 2002, victoire de Robbie McEwen). Approche sourcée : Lissy (km 9,5), Jossigny (km 39,5), Champs-sur-Marne (km 54, sprint) — ledicodutour.com (profil d'étape 2002-20a.jpg). Circuit final identique à celui documenté pour 1992 (voir 1992/21), 10 tours (RTE, Irish Times), développés par `laps`."
       }
     }
   },

@@ -161,17 +161,18 @@ const EFEdition = {
     const demis = cles.filter((k) => k.slice(0, -1) === demandee && /[a-z]$/.test(k));
     const constat = demis.length
       ? `L'étape ${demandee} de ${annee} est transcrite en demi-étapes (${demis.join(', ')})`
-      : `L'étape ${demandee} n'est pas parmi les étapes transcrites de ${annee}`;
+      : `${demandee === '0' ? 'Le prologue' : `L'étape ${demandee}`} n'est pas parmi les étapes transcrites de ${annee}`;
     return `${constat} : la page montre ${EF.laEtape(affichee)}.`;
   },
 
   /** Message d'une année demandée mais pas transcrite, avec les plus proches. */
-  anneeAbsenteHtml(asked, index) {
+  anneeAbsenteHtml(asked, index, montree) {
     const liens = EFEdition.prochesDe(asked, index).map((y) => `<a href="edition.html?annee=${y}">${y}</a>`).join(', ');
     const constat = EFEdition.sansTour(asked)
       ? `Il n'y a pas eu de Tour de France en ${EF.esc(asked)}.`
       : `L'édition ${EF.esc(asked)} n'est pas encore transcrite village par village.`;
-    return `${constat} Éditions les plus proches : ${liens}. ` +
+    const vue = montree ? ` La page montre l'édition ${EF.esc(montree)}.` : '';
+    return `${constat}${vue} Éditions les plus proches : ${liens}. ` +
       'Toutes les éditions depuis 1903 restent dans les <a href="archives.html">Archives</a>.';
   },
 
@@ -200,6 +201,15 @@ const EFEdition = {
     const part = `${c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : ''}${c.depart_exclu ? ', départ non compté' : ''}`;
     return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
       `${sign}${d} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
+  },
+
+  /** Étapes que la carte de l'édition ne montre pas ; '' s'il n'en manque pas. */
+  absentesCarteTexte(cles) {
+    if (!cles.length) return '';
+    const noms = cles.map((k) => (k === '0' ? 'prologue' : k));
+    const sujet = cles.length > 1 ? `Étapes ${noms.join(', ')} absentes`
+      : cles[0] === '0' ? 'Prologue absent' : `Étape ${cles[0]} absente`;
+    return `${sujet} de la carte (pas deux lieux placés voisins). `;
   },
 
   /** Part contrôlée : km routés pour les km du profil couverts. */
@@ -383,11 +393,16 @@ const EFEdition = {
       .filter(Boolean).join(' ');
   },
 
+  /** Type d'une étape (#1023), en pastille ; '' quand la donnée manque. */
+  typeHtml(type) {
+    return typeof type === 'string' && type ? ` <span class="badge">${EF.esc(EF.libelleType(type))}</span>` : '';
+  },
+
   /** Source des dates et des vainqueurs d'étape : lien Wikipédia (en)
    * vérifié, licence citée ; '' sinon. */
-  sourceEtapesHtml(url) {
+  sourceEtapesHtml(url, types = false) {
     if (typeof url !== 'string' || !/^https:\/\/en\.wikipedia\.org\/wiki\/\d{4}_Tour_de_France$/.test(url)) return '';
-    return `Dates et vainqueurs d'étape : <a href="${EF.esc(url)}" rel="noopener">Wikipédia (en)</a>, CC BY-SA. ` +
+    return `Dates${types ? ', types d\'étape' : ''} et vainqueurs d'étape : <a href="${EF.esc(url)}" rel="noopener">Wikipédia (en)</a>, CC BY-SA. ` +
       'Une victoire retirée depuis est signalée d\'après Wikidata (CC0).';
   },
 
@@ -453,10 +468,14 @@ if (typeof document !== 'undefined') {
   // L'adresse nomme-t-elle l'année affichée (`?annee=` couverte, ou année
   // choisie dans la liste : setUrl l'écrit) ?
   let anneeDansLAdresse = false;
+  // Année demandée et absente : l'adresse la garde à l'ouverture, sinon elle
+  // nommait l'édition montrée à sa place (issue #1044).
+  let garderAdresse = false;
 
   const stageLabel = (s) => `${EF.etapeNom(s.key)} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
   function setUrl(year, key) {
+    if (garderAdresse) return;
     const u = new URL(location.href);
     u.searchParams.set('annee', year);
     if (key) u.searchParams.set('etape', key); else u.searchParams.delete('etape');
@@ -485,7 +504,7 @@ if (typeof document !== 'undefined') {
     // Adresse de référence seulement si l'adresse désigne cette année :
     // `edition.html` nu reste la page d'entrée des éditions (sitemap).
     EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'), undefined, anneeDansLAdresse);
-    document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes);
+    document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes, p.stages.some((e) => e.type));
   }
 
   /** Carte de l'édition : une ligne par étape (lieux placés reliés en
@@ -497,8 +516,7 @@ if (typeof document !== 'undefined') {
     const tous = [];
     // Étapes sans tracé ni deux lieux placés voisins : aucune ligne, et c'est dit.
     const sans = p.stages.filter((s) => !traceDe(s) && !EFEdition.runs(s.points).length).map((s) => s.key);
-    document.getElementById('edition-map-absentes').textContent = sans.length
-      ? `${sans.length > 1 ? `Étapes ${sans.join(', ')} absentes` : `Étape ${sans[0]} absente`} de la carte (pas deux lieux placés voisins). ` : '';
+    document.getElementById('edition-map-absentes').textContent = EFEdition.absentesCarteTexte(sans);
     document.getElementById('edition-map-legende').textContent = EFEdition.legendeCarteEdition(p.stages.length - sans.length, p.stages.filter((s) => traceDe(s)).length);
     for (const s of p.stages) {
       const ouvrir = () => {
@@ -521,7 +539,7 @@ if (typeof document !== 'undefined') {
       return `<tr>
         <td><button type="button" class="row-toggle" data-key="${EF.esc(s.key)}" aria-label="Voir ${EF.esc(EF.laEtape(s.key))}">${s.key === '0' ? 'Prologue' : EF.esc(s.key)}</button></td>
         <td${vide(date)}>${EF.esc(date)}</td>
-        <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
+        <td>${EF.esc(s.depart || '?')} → ${EF.esc(s.arrivee || '?')}${EFEdition.typeHtml(s.type)}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
         <td${vide(km)}>${EF.esc(km)}</td>
         <td${vide(dPlus)}>${EF.esc(dPlus)}</td>
         <td${vide(vainqueur)}>${vainqueur}</td>
@@ -531,7 +549,7 @@ if (typeof document !== 'undefined') {
     EF.labelCells(document.getElementById('edition-stages'));
     document.getElementById('edition-denivele').textContent = EFTrace.dPlusEdition(p.stages.map((s) => [s.key, traceDe(s), s]), p.stages.length);
     document.querySelector('#edition-controle-table tbody').innerHTML = p.stages.map((s) => `<tr>
-        <td>${EF.esc(s.key)}</td>
+        <td>${s.key === '0' ? 'Prologue' : EF.esc(s.key)}</td>
         <td>${EF.esc(EFEdition.coverageText(s.check))}</td>
         <td>${EF.esc(EFEdition.deltaText(s.check))}</td>
         <td>${s.placed} / ${s.points.length}</td>
@@ -572,7 +590,8 @@ if (typeof document !== 'undefined') {
     setUrl(page.year, s.key);
     const jour = EFEdition.dateText(s.date, true);
     document.getElementById('stage-title').textContent = `${stageLabel(s)}${jour ? `, ${jour}` : ''}`;
-    const gagne = s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '';
+    const gagne = (s.type ? `<p><strong>Type d'étape :</strong> ${EF.esc(EF.libelleType(s.type))}</p>` : '') +
+      (s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '');
     const src = EFEdition.sourceHtml(s.source_url);
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
     document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
@@ -787,13 +806,15 @@ if (typeof document !== 'undefined') {
       // Année non transcrite (issue #712) : dit, avec les plus proches —
       // l'édition la plus récente s'affichait sans un mot.
       const note = document.getElementById('annee-absente');
-      note.innerHTML = EFEdition.anneeAbsenteHtml(asked, index);
+      note.innerHTML = EFEdition.anneeAbsenteHtml(asked, index, year);
+      garderAdresse = true;
       note.style.display = '';
     }
     sel.value = year;
     anneeDansLAdresse = couverte;
     sel.addEventListener('change', () => {
       anneeDansLAdresse = true;
+      garderAdresse = false;
       // La note d'une année non transcrite ne vaut que pour l'année
       // demandée (revue de fin de routine du 03/12 : elle restait affichée
       // au-dessus de l'édition choisie ensuite).
@@ -825,6 +846,7 @@ if (typeof document !== 'undefined') {
     });
     const etape = EF.qs('etape');
     await loadYear(year, etape);
+    garderAdresse = false;
     // Étape inconnue de l'édition : dit, la première s'affichait sans un mot
     // (story 49.18). Rien si l'année elle-même n'est pas couverte, ni si une
     // autre édition a été choisie pendant le chargement.

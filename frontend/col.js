@@ -35,11 +35,16 @@ const EFCol = {
       .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   },
 
+  /** Formes d'un nom plié, élisions collées comprises (#1048). */
+  formes(f) {
+    return (typeof EF !== 'undefined' ? EF : require('./common.js')).elisions(f);
+  },
+
   /** Cols dont le nom contient la recherche, du plus visité au moins visité (passages et arrivées). */
   search(cols, q) {
     const f = EFCol.fold(q);
     // Les autres libellés d'une fiche réunie se cherchent aussi (#921).
-    const hit = f ? cols.filter((c) => [c.name, ...EFCol.autresNoms(c)].some((n) => ` ${EFCol.fold(n)} `.includes(` ${f}`))) : cols.slice();
+    const hit = f ? cols.filter((c) => [c.name, ...EFCol.autresNoms(c)].some((n) => EFCol.formes(EFCol.fold(n)).some((x) => ` ${x} `.includes(` ${f}`)))) : cols.slice();
     return hit.sort((a, b) => EFCol.venues(b) - EFCol.venues(a) || a.name.localeCompare(b.name, 'fr'));
   },
 

@@ -186,7 +186,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site, tr
   const lignes = page.stages.map((s) => `<tr>
 <td><a href="#${esc(ancreEtape(s.key))}">${s.key === '0' ? 'Prologue' : esc(s.key)}</a></td>
 <td>${esc(EFEdition.dateText(s.date) || '—')}</td>
-<td>${esc(s.depart || '?')} → ${esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
+<td>${esc(s.depart || '?')} → ${esc(s.arrivee || '?')}${EFEdition.typeHtml(s.type)}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
 <td class="num">${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
 <td class="num">${esc(EFTrace.dPlusTexte(trace(s), s))}</td>
 <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
@@ -195,7 +195,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site, tr
   // Ses liens de coureurs partent de la racine du serveur local ; ici la page
   // est dans partage/, sous l'adresse du site (421 liens morts le 27/12).
   const palmares = EFEdition.palmaresHtml(page.palmares).replace(/href="\//g, 'href="../');
-  const sourceEtapes = EFEdition.sourceEtapesHtml(page.source_etapes);
+  const sourceEtapes = EFEdition.sourceEtapesHtml(page.source_etapes, page.stages.some((s) => s.type));
   const recits = textes.recits || {};
   const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="index.html">Éditions et cols</a></p>
 <h1>Tour de France ${esc(page.year)}</h1>

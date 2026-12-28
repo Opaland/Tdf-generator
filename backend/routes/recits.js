@@ -5,6 +5,7 @@
 // ont changé depuis la rédaction n'est pas rendu.
 
 const { getDb } = require('../db');
+const EF = require('../../frontend/common.js');
 const { ID_URL_RE } = require('../apiHelpers');
 const { stageLabels } = require('../../pipeline/placeSearch');
 const { currentNarrative, stageDate, curatedKeys } = require('../../pipeline/recits');
@@ -55,6 +56,22 @@ function reconstitutions(db) {
     if (!(k.key in an)) an[k.key] = id;
   }
   return out;
+}
+
+/** Page d'édition avec le type de ses étapes (#1023), lu en base pour les
+ * seules étapes que stageKey reconnaît : la transcription n'en porte aucun.
+ * Sans import, la page reste sans type. */
+function avecTypes(db, page) {
+  const types = {};
+  const rows = db.prepare(
+    'SELECT s.id, s.stage_type FROM stages s JOIN editions e ON e.id = s.edition_id WHERE e.year = ? ORDER BY s.id'
+  ).all(page.year);
+  for (const { id, stage_type: type } of rows) {
+    if (!type) continue;
+    const k = itineraireDe(db, id);
+    if (k && !(k.key in types)) types[k.key] = EF.typeEtape(type);
+  }
+  return { ...page, stages: page.stages.map((s) => (types[s.key] ? { ...s, type: types[s.key] } : s)) };
 }
 
 /** Récits à jour d'une édition curée, par clé d'étape (issue #712) — pour
@@ -122,6 +139,7 @@ module.exports = function registerRecits(app) {
 module.exports.stageKey = stageKey;
 module.exports.reconstitutions = reconstitutions;
 module.exports.itineraireDe = itineraireDe;
+module.exports.avecTypes = avecTypes;
 module.exports.recitsDeLAnnee = recitsDeLAnnee;
 module.exports.recitsEtEdition = recitsEtEdition;
 module.exports.recitCol = recitCol;

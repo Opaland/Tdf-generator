@@ -22,11 +22,14 @@ function rechercheIndex() {
   // col.html) : anciens noms, graphies étrangères, libellés des passages.
   const autres = (nom, liste) => [...new Set(liste.filter((n) => n && n !== nom))];
   const villes = (v ? v.villes : []).map((x) => [x.id, x.nom, x.dep || '', x.accueils, autres(x.nom, x.noms || [])]);
-  const cols = colsIndex().cols.map((c) => [c.id, c.name, c.kind, c.passages.length,
+  // Passages et arrivées d'étape (issue #1047 : l'Alpe d'Huez, 4 au lieu de
+  // 33), puis la part des arrivées en dernière colonne.
+  const cols = colsIndex().cols.map((c) => [c.id, c.name, c.kind, c.passages.length + (c.arrivees || []).length,
     autres(c.name, [...(c.autres_noms || []), ...c.passages.map((q) => q.label)]),
     // « Galibier 1952 » (story 50.11) : étapes où le col est passé, et
     // celles qui y arrivent (Sestrières 1952, l'Alpe d'Huez 1984).
-    [...new Set([...c.passages, ...(c.arrivees || [])].map((q) => `${q.year}/${q.stage}`))].join(' ')]);
+    [...new Set([...c.passages, ...(c.arrivees || [])].map((q) => `${q.year}/${q.stage}`))].join(' '),
+    (c.arrivees || []).length]);
   const nomsDeCol = new Set(cols.flatMap((c) => [c[1], ...c[4]]));
   // Un nom de lieu mène à « Chez moi », qui montre tous ses homonymes : un
   // seul résultat par nom, passages additionnés.

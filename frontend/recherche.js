@@ -18,6 +18,11 @@ const EFRecherche = {
       .split(' ').map((m) => (m === 'st' ? 'saint' : m === 'ste' ? 'sainte' : m)).join(' ');
   },
 
+  /** Formes cherchées d'un texte plié, élisions collées comprises (#1048). */
+  formes(n) {
+    return (typeof EF !== 'undefined' ? EF : require('./common.js')).elisions(n);
+  },
+
   /** Entrées cherchables, une fois par index : { groupe, n (texte normé),
    * label, detail, href, poids }. */
   entrees(index) {
@@ -43,8 +48,9 @@ const EFRecherche = {
       // Aucune venue du Tour masculin : la ville n'a reçu que le Tour Femmes.
       out.push({ groupe: 'villes', n: N(nom), autres: (noms || []).map(N), label: dep ? `${nom} (${dep})` : nom, detail: accueils > 0 ? pl(accueils, 'accueil', 'accueils') : 'au Tour Femmes seulement', href: `/villes.html?id=${encodeURIComponent(id)}`, poids: accueils });
     }
-    for (const [id, nom, type, passages, noms, etapes] of index.cols || []) {
-      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages, etapes: etapes ? String(etapes).split(' ') : [] });
+    for (const [id, nom, type, passages, noms, etapes, arrivees] of index.cols || []) {
+      const dont = arrivees ? ` dont ${pl(arrivees, "arrivée d'étape", "arrivées d'étape")}` : '';
+      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}${dont}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages, etapes: etapes ? String(etapes).split(' ') : [] });
     }
     for (const [id, nom, victoires, tours, noms] of index.coureurs || []) {
       const detail = [victoires ? pl(victoires, "victoire d'étape", "victoires d'étape") : "au palmarès, sans victoire d'étape", tours ? pl(tours, 'Tour gagné', 'Tours gagnés') : ''].filter(Boolean).join(', ');
@@ -78,8 +84,10 @@ const EFRecherche = {
     const q = EFRecherche.norme(saisie);
     if (q.length < 2) return [];
     const mots = q.split(' ').map((m) => ` ${m}`);
-    const rang = (e) => (e.n === q || (e.autres || []).includes(q) ? 0 : e.n.startsWith(q) ? 1 : 2);
-    const contient = (n) => { const t = ` ${n}`; return mots.every((m) => t.includes(m)); };
+    const exact = (e, x) => [e.n, ...(e.autres || [])].some((n) => EFRecherche.formes(n).includes(x));
+    const rang = (e) => (exact(e, q) ? 0 : EFRecherche.formes(e.n).some((n) => n.startsWith(q)) ? 1 : 2);
+    const porte = (n, cherches) => EFRecherche.formes(n).some((f) => { const t = ` ${f}`; return cherches.every((m) => t.includes(m)); });
+    const contient = (n) => porte(n, mots);
     const par = new Map();
     const garder = (e) => {
       if (!par.has(e.groupe)) par.set(e.groupe, []);
@@ -88,7 +96,7 @@ const EFRecherche = {
     const annees = q.split(' ').filter((m) => /^(19|20)\d\d$/.test(m));
     const nom = q.split(' ').filter((m) => m !== annees[0]).join(' ');
     const motsNom = nom.split(' ').map((m) => ` ${m}`);
-    const contientNom = (n) => { const t = ` ${n}`; return motsNom.every((m) => t.includes(m)); };
+    const contientNom = (n) => porte(n, motsNom);
     for (const e of entrees) {
       if (contient(e.n) || (e.autres || []).some(contient)) { garder(e); continue; }
       if (annees.length !== 1 || nom.length < 2 || !(e.etapes || []).length) continue;
@@ -104,11 +112,10 @@ const EFRecherche = {
     // de Wicklow Gap (relecture adverse).
     let sansAnnee = [];
     if (annees.length === 1 && nom.length >= 2) {
-      const exact = (e) => e.n === nom || (e.autres || []).includes(nom);
       const dates = [...par.values()].flat();
-      if (!dates.some(exact)) {
+      if (!dates.some((e) => exact(e, nom))) {
         const fiches = entrees.filter((e) => !['editions', 'etapes'].includes(e.groupe) && !par.has(e.groupe)
-          && (!dates.length || exact(e) || (e.groupe === 'coureurs' && ` ${e.n} `.includes(` ${nom} `))));
+          && (!dates.length || exact(e, nom) || (e.groupe === 'coureurs' && EFRecherche.formes(e.n).some((n) => ` ${n} `.includes(` ${nom} `)))));
         sansAnnee = EFRecherche.chercher(fiches, nom, max)
           .map((g) => ({ ...g, items: g.items.map((e) => ({ ...e, detail: `${e.detail}, toutes années` })) }));
       }

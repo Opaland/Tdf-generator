@@ -17,6 +17,11 @@ const EFPassages = {
       .replace(/(^| )st(?= |$)/g, '$1saint').replace(/(^| )ste(?= |$)/g, '$1sainte');
   },
 
+  /** Formes d'un nom plié, élisions collées comprises (#1048). */
+  formes(f) {
+    return (typeof EF !== 'undefined' ? EF : require('./common.js')).elisions(f);
+  },
+
   /** Distance en km (haversine). */
   km(lat1, lon1, lat2, lon2) {
     const r = Math.PI / 180;
@@ -32,12 +37,53 @@ const EFPassages = {
     if (f.length < 2) return [];
     const scored = [];
     for (const p of places) {
-      const n = EFPassages.fold(p[0]);
-      const i = ` ${n} `.indexOf(` ${f}`);
-      if (i < 0) continue;
-      scored.push({ place: p, rank: n === f ? 0 : i === 0 ? 1 : 2, distance: null });
+      const formes = EFPassages.formes(EFPassages.fold(p[0]));
+      const rangs = formes.filter((n) => ` ${n}`.includes(` ${f}`)).map((n) => (n === f ? 0 : n.startsWith(f) ? 1 : 2));
+      if (!rangs.length) continue;
+      scored.push({ place: p, rank: Math.min(...rangs), distance: null });
     }
     return scored.sort((a, b) => a.rank - b.rank || a.place[0].localeCompare(b.place[0], 'fr'));
+  },
+
+  /** Écart au-delà duquel deux lieux de même nom restent des homonymes. Deux
+   * communes voisines peuvent porter le même nom (les Templeuve, à 15 km). */
+  MEME_LIEU_KM: 3,
+  /** Sauf les villes aux sites d'arrivée éloignés (Paris : 12 km du Parc des
+   * Princes à Vincennes). */
+  VILLES_ETENDUES: ['paris', 'lyon', 'bordeaux', 'zolder', 'overijse', 'alpe d huez'],
+  ETENDUE_KM: 15,
+
+  /** Titre comparable d'un lieu (issue #1045) : sans « 1er passage » ni
+   * article élidé (« L'Alpe d'Huez » et « Alpe d'Huez »). */
+  cleTitre(nom) {
+    return EFPassages.fold(nom).replace(/ \d+ ?(er|re|e|eme) passage( sur la ligne)?$/, '').replace(/^l /, '');
+  },
+
+  /** Réunit les résultats d'un même lieu (issue #1045) : même titre
+   * comparable à moins de MEME_LIEU_KM. Le titre et la page sont ceux du
+   * lieu qui a le plus de passages ; `places` garde les lieux d'origine. */
+  regrouper(matches) {
+    const paquets = [];
+    for (const m of matches) {
+      const cle = EFPassages.cleTitre(m.place[0]);
+      const seuil = EFPassages.VILLES_ETENDUES.some((v) => cle === v || cle.startsWith(`${v} `))
+        ? EFPassages.ETENDUE_KM : EFPassages.MEME_LIEU_KM;
+      const p = paquets.find((x) => x.cle === cle && x.membres.some((y) =>
+        EFPassages.km(y.place[1], y.place[2], m.place[1], m.place[2]) <= seuil));
+      if (p) p.membres.push(m);
+      else paquets.push({ cle, membres: [m] });
+    }
+    return paquets.map(({ membres }) => {
+      const places = membres.map((m) => m.place).sort((a, b) => b[4].length - a[4].length);
+      const passages = [...new Map(places.flatMap((p) => p[4]).map((x) => [`${x[0]}/${x[1]}/${x[2]}`, x])).values()];
+      const [nom, lat, lon, type] = places[0];
+      return {
+        place: [nom, lat, lon, type, passages, (places.find((p) => p[5]) || [])[5]],
+        places,
+        rank: Math.min(...membres.map((m) => m.rank)),
+        distance: membres[0].distance,
+      };
+    });
   },
 
   /** Lieux à moins de `radiusKm` du point, du plus proche au plus loin. */
@@ -279,13 +325,13 @@ if (typeof document !== 'undefined') {
     }
     return recitsIdx;
   }
-  async function ajouterRecits(shown, matches, t) {
+  async function ajouterRecits(shown, lieux, t) {
     const ids = await chargerRecitsIdx();
     if (t !== jeton) return;
     const blocs = document.querySelectorAll('#passages-results .passage-lieu');
     let n = 0;
     shown.forEach((g, i) => {
-      const id = ids.get(EFPassages.cleLieu(matches[i].place));
+      const id = lieux[i].places.map((p) => ids.get(EFPassages.cleLieu(p))).find(Boolean);
       if (!id || !blocs[i] || n++ >= MAX_RECITS) return;
       if (!textes.has(id)) textes.set(id, EF.api(`/api/passages/recit/${encodeURIComponent(id)}`).catch((e) => { textes.delete(id); throw e; }));
       textes.get(id).then((r) => {
@@ -325,11 +371,12 @@ if (typeof document !== 'undefined') {
   }
 
   function show(matches, what, all = false) {
-    const groups = EFPassages.groups(matches, index.stage_names);
+    const lieux = EFPassages.regrouper(matches);
+    const groups = EFPassages.groups(lieux, index.stage_names);
     const shown = all ? groups : groups.slice(0, MAX_LIEUX);
     const n = groups.reduce((t, g) => t + g.passages.length, 0);
     document.getElementById('passages-results').innerHTML = shown.map(EFPassages.groupHtml).join('');
-    ajouterRecits(shown, matches, ++jeton);
+    ajouterRecits(shown, lieux, ++jeton);
     const vide = document.getElementById('passages-vide');
     if (!groups.length) {
       // État vide utile (issue #696) : ce qui n'est pas couvert, et quoi faire.
@@ -355,7 +402,7 @@ if (typeof document !== 'undefined') {
   }
 
   /** Lieux transcrits affichés d'emblée, dont les étapes ne se répètent pas. */
-  const affiches = (m) => m.slice(0, MAX_LIEUX).map((x) => x.place);
+  const affiches = (m) => EFPassages.regrouper(m).slice(0, MAX_LIEUX).flatMap((x) => x.places);
 
   function chercher(q) {
     const m = EFPassages.byName(index.places, q);

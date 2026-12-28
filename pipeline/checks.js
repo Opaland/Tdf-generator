@@ -184,6 +184,9 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
   if (stage.official_distance_km) {
     const target = stage.official_distance_km;
     const deltaPct = ((kmGen - target) / target) * 100;
+    // L'écart écrit part de la distance enregistrée (au dixième), comme le
+    // bandeau de la fiche : deux écarts différents sinon (#1051).
+    const deltaEcrit = ((Math.round(kmGen * 10) / 10 - target) / target) * 100;
     const ok = Math.abs(deltaPct) <= DIST_TOLERANCE_PCT;
     // Distance quasi nulle (< 10 % de l'officielle) : signal qualitativement
     // différent d'un simple écart de tracé. Cas typique — trouvaille en
@@ -212,13 +215,11 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       status: ok ? 'ok' : 'fail',
       detail: !nearZero
         ? `officielle ${frDec(target)} km / reconstitution ${fr1(kmGen)} km ` +
-          `(écart ${deltaPct >= 0 ? '+' : ''}${fr1(deltaPct)} %, tolérance ±${DIST_TOLERANCE_PCT} %)`
+          `(écart ${deltaEcrit >= 0 ? '+' : ''}${fr1(deltaEcrit)} %, tolérance ±${DIST_TOLERANCE_PCT} %)`
         : distinctCloseCities
         ? `reconstitution quasi nulle (${fr1(kmGen)} km pour ${frDec(target)} km officiels) — ` +
-          `${first.label} et ${last.label} sont deux communes distinctes mais proches ` +
-          `(${fr1(straightM / 1000)} km à vol d'oiseau), pas un circuit : sans point de passage ` +
-          `intermédiaire curé, le routeur trace un aller direct au lieu du tracé réel — vérifier s'il ` +
-          `manque des points de passage dans le parcours curé`
+          `les points connus (${first.label}, ${last.label}) sont à ${fr1(straightM / 1000)} km l'un de l'autre ` +
+          `à vol d'oiseau : des points de passage manquent, ou l'un d'eux est mal situé`
         : `reconstitution quasi nulle (${fr1(kmGen)} km pour ${frDec(target)} km officiels) — ` +
           `probablement une étape en circuit (départ = arrivée) sans aucun point de passage curé : ` +
           `impossible de reconstruire un tracé réel sans point de passage`,
@@ -387,4 +388,21 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
   return { ok, items };
 }
 
-module.exports = { runChecks, ALT_TOLERANCE_M, DIST_TOLERANCE_PCT, VIA_GAP_WARN_M };
+/** Contrôles stockés avant correction (catalogue en cache), réécrits à la
+ * lecture : ni géographie affirmée ni nom de fichier interne (#1043). */
+function assainirChecks(checks) {
+  if (!checks || !Array.isArray(checks.items)) return checks;
+  return {
+    ...checks,
+    items: checks.items.map((it) => (typeof it.detail !== 'string' ? it : {
+      ...it,
+      detail: it.detail
+        .replace(/ — [^—]* sont deux communes distinctes mais proches.*$/s, ' — des points de passage manquent, ou un lieu est mal situé')
+        .replace(/ — voir historic_routes\.json.*$/s, '')
+        .replace(/ \(voir historic_routes\.json\)/g, ''),
+    })),
+  };
+}
+
+module.exports = {
+  assainirChecks, runChecks, ALT_TOLERANCE_M, DIST_TOLERANCE_PCT, VIA_GAP_WARN_M };

@@ -294,8 +294,9 @@ réel (Partie A), pas par subdiviser artificiellement ces stories.
 - [x] 28.4 1919/11 curée : 329,3 km (+1,3 %), 3 cols au bon point, 0 aller-retour — PR #377 (empilée sur #375)
 - [ ] 28.5 **blocked** — Curer 2020/2 : aucune source détaillée trouvée le 17/10/2026 (pas de GPX cyclingstage pour 2020, dossier de presse LCL et Wikipédia limités aux 3 cols, pas de roadbook dimensionsvelo) ; reconstituer les liaisons entre vallées ne serait que de l'inférence géographique sur 186 km de montagne — critère « roadbook sourcé » non atteignable
 - [x] 28.6 Issue #280 : pickFeature préfère le nom exact parmi les reliefs — PR #378 ; différentiel réel sur 95 occurrences : 92 identiques, Aravis 1911/5 corrigé, Ballon d'Alsace figé pour ne pas régresser
-- [ ] 28.7 **en cours** — Issue #188 : Tour 2002 — 14 et 16 curées (PR #380) ; 2002/13 (+6,6 %) et 2002/19 (-16,8 %, cause notée) corrigés le 30/10 (39.5) ; reste 2002/20 (-48 % : `laps` disponible, mais nombre de tours de 2002 introuvable dans les sources consultées)
+- [ ] 28.7 **en cours** — Issue #188 : Tour 2002 — 14 et 16 curées (PR #380) ; 2002/13 (+6,6 %) et 2002/19 (-16,8 %, cause notée) corrigés le 30/10 (39.5) ; 2002/20 : 10 tours sourcés et développés par `laps` (28/12/2026) ; reste à remesurer sa distance par une génération réelle
   - 21/10/2026 : ledicodutour.com, inaccessible depuis l'environnement cloud, répond depuis le poste local ; les profils 2002-13a, 2002-19a et 2002-20a ont été relus agrandis. Les vias de 2002/13 et 2002/19 dans `historic_routes.json` en sont déjà tirés, et leurs écarts restants ont une cause notée (aller-retour réel vers la Badourade, Charnay-lès-Mâcon au km 41,5 à 2,3 km de Mâcon). Le profil 2002/20 n'imprime pas les passages sur la ligne : après « Hauts des Champs » (km 80), il n'y a plus que l'arrivée. Compter les bosses du profil serait une inférence. Les sources consultées divergent aussi sur la longueur du tour : cyclingnews (compte rendu de l'étape) écrit « just over a lap (8 km) to go », alors que la source citée pour 1992 donne 6,5 km. `laps` reste donc non renseigné pour 2002/20 : il faut une source primaire sur le nombre de tours.
+  - 28/12/2026 : RTE et l'Irish Times (comptes rendus de l'époque) donnent « 10 laps of the Champs Elysees ». `laps: 10` renseigné sur 2002/20, mêmes points de circuit que 1992/21. Distance non remesurée (aucun routage lancé) : la story reste ouverte.
 
 ## Epic 29 — Inventaire matériel (issue #228, phase 7) — PR #394
 
@@ -6457,7 +6458,7 @@ différés.
 
 **Reste ouvert, et pourquoi** :
 - 12.3 : vérification contre le vrai geo.api.gouv.fr (réseau du bac à sable) ;
-- 10.6 (2022-femmes/1) et 2002/20 : nombre de tours non sourcé ou contradictoire ;
+- 10.6 (2022-femmes/1) : nombre de tours non sourcé ou contradictoire (2002/20 sourcé le 28/12/2026) ;
 - 2002/13 (+9,8 %) et 2002/19 (-6,6 %) : pas de source kilométrée accessible ;
 - 28.5 (2020/2), 15.1 (La Flamme Rouge), 1.3 (branches mortes) : bloqués
   par des accès externes ;
@@ -7065,7 +7066,15 @@ n'exécute pas ces scripts.
   pointillé et légende quand il contredit le km imprimé ; test sur 1977/17.
 - [x] 51.3 Le tracé dit où il s'arrête avant un circuit (issue #1017, HIGH).
   Critères : légende et carnet ; test sur 2014/3.
-- [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots.
+- [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots. Lot 5 (28/12) :
+  « Prologue » aussi au tableau de contrôle, sous la carte et pour une étape
+  demandée absente ; la pastille des archives dit « points de passage tous
+  sourcés ». CA : test/lot5G13.test.js. Le reste de l'issue était déjà livré
+  (#1022 à #1029, #1021).
+- [x] 51.5 Relief d'une reconstitution hors tolérance (issue #182, point 3, part
+  faisable) : entre 5 et 20 % d'écart, la fiche dit que côtes et dénivelé sont
+  ceux du tracé. CA : test/lot5G13.test.js. Le tracé lui-même reste inchangé
+  (profil de routage par étape, #243, à trancher).
 
 51.1 à 51.3 livrées ensemble. Un seul écart publié par étape (page, pages à
 lire, index, données, MCP) : celui du tracé, sans le tronçon qui part du km 0
@@ -7094,3 +7103,23 @@ passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
   paquet a son entrée de changelog avec 3 points (testé) ; bouton sur les deux
   sites ; processus de release et maintenance mensuelle écrits dans AGENTS.md.
 
+## Cinq lots du 28/12/2026 (demande de Cédric)
+
+CA communs : un test par issue qui échoue sans son correctif ; porte verte ;
+relecture adverse avant fusion pour tout code.
+
+- [x] #344 (L) — audit applicatif : docs/AUDIT_APPLICATIF_28_12.md, issues #1040 à #1053.
+- [x] #1040, #1041, #1043 (S) — km par km recalculés, notes et contrôles publics filtrés.
+- [x] #1045 (S), #1047, #1048 (XS) — lieux réunis, arrivées comptées, recherche sans apostrophe.
+- [x] #1044, #1049, #1050, #1053 (XS) — année absente, Échap, ville inconnue, page 404.
+- [x] #1046 (S), #1023 (M) — noms et types d'étape en français.
+
+## Veille et positionnement du 28/12/2026 (issues #14, #345, #347)
+
+- [x] #14 (S) — CA : chaque fait sur un concurrent porte une URL, la date et son
+  niveau de preuve ; les affirmations du projet devenues fausses sont corrigées.
+  `docs/ETUDE-CONCURRENTIELLE.md`, `docs/BRIEF.md`.
+- [x] #345 (S) — CA : rando, ski et reconstitutions hors Tour, mêmes règles de
+  preuve ; idées proposées, rien d'implémenté.
+- [x] #347 (S) — CA : proposition à jour (site public, concurrents vérifiés),
+  décisions nommées, rien de publié ni changé sur le site. `docs/MARKETING.md`.

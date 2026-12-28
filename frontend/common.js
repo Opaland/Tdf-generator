@@ -105,8 +105,14 @@ const EF = {
     const b = footer.querySelector('.version-btn');
     if (!b) return;
     let box = null;
+    const fermer = () => { box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); };
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !box) return;
+      fermer();
+      b.focus();
+    });
     b.addEventListener('click', async () => {
-      if (box) { box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); return; }
+      if (box) { fermer(); return; }
       box = document.createElement('div');
       box.className = 'version-notes';
       box.setAttribute('role', 'status');
@@ -279,6 +285,13 @@ const EF = {
     });
   },
 
+  /** Formes d'un texte déjà plié (sans accents ni ponctuation) où « d » et
+   * « l » élidés se collent au mot suivant : « alpe dhuez » trouve « l alpe
+   * d huez » (issue #1048). La première forme est le texte lui-même. */
+  elisions(f) {
+    return [...new Set([f, ...[/(^| )(d) /g, /(^| )(l) /g, /(^| )([dl]) /g].map((r) => f.replace(r, '$1$2'))])];
+  },
+
   // Nombre affiché à la française : virgule décimale (revue globale du
   // 19/10/2026 : « 460.3 km » côtoyait « 12,3 km »). Pas de séparateur de
   // milliers, pour ne pas changer les entiers (« 1275 m »). null/undefined :
@@ -422,6 +435,23 @@ const EF = {
     'clm par équipes': '#8e4495',
   },
   typeColor(t) { return EF.typeColors[t] || '#555'; },
+  /** Type d'étape ramené au vocabulaire du site (#1046) ; un libellé inconnu
+   * est rendu tel quel, jamais rangé au hasard. */
+  typeEtape(text) {
+    const t = String(text ?? '').toLowerCase();
+    // Contre-la-montre d'abord (« Mountain time trial ») ; moyenne montagne
+    // avant montagne.
+    if (/time trial|contre-la-montre|clm/.test(t)) return t.includes('team') || t.includes('équipes') ? 'clm par équipes' : 'clm';
+    if (/half[- ]stage|demi-étape/.test(t)) return 'demi-étape';
+    if (/hilly|accident|medium|intermediate|moyenne montagne/.test(t)) return 'accidentée';
+    if (/mountain|montagne/.test(t)) return 'montagne';
+    if (/plain|flat|plaine/.test(t)) return 'plaine';
+    return text ? String(text).trim() : null;
+  },
+  /** Le même, écrit en toutes lettres pour le lecteur (#1023). */
+  libelleType(t) {
+    return { clm: 'contre-la-montre', 'clm par équipes': 'contre-la-montre par équipes' }[t] || t || '';
+  },
   // Variantes foncées pour le TEXTE (contraste WCAG AA ≥ 4,5:1 sur le blanc,
   // le fond crème et l'en-tête de tableau #ead9b0 ; story 42.3, axe-core) :
   // les couleurs ci-dessus restent celles des tracés et pastilles.
@@ -476,6 +506,30 @@ const EF = {
   sansParcours(st) {
     return !!st && st.official_distance_km > 0 && st.generated_distance_km != null
       && st.generated_distance_km < 0.05 * st.official_distance_km;
+  },
+  /** Au-delà de cet écart à la distance officielle, le tracé n'est plus
+   * « imprécis » mais peu fiable (issue #1021). */
+  ECART_FORT_PCT: 20,
+  /** Étape reconstituée très écartée ; le parcours non reconstitué est dit à part. */
+  ecartFort(st) {
+    const d = st ? EF.distanceDelta(st.official_distance_km, st.generated_distance_km) : null;
+    return d != null && !EF.sansParcours(st) && Math.abs(d) > EF.ECART_FORT_PCT;
+  },
+  /** Avertissement de la fiche d'étape, ou '' (contenu sans donnée libre). */
+  ecartFortHtml(st) {
+    if (!EF.ecartFort(st)) return '';
+    const d = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
+    return `<div class="note" id="st-ecart-fort" role="note"><b>Tracé peu fiable.</b> La reconstitution s'écarte de ${EF.formatDelta(d)} ` +
+      `de la distance officielle (plus de ${EF.ECART_FORT_PCT} %) : le profil, les côtes et le dénivelé de cette page ` +
+      'ne peuvent pas être tenus pour ceux de l\'étape courue.</div>';
+  },
+  /** Hors tolérance (5 %) sans être « peu fiable » : le relief est celui du
+   * tracé reconstitué, pas forcément celui de la course (issue #182). */
+  reliefTraceHtml(st) {
+    const d = st ? EF.distanceDelta(st.official_distance_km, st.generated_distance_km) : null;
+    if (d == null || EF.sansParcours(st) || EF.ecartFort(st) || Math.abs(d) <= 5) return '';
+    return `<div class="note" id="st-relief-trace" role="note">Côtes et dénivelé : ceux du tracé reconstitué, qui s'écarte de ${EF.formatDelta(d)} ` +
+      'de la distance officielle — pas forcément ceux de l\'étape courue.</div>';
   },
   // "+X.X %" / "-X.X %" — même gabarit d'affichage répété à chaque site
   // qui utilise distanceDelta().
@@ -792,6 +846,17 @@ const EF = {
     }
   },
 
+  /** Échap referme le menu ☰ ouvert et rend le focus à son bouton (issue
+   * #1049). Une boîte de dialogue ouverte garde la touche pour elle. */
+  echapMenu(doc, header, toggle) {
+    doc.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !header.classList.contains('nav-open') || doc.querySelector('dialog[open]')) return;
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    });
+  },
+
   async initChrome(active) {
     EF.registerServiceWorker();
     EF.poserAides();
@@ -835,6 +900,7 @@ const EF = {
       const open = header.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', String(open));
     });
+    EF.echapMenu(document, header, toggle);
     EF.fitNav(header);
     let pending = false;
     let largeur = window.innerWidth;
