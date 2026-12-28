@@ -821,8 +821,34 @@ let canDeleteGearP = null;
 const EFFORT_REASONS = {
   pied: 'ne passe pas par le pied de référence, ou pas sur la même longueur (autre versant, départ plus haut)',
   sommet: 'sommet trop éloigné du sommet de référence',
-  'sans-temps': 'trace sans horodatage exploitable — réimportez-la pour obtenir le temps',
+  'a-reimporter': 'pas de temps par point — réimportez le fichier',
+  'sans-horodatage': 'aucune heure enregistrée pour cette sortie (si le fichier d\'origine en contient, réimportez-le)',
+  trou: 'heure manquante au pied ou au sommet',
 };
+
+/** Temps de montée à la seconde : à la minute près, deux passages différents
+ * s'affichaient égaux (31.4). */
+function formatEffort(totalS) {
+  const s = Math.round(totalS);
+  const two = (n) => String(n).padStart(2, '0');
+  if (s < 60) return `${s} s`;
+  if (s < 3600) return `${Math.floor(s / 60)} min ${two(s % 60)} s`;
+  return `${Math.floor(s / 3600)} h ${two(Math.floor(s / 60) % 60)} min ${two(s % 60)} s`;
+}
+
+/** Sorties dont un réimport donnerait le temps, visibles sans rien déplier.
+ * Chaîne vide s'il n'y en a pas. */
+function buildEffortRetime(climbs) {
+  const byId = new Map();
+  for (const c of climbs) {
+    for (const p of c.passages) if (p.reason === 'a-reimporter') byId.set(Number(p.stageId), p.stageName);
+  }
+  if (!byId.size) return '';
+  const links = [...byId].map(([id, name]) => `<a href="/stage.html?id=${id}">${EF.esc(name)}</a>`).join(', ');
+  return `<b>Sans temps, à réimporter :</b> ${links}. Leur durée est connue, mais pas le temps point par point (import ancien). ` +
+    'Réimportez leur fichier, puis supprimez l\'ancienne sortie depuis « Étapes existantes » (page Éditeur) pour ne pas la compter deux fois. ' +
+    'Une sortie encore listée après réimport a des heures qui ne se suivent pas dans son fichier.';
+}
 
 /** Liste « Temps par côte » : un élément par côte, passages dans un
  * <details> (liste plutôt que tableau : lisible à 360 px). Tout texte venu de
@@ -834,13 +860,13 @@ function buildEffortRows(climbs) {
     const items = c.passages.map((p) => {
       const date = p.date ? EF.esc(new Date(p.date + 'T00:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' })) : 'date inconnue';
       const val = p.timeS != null
-        ? `<b>${EF.esc(formatDuration(p.timeS))}</b>${p.timeS === c.bestTimeS ? ' ★' : ''}`
+        ? `<b>${EF.esc(formatEffort(p.timeS))}</b>${p.timeS === c.bestTimeS ? ' ★' : ''}`
         : `<span class="meta-line">${EF.esc(EFFORT_REASONS[p.reason] || 'pas de temps')}</span>`;
       const nth = p.ascent > 1 ? ` (${Number(p.ascent)}ᵉ montée)` : '';
       return `<li>${date} — <a href="/stage.html?id=${Number(p.stageId)}">${EF.esc(p.stageName)}</a>${nth} : ${val}</li>`;
     }).join('');
     const label = `${c.count} passage${c.count > 1 ? 's' : ''}${c.timedCount < c.count ? ` (${c.timedCount} chronométré${c.timedCount > 1 ? 's' : ''})` : ''}`;
-    const best = c.bestTimeS != null ? ` — meilleur temps <b>${EF.esc(formatDuration(c.bestTimeS))}</b>` : '';
+    const best = c.bestTimeS != null ? ` — meilleur temps <b>${EF.esc(formatEffort(c.bestTimeS))}</b>` : '';
     return `<li class="fauxplat-item">${title}${best}` +
       `<details><summary>${label}</summary><ul>${items}</ul></details></li>`;
   }).join('');
@@ -850,6 +876,10 @@ function renderEfforts(data) {
   const box = document.getElementById('efforts-box');
   if (!data || !data.climbs.length) { box.style.display = 'none'; return; }
   document.getElementById('efforts-list').innerHTML = buildEffortRows(data.climbs);
+  const retime = buildEffortRetime(data.climbs);
+  const note = document.getElementById('efforts-retime');
+  note.innerHTML = retime;
+  note.hidden = !retime;
   box.style.display = '';
 }
 
@@ -1085,5 +1115,5 @@ document.addEventListener('DOMContentLoaded', async () => {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { eddington, eddingtonTiles, importTraceFiles, importFromLink, isoWeekKey, formatPeriodLabel, formatDuration, computeAwards, buildCumulativeChart, buildWeeklyBarChart, buildCalendarHeatmap, buildCalendarBlock, heatmapColor, buildGearRows, buildGearSelect, buildEffortRows };
+  module.exports = { eddington, eddingtonTiles, importTraceFiles, importFromLink, isoWeekKey, formatPeriodLabel, formatDuration, computeAwards, buildCumulativeChart, buildWeeklyBarChart, buildCalendarHeatmap, buildCalendarBlock, heatmapColor, buildGearRows, buildGearSelect, buildEffortRows, buildEffortRetime, formatEffort };
 }

@@ -327,7 +327,7 @@ produit : 30.5 attend une décision.
 - [x] 30.6 Relecture adverse : fuite de la FC dans la démo statique (`scripts/build-site.js`, `SELECT *` et `loadStageFull`) corrigée et testée par un vrai build ; courbe mesurée section masquée (texte illisible sur mobile) ; FC lue hors `<extensions>` ; repli Strava si le flux `heartrate` est refusé (comportement réel non vérifié faute d'activité sans capteur testée — règle 9)
 - [x] 30.5 Décidé le 18/10/2026 : FC max **saisie** par l'utilisateur, 5 zones en % de la FC max (50-60, 60-70, 70-80, 80-90, 90-100) ; temps passé par zone sur la fiche d'une trace horodatée avec FC (dépend de 31.2) — `GET/PUT /api/profile` (modification réservée à l'admin en mode public), calcul côté fiche, intervalle > 10 min non compté et affiché comme tel ; relecture adverse : plage affichée et calcul divergeaient d'un bpm pour certaines FC max (187) — bornes entières partagées, test balayant toutes les FC max 100–240 × tous les bpm ; FC max hors sauvegarde portable (comme tout `settings`), à ressaisir sur une nouvelle instance
 
-## Epic 31 — Segments et temps comparés (issue #228, phase 6) — en attente de décision
+## Epic 31 — Segments et temps comparés (issue #228, phase 6)
 
 Périmètre accepté dans #228 (« segments : inclus »), mais la forme n'a pas
 été tranchée et elle engage le modèle de données. Constat fait dans le code
@@ -363,6 +363,22 @@ qu'après réimport, ce qui sera affiché, jamais deviné.
 - [x] 31.1 Décidé le 18/10/2026 : option C (A d'abord, B ensuite si le besoin demeure)
 - [x] 31.2 Temps écoulé par échantillon à l'import (`elevation_samples.elapsed_s`, migration 9) : temps du point brut le plus proche en abscisse, jamais interpolé ; `null` pour toute étape routée ou trace sans horodatage ; absent des formats partageables et de la démo statique (même règle que la FC)
 - [x] 31.3 Option A : temps de montée de chaque côte d'une trace horodatée, côtes appariées entre sorties par la position du sommet, meilleur temps et historique par côte dans « Mes traces » ; une trace importée avant 31.2 est signalée « sans temps », jamais estimée — `pipeline/climbEfforts.js`, `GET /api/traces/climb-efforts` ; relecture adverse : sur une boucle repassant au pied, le départ était pris pour le pied (temps faux, non signalé) → dernier passage au pied + longueur de référence exigée ; montée multiple dans une sortie numérotée ; coût mesuré ~0,5 s pour 300 traces × 1 000 échantillons × 8 côtes, sans cache (à surveiller)
+
+- [ ] 31.4 « Temps par côte » : dire vrai sur les temps (option A confirmée le
+  28/12/2026). Constat sur l'écran de 31.3 : une trace sans heures était dite
+  « à réimporter », comme une trace antérieure à 31.2 ; rien ne disait que les
+  arrêts comptent ni qu'un réimport crée un doublon ; les temps étaient arrondis
+  à la minute. CA : trois motifs distincts (durée connue sans aucun temps par
+  point → réimporter ; aucune durée enregistrée → dit tel quel, réimport utile
+  seulement si le fichier a des heures ; heure manquante au pied ou au sommet) ;
+  les sorties à réimporter sont listées au-dessus des côtes, visibles sans rien
+  déplier, avec la suppression de l'ancienne ; temps à la seconde ; arrêts
+  compris dit à l'écran ; la sauvegarde JSON garde `elapsed_s` à l'aller-retour
+  et refuse un type non numérique sans toucher la base ; rien de neuf dans les
+  exports ni la démo ; lisible à 375 px.
+  Écrit le 28/12/2026 : tests vus rouges avant le code (sauf l'aller-retour de
+  sauvegarde, déjà correct : il fixe le comportement), Playwright avant/après en
+  375 et 1440 px. Reste avant « done » : la relecture adverse.
 
 ## Epic 32 — Recherche par lieu : « un Tour est-il passé près de ce village ? »
 

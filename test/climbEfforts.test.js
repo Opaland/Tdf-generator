@@ -61,7 +61,7 @@ test('autre versant, trace sans horodatage, autre sommet : raisons explicites, j
   assert.strictEqual(groups.length, 2);
   const col = groups.find((g) => g.name === 'Col');
   assert.deepStrictEqual(col.passages.map((p) => [p.stageName, p.timeS, p.reason]), [
-    ['Réf', 400, null], ['Versant opposé', null, 'pied'], ['Sans heure', null, 'sans-temps'],
+    ['Réf', 400, null], ['Versant opposé', null, 'pied'], ['Sans heure', null, 'sans-horodatage'],
   ]);
   assert.strictEqual(col.timedCount, 1);
   assert.strictEqual(groups.find((g) => g.name === 'Autre').count, 1);
@@ -125,4 +125,17 @@ test('même côte montée deux fois dans la sortie : deux passages numérotés',
   const double = g.passages.filter((p) => p.stageName === 'Double');
   assert.deepStrictEqual(double.map((p) => p.ascent), [1, 2]);
   assert.ok(double.every((p) => Math.abs(p.timeS - 400) <= 25), JSON.stringify(double));
+});
+
+test('sans temps : réimporter seulement si la sortie a une durée connue (31.4)', () => {
+  const climbs = [{ name: 'C', start_km: 1, end_km: 3, summit_ele_m: 500 }];
+  const road = (times) => Array.from({ length: 41 }, (_, i) => ({ dist_m: i * 100, lat: 45 + (i * 100) / M_PER_DEG, lon: 6, elapsed_s: times(i) }));
+  const reason = (elapsedTimeS, times) => climbEfforts(
+    [{ id: 1, name: 'x', date: null, elapsedTimeS }], new Map([[1, climbs]]), new Map([[1, road(times)]])
+  )[0].passages[0].reason;
+  assert.strictEqual(reason(800, () => null), 'a-reimporter');
+  assert.strictEqual(reason(null, () => null), 'sans-horodatage');
+  // Des temps ailleurs sur la trace, pas au sommet : un réimport n'y changerait rien.
+  assert.strictEqual(reason(800, (i) => (i === 30 ? null : i * 20)), 'trou');
+  assert.strictEqual(reason(800, () => 5), 'trou');
 });

@@ -13,7 +13,7 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 
 global.EF = { dec: (v) => (v == null ? v : String(v).replace('.', ',')), esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
-const { buildEffortRows } = require('../frontend/traces.js');
+const { buildEffortRows, buildEffortRetime, formatEffort } = require('../frontend/traces.js');
 
 let appServer;
 let base;
@@ -61,11 +61,46 @@ test('buildEffortRows : textes échappés, meilleur temps marqué, raison lisibl
     name: '<img src=x>', category: '3', summitEleM: 680, refLengthKm: 4, count: 2, timedCount: 1, bestTimeS: 900,
     passages: [
       { stageId: 1, stageName: '<b>A</b>', date: '2026-06-01', timeS: 900, reason: null },
-      { stageId: 2, stageName: 'B', date: null, timeS: null, reason: 'sans-temps' },
+      { stageId: 2, stageName: 'B', date: null, timeS: null, reason: 'a-reimporter' },
     ],
   }]);
   assert.ok(!html.includes('<img') && !html.includes('<b>A</b>'));
   assert.match(html, /★/);
-  assert.match(html, /réimportez-la/);
+  assert.match(html, /réimportez/);
   assert.match(html, /2 passages \(1 chronométré\)/);
+});
+
+test('formatEffort : à la seconde (31.4)', () => {
+  assert.strictEqual(formatEffort(45), '45 s');
+  assert.strictEqual(formatEffort(1085), '18 min 05 s');
+  assert.strictEqual(formatEffort(3600 + 62), '1 h 01 min 02 s');
+  assert.match(buildEffortRows([{ count: 1, timedCount: 1, bestTimeS: 1085, refLengthKm: 4, passages: [{ stageId: 1, stageName: 'A', timeS: 1085 }] }]), /18 min 05 s/);
+});
+
+test('buildEffortRetime : sorties à réimporter listées une fois, échappées ; rien sinon (31.4)', () => {
+  const p = (stageId, stageName, reason) => ({ stageId, stageName, timeS: null, reason });
+  const html = buildEffortRetime([
+    { passages: [p(1, '<i>A</i>', 'a-reimporter'), p(2, 'Dessinée', 'sans-horodatage')] },
+    { passages: [p(1, '<i>A</i>', 'a-reimporter')] },
+  ]);
+  assert.strictEqual(html.match(/stage\.html\?id=1"/g).length, 1);
+  assert.ok(!html.includes('<i>') && !html.includes('Dessinée'));
+  assert.match(html, /supprimez/);
+  assert.strictEqual(buildEffortRetime([{ passages: [p(2, 'x', 'sans-horodatage')] }]), '');
+});
+
+test('sauvegarde JSON : elapsed_s fait l\'aller-retour, un texte est refusé sans rien toucher (31.4)', async () => {
+  const times = async () => (await (await fetch(`${base}/api/traces/climb-efforts`)).json()).climbs[0].passages.map((x) => x.timeS);
+  const avant = await times();
+  const dump = await (await fetch(`${base}/api/backup/export`)).json();
+  assert.ok(dump.tables.elevation_samples.some((s) => s.elapsed_s > 0));
+  const restore = (tables) => fetch(`${base}/api/backup/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirm: true, tables }) });
+  assert.strictEqual((await restore(dump.tables)).status, 200);
+  assert.deepStrictEqual(await times(), avant);
+  const forge = structuredClone(dump.tables);
+  forge.elevation_samples[3].elapsed_s = '<img src=x onerror=alert(1)>';
+  const r = await restore(forge);
+  assert.strictEqual(r.status, 400);
+  assert.match((await r.json()).error, /elapsed_s/);
+  assert.deepStrictEqual(await times(), avant);
 });

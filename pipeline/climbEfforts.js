@@ -8,7 +8,7 @@
 // donc des repères fixes — pied et sommet de son PREMIER passage
 // chronologique — et chaque passage est chronométré entre ces deux mêmes
 // points. Un passage qui ne passe pas par les deux repères n'a pas de temps,
-// avec sa raison ; rien n'est estimé.
+// avec sa raison ; rien n'est estimé. Temps écoulé : arrêts compris.
 
 const { haversine } = require('./geo');
 
@@ -30,7 +30,8 @@ function nearestByDist(samples, targetM) {
 }
 
 /**
- * @param traces [{id, name, date}] — traces terminées
+ * @param traces [{id, name, date, elapsedTimeS}] — traces terminées ;
+ *   elapsedTimeS : durée de la sortie, null sans horodatage
  * @param climbsByStage Map id → [{name, category, start_km, end_km, summit_ele_m}]
  * @param samplesByStage Map id → [{dist_m, lat, lon, elapsed_s}] triés par dist_m
  * @returns [{name, category, summitEleM, refLengthKm, count, timedCount, bestTimeS, passages}]
@@ -42,6 +43,11 @@ function climbEfforts(traces, climbsByStage, samplesByStage) {
   for (const t of ordered) {
     const samples = samplesByStage.get(t.id) || [];
     if (samples.length < 2) continue;
+    // Pourquoi un passage peut ne pas avoir de temps (31.4) : des temps
+    // ailleurs sur la trace = il en manque ici ; aucun alors que la sortie a
+    // une durée = importée avant le temps par point, réimporter suffit.
+    const noTime = samples.some((s) => Number.isFinite(s.elapsed_s)) ? 'trou'
+      : t.elapsedTimeS != null ? 'a-reimporter' : 'sans-horodatage';
     for (const c of climbsByStage.get(t.id) || []) {
       if (c.start_km == null || c.end_km == null) continue;
       const si = nearestByDist(samples, c.start_km * 1000);
@@ -63,7 +69,7 @@ function climbEfforts(traces, climbsByStage, samplesByStage) {
       // Numéro de montée dans la sortie : une côte gravie deux fois le même
       // jour donne deux passages, distingués à l'affichage.
       const ascent = g.passages.filter((p) => p.stageId === t.id).length + 1;
-      g.passages.push({ stageId: t.id, stageName: t.name, date: t.date || null, ascent, ...passageTime(samples, ei, g) });
+      g.passages.push({ stageId: t.id, stageName: t.name, date: t.date || null, ascent, ...passageTime(samples, ei, g, noTime) });
     }
   }
   return groups.map((g) => {
@@ -90,7 +96,7 @@ const { CATEGORY_RANK } = require('./climbs');
  * une boucle qui part du pied puis y repasse, le départ — plus proche — aurait
  * chronométré la boucle entière (relecture adverse). Et la portion mesurée
  * doit avoir la longueur de référence, à 15 % ou 300 m près. */
-function passageTime(samples, summitIdx, g) {
+function passageTime(samples, summitIdx, g, noTime) {
   if (haversine(samples[summitIdx], g.refSummit) > AT_POINT_M) return { timeS: null, reason: 'sommet' };
   let best = -1;
   let bestD = Infinity;
@@ -108,8 +114,7 @@ function passageTime(samples, summitIdx, g) {
   if (Math.abs(lengthM - refM) > Math.max(300, refM * 0.15)) return { timeS: null, reason: 'pied' };
   const a = samples[best].elapsed_s;
   const b = samples[summitIdx].elapsed_s;
-  if (!Number.isFinite(a) || !Number.isFinite(b)) return { timeS: null, reason: 'sans-temps' };
-  if (!(b > a)) return { timeS: null, reason: 'sans-temps' };
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !(b > a)) return { timeS: null, reason: noTime };
   return { timeS: Math.round(b - a), reason: null };
 }
 
