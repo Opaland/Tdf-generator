@@ -166,12 +166,13 @@ const EFEdition = {
   },
 
   /** Message d'une année demandée mais pas transcrite, avec les plus proches. */
-  anneeAbsenteHtml(asked, index) {
+  anneeAbsenteHtml(asked, index, montree) {
     const liens = EFEdition.prochesDe(asked, index).map((y) => `<a href="edition.html?annee=${y}">${y}</a>`).join(', ');
     const constat = EFEdition.sansTour(asked)
       ? `Il n'y a pas eu de Tour de France en ${EF.esc(asked)}.`
       : `L'édition ${EF.esc(asked)} n'est pas encore transcrite village par village.`;
-    return `${constat} Éditions les plus proches : ${liens}. ` +
+    const vue = montree ? ` La page montre l'édition ${EF.esc(montree)}.` : '';
+    return `${constat}${vue} Éditions les plus proches : ${liens}. ` +
       'Toutes les éditions depuis 1903 restent dans les <a href="archives.html">Archives</a>.';
   },
 
@@ -453,10 +454,14 @@ if (typeof document !== 'undefined') {
   // L'adresse nomme-t-elle l'année affichée (`?annee=` couverte, ou année
   // choisie dans la liste : setUrl l'écrit) ?
   let anneeDansLAdresse = false;
+  // Année demandée et absente : l'adresse la garde à l'ouverture, sinon elle
+  // nommait l'édition montrée à sa place (issue #1044).
+  let garderAdresse = false;
 
   const stageLabel = (s) => `${EF.etapeNom(s.key)} — ${s.depart || '?'} → ${s.arrivee || '?'}`;
 
   function setUrl(year, key) {
+    if (garderAdresse) return;
     const u = new URL(location.href);
     u.searchParams.set('annee', year);
     if (key) u.searchParams.set('etape', key); else u.searchParams.delete('etape');
@@ -787,13 +792,15 @@ if (typeof document !== 'undefined') {
       // Année non transcrite (issue #712) : dit, avec les plus proches —
       // l'édition la plus récente s'affichait sans un mot.
       const note = document.getElementById('annee-absente');
-      note.innerHTML = EFEdition.anneeAbsenteHtml(asked, index);
+      note.innerHTML = EFEdition.anneeAbsenteHtml(asked, index, year);
+      garderAdresse = true;
       note.style.display = '';
     }
     sel.value = year;
     anneeDansLAdresse = couverte;
     sel.addEventListener('change', () => {
       anneeDansLAdresse = true;
+      garderAdresse = false;
       // La note d'une année non transcrite ne vaut que pour l'année
       // demandée (revue de fin de routine du 03/12 : elle restait affichée
       // au-dessus de l'édition choisie ensuite).
@@ -825,6 +832,7 @@ if (typeof document !== 'undefined') {
     });
     const etape = EF.qs('etape');
     await loadYear(year, etape);
+    garderAdresse = false;
     // Étape inconnue de l'édition : dit, la première s'affichait sans un mot
     // (story 49.18). Rien si l'année elle-même n'est pas couverte, ni si une
     // autre édition a été choisie pendant le chargement.
