@@ -234464,7 +234464,7 @@
        "lon": 4.33981,
        "how": "nominatim",
        "confidence": "ok",
-       "note": "arrivée imprimée « Bruxelles, Boulevard du Centenaire » (Heysel), placée sur ce boulevard (Nominatim) — le point était au centre-ville"
+       "note": "arrivée imprimée « Bruxelles, Boulevard du Centenaire » (Heysel) ; arrivée placée sur ce boulevard (Nominatim) et non au centre-ville, où est l’ancre stage_towns (règle 22)"
       }
      ],
      "route_check": {
@@ -234697,7 +234697,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Boucle des côtes du Limbourg (Savelbos, Loorberg, Camerig) rattachées à leur village, donc non routées : Maastricht → Etenaken 41 km au profil pour 17 routés — la mesure sous-estime l’étape."
+     "note": "Boucle des côtes du Limbourg (Savelbos, Loorberg, Camerig) rattachées à leur village, donc non routées : Maastricht → Etenaken 41 km au profil pour 17 routés — la mesure sous-estime l’étape. Hors tolérance (−18,2 % ; −12,8 % en voiture, 160,0 km pour 183,5) : Maastricht → Etenaken fait 18,1 km en voiture pour 41 ; le reste de l’écart à vélo n’est pas expliqué."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1992/92_8.jpg",
@@ -238934,7 +238934,7 @@
        "lat": 44.94796,
        "lon": 6.55995,
        "how": "nominatim",
-       "note": "point de 2017/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
+       "note": "arrivée placée au hameau de Villeneuve (La Salle-les-Alpes), 1 392 m au MNT ; l’ancre stage_towns tombe en altitude, à 2 481 m (règle 22, vérifié le 28/12/2026) ; point de 2017/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       }
      ],
      "route_check": {
@@ -241371,7 +241371,7 @@
        "km": 199.5,
        "kind": "côte",
        "confidence": "non-place",
-       "note": "2e passage sur le circuit final, imprimé sur le profil mais omis à la transcription — ajouté en tri (33.12, règle 18)"
+       "note": "non placé : passage dans le circuit final de Brighton (circuit_km 195,5), non routé ; 2e passage sur le circuit final, imprimé sur le profil mais omis à la transcription — ajouté en tri (33.12, règle 18)"
       },
       {
        "label": "Brighton",
@@ -243716,7 +243716,8 @@
        "how": "stage_towns",
        "note": "point de 1979/15, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       }
-     ]
+     ],
+     "note": "Non contrôlable : les points routables (Taninges, Les Gets, Morzine, km 12 à 31) couvrent 19 km sur 47,5, moins de 50 % de l’étape ; le premier tronçon (km 0) n’est pas mesuré, et les côtes, lieux-dits et Avoriaz, rattachés à une commune, ne sont pas routés."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1994/1994_20a.jpg",
@@ -250682,7 +250683,8 @@
        "note": "avenue des Champs-Élysées (Nominatim « Champs-Élysées, Paris », tourism) ; était l’ancre de Paris (Châtelet), 3,3 km plus loin"
       }
      ],
-     "circuit_km": 97
+     "circuit_km": 97,
+     "note": "Non contrôlable : la part mesurable avant le circuit (Le Val-Saint-Germain → Champs-Élysées, km 24,5 à 97) couvre 72,5 km sur 147,5, soit 49 %, sous le seuil de 50 %."
     }
    }
   },
@@ -253364,7 +253366,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (−7,0 % ; −6,6 % en voiture, 129,9 km pour 139) : Saint-Étienne-de-Cuines → La Chambre fait 3,1 km à vélo et 3,3 en voiture pour 11,5 au profil, détour non imprimé, non reconstitué."
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1997_2006/1997/97_15.jpg",
@@ -254121,7 +254124,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (−5,3 % ; −3,7 % en voiture, 157,9 km pour 164) : Col du Hundsruck → Masevaux fait 9,2 km à vélo et 8,8 en voiture pour 17 au profil, détour non imprimé, non reconstitué."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1997_2006/1997/97_19.jpg",
@@ -257467,7 +257471,8 @@
       "car_legs": 0,
       "legs": 5,
       "suspect_legs": 1
-     }
+     },
+     "note": "Hors tolérance (−5,9 % ; +0,2 % en voiture, 41,6 km pour 41,5). Le total en voiture cache des écarts qui se compensent : Amanvillers → Gravelotte 8,6 km en voiture pour 14 (côte de Gravelotte, rattachée au village, non routée), Corny-sur-Moselle → Marly 12,2 pour 9,5."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1997_2006/1999/99_9a.jpg",
@@ -288210,7 +288215,7 @@
      ],
      "partial": true,
      "length_km": 146,
-     "note": "Transcription partielle : le profil imprime « 130 KM » mais place le 7e passage sur la ligne au km 133 (incohérent ; 146 km dans stage_towns), sans le km d'entrée sur le circuit des Champs-Élysées ni le nombre de tours. Repris jusqu'à Châtenay-Malabry (km 74), plus le sprint du haut des Champs-Élysées (km 108) non placé ; le 7e passage n'est pas repris. Pas de point d'arrivée : le km d'arrivée n'est pas imprimé, et sans km d'entrée sur le circuit, un point au km 146 (stage_towns) ferait mesurer Châtenay → Champs-Élysées d'un seul tronçon. Wikipédia donne aussi 146 km."
+     "note": "Transcription partielle : le profil imprime « 130 KM » mais place le 7e passage sur la ligne au km 133 (incohérent ; 146 km dans stage_towns), sans le km d'entrée sur le circuit des Champs-Élysées ni le nombre de tours. Repris jusqu'à Châtenay-Malabry (km 74), plus le sprint du haut des Champs-Élysées (km 108) non placé ; le 7e passage n'est pas repris. Pas de point d'arrivée : le km d'arrivée n'est pas imprimé, et sans km d'entrée sur le circuit, un point au km 146 (stage_towns) ferait mesurer Châtenay → Champs-Élysées d'un seul tronçon. Wikipédia donne aussi 146 km. Non contrôlable : les points routables (km 22,5 à 74) couvrent 51,5 km sur 146, moins de 50 % de l’étape."
     }
    }
   },
@@ -314164,7 +314169,7 @@
       }
      ],
      "circuit_km": 57,
-     "note": "Départ : Chantilly → Attainville 17,4 km à vol d'oiseau pour 15,5 au profil, départ réel hors de la ville, non situé (règle 25). Circuit des Champs-Élysées : entrée dans Paris au km 51,5, entrée du circuit au km 57 (circuit_km, règle 19), 1er passage sur la ligne au km 58,5, passages imprimés jusqu'au 8e (km 106), arrivée au km 113 ; seuls l'entrée et le 1er passage sont repris."
+     "note": "Départ : Chantilly → Attainville 17,4 km à vol d'oiseau pour 15,5 au profil, départ réel hors de la ville, non situé (règle 25). Circuit des Champs-Élysées : entrée dans Paris au km 51,5, entrée du circuit au km 57 (circuit_km, règle 19), 1er passage sur la ligne au km 58,5, passages imprimés jusqu'au 8e (km 106), arrivée au km 113 ; seuls l'entrée et le 1er passage sont repris. Non contrôlable : hors circuit, les points routables (km 15,5 à 45,5) couvrent 30 km sur 113, moins de 50 % de l’étape."
     }
    }
   },
@@ -328324,7 +328329,7 @@
        "label": "Le Château-d'Oléron",
        "km": 0,
        "kind": "ville",
-       "note": "1 m imprimés ; imprimé « Île d'Oléron Le Château-d'Oléron » ; bourg du Château-d'Oléron (index POI de la Géoplateforme), 7 m au MNT",
+       "note": "1 m imprimés ; imprimé « Île d'Oléron Le Château-d'Oléron » ; bourg du Château-d'Oléron (index POI de la Géoplateforme), 7 m au MNT ; départ placé au bourg du Château-d’Oléron, lieu imprimé, et non à l’ancre stage_towns « Oléron » (l’île) (règle 22)",
        "confidence": "ok",
        "lat": 45.88318,
        "lon": -1.21155,
