@@ -34312,11 +34312,11 @@
        "label": "Strée",
        "km": 194,
        "kind": "ville",
-       "note": "2?0 m imprimés ; imprimé « STREE » ; km peu lisible (194 ou 196 ; mesuré ≈ 194,2)",
+       "note": "2?0 m imprimés ; imprimé « STREE » ; km peu lisible (194 ou 196 ; mesuré ≈ 194,2) ; point relu le 28/12 (Nominatim) : Strée, commune de Modave, près de Huy",
        "lat": 50.49256,
        "lon": 5.32605,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Saint-Séverin",
@@ -34365,7 +34365,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+9,3 % à vélo ; en voiture 249 km pour 200, plus long encore : ce n'est pas le routeur vélo, règle 20) : Hamois → Miécret (7,0 km à vol d'oiseau pour 5) et Strée → Saint-Séverin (7,4 pour 7) restent plus longs que le profil, km peu lisibles ou passage hors du bourg, cause non établie ; Failon (185) retiré, nom à relire ; 90 % de l'étape mesurable. Départ vraisemblablement fictif : Bergnicourt (km 23) est à 24,2 km à vol d'oiseau de Reims, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Hors tolérance (+9,3 % à vélo ; en voiture 249 km pour 200, plus long encore : ce n'est pas le routeur vélo, règle 20) : Hamois → Miécret (7,0 km à vol d'oiseau pour 5) et Strée → Saint-Séverin (7,4 pour 7) restent plus longs que le profil, km peu lisibles ou passage hors du bourg, cause non établie ; Failon (185) retiré, nom à relire ; 90 % de l'étape mesurable. Départ vraisemblablement fictif : Bergnicourt (km 23) est à 24,2 km à vol d'oiseau de Reims, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Comparaison en voiture du 28/12 (OSRM, règle 20) : Hamois → Miécret, 9,4 km pour 5 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_02.jpg",
@@ -34520,11 +34520,11 @@
        "label": "Anderlecht",
        "km": 106,
        "kind": "ville",
-       "note": "45 m imprimés",
+       "note": "45 m imprimés ; point relu le 28/12 (Nominatim) : commune d'Anderlecht",
        "lat": 50.82869,
        "lon": 4.28956,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Schepdaal",
@@ -34743,7 +34743,7 @@
        "label": "Carrefour N 41-G.C. 41",
        "km": 13,
        "kind": "lieu-dit",
-       "note": "22 m imprimés ; imprimé « CARREFOUR N.41/G.C.41 » (numéros peu lisibles) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "22 m imprimés ; imprimé « CARREFOUR N.41/G.C.41 » (numéros peu lisibles) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 41 (deux fois la même route : le second numéro, G.C. 41, est peu lisible), et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -34999,14 +34999,11 @@
        "confidence": "ok"
       },
       {
-       "label": "Bouttencourt",
+       "label": "Nom peu lisible (« BA?THE?A??T »)",
        "km": 140,
        "kind": "ville",
-       "note": "50 m imprimés ; imprimé peu lisible « BA?THE?A??T » / « B??TTEN?OURT » : lecture incertaine ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140,1) ; limite Somme/Seine-Maritime sur le même trait (km ≈ 140) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée)",
-       "lat": 49.93643,
-       "lon": 1.62896,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "50 m imprimés ; imprimé peu lisible « BA?THE?A??T » / « B??TTEN?OURT » : lecture incertaine ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140,1) ; limite Somme/Seine-Maritime sur le même trait (km ≈ 140) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : retiré le 28/12 (relu à l'image ×12, nom toujours illisible) ; le point posé à Bouttencourt était à 0,4 km de Blangy-sur-Bresle pour 6 au profil (règles 7 et 23)",
+       "confidence": "non-place"
       },
       {
        "label": "Blangy-sur-Bresle",
@@ -35077,8 +35074,11 @@
        "label": "Carrefour N 28-N 15",
        "km": 178,
        "kind": "lieu-dit",
-       "note": "2?? m imprimés ; imprimé « CARREFOUR N.28/N.15 » (peu lisible) ; altitude peu lisible ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "2?? m imprimés ; imprimé « CARREFOUR N.28/N.15 » (peu lisible) ; altitude peu lisible ; placé au croisement D 928 × D 915 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026), 234 m au MNT : 7,2 km à vol d'oiseau de Neufchâtel pour 8, 6,4 de Saint-Saëns pour 6 ; en voiture (OSRM) 8,7 puis 7,9 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 49.69399,
+       "lon": 1.3652,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Maucomble",
@@ -35115,8 +35115,11 @@
        "label": "Carrefour D 151-D 6",
        "km": 199,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR D.151/D.6 » (numéros peu lisibles) ; mesuré ≈ 199,5 ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "imprimé « CARREFOUR D.151/D.6 » (numéros peu lisibles) ; mesuré ≈ 199,5 ; placé au croisement D 151 × D 6 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026) : 11 km à vol d'oiseau de Saint-Saëns pour 15, 4,3 de Fontaine-le-Bourg pour 5 ; en voiture (OSRM) 14,8 puis 4,7 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 49.6003,
+       "lon": 1.17761,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Fontaine-le-Bourg",
@@ -35139,7 +35142,7 @@
        "label": "Carrefour D 66-D 6",
        "km": 213,
        "kind": "lieu-dit",
-       "note": "58 m imprimés ; imprimé « CARREFOUR D.66/D.6 » (numéros peu lisibles) ; km imprimé sous la rangée, peu lisible (213 ; mesuré ≈ 214,1) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "58 m imprimés ; imprimé « CARREFOUR D.66/D.6 » (numéros peu lisibles) ; km imprimé sous la rangée, peu lisible (213 ; mesuré ≈ 214,1) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros D 66 et D 6, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -35172,7 +35175,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Haubourdin (km 5) est à 6,2 km à vol d'oiseau de Lille, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Départ vraisemblablement fictif : Haubourdin (km 5) est à 6,2 km à vol d'oiseau de Lille, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Comparaison en voiture du 28/12 (OSRM, règle 20) : Saint-Pol → Nuncq 9,8 km pour 8, Callengeville → Neufchâtel-en-Bray 16,3 pour 10 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_05.jpg",
@@ -35347,7 +35350,7 @@
        "label": "Carrefour N 799-D 2?8",
        "km": 86,
        "kind": "lieu-dit",
-       "note": "210 m imprimés ; imprimé « CARREFOUR N.799/D.2?8 » (second numéro peu lisible : 258 ou 288) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "210 m imprimés ; imprimé « CARREFOUR N.799/D.2?8 » (second numéro peu lisible : 258 ou 288) ; non placé : les croisements D 999 (ex-N 799 vraisemblable) × D 258 trouvés le 28/12 (BD TOPO) sont incompatibles avec les voisins (23,2 km de Saint-Pience pour 22 au plus près), aucun avec la D 288 ; second numéro à relire (règle 23)",
        "confidence": "non-place"
       },
       {
@@ -35488,7 +35491,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Comparaison en voiture du 28/12 (OSRM, règle 20) : Saint-Germain-la-Blanche-Herbe → Sainte-Croix-Grand-Tonne 14,0 km pour 11 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_06.jpg",
@@ -35756,7 +35760,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Saint-Jouan (km 6) est à 8,9 km à vol d'oiseau de Saint-Malo, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Départ vraisemblablement fictif : Saint-Jouan (km 6) est à 8,9 km à vol d'oiseau de Saint-Malo, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Comparaison en voiture du 28/12 (OSRM, règle 20) : Pont-Scorff → Quéven 5,8 km pour 4 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_07.jpg",
@@ -35802,7 +35806,7 @@
        "label": "Carrefour N 165-D 19",
        "km": 23,
        "kind": "lieu-dit",
-       "note": "7 m imprimés ; imprimé « Carrefour N.165-D.19 » (numéros peu lisibles) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "7 m imprimés ; imprimé « Carrefour N.165-D.19 » (numéros peu lisibles) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 165 et 19, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -35836,7 +35840,7 @@
        "label": "Carrefour N 165-N 780",
        "km": 58,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour N.165-N.780 » (peu lisible) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "imprimé « Carrefour N.165-N.780 » (peu lisible) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 165 et 780, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -35970,7 +35974,7 @@
        "label": "Carrefour R 16-D 42",
        "km": 141,
        "kind": "lieu-dit",
-       "note": "14 m imprimés ; imprimé « Carrefour R.16-D.42 » (lettre et numéros peu lisibles) ; km peu lisible (141 ou 142 ; mesuré ≈ 141,8) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "14 m imprimés ; imprimé « Carrefour R.16-D.42 » (lettre et numéros peu lisibles) ; km peu lisible (141 ou 142 ; mesuré ≈ 141,8) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre ; essai du 28/12 : un croisement D 16 × D 42 (47,40749, -1,7324) tient à vol d'oiseau, non retenu, lettre et numéros étant peu lisibles",
        "confidence": "non-place"
       },
       {
@@ -36136,7 +36140,7 @@
        "label": "Carrefour N 161-D 126",
        "km": 11,
        "kind": "lieu-dit",
-       "note": "50 m imprimés ; imprimé « CARREFOUR N. 161-D. 126 » (dernier chiffre peu lisible) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "50 m imprimés ; imprimé « CARREFOUR N. 161-D. 126 » (dernier chiffre peu lisible) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 161 et 126, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -36227,7 +36231,7 @@
        "label": "Carrefour N 160-D 23",
        "km": 74,
        "kind": "lieu-dit",
-       "note": "164 m imprimés ; imprimé « CARREFOUR N. 160 D. 23 » ; km peu lisible (74 ou 76), colonne mesurée ≈ 74 ; « 223 m. » (sans nom) imprimé au sommet ≈ km 78, sans km ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "164 m imprimés ; imprimé « CARREFOUR N. 160 D. 23 » ; km peu lisible (74 ou 76), colonne mesurée ≈ 74 ; « 223 m. » (sans nom) imprimé au sommet ≈ km 78, sans km ; non placé : le croisement D 160 × D 23 le mieux placé (BD TOPO, 28/12) est à 23,5 km à vol d'oiseau de Cholet pour 18 : incompatible (règle 7)",
        "confidence": "non-place"
       },
       {
@@ -36324,7 +36328,7 @@
        "label": "Carrefour N 137-D 10 E",
        "km": 142,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N. 137/D. 10 E » (dernier caractère peu lisible) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "imprimé « CARREFOUR N. 137/D. 10 E » (dernier caractère peu lisible) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 137 et D 10 E, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -36376,7 +36380,7 @@
        "label": "Carrefour D 20-D 9",
        "km": 168,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR D. 20/D. 9 » ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "imprimé « CARREFOUR D. 20/D. 9 » ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros D 20 et D 9, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -36412,7 +36416,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+7,6 % à vélo ; en voiture 207 km pour 161) : Cholet → Vendrennes, 38,6 km routés pour 34, sans point placé entre les deux (Mortagne, Les Herbiers sans km imprimé) ; L'Oie → Saint-Vincent-Sterlanges (7,2 km à vol d'oiseau pour 5) et Saint-Xandre → La Rochelle (6,3 pour 5) plus longs que le profil, cause non établie ; 89 % de l'étape mesurable."
+     "note": "Hors tolérance (+7,6 % à vélo ; en voiture 207 km pour 161) : Cholet → Vendrennes, 38,6 km routés pour 34, sans point placé entre les deux (Mortagne, Les Herbiers sans km imprimé) ; L'Oie → Saint-Vincent-Sterlanges (7,2 km à vol d'oiseau pour 5) et Saint-Xandre → La Rochelle (6,3 pour 5) plus longs que le profil, cause non établie ; 89 % de l'étape mesurable. Comparaison en voiture du 28/12 (OSRM, règle 20) : L'Oie → Saint-Vincent-Sterlanges 7,4 km pour 5, Saint-Xandre → La Rochelle 9,4 pour 5 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_09.jpg",
@@ -36431,14 +36435,14 @@
        "label": "Carrefour N 137-D 110",
        "km": 15,
        "kind": "lieu-dit",
-       "note": "14 m imprimés ; imprimé « Carrefour N.137-D.110 » (chiffres peu lisibles) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "14 m imprimés ; imprimé « Carrefour N.137-D.110 » (chiffres peu lisibles) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 137 et 110, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
        "label": "Carrefour N 137-N 137 C",
        "km": 21,
        "kind": "lieu-dit",
-       "note": "9 m imprimés ; imprimé « Carrefour N.137-N.137C » (peu lisible) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "9 m imprimés ; imprimé « Carrefour N.137-N.137C » (peu lisible) ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 137 et 137 C, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -36462,7 +36466,7 @@
        "label": "Carrefour N 137-N 728",
        "km": 35,
        "kind": "lieu-dit",
-       "note": "21 m imprimés ; imprimé « Carrefour N.137-N.728 » ; km peu lisible (33 ou 35), colonne mesurée ≈ 34,5 ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "21 m imprimés ; imprimé « Carrefour N.137-N.728 » ; km peu lisible (33 ou 35), colonne mesurée ≈ 34,5 ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 137 et 728, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -36723,7 +36727,8 @@
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 1
-     }
+     },
+     "note": "Comparaison en voiture du 28/12 (OSRM, règle 20) : Saint-Agnant → Cadeuil 13,4 km pour 12 (18,2 à vélo : détour du routeur vélo) ; Pont-de-Pierre → Bordeaux 5,2 km pour 9, plus court que le profil : le lieu d'arrivée de 1956, non situé, en est une cause possible (hypothèse)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_10.jpg",
@@ -36900,7 +36905,7 @@
        "label": "Carrefour 647-D 129",
        "km": 138,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR 647-D. 129 » ; km peu lisible (138 ou 134), colonne mesurée ≈ 138 ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "imprimé « CARREFOUR 647-D. 129 » ; km peu lisible (138 ou 134), colonne mesurée ≈ 138 ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre ; essai du 28/12 : D 947 × D 129 (43,72443, -1,03716) est à 1,2 km de Saint-Paul-lès-Dax pour 5, non retenu (km « 138 ou 134 », à relire)",
        "confidence": "non-place"
       },
       {
@@ -36924,7 +36929,7 @@
        "label": "Carrefour D 19-N 636",
        "km": 168,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR D. 19 N. 636 » ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "imprimé « CARREFOUR D. 19 N. 636 » ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 19 et 636, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -37071,8 +37076,11 @@
        "label": "Carrefour N 636-N 133",
        "km": 55,
        "kind": "lieu-dit",
-       "note": "67 m imprimés ; imprimé « CARREF. N. 636/N. 133 » (peu lisible) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "67 m imprimés ; imprimé « CARREF. N. 636/N. 133 » (peu lisible) ; placé au croisement D 936 × D 933 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026), 69 m au MNT : 7,8 km à vol d'oiseau d'Escos pour 9, 10,6 d'Araujuzon pour 12 ; en voiture (OSRM) 9,4 puis 11,2 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 43.38958,
+       "lon": -0.94378,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Araujuzon",
@@ -37187,8 +37195,11 @@
        "label": "Carrefour D 35-N 637",
        "km": 138,
        "kind": "lieu-dit",
-       "note": "300 m imprimés ; imprimé « CARREFOUR D. 35 N. 637 » (peu lisible) ; altitude peu lisible ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "300 m imprimés ; imprimé « CARREFOUR D. 35 N. 637 » (peu lisible) ; altitude peu lisible ; placé au croisement D 35 × D 937 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026), 291 m au MNT : 8,6 km à vol d'oiseau de Mifaget pour 9, 2,8 de Lestelle-Bétharram pour 5 ; en voiture (OSRM) 9,4 puis 2,8 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 43.15183,
+       "lon": -0.2249,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Lestelle-Bétharram",
@@ -37685,7 +37696,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,7 % à vélo ; en voiture 137 km pour 121) : Idron → Ousse (3,6 km à vol d'oiseau pour 2, les deux à leur mairie) et Orincles → Loucrup (4,5 km routés pour 2) plus longs que le profil, km peu lisibles, cause non établie ; Cazeaux retiré (aller-retour) ; 93 % de l'étape mesurable. Départ vraisemblablement fictif : Idron (km 3) est à 4,6 km à vol d'oiseau de Pau, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Hors tolérance (+5,7 % à vélo ; en voiture 137 km pour 121) : Idron → Ousse (3,6 km à vol d'oiseau pour 2, les deux à leur mairie) et Orincles → Loucrup (4,5 km routés pour 2) plus longs que le profil, km peu lisibles, cause non établie ; Cazeaux retiré (aller-retour) ; 93 % de l'étape mesurable. Départ vraisemblablement fictif : Idron (km 3) est à 4,6 km à vol d'oiseau de Pau, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Comparaison en voiture du 28/12 (OSRM, règle 20) : Idron → Ousse 4,7 km pour 2 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_13.jpg",
@@ -37806,8 +37817,11 @@
        "label": "Carrefour N 618-D 4",
        "km": 67,
        "kind": "lieu-dit",
-       "note": "504 m imprimés ; imprimé « CARREFOUR N.618-D.4 » (peu lisible) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "504 m imprimés ; imprimé « CARREFOUR N.618-D.4 » (peu lisible) ; placé au croisement D 618 × D 4 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026), 528 m au MNT : 3 km à vol d'oiseau d'Argein pour 3, 3,2 d'Engomer pour 3 ; en voiture (OSRM) 3,5 puis 3,9 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 42.9288,
+       "lon": 1.02971,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Engomer",
@@ -38423,8 +38437,11 @@
        "label": "Carrefour D 65-N 543",
        "km": 167,
        "kind": "lieu-dit",
-       "note": "142 m imprimés ; imprimé « CARREFOUR D. 65 N. 543 » (chiffres peu lisibles) ; « 127 m. » (sans nom) imprimé au km 171, « 222 m. » (sans nom) au km 177 ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "142 m imprimés ; imprimé « CARREFOUR D. 65 N. 543 » (chiffres peu lisibles) ; « 127 m. » (sans nom) imprimé au km 171, « 222 m. » (sans nom) au km 177 ; placé au croisement D 65 × D 543 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026), 101 m au MNT : 14,7 km à vol d'oiseau de Les Guigues pour 16, 11,1 de Gardanne pour 19 ; en voiture (OSRM) 19,5 puis 15,6 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 43.50213,
+       "lon": 5.34911,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Gardanne",
@@ -38459,7 +38476,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Hors tolérance (−7,2 % à vélo, trop court ; en voiture 212 km pour 195) : Col de la Vayède → Les Baux, 0,3 km à vol d'oiseau pour 6 au profil (boucle autour des Baux non transcrite) ; Les Baux → Les Guigues, 45 km sans point placé (Maussane, « Massane », Moulin du Pin non placés), le routeur vélo y coupe au plus court ; 96 % de l'étape mesurable."
+     "note": "Hors tolérance (−7,2 % à vélo, trop court ; en voiture 212 km pour 195) : Col de la Vayède → Les Baux, 0,3 km à vol d'oiseau pour 6 au profil (boucle autour des Baux non transcrite) ; Les Baux → Les Guigues, 45 km sans point placé (Maussane, « Massane », Moulin du Pin non placés), le routeur vélo y coupe au plus court ; 96 % de l'étape mesurable. Comparaison en voiture du 28/12 (OSRM, règle 20) : Bellegarde → Beaucaire 12,5 km pour 10 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_16.jpg",
@@ -38542,8 +38559,11 @@
        "label": "Carrefour N 543-D 36",
        "km": 43,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N. 543 D. 36 » ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "imprimé « CARREFOUR N. 543 D. 36 » ; placé au croisement D 943 × D 36 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026) : 5,4 km à vol d'oiseau de Lourmarin pour 7, 2,8 de Le Pointu pour 4 ; en voiture (OSRM) 6,8 puis 3,7 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 43.81079,
+       "lon": 5.34328,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Le Pointu",
@@ -38578,8 +38598,11 @@
        "label": "Carrefour N 543-D 60",
        "km": 72,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N. 543 D. 60 » ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "imprimé « CARREFOUR N. 543 D. 60 » ; placé au croisement D 943 × D 60 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026) : 5,9 km à vol d'oiseau de Saint-Saturnin-d'Apt pour 8, 10,7 de Saint-Jean pour 14 ; en voiture (OSRM) 7,8 puis 13,4 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 43.96371,
+       "lon": 5.31511,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Jean",
@@ -38604,8 +38627,11 @@
        "label": "Carrefour N 550-D 1",
        "km": 96,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N. 550 D. 1 » (numéro de la D peu lisible) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "imprimé « CARREFOUR N. 550 D. 1 » (numéro de la D peu lisible) ; placé au croisement D 950 × D 1 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026) : 3,9 km à vol d'oiseau de Sault pour 4, 9,6 du col de Macuègne pour 15 ; en voiture (OSRM) 6,9 puis 14,5 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 44.11069,
+       "lon": 5.44288,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Ferrassières",
@@ -38635,7 +38661,7 @@
        "label": "Carrefour N 542-N 546",
        "km": 115,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N. 542 N. 546 » ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "imprimé « CARREFOUR N. 542 N. 546 » ; non placé : deux croisements D 542 × D 546 compatibles ou presque (BD TOPO, 28/12 : 44,18993, 5,53722, à 2,3 km du col de Macuègne ; 44,21572, 5,54325, à 4,6 km pour 4) : rien ne les départage sur le profil",
        "confidence": "non-place"
       },
       {
@@ -38675,8 +38701,11 @@
        "label": "Carrefour N 542-N 85",
        "km": 166,
        "kind": "lieu-dit",
-       "note": "564 m imprimés ; imprimé « Carrefour N.542-N.85 » ; km lu 166 (6 ou 8 : 166 à l'échelle, colonne ≈ 166,1) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
-       "confidence": "non-place"
+       "note": "564 m imprimés ; imprimé « Carrefour N.542-N.85 » ; km lu 166 (6 ou 8 : 166 à l'échelle, colonne ≈ 166,1) ; placé au croisement D 942 × D 1085 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026), 570 m au MNT : 12,3 km à vol d'oiseau de Laragne pour 13, 2,2 de Le Vivas pour 3 ; en voiture (OSRM) 14 puis 2,2 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "lat": 44.38788,
+       "lon": 5.93858,
+       "how": "bdtopo",
+       "confidence": "ok"
       },
       {
        "label": "Le Vivas",
@@ -38840,7 +38869,7 @@
        "label": "Carrefour N 94-N 94 B",
        "km": 54,
        "kind": "lieu-dit",
-       "note": "877 m imprimés ; imprimé « Carrefour N.94-N.94 B » (lettre peu lisible) ; km lu 54 (54 ou 56 ; colonne mesurée ≈ 53,5) ; « 930 m. » (sans nom) imprimé au km 57 ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "877 m imprimés ; imprimé « Carrefour N.94-N.94 B » (lettre peu lisible) ; km lu 54 (54 ou 56 ; colonne mesurée ≈ 53,5) ; « 930 m. » (sans nom) imprimé au km 57 ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 94 et 94 B, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -38861,7 +38890,7 @@
        "label": "Carrefour N 202-N 541",
        "km": 77,
        "kind": "lieu-dit",
-       "note": "1720 m imprimés ; imprimé « Carrefour N.202-N.541 » (numéros peu lisibles) ; altitude peu lisible ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "1720 m imprimés ; imprimé « Carrefour N.202-N.541 » (numéros peu lisibles) ; altitude peu lisible ; non placé : aucun croisement trouvé entre les voisins placés le 28/12 (BD TOPO, numéros 202 et 541, et préfixes 9xx, 10xx ou N selon le cas) ; recherche par la seule géométrie, sans numéro, non faite (règle 21)",
        "confidence": "non-place"
       },
       {
@@ -39828,7 +39857,7 @@
        "label": "Carrefour D 24-D 70",
        "km": 9,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour D.24-D.70 » (numéros peu lisibles) ; non placé : carrefour d'une route de 1956, pas encore cherché au croisement des deux routes (BD TOPO, règle 21) : à reprendre",
+       "note": "imprimé « Carrefour D.24-D.70 » (numéros peu lisibles) ; non placé : le croisement D 24 × D 70 (BD TOPO, 28/12) est à 4,6 km à vol d'oiseau de Craponne pour 3 : au-delà de la marge de la règle 11",
        "confidence": "non-place"
       },
       {
@@ -39845,11 +39874,11 @@
        "label": "La Brévenne",
        "km": 22,
        "kind": "lieu-dit",
-       "note": "imprimé « LA BREVENNE »",
+       "note": "imprimé « LA BREVENNE » ; point relu le 28/12 (Nominatim) : hameau (place=hamlet) de Bessenay, et non la rivière",
        "lat": 45.77409,
        "lon": 4.56875,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "La Giraudière",
@@ -40160,13 +40189,13 @@
        "confidence": "ok"
       },
       {
-       "label": "Paris",
+       "label": "Paris (Parc des Princes)",
        "km": 331,
        "kind": "ville",
-       "note": "arrivée ; km de fin d'axe mesuré et non lu (dernier chiffre imprimé illisible, « 33? ») ; aucun km imprimé (graduation 331) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position)",
-       "lat": 48.8535,
-       "lon": 2.34839,
-       "how": "stage_towns",
+       "note": "arrivée ; km de fin d'axe mesuré et non lu (dernier chiffre imprimé illisible, « 33? ») ; aucun km imprimé (graduation 331) ; arrivée placée : lieu certain, km de fin d'axe mesuré et non lu (règle 4 sans objet pour la position) ; arrivée au Parc des Princes (Wikipédia, « Tour de France 1956 », consulté le 28/12/2026 ; point de 1965), au lieu de l'ancre au centre de Paris (règle 22)",
+       "lat": 48.84136,
+       "lon": 2.25307,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
@@ -40460,7 +40489,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ vraisemblablement fictif : Grand-Couronne (km 7) est à 11,6 km à vol d'oiseau de Rouen, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé."
+     "note": "Départ vraisemblablement fictif : Grand-Couronne (km 7) est à 11,6 km à vol d'oiseau de Rouen, placé à sa mairie ou à son centre ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Comparaison en voiture du 28/12 (OSRM, règle 20) : Routot → Fourmetot 15,1 km pour 9 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
     }
    }
   },
