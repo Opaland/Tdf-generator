@@ -391,11 +391,77 @@ function modeEnregistrer(full) {
   save.hidden = !charge;
   gen.classList.toggle('secondary', !!charge);
   remplacerTrace = null;
+  document.getElementById('extremites').hidden = !(charge && charge.trace);
   if (!charge || !charge.trace) return;
   // Une trace importée ne se retrouve pas : la remplacer se confirme.
   gen.textContent = 'Remplacer la trace par un tracé calculé ▶';
   gen.dataset.armed = '0';
   remplacerTrace = EF.confirmClick(gen, { confirmText: 'Confirmer : la trace importée sera perdue', confirmTitle: 'Cliquer à nouveau pour remplacer la trace', armedMs: 5000, onConfirm: generate });
+}
+
+/** Liste des points avec le départ ou l'arrivée accepté à sa place. */
+function poserExtremite(list, wp) {
+  const autres = list.filter((w) => w.kind !== wp.kind);
+  return wp.kind === 'start' ? [wp, ...autres] : [...autres, wp];
+}
+
+/** Communes de départ et d'arrivée d'une trace (#587) : rien ne part sans
+ * clic, et chaque proposition s'accepte à part. */
+async function proposerExtremites() {
+  const btn = document.getElementById('btn-extremites');
+  const msg = document.getElementById('extremites-msg');
+  const liste = document.getElementById('extremites-liste');
+  const id = editingId;
+  btn.disabled = true;
+  liste.textContent = '';
+  msg.textContent = 'Recherche des communes…';
+  try {
+    const r = await EF.api(`/api/stages/${id}/extremites`, { method: 'POST', timeoutMs: 60000 });
+    for (const [extremite, titre, kind] of [['depart', 'Départ', 'start'], ['arrivee', 'Arrivée', 'finish']]) {
+      const p = r[extremite];
+      const li = document.createElement('li');
+      li.className = 'fauxplat-item';
+      const texte = document.createElement('span');
+      const actuel = waypoints.find((w) => w.kind === kind && w.label);
+      texte.textContent = `${titre} : ${p.label || (p.masque ? 'dans une zone de confidentialité, rien n\'a été envoyé' : 'aucune commune trouvée')}` +
+        (p.label && actuel && actuel.label !== p.label ? ` (aujourd'hui : ${actuel.label})` : '');
+      li.appendChild(texte);
+      if (p.label && actuel?.label !== p.label) {
+        const ok = document.createElement('button');
+        ok.type = 'button';
+        ok.className = 'secondary u-ml2';
+        ok.textContent = actuel ? 'Remplacer' : 'Accepter';
+        ok.setAttribute('aria-label', `${ok.textContent} : ${titre.toLowerCase()} ${p.label}`);
+        ok.addEventListener('click', () => accepterExtremite(id, extremite, kind, p.label, ok, texte));
+        li.appendChild(ok);
+      }
+      liste.appendChild(li);
+    }
+    msg.textContent = '';
+  } catch (err) {
+    msg.textContent = 'Erreur : ' + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function accepterExtremite(id, extremite, kind, label, ok, texte) {
+  const msg = document.getElementById('extremites-msg');
+  ok.disabled = true;
+  try {
+    const r = await EF.api(`/api/stages/${id}/extremites`, { method: 'PUT', body: { extremite, label } });
+    // Les autres changements de points pas encore régénérés restent tels quels.
+    const intacts = JSON.stringify(waypoints) === charge.points;
+    waypoints = poserExtremite(waypoints, keepProvenance(r.waypoints.find((w) => w.kind === kind)));
+    if (intacts) charge.points = JSON.stringify(waypoints);
+    render();
+    ok.remove();
+    texte.textContent = `${extremite === 'depart' ? 'Départ' : 'Arrivée'} : ${label}, enregistré`;
+    msg.textContent = 'Enregistré. Le tracé et le nom de l\'étape n\'ont pas changé.';
+  } catch (err) {
+    ok.disabled = false;
+    msg.textContent = 'Erreur : ' + err.message;
+  }
 }
 
 /** Corps du PUT qui garde le tracé (#587) : tout sauf les points, qui
@@ -495,6 +561,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     render();
   });
   document.getElementById('btn-save').addEventListener('click', enregistrer);
+  document.getElementById('btn-extremites').addEventListener('click', proposerExtremites);
   document.getElementById('btn-generate').addEventListener('click', () => (remplacerTrace || generate)());
   if (window.EF_STATIC) {
     const btn = document.getElementById('btn-generate');
@@ -592,4 +659,4 @@ function normalizeLon(lon) {
   return ((((lon + 180) % 360) + 360) % 360) - 180;
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { challengeIndexForDate, normalizeLon, keepProvenance, clearProvenance, corpsSansRegenerer };
+if (typeof module !== 'undefined' && module.exports) module.exports = { challengeIndexForDate, normalizeLon, keepProvenance, clearProvenance, corpsSansRegenerer, poserExtremite };

@@ -161,6 +161,27 @@ async function parseFit(buffer) {
   return pointsFromFitRecords(data.records);
 }
 
+/** Commune d'un point d'une trace (géocodage inverse), ou null quand le
+ * géocodeur n'a que des coordonnées à rendre. */
+async function communeDe({ lat, lon }) {
+  const r = await reverseGeocode(lat, lon);
+  // Un label de repli « coordonnées brutes » (jamais une vraie ville)
+  // prend deux formes selon le chemin qui l'a produit : reverseGeocode()
+  // en mode réseau (`(lat, lon)`, provider 'aucun') ou
+  // simReverseGeocode() en mode hors-ligne (`Lieu (lat, lon)`, provider
+  // 'simulateur' — LE MÊME provider que pour un vrai lieu du gazetier
+  // trouvé, donc `provider` seul ne suffit pas à distinguer les deux).
+  // Trouvaille de relecture adverse (18/09/2026) : une première version
+  // de ce garde ne testait que `provider !== 'aucun'`, couvrant le
+  // repli réseau mais pas le repli hors-ligne (pourtant un chemin de
+  // production réel et documenté, README.md — pas qu'un artefact de
+  // test) — reproduit en direct (ETAPEFORGE_OFFLINE=1, point hors du
+  // corridor du gazetier simulé) : city_hint stockait littéralement
+  // "Lieu (0.000, 0.000)".
+  const isCoordinateLabel = /^(Lieu )?\(-?\d+\.\d+, -?\d+\.\d+\)$/.test(r.label || '');
+  return r.label && r.provider !== 'aucun' && !isCoordinateLabel ? r : null;
+}
+
 /**
  * Crée une étape depuis une trace et exécute le pipeline aval.
  * @param points [{lat, lon, ele?, time?, hr?}] bruts (≥ 2)
@@ -294,24 +315,8 @@ async function importTrackAsStage(points, meta = {}) {
     // ci-dessus, qui tolère déjà l'échec de reverseGeocodeFn par côte.
     let locationHints = { city: null, region: null, country: null };
     try {
-      const r = await reverseGeocode(full[0].lat, full[0].lon);
-      // Un label de repli « coordonnées brutes » (jamais une vraie ville)
-      // prend deux formes selon le chemin qui l'a produit : reverseGeocode()
-      // en mode réseau (`(lat, lon)`, provider 'aucun') ou
-      // simReverseGeocode() en mode hors-ligne (`Lieu (lat, lon)`, provider
-      // 'simulateur' — LE MÊME provider que pour un vrai lieu du gazetier
-      // trouvé, donc `provider` seul ne suffit pas à distinguer les deux).
-      // Trouvaille de relecture adverse (18/09/2026) : une première version
-      // de ce garde ne testait que `provider !== 'aucun'`, couvrant le
-      // repli réseau mais pas le repli hors-ligne (pourtant un chemin de
-      // production réel et documenté, README.md — pas qu'un artefact de
-      // test) — reproduit en direct (ETAPEFORGE_OFFLINE=1, point hors du
-      // corridor du gazetier simulé) : city_hint stockait littéralement
-      // "Lieu (0.000, 0.000)".
-      const isCoordinateLabel = /^(Lieu )?\(-?\d+\.\d+, -?\d+\.\d+\)$/.test(r.label || '');
-      if (r.provider !== 'aucun' && !isCoordinateLabel) {
-        locationHints = { city: r.label || null, region: r.department || null, country: r.country || null };
-      }
+      const r = await communeDe(full[0]);
+      if (r) locationHints = { city: r.label, region: r.department || null, country: r.country || null };
     } catch {
       // dégradation silencieuse : les tuiles/compteurs d'exploration
       // ignoreront simplement cette trace, jamais de fausse localisation.
@@ -365,4 +370,4 @@ async function importTrackAsStage(points, meta = {}) {
   }
 }
 
-module.exports = { parseGpx, pointsFromFitRecords, parseFit, importTrackAsStage };
+module.exports = { communeDe, parseGpx, pointsFromFitRecords, parseFit, importTrackAsStage };

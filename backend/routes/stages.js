@@ -13,6 +13,9 @@ const { isOffline } = require('../../pipeline/http');
 const { itineraireDe } = require('./recits');
 const { ligneAffichee, etapeAffichee } = require('../../pipeline/affichage');
 const { communesAlong } = require('../../pipeline/communes');
+const { communeDe } = require('../../pipeline/importTrack');
+const { inZone, parseZones, PRIVACY_ZONES_KEY } = require('../../pipeline/privacy');
+const { getSetting } = require('../settings');
 
 /** Waypoints reçus par POST/PUT /api/stages → lignes validées (règle 8).
  * Tous les champs que l'import d'une édition écrit (pipeline/importer.js)
@@ -218,6 +221,54 @@ module.exports = function register(app) {
     if (k) full.itineraire = { year: k.year, key: k.key };
     res.json(full);
   });
+
+  // Communes de départ et d'arrivée d'une trace importée (#587). Proposées sur
+  // demande seulement (le départ est souvent le domicile), écrites une par une
+  // après acceptation, sans toucher au tracé ni au nom.
+  const EXTREMITES = { depart: 'start', arrivee: 'finish' };
+  const traceAExtremites = (db, id) => {
+    if (!db.prepare('SELECT 1 FROM stages WHERE id = ?').get(id)) throw httpError(404, 'Étape introuvable');
+    if (running.has(id)) throw httpError(409, 'Génération en cours : réessayez une fois l\'étape générée');
+    const trace = db.prepare("SELECT 1 FROM tracks WHERE stage_id = ? AND router = 'trace'").get(id);
+    const bout = (sens) => db.prepare(`SELECT lat, lon FROM elevation_samples WHERE stage_id = ? ORDER BY idx ${sens} LIMIT 1`).get(id);
+    const depart = trace && bout('ASC');
+    if (!depart) throw httpError(409, 'Étape sans trace importée');
+    return { depart, arrivee: bout('DESC') };
+  };
+
+  app.post('/api/stages/:id/extremites', wrap(async (req, res) => {
+    const points = traceAExtremites(getDb(), stageId(req.params.id));
+    const zones = parseZones(getSetting(PRIVACY_ZONES_KEY));
+    const out = {};
+    for (const [nom, p] of Object.entries(points)) {
+      // Zone de confidentialité (ou réglage illisible) : les coordonnées ne
+      // partent pas vers le géocodeur.
+      if (zones === null || inZone(p, zones)) { out[nom] = { masque: true }; continue; }
+      const r = await communeDe(p).catch(() => null);
+      out[nom] = r ? { label: r.label } : {};
+    }
+    res.json(out);
+  }));
+
+  app.put('/api/stages/:id/extremites', wrap(async (req, res) => {
+    const db = getDb();
+    const id = stageId(req.params.id);
+    const points = traceAExtremites(db, id);
+    const { extremite, label } = req.body || {};
+    if (!Object.hasOwn(EXTREMITES, extremite)) throw httpError(400, 'extremite : depart ou arrivee attendu');
+    const kind = EXTREMITES[extremite];
+    const point = {
+      label: requireString(label, 'label', MAX.label), kind, ...points[extremite],
+      altitude_hint_m: null, bonus_sec: null, source: 'éditeur', country_hint: null, region_hint: null,
+    };
+    db.transaction(() => {
+      const autres = db.prepare('SELECT * FROM waypoints WHERE stage_id = ? AND kind <> ? ORDER BY idx').all(id, kind);
+      db.prepare('DELETE FROM waypoints WHERE stage_id = ?').run(id);
+      insertWaypoints(db, id, kind === 'start' ? [point, ...autres] : [...autres, point]);
+      db.prepare("UPDATE stages SET updated_at = datetime('now') WHERE id = ?").run(id);
+    })();
+    res.json({ waypoints: db.prepare('SELECT * FROM waypoints WHERE stage_id = ? ORDER BY idx').all(id) });
+  }));
 
   // Communes traversées, à la demande (Epic 12, option B) : ~1 requête
   // geo.api.gouv.fr par km de tracé, donc jamais pendant la génération.
