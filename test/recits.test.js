@@ -590,3 +590,13 @@ test('récit écrit avant le vainqueur : affiché, réécrit s\'il est visé, pa
     fs.rmSync(file, { force: true });
   }
 });
+
+test('#688 une équipe n’est pas un vainqueur, et l’apostrophe courbe reste le même nom', () => {
+  for (const [an, n] of [[2003, '4'], [2004, '4']]) {
+    assert.strictEqual(recits.stageFacts(an, n).vainqueur, undefined);
+  }
+  const f = recits.stageFacts(2004, '5');
+  const { verifier } = recits.narrativeRequest(f);
+  const texte = `${f.vainqueur.replace("'", '’')} gagne.`;
+  assert.ok(!verifier(texte).ecarts.some((e) => e.startsWith('vainqueur non cité')));
+});

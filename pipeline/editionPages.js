@@ -156,7 +156,7 @@ function vainqueurEtape(cellule, dechu = null) {
     if (coureurs.map((c) => `${c.nom} (${c.pays})`).join(' ') !== v.replace(/\s+/g, ' ')) return null;
     // « Team Jumbo–Visma (NED) » (2019/2) : une équipe suivie de son pays,
     // pas un coureur — nom en « Team … » ou à tiret demi-cadratin.
-    if (coureurs.length === 1 && /^Team\s|–/.test(coureurs[0].nom)) return { equipe: coureurs[0].nom };
+    if (coureurs.length === 1 && /^(Team\s|U\.S\. Postal)|–/.test(coureurs[0].nom)) return { equipe: coureurs[0].nom };
     return dechu && coureurs.some((c) => fold(c.nom) === fold(dechu)) ? { coureurs, retiree: true } : { coureurs };
   }
   return /[()]/.test(v) ? null : { equipe: v };

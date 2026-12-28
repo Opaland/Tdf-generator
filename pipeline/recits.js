@@ -334,7 +334,7 @@ function narrativeRequest(facts, { model = DEFAULT_MODEL, effort = 'medium' } = 
       const v = verifyNarrative(text, facts);
       const ecarts = [...v.nombres, ...v.noms];
       // Un récit qui tairait le vainqueur serait stocké comme le citant.
-      if (facts.vainqueur && !fold(text).includes(fold(facts.vainqueur))) ecarts.push(`vainqueur non cité : ${facts.vainqueur}`);
+      if (facts.vainqueur && !fold(text).replace(/’/g, "'").includes(fold(facts.vainqueur).replace(/’/g, "'"))) ecarts.push(`vainqueur non cité : ${facts.vainqueur}`);
       return { ok: !ecarts.length, ecarts };
     },
     relance: (ecarts) => `Ce texte ne respecte pas les faits (éléments absents des faits, ou vainqueur non cité) : ${ecarts.join(', ')}. Réécris le récit entier en corrigeant ces écarts et en respectant toutes les règles.`,
