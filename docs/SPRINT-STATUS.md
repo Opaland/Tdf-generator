@@ -7120,3 +7120,5 @@ relecture adverse avant fusion pour tout code.
   `docs/ETUDE-CONCURRENTIELLE.md`, `docs/BRIEF.md`.
 - [x] #345 (S) — CA : rando, ski et reconstitutions hors Tour, mêmes règles de
   preuve ; idées proposées, rien d'implémenté.
+- [x] #347 (S) — CA : proposition à jour (site public, concurrents vérifiés),
+  décisions nommées, rien de publié ni changé sur le site. `docs/MARKETING.md`.
