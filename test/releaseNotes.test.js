@@ -162,7 +162,7 @@ test('releaseNotesHtml : moteur avant application, catégories dans l\'ordre, ru
 test('release-notes.json : seulement les parties et catégories connues, rien d\'ignoré à l\'affichage', () => {
   for (const n of require('../frontend/release-notes.json')) {
     const { version, moteur, application, ...reste } = n;
-    for (const cle of Object.keys(reste)) assert.ok(['date', 'title'].includes(cle), `${version} : clé ${cle}`);
+    for (const cle of Object.keys(reste)) assert.ok(['date', 'title', 'resume'].includes(cle), `${version} : clé ${cle}`);
     for (const partie of [moteur, application]) {
       for (const [cle, items] of Object.entries(partie || {})) {
         assert.ok(EF.RELEASE_CATEGORIES.some(([k]) => k === cle), `${version} : catégorie ${cle}`);

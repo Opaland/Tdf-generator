@@ -322,6 +322,20 @@ faire est sorti en issue propre avant d'être pris. Pour cette routine, le
 quota prime sur « enchaîner tant qu'il reste une story » : quota atteint est un
 vrai arrêt.
 
+**Release avec la quotidienne (décision de Cédric du 28/12/2026).** À la fin
+de chaque passage quotidien qui a livré quelque chose :
+1. Numéro : `X.0.0` majeur, `x.X.0` mineur ou petite majeure, `x.x.X`
+   correctifs ; choisi d'après les tâches livrées. `package.json`,
+   `package-lock.json` et une entrée de `frontend/release-notes.json` (moteur
+   et application, plus `resume` : 3 points choisis par l'agent).
+2. Documentation à jour (README, SPRINT-STATUS, docs devenues fausses).
+3. Issues à jour : description et état (fermer ce qui est livré, dire ce qui
+   reste).
+4. Ménage : worktrees propres supprimés ; branches supprimées seulement quand
+   leur PR est fusionnée. Toute autre branche est listée à Cédric.
+5. CI de `main` verte, puis tag `vX.Y.Z` sur ce commit. La version s'affiche
+   en pied de page ; au clic, ses 3 points.
+
 **Fusion par l'agent (décision du 22/10/2026, issue #481, reprise
 d'ISTQBFinder).** Une PR se fusionne en squash, sans attendre l'utilisateur,
 quand toutes ces conditions tiennent :

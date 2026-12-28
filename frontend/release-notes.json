@@ -1,5 +1,34 @@
 [
   {
+    "version": "2.0.0",
+    "date": "2026-12-28",
+    "title": "Le Tour village par village, sur les routes d'aujourd'hui",
+    "resume": [
+      "Un site public sur l'histoire du Tour : éditions, cols, communes et « Passé chez moi ? ».",
+      "Les étapes transcrites sont tracées sur les routes d'aujourd'hui, avec relief, dénivelé, GPX et carnet de route.",
+      "L'écart au profil est affiché par étape ; prologues, étapes manquantes et tronçons incertains sont dits."
+    ],
+    "moteur": {
+      "features": [
+        "Tracé routé des étapes transcrites (BRouter), avec relief et dénivelé.",
+        "Communes traversées par les tracés."
+      ],
+      "bugs": [
+        "Un seul écart par étape, celui du tracé affiché ; un départ incohérent est dit incertain."
+      ]
+    },
+    "application": {
+      "features": [
+        "Site public : page par édition, pages des cols et des lieux, « Passé chez moi ? ».",
+        "Carnet de route et GPX des étapes tracées.",
+        "Numéro de version en pied de page, avec son mini changelog."
+      ],
+      "bugs": [
+        "« Prologue » à la place de « Étape 0 » ; plus de « Chargement… » sans JavaScript."
+      ]
+    }
+  },
+  {
     "version": "1.1.0",
     "date": "2026-09-18",
     "title": "Bilan personnel et installation sur mobile",

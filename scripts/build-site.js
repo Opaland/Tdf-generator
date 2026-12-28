@@ -207,6 +207,7 @@ function main() {
   writeJson('data/status.json', {
     offline: simulated,
     static: true,
+    version: require('../package.json').version,
     counts: {},
     attributions: ATTRIBUTIONS,
   });
