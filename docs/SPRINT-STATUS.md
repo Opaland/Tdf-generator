@@ -294,8 +294,9 @@ réel (Partie A), pas par subdiviser artificiellement ces stories.
 - [x] 28.4 1919/11 curée : 329,3 km (+1,3 %), 3 cols au bon point, 0 aller-retour — PR #377 (empilée sur #375)
 - [ ] 28.5 **blocked** — Curer 2020/2 : aucune source détaillée trouvée le 17/10/2026 (pas de GPX cyclingstage pour 2020, dossier de presse LCL et Wikipédia limités aux 3 cols, pas de roadbook dimensionsvelo) ; reconstituer les liaisons entre vallées ne serait que de l'inférence géographique sur 186 km de montagne — critère « roadbook sourcé » non atteignable
 - [x] 28.6 Issue #280 : pickFeature préfère le nom exact parmi les reliefs — PR #378 ; différentiel réel sur 95 occurrences : 92 identiques, Aravis 1911/5 corrigé, Ballon d'Alsace figé pour ne pas régresser
-- [ ] 28.7 **en cours** — Issue #188 : Tour 2002 — 14 et 16 curées (PR #380) ; 2002/13 (+6,6 %) et 2002/19 (-16,8 %, cause notée) corrigés le 30/10 (39.5) ; reste 2002/20 (-48 % : `laps` disponible, mais nombre de tours de 2002 introuvable dans les sources consultées)
+- [ ] 28.7 **en cours** — Issue #188 : Tour 2002 — 14 et 16 curées (PR #380) ; 2002/13 (+6,6 %) et 2002/19 (-16,8 %, cause notée) corrigés le 30/10 (39.5) ; 2002/20 : 10 tours sourcés et développés par `laps` (28/12/2026) ; reste à remesurer sa distance par une génération réelle
   - 21/10/2026 : ledicodutour.com, inaccessible depuis l'environnement cloud, répond depuis le poste local ; les profils 2002-13a, 2002-19a et 2002-20a ont été relus agrandis. Les vias de 2002/13 et 2002/19 dans `historic_routes.json` en sont déjà tirés, et leurs écarts restants ont une cause notée (aller-retour réel vers la Badourade, Charnay-lès-Mâcon au km 41,5 à 2,3 km de Mâcon). Le profil 2002/20 n'imprime pas les passages sur la ligne : après « Hauts des Champs » (km 80), il n'y a plus que l'arrivée. Compter les bosses du profil serait une inférence. Les sources consultées divergent aussi sur la longueur du tour : cyclingnews (compte rendu de l'étape) écrit « just over a lap (8 km) to go », alors que la source citée pour 1992 donne 6,5 km. `laps` reste donc non renseigné pour 2002/20 : il faut une source primaire sur le nombre de tours.
+  - 28/12/2026 : RTE et l'Irish Times (comptes rendus de l'époque) donnent « 10 laps of the Champs Elysees ». `laps: 10` renseigné sur 2002/20, mêmes points de circuit que 1992/21. Distance non remesurée (aucun routage lancé) : la story reste ouverte.
 
 ## Epic 29 — Inventaire matériel (issue #228, phase 7) — PR #394
 
@@ -6457,7 +6458,7 @@ différés.
 
 **Reste ouvert, et pourquoi** :
 - 12.3 : vérification contre le vrai geo.api.gouv.fr (réseau du bac à sable) ;
-- 10.6 (2022-femmes/1) et 2002/20 : nombre de tours non sourcé ou contradictoire ;
+- 10.6 (2022-femmes/1) : nombre de tours non sourcé ou contradictoire (2002/20 sourcé le 28/12/2026) ;
 - 2002/13 (+9,8 %) et 2002/19 (-6,6 %) : pas de source kilométrée accessible ;
 - 28.5 (2020/2), 15.1 (La Flamme Rouge), 1.3 (branches mortes) : bloqués
   par des accès externes ;
