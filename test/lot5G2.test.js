@@ -22,3 +22,64 @@ test('#1044 : la note d’une année absente nomme l’édition montrée, avant 
   const html = lire('frontend/edition.html');
   assert.ok(html.indexOf('id="annee-absente"') < html.indexOf('id="edition-titre"'));
 });
+
+/** Double minimal d'un document : ne retient que les écouteurs posés. */
+function fauxDocument() {
+  const ecouteurs = {};
+  return {
+    ecouteurs,
+    addEventListener: (type, f) => { (ecouteurs[type] = ecouteurs[type] || []).push(f); },
+    envoyer(type, ev) { for (const f of ecouteurs[type] || []) f(ev); },
+    querySelector: () => null,
+    createElement: () => ({ setAttribute() {}, remove() {}, innerHTML: '' }),
+  };
+}
+
+function fauxBouton() {
+  const attrs = {};
+  const clics = [];
+  return {
+    attrs,
+    focus: () => { attrs.focus = true; },
+    setAttribute: (k, v) => { attrs[k] = v; },
+    addEventListener: (t, f) => clics.push(f),
+    clic: () => Promise.all(clics.map((f) => f())),
+  };
+}
+
+test('#1049 : Échap ferme le menu ☰ et rend le focus au bouton', () => {
+  const doc = fauxDocument();
+  const classes = new Set(['nav-open']);
+  const header = { classList: { contains: (c) => classes.has(c), remove: (c) => classes.delete(c) } };
+  const toggle = fauxBouton();
+  EF.echapMenu(doc, header, toggle);
+  doc.envoyer('keydown', { key: 'a' });
+  assert.ok(classes.has('nav-open'));
+  doc.envoyer('keydown', { key: 'Escape' });
+  assert.ok(!classes.has('nav-open'));
+  assert.strictEqual(toggle.attrs['aria-expanded'], 'false');
+  assert.strictEqual(toggle.attrs.focus, true);
+  // Menu déjà fermé : le focus n'est pas volé.
+  delete toggle.attrs.focus;
+  doc.envoyer('keydown', { key: 'Escape' });
+  assert.strictEqual(toggle.attrs.focus, undefined);
+});
+
+test('#1049 : Échap ferme la bulle de version', async () => {
+  const doc = fauxDocument();
+  global.document = doc;
+  const fetchReel = global.fetch;
+  global.fetch = async (url, o) => (url === 'release-notes.json' ? { json: async () => [] } : fetchReel(url, o));
+  try {
+    const bouton = fauxBouton();
+    EF.brancherVersion({ querySelector: () => bouton, appendChild() {}, ownerDocument: doc }, '2.0.0');
+    await bouton.clic();
+    assert.strictEqual(bouton.attrs['aria-expanded'], 'true');
+    doc.envoyer('keydown', { key: 'Escape' });
+    assert.strictEqual(bouton.attrs['aria-expanded'], 'false');
+    assert.strictEqual(bouton.attrs.focus, true);
+  } finally {
+    global.fetch = fetchReel;
+    delete global.document;
+  }
+});

@@ -105,8 +105,14 @@ const EF = {
     const b = footer.querySelector('.version-btn');
     if (!b) return;
     let box = null;
+    const fermer = () => { box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); };
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !box) return;
+      fermer();
+      b.focus();
+    });
     b.addEventListener('click', async () => {
-      if (box) { box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); return; }
+      if (box) { fermer(); return; }
       box = document.createElement('div');
       box.className = 'version-notes';
       box.setAttribute('role', 'status');
@@ -792,6 +798,17 @@ const EF = {
     }
   },
 
+  /** Échap referme le menu ☰ ouvert et rend le focus à son bouton (issue
+   * #1049). Une boîte de dialogue ouverte garde la touche pour elle. */
+  echapMenu(doc, header, toggle) {
+    doc.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !header.classList.contains('nav-open') || doc.querySelector('dialog[open]')) return;
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    });
+  },
+
   async initChrome(active) {
     EF.registerServiceWorker();
     EF.poserAides();
@@ -835,6 +852,7 @@ const EF = {
       const open = header.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', String(open));
     });
+    EF.echapMenu(document, header, toggle);
     EF.fitNav(header);
     let pending = false;
     let largeur = window.innerWidth;
