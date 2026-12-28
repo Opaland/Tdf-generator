@@ -7066,6 +7066,10 @@ n'exécute pas ces scripts.
 - [x] 51.3 Le tracé dit où il s'arrête avant un circuit (issue #1017, HIGH).
   Critères : légende et carnet ; test sur 2014/3.
 - [ ] 51.4 Retours moyens et mineurs (issue #1018), par lots.
+- [x] 51.5 Relief d'une reconstitution hors tolérance (issue #182, point 3, part
+  faisable) : entre 5 et 20 % d'écart, la fiche dit que côtes et dénivelé sont
+  ceux du tracé. CA : test/lot5G13.test.js. Le tracé lui-même reste inchangé
+  (profil de routage par étape, #243, à trancher).
 
 51.1 à 51.3 livrées ensemble. Un seul écart publié par étape (page, pages à
 lire, index, données, MCP) : celui du tracé, sans le tronçon qui part du km 0

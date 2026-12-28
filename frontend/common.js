@@ -523,6 +523,14 @@ const EF = {
       `de la distance officielle (plus de ${EF.ECART_FORT_PCT} %) : le profil, les côtes et le dénivelé de cette page ` +
       'ne peuvent pas être tenus pour ceux de l\'étape courue.</div>';
   },
+  /** Hors tolérance (5 %) sans être « peu fiable » : le relief est celui du
+   * tracé reconstitué, pas forcément celui de la course (issue #182). */
+  reliefTraceHtml(st) {
+    const d = st ? EF.distanceDelta(st.official_distance_km, st.generated_distance_km) : null;
+    if (d == null || EF.sansParcours(st) || EF.ecartFort(st) || Math.abs(d) <= 5) return '';
+    return `<div class="note" id="st-relief-trace" role="note">Côtes et dénivelé : ceux du tracé reconstitué, qui s'écarte de ${EF.formatDelta(d)} ` +
+      'de la distance officielle — pas forcément ceux de l\'étape courue.</div>';
+  },
   // "+X.X %" / "-X.X %" — même gabarit d'affichage répété à chaque site
   // qui utilise distanceDelta().
   formatDelta(delta) {
