@@ -360,6 +360,13 @@ quand toutes ces conditions tiennent :
    vert, pour qu'un push arrivé entre-temps ne soit pas fusionné à
    l'aveugle.
 
+**PR Dependabot (décision de Cédric du 28/12/2026).** Chaque passage de
+routine (quotidienne ou maintenance) fusionne sans demander toute PR
+Dependabot ouverte, aux quatre conditions ci-dessus, une à la fois : après
+chaque fusion, la suivante reprend `main` à jour. Elles ne comptent ni dans
+le quota ni dans la règle « une PR par routine ». Une PR dont la CI est rouge
+reste ouverte et devient une issue.
+
 Après la fusion : vérifier la CI de `main` (règle 12), puis repartir de
 `main` à jour (règle 7).
 
