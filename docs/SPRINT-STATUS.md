@@ -7127,3 +7127,22 @@ relecture adverse avant fusion pour tout code.
 - [ ] Workflow « Tag et version » (demande de Cédric du 28/12). CA : après une
   CI verte sur main, tag vX.Y.Z et version GitHub créés une seule fois, avec
   les 3 points ; version 2.1.0.
+
+## Epic 52 — Agentique, PWA et mise à jour (demande de Cédric du 28/12/2026)
+
+Audit : `docs/AUDIT_AGENTIQUE_PWA_28_12.md`.
+
+- [ ] 52.1 « Interroger le Tour » (M). CA : boucle d'outils bornée dans la
+  passerelle (tours, budget, erreurs d'outil rendues au modèle) ; réponse
+  refusée si aucun outil n'a été lu ou si un nombre n'en vient pas ;
+  commande et route locale sous Garde ; tests avec le double, puis un appel
+  réel par workflow manuel.
+- [ ] 52.2 PWA (S). CA : service worker enregistré sur le site publié ; page
+  « hors ligne » quand le réseau manque, aucune donnée servie du cache ;
+  `id` au manifeste ; bouton d'installation, indication sur iPhone ; vérifié
+  dans Chromium.
+- [ ] 52.3 Nouvelle version signalée (S). CA : `version.json` change quand le
+  contenu publié change ; bandeau avec « Recharger » et « Plus tard », jamais
+  de rechargement automatique ; vérifié dans Chromium.
+- [ ] 52.4 Skill `release` (XS). CA : la procédure de la règle 15 en un skill,
+  intégrations Gemini regénérées.
