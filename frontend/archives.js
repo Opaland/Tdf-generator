@@ -194,7 +194,7 @@ function renderExplorerGrid(editions) {
     btn.addEventListener('click', async () => {
       const edition = known.find((e) => String(e.id) === btn.dataset.explorerId);
       if (!edition) return;
-      // Le filtre « entièrement sourcé » peut avoir retiré le <details> de
+      // Le filtre « au moins un point sourcé par étape » peut avoir retiré le <details> de
       // cette édition du DOM alors que sa tuile reste affichée (la grille
       // liste toutes les éditions importées, indépendamment du filtre) —
       // trouvaille de relecture adverse : le clic ne faisait alors
@@ -281,7 +281,7 @@ async function runLoadEditions() {
     det.open = openStates[e.id] !== undefined ? openStates[e.id] : String(e.year) === '1903';
     const full = fulls[i].value;
     const sourceBadge = fullySourced
-      ? '<span class="badge sourced-badge">points de passage tous sourcés</span>'
+      ? '<span class="badge sourced-badge">au moins un point sourcé par étape</span>'
       : `<span class="badge partial-badge">reconstruction partielle (${e.curated_stage_count || 0}/${e.stage_count} étapes sourcées)</span>`;
     const loin = Number(e.far_stage_count) || 0;
     const loinBadge = loin

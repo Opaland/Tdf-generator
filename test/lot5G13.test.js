@@ -35,7 +35,7 @@ test('#1018 : le prologue n\'est jamais « étape 0 » sur la page d\'une éditi
 });
 
 test('#1018 : la pastille des archives dit ce qui est sourcé, les points de passage', () => {
-  for (const f of ['archives.js', 'archives.html']) assert.doesNotMatch(lire(f), /entièrement sourcées?</);
-  assert.match(lire('archives.js'), /points de passage tous sourcés/);
-  assert.match(lire('archives.html'), /points de passage tous sourcés/);
+  for (const f of ['archives.js', 'archives.html']) assert.doesNotMatch(lire(f), /entièrement sourcée?|tous sourcés/i);
+  assert.match(lire('archives.js'), /au moins un point sourcé par étape/);
+  assert.match(lire('archives.html'), /au moins un point sourcé par étape/);
 });
