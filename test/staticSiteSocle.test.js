@@ -390,3 +390,26 @@ test('aucun lien interne mort dans le site construit', () => {
   assert.ok(liens > 130000, `${liens} liens vus`);
   assert.deepStrictEqual(morts.slice(0, 10), [], `${morts.length} liens morts`);
 });
+
+// Story 41.3e : la page d'accueil et les fichiers qu'elle charge avant tout
+// geste. Les images chargées à la demande (captures repliées) et les données
+// lues ensuite par les scripts n'en font pas partie.
+// Mesuré le 28/12/2026 sur ce jeu d'essai : 144 073 octets non compressés.
+// Marge d'environ 10 %. Ne la relever qu'en connaissance de cause.
+const BUDGET_PREMIER_ECRAN = 158_000;
+
+test('le premier écran du site tient dans son budget de taille', () => {
+  const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  const fichiers = new Set(['index.html']);
+  for (const [balise] of html.matchAll(/<(?:script|link|img)\b[^>]*>/g)) {
+    if (/loading="lazy"|rel="canonical"/.test(balise)) continue;
+    const ref = balise.match(/\s(?:src|href)="([^"]+)"/);
+    if (ref && !/^[a-z]+:/i.test(ref[1])) fichiers.add(ref[1].replace(/^\.\//, ''));
+  }
+  // La lecture n'est pas vide : sans ces fichiers, le budget ne mesurerait rien.
+  for (const f of ['style.css', 'common.js', 'static.js', 'hub.js']) assert.ok(fichiers.has(f), `${f} non compté`);
+  const poids = [...fichiers].map((f) => [f, fs.statSync(path.join(DIST, f)).size]);
+  const total = poids.reduce((s, [, n]) => s + n, 0);
+  assert.ok(total <= BUDGET_PREMIER_ECRAN,
+    `premier écran : ${total} octets pour un budget de ${BUDGET_PREMIER_ECRAN} (${poids.map(([f, n]) => `${f} ${n}`).join(', ')})`);
+});
