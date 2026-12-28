@@ -5307,6 +5307,9 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     la branche de code, au vert, se pousse puis passe à `recits.yml`.
     Reste après l'essai : réécrire les autres récits (coût à décider).
 
+    Essai du 28/12 (autorisé par Cédric, plafond 1 $, lancement 52393140652) :
+    1979, 11 récits écrits et relus, 1979/5 écarté par le vérificateur,
+    0,46 $ dépensés. Le reste des récits n'est pas réécrit.
   - [x] 41.11s GPX d'une étape téléchargeable sur le site public (issue
     #684). Critères : `build-site` écrit `data/etape-<id>.gpx` pour chaque
     étape publiée, depuis le même export masqué que sa fiche (zones de
