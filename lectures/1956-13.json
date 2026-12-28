@@ -1,0 +1,475 @@
+{
+ "year": "1956",
+ "stage": "13",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2607,
+ "lectures": [
+  {
+   "total_km": 175,
+   "points": [
+    {
+     "label": "Luchon",
+     "km": null,
+     "alt": 625,
+     "kind": "ville"
+    },
+    {
+     "label": "Antignac",
+     "km": 3,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-de-Cazaux",
+     "km": 8,
+     "alt": 576,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Cierp",
+     "km": 14,
+     "alt": 465,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-de-Chaum",
+     "km": 17,
+     "alt": 480,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col des Ares",
+     "km": 28,
+     "alt": 596,
+     "kind": "col"
+    },
+    {
+     "label": "Cazaunous",
+     "km": 33,
+     "alt": 486,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Buret",
+     "km": null,
+     "alt": 600,
+     "kind": "col"
+    },
+    {
+     "label": "541 m.",
+     "km": 39,
+     "alt": 541,
+     "kind": "autre"
+    },
+    {
+     "label": "Col du Portet-d'Aspet",
+     "km": null,
+     "alt": 1069,
+     "kind": "col"
+    },
+    {
+     "label": "Saint-Lary",
+     "km": 55,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Orgibet",
+     "km": 59,
+     "alt": 427,
+     "kind": "ville"
+    },
+    {
+     "label": "Argein",
+     "km": 64,
+     "alt": 550,
+     "kind": "ville"
+    },
+    {
+     "label": "Carrefour N.618-D.4",
+     "km": 67,
+     "alt": 504,
+     "kind": "autre"
+    },
+    {
+     "label": "Engomer",
+     "km": null,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "Moulis",
+     "km": 74,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Girons",
+     "km": null,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Lizier",
+     "km": 81,
+     "alt": 390,
+     "kind": "ville"
+    },
+    {
+     "label": "520 m.",
+     "km": 88,
+     "alt": 520,
+     "kind": "autre"
+    },
+    {
+     "label": "Fabas",
+     "km": null,
+     "alt": 389,
+     "kind": "ville"
+    },
+    {
+     "label": "320 m.",
+     "km": null,
+     "alt": 320,
+     "kind": "autre"
+    },
+    {
+     "label": "Saint-Cristaud",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Montesquieu-Volvestre",
+     "km": null,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "Latrape",
+     "km": null,
+     "alt": 270,
+     "kind": "ville"
+    },
+    {
+     "label": "225 m.",
+     "km": null,
+     "alt": 225,
+     "kind": "autre"
+    },
+    {
+     "label": "Lézat-sur-Lèze",
+     "km": 137,
+     "alt": 218,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Sulpice-sur-Lèze",
+     "km": 143,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "Vignoles",
+     "km": 149,
+     "alt": 208,
+     "kind": "ville"
+    },
+    {
+     "label": "Auge",
+     "km": 154,
+     "alt": 179,
+     "kind": "ville"
+    },
+    {
+     "label": "Pinsaguel",
+     "km": 165,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "Toulouse",
+     "km": 175,
+     "alt": 146,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Luchon : aucun km en italique sous le nom, seul le 0 de l'échelle est présent, donc km laissé à null.",
+    "Col de Buret / 541 m. : le km imprimé 39 est placé entre les deux libellés. Je l'ai attribué au point 541 m. et laissé le Col de Buret à null.",
+    "Saint-Girons / Saint-Lizier : un seul km imprimé (81) pour deux libellés très rapprochés. Je l'ai attribué à Saint-Lizier et laissé Saint-Girons à null.",
+    "Col des Ares : l'altitude lue est 596 m, mais les chiffres sont flous (l'altitude réelle connue est 797 m).",
+    "Argein, Cazaunous, Saint-Girons, Saint-Lizier, Fabas : les altitudes sont peu nettes et la lecture reste incertaine.",
+    "Auge : le nom imprimé est partiellement illisible.",
+    "Vignoles : l'orthographe exacte est incertaine (Vignoles ou Vignolles).",
+    "Saint-Lary : aucune altitude lisible sous le nom."
+   ]
+  },
+  {
+   "total_km": 175,
+   "points": [
+    {
+     "label": "LUCHON",
+     "km": null,
+     "alt": 623,
+     "kind": "ville"
+    },
+    {
+     "label": "ANTIGNAC",
+     "km": 3,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-CAZAUX",
+     "km": 8,
+     "alt": 576,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CIERP",
+     "km": 14,
+     "alt": 465,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-CHAUM",
+     "km": 17,
+     "alt": 480,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DES ARES",
+     "km": 28,
+     "alt": 796,
+     "kind": "col"
+    },
+    {
+     "label": "CAZAUNOUS",
+     "km": 33,
+     "alt": 486,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE BURET",
+     "km": 39,
+     "alt": 600,
+     "kind": "col"
+    },
+    {
+     "label": "COL DU PORTET-D'ASPET",
+     "km": null,
+     "alt": 1069,
+     "kind": "col"
+    },
+    {
+     "label": "SAINT-LARY",
+     "km": 55,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ORGIBET",
+     "km": 59,
+     "alt": 627,
+     "kind": "ville"
+    },
+    {
+     "label": "ARGEIN",
+     "km": 64,
+     "alt": 550,
+     "kind": "ville"
+    },
+    {
+     "label": "CARREFOUR N. 618-D. 4",
+     "km": 67,
+     "alt": 506,
+     "kind": "autre"
+    },
+    {
+     "label": "ENGOMER",
+     "km": null,
+     "alt": 480,
+     "kind": "ville"
+    },
+    {
+     "label": "MOULIS",
+     "km": 74,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-GIRONS",
+     "km": null,
+     "alt": 391,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-LIZIER",
+     "km": 81,
+     "alt": 390,
+     "kind": "ville"
+    },
+    {
+     "label": "FABAS",
+     "km": null,
+     "alt": 389,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-CRISTAUD",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTESQUIEU-VOLVESTRE",
+     "km": null,
+     "alt": 231,
+     "kind": "ville"
+    },
+    {
+     "label": "LATRAPE",
+     "km": null,
+     "alt": 277,
+     "kind": "côte"
+    },
+    {
+     "label": "LÉZAT-SUR-LÈZE",
+     "km": 137,
+     "alt": 218,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-SULPICE-SUR-LÈZE",
+     "km": 143,
+     "alt": 198,
+     "kind": "ville"
+    },
+    {
+     "label": "VIGNOLLES",
+     "km": 149,
+     "alt": 208,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AUGE",
+     "km": 154,
+     "alt": 179,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PINSAGUEL",
+     "km": 165,
+     "alt": 150,
+     "kind": "ville"
+    },
+    {
+     "label": "TOULOUSE",
+     "km": 175,
+     "alt": 146,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LUCHON : aucun km dans la rangée en italique. Le seul « 0 » visible appartient à l'échelle, donc km laissé à null. L'altitude 623 m imprimée au départ est rattachée à Luchon.",
+    "COL DE BURET : le km 39 est placé entre le col (600 m) et une altitude sans nom (541 m). Il est attribué au col par proximité.",
+    "ENGOMER et SAINT-GIRONS : aucun km imprimé dans leur colonne. Les km 67 et 81 voisins sont rattachés respectivement au Carrefour N. 618-D. 4 et à Saint-Lizier.",
+    "FABAS : l'altitude se lit 389 m, mais l'impression est peu nette.",
+    "LATRAPE : 277 m. Le nom désigne le village, mais le point est classé « côte » car il porte la marque de difficulté 3C.",
+    "TOULOUSE : le dernier chiffre du km final se lit 175, mais il est en bord d'image. Le même 175 est repris comme total_km.",
+    "Altitudes imprimées sans nom, non retenues comme points : 541 m (vers km 39-40), 520 m (km 88), 320 m (vers km 100), 225 m (avant Lézat-sur-Lèze).",
+    "Orthographes lues telles qu'imprimées, sans certitude : PONT-DE-CAZAUX, VIGNOLLES, AUGE."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 26,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "541 m.",
+    "a": {
+     "label": "541 m.",
+     "km": 39,
+     "alt": 541,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "520 m.",
+    "a": {
+     "label": "520 m.",
+     "km": 88,
+     "alt": 520,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "320 m.",
+    "a": {
+     "label": "320 m.",
+     "km": null,
+     "alt": 320,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "225 m.",
+    "a": {
+     "label": "225 m.",
+     "km": null,
+     "alt": 225,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "Vignoles",
+    "a": {
+     "label": "Vignoles",
+     "km": 149,
+     "alt": 208,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "VIGNOLLES",
+    "b": {
+     "label": "VIGNOLLES",
+     "km": 149,
+     "alt": 208,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "Col des Ares",
+    "a": 596,
+    "b": 796
+   },
+   {
+    "type": "km",
+    "label": "Col de Buret",
+    "a": null,
+    "b": 39
+   },
+   {
+    "type": "altitude",
+    "label": "Orgibet",
+    "a": 427,
+    "b": 627
+   },
+   {
+    "type": "altitude",
+    "label": "Engomer",
+    "a": 460,
+    "b": 480
+   }
+  ]
+ }
+}

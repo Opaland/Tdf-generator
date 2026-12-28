@@ -1,0 +1,428 @@
+{
+ "year": "1958",
+ "stage": "14",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2862,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Pau",
+     "km": 0,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "Idron",
+     "km": 3,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "Ousse",
+     "km": 6,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "Soumoulou",
+     "km": 13,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N117/D120",
+     "km": 21,
+     "alt": 300,
+     "kind": "autre"
+    },
+    {
+     "label": "Ilos",
+     "km": null,
+     "alt": 417,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Tarbes",
+     "km": 37.5,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "Laloubère",
+     "km": null,
+     "alt": 333,
+     "kind": "ville"
+    },
+    {
+     "label": "Arcizac",
+     "km": 46,
+     "alt": 399,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N135/N637",
+     "km": null,
+     "alt": 452,
+     "kind": "autre"
+    },
+    {
+     "label": "Pouzac",
+     "km": null,
+     "alt": 503,
+     "kind": "ville"
+    },
+    {
+     "label": "Bagnères-de-Bigorre",
+     "km": 55,
+     "alt": 530,
+     "kind": "ville"
+    },
+    {
+     "label": "Baudéan",
+     "km": 63,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-Marie-de-Campan",
+     "km": null,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "La Léoube",
+     "km": null,
+     "alt": 960,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Payolle",
+     "km": 77,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col d'Aspin",
+     "km": 83,
+     "alt": 1480,
+     "kind": "col"
+    },
+    {
+     "label": "Arreau",
+     "km": 96,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "Bordères-Louron",
+     "km": null,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "Aneran",
+     "km": null,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "Estarvielle",
+     "km": 105,
+     "alt": 1000,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col de Peyresourde",
+     "km": 113,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "Garin",
+     "km": 117,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "Cazeau",
+     "km": null,
+     "alt": 1011,
+     "kind": "ville"
+    },
+    {
+     "label": "Luchon",
+     "km": null,
+     "alt": 629,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Point non retenu : l'image porte « 395 m. » au km 27 (limite Basses-Pyrénées / Hautes-Pyrénées) sans aucun nom imprimé ; aucun label ne pouvant être transcrit sans invention, il est exclu de la liste.",
+    "Pau : le « 0 » est celui de l'échelle, retenu comme km de départ car imprimé exactement sous Pau.",
+    "La Léoube / Payolle : les deux noms sont très rapprochés au-dessus du seul km imprimé « 77 » ; attribution à Payolle probable mais incertaine.",
+    "Aneran / Estarvielle : le km « 105 » est attribué au point « 1.000 m. près Estarvielle » ; Aneran laissé sans km, alignement incertain.",
+    "Pouzac / Bagnères-de-Bigorre : le km « 55 » est attribué à Bagnères-de-Bigorre d'après l'alignement ; légèrement incertain.",
+    "Estarvielle : altitude imprimée « 1.000 m. près », le point se situe près d'Estarvielle et non dans le village.",
+    "Luchon et total_km : aucun kilométrage imprimé sous Luchon (seule la graduation « 130 » de l'échelle), donc null."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "PAU",
+     "km": 0,
+     "alt": 228,
+     "kind": "ville"
+    },
+    {
+     "label": "IDRON",
+     "km": 3,
+     "alt": 240,
+     "kind": "ville"
+    },
+    {
+     "label": "OUSSE",
+     "km": 6,
+     "alt": 260,
+     "kind": "ville"
+    },
+    {
+     "label": "SOUMOULOU",
+     "km": 13,
+     "alt": 296,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N117/D120",
+     "km": null,
+     "alt": 300,
+     "kind": "autre"
+    },
+    {
+     "label": "ILOS",
+     "km": null,
+     "alt": 417,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "TARBES",
+     "km": 37.5,
+     "alt": 310,
+     "kind": "ville"
+    },
+    {
+     "label": "LALOUBÈRE",
+     "km": null,
+     "alt": 333,
+     "kind": "ville"
+    },
+    {
+     "label": "ARCIZAC",
+     "km": 46,
+     "alt": 399,
+     "kind": "ville"
+    },
+    {
+     "label": "Car. N135/N637",
+     "km": null,
+     "alt": 452,
+     "kind": "autre"
+    },
+    {
+     "label": "POUZAC",
+     "km": null,
+     "alt": 503,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGNÈRES-DE-BIGORRE",
+     "km": 55,
+     "alt": 530,
+     "kind": "ville"
+    },
+    {
+     "label": "BAUDÉAN",
+     "km": 63,
+     "alt": 600,
+     "kind": "ville"
+    },
+    {
+     "label": "Ste-MARIE-DE-CAMPAN",
+     "km": null,
+     "alt": 851,
+     "kind": "ville"
+    },
+    {
+     "label": "LA LÉOUBE",
+     "km": null,
+     "alt": 960,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PAYOLLE",
+     "km": 77,
+     "alt": 1060,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL D'ASPIN",
+     "km": 83,
+     "alt": 1480,
+     "kind": "col"
+    },
+    {
+     "label": "ARREAU",
+     "km": 96,
+     "alt": 714,
+     "kind": "ville"
+    },
+    {
+     "label": "BORDÈRES-LOURON",
+     "km": null,
+     "alt": 850,
+     "kind": "ville"
+    },
+    {
+     "label": "ANÉRAN",
+     "km": 105,
+     "alt": 960,
+     "kind": "ville"
+    },
+    {
+     "label": "ESTARVIELLE",
+     "km": null,
+     "alt": 1000,
+     "kind": "ville"
+    },
+    {
+     "label": "COL PEYRESOURDE",
+     "km": 113,
+     "alt": 1563,
+     "kind": "col"
+    },
+    {
+     "label": "GARIN",
+     "km": 117,
+     "alt": 1111,
+     "kind": "ville"
+    },
+    {
+     "label": "CAZEAU",
+     "km": null,
+     "alt": 1011,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LUCHON",
+     "km": null,
+     "alt": 629,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Rangée des km en italique relevée : 3, 6, 13, 27, 37,5, 46, 55, 63, 77, 83, 96, 105, 113, 117. Elle compte 15 valeurs pour 25 noms. Les noms restés sans km ont donc été mis à null.",
+    "Altitude « 395 m. » imprimée vers le km 27, à la limite Basses-Pyrénées / Hautes-Pyrénées, sans aucun nom associé. Elle n'est pas listée comme point, et le km 27 reste sans nom.",
+    "TARBES : le km 37,5 est imprimé entre les colonnes de TARBES et de LALOUBÈRE. Je l'ai rattaché à TARBES, qui correspond au point bas à 310 m, mais il pourrait appartenir à LALOUBÈRE.",
+    "BAGNÈRES-DE-BIGORRE : le km 55 est rattaché à cette colonne, mais il est proche de celle de POUZAC.",
+    "ANÉRAN : le km 105 est imprimé entre les colonnes de BORDÈRES-LOURON, ANÉRAN et ESTARVIELLE. Le rattachement à ANÉRAN est incertain.",
+    "PAYOLLE : le km 77 est rattaché à PAYOLLE, mais il pourrait correspondre à LA LÉOUBE, dont la colonne est voisine.",
+    "ESTARVIELLE : l'altitude est imprimée « 1.000 m. près », donc approximative.",
+    "PAU : le « 0 » appartient à la graduation de l'échelle. Je le retiens uniquement parce qu'il s'agit du km 0 du départ.",
+    "LUCHON et total_km : seul « 130 » de la graduation de l'échelle figure sous l'arrivée. Aucune longueur d'étape n'est imprimée, donc null."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 25,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "Car. N117/D120",
+    "a": 21,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "Aneran",
+    "a": null,
+    "b": 105
+   },
+   {
+    "type": "km",
+    "label": "Estarvielle",
+    "a": 105,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 20,
+   "manques": [
+    "Carrefour N 117-D 120",
+    "Carrefour N 135-N 637",
+    "Sainte-Marie-de-Campan",
+    "Près Estarvielle",
+    "Cazeaux"
+   ],
+   "enTrop": [
+    "Car. N117/D120",
+    "Car. N135/N637",
+    "Ste-Marie-de-Campan",
+    "Estarvielle",
+    "Cazeau"
+   ],
+   "kmDiff": [
+    {
+     "label": "Pouzac",
+     "cure": 55,
+     "lu": null
+    },
+    {
+     "label": "Aneran",
+     "cure": 105,
+     "lu": null
+    },
+    {
+     "label": "Luchon",
+     "cure": 129,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 20,
+   "manques": [
+    "Carrefour N 117-D 120",
+    "Carrefour N 135-N 637",
+    "Sainte-Marie-de-Campan",
+    "Près Estarvielle",
+    "Cazeaux"
+   ],
+   "enTrop": [
+    "Car. N117/D120",
+    "Car. N135/N637",
+    "Ste-MARIE-DE-CAMPAN",
+    "ESTARVIELLE",
+    "CAZEAU"
+   ],
+   "kmDiff": [
+    {
+     "label": "Pouzac",
+     "cure": 55,
+     "lu": null
+    },
+    {
+     "label": "Luchon",
+     "cure": 129,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

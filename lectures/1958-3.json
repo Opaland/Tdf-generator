@@ -1,0 +1,442 @@
+{
+ "year": "1958",
+ "stage": "3",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1725,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "DUNKERQUE",
+     "km": 0,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "GRANDE-SYNTHE",
+     "km": 6,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "LOON-PLAGE",
+     "km": null,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "LES HUTTES",
+     "km": 17,
+     "alt": 260,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "GRAVELINES",
+     "km": null,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "OYE-PLAGE",
+     "km": 25,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "MARCK",
+     "km": null,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "CALAIS",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "COQUELLES",
+     "km": 44,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINTE-INGLEVERT",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "MARQUISE",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "WACQUINGHEM",
+     "km": 65,
+     "alt": 65,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "WIMILLE",
+     "km": null,
+     "alt": 68,
+     "kind": "ville"
+    },
+    {
+     "label": "BOULOGNE-SUR-MER",
+     "km": 73,
+     "alt": 58,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-FEUILLET",
+     "km": null,
+     "alt": 6,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "NEUCHÂTEL",
+     "km": 86,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "CAMIERS",
+     "km": 93,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉTAPLES",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "CUCQ",
+     "km": 105,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "BERCK",
+     "km": 113,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "WABEN",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "près QUEND",
+     "km": null,
+     "alt": 8,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "FAVIÈRES",
+     "km": 137,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "NOYELLES",
+     "km": 146,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-VALERY",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "St-QUENTIN-LAMOTTE",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "EU-LE-TRÉPORT",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "DUNKERQUE et GRAVELINES : altitude imprimée « 430 m. », retranscrite telle quelle bien qu'incohérente pour des villes au niveau de la mer (possible coquille du profil d'origine).",
+    "SAINTE-INGLEVERT : une altitude « 154 m. » est imprimée juste à droite, sans nom, au sommet du profil, avec le km 54 imprimé dessous. Ce point n'a pas été ajouté car il ne porte aucun nom ; le km 54 n'a pas été attribué à Sainte-Inglevert.",
+    "Point sans nom « 12 m. » au km 163 imprimé, entre SAINT-VALERY et St-QUENTIN-LAMOTTE : il n'a pas été ajouté car il ne porte aucun nom.",
+    "près QUEND : le libellé imprimé est « 8 m. près QUEND » ; il désigne un point proche de Quend et non la localité elle-même.",
+    "total_km : aucune distance totale n'est imprimée. L'échelle dépasse 170 sans valeur finale lisible ; EU-LE-TRÉPORT n'a donc pas de km imprimé."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Dunkerque",
+     "km": 0,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "Grande-Synthe",
+     "km": 6,
+     "alt": 230,
+     "kind": "ville"
+    },
+    {
+     "label": "Loon-Plage",
+     "km": 10,
+     "alt": 350,
+     "kind": "ville"
+    },
+    {
+     "label": "Les Huttes",
+     "km": 17,
+     "alt": 260,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Gravelines",
+     "km": 20,
+     "alt": 430,
+     "kind": "ville"
+    },
+    {
+     "label": "Oye-Plage",
+     "km": 25,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "Marck",
+     "km": null,
+     "alt": 3,
+     "kind": "ville"
+    },
+    {
+     "label": "Calais",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Coquelles",
+     "km": 44,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "Sainte-Inglevert",
+     "km": null,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "Marquise",
+     "km": 60,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "Wacquinghem",
+     "km": 65,
+     "alt": 65,
+     "kind": "ville"
+    },
+    {
+     "label": "Wimille",
+     "km": null,
+     "alt": 68,
+     "kind": "ville"
+    },
+    {
+     "label": "Boulogne-sur-Mer",
+     "km": 73,
+     "alt": 58,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont-Feuillet",
+     "km": null,
+     "alt": 6,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Neuchatel",
+     "km": 86,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "Camiers",
+     "km": 93,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "Étaples",
+     "km": 100,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "Cucq",
+     "km": 105,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "Berck",
+     "km": 113,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Waben",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "près Quend",
+     "km": null,
+     "alt": 8,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Favières",
+     "km": 137,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Noyelles",
+     "km": 146,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Valery",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Quentin-Lamotte",
+     "km": null,
+     "alt": 100,
+     "kind": "ville"
+    },
+    {
+     "label": "Eu-Le-Tréport",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Dunkerque, Grande-Synthe, Loon-Plage, Les Huttes, Gravelines : les altitudes imprimées (430, 230, 350, 260, 430 m) sont transcrites telles quelles mais semblent invraisemblables pour ce littoral.",
+    "Loon-Plage (10), Gravelines (20), Marquise (60), Étaples (100) : le km retenu est une graduation de l'échelle sur laquelle le nom est exactement aligné. Aucun km propre n'est imprimé sous ces noms.",
+    "Marck, Calais, Wimille, Pont-Feuillet, Waben, près Quend, Saint-Valery, St-Quentin-Lamotte, Eu-Le-Tréport : aucun km spécifique n'est imprimé sous ces noms. Ils sont proches de graduations (30, 40, 70, 80, 120, 150, 170, fin), mais sans alignement exact. Je n'ai donc rien déduit.",
+    "Sainte-Inglevert : « 154 m. » et le km 54 sont imprimés au sommet voisin, légèrement à droite du nom. Il pourrait s'agir du point culminant de la côte, non nommé séparément. Je n'ai retenu que 105 m pour le nom.",
+    "« 12 m. » au km 163 : altitude imprimée sans nom de lieu, non ajoutée comme point.",
+    "Longueur totale : aucun chiffre n'est imprimé en fin d'échelle (environ 178-180 km d'après l'échelle, non retenu).",
+    "Loon-Plage et Oye-Plage : la résolution fait lire « PLACE ». J'ai rétabli « Plage ».",
+    "Neuchatel et Wacquinghem : orthographe conservée telle qu'imprimée (graphies réelles : Neufchâtel, Wacquinghen)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "LOON-PLAGE",
+    "a": null,
+    "b": 10
+   },
+   {
+    "type": "km",
+    "label": "GRAVELINES",
+    "a": null,
+    "b": 20
+   },
+   {
+    "type": "km",
+    "label": "MARQUISE",
+    "a": null,
+    "b": 60
+   },
+   {
+    "type": "km",
+    "label": "ÉTAPLES",
+    "a": null,
+    "b": 100
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 24,
+   "manques": [
+    "Saint-Inglevert",
+    "Neufchâtel",
+    "Saint-Quentin-Lamotte"
+   ],
+   "enTrop": [
+    "SAINTE-INGLEVERT",
+    "NEUCHÂTEL",
+    "St-QUENTIN-LAMOTTE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Camiers",
+     "cure": 95,
+     "lu": 93
+    },
+    {
+     "label": "Eu-Le Tréport",
+     "cure": 177,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 24,
+   "manques": [
+    "Saint-Inglevert",
+    "Neufchâtel",
+    "Saint-Quentin-Lamotte"
+   ],
+   "enTrop": [
+    "Sainte-Inglevert",
+    "Neuchatel",
+    "St-Quentin-Lamotte"
+   ],
+   "kmDiff": [
+    {
+     "label": "Camiers",
+     "cure": 95,
+     "lu": 93
+    },
+    {
+     "label": "Eu-Le Tréport",
+     "cure": 177,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

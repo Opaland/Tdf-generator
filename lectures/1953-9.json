@@ -1,0 +1,431 @@
+{
+ "year": "1953",
+ "stage": "9",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2397,
+ "lectures": [
+  {
+   "total_km": 197,
+   "points": [
+    {
+     "label": "BORDEAUX",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOUSCAT",
+     "km": 2,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 15,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTETS",
+     "km": 17,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBANATS",
+     "km": 22,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "VIRELADE",
+     "km": 26,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PODENSAC",
+     "km": 27,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉRONS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSAC",
+     "km": 33,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "PREIGNAC",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGON",
+     "km": 38,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZAS",
+     "km": 53,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULAC",
+     "km": 61,
+     "alt": 66,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "CAPTIEUX",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POTEAU",
+     "km": 81,
+     "alt": 135,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROQUEFORT",
+     "km": 99,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CALOY",
+     "km": null,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONT-DE-MARSAN",
+     "km": 121,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "St-SEVER",
+     "km": 135,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "EYRES MONCUBE",
+     "km": null,
+     "alt": 90,
+     "kind": "ville"
+    },
+    {
+     "label": "COUDURES",
+     "km": 144,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBAGNAN",
+     "km": 148,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "SAMADET",
+     "km": 153,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARZACQ",
+     "km": 167,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉRACQ",
+     "km": 170,
+     "alt": 241,
+     "kind": "ville"
+    },
+    {
+     "label": "AUGA",
+     "km": 175,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. D. 40 N. 134",
+     "km": 185,
+     "alt": 192,
+     "kind": "autre"
+    },
+    {
+     "label": "PAU",
+     "km": 197,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BORDEAUX : aucun km imprimé sous le nom (seule la mention « Départ à 9 km Sud » est visible), km laissé à null.",
+    "ARBANATS : l'altitude se lit 15 m mais pourrait être 13 m (impression peu nette).",
+    "BARSAC / PREIGNAC : un seul km (33) est imprimé pour ces deux noms. Il a été attribué à BARSAC, mais il pourrait appartenir à PREIGNAC.",
+    "CÉRONS, VIRELADE : altitude non lisible ou absente.",
+    "LE CALOY : le km imprimé est peu lisible (101 ou 111), donc null.",
+    "St-SEVER / EYRES MONCUBE : les cotes 39 m et 90 m sont imprimées entre les deux noms. Leur attribution respective est incertaine.",
+    "SAMADET : plusieurs cotes proches (70 m, 110 m, 130 m, 145 m) sans rattachement net, donc altitude null.",
+    "CAPTIEUX : aucun km lisible sous le nom."
+   ]
+  },
+  {
+   "total_km": 197,
+   "points": [
+    {
+     "label": "BORDEAUX",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOUSCAT",
+     "km": 2,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 15,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PORTETS",
+     "km": 17,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ARBANATS",
+     "km": 22,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "VIRELADE",
+     "km": 24,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PODENSAC",
+     "km": 26,
+     "alt": 15,
+     "kind": "ville"
+    },
+    {
+     "label": "CÉRONS",
+     "km": 27,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BARSAC",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "PREIGNAC",
+     "km": 33,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGON",
+     "km": 38,
+     "alt": 22,
+     "kind": "ville"
+    },
+    {
+     "label": "BAZAS",
+     "km": 53,
+     "alt": 79,
+     "kind": "ville"
+    },
+    {
+     "label": "BEAULAC",
+     "km": 61,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "CAPTIEUX",
+     "km": null,
+     "alt": 95,
+     "kind": "ville"
+    },
+    {
+     "label": "LE POTEAU",
+     "km": 81,
+     "alt": 135,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ROQUEFORT",
+     "km": 99,
+     "alt": 66,
+     "kind": "ville"
+    },
+    {
+     "label": "LE CALOY",
+     "km": null,
+     "alt": 92,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "MONT-DE-MARSAN",
+     "km": 121,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "St-SEVER",
+     "km": 135,
+     "alt": 39,
+     "kind": "ville"
+    },
+    {
+     "label": "EYRES MONCUBE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COUDURES",
+     "km": 144,
+     "alt": 60,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBAGNAN",
+     "km": 148,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "SAMADET",
+     "km": 153,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "ARZACQ",
+     "km": 167,
+     "alt": 220,
+     "kind": "ville"
+    },
+    {
+     "label": "MERACQ",
+     "km": 170,
+     "alt": 241,
+     "kind": "ville"
+    },
+    {
+     "label": "AUGA",
+     "km": 175,
+     "alt": 242,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. D. 40 N. 134",
+     "km": 185,
+     "alt": 192,
+     "kind": "autre"
+    },
+    {
+     "label": "PAU",
+     "km": 197,
+     "alt": 210,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Kilomètres : la rangée inférieure porte des nombres avec un exposant illisible (2', 15', 17'… 197'). Ces exposants pourraient être des fractions de km : seule la partie entière a été retenue, y compris pour total_km.",
+    "BORDEAUX : la mention « Départ à 9 km Sud » est imprimée. Le km 0 retenu est celui de l'origine de l'échelle, sous le nom. Aucune altitude n'est imprimée.",
+    "CASTRES, PORTETS, VIRELADE, CÉRONS : aucune altitude lisible ne peut leur être rattachée. Un « 29 m. » isolé, sans nom, figure vers le km 10.",
+    "BARSAC : aucun km lisible ne lui correspond dans la rangée des chiffres. Les km 33 et 38 ont été rattachés à PREIGNAC et LANGON.",
+    "LANGON : plusieurs altitudes sont serrées dans cette colonne (23 m., 22 m., 30 m.). 22 m. retenu, rattachement incertain.",
+    "CAPTIEUX : aucun km imprimé lisible entre 61 et 81.",
+    "LE CALOY : le km imprimé se lit « 101 », ce qui est incompatible avec sa position (après ROQUEFORT 99, vers 110). Chiffre jugé illisible, km mis à null.",
+    "St-SEVER / EYRES MONCUBE : les altitudes 39 m., 90 m., 105 m. et 70 m. sont entremêlées. 39 m. est rattaché à St-SEVER avec réserve. Pour EYRES MONCUBE, l'altitude (90 ou 105 m.) et le km sont illisibles ou non rattachables.",
+    "AUBAGNAN / SAMADET : altitudes 130 m., 130 m., 70 m. et 145 m. serrées. Rattachement incertain.",
+    "CAR. D. 40 N. 134 : l'altitude peut être 192 m. ou 238 m. (deux cotes voisines). 192 m. retenu.",
+    "Altitudes imprimées sans nom, non transcrites comme points : 121 m., 110 m., 95 m., 103 m., 127 m., 101 m., 98 m., 99 m., 81 m., 98 m., 177 m., 153 m., 198 m.",
+    "Noms de départements imprimés sous l'échelle (GIRONDE, LANDES, BASSES-PYRÉNÉES) : ce sont des indications de zone, non des points du parcours. Ils ne figurent donc pas dans la liste."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 28,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "BORDEAUX",
+    "a": null,
+    "b": 0
+   },
+   {
+    "type": "km",
+    "label": "VIRELADE",
+    "a": 26,
+    "b": 24
+   },
+   {
+    "type": "km",
+    "label": "PODENSAC",
+    "a": 27,
+    "b": 26
+   },
+   {
+    "type": "km",
+    "label": "CÉRONS",
+    "a": null,
+    "b": 27
+   },
+   {
+    "type": "km",
+    "label": "BARSAC",
+    "a": 33,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "PREIGNAC",
+    "a": null,
+    "b": 33
+   },
+   {
+    "type": "altitude",
+    "label": "EYRES MONCUBE",
+    "a": 90,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "SAMADET",
+    "a": null,
+    "b": 130
+   }
+  ]
+ }
+}

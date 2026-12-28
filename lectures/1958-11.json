@@ -1,0 +1,334 @@
+{
+ "year": "1958",
+ "stage": "11",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1831,
+ "lectures": [
+  {
+   "total_km": 137,
+   "points": [
+    {
+     "label": "ROYAN",
+     "km": 0,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "MESCHERS",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "TALMONT",
+     "km": 16,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SEURIN",
+     "km": null,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "MORTAGNE",
+     "km": 29,
+     "alt": 58,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-FORT",
+     "km": 35,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-DIZANT",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-THOMAS",
+     "km": 46,
+     "alt": 143,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-BONNET",
+     "km": null,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-CIERS",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAUD",
+     "km": 65,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRONY",
+     "km": 72,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAYE",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYON",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-SUR-GIRONDE",
+     "km": 93,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRÉ-DE-CUBZAC",
+     "km": 106,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-VINCENT",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "CARBON-BLANC",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-PIERRE",
+     "km": null,
+     "alt": 5,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": 137,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ROYAN : le « 0 » appartient à la graduation de l'échelle, pas aux kilomètres en italique. Il est retenu car c'est le point de départ.",
+    "MORTAGNE : le « 29 » en italique est imprimé légèrement à gauche, entre SAINT-SEURIN et MORTAGNE. Il est attribué à MORTAGNE parce qu'il est aligné sur le sommet hachuré correspondant à 58 m.",
+    "SAINT-FORT : le « 35 » est légèrement décalé à gauche du nom. L'attribution est probable mais pas certaine.",
+    "SAINT-CIERS : un « 55 » en italique est imprimé entre SAINT-BONNET et SAINT-CIERS, juste à côté de la flèche marquant la limite Charente-Maritime / Gironde. Il semble indiquer la limite départementale plutôt qu'une ville, d'où km null pour SAINT-BONNET et SAINT-CIERS.",
+    "CHARENTE-MARITIME et GIRONDE sont imprimés sous l'échelle comme noms de départements. Ils ne sont pas repris comme points du parcours.",
+    "SAINT-THOMAS (143 m) forme le seul relief marqué du profil, mais aucune mention ne le désigne comme côte. Il est classé « ville »."
+   ]
+  },
+  {
+   "total_km": 137,
+   "points": [
+    {
+     "label": "ROYAN",
+     "km": 0,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "MESCHERS",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "TALMONT",
+     "km": 16,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SEURIN",
+     "km": 29,
+     "alt": 37,
+     "kind": "ville"
+    },
+    {
+     "label": "MORTAGNE",
+     "km": null,
+     "alt": 58,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-FORT",
+     "km": 35,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-DIZANT",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-THOMAS",
+     "km": 46,
+     "alt": 143,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-BONNET",
+     "km": null,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-CIERS",
+     "km": 55,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BRAUD",
+     "km": 65,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRONY",
+     "km": 72,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BLAYE",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "BAYON",
+     "km": null,
+     "alt": 12,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURG-SUR-GIRONDE",
+     "km": 93,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "PRIGNAC",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-ANDRÉ-DE-CUBZAC",
+     "km": 106,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-VINCENT",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "CARBON-BLANC",
+     "km": null,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-DE-PIERRE",
+     "km": null,
+     "alt": 5,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BORDEAUX",
+     "km": 137,
+     "alt": 5,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ROYAN : le 0 sous Royan est l'origine de l'échelle graduée, pas un km en italique propre à la localité ; il est retenu car il correspond au départ.",
+    "SAINT-SEURIN : le km 29 en italique est placé entre les colonnes de Saint-Seurin et de Mortagne. Il est rattaché à Saint-Seurin, la colonne la plus proche.",
+    "SAINT-CIERS : le km 55 en italique est imprimé près de la limite Charente-Maritime / Gironde, entre Saint-Bonnet et Saint-Ciers. Il est rattaché à Saint-Ciers, la colonne la plus proche, mais il peut désigner la limite départementale."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 21,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "SAINT-SEURIN",
+    "a": null,
+    "b": 29
+   },
+   {
+    "type": "km",
+    "label": "MORTAGNE",
+    "a": 29,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "SAINT-CIERS",
+    "a": null,
+    "b": 55
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 21,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Saint-Seurin",
+     "cure": 23,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 21,
+   "manques": [],
+   "enTrop": [],
+   "kmDiff": [
+    {
+     "label": "Saint-Seurin",
+     "cure": 23,
+     "lu": 29
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

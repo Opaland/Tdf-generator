@@ -1,0 +1,511 @@
+{
+ "year": "1951",
+ "stage": "5",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2106,
+ "lectures": [
+  {
+   "total_km": 215,
+   "points": [
+    {
+     "label": "PARIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHATOU-LE VÉSINET",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PECQ",
+     "km": 4,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "St GERMAIN EN LAYE",
+     "km": null,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MALADERIE",
+     "km": null,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉCQUEVILLY",
+     "km": 18,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBERGENVILLE",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPÔNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉZIÈRES",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 190 D 58",
+     "km": null,
+     "alt": 20,
+     "kind": "autre"
+    },
+    {
+     "label": "MANTES",
+     "km": 35,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSNY",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ROLLEBOISE",
+     "km": 46,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNIÈRES",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUFOUR",
+     "km": 55,
+     "alt": 138,
+     "kind": "ville"
+    },
+    {
+     "label": "PACY SUR EURE",
+     "km": 66.5,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉVREUX",
+     "km": 81,
+     "alt": 63,
+     "kind": "ville"
+    },
+    {
+     "label": "CONCHES",
+     "km": 99,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VIEILLE-LYRE",
+     "km": 115,
+     "alt": 184,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARRE EN OUCHE",
+     "km": 122,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "BROGLIE",
+     "km": 136.5,
+     "alt": 142,
+     "kind": "ville"
+    },
+    {
+     "label": "St BELIN",
+     "km": null,
+     "alt": 155,
+     "kind": "ville"
+    },
+    {
+     "label": "ORBEC",
+     "km": 151,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "N. D. DE COURSON",
+     "km": 162.5,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVAROT",
+     "km": 173,
+     "alt": 46,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TRABOTIÈRE",
+     "km": null,
+     "alt": 165,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St PIERRE S/DIVES",
+     "km": 187,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "VIEUX FUMÉ",
+     "km": 198,
+     "alt": 33,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VIMONT",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN",
+     "km": 215,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ÉPÔNE : chiffre devant le nom peu lisible (« 55 » ou « 35 » ?), altitude mise à null",
+    "ÉCQUEVILLY : deux cotes voisines (88 et 80), attribution de 80 incertaine",
+    "St BELIN : lecture du nom incertaine (peut-être « St AUBIN », pour Saint-Aubin-du-Thenney)",
+    "LA TRABOTIÈRE : lecture du nom incertaine",
+    "LA MALADERIE : transcrit tel qu'imprimé (probablement « La Maladrerie »)",
+    "Attribution des km 46 (ROLLEBOISE plutôt que BONNIÈRES) et 198 (VIEUX FUMÉ plutôt que VIMONT) incertaine, les chiffres étant légèrement décalés par rapport aux noms"
+   ]
+  },
+  {
+   "total_km": 215,
+   "points": [
+    {
+     "label": "PARIS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHATOU-LE VÉSINET",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PECQ",
+     "km": 4,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "St GERMAIN EN LAYE",
+     "km": null,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MALADRERIE",
+     "km": null,
+     "alt": 70,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ÉCQUEVILLY",
+     "km": 18,
+     "alt": 88,
+     "kind": "ville"
+    },
+    {
+     "label": "AUBERGENVILLE",
+     "km": null,
+     "alt": 50,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉPÔNE",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "MÉZIÈRES",
+     "km": null,
+     "alt": 23,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N 190 D 58",
+     "km": null,
+     "alt": 20,
+     "kind": "autre"
+    },
+    {
+     "label": "MANTES",
+     "km": 35,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "ROSNY",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "ROLLEBOISE",
+     "km": 46,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "BONNIÈRES",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "CHAUFOUR",
+     "km": 55,
+     "alt": 138,
+     "kind": "ville"
+    },
+    {
+     "label": "PACY SUR EURE",
+     "km": 66.5,
+     "alt": 45,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉVREUX",
+     "km": 81,
+     "alt": 63,
+     "kind": "ville"
+    },
+    {
+     "label": "CONCHES",
+     "km": 99,
+     "alt": 146,
+     "kind": "ville"
+    },
+    {
+     "label": "LA VIEILLE-LYRE",
+     "km": 115,
+     "alt": 184,
+     "kind": "ville"
+    },
+    {
+     "label": "LA BARRE EN OUCHE",
+     "km": 122,
+     "alt": 196,
+     "kind": "ville"
+    },
+    {
+     "label": "BROGLIE",
+     "km": 136.5,
+     "alt": 143,
+     "kind": "ville"
+    },
+    {
+     "label": "St BELIN",
+     "km": null,
+     "alt": 155,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ORBEC",
+     "km": 151,
+     "alt": 120,
+     "kind": "ville"
+    },
+    {
+     "label": "N. D. DE COURSON",
+     "km": 162.5,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "LIVAROT",
+     "km": 173,
+     "alt": 64,
+     "kind": "ville"
+    },
+    {
+     "label": "LA TRABOTIÈRE",
+     "km": null,
+     "alt": 163,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "St PIERRE s/ DIVES",
+     "km": 187,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "VIEUX FUMÉ",
+     "km": 198,
+     "alt": 33,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "VIMONT",
+     "km": null,
+     "alt": 44,
+     "kind": "ville"
+    },
+    {
+     "label": "CAEN",
+     "km": 215,
+     "alt": 8,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CHATOU-LE VÉSINET : l'altitude 41 est imprimée tout à gauche, entre « PARIS » et « CHATOU-LE VÉSINET » ; son rattachement à Chatou plutôt qu'à Paris est incertain.",
+    "LE PECQ : le km 4 est imprimé entre Le Pecq et St Germain en Laye ; le rattachement au Pecq est probable mais non certain.",
+    "ROLLEBOISE : le km 46 est imprimé entre Rosny, Rolleboise et Bonnières ; le rattachement à Rolleboise est retenu par position, mais il reste incertain.",
+    "St BELIN : la lecture du nom est incertaine, car l'impression est petite et empâtée.",
+    "LA TRABOTIÈRE : la lecture du nom est incertaine, car l'impression est empâtée.",
+    "VIEUX FUMÉ : le km imprimé se lit « 198 », mais il est décalé vers la droite, entre Vieux Fumé et Vimont ; son rattachement à Vieux Fumé plutôt qu'à Vimont est incertain."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 29,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "LA MALADERIE",
+    "a": {
+     "label": "LA MALADERIE",
+     "km": null,
+     "alt": 70,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LA MALADRERIE",
+    "b": {
+     "label": "LA MALADRERIE",
+     "km": null,
+     "alt": 70,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "altitude",
+    "label": "ÉPÔNE",
+    "a": null,
+    "b": 55
+   },
+   {
+    "type": "altitude",
+    "label": "LIVAROT",
+    "a": 46,
+    "b": 64
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [
+    "Paris (Chatou - Le Vésinet)",
+    "La Maladrerie",
+    "La Tragotière",
+    "Saint-Pierre-sur-Dives"
+   ],
+   "enTrop": [
+    "PARIS",
+    "CHATOU-LE VÉSINET",
+    "LA MALADERIE",
+    "LA TRABOTIÈRE",
+    "St PIERRE S/DIVES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Saint-Germain-en-Laye",
+     "cure": 4,
+     "lu": null
+    },
+    {
+     "label": "Vimont",
+     "cure": 199,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Épône",
+     "cure": 55,
+     "lu": null
+    },
+    {
+     "label": "Chaufour",
+     "cure": 157,
+     "lu": 138
+    },
+    {
+     "label": "Livarot",
+     "cure": 64,
+     "lu": 46
+    }
+   ]
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "Paris (Chatou - Le Vésinet)",
+    "La Tragotière",
+    "Saint-Pierre-sur-Dives"
+   ],
+   "enTrop": [
+    "PARIS",
+    "CHATOU-LE VÉSINET",
+    "LA TRABOTIÈRE",
+    "St PIERRE s/ DIVES"
+   ],
+   "kmDiff": [
+    {
+     "label": "Saint-Germain-en-Laye",
+     "cure": 4,
+     "lu": null
+    },
+    {
+     "label": "Vimont",
+     "cure": 199,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Chaufour",
+     "cure": 157,
+     "lu": 138
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,548 @@
+{
+ "year": "1958",
+ "stage": "6",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1869,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "VEISON",
+     "km": 6,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "MONDRAINVILLE",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "NOYERS",
+     "km": 15,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS-BOCAGE",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "BEUNEVILLE",
+     "km": null,
+     "alt": 136,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MARTIN-DES-BESACES",
+     "km": null,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-FARCY",
+     "km": 56,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEDIEU-LES-POÊLES",
+     "km": 77,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "près ST-PIERRE",
+     "km": null,
+     "alt": 166,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES FORGES",
+     "km": null,
+     "alt": 115,
+     "kind": "ville"
+    },
+    {
+     "label": "AVRANCHES",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "QUENOY",
+     "km": null,
+     "alt": 98,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTAUBAULT",
+     "km": 105,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BREC",
+     "km": null,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTORSON",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGUER-PICAN",
+     "km": 136,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "DOL",
+     "km": null,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIEUX-BOURG",
+     "km": 153,
+     "alt": 62,
+     "kind": "ville"
+    },
+    {
+     "label": "LANVALLAY",
+     "km": 164,
+     "alt": 77,
+     "kind": "ville"
+    },
+    {
+     "label": "DINAN",
+     "km": null,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "VILDÉ",
+     "km": 176,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "JUGON",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "NOYAL",
+     "km": 206,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMBALLE",
+     "km": null,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "YFFINIAC",
+     "km": 217,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGUEUX",
+     "km": null,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-BRIEUC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "VEISON : nom imprimé tel quel. Il s'agit probablement de Verson.",
+    "BEUNEVILLE : lecture incertaine du nom imprimé.",
+    "BAGUER-PICAN : le nom est peu net (« PICON » / « PICAN »).",
+    "BREC : un chiffre italique est visible dessous (« 125 »), mais il est incohérent car placé entre 110 et 120. Valeur mise à null.",
+    "MONDRAINVILLE, VILLERS-BOCAGE, BEUNEVILLE, ST-MARTIN-DES-BESACES, LES FORGES, AVRANCHES, QUENOY, PONTORSON, DOL, DINAN, JUGON, LAMBALLE, LANGUEUX : aucun km propre imprimé dessous, seulement des graduations de l'échelle. Valeur mise à null.",
+    "NOYAL / LAMBALLE : le « 206 » est attribué à Noyal, mais il est placé entre les deux noms. Attribution incertaine.",
+    "LE VIEUX-BOURG : le « 153 » est légèrement décalé à droite du nom. Attribution probable mais pas certaine.",
+    "SAINT-BRIEUC : l'altitude est partiellement illisible (« 92 m. » probable).",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle s'arrête après 220.",
+    "Les altitudes imprimées sans nom (210, 296, 196, 228, 268, 198, 181, 79, 115 m) n'ont pas été transcrites comme points."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "VERSON",
+     "km": 6,
+     "alt": 42,
+     "kind": "ville"
+    },
+    {
+     "label": "MONDRAINVILLE",
+     "km": null,
+     "alt": 41,
+     "kind": "ville"
+    },
+    {
+     "label": "NOYERS",
+     "km": 15,
+     "alt": 126,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLERS-BOCAGE",
+     "km": null,
+     "alt": 110,
+     "kind": "ville"
+    },
+    {
+     "label": "BEUNEVILLE",
+     "km": null,
+     "alt": 136,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-MARTIN-DES-BESACES",
+     "km": null,
+     "alt": 190,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-FARCY",
+     "km": 56,
+     "alt": 49,
+     "kind": "ville"
+    },
+    {
+     "label": "VILLEDIEU-LES-POÊLES",
+     "km": 77,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "près ST-PIERRE",
+     "km": null,
+     "alt": 166,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES FORGES",
+     "km": null,
+     "alt": 115,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "AVRANCHES",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    },
+    {
+     "label": "QUENOY",
+     "km": null,
+     "alt": 98,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONTAUBAULT",
+     "km": 105,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "BREC",
+     "km": null,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "PONTORSON",
+     "km": null,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "BAGUER-PICAN",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "DOL",
+     "km": 136,
+     "alt": 16,
+     "kind": "ville"
+    },
+    {
+     "label": "LE VIEUX-BOURG",
+     "km": 153,
+     "alt": 62,
+     "kind": "ville"
+    },
+    {
+     "label": "LANVALLAY",
+     "km": 164,
+     "alt": 77,
+     "kind": "ville"
+    },
+    {
+     "label": "DINAN",
+     "km": null,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "VILDÉ",
+     "km": 176,
+     "alt": 91,
+     "kind": "ville"
+    },
+    {
+     "label": "JUGON",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "NOYAL",
+     "km": null,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "LAMBALLE",
+     "km": 206,
+     "alt": 55,
+     "kind": "ville"
+    },
+    {
+     "label": "YFFINIAC",
+     "km": null,
+     "alt": 25,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGUEUX",
+     "km": 217,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-BRIEUC",
+     "km": null,
+     "alt": 99,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "VERSON : l'impression ressemble à « VEISON ». La lecture VERSON (commune proche de Caen) est probable, mais pas certaine.",
+    "BEUNEVILLE : nom peu lisible, transcrit tel qu'il apparaît.",
+    "près ST-PIERRE : libellé lu « près ST-PIERRE ». L'ordre exact des mots est incertain.",
+    "BREC : nom peu lisible. Le km en italique sous ce nom (lu « 125 » ou « 115 ») ne concorde pas avec sa position, d'où km = null.",
+    "BAGUER-PICAN : l'impression ressemble à « BAGUER-PICON ». Le km 136 est placé entre ce nom et DOL. Il a été rattaché à DOL, sans certitude.",
+    "DINAN : aucun km en italique distinct n'est lu sous ce nom. Le 164 a été rattaché à LANVALLAY, ce qui reste ambigu vu la proximité des deux colonnes.",
+    "LANGUEUX / YFFINIAC : le km 217 a été rattaché à LANGUEUX d'après sa position. Le rattachement à YFFINIAC n'est pas exclu.",
+    "SAINT-BRIEUC : altitude lue « 99 m. », peu nette. Aucun km d'arrivée ni longueur totale imprimés lisibles (l'échelle s'arrête à 220), d'où total_km = null.",
+    "Points cotés sans nom non repris : 210 m., 296 m. (km 34 en italique), 196 m. (km 44), 228 m., 268 m., 198 m., 181 m., 79 m., 115 m."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "VEISON",
+    "a": {
+     "label": "VEISON",
+     "km": 6,
+     "alt": 42,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "VERSON",
+    "b": {
+     "label": "VERSON",
+     "km": 6,
+     "alt": 42,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "BAGUER-PICAN",
+    "a": 136,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "DOL",
+    "a": null,
+    "b": 136
+   },
+   {
+    "type": "km",
+    "label": "NOYAL",
+    "a": 206,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LAMBALLE",
+    "a": null,
+    "b": 206
+   },
+   {
+    "type": "km",
+    "label": "YFFINIAC",
+    "a": 217,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "LANGUEUX",
+    "a": null,
+    "b": 217
+   },
+   {
+    "type": "altitude",
+    "label": "SAINT-BRIEUC",
+    "a": null,
+    "b": 99
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 25,
+   "manques": [
+    "Verson",
+    "Saint-Martin-des-Besaces",
+    "Près Saint-Pierre"
+   ],
+   "enTrop": [
+    "VEISON",
+    "ST-MARTIN-DES-BESACES",
+    "près ST-PIERRE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Brec",
+     "cure": 115,
+     "lu": null
+    },
+    {
+     "label": "Baguer-Pican",
+     "cure": 135,
+     "lu": 136
+    },
+    {
+     "label": "Vildé",
+     "cure": 174,
+     "lu": 176
+    },
+    {
+     "label": "Lamballe",
+     "cure": 205,
+     "lu": null
+    },
+    {
+     "label": "Langueux",
+     "cure": 217,
+     "lu": null
+    },
+    {
+     "label": "Saint-Brieuc",
+     "cure": 223,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Noyal",
+     "cure": 90,
+     "lu": 70
+    },
+    {
+     "label": "Saint-Brieuc",
+     "cure": 99,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 26,
+   "manques": [
+    "Saint-Martin-des-Besaces",
+    "Près Saint-Pierre"
+   ],
+   "enTrop": [
+    "ST-MARTIN-DES-BESACES",
+    "près ST-PIERRE"
+   ],
+   "kmDiff": [
+    {
+     "label": "Brec",
+     "cure": 115,
+     "lu": null
+    },
+    {
+     "label": "Baguer-Pican",
+     "cure": 135,
+     "lu": null
+    },
+    {
+     "label": "Vildé",
+     "cure": 174,
+     "lu": 176
+    },
+    {
+     "label": "Lamballe",
+     "cure": 205,
+     "lu": 206
+    },
+    {
+     "label": "Saint-Brieuc",
+     "cure": 223,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Noyal",
+     "cure": 90,
+     "lu": 70
+    }
+   ]
+  }
+ ]
+}

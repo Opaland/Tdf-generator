@@ -1,0 +1,227 @@
+{
+ "year": "1951",
+ "stage": "7",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1339,
+ "lectures": [
+  {
+   "total_km": 85.5,
+   "points": [
+    {
+     "label": "LA GUERCHE DE-BRETAGNE",
+     "km": null,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "BORNE DEP'",
+     "km": null,
+     "alt": 86,
+     "kind": "autre"
+    },
+    {
+     "label": "LA ROÉ",
+     "km": null,
+     "alt": 63,
+     "kind": "ville"
+    },
+    {
+     "label": "CRAON",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-QUENTIN",
+     "km": 35.5,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "SEGRÉ",
+     "km": null,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR' D 216 - N 163",
+     "km": null,
+     "alt": 40,
+     "kind": "autre"
+    },
+    {
+     "label": "LION D'ANGERS",
+     "km": null,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MEMBROLLE-LONGUENÉE",
+     "km": null,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR' D 103 - N 162",
+     "km": null,
+     "alt": 65,
+     "kind": "autre"
+    },
+    {
+     "label": "ANGERS",
+     "km": 85.5,
+     "alt": 20,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ANGERS / total_km : imprimé « 85ᵏ » suivi d'un signe peu net, lu comme 85ᵏ5 (85,5 km). La décimale est incertaine et pourrait valoir 85.",
+    "ST-QUENTIN : le repère « 35ᵏ5 » est imprimé sous le trait pointillé aligné avec ce nom. Les autres repères (18ᵏ5, 29ᵏ5, 41ᵏ, 48ᵏ5, 64ᵏ) sont imprimés sous des sommets sans nom (90 m, 72 m, 93 m, 59 m, 51 m), pas sous Craon, Segré ou Lion d'Angers. Ils n'ont donc pas été attribués à ces noms.",
+    "LA GUERCHE DE-BRETAGNE : seul le 0 de l'échelle figure dessous, aucun km propre n'est imprimé, d'où km null."
+   ]
+  },
+  {
+   "total_km": 85,
+   "points": [
+    {
+     "label": "LA GUERCHE-DE-BRETAGNE",
+     "km": null,
+     "alt": 76,
+     "kind": "ville"
+    },
+    {
+     "label": "BORNE DÉP'",
+     "km": null,
+     "alt": 86,
+     "kind": "autre"
+    },
+    {
+     "label": "LA ROÉ",
+     "km": null,
+     "alt": 63,
+     "kind": "ville"
+    },
+    {
+     "label": "CRAON",
+     "km": null,
+     "alt": 48,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-QUENTIN",
+     "km": 35,
+     "alt": 80,
+     "kind": "ville"
+    },
+    {
+     "label": "SEGRÉ",
+     "km": 48,
+     "alt": 29,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR' D 216 - N 163",
+     "km": null,
+     "alt": 40,
+     "kind": "autre"
+    },
+    {
+     "label": "LION D'ANGERS",
+     "km": 64,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "LA MEMBROLLE-LONGUENÉE",
+     "km": null,
+     "alt": 78,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR' D 103 - N 162",
+     "km": 65,
+     "alt": 65,
+     "kind": "autre"
+    },
+    {
+     "label": "ANGERS",
+     "km": 85,
+     "alt": 20,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "LA GUERCHE-DE-BRETAGNE : km null, car seul le 0 de l'échelle graduée figure sous le départ, et aucun km n'est imprimé dans la rangée des distances.",
+    "CRAON : km null, car le « 29 k's » imprimé est décalé vers la droite et semble aligné sur le point non nommé à 72 m plutôt que sur Craon.",
+    "SEGRÉ : le « 48 k » imprimé est légèrement à droite de la colonne de Segré (29 m) et pourrait correspondre au point non nommé à 59 m.",
+    "LION D'ANGERS : le « 64 k » est imprimé entre Lion d'Angers (32 m) et le point non nommé à 51 m, donc le rattachement est incertain.",
+    "CAR' D 103 - N 162 : erreur de transcription, le 65 est l'altitude et non un km. La valeur correcte est km null et alt 65, car aucun km n'est imprimé sous ce nom.",
+    "Km non rattachés à un nom : « 18 k's » correspond au point non nommé à 90 m et « 41 k » au point non nommé à 93 m.",
+    "Altitudes imprimées sans nom, non listées comme points : 90 m, 72 m, 42 m, 39 m, 93 m, 59 m, 40 m (après le carrefour D 216), 51 m, 40 m (avant La Membrolle)."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 11,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "SEGRÉ",
+    "a": null,
+    "b": 48
+   },
+   {
+    "type": "km",
+    "label": "LION D'ANGERS",
+    "a": null,
+    "b": 64
+   },
+   {
+    "type": "km",
+    "label": "CAR' D 103 - N 162",
+    "a": null,
+    "b": 65
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 9,
+   "manques": [
+    "Borne départementale",
+    "Le Lion-d'Angers"
+   ],
+   "enTrop": [
+    "BORNE DEP'",
+    "LION D'ANGERS"
+   ],
+   "kmDiff": [
+    {
+     "label": "La Guerche-de-Bretagne",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  },
+  {
+   "trouves": 9,
+   "manques": [
+    "Borne départementale",
+    "Le Lion-d'Angers"
+   ],
+   "enTrop": [
+    "BORNE DÉP'",
+    "LION D'ANGERS"
+   ],
+   "kmDiff": [
+    {
+     "label": "La Guerche-de-Bretagne",
+     "cure": 0,
+     "lu": null
+    }
+   ],
+   "altDiff": []
+  }
+ ]
+}

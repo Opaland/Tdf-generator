@@ -1,0 +1,842 @@
+{
+ "year": "1952",
+ "stage": "1",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.1984,
+ "lectures": [
+  {
+   "total_km": 246,
+   "points": [
+    {
+     "label": "BREST",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "GUIPAVAS",
+     "km": 5,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDERNEAU",
+     "km": 19,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDIVISIAU",
+     "km": 34,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-THÉGONNEC",
+     "km": 44,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "MORLAIX",
+     "km": 57,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUIGNEAU",
+     "km": 67,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTHOU",
+     "km": 72,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-HUBERT - PLOUNÉRAT",
+     "km": 75,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUNÉRIN",
+     "km": 82,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "KERAMANACH",
+     "km": 87,
+     "alt": 182,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUNÉVEZ-MOËDEC",
+     "km": 91,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLE-ISLE-EN-TERRE",
+     "km": null,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUARGAT",
+     "km": 96,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "GRÂCES",
+     "km": 107,
+     "alt": 143,
+     "kind": "ville"
+    },
+    {
+     "label": "GUINGAMP",
+     "km": 109,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUAGAT",
+     "km": 122,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTELAUDREN",
+     "km": 125,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉMUSON",
+     "km": 135,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-BRIEUC",
+     "km": 146,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGUEUX",
+     "km": 149,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "YFFINIAC",
+     "km": 152,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-RENÉ",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAMBALLE",
+     "km": 165,
+     "alt": 40,
+     "kind": "ville"
+    },
+    {
+     "label": "NOYAL",
+     "km": 168,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "PLESTAN",
+     "km": 172,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGOUHÈDRE",
+     "km": 179,
+     "alt": 73,
+     "kind": "ville"
+    },
+    {
+     "label": "BROONS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-JOUAN-DE-L'ISLE",
+     "km": 202,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "QUÉDILLAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTAUBAN-DE-BRETAGNE",
+     "km": 212,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉDÉE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-GILLES",
+     "km": 229,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉCOLE D'AGRICULTURE",
+     "km": 238,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "CARREFOUR (nom illisible)",
+     "km": 242,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "RENNES (STADE VÉLODROME)",
+     "km": 246,
+     "alt": 30,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "BREST : le 0 est la graduation de l'échelle, pas un km imprimé sous le nom ; altitude illisible (11 ou 51 ?).",
+    "LANDERNEAU : km lu 19 mais pourrait être 18 ; altitude (5 ?) incertaine.",
+    "LANDIVISIAU : km 34 ou 35 incertain.",
+    "ST-HUBERT - PLOUNÉRAT : nom imprimé verticalement en très petits caractères, lecture incertaine ; altitude illisible.",
+    "PLOUNÉRIN, KERAMANACH, PLOUNÉVEZ-MOËDEC, BELLE-ISLE-EN-TERRE, LOUARGAT : km sous la zone 80-100 peu lisibles, attribution des km 82/87/91/96 incertaine ; Belle-Isle-en-Terre sans km attribuable avec certitude.",
+    "LE PONTHOU, PLOUAGAT, CHÂTELAUDREN, TRÉMUSON, ST-BRIEUC, YFFINIAC, PLESTAN : altitudes imprimées illisibles.",
+    "LANGUEUX, LAMBALLE, NOYAL, LANGOUHÈDRE, MORLAIX, GRÂCES, GUINGAMP : altitudes lues avec faible résolution, à vérifier.",
+    "Plusieurs altitudes imprimées sans nom associé (entre Landivisiau et St-Thégonnec, et autour du km 185) non transcrites comme points.",
+    "CARREFOUR (avant Rennes) : libellé en petits caractères illisible ; km 242 incertain.",
+    "RENNES : altitude 30 et km total 246 lus avec incertitude."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "BREST",
+     "km": null,
+     "alt": 34,
+     "kind": "ville"
+    },
+    {
+     "label": "GUIPAVAS",
+     "km": 5,
+     "alt": 75,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDERNEAU",
+     "km": 19,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "LANDIVISIAU",
+     "km": 34,
+     "alt": 105,
+     "kind": "ville"
+    },
+    {
+     "label": "St-THÉGONNEC",
+     "km": 44,
+     "alt": 102,
+     "kind": "ville"
+    },
+    {
+     "label": "MORLAIX",
+     "km": 57,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUIGNEAU",
+     "km": 67,
+     "alt": 172,
+     "kind": "ville"
+    },
+    {
+     "label": "LE PONTHOU",
+     "km": 70,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-LAURENT - PONTHOU",
+     "km": 73,
+     "alt": 190,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUNÉRIN",
+     "km": 80,
+     "alt": 205,
+     "kind": "ville"
+    },
+    {
+     "label": "KERAMANACH",
+     "km": 83,
+     "alt": 182,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PLOUNÉVEZ-MOËDEC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BELLE-ISLE-EN-TERRE",
+     "km": 91,
+     "alt": 137,
+     "kind": "ville"
+    },
+    {
+     "label": "LOUARGAT",
+     "km": 94,
+     "alt": 213,
+     "kind": "ville"
+    },
+    {
+     "label": "GRÂCES",
+     "km": 107,
+     "alt": 153,
+     "kind": "ville"
+    },
+    {
+     "label": "GUINGAMP",
+     "km": 108,
+     "alt": 93,
+     "kind": "ville"
+    },
+    {
+     "label": "PLOUAGAT",
+     "km": 119,
+     "alt": 163,
+     "kind": "ville"
+    },
+    {
+     "label": "CHÂTELAUDREN",
+     "km": 123,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "TRÉMUSON",
+     "km": 135,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BRIEUC",
+     "km": 146,
+     "alt": 32,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGUEUX",
+     "km": 149,
+     "alt": 104,
+     "kind": "ville"
+    },
+    {
+     "label": "YFFINIAC",
+     "km": 152,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-RENÉ",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LAMBALLE",
+     "km": 166,
+     "alt": 53,
+     "kind": "ville"
+    },
+    {
+     "label": "NOYAL",
+     "km": 168,
+     "alt": 70,
+     "kind": "ville"
+    },
+    {
+     "label": "PLESTAN",
+     "km": 172,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LANGOUHÈDRE",
+     "km": 179,
+     "alt": 73,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BROONS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-JOUAN-DE-L'ISLE",
+     "km": 201,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "QUÉDILLAC",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTAUBAN-DE-BRETAGNE",
+     "km": 212,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉDÉE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GILLES",
+     "km": 229,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "ÉCOLE D'AGRICULTURE",
+     "km": 238,
+     "alt": 64,
+     "kind": "autre"
+    },
+    {
+     "label": "CARREFOUR DE VILLEJEAN",
+     "km": 240,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "RENNES (Stade vélodrome)",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Global : la résolution de l'image est très faible. Les chiffres ci-dessus sont des lectures probables, non certaines. Les noms et les altitudes sont à vérifier sur un original de meilleure qualité.",
+    "total_km : le dernier kilomètre imprimé en bas à droite ressemble à 246 ou 248, mais il est illisible. Valeur mise à null.",
+    "RENNES (Stade vélodrome) : km imprimé illisible (246 ou 248 ?).",
+    "BREST : km 0 visible uniquement sur l'échelle, pas imprimé sous le nom. Altitude 34 incertaine.",
+    "GUIPAVAS : altitude 75 incertaine.",
+    "St-LAURENT - PONTHOU : nom imprimé en très petit, lecture incertaine. Rattachement au km 73 et à l'altitude 190 incertain.",
+    "LE PONTHOU : altitude illisible. Rattachement au km 70 incertain.",
+    "PLOUNÉVEZ-MOËDEC : aucun km ni altitude lisible sous le nom.",
+    "BELLE-ISLE-EN-TERRE : rattachement de l'altitude 137 incertain.",
+    "LOUARGAT : altitude lue 213, mais elle pourrait être 253.",
+    "GRÂCES / GUINGAMP : la colonne des km (107 / 108) est mal lisible. Rattachement incertain.",
+    "PLOUAGAT / CHÂTELAUDREN : les km 119 et 123 sont incertains. Les altitudes de la zone (142 / 182 / 163) sont mal lisibles.",
+    "TRÉMUSON : km 135 incertain. Altitude illisible.",
+    "St-BRIEUC / LANGUEUX / YFFINIAC : km 146 / 149 / 152 incertains.",
+    "St-RENÉ : aucun km ni altitude lisible.",
+    "LAMBALLE / NOYAL / PLESTAN : km 166 / 168 / 172 incertains.",
+    "LANGOUHÈDRE : nom et altitude 73 incertains. Km 179 incertain.",
+    "BROONS : km et altitude illisibles. Plusieurs petites altitudes sont empilées dans cette zone.",
+    "St-JOUAN-DE-L'ISLE : km 201 incertain. Altitude illisible (107 ?).",
+    "QUÉDILLAC : km et altitude illisibles (100 ?).",
+    "MONTAUBAN-DE-BRETAGNE : km 212 incertain. Altitude illisible (96 ?).",
+    "BÉDÉE : km et altitude illisibles.",
+    "St-GILLES : km 229 incertain. Altitude illisible.",
+    "CARREFOUR DE VILLEJEAN : nom imprimé en très petit, lecture incertaine. Altitude illisible."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 34,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "ST-HUBERT - PLOUNÉRAT",
+    "a": {
+     "label": "ST-HUBERT - PLOUNÉRAT",
+     "km": 75,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "CARREFOUR (nom illisible)",
+    "a": {
+     "label": "CARREFOUR (nom illisible)",
+     "km": 242,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "St-LAURENT - PONTHOU",
+    "b": {
+     "label": "St-LAURENT - PONTHOU",
+     "km": 73,
+     "alt": 190,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CARREFOUR DE VILLEJEAN",
+    "b": {
+     "label": "CARREFOUR DE VILLEJEAN",
+     "km": 240,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "BREST",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "BREST",
+    "a": null,
+    "b": 34
+   },
+   {
+    "type": "km",
+    "label": "LE PONTHOU",
+    "a": 72,
+    "b": 70
+   },
+   {
+    "type": "km",
+    "label": "PLOUNÉRIN",
+    "a": 82,
+    "b": 80
+   },
+   {
+    "type": "km",
+    "label": "KERAMANACH",
+    "a": 87,
+    "b": 83
+   },
+   {
+    "type": "km",
+    "label": "PLOUNÉVEZ-MOËDEC",
+    "a": 91,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "BELLE-ISLE-EN-TERRE",
+    "a": null,
+    "b": 91
+   },
+   {
+    "type": "km",
+    "label": "LOUARGAT",
+    "a": 96,
+    "b": 94
+   },
+   {
+    "type": "km",
+    "label": "GUINGAMP",
+    "a": 109,
+    "b": 108
+   },
+   {
+    "type": "km",
+    "label": "PLOUAGAT",
+    "a": 122,
+    "b": 119
+   },
+   {
+    "type": "altitude",
+    "label": "PLOUAGAT",
+    "a": null,
+    "b": 163
+   },
+   {
+    "type": "km",
+    "label": "CHÂTELAUDREN",
+    "a": 125,
+    "b": 123
+   },
+   {
+    "type": "altitude",
+    "label": "ST-BRIEUC",
+    "a": null,
+    "b": 32
+   },
+   {
+    "type": "km",
+    "label": "LAMBALLE",
+    "a": 165,
+    "b": 166
+   },
+   {
+    "type": "altitude",
+    "label": "LAMBALLE",
+    "a": 40,
+    "b": 53
+   },
+   {
+    "type": "km",
+    "label": "ST-JOUAN-DE-L'ISLE",
+    "a": 202,
+    "b": 201
+   },
+   {
+    "type": "altitude",
+    "label": "ÉCOLE D'AGRICULTURE",
+    "a": null,
+    "b": 64
+   },
+   {
+    "type": "km",
+    "label": "RENNES (STADE VÉLODROME)",
+    "a": 246,
+    "b": null
+   },
+   {
+    "type": "total",
+    "a": 246,
+    "b": null
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 30,
+   "manques": [
+    "Kéramanac'h",
+    "Saint-René (Hillion)",
+    "Langouhèdre (Plénée-Jugon)",
+    "Rennes (École d'agriculture)",
+    "Rennes (carrefour du chemin de Vezin)"
+   ],
+   "enTrop": [
+    "ST-HUBERT - PLOUNÉRAT",
+    "KERAMANACH",
+    "ST-RENÉ",
+    "LANGOUHÈDRE",
+    "ÉCOLE D'AGRICULTURE",
+    "CARREFOUR (nom illisible)"
+   ],
+   "kmDiff": [
+    {
+     "label": "Landerneau",
+     "cure": 18,
+     "lu": 19
+    },
+    {
+     "label": "Plounévez-Moëdec",
+     "cure": 87,
+     "lu": 91
+    },
+    {
+     "label": "Belle-Isle-en-Terre",
+     "cure": 91,
+     "lu": null
+    },
+    {
+     "label": "Guingamp",
+     "cure": 111,
+     "lu": 109
+    },
+    {
+     "label": "Plouagat",
+     "cure": 123,
+     "lu": 122
+    },
+    {
+     "label": "Saint-Brieuc",
+     "cure": 143,
+     "lu": 146
+    },
+    {
+     "label": "Langueux",
+     "cure": 147,
+     "lu": 149
+    },
+    {
+     "label": "Lamballe",
+     "cure": 163,
+     "lu": 165
+    },
+    {
+     "label": "Noyal",
+     "cure": 167,
+     "lu": 168
+    },
+    {
+     "label": "Plestan",
+     "cure": 171,
+     "lu": 172
+    },
+    {
+     "label": "Saint-Jouan-de-l'Isle",
+     "cure": 200,
+     "lu": 202
+    },
+    {
+     "label": "Quédillac",
+     "cure": 203,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Grâces",
+     "cure": 123,
+     "lu": 143
+    }
+   ]
+  },
+  {
+   "trouves": 30,
+   "manques": [
+    "Kéramanac'h",
+    "Saint-René (Hillion)",
+    "Langouhèdre (Plénée-Jugon)",
+    "Rennes (École d'agriculture)",
+    "Rennes (carrefour du chemin de Vezin)"
+   ],
+   "enTrop": [
+    "St-LAURENT - PONTHOU",
+    "KERAMANACH",
+    "St-RENÉ",
+    "LANGOUHÈDRE",
+    "ÉCOLE D'AGRICULTURE",
+    "CARREFOUR DE VILLEJEAN"
+   ],
+   "kmDiff": [
+    {
+     "label": "Brest",
+     "cure": 0,
+     "lu": null
+    },
+    {
+     "label": "Landerneau",
+     "cure": 18,
+     "lu": 19
+    },
+    {
+     "label": "Le Ponthou",
+     "cure": 72,
+     "lu": 70
+    },
+    {
+     "label": "Plounévez-Moëdec",
+     "cure": 87,
+     "lu": null
+    },
+    {
+     "label": "Louargat",
+     "cure": 96,
+     "lu": 94
+    },
+    {
+     "label": "Guingamp",
+     "cure": 111,
+     "lu": 108
+    },
+    {
+     "label": "Plouagat",
+     "cure": 123,
+     "lu": 119
+    },
+    {
+     "label": "Châtelaudren",
+     "cure": 125,
+     "lu": 123
+    },
+    {
+     "label": "Saint-Brieuc",
+     "cure": 143,
+     "lu": 146
+    },
+    {
+     "label": "Langueux",
+     "cure": 147,
+     "lu": 149
+    },
+    {
+     "label": "Lamballe",
+     "cure": 163,
+     "lu": 166
+    },
+    {
+     "label": "Noyal",
+     "cure": 167,
+     "lu": 168
+    },
+    {
+     "label": "Plestan",
+     "cure": 171,
+     "lu": 172
+    },
+    {
+     "label": "Saint-Jouan-de-l'Isle",
+     "cure": 200,
+     "lu": 201
+    },
+    {
+     "label": "Quédillac",
+     "cure": 203,
+     "lu": null
+    },
+    {
+     "label": "Rennes (stade vélodrome)",
+     "cure": 246,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Grâces",
+     "cure": 123,
+     "lu": 153
+    }
+   ]
+  }
+ ]
+}

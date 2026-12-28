@@ -1,0 +1,205 @@
+{
+ "year": "1955",
+ "stage": "14",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.3504,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "Albi",
+     "km": 0,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "Réalmont",
+     "km": null,
+     "alt": 223,
+     "kind": "ville"
+    },
+    {
+     "label": "Castres",
+     "km": 41,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Lafontasse",
+     "km": 57,
+     "alt": 674,
+     "kind": "col"
+    },
+    {
+     "label": "Le Bez",
+     "km": 62,
+     "alt": 640,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Col du Fauredon",
+     "km": 71,
+     "alt": 788,
+     "kind": "col"
+    },
+    {
+     "label": "Angles",
+     "km": 75,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Col de Cousines",
+     "km": 87,
+     "alt": 969,
+     "kind": "col"
+    },
+    {
+     "label": "Aigues Vives",
+     "km": 123,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "Saint-Marcel",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "Sallèles-d'Aude",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "Cuxac-d'Aude",
+     "km": 146,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "Narbonne (circuit)",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Albi : le « 0 » sous le nom est l'origine de la graduation, pas une borne « k » comme les autres ; si seule la ligne des bornes doit compter, km = null.",
+    "Réalmont : aucun km imprimé directement sous le nom (les bornes voisines 12k et 15k correspondent aux cotes 220 m et 274 m).",
+    "Angles : la cote « 815 m » est imprimée à droite du nom, à l'aplomb de la borne 78k, alors que les autres cotes sont à gauche de leur nom. Elle semble désigner le sommet sans nom du km 78 plutôt qu'Angles (km 75), d'où alt = null.",
+    "Aigues Vives : deux cotes voisines (124 m et 110 m) ; 124 m est retenue car alignée avec le nom, 110 m semblant correspondre au point suivant.",
+    "Saint-Marcel et Sallèles-d'Aude : pas de borne km imprimée sous ces noms (seules 133k et 146k figurent dans ce secteur).",
+    "Narbonne / total_km : aucune distance totale n'est imprimée ; « 13 m » à l'extrémité droite est l'altitude d'arrivée.",
+    "Le symbole manuscrit entouré « 5G » près du km 57 n'est pas un nom imprimé et n'a pas été transcrit."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "ALBI",
+     "km": null,
+     "alt": 174,
+     "kind": "ville"
+    },
+    {
+     "label": "REALMONT",
+     "km": null,
+     "alt": 223,
+     "kind": "ville"
+    },
+    {
+     "label": "CASTRES",
+     "km": 41,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE LAFONTASSE",
+     "km": 57,
+     "alt": 674,
+     "kind": "col"
+    },
+    {
+     "label": "LE BEZ",
+     "km": 62,
+     "alt": 640,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "COL DU FAUREDON",
+     "km": 71,
+     "alt": 788,
+     "kind": "col"
+    },
+    {
+     "label": "ANGLES",
+     "km": 75,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COL DE COUSINES",
+     "km": 87,
+     "alt": 969,
+     "kind": "col"
+    },
+    {
+     "label": "AIGUES VIVES",
+     "km": 123,
+     "alt": 124,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MARCEL",
+     "km": null,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "SALLÈLES-D'AUDE",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "CUXAC-D'AUDE",
+     "km": 146,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "NARBONNE (circuit)",
+     "km": null,
+     "alt": 13,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "ALBI : aucun km imprimé dans la rangée des km ; le 0 visible appartient à l'échelle, donc km laissé à null.",
+    "ANGLES : le nom est dans la colonne du km 75, qui n'a pas d'altitude imprimée. L'altitude « 815 m. » imprimée juste à droite correspond à la colonne du km 78 (sommet sans nom). Je ne l'ai pas attribuée à Angles, mais ce rattachement est incertain.",
+    "AIGUES VIVES : deux altitudes sont imprimées sous le nom, « 124 m. » et « 110 m. ». J'ai retenu 124 m (colonne du km 123) ; 110 m pourrait être l'altitude du village.",
+    "CUXAC-D'AUDE : le km 146 est imprimé légèrement à droite de la colonne du nom ; le rattachement est probable mais pas certain.",
+    "SAINT-MARCEL, SALLÈLES-D'AUDE, NARBONNE : aucun km imprimé sous ces noms.",
+    "total_km : aucune longueur totale imprimée. L'échelle s'arrête à 150, ce qui ne donne pas la distance.",
+    "Altitudes imprimées sans nom, non retenues comme points : 241 m (km 8), 220 m (km 12), 274 m (km 15), 262 m (km 26), 278 m (km 33), 460 m (sans km), 815 m (km 78), 646 m (sans km), 703 m (sans km), 306 m (km 98), 634 m (km 108), 498 m (km 114), 32 m (km 133).",
+    "Noms de départements TARN, HÉRAULT et AUDE imprimés sous l'axe des km : ce sont des zones, pas des points du parcours, donc ils ne figurent pas dans la liste.",
+    "Marque « 3G » entourée près du col de Lafontasse : annotation, pas un nom de lieu ; non retenue."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 13,
+  "desaccords": [
+   {
+    "type": "km",
+    "label": "Albi",
+    "a": 0,
+    "b": null
+   }
+  ]
+ }
+}

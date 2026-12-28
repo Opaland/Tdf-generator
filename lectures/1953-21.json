@@ -1,0 +1,518 @@
+{
+ "year": "1953",
+ "stage": "21",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2368,
+ "lectures": [
+  {
+   "total_km": 210,
+   "points": [
+    {
+     "label": "St Étienne",
+     "km": 0,
+     "alt": 517,
+     "kind": "ville"
+    },
+    {
+     "label": "La Fouillouse",
+     "km": 6,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Andrézieux",
+     "km": 14,
+     "alt": 378,
+     "kind": "ville"
+    },
+    {
+     "label": "Quatre Chemins",
+     "km": 17,
+     "alt": 384,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Sury le Comtal",
+     "km": null,
+     "alt": 383,
+     "kind": "ville"
+    },
+    {
+     "label": "Montbrison",
+     "km": 32,
+     "alt": 394,
+     "kind": "ville"
+    },
+    {
+     "label": "Champdieu",
+     "km": 35,
+     "alt": 390,
+     "kind": "ville"
+    },
+    {
+     "label": "Marcilly le Pavé",
+     "km": 41,
+     "alt": 439,
+     "kind": "ville"
+    },
+    {
+     "label": "Boën sur Lignon",
+     "km": 49,
+     "alt": 389,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Thurin",
+     "km": 64,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Julien la Vêtre",
+     "km": null,
+     "alt": 609,
+     "kind": "ville"
+    },
+    {
+     "label": "Noirétable",
+     "km": 76,
+     "alt": 722,
+     "kind": "ville"
+    },
+    {
+     "label": "Chabreloche",
+     "km": 86,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "La Monnerie le Montel",
+     "km": 94,
+     "alt": 637,
+     "kind": "ville"
+    },
+    {
+     "label": "Thiers",
+     "km": null,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont de Dore",
+     "km": 106,
+     "alt": 304,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Crevant la Veine",
+     "km": 119,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maringues",
+     "km": 124,
+     "alt": 286,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Ignat",
+     "km": 129,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Martres sur Morge",
+     "km": 134,
+     "alt": 331,
+     "kind": "ville"
+    },
+    {
+     "label": "Varennes",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Cellule",
+     "km": 137,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "Davayat",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Combronde",
+     "km": 148,
+     "alt": 372,
+     "kind": "ville"
+    },
+    {
+     "label": "Côte du Bois des Lapins",
+     "km": 158,
+     "alt": 640,
+     "kind": "côte"
+    },
+    {
+     "label": "St-Pardoux",
+     "km": null,
+     "alt": 637,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont de Menat",
+     "km": null,
+     "alt": 350,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Côte de la Faye",
+     "km": 177,
+     "alt": 551,
+     "kind": "côte"
+    },
+    {
+     "label": "St-Éloy-les-Mines",
+     "km": 180,
+     "alt": 485,
+     "kind": "ville"
+    },
+    {
+     "label": "Montaigut",
+     "km": 186,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "Ars les Fayets",
+     "km": 189,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Durdat-la-Requille",
+     "km": 197,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "Néris-les-Bains",
+     "km": 202,
+     "alt": 354,
+     "kind": "ville"
+    },
+    {
+     "label": "Montluçon",
+     "km": 210,
+     "alt": 203,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "St Étienne : le km 0 et le km 210 de Montluçon sont ceux imprimés aux extrémités de l'échelle et de la longueur totale (« 210 k »). Aucun km n'est imprimé sous ces noms eux-mêmes.",
+    "Andrézieux / Quatre Chemins / Sury le Comtal : seuls trois km (6, 14?, 17) sont imprimés pour quatre noms. Le « 14 » peut aussi se lire « 16 ». L'attribution du 17 à Quatre Chemins plutôt qu'à Sury le Comtal est incertaine.",
+    "La Fouillouse : altitude non lisible.",
+    "Montbrison : la mention « 450 m. » imprimée juste avant semble désigner une bosse sans nom. J'ai retenu 394 m pour la ville.",
+    "St-Thurin et St-Julien la Vêtre : je ne lis pas d'altitude pour St-Thurin ni de km pour St-Julien la Vêtre. Les altitudes 405, 435 et 456 m, imprimées sans nom, ne sont pas reprises comme points.",
+    "La Monnerie le Montel : le km peut se lire 94 ou 99.",
+    "Thiers : aucun km lisible sous le nom.",
+    "Varennes / Cellule : un seul km (137) est lisible pour ces deux noms. Je l'ai attribué à Cellule, Varennes reste sans km ni altitude lisibles.",
+    "Davayat : le km 143 est imprimé légèrement à droite du nom. Il pourrait correspondre à la bosse sans nom de 435 m.",
+    "St-Pardoux : l'altitude 637 m est incertaine. Une cote 635 m, imprimée juste après, pourrait aussi s'y rapporter.",
+    "Pont de Menat : aucun km lisible.",
+    "Montaigut / Ars les Fayets : les km 186 et 189 sont serrés et peu lisibles (« 186/189 »). L'altitude d'Ars les Fayets (550 ou 559 m ?) est illisible. Le troisième pictogramme de côte (3e catégorie), autour du km 189, n'a pas de nom de côte clairement associé.",
+    "Durdat-la-Requille / Néris-les-Bains : des cotes 490 m et 462 m sont imprimées entre les deux, sans nom clairement associé.",
+    "Néris-les-Bains : l'altitude 354 m est incertaine (lecture difficile)."
+   ]
+  },
+  {
+   "total_km": 210,
+   "points": [
+    {
+     "label": "St Étienne",
+     "km": 0,
+     "alt": 517,
+     "kind": "ville"
+    },
+    {
+     "label": "La Fouillouse",
+     "km": 6,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Andrézieux",
+     "km": 14,
+     "alt": 378,
+     "kind": "ville"
+    },
+    {
+     "label": "Quatre Chemins",
+     "km": 17,
+     "alt": 384,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Sury le Comtal",
+     "km": null,
+     "alt": 383,
+     "kind": "ville"
+    },
+    {
+     "label": "Montbrison",
+     "km": 30,
+     "alt": 394,
+     "kind": "ville"
+    },
+    {
+     "label": "Champdieu",
+     "km": 35,
+     "alt": 390,
+     "kind": "ville"
+    },
+    {
+     "label": "Marcilly le Pavé",
+     "km": 41,
+     "alt": 439,
+     "kind": "ville"
+    },
+    {
+     "label": "Boën sur Lignon",
+     "km": 49,
+     "alt": 389,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Thurin",
+     "km": 64,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Julien la Vêtre",
+     "km": null,
+     "alt": 609,
+     "kind": "ville"
+    },
+    {
+     "label": "Noirétable",
+     "km": 76,
+     "alt": 722,
+     "kind": "ville"
+    },
+    {
+     "label": "Chabreloche",
+     "km": 86,
+     "alt": 620,
+     "kind": "ville"
+    },
+    {
+     "label": "La Monnerie le Monte",
+     "km": 94,
+     "alt": 637,
+     "kind": "ville"
+    },
+    {
+     "label": "Thiers",
+     "km": null,
+     "alt": 436,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont de Dore",
+     "km": 106,
+     "alt": 304,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Crevant la Veine",
+     "km": 119,
+     "alt": 350,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Maringues",
+     "km": 124,
+     "alt": 286,
+     "kind": "ville"
+    },
+    {
+     "label": "St-Ignat",
+     "km": 129,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Martres sur Morge",
+     "km": 134,
+     "alt": 331,
+     "kind": "ville"
+    },
+    {
+     "label": "Varennes",
+     "km": 137,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Cellule",
+     "km": null,
+     "alt": 328,
+     "kind": "ville"
+    },
+    {
+     "label": "Davayat",
+     "km": 143,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "Combronde",
+     "km": 148,
+     "alt": 392,
+     "kind": "ville"
+    },
+    {
+     "label": "Côte du Bois des Lapins",
+     "km": 158,
+     "alt": 640,
+     "kind": "côte"
+    },
+    {
+     "label": "St-Pardoux",
+     "km": null,
+     "alt": 637,
+     "kind": "ville"
+    },
+    {
+     "label": "Pont de Menat",
+     "km": null,
+     "alt": 359,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "Côte de la Faye",
+     "km": 177,
+     "alt": 637,
+     "kind": "côte"
+    },
+    {
+     "label": "St-Éloy-les-Mines",
+     "km": 180,
+     "alt": 485,
+     "kind": "ville"
+    },
+    {
+     "label": "Montaigut",
+     "km": 186,
+     "alt": 500,
+     "kind": "ville"
+    },
+    {
+     "label": "Ars les Fayets",
+     "km": 189,
+     "alt": 550,
+     "kind": "ville"
+    },
+    {
+     "label": "Durdat-la-Requille",
+     "km": 197,
+     "alt": 460,
+     "kind": "ville"
+    },
+    {
+     "label": "Néris-les-Bains",
+     "km": 202,
+     "alt": 354,
+     "kind": "ville"
+    },
+    {
+     "label": "Montluçon",
+     "km": 210,
+     "alt": 203,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Quatre Chemins / Sury le Comtal : un seul km imprimé (17) pour ces deux noms. Il est rattaché à Quatre Chemins d'après sa position, Sury laissé à null.",
+    "St-Julien la Vêtre : aucun km imprimé lisible sous le nom entre 64 et 76, donc null.",
+    "La Monnerie le Monte / Thiers : le km imprimé entre 86 et 106 se lit 94 ou 99. Il est rattaché à La Monnerie avec la lecture 94, Thiers laissé à null.",
+    "Varennes / Cellule : les km 134 et 137 sont serrés sous trois noms. 137 est attribué à Varennes, Cellule laissé à null.",
+    "St-Pardoux : l'altitude 637 m est lue parmi trois cotes serrées (640, 637, 635) en haut de la Côte du Bois des Lapins.",
+    "Durdat-la-Requille / Néris-les-Bains : quatre cotes serrées (460, 490, 462, 354). Le rattachement 460 → Durdat et 354 → Néris est incertain.",
+    "Plusieurs altitudes imprimées sans nom associé (450, 405, 435, 456, 300, 315, 435, 383, 635, 551, 490, 462 m) ne sont pas listées, car elles ne correspondent à aucun nom."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 33,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "La Monnerie le Montel",
+    "a": {
+     "label": "La Monnerie le Montel",
+     "km": 94,
+     "alt": 637,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "La Monnerie le Monte",
+    "b": {
+     "label": "La Monnerie le Monte",
+     "km": 94,
+     "alt": 637,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "Montbrison",
+    "a": 32,
+    "b": 30
+   },
+   {
+    "type": "altitude",
+    "label": "Crevant la Veine",
+    "a": null,
+    "b": 350
+   },
+   {
+    "type": "km",
+    "label": "Varennes",
+    "a": null,
+    "b": 137
+   },
+   {
+    "type": "km",
+    "label": "Cellule",
+    "a": 137,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "Combronde",
+    "a": 372,
+    "b": 392
+   },
+   {
+    "type": "altitude",
+    "label": "Côte de la Faye",
+    "a": 551,
+    "b": 637
+   },
+   {
+    "type": "altitude",
+    "label": "Ars les Fayets",
+    "a": null,
+    "b": 550
+   }
+  ]
+ }
+}

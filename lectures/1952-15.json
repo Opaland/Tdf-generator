@@ -1,0 +1,984 @@
+{
+ "year": "1952",
+ "stage": "15",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2418,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "AVIGNON (PONT)",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.100 - N.570",
+     "km": 12,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "REMOULINS",
+     "km": 22,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BONNET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEZOUCE",
+     "km": 29,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GERVASY",
+     "km": 31,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NÎMES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MILHAUD",
+     "km": 48,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "UCHAUD",
+     "km": 53,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES BARAQUES",
+     "km": 56,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LUNEL",
+     "km": 68,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LUNEL-VIEL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BRÈS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAILLARGUES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDARGUES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPELLIER",
+     "km": 92,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MIREVAL",
+     "km": 106,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIGNAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PEYRADE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SÈTE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "AGDE",
+     "km": 144,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VIAS",
+     "km": 148,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉZIERS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NISSAN",
+     "km": 177,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COURSAN",
+     "km": 182,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NARBONNE",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "PRATS-DE-CEST",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SIGEAN",
+     "km": 214,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CABANES DE LA PALME",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES CABANES DE FITOU",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SALSES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAS DE LA GARRIGUE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE VERNET",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PERPIGNAN",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "total_km : le dernier kilomètre imprimé sous Perpignan est illisible (peut-être 255, non confirmé)",
+    "Altitudes : les cotes sont imprimées verticalement au-dessus du tracé. Leur rattachement à chaque nom et leurs chiffres sont trop incertains à cette résolution. Toutes sont mises à null.",
+    "AVIGNON (PONT) : altitude illisible (peut-être 23)",
+    "CAR. N.100 - N.570 : altitude illisible (147 ou 154, rattachement incertain). Le km 12 est imprimé légèrement à gauche du nom.",
+    "REMOULINS : km 22 lu avec une confiance moyenne",
+    "St-BONNET : aucun km lisible sous le nom",
+    "NÎMES : km imprimé illisible",
+    "LUNEL-VIEL, St-BRÈS, BAILLARGUES, VENDARGUES : série de km serrés (lecture possible 70 ou 71, 76, 78, 79, 85) dont l'attribution à chaque nom est impossible",
+    "FRONTIGNAN, LA PEYRADE, SÈTE : km illisibles (environ 110 à 117, valeurs exactes non lisibles)",
+    "BÉZIERS : km illisible (peut-être 166)",
+    "NARBONNE : km illisible (186 ou 188)",
+    "PRATS-DE-CEST : km illisible (199 ou 200)",
+    "LES CABANES DE LA PALME : km illisible (peut-être 221)",
+    "LES CABANES DE FITOU : km illisible (229 ou 231)",
+    "SALSES, MAS DE LA GARRIGUE, LE VERNET, PERPIGNAN : km serrés en fin de profil (environ 235 à 255), illisibles"
+   ]
+  },
+  {
+   "total_km": 258,
+   "points": [
+    {
+     "label": "AVIGNON (PONT)",
+     "km": 0,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "CAR. N.100 - N.576",
+     "km": 12,
+     "alt": null,
+     "kind": "autre"
+    },
+    {
+     "label": "REMOULINS",
+     "km": 22,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BONNET",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BEZOUCE",
+     "km": 29,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-GERVASY",
+     "km": 31,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NIMES",
+     "km": 40,
+     "alt": 43,
+     "kind": "ville"
+    },
+    {
+     "label": "MILHAUD",
+     "km": 48,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "UCHAUD",
+     "km": 53,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES BARAQUES",
+     "km": 56,
+     "alt": 20,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LUNEL",
+     "km": 68,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LUNEL-VIEIL",
+     "km": 71,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "St-BRÈS",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BAILLARGUES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VENDARGUES",
+     "km": 81,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTPELLIER",
+     "km": 92,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MIREVAL",
+     "km": 106,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "FRONTIGNAN",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PEYRADE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SÈTE",
+     "km": null,
+     "alt": 4,
+     "kind": "ville"
+    },
+    {
+     "label": "AGDE",
+     "km": 144,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "VIAS",
+     "km": 148,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "BÉZIERS",
+     "km": 166,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "NISSAN",
+     "km": 177,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "COURSAN",
+     "km": null,
+     "alt": 7,
+     "kind": "ville"
+    },
+    {
+     "label": "NARBONNE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "PRAT-DE-CEST",
+     "km": 202,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SIGEAN",
+     "km": 216,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "LES CABANES DE LA PALME",
+     "km": 222,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LES CABANES DE FITOU",
+     "km": 229,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "SALSES",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    },
+    {
+     "label": "MAS DE LA GARRIGUE",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "LE VERNET",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PERPIGNAN",
+     "km": 258,
+     "alt": null,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "Résolution générale : l'image est trop petite pour lire de façon fiable la plupart des altitudes verticales (chiffres suivis de « - » ou « + ») ; seules les valeurs assez lisibles ont été conservées, les autres sont à null.",
+    "total_km : la valeur finale semble être 258, mais la lecture est partielle (chiffres en bord d'image et chevauchés).",
+    "AVIGNON (PONT) : l'altitude empilée (23 ? 53 ?) est illisible.",
+    "CAR. N.100 - N.576 : plusieurs altitudes sont empilées (147 ? 154 ? 99 ?) ; impossible de savoir laquelle se rattache au carrefour.",
+    "REMOULINS / St-BONNET : un chiffre d'altitude (25 ? 37 ?) se trouve entre les deux noms, rattachement incertain ; aucun km n'est lisible sous St-Bonnet.",
+    "BEZOUCE / St-GERVASY : les km 29 et 31 sont lus avec doute, et les altitudes (60 ? 68 ?) sont illisibles.",
+    "MILHAUD, UCHAUD, LUNEL, LUNEL-VIEIL, VENDARGUES, MONTPELLIER, MIREVAL : les altitudes sont illisibles (petits chiffres empilés).",
+    "St-BRÈS / BAILLARGUES : les km imprimés (74 ? 76 ? 78 ?) sont trop serrés pour être rattachés avec certitude, d'où null.",
+    "FRONTIGNAN, LA PEYRADE, SÈTE : la série de km (112 ? 117 ? 120 ?) est illisible, d'où null.",
+    "AGDE, VIAS, BÉZIERS, NISSAN : les altitudes empilées sont illisibles.",
+    "Un km 182 semble imprimé près de la limite Hérault/Aude, sans nom rattachable avec certitude.",
+    "COURSAN / NARBONNE : les km (186 ? 191 ? 193 ?) ne sont pas lisibles de façon sûre.",
+    "PRAT-DE-CEST, SIGEAN, LES CABANES DE LA PALME, LES CABANES DE FITOU : les altitudes sont illisibles.",
+    "SALSES, MAS DE LA GARRIGUE, LE VERNET : la série finale de km (233 ? 239 ? 245 ? 252 ?) est trop serrée pour un rattachement fiable ; les altitudes sont illisibles.",
+    "PERPIGNAN : l'altitude (37 ?) est illisible."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 31,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CAR. N.100 - N.570",
+    "a": {
+     "label": "CAR. N.100 - N.570",
+     "km": 12,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "LUNEL-VIEL",
+    "a": {
+     "label": "LUNEL-VIEL",
+     "km": null,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de B",
+    "label": "PRATS-DE-CEST",
+    "a": {
+     "label": "PRATS-DE-CEST",
+     "km": null,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CAR. N.100 - N.576",
+    "b": {
+     "label": "CAR. N.100 - N.576",
+     "km": 12,
+     "alt": null,
+     "kind": "autre"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "LUNEL-VIEIL",
+    "b": {
+     "label": "LUNEL-VIEIL",
+     "km": 71,
+     "alt": null,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "PRAT-DE-CEST",
+    "b": {
+     "label": "PRAT-DE-CEST",
+     "km": 202,
+     "alt": null,
+     "kind": "lieu-dit"
+    }
+   },
+   {
+    "type": "km",
+    "label": "NÎMES",
+    "a": null,
+    "b": 40
+   },
+   {
+    "type": "altitude",
+    "label": "NÎMES",
+    "a": null,
+    "b": 43
+   },
+   {
+    "type": "altitude",
+    "label": "LES BARAQUES",
+    "a": null,
+    "b": 20
+   },
+   {
+    "type": "km",
+    "label": "VENDARGUES",
+    "a": null,
+    "b": 81
+   },
+   {
+    "type": "altitude",
+    "label": "FRONTIGNAN",
+    "a": null,
+    "b": 6
+   },
+   {
+    "type": "altitude",
+    "label": "SÈTE",
+    "a": null,
+    "b": 4
+   },
+   {
+    "type": "km",
+    "label": "BÉZIERS",
+    "a": null,
+    "b": 166
+   },
+   {
+    "type": "km",
+    "label": "COURSAN",
+    "a": 182,
+    "b": null
+   },
+   {
+    "type": "altitude",
+    "label": "COURSAN",
+    "a": null,
+    "b": 7
+   },
+   {
+    "type": "altitude",
+    "label": "NARBONNE",
+    "a": null,
+    "b": 9
+   },
+   {
+    "type": "km",
+    "label": "SIGEAN",
+    "a": 214,
+    "b": 216
+   },
+   {
+    "type": "km",
+    "label": "LES CABANES DE LA PALME",
+    "a": null,
+    "b": 222
+   },
+   {
+    "type": "km",
+    "label": "LES CABANES DE FITOU",
+    "a": null,
+    "b": 229
+   },
+   {
+    "type": "km",
+    "label": "PERPIGNAN",
+    "a": null,
+    "b": 258
+   },
+   {
+    "type": "total",
+    "a": null,
+    "b": 258
+   }
+  ]
+ },
+ "confrontation": [
+  {
+   "trouves": 27,
+   "manques": [
+    "Avignon",
+    "Carrefour N 100 - N 576",
+    "Saint-Bonnet-du-Gard",
+    "Nissan-lez-Enserune",
+    "Prat-de-Cest",
+    "Salses-le-Château",
+    "Le Vernet (Perpignan)"
+   ],
+   "enTrop": [
+    "AVIGNON (PONT)",
+    "CAR. N.100 - N.570",
+    "St-BONNET",
+    "NISSAN",
+    "PRATS-DE-CEST",
+    "SALSES",
+    "LE VERNET"
+   ],
+   "kmDiff": [
+    {
+     "label": "Remoulins",
+     "cure": 21,
+     "lu": 22
+    },
+    {
+     "label": "Les Baraques",
+     "cure": 58,
+     "lu": 56
+    },
+    {
+     "label": "Lunel-Viel",
+     "cure": 72,
+     "lu": null
+    },
+    {
+     "label": "Saint-Brès",
+     "cure": 76,
+     "lu": null
+    },
+    {
+     "label": "Baillargues",
+     "cure": 78,
+     "lu": null
+    },
+    {
+     "label": "Vendargues",
+     "cure": 83,
+     "lu": null
+    },
+    {
+     "label": "Frontignan",
+     "cure": 114,
+     "lu": null
+    },
+    {
+     "label": "La Peyrade",
+     "cure": 117,
+     "lu": null
+    },
+    {
+     "label": "Sète",
+     "cure": 121,
+     "lu": null
+    },
+    {
+     "label": "Béziers",
+     "cure": 166,
+     "lu": null
+    },
+    {
+     "label": "Coursan",
+     "cure": 186,
+     "lu": 182
+    },
+    {
+     "label": "Narbonne",
+     "cure": 193,
+     "lu": null
+    },
+    {
+     "label": "Les Cabanes de La Palme",
+     "cure": 222,
+     "lu": null
+    },
+    {
+     "label": "Les Cabanes de Fitou",
+     "cure": 229,
+     "lu": null
+    },
+    {
+     "label": "Mas de la Garrigue",
+     "cure": 245,
+     "lu": null
+    },
+    {
+     "label": "Perpignan",
+     "cure": 255,
+     "lu": null
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Remoulins",
+     "cure": 26,
+     "lu": null
+    },
+    {
+     "label": "Bezouce",
+     "cure": 104,
+     "lu": null
+    },
+    {
+     "label": "Saint-Gervasy",
+     "cure": 60,
+     "lu": null
+    },
+    {
+     "label": "Nîmes",
+     "cure": 45,
+     "lu": null
+    },
+    {
+     "label": "Milhaud",
+     "cure": 35,
+     "lu": null
+    },
+    {
+     "label": "Les Baraques",
+     "cure": 20,
+     "lu": null
+    },
+    {
+     "label": "Lunel",
+     "cure": 9,
+     "lu": null
+    },
+    {
+     "label": "Lunel-Viel",
+     "cure": 15,
+     "lu": null
+    },
+    {
+     "label": "Vendargues",
+     "cure": 40,
+     "lu": null
+    },
+    {
+     "label": "Montpellier",
+     "cure": 43,
+     "lu": null
+    },
+    {
+     "label": "Frontignan",
+     "cure": 4,
+     "lu": null
+    },
+    {
+     "label": "Sète",
+     "cure": 4,
+     "lu": null
+    },
+    {
+     "label": "Vias",
+     "cure": 10,
+     "lu": null
+    },
+    {
+     "label": "Béziers",
+     "cure": 9,
+     "lu": null
+    },
+    {
+     "label": "Narbonne",
+     "cure": 9,
+     "lu": null
+    },
+    {
+     "label": "Sigean",
+     "cure": 35,
+     "lu": null
+    },
+    {
+     "label": "Les Cabanes de La Palme",
+     "cure": 10,
+     "lu": null
+    },
+    {
+     "label": "Les Cabanes de Fitou",
+     "cure": 5,
+     "lu": null
+    },
+    {
+     "label": "Mas de la Garrigue",
+     "cure": 15,
+     "lu": null
+    }
+   ]
+  },
+  {
+   "trouves": 28,
+   "manques": [
+    "Avignon",
+    "Saint-Bonnet-du-Gard",
+    "Lunel-Viel",
+    "Nissan-lez-Enserune",
+    "Salses-le-Château",
+    "Le Vernet (Perpignan)"
+   ],
+   "enTrop": [
+    "AVIGNON (PONT)",
+    "St-BONNET",
+    "LUNEL-VIEIL",
+    "NISSAN",
+    "SALSES",
+    "LE VERNET"
+   ],
+   "kmDiff": [
+    {
+     "label": "Remoulins",
+     "cure": 21,
+     "lu": 22
+    },
+    {
+     "label": "Les Baraques",
+     "cure": 58,
+     "lu": 56
+    },
+    {
+     "label": "Saint-Brès",
+     "cure": 76,
+     "lu": null
+    },
+    {
+     "label": "Baillargues",
+     "cure": 78,
+     "lu": null
+    },
+    {
+     "label": "Vendargues",
+     "cure": 83,
+     "lu": 81
+    },
+    {
+     "label": "Frontignan",
+     "cure": 114,
+     "lu": null
+    },
+    {
+     "label": "La Peyrade",
+     "cure": 117,
+     "lu": null
+    },
+    {
+     "label": "Sète",
+     "cure": 121,
+     "lu": null
+    },
+    {
+     "label": "Coursan",
+     "cure": 186,
+     "lu": null
+    },
+    {
+     "label": "Narbonne",
+     "cure": 193,
+     "lu": null
+    },
+    {
+     "label": "Prat-de-Cest",
+     "cure": 201,
+     "lu": 202
+    },
+    {
+     "label": "Sigean",
+     "cure": 214,
+     "lu": 216
+    },
+    {
+     "label": "Mas de la Garrigue",
+     "cure": 245,
+     "lu": null
+    },
+    {
+     "label": "Perpignan",
+     "cure": 255,
+     "lu": 258
+    }
+   ],
+   "altDiff": [
+    {
+     "label": "Carrefour N 100 - N 576",
+     "cure": 154,
+     "lu": null
+    },
+    {
+     "label": "Remoulins",
+     "cure": 26,
+     "lu": null
+    },
+    {
+     "label": "Bezouce",
+     "cure": 104,
+     "lu": null
+    },
+    {
+     "label": "Saint-Gervasy",
+     "cure": 60,
+     "lu": null
+    },
+    {
+     "label": "Milhaud",
+     "cure": 35,
+     "lu": null
+    },
+    {
+     "label": "Lunel",
+     "cure": 9,
+     "lu": null
+    },
+    {
+     "label": "Vendargues",
+     "cure": 40,
+     "lu": null
+    },
+    {
+     "label": "Montpellier",
+     "cure": 43,
+     "lu": null
+    },
+    {
+     "label": "Vias",
+     "cure": 10,
+     "lu": null
+    },
+    {
+     "label": "Béziers",
+     "cure": 9,
+     "lu": null
+    },
+    {
+     "label": "Prat-de-Cest",
+     "cure": 15,
+     "lu": null
+    },
+    {
+     "label": "Sigean",
+     "cure": 35,
+     "lu": null
+    },
+    {
+     "label": "Les Cabanes de La Palme",
+     "cure": 10,
+     "lu": null
+    },
+    {
+     "label": "Les Cabanes de Fitou",
+     "cure": 5,
+     "lu": null
+    },
+    {
+     "label": "Mas de la Garrigue",
+     "cure": 15,
+     "lu": null
+    }
+   ]
+  }
+ ]
+}

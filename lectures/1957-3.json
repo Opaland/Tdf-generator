@@ -1,0 +1,425 @@
+{
+ "year": "1957",
+ "stage": "3",
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.2594,
+ "lectures": [
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": 0,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "MONDEVILLE",
+     "km": 2,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "GIBERVILLE",
+     "km": 5,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "SANNERVILLE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TROARN",
+     "km": 11,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SAMSON",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "COUSTRANVILLE",
+     "km": 18,
+     "alt": 18,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "DOZULÉ",
+     "km": 23,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOURG",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANNEBAULT",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HAIE-TONDUE",
+     "km": 35,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT-L'ÉVÊQUE",
+     "km": 42,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-BENOÎT D'HÉBERTOT",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BEUZEVILLE",
+     "km": 54,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MACLOU",
+     "km": 62,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUTAINVILLE",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AUDEMER",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "CORNEVILLE-S.-RISLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "APPEVILLE dit ANNEBAULT",
+     "km": null,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTFORT-S.-RISLE",
+     "km": null,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PRÉE",
+     "km": 84,
+     "alt": 136,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOISSY-LE-CHÂTEAU",
+     "km": 91,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGTHEROU",
+     "km": null,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-OUEN-DU-TILLEUL",
+     "km": 106,
+     "alt": 133,
+     "kind": "ville"
+    },
+    {
+     "label": "ELBEUF",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURVILLE-LA-RIVIÈRE",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "AMFREVILLE",
+     "km": 126,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAEN : le km 0 est le zéro de l'échelle, placé sous le départ. Il ne s'agit pas d'un kilométrage propre imprimé sous le nom.",
+    "LA HAIE-TONDUE : seul « m. » est lisible, le chiffre de l'altitude manque ou est illisible.",
+    "CORNEVILLE-S.-RISLE : un km imprimé se lit « 66 » sous cette zone. Il est incohérent avec SAINT-MACLOU au km 62 suivi de TOUTAINVILLE et PONT-AUDEMER, et vaut probablement 76. Il est mis à null.",
+    "CORNEVILLE-S.-RISLE : le nom semble imprimé « CORNEVIILLE » (coquille ou défaut d'impression).",
+    "LA PRÉE / MONTFORT-S.-RISLE : l'attribution du km 84 est ambiguë. Il est placé sous LA PRÉE mais pourrait correspondre à MONTFORT-S.-RISLE.",
+    "BOURGTHEROU : le nom paraît tronqué à l'impression, probablement BOURGTHEROULDE.",
+    "ST-OUEN-DU-TILLEUL : deux altitudes (133 m et 121 m) sont imprimées à proximité. 133 m est retenu.",
+    "Altitude 121 m : imprimée entre ST-OUEN-DU-TILLEUL et ELBEUF sans nom lisible associé. Elle n'est pas ajoutée comme point.",
+    "ST-OUEN-DU-TILLEUL : l'attribution du km 106 pourrait aussi concerner le point à 121 m.",
+    "AMFREVILLE : le nom est imprimé de façon dégradée (« AMFREVILLI E. »).",
+    "Longueur totale : aucune distance totale n'est imprimée. L'échelle dépasse 130 km mais n'a pas été utilisée."
+   ]
+  },
+  {
+   "total_km": null,
+   "points": [
+    {
+     "label": "CAEN",
+     "km": null,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "MONDEVILLE",
+     "km": 2,
+     "alt": 20,
+     "kind": "ville"
+    },
+    {
+     "label": "GIBERVILLE",
+     "km": 5,
+     "alt": 17,
+     "kind": "ville"
+    },
+    {
+     "label": "SANNERVILLE",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TROARN",
+     "km": 11,
+     "alt": 11,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-SAMSON",
+     "km": null,
+     "alt": 6,
+     "kind": "ville"
+    },
+    {
+     "label": "COUSTRANVILLE",
+     "km": 18,
+     "alt": 18,
+     "kind": "ville"
+    },
+    {
+     "label": "DOZULÉ",
+     "km": 23,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "LE BOURG",
+     "km": null,
+     "alt": 10,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "ANNEBAULT",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "LA HAIE-TONDUE",
+     "km": 35,
+     "alt": null,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "PONT-L'ÉVÊQUE",
+     "km": 42,
+     "alt": 10,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-BENOÎT D'HÉBERTOT",
+     "km": null,
+     "alt": 140,
+     "kind": "ville"
+    },
+    {
+     "label": "BEUZEVILLE",
+     "km": 54,
+     "alt": 130,
+     "kind": "ville"
+    },
+    {
+     "label": "SAINT-MACLOU",
+     "km": 62,
+     "alt": 113,
+     "kind": "ville"
+    },
+    {
+     "label": "TOUTAINVILLE",
+     "km": null,
+     "alt": 14,
+     "kind": "ville"
+    },
+    {
+     "label": "PONT-AUDEMER",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "CORNEVIILLE-S.-RISLE",
+     "km": 66,
+     "alt": 30,
+     "kind": "ville"
+    },
+    {
+     "label": "APPEVILLE dit ANNEBAULT",
+     "km": null,
+     "alt": 21,
+     "kind": "ville"
+    },
+    {
+     "label": "MONTFORT-S.-RISLE",
+     "km": 84,
+     "alt": 35,
+     "kind": "ville"
+    },
+    {
+     "label": "LA PRÉE",
+     "km": null,
+     "alt": 136,
+     "kind": "lieu-dit"
+    },
+    {
+     "label": "BOISSY-LE-CHÂTEAU",
+     "km": 91,
+     "alt": 145,
+     "kind": "ville"
+    },
+    {
+     "label": "BOURGTHEROU",
+     "km": null,
+     "alt": 127,
+     "kind": "ville"
+    },
+    {
+     "label": "ST-OUEN-DU-TILLEUL",
+     "km": 106,
+     "alt": 133,
+     "kind": "ville"
+    },
+    {
+     "label": "ELBEUF",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    },
+    {
+     "label": "TOURVILLE-LA-RIVIÈRE",
+     "km": null,
+     "alt": 5,
+     "kind": "ville"
+    },
+    {
+     "label": "AMFREVILLE",
+     "km": 128,
+     "alt": 8,
+     "kind": "ville"
+    },
+    {
+     "label": "ROUEN",
+     "km": null,
+     "alt": 9,
+     "kind": "ville"
+    }
+   ],
+   "doutes": [
+    "CAEN : aucun km imprimé dans la rangée des kilomètres de passage. Le seul « 0 » est celui de l'échelle graduée, donc km laissé à null.",
+    "LA HAIE-TONDUE : le « m. » est imprimé, mais le chiffre d'altitude qui le précède est absent ou illisible.",
+    "CORNEVIILLE-S.-RISLE : le nom est transcrit tel qu'imprimé (coquille probable pour CORNEVILLE). Le km imprimé « 66 » est placé vers la graduation 77 et contredit l'ordre des points. Il pourrait s'agir d'une coquille pour 76 ou 77.",
+    "BOURGTHEROU : le nom paraît tronqué à l'impression (BOURGTHEROULDE probable).",
+    "ST-OUEN-DU-TILLEUL : le rattachement de l'altitude « 133 m. » et du km « 106 » à ce nom est probable mais pas certain.",
+    "Une altitude « 121 m. » est imprimée entre ST-OUEN-DU-TILLEUL et ELBEUF sans nom associé. Elle n'a pas été transformée en point.",
+    "total_km : aucune longueur totale n'est imprimée. L'échelle dépasse 130 mais n'a pas été utilisée."
+   ]
+  }
+ ],
+ "comparaison": {
+  "accords": 27,
+  "desaccords": [
+   {
+    "type": "absent de B",
+    "label": "CORNEVILLE-S.-RISLE",
+    "a": {
+     "label": "CORNEVILLE-S.-RISLE",
+     "km": null,
+     "alt": 30,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "absent de A",
+    "label": "CORNEVIILLE-S.-RISLE",
+    "b": {
+     "label": "CORNEVIILLE-S.-RISLE",
+     "km": 66,
+     "alt": 30,
+     "kind": "ville"
+    }
+   },
+   {
+    "type": "km",
+    "label": "CAEN",
+    "a": 0,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "MONTFORT-S.-RISLE",
+    "a": null,
+    "b": 84
+   },
+   {
+    "type": "km",
+    "label": "LA PRÉE",
+    "a": 84,
+    "b": null
+   },
+   {
+    "type": "km",
+    "label": "AMFREVILLE",
+    "a": 126,
+    "b": 128
+   }
+  ]
+ }
+}
