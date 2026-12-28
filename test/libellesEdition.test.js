@@ -37,6 +37,6 @@ test('#1032 : un sommet que le tracé n\'atteint pas est dit', () => {
   const t = { lieux: [0, 1], lieux_km: [0, 10], etats: '0', rangs: [0, 1], km: 10 };
   const points = [{ label: 'A', km: 0 }, { label: 'Col B', km: 10, kind: 'col', altitude_m: 1500 }];
   const mentions = (haut) => EFCarnet.tronconsTrace(t, [{ km: 0, alt: 200 }, { km: 9, alt: haut }, { km: 10, alt: haut - 30 }], points, EFTrace)[0].mentions;
-  assert.ok(mentions(900).includes('le tracé, lui, y monte à 900 m'), JSON.stringify(mentions(900)));
+  assert.ok(mentions(900).includes('sommet imprimé à 1500 m, non atteint : le tracé, lui, y monte à 900 m'), JSON.stringify(mentions(900)));
   assert.deepStrictEqual(mentions(1420), []);
 });

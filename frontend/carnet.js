@@ -188,9 +188,11 @@ const EFCarnet = (() => {
       const d = dens[i - 1];
       const villes = [];
       const enjambes = [];
-      let incertain = false;
+      let kmIncertains = 0;
+      let surs = 0;
       for (let k = de + 1; k <= a; k++) {
-        if (outils.incertain(t, k, liste)) incertain = true;
+        if (outils.incertain(t, k, liste)) kmIncertains += t.lieux_km[k] - t.lieux_km[k - 1];
+        else surs++;
         enjambes.push(...outils.enjambes(t, k, liste).filter(sommet).map((p) => p.label));
         // Les bornes sont déjà nommées dans la colonne « Tronçon ».
         if (k < a && !sommet(lieu(k)) && lieu(k).label) villes.push(String(lieu(k).label));
@@ -205,16 +207,25 @@ const EFCarnet = (() => {
         else if (t.lieux[fin] < liste.length - 1) mentions.push('l\'arrivée, non placée, manque');
       }
       if (enjambes.length) mentions.push(`non placé${enjambes.length > 1 ? 's' : ''} : ${enjambes.join(', ')}`);
-      if (incertain) mentions.push('tracé incertain');
+      // Pas tout le tronçon : dire sur combien (#1070).
+      if (surs < a - de) {
+        const sur = surs ? ` sur ${String(Math.max(0.1, Math.round(kmIncertains * 10) / 10)).replace('.', ',')} km` : '';
+        mentions.push(`tracé incertain${sur}`);
+      }
       const l = lieu(a);
       // Un sommet que la route calculée n'atteint pas (#1032) : plus haut
-      // point du relief à 2 km du lieu, 150 m au moins sous l'imprimé.
+      // point du relief à 2 km du lieu, 150 m au moins sous l'imprimé. Il
+      // n'est alors pas une montée de ce tracé.
+      let nonAtteint = false;
       if (sommet(l) && !l.altitude_doubtful && num(l.altitude_m) != null) {
         // Un trou dans le relief autour : on ne sait pas, on ne dit rien.
         const autour = (Array.isArray(serie) ? serie : [])
           .filter((p) => Math.abs(p.km - t.lieux_km[a]) <= 2).map((p) => num(p.alt));
         const haut = autour.length && autour.every((v) => v != null) ? Math.max(...autour) : null;
-        if (haut != null && num(l.altitude_m) - haut >= 150) mentions.push(`le tracé, lui, y monte à ${Math.round(haut)} m`);
+        if (haut != null && num(l.altitude_m) - haut >= 150) {
+          nonAtteint = true;
+          mentions.push(`sommet imprimé à ${num(l.altitude_m)} m, non atteint : le tracé, lui, y monte à ${Math.round(haut)} m`);
+        }
       }
       out.push({
         de: String(lieu(de).label || 'Départ'),
@@ -225,7 +236,7 @@ const EFCarnet = (() => {
         dplus_m: d.vu ? Math.round(d.plus) : null,
         dmoins_m: d.vu ? Math.round(d.moins) : null,
         partiel: d.partiel,
-        cote: sommet(l) ? { nom: String(l.label), altitude_m: l.altitude_doubtful ? null : num(l.altitude_m) } : null,
+        cote: sommet(l) && !nonAtteint ? { nom: String(l.label), altitude_m: l.altitude_doubtful ? null : num(l.altitude_m) } : null,
         villes: [...new Set(villes)],
         mentions,
       });

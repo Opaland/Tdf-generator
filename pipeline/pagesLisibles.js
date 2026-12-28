@@ -23,6 +23,8 @@ const EFCol = require('../frontend/col.js');
 const EFTrace = require('../frontend/trace.js');
 const { distKm } = require('./editionPages');
 const { cleNom } = require('./villesEtapes');
+const { version: VERSION } = require('../package.json');
+const NOTES_VERSION = require('../frontend/release-notes.json');
 
 const DOSSIER = 'partage';
 const esc = EF.esc;
@@ -63,6 +65,13 @@ ${paragraphes(n.text)}
 </section>`;
 }
 
+/** Le numéro de version et ses 3 points, sans script. */
+function versionHtml(notes = NOTES_VERSION, version = VERSION) {
+  // Sans le titre « Version x » : le résumé cliquable le dit déjà.
+  const points = EF.resumeVersionHtml(notes, version).replace(/^<p>.*?<\/p>/, '');
+  return points ? `<details class="version-notes"><summary>version ${esc(version)}</summary>${points}</details>` : `version ${esc(version)}`;
+}
+
 /** Gabarit commun : en-tête complet, navigation sans script, pied. */
 function gabarit({ site, chemin, titre, description, corps, donnees, interactive, lienInteractif }) {
   const url = `${site}${chemin}`;
@@ -101,7 +110,7 @@ ${donnees ? jsonLd(donnees) : ''}
 ${corps}
 ${interactive ? `<p><a class="btn" href="${esc(`../${interactive}`)}">${esc(lienInteractif)}</a> <a class="btn secondary" href="index.html">Toutes les éditions et tous les cols</a></p>` : ''}
 </main>
-<footer class="attrib">Parcours transcrits des profils officiels publiés par le Dico du Tour (ledicodutour.com), cités par lien, images non reprises · Dates et vainqueurs d'étape : Wikipédia (en), CC BY-SA · Palmarès : Wikidata (CC0) · Positions : © IGN/Géoplateforme, © OpenStreetMap contributors · <a href="../methode.html">Méthode et sources</a> · Site indépendant, non affilié à ASO ni au Tour de France.</footer>
+<footer class="attrib">Parcours transcrits des profils officiels publiés par le Dico du Tour (ledicodutour.com), cités par lien, images non reprises · Dates et vainqueurs d'étape : Wikipédia (en), CC BY-SA · Palmarès : Wikidata (CC0) · Positions : © IGN/Géoplateforme, © OpenStreetMap contributors · <a href="../methode.html">Méthode et sources</a> · Site indépendant, non affilié à ASO ni au Tour de France. ${versionHtml()}</footer>
 </body>
 </html>
 `;
@@ -722,4 +731,4 @@ ${liste}
   return { chemin: CHEMIN_INDEX, html: gabarit({ site, chemin: CHEMIN_INDEX, titre, description, corps }) };
 }
 
-module.exports = { titreLieu, RAYON_VILLE_KM, liensLieux, CHEMIN_LIEUX, PASSAGES_MIN_LIEU, cheminLieu, lieuxAvecPage, pageLieu, pagesLieux, villeEtapeDe, communesParLieu, resumeLieu, DOSSIER, CHEMIN_INDEX, cheminEdition, cheminCol, ancreEtape, jsonLd, pageEdition, pageCol, pageIndex, descriptionEdition, descriptionCol };
+module.exports = { versionHtml, titreLieu, RAYON_VILLE_KM, liensLieux, CHEMIN_LIEUX, PASSAGES_MIN_LIEU, cheminLieu, lieuxAvecPage, pageLieu, pagesLieux, villeEtapeDe, communesParLieu, resumeLieu, DOSSIER, CHEMIN_INDEX, cheminEdition, cheminCol, ancreEtape, jsonLd, pageEdition, pageCol, pageIndex, descriptionEdition, descriptionCol };

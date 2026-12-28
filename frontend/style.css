@@ -367,6 +367,8 @@ table.kmtable tr:nth-child(even) { background: var(--ligne-survol); }
 .kmtable-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--bord); border-radius: var(--radius-md); }
 .checks li { margin: var(--space-1) 0; font-size: var(--fs-md); list-style: none; }
 .checks .st { display: inline-block; width: 20px; font-weight: 700; }
+/* Réserve de confiance : le texte reste à côté de son pictogramme. */
+.checks .st + div { display: inline; }
 .checks .ok .st { color: var(--ok); }
 .checks .warn .st { color: var(--warn); }
 .checks .fail .st { color: var(--fail); }

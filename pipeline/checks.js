@@ -176,7 +176,7 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       id: 'routing-profile',
       label: 'Profil de routage curé',
       status: 'warn',
-      detail: `profil BRouter « ${stage.routing_profile} » au lieu de « ${BROUTER_PROFILE} », appliqué à ${brouterLegs} leg(s) sur ${(legs || []).length} — voir la note de curation pour la raison mesurée`,
+      detail: `profil BRouter « ${stage.routing_profile} » au lieu de « ${BROUTER_PROFILE} », appliqué à ${brouterLegs} leg(s) sur ${(legs || []).length}`,
     });
   }
 
@@ -399,6 +399,7 @@ function assainirChecks(checks) {
       detail: it.detail
         .replace(/ — [^—]* sont deux communes distinctes mais proches.*$/s, ' — des points de passage manquent, ou un lieu est mal situé')
         .replace(/ — voir historic_routes\.json.*$/s, '')
+        .replace(/ — voir la note de curation.*$/s, '')
         .replace(/ \(voir historic_routes\.json\)/g, ''),
     })),
   };
