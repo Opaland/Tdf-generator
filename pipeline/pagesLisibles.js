@@ -20,6 +20,7 @@ const EF = require('../frontend/common.js');
 if (!global.EF) global.EF = EF;
 const EFEdition = require('../frontend/edition.js');
 const EFCol = require('../frontend/col.js');
+const EFTrace = require('../frontend/trace.js');
 const { distKm } = require('./editionPages');
 const { cleNom } = require('./villesEtapes');
 
@@ -171,7 +172,8 @@ function descriptionEdition(page) {
  * `lieux` : Map de liensLieux, ou null (aucun lien de lieu) ; `premieres` :
  * entrées de premieres.json, toutes années (celles de l'édition sont gardées).
  */
-function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) {
+function pageEdition({ page, textes = {}, lieux = null, premieres = [], site, traces = null }) {
+  const trace = (s) => (traces && traces.etapes ? traces.etapes[s.key] || null : null);
   site = base(site);
   const chemin = cheminEdition(page.year);
   const titre = `Tour de France ${page.year} : le parcours village par village`;
@@ -186,6 +188,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site }) 
 <td>${esc(EFEdition.dateText(s.date) || '—')}</td>
 <td>${esc(s.depart || '?')} → ${esc(s.arrivee || '?')}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
 <td class="num">${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
+<td class="num">${esc(EFTrace.dPlusTexte(trace(s), s))}</td>
 <td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
 <td class="num">${esc(EFEdition.deltaText(s.check))}</td>
 </tr>`).join('\n');
@@ -204,13 +207,14 @@ ${recitHtml(textes.edition, 'L\'édition en quelques lignes', 'des seuls faits t
 <h2>Les étapes</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
 <table class="stats aligne">
-<thead><tr><th>Étape</th><th>Date</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th>Vainqueur</th><th class="num">Écart du contrôle</th></tr></thead>
+<thead><tr><th>Étape</th><th>Date</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th class="num">Dénivelé (m)</th><th>Vainqueur</th><th class="num">Écart</th></tr></thead>
 <tbody>
 ${lignes}
 </tbody>
 </table>
 </div>
-<p class="meta-line">Écart du contrôle : les lieux placés de l'étape, reliés par la route, comparés aux kilomètres du profil — affiché tel quel, hors tolérance compris. ${page.stages.some((s) => s.partial) ? '« partielle » : une partie seulement du profil a pu être transcrite. ' : ''}${sourceEtapes}</p>
+<p class="meta-line">${esc(EFTrace.dPlusEdition(page.stages.map((s) => [s.key, trace(s), s]), page.stages.length))}</p>
+<p class="meta-line">Écart : la route calculée entre les lieux placés de l'étape, comparée aux kilomètres du profil — affiché tel quel, hors tolérance compris. ${page.stages.some((s) => s.partial) ? '« partielle » : une partie seulement du profil a pu être transcrite. ' : ''}${sourceEtapes}</p>
 ${palmares ? `<h2>Palmarès</h2>\n${palmares}` : ''}
 <h2>Village par village</h2>
 <p class="meta-line">Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.</p>

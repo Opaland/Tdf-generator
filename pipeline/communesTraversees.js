@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const T = require('./traces');
+const EFTrace = require('../frontend/trace.js');
 
 const FICHIER = path.join(__dirname, 'data', 'communes_traversees.json');
 /** Un point de route tous les 50 m. */
@@ -64,16 +65,24 @@ function indexer(communes) {
   };
 }
 
+/** Par tronçon : la route y est-elle trop incertaine pour affirmer une
+ * traversée ? Douteux, routé par OSRM, ou départ incohérent (#1024). */
+function douteux(t, points) {
+  return [...t.etats].map((x, i) => Boolean(parseInt(x, 16) & (T.DOUTEUX | T.VOITURE))
+    || (i === 0 && EFTrace.departDouteux(t, 1, points)));
+}
+
 /** Mètres de route par commune (rang dans l'index) pour un tracé servi :
  * tronçons sûrs, ou (`incertains`) tronçons douteux ou routés par OSRM, où la
  * route est trop incertaine pour affirmer une traversée. */
-function metresParCommune(t, ou, { incertains = false } = {}) {
+function metresParCommune(t, ou, { incertains = false, points = null } = {}) {
+  const incertain = douteux(t, points);
   const ligne = T.decoderLigne(t.ligne);
   const c = T.cumuls(ligne);
   const total = c[c.length - 1];
   const f = t.km > 0 ? total / t.km : 0;
-  const surs = [...t.etats].map((x, i) => ({ de: t.lieux_km[i] * f, a: t.lieux_km[i + 1] * f, etat: parseInt(x, 16) }))
-    .filter((s) => Boolean(s.etat & (T.DOUTEUX | T.VOITURE)) === incertains);
+  const surs = [...t.etats].map((x, i) => ({ de: t.lieux_km[i] * f, a: t.lieux_km[i + 1] * f, i }))
+    .filter((s) => incertain[s.i] === incertains);
   const out = new Map();
   let i = 1;
   for (const s of surs) {
@@ -88,13 +97,16 @@ function metresParCommune(t, ou, { incertains = false } = {}) {
   return out;
 }
 
+/** Lieux du profil d'une étape, dans l'ordre que `t.lieux` indexe. */
+const points = (editions, y, k) => ((editions[y].stages || {})[k] || {}).towns || null;
+
 /** Empreinte de tous les tracés servis : le fichier des communes est à
  * refaire dès qu'elle change (un test le vérifie). */
 function empreinteTraces({ editions = T.editionsTranscrites(), dir = T.DIR } = {}) {
   const h = crypto.createHash('sha256');
   for (const y of Object.keys(editions).sort()) {
     const tr = (T.tracesEdition(y, { editions, dir }) || { etapes: {} }).etapes;
-    for (const k of Object.keys(tr).sort()) h.update(`${y}/${k}:${tr[k].km}:${tr[k].lieux_km.join()}:${tr[k].etats}:${tr[k].ligne}\n`);
+    for (const k of Object.keys(tr).sort()) h.update(`${y}/${k}:${tr[k].km}:${tr[k].lieux_km.join()}:${tr[k].etats}:${douteux(tr[k], points(editions, y, k)).map(Number).join('')}:${tr[k].ligne}\n`);
   }
   return h.digest('hex').slice(0, 16);
 }
@@ -114,8 +126,8 @@ function communesTraversees(communes, { editions = T.editionsTranscrites(), dir 
     const tr = (T.tracesEdition(y, { editions, dir }) || { etapes: {} }).etapes;
     for (const k of Object.keys(tr).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }))) {
       const r = etapes.push(`${y}/${k}`) - 1;
-      for (const [n, m] of metresParCommune(tr[k], ou)) if (m >= TRAVERSEE_MIN_M) passages[n].push(r);
-      for (const [n, m] of metresParCommune(tr[k], ou, { incertains: true })) {
+      for (const [n, m] of metresParCommune(tr[k], ou, { points: points(editions, y, k) })) if (m >= TRAVERSEE_MIN_M) passages[n].push(r);
+      for (const [n, m] of metresParCommune(tr[k], ou, { incertains: true, points: points(editions, y, k) })) {
         if (m >= TRAVERSEE_MIN_M && passages[n][passages[n].length - 1] !== r) peutEtre[n].push(r);
       }
     }
@@ -137,4 +149,4 @@ function lire(file = FICHIER) {
   return cache.d;
 }
 
-module.exports = { communesTraversees, metresParCommune, indexer, dansContour, empreinteTraces, lire, FICHIER, PAS_M, TRAVERSEE_MIN_M };
+module.exports = { douteux, communesTraversees, metresParCommune, indexer, dansContour, empreinteTraces, lire, FICHIER, PAS_M, TRAVERSEE_MIN_M };
