@@ -7123,3 +7123,7 @@ relecture adverse avant fusion pour tout code.
   preuve ; idées proposées, rien d'implémenté.
 - [x] #347 (S) — CA : proposition à jour (site public, concurrents vérifiés),
   décisions nommées, rien de publié ni changé sur le site. `docs/MARKETING.md`.
+
+- [ ] Workflow « Tag et version » (demande de Cédric du 28/12). CA : après une
+  CI verte sur main, tag vX.Y.Z et version GitHub créés une seule fois, avec
+  les 3 points ; version 2.1.0.

@@ -1,0 +1,49 @@
+name: Tag et version
+
+# Après une CI verte sur main : crée le tag vX.Y.Z et la version GitHub pour
+# le numéro de package.json, s'ils n'existent pas encore. Le tag porte sur le
+# commit qui a posé ce numéro. Aussi lançable à la main.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: version
+  cancel-in-progress: false
+
+jobs:
+  version:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Créer le tag et la version manquants
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "numéro invalide"; exit 1; }
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version existe déjà"
+            exit 0
+          fi
+          commit=$(git log -1 --format=%H -S"\"version\": \"$version\"" -- package.json)
+          node scripts/notes-version.js "$version" > notes.md
+          gh release create "v$version" --target "$commit" --title "Version $version" --notes-file notes.md
