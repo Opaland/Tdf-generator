@@ -1,5 +1,5 @@
 'use strict';
-const { notesPubliques } = require('../pipeline/notesPubliques');
+const { editionPublique } = require('../pipeline/notesPubliques');
 const { haversine } = require('../pipeline/geo');
 // Exports : GPX du tracé, JSON complet, page HTML autonome par tour (mini-site).
 
@@ -794,7 +794,7 @@ function tourToStandaloneHtml(editionId) {
 
   const profileJs = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'profile.js'), 'utf8');
   const title = edition.name;
-  const sourceInfo = edition.source ? JSON.parse(edition.source) : null;
+  const sourceInfo = edition.source ? editionPublique({ ...edition, source: JSON.parse(edition.source) }).source : null;
 
   return withCspMeta(`<!DOCTYPE html>
 <html lang="fr">
@@ -821,7 +821,7 @@ function tourToStandaloneHtml(editionId) {
 <body>
 <header><h1>${esc(title)} — mini-site généré par ÉtapeForge</h1></header>
 <main>
-  ${sourceInfo && notesPubliques(sourceInfo.notes) ? `<p class="note">${esc(notesPubliques(sourceInfo.notes))}</p>` : ''}
+  ${sourceInfo && sourceInfo.notes ? `<p class="note">${esc(sourceInfo.notes)}</p>` : ''}
   <div id="map" role="region" aria-label="Carte des étapes du tour"></div>
   <div id="stages"></div>
 </main>
@@ -931,8 +931,8 @@ function stageToStandaloneHtml(stageId) {
 <header><h1>${esc(title)} — fiche générée par ÉtapeForge</h1></header>
 <main>
   ${edition && edition.source ? (() => {
-    const src = JSON.parse(edition.source);
-    return notesPubliques(src.notes) ? `<p class="note">${esc(notesPubliques(src.notes))}</p>` : '';
+    const src = editionPublique({ ...edition, source: typeof edition.source === 'string' ? JSON.parse(edition.source) : edition.source }).source;
+    return src.notes ? `<p class="note">${esc(src.notes)}</p>` : '';
   })() : ''}
   <div id="map" role="region" aria-label="Carte de l'étape"></div>
   <div id="stagecard"></div>

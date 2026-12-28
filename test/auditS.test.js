@@ -2,7 +2,7 @@
 // Audit du 28/12 : issues #1040, #1041 et #1043.
 const test = require('node:test');
 const assert = require('node:assert');
-const { notesPubliques } = require('../pipeline/notesPubliques');
+const { notesPubliques, editionPublique } = require('../pipeline/notesPubliques');
 const { assainirChecks } = require('../pipeline/checks');
 const { kmDepuisEchantillons } = require('../pipeline/kmanalysis');
 
@@ -17,11 +17,16 @@ test('#1040 : les km sont recalculés depuis les échantillons, le cumul suit le
   assert.strictEqual(kmDepuisEchantillons(7, [...samples, { dist_m: 10250, ele_smooth_m: null }], vieux), vieux);
 });
 
-test('#1041 : les notes de développement ne sont pas publiées, les autres restent', () => {
-  assert.strictEqual(notesPubliques('Grand Départ à Barcelone. La fixture hors-ligne 2026 fournit les 21 étapes. Arrivée à Paris.'),
-    'Grand Départ à Barcelone. Arrivée à Paris.');
-  assert.strictEqual(notesPubliques('À importer en ligne pour un tracé certifié.'), null);
-  assert.strictEqual(notesPubliques(null), null);
+test('#1041 : aucune note publiée ne garde de remarque de développement', () => {
+  const routes = require('../pipeline/data/historic_routes.json');
+  for (const [cle, v] of Object.entries(routes)) {
+    if (!v || !v.notes) continue;
+    const [annee, femmes] = cle.split('-');
+    const texte = notesPubliques(v.notes, Number(annee), femmes ? 'femmes' : 'hommes');
+    assert.doesNotMatch(texte, /fixture|hors[- ]ligne|simulat|certifi|curé|curation|curer|confidence|artefact|UNSURE|CLAUDE|issue #|Import de la liste/i, cle);
+  }
+  const e = editionPublique({ year: 2026, category: 'hommes', source: JSON.stringify({ notes: 'La fixture.', points_de_passage: 'parcours curés (historic_routes.json), x', liste_etapes: 'fixture locale (x) — mode hors-ligne' }) });
+  assert.doesNotMatch(e.source, /fixture|historic_routes|curés|hors-ligne/);
 });
 
 test('#1043 : le contrôle stocké n\'affirme plus de géographie ni ne nomme de fichier', () => {

@@ -10,7 +10,8 @@ const { historicHighlights } = require('../../pipeline/wikipedia');
 const { stagePayload, loadExportable } = require('../exports');
 const { wrap, idUrl, requireString, optionalNumber } = require('../apiHelpers');
 const { nombresSurs } = require('../../pipeline/generate');
-const { notesPubliques } = require('../../pipeline/notesPubliques');
+const { editionPublique } = require('../../pipeline/notesPubliques');
+const { assainirChecks } = require('../../pipeline/checks');
 
 /** Liste des éditions avec leurs comptes d'étapes — source unique de
  * `GET /api/editions` et de `data/editions.json` du site statique (issue
@@ -32,14 +33,7 @@ function listEditions(db) {
        GROUP BY e.id ORDER BY e.year, e.name`
     )
     .all()
-    .map((e) => ({ ...nombresSurs(db, 'editions', e), source: sourcePublique(e.source) }));
-}
-
-/** Source d'une édition, notes sans remarques de développement (#1041). */
-function sourcePublique(texte) {
-  if (!texte) return null;
-  const src = JSON.parse(texte);
-  return 'notes' in src ? { ...src, notes: notesPubliques(src.notes) } : src;
+    .map((e) => editionPublique({ ...nombresSurs(db, 'editions', e), source: e.source ? JSON.parse(e.source) : null }));
 }
 
 module.exports = function register(app) {
@@ -128,12 +122,12 @@ module.exports = function register(app) {
       .all(edition.id)
       .map((s) => ({
         ...nombresSurs(db, 'stages', s),
-        checks: s.checks ? JSON.parse(s.checks) : null,
+        checks: assainirChecks(s.checks ? JSON.parse(s.checks) : null),
         progress: s.progress ? JSON.parse(s.progress) : null,
         source: s.source ? JSON.parse(s.source) : null,
         is_curated: curatedStageIds.has(s.id),
       }));
-    res.json({ ...edition, source: edition.source ? JSON.parse(edition.source) : null, stages });
+    res.json({ ...editionPublique({ ...edition, source: edition.source ? JSON.parse(edition.source) : null }), stages });
   });
 
   app.post('/api/editions/import', wrap(async (req, res) => {
@@ -197,7 +191,7 @@ module.exports = function register(app) {
     nombresSurs(db, 'editions', edition);
     const ids = db.prepare('SELECT id FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(editionId);
     const stages = ids.map((r) => stagePayload(loadExportable(r.id), { maxSamples: 200, maxTrack: 500 }));
-    res.json({ edition: { ...edition, source: edition.source ? JSON.parse(edition.source) : null }, stages });
+    res.json({ edition: editionPublique({ ...edition, source: edition.source ? JSON.parse(edition.source) : null }), stages });
   }));
 };
 

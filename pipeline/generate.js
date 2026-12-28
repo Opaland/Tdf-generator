@@ -12,6 +12,7 @@ const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { detectDescents, nameDescents, reconcileDescentSummits } = require('./descents');
 const { analyzeByKm, detectFauxPlats, kmDepuisEchantillons } = require('./kmanalysis');
 const { runChecks, assainirChecks } = require('./checks');
+const { editionPublique } = require('./notesPubliques');
 const { isOffline } = require('./http');
 const { stageConfidence } = require('./wikipedia');
 const { consecutiveMountainDays, painIndex } = require('./pain');
@@ -463,7 +464,7 @@ function loadStageFull(stageId) {
       progress: stage.progress ? JSON.parse(stage.progress) : null,
       source: stage.source ? JSON.parse(stage.source) : null,
     },
-    edition,
+    edition: editionPublique(edition),
     waypoints: waypoints.map((w) => ({
       ...w,
       geocode: w.geocode ? JSON.parse(w.geocode) : null,
