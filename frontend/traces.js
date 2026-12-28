@@ -821,9 +821,8 @@ let canDeleteGearP = null;
 const EFFORT_REASONS = {
   pied: 'ne passe pas par le pied de référence, ou pas sur la même longueur (autre versant, départ plus haut)',
   sommet: 'sommet trop éloigné du sommet de référence',
-  'a-reimporter': 'pas de temps par point — réimportez le fichier',
-  'sans-horodatage': 'aucune heure enregistrée pour cette sortie (si le fichier d\'origine en contient, réimportez-le)',
-  trou: 'heure manquante au pied ou au sommet',
+  'sans-temps': 'pas de temps enregistré pour cette sortie',
+  trou: 'heures inexploitables au pied ou au sommet',
 };
 
 /** Temps de montée à la seconde : à la minute près, deux passages différents
@@ -836,18 +835,22 @@ function formatEffort(totalS) {
   return `${Math.floor(s / 3600)} h ${two(Math.floor(s / 60) % 60)} min ${two(s % 60)} s`;
 }
 
-/** Sorties dont un réimport donnerait le temps, visibles sans rien déplier.
- * Chaîne vide s'il n'y en a pas. */
-function buildEffortRetime(climbs) {
+/** Sorties sans aucun temps, visibles sans rien déplier ; chaîne vide s'il n'y
+ * en a pas. La cause n'est pas connue (import ancien, heures absentes ou qui
+ * reculent) : le texte n'en affirme aucune. `canDelete` : supprimer une sortie
+ * est réservé à l'administrateur en mode public. */
+function buildEffortRetime(climbs, canDelete) {
   const byId = new Map();
   for (const c of climbs) {
-    for (const p of c.passages) if (p.reason === 'a-reimporter') byId.set(Number(p.stageId), p.stageName);
+    for (const p of c.passages) if (p.reason === 'sans-temps') byId.set(Number(p.stageId), p.stageName);
   }
   if (!byId.size) return '';
   const links = [...byId].map(([id, name]) => `<a href="/stage.html?id=${id}">${EF.esc(name)}</a>`).join(', ');
-  return `<b>Sans temps, à réimporter :</b> ${links}. Leur durée est connue, mais pas le temps point par point (import ancien). ` +
-    'Réimportez leur fichier, puis supprimez l\'ancienne sortie depuis « Étapes existantes » (page Éditeur) pour ne pas la compter deux fois. ' +
-    'Une sortie encore listée après réimport a des heures qui ne se suivent pas dans son fichier.';
+  const suite = canDelete
+    ? 'Donnez-lui le matériel de l\'ancienne, puis supprimez l\'ancienne (celle du lien ci-dessus) : page Éditeur, « Étapes existantes », la plus haute des deux.'
+    : 'Seul un administrateur peut supprimer l\'ancienne : voyez avec lui avant.';
+  return `<b>Sorties sans temps :</b> ${links}. Si leur source (fichier, Strava, Suunto ou lien) contient des heures, ` +
+    `un réimport peut les ajouter, mais il crée une seconde sortie. ${suite}`;
 }
 
 /** Liste « Temps par côte » : un élément par côte, passages dans un
@@ -872,11 +875,11 @@ function buildEffortRows(climbs) {
   }).join('');
 }
 
-function renderEfforts(data) {
+function renderEfforts(data, canDelete) {
   const box = document.getElementById('efforts-box');
   if (!data || !data.climbs.length) { box.style.display = 'none'; return; }
   document.getElementById('efforts-list').innerHTML = buildEffortRows(data.climbs);
-  const retime = buildEffortRetime(data.climbs);
+  const retime = buildEffortRetime(data.climbs, canDelete);
   const note = document.getElementById('efforts-retime');
   note.innerHTML = retime;
   note.hidden = !retime;
@@ -990,7 +993,7 @@ async function loadSummary() {
   currentGear = g ? g.gear : [];
   renderGear(g, all, canDelete);
   try {
-    renderEfforts(efforts);
+    renderEfforts(efforts, canDelete);
   } catch {
     document.getElementById('efforts-box').style.display = 'none'; // non essentiel
   }

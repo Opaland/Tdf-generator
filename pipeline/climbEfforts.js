@@ -30,8 +30,7 @@ function nearestByDist(samples, targetM) {
 }
 
 /**
- * @param traces [{id, name, date, elapsedTimeS}] — traces terminées ;
- *   elapsedTimeS : durée de la sortie, null sans horodatage
+ * @param traces [{id, name, date}] — traces terminées
  * @param climbsByStage Map id → [{name, category, start_km, end_km, summit_ele_m}]
  * @param samplesByStage Map id → [{dist_m, lat, lon, elapsed_s}] triés par dist_m
  * @returns [{name, category, summitEleM, refLengthKm, count, timedCount, bestTimeS, passages}]
@@ -43,11 +42,8 @@ function climbEfforts(traces, climbsByStage, samplesByStage) {
   for (const t of ordered) {
     const samples = samplesByStage.get(t.id) || [];
     if (samples.length < 2) continue;
-    // Pourquoi un passage peut ne pas avoir de temps (31.4) : des temps
-    // ailleurs sur la trace = il en manque ici ; aucun alors que la sortie a
-    // une durée = importée avant le temps par point, réimporter suffit.
-    const noTime = samples.some((s) => Number.isFinite(s.elapsed_s)) ? 'trou'
-      : t.elapsedTimeS != null ? 'a-reimporter' : 'sans-horodatage';
+    // Aucun temps sur toute la trace, ou heures inexploitables à cet endroit.
+    const noTime = samples.some((s) => Number.isFinite(s.elapsed_s)) ? 'trou' : 'sans-temps';
     for (const c of climbsByStage.get(t.id) || []) {
       if (c.start_km == null || c.end_km == null) continue;
       const si = nearestByDist(samples, c.start_km * 1000);

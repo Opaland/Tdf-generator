@@ -12,7 +12,7 @@ module.exports = function register(app) {
   app.get('/api/traces/climb-efforts', wrap(async (req, res) => {
     const db = getDb();
     const traces = db.prepare(
-      `SELECT s.id, s.name, s.date, s.elapsed_time_s AS elapsedTimeS FROM stages s JOIN tracks t ON t.stage_id = s.id
+      `SELECT s.id, s.name, s.date FROM stages s JOIN tracks t ON t.stage_id = s.id
        WHERE t.router = 'trace' AND s.state = 'done'`
     ).all().map((t) => ({ ...t, date: t.date != null && /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : null }));
     const ids = new Set(traces.map((t) => t.id));

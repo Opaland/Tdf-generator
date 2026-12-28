@@ -61,12 +61,12 @@ test('buildEffortRows : textes échappés, meilleur temps marqué, raison lisibl
     name: '<img src=x>', category: '3', summitEleM: 680, refLengthKm: 4, count: 2, timedCount: 1, bestTimeS: 900,
     passages: [
       { stageId: 1, stageName: '<b>A</b>', date: '2026-06-01', timeS: 900, reason: null },
-      { stageId: 2, stageName: 'B', date: null, timeS: null, reason: 'a-reimporter' },
+      { stageId: 2, stageName: 'B', date: null, timeS: null, reason: 'sans-temps' },
     ],
   }]);
   assert.ok(!html.includes('<img') && !html.includes('<b>A</b>'));
   assert.match(html, /★/);
-  assert.match(html, /réimportez/);
+  assert.match(html, /pas de temps enregistré/);
   assert.match(html, /2 passages \(1 chronométré\)/);
 });
 
@@ -77,16 +77,34 @@ test('formatEffort : à la seconde (31.4)', () => {
   assert.match(buildEffortRows([{ count: 1, timedCount: 1, bestTimeS: 1085, refLengthKm: 4, passages: [{ stageId: 1, stageName: 'A', timeS: 1085 }] }]), /18 min 05 s/);
 });
 
-test('buildEffortRetime : sorties à réimporter listées une fois, échappées ; rien sinon (31.4)', () => {
+test('buildEffortRetime : sorties sans temps listées une fois, échappées ; consigne sans risque (31.4)', () => {
   const p = (stageId, stageName, reason) => ({ stageId, stageName, timeS: null, reason });
-  const html = buildEffortRetime([
-    { passages: [p(1, '<i>A</i>', 'a-reimporter'), p(2, 'Dessinée', 'sans-horodatage')] },
-    { passages: [p(1, '<i>A</i>', 'a-reimporter')] },
-  ]);
+  const climbs = [
+    { passages: [p(1, '<i>A</i>', 'sans-temps'), p(2, 'Trouée', 'trou')] },
+    { passages: [p(1, '<i>A</i>', 'sans-temps')] },
+  ];
+  const html = buildEffortRetime(climbs, true);
   assert.strictEqual(html.match(/stage\.html\?id=1"/g).length, 1);
-  assert.ok(!html.includes('<i>') && !html.includes('Dessinée'));
-  assert.match(html, /supprimez/);
-  assert.strictEqual(buildEffortRetime([{ passages: [p(2, 'x', 'sans-horodatage')] }]), '');
+  assert.ok(!html.includes('<i>') && !html.includes('Trouée'));
+  // Ni cause affirmée, ni « fichier » seul (Strava, Suunto, lien).
+  assert.ok(!/import ancien|leur fichier/.test(html), html);
+  assert.match(html, /Strava/);
+  assert.match(html, /seconde sortie/);
+  assert.match(html, /matériel/);
+  assert.match(html, /la plus haute des deux/);
+  // Sans droit de supprimer : aucune consigne de suppression à suivre soi-même.
+  const sansDroit = buildEffortRetime(climbs, false);
+  assert.ok(!/supprimez|la plus haute/.test(sansDroit), sansDroit);
+  assert.match(sansDroit, /administrateur/);
+  assert.strictEqual(buildEffortRetime([{ passages: [p(2, 'x', 'trou')] }], true), '');
+});
+
+test('« Étapes existantes » : après un réimport, l\'ancienne sortie est au-dessus de la nouvelle (31.4)', async () => {
+  const { importTrackAsStage } = require('../pipeline/importTrack');
+  const ancienne = await importTrackAsStage(ride(4, 20), { name: 'Même nom' });
+  const nouvelle = await importTrackAsStage(ride(4, 20), { name: 'Même nom' });
+  const ids = (await (await fetch(`${base}/api/stages`)).json()).map((x) => x.id);
+  assert.ok(ids.indexOf(Number(ancienne)) < ids.indexOf(Number(nouvelle)), ids.join(','));
 });
 
 test('sauvegarde JSON : elapsed_s fait l\'aller-retour, un texte est refusé sans rien toucher (31.4)', async () => {
