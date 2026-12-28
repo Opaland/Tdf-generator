@@ -10,12 +10,12 @@ const C = require('../pipeline/communesTraversees');
 const FRONT = path.join(__dirname, '..', 'frontend');
 
 test('#1022 : aucune page ne reste sur « Chargement… » sans script', () => {
-  const pages = fs.readdirSync(FRONT).filter((f) => f.endsWith('.html') && fs.readFileSync(path.join(FRONT, f), 'utf8').includes('Chargement…'));
-  assert.ok(pages.length >= 8);
+  const pages = fs.readdirSync(FRONT).filter((f) => f.endsWith('.html') && fs.readFileSync(path.join(FRONT, f), 'utf8').match(/>Chargement[^<]*…</));
+  assert.ok(pages.length >= 10);
   for (const f of pages) {
     const h = fs.readFileSync(path.join(FRONT, f), 'utf8');
     assert.match(h, /<noscript><link rel="stylesheet" href="\/noscript\.css"><\/noscript>/, f);
-    for (const l of h.split('\n').filter((x) => x.includes('Chargement…'))) assert.match(l, /charge-js/, f);
+    for (const l of h.split('\n').filter((x) => />Chargement[^<]*…</.test(x))) assert.match(l, /charge-js/, f);
   }
   assert.match(fs.readFileSync(path.join(FRONT, 'noscript.css'), 'utf8'), /\.charge-js\s*\{\s*display:\s*none/);
   // La note « sans script » elle-même est ajoutée par la construction du site.

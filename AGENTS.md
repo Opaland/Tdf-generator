@@ -334,7 +334,11 @@ de chaque passage quotidien qui a livré quelque chose :
 4. Ménage : worktrees propres supprimés ; branches supprimées seulement quand
    leur PR est fusionnée. Toute autre branche est listée à Cédric.
 5. CI de `main` verte, puis tag `vX.Y.Z` sur ce commit. La version s'affiche
-   en pied de page ; au clic, ses 3 points.
+   en pied de page des pages de l'application ; au clic, ses 3 points.
+
+**Maintenance mensuelle (même décision)** : quatre tâches planifiées, CI le 5,
+code le 15, tests le 25, refactorisation le 29 (février sauf bissextile : pas
+de passage ce mois-là).
 
 **Fusion par l'agent (décision du 22/10/2026, issue #481, reprise
 d'ISTQBFinder).** Une PR se fusionne en squash, sans attendre l'utilisateur,

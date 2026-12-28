@@ -7082,8 +7082,15 @@ passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
   l'étape 0 ; numéros manquants dits ; « partielle » expliquée ; règle du
   départ douteux décrite avec `etats` ; carnet : sommet à 150 m au moins
   au-dessus du tracé dit. Tests vus rouges.
-- [ ] #1022, #1024, #1025 (S) — CA : pas de « Chargement… » sans script ; un
+- [x] #1022, #1024, #1025 (S) — CA : pas de « Chargement… » sans script ; un
   départ incohérent n'est pas une traversée sûre ; dénivelé et « Écart » sur
   les pages à lire. #1023 reclassée M (aucune donnée de type d'étape).
 - [ ] #700, #1021 (M) — côtes impossibles ; reconstitutions très écartées.
 - [ ] #344 (L) — audit applicatif complet.
+
+## Release 2.0.0 (28/12/2026)
+
+- [ ] #1038 (M) — version en pied de page, 3 points au clic. CA : la version du
+  paquet a son entrée de changelog avec 3 points (testé) ; bouton sur les deux
+  sites ; processus de release et maintenance mensuelle écrits dans AGENTS.md.
+

@@ -604,6 +604,7 @@ table.stats.aligne .txt { text-align: left; }
    .note (fond sable clair), avec un bouton de fermeture façon
    .close-btn — jamais de nouvelle palette pour ce genre de bloc. */
 .version-btn { font-size: inherit; padding: 6px 8px; min-height: 0; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.version-btn:hover { background: none; }
 .version-notes { max-width: 40rem; margin: var(--space-2) auto 0; text-align: left; }
 .whats-new { position: relative; margin: 10px 20px; padding-right: 40px; }
 .whats-new p { margin: 0 0 var(--space-1); }
