@@ -1,5 +1,24 @@
 [
   {
+    "version": "2.2.1",
+    "date": "2026-12-28",
+    "title": "Carnet, fiches et pages à lire corrigés",
+    "resume": [
+      "Enregistrer une étape importée ne change plus son nom ni son type.",
+      "Le carnet de route et la fiche disent mieux ce qui est incertain.",
+      "Les pages à lire affichent le numéro de version et ses nouveautés."
+    ],
+    "application": {
+      "bugs": [
+        "Éditeur : nom et type d'une étape importée conservés.",
+        "Villes des étapes importées en français.",
+        "Carnet : un sommet non atteint n'est plus compté comme montée.",
+        "Tracé transcrit très écarté du profil signalé « peu fiable ».",
+        "Prologue jamais nommé « étape 0 »."
+      ]
+    }
+  },
+  {
     "version": "2.2.0",
     "date": "2026-12-28",
     "title": "Interroger le Tour, application installable",
