@@ -223,6 +223,11 @@ dans la même PR que son correctif.
     (La Haye, Courcouronnes), d'un homonyme (Le Hameau d'Idron pour
     celui de Pau) ou d'une étiquette rattachée au mauvais nom
     (Meteren pour Bailleul) — audit Mireille du 16/12/2026.
+    **Une ligne droite qui part d'une côte rattachée à sa commune ne mesure
+    aucun tronçon** : le point n'est pas routé. La note cite le tronçon que
+    le contrôle mesure (entre les points routés qui l'encadrent) et la
+    distance à laquelle il passe du centre de la commune (six tronçons de
+    plus de 3 km, 1990-1997, #1068, 28/12/2026).
 12. **Le contrôle ne voit pas tout** : un km décalé de 1 km n'est jamais
     signalé, de 2 km une fois sur cinq. La relecture contre l'image reste
     obligatoire ; « dans la tolérance » ne prouve pas la transcription.
@@ -495,6 +500,9 @@ dans la même PR que son correctif.
     audit Mireille du 14/12/2026) : chercher par la géométrie, toutes
     routes numérotées croisant celle dont on est sûr, et noter le numéro
     actuel comme déduit.
+    **« Carrefour D n / V.O. de X »** se cherche au croisement de la D n avec
+    la voie nommée « route de X » (BD TOPO, `nom_collaboratif_gauche`) :
+    1980/11, D 232 × route de Fieux, 2,9 km de Francescas pour 3 (#1067).
     **Une recherche bornée a trois issues, le motif dit laquelle** :
     requête échouée (refus 429 ou 629 de Nominatim, délai : à refaire,
     jamais « aucun lieu ») ; lieu du nom existant mais incompatible avec
@@ -526,6 +534,11 @@ dans la même PR que son correctif.
     municipale de Vincennes » au centre de Paris, « Sallanches-Cordon » à
     Sallanches (918 m au MNT à Cordon pour 975 imprimés) — chacune faisait
     refuser l'avant-dernier point (Saint-Cyprien-Plage, Saint-Maur).
+    **L'ancre peut être un homonyme de relief** : « Serre Chevalier » tombait
+    au sommet (2 481 m) et non à la station, et l'arrivée de 1986 au col du
+    Granon y était posée, à 4,8 km de Briançon pour 17,5 au profil. Mesurer
+    l'altitude de l'ancre, et chercher les points `how: stage_towns` qui la
+    recopient (#1068).
 23. **Un point qu'aucun voisin ne laisse placer est d'abord une lecture
     à refaire.** « Lure » (1997/18), à 21 km à vol d'oiseau de son voisin
     pour 8,5 au profil, était « Luze » sur l'agrandissement. Relire le nom

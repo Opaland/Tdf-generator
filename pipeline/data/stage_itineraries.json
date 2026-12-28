@@ -21834,7 +21834,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Bretteville-sur-Odon (km 3) est à 4,3 km à vol d'oiseau du point de Caen ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Verson → Mondrainville 5,0 km à vol d'oiseau pour 4 ; Villedieu-les-Poêles → Saint-Pience 12,7 km à vol d'oiseau pour 11 ; points vérifiés par géocodage inverse (audit Mireille du 16/12), le profil compte court sur ces tronçons, sans autre cause établie. Hors tolérance (+7,3 % à vélo, 237,2 km routés pour 221, contrôle du 16/12) : en voiture 263,3 km pour 224 (+17,5 %) ; pire tronçon Villedieu-les-Poêles → Saint-Pience, 15,8 km routés et 12,7 à vol d'oiseau pour 11 au profil ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant. Langueux (km 221) → Saint-Brieuc fait 4,1 km à vol d'oiseau pour 3 : l'arrivée est à l'ancre de la ville, le vélodrome n'est pas situé (règle 22). Au contrôle du 28/12/2026 : +6,9 % à vélo (236,2 km routés pour 221).",
+     "note": "Départ vraisemblablement fictif : Bretteville-sur-Odon (km 3) est à 4,3 km à vol d'oiseau du point de Caen ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Verson → Mondrainville 5,0 km à vol d'oiseau pour 4 ; Villedieu-les-Poêles → Saint-Pience 12,7 km à vol d'oiseau pour 11 ; points vérifiés par géocodage inverse (audit Mireille du 16/12), le profil compte court sur ces tronçons, sans autre cause établie. Hors tolérance (+6,9 % à vélo, 236,2 km routés pour 221 ; voiture 257,0 km, +16,3 %, contrôle du 28/12/2026) : l'excès est réparti (Verson → Mondrainville 5,3 km pour 4, Villers-Bocage → Benneville 8,7 pour 7, Lanvallay → Dinan 3,0 pour 1, Jugon → Noyal 14,7 pour 13). Le plus gros tronçon est Villedieu-les-Poêles → Saint-Pience → Avranches, 24,8 km pour 22 : la route directe Villedieu → Avranches fait 21,7 km et passe à 1 km du village de Saint-Pience, que le point oblige à rejoindre. Sans ce détour l'étape resterait à environ +5,5 % : le reste de la cause n'est pas établi. Langueux (km 221) → Saint-Brieuc fait 4,1 km à vol d'oiseau pour 3 : l'arrivée est à l'ancre de la ville, le vélodrome n'est pas situé (règle 22).",
      "route_check": {
       "routed_km": 236.2,
       "profile_km": 221,
@@ -38476,7 +38476,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−7,2 % à vélo, trop court ; en voiture 212 km pour 195) : Col de la Vayède → Les Baux, 0,3 km à vol d'oiseau pour 6 au profil (boucle autour des Baux non transcrite) ; Les Baux → Les Guigues, 45 km sans point placé (Maussane, « Massane », Moulin du Pin non placés), le routeur vélo y coupe au plus court ; 96 % de l'étape mesurable. Comparaison en voiture du 28/12 (OSRM, règle 20) : Bellegarde → Beaucaire 12,5 km pour 10 : l'écart ne vient pas du routeur vélo ; km ou position à établir."
+     "note": "Hors tolérance (−7,2 % à vélo, 181,0 km routés pour 195 ; voiture 194,8 km, −0,1 %, contrôle du 28/12/2026) : le routeur vélo coupe plus court sur presque tous les tronçons depuis Les Baux (voiture : Les Baux → Les Guigues 49,4 km pour 45). L'accord en voiture se fait par compensation : Col de la Vayède → Les Baux 0,5 km pour 6 (boucle autour des Baux non transcrite), Carrefour D 65-N 543 → Gardanne 15,6 pour 19, Bellegarde → Beaucaire 12,5 pour 10. Les Baux → Les Guigues : 45 km sans point placé (Maussane, « Massane », Moulin du Pin non placés). Un aller-retour de 3,5 km reste entre Gardanne et Aix-en-Provence, cause non établie. 96 % de l'étape mesurable."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_16.jpg",
@@ -139191,7 +139191,7 @@
        "label": "Serre Chevalier",
        "km": 199,
        "kind": "ville",
-       "note": "1350 m imprimés ; arrivée ; imprimé « SERRE CHEVALIER », altitude « 1 350 », sans nom de lieu ; l'ancre stage_towns « Serre Chevalier » est au sommet, à 2 481 m (règle 22) ; Chantemerle (arrivée de 1975, MNT 1 377 m) est à 8,1 km à vol d'oiseau du Monêtier-les-Bains pour 6,5 au profil : arrivée de 1974 vraisemblablement plus haut dans la vallée (La Salle-les-Alpes ou Villeneuve), non sourcée : non placé",
+       "note": "1350 m imprimés ; arrivée ; imprimé « SERRE CHEVALIER », altitude « 1 350 », sans nom de lieu ; l'ancre stage_towns « Serre Chevalier », qui tombait au sommet (2 481 m), est recalée à Chantemerle (règle 22, 28/12/2026) ; Chantemerle (arrivée de 1975, MNT 1 377 m) est à 8,1 km à vol d'oiseau du Monêtier-les-Bains pour 6,5 au profil : arrivée de 1974 vraisemblablement plus haut dans la vallée (La Salle-les-Alpes ou Villeneuve), non sourcée : non placé",
        "confidence": "non-place"
       }
      ],
@@ -167076,7 +167076,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en montée Luchon → Superbagnères (23,750 km imprimés). Hors tolérance (+6,2 %) depuis que Montauban-de-Luchon et Juzet-de-Luchon sont placés (règle 4, 02/12/2026), qui font entrer le tour de Luchon dans la mesure : l'écart est dans la montée Pont de Ravi → Superbagnères, 13,6 km routés pour 12,3 au profil, autant en voiture (24,3 km pour 22,8 sur l'étape) ; cause non établie, la route d'aujourd'hui étant vraisemblablement plus longue que celle du profil. 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
+     "note": "Contre-la-montre individuel en montée Luchon → Superbagnères (23,750 km imprimés). Hors tolérance (+6,2 %) depuis que Montauban-de-Luchon et Juzet-de-Luchon sont placés (règle 4, 02/12/2026), qui font entrer le tour de Luchon dans la mesure : l'écart est dans la montée Pont de Ravi → Superbagnères, 13,6 km routés pour 12,3 au profil, autant en voiture (24,3 km pour 22,8 sur l'étape) ; cause non établie, la route d'aujourd'hui étant vraisemblablement plus longue que celle du profil. Contrôle du 28/12/2026 : +6,2 % (24,2 km pour 22,75), autant en voiture (24,3) ; l'excès est entre Pont de Ravi et le carrefour D.46/D.46A (4,4 km pour 3).",
      "route_check": {
       "routed_km": 24.2,
       "profile_km": 22.75,
@@ -168355,7 +168355,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−6,3 % ; −6,6 % en voiture, 137,4 km pour 147,1) : Blonville-sur-Mer → Deauville 3,9 km à vol d'oiseau pour 14,1, boucle finale par le Mur de Saint-Laurent non située ; Putot-en-Auge → Villers-sur-Mer 15,4 km en voiture pour 21 (côte de Houlgate non placée), détour non situé. Longueur : 161,1 km au profil, 158 dans stage_towns. 4 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo. Au contrôle du 28/12/2026 : -6,0 % à vélo (148,1 km routés pour 157,6)."
+     "note": "Hors tolérance (−6,0 % à vélo, 148,1 km pour 157,6 ; −5,6 % en voiture, 148,7 km, contrôle du 28/12/2026) : Blonville-sur-Mer → Deauville 3,9 km à vol d'oiseau pour 14,1, boucle finale par le Mur de Saint-Laurent non située ; Putot-en-Auge → Villers-sur-Mer 16,6 km à vélo (15,4 en voiture) pour 21 (côte de Houlgate non placée), détour non situé. Longueur : 161,1 km au profil, 158 dans stage_towns. Au contrôle du 28/12/2026 : -6,0 % à vélo (148,1 km routés pour 157,6). Sans les deux tronçons à détour non situé (Putot-en-Auge → Villers-sur-Mer 16,6 km pour 21, Blonville → Deauville 4,5 pour 14,1), le reste ferait environ +3,7 %."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1979/79_8a.jpg",
@@ -172863,7 +172863,7 @@
       }
      ],
      "circuit_km": 145,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−5,2 % ; −7,0 % avant le placement des 17 Tournants le 09/12/2026) mais pas en voiture avant le placement (−0,8 %, 132,4 km pour 133,5) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court. 1 point(s) placé(s) le 28/12/2026 (issue #569) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−5,2 % ; −7,0 % avant le placement des 17 Tournants le 09/12/2026) mais pas en voiture avant le placement (−0,8 %, 132,4 km pour 133,5) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court. Contrôle du 28/12/2026 : −5,2 % à vélo (126,6 km pour 133,5), −0,8 % en voiture (132,4 km) : la cause est le routeur vélo (règle 20), surtout Issy-les-Moulineaux → Concorde (6,2 km à vélo, 8,3 en voiture) et Soisy → Bondoufle (9,9 et 11,1).",
      "route_check": {
       "routed_km": 126.6,
       "profile_km": 133.5,
@@ -173308,7 +173308,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Le profil transcrit (80_3a) finit à Liège au km 249, contre 282 km pour l'étape dans stage_towns (Wikipédia) : 33 km d'écart, cause non établie (image non relue le 28/12/2026, la source a répondu 403)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1980/80_4a.jpg",
@@ -173413,7 +173414,7 @@
        "confidence": "non-place"
       }
      ],
-     "note": "Contre-la-montre individuel sur le circuit de Spa-Francorchamps (33,400 km imprimés) : départ et arrivée à Francorchamps, passage au km 25,5 ; « entrée du circuit » au km 26,6. Départ : Francorchamps → Sart-lez-Spa 7,3 km à vol d'oiseau pour 4,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−33,8 % ; −36,5 % en voiture, 13,2 km pour 20,8) : 59 % de l'étape seulement est mesurable, la traversée de Spa (carrefours, entrée, sortie ; centre placé depuis) et l'arrivée sur le circuit ne sont pas situées ; Sart-lez-Spa → Côte de la Malchamps 9,9 km routés pour 17,6, détour par Spa non situé. 1 point(s) placé(s) le 28/12/2026 (issue #561) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo. Au contrôle du 28/12/2026 : -20,0 % à vélo (16,6 km routés pour 20,8).",
+     "note": "Contre-la-montre individuel sur le circuit de Spa-Francorchamps (33,400 km imprimés) : départ et arrivée à Francorchamps, passage au km 25,5 ; « entrée du circuit » au km 26,6. Départ : Francorchamps → Sart-lez-Spa 7,3 km à vol d'oiseau pour 4,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−20,0 % à vélo, 16,6 km routés pour 20,8 ; voiture 16,1 km, contrôle du 28/12/2026) : la cause est la traversée de Spa non située — Sart-lez-Spa → Spa 6,7 km pour 11,7, les deux autres tronçons faisant ensemble 9,9 km pour 9,1. 59 % de l'étape seulement est mesurable (arrivée sur le circuit non située).",
      "route_check": {
       "routed_km": 16.6,
       "profile_km": 20.8,
@@ -173972,7 +173973,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "« Entrée de Marchiennes » imprimée au km 46 (point de passage). Départ : Lille → Avelin 11 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−5,7 % ; −5,3 % en voiture, 198,0 km pour 209) : Avelin → La Neuville 6,8 km routés pour 10, Denain → Verchain-Maugré 11,1 pour 16 et Ribécourt → Choisy-au-Bac 9,0 pour 13, détours non situés (côte de Thiescourt non placée) ; Dives → Ribécourt 16,1 routés pour 11,5 (9,1 à vol d'oiseau). Longueur : 219,5 km au profil, 216 dans stage_towns. Fontaine-lès-Clercs → Tugny-et-Pont 6,9 km à vol d'oiseau pour 5,5 : centres de commune (IGN), passage vraisemblablement par le hameau de Pont (hypothèse). 1 point(s) placé(s) le 28/12/2026 (issue #561) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
+     "note": "« Entrée de Marchiennes » imprimée au km 46 (point de passage). Départ : Lille → Avelin 11 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−5,7 % ; −5,1 % en voiture, 198,4 km pour 209) : Avelin → La Neuville 6,8 km routés pour 10, Denain → Verchain-Maugré 11,1 pour 16 et Ribécourt → Choisy-au-Bac 9,0 pour 13, détours non situés (côte de Thiescourt non placée) ; Dives → Ribécourt 16,1 routés pour 11,5 (9,1 à vol d'oiseau). Longueur : 219,5 km au profil, 216 dans stage_towns. Fontaine-lès-Clercs → Tugny-et-Pont 6,9 km à vol d'oiseau pour 5,5 : centres de commune (IGN), passage vraisemblablement par le hameau de Pont (hypothèse).",
      "route_check": {
       "routed_km": 197.1,
       "profile_km": 209,
@@ -174717,24 +174718,28 @@
        "label": "Carrefour D. 232/V.O. de Fieux",
        "km": 36.7,
        "kind": "lieu-dit",
-       "note": "imprimé « CARR D. 232/V.O. DE FIEUX » ; aucune altitude imprimée ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé « CARR D. 232/V.O. DE FIEUX » ; aucune altitude imprimée ; placé au croisement de la D 232 (route de Nérac) et de la route de Fieux (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026), 118 m au MNT : Francescas → carrefour 2,9 km à vélo pour 3",
+       "confidence": "ok",
+       "lat": 44.08122,
+       "lon": 0.40379,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Côte de Fieux",
        "km": 39.4,
        "kind": "côte",
-       "note": "177 m imprimés ; 3e cat.",
+       "note": "177 m imprimés ; 3e cat. ; placée au village de Fieux (123 m au MNT), non routée : posée là, elle faisait un cul-de-sac d'environ 0,8 km (règles 9 et 21) ; sommet non sourcé — le relief atteint 177 m à 2 km au nord-ouest du village, sur un tracé qui ne tient pas dans les km (carrefour → route de Bellevue 6,9 km pour 2,7) (28/12/2026, #1067)",
        "lat": 44.10249,
        "lon": 0.4339,
        "how": "nominatim",
-       "confidence": "ok"
+       "confidence": "ok",
+       "geocodeAs": "Fieux"
       },
       {
        "label": "Carrefour D. 137/D. 131",
        "km": 41.6,
        "kind": "lieu-dit",
-       "note": "aucune altitude imprimée ; placé au croisement D 137 × D 131 (BD TOPO), 119 m au MNT ; tronçon court depuis la côte de Fieux (0,9 km en voiture pour 2,2) (28/12/2026)",
+       "note": "aucune altitude imprimée ; placé au croisement D 137 × D 131 (BD TOPO), 119 m au MNT ; depuis le carrefour D 232, 4,8 km à vélo pour 4,9 (28/12/2026)",
        "confidence": "ok",
        "lat": 44.10038,
        "lon": 0.44025,
@@ -174761,11 +174766,11 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel Damazan → Laplume (51 km imprimés) ; deux altitudes sans nom (37 m vers le km 9, 117 m vers le km 30) ne sont pas des points. Départ : Damazan → Buzet-sur-Baïse 4,1 km à vol d'oiseau pour 3,9 au profil, départ réel hors du centre, non situé (règle 25). 2 point(s) placé(s) le 28/12/2026 (issue #561) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
+     "note": "Contre-la-montre individuel Damazan → Laplume (51 km imprimés) ; deux altitudes sans nom (37 m vers le km 9, 117 m vers le km 30) ne sont pas des points. Départ : Damazan → Buzet-sur-Baïse 4,1 km à vol d'oiseau pour 3,9 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 47.5,
+      "routed_km": 49,
       "profile_km": 47.1,
-      "delta_pct": 0.9,
+      "delta_pct": 4.1,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
@@ -177041,7 +177046,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en boucle à Saint-Étienne (34 km 500 imprimés), départ rue de la Tour. Hors tolérance (+7,6 % ; +17,9 % en voiture, 34,2 km pour 29) : boucle dans les rues de Saint-Étienne, Saint-Étienne-Nouvelle non placé (85 % de l'étape mesurable) ; La Talaudière → Sorbiers 2,4 km routés pour 1. 2 point(s) placé(s) le 28/12/2026 (issue #561) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo. Au contrôle du 28/12/2026 : +8,6 % à vélo (33,1 km routés pour 30,5).",
+     "note": "Contre-la-montre individuel en boucle à Saint-Étienne (34 km 500 imprimés), départ rue de la Tour. Hors tolérance (+8,6 % à vélo, 33,1 km pour 30,5 ; +18 % en voiture, 36,0 km, contrôle du 28/12/2026) : boucle dans les rues de Saint-Étienne, Saint-Étienne-Nouvelle non placé (85 % de l'étape mesurable). Excès réparti : La Talaudière → Sorbiers 2,4 pour 1, Sorbiers → Marthourey 5,7 pour 4,5, Marthourey → Saint-Héand 7,2 pour 6,5 ; cause non établie au-delà de la position des points dans les communes.",
      "route_check": {
       "routed_km": 33.1,
       "profile_km": 30.5,
@@ -177280,7 +177285,7 @@
       }
      ],
      "circuit_km": 200,
-     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 200, 2e vers 203,5 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,4 % (contrôle du 03/12/2026, règle 4 précisée rejouée) ; −3,4 % en voiture avant la reprise, 180,6 km pour 187) : Montereau → Fontaine-le-Port 21,7 km routés pour 32,5 (18,5 à vol d'oiseau), côte de Champagne et Le Châtelet-en-Brie non placés, détour non situé ; Malnoue → Noisy-le-Grand 5,2 routés pour 2 ; Melun → Coubert 16,0 pour 13,5. Malnoue → Noisy-le-Grand et Melun → Coubert : km relus sur l'image, points au lieu-dit et au centre de commune, passages réels non situés. 1 point(s) placé(s) le 28/12/2026 (issue #561) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo. Au contrôle du 28/12/2026 : -7,7 % à vélo (172,5 km routés pour 187).",
+     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 200, 2e vers 203,5 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−7,7 % à vélo, 172,5 km routés pour 187 ; voiture 180,9 km, −3,3 %, contrôle du 28/12/2026) : Montereau → Fontaine-le-Port 21,7 km pour 32,5 (côte de Champagne et Le Châtelet-en-Brie non placés, détour non situé), soit l'essentiel du manque ; Fontaine-le-Port → Melun 11,1 pour 14,5 et Belle-Croix → Malnoue 13,3 pour 16,5 ; à l'inverse Malnoue → Noisy-le-Grand 5,2 pour 2 et Melun → Coubert 16,0 pour 13,5 (km relus sur l'image, passages réels non situés).",
      "route_check": {
       "routed_km": 172.5,
       "profile_km": 187,
@@ -177737,7 +177742,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−17,0 % (contrôle du 03/12/2026, règle 4 précisée rejouée), −19,6 % avant, quand Fechenheim n'était pas placé ; −12,9 % en voiture avant la reprise, 105,4 km pour 121) : Wiesbaden → Wiesbaden-Schierstein 6,7 pour 15 (Frauenstein non placé), détours non situés ; Dietzenbach-Steinberg → Offenbach 8,8 km à vol d'oiseau pour 6 ; Kronberg → Schwalbach 6,4 routés pour 9,5. Dietzenbach-Steinberg → Offenbach : la mairie est au même point, km relus sur l'image ; passage vraisemblablement par le sud d'Offenbach plutôt que par son centre (hypothèse). 1 point(s) placé(s) le 28/12/2026 (issue #561) : écart, part mesurable et tronçons cités ci-dessus sont ceux d'avant, à remesurer à vélo.",
+     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−17,0 % à vélo, 100,4 km routés pour 121 ; voiture 112,5 km, −7,0 %, contrôle du 28/12/2026) : Wiesbaden → Wiesbaden-Schierstein 6,7 km pour 15 (Frauenstein sans km imprimé, non placé, règle 4), Schwalbach → Eppstein 13,9 pour 18,5, Côte de Königstein non placée ; Kronberg → Schwalbach 6,4 pour 9,5 et Offenbach → Fechenheim → Klingenweg 8,0 pour 13, détours non situés ; à l'inverse Dietzenbach-Steinberg → Offenbach 9,8 pour 6 (8,8 à vol d'oiseau : la mairie est au même point, km relus sur l'image ; passage vraisemblablement par le sud d'Offenbach, hypothèse).",
      "route_check": {
       "routed_km": 100.4,
       "profile_km": 121,
@@ -210476,16 +210481,17 @@
        "label": "Serre Chevalier (col du Granon)",
        "km": 190,
        "kind": "lieu-dit",
-       "lat": 44.91083,
-       "lon": 6.54974,
-       "how": "stage_towns",
-       "confidence": "ok"
+       "lat": 44.9627837,
+       "lon": 6.6109055,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "arrivée au col du Granon (« Col de Granon », Nominatim, mountain_pass, Saint-Chaffrey) : Saint-Chaffrey → col 12,1 km à vélo pour 12 au profil ; le point était à l'ancre « Serre Chevalier » de stage_towns, au sommet à 2 481 m, hors de la route (règle 22, 28/12/2026, #1068)"
       }
      ],
      "route_check": {
-      "routed_km": 191.3,
+      "routed_km": 192,
       "profile_km": 188,
-      "delta_pct": 1.8,
+      "delta_pct": 2.1,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
@@ -228693,7 +228699,7 @@
        "lon": 1.12802,
        "how": "commune-ign",
        "confidence": "ok",
-       "note": "côte nommée d’après la commune ; aucun sommet ni lieu-dit de ce nom trouvé par la recherche bornée autour des voisins : laissée rattachée, non routée (33.12, règle 21)"
+       "note": "côte nommée d’après la commune ; aucun sommet ni lieu-dit de ce nom trouvé par la recherche bornée autour des voisins : laissée rattachée, non routée (33.12, règle 21) ; ligne droite vers Limoges (11,4 km pour 8) partant du centre de la commune, point non routé : le contrôle route Flavignac → Limoges, 24,7 km à vélo pour 23,5, mais à 5 km d'Aixe au plus près ; sommet à placer entre Aixe et Limoges, non sourcé (28/12/2026, #1068)"
       },
       {
        "label": "Limoges",
@@ -230918,11 +230924,11 @@
        "label": "Côte du Petit-Guélen",
        "km": 2,
        "kind": "côte",
-       "geocodeAs": "Quimper",
-       "lat": 47.9987,
-       "lon": -4.09323,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 47.983535,
+       "lon": -4.046579,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "arrêt « Petit Guélen » (route du Petit Guélen, Quimper, Nominatim), sur la route de Quimper à Saint-Yvi (à 10 m du tracé vélo direct), 77 m au MNT ; sommet exact non sourcé (règle 21). Depuis la mairie de Quimper, 5,1 km à vélo pour 2 au profil : départ réel hors du centre, non situé (règle 25). Vers Saint-Yvi, 8,9 km à vélo pour 9 (28/12/2026)"
       },
       {
        "label": "Saint-Yvi",
@@ -231127,13 +231133,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 232.6,
-      "profile_km": 235,
-      "delta_pct": -1,
+      "routed_km": 241.8,
+      "profile_km": 244,
+      "delta_pct": -0.9,
       "tolerance_pct": 5,
-      "coverage_pct": 96,
+      "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -235126,7 +235132,8 @@
        "lat": 49.0682,
        "lon": 6.83258,
        "how": "nominatim",
-       "confidence": "ok"
+       "confidence": "ok",
+       "note": "ligne droite depuis la côte de Valmont (9,8 km pour 6) entre deux centres de commune non routés : le contrôle route Longeville → Freybouse, 18,2 km à vélo pour 19, à 6 km du centre de Barst au plus près ; sommet non sourcé (28/12/2026, #1068)"
       },
       {
        "label": "Freybouse",
@@ -238180,7 +238187,8 @@
        "lat": 49.08962,
        "lon": 1.49447,
        "how": "commune-ign",
-       "confidence": "ok"
+       "confidence": "ok",
+       "note": "ligne droite vers Les Thilliers (18,3 km pour 13) partant du centre de Vernon, point non routé : Vernon → Les Thilliers fait 20,9 km à vélo pour 19 ; le sommet, 6 km après Vernon au profil, n'est pas sourcé (28/12/2026, #1068)"
       },
       {
        "label": "Les Thilliers-en-Vexin",
@@ -239022,7 +239030,7 @@
        "lat": 44.94796,
        "lon": 6.55995,
        "how": "nominatim",
-       "note": "arrivée placée au hameau de Villeneuve (La Salle-les-Alpes), 1 392 m au MNT ; l’ancre stage_towns tombe en altitude, à 2 481 m (règle 22, vérifié le 28/12/2026) ; point de 2017/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
+       "note": "arrivée placée au hameau de Villeneuve (La Salle-les-Alpes), 1 392 m au MNT ; l’ancre stage_towns, qui tombait au sommet (2 481 m), est recalée à Chantemerle (règle 22, 28/12/2026) ; point de 2017/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       }
      ],
      "route_check": {
@@ -239050,7 +239058,7 @@
        "lon": 6.59692,
        "how": "commune-ign",
        "confidence": "ok",
-       "note": "départ réel au km 0 du profil, à 4,3 km de l’ancre stage_towns (Serre Chevalier) : Briançon (km 4) est à 5,1 km à vol d’oiseau de ce point, à 7,5 km de l’ancre (règle 25, vérifié le 04/12/2026, issue #765)"
+       "note": "départ réel au km 0 du profil, au centre de Saint-Chaffrey, à 0,5 km de l’ancre stage_towns recalée à Chantemerle (28/12/2026) : Briançon (km 4) est à 5,1 km à vol d’oiseau de ce point (règle 25, vérifié le 04/12/2026, issue #765)"
       },
       {
        "label": "Briançon",
@@ -244922,7 +244930,8 @@
        "lat": 50.04917,
        "lon": 1.41757,
        "how": "nominatim",
-       "confidence": "ok"
+       "confidence": "ok",
+       "note": "ligne droite vers Valines (14,9 km pour 11,5) partant du centre d'Eu, point non routé : Étalondes → Valines fait 21,9 km à vélo pour 20, en passant à 0,8 km du centre d'Eu (28/12/2026, #1068)"
       },
       {
        "label": "Valines",
@@ -251805,7 +251814,7 @@
        "label": "Côte d'Argenton-sur-Creuse",
        "km": 222.5,
        "kind": "côte",
-       "note": "140 m imprimés ; rattachée à Argenton-sur-Creuse, lieu qui lui donne son nom, trouvé compatible avec ses voisins par Nominatim, recherche bornée autour des voisins ; sommet non connu (règle 21)",
+       "note": "140 m imprimés ; rattachée à Argenton-sur-Creuse, lieu qui lui donne son nom, trouvé compatible avec ses voisins par Nominatim, recherche bornée autour des voisins ; sommet non connu (règle 21) ; ligne droite vers Bouesse (15,3 km pour 12) partant du centre d'Argenton, point non routé : Saint-Gaultier → Bouesse fait 24,6 km à vélo pour 25, mais à 6,9 km du centre d'Argenton au plus près ; sommet non sourcé (28/12/2026, #1068)",
        "geocodeAs": "Argenton-sur-Creuse",
        "lat": 46.58077,
        "lon": 1.49604,
