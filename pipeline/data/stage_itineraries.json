@@ -21834,7 +21834,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : Bretteville-sur-Odon (km 3) est à 4,3 km à vol d'oiseau du point de Caen ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Verson → Mondrainville 5,0 km à vol d'oiseau pour 4 ; Villedieu-les-Poêles → Saint-Pience 12,7 km à vol d'oiseau pour 11 ; points vérifiés par géocodage inverse (audit Mireille du 16/12), le profil compte court sur ces tronçons, sans autre cause établie. Hors tolérance (+6,9 % à vélo, 236,2 km routés pour 221 ; voiture 257,0 km, +16,3 %, contrôle du 28/12/2026) : l'excès est réparti (Verson → Mondrainville 5,3 km pour 4, Villers-Bocage → Benneville 8,7 pour 7, Lanvallay → Dinan 3,0 pour 1, Jugon → Noyal 14,7 pour 13). Le plus gros tronçon est Villedieu-les-Poêles → Saint-Pience → Avranches, 24,8 km pour 22 : la route directe Villedieu → Avranches fait 21,7 km et passe à 1 km du village de Saint-Pience, que le point oblige à rejoindre. Sans ce détour l'étape resterait à environ +5,5 % : le reste de la cause n'est pas établi. Langueux (km 221) → Saint-Brieuc fait 4,1 km à vol d'oiseau pour 3 : l'arrivée est à l'ancre de la ville, le vélodrome n'est pas situé (règle 22).",
+     "note": "Départ vraisemblablement fictif : Bretteville-sur-Odon (km 3) est à 4,3 km à vol d'oiseau du point de Caen ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Verson → Mondrainville 5,0 km à vol d'oiseau pour 4, points vérifiés par géocodage inverse (audit Mireille du 16/12), sans autre cause établie ; Villedieu-les-Poêles → Saint-Pience 12,7 km à vol d'oiseau pour 11 : le village de Saint-Pience est vraisemblablement hors du parcours. Hors tolérance (+6,9 % à vélo, 236,2 km routés pour 221 ; voiture 257,0 km, +16,3 %, contrôle du 28/12/2026) : l'excès est réparti (Verson → Mondrainville 5,3 km pour 4, Villers-Bocage → Benneville 8,7 pour 7, Lanvallay → Dinan 3,0 pour 1, Jugon → Noyal 14,7 pour 13). Le plus gros tronçon est Villedieu-les-Poêles → Saint-Pience → Avranches, 24,8 km pour 22 : la route directe Villedieu → Avranches fait 21,7 km et passe à 1 km du village de Saint-Pience, que le point oblige à rejoindre. Sans ce détour l'étape resterait à environ +5,5 % : le reste de la cause n'est pas établi. Langueux (km 221) → Saint-Brieuc fait 4,1 km à vol d'oiseau pour 3 : l'arrivée est à l'ancre de la ville, le vélodrome n'est pas situé (règle 22).",
      "route_check": {
       "routed_km": 236.2,
       "profile_km": 221,
@@ -38476,7 +38476,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−7,2 % à vélo, 181,0 km routés pour 195 ; voiture 194,8 km, −0,1 %, contrôle du 28/12/2026) : le routeur vélo coupe plus court sur presque tous les tronçons depuis Les Baux (voiture : Les Baux → Les Guigues 49,4 km pour 45). L'accord en voiture se fait par compensation : Col de la Vayède → Les Baux 0,5 km pour 6 (boucle autour des Baux non transcrite), Carrefour D 65-N 543 → Gardanne 15,6 pour 19, Bellegarde → Beaucaire 12,5 pour 10. Les Baux → Les Guigues : 45 km sans point placé (Maussane, « Massane », Moulin du Pin non placés). Un aller-retour de 3,5 km reste entre Gardanne et Aix-en-Provence, cause non établie. 96 % de l'étape mesurable."
+     "note": "Hors tolérance (−7,2 % à vélo, 181,0 km routés pour 195 ; voiture 194,8 km, −0,1 %, contrôle du 28/12/2026) : le routeur vélo coupe plus court sur presque tous les tronçons depuis Les Baux (voiture : Les Baux → Les Guigues 49,4 km pour 45). L'accord en voiture se fait par compensation : Col de la Vayède → Les Baux 0,5 km pour 6 (boucle autour des Baux non transcrite), Carrefour D 65-N 543 → Gardanne 15,6 pour 19, Gardanne → Aix-en-Provence 14,1 pour 18 (12,8 à vélo), Bellegarde → Beaucaire 12,5 pour 10. Les Baux → Les Guigues : 45 km sans point placé (Maussane, « Massane », Moulin du Pin non placés). Un aller-retour reste à Gardanne (3,5 km à vélo, 1,0 km en voiture), cause non établie. 96 % de l'étape mesurable."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_16.jpg",
@@ -168355,7 +168355,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−6,0 % à vélo, 148,1 km pour 157,6 ; −5,6 % en voiture, 148,7 km, contrôle du 28/12/2026) : Blonville-sur-Mer → Deauville 3,9 km à vol d'oiseau pour 14,1, boucle finale par le Mur de Saint-Laurent non située ; Putot-en-Auge → Villers-sur-Mer 16,6 km à vélo (15,4 en voiture) pour 21 (côte de Houlgate non placée), détour non situé. Longueur : 161,1 km au profil, 158 dans stage_towns. Au contrôle du 28/12/2026 : -6,0 % à vélo (148,1 km routés pour 157,6). Sans les deux tronçons à détour non situé (Putot-en-Auge → Villers-sur-Mer 16,6 km pour 21, Blonville → Deauville 4,5 pour 14,1), le reste ferait environ +3,7 %."
+     "note": "Hors tolérance (−6,0 % à vélo, 148,1 km pour 157,6 ; −5,6 % en voiture, 148,7 km, contrôle du 28/12/2026) : Blonville-sur-Mer → Deauville 3,9 km à vol d'oiseau pour 14,1, boucle finale par le Mur de Saint-Laurent non située ; Putot-en-Auge → Villers-sur-Mer 16,6 km à vélo (15,4 en voiture) pour 21 (côte de Houlgate non placée), détour non situé. Longueur : 161,1 km au profil, 158 dans stage_towns. Sans les deux tronçons à détour non situé (Putot-en-Auge → Villers-sur-Mer 16,6 km pour 21, Blonville → Deauville 4,5 pour 14,1), le reste ferait environ +3,7 %."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1979/79_8a.jpg",
@@ -172863,7 +172863,7 @@
       }
      ],
      "circuit_km": 145,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−5,2 % ; −7,0 % avant le placement des 17 Tournants le 09/12/2026) mais pas en voiture avant le placement (−0,8 %, 132,4 km pour 133,5) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court. Contrôle du 28/12/2026 : −5,2 % à vélo (126,6 km pour 133,5), −0,8 % en voiture (132,4 km) : la cause est le routeur vélo (règle 20), surtout Issy-les-Moulineaux → Concorde (6,2 km à vélo, 8,3 en voiture) et Soisy → Bondoufle (9,9 et 11,1).",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 142,5, 1er passage au km 145 (circuit_km, règle 19), passages suivants imprimés aux km 151,05, 157,1, 163,15, 169,2 et 175,25 (non repris), arrivée au km 181,3. Hors tolérance à vélo (−5,2 % ; −7,0 % avant le placement des 17 Tournants le 09/12/2026) : 74 % de l'étape mesurable (circuit des Champs-Élysées), le routeur vélo coupe au plus court. Contrôle du 28/12/2026 : −5,2 % à vélo (126,6 km pour 133,5), −0,8 % en voiture (132,4 km) : la cause est le routeur vélo (règle 20), surtout Issy-les-Moulineaux → Concorde (6,2 km à vélo, 8,3 en voiture) Montgeron → Soisy (9,2 et 10,4) et Soisy → Bondoufle (9,9 et 11,1).",
      "route_check": {
       "routed_km": 126.6,
       "profile_km": 133.5,
@@ -173309,7 +173309,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Le profil transcrit (80_3a) finit à Liège au km 249, contre 282 km pour l'étape dans stage_towns (Wikipédia) : 33 km d'écart, cause non établie (image non relue le 28/12/2026, la source a répondu 403)."
+     "note": "Le profil transcrit (80_3a) finit à Liège au km 249, contre 282 km pour l'étape dans stage_towns (Wikipédia) : 33 km d'écart, cause non établie (image non relue le 28/12/2026, la source a répondu 403). Tronçons à part : Francorchamps → Spa 9,8 km à vélo pour 16 (tronçon suspect), Fillières → Longwy 17,3 pour 24, Aubange → Arlon 17,2 pour 12,5 (14,1 en voiture)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1980/80_4a.jpg",
@@ -174728,7 +174728,7 @@
        "label": "Côte de Fieux",
        "km": 39.4,
        "kind": "côte",
-       "note": "177 m imprimés ; 3e cat. ; placée au village de Fieux (123 m au MNT), non routée : posée là, elle faisait un cul-de-sac d'environ 0,8 km (règles 9 et 21) ; sommet non sourcé — le relief atteint 177 m à 2 km au nord-ouest du village, sur un tracé qui ne tient pas dans les km (carrefour → route de Bellevue 6,9 km pour 2,7) (28/12/2026, #1067)",
+       "note": "177 m imprimés ; 3e cat. ; placée au village de Fieux (123 m au MNT), non routée : posée là, elle faisait un cul-de-sac d'environ 0,8 km (règles 9 et 21) ; sommet non sourcé — le relief atteint 177 m à 2 km à l'ouest-nord-ouest du village, sur un tracé qui ne tient pas dans les km (carrefour → route de Bellevue 6,9 km pour 2,7) (28/12/2026, #1067)",
        "lat": 44.10249,
        "lon": 0.4339,
        "how": "nominatim",
@@ -177046,7 +177046,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en boucle à Saint-Étienne (34 km 500 imprimés), départ rue de la Tour. Hors tolérance (+8,6 % à vélo, 33,1 km pour 30,5 ; +18 % en voiture, 36,0 km, contrôle du 28/12/2026) : boucle dans les rues de Saint-Étienne, Saint-Étienne-Nouvelle non placé (85 % de l'étape mesurable). Excès réparti : La Talaudière → Sorbiers 2,4 pour 1, Sorbiers → Marthourey 5,7 pour 4,5, Marthourey → Saint-Héand 7,2 pour 6,5 ; cause non établie au-delà de la position des points dans les communes.",
+     "note": "Contre-la-montre individuel en boucle à Saint-Étienne (34 km 500 imprimés), départ rue de la Tour. Hors tolérance (+8,6 % à vélo, 33,1 km pour 30,5 ; +18 % en voiture, 36,0 km, contrôle du 28/12/2026) : boucle dans les rues de Saint-Étienne, Saint-Étienne-Nouvelle non placé (90 % de l'étape mesurable). Excès réparti : La Talaudière → Sorbiers 2,4 pour 1, Sorbiers → Marthourey 5,7 pour 4,5, Marthourey → Saint-Héand 7,2 pour 6,5 ; cause non établie au-delà de la position des points dans les communes.",
      "route_check": {
       "routed_km": 33.1,
       "profile_km": 30.5,
@@ -231143,7 +231143,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Départ : Quimper → Saint-Yvi fait 14,0 km à vélo en direct pour 11 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1991/91_12a.jpg",
@@ -239030,7 +239031,7 @@
        "lat": 44.94796,
        "lon": 6.55995,
        "how": "nominatim",
-       "note": "arrivée placée au hameau de Villeneuve (La Salle-les-Alpes), 1 392 m au MNT ; l’ancre stage_towns, qui tombait au sommet (2 481 m), est recalée à Chantemerle (règle 22, 28/12/2026) ; point de 2017/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
+       "note": "arrivée placée au hameau de Villeneuve (La Salle-les-Alpes), 1 392 m au MNT ; l’ancre stage_towns, qui tombait au sommet (2 481 m), est recalée à ce même hameau pour cette arrivée (règle 22, 28/12/2026) ; point de 2017/17, même lieu, tient entre ses voisins (reprise du 04/12/2026, issue #764)"
       }
      ],
      "route_check": {
