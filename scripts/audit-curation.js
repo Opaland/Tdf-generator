@@ -17,6 +17,10 @@
 //                           pourquoi (note vide ou sans motif reconnu)
 //   ancre        règle 22 : départ ou arrivée loin de l'ancre stage_towns,
 //                           sans note de départ réel (règle 25)
+//   dejaPlace    règle 21 : point dit introuvable alors que le même nom est
+//                           placé ailleurs, compatible avec ses voisins (ligne
+//                           droite au plus le km du profil + 1). Un candidat
+//                           écarté se note « candidat de AAAA/n refusé » (#1143)
 //   sansControle           : étape sans route_check
 //   distance               : longueur du profil et de Wikipédia écartées de
 //                            plus de 25 % ; se tait quand la note d'étape cite
@@ -49,6 +53,53 @@ const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
 const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|non identifi|non trouvé|non localisé|non routé|aucun lieu|rien à placer|candidat|ne connaît|circuit_km|dans le circuit|en circuit|km approché|homonyme|rattach/i;
 const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
 const distKm = (a, b) => haversine(a, b) / 1000;
+
+// Point cherché en vain (les retraits et les km non lus ont d'autres motifs).
+const CHERCHE_EN_VAIN = /introuvable|non retrouvé|non trouvé|aucun lieu|aucun croisement|ne trouve aucun|ne connaît|ne tient pas/i;
+const AUTRE_MOTIF = /km approché|km imprimé illisible|retiré/i;
+
+/** Nom comparable d'une étape à l'autre : sans accents, sans « col de », sans
+ * article. */
+function cleNom(label) {
+  return String(label || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/^\s*col (de la |de l'|du |de |des |d')?/, '')
+    .replace(/\b(le|la|les|l'|des)\b/g, ' ')
+    .replace(/\bcarr(efour|ef\.?|\.)? /g, 'carrefour ')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+/** Points placés par nom, toutes éditions : un point rattaché au centre d'une
+ * commune (geocodeAs) n'est pas une position. */
+function pointsPlacesParNom(itineraires) {
+  const index = new Map();
+  for (const [annee, ed] of Object.entries(itineraires.editions || {})) {
+    for (const [cle, etape] of Object.entries(ed.stages || {})) {
+      for (const t of etape.towns || []) {
+        if (!placed(t) || (t.geocodeAs && t.kind !== 'ville')) continue;
+        // Aussi sans la parenthèse (« Le Logis-du-Pin (La Martre) ») ; le point
+        // cherché, lui, garde la sienne : « Rennes (chemin de Vezin) » n'est pas Rennes.
+        for (const n of new Set([cleNom(t.label), cleNom(t.label.replace(/\([^)]*\)/g, ' '))])) {
+          if (!index.has(n)) index.set(n, []);
+          index.get(n).push({ id: `${annee}/${cle}`, lat: t.lat, lon: t.lon });
+        }
+      }
+    }
+  }
+  return index;
+}
+
+/** Étapes où le point `i` est déjà placé, à une position compatible avec ses
+ * voisins placés ; les candidats refusés par écrit sont écartés. */
+function dejaPlaces(towns, i, id, index) {
+  const t = towns[i];
+  const note = t.note || '';
+  if (!CHERCHE_EN_VAIN.test(note) || AUTRE_MOTIF.test(note)) return [];
+  const voisins = [towns.slice(0, i).reverse().find(placed), towns.slice(i + 1).find(placed)].filter(Boolean);
+  if (!voisins.length) return [];
+  return (index.get(cleNom(t.label)) || []).filter((c) => c.id !== id
+    && voisins.every((v) => distKm(c, v) <= Math.abs(t.km - v.km) + 1)
+    && !new RegExp(`candidat de ${c.id}(?![0-9a-z])[^;]*refusé`, 'i').test(note));
+}
 
 // Note du point : « départ réel … non situé », « … n'est pas situé »,
 // « non située (règle 25) ». La phrase d'étape standard de la règle 25
@@ -105,6 +156,7 @@ function ancreEtape(stageTowns, annee, cle) {
 function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
   const constats = [];
   const ajoute = (regle, etape, message) => constats.push({ regle, etape, message });
+  const index = pointsPlacesParNom(itineraires);
   for (const annee of Object.keys(itineraires.editions || {}).sort()) {
     if (annee < String(de) || annee > String(a)) continue;
     for (const [cle, etape] of Object.entries(itineraires.editions[annee].stages || {})) {
@@ -124,9 +176,11 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         if (!ok && !/tolérance|écart|%/.test(etape.note || '')) ajoute('horsSansNote', id, `${c.delta_pct} %`);
       }
       let prec = null;
-      for (const t of towns) {
+      for (const [i, t] of towns.entries()) {
         if (!placed(t)) {
           if (!MOTIF.test(t.note || '')) ajoute('sansMotif', id, `km ${t.km} ${t.label}`);
+          const ailleurs = dejaPlaces(towns, i, id, index);
+          if (ailleurs.length) ajoute('dejaPlace', id, `km ${t.km} ${t.label} : placé en ${[...new Set(ailleurs.map((c) => c.id))].slice(0, 3).join(', ')}`);
           continue;
         }
         if (prec) {

@@ -286,3 +286,36 @@ test('écart « sans lui » : toutes les écritures, et le plus grand quand la n
   assert.strictEqual(pct('Sans lui, l’écart n’est pas établi. La côte suivante monte vers 6 %.'), null);
   assert.strictEqual(pct(null), null);
 });
+
+test('auditer : un point « introuvable » déjà placé ailleurs, à la bonne distance, est signalé (#1143)', () => {
+  const etape = (note, extra = {}) => ({ towns: [
+    { label: 'A', km: 0, ...nord(0) },
+    { label: 'Soulor', km: 10, note, ...extra },
+    { label: 'B', km: 20, ...nord(20) },
+  ] });
+  const ailleurs = { towns: [{ label: 'Col du Soulor', km: 0, ...nord(11) }] };
+  const flags = (e, autre = ailleurs) => auditer(doc({ 1: e, 2: autre }), null, 2000, 2000).constats.filter((c) => c.regle === 'dejaPlace');
+
+  const [f] = flags(etape('non placé : lieu introuvable'));
+  assert.match(f.message, /Soulor : placé en 2000\/2/);
+  // Trop loin du voisin : homonyme, rien à signaler.
+  assert.strictEqual(flags(etape('non placé : aucun lieu de ce nom'), { towns: [{ label: 'Soulor', km: 0, ...nord(40) }] }).length, 0);
+  // Candidat refusé par écrit, km non imprimé, retrait : rien à signaler.
+  assert.strictEqual(flags(etape('non placé : introuvable ; candidat de 2000/2 refusé : altitude')).length, 0);
+  assert.strictEqual(flags(etape('non placé : km approché (règle 4), aucun lieu')).length, 0);
+  assert.strictEqual(flags(etape('retiré : aucun lieu sur la route')).length, 0);
+  // Un refus qui cite une autre étape ne couvre pas celle-ci.
+  assert.strictEqual(flags(etape('non placé : introuvable ; candidat de 2000/20 refusé : altitude')).length, 1);
+  // Un candidat rattaché au centre d'une commune n'est pas une position.
+  assert.strictEqual(flags(etape('non placé : introuvable'), { towns: [{ label: 'Soulor', km: 0, geocodeAs: 'X', kind: 'lieu-dit', ...nord(11) }] }).length, 0);
+});
+
+test('auditer : la parenthèse du point cherché compte, celle du point placé non (#1143)', () => {
+  const flags = (cherche, place) => auditer(doc({
+    1: { towns: [{ label: 'A', km: 0, ...nord(0) }, { label: cherche, km: 10, note: 'non placé : introuvable' }] },
+    2: { towns: [{ label: place, km: 0, ...nord(9) }] },
+  }), null, 2000, 2000).constats.filter((c) => c.regle === 'dejaPlace').length;
+  assert.strictEqual(flags('Le Logis du Pin', 'Le Logis-du-Pin (La Martre)'), 1);
+  assert.strictEqual(flags('Rennes (carrefour de Vezin)', 'Rennes'), 0);
+  assert.strictEqual(flags('La Londe-des-Maures', 'La Londe-les-Maures'), 1);
+});

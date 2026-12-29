@@ -564,8 +564,11 @@
        "label": "Carrefour N41-N16",
        "km": 127,
        "kind": "lieu-dit",
-       "note": "142 m imprimés ; imprimé « CAR. N 41 - N 16 » ; lecture douteuse : numéro de la seconde route petit ; non placé : carrefour non retrouvé au croisement des routes numérotées (BD TOPO, numérotation de 1951)",
-       "confidence": "non-place"
+       "note": "142 m imprimés ; imprimé « CAR. N 41 - N 16 » ; lecture douteuse : numéro de la seconde route petit ; placé au point de 1965/3 (D 941 × D 916, anciennes N 41 et N 16 vraisemblablement), 147 m au MNT pour 142 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 50.405475,
+       "lon": 2.364387,
+       "how": "manual"
       },
       {
        "label": "Saint-Pol",
@@ -665,18 +668,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 225.8,
+      "routed_km": 228.4,
       "profile_km": 215,
-      "delta_pct": 5,
+      "delta_pct": 6.2,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ réel non situé : Gand → Deurle, 9,8 km à vol d’oiseau pour 4 au profil (règle 25, tronçon non mesuré)."
+     "note": "Hors tolérance (+6,2 % à vélo, 228,4 km routés pour 215) : Carrefour N41-GC108 → Le Tréport, 58,4 km routés pour 49 (54,4 en passant par Saint-Riquier, Abbeville, Miannay, Woincourt et Eu, sans km imprimé donc non placés, règle 4). Le carrefour N41-N16, placé le 29/12/2026 (#1143), ajoute 2,6 km au tracé direct mais tient tronçon par tronçon (26,4 km pour 25, puis 17,1 pour 16). Départ réel non situé : Gand → Deurle, 9,8 km à vol d’oiseau pour 4 au profil (règle 25, tronçon non mesuré)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_4.jpg",
@@ -2948,8 +2951,11 @@
        "label": "Carrefour N133-N636",
        "km": 50,
        "kind": "lieu-dit",
-       "note": "47 m imprimés ; imprimé « CAR. N 133 - N 636 » ; aucun km imprimé : colonne sur la graduation 50 ; km de la graduation (règle 4) ; non placé : carrefour non retrouvé au croisement des routes numérotées (BD TOPO, numérotation de 1951)",
-       "confidence": "non-place"
+       "note": "47 m imprimés ; imprimé « CAR. N 133 - N 636 » ; aucun km imprimé : colonne sur la graduation 50 ; km de la graduation (règle 4) ; placé au point de 1956/11 (D 936 × D 933, numéros actuels déduits, hypothèse), 69 m au MNT pour 47 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.38958,
+       "lon": -0.94378,
+       "how": "manual"
       },
       {
        "label": "Carrefour N636-D2",
@@ -3143,13 +3149,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 159.2,
+      "routed_km": 163.1,
       "profile_km": 163,
-      "delta_pct": -2.3,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 81,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -11260,8 +11266,11 @@
        "label": "Carrefour N 100 - N 576",
        "km": 12,
        "kind": "lieu-dit",
-       "note": "154 m imprimés ; imprimé « CARr N.100 - N.576 » ; non placé : carrefour non retrouvé (numérotation de 1952)",
-       "confidence": "non-place"
+       "note": "154 m imprimés ; imprimé « CARr N.100 - N.576 » ; placé au point de 1967/14 (croisement N 576 × N 100, BD TOPO), 153 m au MNT pour 154 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.956213,
+       "lon": 4.654994,
+       "how": "manual"
       },
       {
        "label": "Remoulins",
@@ -11570,18 +11579,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 245.8,
-      "profile_km": 226,
-      "delta_pct": 8.8,
+      "routed_km": 263.1,
+      "profile_km": 243,
+      "delta_pct": 8.3,
       "tolerance_pct": 5,
-      "coverage_pct": 89,
+      "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 27,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+8,8 % à vélo, 245,8 km routés pour 226, contrôle du 23/12/2026 ; en voiture +17,5 %). Mas de la Garrigue → Perpignan 12,8 km routés pour 10 ; Lunel-Viel → Saint-Brès 5,1 km à vol d’oiseau pour 4 ; 6 noms sur 34 non placés. Cause non établie (règle 20)."
+     "note": "Hors tolérance (+8,3 % à vélo, 263,1 km routés pour 243, contrôle du 29/12/2026). Mas de la Garrigue → Perpignan 12,8 km routés pour 10 ; Lunel-Viel → Saint-Brès 5,1 km à vol d’oiseau pour 4 ; 5 noms sur 34 non placés. Cause non établie (règle 20)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_16.jpg",
@@ -12630,8 +12639,11 @@
        "label": "Carrefour N 134 - N 644",
        "km": 20,
        "kind": "lieu-dit",
-       "note": "236 m imprimés ; imprimé « CARr N.134 - N.644 » ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 22 auparavant) ; non placé : aucun candidat compatible avec les km voisins (géocodage du 22/12/2026)",
-       "confidence": "non-place"
+       "note": "236 m imprimés ; imprimé « CARr N.134 - N.644 » ; km de la graduation (règle 4) ; km relu sur l'image (seconde lecture du 22/12/2026, 22 auparavant) ; placé au point de 1955/19, 238 m au MNT pour 236 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.46031,
+       "lon": -0.32289,
+       "how": "manual"
       },
       {
        "label": "La Longuitte",
@@ -12704,8 +12716,11 @@
        "label": "Pillé-L'Ardit",
        "km": 78,
        "kind": "lieu-dit",
-       "note": "92 m imprimés ; nom peu lisible ; non placé : lieu non retrouvé ; km relu sur l'image (seconde lecture du 22/12/2026, 79 auparavant)",
-       "confidence": "non-place"
+       "note": "92 m imprimés ; nom peu lisible ; km relu sur l'image (seconde lecture du 22/12/2026, 79 auparavant) ; placé au point de 1955/19 (hameau de Pillelardit), 123 m au MNT pour 92 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.96603,
+       "lon": -0.3153,
+       "how": "manual"
       },
       {
        "label": "Roquefort",
@@ -12857,13 +12872,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 187.8,
+      "routed_km": 188.4,
       "profile_km": 181,
-      "delta_pct": 3.7,
+      "delta_pct": 4.1,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 21,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -39217,8 +39232,11 @@
        "label": "Le Chambon",
        "km": 160,
        "kind": "lieu-dit",
-       "note": "imprimé « LE CHAMBON » ; aucun km propre : colonne sur la graduation 160 (mesuré ≈ 160) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 11/12, libellé, nom sans article et variantes proches déjà placées dans le fichier)",
-       "confidence": "non-place"
+       "note": "imprimé « LE CHAMBON » ; aucun km propre : colonne sur la graduation 160 (mesuré ≈ 160) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée) ; placé au point de 1952/11 (lieu-dit les Chambons, Saint-Jean-d’Arves ; « Le Chambon » tenu pour le même lieu, hypothèse : aucune altitude imprimée ici), 3,4 km de Saint-Sorlin-d’Arves pour 3 (#1143)",
+       "confidence": "ok",
+       "lat": 45.20513,
+       "lon": 6.26478,
+       "how": "manual"
       },
       {
        "label": "Saint-Sorlin-d'Arves",
@@ -39336,13 +39354,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 240.6,
+      "routed_km": 241.2,
       "profile_km": 233,
-      "delta_pct": 3.3,
+      "delta_pct": 3.5,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -39682,8 +39700,11 @@
        "label": "Le Gachet",
        "km": 15,
        "kind": "lieu-dit",
-       "note": "748 m imprimés ; « 674 m. » (sans nom) imprimé à ≈ 12,5, le « 14 » imprimé au plus près de sa colonne ; « 770 m. » (sans nom) à ≈ 16, sans km ; non placé : aucun lieu « Le Gachet » ; seule la voie « Route de la Gachet » (highway, Nominatim, recherche bornée du 12/12) tient entre les voisins, nom différent (règle 21)",
-       "confidence": "non-place"
+       "note": "748 m imprimés ; « 674 m. » (sans nom) imprimé à ≈ 12,5, le « 14 » imprimé au plus près de sa colonne ; « 770 m. » (sans nom) à ≈ 16, sans km ; placé au point de 1953/20 (La Gachet, même altitude imprimée 748 m ; « Le Gachet » tenu pour une variante, hypothèse), 744 m au MNT pour 748 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 45.53565,
+       "lon": 4.48646,
+       "how": "manual"
       },
       {
        "label": "Saint-Christo",
@@ -39811,13 +39832,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 67.8,
+      "routed_km": 68.6,
       "profile_km": 68,
-      "delta_pct": -0.3,
+      "delta_pct": 0.9,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -42239,8 +42260,11 @@
        "label": "Le Collet",
        "km": 170,
        "kind": "lieu-dit",
-       "note": "1109 m imprimés ; imprimé « 1.109 m. LE COLLET » ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,8 ; position peu sûre, nom serré contre le suivant) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
-       "confidence": "non-place"
+       "note": "1109 m imprimés ; imprimé « 1.109 m. LE COLLET » ; aucun km propre : colonne sur la graduation 170 (mesuré ≈ 169,8 ; position peu sûre, nom serré contre le suivant) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; placé au point de 2023/20 (lieu-dit Le Collet, même altitude imprimée 1 109 m), 1 108 m au MNT pour 1109 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 48.05448,
+       "lon": 7.00453,
+       "how": "manual"
       },
       {
        "label": "Col de la Schlucht",
@@ -42315,13 +42339,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 210.9,
+      "routed_km": 211,
       "profile_km": 216,
-      "delta_pct": -2.4,
+      "delta_pct": -2.3,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 19,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -42626,8 +42650,11 @@
        "label": "Carrefour N.83/N.467",
        "km": 30,
        "kind": "lieu-dit",
-       "note": "253 m imprimés ; imprimé « Carrefour N.83/N.467 » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
-       "confidence": "non-place"
+       "note": "253 m imprimés ; imprimé « Carrefour N.83/N.467 » ; aucun km propre : colonne sur la graduation 30 (mesuré ≈ 30,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; placé au point de 1954/20 (N 83 × D 467, ex-N 467, numéro actuel déduit, hypothèse), 290 m au MNT pour 253 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 47.02131,
+       "lon": 5.86726,
+       "how": "manual"
       },
       {
        "label": "Salins",
@@ -42811,7 +42838,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 11,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -42892,8 +42919,11 @@
        "label": "Le Petit-Bornand",
        "km": 55,
        "kind": "ville",
-       "note": "790 m imprimés ; imprimé « LE PETIT BORNAND » ; km peu lisible (lu « 53 » ou « 55 »), tranché à l'échelle : colonne ≈ 55,1 ; non placé : recherche bornée du 05/12/2026 entre Bonneville (43) et Entremont (60) : « Le Petit-Bornand (Église) » (information/guidepost) existe mais ne tient pas entre les voisins (8,2 km et 6,3 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
-       "confidence": "non-place"
+       "note": "790 m imprimés ; imprimé « LE PETIT BORNAND » ; km peu lisible (lu « 53 » ou « 55 »), tranché à l'échelle : colonne ≈ 55,1 ; placé au point de 1955/8 (village), 731 m au MNT pour 790 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 46.0003638,
+       "lon": 6.3960742,
+       "how": "manual"
       },
       {
        "label": "Entremont",
@@ -43144,11 +43174,11 @@
      "route_check": {
       "routed_km": 219.3,
       "profile_km": 217,
-      "delta_pct": 1,
+      "delta_pct": 1.1,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -43360,8 +43390,11 @@
        "label": "Le Logis du Pin",
        "km": 190,
        "kind": "lieu-dit",
-       "note": "960 m imprimés ; imprimé « 960 m. LE LOGIS DU PIN » ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,1), qui porte aussi la limite Basses-Alpes / Var ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
-       "confidence": "non-place"
+       "note": "960 m imprimés ; imprimé « 960 m. LE LOGIS DU PIN » ; aucun km propre : colonne sur la graduation 190 (mesuré ≈ 190,1), qui porte aussi la limite Basses-Alpes / Var ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; placé au point de 1953/17 (La Martre ; 1 034 à 1 050 m imprimés ailleurs), 1 021 m au MNT pour 960 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.77517,
+       "lon": 6.64448,
+       "how": "manual"
       },
       {
        "label": "Près Séranon",
@@ -43470,12 +43503,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 18,
-      "suspect_legs": 2,
+      "legs": 19,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Briançon → Prelles 7,0 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Colmars (127) → Beauvezer (131) 5,1 km pour 4."
+     "note": "Départ : Briançon → Prelles 7,0 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Colmars (127) → Beauvezer (131) 5,1 km pour 4. Col de Luens (184) → Le Logis du Pin (190) : 9,8 km routés (6,7 à vol d'oiseau) pour 6, point de 1953/17 (#1143)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_12.jpg",
@@ -43575,8 +43608,11 @@
        "label": "La Londe-des-Maures",
        "km": 101,
        "kind": "ville",
-       "note": "25 m imprimés ; imprimé « LA LONDE DES MAURES » ; colonne ≈ 100,6 ; non placé : recherche bornée du 05/12/2026 entre La Mole (77) et La Bayorre (113) : seuls des objets d’une autre nature tiennent entre les voisins (« Communauté de Communes Méditerranée Porte des Maures », office/government), ni bourg ni col du nom imprimé",
-       "confidence": "non-place"
+       "note": "25 m imprimés ; imprimé « LA LONDE DES MAURES » ; colonne ≈ 100,6 ; placé au point de 1953/16 (La Londe-les-Maures), 20 m au MNT pour 25 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.13813,
+       "lon": 6.23553,
+       "how": "manual"
       },
       {
        "label": "Hyères",
@@ -43752,7 +43788,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -43875,8 +43911,11 @@
        "label": "Carrefour D.17/D.33 A",
        "km": 80,
        "kind": "lieu-dit",
-       "note": "45 m imprimés ; imprimé « Carrefour D.17/D.33 A » ; aucun km propre : colonne sur la graduation 80 (mesuré ≈ 79,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
-       "confidence": "non-place"
+       "note": "45 m imprimés ; imprimé « Carrefour D.17/D.33 A » ; aucun km propre : colonne sur la graduation 80 (mesuré ≈ 79,6) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; placé au point de 1969/13 (croisement BD TOPO), 46 m au MNT pour 45 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.728765,
+       "lon": 4.737518,
+       "how": "manual"
       },
       {
        "label": "Tarascon",
@@ -43968,7 +44007,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -44120,8 +44159,11 @@
        "label": "Carrefour près Villeneuve",
        "km": 139,
        "kind": "lieu-dit",
-       "note": "19 m imprimés ; imprimé « 19 m. Carrefour près VILLENEUVE » ; colonne ≈ 139,1 ; non placé : recherche bornée du 05/12/2026 entre Vias (127) et Béziers (145) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "19 m imprimés ; imprimé « 19 m. Carrefour près VILLENEUVE » ; colonne ≈ 139,1 ; carrefour non situé ; placé au bourg de Villeneuve-lès-Béziers (« près X », règle 5 : 11,3 km de Vias pour 12, 6 km de Béziers pour 6) (#1143)",
+       "confidence": "ok",
+       "lat": 43.3162817,
+       "lon": 3.2797511,
+       "how": "manual"
       },
       {
        "label": "Béziers",
@@ -44253,13 +44295,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 249.8,
+      "routed_km": 250.4,
       "profile_km": 242,
-      "delta_pct": 3.2,
+      "delta_pct": 3.5,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -44725,8 +44767,11 @@
        "label": "Le Pont-de-Cazaux",
        "km": 155,
        "kind": "lieu-dit",
-       "note": "576 m imprimés ; km peu lisible (153 ou 155 ; colonne mesurée ≈ 153,5-155) ; imprimé « LE PONT DE CAZAUX » ; non placé : recherche bornée du 05/12/2026 entre Cierp (146) et Col du Portillon (173) : aucun lieu de ce nom",
-       "confidence": "non-place"
+       "note": "576 m imprimés ; km peu lisible (153 ou 155 ; colonne mesurée ≈ 153,5-155) ; imprimé « LE PONT DE CAZAUX » ; placé au point de 1952/17 (Pont de Cazaux, même altitude imprimée 576 m), 584 m au MNT pour 576 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 42.86867,
+       "lon": 0.60794,
+       "how": "manual"
       },
       {
        "label": "Antignac",
@@ -44852,11 +44897,11 @@
      "route_check": {
       "routed_km": 234.4,
       "profile_km": 232,
-      "delta_pct": 1,
+      "delta_pct": 1.1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -45032,8 +45077,11 @@
        "label": "Col de Soulor",
        "km": 140,
        "kind": "col",
-       "note": "1443 m imprimés ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140, sommet de la courbe) ; imprimé « COL DE SOULOR » ; « 1.373 m. » (sans nom) imprimé au km 143 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; non placé : le géocodeur (passes du 05/12 et du 07/12/2026) ne trouve aucun lieu de ce nom qui tienne en ligne droite entre ses voisins placés, ni dans les communes IGN ni dans Nominatim",
-       "confidence": "non-place"
+       "note": "1443 m imprimés ; aucun km propre : colonne sur la graduation 140 (mesuré ≈ 140, sommet de la courbe) ; imprimé « COL DE SOULOR » ; « 1.373 m. » (sans nom) imprimé au km 143 ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1957 comme dans la série 1958-1985 (règle 4 précisée) ; placé au point de 1951/13 (col du Soulor), 1 473 m au MNT pour 1443 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 42.96062,
+       "lon": -0.26113,
+       "how": "manual"
       },
       {
        "label": "Col d'Aubisque",
@@ -45124,7 +45172,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -45233,8 +45281,11 @@
        "label": "Pille-l'Ardit",
        "km": 77,
        "kind": "lieu-dit",
-       "note": "92 m imprimés ; imprimé « PILLE-L'ARDIT » (peu lisible) ; non placé : recherche bornée du 05/12/2026 entre Saint-Gein (62) et Roquefort (85) : « Route de Pillelardit » (highway/primary) existe mais ne tient pas entre les voisins (11,5 km et 10,6 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
-       "confidence": "non-place"
+       "note": "92 m imprimés ; imprimé « PILLE-L'ARDIT » (peu lisible) ; placé au point de 1955/19 (hameau de Pillelardit), 123 m au MNT pour 92 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.96603,
+       "lon": -0.3153,
+       "how": "manual"
       },
       {
        "label": "Roquefort",
@@ -45352,7 +45403,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -45906,8 +45957,11 @@
        "label": "Carrefour D 136-N 10",
        "km": 77,
        "kind": "lieu-dit",
-       "note": "136 m imprimés ; imprimé « Carrefour D.136/N.10 » ; non placé : recherche bornée du 05/12/2026 entre Pezou (64) et Châteaudun (92) : « N 10 » (highway/primary) existe mais ne tient pas entre les voisins (26,6 km et 1,9 km à vol d’oiseau) : lecture du nom ou du km à refaire (règle 23)",
-       "confidence": "non-place"
+       "note": "136 m imprimés ; imprimé « Carrefour D.136/N.10 » ; placé au point de 1955/22 (croisement BD TOPO), 134 m au MNT pour 136 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 47.96237,
+       "lon": 1.2228,
+       "how": "manual"
       },
       {
        "label": "Cloyes",
@@ -46121,7 +46175,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -55081,8 +55135,11 @@
        "label": "Carrefour N 618-D 25",
        "km": 45,
        "kind": "lieu-dit",
-       "note": "960 m imprimés ; imprimé « Carr. N.618-D.25 » ; trait mesuré ≈ 45,6 ; non placé : aucun croisement des deux numéros entre les voisins placés dans la BD TOPO (numéros de 1959, nationales renumérotées par la réforme de 1972, numéros actuels essayés), et aucun lieu compatible en recherche bornée Nominatim et index POI (règle 21)",
-       "confidence": "non-place"
+       "note": "960 m imprimés ; imprimé « Carr. N.618-D.25 » ; trait mesuré ≈ 45,6 ; placé au point de 1976/14 (D 618, ex-N 618, × D 25), 908 m au MNT pour 960 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 42.846008,
+       "lon": 0.40951,
+       "how": "manual"
       },
       {
        "label": "Col de Peyresourde",
@@ -55183,15 +55240,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Écart (−6,2 % à vélo, −3,4 % en voiture) : fin d'axe tassée — « 119 » est imprimé sous une colonne mesurée vers 115,9 et l'arrivée « 120 » vers 118,8 ; Valentine → Saint-Gaudens fait 2,2 km à vol d'oiseau pour 1 au profil ; Barbazan → Valentine 10,8 km pour 15.",
+     "note": "Écart (−6,1 % à vélo, −3,4 % en voiture) : fin d'axe tassée — « 119 » est imprimé sous une colonne mesurée vers 115,9 et l'arrivée « 120 » vers 118,8 ; Valentine → Saint-Gaudens fait 2,2 km à vol d'oiseau pour 1 au profil ; Barbazan → Valentine 10,8 km pour 15.",
      "route_check": {
-      "routed_km": 108.8,
+      "routed_km": 108.9,
       "profile_km": 116,
-      "delta_pct": -6.2,
+      "delta_pct": -6.1,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 11,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -60788,8 +60845,11 @@
        "label": "Carrefour N 117-N 119",
        "km": 87.5,
        "kind": "lieu-dit",
-       "note": "438 m imprimés ; imprimé « CARR. N. 117 - N. 119 » ; « 479 m. » (sans nom) imprimé vers le km 90 ; aucun tronçon N 117 / D 817 × N 119 / D 819 dans la BD TOPO entre Saint-Girons et Clermont (routes renumérotées) (02/12/2026) : non placé",
-       "confidence": "non-place"
+       "note": "438 m imprimés ; imprimé « CARR. N. 117 - N. 119 » ; « 479 m. » (sans nom) imprimé vers le km 90 ; placé au point de 1971/14 (croisement BD TOPO à Lescure), 437 m au MNT pour 438 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.000261,
+       "lon": 1.234866,
+       "how": "manual"
       },
       {
        "label": "Clermont",
@@ -60902,11 +60962,11 @@
      "route_check": {
       "routed_km": 180,
       "profile_km": 173,
-      "delta_pct": 4,
+      "delta_pct": 4.1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 24,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -68318,8 +68378,11 @@
        "label": "La Lobe",
        "km": 34.5,
        "kind": "lieu-dit",
-       "note": "188 m imprimés ; imprimé « LA LOBE » ; km peu lisible (lu « 34ᵏ5 » ou « 36ᵏ5 »), colonne mesurée ≈ 34 ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
-       "confidence": "non-place"
+       "note": "188 m imprimés ; imprimé « LA LOBE » ; km peu lisible (lu « 34ᵏ5 » ou « 36ᵏ5 »), colonne mesurée ≈ 34 ; placé au point de 1961/5 (lieu-dit la Lobe, Arry), 185 m au MNT pour 188 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 48.99425,
+       "lon": 6.04873,
+       "how": "manual"
       },
       {
        "label": "Metz",
@@ -68550,13 +68613,13 @@
      ],
      "note": "Total imprimé peu lisible sur l'image 1962_1.jpg (« 25?ᵏ5 ») : km de l'arrivée mesuré ≈ 252,5 en fin d'axe, non lu.",
      "route_check": {
-      "routed_km": 243.3,
+      "routed_km": 243.4,
       "profile_km": 243.5,
-      "delta_pct": -0.1,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -71025,8 +71088,11 @@
        "label": "Bel Air",
        "km": 181.5,
        "kind": "lieu-dit",
-       "note": "160 m imprimés ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
-       "confidence": "non-place"
+       "note": "160 m imprimés ; placé au point de 1956/14 (hameau de Bel-Air, Montarnaud), 160 m au MNT pour 160 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.638641,
+       "lon": 3.7494044,
+       "how": "manual"
       },
       {
        "label": "Celleneuve",
@@ -71053,7 +71119,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -71518,8 +71584,11 @@
        "label": "Col de Restefond",
        "km": 121.5,
        "kind": "col",
-       "note": "2802 m imprimés ; 1re cat. ; imprimé « COL DE RESTEFOND » ; MNT 2 682 m au col de Restefond pour 2 802 imprimés : 2 802 m est l'altitude de la route au point culminant, sur la boucle de la cime de la Bonette ; le col de Restefond, imprimé, est sur cette route, point gardé (règle 14) ; retiré : la courbe culmine à 2 802 m dans la colonne du nom, soit la route au-dessus du col (boucle de la cime de la Bonette), et non le col de Restefond (MNT 2 682 m) ; point culminant de la route non situé (règle 14) (audit Mireille, 30/11/2026) ; non trouvé par le géocodeur ni par la recherche bornée : non placé (règle 21) (audit Mireille, 30/11/2026)",
-       "confidence": "non-place"
+       "note": "2802 m imprimés ; 1re cat. ; imprimé « COL DE RESTEFOND » ; 2 802 m est l’altitude du point haut de la route de la Bonette, sur la boucle de la cime, et non celle du col de Restefond (2 682 m au MNT) ; placé à ce point haut (tracé BRouter, 2 803 m au MNT), la courbe culminant à 2 802 m dans la colonne du nom (règle 14) ; voisin de 1964/9, posé à la cime (#1143)",
+       "confidence": "ok",
+       "lat": 44.320729,
+       "lon": 6.80655,
+       "how": "manual"
       },
       {
        "label": "Jausiers",
@@ -71633,13 +71702,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 213.5,
+      "routed_km": 215.5,
       "profile_km": 218,
-      "delta_pct": -2,
+      "delta_pct": -1.1,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -96069,7 +96138,7 @@
        "label": "Carrefour N 6-N 527",
        "km": 151.5,
        "kind": "lieu-dit",
-       "note": "633 m imprimés ; imprimé « CAR. N. 6 - N. 527 » ; aucun croisement des deux numéros (ni de leurs numéros départementaux actuels) dans la BD TOPO entre les voisins placés : non placé (règle 21)",
+       "note": "633 m imprimés ; imprimé « CAR. N. 6 - N. 527 » ; aucun croisement des deux numéros (ni de leurs numéros départementaux actuels) dans la BD TOPO entre les voisins placés : non placé (règle 21) ; candidat de 1964/8 refusé (même point en 1957/10) : 452 m au MNT pour 633 imprimés ici (448 en 1957/10), chiffre ou lieu à relire sur l’image (#1143)",
        "confidence": "non-place"
       },
       {
@@ -97984,8 +98053,11 @@
        "label": "Carrefour N 134-D 40",
        "km": 11,
        "kind": "lieu-dit",
-       "note": "204 m imprimés ; imprimé « CAR. N. 134 - D. 40 » ; km 11ᵏ, colonne ≈ 10,7 ; aucun croisement des deux numéros (ni de leurs numéros départementaux actuels) dans la BD TOPO entre les voisins placés : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "204 m imprimés ; imprimé « CAR. N. 134 - D. 40 » ; km 11ᵏ, colonne ≈ 10,7 ; placé au point de 1961/18 (D 834 × D 40, ex-N 134 vraisemblablement), 196 m au MNT pour 204 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 43.40136,
+       "lon": -0.36898,
+       "how": "manual"
       },
       {
        "label": "Méracq",
@@ -98061,8 +98133,11 @@
        "label": "Camp du Poteau",
        "km": 115.5,
        "kind": "lieu-dit",
-       "note": "135 m imprimés ; imprimé « CAMP DU POTEAU » ; colonne ≈ 115,7 ; frontière Landes/Gironde vers km 116 ; camp militaire du Poteau connu seulement par son emprise (landuse=military) : non placé, comme en 1969/18 (règle 21)",
-       "confidence": "non-place"
+       "note": "135 m imprimés ; imprimé « CAMP DU POTEAU » ; colonne ≈ 115,7 ; frontière Landes/Gironde vers km 116 ; placé au point de 1961/18 (sur la route du Poteau), 133 m au MNT pour 135 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 44.19233,
+       "lon": -0.27267,
+       "how": "manual"
       },
       {
        "label": "Captieux",
@@ -98136,13 +98211,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 186.2,
-      "profile_km": 181.5,
-      "delta_pct": 2.6,
+      "routed_km": 200.2,
+      "profile_km": 195.5,
+      "delta_pct": 2.4,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 15,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -99991,8 +100066,11 @@
        "label": "Ascq le Pavé",
        "km": 8,
        "kind": "lieu-dit",
-       "note": "28 m imprimés ; imprimé « ASCQ LE PAVE » (peu lisible) ; le seul candidat (lieu-dit le Pavé, IGN) est à Vendeville, au même point que le voisin suivant (0,1 km pour 8) : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "28 m imprimés ; imprimé « ASCQ LE PAVE » (peu lisible) ; placé au point de 1956/2 (village d’Ascq), 32 m au MNT pour 28 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 50.61952,
+       "lon": 3.15994,
+       "how": "manual"
       },
       {
        "label": "Vendeville",
@@ -100298,13 +100376,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 227.4,
-      "profile_km": 223.5,
-      "delta_pct": 1.7,
+      "routed_km": 236.4,
+      "profile_km": 231.5,
+      "delta_pct": 2.1,
       "tolerance_pct": 5,
-      "coverage_pct": 94,
+      "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 26,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -103833,8 +103911,11 @@
        "label": "Carrefour N 525-N 6",
        "km": 73.5,
        "kind": "lieu-dit",
-       "note": "340 m imprimés ; imprimé « CAR. N. 525 - N. 6 » ; aucun croisement des deux numéros (ni de leurs numéros départementaux actuels) dans la BD TOPO entre les voisins placés : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "340 m imprimés ; imprimé « CAR. N. 525 - N. 6 » ; placé au point de 1955/8 (D 1006 × D 925, ex-N 6 et N 525), 307 m au MNT pour 340 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 45.5553,
+       "lon": 6.2561,
+       "how": "manual"
       },
       {
        "label": "Côte de la Tour Blanche",
@@ -103994,7 +104075,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Grenoble → Domène 8,2 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). Étable → Chamoux : la côte de Champ-Laurent n'étant pas placée (aller-retour au col), le contrôle signale un aller-retour incertain de 1,4 km à Étable. Tronçons signalés au contrôle (règle 11) : Chamoux → Sainte-Hélène-sur-Isère 12,4 km routés (11,1 à vol d'oiseau) pour 21,0 au profil : détour non jalonné, Carrefour N 525-N 6, Côte de la Tour Blanche non placé(s) entre les deux.",
+     "note": "Départ : Grenoble → Domène 8,2 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). Étable → Chamoux : la côte de Champ-Laurent n'étant pas placée (aller-retour au col), le contrôle signale un aller-retour incertain de 1,4 km à Étable. Tronçons signalés au contrôle (règle 11) : Carrefour N 525-N 6 → Sainte-Hélène-sur-Isère 8,9 km routés (8,1 à vol d'oiseau) pour 15,0 au profil, la côte de la Tour Blanche entre les deux n’étant pas placée : détour non jalonné.",
      "route_check": {
       "routed_km": 183.9,
       "profile_km": 193.5,
@@ -104002,7 +104083,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -110021,8 +110102,11 @@
        "label": "Camp du Poteau",
        "km": 110,
        "kind": "lieu-dit",
-       "note": "135 m imprimés ; imprimé « CAMP DU POTEAU » ; aucun km propre : colonne sur la graduation 110 ; limite Landes / Gironde ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1969-1985 (règle 4 précisée, issue #601) ; camp militaire du Poteau (Retjons) connu seulement par l'emprise du camp (Nominatim, landuse=military) ; son centroïde hors de la route donnait un aller-retour d'1 km au contrôle BRouter : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "135 m imprimés ; imprimé « CAMP DU POTEAU » ; aucun km propre : colonne sur la graduation 110 ; limite Landes / Gironde ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1969-1985 (règle 4 précisée, issue #601) ; placé au point de 1961/18 (sur la route du Poteau), 133 m au MNT pour 135 imprimés (#1143)",
+       "confidence": "ok",
+       "lat": 44.19233,
+       "lon": -0.27267,
+       "how": "manual"
       },
       {
        "label": "Captieux",
@@ -110094,13 +110178,13 @@
      ],
      "note": "Départ : Mourenx-Ville Nouvelle → Lagor 3,1 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 205.6,
+      "routed_km": 205.3,
       "profile_km": 199,
-      "delta_pct": 3.3,
+      "delta_pct": 3.2,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
