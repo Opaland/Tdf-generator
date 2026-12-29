@@ -172027,8 +172027,11 @@
        "label": "Accès au circuit automobile",
        "km": 45,
        "kind": "lieu-dit",
-       "note": "439 m imprimés ; imprimé ACCES AU CIRCUIT AUTOMOBILE ; entrée du circuit de Dijon-Prenois ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "439 m imprimés ; imprimé ACCES AU CIRCUIT AUTOMOBILE ; entrée du circuit de Dijon-Prenois ; entrée principale du circuit (OpenStreetMap, portail « main »), au bout de la D 104N, 486 m au MNT (29/12/2026)",
+       "lat": 47.3644967,
+       "lon": 4.8979335,
+       "how": "osm",
+       "confidence": "ok"
       },
       {
        "label": "Circuit de Dijon-Prenois",
@@ -172052,7 +172055,7 @@
       }
      ],
      "circuit_km": 46.1,
-     "note": "Contre-la-montre individuel Plombières-lès-Dijon → circuit de Dijon-Prenois : entrée au km 45, premier passage sur la ligne au km 46,1 (circuit_km, règle 19), arrivée au km 50. Un tronçon routé en voiture, inévitable : le routeur vélo refuse le point du circuit de Dijon-Prenois (HTTP 400, piste privée). 6 point(s) placé(s) le 28/12/2026 (issue #569) ; au contrôle à vélo refait ensuite : +0,6 % (41,3 km routés pour 41,1).",
+     "note": "Contre-la-montre individuel Plombières-lès-Dijon → circuit de Dijon-Prenois : entrée au km 45, premier passage sur la ligne au km 46,1 (circuit_km, règle 19), arrivée au km 50. Un tronçon routé en voiture, inévitable : le routeur vélo refuse le point du circuit de Dijon-Prenois (HTTP 400, piste privée). 6 point(s) placé(s) le 28/12/2026 (issue #569) ; au contrôle à vélo refait ensuite : +0,6 % (41,3 km routés pour 41,1). Entrée du circuit placée au portail principal (29/12/2026) : le tronçon en voiture est désormais le seul tronçon entrée → ligne (piste privée).",
      "route_check": {
       "routed_km": 41.3,
       "profile_km": 41.1,
@@ -172060,7 +172063,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 84,
       "car_legs": 1,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
