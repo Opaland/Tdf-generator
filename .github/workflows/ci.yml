@@ -69,13 +69,19 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - name: Démo hors-ligne (données des écrans)
         run: npm run demo
       - name: E2E navigateur (desktop 1440 px + mobile 375 px)
         run: npm run e2e
       - name: E2E des pages à lire, JavaScript désactivé (site construit)
         run: npm run e2e:lisible
+      - name: E2E des parcours (créer, importer, se connecter ; hors ligne)
+        run: node scripts/e2e-parcours.js
+      # Le moteur de Safari (issue #1135), en dernier : les contrôles
+      # précédents répondent d'abord.
+      - name: E2E des pages publiques sous WebKit (iPhone, 375 px)
+        run: node scripts/e2e-webkit.js
 
   docker:
     runs-on: ubuntu-latest

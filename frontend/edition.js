@@ -354,7 +354,10 @@ const EFEdition = {
     if (v && typeof v.equipe === 'string' && v.equipe) return `${EF.esc(v.equipe)} <span class="meta-line">(par équipes)</span>`;
     const cs = v && Array.isArray(v.coureurs) ? v.coureurs.filter((c) => c && typeof c.nom === 'string' && c.nom) : [];
     if (!cs.length) return '—';
-    const noms = cs.map((c) => `${EF.esc(c.nom)}${typeof c.pays === 'string' && /^[A-Z]{3}$/.test(c.pays) ? ` <abbr class="pays">${EF.esc(c.pays)}</abbr>` : ''}`).join(' et ');
+    // Le nom reste celui de la source ; `id` (élément Wikidata) mène à la
+    // fiche du coureur, même si elle le nomme autrement (issue #1131).
+    const nom = (c) => (/^Q\d+$/.test(c.id || '') ? `<a href="/coureurs.html?id=${c.id}">${EF.esc(c.nom)}</a>` : EF.esc(c.nom));
+    const noms = cs.map((c) => `${nom(c)}${typeof c.pays === 'string' && /^[A-Z]{3}$/.test(c.pays) ? ` <abbr class="pays">${EF.esc(c.pays)}</abbr>` : ''}`).join(' et ');
     return v.retiree === true ? `<s>${noms}</s> <span class="meta-line">victoire retirée depuis</span>` : noms;
   },
 

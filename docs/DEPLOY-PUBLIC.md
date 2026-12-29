@@ -188,9 +188,12 @@ d'inscription : il vient uniquement de `ETAPEFORGE_ADMIN_EMAILS` (voir
 ## Sauvegarde
 
 Encore plus importante qu'en usage local, vu le modèle de données partagées :
-sauvegardez régulièrement `data/etapeforge.sqlite` (cron + `rsync`/`scp` vers
-un stockage distant, ou tout outil de snapshot de votre hébergeur). Voir aussi
-l'item de backlog « Sauvegarde automatique de la base SQLite ».
+sauvegardez régulièrement la base. L'application le fait elle-même quand
+`ETAPEFORGE_BACKUP_DIR` désigne un dossier (désactivé par défaut ; intervalle
+et nombre de copies : [`VARIABLES.md`](./VARIABLES.md), montage Docker
+commenté dans `docker-compose.yml`). Ces copies restent sur la même machine :
+recopiez-les vers un stockage distant (cron + `rsync`/`scp`, ou l'outil de
+snapshot de votre hébergeur).
 
 ## Dépannage
 

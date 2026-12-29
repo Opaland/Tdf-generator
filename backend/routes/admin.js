@@ -16,7 +16,7 @@ const { parseSurfaces, parseCommunes, resetInterruptedGenerations } = require('.
 const SERVER_START_TIME = new Date().toISOString();
 module.exports = function register(app) {
   app.post('/api/offline', (req, res) => {
-    setOffline(!!req.body.offline);
+    setOffline(!!req.body?.offline);
     res.json({ offline: isOffline() });
   });
 

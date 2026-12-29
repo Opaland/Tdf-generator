@@ -1,5 +1,10 @@
 # Revue d'architecture — ÉtapeForge (Epic 26.1)
 
+> **Revue datée du 17/10/2026, non tenue à jour.** Les constats valent pour le
+> code de ce jour-là : plusieurs ont été corrigés depuis (rôle administrateur,
+> par exemple : [`DEPLOY-PUBLIC.md`](./DEPLOY-PUBLIC.md)). Vérifier dans le
+> code avant d'en reprendre un.
+>
 > Revue indépendante (persona architecte logiciel), lecture seule de `main`
 > (commit `c9b83e2`), 17/10/2026. Chaque affirmation renvoie à un
 > `fichier:ligne` ; ce qui n'a pas pu être vérifié dans le dépôt (CGU des

@@ -41,8 +41,9 @@ au moins un autre projet route automatiquement les étapes depuis 1903
 
 - **la-flamme-rouge.eu** est l'app la plus proche en apparence (parcours,
   profils, cols) — mais c'est un **éditeur manuel**. Roadbook, marqueurs de
-  sprint/bonification et overlay météo y existent déjà ; ÉtapeForge ne les a
-  pas. La vraie différence n'est pas une liste de fonctionnalités, c'est le
+  sprint/bonification et overlay météo y existent aussi. ÉtapeForge a depuis
+  le roadbook imprimable et les sprints avec bonifications (ceux que portent
+  les parcours curés) ; pas de météo. La vraie différence n'est pas une liste de fonctionnalités, c'est le
   mode de production : eux, on trace à la souris ; ici, on donne une liste de
   lieux et le pipeline géocode, route, échantillonne l'altimétrie, détecte et
   catégorise les côtes tout seul. *(Le README a depuis été reformulé autour
@@ -86,21 +87,24 @@ cousin qui a le sien dans `docs/FEUILLE_DE_ROUTE.md`.
   cache localement — jamais un service tiers à clé API payante en
   fonctionnement normal.
   Seule exception, à la demande du propriétaire (11/11/2026, story 41.4) :
-  les récits d'étapes rédigés par Claude, générés par un script hors
-  serveur avec la clé du propriétaire ; l'application tourne sans eux et ne
-  les appelle jamais (elle lit le fichier des récits déjà vérifiés).
+  les textes rédigés par Claude. Les récits du site sont générés par des
+  scripts hors serveur avec la clé du propriétaire, puis lus depuis les
+  fichiers vérifiés. En option, l'éditeur local appelle aussi Claude avec la
+  clé de la personne (écarts entre traces, récit de sa sortie, points de
+  passage proposés, questions sur le Tour). L'application tourne sans clé ;
+  le site public n'appelle jamais Claude.
 - **Pas de framework frontend.** JS vanilla + Leaflet, cohérent avec
   l'esprit « aucune dépendance inutile » du projet (5 dépendances directes
   en tout — chacune évaluée avant adoption, voir par exemple la revue de
   `node-html-parser` dans l'historique git de ce fichier ; `@anthropic-ai/sdk`,
-  SDK officiel, est une dépendance de développement chargée seulement par
-  `scripts/generate-recits.js`). Voir
+  SDK officiel, est une dépendance de développement chargée par la seule
+  passerelle `pipeline/claude.js`). Voir
   `docs/DESIGN_SYSTEM.md` pour ce que ce choix implique.
 
 ## Ce qui reste ouvert
 
 Le backlog détaillé (données, algorithmes, frontend, infra, tests) vit dans
 [issue #10](https://github.com/Opaland/Tdf-generator/issues/10) — mis à jour
-au fil des sessions plutôt que dupliqué ici. Les dix items P2 de l'audit
-UI/UX ([issues #20 à #23](https://github.com/Opaland/Tdf-generator/issues/20))
-restent ouverts après le traitement des P0/P1 (PR #24).
+au fil des sessions plutôt que dupliqué ici — et dans les issues ouvertes du
+dépôt. Les items P2 de l'audit UI/UX (issues #20 à #23) sont clos depuis le
+24/08/2026.

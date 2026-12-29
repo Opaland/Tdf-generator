@@ -81,8 +81,9 @@ ses tracés en JSON/GeoJSON ([exemple](https://glandais.github.io/tdf-history/da
 - **Niveau de précision par étape**, calculé et visible sur la carte (repris de
   tdf-history). Nous affichons déjà l'écart de distance et les lieux non placés ;
   un niveau unique par étape se lirait plus vite. À décider.
-- **Fonds IGN historiques** (état-major, cartes de 1950) en calque pour les
-  étapes anciennes, comme tdf-history. À décider.
+- **Fonds IGN historiques** (état-major, carte de 1950, photos 1950-1965), comme
+  tdf-history : faits (`EF.historicLayers()`, sélecteur de fonds des cartes,
+  en France).
 - Surface du tracé : faite depuis (`pipeline/surface.js`, story 11.4), l'item de
   #14 peut être coché.
 

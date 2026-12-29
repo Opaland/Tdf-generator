@@ -152,6 +152,7 @@ jobs:
     # Aussi après un échec partiel : les récits déjà vérifiés sont payés.
     if: ${{ !cancelled() && !inputs.essai_a_blanc }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     env:

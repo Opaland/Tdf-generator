@@ -15,6 +15,8 @@ const { nomLieu } = require('./affichage');
 const { villesEtapes } = require('./villesEtapes');
 const { victoiresPays } = require('./victoiresPays');
 const { vainqueurEtape } = require('./editionPages');
+// `etape_cle`, commune aux deux fichiers d'étapes (issue #1125).
+const { clesEtapes, cleSite } = require('./vainqueursFiches');
 
 const DATA = path.join(__dirname, 'data');
 const lire = (nom) => JSON.parse(fs.readFileSync(path.join(DATA, nom), 'utf8'));
@@ -84,6 +86,12 @@ function victoiresRetirees(vp) {
     .map((x) => [`${x.annee}/${String(x.etape) === 'prologue' ? '0' : String(x.etape).replace(/^étape\s+/, '')}`, x.coureur.nom]));
 }
 
+/** Clés du Tour masculin, « année/clé », d'après stage_towns.json. */
+function clesHommes(editions) {
+  return new Set(Object.entries(editions).filter(([, e]) => e.category === 'hommes')
+    .flatMap(([cle, e]) => clesEtapes(e.stages).map((k) => `${cle.slice(0, 4)}/${k}`)));
+}
+
 function etapes(towns, retirees = new Map()) {
   // `ordre` : rang de l'étape dans l'édition ; (edition, ordre) désigne une
   // seule ligne, deux demi-étapes portant le même numéro.
@@ -92,15 +100,16 @@ function etapes(towns, retirees = new Map()) {
   // vainqueur — la règle de la page d'édition (vainqueurEtape) ; la cellule
   // de Wikipédia reste telle quelle.
   const colonnes = ['edition', 'ordre', 'annee', 'categorie', 'etape', 'prologue', 'date', 'distance_km',
-    'depart', 'depart_lat', 'depart_lon', 'depart_confiance', 'arrivee', 'arrivee_lat', 'arrivee_lon', 'arrivee_confiance', 'vainqueur', 'victoire_retiree'];
+    'depart', 'depart_lat', 'depart_lon', 'depart_confiance', 'arrivee', 'arrivee_lat', 'arrivee_lon', 'arrivee_confiance', 'vainqueur', 'victoire_retiree', 'etape_cle'];
   const lignes = [];
   for (const cle of Object.keys(towns.editions).sort()) {
     const e = towns.editions[cle];
+    const cles = clesEtapes(e.stages);
     for (const [i, s] of e.stages.entries()) {
       const dechu = e.category === 'hommes' ? retirees.get(`${cle.slice(0, 4)}/${s.number}`) || null : null;
       const v = vainqueurEtape(s.winner, dechu);
       lignes.push([cle, i + 1, Number(cle.slice(0, 4)), e.category, s.number, s.prologue ? 1 : 0, s.date, s.distanceKm,
-        ...position(s.start), ...position(s.finish), s.winner, v && v.retiree ? 1 : 0]);
+        ...position(s.start), ...position(s.finish), s.winner, v && v.retiree ? 1 : 0, cles[i]]);
     }
   }
   return { colonnes, lignes };
@@ -141,8 +150,8 @@ function victoires(v) {
  * étape (prologue d'abord), puis par nom. `etape` : le numéro et sa lettre
  * de demi-étape (« 8b »), 0 pour un prologue, vide pour un libellé que
  * Wikidata écrit autrement. */
-function vainqueursEtapes(doc) {
-  const colonnes = ['annee', 'etape', 'prologue', 'coureur', 'wikidata'];
+function vainqueursEtapes(doc, cles = new Set()) {
+  const colonnes = ['annee', 'etape', 'prologue', 'coureur', 'wikidata', 'etape_cle'];
   const lignes = [];
   for (const [qid, c] of Object.entries((doc && doc.coureurs) || {})) {
     if (!c || typeof c.nom !== 'string' || !Array.isArray(c.victoires)) continue;
@@ -154,7 +163,11 @@ function vainqueursEtapes(doc) {
     }
   }
   lignes.sort((a, b) => a.l[0] - b.l[0] || a.rang - b.rang || String(a.l[1]).localeCompare(String(b.l[1])) || a.l[3].localeCompare(b.l[3], 'fr') || a.l[4].localeCompare(b.l[4]));
-  return { colonnes, lignes: lignes.map((x) => x.l) };
+  // `etape_cle` : la clé de etapes.csv. En 1967 et 1968, le prologue et
+  // l'étape 1 de Wikidata sont les étapes 1a et 1b de Wikipédia.
+  const prologues = new Set(lignes.filter((x) => x.l[2]).map((x) => x.l[0]));
+  const cleDe = ([annee, etape]) => (etape == null ? null : cleSite(etape, prologues.has(annee), (c) => cles.has(`${annee}/${c}`)));
+  return { colonnes, lignes: lignes.map((x) => [...x.l, cleDe(x.l)]) };
 }
 
 /**
@@ -174,7 +187,7 @@ function fichiers() {
   const retirees = victoiresRetirees(lire('victoires_pays.json'));
   pousser('etapes.csv', etapes(towns, retirees), {
     titre: 'Étapes du Tour de France et du Tour Femmes depuis 1903 : date, distance, départ, arrivée, vainqueur',
-    note: 'Une ligne par étape ou demi-étape ; (edition, ordre) désigne une seule ligne. La date est celle du relevé des étapes et des positions ; les vainqueurs viennent d’une relecture ultérieure des mêmes articles. Coordonnées laissées vides quand la position est jugée douteuse, ou corrigée d’après un profil non redistribué (confiance « non publiee »). vainqueur : la cellule de l’article, telle quelle ; victoire_retiree vaut 1 quand Wikidata déclare une victoire retirée sur cette étape (déclassement) et que la cellule nomme le coureur déchu ou aucun vainqueur ; 0 quand elle nomme déjà le coureur reclassé.',
+    note: 'Une ligne par étape ou demi-étape ; (edition, ordre) désigne une seule ligne. La date est celle du relevé des étapes et des positions ; les vainqueurs viennent d’une relecture ultérieure des mêmes articles. Coordonnées laissées vides quand la position est jugée douteuse, ou corrigée d’après un profil non redistribué (confiance « non publiee »). etape_cle : clé de jointure avec vainqueurs-etapes.csv (avec annee, categorie « hommes ») : 0 pour un prologue, 12a et 12b pour des demi-étapes. vainqueur : la cellule de l’article, telle quelle ; victoire_retiree vaut 1 quand Wikidata déclare une victoire retirée sur cette étape (déclassement) et que la cellule nomme le coureur déchu ou aucun vainqueur ; 0 quand elle nomme déjà le coureur reclassé.',
     licence: `${WIKIPEDIA} ; victoire_retiree : ${WIKIDATA}`, source: `${SOURCE_ETAPES} ; victoire_retiree : Wikidata`, date: towns.generatedAt,
     liens: [...LIENS_WIKIPEDIA, ...LIENS_WIKIDATA],
     origines: ['stage_towns.json', 'victoires_pays.json'],
@@ -183,7 +196,7 @@ function fichiers() {
     const tv = villes(v);
     const meta = {
       licence: WIKIPEDIA, source: `${SOURCE_ETAPES} ; étapes regroupées par ville par ÉtapeForge ; département absent du relevé : contours IGN ADMIN EXPRESS (Licence Ouverte 2.0)`, date: towns.generatedAt, liens: LIENS_WIKIPEDIA,
-      note: `departs, arrivees et accueils : Tour de France masculin (accueils : nombre d’éditions) ; accueils_femmes : Tour Femmes ; premiere et derniere : les deux courses. Les ${v.exclus ? v.exclus.length : 0} lieux à la position douteuse ne sont pas comptés. homonyme_ambigu = 1 : plusieurs communes de ce nom, la plus peuplée retenue.`,
+      note: `departs, arrivees et accueils : Tour de France masculin ; accueils : départs et arrivées, une arrivée suivie du départ de l’étape suivante au même lieu, ou le départ et l’arrivée d’un circuit, comptant une fois ; accueils_femmes : même compte pour le Tour Femmes ; premiere et derniere : les deux courses. Les ${v.exclus ? v.exclus.length : 0} lieux à la position douteuse ne sont pas comptés. homonyme_ambigu = 1 : plusieurs communes de ce nom, la plus peuplée retenue.`,
       origines: ['stage_towns.json', 'villes_wikipedia.json', 'departements_contours.json'],
     };
     pousser('villes-etapes.csv', tv, { titre: 'Villes-étapes : départs, arrivées et accueils par ville', ...meta });
@@ -204,9 +217,9 @@ function fichiers() {
   const vp = victoiresPays();
   if (vp) pousser('victoires-pays.csv', victoires(vp), { titre: 'Victoires d’étape du Tour masculin par pays et par décennie', licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: vp.lu, origines: ['victoires_pays.json'] });
   const ve = lire('vainqueurs_etapes.json');
-  pousser('vainqueurs-etapes.csv', vainqueursEtapes(ve), {
+  pousser('vainqueurs-etapes.csv', vainqueursEtapes(ve, clesHommes(towns.editions)), {
     titre: 'Victoires d’étape du Tour masculin, coureur par coureur',
-    note: `Une ligne par victoire ; une arrivée partagée donne une ligne par coureur. etape : numéro de l’étape et lettre de demi-étape, 0 pour un prologue, vide quand Wikidata la nomme autrement. Les ${Number(ve.dechues) || 0} victoires que Wikidata déclare retirées n’y figurent pas, ni les contre-la-montre par équipes.`,
+    note: `Une ligne par victoire ; une arrivée partagée donne une ligne par coureur. etape : numéro de l’étape et lettre de demi-étape, 0 pour un prologue, vide quand Wikidata la nomme autrement. etape_cle : la colonne de même nom de etapes.csv (lignes « hommes ») ; en 1967 et 1968, le prologue et l’étape 1 y sont 1a et 1b. Les ${Number(ve.dechues) || 0} victoires que Wikidata déclare retirées n’y figurent pas, ni les contre-la-montre par équipes.`,
     licence: WIKIDATA, source: 'Wikidata, query.wikidata.org', liens: LIENS_WIKIDATA, date: ve.generatedAt, origines: ['vainqueurs_etapes.json'],
   });
   return out;

@@ -5,6 +5,10 @@
 // ni écriture, ni réseau, ni clé.
 
 const ep = require('./editionPages');
+// Le regroupement et l'article facultatif sont ceux de « Chez moi » (#1124) :
+// les mêmes fonctions, pas une seconde règle.
+const EF = require('../frontend/common.js');
+const EFPassages = require('../frontend/passages.js');
 
 const SOURCE = 'ÉtapeForge, itinéraires transcrits village par village depuis les profils officiels publiés '
   + '(pipeline/data/stage_itineraries.json, https://github.com/Opaland/Tdf-generator) ; seules les éditions '
@@ -13,6 +17,10 @@ const MAX_RESULTATS = 20;
 /** Passages rendus au plus par lieu ou par col (relecture adverse : « Pau »
  * pesait 47 ko) ; au-delà, `passages_tronques`. */
 const MAX_PASSAGES = 60;
+/** Passages rendus au plus par réponse, tous lieux ou cols confondus
+ * (issue #1124 : « col » pesait 178 ko). */
+const MAX_PASSAGES_REPONSE = 200;
+const LISTE_COUPEE = 'Liste coupée : les totaux (lieux_trouves ou cols_trouves, passages_total) comptent tout ; préciser le nom (ou les années) pour lire le reste.';
 
 /** Entrée refusée : son message peut être rendu à l'appelant. */
 class ErreurEntree extends Error {
@@ -36,9 +44,35 @@ function annee(args, cle, facultatif = false) {
   return v;
 }
 
+/** Part de chaque liste dans le budget de la réponse : les courtes entières,
+ * le reste partagé entre les longues (MAX_PASSAGES au plus chacune). */
+function parts(tailles) {
+  const out = tailles.map(() => 0);
+  let reste = MAX_PASSAGES_REPONSE;
+  const ordre = tailles.map((n, i) => i).sort((a, b) => tailles[a] - tailles[b]);
+  ordre.forEach((i, fait) => {
+    out[i] = Math.min(tailles[i], MAX_PASSAGES, Math.floor(reste / (ordre.length - fait)));
+    reste -= out[i];
+  });
+  return out;
+}
+
 /** Passages plafonnés, le total toujours donné. */
-function plafond(passages) {
-  return { passages_total: passages.length, passages: passages.slice(0, MAX_PASSAGES), passages_tronques: passages.length > MAX_PASSAGES };
+function plafond(passages, max) {
+  return { passages_total: passages.length, passages: passages.slice(0, max), passages_tronques: passages.length > max };
+}
+
+/** `coupe` : seulement quand des résultats ou des passages manquent. */
+function direCoupe(reponse, rendus) {
+  if (reponse.tronque || rendus.some((r) => r.passages_tronques || r.arrivees_tronquees)) reponse.coupe = LISTE_COUPEE;
+  return reponse;
+}
+
+/** Réponse d'une année sans Tour (guerres), sinon null. */
+function sansTour(y) {
+  return ep.NO_TOUR.includes(y)
+    ? { annee: y, transcrite: false, pas_de_tour: true, explication: `Il n'y a pas eu de Tour de France en ${y} (guerre : 1915-1918 et 1940-1946).` }
+    : null;
 }
 
 /** Arguments limités aux propriétés déclarées (additionalProperties). */
@@ -68,20 +102,26 @@ const OUTILS = [
     run(args) {
       const q = texte(args, 'nom');
       const idx = ep.passagesIndex();
-      const trouves = idx.places.map((p) => ({ p, r: rang(p[0], q) })).filter((x) => x.r != null)
-        .sort((a, b) => a.r - b.r || b.p[4].length - a.p[4].length);
-      return {
+      // Mots entiers (« Pau » ne trouve pas « Paulhac »), article initial
+      // facultatif, puis un seul bloc par lieu comme « Chez moi ».
+      const plie = EFPassages.fold(q);
+      const trouves = EFPassages.regrouper(EF.sansArticle(plie, (f) => EFPassages.nomme(idx.places, f, true)))
+        .sort((a, b) => a.rank - b.rank || b.place[4].length - a.place[4].length);
+      const listes = trouves.slice(0, MAX_RESULTATS);
+      const max = parts(listes.map((m) => m.place[4].length));
+      const lieux = listes.map(({ place: p }, i) => ({
+        nom: p[0], nature: p[3], lat: p[1], lon: p[2],
+        ...plafond([...p[4]].sort((a, b) => a[0] - b[0]).map(([y, k, km, imprime]) => ({
+          edition: y, etape: k, etape_de: idx.stage_names[`${y}/${k}`] || null, km, km_imprime_sur_le_profil: !!imprime,
+        })), max[i]),
+      }));
+      return direCoupe({
         recherche: q,
         lieux_trouves: trouves.length,
-        lieux: trouves.slice(0, MAX_RESULTATS).map(({ p }) => ({
-          nom: p[0], nature: p[3], lat: p[1], lon: p[2],
-          ...plafond([...p[4]].sort((a, b) => a[0] - b[0]).map(([y, k, km, imprime]) => ({
-            edition: y, etape: k, etape_de: idx.stage_names[`${y}/${k}`] || null, km, km_imprime_sur_le_profil: !!imprime,
-          }))),
-        })),
+        lieux,
         tronque: trouves.length > MAX_RESULTATS,
         editions_transcrites: idx.years,
-      };
+      }, lieux);
     },
   },
   {
@@ -90,6 +130,7 @@ const OUTILS = [
     inputSchema: { type: 'object', properties: { annee: { type: 'integer', description: 'Année de l\'édition, ex. 1978' } }, required: ['annee'], additionalProperties: false },
     run(args) {
       const y = annee(args, 'annee');
+      if (sansTour(y)) return { ...sansTour(y), editions_transcrites: ep.editionIndex().map((e) => e.year) };
       const page = ep.editionPage(y);
       if (!page) return { annee: y, transcrite: false, editions_transcrites: ep.editionIndex().map((e) => e.year) };
       return {
@@ -124,23 +165,30 @@ const OUTILS = [
       const rangs = (c) => [c.name, ...(c.autres_noms || [])].map((n) => rang(n, q)).filter((r) => r != null);
       const trouves = idx.cols.map((c) => ({ c, r: rangs(c).length ? Math.min(...rangs(c)) : null })).filter((x) => x.r != null)
         .sort((x, y) => x.r - y.r || y.c.passages.length - x.c.passages.length);
-      return {
+      const dans = (p) => (de == null || p.year >= de) && (a == null || p.year <= a);
+      const listes = trouves.slice(0, MAX_RESULTATS).map(({ c }) => ({ c, passages: c.passages.filter(dans), arrivees: (c.arrivees || []).filter(dans) }));
+      // Passages et arrivées se partagent le même budget.
+      const max = parts(listes.flatMap((l) => [l.passages.length, l.arrivees.length]));
+      const cols = listes.map(({ c, passages, arrivees }, i) => ({
+        id: c.id, nom: c.name, autres_noms: c.autres_noms || [], nature: c.kind, lat: c.lat ?? null, lon: c.lon ?? null,
+        ...plafond(passages.map((p) => ({
+          edition: p.year, etape: p.stage, km: p.km, km_imprime_sur_le_profil: p.km_printed,
+          altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category,
+          ...(p.arrivee ? { arrivee_d_etape: true } : {}),
+        })), max[2 * i]),
+        // Arrivées d'étape en ce lieu, à part des passages (issue #919).
+        arrivees_total: arrivees.length,
+        arrivees_d_etape: arrivees.slice(0, max[2 * i + 1])
+          .map((p) => ({ edition: p.year, etape: p.stage, altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category })),
+        arrivees_tronquees: arrivees.length > max[2 * i + 1],
+      }));
+      return direCoupe({
         recherche: q, de, a,
         cols_trouves: trouves.length,
-        cols: trouves.slice(0, MAX_RESULTATS).map(({ c }) => ({
-          id: c.id, nom: c.name, autres_noms: c.autres_noms || [], nature: c.kind, lat: c.lat ?? null, lon: c.lon ?? null,
-          ...plafond(c.passages.filter((p) => (de == null || p.year >= de) && (a == null || p.year <= a)).map((p) => ({
-            edition: p.year, etape: p.stage, km: p.km, km_imprime_sur_le_profil: p.km_printed,
-            altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category,
-            ...(p.arrivee ? { arrivee_d_etape: true } : {}),
-          }))),
-          // Arrivées d'étape en ce lieu, à part des passages (issue #919).
-          arrivees_d_etape: (c.arrivees || []).filter((p) => (de == null || p.year >= de) && (a == null || p.year <= a))
-            .map((p) => ({ edition: p.year, etape: p.stage, altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category })),
-        })),
+        cols,
         tronque: trouves.length > MAX_RESULTATS,
         editions_transcrites: idx.years,
-      };
+      }, cols);
     },
   },
   {
@@ -158,8 +206,17 @@ const OUTILS = [
       const y = annee(args, 'annee');
       const k = args.etape;
       if (typeof k !== 'string' || !/^\d{1,2}[a-d]?$/.test(k)) throw new ErreurEntree('« etape » : numéro d\'étape attendu (« 10 », « 1a »)');
+      if (sansTour(y)) return { ...sansTour(y), etape: k };
       const page = ep.editionPage(y);
       const s = page && page.stages.find((x) => x.key === k);
+      // « 12 » alors que seules 12a et 12b existent : les clés à demander.
+      const demies = !s && page && /^\d+$/.test(k) ? page.stages.map((x) => x.key).filter((x) => new RegExp(`^${k}[a-d]$`).test(x)) : [];
+      if (demies.length) {
+        return {
+          annee: y, etape: k, transcrite: true, demi_etapes: demies,
+          explication: `L'étape ${k} de ${y} est transcrite en demi-étapes : demander ${demies.map((d) => `« ${d} »`).join(' ou ')}.`,
+        };
+      }
       if (!s) return { annee: y, etape: k, transcrite: false };
       return {
         annee: y, etape: k, transcrite: true, depart: s.depart, arrivee: s.arrivee, distance_km: s.distance_km,

@@ -15,6 +15,7 @@ const path = require('path');
 const { noteEtapePublique } = require('./notesPubliques');
 const EFTrace = require('../frontend/trace.js');
 const { townsStageFor } = require('./placeSearch');
+const { avecFiches, clesEtapes } = require('./vainqueursFiches');
 
 const DATA_FILE = path.join(__dirname, 'data', 'stage_itineraries.json');
 const YEAR_RE = /^\d{4}$/;
@@ -172,7 +173,9 @@ function etapeWikipedia(year, key) {
   const out = {};
   if (/^\d{4}-\d{2}-\d{2}$/.test(st.date || '')) out.date = st.date;
   const v = vainqueurEtape(st.winner, retirees.get(`${year}/${String(key).toLowerCase()}`) || null);
-  if (v) out.vainqueur = v;
+  // Chaque coureur porte l'identifiant de sa fiche quand les sources
+  // s'accordent (issue #1131).
+  if (v) out.vainqueur = v.coureurs && !v.retiree ? { ...v, coureurs: avecFiches(v.coureurs, Number(year), String(key).toLowerCase(), clesEtapes(towns[String(year)].stages)) } : v;
   return out;
 }
 

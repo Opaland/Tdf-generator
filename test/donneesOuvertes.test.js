@@ -64,12 +64,12 @@ test('rien du Dico du Tour : ni origine, ni colonne, ni fichier', () => {
   }
   // Colonnes : la liste exacte, pour qu'une colonne nouvelle soit un choix écrit ici.
   assert.deepStrictEqual(Object.fromEntries(D.fichiers().map((f) => [f.nom, f.colonnes.join(' ')])), {
-    'etapes.csv': 'edition ordre annee categorie etape prologue date distance_km depart depart_lat depart_lon depart_confiance arrivee arrivee_lat arrivee_lon arrivee_confiance vainqueur victoire_retiree',
+    'etapes.csv': 'edition ordre annee categorie etape prologue date distance_km depart depart_lat depart_lon depart_confiance arrivee arrivee_lat arrivee_lon arrivee_confiance vainqueur victoire_retiree etape_cle',
     'villes-etapes.csv': 'id nom departement lat lon homonyme_ambigu departs arrivees accueils accueils_femmes premiere derniere',
     'villes-etapes.geojson': 'id nom departement homonyme_ambigu departs arrivees accueils accueils_femmes premiere derniere',
     'chiffres.csv': 'annee wikidata distance_km partants arrivants grand_depart grand_depart_pays',
     'palmares.csv': 'annee wikidata vainqueur vainqueur_wikidata deuxieme deuxieme_wikidata troisieme troisieme_wikidata montagne montagne_wikidata points points_wikidata jeune jeune_wikidata',
-    'vainqueurs-etapes.csv': 'annee etape prologue coureur wikidata',
+    'vainqueurs-etapes.csv': 'annee etape prologue coureur wikidata etape_cle',
     'victoires-pays.csv': 'pays wikidata total annees_1900 annees_1910 annees_1920 annees_1930 annees_1940 annees_1950 annees_1960 annees_1970 annees_1980 annees_1990 annees_2000 annees_2010 annees_2020',
   });
 });
@@ -208,7 +208,8 @@ test('etapes.csv : victoire retirée dite, comme sur la page d’édition (issue
   const f = D.fichiers().find((x) => x.nom === 'etapes.csv');
   const l = lireCsv(f.contenu);
   const col = (n) => l[0].indexOf(n);
-  assert.strictEqual(l[0][l[0].length - 1], 'victoire_retiree');
+  // Colonnes ajoutées à la fin (issue #1125) : les anciennes ne bougent pas.
+  assert.deepStrictEqual(l[0].slice(-2), ['victoire_retiree', 'etape_cle']);
   const lignes = l.slice(1);
   assert.ok(lignes.every((x) => x[col('victoire_retiree')] === '0' || x[col('victoire_retiree')] === '1'));
   const marquees = lignes.filter((x) => x[col('victoire_retiree')] === '1');
@@ -234,7 +235,7 @@ test('etapes.csv : victoire retirée dite, comme sur la page d’édition (issue
     2010: { category: 'hommes', stages: [{ number: 1, winner: 'Déchu Un (USA)' }, { number: 2, winner: 'Reclassé Deux (FRA)' }, { number: 3, winner: 'no winner' }, { number: 4, winner: 'Propre Quatre (BEL)' }] },
     '2010-femmes': { category: 'femmes', stages: [{ number: 1, winner: 'Déchu Un (USA)' }] },
   } }, new Map([['2010/1', 'Déchu Un'], ['2010/2', 'Déchu Deux'], ['2010/3', 'Déchu Trois']]));
-  assert.deepStrictEqual(t.lignes.map((x) => x[x.length - 1]), [1, 0, 1, 0, 0]);
+  assert.deepStrictEqual(t.lignes.map((x) => x[t.colonnes.indexOf('victoire_retiree')]), [1, 0, 1, 0, 0]);
   assert.match(f.note, /victoire_retiree vaut 1/);
   assert.ok(f.origines.includes('victoires_pays.json'));
 });
@@ -263,7 +264,7 @@ test('vainqueurs-etapes.csv : une ligne par victoire, autant que la page des cou
   const D = require('../pipeline/donneesOuvertes');
   const f = D.fichiers().find((x) => x.nom === 'vainqueurs-etapes.csv');
   const l = lireCsv(f.contenu);
-  assert.deepStrictEqual(l[0], ['annee', 'etape', 'prologue', 'coureur', 'wikidata']);
+  assert.deepStrictEqual(l[0], ['annee', 'etape', 'prologue', 'coureur', 'wikidata', 'etape_cle']);
   const lignes = l.slice(1);
   const vue = require('../pipeline/coureurs').coureurs();
   assert.strictEqual(lignes.length, vue.compte.victoires);
@@ -283,8 +284,33 @@ test('vainqueurs-etapes.csv : une ligne par victoire, autant que la page des cou
     Q2: { nom: 'B', victoires: [[1950, 'étape 10'], [1950, 'prologue'], [1950, 'étape 2'], [1949, 'étape 8b'], [1949, 'étape 8a'], [1951, 'Stage 10 to Stage 20'], ['x', 'étape 1'], [1952]] },
     Q1: { nom: 'A', victoires: [[1950, 'étape 2']] }, Q3: null, Q4: { nom: 'C' },
   } });
-  assert.deepStrictEqual(t.lignes, [
+  assert.deepStrictEqual(t.lignes.map((x) => x.slice(0, 5)), [
     [1949, '8a', 0, 'B', 'Q2'], [1949, '8b', 0, 'B', 'Q2'], [1950, '0', 1, 'B', 'Q2'], [1950, '2', 0, 'A', 'Q1'], [1950, '2', 0, 'B', 'Q2'], [1950, '10', 0, 'B', 'Q2'], [1951, null, 0, 'B', 'Q2'],
   ]);
   assert.deepStrictEqual(D.vainqueursEtapes(null).lignes, []);
+});
+
+test('etapes.csv et vainqueurs-etapes.csv se joignent par (annee, etape_cle) (issue #1125)', () => {
+  const objets = (nom) => { const [tete, ...l] = lireCsv(fichier(nom).contenu); return l.map((x) => Object.fromEntries(tete.map((c, i) => [c, x[i]]))); };
+  const etapes = new Map();
+  for (const e of objets('etapes.csv').filter((x) => x.categorie === 'hommes')) {
+    const k = `${e.annee}/${e.etape_cle}`;
+    assert.ok(!etapes.has(k), `clé en double : ${k}`);
+    etapes.set(k, e);
+  }
+  const victoires = objets('vainqueurs-etapes.csv');
+  const orphelines = victoires.filter((v) => !etapes.has(`${v.annee}/${v.etape_cle}`));
+  // Une à une : la victoire que Wikidata ne rattache à aucun numéro.
+  assert.deepStrictEqual(orphelines.map((v) => `${v.annee}/${v.etape_cle}/${v.coureur}`), ['2003//Jakob Piil']);
+  const nom = (k) => victoires.filter((v) => `${v.annee}/${v.etape_cle}` === k).map((v) => v.coureur);
+  assert.deepStrictEqual(nom('1967/1a'), ['José María Errandonea']);
+  assert.deepStrictEqual(nom('1967/1b'), ['Walter Godefroot']);
+  assert.match(etapes.get('1934/21a').vainqueur, /Le Grevès/);
+  assert.deepStrictEqual(nom('1934/21a'), ['René Le Grevès']);
+});
+
+test('villes-etapes.csv : « accueils » n’est pas défini comme un nombre d’éditions (issue #1125)', () => {
+  const note = D.manifeste().fichiers.find((f) => f.nom === 'villes-etapes.csv').note;
+  assert.ok(!/nombre d’éditions/.test(note), note);
+  assert.match(note, /arrivée suivie du départ de l’étape suivante/);
 });
