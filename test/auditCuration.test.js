@@ -24,14 +24,17 @@ test('auditer : voiture, ok avec aller-retour, hors tolérance sans cause, étap
     7: { towns, route_check: controle(1, { backtracks: 1 }), note: 'sans l\'aller-retour l\'étape reste dans la tolérance (vers +0,3 %).' },
     // Citer la règle ou écrire « non probant » sans chiffrer : encore signalé.
     8: { towns, route_check: controle(-2, { backtracks: 1 }), note: 'Aller-retour non résolu : l\'« ok » ne vaut pas validation (règle 24), non probant.' },
+    // Chiffré, mais hors tolérance sans lui : reste visible (revue du 29/12).
+    9: { towns, route_check: controle(1, { backtracks: 1 }), note: 'Sans lui, l’étape passe vers −12,6 %.' },
     3: { towns, route_check: controle(8, { backtracks: 1 }), note: 'Hors tolérance (+8 %) : cause écrite' },
     4: { towns, route_check: controle(-9) },
     5: { towns },
   }), null, 2000, 2000);
-  assert.deepStrictEqual(compte, { voiture: 1, okAllerRetour: 2, allerRetour: 1, horsSansNote: 1, sansControle: 1 });
+  assert.deepStrictEqual(compte, { voiture: 1, okAllerRetour: 2, okSansLui: 1, allerRetour: 1, horsSansNote: 1, sansControle: 1 });
   assert.deepStrictEqual(constats.filter((c) => c.regle === 'okAllerRetour').map((c) => c.etape), ['2000/2', '2000/8']);
   assert.strictEqual(constats.find((c) => c.regle === 'okAllerRetour').etape, '2000/2');
   assert.strictEqual(constats.find((c) => c.regle === 'horsSansNote').etape, '2000/4');
+  assert.strictEqual(constats.find((c) => c.regle === 'okSansLui').etape, '2000/9');
 });
 
 test('auditer : une note qui ne décrit que la mesure (« graduation ») n’est pas un motif de non-placement (revue du 07/12)', () => {

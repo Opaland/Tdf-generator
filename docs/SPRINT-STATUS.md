@@ -5581,7 +5581,7 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   sur la démo hors ligne (route Claude simulée) : zone cachée sans Claude,
   remplie puis bilan après génération à 1280 px, aucune erreur, pas de
   débordement à 375 px.
-- [ ] 43.13 Lot « curation 29/12 » (déclaré avant les données). Critères :
+- [x] 43.13 Lot « curation 29/12 » (déclaré avant les données). Critères :
   (1) les deux étapes `horsSansNote` (1987/6, 1994/11) ont une cause vérifiée
   ou dite « non établie », portant sur un tronçon mesuré (APPRENTISSAGES 38) ;
   (2) les 18 étapes `voiture` sont repassées au BRouter public, un contrôle
@@ -5592,7 +5592,7 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   corrigé ; (5) la mention « non remesurée » de 2002/20
   (`historic_routes.json`) reprend la mesure du 28/12 ; `npm test`, lint et
   démo verts.
-  Fait le 29/12/2026 (audit à venir avant de cocher) : `horsSansNote` 2 → 0 ;
+  Fait le 29/12/2026 : `horsSansNote` 2 → 0 ;
   `okAllerRetour` 17 → 0 (deux disparus au contrôle : 1956/16, Sault à la
   mairie de 1974/12, et 1987/8, sans point déplacé ; quinze restent, chiffrés
   dans la note d'étape) ; `voiture` 18 → 17 (seul 2026/9 repasse à vélo ; les
@@ -5601,6 +5601,10 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   Futuroscope de `stage_towns.json` (−1,0 % sur 96 % de l'étape, contre +3,4 %
   sur 84 %). La note de 2000/16 annonçait −5,0 % sans l'aller-retour : le calcul
   donne −7,0 %. Reste : les 25 étapes `allerRetour` hors tolérance, hors lot.
+  Audit `mireille` du même jour : points déplacés conformes, notes corrigées
+  (causes, chiffre affiché face au chiffre du contrôle). L'audit mécanique
+  gagne `okSansLui` : « ok » mais hors tolérance sans l'aller-retour (sept
+  étapes, #1081) ; 2015/19 reste `okAllerRetour`. Causes non établies : #1082.
 
 ## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
 
