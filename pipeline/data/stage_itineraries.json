@@ -157326,7 +157326,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Rouen → Isneauville 7,3 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects : Les Essarts-Varimpré → Foucarmont (5 km au profil pour 5,6 à vol d'oiseau, hameau de Varimpré pris pour l'ancienne commune) ; Seclin → Wattignies (4 pour 5,1, points déjà aux mairies, km relus 214 et 218 : écart du profil) ; Hem → Roubaix (8,5 pour 4,2, circuit d'arrivée non imprimé). Hors tolérance (+5,4 %) depuis le rejeu de la règle 4 du 29/11/2026 (+3,4 % avant), qui pose sur leur graduation Quincampoix (10), Martainneville (80) et Coulonvillers (110), placés à leur mairie : Blangy-sur-Bresle → Martainneville, 9,3 km à vol d'oiseau pour 8 au profil ; Coulonvillers → Longvillers, 6,0 pour 5 ; s'y ajoutent les tronçons déjà notés (Les Essarts-Varimpré → Foucarmont, Seclin → Wattignies, Hem → Roubaix) — écarts du profil, cause non établie. Écart affiché sur la page : +4,8 % (249 km de tracé pour 237,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,4 %.",
+     "note": "Départ : Rouen → Isneauville 7,3 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects : Les Essarts-Varimpré → Foucarmont (5 km au profil pour 5,6 à vol d'oiseau, hameau de Varimpré pris pour l'ancienne commune) ; Seclin → Wattignies (4 pour 5,1, points déjà aux mairies, km relus 214 et 218 : écart du profil) ; Hem → Roubaix (8,5 pour 4,2, circuit d'arrivée non imprimé). Hors tolérance (+5,4 %) depuis le rejeu de la règle 4 du 29/11/2026 (+3,4 % avant), qui pose sur leur graduation Quincampoix (10), Martainneville (80) et Coulonvillers (110), placés à leur mairie : Blangy-sur-Bresle → Martainneville, 9,3 km à vol d'oiseau pour 8 au profil ; Coulonvillers → Longvillers, 6,0 pour 5 ; s'y ajoutent les tronçons déjà notés (Les Essarts-Varimpré → Foucarmont, Seclin → Wattignies, Hem → Roubaix) — écarts du profil. En voiture (mesure du 29/12/2026), 261,7 km pour 237,5 (+10,2 %), plus long qu'à vélo (250,3) : le routeur vélo n'est pas la cause. Écart affiché sur la page : +4,8 % (249 km de tracé pour 237,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,4 %.",
      "route_check": {
       "routed_km": 250.3,
       "profile_km": 237.5,
@@ -157574,7 +157574,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Charleroi imprimé deux fois : passage vers le km 174 (sans km imprimé) puis arrivée au km 192,5. Départ : Roubaix → Templeuve 9,3 km à vol d'oiseau pour 5,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (−7,1 % depuis le rejeu de la règle 4 du 29/11/2026 qui place Montignies-sur-Sambre et le Bois de la Cambre, −10,1 % avant) mais pas en voiture (−0,3 %, 186,2 km pour 186,8 avant ce rejeu) : le routeur vélo coupe au plus court, et la boucle autour de Charleroi n'est pas reconstituée (Marchienne-au-Pont → Lodelinsart 14,5 km au profil pour 4,6 à vol d'oiseau, Charleroi « passage » sans km). Montignies-sur-Sambre placé sur la graduation 180 (règle 4, 29/11/2026) : plus d'aller-retour à Lodelinsart ; Marchienne-au-Pont → Montignies, 6,4 km routés pour 9,5 au profil (boucle de Charleroi non reconstituée, Charleroi « passage » sans km).",
+     "note": "Charleroi imprimé deux fois : passage vers le km 174 (sans km imprimé) puis arrivée au km 192,5. Départ : Roubaix → Templeuve 9,3 km à vol d'oiseau pour 5,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (−7,1 % depuis le rejeu de la règle 4 du 29/11/2026 qui place Montignies-sur-Sambre et le Bois de la Cambre, −10,1 % avant) mais pas en voiture (193,1 km pour 186,8, +3,4 %, mesure du 29/12/2026 ; −0,3 % avant ce rejeu) : le routeur vélo coupe au plus court, et la boucle autour de Charleroi n'est pas reconstituée (Marchienne-au-Pont → Lodelinsart 14,5 km au profil pour 4,6 à vol d'oiseau, Charleroi « passage » sans km). Montignies-sur-Sambre placé sur la graduation 180 (règle 4, 29/11/2026) : plus d'aller-retour à Lodelinsart ; Marchienne-au-Pont → Montignies, 6,4 km routés pour 9,5 au profil (boucle de Charleroi non reconstituée, Charleroi « passage » sans km).",
      "route_check": {
       "routed_km": 173.5,
       "profile_km": 186.8,
@@ -158226,11 +158226,8 @@
        "label": "Chamonix-Mont-Blanc",
        "km": 0,
        "kind": "ville",
-       "note": "1037 m imprimés ; imprimé CHAMONIX MONT BLANC ; départ",
-       "lat": 45.9231,
-       "lon": 6.87,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "note": "1037 m imprimés ; imprimé CHAMONIX MONT BLANC ; départ ; non placé : le profil met Saint-Gervais au km 4, or le tracé fait 30,2 km de Chamonix à Saint-Gervais ; le km 0 du profil n'est pas à Chamonix (départ fictif vraisemblable) et le départ réel n'est pas sourcé (règle 25)",
+       "confidence": "non-place"
       },
       {
        "label": "Saint-Gervais-les-Bains",
@@ -158489,7 +158486,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Saint-Gervais-les-Bains imprimé au km 4 alors que Chamonix en est à une vingtaine de km par la route : le km 0 du profil est vraisemblablement le départ réel, après un départ fictif à Chamonix (hypothèse). Départ : Chamonix-Mont-Blanc → Saint-Gervais-les-Bains 12,7 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Écart affiché sur la page : +15,1 % (212,3 km de tracé pour 184,5 imprimés), hors tolérance, premier tronçon compris car il contredit le km imprimé (Chamonix-Mont-Blanc → Saint-Gervais-les-Bains : 30,2 km routés pour 4) ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +0,9 %.",
+     "note": "Saint-Gervais-les-Bains est imprimé au km 4, mais le tracé fait 30,2 km depuis Chamonix : le km 0 du profil n'est pas à Chamonix (départ fictif vraisemblable) et le départ réel n'est pas sourcé. Le départ n'est donc pas placé (règle 25) et le tracé commence à Saint-Gervais : les 4 premiers km manquent. Écart affiché sur la page : +0,8 % (182 km de tracé pour 180,5 imprimés) ; contrôle tronçon par tronçon : +0,9 %. Avec Chamonix comme point de départ, la page affichait +15,1 %.",
      "route_check": {
       "routed_km": 182.1,
       "profile_km": 180.5,
@@ -159654,8 +159651,11 @@
        "label": "Milly",
        "km": 100.5,
        "kind": "lieu-dit",
-       "note": "29 m imprimés ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "29 m imprimés ; village de Milly-le-Meugon (Gennes-Val-de-Loire), point de 1979/5 (règle 21) : 4,7 km à vol d'oiseau de Denezé-sous-Doué pour 4,5 au profil, 6,5 de Gennes pour 8 ; MNT 71 m",
+       "confidence": "ok",
+       "lat": 47.2871,
+       "lon": -0.25538,
+       "how": "nominatim"
       },
       {
        "label": "Gennes",
@@ -159716,7 +159716,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0

@@ -43,8 +43,8 @@ test('51.1 : départ fictif non compté, tracé trop court sans écart', () => {
   assert.strictEqual(EFTrace.ecartAffiche(court.t, court.s), null);
 });
 
-test('51.2 : un premier tronçon qui contredit le km imprimé est dit incertain (1977/17)', () => {
-  const { s, t } = etape(1977, '17');
+test('51.2 : un premier tronçon qui contredit le km imprimé est dit incertain (1989/14)', () => {
+  const { s, t } = etape(1989, '14');
   assert.strictEqual(EFTrace.incertain(t, 1, s.points), true);
   assert.match(legende(t, s), /le départ contredit le km imprimé/);
   // Un départ fictif de quelques kilomètres reste normal.
