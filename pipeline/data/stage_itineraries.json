@@ -189738,20 +189738,33 @@
        "label": "Le Havre (1er passage)",
        "km": 292,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "6 m imprimés ; 1er passage sur la ligne ; km illisible (vers 292 : chiffre « 29? » sous la ligne) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "6 m imprimés ; 1er passage sur la ligne ; km illisible (vers 292 : chiffre « 29? » sous la ligne), approché ; point de l'arrivée (règle 19), ligne non située dans la ville",
+       "lat": 49.4939,
+       "lon": 0.10797,
+       "how": "stage_towns"
+      },
+      {
+       "label": "Le Havre",
+       "km": 300,
+       "kind": "ville",
+       "note": "arrivée ; 2e passage, au terme du circuit final commencé au km 292 ; point du 1er passage, ligne non située dans la ville",
+       "lat": 49.4939,
+       "lon": 0.10797,
+       "how": "stage_towns",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 292,
-     "note": "Circuit final au Havre : 1er passage sur la ligne vers le km 292 (km illisible, circuit_km, règle 19), arrivée au km 300. Départ : Roubaix → Wambrechies 8,6 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance : +5,2 % à vélo depuis la reprise #551 (+5,3 % avant ; +9,1 % en voiture avant la reprise, 294,5 km pour 270) : écart réparti dans le bassin minier et le pays de Caux, où les centres de commune restent plus loin que le profil ne le permet. Tronçons suspects (règle 11) : Divion → Gare de Brias 10,3 km routés, 9,7 à vol d'oiseau, pour 8 (10,3 en voiture) : km 62,5 confirmé à l'échelle, gare à l'altitude imprimée (159,5 m pour 160), mairie de Brias plus loin encore (11,3 km) ; le profil est vraisemblablement plus court que la route (hypothèse) (reprise #551) ; Côte d'Arques-la-Bataille → Anneville-sur-Scie 9,5 km routés, 6,1 à vol d'oiseau, pour 6 (9,9 en voiture), détour de la vallée non situé. Plus suspects depuis la reprise #551 (mairies, règle 17) : Béthune → Bruay-en-Artois 8,3 km à vol d'oiseau pour 7,5 (Bruay à l'arrêt « Hôtel de Ville ») et Saint-Laurent-en-Caux → Doudeville 7,4 pour 6,5, encore plus longs que le profil ; Bruay-en-Artois → Divion 2,9 km à vol d'oiseau pour 6,5, détour non situé.",
+     "note": "Circuit final au Havre : 1er passage sur la ligne vers le km 292 (km illisible, circuit_km, règle 19), arrivée au km 300. Le 1er passage et l'arrivée sont posés au centre du Havre, la ligne n'est pas située. Départ : Roubaix → Wambrechies 8,6 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance : +6,2 % à vélo (303,6 km routés pour 286) depuis que le 1er passage est placé, dont Saint-Aubin-Routot → Le Havre 19,5 km pour 16 (ligne non située) ; +5,2 % auparavant sur 270 km, depuis la reprise #551 (+5,3 % avant ; +9,1 % en voiture avant la reprise, 294,5 km pour 270) : écart réparti dans le bassin minier et le pays de Caux, où les centres de commune restent plus loin que le profil ne le permet. Tronçons suspects (règle 11) : Divion → Gare de Brias 10,3 km routés, 9,7 à vol d'oiseau, pour 8 (10,3 en voiture) : km 62,5 confirmé à l'échelle, gare à l'altitude imprimée (159,5 m pour 160), mairie de Brias plus loin encore (11,3 km) ; le profil est vraisemblablement plus court que la route (hypothèse) (reprise #551) ; Côte d'Arques-la-Bataille → Anneville-sur-Scie 9,5 km routés, 6,1 à vol d'oiseau, pour 6 (9,9 en voiture), détour de la vallée non situé. Plus suspects depuis la reprise #551 (mairies, règle 17) : Béthune → Bruay-en-Artois 8,3 km à vol d'oiseau pour 7,5 (Bruay à l'arrêt « Hôtel de Ville ») et Saint-Laurent-en-Caux → Doudeville 7,4 pour 6,5, encore plus longs que le profil ; Bruay-en-Artois → Divion 2,9 km à vol d'oiseau pour 6,5, détour non situé.",
      "route_check": {
-      "routed_km": 284.1,
-      "profile_km": 270,
-      "delta_pct": 5.2,
+      "routed_km": 303.6,
+      "profile_km": 286,
+      "delta_pct": 6.2,
       "tolerance_pct": 5,
-      "coverage_pct": 90,
+      "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 32,
+      "legs": 33,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -191677,6 +191690,16 @@
        "km": 166,
        "kind": "ville",
        "note": "98 m imprimés ; 1er passage sur la ligne",
+       "lat": 43.8493,
+       "lon": 0.66406,
+       "how": "stage_towns",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fleurance",
+       "km": 176,
+       "kind": "ville",
+       "note": "arrivée ; au terme du circuit final (passages aux km 166 et 171) ; km 176 au profil, 177 pour la distance officielle ; point du 1er passage",
        "lat": 43.8493,
        "lon": 0.66406,
        "how": "stage_towns",
@@ -194111,12 +194134,37 @@
        "label": "Dijon-Prenois (1er passage)",
        "km": 48,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "520 m imprimés ; 1er passage sur la ligne ; aucun km imprimé (estimé à l'échelle, vers 48) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "520 m imprimés ; 1er passage sur la ligne ; aucun km imprimé (estimé à l'échelle, vers 48), approché ; point de l'arrivée (règle 19) : circuit de Dijon-Prenois, point de 1979/21",
+       "lat": 47.36308,
+       "lon": 4.90016,
+       "how": "nominatim"
+      },
+      {
+       "label": "Dijon-Prenois",
+       "km": 50,
+       "kind": "lieu-dit",
+       "note": "arrivée ; au terme du tour de circuit ; point du 1er passage",
+       "lat": 47.36308,
+       "lon": 4.90016,
+       "how": "nominatim",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 48,
-     "note": "Contre-la-montre individuel de Dijon au circuit de Dijon-Prenois : accès au circuit au km 46,1, 1er passage sur la ligne vers le km 48 (aucun km imprimé, circuit_km, règle 19), arrivée au km 50."
+     "note": "Contre-la-montre individuel de Dijon au circuit de Dijon-Prenois : accès au circuit au km 46,1, 1er passage sur la ligne vers le km 48 (aucun km imprimé, circuit_km, règle 19), arrivée au km 50. Hors tolérance : −22,2 % (23,3 km routés pour 30), sur 60 % de l'étape : Mesmont → Pasques 16,1 km pour 20,5 (côte de Sombernon et carrefour D 16 - D 10 non placés ; 3,2 km repris en sens inverse à Mesmont, incertain), Pasques → circuit 3,7 km en voiture pour 6 (le routeur vélo refuse le point du circuit).",
+     "route_check": {
+      "routed_km": 23.3,
+      "profile_km": 30,
+      "delta_pct": -22.2,
+      "tolerance_pct": 5,
+      "coverage_pct": 60,
+      "car_legs": 1,
+      "legs": 3,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 1
+     }
     },
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1983/83_22.jpg",
@@ -194390,10 +194438,20 @@
        "lon": 2.30533,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Paris Champs-Élysées",
+       "km": 195,
+       "kind": "lieu-dit",
+       "note": "arrivée ; au terme du circuit des Champs-Élysées (passages aux km 157,1, 163,4, 169,7, 176, 182,3 et 188,6) ; point du 1er passage",
+       "lat": 48.87076,
+       "lon": 2.30533,
+       "how": "nominatim",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 157.1,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 153,5, 1er passage sur la ligne au km 157,1 (circuit_km, règle 19), passages suivants aux km 163,4, 169,7, 176, 182,3 et 188,6, arrivée au km 195 ; seuls l'entrée et le 1er passage sont repris. Départ : Alfortville → Saint-Maur-des-Fossés 4,8 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11) : Saint-Maur-des-Fossés → Côte d'Ormesson-sur-Marne 5,6 km routés, 4,5 à vol d'oiseau, pour 9 (5,8 en voiture), détour non situé ; Côte des Dix-Sept Tournants → Côte de la Madeleine 9,5 km routés, 6,5 à vol d'oiseau, pour 6 (10,3 en voiture).",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 153,5, 1er passage sur la ligne au km 157,1 (circuit_km, règle 19), passages suivants aux km 163,4, 169,7, 176, 182,3 et 188,6, arrivée au km 195 ; seuls l'entrée, le 1er passage et l'arrivée sont repris. Départ : Alfortville → Saint-Maur-des-Fossés 4,8 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11) : Saint-Maur-des-Fossés → Côte d'Ormesson-sur-Marne 5,6 km routés, 4,5 à vol d'oiseau, pour 9 (5,8 en voiture), détour non situé ; Côte des Dix-Sept Tournants → Côte de la Madeleine 9,5 km routés, 6,5 à vol d'oiseau, pour 6 (10,3 en voiture).",
      "route_check": {
       "routed_km": 145.7,
       "profile_km": 153.1,
@@ -201119,10 +201177,20 @@
        "lon": -1.21433,
        "how": "stage_towns",
        "confidence": "ok"
+      },
+      {
+       "label": "Vitré",
+       "km": 242,
+       "kind": "ville",
+       "note": "arrivée ; au terme du circuit final (passages aux km 238,5 et 240,5) ; point du 1er passage",
+       "lat": 48.12445,
+       "lon": -1.21433,
+       "how": "stage_towns",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 238.5,
-     "note": "Circuit final dans Vitré : 1er passage sur la ligne au km 238,5 (circuit_km, règle 19), passages imprimés aux km 240,5 et arrivée au km 242 ; seul le 1er passage est repris. Départ : Lorient → Kervignac 9,7 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Louvigné-de-Bais, placé le 14/12 (règle 4), coupe le tronçon Piré-sur-Seiche → Domagné.",
+     "note": "Circuit final dans Vitré : 1er passage sur la ligne au km 238,5 (circuit_km, règle 19), passages imprimés aux km 240,5 et arrivée au km 242 ; seuls le 1er passage et l'arrivée sont repris. Départ : Lorient → Kervignac 9,7 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25). Louvigné-de-Bais, placé le 14/12 (règle 4), coupe le tronçon Piré-sur-Seiche → Domagné.",
      "route_check": {
       "routed_km": 231.6,
       "profile_km": 233.5,
@@ -201751,10 +201819,20 @@
        "lon": 3.17417,
        "how": "stage_towns",
        "confidence": "ok"
+      },
+      {
+       "label": "Roubaix",
+       "km": 224,
+       "kind": "ville",
+       "note": "arrivée ; au terme du circuit final commencé au 1er passage (km 220,5) ; point du 1er passage",
+       "lat": 50.69159,
+       "lon": 3.17417,
+       "how": "stage_towns",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 220.5,
-     "note": "Circuit final : 1er passage sur la ligne à Roubaix au km 220,5 (circuit_km, règle 19), arrivée au km 224 ; seul le 1er passage est repris. Tronçons suspects (règle 11) : Hallennes-lez-Haubourdin → Capinghem 5,0 km routés pour 9,5, Quesnoy-sur-Deûle → Bondues 8,3 pour 15 et Tourcoing → Roubaix 4,0 pour 7 (4,8, 8,6 et 4,5 en voiture), détours de la métropole lilloise non situés. Marcq-en-Barœul → Tourcoing : 6,4 km à vol d'oiseau pour 3,5 au profil (dans la marge du test d'invariant) ; aucune mairie de Marcq dans l'index de la Géoplateforme, point de la commune gardé : écart de la source ou de position, non tranché.",
+     "note": "Circuit final : 1er passage sur la ligne à Roubaix au km 220,5 (circuit_km, règle 19), arrivée au km 224 ; seuls le 1er passage et l'arrivée sont repris. Tronçons suspects (règle 11) : Hallennes-lez-Haubourdin → Capinghem 5,0 km routés pour 9,5, Quesnoy-sur-Deûle → Bondues 8,3 pour 15 et Tourcoing → Roubaix 4,0 pour 7 (4,8, 8,6 et 4,5 en voiture), détours de la métropole lilloise non situés. Marcq-en-Barœul → Tourcoing : 6,4 km à vol d'oiseau pour 3,5 au profil (dans la marge du test d'invariant) ; aucune mairie de Marcq dans l'index de la Géoplateforme, point de la commune gardé : écart de la source ou de position, non tranché.",
      "route_check": {
       "routed_km": 213,
       "profile_km": 213.5,
@@ -205992,10 +206070,20 @@
        "lon": 2.30533,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Paris Champs-Élysées",
+       "km": 196,
+       "kind": "lieu-dit",
+       "note": "arrivée ; au terme du circuit des Champs-Élysées (passages aux km 159,7, 166,7, 171,8, 177,8, 183,9 et 189,9) ; point du 1er passage",
+       "lat": 48.87076,
+       "lon": 2.30533,
+       "how": "nominatim",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 156,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 156 (circuit_km, règle 19), 1er passage sur la ligne au km 159,7, passages suivants aux km 166,7, 171,8, 177,8, 183,9 et 189,9, arrivée au km 196 ; seuls l'entrée et le 1er passage sont repris. Départ : Orléans → Fleury-les-Aubrais 3,3 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 156 (circuit_km, règle 19), 1er passage sur la ligne au km 159,7, passages suivants aux km 166,7, 171,8, 177,8, 183,9 et 189,9, arrivée au km 196 ; seuls l'entrée, le 1er passage et l'arrivée sont repris. Départ : Orléans → Fleury-les-Aubrais 3,3 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
       "routed_km": 159.3,
       "profile_km": 154,
@@ -345285,10 +345373,20 @@
        "lon": 11.34263,
        "how": "stage_towns",
        "confidence": "ok"
+      },
+      {
+       "label": "Bologne",
+       "km": 199.2,
+       "kind": "ville",
+       "note": "arrivée ; circuit final de la côte de San Luca (km 168,3 et 186,6), 2e passage au km 180,9 ; point du 1er passage",
+       "lat": 44.49382,
+       "lon": 11.34263,
+       "how": "stage_towns",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 162.5,
-     "note": "Circuit final dans Bologne : 1er passage sur la ligne au km 162,5 (circuit_km, règle 19 ; aucune entrée imprimée), côte de San Luca aux km 168,3 et 186,6, 2e passage au km 180,9, arrivée au km 199,2 ; seul le 1er passage est repris. Départ : Cesenatico → Ravenne 28,6 km à vol d'oiseau pour 22,6 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−7,7 % ; −1,7 % en voiture, 137,5 km pour 139,9) sur 70 % de l'étape (circuit final dans Bologne exclu) : San Lazzaro di Savena → Carteria di Sesto 8,7 km routés pour 18,7 (côte de Botteghino di Zocca non placée, la boucle n'est pas située), Dozza non placé (sprint non situé) ; la voiture rallonge ailleurs (côte de Monticino → Riolo Terme 16,1 pour 9,6).",
+     "note": "Circuit final dans Bologne : 1er passage sur la ligne au km 162,5 (circuit_km, règle 19 ; aucune entrée imprimée), côte de San Luca aux km 168,3 et 186,6, 2e passage au km 180,9, arrivée au km 199,2 ; seuls le 1er passage et l'arrivée sont repris. Départ : Cesenatico → Ravenne 28,6 km à vol d'oiseau pour 22,6 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−7,7 % ; −1,7 % en voiture, 137,5 km pour 139,9) sur 70 % de l'étape (circuit final dans Bologne exclu) : San Lazzaro di Savena → Carteria di Sesto 8,7 km routés pour 18,7 (côte de Botteghino di Zocca non placée, la boucle n'est pas située), Dozza non placé (sprint non situé) ; la voiture rallonge ailleurs (côte de Monticino → Riolo Terme 16,1 pour 9,6).",
      "route_check": {
       "routed_km": 129.1,
       "profile_km": 139.9,
@@ -355254,10 +355352,20 @@
        "lon": 2.30533,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Paris Champs-Élysées",
+       "km": 132.3,
+       "kind": "lieu-dit",
+       "note": "arrivée ; au terme du circuit par la butte Montmartre (côte aux km 92,7, 109,5 et 126,2) ; point du 1er passage",
+       "lat": 48.87076,
+       "lon": 2.30533,
+       "how": "nominatim",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 51.7,
-     "note": "Circuit des Champs-Élysées avec la butte Montmartre : entrée dans Paris au km 51,7 (circuit_km, règle 19), 1er passage sur la ligne au km 61,6, côte de la Butte Montmartre aux km 92,7, 109,5 et 126,2, arrivée au km 132,3 ; seuls l'entrée et le 1er passage sont repris. Départ : Mantes-la-Ville → Épône 7,7 km à vol d'oiseau pour 3,3 au profil, départ réel hors du centre, non situé (règle 25). Non contrôlable selon scripts/check-itineraries.js (points routables insuffisants avant le circuit_km). Wikipédia compte l’étape entière (132,3 km)."
+     "note": "Circuit des Champs-Élysées avec la butte Montmartre : entrée dans Paris au km 51,7 (circuit_km, règle 19), 1er passage sur la ligne au km 61,6, côte de la Butte Montmartre aux km 92,7, 109,5 et 126,2, arrivée au km 132,3 ; seuls l'entrée, le 1er passage et l'arrivée sont repris. Départ : Mantes-la-Ville → Épône 7,7 km à vol d'oiseau pour 3,3 au profil, départ réel hors du centre, non situé (règle 25). Non contrôlable selon scripts/check-itineraries.js (points routables insuffisants avant le circuit_km). Wikipédia compte l’étape entière (132,3 km)."
     }
    }
   },
@@ -355586,10 +355694,20 @@
        "lon": 2.15565,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Barcelone, stade olympique",
+       "km": 168.5,
+       "kind": "lieu-dit",
+       "note": "arrivée ; au terme du circuit de Montjuïc (côte du Château aux km 141,6, 153,8 et 166) ; point du 1er passage",
+       "lat": 41.36472,
+       "lon": 2.15565,
+       "how": "nominatim",
+       "confidence": "ok"
       }
      ],
      "circuit_km": 137.6,
-     "note": "Circuit final de Montjuïc : entrée aux fontaines de Montjuïc au km 137,6 (circuit_km, règle 19), 1er passage sur la ligne au stade olympique au km 144,1, côte du Château de Montjuïc aux km 141,6, 153,8 et 166, arrivée au km 168,5 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : +9,9 % à vélo, +23,2 % en voiture (153,9 km pour 124,9), mesuré sur 74 % de l'étape (+13,0 % avant la reprise #551, qui a retiré Sant Pere de Ribes, 3 km dans les terres, hors du parcours vraisemblable). Sur la côte catalane, les chiffres sont nets à l'échelle et l'excédent reste de 2,2 à 2,4 km de mairie à mairie : ce sont les lieux, pas les km, le profil donnant vraisemblablement le passage sur la N-340/C-31 et non les centres (hypothèse). Tronçons suspects (règle 11, à vélo) : Torredembarra → Creixell 4,4 km à vol d'oiseau pour 2,1 ; Garraf → Castelldefels 6,9 pour 4,5 ; Viladecans → Gavà 1,5 pour 0,4 (deux traits distincts, sprint à la jonction des deux communes, hypothèse) ; Molins de Rei → Sant Feliu de Llobregat 4,3 pour 2,2 ; Castelldefels → Viladecans 5,2 pour 14,1 (8,9 en voiture), détour non situé ; Sant Vicenç dels Horts → Molins de Rei 2,3 pour 1,4 mais 5,6 routés à vélo et 3,5 en voiture, le routeur traversant le Llobregat par un autre pont. Points gardés (règle 21).",
+     "note": "Circuit final de Montjuïc : entrée aux fontaines de Montjuïc au km 137,6 (circuit_km, règle 19), 1er passage sur la ligne au stade olympique au km 144,1, côte du Château de Montjuïc aux km 141,6, 153,8 et 166, arrivée au km 168,5 ; seuls l'entrée, le 1er passage et l'arrivée sont repris. Hors tolérance : +9,9 % à vélo, +23,2 % en voiture (153,9 km pour 124,9), mesuré sur 74 % de l'étape (+13,0 % avant la reprise #551, qui a retiré Sant Pere de Ribes, 3 km dans les terres, hors du parcours vraisemblable). Sur la côte catalane, les chiffres sont nets à l'échelle et l'excédent reste de 2,2 à 2,4 km de mairie à mairie : ce sont les lieux, pas les km, le profil donnant vraisemblablement le passage sur la N-340/C-31 et non les centres (hypothèse). Tronçons suspects (règle 11, à vélo) : Torredembarra → Creixell 4,4 km à vol d'oiseau pour 2,1 ; Garraf → Castelldefels 6,9 pour 4,5 ; Viladecans → Gavà 1,5 pour 0,4 (deux traits distincts, sprint à la jonction des deux communes, hypothèse) ; Molins de Rei → Sant Feliu de Llobregat 4,3 pour 2,2 ; Castelldefels → Viladecans 5,2 pour 14,1 (8,9 en voiture), détour non situé ; Sant Vicenç dels Horts → Molins de Rei 2,3 pour 1,4 mais 5,6 routés à vélo et 3,5 en voiture, le routeur traversant le Llobregat par un autre pont. Points gardés (règle 21).",
      "route_check": {
       "routed_km": 137.3,
       "profile_km": 124.89999999999999,

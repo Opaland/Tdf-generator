@@ -390,6 +390,10 @@ dans la même PR que son correctif.
     Dinéault, 9,7 km plus loin, et faisait passer l'étape « ok » (audit
     Mireille). Même chose pour une arrivée imprimée au point du départ
     (prologue de Binningen, 1982/0, qui tombait sur l'ancre de Bâle).
+    **La transcription ne s'arrête pas au 1er passage** : après lui, ajouter
+    le point d'arrivée au km d'arrivée, à la ligne (même point), et décrire le
+    circuit dans sa note. Dix étapes s'arrêtaient là et se présentaient comme
+    entières (#1142 ; test `test/arriveeFinale.test.js`).
     **Une boucle finale non imprimée** (Mouscron, 1982/4 : 15,5 km au
     profil après le dernier point, 2,7 à vol d'oiseau) ne se déclare pas en
     `circuit_km` sans km d'entrée imprimé : l'écart s'affiche, avec la boucle
