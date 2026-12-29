@@ -215,7 +215,7 @@ test('GET /api/stages/:id/recit : identifiant invalide → 400 ; étape sans ré
   const { getDb } = require('../backend/db');
   const db = getDb();
   const ed = db.prepare("INSERT INTO editions (year, name, category, source) VALUES (1978, 'Tour 1978', 'hommes', '{}')").run().lastInsertRowid;
-  const ids = [[1, '1a'], [1, '1b'], [2, '2']].map(([o, k], i) => db.prepare('INSERT INTO stages (edition_id, stage_order, name, date) VALUES (?, ?, ?, ?)').run(ed, o, `É${i}`, recits.stageDate(1978, k)).lastInsertRowid);
+  const ids = [[1, '1a'], [1, '1b'], [2, '2']].map(([o, k], i) => db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, source) VALUES (?, ?, ?, ?, '{}')").run(ed, o, `É${i}`, recits.stageDate(1978, k)).lastInsertRowid);
   assert.strictEqual((await fetch(`${base}/api/stages/abc/recit`)).status, 400);
   const custom = db.prepare("INSERT INTO stages (name) VALUES ('perso')").run().lastInsertRowid;
   const res = await fetch(`${base}/api/stages/${custom}/recit`);
@@ -232,13 +232,19 @@ test('stageKey : seulement l\'étape historique importée, à la date des faits 
   const db = getDb();
   const { stageKey } = require('../backend/routes/recits');
   const mk = (source) => db.prepare("INSERT INTO editions (year, name, category, source) VALUES (1978, 'T', 'hommes', ?)").run(source).lastInsertRowid;
-  const add = (ed, order, date) => db.prepare('INSERT INTO stages (edition_id, stage_order, name, date) VALUES (?, ?, ?, ?)').run(ed, order, 'É', date).lastInsertRowid;
+  const add = (ed, order, date, source = '{}') => db.prepare('INSERT INTO stages (edition_id, stage_order, name, date, source) VALUES (?, ?, ?, ?, ?)').run(ed, order, 'É', date, source).lastInsertRowid;
   const imported = mk('{"liste_etapes":"wikipedia"}');
   const s1 = add(imported, 1, recits.stageDate(1978, '1a'));
   add(imported, 1, recits.stageDate(1978, '1b'));
   const s2 = add(imported, 2, recits.stageDate(1978, '2'));
   assert.deepStrictEqual(stageKey(db, s1), { year: 1978, key: '1a' });
   assert.deepStrictEqual(stageKey(db, s2), { year: 1978, key: '2' });
+  // Étape créée à la main avec le numéro d'une vraie étape (#1166) : ni
+  // récit pour elle, ni demi-étape pour l'autre.
+  const perso = add(imported, 2, recits.stageDate(1978, '2'), null);
+  assert.deepStrictEqual(stageKey(db, s2), { year: 1978, key: '2' });
+  assert.strictEqual(stageKey(db, perso), null);
+  db.prepare('DELETE FROM stages WHERE id = ?').run(perso);
   // Réordonnée : la date n'est plus celle de l'étape à cette place.
   db.prepare('UPDATE stages SET stage_order = 9 WHERE id = ?').run(s2);
   db.prepare('UPDATE stages SET stage_order = 2 WHERE id = ?').run(s1);

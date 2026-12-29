@@ -123,7 +123,7 @@ test('#728 : une étape en cache qui suit un ancien tracé est retracée', () =>
   const creer = (fin) => {
     // Une édition chacune : deux étapes 11 d'une même édition seraient 11a et 11b.
     const ed = db.prepare("INSERT INTO editions (year, name, source) VALUES (1994, 'Tour 1994', '{}')").run().lastInsertRowid;
-    const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 11, 'É', ?, 'done')")
+    const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state, source) VALUES (?, 11, 'É', ?, 'done', '{}')")
       .run(ed, stageDate(1994, '11')).lastInsertRowid;
     const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon) VALUES (?, ?, ?, ?, ?, ?)');
     w.run(id, 0, 'Cahors', 'start', st.towns[0].lat, st.towns[0].lon);

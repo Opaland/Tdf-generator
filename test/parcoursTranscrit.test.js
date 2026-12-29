@@ -40,7 +40,7 @@ const lireDe = (e, trace) => (an) => (an === 1952 ? { etapes: { 9: trace }, stag
 function creer({ custom = 0, vias = 0, depart = {}, router = 'brouter' } = {}) {
   const ed = db.prepare("INSERT INTO editions (year, name, is_custom, source) VALUES (1952, 'Tour de France 1952', ?, '{}')").run(custom).lastInsertRowid;
   // Neuf étapes, pour que l'étape 9 soit la neuvième de son édition.
-  const ins = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 9, 'Étape 9 : Départ → Arrivée', ?, 'done')");
+  const ins = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state, source) VALUES (?, 9, 'Étape 9 : Départ → Arrivée', ?, 'done', '{}')");
   const id = ins.run(ed, stageDate(1952, '9')).lastInsertRowid;
   const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon, geocode, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
   w.run(id, 0, 'Départ', 'start', depart.lat ?? 45, 6, depart.geocode ?? null, depart.source ?? 'wikipedia');
@@ -103,7 +103,7 @@ test('generateStage : un tracé du dépôt donne la fiche, sans un appel au rout
   const [an, k] = [1951, 1952, 1975].flatMap((y) => Object.keys(T.tracesEdition(y)?.etapes || {}).filter((x) => /^\d+$/.test(x)).map((x) => [y, x]))[0];
   const { trace, st } = { trace: T.tracesEdition(an).etapes[k], st: require('../pipeline/data/stage_itineraries.json').editions[an].stages[k] };
   const ed = db.prepare("INSERT INTO editions (year, name, source) VALUES (?, 'Tour', '{}')").run(an).lastInsertRowid;
-  const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, ?, 'Étape', ?, 'draft')").run(ed, Number(k), stageDate(an, k)).lastInsertRowid;
+  const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state, source) VALUES (?, ?, 'Étape', ?, 'draft', '{}')").run(ed, Number(k), stageDate(an, k)).lastInsertRowid;
   const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon) VALUES (?, ?, ?, ?, ?, ?)');
   const [d, f] = [st.towns[trace.lieux[0]], st.towns[trace.lieux.at(-1)]];
   w.run(id, 0, d.label, 'start', d.lat, d.lon);
