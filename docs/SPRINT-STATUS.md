@@ -7511,8 +7511,10 @@ constat faux est noté tel quel, sans changement.
   `villes.js`, `recherche.js`, « Œ » et « æ » compris.
 - [x] 53.26 (XS) `EFTrace.legendeTexte`, appelée seulement par des tests,
   retirée.
-- [ ] 53.27 (XS, #1018) `data/SCHEMA.md` : l'état « douteux » dit l'exception du
-  départ.
+- [x] 53.27 (XS, #1018) `data/SCHEMA.md` : l'état « douteux » dit l'exception du
+  départ. Constat réfuté : `pipeline/siteDocs.js`, qui génère ce fichier, la
+  dit depuis #1036 (« jamais posé sur le tronçon parti du km 0 […] ») ; rien
+  changé.
 - [ ] 53.28 (XS) Transcription partielle sans longueur arrêtée à un col ou une
   côte : pas comptée comme arrivée.
 - [ ] 53.29 (XS) `compare.html` et `tour.html` : un identifiant inconnu ne reste
