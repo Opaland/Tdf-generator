@@ -114,10 +114,14 @@ function nearestSample(samples, targetM) {
 
 /** Trous des échantillons, en mètres le long du tracé : [[a, b], …]. Le pas
  * est régulier ; un écart nettement plus grand (une fois et demie le pas
- * médian) est une portion retirée par une zone de confidentialité. */
-function trousEchantillons(samples) {
+ * médian) est une portion retirée par une zone de confidentialité. Trace
+ * masquée : le pas est borné à PAS_ECH_M, sinon le trou d'une trace courte
+ * devient la médiane et une droite traverse la zone. */
+const PAS_ECH_M = 250;
+function trousEchantillons(samples, masquee) {
   const ecarts = samples.slice(1).map((s, i) => s.dist_m - samples[i].dist_m);
-  const pas = [...ecarts].sort((a, b) => a - b)[Math.floor(ecarts.length / 2)];
+  const median = [...ecarts].sort((a, b) => a - b)[Math.floor(ecarts.length / 2)];
+  const pas = masquee ? Math.min(median, PAS_ECH_M) : median;
   const trous = [];
   ecarts.forEach((e, i) => { if (e > 1.5 * pas) trous.push([samples[i].dist_m, samples[i + 1].dist_m]); });
   return { pas, trous };
@@ -137,7 +141,7 @@ function trousEchantillons(samples) {
 function trackSegments(full) {
   const coords = full.track && full.track.geojson && full.track.geojson.geometry && full.track.geojson.geometry.coordinates;
   const samples = full.samples || [];
-  const { pas: pasEch, trous } = trousEchantillons(samples);
+  const { pas: pasEch, trous } = trousEchantillons(samples, full.privacyMasked);
   const segments = [[]];
   const poser = (p, trou) => {
     if (trou) segments.push([]);
@@ -592,6 +596,9 @@ function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
     track: track
       ? {
           coords: arrondir(decimate(track.geojson.geometry.coordinates, maxTrack)),
+          // Trace masquée : une ligne par portion, jamais une droite à travers
+          // la zone de confidentialité (#1103).
+          ...(full.privacyMasked ? { lignes: trackSegments(full).map((sg) => decimate(sg, maxTrack).map((p) => [degre(p.lon), degre(p.lat)])) } : {}),
           distance_m: num(track.distance_m),
           router: track.router,
           approx_segments: track.approx_segments,
@@ -902,7 +909,7 @@ document.addEventListener('DOMContentLoaded', () => {
       latlngs.forEach(ll => bounds.push(ll));
       if (prevEnd) L.polyline([prevEnd, latlngs[0]], { color:'#888', dashArray:'6 8', weight:2 }).addTo(map);
       const color = TYPE_COLORS[st.stage.stage_type] || '#555';
-      L.polyline(latlngs, { color, weight: 3.5 }).addTo(map)
+      L.polyline(st.track.lignes ? st.track.lignes.map(l => l.map(c => [c[1], c[0]])) : latlngs, { color, weight: 3.5 }).addTo(map)
         .bindPopup('<b>' + escHtml(st.stage.name) + '</b><br>' + (sansParcours(st.stage) ? frDec(st.stage.official_distance_km) + ' km — parcours non reconstitué' : (frDec(st.stage.generated_distance_km) || '?') + ' km — D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m'));
       prevEnd = latlngs[latlngs.length - 1];
     }
@@ -1005,7 +1012,7 @@ document.addEventListener('DOMContentLoaded', () => {
       attribution: '© OpenStreetMap contributors', maxZoom: 18 }).addTo(map);
     if (STAGE.track) {
       const latlngs = STAGE.track.coords.map(c => [c[1], c[0]]);
-      L.polyline(latlngs, { color: '#c0392b', weight: 4 }).addTo(map);
+      L.polyline(STAGE.track.lignes ? STAGE.track.lignes.map(l => l.map(c => [c[1], c[0]])) : latlngs, { color: '#c0392b', weight: 4 }).addTo(map);
       map.fitBounds(latlngs, { padding: [24, 24] });
     } else {
       map.setView([46.6, 2.5], 5); // France entière, en dernier recours (étape non générée)

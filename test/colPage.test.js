@@ -200,3 +200,15 @@ test('#1110 recherche d\'un col : article initial facultatif, sans élargir une 
   const cols = [{ name: 'La Plagne', passages: [] }, { name: 'Plagne', passages: [] }];
   assert.deepStrictEqual(C.search(cols, 'la plagne').map((c) => c.name), ['La Plagne']);
 });
+
+test('altitude principale : référentiel puis dernière imprimée ; « Le Mans » n\'appelle pas Manse (#1109, #1110)', () => {
+  const idx = require('../pipeline/toitDuTour').colsAvecPremiers();
+  const de = (nom) => idx.cols.find((c) => c.name === nom);
+  const ventoux = de('Mont Ventoux');
+  assert.strictEqual(C.altitude(ventoux), ventoux.altitude_ref_m);
+  assert.match(C.rowHtml(ventoux), new RegExp(`<td>${ventoux.altitude_ref_m} m</td>`));
+  assert.strictEqual(C.altitude({ passages: [{ year: 1950, altitude_m: 900 }], arrivees: [] }), 900);
+  assert.strictEqual(C.altitude({ passages: [{ year: 1950, altitude_m: null }], arrivees: [] }), null);
+  assert.deepStrictEqual(C.search(idx.cols, 'Le Mans'), []);
+  assert.ok(C.search(idx.cols, 'le Tourmalet').length);
+});

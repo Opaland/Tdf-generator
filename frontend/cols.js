@@ -13,7 +13,7 @@ let shown = TRANCHE;
 let ROWS = [];
 const CAT_ORDER = EFProfile.CAT_RANK;
 
-/** Texte comparable : le pli de col.js et de villes.js (issue #1110). */
+/** Texte comparable, sans accents ni ponctuation (issue #1110). */
 function plier(s) {
   return String(s || '').replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -23,9 +23,7 @@ function plier(s) {
 function chercherNom(cotes, saisie) {
   const q = plier(saisie);
   if (!q) return cotes;
-  const porte = (m) => cotes.filter((c) => EF.elisions(plier(c.name)).some((n) => n.includes(m)));
-  const trouvees = porte(q);
-  return trouvees.length ? trouvees : porte(q.replace(/^(l|le|la|les) /, ''));
+  return EF.sansArticle(q, (m, entier) => cotes.filter((c) => EF.elisions(plier(c.name)).some((n) => (entier ? ` ${n} `.includes(` ${m} `) : n.includes(m)))));
 }
 
 function filtered() {

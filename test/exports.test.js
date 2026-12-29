@@ -670,3 +670,12 @@ test('circuit : un point hors tracé reste au passage du tour en cours (#1103)',
 test('écart du GPX : vrai signe moins, comme EF.formatDelta (#1103)', () => {
   assert.match(stageToGpx(makeFull()), /écart à la distance officielle \(100,0 km\) : −1,6 %\./);
 });
+
+test('trace courte masquée en son milieu : aucune ligne ne traverse la zone (#1103)', () => {
+  const samples = [0, 1000, 1100].map((d) => ({ lat: 45, lon: 6 + d / 78715, dist_m: d, ele_raw_m: 100, ele_smooth_m: 100 }));
+  const full = makeFull({ samples, climbs: [], waypoints: [], privacyMasked: true, track: { router: 'trace', distance_m: 1100, geojson: { geometry: { coordinates: samples.map((s) => [s.lon, s.lat]) } } } });
+  assert.strictEqual((stageToGpx(full).match(/<trkseg>/g) || []).length, 2);
+  const { stagePayload } = require('../backend/exports');
+  assert.deepStrictEqual(stagePayload(full).track.lignes.map((l) => l.length), [1, 2]);
+  assert.strictEqual(stagePayload({ ...full, privacyMasked: false }).track.lignes, undefined);
+});

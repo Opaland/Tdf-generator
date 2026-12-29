@@ -74,7 +74,9 @@ app.use('/api', requireAuth);
 // au-dessus pour /api/backup/import, cette fois côté ordre plutôt que taille).
 app.use('/api/import/gpx', express.text({ type: '*/*', limit: '30mb' }));
 app.use('/api/import/fit', express.raw({ type: '*/*', limit: '30mb' }));
-app.use(express.json({ limit: '20mb' }));
+// Sous /api seulement : ailleurs, aucun corps n'est lu, or requireAuth ne garde
+// que /api (#1101).
+app.use('/api', express.json({ limit: '20mb' }));
 // Empreinte de l'application servie (story 52.3), calculée au démarrage : une
 // page restée ouverte pendant une mise à jour la voit changer.
 const VERSION_SERVIE = require('../pipeline/versionPubliee').versionPubliee(path.join(__dirname, '..', 'frontend'));

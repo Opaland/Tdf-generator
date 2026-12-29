@@ -13,6 +13,10 @@ test('chaque page de frontend/ est dans la liste du monkey, et réciproquement',
   assert.deepStrictEqual([...vues].sort(), attendues);
 });
 
+test('la page « tour (édition) » ouvre bien une édition', () => {
+  assert.strictEqual(PAGES.find((p) => p.name === 'tour (édition)').path, '/tour.html?edition={edition}');
+});
+
 test('noms de page distincts : une observation désigne une seule page', () => {
   assert.strictEqual(new Set(PAGES.map((p) => p.name)).size, PAGES.length);
 });

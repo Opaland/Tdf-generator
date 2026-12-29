@@ -657,7 +657,7 @@ test('cols homonymes de la même année : l\'étape dans le titre, la descriptio
 });
 
 test('altitude d\'un col : référentiel s\'il est proche d\'une valeur imprimée, sinon la plus récente (#1109)', () => {
-  const idx = colsIndex();
+  const idx = colsAvecPremiers(colsIndex());
   const page = (id) => pageCol({ col: idx.cols.find((c) => c.id === id), idx, site: SITE }).html;
   const elevation = (h) => Number(/"elevation":(\d+)/.exec(h)[1]);
   const galibier = page('col-galibier');

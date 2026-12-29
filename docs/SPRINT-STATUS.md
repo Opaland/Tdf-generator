@@ -7416,7 +7416,7 @@ des dates futures ; textes.
   de ce tracé » ; tous les récits portent « Rédigé avec de l'IA », la méthode et ses
   limites restant dans le glossaire (« Méthode des récits »).
 
-## Trois passages du 29/12/2026 (demande de Cédric)
+## Epic 53 — Trois passages du 29/12/2026 (demande de Cédric)
 
 ### Passage 1 — reliquats du backlog
 
@@ -7424,12 +7424,12 @@ des dates futures ; textes.
   une seule issue par sonde, reconnue à son titre **et** à son auteur ; fermée au
   retour au vert ; un lancement annulé ne conclut rien ; seul le job qui signale
   peut écrire une issue (testé sans réseau).
-- [x] 52.1 (S, #1091) Réglages numériques faux sans danger. CA :
+- [x] 53.1 (S, #1091) Réglages numériques faux sans danger. CA :
   `ETAPEFORGE_BACKUP_KEEP=-1` n'efface plus rien (vu rouge) ; délais Strava et
   Suunto, durée du cache : le défaut, avec un avertissement.
-- [x] 52.2 (XS, #1092) Pare-feu du guide Synology, page des variables, sonde de
+- [x] 53.2 (XS, #1092) Pare-feu du guide Synology, page des variables, sonde de
   `geo.api.gouv.fr`. CA : deux tests comparent les guides au code.
-- [x] 52.3 (XS, #1084) Audit de curation : tous les « sans lui … vers X % » d'une
+- [x] 53.3 (XS, #1084) Audit de curation : tous les « sans lui … vers X % » d'une
   note sont lus, le plus grand compte ; tiret demi-cadratin, « environ » et point entre parenthèses
   reconnus. CA : même bilan qu'avant sur les données réelles.
 
@@ -7438,16 +7438,16 @@ des dates futures ; textes.
 32 pages du site construit et 18 écrans de l'application locale, ordinateur et
 téléphone, avec contrôle d'accessibilité.
 
-- [x] 52.4 (M, #1094) Une étape finie à un col est une arrivée. CA : Puy de Dôme,
+- [x] 53.4 (M, #1094) Une étape finie à un col est une arrivée. CA : Puy de Dôme,
   14 arrivées sur 14 ; fiche, listes, recherche, pages à lire et réponses de
   l'outil disent la même chose ; faits des récits inchangés.
-- [x] 52.5 (S, #1095) Département des villes-étapes tiré des contours du dépôt
+- [x] 53.5 (S, #1095) Département des villes-étapes tiré des contours du dépôt
   quand la donnée manque. CA : 114 villes complétées, aucune contradiction avec
   les départements déjà connus, aucune ville étrangère complétée.
-- [x] 52.6 (S, #1096) Écarts en % toujours signés, avec le signe moins ; ordre des
+- [x] 53.6 (S, #1096) Écarts en % toujours signés, avec le signe moins ; ordre des
   titres de « Chez moi » et en-tête vide de « Mes traces ». CA : axe sans
   violation sur ces deux pages.
-- [x] 52.7 (S, #1097) Échec de génération : service et cause nommés, « Réessayer »
+- [x] 53.7 (S, #1097) Échec de génération : service et cause nommés, « Réessayer »
   et « Modifier l'étape » ; une trace importée se réimporte. CA : testé, vu au
   navigateur.
 - [ ] Les notes de transcription montrent aux visiteurs des renvois internes
@@ -7458,27 +7458,27 @@ téléphone, avec contrôle d'accessibilité.
 Cinq revues (sécurité, serveur, interface, site public, docs et CI), chaque
 défaut reproduit avant d'être corrigé.
 
-- [x] 52.8 (M, #1101) Mode public : adresse et mot de passe bornés, petits corps
+- [x] 53.8 (M, #1101) Mode public : adresse et mot de passe bornés, petits corps
   avant connexion, remplacement d'une trace réservé aux administrateurs. CA :
   tests rouges sans le correctif ; la liste du guide est comparée au code.
-- [x] 52.9 (S, #1102) Pas de restauration de sauvegarde pendant un calcul. CA :
+- [x] 53.9 (S, #1102) Pas de restauration de sauvegarde pendant un calcul. CA :
   409, puis restauration juste une fois le calcul fini.
-- [x] 52.10 (M, #1103) GPX, TCX et KML suivent la même route. CA : 2018, étape 17,
+- [x] 53.10 (M, #1103) GPX, TCX et KML suivent la même route. CA : 2018, étape 17,
   63,7 km dans les trois ; zones masquées toujours coupées ; un point hors
   tracé est daté au plus près.
-- [x] 52.11 (S, #1104) Demi-étapes dans la série de jours de montagne. CA : 4, 5a,
+- [x] 53.11 (S, #1104) Demi-étapes dans la série de jours de montagne. CA : 4, 5a,
   5b, 6 donnent 3 jours à l'étape 6.
-- [x] 52.12 (M, #1105) Éditeur : champs vidés enregistrés, un seul départ et une
+- [x] 53.12 (M, #1105) Éditeur : champs vidés enregistrés, un seul départ et une
   seule arrivée, focus gardé au clavier.
-- [x] 52.13 (S, #1106) Mes traces : bilan par fichier, fichier coupé refusé, motifs
+- [x] 53.13 (S, #1106) Mes traces : bilan par fichier, fichier coupé refusé, motifs
   en français, une seule durée.
-- [x] 52.14 (S, #1107) Carte d'un tour et comparateur : alerte des contrôles,
+- [x] 53.14 (S, #1107) Carte d'un tour et comparateur : alerte des contrôles,
   adresse partageable.
-- [x] 52.15 (XS, #1108) Diagnostic : réimport au clavier, fichier choisi nommé.
-- [x] 52.16 (M, #1109) Fiches de col : phrases justes, altitude la plus récente
+- [x] 53.15 (XS, #1108) Diagnostic : réimport au clavier, fichier choisi nommé.
+- [x] 53.16 (M, #1109) Fiches de col : phrases justes, altitude la plus récente
   (Galibier : 2642 m), homonymes distingués.
-- [x] 52.17 (S, #1110) Recherches : accents et article facultatifs, prologue,
+- [x] 53.17 (S, #1110) Recherches : accents et article facultatifs, prologue,
   années sans Tour.
-- [x] 52.18 (XS, #1111) Distance inconnue dite « — », faux-plat borné à l'étape.
-- [x] 52.19 (S, #1112) Le site publié n'est jamais plus ancien que `main` ; droits
+- [x] 53.18 (XS, #1111) Distance inconnue dite « — », faux-plat borné à l'étape.
+- [x] 53.19 (S, #1112) Le site publié n'est jamais plus ancien que `main` ; droits
   et délais de la CI ; guides à jour ; essai 39.6 supprimé.

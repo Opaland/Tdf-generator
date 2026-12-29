@@ -141,3 +141,9 @@ test('page du lieu : un lien si l\'index publié en donne une, rien en local ni 
   assert.doesNotMatch(lieu(), /partage\//);
   assert.doesNotMatch(lieu('../x"'), /partage\//);
 });
+
+test('« Chez moi » : article initial facultatif (#1110)', () => {
+  const lieux = [['Col du Galibier', 45, 6, 'col', []], ['Col de Manse', 44, 6, 'col', []]];
+  assert.deepStrictEqual(P.byName(lieux, 'le Galibier').map((x) => x.place[0]), ['Col du Galibier']);
+  assert.deepStrictEqual(P.byName(lieux, 'Le Mans'), []);
+});

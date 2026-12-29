@@ -22,8 +22,7 @@ if (!global.EF) global.EF = EF;
 const EFEdition = require('../frontend/edition.js');
 const EFCol = require('../frontend/col.js');
 const EFTrace = require('../frontend/trace.js');
-const { distKm, colKey } = require('./editionPages');
-const { altitudesConnues } = require('./toitDuTour');
+const { distKm } = require('./editionPages');
 const { cleNom } = require('./villesEtapes');
 const { version: VERSION } = require('../package.json');
 const NOTES_VERSION = require('../frontend/release-notes.json');
@@ -283,18 +282,6 @@ function periodeDistincte(c, cols) {
   return /^\d+$/.test(p) && homonymes(cols).has(`${c.name}, ${p}`) ? `${p}, ${etapesVenues(c)}` : p;
 }
 
-/** Altitude du référentiel des cols (known_cols.json) quand un profil en
- * imprime une à moins de ECART_REF_M ; sinon null : un homonyme (col de la
- * Madeleine, 1993 m ou 448 m) ou le sommet plutôt que la route (cime de la
- * Bonette, 2860 m ou 2802 m) ne la reçoit pas (issue #1109). */
-const ECART_REF_M = 30;
-let connues = null;
-function altitudeReference(c, imprimees = EFCol.altitudes(c)) {
-  connues = connues || altitudesConnues();
-  const k = connues.get(colKey(c.name));
-  return k && imprimees.some((a) => Math.abs(a - k.ele) < ECART_REF_M) ? k.ele : null;
-}
-
 /** Ligne d'un passage ou d'une arrivée, liée à l'étape de la page d'édition. */
 function ligneCol(p, arrivee, avecPremier) {
   const href = `edition-${encodeURIComponent(p.year)}.html#${ancreEtape(p.stage)}`;
@@ -330,8 +317,8 @@ function pageCol({ col, idx, recit = null, montees = null, site }) {
     .map((x) => ligneCol(x.p, x.a, avecPremier)).join('\n');
   const alt = EFCol.altitudes(col);
   // Altitude principale : le référentiel, sinon la dernière imprimée.
-  const ref = altitudeReference(col, alt);
-  const altitude = ref ?? alt[0];
+  const ref = col.altitude_ref_m;
+  const altitude = EFCol.altitude(col);
   const autres = EFCol.autresNomsText(col);
   const place = typeof col.lat === 'number' && typeof col.lon === 'number';
   const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="index.html">Éditions et cols</a></p>

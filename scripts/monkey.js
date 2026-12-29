@@ -83,7 +83,7 @@ const PAGES = [
   { path: '/diag.html', name: 'diag' },
   { path: '/login.html', name: 'login' },
   { path: '/stage.html?id={stage}', name: 'stage' },
-  { path: '/tour.html?id={edition}', name: 'tour (édition)' },
+  { path: '/tour.html?edition={edition}', name: 'tour (édition)' },
   { path: '/edition.html?annee=1951&etape=14', name: 'edition' },
   { path: '/col.html?id=col-galibier', name: 'col' },
   { path: '/passages.html?q=Galibier', name: 'passages' },

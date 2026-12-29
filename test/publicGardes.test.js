@@ -120,3 +120,11 @@ test('docs/DEPLOY-PUBLIC.md liste exactement les routes réservées à l\'admin'
   const citees = [...guide.slice(debut, fin).matchAll(/`([A-Z]+) (\/api\/[^`\s]+)`/g)].map((m) => `${m[1]} ${m[2]}`);
   assert.deepStrictEqual(citees.sort(), ADMIN_ROUTES.map(([m, r]) => `${m.toUpperCase()} ${r}`).sort());
 });
+
+test('hors de /api, aucun corps n\'est lu : pas d\'analyse d\'un gros corps anonyme (#1101)', async () => {
+  // Un JSON illisible rendrait 400 s'il était analysé.
+  for (const p of ['/nimporte', '//api/stages']) {
+    const r = await fetch(`${base}${p}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"a":' });
+    assert.strictEqual(r.status, 404, p);
+  }
+});

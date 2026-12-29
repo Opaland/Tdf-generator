@@ -287,6 +287,15 @@ const EF = {
     });
   },
 
+  /** Recherche `porte(texte, motEntier)`, puis, sans résultat, la même sans
+   * l'article initial : « le Galibier ». Un seul mot restant se cherche
+   * entier : « Le Mans » n'appelle pas le col de Manse (#1110). */
+  sansArticle(q, porte) {
+    const trouves = porte(q, false);
+    const court = q.replace(/^(l|le|la|les) /, '');
+    return trouves.length || !court || court === q ? trouves : porte(court, !court.includes(' '));
+  },
+
   /** Formes d'un texte déjà plié (sans accents ni ponctuation) où « d » et
    * « l » élidés se collent au mot suivant : « alpe dhuez » trouve « l alpe
    * d huez » (issue #1048). La première forme est le texte lui-même. */
