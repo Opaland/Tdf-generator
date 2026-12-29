@@ -328,6 +328,29 @@ const MIGRATIONS = [
       )`);
     },
   },
+  {
+    version: 12,
+    description: 'drapeau « hors ligne » retiré des traces importées aux altitudes réelles (#1106)',
+    up(database) {
+      // Avant #1106, toute trace importée hors ligne le recevait. Seule trace
+      // de l'origine des altitudes : le simulateur est déterministe, des
+      // altitudes simulées se recalculent à l'identique. Au moindre doute
+      // (aucune altitude, ou une part notable qui concorde), rien ne change.
+      if (!database.prepare('PRAGMA table_info(stages)').all().some((col) => col.name === 'checks')) return;
+      const { simElevations } = require('../pipeline/simulator');
+      const echantillons = database.prepare('SELECT lat, lon, ele_raw_m AS ele FROM elevation_samples WHERE stage_id = ? AND ele_raw_m IS NOT NULL');
+      const ecrire = database.prepare('UPDATE stages SET checks = ? WHERE id = ?');
+      for (const { id, checks } of database.prepare('SELECT id, checks FROM stages WHERE checks IS NOT NULL').all()) {
+        let c;
+        try { c = JSON.parse(checks); } catch { continue; }
+        if (!c || !c.imported || !c.offline) continue;
+        const pts = echantillons.all(id);
+        const simulees = simElevations(pts);
+        const concordent = pts.filter((p, i) => Math.abs(p.ele - simulees[i]) <= 0.5).length;
+        if (pts.length && concordent < 0.1 * pts.length) ecrire.run(JSON.stringify({ ...c, offline: false }), id);
+      }
+    },
+  },
 ];
 const SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version;
 

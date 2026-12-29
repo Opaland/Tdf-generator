@@ -556,6 +556,14 @@ function drawTrack(map, track, coords, payload) {
   }
 }
 
+/** Ce que « hors ligne » veut dire pour cette fiche : d'une trace importée,
+ * seules les altitudes sont simulées, rien n'y est reconstitué. */
+function texteHorsLigne(full) {
+  return full.track && full.track.router === 'trace'
+    ? 'altitudes simulées (données synthétiques) : le fichier n’en portait pas assez. Le tracé, lui, vient du fichier.'
+    : 'étape reconstituée avec le simulateur (données synthétiques).';
+}
+
 function renderFiche() {
   document.getElementById('loading').style.display = 'none';
   document.getElementById('fiche').style.display = 'block';
@@ -653,7 +661,7 @@ function renderFiche() {
   if (checks.offline) {
     const li = document.createElement('li');
     li.className = 'warn';
-    li.innerHTML = `<span class="st">⚠</span><b>Mode hors-ligne</b> — étape reconstituée avec le simulateur (données synthétiques).`;
+    li.innerHTML = `<span class="st">⚠</span><b>Mode hors-ligne</b> — ${texteHorsLigne(FULL)}`;
     ul.appendChild(li);
   }
 
@@ -1385,7 +1393,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, carteTrace, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, carteTrace, texteHorsLigne, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.

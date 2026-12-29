@@ -7503,7 +7503,7 @@ constat faux est noté tel quel, sans changement.
   curée inchangée.
 - [x] 53.22 (S) Site construit, trace masquée : ni le liseré ni les segments
   de pente de la carte d'étape ne relient les deux côtés de la zone.
-- [ ] 53.23 (S) Traces importées : une trace aux altitudes réelles importée hors
+- [x] 53.23 (S) Traces importées : une trace aux altitudes réelles importée hors
   ligne avant #1106 perd le drapeau « données synthétiques » ; une trace aux
   altitudes simulées n'est plus dite « étape reconstituée ».
 - [ ] 53.24 (XS) Écart nul écrit d'une seule façon, « 0 % ».
