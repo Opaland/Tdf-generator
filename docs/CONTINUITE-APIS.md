@@ -44,8 +44,8 @@ pour un kit pensé pour tourner en continu (Synology, Raspberry Pi).
 
 ## Auto-hébergement d'OSRM (routage de repli)
 
-Le routage voiture de repli est, pour l'instant, le seul des six services
-ci-dessus pour lequel l'auto-hébergement est câblé dans le code :
+Le routage voiture de repli est, pour l'instant, le seul des services
+ci-dessus dont l'auto-hébergement est documenté ici :
 `pipeline/routing.js` lit l'URL de base depuis `ETAPEFORGE_OSRM` (repli sur
 le service public si absente). Auto-héberger BRouter (le routeur désormais
 primaire), le géocodage/l'altimétrie IGN ou Nominatim/opentopodata n'est
@@ -141,7 +141,7 @@ configuré par ailleurs (email du compte admin, appli DSM finder…).
   extraction. Le service public, lui, est à jour en continu (mais sans SLA).
 - Ce document ne couvre **pas** l'auto-hébergement du géocodage ou de
   l'altimétrie (Nominatim, opentopodata, IGN) — seule la partie routage a un
-  point d'extension déjà câblé dans le code à ce jour.
+  point d'extension câblé dans le code et documenté à ce jour.
 - L'alerting proposé détecte une panne **existante**, pas une dégradation
   progressive (latence en hausse, rate-limit resserré) — `GET /api/quota`
   (tableau de bord de consommation) reste le bon endroit pour surveiller ça

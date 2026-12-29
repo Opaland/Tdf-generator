@@ -18,6 +18,9 @@ on:
     - cron: '0 6 3 * *'  # le 3 de chaque mois, 6h UTC
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 jobs:
   demo-2027:
     runs-on: ubuntu-latest
@@ -30,3 +33,25 @@ jobs:
       - run: npm ci
       - name: Démo spéculative 2027 en ligne (géocodage UK/Italie, routage transfrontalier)
         run: npm run demo:2027
+
+  # Ouvre une issue si la sonde échoue, la ferme quand elle repasse au vert
+  # (story 41.3d). Job à part : lui seul peut écrire une issue.
+  signaler:
+    needs: demo-2027
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Ouvrir ou fermer l'issue de la sonde
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          URL_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULTAT: ${{ needs.demo-2027.result }}
+        run: node scripts/signaler-sources.js "$RESULTAT" demo-2027.yml "Démo spéculative 2027"

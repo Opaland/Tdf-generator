@@ -6,13 +6,13 @@
 // de les lancer en parallèle — un seul service lent ajoutait son délai
 // complet au total plutôt que d'être masqué par les autres, jusqu'à ~48 s
 // pour une page censée être un diagnostic rapide. Passé à `Promise.all`.
-// BRouter ajouté le 31/08/2026 (issue #169) comme 7ᵉ hôte, fournisseur de
+// BRouter ajouté le 31/08/2026 (issue #169) comme 7ᵉ hôte (8 sondes depuis le 29/12/2026), fournisseur de
 // routage désormais primaire (OSRM en repli seulement).
 //
 // Vérifie deux choses qu'une simple vérification du JSON retourné ne
 // prouverait pas (elle passerait aussi bien avec l'ancien code séquentiel) :
-//  1. les 7 requêtes sont en cours en même temps : le faux fetch compte les
-//     requêtes simultanées (7 en parallèle, 1 en série). Ce n'est plus un
+//  1. les 8 requêtes sont en cours en même temps : le faux fetch compte les
+//     requêtes simultanées (8 en parallèle, 1 en série). Ce n'est plus un
 //     seuil de temps : l'ancienne version (temps total < 0,6 × la somme des
 //     délais) a échoué sur un runner de CI chargé alors que le code était
 //     correct (840 ms mesurés, PR #579, 12/11/2026 ; story 25.4) ;
@@ -45,6 +45,7 @@ const HOST_DELAYS = [
   { host: 'nominatim.openstreetmap.org', delayMs: 90, body: [{}] },
   { host: 'api.opentopodata.org', delayMs: 50, body: { status: 'OK' } },
   { host: 'en.wikipedia.org', delayMs: 20, body: { title: 'Tour de France' } },
+  { host: 'geo.api.gouv.fr', delayMs: 10, body: [{ nom: 'Paris', code: '75056' }] },
 ];
 const EXPECTED_ORDER = [
   'Géoplateforme — géocodage',
@@ -54,6 +55,7 @@ const EXPECTED_ORDER = [
   'Nominatim — géocodage hors France',
   'opentopodata — altimétrie hors France',
   'Wikipédia — archives',
+  'geo.api.gouv.fr — communes traversées (à la demande)',
 ];
 
 let appServer;
@@ -67,7 +69,7 @@ before(async () => {
   realFetch = global.fetch;
   global.fetch = async (url, opts) => {
     const entry = HOST_DELAYS.find((h) => String(url).includes(h.host));
-    // Ne simule que les 7 hôtes du diagnostic ; tout le reste (dont les
+    // Ne simule que les hôtes du diagnostic ; tout le reste (dont les
     // requêtes de test vers le serveur local 127.0.0.1) passe par le vrai fetch.
     if (!entry) return realFetch(url, opts);
     inFlight++;
@@ -93,7 +95,7 @@ after(() => {
   fs.rmSync(process.env.ETAPEFORGE_DATA_DIR, { recursive: true, force: true });
 });
 
-test('GET /api/diagnostic : les 7 sondes tournent en parallèle (toutes en cours en même temps, pas l\'une après l\'autre)', async () => {
+test('GET /api/diagnostic : les 8 sondes tournent en parallèle (toutes en cours en même temps, pas l\'une après l\'autre)', async () => {
   const maxDelay = Math.max(...HOST_DELAYS.map((h) => h.delayMs)); // 240 ms
   inFlight = 0;
   maxInFlight = 0;
@@ -103,7 +105,7 @@ test('GET /api/diagnostic : les 7 sondes tournent en parallèle (toutes en cours
   const elapsedMs = Date.now() - t0;
   assert.strictEqual(res.status, 200);
 
-  // Toutes les sondes partent avant qu'aucune ne réponde : 7 requêtes en
+  // Toutes les sondes partent avant qu'aucune ne réponde : 8 requêtes en
   // cours en même temps. Un code séquentiel n'en aurait jamais plus d'une.
   // Indépendant de la charge de la machine, contrairement à un seuil de temps.
   assert.strictEqual(

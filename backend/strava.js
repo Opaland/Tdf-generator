@@ -36,6 +36,7 @@
 
 const express = require('express');
 const { getSetting, setSetting } = require('./settings');
+const { reglageEntier } = require('../pipeline/reglageNombre');
 const { importTrackAsStage } = require('../pipeline/importTrack');
 const { fetchWithTimeout, readJsonLenient, readBodyOrError } = require('../pipeline/http');
 const { issueState, consumeState } = require('./oauthState');
@@ -45,7 +46,7 @@ const { plausibleHr } = require('../pipeline/heartRate');
 // Surchargeables pour les tests d'intégration (serveur Strava simulé en local).
 const OAUTH_BASE = process.env.STRAVA_OAUTH_BASE || 'https://www.strava.com';
 const API_BASE = process.env.STRAVA_API_BASE || 'https://www.strava.com/api/v3';
-const STRAVA_TIMEOUT_MS = parseInt(process.env.STRAVA_TIMEOUT_MS || '15000', 10);
+const STRAVA_TIMEOUT_MS = reglageEntier('STRAVA_TIMEOUT_MS', 15000);
 
 // activity:read seul laisse Strava filtrer silencieusement de la liste
 // toute activité marquée « Uniquement moi » (documenté : "Only Me

@@ -12,6 +12,7 @@
 
 const express = require('express');
 const { getSetting, setSetting } = require('./settings');
+const { reglageEntier } = require('../pipeline/reglageNombre');
 const { importTrackAsStage, parseFit } = require('../pipeline/importTrack');
 const { fetchWithTimeout, readJsonLenient, readBodyOrError, readBinaryOrError } = require('../pipeline/http');
 const { issueState, consumeState } = require('./oauthState');
@@ -25,7 +26,7 @@ const API_BASE = process.env.SUUNTO_API_BASE || 'https://cloudapi.suunto.com';
 // requête sans réponse indéfiniment (trouvaille de sprint dédié).
 // Surchageable comme OAUTH_BASE/API_BASE ci-dessus, pour un test qui vérifie
 // l'abandon réel sans attendre 15 s.
-const SUUNTO_TIMEOUT_MS = parseInt(process.env.SUUNTO_TIMEOUT_MS || '15000', 10);
+const SUUNTO_TIMEOUT_MS = reglageEntier('SUUNTO_TIMEOUT_MS', 15000);
 
 function config() {
   return {

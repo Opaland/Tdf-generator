@@ -4,7 +4,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { altitudeValide, auditer, auditerAltitudes, pointsAvecAltitude, altitudeImprimee } = require('../scripts/audit-curation');
+const { altitudeValide, ecartSansAllerRetour, auditer, auditerAltitudes, pointsAvecAltitude, altitudeImprimee } = require('../scripts/audit-curation');
 
 const M = 111195; // mètres par degré de latitude
 const nord = (km) => ({ lat: 45 + (km * 1000) / M, lon: 5 });
@@ -272,4 +272,16 @@ test('auditer : « circuit » seul ne dit pas pourquoi un point n’est pas plac
   assert.strictEqual(sans('2e passage sur le circuit final'), true);
   assert.strictEqual(sans('dans le circuit final, hors mesure'), false);
   assert.strictEqual(sans('entrée du circuit (circuit_km, règle 19)'), false);
+});
+
+test('écart « sans lui » : toutes les écritures, et le plus grand quand la note en chiffre plusieurs (#1084)', () => {
+  const pct = (note) => ecartSansAllerRetour(note)?.pct ?? null;
+  assert.strictEqual(pct('Règle 24 : sans lui, vers −1,8 %.'), 1.8);
+  assert.strictEqual(pct('Sans lui, l’étape passe vers –6,2 %.'), 6.2);
+  assert.strictEqual(pct('Sans lui, l’étape passe vers environ +3 %.'), 3);
+  assert.strictEqual(pct('Sans lui (2 × 1,4 km retirés, calcul du contrôle.) l’étape serait vers −5,6 %.'), 5.6);
+  assert.strictEqual(pct('À A, sans lui, vers −1,0 %. À B, sans lui, vers −7,5 %.'), 7.5);
+  // « vers <lieu> » n'est pas un chiffre ; le chiffre d'un autre passage non plus.
+  assert.strictEqual(pct('Sans lui le routeur coupe vers Nice.'), null);
+  assert.strictEqual(pct(null), null);
 });

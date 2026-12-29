@@ -6,10 +6,12 @@
 // rarement, et le but premier du cache est d'épargner les quotas des APIs
 // gratuites) mais non infinie, pour qu'une correction en amont (Wikipédia mis
 // à jour, algorithme de sélection de résultat amélioré) finisse par se
-// propager sans purge manuelle. Réglable via ETAPEFORGE_CACHE_TTL_DAYS.
+// propager sans purge manuelle. Réglable via ETAPEFORGE_CACHE_TTL_DAYS
+// (0 : jamais).
 
 const crypto = require('crypto');
 const { getDb } = require('../backend/db');
+const { reglageEntier } = require('./reglageNombre');
 
 const TABLES = {
   geocode: 'geocode_cache',
@@ -17,7 +19,7 @@ const TABLES = {
   api: 'api_cache',
 };
 
-const CACHE_TTL_MS = parseInt(process.env.ETAPEFORGE_CACHE_TTL_DAYS || '180', 10) * 24 * 60 * 60 * 1000;
+const CACHE_TTL_MS = reglageEntier('ETAPEFORGE_CACHE_TTL_DAYS', 180, { min: 0 }) * 24 * 60 * 60 * 1000;
 
 function cacheKey(provider, request) {
   const normalized = JSON.stringify({ provider, request });
