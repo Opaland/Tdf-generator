@@ -235,6 +235,7 @@ function enableSiteLink() {
 async function loadEdition(id) {
   TOURDATA = await EF.api(`/api/editions/${id}/mapdata`);
   document.title = `ÉtapeForge — Carte globale, ${TOURDATA.edition.name}`;
+  document.getElementById('anim-msg').textContent = '';
   enableAnimButton();
   drawTour(TOURDATA);
   buildStatRows(TOURDATA);
@@ -261,14 +262,17 @@ async function animate() {
   if (!TOURDATA || animating) return;
   const btn = document.getElementById('btn-anim');
   const sel = document.getElementById('sel-edition');
+  // Une étape sans tracé n'a rien à montrer : pas d'attente pour elle (#1130).
+  const tracees = TOURDATA.stages.flatMap((st, i) => (st.track && st.track.coords.length ? [i] : []));
+  document.getElementById('anim-msg').textContent = tracees.length ? '' : 'Aucune étape de ce tour n’a de tracé : rien à animer.';
+  if (!tracees.length) return;
   animating = true;
   btn.disabled = true;
   sel.disabled = true; // empêche un changement d'édition de réassigner TOURDATA en cours de boucle
   try {
-    const n = TOURDATA.stages.length;
     const all = TOURDATA.stages.flatMap((st) => (st.track ? st.track.coords.map((c) => [c[1], c[0]]) : []));
     if (all.length) map.fitBounds(all, { padding: [30, 30] });
-    for (let i = 0; i < n; i++) {
+    for (const i of tracees) {
       drawTour(TOURDATA, i);
       await new Promise((r) => setTimeout(r, 900));
     }
@@ -321,6 +325,9 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     if (sel.value) u.searchParams.set('edition', sel.value);
     else u.searchParams.delete('edition');
     history.replaceState(null, '', u);
+    const msg = document.getElementById('lien-inconnu');
+    msg.textContent = `Lien vers un tour introuvable${sel.value ? ' : un autre tour est montré' : ''}.`;
+    msg.hidden = false;
   }
   if (sel.value) loadEdition(sel.value);
 });

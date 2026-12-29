@@ -313,7 +313,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     history.replaceState(null, '', u);
   };
   // Un identifiant inconnu (ou deux fois le même) ne reste pas dans l'adresse.
-  if ((qsA != null && qsA !== String(choix.a)) || (qsB != null && qsB !== String(choix.b))) suivreAdresse();
+  if ((qsA != null && qsA !== String(choix.a)) || (qsB != null && qsB !== String(choix.b))) {
+    suivreAdresse();
+    const msg = document.getElementById('lien-inconnu');
+    // Deux fois la même étape n'est pas un identifiant inconnu : rien à dire.
+    if ([qsA, qsB].some((q) => q != null && !existe(q))) {
+      msg.textContent = 'Lien vers une étape introuvable (ou sans tracé) : elle est remplacée ou retirée de la comparaison.';
+      msg.hidden = false;
+    }
+  }
   for (const cote of ['a', 'b']) {
     document.getElementById(`q-${cote}`).addEventListener('input', () => { if (remplir(cote)) { suivreAdresse(); update(); } });
     document.getElementById(`sel-${cote}`).addEventListener('change', (e) => { choix[cote] = e.target.value; suivreAdresse(); });

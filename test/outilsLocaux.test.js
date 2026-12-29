@@ -247,6 +247,42 @@ test('#1108 : le champ fichier est atteignable au clavier, son focus se voit sur
   assert.match(lire('style.css'), /input\.sr-only:focus-visible \+ label \{\s*outline: 2px/);
 });
 
+test('#1130 : un identifiant inconnu dans le lien est signalé', async () => {
+  reponses['GET /api/editions'] = [{ id: 3, name: 'T1903' }];
+  reponses['GET /api/editions/3/mapdata'] = { edition: {}, stages: [] };
+  reponses['GET /api/stages'] = [1, 2, 3].map((n) => etape(n));
+  const message = () => (el('lien-inconnu').hidden === false ? el('lien-inconnu').textContent : '');
+  await ouvrir('tourmap.js', 'http://localhost/tour.html?edition=999');
+  assert.match(message(), /tour introuvable/);
+  await ouvrir('compare.js', 'http://localhost/compare.html?a=999&b=2');
+  assert.match(message(), /étape introuvable/);
+  for (const [page, url] of [['tourmap.js', 'tour.html?edition=3'], ['compare.js', 'compare.html?a=1&b=2']]) {
+    await ouvrir(page, `http://localhost/${url}`);
+    assert.strictEqual(message(), '', url);
+  }
+});
+
+test('#1130 : animation — aucune attente sans tracé, un message si aucune étape n\'en a', async () => {
+  const trace = (n) => ({ stage: etape(n), track: { coords: [[6, 45], [6.1, 45.1]] } });
+  const sans = (n) => ({ stage: etape(n), track: null });
+  const vraie = global.setTimeout;
+  const attentes = [];
+  const animer = async (stages) => {
+    reponses['GET /api/editions'] = [{ id: 3, name: 'T1903' }];
+    reponses['GET /api/editions/3/mapdata'] = { edition: {}, stages };
+    await ouvrir('tourmap.js', 'http://localhost/tour.html');
+    await new Promise((ok) => setImmediate(ok));
+    attentes.length = 0;
+    global.setTimeout = (f, ms) => { if (ms === 900) { attentes.push(ms); return vraie(f, 0); } return vraie(f, ms); };
+    try { await el('btn-anim').emettre('click'); for (let i = 0; i < 20; i++) await new Promise((ok) => vraie(ok, 1)); } finally { global.setTimeout = vraie; }
+    return el('anim-msg').textContent;
+  };
+  assert.match(await animer([sans(1), sans(2)]), /Aucune étape/);
+  assert.strictEqual(attentes.length, 0);
+  assert.strictEqual(await animer([sans(1), trace(2), sans(3), trace(4)]), '');
+  assert.strictEqual(attentes.length, 2);
+});
+
 test('#1128 : carte d’un tour de traces — ni colonne ni total « reconstitués »', async () => {
   for (const [router, colonne, total] of [['trace', 'Km', /distance totale/], ['brouter', 'Km reconst.', /distance reconstituée/]]) {
     reponses['GET /api/editions'] = [{ id: 3, name: 'T', is_custom: 1 }];
