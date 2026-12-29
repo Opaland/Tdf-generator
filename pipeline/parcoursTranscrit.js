@@ -50,12 +50,24 @@ function complet({ trace, etape }) {
  * points ajoutés ou changés dans l'éditeur priment sur la transcription. */
 const sansPassage = (waypoints) => waypoints.length === 2 && !waypoints.some((w) => w.source === 'éditeur');
 
+/** Au-delà de cet écart, le tracé s'arrête « avant » le circuit (#1017). */
+const AVANT_CIRCUIT_KM = 2;
+
 /** Circuit final que le tracé ne parcourt pas : { depuisKm, km } en km
- * imprimés, ou null. */
+ * imprimés, ou null. Le tracé s'arrête au dernier lieu relié : quand il est
+ * loin de l'entrée du circuit (lieux non placés), `arret` le dit et les km
+ * manquants partent de lui (#1166). */
 function circuitNonTrace({ trace, etape }) {
   if (trace.circuit !== true) return null;
   const fin = etape.towns[etape.towns.length - 1].km;
-  return fin > etape.circuit_km ? { depuisKm: etape.circuit_km, km: Math.round((fin - etape.circuit_km) * 10) / 10 } : null;
+  if (!(fin > etape.circuit_km)) return null;
+  const der = etape.towns[trace.lieux[trace.lieux.length - 1]];
+  const loin = etape.circuit_km - der.km >= AVANT_CIRCUIT_KM;
+  return {
+    depuisKm: etape.circuit_km,
+    km: Math.round((fin - (loin ? der.km : etape.circuit_km)) * 10) / 10,
+    ...(loin ? { arret: { lieu: der.label, km: der.km } } : {}),
+  };
 }
 
 /**

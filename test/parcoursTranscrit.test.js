@@ -86,6 +86,12 @@ test('routage ordinaire : étape curée, modifiée, à soi, sans tracé, ou trac
   const { items } = require('../pipeline/checks').runChecks({ stage: { official_distance_km: 30 }, ...r, climbs: [], samples: [], transcrit: true });
   assert.match(items.find((i) => i.id === 'circuit').detail, /km 26 du profil\) : il manque 4 km/);
   assert.ok(!items.some((i) => i.id.startsWith('via-gap')), 'pas d’avis « points espacés »');
+  // Entrée du circuit non placée, loin du dernier lieu relié (#1166).
+  const coupe = { ...etape(), circuit_km: 29 };
+  const loin = suivre(creer(), lireDe(coupe, tracer(coupe)));
+  assert.deepStrictEqual(loin.circuitNonTrace, { depuisKm: 29, km: 5, arret: { lieu: 'Côte du Bout', km: 25 } });
+  const avis = require('../pipeline/checks').runChecks({ stage: { official_distance_km: 30 }, ...loin, climbs: [], samples: [], transcrit: true }).items;
+  assert.match(avis.find((i) => i.id === 'circuit').detail, /s'arrête à Côte du Bout \(km 25 du profil\), avant l'entrée du circuit final \(km 29\) : il manque 5 km/);
 });
 
 test('reprise : une étape routée de bout en bout y passe, une étape déjà retracée non', () => {
