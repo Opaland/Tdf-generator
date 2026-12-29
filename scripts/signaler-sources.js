@@ -1,6 +1,6 @@
 'use strict';
 // Workflow « sources publiques » (story 41.3d) : quand une sonde planifiée
-// (demo-online.yml, demo-2027.yml) échoue, ouvre une issue ; quand elle repasse
+// (demo-online.yml, sonde-etranger.yml) échoue, ouvre une issue ; quand elle repasse
 // au vert, la ferme. Une seule issue ouverte par sonde : un échec qui dure
 // n'ajoute rien, l'issue renvoie à l'historique des lancements.
 //

@@ -56,6 +56,16 @@ licence, distincte du code qui les traite.
   [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) — attribution
   et partage dans les mêmes conditions.
 
+## Parcours annoncés (pages d'ASO)
+
+- **`pipeline/data/parcours_annonces.json`** : villes, dates, distances et
+  types d'étape des éditions annoncées et pas encore courues, relevés sur les
+  pages officielles letour.fr et letourfemmes.fr (chaque étape cite la
+  sienne), recoupés avec Wikipédia. Des faits, sans texte ni image d'ASO.
+  Trois positions d'arrivée viennent d'OpenStreetMap (ODbL) et de l'IGN
+  (citées dans le fichier).
+  *Hypothèse de travail : les conditions d'ASO n'ont pas été lues.*
+
 ## Données sous CC0 (Wikidata)
 
 - **`pipeline/data/edition_links.json`** : pour chaque édition, son

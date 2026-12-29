@@ -9,6 +9,7 @@ const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { wrap, httpError } = require('../apiHelpers');
 const { geocode, communeCandidates, normName } = require('../../pipeline/geocode');
 const { searchNear, stageLabels } = require('../../pipeline/placeSearch');
+const { sqlCourue } = require('../../pipeline/parcoursAnnonces');
 
 const MAX_Q = 100;
 
@@ -31,12 +32,13 @@ function stageLabelsById(db) {
 
 function readDbStages(db) {
   const labelOf = stageLabelsById(db);
-  // Éditions historiques seulement : ni tour personnalisé, ni trace personnelle.
+  // Éditions historiques seulement : ni tour personnalisé, ni trace
+  // personnelle, ni parcours seulement annoncé — le Tour n'y est pas passé.
   const tracked = db.prepare(
     `SELECT s.id, s.stage_order, s.name, s.source AS etape_source, s.date, s.official_distance_km, s.generated_distance_km,
             e.year, e.category, t.geojson
      FROM stages s JOIN editions e ON e.id = s.edition_id JOIN tracks t ON t.stage_id = s.id
-     WHERE e.year IS NOT NULL AND e.is_custom = 0 AND s.state = 'done' AND t.router != 'trace'`
+     WHERE e.year IS NOT NULL AND e.is_custom = 0 AND s.state = 'done' AND t.router != 'trace' AND ${sqlCourue('e')}`
   ).all().map((r) => {
     aliasSurs(nombresSurs(db, 'stages', r), ['year']);
     let coords = [];
@@ -48,7 +50,7 @@ function readDbStages(db) {
   const wps = db.prepare(
     `SELECT s.id, s.stage_order, s.name, s.source AS etape_source, s.date, e.year, e.category, w.label, w.lat, w.lon
      FROM stages s JOIN editions e ON e.id = s.edition_id JOIN waypoints w ON w.stage_id = s.id
-     WHERE e.year IS NOT NULL AND e.is_custom = 0 AND w.lat IS NOT NULL AND w.lon IS NOT NULL
+     WHERE e.year IS NOT NULL AND e.is_custom = 0 AND w.lat IS NOT NULL AND w.lon IS NOT NULL AND ${sqlCourue('e')}
      ORDER BY s.id, w.idx`
   ).all().map((r) => aliasSurs(nombresSurs(db, 'stages', r), ['year', 'lat', 'lon']));
   const byStage = new Map();

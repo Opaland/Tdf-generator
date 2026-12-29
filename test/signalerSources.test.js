@@ -59,7 +59,7 @@ test('lancement annulé ou sauté : aucune conclusion', () => {
 });
 
 test('les deux sondes planifiées signalent, avec le droit d\'écrire dans ce seul job', () => {
-  for (const [fichier, sonde] of [['demo-online.yml', 'demo-online'], ['demo-2027.yml', 'demo-2027']]) {
+  for (const [fichier, sonde] of [['demo-online.yml', 'demo-online'], ['sonde-etranger.yml', 'sonde-etranger']]) {
     const yml = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', fichier), 'utf8');
     assert.match(yml, /^permissions:\n {2}contents: read\n/m);
     assert.strictEqual(yml.match(/issues: write/g).length, 1);

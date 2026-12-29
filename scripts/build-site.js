@@ -31,6 +31,7 @@ const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
 const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx, couperCarte } = require('../backend/exports');
+const { sqlCourue } = require('../pipeline/parcoursAnnonces');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 const { corrigerTunnels } = require('../pipeline/correctionsProfil');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
@@ -329,7 +330,7 @@ function main() {
               e.name AS edition_name, e.year AS edition_year, e.id AS edition_id, s.source AS etape_source
        FROM climbs c JOIN stages s ON s.id = c.stage_id
        LEFT JOIN editions e ON e.id = s.edition_id
-       WHERE s.state = 'done' ORDER BY c.summit_ele_m DESC`
+       WHERE s.state = 'done' AND ${sqlCourue('e')} ORDER BY c.summit_ele_m DESC`
     )
     .all()
     // Seulement les côtes que l'export de leur étape garde.

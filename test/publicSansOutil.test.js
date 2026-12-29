@@ -27,7 +27,7 @@ test('mode statique : classe ef-static posée, blocs d’outil masqués', () => 
     const ouvre = avant.lastIndexOf('outil-local');
     assert.ok(ouvre > 0 && ouvre > avant.lastIndexOf('</section>') && ouvre > avant.lastIndexOf('<h2'), `${id} dans un bloc .outil-local`);
   }
-  assert.doesNotMatch(html.replace(/<[^>]*class="[^"]*outil-local[^"]*"[\s\S]*?<\/(div|p|section)>/g, ''), /demo:2027/);
+  assert.doesNotMatch(html.replace(/<[^>]*class="[^"]*outil-local[^"]*"[\s\S]*?<\/(div|p|section)>/g, ''), /demo:|sonde:/);
 });
 
 test('badge d’état : « reconstituée » sur le site public, « générée » dans l’éditeur', () => {

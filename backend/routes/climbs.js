@@ -8,6 +8,7 @@ const { getDb } = require('../db');
 const { ligneAffichee } = require('../../pipeline/affichage');
 const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { ID_URL_RE } = require('../apiHelpers');
+const { sqlCourue } = require('../../pipeline/parcoursAnnonces');
 
 module.exports = function register(app) {
   // ---------------------------------------------------------------- catalogue des cols
@@ -22,6 +23,7 @@ module.exports = function register(app) {
          JOIN stages s ON s.id = c.stage_id
          LEFT JOIN editions e ON e.id = s.edition_id
          WHERE s.state = 'done'  -- une étape modifiée (draft) garde ses anciennes côtes jusqu'à regénération
+           AND ${sqlCourue('e')}  -- un parcours seulement annoncé n'a pas de côtes courues (#1120)
          ORDER BY c.summit_ele_m DESC`
       )
       .all()

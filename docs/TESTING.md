@@ -21,7 +21,7 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
 | E2E WebKit | `npm run demo && node scripts/e2e-webkit.js` (18 pages publiques du site construit, iPhone de 375 px : contenu rendu, aucune erreur, aucun débordement, mode d'emploi d'installation à l'accueil). Sans WebKit installé, hors CI, le script le dit et ne vérifie rien | CI à chaque PR et push sur main (job `e2e`) | **oui** | non (requêtes externes coupées) |
 | Vérification visuelle | Playwright, captures 1440px + 375px avant/après | `/porte`, seulement si le frontend change | oui pour la PR concernée (manuel) | non |
 | Démo réseau réel | `npm run demo:online` | CI planifiée, tous les jours 5h UTC (`demo-online.yml`) | non (alerte) | **oui** |
-| Démo spéculative 2027 | `npm run demo:2027` | CI planifiée, le 3 de chaque mois (`demo-2027.yml`) | non | **oui** |
+| Sonde des services étrangers | `npm run sonde:etranger` | CI planifiée, le 3 de chaque mois (`sonde-etranger.yml`) | non | **oui** |
 | Parité réel / simulateur | `npm run parity` | à la main, quand on touche au simulateur | non | **oui** |
 | Benchmark pipeline | `npm run benchmark` | à la main, avant/après un changement de performance | non | selon config |
 | Monkey testing | `npm run monkey` (graines rejouables, `MONKEY_SEEDS=…`) | à la main, pour rejouer une trouvaille | non (exploratoire) | non |

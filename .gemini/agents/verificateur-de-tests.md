@@ -61,7 +61,7 @@ vérification étaient interceptées par erreur.
 réseau.** Un test qui passe en mode simulateur ne dit rien sur le
 comportement réel des appels à data.geopf.fr/OSRM/opentopodata/Wikipédia —
 vérifier si l'assertion porte sur le pipeline (couverte par le simulateur)
-ou sur un appel réseau réel (voir `scripts/demo-2027.js --online`,
+ou sur un appel réseau réel (voir `scripts/sonde-etranger.js --online`,
 non couvert par `npm test`).
 
 # Ce que tu rends

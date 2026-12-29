@@ -550,14 +550,23 @@ déploiement du site sur un aléa réseau. Un job GitHub Actions nocturne sépar
 qu'une vraie régression d'intégration API fasse effectivement échouer un
 build.
 
-## Démo spéculative (`npm run demo:2027`)
+## Tour 2027 : parcours annoncé
 
-`scripts/demo-2027.js` génère deux étapes d'un **parcours 2027 imaginé**, à
-titre d'exercice algorithmique, **sans lien avec le vrai Tour 2027**, dont le
-parcours a été présenté le 22/10/2026
-([parcours officiel](https://www.letour.fr/fr/parcours-general)). Édition
-créée à part (`is_custom`), jamais mélangée aux données sourcées de
-`historic_routes.json` :
+Le parcours 2027 a été présenté le 22/10/2026
+([hommes](https://www.letour.fr/fr/parcours-general),
+[femmes](https://www.letourfemmes.fr/fr/parcours-general)). Il s'importe depuis
+les Archives (année 2027, hommes ou femmes), sans réseau : villes, dates,
+distances et types de `pipeline/data/parcours_annonces.json`, chaque étape
+avec sa page officielle. La course est à venir : aucun vainqueur, et cette
+édition n'entre ni dans les chiffres historiques, ni dans « Chez moi », ni dans
+le catalogue des côtes. Seuls les départs et les arrivées sont connus : un
+tracé généré entre les deux n'est pas le parcours du Tour (l'écart de distance
+s'affiche).
+
+## Sonde des services étrangers (`npm run sonde:etranger`)
+
+`scripts/sonde-etranger.js` génère deux étapes d'un **parcours imaginé, sans
+lien avec le vrai Tour 2027**, dans une édition à part (`is_custom`) :
 
 1. Édimbourg → Carlisle : géocodage hors France (repli Nominatim automatique,
    aucune couverture IGN sur ce tronçon).
@@ -567,10 +576,10 @@ créée à part (`is_custom`), jamais mélangée aux données sourcées de
    garde-fou « col difficilement routable → interpolation pied-sommet
    marquée approximée ».
 
-Nécessite `--online` (aucune couverture Royaume-Uni/Italie dans le
+Nécessite un accès réseau (aucune couverture Royaume-Uni/Italie dans le
 simulateur hors-ligne) ; n'est pas un test de non-régression — `npm test` et
 `npm run demo` restent les garde-fous requis avant tout commit. Un job GitHub
-Actions mensuel (`.github/workflows/demo-2027.yml`) la surveille en continu.
+Actions mensuel (`.github/workflows/sonde-etranger.yml`) la surveille.
 
 ## Monkey testing (`npm run monkey`)
 

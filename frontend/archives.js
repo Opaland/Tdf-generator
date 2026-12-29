@@ -280,7 +280,11 @@ async function runLoadEditions() {
     det.dataset.ed = e.id;
     det.open = openStates[e.id] !== undefined ? openStates[e.id] : String(e.year) === '1903';
     const full = fulls[i].value;
-    const sourceBadge = fullySourced
+    // Édition pas encore courue (#1120) : « sourcée » ou « partielle » parle
+    // de points transcrits, qui n'existent pas encore.
+    const sourceBadge = e.source && e.source.annonce
+      ? '<span class="badge partial-badge">parcours annoncé, course à venir</span>'
+      : fullySourced
       ? '<span class="badge sourced-badge">au moins un point sourcé par étape</span>'
       : `<span class="badge partial-badge">reconstruction partielle (${e.curated_stage_count || 0}/${e.stage_count} étapes sourcées)</span>`;
     const loin = Number(e.far_stage_count) || 0;
