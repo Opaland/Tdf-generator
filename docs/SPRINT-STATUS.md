@@ -5592,6 +5592,15 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   corrigé ; (5) la mention « non remesurée » de 2002/20
   (`historic_routes.json`) reprend la mesure du 28/12 ; `npm test`, lint et
   démo verts.
+  Fait le 29/12/2026 (audit à venir avant de cocher) : `horsSansNote` 2 → 0 ;
+  `okAllerRetour` 17 → 0 (deux disparus au contrôle : 1956/16, Sault à la
+  mairie de 1974/12, et 1987/8, sans point déplacé ; quinze restent, chiffrés
+  dans la note d'étape) ; `voiture` 18 → 17 (seul 2026/9 repasse à vélo ; les
+  autres replis reviennent : « target island » au puy de Dôme, et les tronçons
+  de 1959/13, 1967/14, 1979/21 et 2022/2) ; 1994/7, arrivée au point du
+  Futuroscope de `stage_towns.json` (−1,0 % sur 96 % de l'étape, contre +3,4 %
+  sur 84 %). La note de 2000/16 annonçait −5,0 % sans l'aller-retour : le calcul
+  donne −7,0 %. Reste : les 25 étapes `allerRetour` hors tolérance, hors lot.
 
 ## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
 
@@ -7366,6 +7375,7 @@ des dates futures ; textes.
   Chasseneuil-du-Poitou, à environ 2,3 km de la position vérifiée de
   `stage_towns.json` (géocodage + Nominatim) ; à reprendre en curation, avec
   retraçage et mesure de l'étape.
+  1994/7 repris le 29/12/2026 (story 43.13) ; 1991/13 reste inchangé à dessein.
 - [x] 23g.4 (XS) `npm audit` sans vulnérabilité ; `npm test` et lint verts.
   Fait : `overrides` de `qs` (sous `typed-rest-client`) et de `minimatch` (sous
   Stryker, qui fige `~10.2`), `minimatch` d'eslint remonté dans le verrou : 0
