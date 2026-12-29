@@ -344,7 +344,9 @@ function stageToGpx(full, opts = {}) {
   const lignes = [];
   if (ed.name) lignes.push(`Édition : ${propre(ed.name, 120)}${ed.year ? ` (${propre(ed.year, 10)})` : ''}.`);
   if (trace) lignes.push('Trace enregistrée (GPS), pas un tracé reconstitué.');
-  else lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque)${gen > 0 ? ` : ${fr(gen)} km` : ''}${delta != null ? `, écart à la distance officielle (${fr(off)} km) : ${EF.formatDelta(delta)}` : ''}.`);
+  else if (EF.mentionAnnonce(full)) {
+    lignes.push(`${EF.mentionAnnonce(full)}${gen > 0 ? ` Tracé calculé sur le réseau routier actuel : ${fr(gen)} km` : ''}${gen > 0 && delta != null ? `, écart à la distance annoncée (${fr(off)} km) : ${EF.formatDelta(delta)}` : ''}${gen > 0 ? '.' : ''}`);
+  } else lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque)${gen > 0 ? ` : ${fr(gen)} km` : ''}${delta != null ? `, écart à la distance officielle (${fr(off)} km) : ${EF.formatDelta(delta)}` : ''}.`);
   if (compte(gardes) !== compte(tous)) {
     const l0 = longueur(tous);
     const l1 = longueur(gardes);
@@ -490,7 +492,7 @@ function stageToTcx(full) {
         <Intensity>Active</Intensity>
       </Lap>
 ${tracks}
-      <Notes>${esc(stage.name)} — Généré par ÉtapeForge. Horaires synthétiques (vitesse moyenne conventionnelle 25 km/h), pas une sortie réellement enregistrée.</Notes>
+      <Notes>${esc(stage.name)} — ${EF.mentionAnnonce(full) ? `${esc(EF.mentionAnnonce(full))} ` : ''}Généré par ÉtapeForge. Horaires synthétiques (vitesse moyenne conventionnelle 25 km/h), pas une sortie réellement enregistrée.</Notes>
 ${coursePoints}
     </Course>
   </Courses>
@@ -563,7 +565,7 @@ function stageToKml(full) {
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>${esc(stage.name)}</name>
-    <description>Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</description>
+    <description>${EF.mentionAnnonce(full) ? `${esc(EF.mentionAnnonce(full))} ` : ''}Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</description>
     <Style id="etapeforge-track">
       <LineStyle><color>ff20d3ff</color><width>4</width></LineStyle>
     </Style>
@@ -823,7 +825,7 @@ ${communes.communes.map((c) => `<tr><td>${frDec(Number(c.km).toFixed(1))}</td><t
 <button class="no-print" type="button">Imprimer / enregistrer en PDF</button>
 <h1>${esc(stage.name)}</h1>
 <p class="meta">${editionLine}${stage.date ? `${esc(frDay(stage.date))} · ` : ''}${dist}${stage.total_ascent_m != null ? ` · D+ ${esc(stage.total_ascent_m)} m` : ''}</p>
-
+${EF.mentionAnnonce(full) ? `<p><b>${esc(EF.mentionAnnonce(full))}</b></p>\n` : ''}
 <h2>Villes et points de passage</h2>
 <table>
 <thead><tr><th>Km</th><th>Temps écoulé (indicatif)</th><th>Type</th><th>Lieu</th><th>Altitude</th></tr></thead>
