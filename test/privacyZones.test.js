@@ -145,6 +145,35 @@ test('trace masquée : communes traversées et pénibilité retirées, site stat
   assert.ok(pts.every((p) => !inZone(p, [HOME])), 'point du GPX publié dans la zone de confidentialité');
 });
 
+test('trace masquée, zone au milieu : la carte de la fiche publiée ne relie pas ses deux côtés', async () => {
+  const MILIEU = { lat: 45.05, lon: 6.0, radiusM: 500 };
+  assert.strictEqual((await json('/api/profile', 'PUT', { privacyZones: [MILIEU] })).status, 200);
+  const dist = path.join(process.env.ETAPEFORGE_DATA_DIR, 'dist-milieu');
+  try {
+    await require('util').promisify(require('child_process').execFile)(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-site.js')], {
+      env: { ...process.env, ETAPEFORGE_DIST_DIR: dist }, maxBuffer: 16 * 1024 * 1024,
+    });
+  } finally {
+    await json('/api/profile', 'PUT', { privacyZones: [HOME] });
+  }
+  const EF = require('../frontend/common.js');
+  const fiche = EF.deplierFiche(JSON.parse(fs.readFileSync(path.join(dist, 'data', `stage-${traceId}.json`), 'utf8')));
+  global.EF = Object.assign(Object.create(EF), { qs: () => null });
+  const { carteTrace } = require('../frontend/stage.js');
+  const coords = fiche.track.geojson.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+  const { lignes, relie } = carteTrace(fiche.track, coords);
+  assert.strictEqual(lignes.length, 2, 'liseré coupé en deux');
+  for (const l of lignes) assert.ok(l.every(([lat]) => lat < 45.05) || l.every(([lat]) => lat > 45.05), 'un trait traverse la zone');
+  // Segments colorés : entre deux échantillons, même décimés.
+  for (const pas of [1, 7]) {
+    const s = fiche.samples.filter((_, i) => i % pas === 0);
+    const traverse = s.slice(1).map((b, i) => [s[i], b]).filter(([a, b]) => a.lat < 45.05 && b.lat > 45.05);
+    assert.strictEqual(traverse.length, 1);
+    assert.strictEqual(relie(...traverse[0]), false);
+    assert.strictEqual(s.slice(1).filter((b, i) => !relie(s[i], b)).length, 1, 'seule la paire qui traverse est coupée');
+  }
+});
+
 test('réglage illisible en base : la carte des traces est vide, les exports ne publient aucun point', async () => {
   const { setSetting } = require('../backend/settings');
   setSetting('privacy_zones', '{cassé');

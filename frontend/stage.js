@@ -477,16 +477,31 @@ function setupProfileMapHover(payload, map) {
   svg.addEventListener('pointercancel', leave);
 }
 
+/** Ce que la carte peut relier. Trace masquée sur le site publié : `lignes`
+ * ([lon, lat], une par portion continue) et `trous` ([a, b] en mètres le long
+ * du tracé) viennent de la construction ; aucun trait ne traverse la zone de
+ * confidentialité. Sinon, une seule ligne : `coords`. */
+function carteTrace(track, coords) {
+  const trous = track.trous || [];
+  return {
+    lignes: Array.isArray(track.lignes) ? track.lignes.map((l) => l.map(([lon, lat]) => [lat, lon])) : [coords],
+    // Recouvrement de plus d'un mètre : les distances publiées sont arrondies.
+    relie: (a, b) => !trous.some(([x, y]) => x < b.dist_m - 1 && y > a.dist_m + 1),
+  };
+}
+
 /** Tracé reconstitué sur la carte : pente, segments approximés, bornes, sommets. */
 function drawTrack(map, track, coords, payload) {
   // Tracé coloré par pente locale (lisible d'un coup d'œil, façon VeloViewer) :
   // halo sombre + segments entre échantillons successifs, teintés par gradient.
   // Liseré sombre sous les segments colorés (issue #704).
-  L.polyline(coords, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
+  const { lignes, relie } = carteTrace(track, coords);
+  L.polyline(lignes, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
   const segs = decimate(FULL.samples, 700);
   for (let i = 1; i < segs.length; i++) {
     const a = segs[i - 1];
     const b = segs[i];
+    if (!relie(a, b)) continue;
     const dd = b.dist_m - a.dist_m;
     const g = dd > 0 ? ((b.ele_smooth_m - a.ele_smooth_m) / dd) * 100 : 0;
     const color = g < 1 ? '#3fa34d' : EFProfile.gradStyle(g).color;
@@ -1370,7 +1385,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, carteTrace, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.
