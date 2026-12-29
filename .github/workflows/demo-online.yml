@@ -30,6 +30,8 @@ permissions:
 jobs:
   demo-online:
     runs-on: ubuntu-latest
+    # Au-dessus du délai de l'étape de démo, qui doit expirer la première.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -48,6 +50,7 @@ jobs:
     needs: demo-online
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       issues: write
