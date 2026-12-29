@@ -48,7 +48,10 @@ const EFRecherche = {
     }
     for (const [id, nom, type, passages, noms, etapes, arrivees] of index.cols || []) {
       const fin = arrivees ? pl(arrivees, "arrivée d'étape", "arrivées d'étape") : '';
-      const compte = arrivees === passages ? fin : `${pl(passages, 'passage', 'passages')}${fin ? ` dont ${fin}` : ''}`;
+      // Comme la fiche du col (#1160) : « passages » sans les arrivées,
+      // comptées à part ; `passages` de l'index réunit les deux (tri).
+      const autres = passages - (arrivees || 0);
+      const compte = [autres || !fin ? pl(autres, 'passage', 'passages') : '', fin].filter(Boolean).join(' et ');
       out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${compte}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages, etapes: etapes ? String(etapes).split(' ') : [] });
     }
     for (const [id, nom, victoires, tours, noms] of index.coureurs || []) {
