@@ -7509,7 +7509,7 @@ constat faux est noté tel quel, sans changement.
 - [x] 53.24 (XS) Écart nul écrit d'une seule façon, « 0 % ».
 - [x] 53.25 (XS) Un seul pli d'accents (`EF.plier`) pour `col.js`, `cols.js`,
   `villes.js`, `recherche.js`, « Œ » et « æ » compris.
-- [ ] 53.26 (XS) `EFTrace.legendeTexte`, appelée seulement par des tests,
+- [x] 53.26 (XS) `EFTrace.legendeTexte`, appelée seulement par des tests,
   retirée.
 - [ ] 53.27 (XS, #1018) `data/SCHEMA.md` : l'état « douteux » dit l'exception du
   départ.
