@@ -672,7 +672,7 @@ cousin dont plusieurs idées de ce README/backlog sont directement reprises).
 |---|---|
 | [`docs/BRIEF.md`](./docs/BRIEF.md) | Quel problème, pour qui, contre qui — et **ce qu'on ne fera pas** |
 | [`docs/PRD.md`](./docs/PRD.md) | Dans quel ordre avancer, et à quoi voit-on qu'un sujet est fini |
-| [`docs/PERSONAS.md`](./docs/PERSONAS.md) | Six personnes suivies pas à pas, et l'endroit exact où elles s'arrêtent |
+| [`docs/PERSONAS.md`](./docs/PERSONAS.md) | Onze personnes suivies pas à pas, et l'endroit exact où elles s'arrêtent |
 | [`docs/DESIGN_SYSTEM.md`](./docs/DESIGN_SYSTEM.md) | Couleurs, espacement, boutons — et **pourquoi certaines duplications ne doivent pas être « corrigées »** |
 | [`AGENTS.md`](./AGENTS.md) | Les règles de travail qu'aucune machine ne vérifie — chacune vient d'un raté réel, daté ; communes à Claude Code (via [`CLAUDE.md`](./CLAUDE.md)), GitHub Copilot et Gemini CLI |
 | [`docs/DATA-BACKEND.md`](./docs/DATA-BACKEND.md) | Faut-il un backend de gestion des données de référence curées — état des lieux, pistes, pas de décision prise |
@@ -697,7 +697,7 @@ Pour qui développe ici avec Claude Code : quatre skills (`/porte` avant PR,
 `/revue-sprint` après chaque tâche, `/revue-globale` en fin de session,
 `/release` pour sortir une version) et
 trois agents de relecture (`relecteur-adverse` : technique, cherche ce qu'un diff a cassé ;
-`revue-personas` : 37 personas réparties en 5 familles (produit, domaine
+`revue-personas` : 47 personas réparties en 5 familles (produit, domaine
 cyclisme/TDF, développement, QA, utilisateurs finaux) ;
 `verificateur-de-tests` : vérifie qu'un test ajouté échoue bien sans
 son correctif), et deux personas métier sans outil d'écriture de fichier (`henri`,
