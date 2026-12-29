@@ -7541,7 +7541,8 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 - [x] 54.3 Tests, CI, dépendances, documents : #1134 à #1138, avec #1118, #1124,
   #1125, #1131 et #1132. better-sqlite3 13 refusé (réexamen avant le 30/04/2027) ;
   l'étape WebKit prend 39 s en CI (#1135).
-- [ ] 54.4 Curation : #1142 à #1149.
+- [ ] 54.4 Curation : #1142 à #1148 livrées (2.5.0). #1149 : premier lot fait
+  (1955/4, 1954/23, 1953/15, 1951/9, 1961/3), les autres lots restent.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 

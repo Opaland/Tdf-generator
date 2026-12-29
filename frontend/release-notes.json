@@ -1,5 +1,42 @@
 [
   {
+    "version": "2.5.0",
+    "date": "2026-12-29",
+    "title": "Tour 2027 et curation",
+    "resume": [
+      "Le parcours officiel du Tour 2027, hommes et femmes, s'importe : villes de départ et d'arrivée, course à venir.",
+      "Page d'édition : chaque vainqueur d'étape mène à sa fiche, et « Chez moi » cite les villes-étapes d'avant 1951.",
+      "Parcours historiques mieux placés : arrivées sur circuit, côtes et cols, notes d'écart justes."
+    ],
+    "moteur": {
+      "nouveautes": [
+        "Parcours annoncé 2027 : import sans réseau, exclu des totaux et des vainqueurs.",
+        "Express 5 et lecteur de fichiers FIT à jour.",
+        "La publication du site refuse des données plus anciennes que celles en ligne.",
+        "Tests de bout en bout : créer une étape, importer une trace, se connecter, et pages publiques sous WebKit."
+      ],
+      "bugs": [
+        "Outils d'interrogation : demi-étapes, communes, années sans Tour, réponses bornées.",
+        "Données ouvertes : les deux fichiers d'étapes et de vainqueurs se joignent.",
+        "Un délai maximal sur chaque tâche automatique."
+      ]
+    },
+    "application": {
+      "nouveautes": [
+        "Signaler une erreur depuis une commune, un col, une édition ou une étape.",
+        "Les réserves d'une étape transcrite suivent son fichier GPX."
+      ],
+      "bugs": [
+        "Impression : numéros d'étape et noms de côtes conservés.",
+        "Onglets et fichiers GPX : l'année et l'étape sont dites.",
+        "Tour personnel : étapes dans l'ordre de leur numéro puis de leur date.",
+        "Trace importée : plus dite « reconstituée ».",
+        "Recherches : une seule règle d'accents.",
+        "Lien vers un tour ou une étape introuvable signalé."
+      ]
+    }
+  },
+  {
     "version": "2.4.2",
     "date": "2026-12-29",
     "title": "Traces masquées et notes plus propres",
