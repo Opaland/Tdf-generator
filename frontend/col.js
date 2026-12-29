@@ -25,8 +25,7 @@ const EFCol = {
     });
     doc.getElementById('col-histoire-texte').replaceChildren(...paras);
     doc.getElementById('col-histoire-meta').textContent =
-      `Rédigé par Claude (${n.model}) à partir des seuls passages transcrits du col (éditions, étapes, altitudes et catégories imprimées). ` +
-      'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais passage.';
+      'Rédigé avec de l\'IA';
     box.hidden = false;
   },
 

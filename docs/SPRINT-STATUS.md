@@ -7405,3 +7405,12 @@ des dates futures ; textes.
   `backend/apiHelpers.js` sous un nom distinct d'`optionalString` ; mêmes
   refus, mêmes messages, `''` reste lu comme absent, 500 caractères au plus ;
   tests Strava et Suunto verts avant (46/46) et après.
+
+## Page d'étape allégée (demande de Cédric du 29/12/2026)
+
+- [x] 49.20 (S, #1098) Limites du tracé repliées, mention d'IA courte. CA : sous la
+  carte d'une étape (page d'édition et fiche), l'écart au km imprimé, « Ce n'est
+  pas le tracé officiel de l'époque » et les bouts non tracés restent visibles
+  (règle 12), le reste (tronçons incertains, lieux non placés) est replié sous « Limites
+  de ce tracé » ; tous les récits portent « Rédigé avec de l'IA », la méthode et ses
+  limites restant dans le glossaire (« Méthode des récits »).

@@ -99,6 +99,12 @@ test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains 
   // L'écart au km imprimé entre le premier et le dernier lieu reliés (25 km) est toujours dit.
   assert.match(l, /Tracé de 33,4 km sur les routes d'aujourd'hui ; hors premier tronçon \([^)]*\), 22,3 km pour 14 km imprimés \(\+59,[0-9] %\)/);
   assert.strictEqual(EFTrace.pourcent(-0.0204), '−2 %');
+  // Légende repliée : l'écart et « pas le tracé officiel » restent hors du repli (règle 12).
+  const { resume, limites } = EFTrace.legendeParties(t, s);
+  assert.match(resume, /\(\+59,[0-9] %\)\. Ce n'est pas le tracé officiel de l'époque\. Il s'arrête à Arrivée & B/);
+  assert.doesNotMatch(resume, /pointillé|rien ne dit que le tracé y passe/);
+  assert.match(limites, /OpenStreetMap.*2 tronçons incertains.*rien ne dit que le tracé y passe/);
+  assert.match(EFTrace.legendeParties({ ...t, circuit: true }, { ...s, circuit_km: 25 }).resume, /circuit final \(à partir du km 25\) n'est pas tracé/);
   // Tronçon pris au profil voiture de BRouter (état 8, chiffre hexadécimal) : dit, jamais en pointillé.
   const la = EFTrace.legendeTexte({ ...t, etats: '8c0' }, s);
   assert.match(la, /2 tronçons suivent la route des voitures, hors autoroute et voie express/);
@@ -286,7 +292,7 @@ test('GET /api/traces/:annee et data/trace-<année>.json : même vue, 404 sans t
 test('page d\'édition : trace.js chargé avant edition.js, repères de légende et bouton GPX présents', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'edition.html'), 'utf8');
   assert.ok(html.indexOf('src="/trace.js"') > 0 && html.indexOf('src="/trace.js"') < html.indexOf('src="/edition.js"'));
-  for (const id of ['edition-map-legende', 'stage-map-legende', 'stage-profile-titre', 'stage-profile-note', 'stage-gpx', 'stage-gpx-note']) {
+  for (const id of ['edition-map-legende', 'stage-map-legende', 'stage-map-limites', 'stage-map-limites-bloc', 'stage-profile-titre', 'stage-profile-note', 'stage-gpx', 'stage-gpx-note']) {
     assert.match(html, new RegExp(`id="${id}"`), id);
   }
   // Sans JavaScript ni tracé, la légende par défaut reste celle des lignes droites.

@@ -260,7 +260,7 @@ majuscule n'est pas détecté. Un texte qui échoue est redemandé une fois, pui
 écarté. Les récits vérifiés sont stockés
 dans `pipeline/data/stage_narratives.json` avec le modèle, les jetons, le
 coût et l'empreinte des faits, et la fiche d'étape les affiche (marqués
-« rédigé par Claude »). Un récit dont les faits ont changé n'est plus
+« Rédigé avec de l'IA »). Un récit dont les faits ont changé n'est plus
 affiché ; un récit écrit avant l'ajout du vainqueur (#688) le reste, et il
 est réécrit quand son année ou son étape est relancée.
 

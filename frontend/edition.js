@@ -72,8 +72,7 @@ const EFEdition = {
     });
     doc.getElementById('edition-recit-texte').replaceChildren(...paras);
     doc.getElementById('edition-recit-meta').textContent =
-      `Rédigé par Claude (${n.model}) à partir des faits du profil de l'étape. Contrôle automatique : chaque nombre doit être ` +
-      'un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+      'Rédigé avec de l\'IA';
     box.style.display = '';
   },
 
@@ -118,8 +117,7 @@ const EFEdition = {
     });
     const meta = doc.createElement('p');
     meta.className = 'meta-line';
-    meta.textContent = `Rédigé par Claude (${n.model}) à partir des seules différences calculées ci-dessous. Contrôle automatique : ` +
-      'chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+    meta.textContent = 'Rédigé avec de l\'IA';
     box.replaceChildren(...paras, meta);
     return box;
   },
@@ -137,8 +135,7 @@ const EFEdition = {
     });
     doc.getElementById('edition-presentation-texte').replaceChildren(...paras);
     doc.getElementById('edition-presentation-meta').textContent =
-      `Rédigé par Claude (${n.model}) à partir des seuls faits transcrits de l'édition (villes-étapes, cols imprimés, dates du programme). ` +
-      'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.';
+      'Rédigé avec de l\'IA';
     box.style.display = '';
   },
 
@@ -605,7 +602,10 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-note').textContent = s.note || '';
     document.getElementById('stage-note-bloc').hidden = !s.note;
     const t = traceDe(s);
-    document.getElementById('stage-map-legende').textContent = t ? EFTrace.legendeTexte(t, s) : EFEdition.LEGENDE_DROITES;
+    const legende = t ? EFTrace.legendeParties(t, s) : { resume: EFEdition.LEGENDE_DROITES, limites: '' };
+    document.getElementById('stage-map-legende').textContent = legende.resume;
+    document.getElementById('stage-map-limites').textContent = legende.limites;
+    document.getElementById('stage-map-limites-bloc').hidden = !legende.limites;
     document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : 'Profil des altitudes imprimées';
     const boite = document.getElementById('stage-profile');
     boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s) : EFEdition.profileSvg(s.points);
