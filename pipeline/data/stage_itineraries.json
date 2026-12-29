@@ -143789,8 +143789,11 @@
        "label": "Carrefour D. 768-N. 159 bis",
        "km": 19.5,
        "kind": "lieu-dit",
-       "note": "60 m imprimés ; km peu lisible (19,5 ou 15,5 ; colonne au km ≈ 19,5) ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "60 m imprimés ; km peu lisible (19,5 ou 15,5 ; colonne au km ≈ 19,5) ; D 768 × D 859 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; la N 159 bis porte vraisemblablement le numéro D 859 : numéro actuel déduit de la géométrie (seule route numérotée croisant la D 768 à la distance et à l’altitude du profil), non sourcé ; BRouter : Miré → carrefour 7,3 km pour 7 au profil, carrefour → Feneu 15,4 km pour 15,5 ; altitude BD TOPO 58 m pour 60 imprimés",
+       "lat": 47.700774,
+       "lon": -0.542047,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Feneu",
@@ -143865,8 +143868,11 @@
        "label": "Carrefour D. 762-D. 756",
        "km": 99.5,
        "kind": "lieu-dit",
-       "note": "101 m imprimés ; km peu lisible (99,5 ou 98,5) ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "101 m imprimés ; km peu lisible (99,5 ou 98,5) ; D 762 × D 756 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; des deux croisements de ces routes, le seul compatible avec les km du profil ; BRouter : Bourgneuf-en-Mauges → carrefour 16,4 km pour 17 au profil, carrefour → Côte de la Chapelle 5,1 km pour 6 ; altitude BD TOPO 98 m pour 101 imprimés",
+       "lat": 47.206432,
+       "lon": -0.972806,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Côte de la Chapelle",
@@ -143991,8 +143997,11 @@
        "label": "Carrefour D. 6-D. 32 (Les 4-Chemins)",
        "km": 202,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé"
+       "note": "D 6 × D 32 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Coëx → carrefour 7,4 km pour 7 au profil, carrefour → Saint-Gilles-Croix-de-Vie 6,2 km pour 7 ; altitude BD TOPO 29 m",
+       "lat": 46.691538,
+       "lon": -1.849247,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Gilles-Croix-de-Vie",
@@ -144027,13 +144036,13 @@
      ],
      "note": "Départ : Sablé-sur-Sarthe → Saint-Denis-d'Anjou 9,6 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 221.2,
+      "routed_km": 221.3,
       "profile_km": 215.5,
-      "delta_pct": 2.6,
+      "delta_pct": 2.7,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 26,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -144570,8 +144579,11 @@
        "label": "Carrefour D 2-D 104",
        "km": 28.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé"
+       "note": "D 2 × D 104 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : L'Isle-de-Noé → carrefour 10,6 km pour 10,5 au profil, carrefour → Saint-Élix-Theux 8,4 km pour 8,5 ; altitude BD TOPO 176 m",
+       "lat": 43.501708,
+       "lon": 0.462873,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Élix-Theux",
@@ -144809,13 +144821,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 193.4,
+      "routed_km": 193.5,
       "profile_km": 192.5,
       "delta_pct": 0.5,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 24,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -145091,8 +145103,11 @@
        "label": "Carrefour D 21-D 14",
        "km": 11.5,
        "kind": "lieu-dit",
-       "note": "230 m imprimés ; imprimé « CARREFOUR D. 21-D. 14 » ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "230 m imprimés ; imprimé « CARREFOUR D. 21-D. 14 » ; D 21 × D 14 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Laslades → carrefour 4,7 km pour 4,5 au profil, carrefour → Sère-Rustaing 8,5 km pour 7 ; altitude BD TOPO 233 m pour 230 imprimés",
+       "lat": 43.240981,
+       "lon": 0.220951,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Sère-Rustaing",
@@ -145128,8 +145143,11 @@
        "label": "Carrefour D 21-D 10",
        "km": 34,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR D. 21-D. 10 » ; altitude illisible (290 ou 299 ?) ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "imprimé « CARREFOUR D. 21-D. 10 » ; altitude illisible (290 ou 299 ?) ; D 21 × D 10 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Sentous → carrefour 5,5 km pour 5 au profil, carrefour → Castelnau-Magnoac 7,7 km pour 7 ; altitude BD TOPO 299 m",
+       "lat": 43.276247,
+       "lon": 0.439626,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Castelnau-Magnoac",
@@ -145172,8 +145190,8 @@
        "label": "Carrefour D 632-D 9",
        "km": 77.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé"
+       "note": "carrefour de routes : le croisement actuel D 632 × D 9 de la BD TOPO (43.433335, 0.844925) force un aller-retour de 2,2 km vers Lombez (BRouter, 29/12/2026) : non placé",
+       "confidence": "non-place"
       },
       {
        "label": "Lombez",
@@ -145287,15 +145305,21 @@
        "label": "Carrefour D 14-D 99",
        "km": 169,
        "kind": "lieu-dit",
-       "note": "limite Haute-Garonne/Tarn vers km 169 ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "limite Haute-Garonne/Tarn vers km 169 ; D 14 × D 99 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Le Born → carrefour 4 km pour 4 au profil, carrefour → Gaillac 31,6 km pour 30,5 ; altitude BD TOPO 129 m",
+       "lat": 43.915066,
+       "lon": 1.548931,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour Les Bragards (D 99-D 2)",
        "km": 179.5,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR LES BRAGARDS (D 99-D 2) » ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "imprimé « CARREFOUR LES BRAGARDS (D 99-D 2) » ; lieu-dit « Les Bragards » à Salvagnac (Nominatim, isolated_dwelling), nommé par le profil ; aucun croisement actuel D 99 × D 2 trouvé dans la BD TOPO ; BRouter : Le Born → Les Bragards 13,4 km pour 14,5 au profil, Les Bragards → Gaillac 21,1 km pour 20",
+       "lat": 43.914542,
+       "lon": 1.672667,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Gaillac",
@@ -145321,8 +145345,11 @@
        "label": "Carrefour D 4-D 84",
        "km": 217,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé"
+       "note": "D 4 × D 84 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Cadalen → carrefour 7,2 km pour 8,5 au profil, carrefour → Carlus 7,3 km pour 7,5 ; altitude BD TOPO 228 m",
+       "lat": 43.840699,
+       "lon": 2.065145,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Carlus",
@@ -145355,13 +145382,13 @@
      "note": "Circuit final d'Albi : entrée imprimée au km 229,5, arrivée au km 242 (12,5 km) ; circuit_km à l'entrée (règle 19). Départ : Tarbes → Sarrouilles 4 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25).",
      "circuit_km": 229.5,
      "route_check": {
-      "routed_km": 225.7,
+      "routed_km": 228.4,
       "profile_km": 221.5,
-      "delta_pct": 1.9,
+      "delta_pct": 3.1,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 23,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -145421,8 +145448,11 @@
        "label": "Carrefour D 602-D 56",
        "km": 41,
        "kind": "lieu-dit",
-       "note": "numéros peu lisibles ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "numéros peu lisibles ; D 902 × D 56 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; le premier numéro, peu lisible et lu « 602 », est vraisemblablement 902 : D 902 retenue par la géométrie, lecture non revérifiée sur l’image ; BRouter : Saint-Jean-Delnous → carrefour 8,5 km pour 8,5 au profil, carrefour → Durenque 7,4 km pour 7,5 ; altitude BD TOPO 605 m",
+       "lat": 44.090157,
+       "lon": 2.54339,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Durenque",
@@ -145671,7 +145701,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 24,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -145831,22 +145861,31 @@
        "label": "Carrefour D 978-D 203",
        "km": 103,
        "kind": "lieu-dit",
-       "note": "1182 m imprimés ; libellé sur deux lignes « 1 182 m CARREFOUR / D 978-D 203 » ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "1182 m imprimés ; libellé sur deux lignes « 1 182 m CARREFOUR / D 978-D 203 » ; D 978 × D 203 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Égliseneuve-d'Entraigues → carrefour 8 km pour 8 au profil, carrefour → Saint-Victor-la-Rivière 15,6 km pour 16 ; altitude BD TOPO 1190 m pour 1182 imprimés",
+       "lat": 45.473621,
+       "lon": 2.84952,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour D 978-D 149",
        "km": 108,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé"
+       "note": "D 978 × D 149 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; les routes se croisent plusieurs fois, croisement le plus proche des km du profil ; BRouter : Carrefour D 978-D 203 → carrefour 13,3 km pour 5 au profil, carrefour → Saint-Victor-la-Rivière 10,3 km pour 11 ; altitude BD TOPO 1161 m",
+       "lat": 45.502875,
+       "lon": 2.891463,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour D 978-D 5",
        "km": 112.5,
        "kind": "lieu-dit",
-       "note": "km « 112,5 » imprimé légèrement surélevé ; symbole ⊗ ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "km « 112,5 » imprimé légèrement surélevé ; symbole ⊗ ; D 978 × D 5 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Carrefour D 978-D 149 → carrefour 18 km pour 4,5 au profil, carrefour → Saint-Victor-la-Rivière 5,6 km pour 6,5 ; altitude BD TOPO 983 m",
+       "lat": 45.515468,
+       "lon": 2.939002,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Près Super-Besse",
@@ -145964,7 +146003,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 1,
-      "legs": 22,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -146103,8 +146142,11 @@
        "label": "Carrefour D 30-D 28 (près Beuil)",
        "km": 109.5,
        "kind": "lieu-dit",
-       "note": "1450 m imprimés ; imprimé « CARR D. 30-D. 28 (PRES BEUIL) » ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "1450 m imprimés ; imprimé « CARR D. 30-D. 28 (PRES BEUIL) » ; D 30 × D 28 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Col de la Couillole → carrefour 7,2 km pour 6,5 au profil, carrefour → Valberg 6,3 km pour 6,5 ; altitude BD TOPO 1441 m pour 1450 imprimés",
+       "lat": 44.096122,
+       "lon": 6.98623,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Valberg",
@@ -146200,8 +146242,11 @@
        "label": "Carrefour D 908-D 109",
        "km": 211,
        "kind": "lieu-dit",
-       "note": "1183 m imprimés ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "1183 m imprimés ; D 908 × D 109 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; deux croisements voisins, celui le plus proche des km du profil ; BRouter : Col d'Allos → carrefour 15,7 km pour 16,5 au profil, carrefour → Pra-Loup 6,3 km pour 6,5 ; altitude BD TOPO 1218 m pour 1183 imprimés",
+       "lat": 44.36581,
+       "lon": 6.624548,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Pra-Loup",
@@ -146221,7 +146266,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -146264,8 +146309,11 @@
        "label": "Carrefour N 100-N 202",
        "km": 13.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé"
+       "note": "D 900 × D 902 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; les N 100 et N 202 portent vraisemblablement les numéros D 900 et D 902 : numéros actuels déduits de la géométrie, non sourcés ; BRouter : Près La Condamine-Châtelard → carrefour 2,5 km pour 2 au profil, carrefour → Près Saint-Paul 7,2 km pour 7 ; altitude BD TOPO 1308 m",
+       "lat": 44.472656,
+       "lon": 6.763178,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Près Saint-Paul",
@@ -146321,8 +146369,11 @@
        "label": "Carrefour N 202-N 947",
        "km": 64.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé"
+       "note": "D 902 × D 947 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; la N 202 porte vraisemblablement le numéro D 902 et la N 947 le numéro D 947 : numéros actuels déduits de la géométrie, non sourcés ; BRouter : Guillestre → carrefour 16,1 km pour 17 au profil, carrefour → Arvieux 4,1 km pour 4 ; altitude BD TOPO 1354 m",
+       "lat": 44.748036,
+       "lon": 6.772576,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Arvieux",
@@ -146402,7 +146453,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 15,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -146455,8 +146506,11 @@
        "label": "Carrefour N 6-D 213",
        "km": 40.5,
        "kind": "lieu-dit",
-       "note": "432 m imprimés ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "432 m imprimés ; D 1006 × D 213 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; la N 6 est aujourd’hui la D 1006 (correspondance déduite de la géométrie) ; deux croisements voisins, celui le plus proche des km du profil ; BRouter : Saint-Jean-de-Maurienne → carrefour 10,7 km pour 10 au profil, carrefour → Saint-Martin-la-Chambre 3 km pour 3 ; altitude BD TOPO 448 m pour 432 imprimés",
+       "lat": 45.352798,
+       "lon": 6.302947,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Martin-la-Chambre",
@@ -146636,8 +146690,11 @@
        "label": "Blanzy",
        "km": 177.5,
        "kind": "lieu-dit",
-       "note": "647 m imprimés ; imprimé « BLANZY » (lecture peu sûre) ; recherche bornée autour des voisins (Nominatim et index POI de la Géoplateforme, nom seul compris) : aucun lieu de ce nom compatible : non placé",
-       "confidence": "non-place"
+       "note": "647 m imprimés ; imprimé « BLANZY » (lecture peu sûre) ; hameau de Blanzy (Marnaz), 590 m au MNT, point de 2006/17 ; Le Reposoir → Blanzy puis Blanzy → Cluses tiennent dans les km du profil",
+       "lat": 46.05433,
+       "lon": 6.52783,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Cluses (La Sardagne)",
@@ -146698,13 +146755,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 218.7,
+      "routed_km": 220,
       "profile_km": 220,
-      "delta_pct": -0.6,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -146751,8 +146808,11 @@
        "label": "Carrefour N 202-D 332",
        "km": 11,
        "kind": "lieu-dit",
-       "note": "722 m imprimés ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "722 m imprimés ; D 902 × D 332 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; la N 202 porte vraisemblablement le numéro D 902 : numéro actuel déduit de la géométrie et de l’altitude, non sourcé ; BRouter : Saint-Jean-d'Aulps → carrefour 2,8 km pour 3 au profil, carrefour → Le Biot 1,6 km pour 1,5 ; altitude BD TOPO 722 m pour 722 imprimés",
+       "lat": 46.251162,
+       "lon": 6.631389,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Le Biot",
@@ -146832,7 +146892,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 80,
       "car_legs": 0,
-      "legs": 7,
+      "legs": 8,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -147076,8 +147136,11 @@
        "label": "Carrefour D 470N-D 35",
        "km": 196.5,
        "kind": "lieu-dit",
-       "note": "197 m imprimés ; imprimé « CARREFOUR D. 470N-D. 35 » (lecture peu sûre) ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "197 m imprimés ; imprimé « CARREFOUR D. 470N-D. 35 » (lecture peu sûre) ; D 162 × D 35 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; aucune D 470N aujourd’hui : la D 162 est la seule route numérotée croisant la D 35 à la distance et à l’altitude du profil, numéro actuel déduit, non sourcé ; BRouter : Mervans → carrefour 6,7 km pour 7 au profil, carrefour → Ciel 9,9 km pour 9,5 ; altitude BD TOPO 197 m pour 197 imprimés",
+       "lat": 46.811997,
+       "lon": 5.100762,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Ciel",
@@ -147132,13 +147195,13 @@
      ],
      "note": "Départ : Thonon-les-Bains → Bonnatrait 8,2 km à vol d'oiseau pour 7,5 au profil, départ réel hors du centre, non situé (règle 25). Sassenay → Chalon-sur-Saône : 7,3 km à vol d'oiseau pour 6 au profil : arrivée dans Chalon non sourcée (ancre au centre, le tracé arrive par le nord-est).",
      "route_check": {
-      "routed_km": 224.6,
+      "routed_km": 223.4,
       "profile_km": 221.5,
-      "delta_pct": 1.4,
+      "delta_pct": 0.9,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -147221,8 +147284,11 @@
        "label": "Carrefour D 11-D 957",
        "km": 58.5,
        "kind": "lieu-dit",
-       "note": "204 m imprimés ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "204 m imprimés ; D 11 × D 957 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Toutry → carrefour 8,1 km pour 9 au profil, carrefour → L'Isle-sur-Serein 6,5 km pour 7 ; altitude BD TOPO 206 m pour 204 imprimés",
+       "lat": 47.549822,
+       "lon": 4.055142,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "L'Isle-sur-Serein",
@@ -147262,8 +147328,11 @@
        "label": "Carrefour D 956-D 91",
        "km": 95,
        "kind": "lieu-dit",
-       "note": "183 m imprimés ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "183 m imprimés ; D 956 × D 91 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; des deux croisements de ces routes, le seul compatible avec les km du profil ; BRouter : Noyers → carrefour 15 km pour 14,5 au profil, carrefour → Chablis 8,6 km pour 8 ; altitude BD TOPO 163 m pour 183 imprimés",
+       "lat": 47.744982,
+       "lon": 3.829703,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Chablis",
@@ -147469,13 +147538,13 @@
      ],
      "note": "Départ : Pouilly-en-Auxois → Saint-Thibault 13,8 km à vol d'oiseau pour 12,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 242,
+      "routed_km": 241.1,
       "profile_km": 243.5,
-      "delta_pct": -0.6,
+      "delta_pct": -1,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -147508,8 +147577,11 @@
        "label": "Coubert (carrefour N 19)",
        "km": 13,
        "kind": "ville",
-       "note": "92 m imprimés ; imprimé « COUBERT (CARREFOUR N. 19) » ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "92 m imprimés ; imprimé « COUBERT (CARREFOUR N. 19) » ; village de Coubert (Nominatim) ; le carrefour exact avec la N 19 n’est pas situé ; BRouter : Lissy → Coubert 5,5 km pour 5 au profil, Coubert → Carrefour Belle-Croix 11,2 km pour 10",
+       "lat": 48.672607,
+       "lon": 2.695454,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour Belle-Croix",
@@ -147625,8 +147697,11 @@
        "label": "Carrefour N 31-N 17",
        "km": 142.5,
        "kind": "lieu-dit",
-       "note": "107 m imprimés ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "107 m imprimés ; D 931 × D 1017 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; la N 31 est la D 931 (ou porte encore N 31) et la N 17 la D 1017 : correspondances déduites de la géométrie ; le tronçon depuis Compiègne est plus long de 2,1 km que le profil ; BRouter : Compiègne → carrefour 17,1 km pour 15 au profil, carrefour → Catenoy 9,8 km pour 9 ; altitude BD TOPO 107 m pour 107 imprimés",
+       "lat": 49.403858,
+       "lon": 2.626219,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Catenoy",
@@ -147728,15 +147803,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Melun → Lissy 9,9 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+4,7 % à vélo au contrôle du 27/11/2026 ; +10,6 % en voiture avant) : Compiègne → Catenoy fait 29 km à vélo et 26 en voiture pour 24 au profil (23,5 à vol d'oiseau, traversée de la forêt de Compiègne non située) ; tracé exact non sourcé. Serris → Esbly fait 5,8 km routés pour 9,5 au profil et Esbly → Près Meaux 11,7 (8,5 à vol d'oiseau) pour 8 : les deux tronçons se compensent (17,5 km pour 17,5) ; la colonne d'Esbly est bien sur la graduation 50, le passage exact entre Serris et Meaux n'est pas situé (règle 11).",
+     "note": "Départ : Melun → Lissy 9,9 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+3,9 % à vélo au contrôle du 29/12/2026, +4,7 % au 27/11 ; +10,6 % en voiture avant) : Compiègne → Catenoy, par le carrefour N 31-N 17 placé le 29/12, fait 26,9 km à vélo pour 24 au profil ; tracé exact non sourcé. Serris → Esbly fait 5,8 km routés pour 9,5 au profil et Esbly → Près Meaux 11,7 (8,5 à vol d'oiseau) pour 8 : les deux tronçons se compensent (17,5 km pour 17,5) ; la colonne d'Esbly est bien sur la graduation 50, le passage exact entre Serris et Meaux n'est pas situé (règle 11).",
      "route_check": {
-      "routed_km": 222.5,
+      "routed_km": 220.7,
       "profile_km": 212.5,
-      "delta_pct": 4.7,
+      "delta_pct": 3.9,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 23,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -148194,8 +148269,11 @@
        "label": "Carrefour D 655-D 8",
        "km": 53,
        "kind": "lieu-dit",
-       "note": "134 m imprimés ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "134 m imprimés ; D 655 × D 8 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; BRouter : Fargues-sur-Ourbise → carrefour 4,3 km pour 4 au profil, carrefour → Lavardac 10,5 km pour 10 ; altitude BD TOPO 136 m pour 134 imprimés",
+       "lat": 44.212212,
+       "lon": 0.192726,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Lavardac",
@@ -148221,8 +148299,11 @@
        "label": "Carrefour D 930-D 112",
        "km": 77,
        "kind": "lieu-dit",
-       "note": "limite Lot-et-Garonne/Gers au km 77 ; carrefour de routes : recherche bornée sur le libellé sans résultat ; croisement des routes non cherché (Overpass injoignable depuis l'environnement de curation) : non placé",
-       "confidence": "non-place"
+       "note": "limite Lot-et-Garonne/Gers au km 77 ; D 930 × D 112 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; même point que le carrefour D 930-D 149-D 112 de 1976/18a ; BRouter : Nérac → carrefour 8,6 km pour 8 au profil, carrefour → Condom 13,3 km pour 13 ; altitude BD TOPO 64 m",
+       "lat": 44.063771,
+       "lon": 0.371169,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Condom",
@@ -148301,7 +148382,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 75,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 12,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
