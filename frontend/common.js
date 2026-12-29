@@ -1004,7 +1004,29 @@ const EF = {
     });
   },
 
+  /** Nouvelle issue GitHub préremplie avec l'adresse de la page (#1133) :
+   * rien d'autre n'est ajouté, et rien ne part sans le clic du visiteur. */
+  lienSignaler(adresse) {
+    return `https://github.com/Opaland/Tdf-generator/issues/new?title=${encodeURIComponent('Erreur sur une page')}` +
+      `&body=${encodeURIComponent(`Page : ${adresse}\n\nCe qui est faux :\n`)}`;
+  },
+
+  /** Les liens « La signaler » suivent l'adresse affichée (étape, commune
+   * choisie) : relue au moment de s'en servir. En local, sans l'hôte, qui
+   * peut nommer la machine ou le réseau du visiteur. */
+  brancherSignaler() {
+    for (const a of document.querySelectorAll('a[data-signaler]')) {
+      const maj = () => {
+        const { origin, pathname, search } = window.location;
+        a.href = EF.lienSignaler(`${window.EF_STATIC ? origin : ''}${pathname}${search}`);
+      };
+      for (const ev of ['pointerdown', 'focus', 'click', 'contextmenu']) a.addEventListener(ev, maj);
+      maj();
+    }
+  },
+
   async initChrome(active) {
+    EF.brancherSignaler();
     EF.registerServiceWorker();
     EF.poserAides();
     // La nav ne dépend d'aucun appel réseau (les liens sont statiques) — on

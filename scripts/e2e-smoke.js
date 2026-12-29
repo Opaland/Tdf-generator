@@ -762,6 +762,23 @@ async function main() {
       await ctx.close();
     }
 
+    // Signaler une erreur (#1133) : le lien suit l'adresse affichée.
+    for (const url of ['/passages.html?q=Galibier', '/col.html?id=col-galibier', '/edition.html?annee=1978&etape=12a', `/stage.html?id=${done.id}`]) {
+      const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      await page.goto(BASE + url, { waitUntil: 'load' });
+      const lien = page.locator('a[data-signaler]');
+      await lien.waitFor({ timeout: 8000 }).catch(() => {});
+      await lien.focus().catch(() => {});
+      const href = await lien.getAttribute('href', { timeout: 2000 }).catch(() => null);
+      const corps = href ? new URL(href).searchParams.get('body') || '' : '';
+      const adresse = new URL(page.url());
+      if (!corps.includes(`Page : ${adresse.pathname}${adresse.search}\n`)) failures.push(`signaler, ${url}\n    lien : ${href}`);
+      else console.log(`✔ signaler une erreur depuis ${url}`);
+      await ctx.close();
+    }
+
     // Impression (#1121) : le numéro d'étape et le nom de la côte sont des
     // boutons, qui doivent rester sur le papier.
     for (const [url, sel] of [['/edition.html?annee=1978', '#edition-stages .row-toggle'], ['/cols.html', '#cols-table .row-toggle']]) {
