@@ -58,10 +58,10 @@ async function run() {
   msg.textContent = 'test en cours (quelques secondes)…';
   ul.innerHTML = '';
   try {
-    // Sonde 6 services externes en séquence côté serveur, 8 s de délai chacun
-    // (backend/server.js) — pire cas ~48 s, largement au-delà du délai par
-    // défaut d'EF.api() pensé pour un appel local (trouvaille de relecture
-    // adverse, reproduite empiriquement).
+    // Le serveur sonde les services externes en parallèle, 8 s de délai puis
+    // 15 s en second essai (pipeline/diagnostic.js ; BRouter surchargé est
+    // aussi réessayé) : au-delà du délai par défaut d'EF.api(), pensé pour un
+    // appel local (trouvaille de relecture adverse, reproduite empiriquement).
     const d = await EF.api('/api/diagnostic', { timeoutMs: 60000 });
     ul.innerHTML = d.results.map((r) =>
       `<li class="${r.ok ? 'ok' : 'fail'}"><span class="st">${r.ok ? '✓' : '✗'}</span>` +

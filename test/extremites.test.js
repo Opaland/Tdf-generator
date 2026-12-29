@@ -117,7 +117,7 @@ test('generateStage : une position déjà posée reste ; une édition à la main
 });
 
 test('un point qui ne porte pas le nom de la ville n’est ni déplacé ni signalé', async () => {
-  // Curation : départ réel ailleurs (Montgeron, 1903) ; éditeur : point changé.
+  // Curation : départ réel ailleurs que la ville ; éditeur : point changé.
   const q = { ...e(1994, '1994-07-13', 'Étape 11 : Cahors → Hautacam'), depart: 'Toulouse' };
   assert.deepStrictEqual(X.extremitesMalPlacees(q, { lat: 43.6, lon: 1.44 }, VRAI.arrivee), []);
   const id = etapeEnBase(0, [{ label: 'Toulouse', kind: 'start' }, { label: 'Hautacam', kind: 'finish' }]);
