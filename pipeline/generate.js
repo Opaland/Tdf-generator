@@ -11,7 +11,7 @@ const { buildProfile } = require('./elevation');
 const { detectClimbs, nameClimbs, detectBacktrackZones } = require('./climbs');
 const { detectDescents, nameDescents, reconcileDescentSummits } = require('./descents');
 const { analyzeByKm, detectFauxPlats, kmDepuisEchantillons } = require('./kmanalysis');
-const { runChecks, assainirChecks } = require('./checks');
+const { runChecks, assainirChecks, checksDeTrace } = require('./checks');
 const { masque, parseZones, PRIVACY_ZONES_KEY } = require('./privacy');
 const { getSetting } = require('../backend/settings');
 const { editionPublique, noteVerificationPublique } = require('./notesPubliques');
@@ -492,7 +492,8 @@ function loadStageFull(stageId) {
   return {
     stage: {
       ...etapeAffichee(stage),
-      checks: assainirChecks(stage.checks ? JSON.parse(stage.checks) : null),
+      checks: (track && track.router === 'trace' ? checksDeTrace : (c) => c)(
+        assainirChecks(stage.checks ? JSON.parse(stage.checks) : null)),
       progress: stage.progress ? JSON.parse(stage.progress) : null,
       source: stage.source ? JSON.parse(stage.source) : null,
     },

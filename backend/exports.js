@@ -721,6 +721,8 @@ function stageToRoadbookHtml(stageId) {
     throw err;
   }
   const { stage, edition, waypoints, climbs, samples } = full;
+  // Une trace importée n'est pas un tracé reconstitué (#1128).
+  const trace = full.track?.router === 'trace';
 
   let fromIdx = 0;
   const lastWp = waypoints[waypoints.length - 1];
@@ -779,7 +781,7 @@ function stageToRoadbookHtml(stageId) {
 ${communes.communes.map((c) => `<tr><td>${frDec(Number(c.km).toFixed(1))}</td><td>${esc(c.nom)}</td><td>${esc(c.departement || '—')}</td></tr>`).join('\n')}
 </tbody>
 </table>
-<p class="note">Commune qui contient chaque point du tracé reconstitué, tous les ${frDec(Number(communes.stepM) / 1000)} km (source : geo.api.gouv.fr, France seulement). Une commune traversée n'est pas forcément un bourg traversé ; une traversée plus courte que le pas peut manquer.</p>
+<p class="note">Commune qui contient chaque point ${trace ? 'de la trace' : 'du tracé reconstitué'}, tous les ${frDec(Number(communes.stepM) / 1000)} km (source : geo.api.gouv.fr, France seulement). Une commune traversée n'est pas forcément un bourg traversé ; une traversée plus courte que le pas peut manquer.</p>
 `
     : '';
 
@@ -835,7 +837,7 @@ ${climbsHtml}
 </table>
 </div>
 
-${communesHtml}<p class="note">Ravitaillements : non représentés — ÉtapeForge ne dispose d'aucune source sur l'emplacement réel des zones de ravitaillement d'une étape reconstituée (donnée non publiée par ASO).</p>
+${communesHtml}<p class="note">Ravitaillements : non représentés — ÉtapeForge ne dispose d'aucune source sur l'emplacement réel des zones de ravitaillement ${trace ? 'de cette sortie' : "d'une étape reconstituée (donnée non publiée par ASO)"}.</p>
 
 <footer>${esc(ATTRIBUTIONS)} — ${INDEPENDENCE} — Généré par ÉtapeForge.</footer>
 <script>document.querySelector('button.no-print').addEventListener('click', () => window.print());</script>

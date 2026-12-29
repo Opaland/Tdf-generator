@@ -168,9 +168,11 @@ function renderStatTiles(data) {
   const byCat = {};
   for (const c of allClimbs) byCat[c.category] = (byCat[c.category] || 0) + 1;
   const highest = allClimbs.reduce((a, c) => (c.summit_ele_m > (a?.summit_ele_m || 0) ? c : a), null);
+  // Un tour de traces importées n'a rien de reconstitué (#1128).
+  const distance = data.stages.some((st) => st.track?.router === 'trace') ? 'distance totale' : 'distance reconstituée';
   const tiles = [
     { v: rows.length, l: 'étapes' },
-    { v: totalKm.toFixed(0) + ' km', l: rows.some((r) => r.gen == null) ? `distance reconstituée (${rows.filter((r) => r.gen != null).length}/${rows.length} étapes)` : 'distance reconstituée' },
+    { v: totalKm.toFixed(0) + ' km', l: rows.some((r) => r.gen == null) ? `${distance} (${rows.filter((r) => r.gen != null).length}/${rows.length} étapes)` : distance },
     { v: 'D+ ' + totalDplus.toLocaleString('fr-FR') + ' m', l: 'dénivelé total' },
     { v: allClimbs.length, l: allClimbs.length > 1 ? 'côtes détectées' : 'côte détectée' },
     {
@@ -288,7 +290,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
   const editions = await EF.api('/api/editions');
   const sel = document.getElementById('sel-edition');
   sel.innerHTML = editions.length
-    ? editions.map((e) => `<option value="${e.id}">${EF.esc(e.name)} (${e.done_count || 0}/${e.stage_count} ${window.EF_STATIC ? 'reconstituées' : 'générées'})</option>`).join('')
+    ? editions.map((e) => `<option value="${e.id}">${EF.esc(e.name)} (${e.done_count || 0}/${e.stage_count} ${window.EF_STATIC && !e.is_custom ? 'reconstituées' : 'générées'})</option>`).join('')
     : '<option value="">— aucun tour : importez une édition dans Archives —</option>';
   sel.addEventListener('change', () => {
     if (!sel.value) return;

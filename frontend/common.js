@@ -518,7 +518,9 @@ const EF = {
   // seul un vrai 'fail' change le badge, pas n'importe quelle réserve.
   stateBadge(state, checks) {
     // Site public (issue #694) : « reconstituée », le mot du lecteur.
-    const fait = typeof window !== 'undefined' && window.EF_STATIC ? 'reconstituée' : 'générée';
+    // Une trace importée n'est ni générée ni reconstituée (#1128).
+    const fait = checks && checks.imported ? 'importée'
+      : typeof window !== 'undefined' && window.EF_STATIC ? 'reconstituée' : 'générée';
     const labels = { done: fait, generating: 'génération…', error: 'erreur', draft: 'brouillon' };
     if (state === 'done' && checks && checks.ok === false) {
       return `<span class="badge done-checkfail" title="au moins un contrôle en échec — voir la fiche étape">${fait} ⚠</span>`;

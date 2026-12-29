@@ -561,9 +561,12 @@ function drawTrack(map, track, coords, payload) {
 /** Ce que « hors ligne » veut dire pour cette fiche : d'une trace importée,
  * seules les altitudes sont simulées, rien n'y est reconstitué. */
 function texteHorsLigne(full) {
-  return full.track && full.track.router === 'trace'
-    ? 'altitudes simulées (données synthétiques) : le fichier n’en portait pas assez. Le tracé, lui, vient du fichier.'
-    : 'étape reconstituée avec le simulateur (données synthétiques).';
+  if (!full.track || full.track.router !== 'trace') return 'étape reconstituée avec le simulateur (données synthétiques).';
+  // Sans ce drapeau (import antérieur), « hors ligne » ne dit pas d'où
+  // viennent les altitudes : le fichier en avait peut-être (#1128).
+  return full.stage && full.stage.checks && full.stage.checks.altitudes_simulees
+    ? 'altitudes simulées : le fichier n’en portait pas assez. Le tracé, lui, vient du fichier.'
+    : 'trace importée hors ligne : ses altitudes ont pu être simulées. Le tracé, lui, vient du fichier.';
 }
 
 function renderFiche() {
@@ -710,6 +713,9 @@ function renderFiche() {
       `Source : ${surf.source}. Décrit le tracé reconstitué, pas forcément celui de la course.`;
   }
 
+  if (FULL.track && FULL.track.router === 'trace') {
+    document.querySelector('#communes-section h2').textContent = 'Communes traversées par la trace';
+  }
   renderCommunes(FULL.track?.communes);
 
   // Réserves de confiance (backlog #10, section A/D) : affirmations à

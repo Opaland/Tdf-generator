@@ -37,9 +37,10 @@ module.exports = function register(app) {
         // catalogue qui prétend cataloguer « toutes les côtes détectées »
         // (trouvaille de revue-personas, persona ancien coureur).
         let simulated = false;
-        try { simulated = JSON.parse(c.stage_checks || '{}').offline === true; } catch { /* stage_checks absent/corrompu : simulated reste false, pas de crash */ }
+        let trace = false;
+        try { ({ offline: simulated, imported: trace } = JSON.parse(c.stage_checks || '{}')); simulated = simulated === true; trace = trace === true; } catch { /* stage_checks absent/corrompu : simulated reste false, pas de crash */ }
         delete c.stage_checks; // détail d'implémentation, pas une donnée à exposer
-        return ligneAffichee({ ...c, km_blocks: c.km_blocks ? JSON.parse(c.km_blocks) : [], simulated });
+        return ligneAffichee({ ...c, km_blocks: c.km_blocks ? JSON.parse(c.km_blocks) : [], simulated, ...(trace ? { trace } : {}) });
       });
     res.json(rows);
   });
