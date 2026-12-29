@@ -147,3 +147,22 @@ test('« Chez moi » : article initial facultatif (#1110)', () => {
   assert.deepStrictEqual(P.byName(lieux, 'le Galibier').map((x) => x.place[0]), ['Col du Galibier']);
   assert.deepStrictEqual(P.byName(lieux, 'Le Mans'), []);
 });
+
+test('ville-étape ancienne citée par son nom, sans total additionné (issue #1126)', () => {
+  const { villesEtapes } = require('../pipeline/villesEtapes');
+  const { villes } = villesEtapes();
+  for (const [q, an] of [['Arcachon', 1938], ['trouville sur mer', 1948]]) {
+    const v = P.villesParNom(villes, q);
+    assert.strictEqual(v.length, 1, q);
+    const html = P.villeHtml(v[0]);
+    assert.ok(html.includes(`Ville-étape : 1 accueil, ${an}.`), html);
+    assert.ok(html.includes(`href="/villes.html?id=${v[0].id}"`), html);
+  }
+  assert.strictEqual(P.villesParNom(villes, 'L’Alpe d’Huez').length, 1, 'article et élision');
+  assert.strictEqual(P.villesParNom(villes, 'Arca').length, 0, 'nom entier seulement');
+  const deux = P.villeHtml({ id: 'x', nom: '<X>', accueils: 2, accueils_femmes: 1, etapes: [{ annee: 1950 }, { annee: 1938 }, { annee: 2023, femmes: true }] });
+  assert.ok(deux.includes('Ville-étape : 2 accueils, 1938 et 1950 ; Ville-étape du Tour Femmes : 1 accueil, 2023.'), deux);
+  assert.ok(!deux.includes('<X>'));
+  const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', 'passages.html'), 'utf8');
+  assert.match(page, /id="passages-villes"/);
+});
