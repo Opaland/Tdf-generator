@@ -230,6 +230,7 @@ function enableSiteLink() {
 
 async function loadEdition(id) {
   TOURDATA = await EF.api(`/api/editions/${id}/mapdata`);
+  document.title = `ÉtapeForge — Carte globale, ${TOURDATA.edition.name}`;
   enableAnimButton();
   drawTour(TOURDATA);
   buildStatRows(TOURDATA);

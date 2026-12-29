@@ -329,6 +329,28 @@ const EF = {
    * (« 12.0 », toFixed) est gardée telle quelle. Une valeur qui n'est pas un
    * nombre ressort échappée pour le HTML. */
   /** Nom d'une étape d'après sa clé : « 0 » est le prologue (#1028). */
+  /** Nom d'une étape reconstituée qui dit aussi son édition (#1127) : onglet,
+   * trace GPX. `cle` (« 12a ») distingue les demi-étapes, que le nom en base
+   * ne distingue pas. Étape d'un tour personnel : son nom tel quel. */
+  nomEtapeEdition(nom, edition, cle) {
+    if (!edition || edition.is_custom || !edition.year) return nom;
+    const tour = `Tour de France${edition.category === 'femmes' ? ' Femmes' : ''} ${edition.year}`;
+    const suite = String(nom).replace(/^(Étape \d+[a-z]?|Prologue)/, (m) => (cle != null ? EF.etapeBas(cle) : m.toLowerCase()));
+    return `${tour}, ${suite}`;
+  },
+  /** « tour-de-france-1978-etape-12a.gpx » (-prologue, -femmes-). */
+  nomGpxEdition(annee, cle, femmes = false) {
+    const etape = String(cle) === '0' ? 'prologue' : `etape-${String(cle).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+    return `tour-de-france-${femmes ? 'femmes-' : ''}${String(annee).replace(/[^0-9]/g, '')}-${etape}.gpx`;
+  },
+  /** Nom du GPX d'une étape reconstituée (#1127) : année et étape quand elle
+   * appartient à une édition du Tour, sinon son numéro en base. */
+  nomGpxFiche(full) {
+    const ed = full.edition;
+    const trace = full.track && full.track.router === 'trace';
+    if (ed && !ed.is_custom && ed.year && full.cle_etape != null && !trace) return EF.nomGpxEdition(ed.year, full.cle_etape, ed.category === 'femmes');
+    return `etape-${full.stage.id}.gpx`;
+  },
   etapeNom(key) {
     return String(key) === '0' ? 'Prologue' : `Étape ${key}`;
   },

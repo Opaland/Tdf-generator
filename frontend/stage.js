@@ -570,7 +570,7 @@ function renderFiche() {
   document.getElementById('loading').style.display = 'none';
   document.getElementById('fiche').style.display = 'block';
   const st = FULL.stage;
-  document.title = `ÉtapeForge — ${st.name}`;
+  document.title = `ÉtapeForge — ${EF.nomEtapeEdition(st.name, FULL.edition, FULL.cle_etape)}`;
   document.getElementById('st-name').textContent = st.name;
   const sansParcours = EF.sansParcours(st);
   // Profil, côtes, km par km et exports du tracé : masqués (style.css).
@@ -878,7 +878,7 @@ function renderFiche() {
     // GPX publié par build-site (issue #684) : tracé simplifié, écart écrit dedans.
     const gpx = document.getElementById('exp-gpx');
     gpx.href = `data/etape-${stageId}.gpx`;
-    gpx.setAttribute('download', `etape-${stageId}.gpx`);
+    gpx.setAttribute('download', EF.nomGpxFiche(FULL));
     gpx.textContent = 'Télécharger le GPX';
     // Pas de fichier sans échantillons (build-site, même condition) : pas de lien mort.
     if (!FULL || !Array.isArray(FULL.samples) || !FULL.samples.length) gpx.style.display = 'none';

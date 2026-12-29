@@ -398,8 +398,7 @@ const EFTrace = {
   },
 
   nomFichier(annee, cle) {
-    const etape = String(cle) === '0' ? 'prologue' : `etape-${String(cle).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
-    return `tour-de-france-${String(annee).replace(/[^0-9]/g, '')}-${etape}.gpx`;
+    return EF.nomGpxEdition(annee, cle);
   },
 
   /**

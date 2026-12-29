@@ -356,15 +356,17 @@ function stageToGpx(full, opts = {}) {
         `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${Number.isFinite(p.ele) ? `<ele>${p.ele}</ele>` : ''}</trkpt>`
     )
     .join('\n')}\n    </trkseg>`).join('\n');
+  // Année et étape dans le nom de la trace (#1127).
+  const nom = trace ? stage.name : EF.nomEtapeEdition(stage.name, full.edition, full.cle_etape);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="ÉtapeForge" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
-    <name>${esc(stage.name)}</name>
+    <name>${esc(nom)}</name>
     <desc>${esc(lignes.join(' '))} Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</desc>
   </metadata>
 ${wpts}
   <trk>
-    <name>${esc(stage.name)}</name>
+    <name>${esc(nom)}</name>
 ${pts}
   </trk>
 </gpx>`;

@@ -742,6 +742,26 @@ async function main() {
       await ctx.close();
     }
 
+    // Onglets (#1127) : année, étape ou édition dans le titre.
+    for (const [url, attendu, sel] of [
+      [`/stage.html?id=${done.id}`, /(19|20)\d\d, (étape|prologue)/, '#st-name:not(:empty)'],
+      ['/edition.html?annee=1978&etape=12a', /^Tour de France 1978, étape 12a : /, '#stage-title:not(:empty)'],
+      ['/edition.html?annee=1978', /^Tour de France 1978 — parcours/, '#stage-title:not(:empty)'],
+      [`/tour.html?edition=${editions[0].id}`, new RegExp(`Carte globale, ${editions[0].name}`), '#tour-stages tbody tr'],
+    ]) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(BASE + url, { waitUntil: 'load' });
+      await page.waitForSelector(sel, { state: 'attached', timeout: 8000 }).catch(() => errs.push('contenu absent'));
+      const titre = await page.title();
+      if (!attendu.test(titre)) errs.push(`titre : ${titre}`);
+      if (errs.length) failures.push(`titre de ${url}\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ titre de ${url} : ${titre}`);
+      await ctx.close();
+    }
+
     // Impression (#1121) : le numéro d'étape et le nom de la côte sont des
     // boutons, qui doivent rester sur le papier.
     for (const [url, sel] of [['/edition.html?annee=1978', '#edition-stages .row-toggle'], ['/cols.html', '#cols-table .row-toggle']]) {

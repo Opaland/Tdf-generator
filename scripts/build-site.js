@@ -71,7 +71,7 @@ function climbsIndex(climbs) {
   return { colonnes: CLIMB_INDEX_COLS, lignes, etapes, editions };
 }
 const { jsonPublic } = require('../pipeline/textePublic');
-const { itineraireDe, avecTypes, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { itineraireDe, cleEtape, avecTypes, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
 const { etapeAffichee, ligneAffichee } = require('../pipeline/affichage');
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
@@ -278,6 +278,8 @@ function main() {
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
     const fiche = couperCarte(fullWithoutHr(exportOf(s.id)));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
+    const cle = cleEtape(db, s.id);
+    if (cle != null && fiche) fiche.cle_etape = cle;
     const narrative = k ? currentNarrative(k.year, k.key) : null;
     // La fiche annonce son récit : sans lui, la page ne le demande pas (#1052).
     if (narrative && fiche) fiche.recit = true;

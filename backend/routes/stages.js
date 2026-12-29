@@ -10,7 +10,7 @@ const { generateStage, refusRemplacementTrace, loadStageFull, nombresSurs, alias
 const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
 
 const { isOffline } = require('../../pipeline/http');
-const { itineraireDe } = require('./recits');
+const { itineraireDe, cleEtape } = require('./recits');
 const { ligneAffichee, etapeAffichee } = require('../../pipeline/affichage');
 const { communesAlong } = require('../../pipeline/communes');
 const { communeDe } = require('../../pipeline/importTrack');
@@ -222,6 +222,9 @@ module.exports = function register(app) {
     // Itinéraire curé de l'étape (issue #697), comme sur le site public.
     const k = itineraireDe(getDb(), full.stage.id);
     if (k) full.itineraire = { year: k.year, key: k.key };
+    // Clé de l'étape dans son édition (#1127) : titre d'onglet et nom du GPX.
+    const cle = cleEtape(getDb(), full.stage.id);
+    if (cle != null) full.cle_etape = cle;
     res.json(full);
   });
 
