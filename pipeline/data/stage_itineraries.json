@@ -161318,11 +161318,11 @@
        "label": "La Jalousie",
        "km": 34,
        "kind": "lieu-dit",
-       "note": "imprimé LA JALOUSIE ; sans altitude",
+       "note": "imprimé LA JALOUSIE ; sans altitude ; lieu-dit La Jalousie (Saint-Pierre-Canivet) vérifié par géocodage inverse (29/12/2026)",
        "lat": 48.91658,
        "lon": -0.22722,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Falaise",
@@ -162396,7 +162396,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel Saint-Émilion → Sainte-Foy-la-Grande (59,3 km imprimés). Hors tolérance à vélo (−7,0 % depuis le rejeu de la règle 4 du 01/12/2026 qui place Carsac-de-Gurson, −9,4 % avant) et en voiture (−9,9 %, 48 km pour 53,3) après retrait de Lussac (aller-retour, règle 24) : Puisseguin → Monbadon 3,9 km routés pour 10,5 au profil, le détour par Lussac n'est pas reconstitué.",
+     "note": "Contre-la-montre individuel Saint-Émilion → Sainte-Foy-la-Grande (59,3 km imprimés). Hors tolérance à vélo (−7,0 % depuis le rejeu de la règle 4 du 01/12/2026 qui place Carsac-de-Gurson, −9,4 % avant) et en voiture (−9,9 %, 48 km pour 53,3) après retrait de Lussac (aller-retour, règle 24) : Puisseguin → Monbadon 3,9 km routés pour 10,5 au profil, le détour par Lussac n'est pas reconstitué. En passant par le bourg de Lussac, Puisseguin → Monbadon ferait 9,9 km pour 10,5 au profil (mesure du 29/12/2026), mais avec un aller-retour : la route de sortie du bourg reste inconnue.",
      "route_check": {
       "routed_km": 49.6,
       "profile_km": 53.3,
@@ -162454,11 +162454,11 @@
        "label": "Villagrains",
        "km": 23.5,
        "kind": "lieu-dit",
-       "note": "47 m imprimés ; imprimé VILLAGRAINS ; lieu-dit de Cabanac-et-Villagrains",
+       "note": "47 m imprimés ; imprimé VILLAGRAINS ; lieu-dit de Cabanac-et-Villagrains ; village de Villagrains vérifié par géocodage inverse (29/12/2026)",
        "lat": 44.56966,
        "lon": -0.59406,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Hostens",
@@ -164712,8 +164712,11 @@
        "label": "Blanzy",
        "km": 175.5,
        "kind": "lieu-dit",
-       "note": "647 m imprimés ; imprimé BLANZY (lieu-dit, commune non vérifiée) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "647 m imprimés ; imprimé BLANZY ; hameau de Blanzy (Marnaz, Nominatim, place=hamlet), comme en 1983/18, 1991/18 et 2006/17 (règle 21) : 4,8 km à vol d'oiseau du Reposoir pour 7,5 au profil ; MNT 590 m",
+       "confidence": "ok",
+       "lat": 46.0543296,
+       "lon": 6.5278251,
+       "how": "nominatim"
       },
       {
        "label": "Cluses",
@@ -164803,7 +164806,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 31,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -166096,11 +166099,11 @@
        "label": "Roosendaal",
        "km": 121.5,
        "kind": "ville",
-       "note": "25 m imprimés ; imprimé ROOSENDAAL",
+       "note": "25 m imprimés ; imprimé ROOSENDAAL ; centre de Roosendaal (Markt) vérifié par géocodage inverse (29/12/2026)",
        "lat": 51.53315,
        "lon": 4.45613,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok"
       },
       {
        "label": "Sint Willebrord",
