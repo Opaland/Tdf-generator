@@ -202,7 +202,7 @@ test('rien de ce que la page interactive dit n\'est perdu : note, écart, palmar
     stages: [{ ...PAGE.stages[0], note: 'le ok compte un aller-retour du routeur <b>',
       check: { routed_km: 160, profile_km: 158, delta_pct: 1.3, coverage_pct: 100, tolerance_pct: 5, within: true } }] };
   const ed = pageEdition({ page: riche, site: SITE }).html;
-  assert.match(ed, /Note de transcription :<\/strong> le ok compte un aller-retour du routeur &lt;b&gt;/);
+  assert.match(ed, /<summary>Note de transcription<\/summary><p class="meta-line">le ok compte un aller-retour du routeur &lt;b&gt;/);
   assert.match(ed, /<td class="num">\+1,3 %<\/td>/, 'écart dans le tableau (règle 12)');
   assert.doesNotMatch(pageEdition({ page: PAGE, site: SITE }).html, /Note de transcription/);
   if (EFEditionPalmares(riche.palmares)) assert.match(ed, /<h2>Palmarès<\/h2>/);

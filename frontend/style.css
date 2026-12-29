@@ -815,7 +815,7 @@ ol.frise { list-style: none; padding: 0; margin: 12px 0; max-width: 46em; }
 .lien-etape:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-end; }
 .edition-voisines a { display: inline-flex; align-items: center; min-height: 44px; }
 abbr.pays { font-size: .85em; color: var(--texte2); text-decoration: none; }
-#edition-qualite > details > summary, #stage-note-bloc > summary, #stage-map-limites-bloc > summary, #trace-limites-bloc > summary { cursor: pointer; padding: 11px 0; font-weight: 600; }
+#edition-qualite > details > summary, #stage-note-bloc > summary, .note-transcription > summary, #stage-map-limites-bloc > summary, #trace-limites-bloc > summary { cursor: pointer; padding: 11px 0; font-weight: 600; }
 
 /* Fiche de col : libellé du profil sous le lien d'étape quand il n'est pas
    le nom de la fiche (issue #921) — largeur minimale : la colonne est étroite, un mot par ligne sinon. */
@@ -876,7 +876,7 @@ ul.telecharger li > a { font-weight: 600; }
   max-height: 60vh; overflow: auto; padding: 4px 16px; border-radius: 10px; background: var(--carte);
   border: 2px solid var(--noir); box-shadow: 0 8px 30px rgba(0, 0, 0, .3); }
 
-/* Limites du tracé : repliées à l'écran, toujours imprimées. */
+/* Limites du tracé et notes de transcription : repliées à l'écran, toujours imprimées. */
 @media print {
-  #stage-map-limites-bloc::details-content, #trace-limites-bloc::details-content { content-visibility: visible; display: block; height: auto; }
+  #stage-note-bloc::details-content, .note-transcription::details-content, #stage-map-limites-bloc::details-content, #trace-limites-bloc::details-content { content-visibility: visible; display: block; height: auto; }
 }

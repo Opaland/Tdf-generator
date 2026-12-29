@@ -42,4 +42,63 @@ function editionPublique(e) {
   return { ...e, source: texte ? JSON.stringify(src) : src };
 }
 
-module.exports = { notesPubliques, editionPublique };
+// Renvois de travail des notes d'étape : règles de docs/CURATION-REGLES.md,
+// issues, relecteurs, champs de données. Les mesures et les réserves restent.
+const JOUR = '(?:\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?)';
+const REGLE = "règles? \\d+(?:\\.\\d+)?(?:(?:, | et )\\d+(?:\\.\\d+)?(?![\\d,.]*\\s*(?:km|m|%)))*(?: précisées?)?(?: rejouées?)?";
+const REFERENCE = new RegExp(`^(?:(?:l'|une )?(?:exception|limite) (?:de|à) (?:la )?)?(?:${REGLE}|(?:voir |reprise |issue |PR )*#\\d+(?: et #\\d+)?|audit Mireille(?: du ${JOUR})?|33\\.\\d+|audit|choix par défaut d'Henri et de Mireille|car_legs|circuit_km|length_km|ancre stage_towns|stage_towns(?:\\.json)?)$`);
+const HORS_PARENTHESES = [
+  // Phrases où le renvoi porte le sens : réécrites avant le cas général.
+  [/ \(exception de mesure à la règle \d+\)/g, ''],
+  [/\(règle \d+ du projet, /g, '('],
+  [/dans la règle 11/g, 'dans la tolérance'],
+  [/sans circuit_km/g, 'sans circuit délimité'],
+  [/(pas de|aucun) circuit_km/gi, '$1 circuit délimité'],
+  [/d'où circuit_km (\d)/g, "d'où un circuit compté à partir du km $1"],
+  [/la reprise #\d+/g, 'la relecture'],
+  [/Reprise #\d+/g, 'Relecture'],
+  [/(après|avant|depuis) (?:le tri )?33\.\d+/g, '$1 la relecture'],
+  [/le tri 33\.\d+/g, 'la relecture'],
+  [/ajoutés en 33\.\d+/g, 'ajoutés depuis'],
+  [new RegExp(`(?: — \\d+\\.\\d+)?, ${REGLE}`, 'g'), ''],
+  [/le test d'invariant de test\/[\w.-]+\.js/g, 'un contrôle automatique'],
+  [new RegExp(`(?:le |la )?(?:rejeu|reprise) de la ${REGLE}`, 'g'), 'la relecture'],
+  [new RegExp(`(?:Rejeu|Reprise) de la ${REGLE}`, 'g'), 'Relecture'],
+  [new RegExp(`(?:de |à )?la limite de la ${REGLE}`, 'g'), 'à la limite de la tolérance'],
+  [new RegExp(`(avant|après|depuis|selon|par|de) la ${REGLE}`, 'g'), '$1 la relecture'],
+  [new RegExp(`la ${REGLE}`, 'g'), 'la méthode de transcription'],
+  [new RegExp(REGLE, 'g'), 'méthode de transcription'],
+  [/(?:l'|l’)audit Mireille/g, 'la relecture'],
+  [/audit Mireille/g, 'relecture'],
+  [/ selon scripts\/[\w-]+\.js/g, ''],
+  [/ancre stage_towns/g, 'ancre de la liste des étapes'],
+  [/stage_towns(?:\.json)?/g, 'la liste des étapes'],
+  [/circuit_km (à|au)/g, 'circuit compté $1'],
+  [/circuit_km/g, "km d'entrée du circuit"],
+  [/de historic_routes(?:\.json)?/g, 'du parcours reconstitué'],
+  [/historic_routes(?:\.json)?/g, 'le parcours reconstitué'],
+  [/ \(Epic [\d.]+\)/g, ''],
+  [/length_km/g, 'longueur mesurée'],
+  [/(?:issue |reprise |PR )?#\d+/g, ''],
+];
+
+/** Note d'une étape telle que le visiteur la lit : sans renvoi interne
+ * (« règle 25 », « issue #12 »). La donnée curée n'est pas modifiée. */
+function noteEtapePublique(note) {
+  if (typeof note !== 'string') return note;
+  let t = note.replace(/ ?\(([^()]*)\)/g, (tout, dedans) => {
+    // Séparateurs gardés : une virgule décimale n'en est pas un.
+    const bouts = dedans.replace(/règles \d+(?:(?:, | et )\d+)+/g, 'règles 1').split(/( ; |, | : )/);
+    const gardes = [];
+    for (let i = 0; i < bouts.length; i += 2) {
+      const source = /^stage_towns/.test(bouts[i]) && bouts[i + 1] === ' : ';
+      if (!source && REFERENCE.test(bouts[i].trim())) continue;
+      gardes.push((gardes.length ? bouts[i - 1] || '' : '') + bouts[i]);
+    }
+    return gardes.length === (bouts.length + 1) / 2 ? tout : gardes.length ? ` (${gardes.join('')})` : '';
+  });
+  for (const [re, par] of HORS_PARENTHESES) t = t.replace(re, par);
+  return t.replace(/ ?\(\s*\)/g, '').replace(/ {2,}/g, ' ').replace(/ ([.,])(?!\d)/g, '$1').trim();
+}
+
+module.exports = { notesPubliques, editionPublique, noteEtapePublique };
