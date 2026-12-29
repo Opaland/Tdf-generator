@@ -235,6 +235,20 @@ dans la même PR que son correctif.
     une étape hors tolérance après correction reste hors tolérance, avec
     sa cause dans la note d'étape. BRouter renvoie parfois 403 : les
     tronçons routés en voiture sont remesurés plus tard, jamais cachés.
+    **La note cite l'écart affiché** (#1147) : la page publie l'écart du
+    tracé (`EFTrace.ecartAffiche`), pas celui de `route_check`. Quand les
+    deux ne donnent pas le même verdict, la note donne les deux chiffres ;
+    après un point déplacé ou ajouté, l'étape est remesurée et ses chiffres
+    repris. `audit-curation.js` signale `ecartAffiche` et `perime`.
+    **Un « Hors tolérance (x %) » se met à jour avec l'étape** : `x` est le
+    chiffre actuel du contrôle ou de la page, et l'étape en est vraiment
+    hors (1994/10 disait −5,4 % pour −2,3 % réels) ; un ancien chiffre se
+    cite après l'actuel (« −6,3 %…, −10,7 % avant »).
+    **Limite de `perime`** : il compare seulement le nombre de tronçons et le
+    km contrôlés. Un point déplacé (`lat`/`lon` changés, même km) ne se voit
+    pas : après un déplacement, relancer
+    `check-itineraries.js --write --legs <année>/<étape>` sans attendre de
+    signalement.
     **Le tronçon qui part du km 0 n'est pas mesuré** (`routablePoints` écarte
     le point du km 0) : il n'explique aucun écart et ne se cite pas comme
     cause (1952, notes reprises à l'audit du 22/12/2026).
@@ -390,6 +404,10 @@ dans la même PR que son correctif.
     Dinéault, 9,7 km plus loin, et faisait passer l'étape « ok » (audit
     Mireille). Même chose pour une arrivée imprimée au point du départ
     (prologue de Binningen, 1982/0, qui tombait sur l'ancre de Bâle).
+    **La transcription ne s'arrête pas au 1er passage** : après lui, ajouter
+    le point d'arrivée au km d'arrivée, à la ligne (même point), et décrire le
+    circuit dans sa note. Dix étapes s'arrêtaient là et se présentaient comme
+    entières (#1142 ; test `test/arriveeFinale.test.js`).
     **Une boucle finale non imprimée** (Mouscron, 1982/4 : 15,5 km au
     profil après le dernier point, 2,7 à vol d'oiseau) ne se déclare pas en
     `circuit_km` sans km d'entrée imprimé : l'écart s'affiche, avec la boucle

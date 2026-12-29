@@ -286,3 +286,87 @@ test('écart « sans lui » : toutes les écritures, et le plus grand quand la n
   assert.strictEqual(pct('Sans lui, l’écart n’est pas établi. La côte suivante monte vers 6 %.'), null);
   assert.strictEqual(pct(null), null);
 });
+
+test('auditer : un point « introuvable » déjà placé ailleurs, à la bonne distance, est signalé (#1143)', () => {
+  const etape = (note, extra = {}) => ({ towns: [
+    { label: 'A', km: 0, ...nord(0) },
+    { label: 'Soulor', km: 10, note, ...extra },
+    { label: 'B', km: 20, ...nord(20) },
+  ] });
+  const ailleurs = { towns: [{ label: 'Col du Soulor', km: 0, ...nord(11) }] };
+  const flags = (e, autre = ailleurs) => auditer(doc({ 1: e, 2: autre }), null, 2000, 2000).constats.filter((c) => c.regle === 'dejaPlace');
+
+  const [f] = flags(etape('non placé : lieu introuvable'));
+  assert.match(f.message, /Soulor : placé en 2000\/2/);
+  // Trop loin du voisin : homonyme, rien à signaler.
+  assert.strictEqual(flags(etape('non placé : aucun lieu de ce nom'), { towns: [{ label: 'Soulor', km: 0, ...nord(40) }] }).length, 0);
+  // Candidat refusé par écrit, km non imprimé, retrait : rien à signaler.
+  assert.strictEqual(flags(etape('non placé : introuvable ; candidat de 2000/2 refusé : altitude')).length, 0);
+  assert.strictEqual(flags(etape('non placé : km approché (règle 4), aucun lieu')).length, 0);
+  assert.strictEqual(flags(etape('retiré : aucun lieu sur la route')).length, 0);
+  // Un refus qui cite une autre étape ne couvre pas celle-ci.
+  assert.strictEqual(flags(etape('non placé : introuvable ; candidat de 2000/20 refusé : altitude')).length, 1);
+  // Un candidat rattaché au centre d'une commune n'est pas une position.
+  assert.strictEqual(flags(etape('non placé : introuvable'), { towns: [{ label: 'Soulor', km: 0, geocodeAs: 'X', kind: 'lieu-dit', ...nord(11) }] }).length, 0);
+});
+
+test('auditer : la parenthèse du point cherché compte, celle du point placé non (#1143)', () => {
+  const flags = (cherche, place) => auditer(doc({
+    1: { towns: [{ label: 'A', km: 0, ...nord(0) }, { label: cherche, km: 10, note: 'non placé : introuvable' }] },
+    2: { towns: [{ label: place, km: 0, ...nord(9) }] },
+  }), null, 2000, 2000).constats.filter((c) => c.regle === 'dejaPlace').length;
+  assert.strictEqual(flags('Le Logis du Pin', 'Le Logis-du-Pin (La Martre)'), 1);
+  assert.strictEqual(flags('Rennes (carrefour de Vezin)', 'Rennes'), 0);
+  assert.strictEqual(flags('La Londe-des-Maures', 'La Londe-les-Maures'), 1);
+});
+
+test('auditer : contrôle périmé, les tronçons comptés ne sont plus ceux des points (#1147)', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }, { label: 'C', km: 20, ...nord(20) }, { label: 'D', km: 30, ...nord(30) }];
+  const flags = (c) => auditer(doc({ 1: { towns, route_check: controle(1, c) } }), null, 2000, 2000)
+    .constats.filter((x) => x.regle === 'perime').length;
+  // Le km 0 n'est pas compté : B → C → D, deux tronçons sur 20 km.
+  assert.strictEqual(flags({ legs: 2, profile_km: 20 }), 0);
+  assert.strictEqual(flags({ legs: 1, profile_km: 20 }), 1);
+  assert.strictEqual(flags({ legs: 2, profile_km: 25 }), 1);
+});
+
+test('auditer : la note cite l’écart affiché quand la page contredit le contrôle (#1147)', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }];
+  const flags = (note, delta, page) => auditer(doc({ 1: { towns, note, route_check: controle(delta) } }), null, 2000, 2000,
+    { affiche: () => ({ delta_pct: page, within: Math.abs(page) <= 5 }) })
+    .constats.filter((x) => x.regle === 'ecartAffiche').length;
+  assert.strictEqual(flags('Hors tolérance (+16,2 %).', 16.2, 0.5), 1);
+  assert.strictEqual(flags(undefined, -3.3, -5.1), 1);
+  assert.strictEqual(flags('Hors tolérance (+16,2 %). Écart affiché sur la page : +0,5 %.', 16.2, 0.5), 0);
+  assert.strictEqual(flags('Le tracé affiché donne −5,3 %, hors tolérance.', -2.2, -5.3), 0);
+  // Un écart affiché cité mais dépassé, même sans verdict contraire.
+  assert.strictEqual(flags('L’écart affiché (−3,0 %) compte deux fois.', -3, -3.1), 1);
+  // Même verdict, rien de cité : rien à dire.
+  assert.strictEqual(flags('Hors tolérance (+8 %).', 8, 7.6), 0);
+});
+
+test('auditer : un « Hors tolérance (x %) » périmé est signalé, même sans désaccord page/contrôle', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }];
+  const flags = (note, delta, page) => auditer(doc({ 1: { towns, note, route_check: controle(delta) } }), null, 2000, 2000,
+    { affiche: () => ({ delta_pct: page, within: Math.abs(page) <= 5 }) })
+    .constats.filter((x) => x.regle === 'ecartAffiche').length;
+  // Cas 1994/10 : l'étape est rentrée dans la tolérance, la note ne l'a pas su.
+  assert.strictEqual(flags('Hors tolérance (−5,4 %) : le manque est ailleurs.', -2.3, -2.3), 1);
+  // Les deux hors tolérance, mais le chiffre n'est ni celui du contrôle ni celui de la page.
+  assert.strictEqual(flags('Hors tolérance à vélo (−10,7 % avant, −6,3 % depuis).', -6.3, -6.5), 1);
+  assert.strictEqual(flags('Hors tolérance : +6,1 %.', 5.9, 5.3), 1);
+  // Le chiffre du contrôle ou celui de la page, hors tolérance : rien à dire.
+  assert.strictEqual(flags('Hors tolérance : −13,2 %.', -13.2, -13.4), 0);
+  assert.strictEqual(flags('Hors tolérance à vélo (−13,4 %).', -13.2, -13.4), 0);
+  assert.strictEqual(flags('Hors tolérance après 33.20 : −5,6 %.', -5.6, -6.9), 0);
+});
+
+test('auditer : la tournure « la page affiche X % » est un écart cité', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }];
+  const flags = (note) => auditer(doc({ 1: { towns, note, route_check: controle(-7) } }), null, 2000, 2000,
+    { affiche: () => ({ delta_pct: -6.8, within: false }) })
+    .constats.filter((x) => x.regle === 'ecartAffiche').length;
+  assert.strictEqual(flags('La page affiche −5,1 %.'), 1);
+  assert.strictEqual(flags('La page publiée donne −5,1 %.'), 1);
+  assert.strictEqual(flags('La page affiche −6,8 %.'), 0);
+});

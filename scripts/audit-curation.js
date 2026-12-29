@@ -17,7 +17,20 @@
 //                           pourquoi (note vide ou sans motif reconnu)
 //   ancre        règle 22 : départ ou arrivée loin de l'ancre stage_towns,
 //                           sans note de départ réel (règle 25)
+//   dejaPlace    règle 21 : point dit introuvable alors que le même nom est
+//                           placé ailleurs, compatible avec ses voisins (ligne
+//                           droite au plus le km du profil + 1). Un candidat
+//                           écarté se note « candidat de AAAA/n refusé » (#1143)
 //   sansControle           : étape sans route_check
+//   perime                 : route_check qui ne compte plus les tronçons ou
+//                            le km des points actuels : à remesurer (#1147)
+//   ecartAffiche           : la page (écart du tracé, EFTrace.ecartAffiche)
+//                            et le contrôle ne donnent pas le même verdict, et
+//                            la note ne cite pas l'écart affiché ; ou elle en
+//                            cite un autre que celui de la page (#1147) ; ou
+//                            elle ouvre sur un « Hors tolérance (x %) » périmé :
+//                            x n'est ni le chiffre du contrôle ni celui de la
+//                            page, ou les deux sont dans la tolérance
 //   distance               : longueur du profil et de Wikipédia écartées de
 //                            plus de 25 % ; se tait quand la note d'étape cite
 //                            « Wikipédia » et la distance qu'il donne (#1030)
@@ -35,6 +48,8 @@ const fs = require('fs');
 const path = require('path');
 const { haversine } = require('../pipeline/geo');
 const { townsStageFor } = require('../pipeline/placeSearch');
+const { measuredTowns, routablePoints } = require('./check-itineraries');
+const { editionPage } = require('../pipeline/editionPages');
 
 const DATA = path.join(__dirname, '..', 'pipeline', 'data');
 const ALTI_ECART_M = 100;
@@ -49,6 +64,53 @@ const UA = 'EtapeForge-curation/1.0 (https://github.com/Opaland/Tdf-generator)';
 const MOTIF = /non plac|introuvable|retiré|non sourcé|non situé|non identifi|non trouvé|non localisé|non routé|aucun lieu|rien à placer|candidat|ne connaît|circuit_km|dans le circuit|en circuit|km approché|homonyme|rattach/i;
 const placed = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
 const distKm = (a, b) => haversine(a, b) / 1000;
+
+// Point cherché en vain (les retraits et les km non lus ont d'autres motifs).
+const CHERCHE_EN_VAIN = /introuvable|non retrouvé|non trouvé|aucun lieu|aucun croisement|ne trouve aucun|ne connaît|ne tient pas/i;
+const AUTRE_MOTIF = /km approché|km imprimé illisible|retiré/i;
+
+/** Nom comparable d'une étape à l'autre : sans accents, sans « col de », sans
+ * article. */
+function cleNom(label) {
+  return String(label || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/^\s*col (de la |de l'|du |de |des |d')?/, '')
+    .replace(/\b(le|la|les|l'|des)\b/g, ' ')
+    .replace(/\bcarr(efour|ef\.?|\.)? /g, 'carrefour ')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+/** Points placés par nom, toutes éditions : un point rattaché au centre d'une
+ * commune (geocodeAs) n'est pas une position. */
+function pointsPlacesParNom(itineraires) {
+  const index = new Map();
+  for (const [annee, ed] of Object.entries(itineraires.editions || {})) {
+    for (const [cle, etape] of Object.entries(ed.stages || {})) {
+      for (const t of etape.towns || []) {
+        if (!placed(t) || (t.geocodeAs && t.kind !== 'ville')) continue;
+        // Aussi sans la parenthèse (« Le Logis-du-Pin (La Martre) ») ; le point
+        // cherché, lui, garde la sienne : « Rennes (chemin de Vezin) » n'est pas Rennes.
+        for (const n of new Set([cleNom(t.label), cleNom(t.label.replace(/\([^)]*\)/g, ' '))])) {
+          if (!index.has(n)) index.set(n, []);
+          index.get(n).push({ id: `${annee}/${cle}`, lat: t.lat, lon: t.lon });
+        }
+      }
+    }
+  }
+  return index;
+}
+
+/** Étapes où le point `i` est déjà placé, à une position compatible avec ses
+ * voisins placés ; les candidats refusés par écrit sont écartés. */
+function dejaPlaces(towns, i, id, index) {
+  const t = towns[i];
+  const note = t.note || '';
+  if (!CHERCHE_EN_VAIN.test(note) || AUTRE_MOTIF.test(note)) return [];
+  const voisins = [towns.slice(0, i).reverse().find(placed), towns.slice(i + 1).find(placed)].filter(Boolean);
+  if (!voisins.length) return [];
+  return (index.get(cleNom(t.label)) || []).filter((c) => c.id !== id
+    && voisins.every((v) => distKm(c, v) <= Math.abs(t.km - v.km) + 1)
+    && !new RegExp(`candidat de ${c.id}(?![0-9a-z])[^;]*refusé`, 'i').test(note));
+}
 
 // Note du point : « départ réel … non situé », « … n'est pas situé »,
 // « non située (règle 25) ». La phrase d'étape standard de la règle 25
@@ -84,6 +146,41 @@ function ecartSansAllerRetour(note) {
   return pire;
 }
 
+/** Écart tel qu'une note l'écrit : « +2,9 % », « −0,4 % », « 0,0 % ». */
+function lirePct(texte) {
+  return Number(texte.replace(/[−–]/, '-').replace(',', '.'));
+}
+
+function ecrirePct(pct) {
+  return `${pct > 0 ? '+' : ''}${pct.toFixed(1).replace('-', '−').replace('.', ',')} %`;
+}
+
+/** Écarts qu'une note attribue à la page (« le tracé affiché donne X % »,
+ * « écart affiché sur la page : X % »). */
+function ecartsCites(note) {
+  const re = /(?:(?:tracé|tracée) affiché(?:e)? donne|écart affiché(?: sur la page)?(?: :| \()?|\bpage(?: publiée)? (?:affiche|donne)) ?([+−–-]?\d+(?:,\d+)?) ?%/gi;
+  return [...String(note || '').matchAll(re)].map((m) => lirePct(m[1]));
+}
+
+/** Chiffres annoncés par un « Hors tolérance (x %) » ou « Hors tolérance :
+ * x % » (avec « à vélo » ou « après 33.20 » entre les deux). */
+function horsTolerancesAnnoncees(note) {
+  const re = /hors tolérance(?: à vélo)?(?: après [\d.]+)? ?(?:\(|:) ?([+−–-]?\d+(?:,\d+)?) ?%/gi;
+  return [...String(note || '').matchAll(re)].map((m) => lirePct(m[1]));
+}
+
+/** Vrai si le route_check ne porte plus sur les points actuels de l'étape
+ * (tronçons comptés comme le fait check-itineraries.js). */
+function controlePerime(etape) {
+  const c = etape.route_check;
+  if (!c || !Number.isFinite(c.legs) || !Number.isFinite(c.profile_km)) return null;
+  const pts = routablePoints(measuredTowns(etape)).filter((p, i) => !(i === 0 && p.km === 0));
+  if (pts.length < 2) return `${c.legs} tronçons contrôlés, moins de deux points routables aujourd'hui`;
+  const km = pts[pts.length - 1].km - pts[0].km;
+  if (pts.length - 1 === c.legs && Math.abs(km - c.profile_km) < 0.05) return null;
+  return `${c.legs} tronçons sur ${c.profile_km} km au contrôle, ${pts.length - 1} sur ${Math.round(km * 10) / 10} km aujourd'hui`;
+}
+
 /** Altitude imprimée lue dans la note (« 1569 m imprimés »), sinon null. */
 function altitudeImprimee(note) {
   const m = String(note || '').match(/(?:^|; )(\d[\d   ]*(?:[.,]\d+)?) m imprimés/);
@@ -102,15 +199,30 @@ function ancreEtape(stageTowns, annee, cle) {
  * Contrôles hors ligne d'une plage d'années. Rend { compte, constats } où
  * constats est une liste { regle, etape, message }.
  */
-function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
+function auditer(itineraires, stageTowns, de, a, { margeLigne = 1, affiche = null } = {}) {
   const constats = [];
   const ajoute = (regle, etape, message) => constats.push({ regle, etape, message });
+  const index = pointsPlacesParNom(itineraires);
   for (const annee of Object.keys(itineraires.editions || {}).sort()) {
     if (annee < String(de) || annee > String(a)) continue;
     for (const [cle, etape] of Object.entries(itineraires.editions[annee].stages || {})) {
       const id = `${annee}/${cle}`;
       const towns = etape.towns || [];
       const c = etape.route_check;
+      const perime = controlePerime(etape);
+      if (perime) ajoute('perime', id, perime);
+      const vu = affiche ? affiche(annee, cle) : null;
+      if (vu && Number.isFinite(vu.delta_pct)) {
+        const cites = ecartsCites(etape.note);
+        const texte = ecrirePct(vu.delta_pct);
+        const contredit = c && (Math.abs(c.delta_pct) <= c.tolerance_pct) !== vu.within;
+        const dedans = c && Math.abs(c.delta_pct) <= c.tolerance_pct && vu.within;
+        const perimes = horsTolerancesAnnoncees(etape.note).filter((x) => c
+          && (dedans || [c.delta_pct, vu.delta_pct].every((v) => Math.abs(x - v) >= 0.05)));
+        if (perimes.length) ajoute('ecartAffiche', id, `« Hors tolérance (${ecrirePct(perimes[0])}) » périmé : ${c.delta_pct} % au contrôle, ${texte} sur la page`);
+        else if (cites.some((x) => Math.abs(x - vu.delta_pct) >= 0.05)) ajoute('ecartAffiche', id, `la note cite un autre écart affiché que ${texte}`);
+        else if (contredit && !cites.length) ajoute('ecartAffiche', id, `${c.delta_pct} % au contrôle, ${texte} sur la page, non cité par la note`);
+      }
       if (!c) ajoute('sansControle', id, 'aucun route_check');
       else {
         const ok = Math.abs(c.delta_pct) <= c.tolerance_pct;
@@ -124,9 +236,11 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         if (!ok && !/tolérance|écart|%/.test(etape.note || '')) ajoute('horsSansNote', id, `${c.delta_pct} %`);
       }
       let prec = null;
-      for (const t of towns) {
+      for (const [i, t] of towns.entries()) {
         if (!placed(t)) {
           if (!MOTIF.test(t.note || '')) ajoute('sansMotif', id, `km ${t.km} ${t.label}`);
+          const ailleurs = dejaPlaces(towns, i, id, index);
+          if (ailleurs.length) ajoute('dejaPlace', id, `km ${t.km} ${t.label} : placé en ${[...new Set(ailleurs.map((c) => c.id))].slice(0, 3).join(', ')}`);
           continue;
         }
         if (prec) {
@@ -283,7 +397,13 @@ async function main() {
   }
   const itineraires = JSON.parse(fs.readFileSync(path.join(DATA, 'stage_itineraries.json'), 'utf8'));
   const stageTowns = JSON.parse(fs.readFileSync(path.join(DATA, 'stage_towns.json'), 'utf8'));
-  const res = auditer(itineraires, stageTowns, de, a);
+  const pages = new Map();
+  const affiche = (annee, cle) => {
+    if (!pages.has(annee)) pages.set(annee, editionPage(annee));
+    const s = pages.get(annee) && pages.get(annee).stages.find((x) => x.key === cle);
+    return s ? s.check : null;
+  };
+  const res = auditer(itineraires, stageTowns, de, a, { affiche });
   if (args.includes('--alti')) {
     const pts = pointsAvecAltitude(itineraires, de, a);
     const alt = await auditerAltitudes(pts, mntGeoplateforme(), { seuil });
