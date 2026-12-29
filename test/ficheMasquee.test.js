@@ -77,6 +77,11 @@ test('fiche d\'une trace dont les côtes sont masquées : pas « aucune côte d�
   assert.match(el('climbs').innerHTML, /zone de confidentialité/);
 });
 
+test('sortie masquée sans côte : le message ne laisse pas croire qu’il y en avait', async () => {
+  const el = await rendre({ samples: [], track: { router: 'trace', distance_m: 11000, approx_segments: [], geojson: { geometry: { coordinates: [] } } } });
+  assert.doesNotMatch(el('climbs').innerHTML, /celles qui touchent|sont retirées/);
+});
+
 test('vue 3D : les trous de la trace publiée arrivent au relief (toPayload)', () => {
   global.EF = Object.assign(Object.create(EF), { qs: () => null });
   global.EFProfile = EFProfile;

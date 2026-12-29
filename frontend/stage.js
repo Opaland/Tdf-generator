@@ -760,7 +760,7 @@ function renderFiche() {
   // Côte par côte.
   const climbsBox = document.getElementById('climbs');
   climbsBox.innerHTML = FULL.climbs.length ? '' : `<p class="meta-line">${FULL.privacyMasked
-    ? 'Aucune côte à montrer : celles qui touchent une zone de confidentialité sont retirées.'
+    ? 'Aucune côte à montrer (une côte qui toucherait une zone de confidentialité ne serait pas publiée).'
     : 'Aucune côte détectée (seuil : ≥ 1,5 km à ≥ 3 %).'}</p>`;
   for (const [ci, c] of FULL.climbs.entries()) {
     const div = document.createElement('div');
