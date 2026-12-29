@@ -59,7 +59,7 @@ beforeEach(() => {
   global.getComputedStyle = () => ({});
   global.history = { replaceState: (a, b, u) => { global.location.href = String(u); } };
   const couche = new Proxy({}, { get: (t, k) => (k === 'then' ? undefined : () => couche) });
-  global.L = new Proxy({}, { get: (t, k) => (k === 'map' ? () => ({ setView() { return this; }, on: (e, f) => { carte[e] = f; }, fitBounds() {}, removeLayer() {} }) : () => couche) });
+  global.L = new Proxy({}, { get: (t, k) => (k === 'map' ? () => ({ setView() { return this; }, on: (e, f) => { carte[e] = f; }, fitBounds() {}, removeLayer() {}, distance: () => 0 }) : () => couche) });
   global.EFProfile = require('../frontend/profile.js');
   global.EF = Object.assign(Object.create(EFReel), {
     initChrome: async () => {}, addBaseLayers() {}, osmLayer: () => couche, sortableHeaders() {}, labelCells() {},
@@ -245,4 +245,15 @@ test('#1108 : le champ fichier est atteignable au clavier, son focus se voit sur
   assert.match(lire('diag.html'), /<input type="file" id="backup-file" class="sr-only"[^>]*>\s*<label [^>]*for="backup-file"/);
   assert.doesNotMatch(lire('diag.html'), /<input type="file"[^>]*display:\s*none/);
   assert.match(lire('style.css'), /input\.sr-only:focus-visible \+ label \{\s*outline: 2px/);
+});
+
+test('#1128 : carte d’un tour de traces — ni colonne ni total « reconstitués »', async () => {
+  for (const [router, colonne, total] of [['trace', 'Km', /distance totale/], ['brouter', 'Km reconst.', /distance reconstituée/]]) {
+    reponses['GET /api/editions'] = [{ id: 3, name: 'T', is_custom: 1 }];
+    reponses['GET /api/editions/3/mapdata'] = { edition: {}, stages: [{ stage: etape(1), track: { router, coords: [[6, 45], [6.1, 45]] } }] };
+    await ouvrir('tourmap.js', 'http://localhost/tour.html');
+    await new Promise((ok) => setImmediate(ok));
+    assert.strictEqual(el('#tour-stages th[data-k="gen"]').textContent, colonne);
+    assert.match(el('tour-stats').innerHTML, total);
+  }
 });

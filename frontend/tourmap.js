@@ -169,7 +169,9 @@ function renderStatTiles(data) {
   for (const c of allClimbs) byCat[c.category] = (byCat[c.category] || 0) + 1;
   const highest = allClimbs.reduce((a, c) => (c.summit_ele_m > (a?.summit_ele_m || 0) ? c : a), null);
   // Un tour de traces importées n'a rien de reconstitué (#1128).
-  const distance = data.stages.some((st) => st.track?.router === 'trace') ? 'distance totale' : 'distance reconstituée';
+  const traces = data.stages.some((st) => st.track?.router === 'trace');
+  const distance = traces ? 'distance totale' : 'distance reconstituée';
+  document.querySelector('#tour-stages th[data-k="gen"]').textContent = traces ? 'Km' : 'Km reconst.';
   const tiles = [
     { v: rows.length, l: 'étapes' },
     { v: totalKm.toFixed(0) + ' km', l: rows.some((r) => r.gen == null) ? `${distance} (${rows.filter((r) => r.gen != null).length}/${rows.length} étapes)` : distance },
