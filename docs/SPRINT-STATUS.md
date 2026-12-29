@@ -7421,5 +7421,5 @@ des dates futures ; textes.
 - [x] 52.2 (XS, #1092) Pare-feu du guide Synology, page des variables, sonde de
   `geo.api.gouv.fr`. CA : deux tests comparent les guides au code.
 - [x] 52.3 (XS, #1084) Audit de curation : tous les « sans lui … vers X % » d'une
-  note sont lus, le plus grand compte ; tiret demi-cadratin, « environ » et point
-  avant le chiffre reconnus. CA : même bilan qu'avant sur les données réelles.
+  note sont lus, le plus grand compte ; tiret demi-cadratin, « environ » et point entre parenthèses
+  reconnus. CA : même bilan qu'avant sur les données réelles.
