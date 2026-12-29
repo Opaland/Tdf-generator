@@ -101,4 +101,61 @@ function noteEtapePublique(note) {
   return t.replace(/ ?\(\s*\)/g, '').replace(/ {2,}/g, ' ').replace(/ ([.,])(?!\d)/g, '$1').trim();
 }
 
-module.exports = { notesPubliques, editionPublique, noteEtapePublique };
+/** Journal des notes de vérification (fiche d'étape, #1116) : les renvois y
+ * portent souvent la phrase (« voir issue #243 (…) », « dépend de PR #305 »).
+ * Réécritures propres à ce journal, avant le traitement commun. */
+const JOURNAL = [
+  [/Voir issue de suivi pour une éventuelle option de profil de routage par étape\./g, 'Un profil de routage par étape reste une option.'],
+  [/voir issue #243 \(profil de routage par étape\/terrain\)/g, 'piste d’un profil de routage par étape/terrain'],
+  [/que l'issue #243 \(/g, 'que d’autres étapes ('],
+  [/cités dans l'issue #\d+/g, 'cités auparavant'],
+  [/qu'issue #248 \(Lautaret\)/g, 'que Lautaret'],
+  [/(^|[.!?] )issue #\d+ : (\p{Ll})/giu, (_, avant, lettre) => avant + lettre.toUpperCase()],
+  [/(^|[.!?] )issue #\d+ et /giu, '$1Et '],
+  // Branches et PR non fusionnées au moment d'écrire.
+  [/, qui dépend de PR #\d+ \([^()]*\)/g, ''],
+  [/ — branche rebasée (?:de|dessus)[^.]*(?=\.)/g, ''],
+  [/la branche rebasée sur origin\/[\w/-]+ \(PR #\d+\)/g, 'le correctif du code'],
+  [/ \(base = branche de PR #\d+\)/g, ''],
+  [/après rebase sur PR #\d+/g, 'après correctif du code'],
+  [/le correctif de PR #\d+/g, 'un correctif du code'],
+  [/Dépend de PR #\d+/g, 'Dépend d’un correctif du code'],
+  [/dépend de PR #\d+/g, 'dépend d’un correctif du code'],
+  [/ — issues? #\d+\)/g, ')'],
+  [/tant que la PR #\d+ (\([^()]*\)) n'est pas mergée/g, 'tant que son correctif $1 n’est pas livré'],
+  [/, PR #\d+\)/g, ')'],
+  [/\(PR #\d+, /g, '('],
+  [/ ?\(PR #\d+\)/g, ''],
+  [/ ?PR #\d+/g, ''],
+  [/(du )?périmètre d'une PR de données/g, '$1périmètre d’une correction de données'],
+  [/de cette PR de données|de cette PR\b/g, 'de cette curation'],
+  [/dans cette PR\b/g, 'dans cette curation'],
+  [/\(PR séparée\)/g, '(correctif séparé)'],
+  [/\(test via script, pas par PR — voir historique de session\)/g, '(test par script)'],
+  // CLAUDE.md, epics, stories, tâches.
+  [/ ?\((?:règle )?CLAUDE\.md(?:,? (?:règle \d+|#\d+))?\)/g, ''],
+  [/voir CLAUDE\.md, /g, ''],
+  [/ — esprit CLAUDE\.md règle \d+/g, ''],
+  [/CLAUDE\.md règle \d+ : /g, ''],
+  [/interdiction CLAUDE\.md de/g, 'interdiction de'],
+  [/ ?\(voir task #\d+, docs\/SPRINT-STATUS\.md Epic [\d.]+\)/g, ''],
+  [/, voir task #\d+/g, ''],
+  [/ — backlog #\d+ section \w, chantier '[^']*'/g, ''],
+  [/, Epic [\d.]+\)/g, ')'],
+  [/ ?\((?:story [\d.]+|correctif issue #\d+)\)/g, ''],
+  // Numéros d'issue restants.
+  [/voir issue #\d+, /g, ''],
+  [/\(issues? #\d+(?:\/#\d+)*, /g, '('],
+  [/,? issues? #\d+(?:\/#\d+)*/g, ''],
+];
+
+/** Note de vérification telle que le visiteur la lit (#1116). */
+function noteVerificationPublique(note) {
+  if (typeof note !== 'string') return note;
+  // « pickFeature() » : parenthèses vides d'un appel, à ne pas prendre pour
+  // celles qu'un renvoi retiré laisse derrière lui.
+  const t = JOURNAL.reduce((x, [re, par]) => x.replace(re, par), note).replace(/(?<=\w)\(\)/g, '§§');
+  return noteEtapePublique(t).replace(/§§/g, '()');
+}
+
+module.exports = { notesPubliques, editionPublique, noteEtapePublique, noteVerificationPublique };

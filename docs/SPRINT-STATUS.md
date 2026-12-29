@@ -7497,7 +7497,7 @@ défaut reproduit avant d'être corrigé.
 Lot : 3 S et 6 XS. Chaque constat est reproduit avant d'être corrigé ; un
 constat faux est noté tel quel, sans changement.
 
-- [ ] 53.21 (S, #1116) Notes de vérification de la fiche d'étape : sur les
+- [x] 53.21 (S, #1116) Notes de vérification de la fiche d'étape : sur les
   données réelles (`historic_routes.json`), aucun renvoi interne affiché
   (« CLAUDE.md règle », « issue # », « PR # »), aucune mesure perdue ; donnée
   curée inchangée.
