@@ -553,8 +553,9 @@ build.
 ## Démo spéculative (`npm run demo:2027`)
 
 `scripts/demo-2027.js` génère deux étapes d'un **parcours 2027 imaginé**, à
-titre d'exercice algorithmique — **aucun Tour 2027 n'est annoncé à ce jour**
-(l'ASO présente le parcours de l'année N+1 en octobre de l'année N). Édition
+titre d'exercice algorithmique, **sans lien avec le vrai Tour 2027**, dont le
+parcours a été présenté le 22/10/2026
+([parcours officiel](https://www.letour.fr/fr/parcours-general)). Édition
 créée à part (`is_custom`), jamais mélangée aux données sourcées de
 `historic_routes.json` :
 

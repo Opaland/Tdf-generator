@@ -2,10 +2,9 @@
 'use strict';
 // Démo SPÉCULATIVE — Tour de France 2027 (parcours HYPOTHÉTIQUE, non officiel).
 //
-// Aucune étape du Tour 2027 n'est annoncée à ce jour : l'ASO présente
-// habituellement le parcours de l'année N+1 en octobre de l'année N, donc
-// rien d'officiel n'existe encore. Les deux étapes ci-dessous reprennent un
-// parcours imaginé à titre d'exercice (projet externe « tdf2027 »,
+// Sans lien avec le vrai Tour 2027, présenté le 22/10/2026
+// (https://www.letour.fr/fr/parcours-general). Les deux étapes ci-dessous
+// reprennent un parcours imaginé à titre d'exercice (projet externe « tdf2027 »,
 // reconstruction déclarée « NON OFFICIELLE » par ses propres auteurs) choisi
 // ici pour son intérêt algorithmique plutôt que pour son exactitude :
 //   - étape 1, Édimbourg → Carlisle : géocodage hors France (repli Nominatim),
