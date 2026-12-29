@@ -54,6 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.construit.outputs.sha }}
+      donnees: ${{ steps.donnees.outputs.date }}
     # 15 min suffit largement à la petite démo ; le catalogue complet
     # (inputs.full) prend ~2-3h en conditions réelles (mesuré localement,
     # concurrence 8) — un seul timeout généreux couvre les deux cas, un
@@ -67,6 +68,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Date des données de démo calculées ici (#1132) : avant la restauration
+      # du cache, moins une heure — plus que l'envoi d'un cache —, pour rester
+      # plus anciennes que tout catalogue que ce run n'a pas pu lire.
+      - name: Noter le début du run
+        id: debut
+        run: echo "date=$(( $(date -u +%s) - 3600 ))" >> "$GITHUB_OUTPUT"
       # Le cache SQLite d'ÉtapeForge est réutilisé d'un build à l'autre : on ne
       # re-géocode/re-route/re-échantillonne jamais deux fois la même chose.
       # Clé distincte demo/full : un run "full" (113 éditions — taille jamais
@@ -264,6 +271,7 @@ jobs:
       # est 'done') publierait un mélange catalogue-partiel + petite démo —
       # ni l'un ni l'autre, jamais ce que documente ce fichier.
       - name: Générer la démo avec les APIs réelles (routes et altimétrie vraies)
+        id: demo
         if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise)) && !(startsWith(steps.restore_data_cache.outputs.cache-matched-key, 'etapeforge-data-full-v6-') && steps.full_complete.outputs.complete == 'true') }}
         env:
           WIPE_PARTIAL_FULL_CACHE: ${{ startsWith(steps.restore_data_cache.outputs.cache-matched-key, 'etapeforge-data-full-v6-') && steps.full_complete.outputs.complete != 'true' }}
@@ -318,8 +326,20 @@ jobs:
           # sauverait rien (issue #996). Relancée, elle continue.
           node scripts/reprendre-mal-placees.js --minutes 240
       - name: Importer et générer le catalogue complet (113 éditions, ~2-3h, déclenchement manuel)
+        id: complet
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
         run: node scripts/import-all-and-generate.js
+      # La date suit les données dans le cache. Calcul long : sa fin. Démo : le
+      # début du run moins une heure. Republication d'un cache : sa date d'origine (rien à
+      # écrire). Voir le job `deploy` (#1132).
+      - name: Dater les données calculées
+        if: ${{ always() && (steps.demo.outcome != 'skipped' || steps.complet.outcome != 'skipped' || steps.reprise.outcome == 'success') }}
+        env:
+          DEBUT: ${{ steps.debut.outputs.date }}
+          DEMO: ${{ steps.demo.outcome != 'skipped' }}
+        run: |
+          mkdir -p data
+          if [ "$DEMO" = true ]; then echo "$DEBUT"; else date -u +%s; fi > data/.donnees-date
       # Même condition de repli que le step "Générer la démo" ci-dessus : si
       # ce run "démo" a republié un catalogue complet déjà restauré tel
       # quel (rien généré, rien modifié), inutile de le dupliquer sous une
@@ -350,6 +370,9 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Construire la démo statique
         run: npm run build:site
+      - name: Noter la date des données construites
+        id: donnees
+        run: echo "date=$(cat data/.donnees-date 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
       # Taille du site généré, en clair dans les logs : GitHub Pages refuse
       # un déploiement au-delà de ~1 Go et peut expirer au-delà de 10 min de
       # transfert (limites documentées d'actions/upload-pages-artifact) — un
@@ -395,6 +418,38 @@ jobs:
             echo "publier=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Site construit sur $CONSTRUIT, main est à $tete : non publié, le run du dernier push s'en charge"
           fi
-      - id: deployment
+      # Même tête de main, mais un cache lu avant la fin d'un long calcul : le
+      # site construit porte d'anciennes données (#1132). La date de celles en
+      # ligne est gardée dans le cache du dépôt (le CDN de Pages pourrait
+      # servir une valeur périmée) ; absente, rien ne s'oppose.
+      - name: Retrouver la date des données en ligne
         if: ${{ steps.tete.outputs.publier == 'true' }}
+        uses: actions/cache/restore@v6
+        with:
+          path: publie
+          key: etapeforge-publie-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: etapeforge-publie-
+      - name: Vérifier que les données ne sont pas plus anciennes que celles en ligne
+        id: fraicheur
+        if: ${{ steps.tete.outputs.publier == 'true' }}
+        env:
+          CONSTRUITES: ${{ needs.build.outputs.donnees }}
+        run: |
+          en_ligne=$(cat publie/donnees-date 2>/dev/null || echo 0)
+          if (( CONSTRUITES >= en_ligne )); then
+            echo "publier=true" >> "$GITHUB_OUTPUT"
+            mkdir -p publie
+            echo "$CONSTRUITES" > publie/donnees-date
+          else
+            echo "publier=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Données construites ($CONSTRUITES) plus anciennes que celles en ligne ($en_ligne) : non publiées. Si le prochain push le répète, relancer un run « full » ou « reprise »."
+          fi
+      - id: deployment
+        if: ${{ steps.fraicheur.outputs.publier == 'true' }}
         uses: actions/deploy-pages@v5
+      - name: Garder la date des données en ligne
+        if: ${{ steps.deployment.outcome == 'success' }}
+        uses: actions/cache/save@v6
+        with:
+          path: publie
+          key: etapeforge-publie-${{ github.run_id }}-${{ github.run_attempt }}

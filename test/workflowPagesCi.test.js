@@ -77,7 +77,7 @@ test('déploiement : seulement si le commit construit est la tête de main', () 
   const garde = rang(deploy, /^name: Vérifier que le site construit/);
   const publie = rang(deploy, /actions\/deploy-pages@/);
   assert.ok(garde < publie);
-  assert.match(etapes(deploy)[publie], /if: \$\{\{ steps\.tete\.outputs\.publier == 'true' \}\}/);
+  assert.match(etapes(deploy)[publie], /if: \$\{\{ steps\.fraicheur\.outputs\.publier == 'true' \}\}/);
   assert.match(etapes(deploy)[garde], /CONSTRUIT: \$\{\{ needs\.build\.outputs\.sha \}\}/);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-tete-'));
@@ -98,6 +98,64 @@ test('déploiement : seulement si le commit construit est la tête de main', () 
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// Issue #1132. Le cas : un push lit le cache juste avant qu'un long calcul
+// n'y écrive, puis publie après lui. Les scripts du workflow sont rejoués avec
+// deux dossiers de travail (un par run) et le dossier `publie` partagé.
+test('données : un run parti d\'un cache périmé ne remplace pas celles en ligne', () => {
+  const { build, deploy } = jobs(PAGES);
+  const pas = (j, nom) => etapes(j)[rang(j, new RegExp(`^(id: \\w+\\n {8})?name: ${nom}|^name: ${nom}`))];
+  // Script d'une étape, sur une ligne ou en bloc.
+  const corps = (e) => (/\n {8}run: \|\n/.test(e) ? script(e) : /\n {8}run: (.*)/.exec(e)[1]);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-donnees-'));
+  try {
+    const lancer = (nom, e, env = {}) => {
+      const cwd = path.join(dir, nom);
+      fs.mkdirSync(cwd, { recursive: true });
+      const sortie = path.join(cwd, 'sortie');
+      fs.writeFileSync(sortie, '');
+      execFileSync('bash', ['-e', '-c', corps(e)], { cwd, env: { PATH: process.env.PATH, GITHUB_OUTPUT: sortie, ...env }, stdio: 'pipe' });
+      return fs.readFileSync(sortie, 'utf8').trim().replace(/^\w+=/, '');
+    };
+    const dater = pas(build, 'Dater les données calculées');
+    const noter = pas(build, 'Noter la date des données construites');
+    const verifier = pas(deploy, 'Vérifier que les données');
+    const publie = path.join(dir, 'deploy', 'publie');
+    const publier = (CONSTRUITES) => lancer('deploy', verifier, { CONSTRUITES });
+
+    // Aucune date en ligne (premier passage) : on publie.
+    assert.strictEqual(publier('0'), 'true');
+
+    // B (push, démo) démarre et lit un cache vide avant que A n'ait fini de
+    // l'envoyer : sa date reste antérieure même si A a daté juste avant.
+    const debutB = lancer('b', pas(build, 'Noter le début du run'));
+    // A (long calcul) finit, date ses données, publie.
+    lancer('a', dater, { DEMO: 'false', DEBUT: '1' });
+    const dateA = lancer('a', noter);
+    assert.ok(Number(dateA) >= Number(debutB), 'un long calcul est daté de sa fin');
+    assert.strictEqual(publier(dateA), 'true');
+    // B finit son calcul après A : ses données restent datées de son début.
+    lancer('b', dater, { DEMO: 'true', DEBUT: debutB });
+    assert.strictEqual(publier(lancer('b', noter)), 'false');
+    assert.strictEqual(fs.readFileSync(path.join(publie, 'donnees-date'), 'utf8').trim(), dateA);
+
+    // Cache complet d'avant A, republié tel quel : refusé ; le même : publié.
+    assert.strictEqual(publier(String(Number(dateA) - 3600)), 'false');
+    assert.strictEqual(publier(lancer('sans-date', noter)), 'false');
+    assert.strictEqual(publier(dateA), 'true');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+
+  // Le début est noté avant la lecture du cache, la date écrite avant sa
+  // sauvegarde, et celle en ligne gardée seulement après un déploiement réussi.
+  assert.ok(rang(build, /^name: Noter le début du run/) < rang(build, /actions\/cache\/restore@/));
+  assert.ok(rang(build, /^name: Dater les données/) < rang(build, /actions\/cache\/save@/));
+  assert.match(pas(build, 'Dater les données calculées'), /steps\.demo\.outcome != 'skipped' \|\| steps\.complet\.outcome != 'skipped' \|\| steps\.reprise\.outcome == 'success'/);
+  const garde = rang(deploy, /actions\/cache\/save@/);
+  assert.ok(rang(deploy, /actions\/deploy-pages@/) < garde);
+  assert.match(etapes(deploy)[garde], /if: \$\{\{ steps\.deployment\.outcome == 'success' \}\}/);
 });
 
 test('pages.yml : ni permission ni déclencheur ajoutés', () => {

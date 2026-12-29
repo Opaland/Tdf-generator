@@ -439,7 +439,9 @@ repli automatique sur le simulateur
 hors-ligne si une API est indisponible, avec étiquetage du mode utilisé. Lancé
 à la main avec `reprise`, il regénère seulement les étapes mal placées du
 catalogue ; ce run long publie le code de `main` au moment de construire le
-site, jamais celui de son départ. La
+site, jamais celui de son départ. Des données calculées avant celles
+en ligne (cache lu avant la fin d'un long calcul) ne sont pas publiées : le run
+le signale. La
 création d'étapes reste réservée à la version locale (`npm start`).
 
 ## NAS Synology / Docker
