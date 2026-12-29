@@ -108,7 +108,8 @@ const EFTrace = {
 
   /** Premier tronçon depuis le km 0 : le calcul ne le juge pas (le départ
    * réel est souvent hors de la ville, et le km 0 n'est pas la ville), mais
-   * à 15 km et 40 % d'écart ce n'est plus un départ fictif (#1016). */
+   * à +40 % ou −30 %, avec 15 km d'écart au moins, ce n'est plus un départ
+   * fictif (#1016). */
   departDouteux(t, k, points) {
     if (k !== 1 || !points) return false;
     const a = points[t.lieux[0]];
