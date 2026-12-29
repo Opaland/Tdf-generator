@@ -10,6 +10,7 @@ const { loadStageFull } = require('../pipeline/generate');
 const { deWikipedia, nomLieu } = require('../pipeline/affichage');
 const { getSetting } = require('./settings');
 const { maskStage, parseZones, PRIVACY_ZONES_KEY } = require('../pipeline/privacy');
+const { etapesDuTour } = require('../pipeline/ordreEtapes');
 const csp = require('./csp');
 const { arrondi, arrondir } = require('../pipeline/ficheCompacte');
 const EF = require('../frontend/common.js');
@@ -862,7 +863,7 @@ function tourToStandaloneHtml(editionId) {
     throw err;
   }
   const stageRows = db
-    .prepare(`SELECT id FROM stages WHERE edition_id = ? ORDER BY stage_order, id`)
+    .prepare(etapesDuTour('s.id'))
     .all(editionId);
   // loadExportable : une trace rattachée au tour passe par les zones de
   // confidentialité, comme son export d'étape (relecture adverse).

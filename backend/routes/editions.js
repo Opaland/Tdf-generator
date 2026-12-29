@@ -14,6 +14,7 @@ const { editionPublique } = require('../../pipeline/notesPubliques');
 const { assainirChecks } = require('../../pipeline/checks');
 const { etapeAffichee, ligneAffichee } = require('../../pipeline/affichage');
 const { ECART_FORT_PCT } = require('../../frontend/common.js');
+const { etapesDuTour } = require('../../pipeline/ordreEtapes');
 
 /** Liste des éditions avec leurs comptes d'étapes — source unique de
  * `GET /api/editions` et de `data/editions.json` du site statique (issue
@@ -128,7 +129,7 @@ module.exports = function register(app) {
         .map((r) => r.id)
     );
     const stages = db
-      .prepare('SELECT * FROM stages WHERE edition_id = ? ORDER BY stage_order, id')
+      .prepare(etapesDuTour('s.*'))
       .all(edition.id)
       .map((s) => etapeAffichee({
         ...nombresSurs(db, 'stages', s),
@@ -204,7 +205,7 @@ module.exports = function register(app) {
     const edition = db.prepare('SELECT * FROM editions WHERE id = ?').get(editionId);
     if (!edition) return res.status(404).json({ error: 'Édition introuvable' });
     nombresSurs(db, 'editions', edition);
-    const ids = db.prepare('SELECT id FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(editionId);
+    const ids = db.prepare(etapesDuTour('s.id')).all(editionId);
     const stages = ids.map((r) => stagePayload(loadExportable(r.id), { maxSamples: 200, maxTrack: 500 }));
     res.json({ edition: editionPublique({ ...edition, source: edition.source ? JSON.parse(edition.source) : null }), stages });
   }));

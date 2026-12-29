@@ -13,6 +13,7 @@ const { isOffline } = require('../../pipeline/http');
 const { itineraireDe, cleEtape } = require('./recits');
 const { ligneAffichee, etapeAffichee } = require('../../pipeline/affichage');
 const { communesAlong } = require('../../pipeline/communes');
+const { ORDRE_ETAPES } = require('../../pipeline/ordreEtapes');
 const { communeDe } = require('../../pipeline/importTrack');
 const { masque, parseZones, PRIVACY_ZONES_KEY } = require('../../pipeline/privacy');
 const { getSetting } = require('../settings');
@@ -104,7 +105,7 @@ module.exports = function register(app) {
                 CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lon,
                 s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year, s.source AS etape_source
          FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
-         ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`
+         ORDER BY COALESCE(e.year, 9999), ${ORDRE_ETAPES}`
       )
       .all()
       .map((s) => {

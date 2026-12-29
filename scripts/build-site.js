@@ -41,6 +41,7 @@ const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
 const { versionPubliee, FICHIER: FICHIER_VERSION } = require('../pipeline/versionPubliee');
 const { compacterFiche, alertePoids } = require('../pipeline/ficheCompacte');
+const { ORDRE_ETAPES, etapesDuTour } = require('../pipeline/ordreEtapes');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
 const { tracesEdition } = require('../pipeline/traces');
@@ -256,7 +257,7 @@ function main() {
               s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year, s.source AS etape_source
        FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
        WHERE s.state = 'done'
-       ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`
+       ORDER BY COALESCE(e.year, 9999), ${ORDRE_ETAPES}`
     )
     .all()
     .map(ligneAffichee);
@@ -302,7 +303,7 @@ function main() {
   for (const e of editions) {
     // Commune, région et pays de départ masqués comme dans les exports
     // (zones de confidentialité, seconde relecture adverse).
-    const full = db.prepare('SELECT * FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(e.id)
+    const full = db.prepare(etapesDuTour('s.*')).all(e.id)
       .map((s) => ({ ...s, ...hintsOf(s.id) }))
       .map(stageWithoutHr)
       .map((s) => etapeAffichee(s))
