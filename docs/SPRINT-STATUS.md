@@ -7450,7 +7450,7 @@ téléphone, avec contrôle d'accessibilité.
 - [x] 53.7 (S, #1097) Échec de génération : service et cause nommés, « Réessayer »
   et « Modifier l'étape » ; une trace importée se réimporte. CA : testé, vu au
   navigateur.
-- [ ] Les notes de transcription montrent aux visiteurs des renvois internes
+- [x] Les notes de transcription montrent aux visiteurs des renvois internes
   (« règle 25 ») sur 71 pages d'édition — décidé par Cédric le 29/12 : repliées, sans
   « règle N » (story 53.20).
 
@@ -7525,3 +7525,20 @@ constat faux est noté tel quel, sans changement.
   côte : pas comptée comme arrivée.
 - [x] 53.29 (XS) `compare.html` et `tour.html` : un identifiant inconnu ne reste
   pas dans l'adresse.
+
+## Epic 54 — Étude du backlog et revue des personas (demande de Cédric du 29/12/2026)
+
+Six études en parallèle : issues produit, curation 1951-1969, curation 1970-2026,
+documents et stories, personas, parcours joués au navigateur. 32 issues créées,
+onze fermées (livrées ou reprises ailleurs), les autres remises à l'état réel.
+
+- [x] 54.1 (S) Personas. CA : chaque affirmation de `docs/PERSONAS.md` revérifiée
+  contre la 2.4.1 ; cinq personnes ajoutées (Ange, Monique, Lucas, Hélène,
+  Nadia) ; `revue-personas` passe de 37 à 47 lecteurs, chacun des dix nouveaux
+  justifié par un défaut ou un risque réel ; fichiers Copilot et Gemini régénérés.
+- [ ] 54.2 Application et site : #1119 à #1133. Le critère d'acceptation de chaque
+  story est dans son issue (« Impact attendu »), ici comme plus bas.
+- [ ] 54.3 Tests, CI, dépendances, documents : #1134 à #1138.
+- [ ] 54.4 Curation : #1142 à #1149.
+- [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
+  payant), #1141 (Tour Femmes), #1150 (km illisibles).
