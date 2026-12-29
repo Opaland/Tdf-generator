@@ -54008,8 +54008,11 @@
        "label": "La Croix-des-Ardillières",
        "km": 14,
        "kind": "lieu-dit",
-       "note": "65 m imprimés ; imprimé « LA CROIX-DES-ARDILLIERES » ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim, nom seul et variantes, et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "65 m imprimés ; imprimé « LA CROIX-DES-ARDILLIERES » ; lieu-dit « les Ardillières » (BD TOPO), point de 1986/9, compatible avec les voisins (29/12/2026)",
+       "confidence": "ok",
+       "lat": 47.36731,
+       "lon": -1.73028,
+       "how": "bdtopo"
       },
       {
        "label": "Vigneux",
@@ -54054,17 +54057,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 38.1,
+      "routed_km": 40.8,
       "profile_km": 38.5,
-      "delta_pct": -1.1,
+      "delta_pct": 5.9,
       "tolerance_pct": 5,
       "coverage_pct": 86,
       "car_legs": 0,
-      "legs": 2,
+      "legs": 3,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Hors tolérance (+5,9 %, 40,8 km routés pour 38,5 ; page +5,9 %) depuis que La Croix-des-Ardillières est placée (point de 1986/9) : le −1,1 % d'avant ne tenait qu'à son absence. Saint-Étienne-de-Montluc → Nantes fait 21,2 km routés pour 18,5 ; cause non établie (29/12/2026)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1959/59_7.jpg",
@@ -188571,8 +188575,11 @@
        "label": "La Croix-des-Ardillières",
        "km": 99.5,
        "kind": "lieu-dit",
-       "note": "km 163,5 du profil prévu Lorient → Nantes, recalé de −64 sur la marque rouge du départ (hypothèse) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "km 163,5 du profil prévu Lorient → Nantes, recalé de −64 sur la marque rouge du départ (hypothèse) ; lieu-dit « les Ardillières » (BD TOPO), point de 1986/9, compatible avec les voisins (29/12/2026)",
+       "confidence": "ok",
+       "lat": 47.36731,
+       "lon": -1.73028,
+       "how": "bdtopo"
       },
       {
        "label": "Côte de la Paquelais",
@@ -188622,13 +188629,13 @@
      "circuit_km": 127.5,
      "note": "Demi-étape 9b Plumelec → Nantes, transcrite sous hypothèse (issue #552, choix par défaut d'Henri et de Mireille) : le seul profil publié est celui de l'étape prévue Lorient → Nantes (196,5 km), annoté en rouge ; aucune source lue ne décrit le parcours couru. Les km sont ceux du profil prévu moins 64, km de la marque rouge verticale tracée entre les deux sommets de la côte de Cadoudal (imprimée au km 62,5, hors de 9b), soit 132,5 km, pour 132 sur la fiche de l'étape du Dico du Tour et 138 dans stage_towns.json (138,5 dans le tableau du Dico) : écart non tranché. Circuit final de Nantes : l'entrée de ville (km 117,5 recalé) n'annonce pas le circuit, l'« entrée du circuit » imprimée avec le 1er passage au km 127,5 recalé, oui (circuit_km, règle 19), arrivée au km 132,5. La demi-étape 9a (contre-la-montre par équipes Lorient → Plumelec, 69 km) n'est pas transcrite : son parcours n'est pas sourcé, la croix rouge du profil (Landévant à Grand-Champ) suggère un autre tracé. Départ non placé (aucun nom au km 64), arrivée à l'ancre de Nantes. Contrôle à vélo : −5,0 %, à la limite de la tolérance (le recalage ne change pas la mesure) ; tronçons suspects (règle 11) : Saint-Perreux → Redon 2,7 km à vol d'oiseau pour 7 et Orvault → Nantes 7,8 pour 14 (détours non transcrits), Redon → Rozay 18,5 pour 17,5 (Rozay, hameau de Plessé sur la D 164). Écart affiché sur la page : −5,1 % (111 km de tracé pour 117 imprimés), hors tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne −5,0 %.",
      "route_check": {
-      "routed_km": 111.1,
+      "routed_km": 111.2,
       "profile_km": 117,
       "delta_pct": -5,
       "tolerance_pct": 5,
       "coverage_pct": 85,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -208390,6 +208397,16 @@
        "confidence": "ok"
       },
       {
+       "label": "La Croix des Ardillières",
+       "km": 23,
+       "kind": "ville",
+       "lat": 47.36731,
+       "lon": -1.73028,
+       "how": "bdtopo",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1986_9) ; lieu-dit « les Ardillières » (BD TOPO) (29/12/2026)"
+      },
+      {
        "label": "Fay-de-Bretagne",
        "km": 30,
        "kind": "ville",
@@ -208397,7 +208414,17 @@
        "lon": -1.78982,
        "how": "commune-ign",
        "confidence": "ok",
-       "note": "aller-retour de 5,5 km vers Notre-Dame-des-Landes (33.12, règle 9) : le point est à 50 m de la mairie (Nominatim) ; Vigneux → Fay → Notre-Dame-des-Landes fait demi-tour au routage, tracé réel non sourcé — laissé tel quel"
+       "note": "point à 50 m de la mairie (Nominatim) ; le demi-tour vers Notre-Dame-des-Landes disparaît avec La Croix des Ardillières et le carrefour du road book (29/12/2026)"
+      },
+      {
+       "label": "Carrefour D 18-D 42",
+       "km": 34.5,
+       "kind": "ville",
+       "lat": 47.40749,
+       "lon": -1.7324,
+       "how": "bdtopo",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1986_9) ; croisement D 16 × D 42 (BD TOPO), l'actuelle D 16 tenant vraisemblablement lieu de D 18 (déduit de la géométrie) (29/12/2026)"
       },
       {
        "label": "Notre-Dame-des-Landes",
@@ -208448,18 +208475,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 55.4,
+      "routed_km": 54.9,
       "profile_km": 54,
-      "delta_pct": 2.6,
+      "delta_pct": 1.7,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 6,
+      "legs": 8,
       "suspect_legs": 0,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 5,5 km à Fay-de-Bretagne (vers Notre-Dame-des-Landes), qui reste : le point est à la mairie, et le tracé réel entre les deux bourgs n’est pas sourcé. Sans lui, l’étape passe vers −17,7 % : le « ok » (+2,6 %) n’est pas probant (règle 24). Chiffre obtenu par calcul (distance routée moins deux fois les km repris), sans reroutage ; cause de ce nouvel écart non établie."
+     "note": "Aller-retour de 5,5 km à Fay-de-Bretagne résolu (29/12/2026) : le road book (memoireducyclisme.fr, tdf1986_9) passe par La Croix des Ardillières (km 23) et le carrefour D 18-D 42 (km 34,5), ajoutés. Écart du contrôle : +1,7 % (54,9 km routés pour 54) ; le tracé affiché donne +1,6 %."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_10.jpg",
@@ -235854,6 +235881,16 @@
        "how": "nominatim"
       },
       {
+       "label": "Soultzeren",
+       "km": 127,
+       "kind": "ville",
+       "lat": 48.0638,
+       "lon": 7.1027,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_11) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Col de la Schlucht",
        "km": 139,
        "kind": "col",
@@ -235861,7 +235898,7 @@
        "lon": 7.02266,
        "how": "nominatim",
        "confidence": "ok",
-       "note": "aller-retour (33.14) : depuis le Col du Wettstein (bien placé, panneau OSM), le routeur repart par la route des Crêtes (9 km repris) ; le profil (17 km) colle aussi à la descente par Soultzeren — tracé réel non établi ; routage voiture (OSRM, règle 20) : 17,1 km du Wettstein à la Schlucht pour 17 au profil, contre 21,3 km et l'aller-retour en vélo — c'est le routeur vélo qui évite la descente par Soultzeren, pas le point (reprise du 21/10/2026)"
+       "note": "aller-retour (33.14) depuis le col du Wettstein résolu par Soultzeren (km 127, road book) : le routeur vélo évitait cette descente (29/12/2026)"
       },
       {
        "label": "Col de Bramont",
@@ -235937,18 +235974,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 236.3,
+      "routed_km": 233.3,
       "profile_km": 238,
-      "delta_pct": -0.7,
+      "delta_pct": -2,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Règle 24 : le « ok » (−0,7 %) compte un aller-retour du routeur de 9,1 km au col de Wettstein (voir la note du col de la Schlucht) et n'est pas probant : sans lui (au plus deux fois 9,1 km retirés, estimation), l'étape serait vers −8,4 %, hors tolérance ; cause du nouvel écart non établie. Les chiffres de cette note viennent du contrôle tronçon par tronçon (−0,7 %) ; le tracé affiché donne −2,6 %."
+     "note": "Aller-retour de 9,1 km au col de Wettstein résolu (29/12/2026) : le road book (memoireducyclisme.fr, tdf1992_11) descend par Soultzeren (km 127), ajouté. Écart du contrôle : −2,0 % (233,3 km routés pour 238) ; le tracé affiché donne −2,1 %."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1992/92_12.jpg",
@@ -260933,16 +260970,27 @@
        "label": "Taninges",
        "km": 162,
        "kind": "ville",
-       "lat": 46.12345,
-       "lon": 6.61393,
+       "lat": 46.1068,
+       "lon": 6.5913,
        "how": "commune-ign",
-       "confidence": "ok"
+       "confidence": "ok",
+       "note": "mairie (geo.api.gouv.fr) : le centre de la commune, à 2,7 km, était hors de la route et faisait 13,6 km jusqu'à Verchaix pour 6 (29/12/2026)"
+      },
+      {
+       "label": "Samoëns",
+       "km": 171.5,
+       "kind": "ville",
+       "lat": 46.0836,
+       "lon": 6.7275,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2000_16) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Col de Joux-Plane",
        "km": 184.5,
        "kind": "col",
-       "note": "hors catégorie ; col routier (mountain_pass, Nominatim), 1 688 m au MNT ; l'aller-retour de 2,9 km signalé au col vient du routeur, pas du point : faute de Samoëns sur le profil (non imprimé, donc non ajouté, règle 4), BRouter prend le raccourci de Taninges par Les Gets et le Ranfolly (15,4 km pour 22,5 au profil), monte au col puis redescend jusqu'à la jonction du Ranfolly ; forcé par Samoëns, il franchit bien le col (Samoëns → col 11,9 km)",
+       "note": "hors catégorie ; col routier (mountain_pass, Nominatim), 1 688 m au MNT ; franchi depuis Samoëns (road book), sans aller-retour (29/12/2026)",
        "lat": 46.12962,
        "lon": 6.71291,
        "how": "nominatim",
@@ -260959,18 +261007,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 143,
+      "routed_km": 147.4,
       "profile_km": 147.5,
-      "delta_pct": -3,
+      "delta_pct": -0.1,
       "tolerance_pct": 5,
       "coverage_pct": 75,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Col de Joux-Plane : aller-retour de 2,9 km du routeur au col (voir la note du col). L'écart affiché (−3,1 %) compte ces 2,9 km deux fois : sans cet aller-retour, l'étape passe vers −7,0 %, hors tolérance (règle 24) — le passage par Samoëns, non imprimé, n'est pas reconstitué."
+     "note": "Aller-retour du routeur au col de Joux-Plane résolu (29/12/2026) : le road book (memoireducyclisme.fr, tdf2000_16) monte par Samoëns (km 171,5), ajouté ; Verchaix (km 168) n'est pas placé, sa mairie étant à l'écart de la route (1,8 km repris en sens inverse). Taninges replacé à sa mairie. Écart du contrôle : −0,1 % (147,4 km routés pour 147,5) ; le tracé affiché donne −0,2 %. Taninges → Samoëns : 10,8 km à vol d'oiseau pour 9,5 au profil, 11,5 km routés ; cause non établie."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1997_2006/2000/00_17.jpg",
@@ -299102,6 +299150,16 @@
        "confidence": "ok"
       },
       {
+       "label": "La Gauterie",
+       "km": 57,
+       "kind": "ville",
+       "lat": 44.0248,
+       "lon": 1.67304,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2011_11) ; hameau (Nominatim) (29/12/2026)"
+      },
+      {
        "label": "Larroque",
        "km": 60.5,
        "kind": "ville",
@@ -299110,6 +299168,16 @@
        "lon": 1.69006,
        "how": "commune-ign",
        "confidence": "ok"
+      },
+      {
+       "label": "La Bouzague",
+       "km": 64,
+       "kind": "ville",
+       "lat": 43.9832,
+       "lon": 1.71714,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2011_11) ; hameau (Nominatim) (29/12/2026)"
       },
       {
        "label": "Castelnau-de-Montmiral",
@@ -299152,11 +299220,41 @@
        "confidence": "ok"
       },
       {
+       "label": "Cuq",
+       "km": 127.5,
+       "kind": "ville",
+       "lat": 43.64738,
+       "lon": 2.09336,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2011_11) ; mairie (Nominatim) (29/12/2026)"
+      },
+      {
+       "label": "Vielmur-sur-Agout",
+       "km": 130,
+       "kind": "ville",
+       "lat": 43.6194,
+       "lon": 2.0902,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2011_11) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Côte de Puylaurens",
        "km": 135.5,
        "kind": "côte",
-       "note": "322 m imprimés ; 4e catégorie ; retirée : le lieu-dit La Côte (Puylaurens) est à 293 m au MNT pour 322, et Lautrec → ce point faisait 21,8 km routés pour 16 au profil ; sommet non localisé",
+       "note": "322 m imprimés ; 4e catégorie ; retirée : le lieu-dit La Côte (Puylaurens) est à 293 m au MNT pour 322 ; sommet non localisé (le road book la porte sur la D 92, avant Puylaurens)",
        "confidence": "non-place"
+      },
+      {
+       "label": "Puylaurens",
+       "km": 142,
+       "kind": "ville",
+       "lat": 43.572,
+       "lon": 2.0129,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2011_11) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Saint-Paul-Cap-de-Joux",
@@ -299180,18 +299278,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 153,
+      "routed_km": 163.4,
       "profile_km": 156.5,
-      "delta_pct": -2.2,
+      "delta_pct": 4.4,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 10,
-      "suspect_legs": 1,
-      "backtracks": 1,
+      "legs": 15,
+      "suspect_legs": 0,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "« Dans la tolérance » non probant (règle 24) : le −2,2 % du contrôle inclut un aller-retour du routeur de 10,7 km à Larroque (le tracé affiché donne −5,3 %, hors tolérance). Sans cet aller-retour, l'étape passe vers −15,9 %, hors tolérance. Le point est à la mairie ; le profil imprime le passage en Tarn-et-Garonne entre les km 50,5 et 58 environ, la course arrive donc à Larroque par l'ouest (vallée de l'Aveyron), sans demi-tour : l'aller-retour vient du routeur, et le parcours exact entre Vaour et Larroque reste à sourcer. Lautrec → Saint-Paul-Cap-de-Joux : 20,1 km routés pour 32 au profil (côte de Puylaurens non placée). Départ placé à la mairie de Blaye-les-Mines (règle 25)."
+     "note": "Aller-retour de 10,7 km à Larroque résolu (29/12/2026) : le road book (memoireducyclisme.fr, tdf2011_11) arrive de Vaour par La Gauterie (km 57), ajouté, avec La Bouzague, Cuq, Vielmur-sur-Agout et Puylaurens. Bruniquel, imprimé « près de » (km 53), n'est pas placé : le bourg faisait un cul-de-sac de 0,9 km. Écart du contrôle : +4,4 % (163,4 km routés pour 156,5) ; le tracé affiché donne +4,3 %. Départ placé à la mairie de Blaye-les-Mines (règle 25)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cols/2011/11_profil_etape_12.gif",
@@ -307138,6 +307236,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Miellin",
+       "km": 139.5,
+       "kind": "ville",
+       "lat": 47.8108,
+       "lon": 6.73918,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2014_10) ; église de Miellin (Nominatim) (29/12/2026)"
+      },
+      {
        "label": "Col des Chevrères",
        "km": 143.5,
        "kind": "col",
@@ -307146,6 +307254,36 @@
        "lon": 6.74241,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Belfahy",
+       "km": 144,
+       "kind": "ville",
+       "lat": 47.7836,
+       "lon": 6.7315,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2014_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "La Chevestraye",
+       "km": 149.5,
+       "kind": "ville",
+       "lat": 47.75746,
+       "lon": 6.71901,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2014_10) ; route dite La Chevestraye (Nominatim) (29/12/2026)"
+      },
+      {
+       "label": "Le Mont",
+       "km": 152,
+       "kind": "ville",
+       "lat": 47.74642,
+       "lon": 6.72932,
+       "how": "bdtopo",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2014_10) ; lieu-dit (BD TOPO) (29/12/2026)"
       },
       {
        "label": "Plancher-les-Mines",
@@ -307168,17 +307306,17 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Mulhouse → Soultzmatt 25,1 km à vol d'oiseau pour 20 au profil, départ réel hors de la ville, non situé (règle 25). Aller-retour du routeur de 1,3 km au col des Chevrères, point au col (règle 9), laissé avec cette note : le « ok » de la vérification compte cet aller-retour, non probant ; sans lui, l'étape passe vers −6,0 %, hors tolérance (règle 24). Chiffre obtenu par calcul (distance routée moins deux fois les km repris), sans reroutage ; cause de ce nouvel écart non établie.",
+     "note": "Départ : Mulhouse → Soultzmatt 25,1 km à vol d'oiseau pour 20 au profil, départ réel hors de la ville, non situé (règle 25). Aller-retour du routeur au col des Chevrères résolu (29/12/2026) : le road book (memoireducyclisme.fr, tdf2014_10) passe par Miellin (km 139,5), Belfahy (km 144), La Chevestraye (km 149,5) et Le Mont (km 152), ajoutés. Écart du contrôle : −2,2 % (138,4 km routés pour 141,5) ; le tracé affiché donne −2,3 %.",
      "route_check": {
-      "routed_km": 135.5,
+      "routed_km": 138.4,
       "profile_km": 141.5,
-      "delta_pct": -4.2,
+      "delta_pct": -2.2,
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 15,
       "suspect_legs": 0,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      }
     },
@@ -313761,6 +313899,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Le Mornay",
+       "km": 25.5,
+       "kind": "ville",
+       "lat": 46.18849,
+       "lon": 5.51469,
+       "how": "bdtopo",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2016_15) ; lieu-dit (BD TOPO) (29/12/2026)"
+      },
+      {
+       "label": "Nurieux",
+       "km": 28,
+       "kind": "ville",
+       "lat": 46.18274,
+       "lon": 5.52367,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2016_15) ; village (Nominatim) (29/12/2026)"
+      },
+      {
+       "label": "Volognat",
+       "km": 29,
+       "kind": "ville",
+       "lat": 46.17559,
+       "lon": 5.51417,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2016_15) ; village (Nominatim) (29/12/2026)"
+      },
+      {
        "label": "Peyriat",
        "km": 32,
        "kind": "ville",
@@ -313771,6 +313939,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Ceignes",
+       "km": 35.5,
+       "kind": "ville",
+       "lat": 46.1204,
+       "lon": 5.5002,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2016_15) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Cerdon",
        "km": 41.5,
        "kind": "ville",
@@ -313779,6 +313957,16 @@
        "lon": 5.4646,
        "how": "commune-ign",
        "confidence": "ok"
+      },
+      {
+       "label": "Labalme",
+       "km": 49.5,
+       "kind": "ville",
+       "lat": 46.0932,
+       "lon": 5.4831,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2016_15) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Col du Sappel",
@@ -313895,16 +314083,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final imprimée au km 122 (circuit_km, règle 19) : le circuit Culoz → lacets du Grand Colombier → Anglefort → Culoz, dont les lacets ne sont pas placés, faisait reprendre au routeur 10,9 km en sens inverse ; il n'est pas mesuré. Le « ok » (−2,2 %) compte un aller-retour de 5,0 km à Cerdon, qui reste avec le point à la mairie (règle 17) : le routeur descend de Peyriat par les lacets de la D 1084 et y remonte (Peyriat → Cerdon 13,0 km pour 9,5, autant en voiture) ; sans cet aller-retour l'étape serait vers −11,8 %, hors tolérance, et ce « ok » n'est pas probant (règle 24). Col du Berthiand → Peyriat : 5,6 km routés pour 9, 5,6 aussi en voiture, détour non imprimé (règle 20).",
+     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final non placée (point exact non sourcé). Ajoutés d'après le road book (memoireducyclisme.fr, tdf2016_15) : Le Mornay, Nurieux, Volognat, Ceignes et Labalme (29/12/2026). Écart du contrôle : +2,5 % (106,6 km routés pour 104) ; le tracé affiché donne +1,5 %. Ce « ok » n'est pas probant (règle 24) : Cerdon → Labalme reprend en sens inverse les 5 km de Ceignes → Cerdon ; sans lui, l'étape passe vers −11,8 % (calcul). Le road book confirme l'ordre Ceignes, Cerdon, Labalme mais ne dit pas la route entre Ceignes et Cerdon (8,9 km routés pour 6) : cause non établie.",
      "route_check": {
-      "routed_km": 101.7,
+      "routed_km": 106.6,
       "profile_km": 104,
-      "delta_pct": -2.2,
+      "delta_pct": 2.5,
       "tolerance_pct": 5,
       "coverage_pct": 65,
       "car_legs": 0,
-      "legs": 10,
-      "suspect_legs": 1,
+      "legs": 15,
+      "suspect_legs": 0,
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
@@ -319528,6 +319716,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Les Cruz",
+       "km": 123.5,
+       "kind": "ville",
+       "lat": 46.0521,
+       "lon": 6.57377,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2018_10) ; hameau (Nominatim) (29/12/2026)"
+      },
+      {
+       "label": "Nancy-sur-Cluses",
+       "km": 126,
+       "kind": "ville",
+       "lat": 46.0431,
+       "lon": 6.5792,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2018_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Col de Romme",
        "km": 130,
        "kind": "col",
@@ -319571,8 +319779,11 @@
        "label": "Le Grand-Bornand (1er passage)",
        "km": 154.5,
        "kind": "ville",
-       "note": "1035 m imprimés ; imprimé « Le Grand-Bornand » ; non placé : point exact du 1er passage non sourcé",
-       "confidence": "non-place"
+       "note": "imprimé « Le Grand-Bornand » ; village, mairie (geo.api.gouv.fr) ; « Le Grand-Bornand (km 154,5) » au road book (memoireducyclisme.fr, tdf2018_10) ; Le Villaret (près de, km 157) non placé : le hameau du nom, à 1,4 km, faisait un aller-retour de 1,5 km (29/12/2026)",
+       "confidence": "ok",
+       "lat": 45.9421,
+       "lon": 6.4268,
+       "how": "commune-ign"
       },
       {
        "label": "Le Grand-Bornand",
@@ -319586,18 +319797,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 140.6,
+      "routed_km": 145.3,
       "profile_km": 146,
-      "delta_pct": -3.7,
+      "delta_pct": -0.5,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 23,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Le Chinaillon → Le Grand-Bornand 6,3 km routés pour 10,5 : boucle finale non imprimée, 1er passage non placé. Aller-retour de 1,4 km à Cluses : il reste avec le point à la mairie (règle 17). Règle 24 : le « ok » (−3,7 %) compte un aller-retour du routeur de 1,4 km à Cluses et n'est pas probant : sans lui (au plus deux fois 1,4 km retirés, estimation), l'étape serait vers −5,6 %, hors tolérance ; cause du nouvel écart non établie."
+     "note": "Aller-retour du routeur à Cluses (1,4 km) ramené à 0,8 km (29/12/2026) : Les Cruz (km 123,5) et Nancy-sur-Cluses (km 126), ajoutés d'après le road book (memoireducyclisme.fr, tdf2018_10), avec Le Grand-Bornand au km 154,5. Le Villaret (près de, km 157) n'est pas placé : la boucle finale manque donc (0,1 km routé pour 4 entre le village et l'arrivée). Écart du contrôle : −0,5 % (145,3 km routés pour 146) ; le tracé affiché donne −0,6 % ; il compte cette boucle manquante."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/2018/11_b.jpg",
