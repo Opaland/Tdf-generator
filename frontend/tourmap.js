@@ -300,6 +300,7 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     : '<option value="">— aucun tour : importez une édition dans Archives —</option>';
   sel.addEventListener('change', () => {
     if (!sel.value) return;
+    document.getElementById('lien-inconnu').hidden = true;
     // L'adresse suit le choix (#1107) : le lien copié rouvre ce tour.
     const u = new URL(location.href);
     u.searchParams.set('edition', sel.value);
