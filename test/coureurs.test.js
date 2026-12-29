@@ -195,7 +195,7 @@ test('fiche : prologue avant l’étape 1 de son année, étapes dans l’ordre 
   // Page : la fiche précède l'introduction, et dit où signaler une erreur.
   const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'coureurs.html'), 'utf8');
   assert.ok(html.indexOf('id="coureur-fiche"') < html.indexOf('id="coureurs-intro"'));
-  assert.match(html, /href="https:\/\/github\.com\/Opaland\/Tdf-generator\/issues"[^>]*>La signaler/);
+  assert.match(html, /href="https:\/\/github\.com\/Opaland\/Tdf-generator\/issues\/new"[^>]*>La signaler/);
 });
 
 test('alias : seuls les alias en forme de nom sont gardés, cherchés et jamais affichés (issue #970)', () => {
