@@ -97,7 +97,7 @@ test('#1052 : build-site marque les fiches qui ont un data/recit-<id>.json, et e
 
 test('écarts affichés : signe toujours écrit, avec le vrai signe moins (#1096)', () => {
   assert.deepStrictEqual([EF.signe(4.2), EF.signe(-6.5), EF.signe(0), EF.signe('-2.0')], ['+4,2', '−6,5', '0', '−2,0']);
-  assert.deepStrictEqual([1.26, -6.84, 0, -0.04, 0.04].map((v) => EF.formatDelta(v)), ['+1,3 %', '−6,8 %', '+0,0 %', '+0,0 %', '+0,0 %']);
+  assert.deepStrictEqual([1.26, -6.84, 0, -0.04, 0.04].map((v) => EF.formatDelta(v)), ['+1,3 %', '−6,8 %', '0 %', '0 %', '0 %']);
   const C = require('../frontend/chiffres.js');
   const serie = C.SERIES.find((s) => s.id === 'distance');
   const annees = [{ annee: 1954, tour: true, distance_etapes: 4865, distance_wikidata: 4669, ecart_pct: 4.2 },

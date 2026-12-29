@@ -73,7 +73,7 @@ function frDay(v) {
 // Même écriture que EF.formatDelta (frontend/common.js, #1096) : vrai signe moins.
 function frDelta(d) {
   const v = d.toFixed(1);
-  return (Number(v) === 0 ? '+0,0' : (d > 0 ? '+' : '−') + frDec(v.replace('-', ''))) + ' %';
+  return (Number(v) === 0 ? '0' : (d > 0 ? '+' : '−') + frDec(v.replace('-', ''))) + ' %';
 }
 // Même règle que EF.sansParcours (frontend/common.js, issue #982).
 function sansParcours(st) {

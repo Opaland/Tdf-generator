@@ -550,10 +550,11 @@ const EF = {
   },
 
   // "+X,X %" / "−X,X %" — même gabarit d'affichage répété à chaque site
-  // qui utilise distanceDelta(). Un écart arrondi à zéro s'écrit « +0,0 % ».
+  // qui utilise distanceDelta(). Un écart arrondi à zéro s'écrit « 0 % »,
+  // comme EF.signe : sans signe ni décimale.
   formatDelta(delta) {
     const v = delta.toFixed(1);
-    return `${Number(v) === 0 ? '+0,0' : EF.signe(v)} %`;
+    return `${Number(v) === 0 ? '0' : EF.signe(v)} %`;
   },
 
   /**
