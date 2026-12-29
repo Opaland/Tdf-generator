@@ -109,3 +109,44 @@ test('runDiagnostic() : une réponse HTTP 200 mais au contenu inattendu (check()
     global.fetch = realFetch;
   }
 });
+
+// Issue #1118 : geo.api.gouv.fr répond d'ordinaire en moins d'une seconde,
+// parfois en plus de 7 s (mesuré le 29/12/2026) ; un seul dépassement des 8 s
+// faisait échouer la sonde « Démo en ligne », alors que l'application, elle,
+// retente (httpJson). Le délai est déclenché ici sans attendre.
+async function diagnosticAvecDelais(depassements) {
+  const realFetch = global.fetch;
+  const realSetTimeout = global.setTimeout;
+  const vus = {};
+  const delais = [];
+  global.setTimeout = (fn, ms, ...a) => realSetTimeout(fn, ms === 8000 || ms === 15000 ? (delais.push(ms), 20) : ms >= 1000 ? 0 : ms, ...a);
+  global.fetch = async (url, { signal }) => {
+    const hote = new URL(url).host;
+    vus[hote] = (vus[hote] || 0) + 1;
+    if (hote === 'geo.api.gouv.fr' && vus[hote] <= depassements) {
+      return new Promise((_, rejeter) => signal.addEventListener('abort', () => rejeter(new Error('This operation was aborted'))));
+    }
+    return { ok: true, status: 200, text: async () => JSON.stringify([{ nom: 'Paris' }]) };
+  };
+  try {
+    const { results } = await runDiagnostic();
+    return { sonde: results.find((r) => r.name.startsWith('geo.api')), appels: vus['geo.api.gouv.fr'], delais };
+  } finally {
+    global.fetch = realFetch;
+    global.setTimeout = realSetTimeout;
+  }
+}
+
+test('runDiagnostic() : un délai dépassé une fois est retenté (service lent par moments)', async () => {
+  const { sonde, appels, delais } = await diagnosticAvecDelais(1);
+  assert.strictEqual(sonde.ok, true, sonde.detail);
+  assert.strictEqual(appels, 2);
+  assert.strictEqual(delais.filter((ms) => ms === 15000).length, 1, 'le second essai a le délai de l\'application');
+});
+
+test('runDiagnostic() : deux délais dépassés de suite restent un échec, sans troisième essai', async () => {
+  const { sonde, appels } = await diagnosticAvecDelais(5);
+  assert.strictEqual(sonde.ok, false);
+  assert.match(sonde.detail, /aborted/);
+  assert.strictEqual(appels, 2);
+});

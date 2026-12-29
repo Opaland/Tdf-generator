@@ -16,7 +16,10 @@
 const { USER_AGENT } = require('./http');
 const { sleep } = require('./rateLimiter');
 
-async function probe(name, url, check, { retryIf, essais = 3, attenteMs = 1000 } = {}) {
+// Un délai de 8 s dépassé se retente une fois, avec les 15 s que l'application
+// accorde elle-même (pipeline/http.js) : un service public lent par moments
+// n'est pas en panne (issue #1118, geo.api.gouv.fr).
+async function probe(name, url, check, { retryIf, essais = 3, attenteMs = 1000, delaiMs = 8000 } = {}) {
   const t0 = Date.now();
   const ctl = new AbortController();
   // Le timer doit être annulé dans un `finally`, pas juste après l'await
@@ -25,7 +28,7 @@ async function probe(name, url, check, { retryIf, essais = 3, attenteMs = 1000 }
   // atteindre le `clearTimeout` — le timer de 8 s restait armé, gardant le
   // process Node vivant jusqu'à son déclenchement (observé : ~8 s de trop
   // par sonde en échec immédiat lors de l'écriture de test/diagnostic.test.js).
-  const timer = setTimeout(() => ctl.abort(), 8000);
+  const timer = setTimeout(() => ctl.abort(), delaiMs);
   try {
     const r = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: ctl.signal });
     const text = await r.text();
@@ -33,7 +36,7 @@ async function probe(name, url, check, { retryIf, essais = 3, attenteMs = 1000 }
     try { body = JSON.parse(text); } catch { /* réponse non-JSON (proxy, page d'erreur…) */ }
     if (!r.ok && essais > 1 && retryIf?.(r.status, text)) {
       await sleep(attenteMs);
-      const suite = await probe(name, url, check, { retryIf, essais: essais - 1, attenteMs: attenteMs * 2 });
+      const suite = await probe(name, url, check, { retryIf, essais: essais - 1, attenteMs: attenteMs * 2, delaiMs });
       return { ...suite, ms: Date.now() - t0 };
     }
     const ok = r.ok && body != null && (!check || check(body));
@@ -42,6 +45,10 @@ async function probe(name, url, check, { retryIf, essais = 3, attenteMs = 1000 }
       detail: ok ? `HTTP ${r.status}` : `HTTP ${r.status} — ${body == null ? text.slice(0, 80) : 'réponse inattendue'}`,
     };
   } catch (err) {
+    if (ctl.signal.aborted && delaiMs < 15000) {
+      const suite = await probe(name, url, check, { retryIf, essais, attenteMs, delaiMs: 15000 });
+      return { ...suite, ms: Date.now() - t0 };
+    }
     return { name, ok: false, ms: Date.now() - t0, detail: String(err.cause?.message || err.message) };
   } finally {
     clearTimeout(timer);
