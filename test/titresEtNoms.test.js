@@ -37,7 +37,7 @@ test('API locale : la fiche porte la clé de l’étape et le GPX téléchargé 
   const { app } = require('../backend/server');
   const db = require('../backend/db').getDb();
   const ed = db.prepare("INSERT INTO editions (year, name, is_custom, source) VALUES (1978, 'Tour de France 1978', 0, '{}')").run().lastInsertRowid;
-  const ins = db.prepare("INSERT INTO stages (edition_id, stage_order, name, state) VALUES (?, ?, ?, 'done')");
+  const ins = db.prepare(`INSERT INTO stages (edition_id, stage_order, name, state, source) VALUES (?, ?, ?, 'done', '{"villes":"wikipedia"}')`);
   ins.run(ed, 12, 'Étape 12 : A → B');
   const id = ins.run(ed, 12, 'Étape 12 : B → C').lastInsertRowid;
   const pt = db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m) VALUES (?, ?, ?, ?, 2, 100)');

@@ -331,12 +331,29 @@ const EF = {
   /** Nom d'une étape d'après sa clé : « 0 » est le prologue (#1028). */
   /** Nom d'une étape reconstituée qui dit aussi son édition (#1127) : onglet,
    * trace GPX. `cle` (« 12a ») distingue les demi-étapes, que le nom en base
-   * ne distingue pas. Étape d'un tour personnel : son nom tel quel. */
+   * ne distingue pas. Étape d'un tour personnel, ou sans clé (étape
+   * personnelle rangée dans une édition du Tour) : son nom tel quel. */
   nomEtapeEdition(nom, edition, cle) {
-    if (!edition || edition.is_custom || !edition.year) return nom;
+    if (!edition || edition.is_custom || !edition.year || cle == null) return nom;
     const tour = `Tour de France${edition.category === 'femmes' ? ' Femmes' : ''} ${edition.year}`;
-    const suite = String(nom).replace(/^(Étape \d+[a-z]?|Prologue)/, (m) => (cle != null ? EF.etapeBas(cle) : m.toLowerCase()));
+    const suite = String(nom).replace(/^(Étape \d+[a-z]?|Prologue)/, () => EF.etapeBas(cle));
     return `${tour}, ${suite}`;
+  },
+  /** Étape créée à la main (ou par l'éditeur) ou trace importée : elle n'est
+   * pas une étape du Tour, même rangée dans une de ses éditions. `source` :
+   * objet ou JSON ; l'import d'une édition en écrit toujours une. */
+  etapePersonnelle(source) {
+    let s = source;
+    try { if (typeof s === 'string') s = JSON.parse(s); } catch { s = null; }
+    return !s || !!s.trace;
+  },
+  /** Ce que les exports d'une étape au parcours annoncé disent (#1120), ou
+   * null : course courue, ou étape personnelle. */
+  mentionAnnonce(full) {
+    let s = full.edition && full.edition.source;
+    try { if (typeof s === 'string') s = JSON.parse(s); } catch { s = null; }
+    if (!s || !s.annonce || EF.etapePersonnelle(full.stage.source)) return null;
+    return 'Parcours annoncé, course à venir : seules les villes de départ et d’arrivée sont connues, le tracé entre elles n’est pas le parcours du Tour.';
   },
   /** « tour-de-france-1978-etape-12a.gpx » (-prologue, -femmes-). */
   nomGpxEdition(annee, cle, femmes = false) {

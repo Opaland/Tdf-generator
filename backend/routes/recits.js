@@ -35,14 +35,17 @@ function stageKey(db, id) {
 }
 
 /** Clé publique (« 12a ») d'une étape d'une édition du Tour, femmes
- * comprises, ou null (tour personnel). Sert au nom des fichiers : sans le
- * contrôle de date de stageKey, qui protège les récits. */
+ * comprises, ou null (tour personnel, étape personnelle ou sans numéro).
+ * Sert au nom des fichiers : sans le contrôle de date de stageKey, qui
+ * protège les récits. Les étapes personnelles ne comptent pas dans les
+ * demi-étapes. */
 function cleEtape(db, id) {
-  const st = db.prepare('SELECT id, edition_id FROM stages WHERE id = ?').get(id);
-  if (!st || st.edition_id == null) return null;
+  const st = db.prepare('SELECT id, edition_id, stage_order, source FROM stages WHERE id = ?').get(id);
+  if (!st || st.edition_id == null || st.stage_order == null || EF.etapePersonnelle(st.source)) return null;
   const ed = db.prepare('SELECT year, is_custom FROM editions WHERE id = ?').get(st.edition_id);
   if (!ed || ed.is_custom || ed.year == null) return null;
-  const list = db.prepare('SELECT id, stage_order FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(st.edition_id);
+  const list = db.prepare('SELECT id, stage_order, source FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(st.edition_id)
+    .filter((r) => !EF.etapePersonnelle(r.source));
   return stageLabels(list.map((r) => r.stage_order))[list.findIndex((r) => r.id === st.id)];
 }
 
