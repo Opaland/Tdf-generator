@@ -614,11 +614,17 @@
     const X = (p) => pad + (p.px - minX) * scale;
     const YBase = (p) => H - pad - (p.py - minY) * scale;
 
+    // Trace masquée (`data.trous`, [a, b] en mètres) : rien n'est dessiné
+    // entre les deux côtés d'un trou. Recouvrement de plus d'un mètre : les
+    // distances publiées sont arrondies.
+    const relie = (a, b) => !(data.trous || []).some(([x, y]) => x < b.d - 1 && y > a.d + 1);
+
     // Tranches (murs verticaux) triées de l'arrière vers l'avant (peintre).
     const slices = [];
     for (let i = 1; i < proj.length; i++) {
       const a = proj[i - 1];
       const b = proj[i];
+      if (!relie(a, b)) continue;
       const dd = b.d - a.d;
       const g = dd > 0 ? ((b.e - a.e) / dd) * 100 : 0;
       slices.push({ a, b, g, depth: (a.depth + b.depth) / 2 });
@@ -645,7 +651,7 @@
     let ridge = '';
     for (let i = 0; i < proj.length; i++) {
       const p = proj[i];
-      const cmd = i === 0 ? 'M' : 'L';
+      const cmd = i > 0 && relie(proj[i - 1], p) ? 'L' : 'M';
       ground += `${cmd} ${X(p).toFixed(1)} ${YBase(p).toFixed(1)} `;
       ridge += `${cmd} ${X(p).toFixed(1)} ${(YBase(p) - p.h).toFixed(1)} `;
     }

@@ -30,6 +30,8 @@ function toPayload(full) {
     waypoints: pointsAffiches(full.waypoints),
     climbs: full.climbs,
     kmAnalysis: full.kmAnalysis,
+    // Trace masquée publiée : le relief 3D ne traverse pas les trous.
+    trous: full.track?.trous,
     profile: decimate(full.samples, 900).map((s) => ({
       d: s.dist_m, e: s.ele_smooth_m, r: s.ele_raw_m, lat: s.lat, lon: s.lon,
     })),

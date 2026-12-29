@@ -7503,6 +7503,7 @@ constat faux est noté tel quel, sans changement.
   curée inchangée.
 - [x] 53.22 (S) Site construit, trace masquée : ni le liseré ni les segments
   de pente de la carte d'étape ne relient les deux côtés de la zone.
+  La vue 3D ne dessine ni mur, ni sol, ni crête à travers un trou.
 - [x] 53.23 (S) Traces importées : une trace aux altitudes simulées n'est plus
   dite « étape reconstituée » ; les nouveaux imports ne reçoivent le drapeau
   « données synthétiques » que si leurs altitudes le sont (#1106). Les
