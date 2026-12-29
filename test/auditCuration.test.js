@@ -344,3 +344,29 @@ test('auditer : la note cite l’écart affiché quand la page contredit le cont
   // Même verdict, rien de cité : rien à dire.
   assert.strictEqual(flags('Hors tolérance (+8 %).', 8, 7.6), 0);
 });
+
+test('auditer : un « Hors tolérance (x %) » périmé est signalé, même sans désaccord page/contrôle', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }];
+  const flags = (note, delta, page) => auditer(doc({ 1: { towns, note, route_check: controle(delta) } }), null, 2000, 2000,
+    { affiche: () => ({ delta_pct: page, within: Math.abs(page) <= 5 }) })
+    .constats.filter((x) => x.regle === 'ecartAffiche').length;
+  // Cas 1994/10 : l'étape est rentrée dans la tolérance, la note ne l'a pas su.
+  assert.strictEqual(flags('Hors tolérance (−5,4 %) : le manque est ailleurs.', -2.3, -2.3), 1);
+  // Les deux hors tolérance, mais le chiffre n'est ni celui du contrôle ni celui de la page.
+  assert.strictEqual(flags('Hors tolérance à vélo (−10,7 % avant, −6,3 % depuis).', -6.3, -6.5), 1);
+  assert.strictEqual(flags('Hors tolérance : +6,1 %.', 5.9, 5.3), 1);
+  // Le chiffre du contrôle ou celui de la page, hors tolérance : rien à dire.
+  assert.strictEqual(flags('Hors tolérance : −13,2 %.', -13.2, -13.4), 0);
+  assert.strictEqual(flags('Hors tolérance à vélo (−13,4 %).', -13.2, -13.4), 0);
+  assert.strictEqual(flags('Hors tolérance après 33.20 : −5,6 %.', -5.6, -6.9), 0);
+});
+
+test('auditer : la tournure « la page affiche X % » est un écart cité', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }];
+  const flags = (note) => auditer(doc({ 1: { towns, note, route_check: controle(-7) } }), null, 2000, 2000,
+    { affiche: () => ({ delta_pct: -6.8, within: false }) })
+    .constats.filter((x) => x.regle === 'ecartAffiche').length;
+  assert.strictEqual(flags('La page affiche −5,1 %.'), 1);
+  assert.strictEqual(flags('La page publiée donne −5,1 %.'), 1);
+  assert.strictEqual(flags('La page affiche −6,8 %.'), 0);
+});

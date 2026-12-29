@@ -27,7 +27,10 @@
 //   ecartAffiche           : la page (écart du tracé, EFTrace.ecartAffiche)
 //                            et le contrôle ne donnent pas le même verdict, et
 //                            la note ne cite pas l'écart affiché ; ou elle en
-//                            cite un autre que celui de la page (#1147)
+//                            cite un autre que celui de la page (#1147) ; ou
+//                            elle ouvre sur un « Hors tolérance (x %) » périmé :
+//                            x n'est ni le chiffre du contrôle ni celui de la
+//                            page, ou les deux sont dans la tolérance
 //   distance               : longueur du profil et de Wikipédia écartées de
 //                            plus de 25 % ; se tait quand la note d'étape cite
 //                            « Wikipédia » et la distance qu'il donne (#1030)
@@ -148,10 +151,21 @@ function lirePct(texte) {
   return Number(texte.replace(/[−–]/, '-').replace(',', '.'));
 }
 
+function ecrirePct(pct) {
+  return `${pct > 0 ? '+' : ''}${pct.toFixed(1).replace('-', '−').replace('.', ',')} %`;
+}
+
 /** Écarts qu'une note attribue à la page (« le tracé affiché donne X % »,
  * « écart affiché sur la page : X % »). */
 function ecartsCites(note) {
-  const re = /(?:(?:tracé|tracée) affiché(?:e)? donne|écart affiché(?: sur la page)?(?: :| \()?) ?([+−–-]?\d+(?:,\d+)?) ?%/gi;
+  const re = /(?:(?:tracé|tracée) affiché(?:e)? donne|écart affiché(?: sur la page)?(?: :| \()?|\bpage(?: publiée)? (?:affiche|donne)) ?([+−–-]?\d+(?:,\d+)?) ?%/gi;
+  return [...String(note || '').matchAll(re)].map((m) => lirePct(m[1]));
+}
+
+/** Chiffres annoncés par un « Hors tolérance (x %) » ou « Hors tolérance :
+ * x % » (avec « à vélo » ou « après 33.20 » entre les deux). */
+function horsTolerancesAnnoncees(note) {
+  const re = /hors tolérance(?: à vélo)?(?: après [\d.]+)? ?(?:\(|:) ?([+−–-]?\d+(?:,\d+)?) ?%/gi;
   return [...String(note || '').matchAll(re)].map((m) => lirePct(m[1]));
 }
 
@@ -200,9 +214,13 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1, affiche = nul
       const vu = affiche ? affiche(annee, cle) : null;
       if (vu && Number.isFinite(vu.delta_pct)) {
         const cites = ecartsCites(etape.note);
-        const texte = `${vu.delta_pct > 0 ? '+' : ''}${vu.delta_pct.toFixed(1).replace('-', '−').replace('.', ',')} %`;
+        const texte = ecrirePct(vu.delta_pct);
         const contredit = c && (Math.abs(c.delta_pct) <= c.tolerance_pct) !== vu.within;
-        if (cites.some((x) => Math.abs(x - vu.delta_pct) >= 0.05)) ajoute('ecartAffiche', id, `la note cite un autre écart affiché que ${texte}`);
+        const dedans = c && Math.abs(c.delta_pct) <= c.tolerance_pct && vu.within;
+        const perimes = horsTolerancesAnnoncees(etape.note).filter((x) => c
+          && (dedans || [c.delta_pct, vu.delta_pct].every((v) => Math.abs(x - v) >= 0.05)));
+        if (perimes.length) ajoute('ecartAffiche', id, `« Hors tolérance (${ecrirePct(perimes[0])}) » périmé : ${c.delta_pct} % au contrôle, ${texte} sur la page`);
+        else if (cites.some((x) => Math.abs(x - vu.delta_pct) >= 0.05)) ajoute('ecartAffiche', id, `la note cite un autre écart affiché que ${texte}`);
         else if (contredit && !cites.length) ajoute('ecartAffiche', id, `${c.delta_pct} % au contrôle, ${texte} sur la page, non cité par la note`);
       }
       if (!c) ajoute('sansControle', id, 'aucun route_check');

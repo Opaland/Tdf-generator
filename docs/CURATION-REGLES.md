@@ -240,6 +240,15 @@ dans la même PR que son correctif.
     deux ne donnent pas le même verdict, la note donne les deux chiffres ;
     après un point déplacé ou ajouté, l'étape est remesurée et ses chiffres
     repris. `audit-curation.js` signale `ecartAffiche` et `perime`.
+    **Un « Hors tolérance (x %) » se met à jour avec l'étape** : `x` est le
+    chiffre actuel du contrôle ou de la page, et l'étape en est vraiment
+    hors (1994/10 disait −5,4 % pour −2,3 % réels) ; un ancien chiffre se
+    cite après l'actuel (« −6,3 %…, −10,7 % avant »).
+    **Limite de `perime`** : il compare seulement le nombre de tronçons et le
+    km contrôlés. Un point déplacé (`lat`/`lon` changés, même km) ne se voit
+    pas : après un déplacement, relancer
+    `check-itineraries.js --write --legs <année>/<étape>` sans attendre de
+    signalement.
     **Le tronçon qui part du km 0 n'est pas mesuré** (`routablePoints` écarte
     le point du km 0) : il n'explique aucun écart et ne se cite pas comme
     cause (1952, notes reprises à l'audit du 22/12/2026).
