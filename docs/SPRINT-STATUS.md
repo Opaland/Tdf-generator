@@ -7397,3 +7397,11 @@ des dates futures ; textes.
   remplacement annoncés (testé) ; l'image ne montre aucun lieu traversé ni tracé
   transcrit du Dico du Tour ; quatre captures du site public à 390 px dans
   `docs/captures/site-mobile/`. Image acceptée par Cédric le 29/12/2026 (PR #1087).
+
+## Refactorisation mensuelle du 29/12/2026
+
+- [ ] 27.5 (XS, #1088) Une seule validation des réglages Strava et Suunto. CA : la
+  fonction dupliquée de `backend/strava.js` et `backend/suunto.js` vit dans
+  `backend/apiHelpers.js` sous un nom distinct d'`optionalString` ; mêmes
+  refus, mêmes messages, `''` reste lu comme absent, 500 caractères au plus ;
+  tests Strava et Suunto verts avant (46/46) et après.

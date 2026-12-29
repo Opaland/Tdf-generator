@@ -39,6 +39,7 @@ const { getSetting, setSetting } = require('./settings');
 const { importTrackAsStage } = require('../pipeline/importTrack');
 const { fetchWithTimeout, readJsonLenient, readBodyOrError } = require('../pipeline/http');
 const { issueState, consumeState } = require('./oauthState');
+const { champReglage } = require('./apiHelpers');
 const { plausibleHr } = require('../pipeline/heartRate');
 
 // Surchargeables pour les tests d'intégration (serveur Strava simulé en local).
@@ -53,15 +54,6 @@ const STRAVA_TIMEOUT_MS = parseInt(process.env.STRAVA_TIMEOUT_MS || '15000', 10)
 // défaut chez de nombreux utilisateurs — les exclure romprait la promesse
 // « vos sorties » pour une partie d'entre elles sans le dire.
 const SCOPE = 'activity:read_all';
-
-function optionalString(v, field, maxLen = 500) {
-  if (v == null || v === '') return null;
-  if (typeof v !== 'string') throw Object.assign(new Error(`${field} doit être une chaîne (ou absent)`), { status: 400 });
-  // Longueur bornée (issue #837) : seul le plafond global de 20 Mo du corps
-  // limitait ces champs, stockés tels quels dans la base.
-  if (v.length > maxLen) throw Object.assign(new Error(`${field} : ${maxLen} caractères au plus`), { status: 400 });
-  return v;
-}
 
 function config() {
   return {
@@ -190,8 +182,8 @@ router.get('/status', (req, res) => {
 
 router.post('/config', (req, res) => {
   const body = req.body || {};
-  const client_id = optionalString(body.client_id, 'client_id');
-  const client_secret = optionalString(body.client_secret, 'client_secret');
+  const client_id = champReglage(body.client_id, 'client_id');
+  const client_secret = champReglage(body.client_secret, 'client_secret');
   if (client_id) setSetting('strava_client_id', client_id);
   if (client_secret) setSetting('strava_client_secret', client_secret);
   res.json({ ok: true });
@@ -259,7 +251,7 @@ router.post('/import', async (req, res) => {
     if (!validId) {
       return res.status(400).json({ error: "id de l'activité requis (entier positif)" });
     }
-    const validName = optionalString(name, 'name');
+    const validName = champReglage(name, 'name');
     const activity = await apiGet(`/activities/${encodeURIComponent(id)}`);
     // `heartrate` figure dans l'énumération des flux du swagger Strava v3 ;
     // la réponse pour une activité sans capteur cardio n'a PAS été vérifiée

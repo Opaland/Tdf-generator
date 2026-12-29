@@ -15,6 +15,7 @@ const { getSetting, setSetting } = require('./settings');
 const { importTrackAsStage, parseFit } = require('../pipeline/importTrack');
 const { fetchWithTimeout, readJsonLenient, readBodyOrError, readBinaryOrError } = require('../pipeline/http');
 const { issueState, consumeState } = require('./oauthState');
+const { champReglage } = require('./apiHelpers');
 
 // Surchargeables pour les tests d'intégration (serveur Suunto simulé en local).
 const OAUTH_BASE = process.env.SUUNTO_OAUTH_BASE || 'https://cloudapi-oauth.suunto.com';
@@ -25,25 +26,6 @@ const API_BASE = process.env.SUUNTO_API_BASE || 'https://cloudapi.suunto.com';
 // Surchageable comme OAUTH_BASE/API_BASE ci-dessus, pour un test qui vérifie
 // l'abandon réel sans attendre 15 s.
 const SUUNTO_TIMEOUT_MS = parseInt(process.env.SUUNTO_TIMEOUT_MS || '15000', 10);
-
-// Contrairement aux routes d'écriture de backend/routes/ (requireString/
-// optionalString), POST /config n'appliquait aucune validation de type :
-// setSetting() fait String(value) avant l'écriture SQL, donc un objet/
-// tableau envoyé par erreur ne plante pas (pas de 500) mais est stocké
-// silencieusement comme la chaîne littérale "[object Object]" — la config
-// Suunto paraît enregistrée (200 { ok: true }) alors qu'elle est
-// inutilisable, découverte seulement à la connexion (trouvaille de sprint
-// dédié). .status : propagé par Express (throw synchrone dans un handler
-// de route) jusqu'au middleware d'erreur global de backend/server.js, qui
-// renvoie ce code plutôt que 500.
-function optionalString(v, field, maxLen = 500) {
-  if (v == null || v === '') return null;
-  if (typeof v !== 'string') throw Object.assign(new Error(`${field} doit être une chaîne (ou absent)`), { status: 400 });
-  // Longueur bornée (issue #837) : seul le plafond global de 20 Mo du corps
-  // limitait ces champs, stockés tels quels dans la base.
-  if (v.length > maxLen) throw Object.assign(new Error(`${field} : ${maxLen} caractères au plus`), { status: 400 });
-  return v;
-}
 
 function config() {
   return {
@@ -145,9 +127,9 @@ router.get('/status', (req, res) => {
 
 router.post('/config', (req, res) => {
   const body = req.body || {};
-  const client_id = optionalString(body.client_id, 'client_id');
-  const client_secret = optionalString(body.client_secret, 'client_secret');
-  const subscription_key = optionalString(body.subscription_key, 'subscription_key');
+  const client_id = champReglage(body.client_id, 'client_id');
+  const client_secret = champReglage(body.client_secret, 'client_secret');
+  const subscription_key = champReglage(body.subscription_key, 'subscription_key');
   if (client_id) setSetting('suunto_client_id', client_id);
   if (client_secret) setSetting('suunto_client_secret', client_secret);
   if (subscription_key) setSetting('suunto_subscription_key', subscription_key);
@@ -219,12 +201,12 @@ router.post('/import', async (req, res) => {
     // importTrackAsStage() (pipeline/importTrack.js), qui l'insère
     // directement en SQL — contrairement à client_id/client_secret/
     // subscription_key sur POST /config juste au-dessus, dans ce même
-    // fichier, name n'était pas gardé par optionalString(). Un objet/
+    // fichier, name n'était pas validé. Un objet/
     // tableau y faisait planter le bind SQL, rattrapé par le catch
     // générique ci-dessous mais renvoyé en 502 avec un message cryptique
     // au lieu du 400 propre que produisent /api/import/gpx et
     // /api/import/link sur exactement le même champ.
-    const validName = optionalString(name, 'name');
+    const validName = champReglage(name, 'name');
     const fit = await apiGet(`/v2/workout/exportFit/${encodeURIComponent(key)}`, { binary: true });
     const points = await parseFit(fit);
     const stageId = await importTrackAsStage(points, {
@@ -234,7 +216,7 @@ router.post('/import', async (req, res) => {
     });
     res.json({ id: stageId });
   } catch (err) {
-    // .status : posé par optionalString() sur une erreur de validation —
+    // .status : posé par champReglage() sur une erreur de validation —
     // distingue le 400 (name invalide) des vraies pannes réseau amont
     // (502, cas par défaut ci-dessous).
     res.status(err.status || 502).json({ error: err.message });
