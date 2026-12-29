@@ -38804,7 +38804,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Carrefour N 542-N 542 A → Valserres : 0,5 km routé pour 4 au profil. Le road book (memoireducyclisme.fr, tdf1956_16) confirme l'ordre « N542 carr. N542a (km 186), N542a Valserres (km 189) » ; le point est au croisement actuel D 942 × D 942A (numéros déduits) et aucun croisement à 3 ou 4 km de Valserres par la route n'a été établi : cause non établie (29/12/2026)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_17.jpg",
@@ -242459,6 +242460,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Ouzilly",
+       "km": 235.5,
+       "kind": "ville",
+       "lat": 46.7759,
+       "lon": 0.3617,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_7) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Côte de Marigny-Brizay",
        "km": 239.5,
        "kind": "côte",
@@ -242467,6 +242478,66 @@
        "lon": 0.37683,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Marigny-Brizay",
+       "km": 240,
+       "kind": "ville",
+       "lat": 46.74542,
+       "lon": 0.37683,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_7) ; mairie (Nominatim) (29/12/2026)"
+      },
+      {
+       "label": "Parigny",
+       "km": 244.5,
+       "kind": "ville",
+       "lat": 46.71287,
+       "lon": 0.38627,
+       "how": "bdtopo",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_7) ; lieu-dit (BD TOPO) (29/12/2026)"
+      },
+      {
+       "label": "Dissay",
+       "km": 246.5,
+       "kind": "ville",
+       "lat": 46.7011,
+       "lon": 0.4314,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_7) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Saint-Georges-les-Baillargeaux",
+       "km": 252,
+       "kind": "ville",
+       "lat": 46.6696,
+       "lon": 0.3997,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_7) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Chasseneuil-du-Poitou",
+       "km": 255.5,
+       "kind": "ville",
+       "lat": 46.6506,
+       "lon": 0.3749,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_7) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Jaunay-Clan",
+       "km": 258.5,
+       "kind": "ville",
+       "lat": 46.68374,
+       "lon": 0.37511,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_7) ; mairie (Nominatim) (29/12/2026)"
       },
       {
        "label": "Futuroscope",
@@ -242480,18 +242551,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 246,
+      "routed_km": 260.7,
       "profile_km": 248.5,
-      "delta_pct": -1,
+      "delta_pct": 4.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 18,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Montreuil-Bellay et Les Trois-Moutiers sont tous deux imprimés au km 172,5 (km dupliqué sur le profil) : non repris. Lencloître → Futuroscope : 19,6 km routés pour 29,5 au profil (24,0 en voiture). La côte de Marigny-Brizay (km 239,5), rattachée à sa commune, n’est pas routée et son sommet n’est pas situé : par le centre de la commune, Lencloître → Marigny fait 9,5 km (profil 9,5) et Marigny → Futuroscope 10,1 km pour 20, soit le même total que le trajet direct ; cause non établie. Le −1,0 % du contrôle tient par compensation : sans ce tronçon, le reste est à environ +3,4 % (mesures du 29/12/2026)."
+     "note": "Montreuil-Bellay et Les Trois-Moutiers sont tous deux imprimés au km 172,5 (km dupliqué sur le profil) : non repris. Cause établie pour Lencloître → Futuroscope (29/12/2026) : le road book (memoireducyclisme.fr, tdf1994_7) ne va pas droit de Marigny-Brizay à l'arrivée mais passe par Parigny, Dissay, Saint-Georges-les-Baillargeaux, Chasseneuil et Jaunay-Clan, ajoutés avec Ouzilly et Marigny-Brizay. La côte de Marigny-Brizay, rattachée à sa commune, n'est pas routée. Parigny → Dissay : 3,7 km à vol d'oiseau pour 2 au road book (4,6 routés), km non expliqués. Écart du contrôle : +4,9 % (260,7 km routés pour 248,5) ; le tracé affiché donne +4,8 %."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1994/1994_8a.jpg",
@@ -242971,6 +243042,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Préchac",
+       "km": 111.5,
+       "kind": "ville",
+       "lat": 43.7902,
+       "lon": 0.5753,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_11) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Lavardens",
        "km": 118.5,
        "kind": "ville",
@@ -242984,7 +243065,17 @@
        "km": 134,
        "kind": "côte",
        "confidence": "non-place",
-       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Lavardens (118.5) et Belmont (147) : seuls des objets d’une autre nature tiennent entre les voisins (« Chemin de Broquens », highway/unclassified), ni bourg ni col du nom imprimé (issue #764)"
+       "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Lavardens et Belmont sans bourg ni col du nom (issue #764) ; lieu-dit « Moulin de Broquens » (BD TOPO, 43,75536, 0,33918) essayé le 29/12/2026 : Lavardens → ce point reste à 20,6 km routés pour 15,5, non gardé"
+      },
+      {
+       "label": "Vic-Fezensac",
+       "km": 137,
+       "kind": "ville",
+       "lat": 43.7578,
+       "lon": 0.3034,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_11) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Belmont",
@@ -243060,29 +243151,59 @@
        "confidence": "ok"
       },
       {
+       "label": "Ayros",
+       "km": 250,
+       "kind": "ville",
+       "lat": 43.0048,
+       "lon": -0.0654,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_11) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Arbouix",
+       "km": 251,
+       "kind": "ville",
+       "lat": 42.99735,
+       "lon": -0.06243,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_11) ; hameau (Nominatim) (29/12/2026)"
+      },
+      {
+       "label": "Artalens",
+       "km": 254.5,
+       "kind": "ville",
+       "lat": 42.97289,
+       "lon": -0.04635,
+       "how": "bdtopo",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1994_11) ; lieu-dit (BD TOPO) (29/12/2026)"
+      },
+      {
        "label": "Hautacam",
-       "km": 259.5,
+       "km": 263.5,
        "kind": "lieu-dit",
        "confidence": "ok",
        "lat": 42.97052,
        "lon": -0.00498,
        "how": "nominatim",
-       "note": "station de Hautacam (Nominatim, winter_sports, way 1254207021, relu le 28/12/2026), arrivée ; était rattaché à la commune de Beaucens, donc arrêté dans la vallée sans la montée (règle 21, #728) ; ligne d'arrivée exacte non sourcée"
+       "note": "station de Hautacam (Nominatim, winter_sports, way 1254207021, relu le 28/12/2026), arrivée ; km 263,5 du road book (memoireducyclisme.fr, tdf1994_11) et de la distance de l'étape (Wikipédia), à la place du 259,5 transcrit, non relu sur l'image (29/12/2026) ; ligne d'arrivée exacte non sourcée"
       }
      ],
      "route_check": {
-      "routed_km": 260.3,
-      "profile_km": 243.5,
-      "delta_pct": 6.9,
+      "routed_km": 261,
+      "profile_km": 247.5,
+      "delta_pct": 5.4,
       "tolerance_pct": 5,
-      "coverage_pct": 92,
+      "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 19,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Écart du contrôle tronçon par tronçon : +6,9 % (260,3 km routés pour 243,5) ; le tracé affiché donne +4,3 % (254,1 km), dans la tolérance. Écart du contrôle surtout sur Argelès-Gazost → Hautacam (17,8 km routés, 17,8 aussi en voiture, pour 10,5 au profil), puis Lavardens → Belmont (33,6 pour 28,5 ; 30,3 en voiture ; 28,6 dans le tracé affiché) et Aulery → Valence-d’Agen (29,9 pour 26,5 ; 28,8 en voiture ; 28,7 dans le tracé) ; cause non établie (mesures du 29/12/2026)."
+     "note": "Arrivée au km 263,5 (road book memoireducyclisme.fr, tdf1994_11, et distance de l'étape) au lieu de 259,5 ; la montée de Hautacam suit Ayros, Arbouix et Artalens, ajoutés avec Préchac et Vic-Fezensac (29/12/2026). Écart du contrôle : +5,4 % (261,0 km routés pour 247,5), hors tolérance ; le tracé affiché donne +2,9 %, dans la tolérance. Restent : Lavardens → Vic-Fezensac (23,5 km routés pour 18,5, Côte de Broquens non placée), Aulery → Valence-d'Agen (29,9 pour 26,5), Argelès-Gazost → Ayros (3,4 pour 1, 2,8 à vol d'oiseau) : cause non établie."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1994/1994_12a.jpg",
