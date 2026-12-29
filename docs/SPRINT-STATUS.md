@@ -7507,7 +7507,7 @@ constat faux est noté tel quel, sans changement.
   ligne avant #1106 perd le drapeau « données synthétiques » ; une trace aux
   altitudes simulées n'est plus dite « étape reconstituée ».
 - [x] 53.24 (XS) Écart nul écrit d'une seule façon, « 0 % ».
-- [ ] 53.25 (XS) Un seul pli d'accents (`EF.plier`) pour `col.js`, `cols.js`,
+- [x] 53.25 (XS) Un seul pli d'accents (`EF.plier`) pour `col.js`, `cols.js`,
   `villes.js`, `recherche.js`, « Œ » et « æ » compris.
 - [ ] 53.26 (XS) `EFTrace.legendeTexte`, appelée seulement par des tests,
   retirée.

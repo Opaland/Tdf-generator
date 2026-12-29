@@ -12,9 +12,7 @@ const EFRecherche = {
   /** Texte comparable : sans accents, casse ni ponctuation ; « St » se lit
    * « Saint », « Ste » « Sainte ». */
   norme(s) {
-    return String(s == null ? '' : s).replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').replace(/ø/gi, 'o').replace(/ł/gi, 'l')
-      .replace(/đ/gi, 'd').replace(/ß/g, 'ss').normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+    return (typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js')).plier(s)
       .split(' ').map((m) => (m === 'st' ? 'saint' : m === 'ste' ? 'sainte' : m)).join(' ');
   },
 

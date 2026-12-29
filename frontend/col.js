@@ -30,8 +30,7 @@ const EFCol = {
   },
 
   fold(s) {
-    return String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    return (typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js')).plier(s);
   },
 
   /** Formes d'un nom plié, élisions collées comprises (#1048). */

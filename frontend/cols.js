@@ -15,8 +15,7 @@ const CAT_ORDER = EFProfile.CAT_RANK;
 
 /** Texte comparable, sans accents ni ponctuation (issue #1110). */
 function plier(s) {
-  return String(s || '').replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return EF.plier(s);
 }
 
 /** Côtes dont le nom contient la recherche ; article initial facultatif. */
