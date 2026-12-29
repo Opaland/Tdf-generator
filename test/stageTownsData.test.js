@@ -63,10 +63,10 @@ test('Porcelette (centre communal IGN) : 1992/10 à moins de 10 km, et à 20 km 
   assert.ok(saar && saar.basis === 'endpoint' && saar.nearestLabel === 'Saarlouis', JSON.stringify(at20));
 });
 
-test('Porcelette avec les itinéraires détaillés (Epic 33) : 1970/9 par Carling et Saint-Avold, 1992/10 par Longeville', () => {
+test('Porcelette avec les itinéraires détaillés (Epic 33) : 1970/9 par Carling et Saint-Avold, 1992/10 par Boucheporn', () => {
   const { searchNear } = require('../pipeline/placeSearch');
   const at10 = searchNear({ lat: 49.163382, lon: 6.659574 }, 10000, { tracked: [], waypointed: [] }).results;
-  assert.deepStrictEqual(at10.map((r) => [`${r.year}/${r.stage}`, r.nearestLabel]), [['1970/9', 'Carling'], ['1992/10', 'Longeville-lès-Saint-Avold']]);
+  assert.deepStrictEqual(at10.map((r) => [`${r.year}/${r.stage}`, r.nearestLabel]), [['1970/9', 'Carling'], ['1992/10', 'Boucheporn']]);
   assert.ok(at10.every((r) => r.basis.startsWith('itinerary-') && /^https:\/\/www\.ledicodutour\.com\//.test(r.sourceUrl)));
 });
 

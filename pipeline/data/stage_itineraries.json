@@ -235022,10 +235022,11 @@
        "label": "Luxembourg",
        "km": 0,
        "kind": "ville",
-       "lat": 49.61128,
-       "lon": 6.1298,
+       "lat": 49.57296,
+       "lon": 6.16157,
        "how": "nominatim",
-       "confidence": "ambigu"
+       "confidence": "ok",
+       "note": "départ réel à Hesperange selon le road book (memoireducyclisme.fr, tdf1992_10) ; point de 1953/2 et 1962/1 (29/12/2026)"
       },
       {
        "label": "Frisange",
@@ -235035,6 +235036,26 @@
        "lon": 6.19031,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Aspelt",
+       "km": 9.5,
+       "kind": "ville",
+       "lat": 49.52199,
+       "lon": 6.22513,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; village (Nominatim) (29/12/2026)"
+      },
+      {
+       "label": "Altwies",
+       "km": 12,
+       "kind": "ville",
+       "lat": 49.51067,
+       "lon": 6.25645,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; village (Nominatim) (29/12/2026)"
       },
       {
        "label": "Mondorf-les-Bains",
@@ -235050,10 +235071,18 @@
        "km": 20,
        "kind": "ville",
        "geocodeAs": "Burmerange",
-       "lat": 49.48551,
-       "lon": 6.32096,
+       "confidence": "non-place",
+       "note": "non placé : 2,5 km au profil jusqu’à Schengen, 3,6 à vol d’oiseau depuis le village de Burmerange ; le km 20 est vraisemblablement sur la route de Schengen (29/12/2026)"
+      },
+      {
+       "label": "Schengen",
+       "km": 22.5,
+       "kind": "ville",
+       "lat": 49.4716,
+       "lon": 6.3659,
        "how": "nominatim",
-       "confidence": "ok"
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; point de 1970/8 (29/12/2026)"
       },
       {
        "label": "Apach",
@@ -235066,6 +235095,26 @@
        "note": "tronçon suspect (33.12) : 4,5 km au profil depuis Burmerange-Schengen pour 4,8 à vol d’oiseau, 7,6 routés : passage de la Moselle par un pont plus au sud, vraisemblablement"
       },
       {
+       "label": "Sierck-les-Bains",
+       "km": 27,
+       "kind": "ville",
+       "lat": 49.4424,
+       "lon": 6.3598,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Montenach",
+       "km": 31,
+       "kind": "ville",
+       "lat": 49.4195,
+       "lon": 6.3808,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Côte de Montenach",
        "km": 32.5,
        "kind": "côte",
@@ -235074,6 +235123,36 @@
        "lon": 6.3812,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Kirschnaumen",
+       "km": 36,
+       "kind": "ville",
+       "lat": 49.3968,
+       "lon": 6.4336,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Halstroff",
+       "km": 40,
+       "kind": "ville",
+       "lat": 49.384,
+       "lon": 6.4872,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Bizing",
+       "km": 41.5,
+       "kind": "ville",
+       "lat": 49.37805,
+       "lon": 6.5079,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; village (Nominatim) (29/12/2026)"
       },
       {
        "label": "Flastroff",
@@ -235085,6 +235164,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Colmen",
+       "km": 46,
+       "kind": "ville",
+       "lat": 49.3535,
+       "lon": 6.5413,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Filstroff",
+       "km": 50,
+       "kind": "ville",
+       "lat": 49.3219,
+       "lon": 6.5412,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Bouzonville",
+       "km": 53.5,
+       "kind": "ville",
+       "lat": 49.2902,
+       "lon": 6.5358,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Vaudreching",
        "km": 55,
        "kind": "ville",
@@ -235092,6 +235201,16 @@
        "lon": 6.526,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Holling",
+       "km": 58.5,
+       "kind": "ville",
+       "lat": 49.2609,
+       "lon": 6.4956,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Eblange",
@@ -235103,11 +235222,41 @@
        "confidence": "ok"
       },
       {
+       "label": "Roupeldange",
+       "km": 66,
+       "kind": "ville",
+       "lat": 49.2068,
+       "lon": 6.4696,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Boulay-Moselle",
+       "km": 69.5,
+       "kind": "ville",
+       "lat": 49.1845,
+       "lon": 6.4985,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Côte de Buckwald",
        "km": 72,
        "kind": "côte",
        "confidence": "non-place",
        "note": "non placé : recherche bornée Nominatim du 04/12/2026 entre Eblange (63) et Longeville-lès-Saint-Avold (83.5) : aucun lieu de ce nom (issue #764)"
+      },
+      {
+       "label": "Boucheporn",
+       "km": 79.5,
+       "kind": "ville",
+       "lat": 49.1403,
+       "lon": 6.6091,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Longeville-lès-Saint-Avold",
@@ -235129,6 +235278,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Valmont",
+       "km": 91,
+       "kind": "ville",
+       "lat": 49.08682,
+       "lon": 6.70133,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) (29/12/2026)"
+      },
+      {
+       "label": "Altviller",
+       "km": 93,
+       "kind": "ville",
+       "lat": 49.0721,
+       "lon": 6.7338,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Côte de Barst",
        "km": 96.5,
        "kind": "côte",
@@ -235140,6 +235309,16 @@
        "note": "ligne droite depuis la côte de Valmont (9,8 km pour 6) entre deux centres de commune non routés : le contrôle route Longeville → Freybouse, 18,2 km à vélo pour 19, à 6 km du centre de Barst au plus près ; sommet non sourcé (28/12/2026, #1068)"
       },
       {
+       "label": "Lixing-lès-Saint-Avold",
+       "km": 98.5,
+       "kind": "ville",
+       "lat": 49.0356,
+       "lon": 6.7512,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Freybouse",
        "km": 102.5,
        "kind": "ville",
@@ -235147,6 +235326,16 @@
        "lon": 6.77865,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Francaltroff",
+       "km": 108.5,
+       "kind": "ville",
+       "lat": 48.9621,
+       "lon": 6.7983,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Neufvillage",
@@ -235168,6 +235357,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Domnom-lès-Dieuze",
+       "km": 122,
+       "kind": "ville",
+       "lat": 48.8597,
+       "lon": 6.8221,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
+       "label": "Rorbach-lès-Dieuze",
+       "km": 126,
+       "kind": "ville",
+       "lat": 48.831,
+       "lon": 6.8409,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Angviller-lès-Bisping",
        "km": 129.5,
        "kind": "ville",
@@ -235186,6 +235395,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Haut-Clocher",
+       "km": 142.5,
+       "kind": "ville",
+       "lat": 48.7599,
+       "lon": 6.9995,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Sarrebourg",
        "km": 147.5,
        "kind": "ville",
@@ -235193,6 +235412,26 @@
        "lon": 7.05388,
        "how": "commune-ign",
        "confidence": "ok"
+      },
+      {
+       "label": "Buhl",
+       "km": 151,
+       "kind": "ville",
+       "lat": 48.7253,
+       "lon": 7.0853,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; point de 1985/8 (29/12/2026)"
+      },
+      {
+       "label": "Niderviller",
+       "km": 153,
+       "kind": "ville",
+       "lat": 48.71257,
+       "lon": 7.1071,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; point de 1985/8 et 2006/2 (29/12/2026)"
       },
       {
        "label": "Côte de Reinthal",
@@ -235209,7 +235448,17 @@
        "lon": 7.21529,
        "how": "nominatim",
        "confidence": "ok",
-       "note": "aller-retour incertain (33.14) : la côte de Reinthal, non placée, est sautée"
+       "note": "aller-retour de 1,6 km en vélo vers Lutzelbourg, absent du routage voiture (15,8 km de Niderviller à Lutzelbourg pour 16 au profil, avec ou sans Sparsbrod) (29/12/2026)"
+      },
+      {
+       "label": "Lutzelbourg",
+       "km": 169,
+       "kind": "ville",
+       "lat": 48.7346,
+       "lon": 7.252,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
       },
       {
        "label": "Saverne",
@@ -235230,6 +235479,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Landersheim",
+       "km": 192.5,
+       "kind": "ville",
+       "lat": 48.6893,
+       "lon": 7.493,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Côte de Willgottheim",
        "km": 196,
        "kind": "côte",
@@ -235240,6 +235499,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Schnersheim",
+       "km": 199.5,
+       "kind": "ville",
+       "lat": 48.6575,
+       "lon": 7.569,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; mairie (geo.api.gouv.fr) (29/12/2026)"
+      },
+      {
        "label": "Wiwersheim",
        "km": 203,
        "kind": "ville",
@@ -235247,6 +235516,16 @@
        "lon": 7.60638,
        "how": "nominatim",
        "confidence": "ok"
+      },
+      {
+       "label": "Stutzheim",
+       "km": 205.5,
+       "kind": "ville",
+       "lat": 48.6286,
+       "lon": 7.62502,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1992_10) ; point de 1985/8 (29/12/2026)"
       },
       {
        "label": "Oberhausbergen",
@@ -235268,17 +235547,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 213.3,
+      "routed_km": 222.2,
       "profile_km": 210.5,
-      "delta_pct": 1.3,
+      "delta_pct": 5.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 18,
-      "suspect_legs": 1,
+      "legs": 45,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
-     }
+     },
+     "note": "Hors tolérance (+5,6 % à vélo, 222,2 km routés pour 210,5, contrôle du 29/12/2026). Les lieux sont ceux du road book. Près de 4 km de trop entre Boucheporn et Altviller (17,2 km pour 13,5, en vélo comme en voiture) ; le reste vient de petits écarts répartis sur les autres tronçons."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1992/92_11.jpg",
