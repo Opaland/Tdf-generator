@@ -43,7 +43,8 @@ const EFCol = {
   search(cols, q) {
     const f = EFCol.fold(q);
     // Les autres libellés d'une fiche réunie se cherchent aussi (#921).
-    const hit = f ? cols.filter((c) => [c.name, ...EFCol.autresNoms(c)].some((n) => EFCol.formes(EFCol.fold(n)).some((x) => ` ${x} `.includes(` ${f}`)))) : cols.slice();
+    const porte = (m, entier) => cols.filter((c) => [c.name, ...EFCol.autresNoms(c)].some((n) => EFCol.formes(EFCol.fold(n)).some((x) => ` ${x} `.includes(` ${m}${entier ? ' ' : ''}`))));
+    const hit = f ? (typeof EF !== 'undefined' && EF.sansArticle ? EF : require('./common.js')).sansArticle(f, porte) : cols.slice();
     return hit.sort((a, b) => EFCol.venues(b) - EFCol.venues(a) || a.name.localeCompare(b.name, 'fr'));
   },
 
@@ -101,11 +102,25 @@ const EFCol = {
     return a ? `${passages} et ${arrivees}` : passages;
   },
 
-  /** Altitudes imprimées distinctes, de la plus fréquente à la plus rare. */
+  /** Altitudes imprimées distinctes : la plus récente d'abord (issue #1109 :
+   * le Galibier, 2556 m jusqu'en 1974, 2642 m aujourd'hui), puis de la plus
+   * fréquente à la plus rare. */
   altitudes(col) {
     const n = new Map();
-    for (const p of [...col.passages, ...EFCol.arrivees(col)]) if (p.altitude_m != null) n.set(p.altitude_m, (n.get(p.altitude_m) || 0) + 1);
-    return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(([a]) => a);
+    let derniere = null;
+    for (const p of [...col.passages, ...EFCol.arrivees(col)]) {
+      if (p.altitude_m == null) continue;
+      n.set(p.altitude_m, (n.get(p.altitude_m) || 0) + 1);
+      if (!derniere || p.year >= derniere.year) derniere = p;
+    }
+    const recente = (a) => (a === derniere.altitude_m ? 1 : 0);
+    return [...n.entries()].sort((a, b) => recente(b[0]) - recente(a[0]) || b[1] - a[1] || a[0] - b[0]).map(([a]) => a);
+  },
+
+  /** Altitude principale : le référentiel des cols, sinon la dernière
+   * imprimée ; null si aucune. */
+  altitude(col) {
+    return col.altitude_ref_m ?? EFCol.altitudes(col)[0] ?? null;
   },
 
   /** Une case par année de first à last : franchi, curée sans le col,
@@ -151,8 +166,8 @@ const EFCol = {
     const crossed = cells.filter((c) => c.state === 'crossed').length;
     const curated = cells.filter((c) => c.state === 'crossed' || c.state === 'curated').length;
     const unknown = cells.filter((c) => c.state === 'uncurated').length;
-    return `${EFCol.nbArrivees(col) ? 'Franchi ou arrivée d\'étape' : 'Franchi'} lors de ${crossed} édition${crossed > 1 ? 's' : ''} sur les ${curated} éditions transcrites (${idx.years[0]} à ${idx.last}) ; ` +
-      `${unknown} édition${unknown > 1 ? 's' : ''} depuis ${idx.first} pas encore transcrite${unknown > 1 ? 's' : ''} : le col a pu y passer.`;
+    return `${EFCol.nbArrivees(col) ? 'Passage ou arrivée d\'étape' : 'Passage'} lors de ${crossed} édition${crossed > 1 ? 's' : ''} sur les ${curated} éditions transcrites (${idx.years[0]} à ${idx.last}) ; ` +
+      `${unknown} édition${unknown > 1 ? 's' : ''} depuis ${idx.first} pas encore transcrite${unknown > 1 ? 's' : ''} : le Tour a pu y passer.`;
   },
 
   cellHtml(c) {
@@ -203,22 +218,33 @@ const EFCol = {
   rowHtml(c, tri) {
     const v = EFCol.versantPour(c, tri);
     const ys = EFCol.annees(c);
-    const alt = EFCol.altitudes(c);
+    const alt = EFCol.altitude(c);
     const a = EFCol.nbArrivees(c);
     // Autres libellés d'une fiche réunie : la recherche les trouve, la
     // ligne dit lesquels (issue #921).
     const n = EFCol.autresNoms(c);
     const aussi = n.length ? ` <span class="meta-line">aussi « ${n.slice(0, 2).map(EF.esc).join(' », « ')} »${n.length > 2 ? '…' : ''}</span>` : '';
     return `<tr><td><a href="/col.html?id=${encodeURIComponent(c.id)}">${EF.esc(c.name)}</a>${aussi}</td>` +
-      `<td>${alt.length ? `${EF.esc(alt[0])} m` : '—'}</td><td>${EFCol.venues(c)}${a ? ` <span class="meta-line">${a === EFCol.venues(c) ? (a > 1 ? 'toutes des arrivées' : 'une arrivée') : `dont ${a} arrivée${a > 1 ? 's' : ''}`}</span>` : ''}</td>` +
+      `<td>${alt != null ? `${EF.esc(alt)} m` : '—'}</td><td>${EFCol.venues(c)}${a ? ` <span class="meta-line">${a === EFCol.venues(c) ? (a > 1 ? 'toutes des arrivées' : 'une arrivée') : `dont ${a} arrivée${a > 1 ? 's' : ''}`}</span>` : ''}</td>` +
       `<td>${v ? `${EF.dec(v[0])}\u00a0km à ${EF.dec(v[1])}\u00a0%` : '—'}</td>` +
       `<td>${EF.esc(Math.min(...ys))}</td><td>${EF.esc(Math.max(...ys))}</td></tr>`;
   },
 
-  /** Titre d'un versant : « Depuis Laruns ». */
+  /** Nom commun en tête d'un lieu (« Lac d'Alfeld ») et son article ; suivi
+   * d'une espace : « Pont-de-Frappe » est une commune. */
+  ARTICLES: { col: 'le', lac: 'le', pont: 'le', barrage: 'le', chalet: 'le', palais: 'le', passage: 'le', saut: 'le', 'côte': 'la', 'stèle': 'la' },
+
+  /** « le col du Lautaret », « Laruns » : un lieu dans une phrase (#1109). */
+  lieuPhrase(nom) {
+    const m = String(nom).match(/^(\S+)( .+)$/);
+    const mot = m ? m[1].toLowerCase() : '';
+    return Object.prototype.hasOwnProperty.call(EFCol.ARTICLES, mot) ? `${EFCol.ARTICLES[mot]} ${mot}${m[2]}` : String(nom);
+  },
+
+  /** Titre d'un versant : « Depuis Laruns », « Par le col du Lautaret ». */
   versantTitre(v, n) {
-    if (v.depuis) return `Depuis ${v.depuis}`;
-    if (v.par) return `Par ${v.par}`;
+    if (v.depuis) return `Depuis ${EFCol.lieuPhrase(v.depuis)}`;
+    if (v.par) return `Par ${EFCol.lieuPhrase(v.par)}`;
     if (v.apres) return `En enchaînant après : ${v.apres}`;
     return n > 1 ? 'Autre versant' : 'Versant emprunté par le Tour';
   },
@@ -326,7 +352,7 @@ if (typeof document !== 'undefined') {
     const alt = EFCol.altitudes(col);
     const ys = EFCol.annees(col);
     document.getElementById('col-facts').textContent =
-      `${col.kind === 'côte' ? 'Côte' : 'Col'} — altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'} ; ` +
+      `${col.kind === 'côte' ? 'Côte' : 'Col'} — ${EFCol.altitude(col) !== (alt[0] ?? null) ? `altitude : ${EFCol.altitude(col)} m (référentiel des cols) ; ` : ''}altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'} ; ` +
       `${EFCol.comptesText(col)} dans les étapes transcrites, ${Math.min(...ys) === Math.max(...ys) ? `en ${Math.min(...ys)}` : `de ${Math.min(...ys)} à ${Math.max(...ys)}`}.`;
     const autres = document.getElementById('col-autres-noms');
     autres.textContent = EFCol.autresNomsText(col);

@@ -215,3 +215,34 @@ test('étapes d’une année : dans l’ordre de la course, pas par nom (issue #
   assert.match(src, /<label for="recherche-q">Édition, étape, ville, col, coureur ou lieu traversé<\/label>/);
   assert.match(R.resultatsHtml([], 'z', (x) => String(x)), /une étape, .*un coureur/);
 });
+
+test('article initial facultatif, groupe par groupe (issue #1110)', () => {
+  const e = R.entrees({ villes: [['h', 'Alpe d\'Huez', '38', 32], ['m', 'Le Mans', '72', 8]], cols: [['c', 'L\'Alpe d\'Huez', 'col', 33], ['g', 'Col du Galibier', 'col', 38, [], '1952/11'], ['s', 'Col de Manse', 'col', 5]] });
+  const r = (q) => R.chercher(e, q).map((g) => [g.groupe, g.items.map((x) => x.label), g.rang]);
+  assert.deepStrictEqual(r('L\'Alpe d\'Huez'), [['cols', ['L\'Alpe d\'Huez'], 0], ['villes', ['Alpe d\'Huez (38)'], 0]]);
+  assert.deepStrictEqual(r('l\'alpe d\'hu').map((g) => g[0]), ['cols', 'villes'], 'pendant la frappe');
+  assert.deepStrictEqual(r('Le Mans'), [['villes', ['Le Mans (72)'], 0]], 'pas le col de Manse');
+  assert.deepStrictEqual(r('le galib').map((g) => g[1]), [['Col du Galibier']]);
+  assert.strictEqual(R.chercher(e, 'le Galibier 1952')[0].items[0].detail, '1952, étape 11');
+  // Données réelles.
+  const reel = R.chercher(R.entrees(rechercheIndex()), 'L\'Alpe d\'Huez').find((g) => g.groupe === 'villes');
+  assert.ok(reel && reel.items[0].label.startsWith('Alpe d\'Huez'));
+});
+
+test('prologue : trouvé par son nom comme par « étape 0 » (issue #1110)', () => {
+  const e = R.entrees({ etapes: [['1983/0', 'Fontenay-sous-Bois → Fontenay-sous-Bois'], ['1983/1', 'Nogent → Créteil'], ['1984/0', 'Montreuil → Noisy']] });
+  for (const q of ['prologue 1983', '1983 prologue', 'étape 0 1983']) assert.deepStrictEqual(R.chercher(e, q).flatMap((g) => g.items.map((x) => x.detail)), ['1983, prologue'], q);
+});
+
+test('année sans Tour : dite, jamais « pas transcrite » (issue #1110)', () => {
+  const EF = require('../frontend/common.js');
+  for (const y of ['1915', ' 1942 ']) {
+    const h = R.resultatsHtml([], y, EF.esc);
+    assert.ok(h.includes(`Il n’y a pas eu de Tour de France en ${y.trim()}.`), h);
+    assert.ok(!h.includes('transcrite'), h);
+  }
+  // Mêmes années que l'index du site.
+  const { NO_TOUR } = require('../pipeline/editionPages');
+  const sans = new Set(NO_TOUR);
+  for (let y = 1903; y <= 2027; y++) assert.strictEqual(R.sansTour(y), sans.has(y), String(y));
+});

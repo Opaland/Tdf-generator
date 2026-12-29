@@ -287,6 +287,15 @@ const EF = {
     });
   },
 
+  /** Recherche `porte(texte, motEntier)`, puis, sans résultat, la même sans
+   * l'article initial : « le Galibier ». Un seul mot restant se cherche
+   * entier : « Le Mans » n'appelle pas le col de Manse (#1110). */
+  sansArticle(q, porte) {
+    const trouves = porte(q, false);
+    const court = q.replace(/^(l|le|la|les) /, '');
+    return trouves.length || !court || court === q ? trouves : porte(court, !court.includes(' '));
+  },
+
   /** Formes d'un texte déjà plié (sans accents ni ponctuation) où « d » et
    * « l » élidés se collent au mot suivant : « alpe dhuez » trouve « l alpe
    * d huez » (issue #1048). La première forme est le texte lui-même. */
@@ -591,13 +600,15 @@ const EF = {
     return p;
   },
 
-  // "2h34" / "45min" — durée d'une sortie (stage.elapsed_time_s), utilisée
-  // par la carte "Statistiques de la sortie" de stage.js.
+  // « 2 h 34 » / « 45 min », à la minute la plus proche — seule mise en forme
+  // d'une durée de sortie (fiche et Mes traces : « 1h39 » et « 1 h 40 » pour
+  // la même, #1106). Durée inconnue : null, jamais 0.
   formatDuration(totalSeconds) {
-    const s = Math.round(totalSeconds);
-    const h = Math.floor(s / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    return h > 0 ? `${h}h${String(m).padStart(2, '0')}` : `${m}min`;
+    if (totalSeconds == null) return null;
+    const totalMin = Math.round(totalSeconds / 60);
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    return h > 0 ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`;
   },
 
   // Fonds de carte : IGN PLANIGNV2 (WMTS Géoplateforme) en France, OSM sinon.

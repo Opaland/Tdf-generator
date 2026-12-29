@@ -8,50 +8,51 @@ async function importTraceFiles(files) {
     msg.textContent = 'Aucun fichier reconnu — formats acceptés : .gpx et .fit.';
     return;
   }
-  // Bilan rafraîchi après coup, même si un fichier suivant échoue (revue
+  const resultats = await importEach(files, msg);
+  msg.innerHTML = bilanImport(resultats);
+  // Bilan rafraîchi après coup, même si un des fichiers a échoué (revue
   // globale du 19/10/2026 : il restait à l'état d'avant l'import).
-  let imported = 0;
-  await importEach(files, msg, () => imported++);
-  if (imported) loadSummary();
+  if (resultats.some((r) => r.ok)) loadSummary();
 }
 
-async function importEach(files, msg, onImported) {
-  for (const file of files) {
+/** Importe les fichiers un par un ; un fichier illisible n'arrête pas les
+ * suivants (#1106). @returns [{ nom, ok, id?, points?, erreur? }] */
+async function importEach(files, msg) {
+  const resultats = [];
+  for (const [i, file] of files.entries()) {
     const isFit = /\.fit$/i.test(file.name);
     const isGpx = /\.gpx$/i.test(file.name);
     if (!isFit && !isGpx) {
-      msg.textContent = `${file.name} ignoré : formats acceptés .gpx et .fit.`;
+      resultats.push({ nom: file.name, ok: false, erreur: 'ignoré, formats acceptés .gpx et .fit' });
       continue;
     }
-    msg.textContent = `Import de ${file.name}…`;
+    msg.textContent = `Import de ${file.name}…${files.length > 1 ? ` (${i + 1} sur ${files.length})` : ''}`;
     try {
-      let res;
-      if (isFit) {
-        const buf = await file.arrayBuffer();
-        res = await fetch(`/api/import/fit?name=${encodeURIComponent(file.name.replace(/\.fit$/i, ''))}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/octet-stream' },
-          body: buf,
-        });
-      } else {
-        const text = await file.text();
-        res = await fetch(`/api/import/gpx?name=${encodeURIComponent(file.name.replace(/\.gpx$/i, ''))}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/gpx+xml' },
-          body: text,
-        });
-      }
+      const res = await fetch(`/api/import/${isFit ? 'fit' : 'gpx'}?name=${encodeURIComponent(file.name.replace(/\.(fit|gpx)$/i, ''))}`, {
+        method: 'POST',
+        headers: { 'Content-Type': isFit ? 'application/octet-stream' : 'application/gpx+xml' },
+        body: isFit ? await file.arrayBuffer() : await file.text(),
+      });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
-      msg.innerHTML = `✔ ${EF.esc(file.name)} importé (${json.points} points) — ` +
-        `<a href="/stage.html?id=${json.id}">ouvrir la fiche</a> · ` +
-        `<a href="/compare.html?a=${json.id}">⇄ comparer avec une étape officielle</a>`;
-      onImported();
+      resultats.push({ nom: file.name, ok: true, id: json.id, points: json.points });
     } catch (err) {
-      msg.textContent = `Erreur sur ${file.name} : ${err.message}`;
-      return;
+      resultats.push({ nom: file.name, ok: false, erreur: err.message });
     }
   }
+  return resultats;
+}
+
+/** Bilan d'un lot : un décompte, puis une ligne par fichier. */
+function bilanImport(resultats) {
+  const n = resultats.filter((r) => r.ok).length;
+  const s = n > 1 ? 's' : '';
+  const lignes = resultats.map((r) => (r.ok
+    ? `<li class="fauxplat-item">✔ ${EF.esc(r.nom)} : importé (${Number(r.points)} points) — ` +
+      `<a href="/stage.html?id=${Number(r.id)}">ouvrir la fiche</a> · ` +
+      `<a href="/compare.html?a=${Number(r.id)}">⇄ comparer avec une étape officielle</a></li>`
+    : `<li class="fauxplat-item">✗ ${EF.esc(r.nom)} : non importé — ${EF.esc(r.erreur)}</li>`));
+  return `${n} fichier${s} importé${s} sur ${resultats.length}<ul class="fauxplat-list">${lignes.join('')}</ul>`;
 }
 
 async function importFromLink() {
@@ -242,14 +243,6 @@ function formatPeriodLabel(period, key) {
   return key;
 }
 
-function formatDuration(s) {
-  if (s == null) return null;
-  const totalMin = Math.round(s / 60);
-  const h = Math.floor(totalMin / 60);
-  const m = totalMin % 60;
-  return h > 0 ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`;
-}
-
 /**
  * Records personnels (jour/semaine/mois/année) façon VeloViewer, calculés
  * côté client à partir de `daily` ({date, distanceKm, ascentM, elapsedTimeS})
@@ -292,7 +285,7 @@ function renderAwards(daily) {
   const rows = [
     { label: 'Distance', metric: 'distance', fmt: (b) => `${EF.dec(Math.round(b.distanceKm * 10) / 10)} km` },
     { label: 'D+', metric: 'ascent', fmt: (b) => `${Math.round(b.ascentM)} m` },
-    { label: 'Temps', metric: 'time', fmt: (b) => formatDuration(b.elapsedTimeS) },
+    { label: 'Temps', metric: 'time', fmt: (b) => EF.formatDuration(b.elapsedTimeS) },
   ];
   tbody.innerHTML = rows.map((row) => {
     const cells = periods.map((period) => {
@@ -570,10 +563,10 @@ async function renderStrava() {
         de vos sorties.</p>
       <p>L'API Strava nécessite une application (gratuite) enregistrée sur
         <a href="https://www.strava.com/settings/api" target="_blank" rel="noopener">strava.com/settings/api</a> :
-        déclarez l'URL de rappel ci-dessous, puis saisissez le Client ID et le Client Secret ici
+        déclarez le domaine de rappel ci-dessous, puis saisissez le Client ID et le Client Secret ici
         (stockés uniquement dans votre base locale).
         <a href="https://github.com/Opaland/Tdf-generator/blob/main/docs/STRAVA.md" target="_blank" rel="noopener">Guide pas-à-pas détaillé</a>.</p>
-      <p class="meta-line">URL de rappel (« Authorization Callback Domain ») à déclarer : <code>${EF.esc(st.redirect_uri)}</code></p>
+      <p class="meta-line">Domaine de rappel (« Authorization Callback Domain ») à déclarer, sans http:// ni port : <code>${EF.esc(new URL(st.redirect_uri).hostname)}</code></p>
       <div class="row">
         <label class="field">Client ID<input id="st-id" autocomplete="off"></label>
         <label class="field">Client secret<input id="st-secret" type="password" autocomplete="off"></label>
@@ -681,7 +674,7 @@ function buildGearRows(gear, { canDelete = false } = {}) {
     // Durée : null tant qu'aucune sortie n'est horodatée — « — », jamais 0 h.
     let duration = '—';
     if (g.elapsedTimeS != null) {
-      duration = EF.esc(formatDuration(g.elapsedTimeS));
+      duration = EF.esc(EF.formatDuration(g.elapsedTimeS));
       if (g.timedCount < g.traceCount) duration += `<br><span class="meta-line">${g.timedCount} sur ${g.traceCount} horodatée${g.timedCount > 1 ? 's' : ''}</span>`;
     }
     return `<tr data-gear-id="${id}"${g.retired ? ' class="gear-retired"' : ''}>
@@ -1007,7 +1000,7 @@ async function loadSummary() {
       { v: `${s.totalAscentM} m`, l: 'D+ cumulé' },
     ];
     if (s.tracesWithTimeCount > 0) {
-      tiles.push({ v: formatDuration(s.totalElapsedTimeS), l: `temps cumulé (${s.tracesWithTimeCount} sortie${s.tracesWithTimeCount > 1 ? 's' : ''} horodatée${s.tracesWithTimeCount > 1 ? 's' : ''})` });
+      tiles.push({ v: EF.formatDuration(s.totalElapsedTimeS), l: `temps cumulé (${s.tracesWithTimeCount} sortie${s.tracesWithTimeCount > 1 ? 's' : ''} horodatée${s.tracesWithTimeCount > 1 ? 's' : ''})` });
     }
     if (s.highestSummit) tiles.push({ v: `${s.highestSummit.summit_ele_m} m`, l: `plus haut sommet — ${s.highestSummit.name}` });
     tiles.push(...eddingtonTiles(s.daily));
@@ -1050,7 +1043,7 @@ async function loadSummary() {
         <td><a href="/stage.html?id=${t.id}">${EF.esc(t.name)}</a></td>
         <td>${EF.dec(t.distanceKm)} km</td>
         <td>${t.ascentM} m</td>
-        <td>${t.elapsedTimeS != null ? EF.esc(formatDuration(t.elapsedTimeS)) : '—'}</td>
+        <td>${t.elapsedTimeS != null ? EF.esc(EF.formatDuration(t.elapsedTimeS)) : '—'}</td>
         <td>${g ? buildGearSelect(currentGear, t.id, t.gearId ?? null) : '—'}</td>
       </tr>`).join('') || '<tr><td colspan="6" class="meta-line">Aucune sortie.</td></tr>';
 
@@ -1118,5 +1111,5 @@ document.addEventListener('DOMContentLoaded', async () => {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { eddington, eddingtonTiles, importTraceFiles, importFromLink, isoWeekKey, formatPeriodLabel, formatDuration, computeAwards, buildCumulativeChart, buildWeeklyBarChart, buildCalendarHeatmap, buildCalendarBlock, heatmapColor, buildGearRows, buildGearSelect, buildEffortRows, buildEffortRetime, formatEffort };
+  module.exports = { eddington, eddingtonTiles, importTraceFiles, bilanImport, renderStrava, importFromLink, isoWeekKey, formatPeriodLabel, computeAwards, buildCumulativeChart, buildWeeklyBarChart, buildCalendarHeatmap, buildCalendarBlock, heatmapColor, buildGearRows, buildGearSelect, buildEffortRows, buildEffortRetime, formatEffort };
 }

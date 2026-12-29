@@ -54,6 +54,9 @@ const EFDepartements = {
     return EFDepartements.SEUILS.filter((s) => n >= s).length;
   },
 
+  /** Ce que comptent les couches tirées des profils (issue #1109). */
+  LEGENDE_PROFILS: 'Éditions dont un profil imprime un lieu ici',
+
   legendeLieux(cases) {
     if (!cases.length) return 'Aucun lieu de passage relevé sur cette période.';
     const max = cases[0].n;
@@ -64,7 +67,7 @@ const EFDepartements = {
       const texte = haut === null ? `${bas} et plus` : bas === haut ? `${bas}` : `${bas} à ${haut}`;
       return `<span class="dep-cle pt-${i + 1}"></span> ${texte}`;
     }).filter(Boolean);
-    return `Éditions : ${crans.join(' · ')} · blanc : aucun lieu relevé`;
+    return `${EFDepartements.LEGENDE_PROFILS} : ${crans.join(' · ')} · blanc : aucun lieu relevé`;
   },
 
   /** Cases comptées sur la période, les plus visitées d'abord. */
@@ -112,10 +115,10 @@ const EFDepartements = {
       + `<tbody>${montres.map((p) => `<tr><th scope="row">${EFDepartements.esc(p.nom)}</th><td class="num">${p.n}</td></tr>`).join('')}</tbody>`;
   },
 
-  legende(lignes) {
+  legende(lignes, couche) {
     const max = lignes.length ? lignes[0].n : 0;
     if (!max) return 'Aucun département compté sur cette période.';
-    const crans = [`<span class="dep-cle cran-0"></span> aucune`];
+    const crans = [`<span class="dep-cle cran-0"></span> ${couche === 'traverse' ? 'aucun lieu relevé' : 'aucune'}`];
     let bas = 1;
     for (let c = 1; c <= EFDepartements.CRANS; c++) {
       const haut = Math.floor((c * max) / EFDepartements.CRANS);
@@ -123,7 +126,7 @@ const EFDepartements = {
       crans.push(`<span class="dep-cle cran-${c}"></span> ${bas === haut ? bas : `${bas} à ${haut}`}`);
       bas = haut + 1;
     }
-    return `Éditions : ${crans.join(' · ')}`;
+    return `${couche === 'traverse' ? EFDepartements.LEGENDE_PROFILS : 'Éditions'} : ${crans.join(' · ')}`;
   },
 
   table(lignes, couche) {
@@ -171,7 +174,7 @@ if (typeof document !== 'undefined') {
         if (couche !== 'lieux') {
           const lignes = EFDepartements.lignes(v, couche, x, y);
           couverture.textContent = EFDepartements.couverture(v, couche, x, y);
-          poser(EFDepartements.svg(v, lignes, couche), EFDepartements.legende(lignes), EFDepartements.table(lignes, couche));
+          poser(EFDepartements.svg(v, lignes, couche), EFDepartements.legende(lignes, couche), EFDepartements.table(lignes, couche));
           return;
         }
         if (!lieux) {

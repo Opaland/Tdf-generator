@@ -164,18 +164,21 @@ function segmentBearing(samples, fromKm, toKm) {
  *               sont acceptées).
  * @param samples [{ dist_m, lat, lon }] optionnel, triés par dist_m — si fourni, chaque
  *               segment détecté porte aussi `bearingDeg`/`compass` (backlog issue #10,
- *               section C, "exposition au vent / orientation des tronçons").
+ *               section C, "exposition au vent / orientation des tronçons"), et le
+ *               dernier km, partiel, s'arrête à la distance totale (#1111).
  * @returns [{ fromKm, toKm, lengthKm, avgGradient, bearingDeg?, compass? }]
  */
 function detectFauxPlats(kmRows, samples) {
   const grad = (r) => (r.avgGradient != null ? r.avgGradient : r.avg_gradient);
+  const totalKm = samples && samples.length ? samples[samples.length - 1].dist_m / 1000 : Infinity;
   const segments = [];
   let cur = null;
   for (const r of kmRows) {
+    const fin = Math.min(r.km, totalKm);
     const inRange = grad(r) >= FAUXPLAT_MIN_GRADIENT && grad(r) < MIN_AVG_GRADIENT;
     if (inRange) {
-      if (!cur) cur = { fromKm: r.km - 1, toKm: r.km, gradients: [grad(r)] };
-      else { cur.toKm = r.km; cur.gradients.push(grad(r)); }
+      if (!cur) cur = { fromKm: r.km - 1, toKm: fin, monte: grad(r) * (fin - r.km + 1) };
+      else { cur.toKm = fin; cur.monte += grad(r) * (fin - r.km + 1); }
     } else if (cur) {
       segments.push(cur);
       cur = null;
@@ -187,9 +190,9 @@ function detectFauxPlats(kmRows, samples) {
     .map((s) => {
       const fp = {
         fromKm: s.fromKm,
-        toKm: s.toKm,
-        lengthKm: s.toKm - s.fromKm,
-        avgGradient: Math.round((s.gradients.reduce((a, b) => a + b, 0) / s.gradients.length) * 10) / 10,
+        toKm: Math.round(s.toKm * 10) / 10,
+        lengthKm: Math.round((s.toKm - s.fromKm) * 10) / 10,
+        avgGradient: Math.round((s.monte / (s.toKm - s.fromKm)) * 10) / 10,
       };
       const bearing = samples ? segmentBearing(samples, s.fromKm, s.toKm) : null;
       if (bearing != null) {

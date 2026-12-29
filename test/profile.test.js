@@ -213,3 +213,16 @@ test('profileHoverAt (payload dense) : une marge gauche/droite inversée changer
   const pt = profileHoverAt(densePayload, {}, 512);
   assert.strictEqual(pt.ele, 250, 'le point retenu doit être celui à 25000 m (e=250), pas un voisin décalé par une marge inversée');
 });
+
+test('point hors tracé : placé au plus près, pas à l\'entrée du rayon de recherche (#1103)', () => {
+  const payload = {
+    stage: {}, climbs: [],
+    profile: Array.from({ length: 161 }, (_, i) => ({ d: i * 250, e: 200, lat: 45 + (i * 250) / 111195, lon: 1 })),
+    waypoints: [{ label: 'Bonif', kind: 'sprint', bonus_sec: [3, 2, 1], lat: 45 + 20000 / 111195, lon: 1 + 2000 / 78627 }],
+  };
+  const x = (d) => 48 + (d / 40000) * 928;
+  const svg = renderProfileSVG(payload);
+  const m = /<text x="([\d.]+)"[^>]*>\s*SPR/.exec(svg) || /x="([\d.]+)"[^>]*>[^<]*SPR/.exec(svg);
+  assert.ok(m, svg.slice(0, 300));
+  assert.ok(Math.abs(Number(m[1]) - x(20000)) < 12, `pastille à ${m[1]}, attendu ${x(20000)}`);
+});

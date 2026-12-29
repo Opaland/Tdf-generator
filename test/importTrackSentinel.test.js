@@ -30,3 +30,13 @@ test('trace aux altitudes toutes aberrantes : profil des fournisseurs, pas 0 m p
   assert.ok(eles.every((e) => Number.isFinite(e)));
   assert.ok(!eles.every((e) => e === 0), 'pas un profil plat à 0 m');
 });
+
+// #1106 : « données synthétiques » s'affichait pour une trace réelle, dès que
+// l'import se faisait hors ligne.
+test('hors ligne : seule une trace dont les altitudes sont simulées est dite hors ligne', async () => {
+  const trace = (ele) => Array.from({ length: 200 }, (_, i) => ({ lat: 45 + i * 0.0005, lon: 6, ele }));
+  const reelle = loadStageFull(await importTrackAsStage(trace(500), { source: 'gpx' }));
+  assert.strictEqual(reelle.stage.checks.offline, false);
+  const sansAltitude = loadStageFull(await importTrackAsStage(trace(null), { source: 'gpx' }));
+  assert.strictEqual(sansAltitude.stage.checks.offline, true);
+});

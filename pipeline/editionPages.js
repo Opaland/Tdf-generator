@@ -194,8 +194,9 @@ function stage(key, s, ids = null, year = null) {
     depart: first ? first.label : null,
     arrivee: last ? last.label : null,
     // Distance imprimée par le profil : son total quand la transcription le
-    // donne, sinon le km de l'arrivée.
-    distance_km: Number.isFinite(s.length_km) ? s.length_km : last ? last.km : null,
+    // donne, sinon le km de l'arrivée. Un seul point transcrit, au km 0 :
+    // distance inconnue, pas nulle (#1111).
+    distance_km: Number.isFinite(s.length_km) ? s.length_km : last && last.km > 0 ? last.km : null,
     // https seulement : le lien est rendu dans un href (relecture adverse).
     source_url: /^https:\/\/[^\s"<>]+$/.test(s.source_url || '') ? s.source_url : null,
     check: routeCheck(s.route_check),

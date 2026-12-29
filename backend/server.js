@@ -24,6 +24,29 @@ app.use('/api', require('./hostGuard').gardeHote({ actif: !AUTH_REQUIRED }));
 // pour que req.ip (utilisé par le limiteur de tentatives login/register)
 // reflète l'IP réelle du client plutôt que celle du proxy.
 if (AUTH_REQUIRED) app.set('trust proxy', 1);
+// Politique de sécurité du contenu (story 42.2, issue #566) : voir backend/csp.js.
+const { CSP, CSP_REPORT_ONLY } = require('./csp');
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Content-Security-Policy', CSP);
+  res.setHeader('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
+  next();
+});
+// Comptes email/mot de passe : mur d'accès actif seulement en ETAPEFORGE_PUBLIC=1
+// (voir backend/auth.js). En usage local/Synology par défaut, requireAuth ne fait
+// rien — le comportement historique « aucun compte » est inchangé.
+// Avant les gros lecteurs de corps ci-dessous (#1101) : un inconnu faisait lire
+// et analyser jusqu'à 30 Mo avant son 401. Les comptes ont leur petit lecteur.
+app.use('/api/auth', express.json({ limit: '16kb' }), authRouter);
+// L'ordre compte : /api/status reste accessible sans compte, tout le reste de
+// l'API passe par requireAuth.
+require('./routes/status')(app);
+
+// Tout ce qui suit nécessite une session valide quand ETAPEFORGE_PUBLIC=1
+// (GET /api/status ci-dessus reste accessible sans compte : sonde de santé).
+app.use('/api', requireAuth);
+
 // 20mb (pas 2mb) : un dump complet pour /api/backup/import (voir plus bas)
 // dépasse vite l'ancienne limite de 2 Mo dès quelques dizaines d'étapes
 // générées (~55 Ko/étape mesuré, surtout elevation_samples — 7 étapes
@@ -51,20 +74,9 @@ if (AUTH_REQUIRED) app.set('trust proxy', 1);
 // au-dessus pour /api/backup/import, cette fois côté ordre plutôt que taille).
 app.use('/api/import/gpx', express.text({ type: '*/*', limit: '30mb' }));
 app.use('/api/import/fit', express.raw({ type: '*/*', limit: '30mb' }));
-app.use(express.json({ limit: '20mb' }));
-// Politique de sécurité du contenu (story 42.2, issue #566) : voir backend/csp.js.
-const { CSP, CSP_REPORT_ONLY } = require('./csp');
-app.use((req, res, next) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Content-Security-Policy', CSP);
-  res.setHeader('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
-  next();
-});
-// Comptes email/mot de passe : mur d'accès actif seulement en ETAPEFORGE_PUBLIC=1
-// (voir backend/auth.js). En usage local/Synology par défaut, requireAuth ne fait
-// rien — le comportement historique « aucun compte » est inchangé.
-app.use('/api/auth', authRouter);
+// Sous /api seulement : ailleurs, aucun corps n'est lu, or requireAuth ne garde
+// que /api (#1101).
+app.use('/api', express.json({ limit: '20mb' }));
 // Empreinte de l'application servie (story 52.3), calculée au démarrage : une
 // page restée ouverte pendant une mise à jour la voit changer.
 const VERSION_SERVIE = require('../pipeline/versionPubliee').versionPubliee(path.join(__dirname, '..', 'frontend'));
@@ -72,14 +84,6 @@ app.get('/version.json', (req, res) => res.set('Cache-Control', 'no-store').json
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 // Leaflet servi localement (aucune dépendance CDN pour l'application elle-même).
 app.use('/vendor/leaflet', express.static(path.join(__dirname, '..', 'node_modules', 'leaflet', 'dist')));
-
-// Routes de l'API, dans l'ordre d'enregistrement historique (l'ordre compte :
-// /api/status reste accessible sans compte, tout le reste passe par requireAuth).
-require('./routes/status')(app);
-
-// Tout ce qui suit nécessite une session valide quand ETAPEFORGE_PUBLIC=1
-// (GET /api/status ci-dessus reste accessible sans compte : sonde de santé).
-app.use('/api', requireAuth);
 
 // Routes destructrices ou de configuration partagée : admin seulement en mode
 // public (backend/auth.js, requireAdmin — sans effet en usage local).
@@ -171,4 +175,4 @@ if (require.main === module) {
   startScheduledBackups();
 }
 
-module.exports = { app, CSP };
+module.exports = { app, CSP, ADMIN_ROUTES };

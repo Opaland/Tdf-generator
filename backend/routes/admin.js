@@ -10,8 +10,9 @@ const { getUsageStats: getApiUsageStats } = require('../../pipeline/apiUsage');
 const { wrap, truncateText, FIELD_MAX, WAYPOINT_KINDS, STAGE_STATES } = require('../apiHelpers');
 const { CATEGORIES } = require('../../pipeline/importer');
 const { MAX_NAME_LEN: GEAR_NAME_MAX } = require('./gear');
+const { importEnCours } = require('./editions');
 const { inLatLonBounds } = require('../../pipeline/geo');
-const { parseSurfaces, parseCommunes } = require('../../pipeline/generate');
+const { parseSurfaces, parseCommunes, resetInterruptedGenerations } = require('../../pipeline/generate');
 const SERVER_START_TIME = new Date().toISOString();
 module.exports = function register(app) {
   app.post('/api/offline', (req, res) => {
@@ -181,6 +182,15 @@ module.exports = function register(app) {
     return v === null || (typeof v === 'number' && Number.isFinite(v)) || typeof v === 'string' || typeof v === 'bigint';
   }
 
+  /** Calcul en cours qui écrirait dans la base restaurée (#1102), en clair, ou
+   * null. L'état en base plutôt que la liste des générations de stages.js : il
+   * couvre aussi les imports de trace et un `pipeline/cli.js` lancé à côté. */
+  function calculEnCours(db) {
+    if (importEnCours()) return 'import d\'édition en cours';
+    const s = db.prepare("SELECT name FROM stages WHERE state = 'generating' LIMIT 1").get();
+    return s ? `génération ou import de trace en cours (« ${s.name} »)` : null;
+  }
+
   function tableColumns(db, table) {
     return db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name);
   }
@@ -237,6 +247,8 @@ module.exports = function register(app) {
     if (pasListe.length) return res.status(400).json({ error: `${pasListe[0]} : liste de lignes attendue` });
     if (!BACKUP_TABLES.some((t) => t in body.tables)) return res.status(400).json({ error: 'aucune table connue dans la sauvegarde' });
     const db = getDb();
+    const enCours = calculEnCours(db);
+    if (enCours) return res.status(409).json({ error: `Réimport refusé, base inchangée : ${enCours}. Recommencez une fois le calcul terminé ; si rien ne tourne plus, redémarrez le serveur, qui remet l'étape en ordre.` });
     const perTable = {};
     let truncatedFields = 0;
     for (const t of BACKUP_TABLES) {
@@ -287,6 +299,9 @@ module.exports = function register(app) {
         const stmt = db.prepare(`INSERT INTO ${t} (${cols.join(',')}) VALUES (${cols.map(() => '?').join(',')})`);
         for (const row of rows) stmt.run(cols.map((c) => row[c]));
       }
+      // Étape sauvegardée en plein calcul : personne ne le finira ici. Laissée
+      // `generating`, elle bloquerait la restauration suivante.
+      resetInterruptedGenerations();
     });
     try {
       run();

@@ -65,15 +65,26 @@ En mode public seulement, ces routes exigent un compte dont l'email figure
 dans la liste (insensible à la casse), sinon 403 :
 
 - `POST /api/backup/import` (restauration, remplace toutes les données) ;
-- `POST /api/editions/import` et `/api/editions/import-all` (réimport,
+- `GET /api/backup/export` (toute la base, traces importées comprises : les
+  zones de confidentialité n'y sont pas masquées) ;
+- `POST /api/editions/import` et `POST /api/editions/import-all` (réimport,
   supprime puis recrée l'édition) ;
-- `DELETE /api/stages/:id` ;
+- `DELETE /api/stages/:id` et `DELETE /api/gear/:id` ;
+- `PUT /api/profile` (réglages du profil, partagés par l'instance) ;
 - `POST /api/offline` (mode hors-ligne, global au serveur) ;
-- tout le connecteur Suunto/Strava sauf son statut : `config`, `disconnect`,
-  `connect`, `callback`, `workouts`/`activities`, `import` (un seul compte
-  partagé par l'instance : le reconnecter écraserait les jetons de l'admin,
-  lister ou importer lirait ses sorties privées) ;
+- les connecteurs, sauf leur statut (un seul compte partagé par l'instance :
+  le reconnecter écraserait les jetons de l'admin, lister ou importer lirait
+  ses sorties privées) :
+  - Suunto : `POST /api/suunto/config`, `POST /api/suunto/disconnect`,
+    `GET /api/suunto/connect`, `GET /api/suunto/callback`,
+    `GET /api/suunto/workouts`, `POST /api/suunto/import` ;
+  - Strava : `POST /api/strava/config`, `POST /api/strava/disconnect`,
+    `GET /api/strava/connect`, `GET /api/strava/callback`,
+    `GET /api/strava/activities`, `POST /api/strava/import` ;
 - `GET /api/secrets/status`.
+
+Remplacer une trace importée par un tracé calculé (génération avec
+`remplacerTrace: true`) est réservé de même : la trace est perdue.
 
 Restent ouverts à tout compte : créer, modifier et générer des étapes,
 importer des traces, créer une édition, exporter. Le modèle reste

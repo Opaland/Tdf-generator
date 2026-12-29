@@ -122,6 +122,46 @@ async function loadSuggestNext() {
   }
 }
 
+// Points marqués « col » : le type revient quand un col passé en tête par
+// ↑/↓ redescend parmi les passages.
+const cols = new WeakSet();
+
+/** Types d'une liste réordonnée (#1105) : départ en tête, arrivée à la fin
+ * (ou col : arrivée au sommet), jamais l'un ou l'autre au milieu. */
+function recalerTypes(points) {
+  points.forEach((w, i) => {
+    if (w.kind === 'col') cols.add(w);
+    if (i === 0) w.kind = 'start';
+    else if (cols.has(w)) w.kind = 'col';
+    else if (i === points.length - 1) w.kind = 'finish';
+    else if (w.kind === 'start' || w.kind === 'finish') w.kind = 'via';
+  });
+  return points;
+}
+
+/** Nouveau point avant l'arrivée : bouton « + Ajouter » et clic sur la carte. */
+function insererPoint(points, wp) {
+  points.splice(points.length < 2 ? points.length : points.length - 1, 0, wp);
+  return recalerTypes(points);
+}
+
+/** render() recrée la liste : rend le focus au bouton `sel` de la ligne `i`,
+ * sinon il repart en haut de page (#1105). Liste vide : « + Ajouter ». */
+function focusLigne(i, sel) {
+  const ligne = document.getElementById('wp-list').children[i];
+  (ligne ? ligne.querySelector(sel) : document.getElementById('wp-add')).focus();
+}
+
+/** Déplace le point `de` à la place `vers` ; false en butée. */
+function deplacer(de, vers) {
+  if (vers < 0 || vers >= waypoints.length || de === vers) return false;
+  const [pris] = waypoints.splice(de, 1);
+  waypoints.splice(vers, 0, pris);
+  recalerTypes(waypoints);
+  render();
+  return true;
+}
+
 function wpRow(wp, i) {
   const li = document.createElement('li');
   // Réordonnancement par glisser-déposer via la poignée ⠿ (en plus des boutons ↑/↓).
@@ -129,11 +169,7 @@ function wpRow(wp, i) {
   li.addEventListener('drop', (e) => {
     e.preventDefault();
     const from = parseInt(e.dataTransfer.getData('text/plain'), 10);
-    if (Number.isInteger(from) && from !== i) {
-      const [moved] = waypoints.splice(from, 1);
-      waypoints.splice(i, 0, moved);
-      render();
-    }
+    if (Number.isInteger(from)) deplacer(from, i);
   });
   li.innerHTML = `
     <span class="idx" title="glisser pour réordonner" style="cursor:grab">⠿ ${i + 1}</span>
@@ -231,10 +267,15 @@ function wpRow(wp, i) {
     }, 250);
   });
   input.addEventListener('blur', () => setTimeout(closeSuggest, 200));
-  li.querySelector('select.kind').addEventListener('change', (e) => { wp.kind = e.target.value; });
-  li.querySelector('.up').addEventListener('click', () => { if (i > 0) { [waypoints[i - 1], waypoints[i]] = [waypoints[i], waypoints[i - 1]]; render(); } });
-  li.querySelector('.down').addEventListener('click', () => { if (i < waypoints.length - 1) { [waypoints[i + 1], waypoints[i]] = [waypoints[i], waypoints[i + 1]]; render(); } });
-  li.querySelector('.del').addEventListener('click', () => { waypoints.splice(i, 1); render(); });
+  li.querySelector('select.kind').addEventListener('change', (e) => { wp.kind = e.target.value; cols.delete(wp); });
+  li.querySelector('.up').addEventListener('click', () => { if (deplacer(i, i - 1)) focusLigne(i - 1, '.up'); });
+  li.querySelector('.down').addEventListener('click', () => { if (deplacer(i, i + 1)) focusLigne(i + 1, '.down'); });
+  li.querySelector('.del').addEventListener('click', () => {
+    waypoints.splice(i, 1);
+    recalerTypes(waypoints);
+    render();
+    focusLigne(Math.min(i, waypoints.length - 1), '.del');
+  });
   return li;
 }
 
@@ -321,20 +362,13 @@ async function generate() {
     (waypoints.length >= 2 ? `${waypoints[0].label} → ${waypoints[waypoints.length - 1].label}` : '');
   const valid = waypoints.filter((w) => (w.label || '').trim());
   if (valid.length < 2) { msg.textContent = 'Il faut au moins un départ et une arrivée.'; return; }
-  valid[0].kind = 'start';
-  if (valid[valid.length - 1].kind !== 'col') valid[valid.length - 1].kind = 'finish';
+  const refus = saisieInachevee();
+  if (refus) { msg.textContent = refus; return; }
+  recalerTypes(valid);
   btn.disabled = true;
   msg.textContent = editingId ? 'Mise à jour…' : 'Création…';
-  const body = {
-    name,
-    date: document.getElementById('f-date').value || null,
-    stage_type: document.getElementById('f-type').value,
-    status: document.getElementById('f-status').value || null,
-    // Number() : la valeur d'un <select> est une chaîne, que le serveur
-    // refuse pour edition_id (optionalNumber) — choisir un tour donnait 400.
-    edition_id: Number(document.getElementById('f-edition').value) || null,
-    waypoints: valid,
-  };
+  // Même corps que l'enregistrement : un champ vidé l'est aussi ici (#1105).
+  const body = { ...corpsSansRegenerer(lireFormulaire(), dateLue), name, waypoints: valid };
   try {
     let id = editingId;
     if (editingId) {
@@ -342,6 +376,7 @@ async function generate() {
     } else {
       id = (await EF.api('/api/stages', { method: 'POST', body })).id;
     }
+    dateLue = !!body.date;
     // Pour une trace, on n'arrive ici que par le bouton confirmé « Remplacer ».
     await EF.api(`/api/stages/${id}/generate`, { method: 'POST', body: charge?.trace ? { remplacerTrace: true } : undefined });
     // « Décris ton étape » (story 43.5) : le bilan des contraintes avant
@@ -376,15 +411,18 @@ async function generate() {
   }
 }
 
-/** Étape ouverte telle que chargée : { trace, dateLue, points } ou null. */
+/** Étape ouverte telle que chargée : { trace, points } ou null. */
 let charge = null;
+// La date enregistrée est dans le champ : le vider l'efface. Brouillon compris,
+// que `charge` ne couvre pas.
+let dateLue = false;
 let remplacerTrace = null; // clic confirmé du bouton de génération, pour une trace
 
 /** Montre « Enregistrer sans régénérer » pour une étape déjà générée. */
 function modeEnregistrer(full) {
+  dateLue = !!full && document.getElementById('f-date').value !== '';
   charge = full && full.track ? {
     trace: full.track.router === 'trace',
-    dateLue: document.getElementById('f-date').value !== '',
     points: JSON.stringify(waypoints),
   } : null;
   const save = document.getElementById('btn-save');
@@ -465,27 +503,41 @@ async function accepterExtremite(id, extremite, kind, label, ok, texte) {
   }
 }
 
+/** Champs du formulaire, tels que saisis. */
+function lireFormulaire() {
+  const val = (id) => document.getElementById(id).value;
+  return { name: val('f-name'), date: val('f-date'), stage_type: val('f-type'), status: val('f-status'), edition_id: val('f-edition') };
+}
+
+/** Pourquoi la saisie ne peut pas partir telle quelle, ou null. */
+function saisieInachevee() {
+  if (document.getElementById('f-date').validity.badInput) return 'La date est incomplète : complétez-la ou effacez-la.';
+  if (document.getElementById('f-edition').value === '__new__') return 'Terminez la création du tour, ou choisissez-en un autre.';
+  return null;
+}
+
 /** Corps du PUT qui garde le tracé (#587) : tout sauf les points, qui
- * demandent de régénérer. */
-function corpsSansRegenerer(form, dateLue) {
+ * demandent de régénérer (generate() les ajoute). */
+function corpsSansRegenerer(form, dateConnue) {
   return {
     name: form.name.trim() || null,
     date: form.date || null,
     stage_type: form.stage_type || null,
     status: form.status,
+    // Number() : la valeur d'un <select> est une chaîne, que le serveur
+    // refuse pour edition_id (optionalNumber).
     edition_id: Number(form.edition_id) || null,
     // null y veut dire « inchangé ». Une date illisible n'est pas « vidée ».
-    effacer: [...(!form.date && dateLue ? ['date'] : []), ...(form.edition_id === '' ? ['edition_id'] : [])],
+    effacer: [...(!form.date && dateConnue ? ['date'] : []), ...(form.edition_id === '' ? ['edition_id'] : [])],
   };
 }
 
 async function enregistrer() {
   const msg = document.getElementById('gen-msg');
-  const val = (id) => document.getElementById(id).value;
-  if (document.getElementById('f-date').validity.badInput) { msg.textContent = 'La date est incomplète : complétez-la ou effacez-la.'; return; }
-  if (val('f-edition') === '__new__') { msg.textContent = 'Terminez la création du tour, ou choisissez-en un autre.'; return; }
+  const refus = saisieInachevee();
+  if (refus) { msg.textContent = refus; return; }
   const pointsIgnores = JSON.stringify(waypoints) !== charge.points;
-  const body = corpsSansRegenerer({ name: val('f-name'), date: val('f-date'), stage_type: val('f-type'), status: val('f-status'), edition_id: val('f-edition') }, charge.dateLue);
+  const body = corpsSansRegenerer(lireFormulaire(), dateLue);
   const btn = document.getElementById('btn-save');
   btn.disabled = true;
   msg.textContent = 'Enregistrement…';
@@ -493,7 +545,7 @@ async function enregistrer() {
     await EF.api(`/api/stages/${editingId}`, { method: 'PUT', body });
     // Des points encore à régénérer restent à l'écran : ne pas les recharger.
     if (!pointsIgnores) await loadForEdit(editingId);
-    else charge.dateLue = !!body.date;
+    else dateLue = !!body.date;
     loadStages();
     msg.textContent = pointsIgnores
       ? 'Informations enregistrées, tracé gardé. Vos changements de points ne le sont pas : ils demandent de régénérer.'
@@ -548,7 +600,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const r = await EF.api(`/api/reverse?lat=${lat.toFixed(6)}&lon=${lng.toFixed(6)}`);
       if (r && r.label) label = r.label;
     } catch { /* libellé par défaut */ }
-    waypoints.push({ label, kind: waypoints.length === 0 ? 'start' : 'via', lat, lon: lng });
+    insererPoint(waypoints, { label, kind: 'via', lat, lon: lng });
     render();
   });
 
@@ -558,7 +610,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   ];
   render();
   document.getElementById('wp-add').addEventListener('click', () => {
-    waypoints.splice(waypoints.length - 1, 0, { label: '', kind: 'via', lat: null, lon: null });
+    insererPoint(waypoints, { label: '', kind: 'via', lat: null, lon: null });
     render();
   });
   document.getElementById('btn-save').addEventListener('click', enregistrer);
@@ -660,4 +712,4 @@ function normalizeLon(lon) {
   return ((((lon + 180) % 360) + 360) % 360) - 180;
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { challengeIndexForDate, normalizeLon, keepProvenance, clearProvenance, corpsSansRegenerer, poserExtremite };
+if (typeof module !== 'undefined' && module.exports) module.exports = { challengeIndexForDate, normalizeLon, keepProvenance, clearProvenance, corpsSansRegenerer, poserExtremite, recalerTypes, insererPoint };

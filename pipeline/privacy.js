@@ -108,7 +108,9 @@ function maskStage(full, zones) {
     descents: (full.descents || []).filter(byKm('start_km', 'end_km')),
     // Une distance à une ville connue aiderait à retrouver un bout masqué.
     extremites: [],
-    fauxPlats: (full.fauxPlats || []).filter(byKm('fromKm', 'toKm')),
+    // Km entiers : le dernier peut être partiel et arrondi (« 33,2 »), sous
+    // son dernier échantillon (#1111).
+    fauxPlats: (full.fauxPlats || []).filter((f) => !touches(Math.floor(Number(f.fromKm)) * 1000, Math.ceil(Number(f.toKm)) * 1000)),
     kmAnalysis: (full.kmAnalysis || []).filter((r) => !touches((Number(r.km) - 1) * 1000, Number(r.km) * 1000)),
     track: {
       ...full.track,

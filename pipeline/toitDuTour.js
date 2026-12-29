@@ -120,9 +120,20 @@ function toit({ idx = colsIndex(), wiki = lireJson(FILE), connues = altitudesCon
   return { source: wiki.source, ecart_m: ECART_M, compte, annees };
 }
 
+/** Altitude du référentiel des cols (known_cols.json) quand un profil en
+ * imprime une à moins de ECART_REF_M ; sinon null : un homonyme (col de la
+ * Madeleine, 1993 m ou 448 m) ou le sommet plutôt que la route (cime de la
+ * Bonette, 2860 m ou 2802 m) ne la reçoit pas (issue #1109). */
+const ECART_REF_M = 30;
+function altitudeReference(c, connues) {
+  const imprimees = [...c.passages, ...(c.arrivees || [])].map((p) => p.altitude_m).filter(Number.isFinite);
+  const k = connues.get(colKey(c.name));
+  return k && imprimees.some((a) => Math.abs(a - k.ele) < ECART_REF_M) ? k.ele : null;
+}
+
 /**
- * Index des cols augmenté du premier au sommet (issue #780), là où une source
- * ouverte le donne : le toit de l'édition selon Wikipédia, même année, même
+ * Index des cols augmenté de l'altitude du référentiel (`altitude_ref_m`, #1109) et
+ * du premier au sommet (issue #780), là où une source ouverte le donne : le toit de l'édition selon Wikipédia, même année, même
  * étape, même col. Copie : l'index d'origine n'est pas modifié.
  */
 function colsAvecPremiers(idx = colsIndex(), wiki = lireJson(FILE)) {
@@ -130,9 +141,10 @@ function colsAvecPremiers(idx = colsIndex(), wiki = lireJson(FILE)) {
   const toits = (source && source.url ? wiki.toits : [])
     .flatMap((t) => [t, ...(t.autres || []).map((a) => ({ year: t.year, col: t.col, ...a }))])
     .filter((t) => t.premier);
-  if (!toits.length) return idx;
+  const connues = altitudesConnues();
   const cols = idx.cols.map((c) => ({
     ...c,
+    ...(altitudeReference(c, connues) != null ? { altitude_ref_m: altitudeReference(c, connues) } : {}),
     passages: c.passages.map((p) => {
       const t = toits.find((x) => x.year === p.year && x.stage === String(p.stage) && memeCol(p.label || c.name, x.col));
       if (!t) return p;

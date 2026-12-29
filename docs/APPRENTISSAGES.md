@@ -492,3 +492,16 @@ entrée : on la marque « absorbée par … ».
     donne celui à seuil de 10 m : « 0 m » dans la note, « +279 m » juste
     dessous. Avant de calculer une grandeur que la page montre déjà,
     reprendre sa règle et tester l'égalité sur les données réelles.
+56. **Changer le commit d'un worktree pendant sa porte la fausse**
+    (29/12/2026). J'ai posé un nouveau commit dans le worktree où la porte
+    tournait : elle a testé un mélange des deux, et il a fallu tout
+    relancer. Un worktree de porte ne bouge plus avant son verdict.
+57. **Un numéro de story se cherche avant de s'attribuer** (29/12/2026).
+    J'ai numéroté 52.1 à 52.19 sans voir que l'Epic 52 existait, et que le
+    code citait déjà 52.1 à 52.4. Avant d'ouvrir une série :
+    `grep -n "^## Epic" docs/SPRINT-STATUS.md`.
+58. **Fermer une fuite dans un format ne la ferme pas dans la carte**
+    (29/12/2026, #1103, règle 1). Les exports GPX, TCX et KML coupaient la
+    trace dans une zone de confidentialité ; la carte des mini-sites la
+    traversait d'une droite. Lister toutes les sorties d'une donnée masquée,
+    dessins compris.

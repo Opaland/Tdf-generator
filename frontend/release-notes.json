@@ -1,5 +1,35 @@
 [
   {
+    "version": "2.4.0",
+    "date": "2026-12-29",
+    "title": "Exports fidèles et éditeur plus sûr",
+    "resume": [
+      "Les exports GPX, TCX et KML suivent la route : plus de virages coupés.",
+      "L'éditeur enregistre les champs vidés et garde un seul départ et une seule arrivée.",
+      "Les recherches ignorent les accents et l'article : « republique », « L'Alpe d'Huez »."
+    ],
+    "moteur": {
+      "features": [
+        "Mode public : adresses et corps bornés avant la connexion, remplacement d'une trace réservé aux administrateurs."
+      ],
+      "bugs": [
+        "Une sauvegarde ne se restaure plus pendant un calcul en cours.",
+        "Les demi-étapes ne coupent plus la série de jours de montagne.",
+        "Un point hors du tracé est daté au plus près."
+      ]
+    },
+    "application": {
+      "features": [
+        "Mes traces : un bilan par fichier importé, et un fichier incomplet est refusé.",
+        "Carte d'un tour et comparateur : l'adresse suit le choix et se partage."
+      ],
+      "bugs": [
+        "Fiches de col : altitude la plus récente (Galibier : 2642 m), phrases corrigées, homonymes distingués.",
+        "Diagnostic : la sauvegarde se réimporte au clavier, et le fichier choisi est nommé."
+      ]
+    }
+  },
+  {
     "version": "2.3.4",
     "date": "2026-12-29",
     "title": "Arrivées au sommet et départements complets",

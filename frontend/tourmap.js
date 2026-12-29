@@ -48,10 +48,11 @@ function drawTour(data, upTo) {
     const color = EF.typeColor(st.stage.stage_type);
     // Liseré sombre sous le tracé (issue #704) : la couleur du type reste,
     // le bord se détache des tuiles désaturées, même pour l'orange.
-    const lisere = L.polyline(latlngs, { color: '#141414', weight: 7, opacity: 0.85, interactive: false });
+    const trace = st.track.lignes ? st.track.lignes.map((l) => l.map((c) => [c[1], c[0]])) : latlngs;
+    const lisere = L.polyline(trace, { color: '#141414', weight: 7, opacity: 0.85, interactive: false });
     lisere.addTo(map);
     layers.push(lisere);
-    const line = L.polyline(latlngs, { color, weight: 4, opacity: 1 });
+    const line = L.polyline(trace, { color, weight: 4, opacity: 1 });
     line.bindPopup(stagePopupHtml(st), { maxWidth: 380 });
     line.addTo(map);
     layers.push(line);
@@ -109,6 +110,7 @@ function buildStatRows(data) {
       maxgrad: climbs.length ? Math.max(...climbs.map((c) => c.max_gradient)) : null,
       summit: climbs.length ? Math.max(...climbs.map((c) => c.summit_ele_m)) : null,
       state: s.state,
+      checks: s.checks,
     };
   });
 }
@@ -139,7 +141,7 @@ function renderStageList() {
         <td>${fmt(r.dplus)}</td><td>${r.nclimbs || '—'}</td>
         <td>${r.maxcat ? `<span class="pill" style="background:${EFProfile.CAT_COLORS[r.maxcat]};color:${EFProfile.CAT_TEXT[r.maxcat]}">${r.maxcat}</span>` : '—'}</td>
         <td>${fmt(r.maxgrad, 1)}</td><td>${fmt(r.summit)}</td>
-        <td>${EF.stateBadge(r.state)}</td></tr>`
+        <td>${EF.stateBadge(r.state, r.checks)}</td></tr>`
     )
     .join('');
   // Totaux sur les seules étapes générées, officiel compris : additionner
@@ -170,7 +172,7 @@ function renderStatTiles(data) {
     { v: rows.length, l: 'étapes' },
     { v: totalKm.toFixed(0) + ' km', l: rows.some((r) => r.gen == null) ? `distance reconstituée (${rows.filter((r) => r.gen != null).length}/${rows.length} étapes)` : 'distance reconstituée' },
     { v: 'D+ ' + totalDplus.toLocaleString('fr-FR') + ' m', l: 'dénivelé total' },
-    { v: allClimbs.length, l: 'côtes détectées' },
+    { v: allClimbs.length, l: allClimbs.length > 1 ? 'côtes détectées' : 'côte détectée' },
     {
       v: ['HC', '1', '2', '3', '4'].filter((k) => byCat[k]).map((k) => `${byCat[k]}×${k === 'HC' ? 'HC' : 'c' + k}`).join(' ') || '—',
       l: 'par catégorie',
@@ -287,7 +289,14 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
   sel.innerHTML = editions.length
     ? editions.map((e) => `<option value="${e.id}">${EF.esc(e.name)} (${e.done_count || 0}/${e.stage_count} ${window.EF_STATIC ? 'reconstituées' : 'générées'})</option>`).join('')
     : '<option value="">— aucun tour : importez une édition dans Archives —</option>';
-  sel.addEventListener('change', () => sel.value && loadEdition(sel.value));
+  sel.addEventListener('change', () => {
+    if (!sel.value) return;
+    // L'adresse suit le choix (#1107) : le lien copié rouvre ce tour.
+    const u = new URL(location.href);
+    u.searchParams.set('edition', sel.value);
+    history.replaceState(null, '', u);
+    loadEdition(sel.value);
+  });
   document.getElementById('btn-anim').addEventListener('click', animate);
   EF.sortableHeaders(
     '#tour-stages th',

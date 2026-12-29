@@ -33,12 +33,19 @@ const EFPassages = {
   /** Lieux dont le nom contient la recherche (mots entiers en tête) :
    * nom identique d'abord, puis commençant par la recherche, puis le reste. */
   byName(places, q) {
-    const f = EFPassages.fold(q);
-    if (f.length < 2) return [];
+    const plie = EFPassages.fold(q);
+    if (plie.length < 2) return [];
+    // Article initial facultatif : « le Galibier » (#1110).
+    return (typeof EF !== 'undefined' && EF.sansArticle ? EF : require('./common.js'))
+      .sansArticle(plie, (f, entier) => EFPassages.nomme(places, f, entier));
+  },
+
+  /** Lieux dont une forme du nom porte `f` en tête de mot (mot entier au besoin). */
+  nomme(places, f, entier) {
     const scored = [];
     for (const p of places) {
       const formes = EFPassages.formes(EFPassages.fold(p[0]));
-      const rangs = formes.filter((n) => ` ${n}`.includes(` ${f}`)).map((n) => (n === f ? 0 : n.startsWith(f) ? 1 : 2));
+      const rangs = formes.filter((n) => ` ${n} `.includes(` ${f}${entier ? ' ' : ''}`)).map((n) => (n === f ? 0 : n.startsWith(f) ? 1 : 2));
       if (!rangs.length) continue;
       scored.push({ place: p, rank: Math.min(...rangs), distance: null });
     }

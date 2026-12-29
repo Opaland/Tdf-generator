@@ -19,7 +19,9 @@ const EFVilles = {
   filtrer(villes, q) {
     const f = EFVilles.fold(q);
     if (!f) return villes;
-    return villes.filter((v) => [v.nom, ...(v.noms || [])].some((n) => EFVilles.formes(EFVilles.fold(n)).some((x) => x.includes(f))));
+    const porte = (m, entier) => villes.filter((v) => [v.nom, ...(v.noms || [])].some((n) => EFVilles.formes(EFVilles.fold(n)).some((x) => (entier ? ` ${x} `.includes(` ${m} `) : x.includes(m)))));
+    // Article initial facultatif : « L'Alpe d'Huez » est ici « Alpe d'Huez » (issue #1110).
+    return (typeof EF !== 'undefined' && EF.sansArticle ? EF : require('./common.js')).sansArticle(f, porte);
   },
 
   /** Tri d'une colonne : texte en ordre alphabétique français, nombres absents en dernier. */

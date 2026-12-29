@@ -164,7 +164,7 @@ test('premier au sommet : même année, étape et col seulement, avec sa source'
   assert.deepStrictEqual(v.cols.flatMap((c) => c.passages).filter((p) => p.premier_au_sommet).map((p) => [p.year, p.stage, p.premier_au_sommet.source]),
     [[1911, '5', 'https://exemple.org/w?oldid=7']]);
   assert.strictEqual(idx.cols[0].passages[0].premier_au_sommet, undefined, 'l’index d’origine intact');
-  assert.strictEqual(colsAvecPremiers(idx, { toits: wiki.toits }), idx, 'sans source, aucune valeur');
+  assert.deepStrictEqual(colsAvecPremiers(idx, { toits: wiki.toits }), idx, 'sans source, aucune valeur');
 });
 
 test('premier au sommet : données du dépôt, aucune valeur sans source', () => {

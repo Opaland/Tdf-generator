@@ -58,16 +58,42 @@ test('import GPX en échec : pas de rafraîchissement inutile', async () => {
   await importTraceFiles([gpx('a.gpx')]);
   await new Promise((r) => setImmediate(r));
   assert.strictEqual(summaryCalls(calls), 0);
-  assert.match(global.document.getElementById('gpx-msg').textContent, /GPX invalide/);
+  assert.match(global.document.getElementById('gpx-msg').innerHTML, /GPX invalide/);
 });
 
 test('un fichier réussi puis un en échec : le bilan est quand même redemandé', async () => {
-  const calls = setup({ okFiles: ['a'] });
+  const calls = setup({ okFiles: ['a', 'c'] });
   const { importTraceFiles } = require('../frontend/traces.js');
-  await importTraceFiles([gpx('a.gpx'), gpx('bad.gpx'), gpx('c.gpx')]);
+  await importTraceFiles([gpx('a.gpx'), gpx('bad.gpx'), gpx('notes.txt'), gpx('c.gpx')]);
   await new Promise((r) => setImmediate(r));
   assert.strictEqual(summaryCalls(calls), 1);
-  assert.match(global.document.getElementById('gpx-msg').textContent, /bad\.gpx : GPX invalide/);
+  // #1106 : bad.gpx n'arrête pas le lot, et chaque fichier a sa ligne.
+  const bilan = global.document.getElementById('gpx-msg').innerHTML;
+  assert.match(bilan, /^2 fichiers importés sur 4/);
+  assert.match(bilan, /✔ a\.gpx : importé \(10 points\)/);
+  assert.match(bilan, /✗ bad\.gpx : non importé — GPX invalide/);
+  assert.match(bilan, /✗ notes\.txt : non importé — ignoré/);
+  assert.match(bilan, /✔ c\.gpx : importé/);
+});
+
+test('bilan d\'import : nom de fichier et erreur échappés', () => {
+  global.EF = { esc: require('../frontend/common.js').esc };
+  const { bilanImport } = require('../frontend/traces.js');
+  const html = bilanImport([
+    { nom: '<img src=x onerror=a>.gpx', ok: true, id: 1, points: 2 },
+    { nom: '<b>.fit', ok: false, erreur: '<script>' },
+  ]);
+  assert.doesNotMatch(html, /<img|<b>|<script/);
+  assert.match(html, /&lt;img src=x onerror=a&gt;\.gpx/);
+});
+
+test('Strava : le domaine de rappel est un domaine, pas une URL (#1106)', async () => {
+  setup({ importOk: true });
+  global.EF.api = async () => ({ configured: false, redirect_uri: 'http://localhost:4567/api/strava/callback' });
+  await require('../frontend/traces.js').renderStrava();
+  const html = global.document.getElementById('strava-box').innerHTML;
+  assert.match(html, /<code>localhost<\/code>/);
+  assert.doesNotMatch(html, /api\/strava\/callback/);
 });
 
 test('import par lien réussi : le bilan est redemandé', async () => {

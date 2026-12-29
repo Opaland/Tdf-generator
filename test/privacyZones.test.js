@@ -161,3 +161,15 @@ test('réglage illisible en base : la carte des traces est vide, les exports ne 
   }
   setSetting('privacy_zones', JSON.stringify([HOME]));
 });
+
+test('faux-plat final arrondi sous un bout masqué : retiré (#1111)', () => {
+  const { maskStage } = require('../pipeline/privacy');
+  const full = {
+    stage: {}, track: { router: 'trace' }, climbs: [], descents: [], kmAnalysis: [], waypoints: [],
+    samples: [{ dist_m: 0, lat: 45, lon: 5 }, { dist_m: 33240, lat: 45.5, lon: 6 }],
+    fauxPlats: [{ fromKm: 0, toKm: 20 }, { fromKm: 25, toKm: 33.2 }],
+  };
+  const m = maskStage(full, [{ lat: 45.5, lon: 6, radiusM: 500 }]);
+  assert.strictEqual(m.samples.length, 1);
+  assert.deepStrictEqual(m.fauxPlats, [{ fromKm: 0, toKm: 20 }]);
+});

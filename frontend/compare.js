@@ -303,9 +303,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     choix.b = proche ? proche.id : (stages.find((s) => String(s.id) !== String(idA)) || {}).id;
   }
   remplir('b');
+  /** L'adresse suit la paire choisie (#1107) : le lien copié la rouvre. */
+  const suivreAdresse = () => {
+    const u = new URL(location.href);
+    for (const cote of ['a', 'b']) if (choix[cote] != null) u.searchParams.set(cote, choix[cote]);
+    history.replaceState(null, '', u);
+  };
   for (const cote of ['a', 'b']) {
-    document.getElementById(`q-${cote}`).addEventListener('input', () => { if (remplir(cote)) update(); });
-    document.getElementById(`sel-${cote}`).addEventListener('change', (e) => { choix[cote] = e.target.value; });
+    document.getElementById(`q-${cote}`).addEventListener('input', () => { if (remplir(cote)) { suivreAdresse(); update(); } });
+    document.getElementById(`sel-${cote}`).addEventListener('change', (e) => { choix[cote] = e.target.value; suivreAdresse(); });
   }
   for (const id of ['sel-a', 'sel-b', 'sel-axis', 'align-start']) document.getElementById(id).addEventListener('change', update);
   if (stages.length >= 2) update();

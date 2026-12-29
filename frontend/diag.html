@@ -52,11 +52,13 @@
   <div class="card">
     <div class="toolbar">
       <a class="btn" href="/api/backup/export">⬇ Télécharger la sauvegarde (JSON)</a>
+      <!-- Champ avant son libellé, masqué mais atteignable au clavier : le focus se voit sur le libellé (#1108). -->
+      <input type="file" id="backup-file" class="sr-only" accept="application/json">
       <label class="btn secondary u-curseur" for="backup-file">Choisir un fichier à réimporter…</label>
-      <input type="file" id="backup-file" accept="application/json" style="display:none">
       <button id="btn-restore" class="danger" disabled>Réimporter (remplace toutes les données)</button>
     </div>
-    <p class="meta-line" id="backup-msg"></p>
+    <p class="meta-line nom-fichier" id="backup-nom" role="status"></p>
+    <p class="meta-line" id="backup-msg" role="status"></p>
   </div>
 </main>
 <script src="/common.js"></script>

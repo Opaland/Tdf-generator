@@ -200,3 +200,11 @@ test('département d\'une ville sans relevé : celui du point, sans changer l\'i
   // Les contours ne contredisent aucun département relevé.
   assert.deepStrictEqual(villes.filter((v) => v.dep && departementDe(v.lat, v.lon, v.nom) !== v.dep).map((v) => v.nom), []);
 });
+
+test('recherche de ville : article initial facultatif (issue #1110)', () => {
+  global.EF = require('../frontend/common.js');
+  const V = require('../frontend/villes.js');
+  const q = (s) => V.filtrer(villesEtapes().villes, s).map((v) => v.nom);
+  assert.deepStrictEqual(q('L\'Alpe d\'Huez'), ['Alpe d\'Huez']);
+  assert.deepStrictEqual(q('Le Mans'), ['Le Mans']);
+});
