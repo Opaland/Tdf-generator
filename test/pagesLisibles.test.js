@@ -105,7 +105,7 @@ test('un récit absent ou vide n\'écrit aucune section ; un récit à jour port
   assert.doesNotMatch(pageEdition({ page: PAGE, textes: { edition: { text: '  ' }, recits: {} }, site: SITE }).html, /class="recit"/);
   const html = pageEdition({ page: PAGE, textes: { edition: { text: 'Un.\n\nDeux.', model: 'modele-x' } }, site: SITE }).html;
   assert.match(html, /<p>Un\.<\/p>\n<p>Deux\.<\/p>/);
-  assert.match(html, /Rédigé par Claude \(modele-x\)/);
+  assert.match(html, /<p class="meta-line">Rédigé avec de l'IA<\/p>/);
 });
 
 test('sommaire : toutes les éditions et tous les cols, en liens', () => {
@@ -458,8 +458,7 @@ test('titre d\'un lieu : « au », « aux », et pas de phrase pour un lieu-dit 
 test('texte de commune repris avec sa mention ; texte et sommaire hostiles échappés', () => {
   const html = pageLieu({ id: 'metz', place: METZ, recit: { text: 'Metz reçoit le Tour.\n\n' + MECHANT, model: 'modele-x' }, site: SITE }).html;
   assert.match(html, /<h2>Le Tour à Metz<\/h2>\s*<p>Metz reçoit le Tour\.<\/p>/);
-  assert.match(html, /Rédigé par Claude \(modele-x\) à partir des seuls passages transcrits de la commune \(éditions, étapes, rôle de la commune, km imprimés, cols proches\)/);
-  assert.match(html, /un nombre peut toutefois être rattaché au mauvais passage\./);
+  assert.match(html, /<p class="meta-line">Rédigé avec de l'IA<\/p>/);
   assert.deepStrictEqual(scripts(html), ['type="application/ld+json"']);
   assert.doesNotMatch(html, /<img\b/);
   assert.doesNotMatch(pageLieu({ id: 'metz', place: METZ, recit: { text: '  ' }, site: SITE }).html, /class="recit"/);

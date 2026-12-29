@@ -334,8 +334,11 @@ async function loadTrace() {
   });
   document.getElementById('trace-chiffres').textContent = EFTrace.chiffresTexte(t, pas, s);
   const legende = document.getElementById('trace-legende');
-  legende.textContent = EFTrace.legendeTexte(t, s);
+  const { resume, limites } = EFTrace.legendeParties(t, s);
+  legende.textContent = resume;
   legende.hidden = false;
+  document.getElementById('trace-limites').textContent = limites;
+  document.getElementById('trace-limites-bloc').hidden = false;
   document.getElementById('trace-gpx').onclick = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([EFTrace.gpx(it.year, s, t, pas)], { type: 'application/gpx+xml' }));
@@ -958,7 +961,7 @@ async function loadRecit() {
       box.appendChild(p);
     }
     document.getElementById('recit-meta').textContent =
-      `Rédigé par Claude (${narrative.model}) à partir des faits du profil historique de l'étape. Contrôle automatique : chaque nombre doit être un fait de même nature (km, altitude, catégorie, date) et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais lieu.`;
+      'Rédigé avec de l\'IA';
     document.getElementById('recit-section').style.display = '';
   } catch {
     // Non essentiel : la fiche reste complète sans le récit.
@@ -990,7 +993,7 @@ async function loadRecitPerso() {
   const btn = document.getElementById('btn-recit-perso');
   if (etat.recit) {
     poserParagraphes(box, etat.recit.texte);
-    meta.textContent = `Rédigé par Claude (${etat.recit.model || 'modèle inconnu'}) à partir des faits de l’étape générée ; contrôle automatique des nombres et des noms.`;
+    meta.textContent = 'Rédigé avec de l\'IA';
   } else if (etat.perime) {
     meta.textContent = 'L’étape a changé depuis le dernier récit : il n’est plus affiché.';
   }
@@ -1005,7 +1008,7 @@ async function loadRecitPerso() {
     try {
       const r = await EF.api(`/api/stages/${stageId}/recit-perso`, { method: 'POST', timeoutMs: 180000 });
       poserParagraphes(box, r.texte);
-      meta.textContent = `Rédigé par Claude (${r.model || 'modèle inconnu'}) à partir des faits de l’étape générée ; contrôle automatique des nombres et des noms.`;
+      meta.textContent = 'Rédigé avec de l\'IA';
       btn.textContent = 'Rédiger à nouveau';
     } catch (e) {
       meta.textContent = `Récit impossible : ${e.message || e}`;

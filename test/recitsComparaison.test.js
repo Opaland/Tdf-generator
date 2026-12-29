@@ -81,6 +81,6 @@ test('lecture et affichage : comparaison_texte servi ; texte seul, avertissement
   const el = () => ({ textContent: '', className: '', children: [], replaceChildren(...c) { this.children = c; } });
   const n = EFEdition.comparaisonTexteNode({ createElement: el }, { text: '<img src=x onerror=1>\n\nb', model: 'm' });
   assert.deepStrictEqual(n.children.map((c) => c.textContent).slice(0, 2), ['<img src=x onerror=1>', 'b']);
-  assert.match(n.children[2].textContent, /Rédigé par Claude \(m\)/);
+  assert.strictEqual(n.children[2].textContent, 'Rédigé avec de l\'IA');
   assert.strictEqual(EFEdition.comparaisonTexteNode({ createElement: el }, null), null);
 });

@@ -183,9 +183,10 @@ const EFTrace = {
     return b;
   },
 
-  /** Légende de la carte d'une étape : ce que le tracé est, et ses limites.
-   * Texte seul (posé par textContent). */
-  legendeTexte(t, s) {
+  /** Légende de la carte d'une étape, en deux parties : `resume`, toujours
+   * visible (l'écart au km imprimé et les bouts non tracés, AGENTS.md règle 12), et
+   * `limites`, repliées sous la carte. Texte seul (posé par textContent). */
+  legendeParties(t, s) {
     const pts = (s && s.points) || [];
     const b = EFTrace.bilan(t, pts);
     const n = (x, un, des) => `${x} ${x > 1 ? des : un}`;
@@ -214,8 +215,9 @@ const EFTrace = {
     if (t.circuit && s && s.circuit_km != null && lieu(fin) && s.circuit_km - lieu(fin).km >= 2) {
       bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EF.dec(lieu(fin).km)} du profil) : de là au circuit final, rien n'est tracé non plus.`;
     }
+    let manques = '';
     for (const [k, d] of Object.entries(t.ecarts && typeof t.ecarts === 'object' ? t.ecarts : {})) {
-      if (lieu(Number(k)) && Number.isFinite(d)) bouts += ` La route calculée passe à ${EF.dec(Math.round(d / 10) * 10)} m de ${lieu(Number(k)).label}, sans l'atteindre.`;
+      if (lieu(Number(k)) && Number.isFinite(d)) manques += ` La route calculée passe à ${EF.dec(Math.round(d / 10) * 10)} m de ${lieu(Number(k)).label}, sans l'atteindre.`;
     }
     // Le km imprimé entre le premier et le dernier lieu reliés : l'écart
     // du tracé s'affiche toujours (règle 12).
@@ -225,14 +227,22 @@ const EFTrace = {
     if (c && c.depart_exclu) {
       ecart = ` ; hors premier tronçon (le départ réel est souvent hors de la ville), ${EF.dec(c.routed_km)} km pour ${EF.dec(c.profile_km)} km imprimés (${EFTrace.pourcent(c.delta_pct / 100)})`;
     } else if (c && Number.isFinite(imprime) && imprime > 0) {
-      ecart = `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre ces lieux (${EFTrace.pourcent(c.delta_pct / 100)})`;
+      ecart = `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre les lieux reliés (${EFTrace.pourcent(c.delta_pct / 100)})`;
     } else if (!c) ecart = ', sur moins de la moitié de l\'étape : trop peu pour un écart';
     // Un long trou entre deux lieux : la route y est le seul choix du routeur.
     const trou = Math.max(...t.lieux_km.slice(1).map((km, k) => km - t.lieux_km[k]));
     const vide = trou >= 40 ? ` Le plus long trajet sans lieu placé fait ${EF.dec(Math.round(trou))} km : la route y est le seul choix du calcul.` : '';
     const auto = b.auto ? ` ${n(b.auto, 'tronçon suit', 'tronçons suivent')} la route des voitures, hors autoroute et voie express : elle est plus proche du km imprimé que celle des vélos.` : '';
-    return `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui${ecart}, calculé entre les lieux placés du profil ` +
-      `(BRouter, © les contributeurs d'OpenStreetMap). Ce n'est pas le tracé officiel de l'époque.${incertain}${vide}${auto}${saute}${bouts}${circuit}`;
+    return {
+      resume: `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui${ecart}. Ce n'est pas le tracé officiel de l'époque.${bouts}${circuit}`,
+      limites: `Tracé calculé entre les lieux placés du profil (BRouter, © les contributeurs d'OpenStreetMap).${incertain}${vide}${auto}${saute}${manques}`,
+    };
+  },
+
+  /** Les deux parties de la légende à la suite. */
+  legendeTexte(t, s) {
+    const { resume, limites } = EFTrace.legendeParties(t, s);
+    return `${resume} ${limites}`;
   },
 
   /**

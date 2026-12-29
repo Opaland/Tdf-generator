@@ -54,15 +54,13 @@ function paragraphes(texte) {
   return String(texte).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('\n');
 }
 
-const CONTROLE_RECIT = 'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; ';
-
-/** Récit à jour et sa mention, ou ''. `quoi` : d'où viennent les faits. */
-function recitHtml(n, titre, quoi, reserve, niveau = 2) {
+/** Récit à jour et sa mention, ou ''. */
+function recitHtml(n, titre, niveau = 2) {
   if (!n || typeof n.text !== 'string' || !n.text.trim()) return '';
   return `<section class="recit">
 <h${niveau}>${esc(titre)}</h${niveau}>
 ${paragraphes(n.text)}
-<p class="meta-line">Rédigé par Claude (${esc(n.model || 'modèle non précisé')}) à partir ${esc(quoi)}. ${CONTROLE_RECIT}${esc(reserve)}</p>
+<p class="meta-line">Rédigé avec de l'IA</p>
 </section>`;
 }
 
@@ -162,7 +160,7 @@ function etapeHtml(page, s, recit, lieux, premieres = []) {
   return `<section class="etape-lisible" id="${esc(ancreEtape(s.key))}">
 <h3>${esc(titreEtape(s))}${jour ? `, ${esc(jour)}` : ''}${partiel}</h3>
 ${premieres.length ? `${premieresHtml(premieres)}\n` : ''}${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
-${typeof s.note === 'string' && s.note.trim() ? `<p class="meta-line note-transcription"><strong>Note de transcription :</strong> ${esc(s.note)}</p>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 'des faits du profil de l\'étape', 'un nombre peut toutefois être rattaché au mauvais lieu.', 4)}
+${typeof s.note === 'string' && s.note.trim() ? `<p class="meta-line note-transcription"><strong>Note de transcription :</strong> ${esc(s.note)}</p>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 4)}
 <ol class="lieux">
 ${s.points.map((p) => lieuHtml(p, lieux ? lieux.get(clePassage(page.year, s.key, p.label, p.km)) : null)).join('\n')}
 </ol>
@@ -212,7 +210,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site, tr
 ${voisines ? `<p class="voisines">${voisines}</p>` : ''}
 ${premieresEdition.length ? premieresHtml(premieresEdition) : ''}
 <p><a class="btn" href="${esc(`../edition.html?annee=${encodeURIComponent(page.year)}`)}">Carte et profils interactifs de ${esc(page.year)}</a></p>
-${recitHtml(textes.edition, 'L\'édition en quelques lignes', 'des seuls faits transcrits de l\'édition (villes-étapes, cols imprimés, dates du programme)', 'un nombre peut toutefois être rattaché au mauvais lieu.')}
+${recitHtml(textes.edition, 'L\'édition en quelques lignes')}
 <h2>Les étapes</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
 <table class="stats aligne">
@@ -312,7 +310,7 @@ function pageCol({ col, idx, recit = null, montees = null, site }) {
 ${autres ? `<p>${esc(autres)}</p>` : ''}
 <p class="meta-line">${esc(EFCol.summary(col, idx))}</p>
 <p><a class="btn" href="${esc(`../col.html?id=${encodeURIComponent(col.id)}`)}">Frise et carte interactives</a></p>
-${recitHtml(recit, 'Histoire du col', 'des seuls passages transcrits du col (éditions, étapes, altitudes et catégories imprimées)', 'un nombre peut toutefois être rattaché au mauvais passage.')}
+${recitHtml(recit, 'Histoire du col')}
 ${monteesHtml(montees)}
 <h2>Passages et arrivées, édition par édition</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du col (tableau défilant)">
@@ -612,7 +610,7 @@ function pageLieu({ id, place, noms = {}, annees = [], recit = null, points = 1,
 <p class="chapo">${esc(resumeLieu(place))}.${type !== 'ville' ? ` <span class="meta-line">(${esc(type)})</span>` : ''}</p>
 <p class="meta-line">Ce n'est pas la liste de tous les passages du Tour : seuls les lieux imprimés sur les profils officiels sont relevés.${esc(couverture)} ; les autres éditions ne sont pas couvertes.</p>
 ${accueilsHtml(ville)}${graphies.length ? `<p class="meta-line">Aussi imprimé : ${graphies.map(esc).join(', ')}.</p>\n` : ''}${points > 1 ? `<p class="meta-line">${points} points relevés pour ce lieu, chacun à moins de ${RAYON_VILLE_KM} km d'un autre (centre, départ ou arrivée hors du centre) sont réunis ici.</p>\n` : ''}${homonymes.length ? `<p class="meta-line">Autres lieux du même nom : ${homonymes.map((h) => `<a href="lieu-${encodeURIComponent(h.id)}.html">${esc(position(h.lat, h.lon))}</a>`).join(', ')}.</p>\n` : ''}<p><a class="btn" href="${esc(`../passages.html?q=${encodeURIComponent(nom)}`)}">Chercher « ${esc(nom)} » parmi tous les lieux relevés</a></p>
-${recitHtml(points > 1 ? null : recit, titreLieu(nom, type).replace('Le Tour de France', 'Le Tour'), 'des seuls passages transcrits de la commune (éditions, étapes, rôle de la commune, km imprimés, cols proches)', 'un nombre peut toutefois être rattaché au mauvais passage.')}
+${recitHtml(points > 1 ? null : recit, titreLieu(nom, type).replace('Le Tour de France', 'Le Tour'))}
 <h2>Passages, du plus récent au plus ancien</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Passages du Tour dans ce lieu (tableau défilant)">
 <table class="stats aligne">
