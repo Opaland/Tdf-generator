@@ -151391,8 +151391,11 @@
        "label": "Carrefour D 17 - D 84",
        "km": 127,
        "kind": "lieu-dit",
-       "note": "imprimé « Carrefour D. 17-D. 84 » ; non placé : deux croisements D 17 × D 84 compatibles (42,7355 N 2,2123 E et 42,7337 N 2,1263 E), le profil ne permet pas de choisir (#987)",
-       "confidence": "non-place"
+       "note": "imprimé « Carrefour D. 17-D. 84 » ; D 17 × D 84 : croisement des routes dans la BD TOPO (Géoplateforme, WFS troncon_de_route, extrémité commune, 29/12/2026) ; les routes se croisent plusieurs fois, seul croisement compatible avec les km du profil ; BRouter : Axat → carrefour 11 km pour 11 au profil, carrefour → Col de Jau 10,6 km pour 11 ; altitude BD TOPO 842 m",
+       "lat": 42.735478,
+       "lon": 2.212294,
+       "how": "manual",
+       "confidence": "ok"
       },
       {
        "label": "Col de Jau",
@@ -151512,7 +151515,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
