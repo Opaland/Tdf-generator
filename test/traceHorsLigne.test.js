@@ -1,7 +1,7 @@
 'use strict';
 // Traces importées et drapeau « données synthétiques » : avant #1106, toute
-// trace importée hors ligne le recevait, altitudes réelles comprises ; et la
-// fiche d'une trace sans altitudes disait « étape reconstituée ».
+// trace importée hors ligne le recevait, altitudes réelles comprises (les
+// anciennes le gardent) ; et la fiche d'une trace sans altitudes disait « étape reconstituée ».
 const os = require('os');
 const path = require('path');
 const fs = require('fs');
@@ -29,20 +29,19 @@ function commeAvant(id) {
   db.prepare('UPDATE stages SET checks = ? WHERE id = ?').run(JSON.stringify({ ...checks, offline: true }), id);
 }
 
-test('base existante : le drapeau ne reste que sur les traces aux altitudes simulées', async () => {
+test('base existante : aucune ancienne trace n\'est réécrite', async () => {
   const reelle = await importTrackAsStage(trace(500), { source: 'gpx' });
   const simulee = await importTrackAsStage(trace(null), { source: 'gpx' });
   commeAvant(reelle);
   assert.strictEqual(horsLigne(reelle), true);
   const db = getDb();
-  // Une étape reconstituée hors ligne n'est pas une trace : intouchée.
-  const autre = db.prepare(`INSERT INTO stages (name, state, checks) VALUES ('x', 'done', ?)`)
-    .run(JSON.stringify({ items: [], offline: true })).lastInsertRowid;
   db.pragma('user_version = 11');
-  assert.deepStrictEqual(migrate(db), [12]);
-  assert.strictEqual(horsLigne(reelle), false);
+  migrate(db);
+  // Rien ne dit d'où viennent les altitudes d'une ancienne trace : le drapeau
+  // reste (le simulateur a changé, le recalculer ferait passer des altitudes
+  // inventées pour réelles).
+  assert.strictEqual(horsLigne(reelle), true);
   assert.strictEqual(horsLigne(simulee), true);
-  assert.strictEqual(horsLigne(autre), true);
 });
 
 test('fiche : une trace aux altitudes simulées n\'est pas dite reconstituée', () => {

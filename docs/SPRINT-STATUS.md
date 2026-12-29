@@ -7503,9 +7503,12 @@ constat faux est noté tel quel, sans changement.
   curée inchangée.
 - [x] 53.22 (S) Site construit, trace masquée : ni le liseré ni les segments
   de pente de la carte d'étape ne relient les deux côtés de la zone.
-- [x] 53.23 (S) Traces importées : une trace aux altitudes réelles importée hors
-  ligne avant #1106 perd le drapeau « données synthétiques » ; une trace aux
-  altitudes simulées n'est plus dite « étape reconstituée ».
+- [x] 53.23 (S) Traces importées : une trace aux altitudes simulées n'est plus
+  dite « étape reconstituée » ; les nouveaux imports ne reçoivent le drapeau
+  « données synthétiques » que si leurs altitudes le sont (#1106). Les
+  anciennes traces gardent le drapeau, sans réécriture : le simulateur a changé
+  depuis leur import (#237, #239), et le recalculer ferait passer des altitudes
+  inventées pour réelles.
 - [x] 53.24 (XS) Écart nul écrit d'une seule façon, « 0 % ».
 - [x] 53.25 (XS) Un seul pli d'accents (`EF.plier`) pour `col.js`, `cols.js`,
   `villes.js`, `recherche.js`, « Œ » et « æ » compris.
