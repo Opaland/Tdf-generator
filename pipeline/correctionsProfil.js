@@ -21,7 +21,10 @@ function corriger(db, stage) {
     // Comme à la génération (generate.js) : les tronçons incertains d'un
     // parcours transcrit suivent une vraie route, un tunnel y reste un tunnel.
     approxSegments: stage.router === ROUTEUR ? [] : lireJson(stage.approx_segments) || [],
-    surfaceStretches: lireJson(stage.surfaces)?.stretches || [],
+    // La base ne garde que la classe des tronçons notables, pas le `highway`
+    // que lit ecarterSentiers : un tronçon non revêtu y vaut sentier (#1084).
+    surfaceStretches: (lireJson(stage.surfaces)?.stretches || [])
+      .map((s) => (String(s.cls).startsWith('non_revetu') ? { ...s, highway: s.highway || 'track' } : s)),
   });
   if (!tunnels.length) return false;
   const pleines = fillNearestValid(eles);

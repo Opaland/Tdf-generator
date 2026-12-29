@@ -83,6 +83,11 @@ test('#700 : un profil publié avant le contrôle des tunnels est corrigé au bu
   db.prepare('UPDATE tracks SET approx_segments = ? WHERE stage_id = ?').run(JSON.stringify([{ fromM: 0, toM: 3500 }]), transcrite);
   assert.strictEqual(corrigerTunnels(db), 1);
   assert.ok(haut(transcrite).m <= 1250, JSON.stringify(haut(transcrite)));
+  // Un sentier sous le « tunnel » : écarté à la génération, donc ici aussi.
+  const sentier = creer('brouter');
+  db.prepare('UPDATE tracks SET surfaces = ? WHERE stage_id = ?').run(JSON.stringify({ stretches: [{ fromM: 0, toM: 3500, cls: 'non_revetu_presume', surfaces: [] }] }), sentier);
+  assert.strictEqual(corrigerTunnels(db), 0);
+  assert.strictEqual(haut(sentier).m, 3756);
 });
 
 test('#728 : 1994/11 arrive à la station de Hautacam, pas dans la vallée', () => {
