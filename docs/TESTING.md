@@ -71,11 +71,9 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
   en cassant son bouton) ; la comparaison d'étapes, la modification et la
   suppression ne sont pas automatisées, et la vérification visuelle de
   `/porte` reste manuelle.
-- **Durée de l'étape WebKit en CI non mesurée** (29/12/2026, issue #1135) : WebKit
-  n'est pas installé là où le script a été écrit. Sous Chromium, les mêmes
-  contrôles prennent 1 min 30 à 1 min 40, construction du site comprise. À
-  relever sur les premiers runs : si elle allonge trop le job `e2e`, la
-  sortir en lancement nocturne.
+- **L'étape WebKit** (issue #1135) : 18 pages à 375 px en 39 s en CI, plus
+  environ 40 s d'installation de Chromium et WebKit (mesuré le 29/12/2026,
+  PR #1163). Elle reste bloquante, dans le job `e2e`.
 - **La qualité des données historiques n'est vérifiée qu'à la curation** :
   chaque entrée de `pipeline/data/historic_routes.json` est mesurée par
   régénération réelle au moment où elle est écrite, puis plus jamais — une
