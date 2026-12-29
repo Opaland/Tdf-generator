@@ -15,6 +15,7 @@
 // Aucune requête réseau.
 
 const EF = require('../frontend/common.js');
+const { balisesImage } = require('./imagePartage');
 // Les fonctions de texte des pages lisent `EF` comme une globale du
 // navigateur.
 if (!global.EF) global.EF = EF;
@@ -89,8 +90,7 @@ function gabarit({ site, chemin, titre, description, corps, donnees, interactive
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${esc(`${site}icons/icon-512.png`)}">
-<meta name="twitter:card" content="summary">
+${balisesImage(site).join('\n')}
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 ${donnees ? jsonLd(donnees) : ''}

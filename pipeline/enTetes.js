@@ -10,6 +10,7 @@
 // pas de nombre qui vieillirait, pas de « toutes les éditions ».
 
 const { esc } = require('../backend/exports');
+const { balisesImage } = require('./imagePartage');
 
 /** Description des pages qui n'en portent pas dans leur HTML. Une page qui
  * en porte une la garde : elle est écrite près de son contenu. */
@@ -62,7 +63,7 @@ function completerEnTete(html, fichier, site, parDefaut = null) {
       `<meta property="og:title" content="${esc(titre)}">`);
     if (description) l.push(`<meta property="og:description" content="${esc(description)}">`);
     if (!SANS_CANONICAL.has(fichier)) l.push(`<meta property="og:url" content="${esc(url)}">`);
-    l.push(`<meta property="og:image" content="${esc(`${base(site)}icons/icon-512.png`)}">`, '<meta name="twitter:card" content="summary">');
+    l.push(...balisesImage(base(site)));
   }
   if (!l.length) return html;
   // Fonction de remplacement : un « $ » d'une description ne doit pas être

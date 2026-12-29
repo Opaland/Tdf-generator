@@ -60,11 +60,13 @@ Dans l'ordre :
    est « à confirmer avant une ouverture large ». C'est le préalable.
 2. **Vitrine du dépôt** : au 28/12/2026, le dépôt public n'a ni description, ni
    adresse du site, ni sujets (`gh api repos/Opaland/tdf-generator`).
-3. **Vignette de partage** : l'image `og:image` par défaut est l'icône
-   (`pipeline/enTetes.js`). Une capture d'une étape de montagne ou de la page
-   « Chez moi » dirait ce qu'on trouve.
-4. **Captures** : celles de `docs/captures/` montrent surtout l'application
-   locale ; il en manque du site public, sur mobile.
+3. **Vignette de partage** (#1086) : `frontend/icons/partage.png`, écrite par
+   `scripts/vignette-partage.js`. La question « Le Tour est-il passé chez
+   vous ? » et la carte des villes de départ et d'arrivée, sans rien des
+   itinéraires transcrits.
+4. **Captures mobiles** du site public (390 px, construit en local le
+   29/12/2026) : `docs/captures/site-mobile/`. Sans fond de carte : les tuiles
+   n'étaient pas joignables au moment de la prise.
 5. **Voisin** : [tdf-history](https://github.com/glandais/tdf-history) fait un
    travail proche. Le citer, et peut-être proposer un échange à son auteur.
 

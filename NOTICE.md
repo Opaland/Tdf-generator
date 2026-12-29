@@ -18,6 +18,11 @@ licence, distincte du code qui les traite.
   l'IGN/Géoplateforme (index des communes) et de Nominatim / OpenStreetMap
   (© OpenStreetMap contributors, ODbL) — construit par
   `scripts/build-stage-towns.js`, sert la recherche par lieu.
+- **`frontend/icons/partage.png`** : image de partage du site, dessinée par
+  `scripts/vignette-partage.js` à partir de `stage_towns.json` (CC BY-SA,
+  coordonnées © IGN et © OpenStreetMap contributors) et des contours de
+  départements de l'IGN (Licence Ouverte 2.0). CC BY-SA 4.0 ; sources
+  écrites sur l'image.
 - **`pipeline/data/stage_itineraries.json`** : villes et côtes traversées
   par une étape, avec leur kilomètre, **transcrites à la main** depuis les
   profils d'étapes publiés par le Dico du Tour (ledicodutour.com), chaque
@@ -194,7 +199,8 @@ La page Méthode du site propose six fichiers (story 44.11, issue #775),
 
 | | Licence | Redistribué par ce dépôt ? |
 |---|---|---|
-| Code (`backend/`, `pipeline/`, `frontend/`, `scripts/`, `test/`) | MIT | Oui |
+| Code (`backend/`, `pipeline/`, `frontend/`, `scripts/`, `test/`), sauf `frontend/icons/partage.png` | MIT | Oui |
+| `frontend/icons/partage.png` | CC BY-SA 4.0 (villes : Wikipédia) ; © IGN, © OpenStreetMap contributors | Oui, avec les sources écrites sur l'image |
 | `pipeline/data/historic_routes.json`, `pipeline/data/toit_wikipedia.json`, `pipeline/data/villes_wikipedia.json`, `pipeline/fixtures/*.html` | CC BY-SA (Wikipédia) | Oui — respecter CC BY-SA pour ce contenu précis |
 | `pipeline/data/stage_towns.json` | CC BY-SA (Wikipédia) pour les villes et étapes ; coordonnées © IGN/Géoplateforme et © OpenStreetMap contributors (ODbL) | Oui — respecter CC BY-SA et l'attribution ODbL ; portée exacte des obligations ODbL pour ces coordonnées : à confirmer |
 | `pipeline/data/stage_itineraries.json` | Faits (lieux, km) transcrits des profils du Dico du Tour, source citée par étape ; coordonnées © IGN/Géoplateforme et © OpenStreetMap contributors (ODbL) | Oui pour les faits cités ; statut d'une compilation de faits tirée d'un site tiers : à confirmer — attribution ODbL pour les coordonnées |

@@ -22,7 +22,7 @@ test('page sans en-tête : description, canonical et OpenGraph ajoutés, adresse
   assert.strictEqual(meta(html, 'description'), DESCRIPTIONS['archives.html']);
   assert.match(html, /<link rel="canonical" href="https:\/\/exemple\.test\/site\/archives\.html">/);
   assert.strictEqual(meta(html, 'og:url'), 'https://exemple.test/site/archives.html');
-  assert.strictEqual(meta(html, 'og:image'), 'https://exemple.test/site/icons/icon-512.png');
+  assert.strictEqual(meta(html, 'og:image'), 'https://exemple.test/site/icons/partage.png');
   assert.strictEqual(meta(html, 'og:title'), 'ÉtapeForge — Archives 1903→aujourd\'hui');
   assert.strictEqual(meta(html, 'og:description'), meta(html, 'description'));
   // L'accueil : adresse de référence à la racine du site.
