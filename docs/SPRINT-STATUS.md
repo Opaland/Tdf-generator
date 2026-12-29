@@ -7400,7 +7400,7 @@ des dates futures ; textes.
 
 ## Refactorisation mensuelle du 29/12/2026
 
-- [ ] 27.5 (XS, #1088) Une seule validation des réglages Strava et Suunto. CA : la
+- [x] 27.5 (XS, #1088) Une seule validation des réglages Strava et Suunto. CA : la
   fonction dupliquée de `backend/strava.js` et `backend/suunto.js` vit dans
   `backend/apiHelpers.js` sous un nom distinct d'`optionalString` ; mêmes
   refus, mêmes messages, `''` reste lu comme absent, 500 caractères au plus ;

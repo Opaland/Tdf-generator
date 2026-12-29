@@ -49,7 +49,8 @@ function optionalString(v, field, maxLen) {
  * de 20 Mo du corps limitait ces champs, stockés tels quels dans la base).
  * Sans ce refus, setSetting() enregistrait un objet envoyé par erreur sous la
  * chaîne « [object Object] », avec un 200 : la panne n'apparaissait qu'à la
- * connexion. */
+ * connexion. L'erreur porte `status` 400, rendu par le middleware d'erreur
+ * global en route synchrone. */
 function champReglage(v, field, maxLen = 500) {
   return v === '' ? null : optionalString(v, field, maxLen);
 }
