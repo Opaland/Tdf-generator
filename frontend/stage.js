@@ -842,8 +842,16 @@ function renderFiche() {
 
   // Carte.
   const track = FULL.track;
-  if (track) {
-    const coords = track.geojson.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+  const coords = track ? track.geojson.geometry.coordinates.map(([lon, lat]) => [lat, lon]) : [];
+  // Zones de confidentialité illisibles : la trace publiée n'a plus aucune
+  // coordonnée, donc pas de carte.
+  if (track && !coords.length) {
+    const boite = document.getElementById('map');
+    boite.style.display = 'none';
+    const titre = boite.previousElementSibling; // « Carte »
+    if (titre) titre.style.display = 'none';
+  }
+  if (coords.length) {
     const mid = coords[Math.floor(coords.length / 2)];
     const map = L.map('map');
     EF.addBaseLayers(map, mid[0], mid[1]);
