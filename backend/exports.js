@@ -73,7 +73,7 @@ function frDay(v) {
 // Même écriture que EF.formatDelta (frontend/common.js, #1096) : vrai signe moins.
 function frDelta(d) {
   const v = d.toFixed(1);
-  return (Number(v) === 0 ? '+0,0' : (d > 0 ? '+' : '−') + frDec(v.replace('-', ''))) + ' %';
+  return (Number(v) === 0 ? '0' : (d > 0 ? '+' : '−') + frDec(v.replace('-', ''))) + ' %';
 }
 // Même règle que EF.sansParcours (frontend/common.js, issue #982).
 function sansParcours(st) {
@@ -206,6 +206,21 @@ function trackSegments(full) {
     poser({ lat: p.lat, lon: p.lon, ele, dist_m: cible }, trou);
   }
   return segments.filter((sg) => sg.length);
+}
+
+/** Fiche publiée d'une trace masquée : sa carte reçoit une ligne ([lon, lat])
+ * par portion continue et les trous (mètres le long du tracé), pour ne pas
+ * relier les deux côtés d'une zone (frontend/stage.js, carteTrace). */
+function couperCarte(full) {
+  if (!full || !full.privacyMasked || !full.track) return full;
+  return {
+    ...full,
+    track: {
+      ...full.track,
+      lignes: trackSegments(full).map((sg) => sg.map((p) => [p.lon, p.lat])),
+      trous: trousEchantillons(full.samples || [], true).trous,
+    },
+  };
 }
 
 /**
@@ -1086,4 +1101,4 @@ function standaloneCsp(html) {
   ].join('; ');
 }
 
-module.exports = { LEAFLET_SRI, standaloneCsp, loadExportable, esc, stageToGpx, simplifier, longueurM, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS };
+module.exports = { couperCarte, LEAFLET_SRI, standaloneCsp, loadExportable, esc, stageToGpx, simplifier, longueurM, stageToTcx, stageToKml, stagePayload, tourToStandaloneHtml, stageToStandaloneHtml, stageToRoadbookHtml, decimate, ATTRIBUTIONS };

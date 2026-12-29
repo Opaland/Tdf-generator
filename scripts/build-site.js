@@ -30,7 +30,7 @@ if (require.main === module) {
 const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
-const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx } = require('../backend/exports');
+const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx, couperCarte } = require('../backend/exports');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 const { corrigerTunnels } = require('../pipeline/correctionsProfil');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
@@ -276,7 +276,7 @@ function main() {
   for (const s of stages) {
     const k = itineraireDe(db, s.id);
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
-    const fiche = fullWithoutHr(exportOf(s.id));
+    const fiche = couperCarte(fullWithoutHr(exportOf(s.id)));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
     const narrative = k ? currentNarrative(k.year, k.key) : null;
     // La fiche annonce son récit : sans lui, la page ne le demande pas (#1052).

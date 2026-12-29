@@ -30,6 +30,8 @@ function toPayload(full) {
     waypoints: pointsAffiches(full.waypoints),
     climbs: full.climbs,
     kmAnalysis: full.kmAnalysis,
+    // Trace masquée publiée : le relief 3D ne traverse pas les trous.
+    trous: full.track?.trous,
     profile: decimate(full.samples, 900).map((s) => ({
       d: s.dist_m, e: s.ele_smooth_m, r: s.ele_raw_m, lat: s.lat, lon: s.lon,
     })),
@@ -477,16 +479,31 @@ function setupProfileMapHover(payload, map) {
   svg.addEventListener('pointercancel', leave);
 }
 
+/** Ce que la carte peut relier. Trace masquée sur le site publié : `lignes`
+ * ([lon, lat], une par portion continue) et `trous` ([a, b] en mètres le long
+ * du tracé) viennent de la construction ; aucun trait ne traverse la zone de
+ * confidentialité. Sinon, une seule ligne : `coords`. */
+function carteTrace(track, coords) {
+  const trous = track.trous || [];
+  return {
+    lignes: Array.isArray(track.lignes) ? track.lignes.map((l) => l.map(([lon, lat]) => [lat, lon])) : [coords],
+    // Recouvrement de plus d'un mètre : les distances publiées sont arrondies.
+    relie: (a, b) => !trous.some(([x, y]) => x < b.dist_m - 1 && y > a.dist_m + 1),
+  };
+}
+
 /** Tracé reconstitué sur la carte : pente, segments approximés, bornes, sommets. */
 function drawTrack(map, track, coords, payload) {
   // Tracé coloré par pente locale (lisible d'un coup d'œil, façon VeloViewer) :
   // halo sombre + segments entre échantillons successifs, teintés par gradient.
   // Liseré sombre sous les segments colorés (issue #704).
-  L.polyline(coords, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
+  const { lignes, relie } = carteTrace(track, coords);
+  L.polyline(lignes, { color: '#141414', weight: 7, opacity: 0.85, interactive: false }).addTo(map);
   const segs = decimate(FULL.samples, 700);
   for (let i = 1; i < segs.length; i++) {
     const a = segs[i - 1];
     const b = segs[i];
+    if (!relie(a, b)) continue;
     const dd = b.dist_m - a.dist_m;
     const g = dd > 0 ? ((b.ele_smooth_m - a.ele_smooth_m) / dd) * 100 : 0;
     const color = g < 1 ? '#3fa34d' : EFProfile.gradStyle(g).color;
@@ -539,6 +556,14 @@ function drawTrack(map, track, coords, payload) {
     L.marker([s.lat, s.lon], { icon: icon(`<div style="background:${cc};color:${tc};border-radius:50%;width:22px;height:22px;font-size:10px;font-weight:700;text-align:center;line-height:22px;border:2px solid #fff">${EF.esc(c.category)}</div>`) })
       .bindTooltip(`${EF.esc(c.name)} — ${c.summit_ele_m} m`).addTo(map);
   }
+}
+
+/** Ce que « hors ligne » veut dire pour cette fiche : d'une trace importée,
+ * seules les altitudes sont simulées, rien n'y est reconstitué. */
+function texteHorsLigne(full) {
+  return full.track && full.track.router === 'trace'
+    ? 'altitudes simulées (données synthétiques) : le fichier n’en portait pas assez. Le tracé, lui, vient du fichier.'
+    : 'étape reconstituée avec le simulateur (données synthétiques).';
 }
 
 function renderFiche() {
@@ -638,7 +663,7 @@ function renderFiche() {
   if (checks.offline) {
     const li = document.createElement('li');
     li.className = 'warn';
-    li.innerHTML = `<span class="st">⚠</span><b>Mode hors-ligne</b> — étape reconstituée avec le simulateur (données synthétiques).`;
+    li.innerHTML = `<span class="st">⚠</span><b>Mode hors-ligne</b> — ${texteHorsLigne(FULL)}`;
     ul.appendChild(li);
   }
 
@@ -817,8 +842,16 @@ function renderFiche() {
 
   // Carte.
   const track = FULL.track;
-  if (track) {
-    const coords = track.geojson.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+  const coords = track ? track.geojson.geometry.coordinates.map(([lon, lat]) => [lat, lon]) : [];
+  // Zones de confidentialité illisibles : la trace publiée n'a plus aucune
+  // coordonnée, donc pas de carte.
+  if (track && !coords.length) {
+    const boite = document.getElementById('map');
+    boite.style.display = 'none';
+    const titre = boite.previousElementSibling; // « Carte »
+    if (titre) titre.style.display = 'none';
+  }
+  if (coords.length) {
     const mid = coords[Math.floor(coords.length / 2)];
     const map = L.map('map');
     EF.addBaseLayers(map, mid[0], mid[1]);
@@ -1370,7 +1403,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, carteTrace, texteHorsLigne, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.

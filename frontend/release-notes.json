@@ -1,5 +1,27 @@
 [
   {
+    "version": "2.4.2",
+    "date": "2026-12-29",
+    "title": "Traces masquées et notes plus propres",
+    "resume": [
+      "Trace avec zone masquée : la carte et la vue 3D ne traversent plus la zone.",
+      "Nouvel import hors ligne : des altitudes réelles ne sont plus dites synthétiques.",
+      "Les notes de vérification d'une étape ne citent plus les règles de travail du projet."
+    ],
+    "moteur": {
+      "bugs": [
+        "Import hors ligne : le drapeau « données synthétiques » suit les altitudes, pas la connexion (nouveaux imports)."
+      ]
+    },
+    "application": {
+      "bugs": [
+        "Fiche d'une trace : zones illisibles, la page reste lisible.",
+        "Écart nul écrit « 0 % » partout ; recherches identiques sur « Œ » et « æ ».",
+        "Comparaison et carte d'un tour : un identifiant inconnu quitte l'adresse."
+      ]
+    }
+  },
+  {
     "version": "2.4.1",
     "date": "2026-12-29",
     "title": "Notes de transcription repliées",

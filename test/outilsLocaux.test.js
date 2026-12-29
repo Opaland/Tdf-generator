@@ -200,6 +200,26 @@ test('#1107 : comparateur, l’adresse suit les deux étapes choisies et les rou
   assert.deepStrictEqual([el('sel-a').value, el('sel-b').value], ['3', '4']);
 });
 
+test('adresse avec un identifiant inconnu : remplacée par la sélection montrée', async () => {
+  reponses['GET /api/editions'] = [{ id: 3, name: 'T1903' }];
+  reponses['GET /api/editions/3/mapdata'] = { edition: {}, stages: [] };
+  await ouvrir('tourmap.js', 'http://localhost/Tdf-generator/tour.html?edition=999');
+  assert.strictEqual(global.location.href, 'http://localhost/Tdf-generator/tour.html?edition=3');
+  reponses['GET /api/stages'] = [1, 2, 3].map((n) => etape(n));
+  for (const q of ['?a=999&b=2', '?a=1&b=999', '?a=1&b=1']) {
+    await ouvrir('compare.js', `http://localhost/Tdf-generator/compare.html${q}`);
+    assert.strictEqual(global.location.href, `http://localhost/Tdf-generator/compare.html?a=${el('sel-a').value}&b=${el('sel-b').value}`, q);
+  }
+  // Sans identifiant dans l'adresse, ou avec un bon : elle n'est pas touchée.
+  for (const q of ['', '?a=2']) {
+    await ouvrir('compare.js', `http://localhost/Tdf-generator/compare.html${q}`);
+    assert.strictEqual(global.location.href, `http://localhost/Tdf-generator/compare.html${q}`);
+  }
+  reponses['GET /api/stages'] = [];
+  await ouvrir('compare.js', 'http://localhost/Tdf-generator/compare.html?a=999');
+  assert.strictEqual(global.location.href, 'http://localhost/Tdf-generator/compare.html');
+});
+
 test('#1108 : le fichier choisi est nommé, un JSON illisible s’explique en français', async () => {
   global.EF.confirmClick = (b, o) => o.onConfirm;
   await ouvrir('diag.js');

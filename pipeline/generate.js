@@ -14,7 +14,7 @@ const { analyzeByKm, detectFauxPlats, kmDepuisEchantillons } = require('./kmanal
 const { runChecks, assainirChecks } = require('./checks');
 const { masque, parseZones, PRIVACY_ZONES_KEY } = require('./privacy');
 const { getSetting } = require('../backend/settings');
-const { editionPublique } = require('./notesPubliques');
+const { editionPublique, noteVerificationPublique } = require('./notesPubliques');
 const { etapeAffichee, deWikipedia, nomLieu } = require('./affichage');
 const { isOffline } = require('./http');
 const { stageConfidence } = require('./wikipedia');
@@ -469,7 +469,9 @@ function loadStageFull(stageId) {
       .all(stage.edition_id, stage.stage_order);
     const occurrenceIndex = Math.max(0, siblingStages.findIndex((s) => s.id === stage.id));
     const occurrenceCount = siblingStages.length || 1;
-    confidence = stageConfidence(edition.year, stage.stage_order, edition.category, occurrenceIndex, occurrenceCount);
+    // Journal de curation : sans renvoi interne à l'affichage (#1116).
+    confidence = stageConfidence(edition.year, stage.stage_order, edition.category, occurrenceIndex, occurrenceCount)
+      .map((c) => ({ ...c, claim: noteVerificationPublique(c.claim), ...(c.detail ? { detail: noteVerificationPublique(c.detail) } : {}) }));
   }
   // Indice de pénibilité cumulée (backlog issue #10, section C) : dérivé à la
   // lecture comme fauxPlats ci-dessus, pas persisté (bon marché à recalculer,

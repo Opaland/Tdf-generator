@@ -239,12 +239,6 @@ const EFTrace = {
     };
   },
 
-  /** Les deux parties de la légende à la suite. */
-  legendeTexte(t, s) {
-    const { resume, limites } = EFTrace.legendeParties(t, s);
-    return `${resume} ${limites}`;
-  },
-
   /**
    * Profil du relief le long du tracé, en SVG : la ligne est le terrain
    * d'aujourd'hui (modèle SRTM de BRouter), les points sont les altitudes

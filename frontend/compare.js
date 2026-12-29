@@ -306,9 +306,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   /** L'adresse suit la paire choisie (#1107) : le lien copié la rouvre. */
   const suivreAdresse = () => {
     const u = new URL(location.href);
-    for (const cote of ['a', 'b']) if (choix[cote] != null) u.searchParams.set(cote, choix[cote]);
+    for (const cote of ['a', 'b']) {
+      if (choix[cote] != null) u.searchParams.set(cote, choix[cote]);
+      else u.searchParams.delete(cote);
+    }
     history.replaceState(null, '', u);
   };
+  // Un identifiant inconnu (ou deux fois le même) ne reste pas dans l'adresse.
+  if ((qsA != null && qsA !== String(choix.a)) || (qsB != null && qsB !== String(choix.b))) suivreAdresse();
   for (const cote of ['a', 'b']) {
     document.getElementById(`q-${cote}`).addEventListener('input', () => { if (remplir(cote)) { suivreAdresse(); update(); } });
     document.getElementById(`sel-${cote}`).addEventListener('change', (e) => { choix[cote] = e.target.value; suivreAdresse(); });

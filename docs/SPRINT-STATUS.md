@@ -7492,6 +7492,40 @@ défaut reproduit avant d'être corrigé.
   repliée sur la page lisible, lisible sans script et imprimée ; données curées
   inchangées.
 
+## Backlog autonome du 29/12 (issue #1114, suite de l'Epic 53)
+
+Lot : 3 S et 6 XS. Chaque constat est reproduit avant d'être corrigé ; un
+constat faux est noté tel quel, sans changement.
+
+- [x] 53.21 (S, #1116) Notes de vérification de la fiche d'étape : sur les
+  données réelles (`historic_routes.json`), aucun renvoi interne affiché
+  (« CLAUDE.md règle », « issue # », « PR # »), aucune mesure perdue ; donnée
+  curée inchangée.
+- [x] 53.22 (S) Site construit, trace masquée : ni le liseré ni les segments
+  de pente de la carte d'étape ne relient les deux côtés de la zone.
+  La vue 3D ne dessine ni mur, ni sol, ni crête à travers un trou.
+  Zones illisibles (aucune coordonnée) : pas de carte, le reste de la fiche
+  fonctionne, liens d'export compris.
+- [x] 53.23 (S) Traces importées : une trace aux altitudes simulées n'est plus
+  dite « étape reconstituée » ; les nouveaux imports ne reçoivent le drapeau
+  « données synthétiques » que si leurs altitudes le sont (#1106). Les
+  anciennes traces gardent le drapeau, sans réécriture : le simulateur a changé
+  depuis leur import (#237, #239), et le recalculer ferait passer des altitudes
+  inventées pour réelles.
+- [x] 53.24 (XS) Écart nul écrit d'une seule façon, « 0 % ».
+- [x] 53.25 (XS) Un seul pli d'accents (`EF.plier`) pour `col.js`, `cols.js`,
+  `villes.js`, `recherche.js`, « Œ » et « æ » compris.
+- [x] 53.26 (XS) `EFTrace.legendeTexte`, appelée seulement par des tests,
+  retirée.
+- [x] 53.27 (XS, #1018) `data/SCHEMA.md` : l'état « douteux » dit l'exception du
+  départ. Constat réfuté : `pipeline/siteDocs.js`, qui génère ce fichier, la
+  dit depuis #1036 (« jamais posé sur le tronçon parti du km 0 […] ») ; rien
+  changé.
+- [x] 53.28 (XS) Transcription partielle sans longueur arrêtée à un col ou une
+  côte : pas comptée comme arrivée.
+- [x] 53.29 (XS) `compare.html` et `tour.html` : un identifiant inconnu ne reste
+  pas dans l'adresse.
+
 ## Epic 54 — Étude du backlog et revue des personas (demande de Cédric du 29/12/2026)
 
 Six études en parallèle : issues produit, curation 1951-1969, curation 1970-2026,

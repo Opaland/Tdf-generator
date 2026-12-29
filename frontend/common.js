@@ -296,6 +296,14 @@ const EF = {
     return trouves.length || !court || court === q ? trouves : porte(court, !court.includes(' '));
   },
 
+  /** Texte comparable : sans accents, ligatures, casse ni ponctuation. Le
+   * seul pli des recherches (cols, côtes, villes, recherche du site). */
+  plier(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ø/g, 'o')
+      .replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ß/g, 'ss').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  },
+
   /** Formes d'un texte déjà plié (sans accents ni ponctuation) où « d » et
    * « l » élidés se collent au mot suivant : « alpe dhuez » trouve « l alpe
    * d huez » (issue #1048). La première forme est le texte lui-même. */
@@ -550,10 +558,11 @@ const EF = {
   },
 
   // "+X,X %" / "−X,X %" — même gabarit d'affichage répété à chaque site
-  // qui utilise distanceDelta(). Un écart arrondi à zéro s'écrit « +0,0 % ».
+  // qui utilise distanceDelta(). Un écart arrondi à zéro s'écrit « 0 % »,
+  // comme EF.signe : sans signe ni décimale.
   formatDelta(delta) {
     const v = delta.toFixed(1);
-    return `${Number(v) === 0 ? '+0,0' : EF.signe(v)} %`;
+    return `${Number(v) === 0 ? '0' : EF.signe(v)} %`;
   },
 
   /**

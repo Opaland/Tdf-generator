@@ -12,6 +12,8 @@ const EF = require('../frontend/common.js');
 
 global.EF = EF;
 const EFTrace = require('../frontend/trace.js');
+/** Les deux parties de la légende à la suite, comme la page les affiche. */
+const legende = (t, s) => Object.values(EFTrace.legendeParties(t, s)).join(' ');
 const EFEdition = require('../frontend/edition.js');
 const T = require('../pipeline/traces');
 const { editionPage } = require('../pipeline/editionPages');
@@ -81,13 +83,13 @@ test('EFTrace.morceaux : pointillé pour la voiture et le douteux, plein sinon ;
   for (const kind of ['col', 'côte']) {
     const pts = s.points.map((p, i) => (i === 2 ? { ...p, kind, label: 'Ballon' } : p));
     assert.deepStrictEqual(EFTrace.morceaux(t2, pts).map((x) => x.sur), [true, false, true]);
-    assert.match(EFTrace.legendeTexte(t2, { ...s, points: pts }), /1 tronçon incertain sur 3 \(\d+ km ; 1 enjambe un col ou une côte non placé\)/);
+    assert.match(legende(t2, { ...s, points: pts }), /1 tronçon incertain sur 3 \(\d+ km ; 1 enjambe un col ou une côte non placé\)/);
   }
 });
 
-test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains et ses bouts manquants', () => {
+test('EFTrace.legendeParties : la légende dit ce que le tracé est, ses tronçons incertains et ses bouts manquants', () => {
   const { t, s } = exemple();
-  const l = EFTrace.legendeTexte(t, s);
+  const l = legende(t, s);
   assert.match(l, /routes d'aujourd'hui/);
   assert.match(l, /pas le tracé officiel/);
   assert.match(l, /OpenStreetMap/);
@@ -106,26 +108,26 @@ test('EFTrace.legendeTexte : dit ce que le tracé est, ses tronçons incertains 
   assert.match(limites, /OpenStreetMap.*2 tronçons incertains.*rien ne dit que le tracé y passe/);
   assert.match(EFTrace.legendeParties({ ...t, circuit: true }, { ...s, circuit_km: 25 }).resume, /circuit final \(à partir du km 25\) n'est pas tracé/);
   // Tronçon pris au profil voiture de BRouter (état 8, chiffre hexadécimal) : dit, jamais en pointillé.
-  const la = EFTrace.legendeTexte({ ...t, etats: '8c0' }, s);
+  const la = legende({ ...t, etats: '8c0' }, s);
   assert.match(la, /2 tronçons suivent la route des voitures, hors autoroute et voie express/);
   assert.match(la, /1 tronçon incertain sur 3/);
   assert.deepStrictEqual(EFTrace.morceaux({ ...t, etats: '8c0' }, s.points).map((x) => x.sur), [true, false, true]);
   // Long trajet sans lieu placé (dès 40 km) : dit ; ici les trois font ~11 km.
   assert.doesNotMatch(l, /plus long trajet/);
-  assert.doesNotMatch(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 20, 59.9, 80] }, s), /plus long trajet/);
-  assert.match(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 20, 60, 80] }, s), /placé fait 40 km/);
-  assert.match(EFTrace.legendeTexte({ ...t, km: 80, lieux_km: [0, 11, 62.4, 80] }, s), /Le plus long trajet sans lieu placé fait 51 km/);
+  assert.doesNotMatch(legende({ ...t, km: 80, lieux_km: [0, 20, 59.9, 80] }, s), /plus long trajet/);
+  assert.match(legende({ ...t, km: 80, lieux_km: [0, 20, 60, 80] }, s), /placé fait 40 km/);
+  assert.match(legende({ ...t, km: 80, lieux_km: [0, 11, 62.4, 80] }, s), /Le plus long trajet sans lieu placé fait 51 km/);
   // Circuit final : dit, et la fin manquante ne l'est pas deux fois.
-  const lc = EFTrace.legendeTexte({ ...t, circuit: true }, { ...s, circuit_km: 25 });
+  const lc = legende({ ...t, circuit: true }, { ...s, circuit_km: 25 });
   assert.match(lc, /circuit final \(à partir du km 25\) n'est pas tracé/);
   assert.doesNotMatch(lc, /Il s'arrête/);
   // Lieu non atteint par la route.
-  assert.match(EFTrace.legendeTexte({ ...t, ecarts: { 2: 916 } }, s), /passe à 920 m de Col du "Test", sans l'atteindre/);
+  assert.match(legende({ ...t, ecarts: { 2: 916 } }, s), /passe à 920 m de Col du "Test", sans l'atteindre/);
   // Départ non placé.
   const sd = { ...s, points: [{ label: 'Vrai départ', km: 0, placed: false }, ...s.points] };
-  assert.match(EFTrace.legendeTexte({ ...t, lieux: t.lieux.map((i) => i + 1) }, sd), /Il commence à Départ <A>/);
+  assert.match(legende({ ...t, lieux: t.lieux.map((i) => i + 1) }, sd), /Il commence à Départ <A>/);
   // Tracé sans rien à signaler : pas de phrase de trop.
-  const net = EFTrace.legendeTexte({ ...t, etats: '000', lieux: [0, 1, 3, 5] }, s);
+  const net = legende({ ...t, etats: '000', lieux: [0, 1, 3, 5] }, s);
   assert.doesNotMatch(net, /pointillé|pas pu être placé|Il s'arrête/);
 });
 
@@ -260,7 +262,7 @@ test('tracés réels : chaque tracé servi se lit, se dessine et s\'exporte avec
       const m = EFTrace.morceaux(t);
       assert.ok(m.length >= 1 && m.every((x) => x.points.length >= 2), ou);
       assert.match(EFTrace.profilSvg(t, tr.pas_alt_m, s.points), /^<(svg|p) /, ou);
-      assert.ok(EFTrace.legendeTexte(t, s).length > 80, ou);
+      assert.ok(legende(t, s).length > 80, ou);
       n++;
     }
   }
@@ -311,4 +313,8 @@ test('editionPage : `traces` vrai seulement pour une édition qui a un tracé à
   assert.ok(avec > 0);
   // La page ne demande le fichier que sur ce drapeau (pas de 404 en console).
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'frontend', 'edition.js'), 'utf8'), /reponse\.traces === true\s*\?\s*await EF\.api\(`\/api\/traces\//);
+});
+
+test('EFTrace : pas de fonction que seuls les tests appellent (legendeTexte)', () => {
+  assert.strictEqual(EFTrace.legendeTexte, undefined);
 });

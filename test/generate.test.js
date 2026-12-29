@@ -60,7 +60,9 @@ test('loadStageFull : expose les réserves de confiance de l\'édition/étape (b
   const full = loadStageFull(st.lastInsertRowid);
   const expected = stageConfidence(2023, 9);
   assert.ok(expected.length > 0, 'hypothèse du test : 2023 étape 9 (Puy de Dôme) porte une réserve connue');
-  assert.deepStrictEqual(full.confidence, expected);
+  // Affichée sans les renvois internes du journal (#1116).
+  const { noteVerificationPublique: N } = require('../pipeline/notesPubliques');
+  assert.deepStrictEqual(full.confidence, expected.map((c) => ({ ...c, claim: N(c.claim), ...(c.detail ? { detail: N(c.detail) } : {}) })));
 });
 
 test('loadStageFull : confidence vide pour une étape sans édition (créée dans l\'éditeur)', () => {
