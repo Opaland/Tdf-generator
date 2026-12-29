@@ -7536,9 +7536,11 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   contre la 2.4.1 ; cinq personnes ajoutées (Ange, Monique, Lucas, Hélène,
   Nadia) ; `revue-personas` passe de 37 à 47 lecteurs, chacun des dix nouveaux
   justifié par un défaut ou un risque réel ; fichiers Copilot et Gemini régénérés.
-- [ ] 54.2 Application et site : #1119 à #1133. Le critère d'acceptation de chaque
+- [ ] 54.2 Application et site : #1119 à #1123, #1126 à #1130, #1133. Le critère d'acceptation de chaque
   story est dans son issue (« Impact attendu »), ici comme plus bas.
-- [ ] 54.3 Tests, CI, dépendances, documents : #1134 à #1138.
+- [x] 54.3 Tests, CI, dépendances, documents : #1134 à #1138, avec #1118, #1124,
+  #1125, #1131 et #1132. better-sqlite3 13 refusé (réexamen avant le 30/04/2027) ;
+  la durée de l'étape WebKit se relève sur la CI (#1135).
 - [ ] 54.4 Curation : #1142 à #1149.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).

@@ -62,8 +62,8 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
 
 ## Trous connus (ce qui n'est pas testé automatiquement)
 
-- **Le test de bout en bout en CI ne fait que charger les écrans** (job
-  `e2e`, ajouté le 17/10/2026) : contenu rendu par le JS de chaque écran,
+- **Le test de bout en bout des écrans (job `e2e`) joue peu d'interactions** :
+  outre la recherche, la pagination et les dépliages, il vérifie le contenu rendu par le JS de chaque écran,
   aucune erreur JS/console jusqu'à 2 s après le rendu, aucune requête
   locale en erreur, aucun débordement horizontal. Les trois parcours
   principaux sont couverts à part (`scripts/e2e-parcours.js`, issue #1134 ;
