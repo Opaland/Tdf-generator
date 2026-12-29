@@ -27,7 +27,7 @@ test('une page par édition et par col, balises OpenGraph absolues, cible intera
   assert.deepStrictEqual(pages.map((p) => p.chemin), ['partage/edition-1953.html', 'partage/col-col-x.html']);
   const [ed, col] = pages.map((p) => p.html);
   assert.strictEqual(meta(ed, 'og:url'), 'https://exemple.test/site/partage/edition-1953.html');
-  assert.strictEqual(meta(ed, 'og:image'), 'https://exemple.test/site/icons/icon-512.png');
+  assert.strictEqual(meta(ed, 'og:image'), 'https://exemple.test/site/icons/partage.png');
   assert.strictEqual(meta(ed, 'og:title'), 'Tour de France 1953, village par village');
   assert.strictEqual(meta(ed, 'og:description'), descriptionEdition(ED));
   assert.match(ed, /<link rel="canonical" href="https:\/\/exemple\.test\/site\/partage\/edition-1953\.html">/);

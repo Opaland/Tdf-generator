@@ -18,6 +18,11 @@ licence, distincte du code qui les traite.
   l'IGN/Géoplateforme (index des communes) et de Nominatim / OpenStreetMap
   (© OpenStreetMap contributors, ODbL) — construit par
   `scripts/build-stage-towns.js`, sert la recherche par lieu.
+- **`frontend/icons/partage.png`** : image de partage du site, dessinée par
+  `scripts/vignette-partage.js` à partir de `stage_towns.json` (CC BY-SA,
+  coordonnées © IGN et © OpenStreetMap contributors) et des contours de
+  départements de l'IGN (Licence Ouverte 2.0). CC BY-SA 4.0 ; sources
+  écrites sur l'image.
 - **`pipeline/data/stage_itineraries.json`** : villes et côtes traversées
   par une étape, avec leur kilomètre, **transcrites à la main** depuis les
   profils d'étapes publiés par le Dico du Tour (ledicodutour.com), chaque

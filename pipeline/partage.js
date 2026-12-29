@@ -8,6 +8,7 @@
 // Aucune requête réseau : tout vient des index déjà construits.
 
 const { esc } = require('../backend/exports');
+const { balisesImage } = require('./imagePartage');
 const { SITE } = require('./siteDocs');
 
 const DOSSIER = 'partage';
@@ -57,8 +58,7 @@ function pagePartage({ site, chemin, titre, description, cible, lien }) {
 <meta property="og:title" content="${esc(titre)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${esc(`${site}icons/icon-512.png`)}">
-<meta name="twitter:card" content="summary">
+${balisesImage(site).join('\n')}
 <meta http-equiv="refresh" content="0; url=${esc(vers)}">
 <link rel="stylesheet" href="../style.css">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
