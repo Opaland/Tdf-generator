@@ -38617,17 +38617,17 @@
        "label": "Sault",
        "km": 92,
        "kind": "ville",
-       "note": "765 m imprimés",
-       "lat": 44.0776,
-       "lon": 5.4277,
-       "how": "commune-ign",
+       "note": "765 m imprimés ; mairie de Sault, point de 1974/12 (764 m au MNT, relu le 29/12/2026) : le point précédent, à 2,2 km et 803 m, faisait un aller-retour de 2,3 km vers le carrefour N 550-D 1 (règles 6 et 17)",
+       "lat": 44.09182,
+       "lon": 5.40873,
+       "how": "adoption",
        "confidence": "ok"
       },
       {
        "label": "Carrefour N 550-D 1",
        "km": 96,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N. 550 D. 1 » (numéro de la D peu lisible) ; placé au croisement D 950 × D 1 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026) : 3,9 km à vol d'oiseau de Sault pour 4, 9,6 du col de Macuègne pour 15 ; en voiture (OSRM) 6,9 puis 14,5 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
+       "note": "imprimé « CARREFOUR N. 550 D. 1 » (numéro de la D peu lisible) ; placé au croisement D 950 × D 1 (BD TOPO, troncon_de_route, Géoplateforme, 28/12/2026) : 3,4 km à vol d'oiseau de Sault pour 4, 9,6 du col de Macuègne pour 15 ; en voiture (OSRM) 4,3 puis 14,5 km ; numéros actuels déduits de la géométrie, hypothèse (règle 21)",
        "lat": 44.11069,
        "lon": 5.44288,
        "how": "bdtopo",
@@ -38779,15 +38779,15 @@
       }
      ],
      "route_check": {
-      "routed_km": 200.6,
+      "routed_km": 196.2,
       "profile_km": 197,
-      "delta_pct": 1.8,
+      "delta_pct": -0.4,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
       "legs": 21,
-      "suspect_legs": 2,
-      "backtracks": 1,
+      "suspect_legs": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      }
     },
@@ -48838,7 +48838,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 1,3 km à Lorient (point à l'hôtel de ville, traversée de la ville) : sans lui, l'étape reste dans la tolérance (≈ +0,7 %)."
+     "note": "Aller-retour de 1,3 km à Lorient (point à l'hôtel de ville, traversée de la ville) : sans lui, l'étape passe vers +0,1 % (règle 24)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1958/58_10.jpg",
@@ -57141,7 +57141,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Annecy → La Balme-de-S. 10,6 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Aller-retour de 2,6 km à Saint-Amour (vers Le Villard), qui reste avec le point à la mairie : sans lui, l’étape passe vers −1,4 % (règle 24). Départ : Annecy → La Balme-de-S. 10,6 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
       "routed_km": 197.1,
       "profile_km": 194.5,
@@ -66843,7 +66843,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 1,1 km à Luchon (vers Superbagnères), persistant : l'« ok » de l'étape ne vaut pas validation (règle 24). Départ : Toulouse → Saint-Lys, 23,7 km à vol d'oiseau pour 20 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Aller-retour de 1,1 km à Luchon (vers Superbagnères), persistant : sans lui, l'étape passe vers −1,3 % (règle 24). Le point est à sa place : le tracé direct vers Superbagnères passe à 800 m de la mairie (voir la note du point). Départ : Toulouse → Saint-Lys, 23,7 km à vol d'oiseau pour 20 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_17.jpg",
@@ -69646,7 +69646,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Quimper → Saint-Yvi, 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Aller-retour de 1,3 km à la traversée de Lorient (vers Hennebont), qui persiste avec le point à la mairie (à 80 m) : l'« ok » de l'étape ne vaut pas validation (règle 24)."
+     "note": "Départ : Quimper → Saint-Yvi, 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Aller-retour de 1,3 km à la traversée de Lorient (vers Hennebont), qui persiste avec le point à la mairie (à 80 m) : sans lui, l'étape passe vers +2,4 % (règle 24)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1962/1962_9.jpg",
@@ -76485,7 +76485,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 4,8 km à Monnetier (vers Genève), non résolu : l'« ok » de l'étape ne vaut pas validation (règle 24). Les Houches → Le Fayet : 19,8 km routés et 7,7 à vol d'oiseau pour 13,5 au profil, vraisemblablement un détour du routeur vélo hors de la N205, non comparé en voiture. Départ : Chamonix → Les Houches, 6,5 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Aller-retour de 4,8 km à Monnetier (vers Genève), qui reste : le point est au village de Monnetier (nœud village, Nominatim), et la mairie de Monnetier-Mornex est à 1,7 km de là, hors du village. Sans lui, l'étape passe vers −1,1 % (règle 24) ; chiffre du contrôle tronçon par tronçon, le tracé affiché donne 0,0 %. Les Houches → Le Fayet : 19,8 km routés et 7,7 à vol d'oiseau pour 13,5 au profil, vraisemblablement un détour du routeur vélo hors de la N205, non comparé en voiture. Départ : Chamonix → Les Houches, 6,5 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_19.jpg",
@@ -107472,7 +107472,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "« ok » à 0,0 % avec 1,6 km d'aller-retour à Cornimont compté deux fois : vers −2,7 % sans lui (règle 24)."
+     "note": "« ok » à 0,0 % avec 1,6 km d'aller-retour à Cornimont compté deux fois, qui reste avec le point à la mairie : sans lui, l'étape passe vers −2,7 % (règle 24)."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1969/69_7.jpg",
@@ -152818,7 +152818,7 @@
        "label": "Saint-Cybranet",
        "km": 97.5,
        "kind": "ville",
-       "note": "79 m imprimés ; imprimé SAINT-CYBRANET ; mairie de Saint-Cybranet sur la D 50 (Nominatim) (règle 17) ; le routage repasse 1,2 km en sens inverse vers Vitrac après la mairie, sur la D 50 elle-même : tronçon d'arrivée depuis Saint-Laurent-la-Vallée non sourcé, le « ok » de l'étape (+0,7 %) contient cet aller-retour, environ +0,1 % sans lui (règles 17, 24)",
+       "note": "79 m imprimés ; imprimé SAINT-CYBRANET ; mairie de Saint-Cybranet sur la D 50 (Nominatim) (règle 17) ; le routage repasse 1,2 km en sens inverse vers Vitrac après la mairie, sur la D 50 elle-même : tronçon d'arrivée depuis Saint-Laurent-la-Vallée non sourcé, le « ok » de l'étape (+0,7 %) contient cet aller-retour, environ −0,4 % sans lui (règles 17, 24)",
        "lat": 44.7873214,
        "lon": 1.1669425,
        "how": "nominatim",
@@ -152978,7 +152978,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Saint-Sauveur → Saint-Capraise-de-Lalinde : 6,4 km à vol d'oiseau (6,0 depuis la mairie de Saint-Sauveur, 7,0 en voiture) pour 5 au profil ; « 39 » est imprimé sous la colonne de Saint-Capraise, placée vers 40,5 sur l'échelle : km imprimé gardé, écart de la source."
+     "note": "Aller-retour de 1,2 km à Saint-Cybranet (vers Vitrac), qui reste avec le point à la mairie, sur la D 50 (voir la note du point) : sans lui, l’étape passe vers −0,4 % (règle 24). Saint-Sauveur → Saint-Capraise-de-Lalinde : 6,4 km à vol d'oiseau (6,0 depuis la mairie de Saint-Sauveur, 7,0 en voiture) pour 5 au profil ; « 39 » est imprimé sous la colonne de Saint-Capraise, placée vers 40,5 sur l'échelle : km imprimé gardé, écart de la source."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1976/76_20.jpg",
@@ -208289,7 +208289,8 @@
       "suspect_legs": 0,
       "backtracks": 1,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Aller-retour de 5,5 km à Fay-de-Bretagne (vers Notre-Dame-des-Landes), qui reste : le point est à la mairie, et le tracé réel entre les deux bourgs n’est pas sourcé. Sans lui, l’étape passe vers −17,7 % : le « ok » (+2,6 %) n’est pas probant (règle 24). Chiffre obtenu par calcul (distance routée moins deux fois les km repris), sans reroutage ; cause de ce nouvel écart non établie."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_10.jpg",
@@ -212849,7 +212850,7 @@
        "lon": 7.20687,
        "how": "commune-ign",
        "confidence": "ok",
-       "note": "tronçon suspect depuis Col du Kreuzweg (33.12) : 17,4 km routés, 10 à vol d’oiseau, pour 26,5 au profil ; en voiture (OSRM) 17,4 km — pas le routeur, cause non établie"
+       "note": "tronçon suspect depuis Col du Kreuzweg (33.12) : 17,4 km routés, 10 à vol d’oiseau, pour 26,5 au profil ; en voiture (OSRM) 17,4 km — pas le routeur : Le Champ du Feu, non placé, explique l’essentiel (voir la note d’étape)"
       },
       {
        "label": "Schirmeck",
@@ -213028,7 +213029,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Le Champ du Feu (entre le Col du Kreuzweg, km 53,5, et Rothau, km 80) n’a pas de km imprimé : non placé, la mesure route donc Kreuzweg → Rothau au plus court et sous-estime l’étape."
+     "note": "Le Champ du Feu (entre le Col du Kreuzweg, km 53,5, et Rothau, km 80) n’a pas de km imprimé : non placé, la mesure route donc Kreuzweg → Rothau au plus court : 17,4 km pour 26,5 au profil, soit l’essentiel de l’écart (155,0 km routés pour 164,5). En passant par le sommet du Champ du Feu (Nominatim), BRouter fait 23,5 km (mesure du 29/12/2026) ; les 3 km restants ne sont pas expliqués."
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_7.jpg",
@@ -213635,7 +213636,7 @@
        "lon": 2.43818,
        "how": "nominatim",
        "confidence": "ok",
-       "note": "tronçon suspect (33.12) : 6 km au profil pour 6,7 à vol d’oiseau : centre de commune, profil plus court que la ligne droite, laissé tel quel ; aller-retour (33.14) : le routeur repasse par Mennecy (2,7 km repris) ; le profil (6 km) suppose vraisemblablement la route directe par Lisses"
+       "note": "tronçon suspect (33.12) : 6 km au profil pour 6,7 à vol d’oiseau : centre de commune, profil plus court que la ligne droite, laissé tel quel ; un aller-retour par Mennecy (2,7 km repris), signalé par un contrôle antérieur (33.14), n’apparaît plus au contrôle du 29/12/2026, cause non établie"
       },
       {
        "label": "Croix-de-Villeroy",
@@ -213673,20 +213674,20 @@
        "lon": 2.51591,
        "how": "stage_towns",
        "confidence": "ok",
-       "note": "aller-retour (33.14) : traversée de Yerres : le routeur entre au centre et ressort par la même route (1,3 km)"
+       "note": "un aller-retour dans Yerres (1,3 km), signalé par un contrôle antérieur (33.14), n’apparaît plus au contrôle du 29/12/2026, cause non établie"
       }
      ],
      "length_km": 206.5,
      "route_check": {
-      "routed_km": 205.7,
+      "routed_km": 205.9,
       "profile_km": 200.5,
-      "delta_pct": 2.6,
+      "delta_pct": 2.7,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
       "legs": 30,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      }
     },
@@ -215113,7 +215114,8 @@
       "suspect_legs": 0,
       "backtracks": 1,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Aller-retour de 1,2 km à Ossès (vers Saint-Jean-Pied-de-Port), qui reste : le point est au bourg, à 40 m de l’église (Nominatim ; mairie non localisée le 29/12/2026). Sans lui, l’étape passe vers −1,5 % (règle 24)."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_14.jpg",
@@ -216326,7 +216328,7 @@
        "lon": 5.61681,
        "how": "commune-ign",
        "confidence": "ok",
-       "note": "tronçon suspect (33.12) : village à l’écart de la route du Vercors : le routeur y entre et en ressort (aller-retour signalé), le passage réel est sur la route"
+       "note": "tronçon suspect (33.12) : village à l’écart de la route du Vercors : le routeur y entre et en ressort (aller-retour signalé), le passage réel par la route est une hypothèse, non sourcée ; point laissé au bourg"
       },
       {
        "label": "Sassenage",
@@ -216599,7 +216601,8 @@
       "suspect_legs": 1,
       "backtracks": 1,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Aller-retour de 1,1 km à Engins (vers Sassenage), qui reste : le point est au bourg, à 60 m de l’église (Nominatim), voir la note du point. Sans lui, l’étape passe vers −3,8 % (règle 24)."
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_21.jpg",
@@ -219664,7 +219667,7 @@
       }
      ],
      "length_km": 149.5,
-     "note": "Non repris : « Plancher-…-Mont » (km 16,5), libellé illisible.",
+     "note": "Aller-retour de 1,4 km au Ballon de Servance, qui reste (voir la note du point) : sans lui, l’étape passe vers −4,4 % (règle 24). Non repris : « Plancher-…-Mont » (km 16,5), libellé illisible.",
      "route_check": {
       "routed_km": 142.9,
       "profile_km": 146.5,
@@ -241978,26 +241981,26 @@
        "label": "Futuroscope",
        "km": 259.5,
        "kind": "lieu-dit",
-       "geocodeAs": "Chasseneuil-du-Poitou",
-       "lat": 46.64698,
-       "lon": 0.36108,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 46.66729,
+       "lon": 0.36803,
+       "how": "stage_towns",
+       "confidence": "ok",
+       "note": "parc du Futuroscope, arrivée (point de stage_towns, comme 1999/18 ; l’arrêt « Parc du Futuroscope » et le parc sont à moins de 400 m, Nominatim, 29/12/2026) ; était rattaché à la commune de Chasseneuil-du-Poitou, à 2,3 km ; ligne d’arrivée exacte non sourcée"
       }
      ],
      "route_check": {
-      "routed_km": 226.5,
-      "profile_km": 219,
-      "delta_pct": 3.4,
+      "routed_km": 246,
+      "profile_km": 248.5,
+      "delta_pct": -1,
       "tolerance_pct": 5,
-      "coverage_pct": 84,
+      "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 10,
-      "suspect_legs": 0,
+      "legs": 11,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Montreuil-Bellay et Les Trois-Moutiers sont tous deux imprimés au km 172,5 (km dupliqué sur le profil) : non repris."
+     "note": "Montreuil-Bellay et Les Trois-Moutiers sont tous deux imprimés au km 172,5 (km dupliqué sur le profil) : non repris. Lencloître → Futuroscope : 19,6 km routés pour 29,5 au profil (24,0 en voiture). La côte de Marigny-Brizay (km 239,5) n’est pas en cause : Lencloître → Marigny fait 9,5 km (profil 9,5) et Marigny → Futuroscope 10,1 km pour 20, soit le même total que le trajet direct ; cause non établie. Le −1,0 % du contrôle tient par compensation : sans ce tronçon, le reste est à environ +3,4 % (mesures du 29/12/2026)."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1994/1994_8a.jpg",
@@ -242587,7 +242590,8 @@
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Écart du contrôle tronçon par tronçon : +6,9 % (260,3 km routés pour 243,5) ; le tracé affiché donne +4,3 % (254,1 km), dans la tolérance. Écart du contrôle surtout sur Argelès-Gazost → Hautacam (17,8 km routés, 17,8 aussi en voiture, pour 10,5 au profil), puis Lavardens → Belmont (33,6 pour 28,5 ; 30,3 en voiture ; 28,6 dans le tracé affiché) et Aulery → Valence-d’Agen (29,9 pour 26,5 ; 28,8 en voiture ; 28,7 dans le tracé) ; cause non établie (mesures du 29/12/2026)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1994/1994_12a.jpg",
@@ -260510,7 +260514,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Col de Joux-Plane : aller-retour de 2,9 km du routeur au col (voir la note du col). L'écart affiché (−3,0 %) compte ces 2,9 km deux fois : sans eux, l'étape est à −5,0 %, à la limite de la tolérance (règle 24) — le passage par Samoëns, non imprimé, n'est pas reconstitué."
+     "note": "Col de Joux-Plane : aller-retour de 2,9 km du routeur au col (voir la note du col). L'écart affiché (−3,0 %) compte ces 2,9 km deux fois : sans cet aller-retour, l'étape passe vers −7,0 %, hors tolérance (règle 24) — le passage par Samoëns, non imprimé, n'est pas reconstitué."
     },
     "17": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1997_2006/2000/00_17.jpg",
@@ -298719,7 +298723,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "« Dans la tolérance » non probant (règle 24) : le −2,2 % inclut un aller-retour du routeur de 10,7 km à Larroque. Le point est à la mairie ; le profil imprime le passage en Tarn-et-Garonne entre les km 50,5 et 58 environ, la course arrive donc à Larroque par l'ouest (vallée de l'Aveyron), sans demi-tour : l'aller-retour vient du routeur, et le parcours exact entre Vaour et Larroque reste à sourcer. Lautrec → Saint-Paul-Cap-de-Joux : 20,1 km routés pour 32 au profil (côte de Puylaurens non placée). Départ placé à la mairie de Blaye-les-Mines (règle 25)."
+     "note": "« Dans la tolérance » non probant (règle 24) : le −2,2 % du contrôle inclut un aller-retour du routeur de 10,7 km à Larroque (le tracé affiché donne −5,3 %, hors tolérance). Sans cet aller-retour, l'étape passe vers −15,9 %, hors tolérance. Le point est à la mairie ; le profil imprime le passage en Tarn-et-Garonne entre les km 50,5 et 58 environ, la course arrive donc à Larroque par l'ouest (vallée de l'Aveyron), sans demi-tour : l'aller-retour vient du routeur, et le parcours exact entre Vaour et Larroque reste à sourcer. Lautrec → Saint-Paul-Cap-de-Joux : 20,1 km routés pour 32 au profil (côte de Puylaurens non placée). Départ placé à la mairie de Blaye-les-Mines (règle 25)."
     },
     "12": {
      "source_url": "https://www.ledicodutour.com/images/cols/2011/11_profil_etape_12.gif",
@@ -306690,7 +306694,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Mulhouse → Soultzmatt 25,1 km à vol d'oiseau pour 20 au profil, départ réel hors de la ville, non situé (règle 25). Aller-retour du routeur de 1,3 km au col des Chevrères, point au col (règle 9), laissé avec cette note : le « ok » de la vérification compte cet aller-retour, non probant ; sans lui l'étape serait hors tolérance (règle 24).",
+     "note": "Départ : Mulhouse → Soultzmatt 25,1 km à vol d'oiseau pour 20 au profil, départ réel hors de la ville, non situé (règle 25). Aller-retour du routeur de 1,3 km au col des Chevrères, point au col (règle 9), laissé avec cette note : le « ok » de la vérification compte cet aller-retour, non probant ; sans lui, l'étape passe vers −6,0 %, hors tolérance (règle 24). Chiffre obtenu par calcul (distance routée moins deux fois les km repris), sans reroutage ; cause de ce nouvel écart non établie.",
      "route_check": {
       "routed_km": 135.5,
       "profile_km": 141.5,
@@ -310903,7 +310907,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Le profil impose La Chambre → Épierre → Saint-Rémy-de-Maurienne : la course descend la vallée de l'Arc jusqu'à Épierre puis la remonte, vraisemblablement par l'autre rive (non sourcé). Le routeur reprend 8,1 km en sens inverse : le « ok » (+0,5 %) compte cet aller-retour et n'est pas probant (règle 24)."
+     "note": "Le profil impose La Chambre → Épierre → Saint-Rémy-de-Maurienne : la course descend la vallée de l'Arc jusqu'à Épierre puis la remonte, vraisemblablement par l'autre rive (non sourcé). Le routeur reprend 8,1 km en sens inverse : le « ok » (+0,5 %) compte cet aller-retour et n'est pas probant. Retirer ce double passage donnerait −12,6 % par calcul, mais enlèverait aussi un parcours réel : ni +0,5 % ni −12,6 % ne mesurent l'étape (règle 24)."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/2015/2015_20.jpg",
@@ -357094,7 +357098,7 @@
       "delta_pct": -1.5,
       "tolerance_pct": 5,
       "coverage_pct": 96,
-      "car_legs": 1,
+      "car_legs": 0,
       "legs": 20,
       "suspect_legs": 1,
       "backtracks": 0,
