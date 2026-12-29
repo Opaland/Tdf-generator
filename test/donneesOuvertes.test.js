@@ -136,7 +136,7 @@ test('contenu : une étape et une ville connues, relues par un lecteur CSV', () 
   const etapes = lireCsv(fichier('etapes.csv').contenu);
   const col = (n) => etapes[0].indexOf(n);
   const e = etapes.find((l) => l[col('edition')] === '1903' && l[col('etape')] === '1');
-  assert.strictEqual(e[col('depart')], 'Paris');
+  assert.strictEqual(e[col('depart')], 'Montgeron');
   assert.strictEqual(e[col('arrivee')], 'Lyon');
   assert.strictEqual(e[col('distance_km')], '467');
   assert.strictEqual(e[col('vainqueur')], 'Maurice Garin (FRA)');
