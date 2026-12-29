@@ -68,3 +68,18 @@ test('fiche d\'étape : les notes de vérification arrivent sans renvoi interne'
   assert.ok(details.length, 'aucune note : le test ne vérifie rien');
   for (const d of details) assert.doesNotMatch(d, RENVOI, d);
 });
+
+test('notes affichées : ni « cette session », ni « cette branche », ni fichier entre accents graves (#1160)', () => {
+  const { noteVerificationPublique } = require('../pipeline/notesPubliques');
+  assert.strictEqual(noteVerificationPublique('Balayage de tout `historic_routes.json` (tous les lieux).'),
+    'Balayage de tous les parcours reconstitués (tous les lieux).');
+  const historique = require('../pipeline/data/historic_routes.json');
+  const restes = [];
+  (function parcourir(o) {
+    if (typeof o === 'string') {
+      const p = noteVerificationPublique(o);
+      if (/\b(session|branche)\b|`le parcours reconstitué`/.test(p)) restes.push(p.slice(0, 120));
+    } else if (o && typeof o === 'object') Object.values(o).forEach(parcourir);
+  })(historique);
+  assert.deepStrictEqual(restes, []);
+});
