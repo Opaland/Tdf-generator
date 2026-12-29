@@ -7517,5 +7517,5 @@ constat faux est noté tel quel, sans changement.
   changé.
 - [x] 53.28 (XS) Transcription partielle sans longueur arrêtée à un col ou une
   côte : pas comptée comme arrivée.
-- [ ] 53.29 (XS) `compare.html` et `tour.html` : un identifiant inconnu ne reste
+- [x] 53.29 (XS) `compare.html` et `tour.html` : un identifiant inconnu ne reste
   pas dans l'adresse.

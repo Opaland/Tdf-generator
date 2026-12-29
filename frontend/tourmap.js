@@ -310,6 +310,13 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
 
   const wanted = EF.qs('edition');
   if (wanted && editions.some((e) => String(e.id) === wanted)) sel.value = wanted;
+  // Un identifiant inconnu ne reste pas dans l'adresse : elle dit le tour montré.
+  if (wanted != null && wanted !== sel.value) {
+    const u = new URL(location.href);
+    if (sel.value) u.searchParams.set('edition', sel.value);
+    else u.searchParams.delete('edition');
+    history.replaceState(null, '', u);
+  }
   if (sel.value) loadEdition(sel.value);
 });
 
