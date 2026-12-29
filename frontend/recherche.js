@@ -49,8 +49,9 @@ const EFRecherche = {
       out.push({ groupe: 'villes', n: N(nom), autres: (noms || []).map(N), label: dep ? `${nom} (${dep})` : nom, detail: accueils > 0 ? pl(accueils, 'accueil', 'accueils') : 'au Tour Femmes seulement', href: `/villes.html?id=${encodeURIComponent(id)}`, poids: accueils });
     }
     for (const [id, nom, type, passages, noms, etapes, arrivees] of index.cols || []) {
-      const dont = arrivees ? ` dont ${pl(arrivees, "arrivée d'étape", "arrivées d'étape")}` : '';
-      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${pl(passages, 'passage', 'passages')}${dont}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages, etapes: etapes ? String(etapes).split(' ') : [] });
+      const fin = arrivees ? pl(arrivees, "arrivée d'étape", "arrivées d'étape") : '';
+      const compte = arrivees === passages ? fin : `${pl(passages, 'passage', 'passages')}${fin ? ` dont ${fin}` : ''}`;
+      out.push({ groupe: 'cols', n: N(nom), autres: (noms || []).map(N), label: nom, detail: `${type || 'col'}, ${compte}`, href: `/col.html?id=${encodeURIComponent(id)}`, poids: passages, etapes: etapes ? String(etapes).split(' ') : [] });
     }
     for (const [id, nom, victoires, tours, noms] of index.coureurs || []) {
       const detail = [victoires ? pl(victoires, "victoire d'étape", "victoires d'étape") : "au palmarès, sans victoire d'étape", tours ? pl(tours, 'Tour gagné', 'Tours gagnés') : ''].filter(Boolean).join(', ');

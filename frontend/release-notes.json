@@ -1,5 +1,26 @@
 [
   {
+    "version": "2.3.4",
+    "date": "2026-12-29",
+    "title": "Arrivées au sommet et départements complets",
+    "resume": [
+      "Les arrivées au sommet sont comptées comme telles : 14 au Puy de Dôme, et non 2.",
+      "Brest, l'Alpe d'Huez et 112 autres villes ont enfin leur département.",
+      "Une génération qui échoue dit pourquoi et propose de réessayer."
+    ],
+    "moteur": {
+      "bugs": [
+        "Service injoignable : le message nomme le service et la cause au lieu de « fetch failed »."
+      ]
+    },
+    "application": {
+      "bugs": [
+        "Écarts en pourcentage : le signe est toujours écrit, avec un vrai signe moins.",
+        "« Chez moi » et « Mes traces » : titres et colonnes lisibles par les lecteurs d'écran."
+      ]
+    }
+  },
+  {
     "version": "2.3.3",
     "date": "2026-12-29",
     "title": "Sauvegardes protégées et guides vérifiés",

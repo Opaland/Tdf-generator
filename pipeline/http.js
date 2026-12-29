@@ -106,6 +106,15 @@ async function fetchWithTimeout(url, opts, timeoutMs, read) {
   }
 }
 
+/** Échec sans réponse, dit en français : le « fetch failed » de Node ne nomme
+ * ni le service ni la cause, et finissait tel quel sur la fiche (#1097). */
+function erreurReseau(err, host, timeoutMs) {
+  if (err.name === 'AbortError') return new Error(`Délai dépassé (${timeoutMs} ms) sur ${host}`);
+  if (!(err instanceof TypeError) || err.message !== 'fetch failed') return err;
+  const code = err.cause && err.cause.code;
+  return new Error(`Connexion impossible à ${host}${code ? ` (${code})` : ''}`, { cause: err });
+}
+
 /** Lecture sous délai pour httpJson/httpText : corps lu seulement si 2xx. */
 const readIfOk = (kind) => async (res) => {
   if (res.ok) return { res, body: await res[kind]() };
@@ -200,7 +209,7 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
         }
       } catch (err) {
         if (err.nonRetryable) throw err;
-        lastErr = err.name === 'AbortError' ? new Error(`Délai dépassé (${timeoutMs} ms) sur ${host}`) : err;
+        lastErr = erreurReseau(err, host, timeoutMs);
       }
       if (attempt < retries) await sleep(retryDelayMs(lastRes, attempt));
     }
@@ -261,7 +270,7 @@ async function httpText(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
         }
       } catch (err) {
         if (err.nonRetryable) throw err;
-        lastErr = err.name === 'AbortError' ? new Error(`Délai dépassé (${timeoutMs} ms) sur ${host}`) : err;
+        lastErr = erreurReseau(err, host, timeoutMs);
       }
       if (attempt < retries) await sleep(retryDelayMs(lastRes, attempt));
     }

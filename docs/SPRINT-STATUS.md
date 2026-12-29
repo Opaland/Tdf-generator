@@ -7423,3 +7423,23 @@ des dates futures ; textes.
 - [x] 52.3 (XS, #1084) Audit de curation : tous les « sans lui … vers X % » d'une
   note sont lus, le plus grand compte ; tiret demi-cadratin, « environ » et point entre parenthèses
   reconnus. CA : même bilan qu'avant sur les données réelles.
+
+### Passage 2 — audit du site et de l'application au navigateur
+
+32 pages du site construit et 18 écrans de l'application locale, ordinateur et
+téléphone, avec contrôle d'accessibilité.
+
+- [x] 52.4 (M, #1094) Une étape finie à un col est une arrivée. CA : Puy de Dôme,
+  14 arrivées sur 14 ; fiche, listes, recherche, pages à lire et réponses de
+  l'outil disent la même chose ; faits des récits inchangés.
+- [x] 52.5 (S, #1095) Département des villes-étapes tiré des contours du dépôt
+  quand la donnée manque. CA : 114 villes complétées, aucune contradiction avec
+  les départements déjà connus, aucune ville étrangère complétée.
+- [x] 52.6 (S, #1096) Écarts en % toujours signés, avec le signe moins ; ordre des
+  titres de « Chez moi » et en-tête vide de « Mes traces ». CA : axe sans
+  violation sur ces deux pages.
+- [x] 52.7 (S, #1097) Échec de génération : service et cause nommés, « Réessayer »
+  et « Modifier l'étape » ; une trace importée se réimporte. CA : testé, vu au
+  navigateur.
+- [ ] Les notes de transcription montrent aux visiteurs des renvois internes
+  (« règle 25 ») sur 71 pages d'édition — en attente de décision (éditorial).

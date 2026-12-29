@@ -49,7 +49,8 @@ test('passages : année, étape, km, km imprimé, altitude et catégorie imprim�
   const t = ep.colsIndex(ED).cols[0];
   assert.deepStrictEqual(t.passages, [
     { year: 1962, stage: '10', km: 80, km_printed: true, altitude_m: 2115, category: '1' },
-    { year: 1963, stage: '2', km: 5, km_printed: true, altitude_m: null, category: null },
+    // Dernier point de l'étape : c'en est aussi l'arrivée (#1094).
+    { year: 1963, stage: '2', km: 5, km_printed: true, altitude_m: null, category: null, arrivee: true },
     { year: 1963, stage: '10', km: 120, km_printed: false, altitude_m: 2114, category: '1' },
   ]);
   assert.deepStrictEqual([t.lat, t.lon], [42.9086, 0.1453]);

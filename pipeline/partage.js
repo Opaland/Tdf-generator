@@ -32,11 +32,11 @@ function descriptionEdition(e) {
 function descriptionCol(c) {
   const arrivees = Array.isArray(c.arrivees) ? c.arrivees : [];
   const annees = [...new Set([...c.passages, ...arrivees].map((p) => p.year))].sort((a, b) => a - b);
-  const n = c.passages.length;
-  const a = arrivees.length;
+  const a = arrivees.length + c.passages.filter((p) => p.arrivee).length;
+  const n = c.passages.length + arrivees.length - a;
   const quand = annees.length > 1 ? `de ${annees[0]} à ${annees[annees.length - 1]}` : `en ${annees[0]}`;
   // Arrivées d'étape dites à part des passages (issue #919).
-  return `${c.name} : ${nb(n)} passage${n > 1 ? 's' : ''}${a ? ` et ${nb(a)} arrivée${a > 1 ? 's' : ''} d’étape` : ''} du Tour de France ${quand}, dans les éditions transcrites village par village depuis les profils publiés.`;
+  return `${c.name} : ${[n || !a ? `${nb(n)} passage${n > 1 ? 's' : ''}` : '', a ? `${nb(a)} arrivée${a > 1 ? 's' : ''} d’étape` : ''].filter(Boolean).join(' et ')} du Tour de France ${quand}, dans les éditions transcrites village par village depuis les profils publiés.`;
 }
 
 /** Page de partage : balises OpenGraph, lien visible et redirection vers la

@@ -14,13 +14,13 @@ const EFChiffres = {
       // Règle 12 : une distance Wikidata que la somme des étapes contredit
       // est signalée sur la barre même, pas seulement dans le tableau.
       doute: (x) => (x.ecart_pct !== null && x.ecart_pct !== undefined
-        ? ` (somme des étapes : ${x.distance_etapes} km, écart ${EF.dec(x.ecart_pct)} %)` : ''),
+        ? ` (somme des étapes : ${x.distance_etapes} km, écart ${EF.signe(x.ecart_pct)} %)` : ''),
       note: (d) => {
         const ecarts = (d.annees || []).filter((x) => x.tour && x.ecart_pct !== null && x.ecart_pct !== undefined);
         if (!ecarts.length) return `La somme des étapes ne s'éloigne nulle part de plus de ${d.seuil_ecart_pct} % de la distance Wikidata.`;
         return `Barres claires cerclées de couleur : la somme des étapes s'éloigne de plus de ${d.seuil_ecart_pct} % de la distance Wikidata, `
           + 'et aucune des deux valeurs n’est tenue pour sûre'
-          + ` — ${ecarts.map((x) => `${x.annee} (${EF.dec(x.ecart_pct)} %)`).join(', ')}.`;
+          + ` — ${ecarts.map((x) => `${x.annee} (${EF.signe(x.ecart_pct)} %)`).join(', ')}.`;
       } },
     { id: 'etapes', titre: "Nombre d'étapes", source: ['etapes'],
       traces: [{ k: 'etapes', nom: 'Étapes' }], colonnes: [['etapes', 'Étapes (prologue compris, demi-étapes comptées une fois)']] },
@@ -100,9 +100,9 @@ const EFChiffres = {
 
   tableHtml(annees, serie) {
     const lignes = annees.filter((x) => x.tour && (serie.filtre ? serie.filtre(x) : serie.colonnes.some(([k]) => x[k] !== null && x[k] !== undefined)));
-    const cell = (v) => (v === null || v === undefined ? '—' : EF.esc(EFChiffres.nombre(v)));
+    const cell = (v, k) => (v === null || v === undefined ? '—' : EF.esc(k === 'ecart_pct' ? EF.signe(v) : EFChiffres.nombre(v)));
     const tete = `<tr><th scope="col">Année</th>${serie.colonnes.map(([, t]) => `<th scope="col" class="num">${EF.esc(t)}</th>`).join('')}</tr>`;
-    const corps = lignes.map((x) => `<tr><th scope="row">${x.annee}</th>${serie.colonnes.map(([k]) => `<td class="num">${cell(x[k])}</td>`).join('')}</tr>`).join('');
+    const corps = lignes.map((x) => `<tr><th scope="row">${x.annee}</th>${serie.colonnes.map(([k]) => `<td class="num">${cell(x[k], k)}</td>`).join('')}</tr>`).join('');
     return `<table class="stats aligne"><caption>${EF.esc(serie.titre)} : ${lignes.length} lignes</caption><thead>${tete}</thead><tbody>${corps}</tbody></table>`;
   },
 

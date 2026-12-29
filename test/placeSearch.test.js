@@ -13,7 +13,8 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 const { searchNear, curatedStages, buildItinerary, pointSegmentM, distanceToLineM } = require('../pipeline/placeSearch');
 
-global.EF = { esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
+const { signe, dec, formatDelta } = require('../frontend/common.js');
+global.EF = { signe, dec, formatDelta, esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
 const { nearResultsHtml } = require('../frontend/archives.js');
 
 const M = 111195; // m par degré de latitude
@@ -203,7 +204,7 @@ test('nearResultsHtml : échappement, couverture toujours affichée, « aucun r�
   const ok = nearResultsHtml({ ...data, results: [{ ...data.results[0], basis: 'itinerary-point', routeCheck: { deltaPct: 3.2, tolerancePct: 5, carLegs: 1, legs: 10 } }] });
   assert.match(ok, /itinéraire contrôlé : route à \+3,2 % du kilométrage officiel \(tolérance ±5 %\)/);
   const hors = nearResultsHtml({ ...data, results: [{ ...data.results[0], basis: 'itinerary-segment', routeCheck: { deltaPct: -9.5, tolerancePct: 5, carLegs: 6, legs: 10 } }] });
-  assert.match(hors, /hors tolérance ±5 % : route à -9,5 % du kilométrage officiel, mesure routée surtout en voiture/);
+  assert.match(hors, /hors tolérance ±5 % : route à −9,5 % du kilométrage officiel, mesure routée surtout en voiture/);
   assert.match(nearResultsHtml({ ...data, results: [{ ...data.results[0], basis: 'itinerary-point', routeCheck: null }] }), /itinéraire non contrôlé/);
   const part = nearResultsHtml({ ...data, results: [{ ...data.results[0], basis: 'itinerary-point', routeCheck: { deltaPct: -1, tolerancePct: 5, coveragePct: 63 } }] });
   assert.match(part, /tolérance ±5 %, sur 63 % de l'étape seulement/);

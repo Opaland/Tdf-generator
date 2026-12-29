@@ -70,7 +70,7 @@ test('A9 : un prologue ne devient jamais une « étape 0 »', () => {
 
 test('A10 : un tracé transcrit très écarté du profil imprimé est dit peu fiable', () => {
   const { noteTraceHtml } = require('../frontend/stage.js');
-  assert.match(noteTraceHtml(100, 160, { delta_pct: -37.5 }), /Tracé peu fiable<\/b> : il s'écarte de -37,5 %/);
+  assert.match(noteTraceHtml(100, 160, { delta_pct: -37.5 }), /Tracé peu fiable<\/b> : il s'écarte de −37,5 %/);
   assert.doesNotMatch(noteTraceHtml(164.2, 165, { delta_pct: -0.5 }), /peu fiable/);
   // 1996/1 : 118,5 km tracés sur 209 officiels, le circuit final manque ; sur
   // la partie tracée, -17,1 % : pas de verdict. Couverture trop faible : non plus.

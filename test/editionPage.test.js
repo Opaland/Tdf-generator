@@ -26,7 +26,7 @@ test('écart affiché dans et hors tolérance, « non contrôlée » sans contr�
   const hors = { routed_km: 44.1, profile_km: 41.5, delta_pct: 6.3, tolerance_pct: 5, coverage_pct: 92, within: false };
   assert.strictEqual(E.checkText(hors), '44,1 km routés pour 41,5 km au profil sur 92 % de l\'étape : +6,3 % (hors la tolérance de ±5 %)');
   assert.strictEqual(E.deltaText(hors), '+6,3 % (hors tolérance)');
-  assert.strictEqual(E.deltaText({ ...hors, delta_pct: -0.7, within: true }), '-0,7 %');
+  assert.strictEqual(E.deltaText({ ...hors, delta_pct: -0.7, within: true }), '−0,7 %');
   assert.strictEqual(E.checkText(null), 'non contrôlée');
   assert.strictEqual(E.deltaText(null), 'non contrôlée');
 });

@@ -196,11 +196,9 @@ const EFEdition = {
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
   checkText(c) {
     if (!c) return 'non contrôlée';
-    const d = EF.dec(c.delta_pct);
-    const sign = c.delta_pct > 0 ? '+' : '';
     const part = `${c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : ''}${c.depart_exclu ? ', départ non compté' : ''}`;
     return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
-      `${sign}${d} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
+      `${EF.signe(c.delta_pct)} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
   },
 
   /** Étapes que la carte de l'édition ne montre pas ; '' s'il n'en manque pas. */
@@ -221,7 +219,7 @@ const EFEdition = {
 
   deltaText(c) {
     if (!c) return 'non contrôlée';
-    return `${c.delta_pct > 0 ? '+' : ''}${EF.dec(c.delta_pct)} %${c.within ? '' : ' (hors tolérance)'}`;
+    return `${EF.signe(c.delta_pct)} %${c.within ? '' : ' (hors tolérance)'}`;
   },
 
   /** Lignes droites entre voisins placés : un point non placé coupe la

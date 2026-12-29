@@ -135,7 +135,7 @@ function renderStageList() {
         <td>${EF.esc(EF.day(r.date))}</td>
         <td><span style="color:${EF.typeTextColor(r.type)}">${EF.esc(r.type || '—')}</span></td>
         <td>${fmt(r.off)}</td><td>${fmt(r.gen, 1)}</td>
-        <td>${r.delta == null ? '—' : (r.delta >= 0 ? '+' : '') + EF.dec(r.delta.toFixed(1))}</td>
+        <td>${r.delta == null ? '—' : EF.formatDelta(r.delta).replace(' %', '')}</td>
         <td>${fmt(r.dplus)}</td><td>${r.nclimbs || '—'}</td>
         <td>${r.maxcat ? `<span class="pill" style="background:${EFProfile.CAT_COLORS[r.maxcat]};color:${EFProfile.CAT_TEXT[r.maxcat]}">${r.maxcat}</span>` : '—'}</td>
         <td>${fmt(r.maxgrad, 1)}</td><td>${fmt(r.summit)}</td>

@@ -182,9 +182,9 @@ function fichiers() {
   if (v) {
     const tv = villes(v);
     const meta = {
-      licence: WIKIPEDIA, source: `${SOURCE_ETAPES} ; étapes regroupées par ville par ÉtapeForge`, date: towns.generatedAt, liens: LIENS_WIKIPEDIA,
+      licence: WIKIPEDIA, source: `${SOURCE_ETAPES} ; étapes regroupées par ville par ÉtapeForge ; département absent du relevé : contours IGN ADMIN EXPRESS (Licence Ouverte 2.0)`, date: towns.generatedAt, liens: LIENS_WIKIPEDIA,
       note: `departs, arrivees et accueils : Tour de France masculin (accueils : nombre d’éditions) ; accueils_femmes : Tour Femmes ; premiere et derniere : les deux courses. Les ${v.exclus ? v.exclus.length : 0} lieux à la position douteuse ne sont pas comptés. homonyme_ambigu = 1 : plusieurs communes de ce nom, la plus peuplée retenue.`,
-      origines: ['stage_towns.json', 'villes_wikipedia.json'],
+      origines: ['stage_towns.json', 'villes_wikipedia.json', 'departements_contours.json'],
     };
     pousser('villes-etapes.csv', tv, { titre: 'Villes-étapes : départs, arrivées et accueils par ville', ...meta });
     const geo = {

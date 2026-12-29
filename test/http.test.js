@@ -162,3 +162,18 @@ test('RETRY_AFTER_CAP_MS × 3 tentatives reste sous le budget client des routes 
   const worstCase = retryDelayMs(fakeRes('99999'), 0) * 3;
   assert.ok(worstCase < 60000, `3 pauses au plafond (${worstCase} ms) doivent rester sous les 60000 ms que le client attend avant d'abandonner`);
 });
+
+test('service injoignable : le message nomme l\'hôte et la cause, jamais « fetch failed » (#1097)', async () => {
+  const ferme = http.createServer();
+  await new Promise((r) => ferme.listen(0, '127.0.0.1', r));
+  const { port } = ferme.address();
+  await new Promise((r) => ferme.close(r));
+  const { httpText } = require('../pipeline/http');
+  for (const lire of [httpJson, httpText]) {
+    await assert.rejects(lire(`http://127.0.0.1:${port}/x`, { retries: 0 }), (err) => {
+      assert.strictEqual(err.message, `Connexion impossible à 127.0.0.1:${port} (ECONNREFUSED)`);
+      assert.strictEqual(err.cause.message, 'fetch failed');
+      return true;
+    });
+  }
+});

@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { distKm, foldName, readEditions } = require('./editionPages');
 const { nomLieu } = require('./affichage');
+const { departementDe } = require('./departementDe');
 
 const TOWNS = path.join(__dirname, 'data', 'stage_towns.json');
 const WIKI = path.join(__dirname, 'data', 'villes_wikipedia.json');
@@ -199,7 +200,10 @@ function construire({ editions, wiki, transcrites = new Set() }) {
     // Tour Femmes a aussi une première et une dernière année).
     const annees = v.etapes.map((x) => x.annee);
     return {
-      id, nom, noms: [...v.noms.keys()].sort(), dep: v.dep, lat: v.lat, lon: v.lon, ambigu: v.ambigu,
+      id, nom, noms: [...v.noms.keys()].sort(),
+      // Sans département au relevé (Brest, L'Alpe d'Huez) : celui du point.
+      // L'identifiant, lui, ne change pas : il est dans des liens publiés.
+      dep: v.dep || departementDe(v.lat, v.lon, nom), lat: v.lat, lon: v.lon, ambigu: v.ambigu,
       departs: tdf.filter((x) => x.role === 'départ').length,
       arrivees: tdf.filter((x) => x.role === 'arrivée').length,
       accueils: tdf.filter((x) => x.accueil).length,
