@@ -211858,12 +211858,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 181,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
        "confidence": "ok",
-       "note": "côte rattachée au centre de sa commune, sommet non localisé : non routée (33.12)"
+       "note": "aucune altitude imprimée relevée ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -211907,13 +211906,13 @@
      ],
      "circuit_km": 213.5,
      "route_check": {
-      "routed_km": 213.6,
+      "routed_km": 214,
       "profile_km": 204,
-      "delta_pct": 4.7,
+      "delta_pct": 4.9,
       "tolerance_pct": 5,
       "coverage_pct": 80,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -217740,12 +217739,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 118,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
        "confidence": "ok",
-       "note": "rattaché au centre de Saint-Rémy-lès-Chevreuse (MNT 82 m au point stocké) : lieu exact non sourcé — non routé (33.12)"
+       "note": "aucune altitude imprimée relevée ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -217809,13 +217807,13 @@
      ],
      "circuit_km": 150.5,
      "route_check": {
-      "routed_km": 146.6,
+      "routed_km": 147.7,
       "profile_km": 145.5,
-      "delta_pct": 0.7,
+      "delta_pct": 1.5,
       "tolerance_pct": 5,
       "coverage_pct": 76,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -221964,12 +221962,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 102.5,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
        "confidence": "ok",
-       "note": "rattachée au centre de la commune (MNT 78 m pour 130 imprimés) : placée, elle allonge l’étape sans sommet identifié — laissée rattachée, non routée (33.12 ; altitudes remesurées au point stocké en relecture adverse)"
+       "note": "130 m imprimés ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -222047,13 +222044,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 130.7,
+      "routed_km": 131.2,
       "profile_km": 122.5,
-      "delta_pct": 6.7,
+      "delta_pct": 7.1,
       "tolerance_pct": 5,
       "coverage_pct": 71,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -228896,7 +228893,7 @@
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1990/90_21.jpg",
-     "note": "Issy-les-Moulineaux nommée sur le profil sous le même km (123) que l'entrée dans Paris : non reprise. Hors tolérance après tri (33.12) : Écharcon → Mennecy n’est routé que sur 2,9 km pour 8 (limite du routeur vélo, 7,7 km en voiture), et La Ferté-Alais → Étréchy fait 17,5 km routés pour 14,5 — cause non établie pour le reste de l’écart.",
+     "note": "Issy-les-Moulineaux nommée sur le profil sous le même km (123) que l'entrée dans Paris : non reprise. −4,2 % à vélo sur la part mesurée le 29/12/2026, côte de Saint-Rémy placée (−7,6 % avant, #1144). Écharcon → Mennecy n’est routé que sur 2,9 km pour 8 (limite du routeur vélo, 7,7 km en voiture), et La Ferté-Alais → Étréchy fait 17,5 km routés pour 14,5 — ces deux écarts vont en sens inverse, cause non établie.",
      "towns": [
       {
        "label": "Brétigny-sur-Orge",
@@ -229014,8 +229011,11 @@
        "label": "Côte de Saint-Rémy",
        "km": 99.5,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "vraisemblablement nommée d’après une commune voisine, mais Nominatim n’en connaît que le centre, pas le sommet ; rattachement non sourcé (règle 8) : non placée (33.12) — Saint-Rémy-lès-Chevreuse"
+       "confidence": "ok",
+       "note": "aucune altitude imprimée relevée ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144)",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign"
       },
       {
        "label": "Côte de Châteaufort",
@@ -229077,13 +229077,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 100.2,
+      "routed_km": 104,
       "profile_km": 108.5,
-      "delta_pct": -7.6,
+      "delta_pct": -4.2,
       "tolerance_pct": 5,
       "coverage_pct": 59,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 11,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -233434,11 +233434,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 94.5,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
+       "confidence": "ok",
+       "note": "sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -233505,13 +233505,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 112.5,
+      "routed_km": 118.8,
       "profile_km": 118,
-      "delta_pct": -4.7,
+      "delta_pct": 0.7,
       "tolerance_pct": 5,
       "coverage_pct": 66,
       "car_legs": 0,
-      "legs": 12,
+      "legs": 13,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -237673,11 +237673,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 45,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
+       "confidence": "ok",
+       "note": "sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -237731,13 +237731,13 @@
      ],
      "circuit_km": 78.5,
      "route_check": {
-      "routed_km": 69.4,
+      "routed_km": 70.3,
       "profile_km": 70.5,
-      "delta_pct": -1.6,
+      "delta_pct": -0.3,
       "tolerance_pct": 5,
       "coverage_pct": 50,
       "car_legs": 0,
-      "legs": 5,
+      "legs": 6,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -241130,11 +241130,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 113,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
+       "confidence": "ok",
+       "note": "sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -241186,13 +241186,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 129.9,
+      "routed_km": 136.2,
       "profile_km": 136.5,
-      "delta_pct": -4.8,
+      "delta_pct": -0.3,
       "tolerance_pct": 5,
       "coverage_pct": 69,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -244435,11 +244435,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 91.5,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
+       "confidence": "ok",
+       "note": "sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -244458,8 +244458,7 @@
        "lat": 48.76464,
        "lon": 2.16845,
        "how": "commune-ign",
-       "confidence": "ok",
-       "note": "tronçon suspect (33.12) : 21 km au profil depuis Gometz-la-Ville par les côtes de Saint-Rémy et de Châteaufort, rattachées à leur commune donc non routées"
+       "confidence": "ok"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -244492,19 +244491,19 @@
       }
      ],
      "route_check": {
-      "routed_km": 99.3,
+      "routed_km": 107.6,
       "profile_km": 108.5,
-      "delta_pct": -8.5,
+      "delta_pct": -0.9,
       "tolerance_pct": 5,
       "coverage_pct": 62,
       "car_legs": 0,
-      "legs": 9,
-      "suspect_legs": 1,
+      "legs": 10,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
      "circuit_km": 124.5,
-     "note": "Hors tolérance (−8,5 %) sur la part mesurée : côtes de la vallée de Chevreuse rattachées à leur commune, non routées."
+     "note": "Côtes de la vallée de Chevreuse : Saint-Rémy placée le 29/12/2026 (#1144), l’étape passe de −8,5 % à −0,9 % sur la part mesurée ; la côte de Châteaufort reste rattachée à sa commune, non routée."
     }
    }
   },
@@ -247849,11 +247848,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 68,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
+       "confidence": "ok",
+       "note": "sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -247905,19 +247904,19 @@
       }
      ],
      "route_check": {
-      "routed_km": 74.6,
+      "routed_km": 76.9,
       "profile_km": 93,
-      "delta_pct": -19.8,
+      "delta_pct": -17.3,
       "tolerance_pct": 5,
       "coverage_pct": 60,
       "car_legs": 0,
-      "legs": 5,
+      "legs": 6,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
      "circuit_km": 101.5,
-     "note": "Hors tolérance (−19,8 %) sur la part mesurée : côtes de la vallée de Chevreuse rattachées à leur commune, non routées (Arpajon → Angervilliers et Angervilliers → Jouy-en-Josas)."
+     "note": "Hors tolérance (−17,3 % à vélo le 29/12/2026, côte de Saint-Rémy placée ; −19,8 % avant, #1144) sur la part mesurée : Arpajon → côte de Montflix 15,3 km routés pour 19, Montflix → Angervilliers 12,6 pour 17, Angervilliers → Saint-Rémy 16,9 pour 23,5, Issy-les-Moulineaux → Champs-Élysées 6,8 pour 11 ; détours non imprimés sur le profil, cause non établie."
     }
    }
   },
@@ -251081,11 +251080,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 55,
        "kind": "côte",
-       "geocodeAs": "Saint-Rémy-lès-Chevreuse",
-       "lat": 48.7075,
-       "lon": 2.08072,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign",
+       "confidence": "ok",
+       "note": "sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144) : rattachée au centre de la commune, elle n’était pas routée"
       },
       {
        "label": "Côte de Châteaufort",
@@ -259346,8 +259345,11 @@
        "label": "Côte de Saint-Rémy",
        "km": 36.5,
        "kind": "côte",
-       "note": "175 m imprimés ; 4e catégorie ; non placée : le centre de Saint-Rémy-lès-Chevreuse est à 73 m au MNT pour 175 imprimés (règle 14), sommet de la côte non identifié",
-       "confidence": "non-place"
+       "note": "175 m imprimés ; 4e catégorie ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144)",
+       "confidence": "ok",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign"
       },
       {
        "label": "Côte de Châteaufort",
@@ -288652,8 +288654,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 51,
        "kind": "côte",
-       "note": "128 m imprimés ; 4e catégorie ; non placée : le bourg de Saint-Rémy-lès-Chevreuse est à 73 m au MNT, sommet non localisé",
-       "confidence": "non-place"
+       "note": "128 m imprimés ; 4e catégorie ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144)",
+       "confidence": "ok",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign"
       },
       {
        "label": "Côte de Châteaufort",
@@ -291607,8 +291612,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 48,
        "kind": "côte",
-       "note": "182 m imprimés ; 4e catégorie ; non placée : le bourg de Saint-Rémy-lès-Chevreuse est à 73 m au MNT, sommet non localisé",
-       "confidence": "non-place"
+       "note": "182 m imprimés ; 4e catégorie ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144)",
+       "confidence": "ok",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign"
       },
       {
        "label": "Côte de Châteaufort",
@@ -291689,15 +291697,15 @@
       }
      ],
      "circuit_km": 90.5,
-     "note": "Circuit des Champs-Élysées : 1er passage sur la ligne au km 90,5, passages imprimés jusqu'au 8e (km 136,5), arrivée au km 143 ; seul le 1er passage est repris (circuit_km). Hors tolérance (−5,4 %), cause notée : Verrières-le-Buisson → Châtenay-Malabry fait 2,9 km pour 6,5 au profil et Meudon → Champs-Élysées 9,1 pour 13,5 ; le profil passe vraisemblablement par d'autres rues (Verrières imprimé « (près) ») ; +3,3 % en voiture. Départ : Étampes → La Forêt-le-Roi 10,1 km à vol d'oiseau pour 7,5 au profil, départ réel hors de la ville, non situé (règle 25).",
+     "note": "Circuit des Champs-Élysées : 1er passage sur la ligne au km 90,5, passages imprimés jusqu'au 8e (km 136,5), arrivée au km 143 ; seul le 1er passage est repris (circuit_km). Hors tolérance (−5,7 % à vélo le 29/12/2026, côte de Saint-Rémy placée ; −5,4 % avant, #1144), cause notée : Verrières-le-Buisson → Châtenay-Malabry fait 2,9 km pour 6,5 au profil et Meudon → Champs-Élysées 9,1 pour 13,5 ; le profil passe vraisemblablement par d'autres rues (Verrières imprimé « (près) ») ; +3,3 % en voiture avant ce placement. Départ : Étampes → La Forêt-le-Roi 10,1 km à vol d'oiseau pour 7,5 au profil, départ réel hors de la ville, non situé (règle 25).",
      "route_check": {
-      "routed_km": 78.5,
+      "routed_km": 78.2,
       "profile_km": 83,
-      "delta_pct": -5.4,
+      "delta_pct": -5.7,
       "tolerance_pct": 5,
       "coverage_pct": 58,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 11,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -303109,8 +303117,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 36.5,
        "kind": "côte",
-       "note": "153 m imprimés ; non placée : la ville est à 73 m au MNT, au pied de la côte",
-       "confidence": "non-place"
+       "note": "153 m imprimés ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144)",
+       "confidence": "ok",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign"
       },
       {
        "label": "Côte de Châteaufort",
@@ -305649,8 +305660,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 29.5,
        "kind": "côte",
-       "note": "154 m imprimés ; non placée : la ville est à 73 m au MNT, au pied de la côte",
-       "confidence": "non-place"
+       "note": "154 m imprimés ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144)",
+       "confidence": "ok",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign"
       },
       {
        "label": "Côte de Châteaufort",
@@ -326619,8 +326633,11 @@
        "label": "Côte de Saint-Rémy-lès-Chevreuse",
        "km": 34,
        "kind": "côte",
-       "note": "153 m imprimés ; 1,3 km à 6,1 % ; non placé : recherche bornée Nominatim du 04/12/2026 entre Saint-Rémy-lès-Chevreuse (32) et Côte de Châteaufort (38) : seuls des objets d’une autre nature tiennent entre les voisins (« Allée du Côteau », highway/bus_stop ; « Saint-Rémy-lès-Chevreuse », boundary/administrative), ni bourg ni col du nom imprimé (issue #764)",
-       "confidence": "non-place"
+       "note": "153 m imprimés ; 1,3 km à 6,1 % ; sommet placé au quartier des Hauts de Saint-Rémy (IGN), MNT 159 m, point de 1973/19 (règle 6, #1144)",
+       "confidence": "ok",
+       "lat": 48.71948,
+       "lon": 2.08413,
+       "how": "ign"
       },
       {
        "label": "Côte de Châteaufort",
