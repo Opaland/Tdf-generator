@@ -74,7 +74,7 @@ test('edition.html : « Récit de l’étape » rempli en texte seul, avec avert
   E.remplirRecit(doc, { text: 'Premier <img src=x onerror=1>.\n\nSecond.', model: 'm' });
   assert.strictEqual(els['edition-recit'].style.display, '');
   assert.deepStrictEqual(els['edition-recit-texte'].children.map((c) => c.textContent), ['Premier <img src=x onerror=1>.', 'Second.']);
-  assert.match(els['edition-recit-meta'].textContent, /Rédigé par Claude \(m\)/);
+  assert.strictEqual(els['edition-recit-meta'].textContent, 'Rédigé avec de l\'IA');
   E.remplirRecit(doc, null);
   assert.strictEqual(els['edition-recit'].style.display, 'none');
 });

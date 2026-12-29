@@ -267,8 +267,7 @@ const EFPassages = {
     });
     const meta = doc.createElement('p');
     meta.className = 'meta-line';
-    meta.textContent = `Rédigé par Claude (${n.model}) à partir des seuls passages transcrits (éditions, étapes, rôle de la commune, km imprimés). ` +
-      'Contrôle automatique : chaque nombre doit être un fait de même nature et chaque nom propre doit figurer dans les faits ; un nombre peut toutefois être rattaché au mauvais passage.';
+    meta.textContent = 'Rédigé avec de l\'IA';
     box.replaceChildren(h, ...paras, meta);
     return box;
   },

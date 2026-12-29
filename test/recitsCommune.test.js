@@ -152,7 +152,7 @@ test('affichage : texte seul, avertissement ; lieu retrouvé par nom et position
   const doc = { createElement: el };
   const n = EFP.recitNode(doc, 'Pau', { text: '<img src=x onerror=1>\n\nb', model: 'm' });
   assert.deepStrictEqual(n.children.map((c) => c.textContent).slice(0, 3), ['Le Tour à Pau', '<img src=x onerror=1>', 'b']);
-  assert.match(n.children[3].textContent, /Rédigé par Claude \(m\)/);
+  assert.strictEqual(n.children[3].textContent, 'Rédigé avec de l\'IA');
   assert.strictEqual(EFP.recitNode(doc, 'Pau', null), null);
   const place = textes.communes(IDX).byId.get('pau');
   const ids = EFP.recitIds({ pau: [place[0], place[1], place[2]], x: 'invalide' });

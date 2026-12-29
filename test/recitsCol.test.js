@@ -163,7 +163,7 @@ test('affichage : texte seul, avertissement, masqué sans texte', () => {
   const doc = { getElementById: el, createElement: () => ({ textContent: '' }) };
   EFCol.remplirHistoire(doc, { text: '<img src=x onerror=1>\n\nb', model: 'm' });
   assert.deepStrictEqual(el('col-histoire-texte').children.map((c) => c.textContent), ['<img src=x onerror=1>', 'b']);
-  assert.match(el('col-histoire-meta').textContent, /Rédigé par Claude \(m\)/);
+  assert.strictEqual(el('col-histoire-meta').textContent, 'Rédigé avec de l\'IA');
   assert.strictEqual(el('col-histoire').hidden, false);
   EFCol.remplirHistoire(doc, null);
   assert.strictEqual(el('col-histoire').hidden, true);

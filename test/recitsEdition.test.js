@@ -129,7 +129,7 @@ test('affichage : texte seul, avertissement, masqué sans récit', () => {
   const doc = { getElementById: el, createElement: () => ({ textContent: '' }) };
   EFEdition.remplirPresentation(doc, { text: '<b>a</b>\n\nb', model: 'm' });
   assert.deepStrictEqual(el('edition-presentation-texte').children.map((c) => c.textContent), ['<b>a</b>', 'b']);
-  assert.match(el('edition-presentation-meta').textContent, /Rédigé par Claude \(m\)/);
+  assert.strictEqual(el('edition-presentation-meta').textContent, 'Rédigé avec de l\'IA');
   assert.strictEqual(el('edition-presentation').style.display, '');
   EFEdition.remplirPresentation(doc, null);
   assert.strictEqual(el('edition-presentation').style.display, 'none');
