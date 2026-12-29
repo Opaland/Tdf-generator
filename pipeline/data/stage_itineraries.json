@@ -173823,8 +173823,11 @@
        "label": "Lille - Jardin botanique",
        "km": 231,
        "kind": "lieu-dit",
-       "note": "imprimé LILLE - JARDIN BOTANIQUE ; aucune altitude imprimée ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé LILLE - JARDIN BOTANIQUE ; aucune altitude imprimée ; Jardin des plantes de Lille, au sud du quartier de Moulins, décrit comme un jardin botanique (Wikipédia) : identification vraisemblable (hypothèse, à confirmer) ; 27 m au MNT (29/12/2026)",
+       "lat": 50.6148701,
+       "lon": 3.0682614,
+       "how": "nominatim-borne",
+       "confidence": "ok"
       },
       {
        "label": "Lille",
@@ -173837,15 +173840,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Profil (80_5a.jpg) et schéma des secteurs pavés (80_5b.jpg, dessiné depuis Lille mais gradué depuis Liège : Lille y vaut 236,500 km) : les lieux du seul schéma sont repris au km imprimé sur le schéma ; deux secteurs sans nom (183–186 et 190–192) ne sont pas des points. Lille - Jardin botanique au km 231, arrivée au km 236,5 (règle 19 : pas de circuit). Départ : Liège → Hannut 35,1 km à vol d'oiseau pour 31 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance à vélo (−2,5 %) depuis que Jauche, Wavre et Péronnes sont placés à leur graduation (contrôle du 03/12/2026, règle 4 précisée rejouée) ; auparavant −8,2 % à vélo, +2,2 % en voiture. Tronçons suspects (règle 11) : Genappe → Nivelles 9,1 km à vol d'oiseau pour 7,5, Braine-le-Comte → Soignies 5,9 pour 4,5 et Lens → Baudour 12,5 pour 10 (villes placées, km du profil vraisemblablement arrondis ou décalés, hypothèse) ; Blehariès → Lesdain 3,5 km routés pour 7, deux secteurs pavés sans nom entre eux, détour non situé. Longueur : 236,5 km au profil et au schéma des pavés, 249 dans stage_towns. 2 point(s) placé(s) le 28/12/2026 (issue #561) ; au contrôle à vélo refait ensuite : −1,5 % (202,4 km routés pour 205,5).",
+     "note": "Profil (80_5a.jpg) et schéma des secteurs pavés (80_5b.jpg, dessiné depuis Lille mais gradué depuis Liège : Lille y vaut 236,500 km) : les lieux du seul schéma sont repris au km imprimé sur le schéma ; deux secteurs sans nom (183–186 et 190–192) ne sont pas des points. Lille - Jardin botanique au km 231, arrivée au km 236,5 (règle 19 : pas de circuit). Départ : Liège → Hannut 35,1 km à vol d'oiseau pour 31 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance à vélo (−2,5 %) depuis que Jauche, Wavre et Péronnes sont placés à leur graduation (contrôle du 03/12/2026, règle 4 précisée rejouée) ; auparavant −8,2 % à vélo, +2,2 % en voiture. Tronçons suspects (règle 11) : Genappe → Nivelles 9,1 km à vol d'oiseau pour 7,5, Braine-le-Comte → Soignies 5,9 pour 4,5 et Lens → Baudour 12,5 pour 10 (villes placées, km du profil vraisemblablement arrondis ou décalés, hypothèse) ; Blehariès → Lesdain 3,5 km routés pour 7, deux secteurs pavés sans nom entre eux, détour non situé. Longueur : 236,5 km au profil et au schéma des pavés, 249 dans stage_towns. 2 point(s) placé(s) le 28/12/2026 (issue #561) ; au contrôle à vélo refait ensuite : −1,5 % (202,4 km routés pour 205,5). Jardin botanique placé au Jardin des plantes de Lille (hypothèse) le 29/12/2026 : +0,4 % à vélo (206,3 km routés pour 205,5).",
      "route_check": {
-      "routed_km": 202.4,
+      "routed_km": 206.3,
       "profile_km": 205.5,
-      "delta_pct": -1.5,
+      "delta_pct": 0.4,
       "tolerance_pct": 5,
       "coverage_pct": 83,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
