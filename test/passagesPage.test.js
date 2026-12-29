@@ -82,7 +82,7 @@ test('groupes : un bloc par lieu, passages du plus récent au plus ancien, dista
   const ans = g[0].passages.map((x) => x.year);
   assert.deepStrictEqual(ans, [...ans].sort((a, b) => b - a), 'récent d’abord');
   const html = P.groupHtml(g[0]);
-  assert.match(html, /<h3[^>]*>Col du Galibier/);
+  assert.match(html, /<h2[^>]*>Col du Galibier/);
   assert.doesNotMatch(html, /—<\/|km de vous|à \d/, 'pas de distance en recherche par nom');
   assert.match(html, /href="\/edition\.html\?annee=\d+&amp;etape=[^"]+"/);
   const pres = P.groupHtml(P.groups(P.near(PLACES, 45.06, 6.41, 50))[0]);

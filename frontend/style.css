@@ -493,10 +493,10 @@ table.stats.aligne .txt { text-align: left; }
 }
 /* Passé chez moi ? (issue #696) : un bloc par lieu, sans tableau à défiler. */
 .passage-lieu { background: var(--carte); border: 1px solid var(--bord); border-radius: var(--radius-lg); padding: 10px 14px; margin: 10px 0; }
-.passage-lieu h3 { margin: 0 0 2px; font-size: 1.05em; }
+.passage-lieu h2, .passage-lieu h3 { margin: 0 0 2px; padding: 0; border: 0; font-size: 1.05em; }
 .passage-lieu ul { margin: 6px 0 0; padding-left: 18px; }
 .passage-recit { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--bord); }
-.passage-recit h4 { margin: 0 0 4px; font-size: 1em; }
+.passage-recit h3 { margin: 0 0 4px; font-size: 1em; }
 .passage-recit p { margin: 4px 0; }
 .passage-lieu li { margin: 3px 0; }
 /* Sous 640 px, les tableaux d'étapes (838 et 995 px de large dans une carte
@@ -701,7 +701,7 @@ code, a.url { overflow-wrap: anywhere; }
 .u-m-6-0-0 { margin: 6px 0 0 !important; }
 .u-ml2 { margin-left: var(--space-2) !important; }
 .u-mt2 { margin-top: var(--space-2) !important; }
-.u-ox-auto { overflow-x: auto !important; }
+.u-ox-auto { position: relative; overflow-x: auto !important; }
 .u-flex1 { flex: 1 !important; }
 .u-w120 { width: 120px !important; }
 .u-minw200 { min-width: 200px !important; }

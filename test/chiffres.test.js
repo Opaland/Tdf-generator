@@ -185,10 +185,10 @@ test('frontend : distance contredite par la somme des étapes signalée sur le g
   const serie = C.SERIES.find((s) => s.id === 'distance');
   const svg = C.svg(r.annees.map(C.aplatir), serie);
   // 1913 : 300 = 300, pas d'écart ; 1920 : 500 contre 490, +2 %.
-  assert.match(svg, /class="gbarre b0 doute"[^>]*><title>1920 — Wikidata : 490 \(somme des étapes : 500 km, écart 2 %\)<\/title>/);
+  assert.match(svg, /class="gbarre b0 doute"[^>]*><title>1920 — Wikidata : 490 \(somme des étapes : 500 km, écart \+2 %\)<\/title>/);
   assert.doesNotMatch(svg, /<title>1913[^<]*somme/);
   assert.strictEqual((svg.match(/ doute"/g) || []).length, 1);
-  assert.match(serie.note(r), /1920 \(2 %\)/);
+  assert.match(serie.note(r), /1920 \(\+2 %\)/);
 });
 
 test('frontend : sans écart, la note ne parle pas de barres signalées', () => {

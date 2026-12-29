@@ -29,7 +29,7 @@ function rechercheIndex() {
     // « Galibier 1952 » (story 50.11) : étapes où le col est passé, et
     // celles qui y arrivent (Sestrières 1952, l'Alpe d'Huez 1984).
     [...new Set([...c.passages, ...(c.arrivees || [])].map((q) => `${q.year}/${q.stage}`))].join(' '),
-    (c.arrivees || []).length]);
+    (c.arrivees || []).length + c.passages.filter((q) => q.arrivee).length]);
   const nomsDeCol = new Set(cols.flatMap((c) => [c[1], ...c[4]]));
   // Un nom de lieu mène à « Chez moi », qui montre tous ses homonymes : un
   // seul résultat par nom, passages additionnés.

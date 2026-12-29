@@ -412,7 +412,7 @@ const GEOCODE_WARN = {
 function routeCheckText(rc) {
   if (!rc || !Number.isFinite(Number(rc.deltaPct)) || !Number.isFinite(Number(rc.tolerancePct))) return ' — itinéraire non contrôlé par routage';
   const d = Number(rc.deltaPct);
-  const pct = `${d >= 0 ? '+' : ''}${d.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`;
+  const pct = EF.formatDelta(d).replace(',0 %', ' %');
   const tol = `±${Number(rc.tolerancePct).toLocaleString('fr-FR')} %`;
   const cov = Number.isFinite(Number(rc.coveragePct)) && rc.coveragePct != null && Number(rc.coveragePct) < 95
     ? `, sur ${Number(rc.coveragePct).toLocaleString('fr-FR')} % de l'étape seulement` : '';

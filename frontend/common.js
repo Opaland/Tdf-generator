@@ -533,10 +533,18 @@ const EF = {
     return `<div class="note" id="st-relief-trace" role="note">Côtes et dénivelé : ceux du tracé reconstitué, qui s'écarte de ${EF.formatDelta(d)} ` +
       'de la distance officielle — pas forcément ceux de l\'étape courue.</div>';
   },
-  // "+X.X %" / "-X.X %" — même gabarit d'affichage répété à chaque site
-  // qui utilise distanceDelta().
+  // Nombre signé tel qu'il est lu : « +4,2 », « −6,5 », « 0 » — le vrai signe
+  // moins, pas le trait d'union (#1096).
+  signe(v) {
+    const n = Number(v);
+    return `${n > 0 ? '+' : n < 0 ? '−' : ''}${EF.dec(String(v).replace(/^-/, ''))}`;
+  },
+
+  // "+X,X %" / "−X,X %" — même gabarit d'affichage répété à chaque site
+  // qui utilise distanceDelta(). Un écart arrondi à zéro s'écrit « +0,0 % ».
   formatDelta(delta) {
-    return `${delta >= 0 ? '+' : ''}${EF.dec(delta.toFixed(1))} %`;
+    const v = delta.toFixed(1);
+    return `${Number(v) === 0 ? '+0,0' : EF.signe(v)} %`;
   },
 
   /**

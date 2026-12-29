@@ -335,6 +335,12 @@ function readAlias() {
   return aliasCache;
 }
 
+/** Transcription partielle arrêtée avant la fin de l'étape (2007/20 : 108 km
+ * sur 146) : son dernier point n'est pas l'arrivée. */
+function finManquante(st) {
+  return !!st.partial && Number.isFinite(st.length_km) && st.length_km - st.towns[st.towns.length - 1].km > 1;
+}
+
 /** Nom comparable : sans accents, ligatures, casse ni ponctuation. */
 function foldName(s) {
   return String(s || '').replace(/œ/g, 'oe').replace(/Œ/g, 'OE').replace(/æ/g, 'ae').replace(/Æ/g, 'AE')
@@ -605,12 +611,17 @@ function colsCompute(editions, alias) {
     g.items.sort((a, b) => a.seq - b.seq);
     const c = { id: g.id, name: g.nom || propres[0].t.label, kind: g.kind, passages: [] };
     if (g.lat !== undefined) { c.lat = g.lat; c.lon = g.lon; } else if (g.village) c.at_village = true;
-    c.passages = g.items.map(({ y, k, t }) => {
+    c.passages = g.items.map(({ y, k, i, t }) => {
       const note = t.note || '';
       const p = { year: y, stage: k, km: t.km, km_printed: kmIsPrinted(note), altitude_m: printedAltitude(note), category: printedCategory(note) };
       // Relevé sous un autre nom que celui de la fiche : le libellé du
       // profil reste lisible (issue #921).
       if (colKey(t.label) !== g.key) p.label = t.label;
+      // Dernier point de l'étape : une arrivée, pas un franchissement (« Puy
+      // de Dôme : 14 dont 2 arrivées », alors que toutes en sont). Une
+      // transcription arrêtée avant la fin ne dit rien.
+      const st = editions[y].stages[k];
+      if (i === st.towns.length - 1 && !finManquante(st)) p.arrivee = true;
       return p;
     });
     if (g.alias) {

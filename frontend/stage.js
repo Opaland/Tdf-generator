@@ -64,6 +64,33 @@ function pollRetryAfterNetworkError(err) {
   setTimeout(poll, Math.min(900 * poll.failures, 10000));
 }
 
+/** Échec : son motif, et de quoi continuer — réessayer ou corriger l'étape
+ * (#1097). Une trace importée n'a pas de point de passage : rien à relancer,
+ * elle se réimporte. */
+function montrerEchec(motif, trace = false) {
+  document.getElementById('pg-title').textContent = 'Échec de la génération';
+  document.getElementById('pg-detail').textContent = motif;
+  const actions = document.getElementById('pg-actions');
+  if (trace) { actions.innerHTML = '<a href="/traces.html">Réimporter la trace</a>'; return; }
+  actions.innerHTML = '<button type="button">Réessayer</button> '
+    + `<a href="/index.html?id=${encodeURIComponent(stageId)}">Modifier l'étape</a>`;
+  actions.querySelector('button').addEventListener('click', relancer);
+}
+
+/** Relance la génération échouée, puis reprend le suivi. */
+async function relancer() {
+  document.getElementById('pg-actions').innerHTML = '';
+  document.getElementById('pg-title').textContent = 'Génération en cours…';
+  document.getElementById('pg-detail').textContent = 'préparation…';
+  try {
+    await EF.api(`/api/stages/${stageId}/generate`, { method: 'POST' });
+  } catch (err) {
+    montrerEchec(err.message || String(err));
+    return;
+  }
+  await poll();
+}
+
 async function poll() {
   let full;
   try {
@@ -73,8 +100,7 @@ async function poll() {
   const st = full.stage;
   if (st.state === 'done') { FULL = full; renderFiche(); loadSimilarStages(); loadTrace(); loadRecit(); loadRecitPerso(); loadVias(); return; }
   if (st.state === 'error') {
-    document.getElementById('pg-title').textContent = 'Échec de la génération';
-    document.getElementById('pg-detail').textContent = st.error || 'erreur inconnue';
+    montrerEchec(st.error || 'erreur inconnue', Array.isArray(full.waypoints) && !full.waypoints.length);
     return;
   }
   if (st.state === 'draft' && !poll.started) {
@@ -297,7 +323,7 @@ function detailControle(item, st) {
   if (item.id !== 'distance' || typeof item.detail !== 'string') return item.detail;
   const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
   const detail = item.detail.replace(/(\d)\.(\d)/g, '$1,$2');
-  return delta == null ? detail : detail.replace(/\(écart [+-]?[\d,]+ %/, `(écart ${EF.formatDelta(delta)}`);
+  return delta == null ? detail : detail.replace(/\(écart [+−-]?[\d,]+ %/, `(écart ${EF.formatDelta(delta)}`);
 }
 
 /** Récit publié à part : le site statique ne le demande que si la fiche
@@ -1052,7 +1078,7 @@ async function loadVias() {
         info.textContent = 'Aucun lieu proposé n’a pu être géocodé : rien à appliquer.';
       } else {
         const remplaces = proposition.faits.vias_actuels;
-        info.textContent = `Distance obtenue par le routage avec ces points : ${EF.dec(proposition.distance_km)} km pour ${EF.dec(proposition.faits.distance_officielle_km)} km officiels (${proposition.ecart_pct > 0 ? '+' : ''}${EF.dec(proposition.ecart_pct)} %), ${proposition.dans_tolerance ? 'dans la tolérance' : 'toujours hors tolérance'}. À vérifier avant d’appliquer : un lieu plausible n’est pas un lieu sourcé. Appliquer remplace ${remplaces.length ? `les points intermédiaires actuels (${remplaces.join(', ')})` : 'aucun point intermédiaire (il n’y en a pas)'} ; le départ et l’arrivée restent.`;
+        info.textContent = `Distance obtenue par le routage avec ces points : ${EF.dec(proposition.distance_km)} km pour ${EF.dec(proposition.faits.distance_officielle_km)} km officiels (${EF.signe(proposition.ecart_pct)} %), ${proposition.dans_tolerance ? 'dans la tolérance' : 'toujours hors tolérance'}. À vérifier avant d’appliquer : un lieu plausible n’est pas un lieu sourcé. Appliquer remplace ${remplaces.length ? `les points intermédiaires actuels (${remplaces.join(', ')})` : 'aucun point intermédiaire (il n’y en a pas)'} ; le départ et l’arrivée restent.`;
         ligne.hidden = false;
       }
     } catch (e) {

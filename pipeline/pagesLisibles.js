@@ -273,7 +273,7 @@ function ligneCol(p, arrivee, avecPremier) {
   const href = `edition-${encodeURIComponent(p.year)}.html#${ancreEtape(p.stage)}`;
   const sous = !arrivee && p.label ? ` <span class="meta-line col-sous">« ${esc(p.label)} »</span>` : '';
   return `<tr><td>${esc(p.year)}</td><td><a href="${esc(href)}">${esc(EF.etapeNom(p.stage))}</a>${sous}</td>${avecPremier ? `<td>${arrivee ? '—' : EFCol.premierHtml(p)}</td>` : ''}` +
-    `<td>${arrivee ? 'arrivée de l\'étape' : `km ${esc(EFCol.kmText(p))}`}</td><td class="num">${p.altitude_m != null ? `${esc(p.altitude_m)} m` : '—'}</td>` +
+    `<td>${arrivee || p.arrivee ? 'arrivée de l\'étape' : `km ${esc(EFCol.kmText(p))}`}</td><td class="num">${p.altitude_m != null ? `${esc(p.altitude_m)} m` : '—'}</td>` +
     `<td>${p.category ? esc(EFCol.catText(p.category)) : '—'}</td></tr>`;
 }
 

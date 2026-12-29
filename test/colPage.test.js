@@ -163,3 +163,22 @@ test('#919 fiche : deux nombres dits à part, frise et tableau avec les arrivée
   const { descriptionCol } = require('../pipeline/partage');
   assert.match(descriptionCol(col), /1 passage et 2 arrivées d’étape du Tour de France de 1952 à 1982/);
 });
+
+test('col au dernier point de l\'étape : une arrivée, partout où elle se compte (#1094)', () => {
+  const E = require('../pipeline/editionPages');
+  const T = (label, km, kind, lat, lon) => ({ label, km, kind, lat, lon });
+  const st = (plus = {}) => ({ towns: [T('Bourg', 0, 'ville', 45, 6), T('Puy X', 50, 'col', 45.3, 6.1)], ...plus });
+  const cols = E.colsIndex({
+    1990: { stages: { 1: st(), 2: st({ partial: true, length_km: 80 }), 3: st({ partial: true, length_km: 50 }) } },
+    1991: { stages: { 1: { towns: [...st().towns, T('Vallée', 70, 'ville', 45.5, 6.2)] } } },
+  }).cols;
+  assert.deepStrictEqual(cols[0].passages.map((p) => [`${p.year}/${p.stage}`, !!p.arrivee]),
+    [['1990/1', true], ['1990/2', false], ['1990/3', true], ['1991/1', false]], 'une transcription coupée avant la fin ne dit pas l\'arrivée');
+  assert.strictEqual(C.comptesText(cols[0]), '2 passages relevés comme col et 2 arrivées d\'étape');
+  assert.match(C.rowHtml(cols[0]), /<td>4 <span class="meta-line">dont 2 arrivées/);
+  assert.match(C.passageHtml(cols[0].passages[0]), /<td>arrivée de l'étape<\/td>/);
+  const puy = E.colsIndex().cols.find((c) => c.name === 'Puy de Dôme');
+  assert.strictEqual(C.nbArrivees(puy), C.venues(puy), 'une route sans issue : on n\'y passe pas, on y arrive');
+  assert.strictEqual(C.comptesText(puy), `${C.venues(puy)} arrivées d'étape`);
+  assert.match(require('../pipeline/partage').descriptionCol(puy), /^Puy de Dôme : \d+ arrivées d’étape du Tour/);
+});

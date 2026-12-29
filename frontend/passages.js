@@ -138,7 +138,7 @@ const EFPassages = {
     }).join('');
     // Page à lire du lieu : sur le site construit seulement (story 50.10).
     const page = g.page ? ` · <a href="partage/lieu-${encodeURIComponent(g.page)}.html">Page du lieu : ${EF.esc(g.label)}</a>` : '';
-    return `<section class="passage-lieu"><h3>${EF.esc(g.label)}${nature}</h3>` +
+    return `<section class="passage-lieu"><h2>${EF.esc(g.label)}${nature}</h2>` +
       `<p class="meta-line">${n} passage${n > 1 ? 's' : ''}${dist}${page}</p><ul>${items}</ul></section>`;
   },
 
@@ -258,7 +258,7 @@ const EFPassages = {
     if (!n || typeof n.text !== 'string' || !n.text.trim()) return null;
     const box = doc.createElement('div');
     box.className = 'passage-recit';
-    const h = doc.createElement('h4');
+    const h = doc.createElement('h3');
     h.textContent = `Le Tour à ${nom}`;
     const paras = n.text.split(/\n\s*\n/).filter((x) => x.trim()).map((para) => {
       const pe = doc.createElement('p');

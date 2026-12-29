@@ -189,3 +189,14 @@ test('lieux écartés : nommés et comptés par lieu, pas seulement par point (r
     '4 départs ou arrivées en 2 lieux mal situés, écartés du classement : Evian (3), Pra-Loup.');
   assert.strictEqual(EFVilles.exclusTexte({ exclus_douteux: 0 }, []), '');
 });
+
+test('département d\'une ville sans relevé : celui du point, sans changer l\'identifiant (#1095)', () => {
+  const { villesEtapes } = require('../pipeline/villesEtapes');
+  const { departementDe } = require('../pipeline/departementDe');
+  const { villes } = villesEtapes();
+  const dep = (id) => villes.find((v) => v.id === id)?.dep;
+  assert.deepStrictEqual(['brest', 'alpe-d-huez', 'mont-ventoux', 'mont-saint-michel'].map(dep), ['29', '38', '84', '50']);
+  assert.deepStrictEqual(['Monaco', 'Genève', 'El Pas de la Casa', 'Sarrebruck', 'Saint-Sébastien'].map((n) => villes.find((v) => v.nom === n).dep), Array(5).fill(null));
+  // Les contours ne contredisent aucun département relevé.
+  assert.deepStrictEqual(villes.filter((v) => v.dep && departementDe(v.lat, v.lon, v.nom) !== v.dep).map((v) => v.nom), []);
+});

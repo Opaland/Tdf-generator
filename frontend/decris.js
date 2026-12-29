@@ -34,7 +34,7 @@ const EFDecris = (() => {
         out.push({
           critere: 'distance',
           statut: Math.abs(exact) <= TOLERANCE_PCT ? 'tenu' : 'non tenu',
-          detail: `${fr(gen)} km générés pour ${fr(cible)} km demandés (${ecart > 0 ? '+' : ''}${fr(ecart)} %, tolérance ${TOLERANCE_PCT} %)`,
+          detail: `${fr(gen)} km générés pour ${fr(cible)} km demandés (${ecart > 0 ? '+' : ecart < 0 ? '−' : ''}${fr(Math.abs(ecart))} %, tolérance ${TOLERANCE_PCT} %)`,
         });
       }
     }

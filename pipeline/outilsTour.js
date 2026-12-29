@@ -104,7 +104,7 @@ const OUTILS = [
   },
   {
     name: 'passages_col',
-    description: 'Passages d\'un col ou d\'une côte dans les éditions transcrites : édition, étape, km, altitude et catégorie imprimées sur le profil ; `arrivees_d_etape` : étapes qui s\'achèvent en ce lieu, comptées à part. Filtre facultatif par années.',
+    description: 'Passages d\'un col ou d\'une côte dans les éditions transcrites : édition, étape, km, altitude et catégorie imprimées sur le profil ; `arrivees_d_etape` : étapes qui s\'achèvent en ce lieu, comptées à part ; `arrivee_d_etape` sur un passage : l\'étape s\'achève aussi à ce col. Filtre facultatif par années.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -132,6 +132,7 @@ const OUTILS = [
           ...plafond(c.passages.filter((p) => (de == null || p.year >= de) && (a == null || p.year <= a)).map((p) => ({
             edition: p.year, etape: p.stage, km: p.km, km_imprime_sur_le_profil: p.km_printed,
             altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category,
+            ...(p.arrivee ? { arrivee_d_etape: true } : {}),
           }))),
           // Arrivées d'étape en ce lieu, à part des passages (issue #919).
           arrivees_d_etape: (c.arrivees || []).filter((p) => (de == null || p.year >= de) && (a == null || p.year <= a))
