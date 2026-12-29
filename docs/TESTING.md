@@ -18,6 +18,7 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
 | E2E navigateur | `npm run demo && npm run e2e` (`scripts/e2e-smoke.js`, tous les écrans sauf `login.html` × 1440/375 px) | CI à chaque PR et push sur main (job `e2e`) | **oui** | non (requêtes externes coupées) |
 | E2E des pages à lire | `npm run e2e:lisible` (`scripts/e2e-lisible.js` : construit le site, ouvre les pages à lire à 1440/375 px, JavaScript désactivé, puis axe) | CI à chaque PR et push sur main (job `e2e`) | **oui** | non (requêtes externes coupées) |
 | E2E des parcours | `node scripts/e2e-parcours.js` (créer une étape, importer un GPX, inscription, déconnexion et connexion en mode public ; 1440/375 px, données temporaires) | CI à chaque PR et push sur main (job `e2e`) | **oui** | non (requêtes externes coupées) |
+| E2E WebKit | `npm run demo && node scripts/e2e-webkit.js` (18 pages publiques du site construit, iPhone de 375 px : contenu rendu, aucune erreur, aucun débordement, mode d'emploi d'installation à l'accueil). Sans WebKit installé, hors CI, le script le dit et ne vérifie rien | CI à chaque PR et push sur main (job `e2e`) | **oui** | non (requêtes externes coupées) |
 | Vérification visuelle | Playwright, captures 1440px + 375px avant/après | `/porte`, seulement si le frontend change | oui pour la PR concernée (manuel) | non |
 | Démo réseau réel | `npm run demo:online` | CI planifiée, tous les jours 5h UTC (`demo-online.yml`) | non (alerte) | **oui** |
 | Démo spéculative 2027 | `npm run demo:2027` | CI planifiée, le 3 de chaque mois (`demo-2027.yml`) | non | **oui** |
@@ -70,6 +71,11 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
   en cassant son bouton) ; la comparaison d'étapes, la modification et la
   suppression ne sont pas automatisées, et la vérification visuelle de
   `/porte` reste manuelle.
+- **Durée de l'étape WebKit en CI non mesurée** (29/12/2026, issue #1135) : WebKit
+  n'est pas installé là où le script a été écrit. Sous Chromium, les mêmes
+  contrôles prennent 1 min 30 à 1 min 40, construction du site comprise. À
+  relever sur les premiers runs : si elle allonge trop le job `e2e`, la
+  sortir en lancement nocturne.
 - **La qualité des données historiques n'est vérifiée qu'à la curation** :
   chaque entrée de `pipeline/data/historic_routes.json` est mesurée par
   régénération réelle au moment où elle est écrite, puis plus jamais — une
