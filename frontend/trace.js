@@ -183,6 +183,35 @@ const EFTrace = {
     return b;
   },
 
+  /** Km du profil, « ≈ » devant quand il n'est pas imprimé sous le nom. */
+  kmProfil(p) {
+    return `${p.km_printed === false ? '≈ ' : ''}${EF.dec(p.km)}`;
+  },
+
+  /** Tronçons incertains en plages de km du tracé, voisines réunies (#1123) :
+   * « 0 à 12, 30 à 41 ». */
+  plagesIncertaines(t, points) {
+    const plages = [];
+    for (let k = 1; k < t.rangs.length; k++) {
+      if (!EFTrace.incertain(t, k, points)) continue;
+      const derniere = plages[plages.length - 1];
+      if (derniere && derniere[1] === t.lieux_km[k - 1]) derniere[1] = t.lieux_km[k];
+      else plages.push([t.lieux_km[k - 1], t.lieux_km[k]]);
+    }
+    return plages.map(([a, b]) => `${EF.dec(Math.round(a))} à ${EF.dec(Math.round(b))}`).join(', ');
+  },
+
+  /** Ce que la page dit des limites du tracé, repris dans le GPX (#1123) :
+   * sur un compteur, la page n'est plus là. */
+  reserves(t, s) {
+    const { resume, limites } = EFTrace.legendeParties(t, s);
+    const pts = (s && s.points) || [];
+    const plages = EFTrace.plagesIncertaines(t, pts);
+    const absents = pts.filter((p) => p.placed === false).map((p) => p.label);
+    return `${resume} ${limites}${plages ? ` Tronçons incertains, en km du tracé : ${plages}.` : ''}` +
+      `${absents.length ? ` Lieux du profil non placés : ${absents.join(', ')}.` : ''}`;
+  },
+
   /** Légende de la carte d'une étape, en deux parties : `resume`, toujours
    * visible (l'écart au km imprimé et les bouts non tracés, AGENTS.md règle 12), et
    * `limites`, repliées sous la carte. Texte seul (posé par textContent). */
@@ -208,12 +237,12 @@ const EFTrace = {
     // reliés, et un lieu que la route calculée n'atteint pas est dit.
     const lieu = (k) => pts[t.lieux[k]];
     let bouts = '';
-    if (t.lieux[0] > 0 && lieu(0)) bouts += ` Il commence à ${lieu(0).label} (km ${EF.dec(lieu(0).km)} du profil) : le départ n'a pas pu être placé.`;
+    if (t.lieux[0] > 0 && lieu(0)) bouts += ` Il commence à ${lieu(0).label} (km ${EFTrace.kmProfil(lieu(0))} du profil) : le départ n'a pas pu être placé.`;
     const fin = t.lieux.length - 1;
-    if (!t.circuit && t.lieux[fin] < pts.length - 1 && lieu(fin)) bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EF.dec(lieu(fin).km)} du profil) : la fin de l'étape n'a pas pu être placée.`;
+    if (!t.circuit && t.lieux[fin] < pts.length - 1 && lieu(fin)) bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EFTrace.kmProfil(lieu(fin))} du profil) : la fin de l'étape n'a pas pu être placée.`;
     // Le tracé peut s'arrêter bien avant le circuit (#1017).
     if (t.circuit && s && s.circuit_km != null && lieu(fin) && s.circuit_km - lieu(fin).km >= 2) {
-      bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EF.dec(lieu(fin).km)} du profil) : de là au circuit final, rien n'est tracé non plus.`;
+      bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EFTrace.kmProfil(lieu(fin))} du profil) : de là au circuit final, rien n'est tracé non plus.`;
     }
     let manques = '';
     for (const [k, d] of Object.entries(t.ecarts && typeof t.ecarts === 'object' ? t.ecarts : {})) {
@@ -429,13 +458,12 @@ const EFTrace = {
       return a.alt + (b.alt - a.alt) * (f - Math.floor(f));
     };
     const nom = `Tour de France ${annee}, ${String(s.key) === '0' ? 'prologue' : `étape ${s.key}`} : ${s.depart || '?'} – ${s.arrivee || '?'}`;
-    const desc = `Reconstitution sur les routes d'aujourd'hui entre les lieux du profil officiel (${EF.dec(t.km)} km tracés` +
-      `${s.distance_km != null ? ` pour ${EF.dec(s.distance_km)} km au profil` : ''}). Ce n'est pas le tracé officiel de l'époque : ` +
-      'les routes ont changé, certains tronçons sont incertains. Routage BRouter, données © les contributeurs d\'OpenStreetMap (ODbL), relief SRTM. ÉtapeForge, site indépendant, non affilié à ASO.';
+    const desc = `Reconstitution entre les lieux du profil officiel${s.distance_km != null ? ` (${EF.dec(s.distance_km)} km au profil)` : ''}. ` +
+      `${EFTrace.reserves(t, s)} Les routes ont changé. Relief SRTM, données © les contributeurs d'OpenStreetMap (ODbL). ÉtapeForge, site indépendant, non affilié à ASO.`;
     const x = EFTrace.xml;
     const wpts = t.lieux.map((i) => s.points[i]).filter((p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lon))
       .map((p) => `  <wpt lat="${p.lat.toFixed(5)}" lon="${p.lon.toFixed(5)}">${p.altitude_m != null && !p.altitude_doubtful ? `<ele>${p.altitude_m}</ele>` : ''}` +
-        `<name>${x(p.label)}</name><desc>${x(`km ${EF.dec(p.km)} au profil${p.kind ? `, ${p.kind}` : ''}`)}</desc></wpt>`).join('\n');
+        `<name>${x(p.label)}</name><desc>${x(`km ${EFTrace.kmProfil(p)} au profil${p.kind ? `, ${p.kind}` : ''}`)}</desc></wpt>`).join('\n');
     const trkpts = l.map((p, i) => {
       const e = altA(cum[i] * k);
       return `      <trkpt lat="${p[0].toFixed(5)}" lon="${p[1].toFixed(5)}">${e == null ? '' : `<ele>${Math.round(e)}</ele>`}</trkpt>`;
