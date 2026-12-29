@@ -192193,7 +192193,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Longueur : le profil imprime 254 km, stage_towns.json et Wikipédia 261 ; écart non tranché, affiché (règle 12). Aller-retour incertain de 1,0 km à Brousse-le-Château, le point voisin n'étant pas placé. Reprise de la règle 4 (12/12) : Monestiés placé sur sa graduation 150, l'étape passe de +4,7 % à +5,2 %, au-delà de la tolérance ; cause vraisemblable, la longueur imprimée (254 km pour 261 officiels), non établie. Écart affiché sur la page : +4,7 % (254,9 km de tracé pour 243,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,2 %."
+     "note": "Longueur : le profil imprime 254 km, stage_towns.json et Wikipédia 261 ; écart non tranché, affiché (règle 12). Aller-retour incertain de 1,0 km à Brousse-le-Château, le point voisin n'étant pas placé. Reprise de la règle 4 (12/12) : Monestiés placé sur sa graduation 150, l'étape passe de +4,7 % à +5,2 %, au-delà de la tolérance ; cause vraisemblable, la longueur imprimée (254 km pour 261 officiels), non établie. Écart affiché sur la page : +4,7 % (254,9 km de tracé pour 243,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,2 %. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 255,9 km, +5,1 % : ce n’est pas le routeur ; cause non établie confirmée."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1983/83_13.jpg",
@@ -194892,7 +194892,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Circuit (règle 19) : « Saint-Denis 1er passage » imprimé au km 120 (circuit_km) ; Épinay, L'Île-Saint-Denis, Saint-Ouen, Aubervilliers et Saint-Denis reviennent ensuite dans le même ordre : un tour répété, hors mesure. Hors tolérance (−22,3 % à vélo, 87,5 km routés pour 112,5, 76 % de l'étape mesurée, après la reprise de la règle 4 du 13/12 : Clichy-sous-Bois placé ; −24,4 % avant) : cause non résolue. Le contrôle du 13/12 voit un aller-retour incertain de 1,7 km à Neuilly-Plaisance vers Clichy-sous-Bois (un point non placé est sauté, Noisy-le-Grand) : non tranché. Les tronçons courts sont des boucles urbaines que le profil ne nomme pas (hypothèse) : Livry-Gargan → Les Pavillons-sous-Bois 2,4 pour 9, Épinay-sur-Seine → L'Île-Saint-Denis 3,4 pour 7 (3,6 en voiture). Saint-Ouen-sur-Seine → Aubervilliers 3,5 km à vol d'oiseau pour 2,5, km imprimés 114,5 et 117, le second passage donne 3 : écart de la source ou point de commune, non tranché. L'aller-retour incertain de Neuilly-Plaisance → Livry-Gargan, vu en voiture, n'existe pas à vélo (contrôle BRouter à vélo du 03/11/2026).",
+     "note": "Circuit (règle 19) : « Saint-Denis 1er passage » imprimé au km 120 (circuit_km) ; Épinay, L'Île-Saint-Denis, Saint-Ouen, Aubervilliers et Saint-Denis reviennent ensuite dans le même ordre : un tour répété, hors mesure. Hors tolérance (−22,3 % à vélo, 87,5 km routés pour 112,5, 76 % de l'étape mesurée, après la reprise de la règle 4 du 13/12 : Clichy-sous-Bois placé ; −24,4 % avant) : cause non résolue. Le contrôle du 13/12 voit un aller-retour incertain de 1,7 km à Neuilly-Plaisance vers Clichy-sous-Bois (un point non placé est sauté, Noisy-le-Grand) : non tranché. Les tronçons courts sont des boucles urbaines que le profil ne nomme pas (hypothèse) : Livry-Gargan → Les Pavillons-sous-Bois 2,4 pour 9, Épinay-sur-Seine → L'Île-Saint-Denis 3,4 pour 7 (3,6 en voiture). Saint-Ouen-sur-Seine → Aubervilliers 3,5 km à vol d'oiseau pour 2,5, km imprimés 114,5 et 117, le second passage donne 3 : écart de la source ou point de commune, non tranché. L'aller-retour incertain de Neuilly-Plaisance → Livry-Gargan, vu en voiture, n'existe pas à vélo (contrôle BRouter à vélo du 03/11/2026). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 96,6 km, −14,2 % : le routeur n’explique pas l’écart. Mairies de Montfermeil, de Livry-Gargan et des Pavillons-sous-Bois essayées (moins de 1 km de mieux chacune), non retenues ; cause non établie confirmée.",
      "route_check": {
       "routed_km": 87.5,
       "profile_km": 112.5,
@@ -206467,7 +206467,7 @@
     },
     "1": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_1.jpg",
-     "note": "Non repris : Côte de la Porte-Trivaux (205 m), sans km imprimé (règle 4). Hors tolérance après tri (33.12) : contre-la-montre en boucles dans les Hauts-de-Seine — le profil compte 79,5 km entre des centres de communes que le routage relie en 50,5 ; les boucles entre les points ne sont pas reconstituées, cause non établie.",
+     "note": "Non repris : Côte de la Porte-Trivaux (205 m), sans km imprimé (règle 4). Hors tolérance après tri (33.12) : contre-la-montre en boucles dans les Hauts-de-Seine — le profil compte 79,5 km entre des centres de communes que le routage relie en 50,5 ; les boucles entre les points ne sont pas reconstituées, cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 56,8 km, −28,5 % : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Nanterre",
@@ -206663,7 +206663,7 @@
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_2.jpg",
-     "note": "Non repris : Côte du Mesnil (165 m), sans km imprimé (33.12, règle 4). Hors tolérance après tri (33.12) : contre-la-montre par équipes entre centres de communes proches ; plusieurs tronçons plus longs que le profil (La Celle-Saint-Cloud → Bailly), cause non établie.",
+     "note": "Non repris : Côte du Mesnil (165 m), sans km imprimé (33.12, règle 4). Hors tolérance après tri (33.12) : contre-la-montre par équipes entre centres de communes proches ; plusieurs tronçons plus longs que le profil (La Celle-Saint-Cloud → Bailly), cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 66,5 km, +26,7 %, plus long encore qu’à vélo : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Meudon",
@@ -211103,7 +211103,7 @@
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_20.jpg",
-     "note": "Hors tolérance après tri (33.12) : +13,7 % une fois la Côte de Rochetaillée placée (+0,3 % avant, le tronçon final Terrenoire → arrivée faisait 5,7 km pour 11,5 et compensait les autres) ; l’écart se répartit sur les premiers tronçons, cause non établie.",
+     "note": "Hors tolérance (+7,1 % au contrôle, +13,7 % avant le 29/12) : Saint-Just-Saint-Rambert, commune réunie, est désormais au village de Saint-Just-sur-Loire (par son centre, Saint-Genest-Lerpt → La Fouillouse faisait 19,5 km pour 14,5, et 15,9 aujourd’hui). Reste surtout Sorbiers → Saint-Chamond (6,5 km routés pour 4,5). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 58,3 km, +9,9 % : ce n’est pas le routeur ; cause du reste non établie. Écart affiché sur la page : +6,9 % (56,7 km de tracé pour 53 imprimés).",
      "towns": [
       {
        "label": "Saint-Étienne",
@@ -211127,11 +211127,11 @@
        "label": "Saint-Just-Saint-Rambert",
        "km": 15,
        "kind": "ville",
-       "lat": 45.49946,
-       "lon": 4.24238,
-       "how": "commune-ign",
+       "lat": 45.50285,
+       "lon": 4.26293,
+       "how": "nominatim-manuel",
        "confidence": "ok",
-       "note": "aller-retour de 1,7 km vers La Fouillouse (33.12, règle 9) : le point est à 100 m de l’hôtel de ville (Nominatim) — laissé tel quel, cause non établie"
+       "note": "commune réunie : placée au village de Saint-Just-sur-Loire (15,9 km de Saint-Genest-Lerpt à La Fouillouse pour 14,5 au profil ; 19,5 par le centre de la commune comme par Saint-Rambert)"
       },
       {
        "label": "La Fouillouse",
@@ -211232,15 +211232,15 @@
       }
      ],
      "route_check": {
-      "routed_km": 60.3,
+      "routed_km": 56.8,
       "profile_km": 53,
-      "delta_pct": 13.7,
+      "delta_pct": 7.1,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
       "legs": 10,
-      "suspect_legs": 1,
-      "backtracks": 1,
+      "suspect_legs": 0,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      }
     },
@@ -212295,7 +212295,7 @@
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_3.jpg",
-     "note": "Non repris : 1er au 4e passage du « Schwaben Bräu » (sprints dans la ville), sans commune. Hors tolérance après 33.20 : −5,6 % sur 85 % de l'étape, circuit final de Stuttgart retiré de la mesure (circuit_km au 1er passage, km 207,5) ; −5,4 % avant, −11,5 % avant le tri 33.12 ; Ettlingen → Grötzingen et Neckarrems → Stuttgart-Mühlhausen sont bien plus courts que le profil (détours non nommés dans Karlsruhe et Stuttgart), cause non établie — en voiture aussi (OSRM : 15,9 km pour 19,5 et 5,9 pour 12), ce n'est donc pas le routeur (règle 20).",
+     "note": "Non repris : 1er au 4e passage du « Schwaben Bräu » (sprints dans la ville), sans commune. Hors tolérance après 33.20 : −6,7 % sur 85 % de l'étape, circuit final de Stuttgart retiré de la mesure (circuit_km au 1er passage, km 207,5) ; −5,6 % avant la remesure du 29/12, −5,4 % puis −11,5 % avant le tri 33.12 ; Ettlingen → Grötzingen et Neckarrems → Stuttgart-Mühlhausen sont bien plus courts que le profil (détours non nommés dans Karlsruhe et Stuttgart), cause non établie — en voiture aussi (OSRM : 15,9 km pour 19,5 et 5,9 pour 12), ce n'est donc pas le routeur (règle 20). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 200,7 km, +7,9 %, mais les deux tronçons courts le restent (15,9 et 5,9 km) : cause non établie confirmée.",
      "towns": [
       {
        "label": "Karlsruhe (Fest Platz)",
@@ -212576,9 +212576,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 175.7,
+      "routed_km": 173.6,
       "profile_km": 186,
-      "delta_pct": -5.6,
+      "delta_pct": -6.7,
       "tolerance_pct": 5,
       "coverage_pct": 85,
       "car_legs": 0,
@@ -216776,7 +216776,7 @@
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_21.jpg",
      "length_km": 185.5,
-     "note": "Hors tolérance après tri (33.12) : Mâcot → La Plagne fait 18,5 km routés pour 15,5, et Saint-Michel → Saint-Jean-de-Maurienne 13,6 pour 11 — arrivée en station à point exact non sourcé, cause non établie. Écart affiché sur la page : +5,0 % (183,3 km de tracé pour 174,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +6,3 %.",
+     "note": "Hors tolérance après tri (33.12) : Mâcot → La Plagne fait 18,5 km routés pour 15,5, et Saint-Michel → Saint-Jean-de-Maurienne 13,6 pour 11 — arrivée en station à point exact non sourcé, cause non établie. Écart affiché sur la page : +5,0 % (183,3 km de tracé pour 174,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +6,3 %. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 202,4 km, +16,0 %, et les tronçons cités restent longs (14,1 km de Saint-Michel à Saint-Jean, 18,4 de Mâcot à La Plagne) : cause non établie confirmée.",
      "towns": [
       {
        "label": "Le Bourg-d'Oisans",
@@ -217544,7 +217544,7 @@
     },
     "24": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_24.jpg",
-     "note": "Hors tolérance après tri (33.12) : +5,7 % au contrôle à vélo, le tracé affiché donne +5,5 % (32,2 km pour 30,5), Sainte-Foy et Val-Suzon-Bas placés (−15,6 % avant : rattachés, la route coupait directement vers Darois) ; Ahuy → Dijon fait 6,6 km pour 4 — tracé exact du contre-la-montre non sourcé, cause non établie.",
+     "note": "Hors tolérance après tri (33.12) : +5,7 % au contrôle à vélo, le tracé affiché donne +5,5 % (32,2 km pour 30,5), Sainte-Foy et Val-Suzon-Bas placés (−15,6 % avant : rattachés, la route coupait directement vers Darois) ; Ahuy → Dijon fait 6,6 km pour 4 — tracé exact du contre-la-montre non sourcé, cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 33,4 km, +9,4 % : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Dijon",
@@ -218855,7 +218855,7 @@
     },
     "6": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1988/88_6.jpg",
-     "note": "Hors tolérance après tri (33.12) : Villeneuve-d’Ascq → Croix → Wasquehal fait un détour et deux allers-retours au routage, entre des centres de communes urbaines que le profil ne précise pas — cause non établie.",
+     "note": "Hors tolérance après tri (33.12) : Villeneuve-d’Ascq → Croix → Wasquehal fait un détour et deux allers-retours au routage, entre des centres de communes urbaines que le profil ne précise pas — cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 55,7 km, +16,1 % : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Liévin",
@@ -221208,7 +221208,7 @@
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1988/88_18.jpg",
      "length_km": 93.5,
-     "note": "Hors tolérance après tri (33.12) : Aixe-sur-Vienne → Limoges fait 13,5 km routés pour 11 au profil, avec la côte d’Aixe au centre de la commune ; arrivée exacte à Limoges non sourcée — cause non établie.",
+     "note": "Hors tolérance après tri (33.12) : Aixe-sur-Vienne → Limoges fait 13,5 km routés pour 11 au profil, avec la côte d’Aixe au centre de la commune ; arrivée exacte à Limoges non sourcée — cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 86,8 km, +5,2 % : hors tolérance aussi ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Ruelle-sur-Touvre",
@@ -221805,7 +221805,7 @@
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1988/88_21.jpg",
-     "note": "Hors tolérance après tri (33.12) : +5,8 % une fois la Côte de Saint-Romain placée à son église (−10,4 % avant, la côte rattachée n’était pas routée) ; contre-la-montre en boucle autour de Santenay, cause du reste non établie. Non repris : « Santenay (pont sur voie ferrée) », 235 m, sans km imprimé (règle 4).",
+     "note": "Hors tolérance après tri (33.12) : +5,8 % une fois la Côte de Saint-Romain placée à son église (−10,4 % avant, la côte rattachée n’était pas routée) ; contre-la-montre en boucle autour de Santenay. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 41,5 km, +3,7 %, dans la tolérance : le reste de l’écart tient au routeur vélo (règle 20). Non repris : « Santenay (pont sur voie ferrée) », 235 m, sans km imprimé (règle 4).",
      "towns": [
       {
        "label": "Santenay",
@@ -221927,7 +221927,7 @@
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1988/88_22.jpg",
      "length_km": 172,
-     "note": "Arrivée après six passages sur les Champs-Élysées (km 136,2 à 172) : seuls le quai André-Citroën et la Concorde sont repris. Hors tolérance après tri (33.12) : Jouy-en-Josas → Versailles fait 6,5 km routés pour 3 au profil, les deux points à leur mairie — cause non établie.",
+     "note": "Arrivée après six passages sur les Champs-Élysées (km 136,2 à 172) : seuls le quai André-Citroën et la Concorde sont repris. Hors tolérance après tri (33.12) : Jouy-en-Josas → Versailles fait 6,5 km routés pour 3 au profil, les deux points à leur mairie — cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 136,9 km, +11,7 % : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Nemours",
@@ -225600,7 +225600,7 @@
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1989/89_21.jpg",
-     "note": "Hors tolérance après tri (33.12) : contre-la-montre Versailles → Paris ; Sèvres → Issy-les-Moulineaux est plus long que le profil en vélo comme en voiture, et l’aller-retour final sur les Champs-Élysées est déclaré en circuit (circuit_km 20,5) — cause non établie pour le reste.",
+     "note": "Hors tolérance après tri (33.12) : contre-la-montre Versailles → Paris ; Sèvres → Issy-les-Moulineaux est plus long que le profil en vélo comme en voiture, et l’aller-retour final sur les Champs-Élysées est déclaré en circuit (circuit_km 20,5) — cause non établie pour le reste. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 16,5 km, +3,1 % : Issy-les-Moulineaux → cours la Reine tient au routeur (7,5 km en voiture pour 7,5), mais Sèvres → Issy reste long (5,3 pour 3) et le total ne tombe juste que par compensation ; cause non établie pour ce tronçon.",
      "towns": [
       {
        "label": "Versailles",
@@ -225899,7 +225899,7 @@
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1990/90_2.jpg",
-     "note": "Hors tolérance après tri (33.12) : Lencloître → Vendeuvre-du-Poitou est plus long en voiture (9,4 km) que les 7,5 km du profil, et le tracé fait un aller-retour à Chasseneuil-du-Poitou avant l’arrivée — km imprimés contradictoires, cause non établie.",
+     "note": "Hors tolérance après tri (33.12) : Lencloître → Vendeuvre-du-Poitou est plus long en voiture (9,4 km) que les 7,5 km du profil, et le tracé fait un aller-retour à Chasseneuil-du-Poitou avant l’arrivée — km imprimés contradictoires, cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 41,6 km, +6,7 % : cause non établie confirmée.",
      "towns": [
       {
        "label": "Futuroscope",
@@ -228897,7 +228897,7 @@
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1990/90_20.jpg",
-     "note": "Hors tolérance après tri (33.12) : Nedde → Auphelle fait 14,2 km en vélo et 14,3 en voiture (OSRM) pour 12 au profil ; « Le Leyris » non placé — cause non établie.",
+     "note": "Hors tolérance après tri (33.12) : Nedde → Auphelle fait 14,2 km en vélo et 14,3 en voiture (OSRM) pour 12 au profil ; « Le Leyris » non placé — cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 37,6 km, +6,0 % : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Auphelle (Lac de Vassivière)",
@@ -228976,7 +228976,7 @@
     },
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1990/90_21.jpg",
-     "note": "Issy-les-Moulineaux nommée sur le profil sous le même km (123) que l'entrée dans Paris : non reprise. −4,2 % à vélo sur la part mesurée le 29/12/2026, côte de Saint-Rémy placée (−7,6 % avant, #1144). Écharcon → Mennecy n’est routé que sur 2,9 km pour 8 (limite du routeur vélo, 7,7 km en voiture), et La Ferté-Alais → Étréchy fait 17,5 km routés pour 14,5 — ces deux écarts vont en sens inverse, cause non établie. Écart affiché sur la page : −6,7 % (101,3 km de tracé pour 108,5 imprimés), hors tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne −4,2 %.",
+     "note": "Issy-les-Moulineaux nommée sur le profil sous le même km (123) que l'entrée dans Paris : non reprise. −4,2 % à vélo sur la part mesurée le 29/12/2026, côte de Saint-Rémy placée (−7,6 % avant, #1144). Écharcon → Mennecy n’est routé que sur 2,9 km pour 8 (limite du routeur vélo, 7,7 km en voiture), et La Ferté-Alais → Étréchy fait 17,5 km routés pour 14,5 — ces deux écarts vont en sens inverse. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 110,3 km, +1,7 %, dans la tolérance, avec 7,7 km d’Écharcon à Mennecy pour 8 et 14,9 de La Ferté-Alais à Étréchy pour 14,5 : ces deux écarts tiennent au routeur vélo (règle 20). Écart affiché sur la page : −6,7 % (101,3 km de tracé pour 108,5 imprimés), hors tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne −4,2 %.",
      "towns": [
       {
        "label": "Brétigny-sur-Orge",
@@ -239923,10 +239923,11 @@
        "label": "La Fare-les-Oliviers",
        "km": 28,
        "kind": "ville",
-       "lat": 43.54612,
-       "lon": 5.20149,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 43.55098,
+       "lon": 5.19455,
+       "how": "nominatim-manuel",
+       "confidence": "ok",
+       "note": "placée à la mairie (règle 17)"
       },
       {
        "label": "Saint-Chamas",
@@ -240094,9 +240095,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 183.7,
+      "routed_km": 183,
       "profile_km": 173.5,
-      "delta_pct": 5.9,
+      "delta_pct": 5.5,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
@@ -240105,7 +240106,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+5,9 %) : écart réparti, pire tronçon Mauguio → Montpellier (14,1 km routés pour 12) ; cause non établie."
+     "note": "Hors tolérance au contrôle (+5,5 %, +5,9 % avant : La Fare-les-Oliviers placée à sa mairie) : écart réparti, pire tronçon Mauguio → Montpellier (14,1 km routés pour 12). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 187,2 km, +7,9 % : ce n’est pas le routeur ; cause non établie confirmée. Écart affiché sur la page : +4,8 % (181,9 km de tracé pour 173,5 imprimés), dans la tolérance."
     },
     "14": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1993/93_14.jpg",
@@ -240821,10 +240822,11 @@
        "label": "Castelnau-Chalosse",
        "km": 20,
        "kind": "ville",
-       "lat": 43.66474,
-       "lon": -0.84936,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 43.6649,
+       "lon": -0.84486,
+       "how": "nominatim-manuel",
+       "confidence": "ok",
+       "note": "placée à la mairie (règle 17)"
       },
       {
        "label": "Côte de Sarret",
@@ -240910,10 +240912,11 @@
        "label": "Origne",
        "km": 143,
        "kind": "ville",
-       "lat": 44.50537,
-       "lon": -0.50572,
-       "how": "commune-ign",
-       "confidence": "ok"
+       "lat": 44.49246,
+       "lon": -0.50252,
+       "how": "nominatim-manuel",
+       "confidence": "ok",
+       "note": "placée à la mairie, au bourg (règle 17), à 1,5 km de l'ancien point"
       },
       {
        "label": "Cabanac-et-Villagrains",
@@ -240961,9 +240964,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 180.9,
+      "routed_km": 177.6,
       "profile_km": 169,
-      "delta_pct": 7,
+      "delta_pct": 5.1,
       "tolerance_pct": 5,
       "coverage_pct": 85,
       "car_legs": 0,
@@ -240973,7 +240976,7 @@
       "backtracks_uncertain": 0
      },
      "circuit_km": 184.5,
-     "note": "Hors tolérance (+7,0 %) sur la part mesurée, circuit final de Bordeaux retiré (entrée au km 184,5) : Saucats → Villenave-d’Ornon fait 17,1 km routés pour 12 au profil, cause non établie (la mairie de Villenave ne règle rien)."
+     "note": "Hors tolérance au contrôle (+5,1 %, +7,0 % avant : Castelnau-Chalosse et Origne placés à leur mairie) sur la part mesurée, circuit final de Bordeaux retiré (entrée au km 184,5) : Saucats → Villenave-d’Ornon fait 17,1 km routés pour 12 au profil. La mairie annexe du Bourg de Villenave (15,7 km) n’est pas retenue : reprise en 1985/19, elle y allongeait les deux tronçons voisins. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 186,6 km, +10,4 % : ce n’est pas le routeur ; cause non établie confirmée. Écart affiché sur la page : +5,0 % (177,5 km de tracé pour 169 imprimés), dans la tolérance."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1993/93_19.jpg",
@@ -263174,8 +263177,11 @@
        "label": "Côte de Wormeldange",
        "km": 148.5,
        "kind": "côte",
-       "note": "194 m imprimés ; imprimé « Côte Wormeldange » ; non placée : le village de Wormeldange, au bord de la Moselle, est à 160 m sur EU-DEM, sous le sommet imprimé",
-       "confidence": "non-place"
+       "note": "194 m imprimés ; imprimé « Côte Wormeldange » ; placée à Wormeldange-Haut, le hameau du haut de la côte (216 m sur EU-DEM) : 14,5 km de Mertert pour 14,5 au profil (le village de Wormeldange, à 160 m, est en bas)",
+       "confidence": "ok",
+       "lat": 49.60974,
+       "lon": 6.40074,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Remich",
@@ -263191,8 +263197,11 @@
        "label": "Côte de Hostert",
        "km": 182,
        "kind": "côte",
-       "note": "402 m imprimés ; non placée : le village de Hostert (Niederanven) est à 330 m sur EU-DEM, 72 m sous le sommet",
-       "confidence": "non-place"
+       "note": "402 m imprimés ; placée au village de Hostert (Niederanven), 330 m sur EU-DEM, 72 m sous la cote imprimée (moins de 100 m, règle 14) : 20,5 km de Remich pour 22 au profil, 11 jusqu'à Luxembourg pour 10,5",
+       "confidence": "ok",
+       "lat": 49.65801,
+       "lon": 6.23334,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Luxembourg",
@@ -263205,15 +263214,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Au Luxembourg, la Géoplateforme renvoie 0 m : altitudes contrôlées sur EU-DEM (opentopodata eudem25m), à 50 m au plus de l'altitude imprimée (règle 14). Hors tolérance (−15,1 %), cause notée : −11,1 % en voiture (158,3 km) ; Côte de Hoscheid → Bettendorf fait 16,1 km routés pour 26,5 au profil (côte de Vianden non placée) et Remich → Luxembourg 23,9 pour 32,5 (côte de Hostert non placée) : boucles non placées. Aller-retour incertain de 1,6 km vers Bettendorf à la côte de Hoscheid : il vient de la côte de Vianden non placée (essai de l'audit Mireille : Vianden placée, il disparaît et l'étape passe à −8,5 %, mais la ville est 135 m sous le sommet imprimé).",
+     "note": "Au Luxembourg, la Géoplateforme renvoie 0 m : altitudes contrôlées sur EU-DEM (opentopodata eudem25m), règle 14. Hors tolérance (−10,4 %, −15,1 % avant le 29/12 : côtes de Wormeldange et de Hostert placées). Côte de Vianden non placée : la ville est 135 m sous la cote imprimée et le sommet n’a pas de nom (règle 21) ; la N 17 de Vianden à Fouhren atteint 354 m à 2,9 km de Vianden, pour 348 imprimés, et par ce point Hoscheid → Bettendorf ferait 25,7 km pour 26,5 au lieu de 16,1. Aller-retour incertain de 1,6 km vers Bettendorf à la côte de Hoscheid : il vient de ce point non placé. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 169,3 km, −4,9 %, dans la tolérance : une partie de l’écart tient au routeur vélo (Tuntange → Colmar-Berg 14,2 km à vélo pour 20, 17,6 en voiture). Écart affiché sur la page : −10,6 % (159,2 km de tracé pour 178 imprimés).",
      "route_check": {
-      "routed_km": 151.2,
+      "routed_km": 159.4,
       "profile_km": 178,
-      "delta_pct": -15.1,
+      "delta_pct": -10.4,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 10,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -263346,7 +263355,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−11,8 %), cause notée : −5,7 % en voiture (154,6 km) ; Primstal → Uchtelfangen fait 25,0 km routés pour 38,5 au profil, à vélo comme en voiture : détour non imprimé ; Uchtelfangen → Riegelsberg fait 12,9 km routés pour 10,5 et Riegelsberg → Saarbrücken 10,4 pour 15, écarts du profil qui se compensent en partie."
+     "note": "Hors tolérance (−11,8 %), cause notée : −6,9 % en voiture (152,6 km le 29/12, −5,7 % à la mesure précédente) ; Primstal → Uchtelfangen fait 25,0 km routés pour 38,5 au profil, à vélo comme en voiture : détour non imprimé ; Uchtelfangen → Riegelsberg fait 12,9 km routés pour 10,5 et Riegelsberg → Saarbrücken 10,4 pour 15, écarts du profil qui se compensent en partie. Essais du 29/12 : passer par le village de Perl n’ajoute que 0,1 km ; par celui d’Alsweiler, au pied de la côte et non à son sommet (non placé, règle 21), Primstal → Uchtelfangen ferait 28,0 km pour 38,5 : cause non établie confirmée."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/2002/2002-3a.jpg",
