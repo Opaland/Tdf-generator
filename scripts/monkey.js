@@ -70,6 +70,9 @@ const NASTY_STRINGS = [
   'undefined',
 ];
 
+// Toutes les pages de frontend/ (test/monkeyPages.test.js, #1112). Les
+// {jetons} sont remplacés par les identifiants de la démo semée. Ajouter en
+// fin de liste : l'ordre fait partie de ce qu'une graine rejoue.
 const PAGES = [
   { path: '/', name: 'editeur' },
   { path: '/tour.html', name: 'tour' },
@@ -79,6 +82,21 @@ const PAGES = [
   { path: '/archives.html', name: 'archives' },
   { path: '/diag.html', name: 'diag' },
   { path: '/login.html', name: 'login' },
+  { path: '/stage.html?id={stage}', name: 'stage' },
+  { path: '/tour.html?id={edition}', name: 'tour (édition)' },
+  { path: '/edition.html?annee=1951&etape=14', name: 'edition' },
+  { path: '/col.html?id=col-galibier', name: 'col' },
+  { path: '/passages.html?q=Galibier', name: 'passages' },
+  { path: '/coureurs.html', name: 'coureurs' },
+  { path: '/villes.html', name: 'villes' },
+  { path: '/femmes.html', name: 'femmes' },
+  { path: '/chiffres.html', name: 'chiffres' },
+  { path: '/departements.html', name: 'departements' },
+  { path: '/premieres.html', name: 'premieres' },
+  { path: '/toit.html', name: 'toit' },
+  { path: '/victoires.html', name: 'victoires' },
+  { path: '/explorer.html', name: 'explorer' },
+  { path: '/methode.html', name: 'methode' },
 ];
 
 function seedDemoData(dataDir) {
@@ -265,6 +283,13 @@ async function runSeed(seed) {
   });
   const base = `http://127.0.0.1:${appServer.address().port}`;
 
+  const stages = await (await fetch(`${base}/api/stages`)).json();
+  const editions = await (await fetch(`${base}/api/editions`)).json();
+  const pages = PAGES.map((p) => ({
+    ...p,
+    path: p.path.replace('{stage}', stages.find((s) => s.state === 'done').id).replace('{edition}', editions[0].id),
+  }));
+
   const launchOpts = process.env.PLAYWRIGHT_CHROMIUM_PATH
     ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }
     : {};
@@ -273,7 +298,7 @@ async function runSeed(seed) {
 
   console.log(`\n=== graine ${seed} (${ACTIONS_PER_PAGE} actions/page, ${PAGES.length} pages) ===`);
   const allFindings = [];
-  for (const pageDef of PAGES) {
+  for (const pageDef of pages) {
     const findings = await monkeyOnPage(context, base, pageDef, ACTIONS_PER_PAGE, rand);
     for (const f of findings) console.log(`  [${pageDef.name}] [${f.kind}] ${f.detail}`);
     allFindings.push(...findings);
@@ -323,7 +348,11 @@ async function main() {
   if (failed) process.exit(1);
 }
 
-main().catch((err) => {
-  console.error('ÉCHEC monkey.js :', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error('ÉCHEC monkey.js :', err);
+    process.exit(1);
+  });
+}
+
+module.exports = { PAGES };

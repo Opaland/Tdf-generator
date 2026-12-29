@@ -329,6 +329,13 @@
         for (let i = fromIdx; i < end; i++) {
           if ((prof[i].lat - w.lat) ** 2 + (prof[i].lon - w.lon) ** 2 <= tol) { best = i; break; }
         }
+        // De là, jusqu'au plus proche de ce passage (#1103, comme
+        // nearestSampleIdx) ; au-delà d'1 km sans mieux, on s'arrête.
+        const dc = (i) => (prof[i].lat - w.lat) ** 2 + (prof[i].lon - w.lon) ** 2;
+        for (let i = best + 1; i < end; i++) {
+          if (i > best + 1 && prof[i].d - prof[best].d > 1000) break;
+          if (dc(i) < dc(best)) best = i;
+        }
         fromIdx = best;
         if (Array.isArray(w.bonus_sec) && w.bonus_sec.length) bonusPoints.push({ m: prof[best].d, bonus_sec: w.bonus_sec });
         const nearClimb = climbs.some((c) => Math.abs(c.end_km * 1000 - prof[best].d) < 1200 && (w.kind === 'col'));

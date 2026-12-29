@@ -224,6 +224,16 @@ function requireAdmin(req, res, next) {
 // --- routes ------------------------------------------------------------------
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Bornes vérifiées avant tout traitement (#1101) : EMAIL_RE a un coût
+// quadratique (« a@....…@ » de 80 000 points : 9,8 s de blocage).
+const EMAIL_MAX = 254; // longueur maximale d'une adresse (RFC 5321)
+const PASSWORD_MAX = 1024;
+/** Message de refus d'un identifiant trop long, ou null. */
+function tropLong(email, password) {
+  if (email.length > EMAIL_MAX) return `Email invalide (${EMAIL_MAX} caractères au plus)`;
+  if (password.length > PASSWORD_MAX) return `Mot de passe trop long (${PASSWORD_MAX} caractères au plus)`;
+  return null;
+}
 const router = express.Router();
 
 // wrap() : Express 4 ne rattrape pas le rejet d'un handler async, et un rejet
@@ -231,6 +241,8 @@ const router = express.Router();
 router.post('/register', rateLimit, wrap(async (req, res) => {
   const email = String((req.body || {}).email || '').trim().toLowerCase();
   const password = String((req.body || {}).password || '');
+  const refus = tropLong(email, password);
+  if (refus) return res.status(400).json({ error: refus });
   if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Email invalide' });
   if (password.length < 8) return res.status(400).json({ error: 'Mot de passe trop court (8 caractères minimum)' });
   const db = getDb();
@@ -264,6 +276,8 @@ router.post('/register', rateLimit, wrap(async (req, res) => {
 router.post('/login', rateLimit, wrap(async (req, res) => {
   const email = String((req.body || {}).email || '').trim().toLowerCase();
   const password = String((req.body || {}).password || '');
+  const refus = tropLong(email, password);
+  if (refus) return res.status(400).json({ error: refus });
   const user = getDb().prepare('SELECT * FROM users WHERE email = ?').get(email);
   const ok = await verifyPassword(password, user ? user.password_hash : DUMMY_HASH || '');
   if (!user || !ok) return res.status(401).json({ error: 'Email ou mot de passe incorrect' });

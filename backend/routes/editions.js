@@ -41,6 +41,10 @@ function listEditions(db) {
     .map((e) => editionPublique({ ...nombresSurs(db, 'editions', e), source: e.source ? JSON.parse(e.source) : null }));
 }
 
+// Imports d'édition en cours (unitaires et en masse) : la restauration d'une
+// sauvegarde les attend, sinon ils remplaceraient les éditions restaurées (#1102).
+let importsEnCours = 0;
+
 module.exports = function register(app) {
   // ---------------------------------------------------------------- éditions / tours
   app.get('/api/editions', (req, res) => {
@@ -139,12 +143,15 @@ module.exports = function register(app) {
   app.post('/api/editions/import', wrap(async (req, res) => {
     const body = req.body || {};
     const category = body.category || 'hommes';
+    importsEnCours++;
     try {
       const result = await importEdition(body.year, { category, refuseIfGenerated: body.replace !== true });
       res.json({ edition: result.edition, stages: result.stages });
     } catch (err) {
       if (err.status !== 409) throw err;
       res.status(409).json({ error: err.message, edition_id: err.editionId, generated: err.generated });
+    } finally {
+      importsEnCours--;
     }
   }));
 
@@ -161,6 +168,7 @@ module.exports = function register(app) {
       return res.status(409).json({ error: 'Import en masse déjà en cours' });
     }
     importAllJob = { running: true, total: 0, done: 0, imported: [], failed: [], skipped: [], startedAt: new Date().toISOString() };
+    importsEnCours++;
     importAllEditions({
       refuseIfGenerated: true,
       onProgress: (p) => {
@@ -180,6 +188,7 @@ module.exports = function register(app) {
       })
       .finally(() => {
         importAllJob.running = false;
+        importsEnCours--;
       });
     res.status(202).json({ started: true });
   });
@@ -202,3 +211,4 @@ module.exports = function register(app) {
 };
 
 module.exports.listEditions = listEditions;
+module.exports.importEnCours = () => importsEnCours > 0;

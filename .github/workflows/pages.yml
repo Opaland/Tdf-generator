@@ -7,6 +7,9 @@ name: Démo interactive GitHub Pages
 # ordinaire republie ce catalogue tel quel plutôt que de régresser vers la
 # petite démo habituelle (voir le commentaire du step « Restaurer le cache
 # de données » — trouvaille en production du 28/08/2026).
+#
+# Ce workflow n'attend pas la CI de main, et c'est un choix assumé (#1112) :
+# main n'accepte que des PR dont les contrôles de CI requis sont verts.
 on:
   push:
     branches: [main]
@@ -40,6 +43,8 @@ permissions:
 # Relecture adverse : le run "full" continue de s'auto-annuler s'il est
 # redéclenché deux fois (comportement voulu), mais un push ordinaire vers la
 # petite démo ne l'interrompt plus.
+# Les deux modes peuvent donc finir dans le désordre : le job `deploy` a son
+# propre groupe, commun, et n'y publie que la tête de main (#1112).
 concurrency:
   group: pages-${{ github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise) && 'full-v6' || 'demo' }}
   cancel-in-progress: true
@@ -47,6 +52,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.construit.outputs.sha }}
     # 15 min suffit largement à la petite démo ; le catalogue complet
     # (inputs.full) prend ~2-3h en conditions réelles (mesuré localement,
     # concurrence 8) — un seul timeout généreux couvre les deux cas, un
@@ -325,6 +332,22 @@ jobs:
         with:
           path: data
           key: etapeforge-data-${{ github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise) && 'full-v6' || 'demo' }}-${{ github.run_id }}
+      # Un run long (full, reprise) construit le site avec le code de main
+      # d'aujourd'hui, pas celui de son départ des heures plus tôt : le
+      # 29/12/2026 à 00:10, il a republié un code plus ancien que le push de
+      # 23:08 (#1112). Les données calculées (data/, hors de git) ne bougent
+      # pas : un code récent sur un catalogue plus ancien, c'est ce que fait
+      # déjà chaque push. Placé après la sauvegarde du cache : un push arrivé
+      # après cette étape retrouve donc ce catalogue.
+      - name: Reprendre la tête de main avant de construire (run long)
+        if: ${{ github.event_name == 'workflow_dispatch' && (inputs.full || inputs.reprise) }}
+        run: |
+          git fetch --depth=1 origin main
+          git checkout --detach FETCH_HEAD
+          npm ci
+      - name: Noter le commit construit
+        id: construit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Construire la démo statique
         run: npm run build:site
       # Taille du site généré, en clair dans les logs : GitHub Pages refuse
@@ -347,9 +370,31 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Un seul déploiement à la fois, tous modes confondus (#1112).
+    concurrency:
+      group: pages-deploiement
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # main a avancé depuis la construction : le run de ce push plus récent
+      # publie son code (et le catalogue déjà en cache), ne pas repasser
+      # par-dessus. Tête illisible : échec visible, rien de publié.
+      - name: Vérifier que le site construit est celui de la tête de main
+        id: tete
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          CONSTRUIT: ${{ needs.build.outputs.sha }}
+        run: |
+          tete=$(gh api "repos/$DEPOT/commits/main" --jq .sha)
+          if [ "$tete" = "$CONSTRUIT" ]; then
+            echo "publier=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publier=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Site construit sur $CONSTRUIT, main est à $tete : non publié, le run du dernier push s'en charge"
+          fi
       - id: deployment
+        if: ${{ steps.tete.outputs.publier == 'true' }}
         uses: actions/deploy-pages@v5

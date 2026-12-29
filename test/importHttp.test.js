@@ -147,6 +147,40 @@ test('POST /api/import/fit : corps qui n\'est pas un FIT → 400, pas un crash s
   assert.match((await res.json()).error, /FIT illisible/i);
 });
 
+// #1106 : « File to small to be a FIT file » tel quel à l'écran.
+test('POST /api/import/fit : erreurs de la bibliothèque dites en français, 400', async () => {
+  const fit = encodeFit(syntheticFitPoints());
+  const enTete = Buffer.from(fit); enTete[0] = 99;
+  const signature = Buffer.from(fit); signature.write('XXXX', 8, 'ascii');
+  // Horodatage compressé sans horodatage précédent : la bibliothèque lève.
+  const abime = Buffer.from(fit); abime[14] = 0x80;
+  const cas = [
+    [fit.subarray(0, 8), /trop court/],
+    [enTete, /taille d'en-tête incorrecte/],
+    [signature, /signature « \.FIT » absente/],
+    [fit.subarray(0, 100), /fichier incomplet/],
+    [abime, /données abîmées .*détail technique : \S/],
+  ];
+  for (const [body, attendu] of cas) {
+    const res = await fetch(`${base}/api/import/fit`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body });
+    const { error } = await res.json();
+    assert.strictEqual(res.status, 400, error);
+    assert.match(error, attendu);
+    assert.doesNotMatch(error, /File |Incorrect|Missing/);
+  }
+});
+
+test('POST /api/import/gpx : GPX coupé → 400 en français, aucune étape créée', async () => {
+  const nb = () => require('../backend/db').getDb().prepare('SELECT COUNT(*) n FROM stages').get().n;
+  const avant = nb();
+  const res = await fetch(`${base}/api/import/gpx`, {
+    method: 'POST', headers: { 'Content-Type': 'application/gpx+xml' }, body: SYNTHETIC_GPX.slice(0, 700),
+  });
+  assert.strictEqual(res.status, 400);
+  assert.match((await res.json()).error, /GPX incomplet/);
+  assert.strictEqual(nb(), avant);
+});
+
 // Trouvaille de relecture adverse (16/09/2026) : express.json(), monté sans
 // restriction de chemin, doit rester sans effet sur ces deux routes même
 // quand le Content-Type ne correspond pas à ce que le front envoie

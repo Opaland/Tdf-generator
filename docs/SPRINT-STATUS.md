@@ -4304,12 +4304,12 @@ dont 1 146 non placés, aucune étape sans URL de source.
   Saint-Benoît retiré), 2002/19 −6,6 % → −16,8 %, désormais hors tolérance et
   affiché (règles 13 et 24 : l'aller-retour masquait le déficit). Plus aucun
   aller-retour sur les deux. Leçon : règle de curation 26.
-- [ ] 39.6 Le générateur doit-il exploiter `stage_itineraries.json` ? Aujourd'hui
+- [x] 39.6 Le générateur doit-il exploiter `stage_itineraries.json` ? Aujourd'hui
   seule la recherche par lieu le lit. Décision de l'utilisateur (31/10/2026) :
   essai sur une édition, écarts avant/après. Critères de l'essai : génération
   réelle dans une base jetable, aucune donnée ni code de production modifié,
   écart à la distance officielle mesuré par étape, routeur publié.
-  - [x] Essai (PR #541, `scripts/essai-itineraires.js`), 31/10. Écart absolu
+  - [x] Essai (PR #541, script supprimé le 29/12), 31/10. Écart absolu
     moyen, puis étapes à ±5 %, sur 21 étapes :
     - 2003, sans via curée : 31,4 % → 11,5 %, 5 → 10 ; sur les 12 étapes sans
       aucun repli voiture : 41,0 % → 17,0 %, 3 → 5. Le cas le plus favorable.
@@ -4323,7 +4323,7 @@ dont 1 146 non placés, aucune étape sans URL de source.
     - Limites : le circuit final n'est pas parcouru (2003/20 : −89,7 % → −47,5 %) ;
       les points de 2003/19 donnent +16,3 %, déjà hors tolérance au contrôle des
       itinéraires (+14,4 %) ; le prologue reste à 0 km, ce que le contrôle « distance » signale déjà (39.8).
-  - [ ] Généralisation : décidée par délégation le 27/12/2026, voir 44.27.
+  - [x] Généralisation : décidée par délégation le 27/12/2026, voir 44.27.
     Proposition, deux éditions à l'appui seulement : remplir les étapes sans via
     curée, ne pas remplacer les vias curées.
 - [x] 39.7 Cohérence après la revue — critères : le README ne porte plus de
@@ -4932,7 +4932,7 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
   passant : `editionFacts` et `comparaison` partagent la même édition
   précédente (années sans Tour), `cols-history.json` documente
   `lat`/`lon` facultatifs et `at_village`.
-- [ ] 41.3 Reprises sans décision produit, applicables dans tous les cas
+- [x] 41.3 Reprises sans décision produit, applicables dans tous les cas
   (après accord) : test des chiffres de la documentation, porte locale lue
   dans `ci.yml`, workflow « sources publiques » qui ouvre une issue, budget
   de taille, modèles d'issue et de PR.
@@ -7168,8 +7168,8 @@ passent en pointillé. Dans la tolérance : 1 201 sur 1 610.
 - [x] #1022, #1024, #1025 (S) — CA : pas de « Chargement… » sans script ; un
   départ incohérent n'est pas une traversée sûre ; dénivelé et « Écart » sur
   les pages à lire. #1023 reclassée M (aucune donnée de type d'étape).
-- [ ] #700, #1021 (M) — côtes impossibles ; reconstitutions très écartées.
-- [ ] #344 (L) — audit applicatif complet.
+- [x] #700, #1021 (M) — côtes impossibles ; reconstitutions très écartées.
+- [x] #344 (L) — audit applicatif complet.
 
 ## Release 2.0.0 (28/12/2026)
 
@@ -7375,7 +7375,7 @@ des dates futures ; textes.
   avec un budget nul. Mesure faite sur le jeu d'essai : la frise de l'accueil du
   site réel est plus lourde et n'est pas mesurée ; les données lues après
   l'affichage non plus.
-- [ ] 23g.3 (XS, #1067) Rattachements de 1991/13 et 1994/7. CA : corrigés sur une
+- [x] 23g.3 (XS, #1067) Rattachements de 1991/13 et 1994/7. CA : corrigés sur une
   source, ou motif écrit ici.
   Non corrigés (motif) : les deux rattachements sont dans
   `stage_itineraries.json`, hors du périmètre de ce lot. 1991/13 : Val-Louron
@@ -7452,3 +7452,33 @@ téléphone, avec contrôle d'accessibilité.
   navigateur.
 - [ ] Les notes de transcription montrent aux visiteurs des renvois internes
   (« règle 25 ») sur 71 pages d'édition — en attente de décision (éditorial).
+
+### Passage 3 — revue globale du dépôt
+
+Cinq revues (sécurité, serveur, interface, site public, docs et CI), chaque
+défaut reproduit avant d'être corrigé.
+
+- [x] 52.8 (M, #1101) Mode public : adresse et mot de passe bornés, petits corps
+  avant connexion, remplacement d'une trace réservé aux administrateurs. CA :
+  tests rouges sans le correctif ; la liste du guide est comparée au code.
+- [x] 52.9 (S, #1102) Pas de restauration de sauvegarde pendant un calcul. CA :
+  409, puis restauration juste une fois le calcul fini.
+- [x] 52.10 (M, #1103) GPX, TCX et KML suivent la même route. CA : 2018, étape 17,
+  63,7 km dans les trois ; zones masquées toujours coupées ; un point hors
+  tracé est daté au plus près.
+- [x] 52.11 (S, #1104) Demi-étapes dans la série de jours de montagne. CA : 4, 5a,
+  5b, 6 donnent 3 jours à l'étape 6.
+- [x] 52.12 (M, #1105) Éditeur : champs vidés enregistrés, un seul départ et une
+  seule arrivée, focus gardé au clavier.
+- [x] 52.13 (S, #1106) Mes traces : bilan par fichier, fichier coupé refusé, motifs
+  en français, une seule durée.
+- [x] 52.14 (S, #1107) Carte d'un tour et comparateur : alerte des contrôles,
+  adresse partageable.
+- [x] 52.15 (XS, #1108) Diagnostic : réimport au clavier, fichier choisi nommé.
+- [x] 52.16 (M, #1109) Fiches de col : phrases justes, altitude la plus récente
+  (Galibier : 2642 m), homonymes distingués.
+- [x] 52.17 (S, #1110) Recherches : accents et article facultatifs, prologue,
+  années sans Tour.
+- [x] 52.18 (XS, #1111) Distance inconnue dite « — », faux-plat borné à l'étape.
+- [x] 52.19 (S, #1112) Le site publié n'est jamais plus ancien que `main` ; droits
+  et délais de la CI ; guides à jour ; essai 39.6 supprimé.

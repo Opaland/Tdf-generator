@@ -105,7 +105,7 @@ test('variantes de texte : 4,5:1 sur blanc, carte, fond et en-tête de tableau ;
 
 test('export HTML d’un tour : la table du site, pas une copie', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'backend', 'exports.js'), 'utf8');
-  assert.match(src, /const TYPE_COLORS = require\('\.\.\/frontend\/common\.js'\)\.typeColors;/);
+  assert.match(src, /const TYPE_COLORS = EF\.typeColors;/);
   assert.match(src, /const TYPE_COLORS = \$\{JSON\.stringify\(TYPE_COLORS\)\};/);
   // Repli d'un type inconnu : le gris de EF.typeColor, pas l'ancien rouge « montagne ».
   assert.match(src, /TYPE_COLORS\[st\.stage\.stage_type\] \|\| '#555'/);

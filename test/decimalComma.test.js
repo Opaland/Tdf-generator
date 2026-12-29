@@ -12,7 +12,7 @@ test('contrôles : distances et écarts à la française', () => {
   const free = runChecks({ ...base, stage: {}, distanceM: 58049 }).items.map((i) => i.detail || '').join(' | ');
   assert.match(free, /58,0 km \(pas de distance cible/);
   const off = runChecks({ ...base, stage: { official_distance_km: 172.5 }, distanceM: 160800 }).items.map((i) => i.detail || '').join(' | ');
-  assert.match(off, /officielle 172,5 km \/ reconstitution 160,8 km \(écart -6,8 %/);
+  assert.match(off, /officielle 172,5 km \/ reconstitution 160,8 km \(écart −6,8 %/);
   assert.doesNotMatch(off, /\d\.\d/);
 });
 

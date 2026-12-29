@@ -22,7 +22,8 @@ if (!global.EF) global.EF = EF;
 const EFEdition = require('../frontend/edition.js');
 const EFCol = require('../frontend/col.js');
 const EFTrace = require('../frontend/trace.js');
-const { distKm } = require('./editionPages');
+const { distKm, colKey } = require('./editionPages');
+const { altitudesConnues } = require('./toitDuTour');
 const { cleNom } = require('./villesEtapes');
 const { version: VERSION } = require('../package.json');
 const NOTES_VERSION = require('../frontend/release-notes.json');
@@ -241,10 +242,16 @@ ${page.stages.map((s) => etapeHtml(page, s, recits[s.key], lieux, premieresIci.f
   return { chemin, html: gabarit({ site, chemin, titre, description: descriptionEdition(page), corps, donnees }) };
 }
 
+/** « étape 9 », « étape 9, prologue » : étapes des venues d'un col. */
+function etapesVenues(c) {
+  return [...new Set([...c.passages, ...EFCol.arrivees(c)].map((p) => EF.etapeBas(p.stage)))].join(', ');
+}
+
 /** Description d'un col : venues et années des éditions transcrites. */
 function descriptionCol(c) {
   const ys = EFCol.annees(c);
-  const quand = ys.length > 1 ? `de ${Math.min(...ys)} à ${Math.max(...ys)}` : `en ${ys[0]}`;
+  const [de, a] = [Math.min(...ys), Math.max(...ys)];
+  const quand = de === a ? `en ${de}${ys.length === 1 ? ` (${etapesVenues(c)})` : ''}` : `de ${de} à ${a}`;
   return `${c.name} dans le Tour de France : ${EFCol.comptesText(c)} ${quand}, dans les éditions transcrites village par village depuis les profils officiels.`;
 }
 
@@ -257,15 +264,35 @@ function periode(c) {
 }
 
 /** Noms portés par plusieurs fiches (trois « Col de l'Ange ») : leur titre
- * et leur ligne du sommaire disent les années, pour les distinguer. */
+ * et leur ligne du sommaire disent les années, pour les distinguer. Rend
+ * les noms, et les « nom, années » encore partagés. */
 const HOMONYMES = new WeakMap();
 function homonymes(cols) {
   if (HOMONYMES.has(cols)) return HOMONYMES.get(cols);
   const n = new Map();
-  for (const c of cols || []) n.set(c.name, (n.get(c.name) || 0) + 1);
+  for (const c of cols || []) for (const k of [c.name, `${c.name}, ${periode(c)}`]) n.set(k, (n.get(k) || 0) + 1);
   const s = new Set([...n].filter(([, k]) => k > 1).map(([nom]) => nom));
   HOMONYMES.set(cols, s);
   return s;
+}
+
+/** Années d'un col ; avec l'étape quand un homonyme a les mêmes (deux
+ * « Côte de Mane » en 2008, issue #1109). */
+function periodeDistincte(c, cols) {
+  const p = periode(c);
+  return /^\d+$/.test(p) && homonymes(cols).has(`${c.name}, ${p}`) ? `${p}, ${etapesVenues(c)}` : p;
+}
+
+/** Altitude du référentiel des cols (known_cols.json) quand un profil en
+ * imprime une à moins de ECART_REF_M ; sinon null : un homonyme (col de la
+ * Madeleine, 1993 m ou 448 m) ou le sommet plutôt que la route (cime de la
+ * Bonette, 2860 m ou 2802 m) ne la reçoit pas (issue #1109). */
+const ECART_REF_M = 30;
+let connues = null;
+function altitudeReference(c, imprimees = EFCol.altitudes(c)) {
+  connues = connues || altitudesConnues();
+  const k = connues.get(colKey(c.name));
+  return k && imprimees.some((a) => Math.abs(a - k.ele) < ECART_REF_M) ? k.ele : null;
 }
 
 /** Ligne d'un passage ou d'une arrivée, liée à l'étape de la page d'édition. */
@@ -293,7 +320,7 @@ function pageCol({ col, idx, recit = null, montees = null, site }) {
   site = base(site);
   const chemin = cheminCol(col.id);
   const double = idx && Array.isArray(idx.cols) && homonymes(idx.cols).has(col.name) && periode(col);
-  const titre = `${col.name}${double ? ` (${periode(col)})` : ''} dans l'histoire du Tour de France`;
+  const titre = `${col.name}${double ? ` (${periodeDistincte(col, idx.cols)})` : ''} dans l'histoire du Tour de France`;
   // Colonne « Premier au sommet » seulement si une valeur sourcée existe,
   // avec la réserve et la licence de col.html.
   const avecPremier = col.passages.some((p) => p.premier_au_sommet);
@@ -302,11 +329,14 @@ function pageCol({ col, idx, recit = null, montees = null, site }) {
     .sort((x, y) => x.p.year - y.p.year || ordre(x.p.stage)[0] - ordre(y.p.stage)[0] || (ordre(x.p.stage)[1] < ordre(y.p.stage)[1] ? -1 : 1))
     .map((x) => ligneCol(x.p, x.a, avecPremier)).join('\n');
   const alt = EFCol.altitudes(col);
+  // Altitude principale : le référentiel, sinon la dernière imprimée.
+  const ref = altitudeReference(col, alt);
+  const altitude = ref ?? alt[0];
   const autres = EFCol.autresNomsText(col);
   const place = typeof col.lat === 'number' && typeof col.lon === 'number';
   const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="index.html">Éditions et cols</a></p>
 <h1>${esc(col.name)}</h1>
-<p class="chapo">${esc(EFCol.comptesText(col))}.${alt.length ? ` Altitude imprimée sur les profils : ${alt.map((a) => `${esc(a)} m`).join(', ')}.` : ''}</p>
+<p class="chapo">${esc(EFCol.comptesText(col))}.${ref != null && ref !== alt[0] ? ` Altitude : ${esc(ref)} m (référentiel des cols).` : ''}${alt.length ? ` Altitude imprimée sur les profils : ${alt.map((a) => `${esc(a)} m`).join(', ')}.` : ''}</p>
 ${autres ? `<p>${esc(autres)}</p>` : ''}
 <p class="meta-line">${esc(EFCol.summary(col, idx))}</p>
 <p><a class="btn" href="${esc(`../col.html?id=${encodeURIComponent(col.id)}`)}">Frise et carte interactives</a></p>
@@ -333,7 +363,7 @@ ${avecPremier ? '<p class="meta-line">Premier au sommet : connu seulement pour l
     about: {
       '@type': col.kind === 'col' ? 'Mountain' : 'Place',
       name: col.name,
-      ...(place ? { geo: { '@type': 'GeoCoordinates', latitude: col.lat, longitude: col.lon, ...(alt.length ? { elevation: alt[0] } : {}) } } : {}),
+      ...(place ? { geo: { '@type': 'GeoCoordinates', latitude: col.lat, longitude: col.lon, ...(alt.length ? { elevation: altitude } : {}) } } : {}),
     },
   };
   return { chemin, html: gabarit({ site, chemin, titre, description: descriptionCol(col), corps, donnees }) };
@@ -710,7 +740,7 @@ function pageIndex({ editions, cols, site }) {
   const tries = [...cols].sort((a, b) => EFCol.venues(b) - EFCol.venues(a) || String(a.name).localeCompare(String(b.name), 'fr'));
   const liste = tries.map((c) => {
     const n = EFCol.venues(c);
-    return `<li><a href="col-${encodeURIComponent(c.id)}.html">${esc(c.name)}</a> <span class="meta-line">${n} venue${n > 1 ? 's' : ''}${periode(c) ? `, ${esc(periode(c))}` : ''}</span></li>`;
+    return `<li><a href="col-${encodeURIComponent(c.id)}.html">${esc(c.name)}</a> <span class="meta-line">${n} venue${n > 1 ? 's' : ''}${periode(c) ? `, ${esc(periodeDistincte(c, cols))}` : ''}</span></li>`;
   }).join('\n');
   const titre = 'Toutes les éditions et tous les cols du Tour de France, en pages à lire';
   const description = `${editions.length} éditions du Tour de France transcrites village par village et ${cols.length.toLocaleString('fr-FR')} cols et côtes, chacun sur une page complète : étapes, lieux traversés, kilomètres et altitudes imprimés, passages année par année.`;

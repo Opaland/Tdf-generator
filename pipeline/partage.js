@@ -10,6 +10,7 @@
 const { esc } = require('../backend/exports');
 const { balisesImage } = require('./imagePartage');
 const { SITE } = require('./siteDocs');
+const EF = require('../frontend/common.js');
 
 const DOSSIER = 'partage';
 
@@ -34,7 +35,10 @@ function descriptionCol(c) {
   const annees = [...new Set([...c.passages, ...arrivees].map((p) => p.year))].sort((a, b) => a - b);
   const a = arrivees.length + c.passages.filter((p) => p.arrivee).length;
   const n = c.passages.length + arrivees.length - a;
-  const quand = annees.length > 1 ? `de ${annees[0]} à ${annees[annees.length - 1]}` : `en ${annees[0]}`;
+  // Une seule venue : son étape, qui distingue deux « Côte de Mane » de 2008
+  // (issue #1109).
+  const [seule] = n + a === 1 ? [...c.passages, ...arrivees] : [];
+  const quand = annees.length > 1 ? `de ${annees[0]} à ${annees[annees.length - 1]}` : `en ${annees[0]}${seule && seule.stage != null ? ` (${EF.etapeBas(seule.stage)})` : ''}`;
   // Arrivées d'étape dites à part des passages (issue #919).
   return `${c.name} : ${[n || !a ? `${nb(n)} passage${n > 1 ? 's' : ''}` : '', a ? `${nb(a)} arrivée${a > 1 ? 's' : ''} d’étape` : ''].filter(Boolean).join(' et ')} du Tour de France ${quand}, dans les éditions transcrites village par village depuis les profils publiés.`;
 }
@@ -90,7 +94,7 @@ function pagesPartage({ editions, cols, site = SITE }) {
     const chemin = `${DOSSIER}/col-${encodeURIComponent(c.id)}.html`;
     pages.push({
       chemin,
-      html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: `col.html?id=${encodeURIComponent(c.id)}`, lien: `Voir les passages de ${c.name}` }),
+      html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: `col.html?id=${encodeURIComponent(c.id)}`, lien: `Voir les passages : ${c.name}` }),
     });
     // Anciennes adresses des fiches réunies (issue #921) : un lien déjà
     // partagé mène à la fiche réunie ; `ancienne` les tient hors du sitemap.
@@ -100,7 +104,7 @@ function pagesPartage({ editions, cols, site = SITE }) {
         ancienne: true,
         // Vers la page complète (story 50.1), lisible sans script, plutôt
         // que vers la vue interactive ; `cible` est relative à la racine.
-        html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: chemin, lien: `Voir les passages de ${c.name}` }),
+        html: pagePartage({ site, chemin, titre: `${c.name} dans l’histoire du Tour`, description: descriptionCol(c), cible: chemin, lien: `Voir les passages : ${c.name}` }),
       });
     }
   }

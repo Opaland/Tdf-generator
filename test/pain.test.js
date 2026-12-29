@@ -45,3 +45,32 @@ test('painIndex : le facteur de fatigue est plafonné à +60 % (5 jours consécu
   const longStreak = painIndex({ totalAscentM: 0, climbs: [], mountainStreak: 10 });
   assert.strictEqual(longStreak.fatigueFactor, 1.6);
 });
+
+test('consecutiveMountainDays : deux demi-étapes font un seul jour (#1104)', () => {
+  const Database = require('better-sqlite3');
+  const { consecutiveMountainDays } = require('../pipeline/pain');
+  const serie = (etapes, ordre) => {
+    const db = new Database(':memory:');
+    db.exec('CREATE TABLE stages (id INTEGER PRIMARY KEY, edition_id, stage_order, stage_type, state); CREATE TABLE climbs (stage_id, category)');
+    for (const [n, type, state = 'done'] of etapes) db.prepare('INSERT INTO stages (edition_id, stage_order, stage_type, state) VALUES (1, ?, ?, ?)').run(n, type, state);
+    const v = consecutiveMountainDays(db, 1, ordre);
+    db.close();
+    return v;
+  };
+  const M = 'montagne';
+  const P = 'plaine';
+  // 4, 5a, 5b, 6 : 5a et 5b partagent le numéro 5, donc la même valeur.
+  const tout = [[4, M], [5, M], [5, M], [6, M]];
+  assert.deepStrictEqual([4, 5, 6].map((n) => serie(tout, n)), [1, 2, 3]);
+  // Une seule demi-étape de montagne suffit, dans un ordre comme dans l'autre.
+  assert.strictEqual(serie([[4, M], [5, M], [5, P], [6, M]], 6), 3);
+  assert.strictEqual(serie([[4, M], [5, P], [5, M], [6, M]], 6), 3);
+  assert.strictEqual(serie([[4, M], [5, P], [5, M]], 5), 2);
+  // Demi-étape non générée : l'autre suffit si elle est de montagne.
+  assert.strictEqual(serie([[4, M], [5, M], [5, M, 'pending'], [6, M]], 6), 3);
+  // Arrêts inchangés : jour de plaine, étape non générée, numéro manquant.
+  assert.strictEqual(serie([[4, M], [5, P], [5, P], [6, M]], 6), 1);
+  assert.strictEqual(serie([[4, M], [5, M, 'pending'], [6, M]], 6), 1);
+  assert.strictEqual(serie([[4, M], [6, M]], 6), 1);
+  assert.strictEqual(serie([[4, M], [5, P]], 5), 0);
+});

@@ -82,11 +82,19 @@ async function doRestore() {
   const fileInput = document.getElementById('backup-file');
   const file = fileInput.files[0];
   if (!file) return;
+  let texte;
+  try {
+    texte = await file.text();
+  } catch {
+    msg.textContent = 'Erreur : le fichier n\'a pas pu être lu. Choisissez-le à nouveau. Aucune donnée n\'a été modifiée.';
+    return;
+  }
   let parsed;
   try {
-    parsed = JSON.parse(await file.text());
-  } catch (err) {
-    msg.textContent = 'Fichier JSON invalide : ' + err.message;
+    parsed = JSON.parse(texte);
+  } catch {
+    // Le message du moteur JavaScript est en anglais (#1108).
+    msg.textContent = 'Erreur : ce fichier n\'est pas du JSON valide (incomplet, ou d\'un autre type). Choisissez une sauvegarde téléchargée depuis cette page. Aucune donnée n\'a été modifiée.';
     return;
   }
   msg.textContent = 'Réimport en cours…';
@@ -108,7 +116,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const fileInput = document.getElementById('backup-file');
   const restoreBtn = document.getElementById('btn-restore');
-  fileInput.addEventListener('change', () => { restoreBtn.disabled = !fileInput.files.length; });
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    restoreBtn.disabled = !file;
+    // Le nom avant le remplacement, sans le message du fichier précédent (#1108).
+    document.getElementById('backup-nom').textContent = file ? `Fichier choisi : ${file.name}` : '';
+    document.getElementById('backup-msg').textContent = '';
+  });
   restoreBtn.addEventListener('click', EF.confirmClick(restoreBtn, {
     confirmText: 'confirmer le remplacement',
     confirmTitle: 'Cliquer à nouveau pour confirmer — remplace toutes les données produit existantes',

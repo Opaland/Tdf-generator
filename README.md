@@ -436,7 +436,8 @@ sur le réseau routier réel, repli OSRM si BRouter échoue, altimétrie IGN) �
 repli automatique sur le simulateur
 hors-ligne si une API est indisponible, avec étiquetage du mode utilisé. Lancé
 à la main avec `reprise`, il regénère seulement les étapes mal placées du
-catalogue. La
+catalogue ; ce run long publie le code de `main` au moment de construire le
+site, jamais celui de son départ. La
 création d'étapes reste réservée à la version locale (`npm start`).
 
 ## NAS Synology / Docker
@@ -495,6 +496,10 @@ d'OSRM et une stratégie d'alerting sur un kit pensé pour tourner en continu.
 - **JSON** complet par étape (`/api/stages/:id/export.json`)
 - **GPX** du tracé (`/api/stages/:id/export.gpx`) — les sommets des côtes
   détectées y figurent comme waypoints nommés (catégorie, pente)
+- **KML** du tracé (`/api/stages/:id/export.kml`) et parcours **TCX** pour
+  compteur GPS (`/api/stages/:id/export.tcx`)
+- **Roadbook** imprimable (`/api/stages/:id/roadbook.html`) — villes, côtes,
+  sprints, distances et temps de passage
 - **PNG** du profil (rendu SVG → canvas, bouton sur la fiche)
 - **CSV** du km par km (bouton sur la fiche)
 - **Page HTML autonome par tour** (`/api/editions/:id/export.html`) — mini-site
@@ -571,7 +576,7 @@ MONKEY_SEEDS=1,2,3 MONKEY_ACTIONS=40 npm run monkey   # plusieurs graines, plus 
 ```
 
 `scripts/monkey.js` déchaîne « Fatiha » (cyclosportive amatrice pressée, pas
-développeuse) sur les 8 écrans : clics et remplissages aléatoires (payloads
+développeuse) sur toutes les pages de `frontend/` : clics et remplissages aléatoires (payloads
 XSS/injection SQL/unicode/chaînes géantes…), redimensionnements, retours
 arrière, rechargements en plein chargement. Chaque séance est **reproductible
 par graine** (PRNG déterministe, pas `Math.random()`) : une graine qui trouve

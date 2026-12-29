@@ -20,6 +20,8 @@ test('description d’édition tirée de l’index, sans contrôle inventé', ()
 test('description de col : passages comptés, années distinctes et triées', () => {
   assert.match(descriptionCol(HOSTILE), /: 3 passages du Tour de France de 1953 à 1960,/);
   assert.match(descriptionCol({ ...HOSTILE, name: 'Côte de Laffrey', passages: [{ year: 1970 }] }), /^Côte de Laffrey : 1 passage du Tour de France en 1970,/);
+  // Une seule venue : son étape (deux « Côte de Mane » en 2008, #1109).
+  assert.match(descriptionCol({ name: 'Côte de Mane', passages: [{ year: 2008, stage: '9' }] }), /en 2008 \(étape 9\),/);
 });
 
 test('une page par édition et par col, balises OpenGraph absolues, cible interactive', () => {
@@ -34,6 +36,9 @@ test('une page par édition et par col, balises OpenGraph absolues, cible intera
   assert.match(ed, /<meta http-equiv="refresh" content="0; url=\.\.\/edition\.html\?annee=1953">/);
   assert.match(ed, /<a class="btn" href="\.\.\/edition\.html\?annee=1953">Voir le parcours de 1953<\/a>/);
   assert.match(col, /url=\.\.\/col\.html\?id=col-x"/);
+  // Ni « de Le Cratère » ni « de Col » : le nom après deux-points (#1109).
+  const [, ancienne] = pagesPartage({ editions: [], cols: [{ ...HOSTILE, name: 'Le Cratère', alias: ['cratere'] }] }).map((p) => p.html);
+  for (const h of [pagesPartage({ editions: [], cols: [{ ...HOSTILE, name: 'Le Cratère' }] })[0].html, ancienne]) assert.match(h, />Voir les passages : Le Cratère<\/a>/);
   assert.doesNotMatch(ed + col, /<script/);
 });
 

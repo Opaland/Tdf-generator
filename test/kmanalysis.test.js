@@ -112,3 +112,13 @@ test('detectFauxPlats(kmRows, samples) : porte bearingDeg/compass quand samples 
   assert.strictEqual(withSamples[0].bearingDeg, 90);
   assert.strictEqual(withSamples[0].compass, 'E');
 });
+
+test('detectFauxPlats : le dernier km, partiel, s\'arrête à la distance totale (#1111)', () => {
+  const trace = (m) => Array.from({ length: Math.ceil(m / 100) + 1 }, (_, i) => ({ dist_m: Math.min(i * 100, m), lat: 0, lon: i * 0.001 }));
+  const [fp] = detectFauxPlats(kmRows(Array(34).fill(2)), trace(33200));
+  assert.deepStrictEqual([fp.fromKm, fp.toKm, fp.lengthKm, fp.avgGradient], [0, 33.2, 33.2, 2]);
+  // Le km partiel ne pèse que sa longueur dans la pente moyenne.
+  assert.strictEqual(detectFauxPlats(kmRows([1, 1, 1, 2.9]), trace(3100))[0].avgGradient, 1.1);
+  // 2,2 km réels ne font pas un faux-plat de 3 km.
+  assert.deepStrictEqual(detectFauxPlats(kmRows([2, 2, 2]), trace(2200)), []);
+});

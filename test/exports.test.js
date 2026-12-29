@@ -585,3 +585,88 @@ test('stageToGpx : lacets serrés, échantillons rares — altitude juste à cha
   const erreurs = t.filter((p, i) => i <= pts.indexOf(pts.find((q) => q.lat === derniere.lat && q.lon === derniere.lon)) && Math.abs(p.ele - i) > 6);
   assert.deepStrictEqual(erreurs.length, 0, `${erreurs.length} altitude(s) fausse(s)`);
 });
+
+// --- #1103 : TCX et KML suivent la géométrie, comme le GPX -----------------
+
+const blocs = (xml, balise) => [...xml.matchAll(new RegExp(`<${balise}>([\\s\\S]*?)</${balise}>`, 'g'))].map((m) => m[1]);
+const pointsTcx = (tcx) => blocs(tcx, 'Track').map((t) => [...t.matchAll(
+  /<LatitudeDegrees>([^<]+)<\/LatitudeDegrees><LongitudeDegrees>([^<]+)<\/LongitudeDegrees><\/Position>\s*(?:<AltitudeMeters>([^<]+)<\/AltitudeMeters>\s*)?<DistanceMeters>([^<]+)</g
+)].map((m) => ({ lat: Number(m[1]), lon: Number(m[2]), ele: m[3] === undefined ? null : Number(m[3]), dist: Number(m[4]) })));
+const pointsKml = (kml) => blocs(kml, 'LineString').map((l) => l.match(/<coordinates>([^<]*)</)[1].trim().split(/\s+/)
+  .map((c) => c.split(',').map(Number)).map(([lon, lat, ele]) => ({ lat, lon, ele })));
+const longueur = (pts) => pts.reduce((m, p, i) => m + (i ? haversine(pts[i - 1], p) : 0), 0);
+const avecTrace = (pts, samples, router = 'brouter') => makeFull({
+  waypoints: [], climbs: [], samples,
+  track: { geojson: { geometry: { coordinates: pts.map((p) => [p.lon, p.lat]) } }, distance_m: longueur(pts), router, approx_segments: [] },
+});
+
+test('TCX et KML : un point par sommet de la géométrie, altitudes et distances cohérentes (#1103)', () => {
+  const { pts, samples, total } = routeSinueuse();
+  const full = avecTrace(pts, samples);
+  const [t, ...autresT] = pointsTcx(stageToTcx(full));
+  const [k, ...autresK] = pointsKml(stageToKml(full));
+  assert.deepStrictEqual([autresT.length, autresK.length], [0, 0]);
+  for (const p of [t, k]) {
+    assert.strictEqual(p.length, pts.length);
+    assert.ok(Math.abs(longueur(p) - total) / total < 0.01, `${Math.round(longueur(p))} m pour ${Math.round(total)} m`);
+  }
+  assert.ok(t.every((p, i) => p.ele === k[i].ele && p.ele >= 500), 'mêmes altitudes');
+  assert.strictEqual(t[0].dist, 0);
+  assert.ok(t.every((p, i) => !i || p.dist > t[i - 1].dist), 'DistanceMeters croissante');
+  assert.ok(Math.abs(t[t.length - 1].dist - total) < 1);
+});
+
+test('GPX, TCX, KML : une longue ligne droite n’est pas un trou, une zone masquée si (#1103)', () => {
+  // Tracé simplifié : un sommet tous les ~1,1 km, échantillons tous les 250 m.
+  const pts = Array.from({ length: 21 }, (_, i) => ({ lat: 45 + i * 0.01, lon: 6 }));
+  const samples = resamplePolyline(pts, 250).map((p) => ({ lat: p.lat, lon: p.lon, dist_m: p.dist, ele_raw_m: 100 }));
+  const nb = (full) => [blocs(stageToGpx(full), 'trkseg').length, pointsTcx(stageToTcx(full)).length, pointsKml(stageToKml(full)).length];
+  assert.deepStrictEqual(nb(avecTrace(pts, samples)), [1, 1, 1]);
+  const visible = (p) => p.lat < 45.055 || p.lat > 45.125;
+  const masque = avecTrace(pts.filter(visible), samples.filter(visible), 'trace');
+  assert.deepStrictEqual(nb(masque), [2, 2, 2]);
+  assert.match(stageToKml(masque), /<MultiGeometry>/);
+  // La distance reprend à sa vraie valeur après le trou.
+  const reprise = pointsTcx(stageToTcx(masque))[1][0];
+  assert.ok(Math.abs(reprise.dist - haversine(pts[0], reprise)) < 250, `reprise à ${reprise.dist} m`);
+});
+
+test('TCX d’une trace importée : distances des échantillons, même après une petite zone masquée (#1103)', () => {
+  // Géométrie = échantillons (pipeline/importTrack.js), la distance réelle est
+  // plus longue que les cordes (lacets).
+  const samples = Array.from({ length: 200 }, (_, i) => ({ lat: 45 + i * 0.0005, lon: 6, dist_m: i * 100, ele_raw_m: 100 + i }));
+  const full = (s) => avecTrace(s.map((p) => ({ lat: p.lat, lon: p.lon })), s, 'trace');
+  assert.deepStrictEqual(pointsTcx(stageToTcx(full(samples))).map((t) => t.map((p) => p.dist)), [samples.map((s) => s.dist_m)]);
+  // Trois points retirés : moins de 250 m à vol d'oiseau, un trou quand même.
+  const s = samples.filter((_, i) => i < 50 || i > 52);
+  const t = pointsTcx(stageToTcx(full(s)));
+  assert.deepStrictEqual(t.map((x) => x.length), [50, 147]);
+  assert.deepStrictEqual([t[1][0].dist, t[1][0].ele], [5300, 153]);
+});
+
+const kmDe = (full) => [...stageToTcx(full).matchAll(/<CoursePoint>[\s\S]*?<Time>([^<]+)</g)]
+  .map((m) => Math.round(((Date.parse(m[1]) - Date.parse('2024-07-14T08:00:00Z')) / 3600000) * 25 * 100) / 100);
+
+test('point hors tracé : placé au plus près, pas à l’entrée du rayon (#1103)', () => {
+  const samples = Array.from({ length: 161 }, (_, i) => ({ lat: 45, lon: 6 + (i * 250) / 78715, dist_m: i * 250, ele_raw_m: 100 }));
+  const col = { label: 'Col', kind: 'col', lat: 45 + 2000 / 111320, lon: 6 + 20000 / 78715 };
+  assert.deepStrictEqual(kmDe(makeFull({ samples, track: null, climbs: [], waypoints: [col] })), [20]);
+  // Un écart passager de la route n'arrête pas la recherche.
+  const lacet = samples.map((s, i) => (i === 72 ? { ...s, lat: 45 - 0.02 } : s));
+  assert.deepStrictEqual(kmDe(makeFull({ samples: lacet, track: null, climbs: [], waypoints: [col] })), [20]);
+});
+
+test('circuit : un point hors tracé reste au passage du tour en cours (#1103)', () => {
+  // Trois tours de 3 km (cercle), échantillons tous les 250 m ; le point est
+  // à 250 m du cercle et les tours suivants passent à peine plus près.
+  const r = 3000 / (2 * Math.PI);
+  const cercle = (m, rayon) => ({ lat: 45 + (rayon * Math.sin(m / r)) / 111320, lon: 6 + (rayon * Math.cos(m / r)) / 78715 });
+  const samples = Array.from({ length: 37 }, (_, i) => ({ ...cercle(i * 250, r + Math.floor(i / 12) * 5), dist_m: i * 250, ele_raw_m: 100 }));
+  const w = { label: 'Boucle', kind: 'via', ...cercle(1500, r + 250) };
+  const fin = { label: 'Demi-tour', kind: 'via', ...cercle(0, r) };
+  assert.deepStrictEqual(kmDe(makeFull({ samples, track: null, climbs: [], waypoints: [w, fin, w, fin, w] })), [1.5, 3, 4.5, 6, 7.5]);
+});
+
+test('écart du GPX : vrai signe moins, comme EF.formatDelta (#1103)', () => {
+  assert.match(stageToGpx(makeFull()), /écart à la distance officielle \(100,0 km\) : −1,6 %\./);
+});

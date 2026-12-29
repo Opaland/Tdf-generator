@@ -182,3 +182,22 @@ test('index des passages : même nom à moins de 1 km regroupé, homonymes éloi
   assert.deepStrictEqual(idx.places.map((p) => [p[0], p[4].length]), [['Tournai', 2], ['Saint-Gervais', 1], ['Saint-Gervais', 1]]);
   assert.ok(ep.distKm(50.6057, 3.3878, 50.6044, 3.3967) < ep.MERGE_KM);
 });
+
+test('un seul point transcrit : distance inconnue, pas 0 km (#1111)', () => {
+  const page = ep.editionPage;
+  const point = (label, km) => ({ label, km, lat: null, lon: null, kind: 'ville', note: '' });
+  const d = (s) => page(1986, { 1986: { stages: { 1: s } } }).stages[0].distance_km;
+  assert.strictEqual(d({ towns: [point('A', 0)] }), null);
+  assert.strictEqual(d({ towns: [point('A', 0)], length_km: 4.6 }), 4.6);
+  assert.strictEqual(d({ towns: [point('A', 0), point('B', 104.5)] }), 104.5);
+  // Données du dépôt : aucune étape publiée à 0 km.
+  assert.strictEqual(page(2026).stages.find((s) => s.key === '21').distance_km, null);
+  for (const y of [1986, 2026]) assert.ok(page(y).stages.every((s) => s.distance_km !== 0), String(y));
+});
+
+test('page à lire : distance inconnue écrite « — » (#1111)', () => {
+  const { pageEdition } = require('../pipeline/pagesLisibles');
+  const html = pageEdition({ page: ep.editionPage(2026), site: 'https://exemple.test/' });
+  assert.match(typeof html === 'string' ? html : html.html, /<strong>Distance du profil :<\/strong> — km/);
+  assert.doesNotMatch(typeof html === 'string' ? html : html.html, /Distance du profil :<\/strong> 0 km/);
+});

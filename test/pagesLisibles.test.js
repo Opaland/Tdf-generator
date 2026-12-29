@@ -305,7 +305,7 @@ test('cols homonymes : le titre et le sommaire disent les années (story 50.6)',
   const titres = new Map();
   for (const c of reel.cols) { const t = /<title>([^<]*)<\/title>/.exec(pageCol({ col: c, idx: reel, site: SITE }).html)[1]; titres.set(t, (titres.get(t) || 0) + 1); }
   const doubles = [...titres].filter(([, n]) => n > 1);
-  assert.ok(doubles.length <= 5, `titres encore identiques : ${doubles.map(([t, n]) => `${n}× ${t}`).join(' | ')}`);
+  assert.ok(doubles.length === 0, `titres encore identiques : ${doubles.map(([t, n]) => `${n}× ${t}`).join(' | ')}`);
 });
 
 // --- Story 50.8 : « Le Tour de France à <commune> » -------------------------
@@ -637,4 +637,38 @@ test('route calculée : les étapes que le profil n\'imprime pas, dites reconsti
   assert.doesNotMatch(page(de({ place: ['Rien', 44, 1, 'ville', []] })), /route calculée/);
   assert.doesNotMatch(page(null), /route calculée/);
   assert.strictEqual(communesParLieu({ etapes: [], communes: [] })({ place }), null, 'sans données');
+});
+
+test('cols homonymes de la même année : l\'étape dans le titre, la description et le sommaire (#1109)', () => {
+  const cols = colsIndex().cols;
+  const idx = { ...colsIndex(), cols };
+  for (const [nom, annee, etapes] of [['Côte de Mane', 2008, ['14', '9']], ['Côte du Moulin', 1982, ['10', '12']]]) {
+    const deux = cols.filter((c) => c.name === nom && c.passages.length === 1 && c.passages[0].year === annee);
+    assert.deepStrictEqual(deux.map((c) => c.passages[0].stage).sort(), etapes);
+    const sommaire = pageIndex({ editions: [], cols, site: SITE }).html;
+    for (const c of deux) {
+      const e = c.passages[0].stage;
+      const { html } = pageCol({ col: c, idx, site: SITE });
+      assert.ok(html.includes(`<title>${nom} (${annee}, étape ${e}) dans`), html.slice(0, 400));
+      assert.ok(html.includes(`1 passage relevé comme côte en ${annee} (étape ${e}),`));
+      assert.ok(sommaire.includes(`1 venue, ${annee}, étape ${e}</span>`));
+    }
+  }
+});
+
+test('altitude d\'un col : référentiel s\'il est proche d\'une valeur imprimée, sinon la plus récente (#1109)', () => {
+  const idx = colsIndex();
+  const page = (id) => pageCol({ col: idx.cols.find((c) => c.id === id), idx, site: SITE }).html;
+  const elevation = (h) => Number(/"elevation":(\d+)/.exec(h)[1]);
+  const galibier = page('col-galibier');
+  assert.strictEqual(elevation(galibier), 2642);
+  assert.match(galibier, /Altitude imprimée sur les profils : 2642 m, 2556 m, 2645 m/, 'les autres restent affichées');
+  // Le référentiel l'emporte (Iseran, 2764 m) et la page le dit.
+  assert.strictEqual(elevation(page('col-iseran')), 2764);
+  assert.match(page('col-iseran'), /Altitude : 2764 m \(référentiel des cols\)\. Altitude imprimée sur les profils : 2770 m/);
+  // Homonyme (Madeleine, 1993 m) et sommet (Bonette, 2860 m) écartés.
+  assert.strictEqual(elevation(page('col-madeleine-452-52')), 493);
+  assert.strictEqual(elevation(page('cime-bonette')), 2802);
+  // Sans référentiel : la dernière imprimée.
+  assert.strictEqual(elevation(page('col-saxel')), 944);
 });

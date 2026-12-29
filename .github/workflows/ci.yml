@@ -17,9 +17,15 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Aucun job n'écrit sur le dépôt. Délais par job (#1112) : larges devant les
+# durées mesurées, mais loin des 6 h par défaut si un job se bloque.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       matrix:
         node-version: [22, 26]
@@ -37,6 +43,7 @@ jobs:
 
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -50,10 +57,11 @@ jobs:
         run: npm audit --audit-level=high
 
   e2e:
-    # Navigateur réel sur la démo hors-ligne (scripts/e2e-smoke.js) : 8 écrans
-    # × 2 largeurs, échec sur erreur JS/console, requête locale en erreur ou
+    # Navigateur réel sur la démo hors-ligne (scripts/e2e-smoke.js) : tous les
+    # écrans sauf login.html × 2 largeurs, échec sur erreur JS/console, requête locale en erreur ou
     # débordement horizontal. Requêtes externes coupées : déterministe.
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -71,6 +79,7 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - name: Construire l'image Docker (kit Synology/VPS)

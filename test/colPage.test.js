@@ -39,8 +39,8 @@ test('frise : une case par année, franchi / curée sans / non curée / sans Tou
 
 test('résumé : une édition non curée n’est pas une absence', () => {
   const s = C.summary(IDX.cols[1], IDX);
-  assert.match(s, /Franchi lors de 2 éditions sur les 3 éditions transcrites \(1962 à 1970\)/);
-  assert.match(s, /54 éditions depuis 1903 pas encore transcrites : le col a pu y passer/);
+  assert.match(s, /^Passage lors de 2 éditions sur les 3 éditions transcrites \(1962 à 1970\)/);
+  assert.match(s, /54 éditions depuis 1903 pas encore transcrites : le Tour a pu y passer/);
 });
 
 test('case de frise : symbole et texte lisible, échappés', () => {
@@ -51,7 +51,7 @@ test('case de frise : symbole et texte lisible, échappés', () => {
   assert.ok(C.cellHtml({ year: 1944, state: 'no-tour', passages: [] }).includes('1944 : pas de Tour'));
 });
 
-test('altitudes imprimées : la plus fréquente d’abord ; lignes et passages échappés', () => {
+test('altitudes imprimées : la plus récente d’abord ; lignes et passages échappés', () => {
   assert.deepStrictEqual(C.altitudes(IDX.cols[1]), [2556, 2645]);
   const row = C.rowHtml({ ...IDX.cols[1], name: '<b>X</b>' });
   assert.ok(row.includes('&lt;b&gt;X&lt;/b&gt;'));
@@ -83,10 +83,14 @@ test('cases : libellé et symbole de chaque état ; titre échappé', () => {
   assert.strictEqual(f.find((c) => c.year === 1944).state, 'no-tour');
 });
 
-test('tri : le plus franchi d’abord même s’il vient après dans l’alphabet ; altitude la plus fréquente d’abord', () => {
+test('tri : le plus franchi d’abord même s’il vient après dans l’alphabet ; altitude la plus récente, puis la plus fréquente', () => {
   const cols = [{ id: 'a', name: 'A', passages: [{}] }, { id: 'z', name: 'Z', passages: [{}, {}] }];
   assert.deepStrictEqual(C.search(cols, '').map((c) => c.id), ['z', 'a']);
-  assert.deepStrictEqual(C.altitudes({ passages: [{ altitude_m: 2645 }, { altitude_m: 2556 }, { altitude_m: 2645 }] }), [2645, 2556]);
+  // Galibier : 2556 m quatre fois, 2645 deux fois, 2642 en dernier (#1109).
+  const p = (year, altitude_m) => ({ year, altitude_m });
+  const col = { passages: [p(1952, 2645), p(1953, 2556), p(1954, 2556), p(1998, 2645), p(1999, 2556), p(2026, null)], arrivees: [p(2024, 2642)] };
+  assert.deepStrictEqual(C.altitudes(col), [2642, 2556, 2645], 'aucune altitude masquée');
+  assert.deepStrictEqual(C.altitudes({ passages: [p(1950, null)] }), []);
 });
 
 // Story 46.4 (issue #919) : les arrivées d'étape au nom d'une fiche sont
@@ -150,7 +154,7 @@ test('#919 fiche : deux nombres dits à part, frise et tableau avec les arrivée
   assert.strictEqual(cells.find((c) => c.year === 1952).state, 'crossed');
   assert.match(C.cellHtml(cells.find((c) => c.year === 1952)), /1952 : arrivée d&#39;étape \(étape 10, arrivée\)|1952 : arrivée d'étape \(étape 10, arrivée\)/);
   assert.match(C.cellHtml(cells.find((c) => c.year === 1982)), /1982 : col franchi/);
-  assert.match(C.summary(col, { years: [1952, 1953, 1982], first: 1952, last: 1982, no_tour: [] }), /^Franchi ou arrivée d'étape lors de 2 éditions/);
+  assert.match(C.summary(col, { years: [1952, 1953, 1982], first: 1952, last: 1982, no_tour: [] }), /^Passage ou arrivée d'étape lors de 2 éditions/);
   const lignes = C.lignesHtml(col);
   assert.ok(lignes.indexOf('1952') < lignes.indexOf('Étape 3') && lignes.indexOf('Étape 3') < lignes.indexOf('Étape 16'), 'ordre des éditions puis des étapes');
   // Premier au sommet : juste après l'étape, sur chaque ligne (issue #1010).
@@ -181,4 +185,18 @@ test('col au dernier point de l\'étape : une arrivée, partout où elle se comp
   assert.strictEqual(C.nbArrivees(puy), C.venues(puy), 'une route sans issue : on n\'y passe pas, on y arrive');
   assert.strictEqual(C.comptesText(puy), `${C.venues(puy)} arrivées d'étape`);
   assert.match(require('../pipeline/partage').descriptionCol(puy), /^Puy de Dôme : \d+ arrivées d’étape du Tour/);
+});
+
+test('#1109 versant : article devant un nom commun, aucun devant un nom de lieu', () => {
+  const t = (v) => C.versantTitre(v, 2);
+  assert.strictEqual(t({ par: 'Col du Lautaret' }), 'Par le col du Lautaret');
+  assert.strictEqual(t({ depuis: 'Lac d\'Alfeld' }), 'Depuis le lac d\'Alfeld');
+  assert.strictEqual(t({ par: 'Côte de Mauvezin' }), 'Par la côte de Mauvezin');
+  for (const n of ['Laruns', 'Le Pont', 'Pont-de-Frappe', 'La Grave', 'constructor x']) assert.strictEqual(t({ depuis: n }), `Depuis ${n}`);
+});
+
+test('#1110 recherche d\'un col : article initial facultatif, sans élargir une recherche qui trouve', () => {
+  assert.deepStrictEqual(C.search(IDX.cols, 'le Galibier').map((c) => c.id), ['col-galibier']);
+  const cols = [{ name: 'La Plagne', passages: [] }, { name: 'Plagne', passages: [] }];
+  assert.deepStrictEqual(C.search(cols, 'la plagne').map((c) => c.name), ['La Plagne']);
 });

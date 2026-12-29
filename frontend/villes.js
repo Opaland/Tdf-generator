@@ -19,7 +19,10 @@ const EFVilles = {
   filtrer(villes, q) {
     const f = EFVilles.fold(q);
     if (!f) return villes;
-    return villes.filter((v) => [v.nom, ...(v.noms || [])].some((n) => EFVilles.formes(EFVilles.fold(n)).some((x) => x.includes(f))));
+    const porte = (m) => villes.filter((v) => [v.nom, ...(v.noms || [])].some((n) => EFVilles.formes(EFVilles.fold(n)).some((x) => x.includes(m))));
+    const trouvees = porte(f);
+    // Article initial facultatif : « L'Alpe d'Huez » est ici « Alpe d'Huez » (issue #1110).
+    return trouvees.length ? trouvees : porte(f.replace(/^(l|le|la|les) /, ''));
   },
 
   /** Tri d'une colonne : texte en ordre alphabétique français, nombres absents en dernier. */

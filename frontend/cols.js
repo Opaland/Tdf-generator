@@ -13,16 +13,26 @@ let shown = TRANCHE;
 let ROWS = [];
 const CAT_ORDER = EFProfile.CAT_RANK;
 
+/** Texte comparable : le pli de col.js et de villes.js (issue #1110). */
+function plier(s) {
+  return String(s || '').replace(/œ/gi, 'oe').replace(/æ/gi, 'ae').normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/** Côtes dont le nom contient la recherche ; article initial facultatif. */
+function chercherNom(cotes, saisie) {
+  const q = plier(saisie);
+  if (!q) return cotes;
+  const porte = (m) => cotes.filter((c) => EF.elisions(plier(c.name)).some((n) => n.includes(m)));
+  const trouvees = porte(q);
+  return trouvees.length ? trouvees : porte(q.replace(/^(l|le|la|les) /, ''));
+}
+
 function filtered() {
   const cat = document.getElementById('f-cat').value;
   const ed = document.getElementById('f-edition').value;
-  const q = document.getElementById('f-search').value.trim().toLowerCase();
-  return ALL.filter(
-    (c) =>
-      (!cat || c.category === cat) &&
-      (!ed || String(c.edition_id) === ed) &&
-      (!q || (c.name || '').toLowerCase().includes(q))
-  );
+  return chercherNom(ALL.filter((c) => (!cat || c.category === cat) && (!ed || String(c.edition_id) === ed)),
+    document.getElementById('f-search').value);
 }
 
 function renderStats(rows) {
@@ -30,7 +40,7 @@ function renderStats(rows) {
   for (const c of rows) byCat[c.category] = (byCat[c.category] || 0) + 1;
   const { highest, steepest, longest } = EF.recordsCols(rows);
   const tiles = [
-    { v: rows.length, l: 'côtes détectées' },
+    { v: rows.length, l: rows.length > 1 ? 'côtes détectées' : 'côte détectée' },
     {
       v: ['HC', '1', '2', '3', '4'].filter((k) => byCat[k]).map((k) => `${byCat[k]}×${k === 'HC' ? 'HC' : 'c' + k}`).join(' ') || '—',
       l: 'par catégorie',
@@ -95,7 +105,7 @@ function renderRows(from = 0) {
   if (!rows.length) tbody.innerHTML = '<tr><td colspan="9" class="meta-line">Aucune côte ne correspond à ces filtres.</td></tr>';
   const reste = rows.length - Math.min(shown, rows.length);
   document.getElementById('cols-more-wrap').hidden = reste <= 0;
-  document.getElementById('cols-count').textContent = rows.length ? `${Math.min(shown, rows.length)} côtes affichées sur ${rows.length}.` : '';
+  document.getElementById('cols-count').textContent = rows.length ? `${Math.min(shown, rows.length)} ${rows.length > 1 ? 'côtes affichées' : 'côte affichée'} sur ${rows.length}.` : '';
   document.getElementById('cols-more').textContent = `Afficher ${Math.min(TRANCHE, reste)} de plus`;
   EF.labelCells(document.getElementById('cols-table')); // colonnes .num (issue #706)
 }

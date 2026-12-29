@@ -41,7 +41,7 @@ const EFRecherche = {
     // même année se lisent dans l'ordre, pas par nom (issue #966).
     for (const [i, [cle, nom]] of (index.etapes || []).entries()) {
       const [y, e] = String(cle).split('/');
-      out.push({ groupe: 'etapes', n: N(`${y} etape ${e} ${nom}`), label: nom, detail: `${y}, ${String(e) === '0' ? 'prologue' : `étape ${e}`}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0, ordre: i });
+      out.push({ groupe: 'etapes', n: N(`${y} ${String(e) === '0' ? 'prologue ' : ''}etape ${e} ${nom}`), label: nom, detail: `${y}, ${String(e) === '0' ? 'prologue' : `étape ${e}`}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(e)}`, poids: Number(y) || 0, ordre: i });
     }
     // `autres` : texte cherché en plus du nom (anciens noms, graphies).
     for (const [id, nom, dep, accueils, noms] of index.villes || []) {
@@ -80,32 +80,54 @@ const EFRecherche = {
    * Moins de deux caractères : rien. Une année tapée avec un nom de col
    * (« Galibier 1952 ») mène aux étapes de l'année qui l'ont
    * passé ; sans étape trouvée, aux fiches de ce nom, toutes années.
+   * L'article initial est facultatif : un groupe sans résultat est relu sans
+   * lui (« L'Alpe d'Huez » : la ville est « Alpe d'Huez », issue #1110).
    */
   chercher(entrees, saisie, max = EFRecherche.MAX) {
     const q = EFRecherche.norme(saisie);
     if (q.length < 2) return [];
-    const mots = q.split(' ').map((m) => ` ${m}`);
     const exact = (e, x) => [e.n, ...(e.autres || [])].some((n) => EFRecherche.formes(n).includes(x));
-    const rang = (e) => (exact(e, q) ? 0 : EFRecherche.formes(e.n).some((n) => n.startsWith(q)) ? 1 : 2);
-    const porte = (n, cherches) => EFRecherche.formes(n).some((f) => { const t = ` ${f}`; return cherches.every((m) => t.includes(m)); });
-    const contient = (n) => porte(n, mots);
+    // Saisie qui a rempli chaque groupe : avec ou sans son article.
+    const saisies = new Map();
+    const rang = (e) => { const s = saisies.get(e.groupe); return exact(e, s) ? 0 : EFRecherche.formes(e.n).some((n) => n.startsWith(s)) ? 1 : 2; };
+    const porte = (n, cherches) => EFRecherche.formes(n).some((f) => { const t = ` ${f} `; return cherches.every((m) => t.includes(m)); });
     const par = new Map();
     const garder = (e) => {
       if (!par.has(e.groupe)) par.set(e.groupe, []);
       par.get(e.groupe).push(e);
     };
     const annees = q.split(' ').filter((m) => /^(19|20)\d\d$/.test(m));
-    const nom = q.split(' ').filter((m) => m !== annees[0]).join(' ');
-    const motsNom = nom.split(' ').map((m) => ` ${m}`);
-    const contientNom = (n) => porte(n, motsNom);
-    for (const e of entrees) {
-      if (contient(e.n) || (e.autres || []).some(contient)) { garder(e); continue; }
-      if (annees.length !== 1 || nom.length < 2 || !(e.etapes || []).length) continue;
-      if (!contientNom(e.n) && !(e.autres || []).some(contientNom)) continue;
-      for (const cle of e.etapes) {
-        const [y, etape] = cle.split('/');
-        if (y === annees[0]) garder({ ...e, detail: `${y}, ${String(etape) === '0' ? 'prologue' : `étape ${etape}`}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(etape)}` });
+    const sansAn = (s) => s.split(' ').filter((m) => m !== annees[0]).join(' ');
+    const nom = sansAn(q);
+    /** Range les entrées qui portent la saisie `s` ; `fin` : ' ' pour des
+     * mots entiers, '' pour des débuts de mots. */
+    const relever = (s, fin, lesquelles) => {
+      const decoupe = (x) => x.split(' ').map((m) => ` ${m}${fin}`);
+      const mots = decoupe(s);
+      const sNom = sansAn(s);
+      const motsNom = decoupe(sNom);
+      const contient = (n) => porte(n, mots);
+      const contientNom = (n) => porte(n, motsNom);
+      for (const e of lesquelles) {
+        if (!saisies.has(e.groupe)) saisies.set(e.groupe, s);
+        if (contient(e.n) || (e.autres || []).some(contient)) { garder(e); continue; }
+        if (annees.length !== 1 || sNom.length < 2 || !(e.etapes || []).length) continue;
+        if (!contientNom(e.n) && !(e.autres || []).some(contientNom)) continue;
+        for (const cle of e.etapes) {
+          const [y, etape] = cle.split('/');
+          if (y === annees[0]) garder({ ...e, detail: `${y}, ${String(etape) === '0' ? 'prologue' : `étape ${etape}`}`, href: `/edition.html?annee=${encodeURIComponent(y)}&etape=${encodeURIComponent(etape)}` });
+        }
       }
+    };
+    relever(q, '', entrees);
+    const court = q.replace(/^(l|le|la|les) /, '');
+    if (court !== q && court.length >= 2) {
+      // Un seul mot restant, déjà trouvé ailleurs avec son article : mot
+      // entier, « Le Mans » n'appelle pas le col de Manse.
+      const fin = par.size && !sansAn(court).includes(' ') ? ' ' : '';
+      const vides = entrees.filter((e) => !par.has(e.groupe));
+      for (const e of vides) saisies.delete(e.groupe);
+      relever(court, fin, vides);
     }
     // « Briançon 1952 » : l'index ne date que les cols et les étapes. Sans
     // résultat daté qui porte exactement ce nom, on ajoute les fiches du
@@ -134,13 +156,20 @@ const EFRecherche = {
     return [...out, ...sansAnnee];
   },
 
+  /** Vrai pour une année sans Tour (mêmes années que EFEdition.sansTour et
+   * NO_TOUR, pipeline/editionPages.js — un test compare). */
+  sansTour(annee) {
+    const y = Number(annee);
+    return y < 1903 || (y >= 1915 && y <= 1918) || (y >= 1940 && y <= 1946);
+  },
+
   /** Liste des résultats ; `esc` échappe le texte venu des données. */
   resultatsHtml(groupes, saisie, esc) {
     if (!groupes.length) {
       return EFRecherche.norme(saisie).length < 2
         ? '<p class="meta-line">Une édition, une étape, une ville, un col, un coureur, un village : deux lettres au moins.</p>'
         : `<p class="meta-line">Rien pour « ${esc(String(saisie).trim())} ».${/^\s*(19|20)\d{2}\s*$/.test(saisie)
-          ? ' Cette année n’est pas transcrite ville par ville : voir les <a href="/archives.html">Archives depuis 1903</a>.' : ''}</p>`;
+          ? EFRecherche.sansTour(saisie) ? ` Il n’y a pas eu de Tour de France en ${esc(String(saisie).trim())}.` : ' Cette année n’est pas transcrite ville par ville : voir les <a href="/archives.html">Archives depuis 1903</a>.' : ''}</p>`;
     }
     return groupes.map((g) => {
       const reste = g.total - g.items.length;

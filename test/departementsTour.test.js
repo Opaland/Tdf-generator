@@ -173,3 +173,9 @@ test('données du dépôt : lieux cumulés au budget, dans le dessin', () => {
   assert.ok(l.cases.length > 1000);
   assert.ok(l.cases.every(([x, y]) => x >= 0 && x <= l.dessin.largeur + 6 && y >= 0 && y <= l.dessin.hauteur + 6));
 });
+
+test('légende : les couches tirées des profils disent ce qu\'elles comptent (issue #1109)', () => {
+  assert.match(E.legende([{ n: 3 }], 'traverse'), /^Éditions dont un profil imprime un lieu ici : .*cran-0"><\/span> aucun lieu relevé/);
+  assert.match(E.legende([{ n: 3 }], 'villes'), /^Éditions : .*aucune/);
+  assert.match(E.legendeLieux([{ n: 3 }]), /^Éditions dont un profil imprime un lieu ici : /);
+});

@@ -13,6 +13,7 @@ const { haversine } = require('./geo');
 // Nombres des messages à la française (virgule décimale), comme l'interface
 // (EF.dec, frontend/common.js — revue globale du 19/10/2026). Les messages
 // déjà stockés gardent leur point jusqu'à la prochaine génération.
+const EF = require('../frontend/common.js');
 const frDec = (v) => (v == null ? v : String(v).replace('.', ','));
 const fr1 = (v) => frDec(v.toFixed(1));
 
@@ -215,7 +216,7 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       status: ok ? 'ok' : 'fail',
       detail: !nearZero
         ? `officielle ${frDec(target)} km / reconstitution ${fr1(kmGen)} km ` +
-          `(écart ${deltaEcrit >= 0 ? '+' : ''}${fr1(deltaEcrit)} %, tolérance ±${DIST_TOLERANCE_PCT} %)`
+          `(écart ${EF.formatDelta(deltaEcrit)}, tolérance ±${DIST_TOLERANCE_PCT} %)`
         : distinctCloseCities
         ? `reconstitution quasi nulle (${fr1(kmGen)} km pour ${frDec(target)} km officiels) — ` +
           `les points connus (${first.label}, ${last.label}) sont à ${fr1(straightM / 1000)} km l'un de l'autre ` +

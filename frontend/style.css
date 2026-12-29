@@ -87,6 +87,12 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+/* Champ masqué (.sr-only) dont le libellé tient lieu de bouton (#1108). */
+input.sr-only:focus-visible + label {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.nom-fichier { overflow-wrap: anywhere; }
 header.topbar :focus-visible { outline-color: var(--jaune); }
 /* Liens (issue #928) : le bleu par défaut du navigateur était la seule
    couleur hors palette. Les liens-boutons, la barre et la frise ont leurs

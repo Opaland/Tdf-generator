@@ -12,6 +12,7 @@ const { getSetting } = require('./settings');
 const { maskStage, parseZones, PRIVACY_ZONES_KEY } = require('../pipeline/privacy');
 const csp = require('./csp');
 const { arrondi, arrondir } = require('../pipeline/ficheCompacte');
+const EF = require('../frontend/common.js');
 
 // Story 42.4 : une page téléchargée puis ouverte depuis le disque n'a plus
 // l'en-tête CSP du serveur — elle embarque la même politique (empreintes
@@ -69,6 +70,11 @@ function frDay(v) {
   const m = typeof v === 'string' && v.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
   return m ? m[3] + '/' + m[2] + '/' + m[1] : v;
 }
+// Même écriture que EF.formatDelta (frontend/common.js, #1096) : vrai signe moins.
+function frDelta(d) {
+  const v = d.toFixed(1);
+  return (Number(v) === 0 ? '+0,0' : (d > 0 ? '+' : '−') + frDec(v.replace('-', ''))) + ' %';
+}
 // Même règle que EF.sansParcours (frontend/common.js, issue #982).
 function sansParcours(st) {
   return st.official_distance_km > 0 && st.generated_distance_km != null && st.generated_distance_km < 0.05 * st.official_distance_km;
@@ -106,29 +112,58 @@ function nearestSample(samples, targetM) {
   return best;
 }
 
+/** Trous des échantillons, en mètres le long du tracé : [[a, b], …]. Le pas
+ * est régulier ; un écart nettement plus grand (une fois et demie le pas
+ * médian) est une portion retirée par une zone de confidentialité. */
+function trousEchantillons(samples) {
+  const ecarts = samples.slice(1).map((s, i) => s.dist_m - samples[i].dist_m);
+  const pas = [...ecarts].sort((a, b) => a - b)[Math.floor(ecarts.length / 2)];
+  const trous = [];
+  ecarts.forEach((e, i) => { if (e > 1.5 * pas) trous.push([samples[i].dist_m, samples[i + 1].dist_m]); });
+  return { pas, trous };
+}
+
 /**
- * Points du tracé pour le GPX (issue #701) : la géométrie routée, un point
- * par sommet — pas les échantillons d'altimétrie (un tous les ~100 à 250 m),
- * qui coupaient les virages : un GPX réimporté perdait 8,4 % de la distance
- * sur une étape de montagne. Altitude interpolée entre les deux échantillons
- * qui encadrent le point en distance le long du tracé ; absente si l'un
- * d'eux est un trou de couverture (règle 10). Sans
- * géométrie, repli sur les échantillons.
+ * Points du tracé pour les exports GPX (issue #701), TCX et KML (#1103) : la
+ * géométrie routée, un point par sommet — pas les échantillons d'altimétrie
+ * (un tous les ~100 à 250 m), qui coupaient les virages : un GPX réimporté
+ * perdait 8,4 % de la distance sur une étape de montagne. Altitude
+ * interpolée entre les deux échantillons qui encadrent le point en distance
+ * le long du tracé ; absente si l'un d'eux est un trou de couverture
+ * (règle 10). Sans géométrie, repli sur les échantillons.
+ * @returns [[{ lat, lon, ele, dist_m }]] un tableau par portion continue :
+ *   un trou du tracé n'est pas relié par une droite
  */
-function gpxTrackPoints(full) {
+function trackSegments(full) {
   const coords = full.track && full.track.geojson && full.track.geojson.geometry && full.track.geojson.geometry.coordinates;
   const samples = full.samples || [];
-  if (!Array.isArray(coords) || coords.length < 2) {
-    return samples.map((s) => ({ lat: s.lat, lon: s.lon, ele: Number.isFinite(s.ele_raw_m) ? s.ele_raw_m : null }));
+  const { pas: pasEch, trous } = trousEchantillons(samples);
+  const segments = [[]];
+  const poser = (p, trou) => {
+    if (trou) segments.push([]);
+    segments[segments.length - 1].push(p);
+  };
+  const pos = (x) => ({ lat: x.lat, lon: x.lon });
+  const parEchantillon = !Array.isArray(coords) || coords.length < 2 ||
+    // Trace importée : la géométrie est faite des échantillons eux-mêmes,
+    // leur distance est la bonne (celle recalculée couperait les virages).
+    (coords.length === samples.length && samples.every((s, i) => haversine(pos(s), { lat: coords[i][1], lon: coords[i][0] }) < 1));
+  if (parEchantillon) {
+    samples.forEach((s, i) => poser(
+      { lat: s.lat, lon: s.lon, ele: Number.isFinite(s.ele_raw_m) ? s.ele_raw_m : null, dist_m: s.dist_m },
+      i > 0 && s.dist_m - samples[i - 1].dist_m > 1.5 * pasEch
+    ));
+    return segments.filter((sg) => sg.length);
   }
   // Distance cumulée le long du tracé (juste dans les lacets, où l'échantillon
   // le plus proche peut être celui du virage d'au-dessus), ré-ancrée dans
-  // l'espace après un saut : une zone de confidentialité retire des points
+  // l'espace après un trou : une zone de confidentialité retire des points
   // de la géométrie ET des échantillons (pipeline/privacy.js), et la distance
-  // recalculée sauterait par-dessus le trou (relecture adverse).
+  // recalculée sauterait par-dessus (relecture adverse). Un saut sans trou
+  // des échantillons est une ligne droite, pas un trou (#1103) : deux
+  // sommets d'un tracé simplifié sont souvent à plus de 250 m.
   const SAUT_M = 250;
   const FENETRE_M = 20000;
-  const pos = (x) => ({ lat: x.lat, lon: x.lon });
   const ancre = (p, depuis) => {
     // Échantillon le plus proche dans l'espace, vers l'avant seulement.
     let best = null;
@@ -139,15 +174,19 @@ function gpxTrackPoints(full) {
     }
     return best ? best.sm.dist_m : depuis;
   };
-  const out = [];
   let j = 0;
   let cible = 0;
   for (let i = 0; i < coords.length; i++) {
     const p = { lat: coords[i][1], lon: coords[i][0] };
+    let trou = false;
     if (i === 0) cible = samples.length ? ancre(p, samples[0].dist_m) : 0;
     else {
       const pas = haversine({ lat: coords[i - 1][1], lon: coords[i - 1][0] }, p);
-      cible = pas > SAUT_M ? ancre(p, cible) : cible + pas;
+      if (pas > SAUT_M && trous.length) {
+        const apres = ancre(p, cible);
+        trou = trous.some(([a, b]) => cible <= a + pasEch && apres >= b - pasEch);
+        cible = trou ? apres : cible + pas;
+      } else cible += pas;
     }
     let ele = null;
     if (samples.length) {
@@ -160,9 +199,9 @@ function gpxTrackPoints(full) {
         ele = Math.round((a.ele_raw_m + t * (b.ele_raw_m - a.ele_raw_m)) * 10) / 10;
       }
     }
-    out.push({ lat: p.lat, lon: p.lon, ele });
+    poser({ lat: p.lat, lon: p.lon, ele, dist_m: cible }, trou);
   }
-  return out;
+  return segments.filter((sg) => sg.length);
 }
 
 /**
@@ -250,15 +289,19 @@ function stageToGpx(full, opts = {}) {
     })
     .concat(climbWpts ? [climbWpts] : [])
     .join('\n');
-  const tous = gpxTrackPoints(full);
+  const tous = trackSegments(full);
+  const compte = (sgs) => sgs.reduce((n, sg) => n + sg.length, 0);
+  const longueur = (sgs) => sgs.reduce((m, sg) => m + longueurM(sg), 0);
+  // Portion par portion : la simplification ne peut pas effacer le bord d'un trou.
+  const simplifies = (t) => tous.map((sg) => simplifier(sg, t));
   // Simplification, tolérance doublée tant que le tracé dépasse
   // GPX_POINTS_MAX points (taille du site publié, relecture adverse) ; la
   // tolérance réellement appliquée est écrite dans les métadonnées.
   let tol = opts.simplifierM || 0;
-  let gardes = tol ? simplifier(tous, tol) : tous;
-  while (tol && gardes.length > GPX_POINTS_MAX && tol < 160) {
+  let gardes = tol ? simplifies(tol) : tous;
+  while (tol && compte(gardes) > GPX_POINTS_MAX && tol < 160) {
     tol *= 2;
-    gardes = simplifier(tous, tol);
+    gardes = simplifies(tol);
   }
   // Métadonnées (issue #684) : édition, nature du tracé, écart à la
   // distance officielle, simplification, source.
@@ -275,30 +318,18 @@ function stageToGpx(full, opts = {}) {
   const lignes = [];
   if (ed.name) lignes.push(`Édition : ${propre(ed.name, 120)}${ed.year ? ` (${propre(ed.year, 10)})` : ''}.`);
   if (trace) lignes.push('Trace enregistrée (GPS), pas un tracé reconstitué.');
-  else lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque)${gen > 0 ? ` : ${fr(gen)} km` : ''}${delta != null ? `, écart à la distance officielle (${fr(off)} km) : ${delta >= 0 ? '+' : ''}${fr(delta)} %` : ''}.`);
-  if (gardes.length !== tous.length) {
-    const l0 = longueurM(tous);
-    const l1 = longueurM(gardes);
+  else lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque)${gen > 0 ? ` : ${fr(gen)} km` : ''}${delta != null ? `, écart à la distance officielle (${fr(off)} km) : ${EF.formatDelta(delta)}` : ''}.`);
+  if (compte(gardes) !== compte(tous)) {
+    const l0 = longueur(tous);
+    const l1 = longueur(gardes);
     const dl = l0 > 0 ? ((l1 - l0) / l0) * 100 : 0;
-    lignes.push(`Tracé simplifié pour le téléchargement : ${gardes.length} points sur ${tous.length}, écart au tracé d'origine d'environ ${tol} m au plus à l'horizontale et 5 m en altitude, longueur ${Math.abs(dl) < 0.005 ? 'inchangée' : `${dl > 0 ? '+' : ''}${fr(dl, 2)} %`}.`);
+    lignes.push(`Tracé simplifié pour le téléchargement : ${compte(gardes)} points sur ${compte(tous)}, écart au tracé d'origine d'environ ${tol} m au plus à l'horizontale et 5 m en altitude, longueur ${Math.abs(dl) < 0.005 ? 'inchangée' : `${EF.signe(dl.toFixed(2))} %`}.`);
   }
   let src = ed.source;
   try { if (typeof src === 'string') src = JSON.parse(src); } catch { src = null; }
   if (src && typeof src.liste_etapes === 'string') lignes.push(`Liste des étapes : ${propre(src.liste_etapes)}.`);
-  // Un segment par portion continue : un trou (zone de confidentialité,
-  // saut de plus de 250 m) n'est pas relié par une droite.
-  const rang = new Map(tous.map((p, i) => [p, i]));
-  const segments = [[]];
-  for (let i = 0; i < gardes.length; i++) {
-    const p = gardes[i];
-    const q = gardes[i - 1];
-    // Saut dans le tracé d'origine (deux points voisins à plus de 250 m) :
-    // un nouveau segment.
-    const sautOrig = q && rang.get(p) - rang.get(q) === 1 && haversine(q, p) > 250;
-    if (sautOrig && segments[segments.length - 1].length) segments.push([]);
-    segments[segments.length - 1].push(p);
-  }
-  const pts = segments.filter((sg) => sg.length).map((sg) => `    <trkseg>\n${sg
+  // Un segment par portion continue (trou : zone de confidentialité).
+  const pts = gardes.map((sg) => `    <trkseg>\n${sg
     .map(
       (p) =>
         // <ele> omis sur un trou de couverture altimétrique (règle 10) : un
@@ -402,17 +433,19 @@ function stageToTcx(full) {
     .map((p) => p.xml)
     .join('\n');
 
-  const trackpoints = samples
+  // La géométrie du tracé, comme le GPX (#1103) ; un <Track> par portion
+  // continue (Course_t en admet plusieurs).
+  const tracks = trackSegments(full).map((sg) => `      <Track>\n${sg
     .map(
-      (s) =>
+      (p) =>
         `      <Trackpoint>\n` +
-        `        <Time>${timeAt(s.dist_m)}</Time>\n` +
-        `        <Position><LatitudeDegrees>${s.lat.toFixed(6)}</LatitudeDegrees><LongitudeDegrees>${s.lon.toFixed(6)}</LongitudeDegrees></Position>\n` +
-        (Number.isFinite(s.ele_raw_m) ? `        <AltitudeMeters>${s.ele_raw_m}</AltitudeMeters>\n` : '') + // facultatif (minOccurs=0), omis plutôt que 0 m
-        `        <DistanceMeters>${s.dist_m.toFixed(1)}</DistanceMeters>\n` +
+        `        <Time>${timeAt(p.dist_m)}</Time>\n` +
+        `        <Position><LatitudeDegrees>${p.lat.toFixed(6)}</LatitudeDegrees><LongitudeDegrees>${p.lon.toFixed(6)}</LongitudeDegrees></Position>\n` +
+        (Number.isFinite(p.ele) ? `        <AltitudeMeters>${p.ele}</AltitudeMeters>\n` : '') + // facultatif (minOccurs=0), omis plutôt que 0 m
+        `        <DistanceMeters>${p.dist_m.toFixed(1)}</DistanceMeters>\n` +
         `      </Trackpoint>`
     )
-    .join('\n');
+    .join('\n')}\n      </Track>`).join('\n');
 
   const totalDistM = track ? track.distance_m : (samples[samples.length - 1]?.dist_m || 0);
 
@@ -428,9 +461,7 @@ function stageToTcx(full) {
         <DistanceMeters>${totalDistM.toFixed(1)}</DistanceMeters>
         <Intensity>Active</Intensity>
       </Lap>
-      <Track>
-${trackpoints}
-      </Track>
+${tracks}
       <Notes>${esc(stage.name)} — Généré par ÉtapeForge. Horaires synthétiques (vitesse moyenne conventionnelle 25 km/h), pas une sortie réellement enregistrée.</Notes>
 ${coursePoints}
     </Course>
@@ -487,10 +518,18 @@ function stageToKml(full) {
     )
     .join('\n');
 
-  const trackCoords = samples.map((s) => coordTuple(s.lat, s.lon, s.ele_raw_m)).join(' ');
+  // La géométrie du tracé, comme le GPX (#1103) ; une ligne par portion
+  // continue, un point isolé entre deux trous n'en fait pas une.
+  const segments = trackSegments(full);
+  const lignes = segments.some((sg) => sg.length > 1) ? segments.filter((sg) => sg.length > 1) : segments;
+  const deg = (v) => Number(v.toFixed(6));
   // En absolute, un point sans altitude retomberait au niveau de la mer :
   // s'il manque une seule altitude, le tracé reste collé au sol (défaut KML).
-  const trackAltitudeMode = samples.every((s) => Number.isFinite(s.ele_raw_m)) ? '\n        <altitudeMode>absolute</altitudeMode>' : '';
+  const trackAltitudeMode = lignes.every((sg) => sg.every((p) => Number.isFinite(p.ele))) ? '\n        <altitudeMode>absolute</altitudeMode>' : '';
+  const lineStrings = lignes.map((sg) => `      <LineString>${trackAltitudeMode}
+        <coordinates>${sg.map((p) => coordTuple(deg(p.lat), deg(p.lon), p.ele)).join(' ')}</coordinates>
+      </LineString>`).join('\n');
+  const trackGeometry = lignes.length > 1 ? `      <MultiGeometry>\n${lineStrings}\n      </MultiGeometry>` : lineStrings;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
@@ -505,9 +544,7 @@ ${climbPlacemarks}
     <Placemark>
       <name>${esc(stage.name)}</name>
       <styleUrl>#etapeforge-track</styleUrl>
-      <LineString>${trackAltitudeMode}
-        <coordinates>${trackCoords}</coordinates>
-      </LineString>
+${trackGeometry}
     </Placemark>
   </Document>
 </kml>`;
@@ -516,8 +553,8 @@ ${climbPlacemarks}
 // Décimation partagée avec le frontend (profile.js expose aussi module.exports).
 const { decimate } = require('../frontend/profile');
 // Couleurs des types d'étape : la table du site, jamais une copie (issue #708).
-const TYPE_COLORS = require('../frontend/common.js').typeColors;
-const { ECART_FORT_PCT } = require('../frontend/common.js');
+const TYPE_COLORS = EF.typeColors;
+const { ECART_FORT_PCT } = EF;
 
 // Valeur d'une colonne numérique telle qu'elle peut sortir en HTML : un
 // nombre fini, sinon null. SQLite garde un texte non numérique dans une
@@ -594,15 +631,24 @@ function approxM(a, b) {
  * Parmi les échantillons restants, on prend le PREMIER assez proche du
  * meilleur (2× la distance minimale, au moins 300 m — de l'ordre du pas
  * d'échantillonnage), donc le passage du tour en cours plutôt qu'un tour
- * suivant à peine plus proche.
+ * suivant à peine plus proche. De là, on avance jusqu'au plus proche de ce
+ * passage : un point à 2 km du tracé était daté dès l'entrée dans le rayon
+ * de 4 km (#1103). On s'arrête après PASSAGE_M sans mieux : assez pour un
+ * lacet qui éloigne un instant, trop peu pour atteindre le tour suivant.
  */
+const PASSAGE_M = 1000;
 function nearestSampleIdx(w, samples, fromIdx = 0) {
   let bd = Infinity;
   for (let i = fromIdx; i < samples.length; i++) bd = Math.min(bd, approxM(w, samples[i]));
   if (!Number.isFinite(bd)) return -1;
   const tol = Math.max(2 * bd, 300);
-  for (let i = fromIdx; i < samples.length; i++) if (approxM(w, samples[i]) <= tol) return i;
-  return -1;
+  let best = fromIdx;
+  while (approxM(w, samples[best]) > tol) best++;
+  for (let i = best + 1; i < samples.length; i++) {
+    if (i > best + 1 && samples[i].dist_m - samples[best].dist_m > PASSAGE_M) break;
+    if (approxM(w, samples[i]) < approxM(w, samples[best])) best = i;
+  }
+  return best;
 }
 
 /**
@@ -876,7 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.innerHTML = '<h2>' + escHtml(st.stage.name) + '</h2>' +
       '<div class="meta">' + [escHtml(frDay(st.stage.date)), escHtml(st.stage.stage_type),
         ...(sansParcours(st.stage) ? [frDec(st.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(st.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m']),
-        delta != null && !sansParcours(st.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
+        delta != null && !sansParcours(st.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + frDelta(delta) + ')' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
       ].filter(Boolean).join(' · ') + '</div>' +
       (sansParcours(st.stage) ? '' : st.profile.length ? EFProfile.renderProfileSVG(st, { width: 1000, height: 260 }) : '<em>non générée</em>');
     cont.appendChild(card);
@@ -976,7 +1022,7 @@ document.addEventListener('DOMContentLoaded', () => {
   card.className = 'stagecard';
   card.innerHTML = '<div class="meta">' + [escHtml(frDay(STAGE.stage.date)), escHtml(STAGE.stage.stage_type),
       ...(sansParcours(STAGE.stage) ? [frDec(STAGE.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(STAGE.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(STAGE.stage.total_ascent_m || '?') + ' m']),
-      delta != null && !sansParcours(STAGE.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + (delta >= 0 ? '+' : '') + frDec(delta.toFixed(1)) + ' %)' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
+      delta != null && !sansParcours(STAGE.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + frDelta(delta) + ')' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
     ].filter(Boolean).join(' · ') + '</div>' +
     (sansParcours(STAGE.stage) ? '' : STAGE.profile.length ? EFProfile.renderProfileSVG(STAGE, { width: 1000, height: 260 }) : '<em>non générée</em>') +
     STAGE.climbs.map(c => '<div class="climb"><b>' + escHtml(c.name) + '</b> — cat. ' + escHtml(c.category) +

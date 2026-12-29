@@ -16,6 +16,7 @@ const { communesAlong } = require('../../pipeline/communes');
 const { communeDe } = require('../../pipeline/importTrack');
 const { masque, parseZones, PRIVACY_ZONES_KEY } = require('../../pipeline/privacy');
 const { getSetting } = require('../settings');
+const { requireAdmin } = require('../auth');
 
 /** Waypoints reçus par POST/PUT /api/stages → lignes validées (règle 8).
  * Tous les champs que l'import d'une édition écrit (pipeline/importer.js)
@@ -317,7 +318,10 @@ module.exports = function register(app) {
     }
   }));
 
-  app.post('/api/stages/:id/generate', wrap(async (req, res) => {
+  // Remplacer une trace importée la détruit, comme DELETE : réservé à l'admin
+  // en mode public (#1101 ; sans effet en usage local).
+  const adminSiRemplacement = (req, res, next) => (req.body?.remplacerTrace === true ? requireAdmin(req, res, next) : next());
+  app.post('/api/stages/:id/generate', adminSiRemplacement, wrap(async (req, res) => {
     const id = stageId(req.params.id);
     // Étape inexistante : 404, pas un 202 suivi d'un échec qui notifiait le
     // webhook à volonté (issue #837).

@@ -234,3 +234,18 @@ test('site (édition) : édition inexistante -> 404 (pas 500)', async () => {
   const res = await fetch(`${base}/api/editions/999999/site`);
   assert.strictEqual(res.status, 404);
 });
+
+test('mini-sites (étape et tour) : écart au vrai signe moins, comme EF.formatDelta (#1103)', async () => {
+  const EF = require('../frontend/common.js');
+  const { stageToStandaloneHtml, tourToStandaloneHtml } = require('../backend/exports');
+  const db = require('../backend/db').getDb();
+  const ed = db.prepare("INSERT INTO editions (name, year, is_custom) VALUES ('Écarts', 2026, 1)").run().lastInsertRowid;
+  const st = db.prepare("INSERT INTO stages (edition_id, stage_order, name, state, official_distance_km, generated_distance_km) VALUES (?, 1, 'É', 'done', 100, 98.4)").run(ed).lastInsertRowid;
+  for (const html of [stageToStandaloneHtml(st), tourToStandaloneHtml(ed)]) {
+    assert.match(html, /\(écart ' \+ frDelta\(delta\) \+ '\)'/);
+    // Le code embarqué dans la page, exécuté tel quel.
+    const source = html.slice(html.indexOf('function escHtml('), html.indexOf('// Même règle que EF.sansParcours'));
+    const frDelta = new Function(`${source}; return frDelta;`)();
+    for (const d of [-1.6, 4.25, 0, -0.04, 0.04, -12]) assert.strictEqual(frDelta(d), EF.formatDelta(d));
+  }
+});

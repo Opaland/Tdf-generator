@@ -44,9 +44,15 @@ function tagContent(text, tag) {
  * suivant est ignorée. Aucune recherche ne dépasse le `<` suivant : une
  * regex `<trkpt\b([^>]*)>` balayait tout le reste du texte à chaque
  * `<trkpt ` jamais fermé (910 Ko : 53 s — relecture adverse). Commentaires
- * et sections CDATA sont sautés : un `<trkpt>` commenté n'est pas un point. */
+ * et sections CDATA sont sautés : un `<trkpt>` commenté n'est pas un point.
+ *
+ * `incomplet` : racine <gpx> ouverte et jamais fermée, donc fichier coupé
+ * (#1106). Tout XML valide ferme sa racine ; préfixe d'espace de noms, casse
+ * et blancs avant `>` sont admis, ce qui suit la fermeture est ignoré. */
 function openingTags(text) {
   const tags = [];
+  let ouverte = false;
+  let fermee = false;
   let pos = text.indexOf('<');
   while (pos !== -1) {
     if (text.startsWith('<!--', pos)) {
@@ -62,6 +68,13 @@ function openingTags(text) {
       continue;
     }
     const next = text.indexOf('<', pos + 1);
+    // Préfixe borné : même raison que pour <hr> plus bas.
+    const racine = !fermee && /^<(\/?)(?:[^\s<>/:]{1,64}:)?gpx(?=[\s/>]|$)/i.exec(text.slice(pos, pos + 80));
+    if (racine) {
+      const balise = text.slice(pos, next === -1 ? text.length : next).trimEnd();
+      if (racine[1]) fermee = balise.includes('>');
+      else if (!balise.endsWith('/>')) ouverte = true;
+    }
     const tag = text.startsWith('trkpt', pos + 1) ? 'trkpt' : text.startsWith('rtept', pos + 1) ? 'rtept' : null;
     if (tag && !/[\w:.-]/.test(text.charAt(pos + 6))) {
       const head = text.slice(pos + 6, next === -1 ? text.length : next);
@@ -70,7 +83,7 @@ function openingTags(text) {
     }
     pos = next;
   }
-  return tags;
+  return { tags, incomplet: ouverte && !fermee };
 }
 
 /** Parse un GPX (texte) → [{lat, lon, ele?, time?, hr?}] (trkpt, ou rtept à défaut).
@@ -83,7 +96,10 @@ function openingTags(text) {
  * lus dans n'importe quel ordre, entre guillemets doubles ou simples. */
 function parseGpx(text) {
   const points = [];
-  const opens = openingTags(text);
+  const { tags: opens, incomplet } = openingTags(text);
+  if (incomplet) {
+    throw Object.assign(new Error('GPX incomplet : la fin du fichier manque (balise </gpx> absente). Exportez ou téléchargez la trace à nouveau.'), { status: 400 });
+  }
   opens.forEach((o, i) => {
     const lat = numAttr(o.attrs, 'lat');
     const lon = numAttr(o.attrs, 'lon');
@@ -148,6 +164,22 @@ function pointsFromFitRecords(records) {
   return points;
 }
 
+// Erreurs de fit-file-parser, en anglais, dites à l'utilisateur (#1106). Avec
+// `force: true`, la bibliothèque ne contrôle aucun CRC.
+const ERREURS_FIT = {
+  'File to small to be a FIT file': 'fichier trop court pour être un FIT',
+  'Incorrect header size': 'ce fichier n\'est pas un FIT (taille d\'en-tête incorrecte)',
+  'Missing \'.FIT\' in header': 'ce fichier n\'est pas un FIT (signature « .FIT » absente de l\'en-tête)',
+  'File data exceeds input length': 'fichier incomplet, la fin manque ; exportez ou téléchargez la trace à nouveau',
+};
+
+/** Message français d'une erreur de la bibliothèque ; le motif d'origine
+ * reste joint quand il n'est pas connu (décodage d'un fichier abîmé). */
+function erreurFit(err) {
+  const motif = String((err && err.message) || err);
+  return new Error(ERREURS_FIT[motif] || `données abîmées ou non prises en charge (détail technique : ${motif})`, { cause: err });
+}
+
 /**
  * Parse un fichier FIT (Buffer) → [{lat, lon, ele?}]. Partagé entre l'import
  * direct (POST /api/import/fit) et le connecteur Suunto (backend/suunto.js,
@@ -157,9 +189,10 @@ function pointsFromFitRecords(records) {
 async function parseFit(buffer) {
   const FitParser = require('fit-file-parser').default || require('fit-file-parser');
   const parser = new FitParser({ force: true, elapsedRecordField: true, mode: 'list' });
+  // La bibliothèque signale par le rappel ou lève, selon l'erreur.
   const data = await new Promise((resolve, reject) =>
-    parser.parse(buffer, (err, d) => (err ? reject(new Error(String(err))) : resolve(d)))
-  );
+    parser.parse(buffer, (err, d) => (err ? reject(err) : resolve(d)))
+  ).catch((err) => { throw erreurFit(err); });
   return pointsFromFitRecords(data.records);
 }
 
@@ -253,6 +286,9 @@ async function importTrackAsStage(points, meta = {}) {
     const zones = parseZones(getSetting(PRIVACY_ZONES_KEY));
     let tues = 0; // altitudes non demandées à cause d'une zone
     let raw;
+    // Hors ligne, seules les altitudes demandées au service sont simulées :
+    // le tracé et les altitudes du fichier sont réels (#1106).
+    let simulee = false;
     if (withEle >= points.length * 0.8) {
       // Ré-interpolation des altitudes de la trace par abscisse curviligne.
       // comble les trous d'altitude par le voisin le plus proche (fonction
@@ -282,6 +318,7 @@ async function importTrackAsStage(points, meta = {}) {
         throw Object.assign(new Error('Ce fichier n\'a pas d\'altitudes et tous ses points sont dans des zones de confidentialité (page Mes traces) : aucun n\'est envoyé au service d\'altimétrie.'), { status: 422 });
       }
       tues = resampled.length - envoyes.length;
+      simulee = isOffline();
       const eles = await sampleElevations(envoyes);
       let k = 0;
       raw = resampled.map((q) => (masque(q, zones) ? null : eles[k++]));
@@ -373,7 +410,7 @@ async function importTrackAsStage(points, meta = {}) {
       db.prepare(
         `UPDATE stages SET state = 'done', generated_distance_km = ?, total_ascent_m = ?, checks = ?,
            city_hint = ?, region_hint = ?, country_hint = ?, updated_at = datetime('now') WHERE id = ?`
-      ).run(Math.round((totalM / 1000) * 10) / 10, Math.round(ascent), JSON.stringify({ ...checks, offline: isOffline(), imported: true }),
+      ).run(Math.round((totalM / 1000) * 10) / 10, Math.round(ascent), JSON.stringify({ ...checks, offline: simulee, imported: true }),
         locationHints.city, locationHints.region, locationHints.country, stageId);
     })();
 

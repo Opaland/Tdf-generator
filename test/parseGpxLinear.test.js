@@ -72,3 +72,26 @@ test('un point commenté ou en CDATA n\'est pas un point', () => {
   const { points } = parseGpx('<!-- <trkpt lat="9" lon="9"> --><![CDATA[<trkpt lat="8" lon="8"/>]]><trkpt lat="1" lon="2"><ele>10</ele></trkpt>');
   assert.deepStrictEqual(points.map((p) => [p.lat, p.lon, p.ele]), [[1, 2, 10]]);
 });
+
+// #1106 : un GPX coupé était importé en partie, sans rien dire.
+test('GPX coupé avant la fin : refusé, à quelque endroit que ce soit', () => {
+  const pts = Array.from({ length: 300 }, (_, i) => `<trkpt lat="${43 + i / 1000}" lon="1"><ele>10</ele></trkpt>`).join('');
+  const gpx = `<?xml version="1.0"?><gpx version="1.1"><trk><trkseg>${pts}</trkseg></trk></gpx>`;
+  assert.strictEqual(parseGpx(gpx).points.length, 300);
+  for (const n of [40, 1000, 4000, gpx.length - 20, gpx.length - 6, gpx.length - 1]) {
+    assert.throws(() => parseGpx(gpx.slice(0, n)), (e) => e.status === 400 && /GPX incomplet/.test(e.message), `coupé à ${n}`);
+  }
+  assert.throws(() => parseGpx(`<gpx><!-- </gpx> -->${pts}`), /GPX incomplet/, 'fermeture en commentaire');
+});
+
+test('GPX valides aux fins inhabituelles : jamais refusés', () => {
+  const p = '<trkpt lat="1" lon="2"/><trkpt lat="3" lon="4"/>';
+  const cas = [
+    `<gpx>${p}</gpx>  \n\n`, `<gpx>${p}</gpx><!-- fin -->`, `<gpx>${p}</gpx><!-- non fermé`, `<gpx>${p}</gpx \n>`,
+    `<gpx>${p}</gpx>\0\0`, `\uFEFF<?xml version="1.0"?><gpx>${p}</gpx>`, `<GPX>${p}</GPX>`,
+    `<ns:gpx xmlns:ns="a" xmlns="a">${p}</ns:gpx>`, `<!-- <gpx> -->${p}`,
+    `<gpx><metadata><desc><![CDATA[<gpx>]]></desc></metadata>${p}</gpx>`, `<gpxx:a>${p}</gpxx:a>`,
+  ];
+  for (const t of cas) assert.strictEqual(parseGpx(t).points.length, 2, t);
+  assert.deepStrictEqual(parseGpx('<gpx/>').points, []);
+});

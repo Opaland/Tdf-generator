@@ -30,6 +30,9 @@ function isMountainDay(stageType, climbs) {
  * générées (état 'done', climbs connus) et des numéros d'étape strictement
  * consécutifs (un trou dans la numérotation, une étape non générée, ou un
  * jour non-montagne arrêtent le décompte).
+ * Deux demi-étapes partagent `stage_order` : elles font un seul jour, de
+ * montagne si l'une d'elles (générée) l'est, et ont donc la même valeur
+ * (#1104).
  */
 function consecutiveMountainDays(db, editionId, stageOrder) {
   if (!editionId || stageOrder == null) return 0;
@@ -37,19 +40,17 @@ function consecutiveMountainDays(db, editionId, stageOrder) {
     .prepare(
       `SELECT s.stage_order, s.stage_type, s.state,
               (SELECT GROUP_CONCAT(c.category) FROM climbs c WHERE c.stage_id = s.id) AS categories
-       FROM stages s WHERE s.edition_id = ? AND s.stage_order <= ? ORDER BY s.stage_order DESC`
+       FROM stages s WHERE s.edition_id = ? AND s.stage_order <= ?`
     )
     .all(editionId, stageOrder);
-  let streak = 0;
-  let expected = stageOrder;
+  const jours = new Map(); // numéro → jour de montagne ?
   for (const row of rows) {
-    if (row.stage_order !== expected) break;
-    if (row.state !== 'done') break;
     const climbs = (row.categories || '').split(',').filter(Boolean).map((category) => ({ category }));
-    if (!isMountainDay(row.stage_type, climbs)) break;
-    streak++;
-    expected--;
+    const montagne = row.state === 'done' && isMountainDay(row.stage_type, climbs);
+    jours.set(row.stage_order, jours.get(row.stage_order) || montagne);
   }
+  let streak = 0;
+  while (jours.get(stageOrder - streak)) streak++;
   return streak;
 }
 

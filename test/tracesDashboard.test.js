@@ -4,17 +4,18 @@
 // `daily` ({date, distanceKm, ascentM, elapsedTimeS}).
 //
 // buildCumulativeChart, buildWeeklyBarChart, computeAwards, isoWeekKey,
-// formatPeriodLabel, formatDuration sont require()-ables côté test grâce à la
+// formatPeriodLabel sont require()-ables côté test grâce à la
 // garde `typeof document` ajoutée à traces.js — même schéma que
 // archives.js/compare.js/editor.js/stage.js (test/archivesPoll.test.js).
 
 const { test } = require('node:test');
 const assert = require('node:assert');
 
-global.EF = { dec: (v) => (v == null ? v : String(v).replace('.', ',')), esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
+const { formatDuration } = require('../frontend/common.js');
+global.EF = { formatDuration, dec: (v) => (v == null ? v : String(v).replace('.', ',')), esc: (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
 
 const {
-  isoWeekKey, formatPeriodLabel, formatDuration, computeAwards, buildCumulativeChart, buildWeeklyBarChart,
+  isoWeekKey, formatPeriodLabel, computeAwards, buildCumulativeChart, buildWeeklyBarChart,
   buildCalendarHeatmap, heatmapColor, buildCalendarBlock,
 } = require('../frontend/traces.js');
 
@@ -45,6 +46,9 @@ test('formatDuration : null reste null (jamais 0 ni NaN)', () => {
   assert.strictEqual(formatDuration(null), null);
   assert.strictEqual(formatDuration(3600), '1 h 00');
   assert.strictEqual(formatDuration(90), '2 min');
+  // Fiche et Mes traces : même fonction, même forme (« 1h39 » / « 1 h 40 », #1106).
+  assert.strictEqual(formatDuration(5980), '1 h 40');
+  assert.strictEqual(formatDuration(3599), '1 h 00');
 });
 
 test('computeAwards : agrège correctement par jour/semaine/mois/année, temps ignoré quand null', () => {
