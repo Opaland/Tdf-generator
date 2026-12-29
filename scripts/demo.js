@@ -153,11 +153,11 @@ async function demoImportAll() {
 // donc jamais sondés par demo-online.yml (job nightly, --online, sans repli —
 // backlog issue #10, section F), seulement disponibles à la demande via
 // /api/diagnostic (page /diag.html, pour un humain). Réutilise les mêmes
-// sondes (pipeline/diagnostic.js) pour que les 6 hôtes externes du projet
+// sondes (pipeline/diagnostic.js) pour que les services externes du projet
 // soient vérifiés automatiquement, pas seulement ceux qu'une route française
 // touche par accident.
 async function demoDiagnostic() {
-  console.log('\n■ Démo 5 — diagnostic de connectivité (6 sondes, hors France comprises)');
+  console.log('\n■ Démo 5 — diagnostic de connectivité (hors France compris)');
   const { runDiagnostic } = require('../pipeline/diagnostic');
   const { results } = await runDiagnostic();
   for (const r of results) check(`Diagnostic : ${r.name}`, r.ok, `${r.detail} (${r.ms} ms)`);

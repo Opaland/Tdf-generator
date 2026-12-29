@@ -9,8 +9,9 @@ const { resetInterruptedGenerations } = require('../pipeline/generate');
 const { isOffline } = require('../pipeline/http');
 const { authRouter, requireAuth, requireAdmin, AUTH_REQUIRED } = require('./auth');
 const { startScheduledBackups } = require('./backup');
+const { reglageEntier } = require('../pipeline/reglageNombre');
 
-const PORT = parseInt(process.env.PORT || '4567', 10);
+const PORT = reglageEntier('PORT', 4567, { min: 0, max: 65535 });
 const app = express();
 // Pas d'en-tête X-Powered-By (revue globale du 12/12/2026, issue #837).
 app.disable('x-powered-by');

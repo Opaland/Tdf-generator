@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getDb } = require('./db');
+const { reglageEntier } = require('../pipeline/reglageNombre');
 
 const BACKUP_DIR = process.env.ETAPEFORGE_BACKUP_DIR || null;
 // Intervalle borné : setInterval ramène à 1 ms tout délai au-delà de
@@ -19,7 +20,7 @@ const rawHours = Number(process.env.ETAPEFORGE_BACKUP_INTERVAL_HOURS);
 // Bornes : au moins une minute (un intervalle infime retombait aussi à
 // 1 ms), au plus un an.
 const BACKUP_INTERVAL_HOURS = Number.isFinite(rawHours) && rawHours > 0 ? Math.min(Math.max(rawHours, 1 / 60), 24 * 366) : 24;
-const BACKUP_KEEP = Number(process.env.ETAPEFORGE_BACKUP_KEEP) || 7;
+const BACKUP_KEEP = reglageEntier('ETAPEFORGE_BACKUP_KEEP', 7);
 const NAME_RE = /^etapeforge-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.sqlite$/;
 
 function backupFileName(date) {

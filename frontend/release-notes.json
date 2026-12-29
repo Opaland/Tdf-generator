@@ -1,5 +1,25 @@
 [
   {
+    "version": "2.3.3",
+    "date": "2026-12-29",
+    "title": "Sauvegardes protégées et guides vérifiés",
+    "resume": [
+      "Un réglage de sauvegarde négatif n'efface plus aucune copie.",
+      "Guide Synology : le pare-feu autorise enfin le calcul des routes à vélo.",
+      "Nouvelle page : toutes les variables de réglage et leur valeur par défaut."
+    ],
+    "moteur": {
+      "bugs": [
+        "Sauvegardes, délais Strava et Suunto, cache et port : un nombre illisible reprend la valeur par défaut."
+      ]
+    },
+    "application": {
+      "features": [
+        "Diagnostic : le service des communes traversées est testé aussi."
+      ]
+    }
+  },
+  {
     "version": "2.3.2",
     "date": "2026-12-28",
     "title": "Temps par côte : des messages justes",

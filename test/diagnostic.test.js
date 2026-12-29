@@ -42,7 +42,7 @@ test('runDiagnostic() : le timer d\'abandon est bien annulé même quand fetch()
   global.fetch = async () => { throw new Error('rejet immédiat (simulation de test)'); };
   try {
     await runDiagnostic();
-    assert.strictEqual(armed, 7, 'un timer d\'abandon par sonde');
+    assert.strictEqual(armed, 8, 'un timer d\'abandon par sonde');
     assert.strictEqual(cleared, armed, 'chaque timer armé doit être annulé, même sur un fetch() qui rejette');
   } finally {
     global.fetch = realFetch;
@@ -51,13 +51,13 @@ test('runDiagnostic() : le timer d\'abandon est bien annulé même quand fetch()
   }
 });
 
-test('runDiagnostic() : 7 hôtes, tous en échec → allOk false, chaque résultat garde name/ok/detail/ms', async () => {
+test('runDiagnostic() : 8 sondes, tous en échec → allOk false, chaque résultat garde name/ok/detail/ms', async () => {
   const realFetch = global.fetch;
   global.fetch = async () => { throw new Error('réseau coupé (simulation de test)'); };
   try {
     const { allOk, results } = await runDiagnostic();
     assert.strictEqual(allOk, false);
-    assert.strictEqual(results.length, 7);
+    assert.strictEqual(results.length, 8);
     for (const r of results) {
       assert.strictEqual(r.ok, false);
       assert.match(r.detail, /réseau coupé/);
@@ -78,6 +78,7 @@ test('runDiagnostic() : tous les hôtes répondent correctement → allOk true',
     'nominatim.openstreetmap.org': [{}],
     'api.opentopodata.org': { status: 'OK' },
     'en.wikipedia.org': { title: 'Tour de France' },
+    'geo.api.gouv.fr': [{ nom: 'Paris', code: '75056' }],
   };
   global.fetch = async (url) => {
     const key = Object.keys(BODIES).find((h) => String(url).includes(h));

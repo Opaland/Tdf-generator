@@ -198,9 +198,13 @@ format attendu) — hors scope de cette intégration minimale. État visible sur
   sur `/data` et accessible en écriture ; en dernier recours, retirez
   `read_only: true` du compose (le conteneur reste non-root et sans capacités) ;
 - **Génération impossible** : ouvrez `/diag.html` — si une API est bloquée par
-  votre pare-feu sortant, autorisez `data.geopf.fr`, `router.project-osrm.org`,
-  `nominatim.openstreetmap.org`, `api.opentopodata.org`, `en.wikipedia.org`,
-  `cloudapi.suunto.com` et `cloudapi-oauth.suunto.com` (HTTPS sortant uniquement).
+  votre pare-feu sortant, autorisez (HTTPS sortant uniquement) :
+  - pour générer : `data.geopf.fr`, `brouter.de`, `router.project-osrm.org`,
+    `nominatim.openstreetmap.org`, `api.opentopodata.org`, `en.wikipedia.org` ;
+  - pour les communes traversées : `geo.api.gouv.fr` ;
+  - pour les connecteurs, si vous les utilisez : `www.strava.com`,
+    `cloudapi.suunto.com`, `cloudapi-oauth.suunto.com`, `api.sports-tracker.com`.
+
   Pour un NAS pensé pour tourner en continu, voir
   **[CONTINUITE-APIS.md](./CONTINUITE-APIS.md)** — auto-hébergement d'OSRM
   et alerting sur panne d'une API externe, ces services n'ayant aucun SLA.

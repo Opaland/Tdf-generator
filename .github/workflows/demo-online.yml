@@ -24,6 +24,9 @@ on:
     - cron: '0 5 * * *'  # tous les jours, 5h UTC
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+
 jobs:
   demo-online:
     runs-on: ubuntu-latest
@@ -35,4 +38,28 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Démo de validation en ligne (Géoplateforme, OSRM, opentopodata, Wikipédia — pas de repli)
+        # Une étape trop longue échoue, donc se signale ; un job expiré, non.
+        timeout-minutes: 60
         run: npm run demo:online
+
+  # Ouvre une issue si la sonde échoue, la ferme quand elle repasse au vert
+  # (story 41.3d). Job à part : lui seul peut écrire une issue.
+  signaler:
+    needs: demo-online
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Ouvrir ou fermer l'issue de la sonde
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          URL_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULTAT: ${{ needs.demo-online.result }}
+        run: node scripts/signaler-sources.js "$RESULTAT" demo-online.yml "Démo en ligne"
