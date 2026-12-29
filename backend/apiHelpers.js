@@ -44,6 +44,16 @@ function optionalString(v, field, maxLen) {
   if (typeof v !== 'string') throw httpError(400, `${field} doit être une chaîne (ou absent)`);
   return checkLength(v, field, maxLen);
 }
+/** Réglage ou nom facultatif d'un connecteur (Strava, Suunto) : un champ vide
+ * vaut absent, et la longueur est bornée (issue #837 : seul le plafond global
+ * de 20 Mo du corps limitait ces champs, stockés tels quels dans la base).
+ * Sans ce refus, setSetting() enregistrait un objet envoyé par erreur sous la
+ * chaîne « [object Object] », avec un 200 : la panne n'apparaissait qu'à la
+ * connexion. L'erreur porte `status` 400, rendu par le middleware d'erreur
+ * global en route synchrone. */
+function champReglage(v, field, maxLen = 500) {
+  return v === '' ? null : optionalString(v, field, maxLen);
+}
 /** Paramètre de requête (?name=…) : `?name=a&name=b` en fait un tableau, que
  * le bind SQL refusait en 500 (« Too many parameter values »). */
 function queryString(v, field, maxLen) {
@@ -113,4 +123,4 @@ function truncateText(v, max) {
  * Partagé par routes/stages.js (étapes similaires) et routes/traces.js (bilan). */
 const { CATEGORY_RANK: CLIMB_CATEGORY_RANK } = require('../pipeline/climbs');
 
-module.exports = { truncateText, FIELD_MAX, WAYPOINT_KINDS, STAGE_STATES, CLIMB_CATEGORY_RANK, wrap, httpError, idUrl, ID_URL_RE, requireString, optionalString, optionalNumber, queryString, optionalIsoDay, assertLatLonPaired };
+module.exports = { truncateText, FIELD_MAX, WAYPOINT_KINDS, STAGE_STATES, CLIMB_CATEGORY_RANK, wrap, httpError, idUrl, ID_URL_RE, requireString, optionalString, champReglage, optionalNumber, queryString, optionalIsoDay, assertLatLonPaired };
