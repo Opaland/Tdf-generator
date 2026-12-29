@@ -7542,3 +7542,18 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 - [ ] 54.4 Curation : #1142 à #1149.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
+
+## Tracé 1992, étape 10 repris sur le road book (demande de Cédric du 29/12/2026)
+
+- [ ] 33.38 (S) Le tracé de 1992/10 (Luxembourg → Strasbourg) suit les lieux du
+  road book (memoireducyclisme.fr, tdf1992_10). CA : départ à Hesperange ;
+  villages absents de la transcription ajoutés avec leur km, dont Valmont, Buhl,
+  Niderviller et Lutzelbourg ; tracé, relief et communes traversées recalculés ;
+  écart au profil affiché avec sa cause. Résultat : +5,6 % (hors tolérance,
+  +1,3 % avant, avec 28 lieux de moins qui laissaient la route couper ailleurs).
+  Burmerange-Schengen retiré du tracé (règle 11). Restent : l'aller-retour de
+  Sparsbrod en vélo, absent en voiture ; le relief est celui du terrain actuel,
+  le profil d'époque n'ayant pas pu être relu (ledicodutour.com répond 403) ;
+  le récit est masqué jusqu'à sa réécriture, payante, non autorisée ; près de
+  Porcelette, la recherche par lieu cite désormais Boucheporn (deux tests mis à
+  jour).

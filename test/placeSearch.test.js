@@ -68,12 +68,13 @@ test('curation réelle : Porcelette (coordonnées IGN) → 1992 étape 10 à moi
   assert.strictEqual(r.basis, 'curated-segment');
 });
 
-test('itinéraire réel (profil officiel 1992/10) : Porcelette → Longeville-lès-Saint-Avold, km 83,5, source citée', () => {
+test('itinéraire réel (profil officiel 1992/10) : Porcelette → tronçon Boucheporn (km 79,5) - Longeville, source citée', () => {
   const { results } = searchNear({ lat: 49.163382, lon: 6.659574 }, 10000, { tracked: [], waypointed: [] });
   const r = results.find((x) => x.year === 1992 && x.stage === '10');
-  assert.strictEqual(r.basis, 'itinerary-point');
-  assert.strictEqual(r.nearestLabel, 'Longeville-lès-Saint-Avold');
-  assert.strictEqual(r.nearestKm, 83.5);
+  // Boucheporn, lu au road book (33.38), coupe le tronçon plus près du lieu.
+  assert.strictEqual(r.basis, 'itinerary-segment');
+  assert.strictEqual(r.nearestLabel, 'Boucheporn');
+  assert.strictEqual(r.nearestKm, 79.5);
   assert.ok(r.distanceM < 6000, String(r.distanceM));
   assert.match(r.sourceUrl, /^https:\/\/www\.ledicodutour\.com\//);
   assert.strictEqual(r.date, '1992-07-14');
