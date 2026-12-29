@@ -101,7 +101,7 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         // Une étape dont la note chiffre déjà l'écart sans l'aller-retour
         // (règle 24 : « sans lui, … vers +0,9 % ») est traitée. Citer la règle
         // ou écrire « non probant » ne suffit pas : l'écart reste à établir.
-        const r24 = /sans (?:lui|cet aller-retour|l['’]aller-retour|ces allers-retours)[^.]*?vers ([+−-]?\d+(?:[,.]\d+)?)/i.exec(etape.note || '');
+        const r24 = /sans (?:lui|cet aller-retour|l['’]aller-retour|ces allers-retours)[^.]*?vers ([+−-]?\d+(?:[,.]\d+)?)\s*%/i.exec(etape.note || '');
         const sans = r24 ? Math.abs(Number(r24[1].replace('−', '-').replace(',', '.'))) : null;
         if (c.backtracks > 0 && ok && r24 && sans > c.tolerance_pct) ajoute('okSansLui', id, `${c.delta_pct} %, ${r24[1]} % sans l'aller-retour`);
         if (c.backtracks > 0 && !(ok && r24)) ajoute(ok ? 'okAllerRetour' : 'allerRetour', id, `${c.backtracks} aller-retour, ${c.delta_pct} %`);
