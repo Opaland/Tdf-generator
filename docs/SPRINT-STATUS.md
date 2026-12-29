@@ -7491,3 +7491,29 @@ défaut reproduit avant d'être corrigé.
   renvoi interne affiché, aucune mesure perdue, parenthèses équilibrées ; note
   repliée sur la page lisible, lisible sans script et imprimée ; données curées
   inchangées.
+
+## Backlog autonome du 29/12 (issue #1114, suite de l'Epic 53)
+
+Lot : 3 S et 6 XS. Chaque constat est reproduit avant d'être corrigé ; un
+constat faux est noté tel quel, sans changement.
+
+- [ ] 53.21 (S, #1116) Notes de vérification de la fiche d'étape : sur les
+  données réelles (`historic_routes.json`), aucun renvoi interne affiché
+  (« CLAUDE.md règle », « issue # », « PR # »), aucune mesure perdue ; donnée
+  curée inchangée.
+- [ ] 53.22 (S) Site construit, trace masquée : ni le liseré ni les segments
+  de pente de la carte d'étape ne relient les deux côtés de la zone.
+- [ ] 53.23 (S) Traces importées : une trace aux altitudes réelles importée hors
+  ligne avant #1106 perd le drapeau « données synthétiques » ; une trace aux
+  altitudes simulées n'est plus dite « étape reconstituée ».
+- [ ] 53.24 (XS) Écart nul écrit d'une seule façon, « 0 % ».
+- [ ] 53.25 (XS) Un seul pli d'accents (`EF.plier`) pour `col.js`, `cols.js`,
+  `villes.js`, `recherche.js`, « Œ » et « æ » compris.
+- [ ] 53.26 (XS) `EFTrace.legendeTexte`, appelée seulement par des tests,
+  retirée.
+- [ ] 53.27 (XS, #1018) `data/SCHEMA.md` : l'état « douteux » dit l'exception du
+  départ.
+- [ ] 53.28 (XS) Transcription partielle sans longueur arrêtée à un col ou une
+  côte : pas comptée comme arrivée.
+- [ ] 53.29 (XS) `compare.html` et `tour.html` : un identifiant inconnu ne reste
+  pas dans l'adresse.
