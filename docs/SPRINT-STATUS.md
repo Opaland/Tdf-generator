@@ -4989,7 +4989,8 @@ sur l'histoire du Tour. **En attente de décision** sur les cinq questions du
     désormais refusés ; job Docker reconnu à son contenu, pas à son nom ;
     CRLF, indentation à 4 et commentaires de clé lus ; signal et erreur
     de lancement dits dans le message d'échec.
-  - [ ] 41.3d Workflow « sources publiques » qui ouvre une issue.
+  - [x] 41.3d Workflow « sources publiques » qui ouvre une issue (voir « Trois
+    passages du 29/12/2026 »).
   - [x] 41.3e Budget de taille du premier écran (voir « Version 2.3, petites
     tâches », 23g.2).
 - [x] 41.4 Récits d'étapes rédigés par Claude : le mécanisme (demande de
@@ -7236,7 +7237,7 @@ son plafond.
 
 ## Ménage des branches (demande de Cédric du 28/12/2026)
 
-- [ ] #1058 (S, suppression des branches refusée, HTTP 403) — CA : les 184 lectures de profils des 29 branches `lectures/`
+- [ ] #1058 (S, suppression des branches refusée, HTTP 403) — CA : les 184 lectures de profils des 27 branches `lectures/`
   sont sur main (`lectures/`, identiques à l'octet) ; récits des branches
   `recits/` vérifiés présents sur main ou retirés volontairement (#941, #929) ;
   `claude/donnees-ouvertes-775` non fusionnée (remplacée par #956) ; version
@@ -7414,3 +7415,20 @@ des dates futures ; textes.
   (règle 12), le reste (tronçons incertains, lieux non placés) est replié sous « Limites
   de ce tracé » ; tous les récits portent « Rédigé avec de l'IA », la méthode et ses
   limites restant dans le glossaire (« Méthode des récits »).
+
+## Trois passages du 29/12/2026 (demande de Cédric)
+
+### Passage 1 — reliquats du backlog
+
+- [x] 41.3d (S, #1090) Une sonde de source publique qui échoue ouvre une issue. CA :
+  une seule issue par sonde, reconnue à son titre **et** à son auteur ; fermée au
+  retour au vert ; un lancement annulé ne conclut rien ; seul le job qui signale
+  peut écrire une issue (testé sans réseau).
+- [x] 52.1 (S, #1091) Réglages numériques faux sans danger. CA :
+  `ETAPEFORGE_BACKUP_KEEP=-1` n'efface plus rien (vu rouge) ; délais Strava et
+  Suunto, durée du cache : le défaut, avec un avertissement.
+- [x] 52.2 (XS, #1092) Pare-feu du guide Synology, page des variables, sonde de
+  `geo.api.gouv.fr`. CA : deux tests comparent les guides au code.
+- [x] 52.3 (XS, #1084) Audit de curation : tous les « sans lui … vers X % » d'une
+  note sont lus, le plus grand compte ; tiret demi-cadratin, « environ » et point entre parenthèses
+  reconnus. CA : même bilan qu'avant sur les données réelles.

@@ -49,7 +49,7 @@ async function probe(name, url, check, { retryIf, essais = 3, attenteMs = 1000 }
 }
 
 /**
- * Sonde les 7 hôtes externes du projet en parallèle (Promise.all préserve
+ * Sonde les services externes du projet (un par usage : routage, altimétrie…) en parallèle (Promise.all préserve
  * l'ordre du tableau, pas l'ordre de résolution — un service lent ne doit
  * jamais faire remonter son résultat en tête). Retourne { allOk, results }.
  */
@@ -59,6 +59,7 @@ async function runDiagnostic() {
   // déploiement avec l'un des deux auto-hébergé, ce test sonde l'instance
   // réellement utilisée, pas systématiquement le service public.
   const { OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, brouterSurcharge } = require('./routing');
+  const { GEOAPI_BASE } = require('./communes');
   const results = await Promise.all([
     probe('Géoplateforme — géocodage',
       'https://data.geopf.fr/geocodage/search?q=Paris&limit=1', (b) => (b.features || []).length > 0),
@@ -83,6 +84,8 @@ async function runDiagnostic() {
       'https://api.opentopodata.org/v1/eudem25m?locations=41.38,2.17', (b) => b.status === 'OK'),
     probe('Wikipédia — archives',
       'https://en.wikipedia.org/api/rest_v1/page/summary/Tour_de_France', (b) => !!b.title),
+    probe('geo.api.gouv.fr — communes traversées (à la demande)',
+      `${GEOAPI_BASE}/communes?lat=48.85&lon=2.35&fields=nom,code&format=json`, (b) => Array.isArray(b) && !!b[0]?.nom),
   ]);
   return { allOk: results.every((r) => r.ok), results };
 }

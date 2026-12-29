@@ -67,6 +67,23 @@ function departExplique(p) {
     && !/à revoir/.test(ph) && ALTI_CHIFFREE.test(ph));
 }
 
+/** Écart chiffré « sans lui, … vers X % » d'une note d'étape (règle 24), ou
+ * null. Une note peut en chiffrer plusieurs (deux allers-retours) : le plus
+ * grand compte, sinon le premier cacherait une étape hors tolérance. La
+ * recherche s'arrête à la fin de la phrase, parenthèses
+ * sans « vers » mises à part. */
+function ecartSansAllerRetour(note) {
+  const SANS = /sans (?:lui|cet aller-retour|l['’]aller-retour|ces allers-retours)/i;
+  let pire = null;
+  for (const suite of String(note || '').replace(/\((?![^()]*\bvers )[^()]*\)/g, ' ').split(SANS).slice(1)) {
+    const m = /^[^.]*?\bvers (?:environ |env\. |≈ ?)?([+−–-]?\d+(?:[,.]\d+)?)\s*%/i.exec(suite);
+    if (!m) continue;
+    const pct = Math.abs(Number(m[1].replace(/[−–]/, '-').replace(',', '.')));
+    if (!pire || pct > pire.pct) pire = { pct, texte: m[1] };
+  }
+  return pire;
+}
+
 /** Altitude imprimée lue dans la note (« 1569 m imprimés »), sinon null. */
 function altitudeImprimee(note) {
   const m = String(note || '').match(/(?:^|; )(\d[\d   ]*(?:[.,]\d+)?) m imprimés/);
@@ -101,9 +118,8 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
         // Une étape dont la note chiffre déjà l'écart sans l'aller-retour
         // (règle 24 : « sans lui, … vers +0,9 % ») est traitée. Citer la règle
         // ou écrire « non probant » ne suffit pas : l'écart reste à établir.
-        const r24 = /sans (?:lui|cet aller-retour|l['’]aller-retour|ces allers-retours)[^.]*?vers ([+−-]?\d+(?:[,.]\d+)?)\s*%/i.exec(etape.note || '');
-        const sans = r24 ? Math.abs(Number(r24[1].replace('−', '-').replace(',', '.'))) : null;
-        if (c.backtracks > 0 && ok && r24 && sans > c.tolerance_pct) ajoute('okSansLui', id, `${c.delta_pct} %, ${r24[1]} % sans l'aller-retour`);
+        const r24 = ecartSansAllerRetour(etape.note);
+        if (c.backtracks > 0 && ok && r24 && r24.pct > c.tolerance_pct) ajoute('okSansLui', id, `${c.delta_pct} %, ${r24.texte} % sans l'aller-retour`);
         if (c.backtracks > 0 && !(ok && r24)) ajoute(ok ? 'okAllerRetour' : 'allerRetour', id, `${c.backtracks} aller-retour, ${c.delta_pct} %`);
         if (!ok && !/tolérance|écart|%/.test(etape.note || '')) ajoute('horsSansNote', id, `${c.delta_pct} %`);
       }
@@ -288,4 +304,4 @@ async function main() {
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { altitudeValide, auditer, auditerAltitudes, pointsAvecAltitude, altitudeImprimee, ancreEtape, ALTI_ECART_M };
+module.exports = { ecartSansAllerRetour, altitudeValide, auditer, auditerAltitudes, pointsAvecAltitude, altitudeImprimee, ancreEtape, ALTI_ECART_M };
