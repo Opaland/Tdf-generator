@@ -22,6 +22,12 @@
 //                           droite au plus le km du profil + 1). Un candidat
 //                           écarté se note « candidat de AAAA/n refusé » (#1143)
 //   sansControle           : étape sans route_check
+//   perime                 : route_check qui ne compte plus les tronçons ou
+//                            le km des points actuels : à remesurer (#1147)
+//   ecartAffiche           : la page (écart du tracé, EFTrace.ecartAffiche)
+//                            et le contrôle ne donnent pas le même verdict, et
+//                            la note ne cite pas l'écart affiché ; ou elle en
+//                            cite un autre que celui de la page (#1147)
 //   distance               : longueur du profil et de Wikipédia écartées de
 //                            plus de 25 % ; se tait quand la note d'étape cite
 //                            « Wikipédia » et la distance qu'il donne (#1030)
@@ -39,6 +45,8 @@ const fs = require('fs');
 const path = require('path');
 const { haversine } = require('../pipeline/geo');
 const { townsStageFor } = require('../pipeline/placeSearch');
+const { measuredTowns, routablePoints } = require('./check-itineraries');
+const { editionPage } = require('../pipeline/editionPages');
 
 const DATA = path.join(__dirname, '..', 'pipeline', 'data');
 const ALTI_ECART_M = 100;
@@ -135,6 +143,30 @@ function ecartSansAllerRetour(note) {
   return pire;
 }
 
+/** Écart tel qu'une note l'écrit : « +2,9 % », « −0,4 % », « 0,0 % ». */
+function lirePct(texte) {
+  return Number(texte.replace(/[−–]/, '-').replace(',', '.'));
+}
+
+/** Écarts qu'une note attribue à la page (« le tracé affiché donne X % »,
+ * « écart affiché sur la page : X % »). */
+function ecartsCites(note) {
+  const re = /(?:(?:tracé|tracée) affiché(?:e)? donne|écart affiché(?: sur la page)?(?: :| \()?) ?([+−–-]?\d+(?:,\d+)?) ?%/gi;
+  return [...String(note || '').matchAll(re)].map((m) => lirePct(m[1]));
+}
+
+/** Vrai si le route_check ne porte plus sur les points actuels de l'étape
+ * (tronçons comptés comme le fait check-itineraries.js). */
+function controlePerime(etape) {
+  const c = etape.route_check;
+  if (!c || !Number.isFinite(c.legs) || !Number.isFinite(c.profile_km)) return null;
+  const pts = routablePoints(measuredTowns(etape)).filter((p, i) => !(i === 0 && p.km === 0));
+  if (pts.length < 2) return `${c.legs} tronçons contrôlés, moins de deux points routables aujourd'hui`;
+  const km = pts[pts.length - 1].km - pts[0].km;
+  if (pts.length - 1 === c.legs && Math.abs(km - c.profile_km) < 0.05) return null;
+  return `${c.legs} tronçons sur ${c.profile_km} km au contrôle, ${pts.length - 1} sur ${Math.round(km * 10) / 10} km aujourd'hui`;
+}
+
 /** Altitude imprimée lue dans la note (« 1569 m imprimés »), sinon null. */
 function altitudeImprimee(note) {
   const m = String(note || '').match(/(?:^|; )(\d[\d   ]*(?:[.,]\d+)?) m imprimés/);
@@ -153,7 +185,7 @@ function ancreEtape(stageTowns, annee, cle) {
  * Contrôles hors ligne d'une plage d'années. Rend { compte, constats } où
  * constats est une liste { regle, etape, message }.
  */
-function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
+function auditer(itineraires, stageTowns, de, a, { margeLigne = 1, affiche = null } = {}) {
   const constats = [];
   const ajoute = (regle, etape, message) => constats.push({ regle, etape, message });
   const index = pointsPlacesParNom(itineraires);
@@ -163,6 +195,16 @@ function auditer(itineraires, stageTowns, de, a, { margeLigne = 1 } = {}) {
       const id = `${annee}/${cle}`;
       const towns = etape.towns || [];
       const c = etape.route_check;
+      const perime = controlePerime(etape);
+      if (perime) ajoute('perime', id, perime);
+      const vu = affiche ? affiche(annee, cle) : null;
+      if (vu && Number.isFinite(vu.delta_pct)) {
+        const cites = ecartsCites(etape.note);
+        const texte = `${vu.delta_pct > 0 ? '+' : ''}${vu.delta_pct.toFixed(1).replace('-', '−').replace('.', ',')} %`;
+        const contredit = c && (Math.abs(c.delta_pct) <= c.tolerance_pct) !== vu.within;
+        if (cites.some((x) => Math.abs(x - vu.delta_pct) >= 0.05)) ajoute('ecartAffiche', id, `la note cite un autre écart affiché que ${texte}`);
+        else if (contredit && !cites.length) ajoute('ecartAffiche', id, `${c.delta_pct} % au contrôle, ${texte} sur la page, non cité par la note`);
+      }
       if (!c) ajoute('sansControle', id, 'aucun route_check');
       else {
         const ok = Math.abs(c.delta_pct) <= c.tolerance_pct;
@@ -337,7 +379,13 @@ async function main() {
   }
   const itineraires = JSON.parse(fs.readFileSync(path.join(DATA, 'stage_itineraries.json'), 'utf8'));
   const stageTowns = JSON.parse(fs.readFileSync(path.join(DATA, 'stage_towns.json'), 'utf8'));
-  const res = auditer(itineraires, stageTowns, de, a);
+  const pages = new Map();
+  const affiche = (annee, cle) => {
+    if (!pages.has(annee)) pages.set(annee, editionPage(annee));
+    const s = pages.get(annee) && pages.get(annee).stages.find((x) => x.key === cle);
+    return s ? s.check : null;
+  };
+  const res = auditer(itineraires, stageTowns, de, a, { affiche });
   if (args.includes('--alti')) {
     const pts = pointsAvecAltitude(itineraires, de, a);
     const alt = await auditerAltitudes(pts, mntGeoplateforme(), { seuil });

@@ -319,3 +319,28 @@ test('auditer : la parenthèse du point cherché compte, celle du point placé n
   assert.strictEqual(flags('Rennes (carrefour de Vezin)', 'Rennes'), 0);
   assert.strictEqual(flags('La Londe-des-Maures', 'La Londe-les-Maures'), 1);
 });
+
+test('auditer : contrôle périmé, les tronçons comptés ne sont plus ceux des points (#1147)', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }, { label: 'C', km: 20, ...nord(20) }, { label: 'D', km: 30, ...nord(30) }];
+  const flags = (c) => auditer(doc({ 1: { towns, route_check: controle(1, c) } }), null, 2000, 2000)
+    .constats.filter((x) => x.regle === 'perime').length;
+  // Le km 0 n'est pas compté : B → C → D, deux tronçons sur 20 km.
+  assert.strictEqual(flags({ legs: 2, profile_km: 20 }), 0);
+  assert.strictEqual(flags({ legs: 1, profile_km: 20 }), 1);
+  assert.strictEqual(flags({ legs: 2, profile_km: 25 }), 1);
+});
+
+test('auditer : la note cite l’écart affiché quand la page contredit le contrôle (#1147)', () => {
+  const towns = [{ label: 'A', km: 0, ...nord(0) }, { label: 'B', km: 10, ...nord(10) }];
+  const flags = (note, delta, page) => auditer(doc({ 1: { towns, note, route_check: controle(delta) } }), null, 2000, 2000,
+    { affiche: () => ({ delta_pct: page, within: Math.abs(page) <= 5 }) })
+    .constats.filter((x) => x.regle === 'ecartAffiche').length;
+  assert.strictEqual(flags('Hors tolérance (+16,2 %).', 16.2, 0.5), 1);
+  assert.strictEqual(flags(undefined, -3.3, -5.1), 1);
+  assert.strictEqual(flags('Hors tolérance (+16,2 %). Écart affiché sur la page : +0,5 %.', 16.2, 0.5), 0);
+  assert.strictEqual(flags('Le tracé affiché donne −5,3 %, hors tolérance.', -2.2, -5.3), 0);
+  // Un écart affiché cité mais dépassé, même sans verdict contraire.
+  assert.strictEqual(flags('L’écart affiché (−3,0 %) compte deux fois.', -3, -3.1), 1);
+  // Même verdict, rien de cité : rien à dire.
+  assert.strictEqual(flags('Hors tolérance (+8 %).', 8, 7.6), 0);
+});
