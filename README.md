@@ -227,7 +227,9 @@ node scripts/reprendre-mal-placees.js --lister   # étapes dont le tracé part o
   chaque coureur (`pipeline/data/vainqueurs_etapes.json`,
   `node scripts/wikidata-vainqueurs.js`, issue #781, page `coureurs.html` ;
   autres noms pour la recherche : `pipeline/data/coureurs_alias.json`,
-  option `--alias`, issue #970)
+  option `--alias`, issue #970 ; lien de la page d'édition vers la fiche du
+  vainqueur : `pipeline/data/vainqueurs_liens.json`,
+  `node scripts/wikidata-liens-vainqueurs.js`, issue #1131)
   et ses liens externes
   (`pipeline/data/edition_links.json`, `node scripts/build-edition-links.js`,
   issue #774) viennent de Wikidata (CC0). Ces scripts passent par

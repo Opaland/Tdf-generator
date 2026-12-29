@@ -15,7 +15,8 @@ const { nomLieu } = require('./affichage');
 const { villesEtapes } = require('./villesEtapes');
 const { victoiresPays } = require('./victoiresPays');
 const { vainqueurEtape } = require('./editionPages');
-const { stageLabels } = require('./placeSearch');
+// `etape_cle`, commune aux deux fichiers d'étapes (issue #1125).
+const { clesEtapes, cleSite } = require('./vainqueursFiches');
 
 const DATA = path.join(__dirname, 'data');
 const lire = (nom) => JSON.parse(fs.readFileSync(path.join(DATA, nom), 'utf8'));
@@ -83,14 +84,6 @@ function victoiresRetirees(vp) {
   return new Map(((vp && vp.exclues) || [])
     .filter((x) => x && x.motif === 'dechue' && x.coureur && typeof x.coureur.nom === 'string' && x.coureur.nom)
     .map((x) => [`${x.annee}/${String(x.etape) === 'prologue' ? '0' : String(x.etape).replace(/^étape\s+/, '')}`, x.coureur.nom]));
-}
-
-/** Clé d'étape commune à etapes.csv et vainqueurs-etapes.csv (issue #1125) :
- * « 0 » pour un prologue, « 12a » pour une demi-étape — les clés du site
- * (stageLabels). */
-function clesEtapes(stages) {
-  const libelles = stageLabels(stages.map((s) => s.number));
-  return stages.map((s, i) => (s.prologue ? '0' : libelles[i]));
 }
 
 /** Clés du Tour masculin, « année/clé », d'après stage_towns.json. */
@@ -173,14 +166,7 @@ function vainqueursEtapes(doc, cles = new Set()) {
   // `etape_cle` : la clé de etapes.csv. En 1967 et 1968, le prologue et
   // l'étape 1 de Wikidata sont les étapes 1a et 1b de Wikipédia.
   const prologues = new Set(lignes.filter((x) => x.l[2]).map((x) => x.l[0]));
-  const cleDe = ([annee, etape]) => {
-    if (etape == null) return null;
-    if (prologues.has(annee) && !cles.has(`${annee}/0`) && cles.has(`${annee}/1a`)) {
-      if (etape === '0') return '1a';
-      if (etape === '1') return '1b';
-    }
-    return etape;
-  };
+  const cleDe = ([annee, etape]) => (etape == null ? null : cleSite(etape, prologues.has(annee), (c) => cles.has(`${annee}/${c}`)));
   return { colonnes, lignes: lignes.map((x) => [...x.l, cleDe(x.l)]) };
 }
 

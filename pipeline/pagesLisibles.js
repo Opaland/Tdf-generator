@@ -150,10 +150,14 @@ function premieresHtml(entrees) {
   return entrees.map((e) => `<p class="premiere"><strong>Première :</strong> ${esc(e.titre)}. ${esc(e.texte)} <a href="${esc(e.source)}">Source</a> · <a href="../premieres.html">Toutes les premières</a></p>`).join('\n');
 }
 
+/** Vainqueur d'étape : le lien de fiche part de la racine du serveur local,
+ * ces pages sont dans partage/. */
+const vainqueur = (v) => EFEdition.vainqueurHtml(v).replace(/href="\//g, 'href="../');
+
 /** Une étape dans la page de son édition : en-tête, contrôle, récit, lieux. */
 function etapeHtml(page, s, recit, lieux, premieres = []) {
   const jour = EFEdition.dateText(s.date, true);
-  const gagne = s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '';
+  const gagne = s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${vainqueur(s.vainqueur)}</p>` : '';
   const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${esc(EF.dec(s.circuit_km))}.` : '';
   const partiel = s.partial ? ' <span class="badge">profil partiel</span>' : '';
   const interactif = `../edition.html?annee=${encodeURIComponent(page.year)}&etape=${encodeURIComponent(s.key)}`;
@@ -196,7 +200,7 @@ function pageEdition({ page, textes = {}, lieux = null, premieres = [], site, tr
 <td>${esc(s.depart || '?')} → ${esc(s.arrivee || '?')}${EFEdition.typeHtml(s.type)}${s.partial ? ' <span class="badge">partielle</span>' : ''}</td>
 <td class="num">${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))}</td>
 <td class="num">${esc(EFTrace.dPlusTexte(trace(s), s))}</td>
-<td>${EFEdition.vainqueurHtml(s.vainqueur)}</td>
+<td>${vainqueur(s.vainqueur)}</td>
 <td class="num">${esc(EFEdition.deltaText(s.check))}</td>
 </tr>`).join('\n');
   // Ses liens de coureurs partent de la racine du serveur local ; ici la page

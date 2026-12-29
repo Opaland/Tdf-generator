@@ -95,6 +95,9 @@ licence, distincte du code qui les traite.
   français et anglais de Wikidata, CC0), lus par
   `scripts/wikidata-vainqueurs.js --alias` (issue #970). Ils servent à la
   recherche et ne sont pas affichés : un alias Wikidata n'est pas vérifié.
+- **`pipeline/data/vainqueurs_liens.json`** : pour chaque nom de vainqueur
+  d'étape écrit par Wikipédia, l'élément Wikidata du coureur (CC0), lu par
+  `scripts/wikidata-liens-vainqueurs.js` (issue #1131).
 
 - **`pipeline/data/premieres.json`** : frise des « premières fois » du Tour
   (issue #776). Titres et phrases rédigés par ÉtapeForge ; chaque entrée cite
