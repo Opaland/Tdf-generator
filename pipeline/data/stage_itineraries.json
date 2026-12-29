@@ -2144,7 +2144,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 2
      },
-     "note": "Hors tolérance (−14,6 % à vélo, 151,9 km routés pour 178, contrôle du 24/12/2026 ; en voiture −14,6 %). Trois tronçons nettement plus courts que le profil : Pontaumur → La Goutelle (9,6 pour 14), Massagettes → col de la Moreno (12 pour 24), col de Ceyssat → col des Goules (10 pour 18). Des boucles du parcours autour de Clermont ne sont vraisemblablement pas décrites par les points placés ; allers-retours incertains au col de Ceyssat et au col des Goules (points non placés sautés)."
+     "note": "Hors tolérance (−14,6 % à vélo comme en voiture, 151,9 km routés pour 178, contrôle du 29/12/2026). Cause établie pour l’essentiel : des villages du parcours autour de Clermont sont imprimés sans km, donc non placés (règle 4). Routage d’essai passant par eux, sans les placer : Massagettes → Rochefort-Montagne → Orcival → col de la Moreno 23,8 km pour 24 au profil (12,0 sans eux) ; col de Ceyssat → Ceyssat → col des Goules 18,8 km pour 18 (10,0 sans lui) (#1149). Reste non expliqué : Pontaumur → La Goutelle, 9,6 km pour 14. Allers-retours incertains au col de Ceyssat et au col des Goules (points non placés sautés)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1951/51_10.jpg",
@@ -18323,16 +18323,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Hors tolérance (+11,0 % à vélo, 174,2 km routés pour 157, contrôle du 17/12) : en voiture 195,5 km pour 173 (+13,0 %) ; à vélo, Miramas → Saint-Chamas fait 8,1 km routés pour 4 au profil (4,5 à vol d'oiseau), et La Bédoule → Col de la Gineste 16,2 km en voiture pour 13 (passage par Cassis non nommé, quatre altitudes sans nom imprimées) ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "note": "Hors tolérance (+9,7 % à vélo, 172,2 km routés pour 157, contrôle du 29/12/2026) ; la voiture fait pire (+15,3 %, 181,1 km) : l’écart n’est pas celui du routeur (règle 20). Il se répartit sur tout le parcours ; les points placés sont à eux seuls à 142,1 km en ligne brisée à vol d’oiseau pour 157 au profil. Miramas → Saint-Chamas 5,8 km routés (4,5 à vol d’oiseau) pour 4. Cause non établie (#1149).",
      "route_check": {
-      "routed_km": 174.2,
+      "routed_km": 172.2,
       "profile_km": 157,
-      "delta_pct": 11,
+      "delta_pct": 9.7,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
       "legs": 20,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -27190,7 +27190,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ vraisemblablement fictif : La Malmaison (lieu-dit) (km 8) est à 10,9 km à vol d'oiseau du point de Troyes ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Châtillon-la-Borde → Melun 12,1 km à vol d'oiseau pour 11 ; Sèvres → Paris (Parc des Princes) 3,5 km à vol d'oiseau pour 2 ; points vérifiés par géocodage inverse (audit Mireille du 16/12), le profil compte court sur ces tronçons, sans autre cause établie. Le km d'arrivée (180) est mesuré à la fin de l'axe, pas lu (règle 4). Hors tolérance (+11,6 % à vélo, 191,9 km routés pour 172, contrôle du 16/12 après le déplacement de Courcouronnes) : en voiture 217,8 km pour 180 (+21,0 %, avant ce déplacement) ; la traversée de la banlieue sud par le réseau actuel allonge l'itinéraire ; à vélo comme en voiture, la source compte court sur l'ensemble de l'étape (règle 20), pas sur un tronçon isolé ; cause non établie plus avant.",
+     "note": "Départ vraisemblablement fictif : La Malmaison (lieu-dit) (km 8) est à 10,9 km à vol d'oiseau du point de Troyes ; le km 0 réel est hors de la ville (règle 25), ce premier tronçon n'est pas contrôlé. Lignes droites plus longues que le profil de plus de 1 km (règle 11) : Châtillon-la-Borde → Melun 12,1 km à vol d'oiseau pour 11 ; Sèvres → Paris (Parc des Princes) 3,5 km à vol d'oiseau pour 2 ; points vérifiés par géocodage inverse (audit Mireille du 16/12), le profil compte court sur ces tronçons, sans autre cause établie. Le km d'arrivée (180) est mesuré à la fin de l'axe, pas lu (règle 4). Hors tolérance (+11,6 % à vélo, 191,9 km routés pour 172, contrôle du 16/12 après le déplacement de Courcouronnes) : en voiture 202,3 km pour 172 (+17,6 %, 29/12/2026) : l’écart n’est pas celui du routeur (règle 20). Il se répartit sur la banlieue sud, sans tronçon isolé ; les points placés sont à eux seuls à 163,2 km en ligne brisée à vol d’oiseau pour 172 au profil. Cause non établie (#1149).",
      "route_check": {
       "routed_km": 191.9,
       "profile_km": 172,
@@ -29048,7 +29048,7 @@
      "route_check": {
       "routed_km": 273,
       "profile_km": 218.5,
-      "delta_pct": 24.9,
+      "delta_pct": 25,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
@@ -29057,7 +29057,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+24,9 % à vélo, 273,0 km routés pour 218,5, contrôle du 14/12, Champlon à la Barrière de Champlon sur la N 4 et Wierde retiré ; 270,6 km en voiture sur les points du 14/12 : l'écart n'est pas celui du routeur, règle 20). Les tronçons entre villages sont presque tous plus longs que le profil : Harsin → Champlon 18,4 km routés pour 11, Pessoux → Sinsin 10,4 (7,2 en voiture) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8 ; les km imprimés de la Belgique ont été relus à l'image (audit Mireille du 13/12, km 16 à 72) : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie. Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 ; mairies de Thionville (Géoplateforme, index des lieux, à 40 m du point) et d'Uckange essayées (règle 17), km 198 et 203 imprimés, colonnes relus au zoom ×4 le 15/12 (≈ 198,3 et 202,8) ; pas de mairie belge dans OSM pour Pessoux et Sinsin (Nominatim, 14/12, ligne droite Pessoux → Sinsin 6,0 km pour 4, km relus à l'image) : la source compte court entre ces bourgs (hypothèse, la seule restante)."
+     "note": "Hors tolérance (+25,0 % à vélo, 273,0 km routés pour 218,5, contrôle du 29/12/2026 ; en voiture 265,8 km, +21,7 % : l’écart n’est pas celui du routeur, règle 20 ; les points placés sont à eux seuls à 204,0 km en ligne brisée à vol d’oiseau pour 218,5 au profil). Les tronçons entre villages sont presque tous plus longs que le profil : Harsin → Champlon 18,4 km routés pour 11, Pessoux → Sinsin 10,4 (7,2 en voiture) pour 4, Tenneville → Flamierge 14,1 (10,7) pour 8, Martelange → Nothomb 13,6 (10,5) pour 8 ; les km imprimés de la Belgique ont été relus à l'image (audit Mireille du 13/12, km 16 à 72) : la source répartit mal ses km, ou le passage suivait la grand-route sans traverser les villages imprimés (hypothèse). Cause non établie (#1149). Ligne droite plus longue que le profil (règle 11) : Thionville → Uckange 6,4 km à vol d'oiseau pour 5 ; mairies de Thionville (Géoplateforme, index des lieux, à 40 m du point) et d'Uckange essayées (règle 17), km 198 et 203 imprimés, colonnes relus au zoom ×4 le 15/12 (≈ 198,3 et 202,8) ; pas de mairie belge dans OSM pour Pessoux et Sinsin (Nominatim, 14/12, ligne droite Pessoux → Sinsin 6,0 km pour 4, km relus à l'image) : la source compte court entre ces bourgs (hypothèse, la seule restante)."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_05.jpg",
@@ -64246,7 +64246,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Hors tolérance (−14,3 % après l'audit, Nalinnes au village) à vélo, dans la tolérance en voiture (−2,3 %, 175,8 km pour 180) : le routeur vélo coupe au plus court ; Nalinnes → Charleroi, 9,8 km à vol d'oiseau pour 22 au profil, boucle finale autour de Charleroi non reconstituée (Chamborgneau, seule rue de ce nom à Loverval, retiré pour aller-retour) (comparaison vélo / voiture du 01/12/2026)."
+     "note": "Hors tolérance à vélo (−14,3 %, 154,3 km routés pour 180, contrôle du 29/12/2026), dans la tolérance en voiture (−3,6 %, 173,6 km) : le routeur vélo coupe au plus court. Reste en voiture le dernier tronçon, Nalinnes → Charleroi : 11,5 km (9,7 à vol d’oiseau) pour 22 au profil, boucle finale autour de Charleroi non nommée et non reconstituée (Chamborgneau, seule rue de ce nom à Loverval, retiré pour aller-retour) (#1149)."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1961/61_4.jpg",
