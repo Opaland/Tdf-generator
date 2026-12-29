@@ -11,7 +11,7 @@ const EFDecris = (() => {
   // Nombre à la française, comme EF.dec (frontend/common.js).
   const fr = (v) => String(v).replace('.', ',');
   const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
-  const plie = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const plie = (s) => (typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js')).plier(s);
 
   /**
    * Ce qui est tenu, ou non, par l'étape générée.
@@ -51,7 +51,8 @@ const EFDecris = (() => {
       // Mots entiers et en tête : « Col de la Croix » n'est pas tenu par
       // « Col de la Croix de Fer » (relecture de fin de routine).
       const c = plie(col);
-      const w = c && wps.find((x) => x && plie(String(x.label || '').split(',')[0]) === c);
+      const ef = typeof EF !== 'undefined' && EF.elisions ? EF : require('./common.js');
+      const w = c && wps.find((x) => x && ef.elisions(plie(String(x.label || '').split(',')[0])).some((n) => ef.elisions(c).includes(n)));
       const place = w && num(w.lat) != null && num(w.lon) != null;
       out.push({ critere: 'col', statut: place ? 'tenu' : 'non tenu', detail: place ? `${col} : point de passage placé (le passage du tracé au sommet n'est pas vérifié ici)` : `${col} : introuvable ou absent de l'étape` });
     }

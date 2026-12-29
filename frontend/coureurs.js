@@ -12,8 +12,7 @@ const EFCoureurs = {
 
   /** Texte comparable : sans accents, casse ni ponctuation. */
   fold(s) {
-    return String(s || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/ß/g, 'ss').normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    return (typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js')).plier(s);
   },
   nb: (n) => Number(n).toLocaleString('fr-FR'),
   pluriel: (n, s, p) => `${EFCoureurs.nb(n)} ${n > 1 ? p : s}`,
@@ -25,7 +24,8 @@ const EFCoureurs = {
     const mots = EFCoureurs.fold(q).split(' ').filter(Boolean);
     if (!mots.length) return coureurs;
     // Autres noms (issue #970) : cherchés, jamais affichés.
-    return coureurs.filter((c) => { const n = [c.nom, ...(c.autres || [])].map(EFCoureurs.fold).join(' | '); return mots.every((m) => n.includes(m)); });
+    const ef = typeof EF !== 'undefined' && EF.elisions ? EF : require('./common.js');
+    return coureurs.filter((c) => { const n = [c.nom, ...(c.autres || [])].flatMap((x) => ef.elisions(EFCoureurs.fold(x))).join(' | '); return mots.every((m) => n.includes(m)); });
   },
 
   trier(coureurs, sort) {

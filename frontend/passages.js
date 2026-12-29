@@ -11,9 +11,7 @@ const EFPassages = {
   /** Minuscules sans accents ni ponctuation, pour comparer des noms. */
   fold(s) {
     // « St »/« Ste » abrégés comme « Saint »/« Sainte » (relecture adverse).
-    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-      .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
-      .replace(/[^a-z0-9]+/g, ' ').trim()
+    return (typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js')).plier(s)
       .replace(/(^| )st(?= |$)/g, '$1saint').replace(/(^| )ste(?= |$)/g, '$1sainte');
   },
 
@@ -61,9 +59,10 @@ const EFPassages = {
   ETENDUE_KM: 15,
 
   /** Titre comparable d'un lieu (issue #1045) : sans « 1er passage » ni
-   * article élidé (« L'Alpe d'Huez » et « Alpe d'Huez »). */
+   * article initial (« L'Alpe d'Huez » et « Alpe d'Huez », « Le Mont
+   * Ventoux » et « Mont Ventoux »). */
   cleTitre(nom) {
-    return EFPassages.fold(nom).replace(/ \d+ ?(er|re|e|eme) passage( sur la ligne)?$/, '').replace(/^l /, '');
+    return EFPassages.fold(nom).replace(/ \d+ ?(er|re|e|eme) passage( sur la ligne)?$/, '').replace(/^(l|le|la|les) /, '');
   },
 
   /** Réunit les résultats d'un même lieu (issue #1045) : même titre

@@ -5,7 +5,7 @@
 // fait dans le navigateur (frontend/recherche.js), ici comme sur le site
 // statique (data/recherche.json).
 
-const { editionIndex, passagesIndex, colsIndex, readEditions } = require('./editionPages');
+const { editionIndex, passagesIndex, colsIndex, readEditions, colKey } = require('./editionPages');
 const { villesEtapes } = require('./villesEtapes');
 const { coureurs: lesCoureurs } = require('./coureurs');
 const { femmes: leTourFemmes } = require('./femmes');
@@ -31,13 +31,28 @@ function rechercheIndex() {
     [...new Set([...c.passages, ...(c.arrivees || [])].map((q) => `${q.year}/${q.stage}`))].join(' '),
     (c.arrivees || []).length + c.passages.filter((q) => q.arrivee).length]);
   const nomsDeCol = new Set(cols.flatMap((c) => [c[1], ...c[4]]));
+  // Le même nom à l'article ou au trait d'union près (« Le Mont Ventoux »,
+  // « Mont-Ventoux », issue #1129) : la fiche, si elle porte toutes les
+  // étapes de ce lieu — sinon c'est un homonyme, qui reste un lieu.
+  const parCle = new Map();
+  for (const c of cols) {
+    for (const cle of new Set([c[1], ...c[4]].map(colKey))) parCle.set(cle, [...(parCle.get(cle) || []), c]);
+  }
+  const ficheDe = (nom, passages) => (parCle.get(colKey(nom)) || []).find((c) => {
+    const etapesFiche = new Set(c[5].split(' '));
+    return passages.every(([y, k]) => etapesFiche.has(`${y}/${k}`));
+  });
   // Un nom de lieu mène à « Chez moi », qui montre tous ses homonymes : un
   // seul résultat par nom, passages additionnés.
   const parNom = new Map();
   for (const [nom, , , type, passages] of p.places) {
     // Un col ou une côte a sa fiche ; celui qu'aucune fiche ne nomme
     // ainsi reste trouvable comme lieu (relecture adverse : 96 noms perdus).
-    if (TYPES_COL.has(type) && nomsDeCol.has(nom)) continue;
+    if (TYPES_COL.has(type)) {
+      if (nomsDeCol.has(nom)) continue;
+      const fiche = ficheDe(nom, passages);
+      if (fiche) { if (!fiche[4].includes(nom) && fiche[1] !== nom) fiche[4].push(nom); continue; }
+    }
     parNom.set(nom, (parNom.get(nom) || 0) + passages.length);
   }
   const lieux = [...parNom].sort((a, b) => a[0].localeCompare(b[0], 'fr'));

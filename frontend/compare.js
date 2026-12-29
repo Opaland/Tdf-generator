@@ -201,10 +201,10 @@ async function update() {
  * édition en tête ; `filtre` : recherche dans le nom de l'étape et de son
  * édition (sans accents ni casse).
  */
-const sansAccents = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function stageOptionsHtml(list, filtre) {
-  const q = sansAccents(filtre).trim();
-  const garde = q ? list.filter((s) => sansAccents(`${s.name} ${s.edition_name || ''} ${s.edition_year || ''}`).includes(q)) : list;
+  const ef = typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js');
+  const q = ef.plier(filtre);
+  const garde = q ? list.filter((s) => ef.elisions(ef.plier(`${s.name} ${s.edition_name || ''} ${s.edition_year || ''}`)).some((t) => t.includes(q))) : list;
   if (!garde.length) return '<option value="" disabled>Aucune étape ne correspond</option>';
   const groupes = new Map();
   for (const s of garde) {
