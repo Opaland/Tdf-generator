@@ -31,10 +31,14 @@ test('le guide Synology autorise au pare-feu chaque service sondé par le diagno
 test('reglageEntier : défaut pour une valeur vide, illisible ou sous la borne', (t) => {
   t.mock.method(console, 'warn', () => {});
   const lireN = (v, o) => reglageEntier('N', 7, { env: { N: v }, ...o });
-  assert.deepStrictEqual([undefined, '', '  ', 'sept', '7 jours', '1.5', '-1', '0', 'Infinity'].map((v) => lireN(v)), Array(9).fill(7));
-  assert.strictEqual(console.warn.mock.callCount(), 6);
+  assert.deepStrictEqual([undefined, '', '  ', 'sept', '7 jours', '1.5', '-1', '0', 'Infinity', '2147483648'].map((v) => lireN(v)), Array(10).fill(7));
+  assert.strictEqual(console.warn.mock.callCount(), 7);
   assert.strictEqual(lireN(' 12 '), 12);
   assert.strictEqual(lireN('0', { min: 0 }), 0);
+});
+
+test('PORT illisible ou hors borne : 4567, au lieu d\'un plantage au démarrage', () => {
+  assert.match(lire('backend/server.js'), /reglageEntier\('PORT', 4567, \{ min: 0, max: 65535 \}\)/);
 });
 
 test('ETAPEFORGE_BACKUP_KEEP=-1 n\'efface aucune sauvegarde (toutes l\'étaient)', () => {

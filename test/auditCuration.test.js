@@ -283,5 +283,6 @@ test('écart « sans lui » : toutes les écritures, et le plus grand quand la n
   assert.strictEqual(pct('À A, sans lui, vers −1,0 %. À B, sans lui, vers −7,5 %.'), 7.5);
   // « vers <lieu> » n'est pas un chiffre ; le chiffre d'un autre passage non plus.
   assert.strictEqual(pct('Sans lui le routeur coupe vers Nice.'), null);
+  assert.strictEqual(pct('Sans lui, l’écart n’est pas établi. La côte suivante monte vers 6 %.'), null);
   assert.strictEqual(pct(null), null);
 });

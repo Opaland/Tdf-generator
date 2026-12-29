@@ -38,6 +38,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Démo de validation en ligne (Géoplateforme, OSRM, opentopodata, Wikipédia — pas de repli)
+        # Une étape trop longue échoue, donc se signale ; un job expiré, non.
+        timeout-minutes: 60
         run: npm run demo:online
 
   # Ouvre une issue si la sonde échoue, la ferme quand elle repasse au vert

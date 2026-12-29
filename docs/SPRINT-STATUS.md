@@ -7411,15 +7411,15 @@ des dates futures ; textes.
 
 ### Passage 1 — reliquats du backlog
 
-- [ ] 41.3d (S, #1090) Une sonde de source publique qui échoue ouvre une issue. CA :
+- [x] 41.3d (S, #1090) Une sonde de source publique qui échoue ouvre une issue. CA :
   une seule issue par sonde, reconnue à son titre **et** à son auteur ; fermée au
   retour au vert ; un lancement annulé ne conclut rien ; seul le job qui signale
   peut écrire une issue (testé sans réseau).
-- [ ] 52.1 (S, #1091) Réglages numériques faux sans danger. CA :
+- [x] 52.1 (S, #1091) Réglages numériques faux sans danger. CA :
   `ETAPEFORGE_BACKUP_KEEP=-1` n'efface plus rien (vu rouge) ; délais Strava et
   Suunto, durée du cache : le défaut, avec un avertissement.
-- [ ] 52.2 (XS, #1092) Pare-feu du guide Synology, page des variables, sonde de
+- [x] 52.2 (XS, #1092) Pare-feu du guide Synology, page des variables, sonde de
   `geo.api.gouv.fr`. CA : deux tests comparent les guides au code.
-- [ ] 52.3 (XS, #1084) Audit de curation : tous les « sans lui … vers X % » d'une
+- [x] 52.3 (XS, #1084) Audit de curation : tous les « sans lui … vers X % » d'une
   note sont lus, le plus grand compte ; tiret demi-cadratin, « environ » et point
   avant le chiffre reconnus. CA : même bilan qu'avant sur les données réelles.

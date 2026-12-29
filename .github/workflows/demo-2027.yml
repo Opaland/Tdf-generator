@@ -32,6 +32,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Démo spéculative 2027 en ligne (géocodage UK/Italie, routage transfrontalier)
+        # Une étape trop longue échoue, donc se signale ; un job expiré, non.
+        timeout-minutes: 60
         run: npm run demo:2027
 
   # Ouvre une issue si la sonde échoue, la ferme quand elle repasse au vert

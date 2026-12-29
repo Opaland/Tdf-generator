@@ -70,12 +70,13 @@ function departExplique(p) {
 /** Écart chiffré « sans lui, … vers X % » d'une note d'étape (règle 24), ou
  * null. Une note peut en chiffrer plusieurs (deux allers-retours) : le plus
  * grand compte, sinon le premier cacherait une étape hors tolérance. La
- * recherche ne dépasse pas le « sans lui » suivant. */
+ * recherche s'arrête à la fin de la phrase, parenthèses
+ * sans « vers » mises à part. */
 function ecartSansAllerRetour(note) {
   const SANS = /sans (?:lui|cet aller-retour|l['’]aller-retour|ces allers-retours)/i;
   let pire = null;
-  for (const suite of String(note || '').split(SANS).slice(1)) {
-    const m = /^.{0,200}?\bvers (?:environ |env\. |≈ ?)?([+−–-]?\d+(?:[,.]\d+)?)\s*%/is.exec(suite);
+  for (const suite of String(note || '').replace(/\((?![^()]*\bvers )[^()]*\)/g, ' ').split(SANS).slice(1)) {
+    const m = /^[^.]*?\bvers (?:environ |env\. |≈ ?)?([+−–-]?\d+(?:[,.]\d+)?)\s*%/i.exec(suite);
     if (!m) continue;
     const pct = Math.abs(Number(m[1].replace(/[−–]/, '-').replace(',', '.')));
     if (!pire || pct > pire.pct) pire = { pct, texte: m[1] };

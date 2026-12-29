@@ -1,8 +1,8 @@
 # Variables d'environnement
 
-Aucune n'est obligatoire : `npm start` fonctionne sans rien régler. Une
-valeur numérique illisible ou hors borne reprend le défaut, avec un
-avertissement au démarrage. `test/variables.test.js` vérifie que toute variable
+Aucune n'est obligatoire : `npm start` fonctionne sans rien régler. Un
+nombre illisible ou hors borne reprend le défaut, avec un avertissement
+(l'intervalle de sauvegarde, lui, est ramené à sa borne). `test/variables.test.js` vérifie que toute variable
 `ETAPEFORGE_*` lue par le code est dans cette page, et inversement.
 
 ## Serveur et données
@@ -14,7 +14,7 @@ avertissement au démarrage. `test/variables.test.js` vérifie que toute variabl
 | `ETAPEFORGE_DB` | `etapeforge.sqlite` dans ce dossier | chemin complet de la base |
 | `ETAPEFORGE_HOSTS` | aucun | noms d'accès acceptés en plus des noms locaux, séparés par des virgules |
 | `ETAPEFORGE_SECRET_KEY` | aucune | chiffre au repos les secrets Suunto et Strava ([SYNOLOGY.md](./SYNOLOGY.md)) |
-| `ETAPEFORGE_CACHE_TTL_DAYS` | `180` | durée de vie du cache des services externes, en jours ; `0` : jamais périmé |
+| `ETAPEFORGE_CACHE_TTL_DAYS` | `180` | durée de vie du cache des services externes, en jours (100 ans au plus) ; `0` : jamais périmé |
 
 ## Sauvegarde et alertes
 

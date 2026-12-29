@@ -19,7 +19,7 @@ const TABLES = {
   api: 'api_cache',
 };
 
-const CACHE_TTL_MS = reglageEntier('ETAPEFORGE_CACHE_TTL_DAYS', 180, { min: 0 }) * 24 * 60 * 60 * 1000;
+const CACHE_TTL_MS = reglageEntier('ETAPEFORGE_CACHE_TTL_DAYS', 180, { min: 0, max: 36500 }) * 24 * 60 * 60 * 1000;
 
 function cacheKey(provider, request) {
   const normalized = JSON.stringify({ provider, request });
