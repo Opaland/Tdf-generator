@@ -114,6 +114,28 @@ service DDNS choisi plutôt que vers une IP de VPS fixe.
   tourner Node.js + SQLite sans souci pour un usage personnel/petit groupe ;
   un Pi 3 fonctionne mais avec des temps de génération d'étape plus longs.
 
+## better-sqlite3 13 : montée refusée (#1137)
+
+Refus du 29/12/2026, **à réexaminer avant le 30/04/2027** (fin de la
+maintenance de Node 22). Le dépôt reste en `~12.11.1` (SQLite 3.53.2, contre
+3.54.1 en 13.2.0). La 13.2.0 passe la suite de tests sous Linux x64 et Node
+22.24 (hors les 2 tests qui lisent git, lancés dans une copie sans dépôt),
+mais retire des installations que la 12.11.1 sert :
+
+| Cible | 12.11.1 | 13.2.0 (paquet examiné) |
+|---|---|---|
+| Node 22.0 à 22.13 (`engines` dit `>=22`) | binaire publié (ABI 127) | plantage au chargement (code 139 sous 22.0.0, 22.12.0 et 22.13.1 ; 22.14.0 charge) |
+| ARM 32 bits (Pi 3 et antérieurs en système 32 bits) | binaire `linux-arm` publié | aucun binaire : compilation à partir des sources |
+| Linux à glibc < 2.34 (Raspberry Pi OS et Debian 11 « bullseye », Ubuntu 20.04) | demande glibc 2.29 (mesuré sur Linux x64) | demande glibc 2.34 (mesuré sur x64 et arm64) |
+
+Windows (x64, arm64) : les deux versions publient un binaire pour Node 22,
+et la 12.11.1 pour Node 26 aussi ; aucun n'a été exécuté sous Windows. Image
+Docker (`node:22-bookworm-slim`, glibc 2.36) : la 13 aurait convenu sur
+x64 et arm64.
+
+Accepter la 13 demande de relever `engines` à `>=22.14` (ou `>=24`) et
+d'abandonner l'ARM 32 bits et « bullseye » : une décision de Cédric.
+
 ## Dépannage
 
 - **Le tunnel ne démarre pas** : `sudo systemctl status cloudflared` puis

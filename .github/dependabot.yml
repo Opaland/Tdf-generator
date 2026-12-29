@@ -23,6 +23,8 @@ updates:
       # better-sqlite3 : une version mineure peut retirer les binaires d'une
       # version de Node (la 12.10 a retiré ceux de Node 20) sans que la CI,
       # qui compile sous Linux, le voie. Seuls les correctifs sont proposés.
+      # La 13 est refusée jusqu'au réexamen du 30/04/2027 (#1137), raisons dans
+      # docs/RASPBERRY-PI.md.
       - dependency-name: "better-sqlite3"
         update-types: ["version-update:semver-minor"]
 
