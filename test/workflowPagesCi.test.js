@@ -100,50 +100,65 @@ test('déploiement : seulement si le commit construit est la tête de main', () 
   }
 });
 
-// Issue #1132. Le cas : un push lit le cache juste avant qu'un long calcul
-// n'y écrive, puis publie après lui. Les scripts du workflow sont rejoués avec
-// deux dossiers de travail (un par run) et le dossier `publie` partagé.
-test('données : un run parti d\'un cache périmé ne remplace pas celles en ligne', () => {
+// Rejoue les scripts de date et de garde du workflow : un dossier par run, le
+// dossier `publie` partagé sous `deploy`.
+function rejeuDonnees(dir) {
   const { build, deploy } = jobs(PAGES);
   const pas = (j, nom) => etapes(j)[rang(j, new RegExp(`^(id: \\w+\\n {8})?name: ${nom}|^name: ${nom}`))];
   // Script d'une étape, sur une ligne ou en bloc.
   const corps = (e) => (/\n {8}run: \|\n/.test(e) ? script(e) : /\n {8}run: (.*)/.exec(e)[1]);
+  const lancer = (nom, e, env = {}) => {
+    const cwd = path.join(dir, nom);
+    fs.mkdirSync(cwd, { recursive: true });
+    const sortie = path.join(cwd, 'sortie');
+    fs.writeFileSync(sortie, '');
+    execFileSync('bash', ['-e', '-c', corps(e)], { cwd, env: { PATH: process.env.PATH, GITHUB_OUTPUT: sortie, ...env }, stdio: 'pipe' });
+    return Object.fromEntries(fs.readFileSync(sortie, 'utf8').trim().split('\n').filter(Boolean).map((l) => l.split('=')));
+  };
+  const dater = pas(build, 'Dater les données calculées');
+  const noter = pas(build, 'Noter la date des données construites');
+  const verifier = pas(deploy, 'Vérifier que les données');
+  return {
+    build, deploy, pas, lancer,
+    debut: (nom) => lancer(nom, pas(build, 'Noter le début du run')).date,
+    dater: (nom, env) => lancer(nom, dater, env),
+    noter: (nom) => lancer(nom, noter),
+    publier: ({ date, complet }) => lancer('deploy', verifier, { CONSTRUITES: date, COMPLET: complet }).publier,
+  };
+}
+
+// Issue #1132. Le cas : un push lit le cache juste avant qu'un long calcul
+// n'y écrive, puis publie après lui. Les scripts du workflow sont rejoués avec
+// deux dossiers de travail (un par run) et le dossier `publie` partagé.
+test('données : un run parti d\'un cache périmé ne remplace pas celles en ligne', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-donnees-'));
+  const r = rejeuDonnees(dir);
+  const { build, deploy, pas } = r;
   try {
-    const lancer = (nom, e, env = {}) => {
-      const cwd = path.join(dir, nom);
-      fs.mkdirSync(cwd, { recursive: true });
-      const sortie = path.join(cwd, 'sortie');
-      fs.writeFileSync(sortie, '');
-      execFileSync('bash', ['-e', '-c', corps(e)], { cwd, env: { PATH: process.env.PATH, GITHUB_OUTPUT: sortie, ...env }, stdio: 'pipe' });
-      return fs.readFileSync(sortie, 'utf8').trim().replace(/^\w+=/, '');
-    };
-    const dater = pas(build, 'Dater les données calculées');
-    const noter = pas(build, 'Noter la date des données construites');
-    const verifier = pas(deploy, 'Vérifier que les données');
     const publie = path.join(dir, 'deploy', 'publie');
-    const publier = (CONSTRUITES) => lancer('deploy', verifier, { CONSTRUITES });
 
     // Aucune date en ligne (premier passage) : on publie.
-    assert.strictEqual(publier('0'), 'true');
+    assert.strictEqual(r.publier({ date: '0', complet: 'false' }), 'true');
 
     // B (push, démo) démarre et lit un cache vide avant que A n'ait fini de
     // l'envoyer : sa date reste antérieure même si A a daté juste avant.
-    const debutB = lancer('b', pas(build, 'Noter le début du run'));
+    const debutB = r.debut('b');
     // A (long calcul) finit, date ses données, publie.
-    lancer('a', dater, { DEMO: 'false', DEBUT: '1' });
-    const dateA = lancer('a', noter);
-    assert.ok(Number(dateA) >= Number(debutB), 'un long calcul est daté de sa fin');
-    assert.strictEqual(publier(dateA), 'true');
+    r.dater('a', { DEMO: 'false', DEBUT: '1' });
+    fs.writeFileSync(path.join(dir, 'a', 'data', '.full-complete'), '');
+    const a = r.noter('a');
+    assert.ok(Number(a.date) >= Number(debutB), 'un long calcul est daté de sa fin');
+    assert.strictEqual(a.complet, 'true');
+    assert.strictEqual(r.publier(a), 'true');
     // B finit son calcul après A : ses données restent datées de son début.
-    lancer('b', dater, { DEMO: 'true', DEBUT: debutB });
-    assert.strictEqual(publier(lancer('b', noter)), 'false');
-    assert.strictEqual(fs.readFileSync(path.join(publie, 'donnees-date'), 'utf8').trim(), dateA);
+    r.dater('b', { DEMO: 'true', DEBUT: debutB });
+    assert.strictEqual(r.publier(r.noter('b')), 'false');
+    assert.strictEqual(fs.readFileSync(path.join(publie, 'donnees-date'), 'utf8').trim(), a.date);
 
     // Cache complet d'avant A, republié tel quel : refusé ; le même : publié.
-    assert.strictEqual(publier(String(Number(dateA) - 3600)), 'false');
-    assert.strictEqual(publier(lancer('sans-date', noter)), 'false');
-    assert.strictEqual(publier(dateA), 'true');
+    assert.strictEqual(r.publier({ date: String(Number(a.date) - 3600), complet: 'true' }), 'false');
+    assert.strictEqual(r.publier(r.noter('sans-date')), 'false');
+    assert.strictEqual(r.publier(a), 'true');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -156,6 +171,53 @@ test('données : un run parti d\'un cache périmé ne remplace pas celles en lig
   const garde = rang(deploy, /actions\/cache\/save@/);
   assert.ok(rang(deploy, /actions\/deploy-pages@/) < garde);
   assert.match(etapes(deploy)[garde], /if: \$\{\{ steps\.deployment\.outcome == 'success' \}\}/);
+});
+
+test('données : un catalogue complet remplace toujours une petite démo en ligne', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-complet-'));
+  const r = rejeuDonnees(dir);
+  try {
+    // Cache complet d'avant la datation : ni .donnees-date, donc date 0.
+    fs.mkdirSync(path.join(dir, 'ancien', 'data'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'ancien', 'data', '.full-complete'), '');
+    const ancien = r.noter('ancien');
+    assert.deepStrictEqual(ancien, { date: '0', complet: 'true' });
+
+    // Une petite démo, datée d'aujourd'hui, est en ligne.
+    r.dater('demo', { DEMO: 'true', DEBUT: r.debut('demo') });
+    assert.strictEqual(r.publier(r.noter('demo')), 'true');
+    assert.strictEqual(r.publier(ancien), 'true');
+    // Republié au push suivant : toujours accepté.
+    assert.strictEqual(r.publier(ancien), 'true');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('données : run full échoué puis cache partiel, le complet suivant passe', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ef-partiel-'));
+  const r = rejeuDonnees(dir);
+  try {
+    // Run full interrompu : daté, mais sans .full-complete. Rien n'est déployé.
+    r.dater('partiel', { DEMO: 'false', DEBUT: '1' });
+    assert.strictEqual(r.noter('partiel').complet, 'false');
+    // Le push suivant efface ce cache partiel et publie une petite démo.
+    fs.rmSync(path.join(dir, 'partiel', 'data'), { recursive: true });
+    r.dater('partiel', { DEMO: 'true', DEBUT: r.debut('partiel') });
+    const demo = r.noter('partiel');
+    assert.strictEqual(demo.complet, 'false');
+    assert.strictEqual(r.publier(demo), 'true');
+    // Un catalogue complet calculé avant cette démo la remplace quand même.
+    const complet = { date: String(Number(demo.date) - 3600), complet: 'true' };
+    assert.strictEqual(r.publier(complet), 'true');
+    // La garde de #1132 reste : ni complet plus ancien, ni démo plus ancienne.
+    assert.strictEqual(r.publier({ date: '0', complet: 'true' }), 'false');
+    assert.strictEqual(r.publier({ date: '0', complet: 'false' }), 'false');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  assert.match(r.build, /\n {6}complet: \$\{\{ steps\.donnees\.outputs\.complet \}\}/);
+  assert.match(r.pas(r.deploy, 'Vérifier que les données'), /COMPLET: \$\{\{ needs\.build\.outputs\.complet \}\}/);
 });
 
 test('pages.yml : ni permission ni déclencheur ajoutés', () => {

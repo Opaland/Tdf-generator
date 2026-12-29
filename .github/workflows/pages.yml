@@ -55,6 +55,7 @@ jobs:
     outputs:
       sha: ${{ steps.construit.outputs.sha }}
       donnees: ${{ steps.donnees.outputs.date }}
+      complet: ${{ steps.donnees.outputs.complet }}
     # 15 min suffit largement à la petite démo ; le catalogue complet
     # (inputs.full) prend ~2-3h en conditions réelles (mesuré localement,
     # concurrence 8) — un seul timeout généreux couvre les deux cas, un
@@ -372,7 +373,9 @@ jobs:
         run: npm run build:site
       - name: Noter la date des données construites
         id: donnees
-        run: echo "date=$(cat data/.donnees-date 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "date=$(cat data/.donnees-date 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
+          if [ -f data/.full-complete ]; then echo "complet=true"; else echo "complet=false"; fi >> "$GITHUB_OUTPUT"
       # Taille du site généré, en clair dans les logs : GitHub Pages refuse
       # un déploiement au-delà de ~1 Go et peut expirer au-delà de 10 min de
       # transfert (limites documentées d'actions/upload-pages-artifact) — un
@@ -422,7 +425,9 @@ jobs:
       # Même tête de main, mais un cache lu avant la fin d'un long calcul : le
       # site construit porte d'anciennes données (#1132). La date de celles en
       # ligne est gardée dans le cache du dépôt (le CDN de Pages pourrait
-      # servir une valeur périmée) ; absente, rien ne s'oppose.
+      # servir une valeur périmée) ; absente, rien ne s'oppose. Le type est gardé
+      # à côté : un catalogue complet remplace toujours une petite démo, même
+      # plus récente (un cache complet sans date vaut 0 et resterait refusé).
       - name: Retrouver la date des données en ligne
         if: ${{ steps.tete.outputs.publier == 'true' }}
         uses: actions/cache/restore@v6
@@ -435,12 +440,15 @@ jobs:
         if: ${{ steps.tete.outputs.publier == 'true' }}
         env:
           CONSTRUITES: ${{ needs.build.outputs.donnees }}
+          COMPLET: ${{ needs.build.outputs.complet }}
         run: |
           en_ligne=$(cat publie/donnees-date 2>/dev/null || echo 0)
-          if (( CONSTRUITES >= en_ligne )); then
+          type_en_ligne=$(cat publie/donnees-type 2>/dev/null || true)
+          if [[ "$COMPLET" == true && "$type_en_ligne" == demo ]] || (( CONSTRUITES >= en_ligne )); then
             echo "publier=true" >> "$GITHUB_OUTPUT"
             mkdir -p publie
             echo "$CONSTRUITES" > publie/donnees-date
+            if [ "$COMPLET" = true ]; then echo complet; else echo demo; fi > publie/donnees-type
           else
             echo "publier=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Données construites ($CONSTRUITES) plus anciennes que celles en ligne ($en_ligne) : non publiées. Si le prochain push le répète, relancer un run « full » ou « reprise »."
