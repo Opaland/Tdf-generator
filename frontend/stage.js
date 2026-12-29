@@ -856,6 +856,7 @@ function renderFiche() {
     descList.appendChild(li);
   }
 
+  document.getElementById('km-masques').style.display = FULL.privacyMasked ? '' : 'none';
   renderKmTable();
 
   // Carte.

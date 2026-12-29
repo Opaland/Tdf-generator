@@ -602,6 +602,8 @@ function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
   return {
     // Parcours annoncé (#1120, #1166) : dit par la fiche et le mini-site.
     annonce: EF.mentionAnnonce(full),
+    // Trace masquée : le profil ne relie pas les bords d'une zone (#1166).
+    ...(full.privacyMasked ? { trous: trousEchantillons(samples, true).trous } : {}),
     stage: {
       id: num(stage.id),
       name: stage.name,

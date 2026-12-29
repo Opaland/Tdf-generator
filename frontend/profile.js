@@ -166,6 +166,11 @@
     };
   }
 
+  /** Trace masquée (`data.trous`, [a, b] en mètres) : rien n'est dessiné
+   * entre les deux côtés d'un trou. Recouvrement de plus d'un mètre : les
+   * distances publiées sont arrondies. */
+  const relie = (data, a, b) => !(data.trous || []).some(([x, y]) => x < b.d - 1 && y > a.d + 1);
+
   /**
    * Profil complet d'une étape.
    * @param data payload { stage, waypoints, climbs, kmAnalysis?:[{km, avg_gradient}], profile:[{d (m), e (lissé), r (brut)}] }
@@ -222,13 +227,20 @@
     // (relecture adverse). L'appelant agrandit `height` d'autant.
     const { M, totalM, eMin, eMax, x, y } = scaleFor(prof, W, H, mini, stripList.length * STRIP_STEP);
 
-    // Silhouette sable.
-    let path = `M ${x(prof[0].d).toFixed(1)} ${y(prof[0].e).toFixed(1)}`;
-    for (let i = 1; i < prof.length; i++) path += ` L ${x(prof[i].d).toFixed(1)} ${y(prof[i].e).toFixed(1)}`;
-    const silhouette =
-      `<path d="${path} L ${x(totalM).toFixed(1)} ${y(eMin)} L ${x(0).toFixed(1)} ${y(eMin)} Z"` +
-      ` fill="#ead9b0" stroke="none"/>` +
-      `<path d="${path}" fill="none" stroke="#7a5c2e" stroke-width="${mini ? 1.2 : 2}"/>`;
+    // Silhouette sable, une par portion continue : rien n'est tracé à travers
+    // une zone de confidentialité (#1166).
+    const portions = [[prof[0]]];
+    for (let i = 1; i < prof.length; i++) {
+      if (!relie(data, prof[i - 1], prof[i])) portions.push([]);
+      portions[portions.length - 1].push(prof[i]);
+    }
+    const silhouette = portions.map((pts) => {
+      const path = pts.map((p, i) => `${i ? 'L' : 'M'} ${x(p.d).toFixed(1)} ${y(p.e).toFixed(1)}`).join(' ');
+      // Une seule portion : la silhouette couvre tout l'axe, comme avant.
+      const [a, b] = portions.length > 1 ? [pts[0].d, pts[pts.length - 1].d] : [0, totalM];
+      return `<path d="${path} L ${x(b).toFixed(1)} ${y(eMin)} L ${x(a).toFixed(1)} ${y(eMin)} Z" fill="#ead9b0" stroke="none"/>` +
+        `<path d="${path}" fill="none" stroke="#7a5c2e" stroke-width="${mini ? 1.2 : 2}"/>`;
+    }).join('');
 
     // Grille altitude.
     let grid = '';
@@ -614,17 +626,12 @@
     const X = (p) => pad + (p.px - minX) * scale;
     const YBase = (p) => H - pad - (p.py - minY) * scale;
 
-    // Trace masquée (`data.trous`, [a, b] en mètres) : rien n'est dessiné
-    // entre les deux côtés d'un trou. Recouvrement de plus d'un mètre : les
-    // distances publiées sont arrondies.
-    const relie = (a, b) => !(data.trous || []).some(([x, y]) => x < b.d - 1 && y > a.d + 1);
-
     // Tranches (murs verticaux) triées de l'arrière vers l'avant (peintre).
     const slices = [];
     for (let i = 1; i < proj.length; i++) {
       const a = proj[i - 1];
       const b = proj[i];
-      if (!relie(a, b)) continue;
+      if (!relie(data, a, b)) continue;
       const dd = b.d - a.d;
       const g = dd > 0 ? ((b.e - a.e) / dd) * 100 : 0;
       slices.push({ a, b, g, depth: (a.depth + b.depth) / 2 });
@@ -651,7 +658,7 @@
     let ridge = '';
     for (let i = 0; i < proj.length; i++) {
       const p = proj[i];
-      const cmd = i > 0 && relie(proj[i - 1], p) ? 'L' : 'M';
+      const cmd = i > 0 && relie(data, proj[i - 1], p) ? 'L' : 'M';
       ground += `${cmd} ${X(p).toFixed(1)} ${YBase(p).toFixed(1)} `;
       ridge += `${cmd} ${X(p).toFixed(1)} ${(YBase(p) - p.h).toFixed(1)} `;
     }

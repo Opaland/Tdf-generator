@@ -90,3 +90,27 @@ test('vue 3D : les trous de la trace publiée arrivent au relief (toPayload)', (
   const full = { stage: {}, waypoints: [], climbs: [], kmAnalysis: [], samples: [], track: { trous: [[400, 600]] } };
   assert.deepStrictEqual(toPayload(full).trous, [[400, 600]]);
 });
+
+test('profil 2D : aucune droite à travers un trou, et le tableau km par km le dit (#1166)', async () => {
+  const masque = profil.filter((p) => p.d !== 500);
+  const traits = (trous) => {
+    const svg = EFProfile.renderProfileSVG({ profile: masque, trous }, {});
+    return [...svg.matchAll(/<path d="([^"]*)" fill="none" stroke="#7a5c2e"/g)].map((m) => m[1]);
+  };
+  assert.strictEqual(traits().length, 1);
+  const coupe = traits([[400, 600]]);
+  assert.strictEqual(coupe.length, 2, 'silhouette coupée au trou');
+  assert.ok(coupe.every((d) => d.startsWith('M ')));
+  const el = await rendre();
+  assert.strictEqual(el('km-masques').style.display, '');
+  const sans = await rendre({ privacyMasked: false });
+  assert.strictEqual(sans('km-masques').style.display, 'none');
+});
+
+test('export HTML d’une trace masquée : la charge du profil porte les trous (#1166)', () => {
+  const { stagePayload } = require('../backend/exports');
+  const samples = profil.filter((p) => p.d !== 500).map((p) => ({ dist_m: p.d, ele_smooth_m: p.e, ele_raw_m: p.e, lat: p.lat, lon: p.lon }));
+  const full = { stage: { id: 1 }, waypoints: [], track: null, samples, climbs: [], kmAnalysis: [] };
+  assert.deepStrictEqual(stagePayload({ ...full, privacyMasked: true }).trous, [[400, 600]]);
+  assert.strictEqual(stagePayload(full).trous, undefined);
+});
