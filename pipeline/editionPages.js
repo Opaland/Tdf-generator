@@ -12,6 +12,7 @@ const fs = require('fs');
 const { liensEdition } = require('./editionLinks');
 const { palmaresEdition } = require('./palmares');
 const path = require('path');
+const { noteEtapePublique } = require('./notesPubliques');
 const EFTrace = require('../frontend/trace.js');
 const { townsStageFor } = require('./placeSearch');
 
@@ -204,7 +205,7 @@ function stage(key, s, ids = null, year = null) {
   };
   if (Number.isFinite(s.circuit_km)) out.circuit_km = s.circuit_km;
   if (s.partial) out.partial = true;
-  if (s.note) out.note = s.note;
+  if (s.note) out.note = noteEtapePublique(s.note);
   out.placed = out.points.filter((p) => p.placed).length;
   if (year != null) Object.assign(out, etapeWikipedia(year, key));
   return out;

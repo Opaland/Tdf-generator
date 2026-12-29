@@ -7451,7 +7451,8 @@ téléphone, avec contrôle d'accessibilité.
   et « Modifier l'étape » ; une trace importée se réimporte. CA : testé, vu au
   navigateur.
 - [ ] Les notes de transcription montrent aux visiteurs des renvois internes
-  (« règle 25 ») sur 71 pages d'édition — en attente de décision (éditorial).
+  (« règle 25 ») sur 71 pages d'édition — décidé par Cédric le 29/12 : repliées, sans
+  « règle N » (story 53.20).
 
 ### Passage 3 — revue globale du dépôt
 
@@ -7482,3 +7483,11 @@ défaut reproduit avant d'être corrigé.
 - [x] 53.18 (XS, #1111) Distance inconnue dite « — », faux-plat borné à l'étape.
 - [x] 53.19 (S, #1112) Le site publié n'est jamais plus ancien que `main` ; droits
   et délais de la CI ; guides à jour ; essai 39.6 supprimé.
+
+### Suite — décision de Cédric du 29/12
+
+- [x] 53.20 (S, #1115) Notes de transcription repliées, sans renvoi interne
+  (« règle 25 », « issue #801 », `circuit_km`). CA : sur les données réelles, aucun
+  renvoi interne affiché, aucune mesure perdue, parenthèses équilibrées ; note
+  repliée sur la page lisible, lisible sans script et imprimée ; données curées
+  inchangées.

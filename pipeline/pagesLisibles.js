@@ -160,7 +160,7 @@ function etapeHtml(page, s, recit, lieux, premieres = []) {
   return `<section class="etape-lisible" id="${esc(ancreEtape(s.key))}">
 <h3>${esc(titreEtape(s))}${jour ? `, ${esc(jour)}` : ''}${partiel}</h3>
 ${premieres.length ? `${premieresHtml(premieres)}\n` : ''}${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
-${typeof s.note === 'string' && s.note.trim() ? `<p class="meta-line note-transcription"><strong>Note de transcription :</strong> ${esc(s.note)}</p>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 4)}
+${typeof s.note === 'string' && s.note.trim() ? `<details class="note-transcription"><summary>Note de transcription</summary><p class="meta-line">${esc(s.note)}</p></details>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 4)}
 <ol class="lieux">
 ${s.points.map((p) => lieuHtml(p, lieux ? lieux.get(clePassage(page.year, s.key, p.label, p.km)) : null)).join('\n')}
 </ol>
