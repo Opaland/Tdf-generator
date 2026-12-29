@@ -469,6 +469,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 29/12 : **pas de nouvelle édition** (#904). Lot 43.13 (#1083) :
+      Sault 1956/16 et Futuroscope 1994/7 replacés, causes et allers-retours
+      écrits, `okSansLui` ajouté à l'audit. Restes : #1081, #1082, #1084.
+      Règle 4 et lot 1990-2025 : rien à rejouer. Aucune dépense d'API.
     - État au 27/12 : **pas de nouvelle édition** (#904). Restes : Saint-Sever
       1953 et Boueilho 1957 (#974, 1957/19 rentre dans la tolérance), contrôle
       d'audit resserré (#987 ouverte). Règle 4 et lot 1990-2025 : rien à
@@ -5593,7 +5597,7 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   (`historic_routes.json`) reprend la mesure du 28/12 ; `npm test`, lint et
   démo verts.
   Fait le 29/12/2026 : `horsSansNote` 2 → 0 ;
-  `okAllerRetour` 17 → 0 (deux disparus au contrôle : 1956/16, Sault à la
+  `okAllerRetour` 17 → 1, 2015/19 (deux disparus au contrôle : 1956/16, Sault à la
   mairie de 1974/12, et 1987/8, sans point déplacé ; quinze restent, chiffrés
   dans la note d'étape) ; `voiture` 18 → 17 (seul 2026/9 repasse à vélo ; les
   autres replis reviennent : « target island » au puy de Dôme, et les tronçons
@@ -7354,7 +7358,7 @@ des dates futures ; textes.
 - [x] 23g.1 (S, #188) 2002/20 générée réellement. CA : base jetable, import neuf
   (règle 26), BRouter public sans repli voiture ; distance comparée aux 144 km et
   consignée ici.
-  Fait le 28/12/2026 : **151,2 km pour 144 km officiels (+5,0 %)**, 10 tronçons
+  Fait le 28/12/2026 : **151,2 km pour 144 km officiels (+5,0 %)**, 55 tronçons dont 10 distincts
   tous routés par BRouter `fastbike`, aucun par OSRM. Chaque tour du circuit
   mesure 7,32 km contre environ 6,5 km : l'excès vient du circuit, et le contrôle
   « aller-retour » le signale à chaque tour (cause exacte non établie). La
