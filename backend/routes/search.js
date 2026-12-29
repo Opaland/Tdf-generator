@@ -5,6 +5,7 @@
 
 const { ligneAffichee } = require('../../pipeline/affichage');
 const { getDb } = require('../db');
+const EF = require('../../frontend/common.js');
 const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { wrap, httpError } = require('../apiHelpers');
 const { geocode, communeCandidates, normName } = require('../../pipeline/geocode');
@@ -16,7 +17,9 @@ const MAX_Q = 100;
 /** Libellé d'étape par id (« 19 », ou « 19a »/« 19b » pour une étape
  * scindée), même convention que la curation et les villes-étapes. */
 function stageLabelsById(db) {
-  const rows = db.prepare('SELECT id, edition_id, stage_order FROM stages WHERE edition_id IS NOT NULL ORDER BY edition_id, stage_order, id').all();
+  // Étapes personnelles : sans libellé, et hors des demi-étapes (#1166).
+  const rows = db.prepare('SELECT id, edition_id, stage_order, source FROM stages WHERE edition_id IS NOT NULL ORDER BY edition_id, stage_order, id').all()
+    .filter((r) => !EF.etapePersonnelle(r.source));
   const byEdition = new Map();
   for (const r of rows) {
     if (!byEdition.has(r.edition_id)) byEdition.set(r.edition_id, []);
@@ -32,6 +35,8 @@ function stageLabelsById(db) {
 
 function readDbStages(db) {
   const labelOf = stageLabelsById(db);
+  // Créées à la main ou importées d'une trace : le Tour n'y est pas passé.
+  const personnelles = new Set(db.prepare('SELECT id, source FROM stages').all().filter((r) => EF.etapePersonnelle(r.source)).map((r) => r.id));
   // Éditions historiques seulement : ni tour personnalisé, ni trace
   // personnelle, ni parcours seulement annoncé — le Tour n'y est pas passé.
   const tracked = db.prepare(
@@ -45,7 +50,7 @@ function readDbStages(db) {
     try { coords = JSON.parse(r.geojson).geometry.coordinates || []; } catch { /* tracé illisible : ignoré */ }
     return { year: r.year, category: r.category, stageOrder: r.stage_order, stage: labelOf.get(r.id), stageId: r.id, name: ligneAffichee(r).name, date: r.date,
       coords, officialKm: r.official_distance_km, generatedKm: r.generated_distance_km };
-  }).filter((s) => Array.isArray(s.coords) && s.coords.length);
+  }).filter((s) => Array.isArray(s.coords) && s.coords.length && !personnelles.has(s.stageId));
   const trackedIds = new Set(tracked.map((s) => s.stageId));
   const wps = db.prepare(
     `SELECT s.id, s.stage_order, s.name, s.source AS etape_source, s.date, e.year, e.category, w.label, w.lat, w.lon
@@ -55,7 +60,7 @@ function readDbStages(db) {
   ).all().map((r) => aliasSurs(nombresSurs(db, 'stages', r), ['year', 'lat', 'lon']));
   const byStage = new Map();
   for (const r of wps) {
-    if (trackedIds.has(r.id)) continue;
+    if (trackedIds.has(r.id) || personnelles.has(r.id)) continue;
     if (!byStage.has(r.id)) byStage.set(r.id, { year: r.year, category: r.category, stageOrder: r.stage_order, stage: labelOf.get(r.id), stageId: r.id, name: ligneAffichee(r).name, date: r.date, waypoints: [] });
     byStage.get(r.id).waypoints.push({ label: r.label, lat: r.lat, lon: r.lon });
   }

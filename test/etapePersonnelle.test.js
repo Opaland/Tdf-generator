@@ -51,3 +51,26 @@ test('étape créée dans l’éditeur ou trace importée : pas de clé, et les 
     server.close();
   }
 });
+
+test('recherche par lieu et réserves : une étape personnelle ne scinde pas la vraie (#1166)', async () => {
+  const { app } = require('../backend/server');
+  const db = require('../backend/db').getDb();
+  const ed = db.prepare("INSERT INTO editions (year, name, is_custom, source) VALUES (1903, 'Tour de France 1903', 0, '{}')").run().lastInsertRowid;
+  const ins = db.prepare("INSERT INTO stages (edition_id, stage_order, name, state, source) VALUES (?, 2, ?, 'done', ?)");
+  const wp = db.prepare("INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon) VALUES (?, 0, 'Lyon', 'start', 45.76, 4.83)");
+  const vraie = ins.run(ed, 'Étape 2 : Lyon → Marseille', '{"villes":"wikipedia"}').lastInsertRowid;
+  wp.run(vraie);
+  const server = await new Promise((r) => { const s = app.listen(4362, '127.0.0.1', () => r(s)); });
+  const lire = async (u) => (await fetch('http://127.0.0.1:4362' + u)).json();
+  const near = '/api/search/near?lat=45.76&lon=4.83&label=Lyon&radiusKm=10';
+  try {
+    const reserves = (await lire(`/api/stages/${vraie}`)).confidence;
+    assert.ok(reserves.length > 0, 'réserves attendues sur 1903, étape 2');
+    const avant = await lire(near);
+    wp.run(ins.run(ed, 'Ma sortie', null).lastInsertRowid);
+    assert.deepStrictEqual((await lire(`/api/stages/${vraie}`)).confidence, reserves);
+    assert.deepStrictEqual(await lire(near), avant);
+  } finally {
+    server.close();
+  }
+});
