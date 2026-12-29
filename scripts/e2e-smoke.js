@@ -742,6 +742,23 @@ async function main() {
       await ctx.close();
     }
 
+    // Impression (#1121) : le numéro d'étape et le nom de la côte sont des
+    // boutons, qui doivent rester sur le papier.
+    for (const [url, sel] of [['/edition.html?annee=1978', '#edition-stages .row-toggle'], ['/cols.html', '#cols-table .row-toggle']]) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(BASE + url, { waitUntil: 'load' });
+      await page.waitForSelector(sel, { timeout: 8000 }).catch(() => errs.push('aucune ligne rendue'));
+      await page.emulateMedia({ media: 'print' });
+      const cache = await page.locator(sel).evaluateAll((l) => l.filter((b) => !b.getClientRects().length || !b.textContent.trim()).length);
+      if (cache) errs.push(`${cache} libellé(s) absent(s) à l'impression`);
+      if (errs.length) failures.push(`impression ${url}\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ impression ${url} : libellés des lignes conservés`);
+      await ctx.close();
+    }
+
     // Tracé routé (story 49.2) : sur une étape tracée, la carte porte la
     // route, le relief est dessiné à la largeur de la page, et le bouton
     // GPX rend un fichier ; sur un téléphone, rien ne déborde.
