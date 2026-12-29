@@ -493,9 +493,13 @@ if (typeof document !== 'undefined') {
       .map((t) => `<div class="stat"><div class="v">${EF.esc(t.v)}</div><div class="l">${EF.esc(t.l)}</div></div>`).join('');
   }
 
+  /** Onglet : l'édition, et l'étape quand l'adresse ou le visiteur l'a
+   * désignée (#1127). */
+  const titreOnglet = (annee, s) => `Tour de France ${annee}${s ? `, ${EF.etapeBas(s.key)} : ${s.depart || '?'} → ${s.arrivee || '?'}` : ' — parcours village par village'} — ÉtapeForge`;
+
   function renderEntete(p) {
     document.getElementById('edition-titre').innerHTML = EFEdition.titreHtml(p.year);
-    document.title = `Tour de France ${p.year} — parcours village par village — ÉtapeForge`;
+    document.title = titreOnglet(p.year);
     document.getElementById('edition-resume').textContent = EFEdition.resumeText(p);
     document.getElementById('edition-voisines').innerHTML = EFEdition.voisinesHtml(p);
     // Page complète de l'édition, lisible sans script (story 50.1).
@@ -582,10 +586,15 @@ if (typeof document !== 'undefined') {
     else map.setView([46.6, 2.5], 5);
   }
 
+  // Étape montrée par défaut (ni adresse ni visiteur) : hors du titre.
+  let parDefaut = false;
+
   function showStage(key, scroll) {
     const s = page.stages.find((x) => x.key === key) || page.stages[0];
     if (!s) return;
     setUrl(page.year, s.key);
+    document.title = titreOnglet(page.year, parDefaut ? null : s);
+    parDefaut = false;
     const jour = EFEdition.dateText(s.date, true);
     document.getElementById('stage-title').textContent = `${stageLabel(s)}${jour ? `, ${jour}` : ''}`;
     const gagne = (s.type ? `<p><strong>Type d'étape :</strong> ${EF.esc(EF.libelleType(s.type))}</p>` : '') +
@@ -781,6 +790,7 @@ if (typeof document !== 'undefined') {
     premierChargement = false;
     if (recalage) window.removeEventListener('scroll', recalage.surDefilement);
     recalage = null;
+    parDefaut = !(key && sel.value === key);
     showStage(sel.value, lien ? 'direct' : false);
     if (lien) suivreArrivee();
   }

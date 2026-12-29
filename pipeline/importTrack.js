@@ -410,7 +410,7 @@ async function importTrackAsStage(points, meta = {}) {
       db.prepare(
         `UPDATE stages SET state = 'done', generated_distance_km = ?, total_ascent_m = ?, checks = ?,
            city_hint = ?, region_hint = ?, country_hint = ?, updated_at = datetime('now') WHERE id = ?`
-      ).run(Math.round((totalM / 1000) * 10) / 10, Math.round(ascent), JSON.stringify({ ...checks, offline: simulee, imported: true }),
+      ).run(Math.round((totalM / 1000) * 10) / 10, Math.round(ascent), JSON.stringify({ ...checks, offline: simulee, altitudes_simulees: simulee, imported: true }),
         locationHints.city, locationHints.region, locationHints.country, stageId);
     })();
 

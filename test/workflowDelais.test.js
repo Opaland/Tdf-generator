@@ -33,7 +33,7 @@ test('chaque job de chaque workflow a un délai maximal', () => {
 // Une sonde dont le job expire ne se signale pas (issue #1136) : le délai du
 // job doit dépasser celui de son étape longue.
 test('sondes : le délai du job dépasse celui de l\'étape', () => {
-  for (const f of ['demo-online.yml', 'demo-2027.yml']) {
+  for (const f of ['demo-online.yml', 'sonde-etranger.yml']) {
     const sonde = jobs(f)[0][1];
     const job = Number(/\n {4}timeout-minutes: (\d+)/.exec(sonde)[1]);
     const etape = Number(/\n {8}timeout-minutes: (\d+)/.exec(sonde)[1]);

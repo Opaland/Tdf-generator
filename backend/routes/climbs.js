@@ -8,6 +8,7 @@ const { getDb } = require('../db');
 const { ligneAffichee } = require('../../pipeline/affichage');
 const { nombresSurs, aliasSurs } = require('../../pipeline/generate');
 const { ID_URL_RE } = require('../apiHelpers');
+const { sqlCourue } = require('../../pipeline/parcoursAnnonces');
 
 module.exports = function register(app) {
   // ---------------------------------------------------------------- catalogue des cols
@@ -22,6 +23,7 @@ module.exports = function register(app) {
          JOIN stages s ON s.id = c.stage_id
          LEFT JOIN editions e ON e.id = s.edition_id
          WHERE s.state = 'done'  -- une étape modifiée (draft) garde ses anciennes côtes jusqu'à regénération
+           AND ${sqlCourue('e')}  -- un parcours seulement annoncé n'a pas de côtes courues (#1120)
          ORDER BY c.summit_ele_m DESC`
       )
       .all()
@@ -37,9 +39,10 @@ module.exports = function register(app) {
         // catalogue qui prétend cataloguer « toutes les côtes détectées »
         // (trouvaille de revue-personas, persona ancien coureur).
         let simulated = false;
-        try { simulated = JSON.parse(c.stage_checks || '{}').offline === true; } catch { /* stage_checks absent/corrompu : simulated reste false, pas de crash */ }
+        let trace = false;
+        try { ({ offline: simulated, imported: trace } = JSON.parse(c.stage_checks || '{}')); simulated = simulated === true; trace = trace === true; } catch { /* stage_checks absent/corrompu : simulated reste false, pas de crash */ }
         delete c.stage_checks; // détail d'implémentation, pas une donnée à exposer
-        return ligneAffichee({ ...c, km_blocks: c.km_blocks ? JSON.parse(c.km_blocks) : [], simulated });
+        return ligneAffichee({ ...c, km_blocks: c.km_blocks ? JSON.parse(c.km_blocks) : [], simulated, ...(trace ? { trace } : {}) });
       });
     res.json(rows);
   });

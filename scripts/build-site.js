@@ -31,6 +31,7 @@ const { getDb } = require('../backend/db');
 // esc() de backend/exports.js : la copie locale n'échappait pas « " »
 // (revue globale du 19/10/2026), alors qu'elle sert dans un attribut alt.
 const { esc, tourToStandaloneHtml, stagePayload, ATTRIBUTIONS, loadExportable, stageToGpx, couperCarte } = require('../backend/exports');
+const { sqlCourue } = require('../pipeline/parcoursAnnonces');
 const { stageWithoutHr, fullWithoutHr } = require('../pipeline/heartRate');
 const { corrigerTunnels } = require('../pipeline/correctionsProfil');
 // fs.cpSync et fs.rmSync échouent sous Windows dans un chemin non ASCII
@@ -41,6 +42,7 @@ const SITE_BASE = process.env.ETAPEFORGE_SITE_BASE || '/Tdf-generator/';
 const EFCommon = require('../frontend/common.js');
 const { versionPubliee, FICHIER: FICHIER_VERSION } = require('../pipeline/versionPubliee');
 const { compacterFiche, alertePoids } = require('../pipeline/ficheCompacte');
+const { ORDRE_ETAPES, etapesDuTour } = require('../pipeline/ordreEtapes');
 const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
 const { tracesEdition } = require('../pipeline/traces');
@@ -71,7 +73,7 @@ function climbsIndex(climbs) {
   return { colonnes: CLIMB_INDEX_COLS, lignes, etapes, editions };
 }
 const { jsonPublic } = require('../pipeline/textePublic');
-const { itineraireDe, avecTypes, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
+const { itineraireDe, cleEtape, avecTypes, reconstitutions, recitsEtEdition, recitCol, recitCommune } = require('../backend/routes/recits');
 const { etapeAffichee, ligneAffichee } = require('../pipeline/affichage');
 const { colsEligibles, communesAvecTexte } = require('../pipeline/textes');
 const { currentNarrative } = require('../pipeline/recits');
@@ -256,7 +258,7 @@ function main() {
               s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year, s.source AS etape_source
        FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
        WHERE s.state = 'done'
-       ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`
+       ORDER BY COALESCE(e.year, 9999), ${ORDRE_ETAPES}`
     )
     .all()
     .map(ligneAffichee);
@@ -276,12 +278,14 @@ function main() {
   for (const s of stages) {
     const k = itineraireDe(db, s.id);
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
-    const fiche = couperCarte(fullWithoutHr(exportOf(s.id)));
+    const fiche = fullWithoutHr(exportOf(s.id));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
+    const cle = cleEtape(db, s.id);
+    if (cle != null && fiche) fiche.cle_etape = cle;
     const narrative = k ? currentNarrative(k.year, k.key) : null;
     // La fiche annonce son récit : sans lui, la page ne le demande pas (#1052).
     if (narrative && fiche) fiche.recit = true;
-    writeJson(`data/stage-${s.id}.json`, compacterFiche(fiche));
+    writeJson(`data/stage-${s.id}.json`, compacterFiche(couperCarte(fiche)));
     // GPX téléchargeable (issue #684) : même export masqué (zones de
     // confidentialité), tracé simplifié à 10 m, écart écrit dans le fichier.
     // Aucun pour une étape sans parcours reconstitué (issue #982).
@@ -300,7 +304,7 @@ function main() {
   for (const e of editions) {
     // Commune, région et pays de départ masqués comme dans les exports
     // (zones de confidentialité, seconde relecture adverse).
-    const full = db.prepare('SELECT * FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(e.id)
+    const full = db.prepare(etapesDuTour('s.*')).all(e.id)
       .map((s) => ({ ...s, ...hintsOf(s.id) }))
       .map(stageWithoutHr)
       .map((s) => etapeAffichee(s))
@@ -326,7 +330,7 @@ function main() {
               e.name AS edition_name, e.year AS edition_year, e.id AS edition_id, s.source AS etape_source
        FROM climbs c JOIN stages s ON s.id = c.stage_id
        LEFT JOIN editions e ON e.id = s.edition_id
-       WHERE s.state = 'done' ORDER BY c.summit_ele_m DESC`
+       WHERE s.state = 'done' AND ${sqlCourue('e')} ORDER BY c.summit_ele_m DESC`
     )
     .all()
     // Seulement les côtes que l'export de leur étape garde.

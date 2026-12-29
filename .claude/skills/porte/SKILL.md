@@ -59,7 +59,7 @@ lancée à la main (`npm test` seul) n'a pas cette protection.
 **Le mode hors-ligne (`ETAPEFORGE_OFFLINE=1`, celui de `npm run demo` et de
 `npm test`) ne teste jamais les vrais appels réseau.** Une régression sur
 l'intégration Géoplateforme/OSRM/opentopodata/Wikipédia ne remonte que via
-`scripts/demo-2027.js --online` (job mensuel séparé, `demo-2027.yml`) — ne
+`scripts/sonde-etranger.js --online` (job mensuel séparé, `sonde-etranger.yml`) — ne
 pas conclure « ça marche » d'un `npm run demo` vert si le changement touche
 un appel réseau réel.
 

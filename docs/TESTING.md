@@ -21,7 +21,7 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
 | E2E WebKit | `npm run demo && node scripts/e2e-webkit.js` (18 pages publiques du site construit, iPhone de 375 px : contenu rendu, aucune erreur, aucun débordement, mode d'emploi d'installation à l'accueil). Sans WebKit installé, hors CI, le script le dit et ne vérifie rien | CI à chaque PR et push sur main (job `e2e`) | **oui** | non (requêtes externes coupées) |
 | Vérification visuelle | Playwright, captures 1440px + 375px avant/après | `/porte`, seulement si le frontend change | oui pour la PR concernée (manuel) | non |
 | Démo réseau réel | `npm run demo:online` | CI planifiée, tous les jours 5h UTC (`demo-online.yml`) | non (alerte) | **oui** |
-| Démo spéculative 2027 | `npm run demo:2027` | CI planifiée, le 3 de chaque mois (`demo-2027.yml`) | non | **oui** |
+| Sonde des services étrangers | `npm run sonde:etranger` | CI planifiée, le 3 de chaque mois (`sonde-etranger.yml`) | non | **oui** |
 | Parité réel / simulateur | `npm run parity` | à la main, quand on touche au simulateur | non | **oui** |
 | Benchmark pipeline | `npm run benchmark` | à la main, avant/après un changement de performance | non | selon config |
 | Monkey testing | `npm run monkey` (graines rejouables, `MONKEY_SEEDS=…`) | à la main, pour rejouer une trouvaille | non (exploratoire) | non |
@@ -71,11 +71,9 @@ qu'il a déjà trouvé. Les trous sont listés en fin de document.
   en cassant son bouton) ; la comparaison d'étapes, la modification et la
   suppression ne sont pas automatisées, et la vérification visuelle de
   `/porte` reste manuelle.
-- **Durée de l'étape WebKit en CI non mesurée** (29/12/2026, issue #1135) : WebKit
-  n'est pas installé là où le script a été écrit. Sous Chromium, les mêmes
-  contrôles prennent 1 min 30 à 1 min 40, construction du site comprise. À
-  relever sur les premiers runs : si elle allonge trop le job `e2e`, la
-  sortir en lancement nocturne.
+- **L'étape WebKit** (issue #1135) : 18 pages à 375 px en 39 s en CI, plus
+  environ 40 s d'installation de Chromium et WebKit (mesuré le 29/12/2026,
+  PR #1163). Elle reste bloquante, dans le job `e2e`.
 - **La qualité des données historiques n'est vérifiée qu'à la curation** :
   chaque entrée de `pipeline/data/historic_routes.json` est mesurée par
   régénération réelle au moment où elle est écrite, puis plus jamais — une

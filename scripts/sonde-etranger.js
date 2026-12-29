@@ -1,13 +1,9 @@
 #!/usr/bin/env node
 'use strict';
-// Démo SPÉCULATIVE — Tour de France 2027 (parcours HYPOTHÉTIQUE, non officiel).
-//
-// Aucune étape du Tour 2027 n'est annoncée à ce jour : l'ASO présente
-// habituellement le parcours de l'année N+1 en octobre de l'année N, donc
-// rien d'officiel n'existe encore. Les deux étapes ci-dessous reprennent un
-// parcours imaginé à titre d'exercice (projet externe « tdf2027 »,
-// reconstruction déclarée « NON OFFICIELLE » par ses propres auteurs) choisi
-// ici pour son intérêt algorithmique plutôt que pour son exactitude :
+// Sonde des services étrangers : géocodage et routage hors de France, avec de
+// vraies API. Ce n'est PAS un parcours du Tour : le vrai parcours 2027 est
+// importé depuis pipeline/data/parcours_annonces.json. Les deux étapes
+// ci-dessous sont un parcours imaginé, choisi pour ce qu'il sollicite :
 //   - étape 1, Édimbourg → Carlisle : géocodage hors France (repli Nominatim),
 //     aucune donnée IGN disponible sur ce tronçon ;
 //   - étape 19, Val-d'Isère → Sestriere : franchissement de frontière
@@ -24,8 +20,8 @@
 const { setOffline, isOffline } = require('../pipeline/http');
 if (!process.argv.includes('--online')) {
   console.error(
-    'Cette démo spéculative nécessite un accès réseau réel : relancez avec\n' +
-      '  node scripts/demo-2027.js --online\n' +
+    'Cette sonde nécessite un accès réseau réel : relancez avec\n' +
+      '  node scripts/sonde-etranger.js --online\n' +
       '(aucune couverture Royaume-Uni/Italie dans le simulateur hors-ligne).'
   );
   process.exit(1);
@@ -44,11 +40,11 @@ function progress() {
 }
 
 function ensureEdition(db) {
-  let ed = db.prepare(`SELECT id FROM editions WHERE name = 'Tour de France 2027 (parcours hypothétique)'`).get();
+  let ed = db.prepare(`SELECT id FROM editions WHERE name = 'Sonde des services étrangers'`).get();
   if (ed) return ed.id;
   return db
     .prepare(
-      `INSERT INTO editions (name, is_custom) VALUES ('Tour de France 2027 (parcours hypothétique)', 1)`
+      `INSERT INTO editions (name, is_custom) VALUES ('Sonde des services étrangers', 1)`
     )
     .run().lastInsertRowid;
 }
@@ -59,7 +55,7 @@ async function createStage(db, editionId, order, name, type, wps) {
   const r = db
     .prepare(
       `INSERT INTO stages (name, stage_type, status, state, edition_id, stage_order)
-       VALUES (?, ?, 'démo spéculative — parcours non officiel', 'draft', ?, ?)`
+       VALUES (?, ?, 'sonde — parcours imaginé', 'draft', ?, ?)`
     )
     .run(name, type, editionId, order);
   const id = r.lastInsertRowid;
@@ -73,13 +69,13 @@ async function createStage(db, editionId, order, name, type, wps) {
 }
 
 async function main() {
-  console.log(`ÉtapeForge — démo spéculative Tour 2027 ${isOffline() ? '(hors-ligne — non supporté, arrêt)' : '(mode en ligne : APIs réelles)'}`);
+  console.log(`ÉtapeForge — sonde des services étrangers ${isOffline() ? '(hors-ligne — non supporté, arrêt)' : '(mode en ligne : APIs réelles)'}`);
   if (isOffline()) process.exit(1);
 
   const db = getDb();
   const editionId = ensureEdition(db);
 
-  await createStage(db, editionId, 1, 'Étape 1 (hypothèse) — Édimbourg → Carlisle', 'vallonnée', [
+  await createStage(db, editionId, 1, 'Sonde 1 — Édimbourg → Carlisle', 'vallonnée', [
     ['Édimbourg', 'start'],
     ['Innerleithen', 'via'],
     ['Galashiels', 'via'],
@@ -89,7 +85,7 @@ async function main() {
     ['Carlisle', 'finish'],
   ]);
 
-  const stage19 = await createStage(db, editionId, 19, "Étape 19 (hypothèse) — Val-d'Isère → Sestriere", 'montagne', [
+  const stage19 = await createStage(db, editionId, 19, "Sonde 2 — Val-d'Isère → Sestriere", 'montagne', [
     ["Val-d'Isère", 'start'],
     ["Col de l'Iseran", 'col'],
     ['Lanslebourg', 'via'],
@@ -104,10 +100,10 @@ async function main() {
   console.log(`\n${iseran ? '✓' : '✗'} Col de l'Iseran détecté${iseran ? ` — sommet ${iseran.summit_ele_m} m` : ''}`);
   console.log(`${finestre ? '✓' : '✗'} Colle delle Finestre détectée${finestre ? ` — sommet ${finestre.summit_ele_m} m` : ''}`);
 
-  console.log('\nDémo spéculative terminée (parcours non officiel — voir README). Lancez `npm start` puis ouvrez http://localhost:4567');
+  console.log('\nSonde terminée (parcours imaginé — voir README). Lancez `npm start` puis ouvrez http://localhost:4567');
 }
 
 main().catch((err) => {
-  console.error('Échec de la démo spéculative :', err.message);
+  console.error('Échec de la sonde :', err.message);
   process.exit(1);
 });

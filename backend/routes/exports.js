@@ -13,6 +13,9 @@ function sendCsp(res, html) {
   res.removeHeader('Content-Security-Policy-Report-Only');
 }
 const { wrap, idUrl } = require('../apiHelpers');
+const { getDb } = require('../db');
+const { cleEtape } = require('./recits');
+const EF = require('../../frontend/common.js');
 
 // Réglage des zones de confidentialité illisible : tous les points sont
 // retirés (pipeline/privacy.js). Le dire, plutôt que « non générée ».
@@ -32,8 +35,10 @@ module.exports = function register(app) {
     const full = loadExportable(idUrl(req.params.id, 'Étape introuvable'));
     if (unreadable(full)) return res.status(409).json({ error: UNREADABLE_MSG });
     if (!full || !full.samples.length) return res.status(404).json({ error: 'Étape non générée' });
+    const cle = cleEtape(getDb(), full.stage.id);
+    if (cle != null) full.cle_etape = cle;
     res.setHeader('Content-Type', 'application/gpx+xml');
-    res.setHeader('Content-Disposition', `attachment; filename="etape-${full.stage.id}.gpx"`);
+    res.setHeader('Content-Disposition', `attachment; filename="${EF.nomGpxFiche(full)}"`);
     res.send(stageToGpx(full));
   });
 

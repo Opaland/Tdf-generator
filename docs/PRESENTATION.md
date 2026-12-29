@@ -150,9 +150,10 @@ et les issues ouvertes du dépôt (pas un engagement de calendrier).
   ([issue #1141](https://github.com/Opaland/Tdf-generator/issues/1141)). Dans
   l'application locale, l'édition 2022 s'importe aussi hors ligne (fixture
   Wikipédia) et ses étapes 2 à 8 ont des points de passage curés.
-- Le **vrai parcours 2027**
-  (`scripts/demo-2027.js` reste hypothétique) attend l'annonce officielle
-  ASO, pas encore sortie — pas un blocage technique, un calendrier externe.
+- Le **vrai parcours 2027**, présenté par ASO le 22/10/2026
+  ([parcours officiel](https://www.letour.fr/fr/parcours-general)), s'importe
+  comme « parcours annoncé, course à venir » : départs, arrivées et distances
+  seulement, donc le tracé calculé n'est pas le parcours.
 - **Tranché depuis** — les communes traversées sont calculées à la demande et
   reprises dans le roadbook ; les ravitaillements restent absents, faute de
   source. Les secrets des connecteurs sont chiffrés en base si

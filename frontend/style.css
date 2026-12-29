@@ -577,7 +577,9 @@ table.stats.aligne .txt { text-align: left; }
 .stat .v { font-size: 1.5em; font-weight: 800; }
 .stat .l { font-size: var(--fs-xs); color: var(--texte2); }
 @media print {
-  header.topbar, .toolbar, button, a.btn, footer.attrib, dialog.recherche { display: none !important; }
+  /* Les .row-toggle sont des boutons qui portent une donnée (numéro d'étape,
+     nom de côte) : ils s'impriment (#1121). */
+  header.topbar, .toolbar, button:not(.row-toggle), a.btn, footer.attrib, dialog.recherche { display: none !important; }
   .card, #map, .stagemap { border: none; box-shadow: none; }
   body { background: #fff; }
 }

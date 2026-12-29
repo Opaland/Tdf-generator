@@ -10,9 +10,10 @@ const { generateStage, refusRemplacementTrace, loadStageFull, nombresSurs, alias
 const { wrap, httpError, idUrl, requireString, optionalString, optionalNumber, optionalIsoDay, assertLatLonPaired, CLIMB_CATEGORY_RANK, FIELD_MAX: MAX, WAYPOINT_KINDS } = require('../apiHelpers');
 
 const { isOffline } = require('../../pipeline/http');
-const { itineraireDe } = require('./recits');
+const { itineraireDe, cleEtape } = require('./recits');
 const { ligneAffichee, etapeAffichee } = require('../../pipeline/affichage');
 const { communesAlong } = require('../../pipeline/communes');
+const { ORDRE_ETAPES } = require('../../pipeline/ordreEtapes');
 const { communeDe } = require('../../pipeline/importTrack');
 const { masque, parseZones, PRIVACY_ZONES_KEY } = require('../../pipeline/privacy');
 const { getSetting } = require('../settings');
@@ -104,7 +105,7 @@ module.exports = function register(app) {
                 CASE WHEN EXISTS (SELECT 1 FROM tracks t WHERE t.stage_id = s.id AND t.router = 'trace') THEN NULL ELSE (SELECT w.lon FROM waypoints w WHERE w.stage_id = s.id AND w.lat IS NOT NULL AND w.lon IS NOT NULL ORDER BY w.idx DESC LIMIT 1) END AS end_lon,
                 s.edition_id, s.is_transfer, e.name AS edition_name, e.year AS edition_year, s.source AS etape_source
          FROM stages s LEFT JOIN editions e ON e.id = s.edition_id
-         ORDER BY COALESCE(e.year, 9999), s.stage_order, s.id`
+         ORDER BY COALESCE(e.year, 9999), ${ORDRE_ETAPES}`
       )
       .all()
       .map((s) => {
@@ -113,13 +114,13 @@ module.exports = function register(app) {
         aliasSurs(s, ['start_lat', 'start_lon', 'end_lat', 'end_lon', 'edition_year']);
         let checks = null;
         try { checks = s.checks ? JSON.parse(s.checks) : null; } catch { /* checks corrompu : ignoré plutôt que de faire planter toute la liste */ }
-        // Liste : résumé seulement ({ ok, offline }, seuls champs lus par les
+        // Liste : résumé seulement ({ ok, offline, imported }, champs lus par les
         // écrans de liste — badge d'état, frontend/common.js stateBadge). Le
         // détail des audits (~2 Ko par étape) reste dans GET /api/stages/:id.
         // Mesuré (scripts/scale-bench.js, 2 200 étapes) : la liste complète
         // pesait 5,2 Mo pour 251 ms, presque entièrement ce détail.
         // Toute autre forme (tableau, scalaire — jamais écrite par le pipeline) : null.
-        checks = checks && typeof checks === 'object' && !Array.isArray(checks) ? { ok: checks.ok, offline: checks.offline } : null;
+        checks = checks && typeof checks === 'object' && !Array.isArray(checks) ? { ok: checks.ok, offline: checks.offline, ...(checks.imported ? { imported: true } : {}) } : null;
         return ligneAffichee({ ...s, checks });
       });
     res.json(rows);
@@ -222,6 +223,9 @@ module.exports = function register(app) {
     // Itinéraire curé de l'étape (issue #697), comme sur le site public.
     const k = itineraireDe(getDb(), full.stage.id);
     if (k) full.itineraire = { year: k.year, key: k.key };
+    // Clé de l'étape dans son édition (#1127) : titre d'onglet et nom du GPX.
+    const cle = cleEtape(getDb(), full.stage.id);
+    if (cle != null) full.cle_etape = cle;
     res.json(full);
   });
 

@@ -407,5 +407,17 @@ function assainirChecks(checks) {
   };
 }
 
+/** Contrôles d'une trace importée, anciennes lignes comprises : sa distance
+ * n'est ni reconstituée ni comparée à une étape « créée » (#1128). */
+function checksDeTrace(checks) {
+  if (!checks || !Array.isArray(checks.items)) return checks;
+  return {
+    ...checks,
+    items: checks.items.map((it) => (it.id !== 'distance' || !/^Distance (reconstituée|générée)$/.test(it.label) ? it : {
+      ...it, label: 'Distance de la trace', detail: String(it.detail).replace(/ \(pas de distance cible : étape créée\)$/, ''),
+    })),
+  };
+}
+
 module.exports = {
-  assainirChecks, runChecks, ALT_TOLERANCE_M, DIST_TOLERANCE_PCT, VIA_GAP_WARN_M };
+  checksDeTrace, assainirChecks, runChecks, ALT_TOLERANCE_M, DIST_TOLERANCE_PCT, VIA_GAP_WARN_M };

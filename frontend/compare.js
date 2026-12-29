@@ -201,10 +201,10 @@ async function update() {
  * édition en tête ; `filtre` : recherche dans le nom de l'étape et de son
  * édition (sans accents ni casse).
  */
-const sansAccents = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function stageOptionsHtml(list, filtre) {
-  const q = sansAccents(filtre).trim();
-  const garde = q ? list.filter((s) => sansAccents(`${s.name} ${s.edition_name || ''} ${s.edition_year || ''}`).includes(q)) : list;
+  const ef = typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js');
+  const q = ef.plier(filtre);
+  const garde = q ? list.filter((s) => ef.elisions(ef.plier(`${s.name} ${s.edition_name || ''} ${s.edition_year || ''}`)).some((t) => t.includes(q))) : list;
   if (!garde.length) return '<option value="" disabled>Aucune étape ne correspond</option>';
   const groupes = new Map();
   for (const s of garde) {
@@ -252,8 +252,8 @@ function extremites(full) {
   if (ech.length > 1) return { start: ech[0], end: ech[ech.length - 1] };
   let g = full && full.track && full.track.geojson;
   try { if (typeof g === 'string') g = JSON.parse(g); } catch { g = null; }
-  const c = g && g.geometry && Array.isArray(g.geometry.coordinates) ? g.geometry.coordinates : null;
-  if (c && c.length > 1) return { start: { lat: c[0][1], lon: c[0][0] }, end: { lat: c[c.length - 1][1], lon: c[c.length - 1][0] } };
+  const c = EF.lignesDuTrace(g).flat();
+  if (c.length > 1) return { start: { lat: c[0][0], lon: c[0][1] }, end: { lat: c[c.length - 1][0], lon: c[c.length - 1][1] } };
   const w = (full && Array.isArray(full.waypoints) ? full.waypoints : []).filter(ok);
   return w.length > 1 ? { start: w[0], end: w[w.length - 1] } : null;
 }
@@ -313,7 +313,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     history.replaceState(null, '', u);
   };
   // Un identifiant inconnu (ou deux fois le même) ne reste pas dans l'adresse.
-  if ((qsA != null && qsA !== String(choix.a)) || (qsB != null && qsB !== String(choix.b))) suivreAdresse();
+  if ((qsA != null && qsA !== String(choix.a)) || (qsB != null && qsB !== String(choix.b))) {
+    suivreAdresse();
+    const msg = document.getElementById('lien-inconnu');
+    // Deux fois la même étape n'est pas un identifiant inconnu : rien à dire.
+    if ([qsA, qsB].some((q) => q != null && !existe(q))) {
+      msg.textContent = 'Lien vers une étape introuvable (ou sans tracé) : elle est remplacée ou retirée de la comparaison.';
+      msg.hidden = false;
+    }
+  }
   for (const cote of ['a', 'b']) {
     document.getElementById(`q-${cote}`).addEventListener('input', () => { if (remplir(cote)) { suivreAdresse(); update(); } });
     document.getElementById(`sel-${cote}`).addEventListener('change', (e) => { choix[cote] = e.target.value; suivreAdresse(); });

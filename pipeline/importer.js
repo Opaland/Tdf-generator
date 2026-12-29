@@ -14,6 +14,7 @@ const {
 } = require('./wikipedia');
 const { correctStage, editionKey } = require('./officialCorrections');
 const { isOffline } = require('./http');
+const parcoursAnnonces = require('./parcoursAnnonces');
 
 const CATEGORIES = ['hommes', 'femmes'];
 
@@ -71,12 +72,16 @@ async function importEdition(year, { category = 'hommes', onProgress, refuseIfGe
   };
   refuseIfStagesGenerated();
 
-  const html = await fetchEditionHtml(year, category);
-  const parsed = parseStagesFromHtml(html, year);
+  // Édition pas encore courue : son parcours annoncé, lu dans le dépôt
+  // (#1120), jamais Wikipédia — ni réseau, ni vainqueur.
+  const annonce = parcoursAnnonces.annonce(year, category);
+  const parsed = annonce
+    ? parcoursAnnonces.etapesAnnoncees(annonce)
+    : parseStagesFromHtml(await fetchEditionHtml(year, category), year);
   if (onProgress) onProgress({ step: 'import', detail: `${parsed.length} étapes trouvées`, percent: 40 });
 
   const notes = editionNotes(year, category);
-  const sourceInfo = {
+  const sourceInfo = annonce ? parcoursAnnonces.sourceEdition(annonce) : {
     liste_etapes: isOffline()
       ? `fixture locale (structure Wikipédia « ${label} », CC BY-SA) — mode hors-ligne`
       : `en.wikipedia.org — « ${label} » (CC BY-SA)`,
@@ -138,24 +143,27 @@ async function importEdition(year, { category = 'hommes', onProgress, refuseIfGe
         : s.start === s.finish
           ? `Étape ${s.number} : ${s.start} (circuit)`
           : `Étape ${s.number} : ${s.start} → ${s.finish}`;
+      const lu = (...champs) => (annonce ? s.sourceUrl : champs.some(corrected) ? 'wikipedia, corrigé (source citée)' : 'wikipedia');
       const stageSource = {
-        villes: corrected('start') || corrected('finish') ? 'wikipedia, corrigé (source citée)' : 'wikipedia',
-        distance_officielle: corrected('distanceKm') ? 'wikipedia, corrigé (source citée)' : 'wikipedia',
-        date: corrected('dateIso') ? 'wikipedia, corrigé (source citée)' : 'wikipedia',
-        type: 'wikipedia',
+        villes: lu('start', 'finish'),
+        distance_officielle: lu('distanceKm'),
+        date: lu('dateIso'),
+        type: annonce ? s.sourceUrl : 'wikipedia',
         vainqueur: s.winner || null,
         ligne_source: s.sourceRow,
         ...(applied.length ? { corrections: applied } : {}),
       };
       const r = insStage.run(
         editionId, s.number, name, s.dateIso || s.dateText, s.type || null,
-        'historique', s.distanceKm, JSON.stringify(stageSource),
+        annonce ? parcoursAnnonces.STATUT : 'historique', s.distanceKm, JSON.stringify(stageSource),
         curatedRoutingProfile(year, s, category, occurrenceIndex, occurrenceCount)
       );
       const stageId = r.lastInsertRowid;
       const wps = reconstructionWaypoints(year, s, category, occurrenceIndex, occurrenceCount);
+      // Arrivée annoncée que son nom seul placerait ailleurs (#1120).
+      if (s.finishPosition) Object.assign(wps[wps.length - 1], { lat: s.finishPosition.lat, lon: s.finishPosition.lon });
       wps.forEach((wp, i) => {
-        insWp.run(stageId, i, wp.label, wp.kind, wp.lat ?? null, wp.lon ?? null, wp.altitude_hint_m ?? null, wp.bonus_sec ? JSON.stringify(wp.bonus_sec) : null, wp.source, wp.country_hint ?? null, wp.region_hint ?? null);
+        insWp.run(stageId, i, wp.label, wp.kind, wp.lat ?? null, wp.lon ?? null, wp.altitude_hint_m ?? null, wp.bonus_sec ? JSON.stringify(wp.bonus_sec) : null, annonce ? 'parcours annoncé' : wp.source, wp.country_hint ?? null, wp.region_hint ?? null);
       });
       stages.push({ id: stageId, number: s.number, name, distanceKm: s.distanceKm });
     }
@@ -176,8 +184,9 @@ async function importEdition(year, { category = 'hommes', onProgress, refuseIfGe
 // simplement (pas de fixture/donnée Wikipédia), une année manquante ne
 // serait juste pas tentée.
 const WAR_GAP_YEARS = new Set([1915, 1916, 1917, 1918, 1940, 1941, 1942, 1943, 1944, 1945, 1946]);
-// Même borne haute que le champ année de frontend/archives.html (`max="2026"`)
-// — la dernière édition déjà courue au moment de ce dépôt.
+// Dernière édition déjà courue : borne de l'import en masse et des chiffres
+// historiques. Les éditions seulement annoncées (parcoursAnnonces.js) vont
+// au-delà et s'importent une par une (#1120).
 const LAST_KNOWN_YEAR = 2026;
 
 /** Liste des années de Tour de France valides, 1903 à LAST_KNOWN_YEAR, hors
@@ -228,4 +237,4 @@ async function importAllEditions({ onProgress, refuseIfGenerated = false } = {})
   return { total: years.length, imported, failed, skipped };
 }
 
-module.exports = { importEdition, importAllEditions, allTdfYears, CATEGORIES };
+module.exports = { importEdition, importAllEditions, allTdfYears, CATEGORIES, LAST_KNOWN_YEAR };

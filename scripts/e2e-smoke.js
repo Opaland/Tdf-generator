@@ -742,6 +742,60 @@ async function main() {
       await ctx.close();
     }
 
+    // Onglets (#1127) : année, étape ou édition dans le titre.
+    for (const [url, attendu, sel] of [
+      [`/stage.html?id=${done.id}`, /(19|20)\d\d, (étape|prologue)/, '#st-name:not(:empty)'],
+      ['/edition.html?annee=1978&etape=12a', /^Tour de France 1978, étape 12a : /, '#stage-title:not(:empty)'],
+      ['/edition.html?annee=1978', /^Tour de France 1978 — parcours/, '#stage-title:not(:empty)'],
+      [`/tour.html?edition=${editions[0].id}`, new RegExp(`Carte globale, ${editions[0].name}`), '#tour-stages tbody tr'],
+    ]) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(BASE + url, { waitUntil: 'load' });
+      await page.waitForSelector(sel, { state: 'attached', timeout: 8000 }).catch(() => errs.push('contenu absent'));
+      const titre = await page.title();
+      if (!attendu.test(titre)) errs.push(`titre : ${titre}`);
+      if (errs.length) failures.push(`titre de ${url}\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ titre de ${url} : ${titre}`);
+      await ctx.close();
+    }
+
+    // Signaler une erreur (#1133) : le lien suit l'adresse affichée.
+    for (const url of ['/passages.html?q=Galibier', '/col.html?id=col-galibier', '/edition.html?annee=1978&etape=12a', `/stage.html?id=${done.id}`]) {
+      const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      await page.goto(BASE + url, { waitUntil: 'load' });
+      const lien = page.locator('a[data-signaler]');
+      await lien.waitFor({ timeout: 8000 }).catch(() => {});
+      await lien.focus().catch(() => {});
+      const href = await lien.getAttribute('href', { timeout: 2000 }).catch(() => null);
+      const corps = href ? new URL(href).searchParams.get('body') || '' : '';
+      const adresse = new URL(page.url());
+      if (!corps.includes(`Page : ${adresse.pathname}${adresse.search}\n`)) failures.push(`signaler, ${url}\n    lien : ${href}`);
+      else console.log(`✔ signaler une erreur depuis ${url}`);
+      await ctx.close();
+    }
+
+    // Impression (#1121) : le numéro d'étape et le nom de la côte sont des
+    // boutons, qui doivent rester sur le papier.
+    for (const [url, sel] of [['/edition.html?annee=1978', '#edition-stages .row-toggle'], ['/cols.html', '#cols-table .row-toggle']]) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await ctx.newPage();
+      await page.route((u) => !u.href.startsWith(BASE), (route) => route.abort());
+      const errs = [];
+      await page.goto(BASE + url, { waitUntil: 'load' });
+      await page.waitForSelector(sel, { timeout: 8000 }).catch(() => errs.push('aucune ligne rendue'));
+      await page.emulateMedia({ media: 'print' });
+      const cache = await page.locator(sel).evaluateAll((l) => l.filter((b) => !b.getClientRects().length || !b.textContent.trim()).length);
+      if (cache) errs.push(`${cache} libellé(s) absent(s) à l'impression`);
+      if (errs.length) failures.push(`impression ${url}\n    ${errs.join('\n    ')}`);
+      else console.log(`✔ impression ${url} : libellés des lignes conservés`);
+      await ctx.close();
+    }
+
     // Tracé routé (story 49.2) : sur une étape tracée, la carte porte la
     // route, le relief est dessiné à la largeur de la page, et le bouton
     // GPX rend un fichier ; sur un téléphone, rien ne déborde.

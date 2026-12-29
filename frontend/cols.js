@@ -70,7 +70,7 @@ function render() {
 /** Ligne du tableau (sans style en ligne pour le curseur : classe CSS). */
 function rowHtml(c, i) {
   return `<tr data-i="${i}" class="col-row" title="Entrée ou clic : déplier le profil">
-        <td><button type="button" class="row-toggle" aria-expanded="false">${EF.esc(c.name || '—')}</button>${c.simulated ? '<span class="badge partial-badge" title="étape générée en mode hors-ligne : profil d\'altitude synthétique (simulateur), pas une mesure réelle — pentes affichées possiblement irréalistes">simulé</span>' : ''}</td>
+        <td><button type="button" class="row-toggle" aria-expanded="false">${EF.esc(c.name || '—')}</button>${c.simulated ? `<span class="badge partial-badge" title="${c.trace ? 'trace importée hors ligne : ses altitudes ont pu être simulées">altitudes à vérifier' : 'étape générée en mode hors-ligne : profil d\'altitude synthétique (simulateur), pas une mesure réelle — pentes affichées possiblement irréalistes">simulé'}</span>` : ''}</td>
         <td><span class="pill" style="background:${EFProfile.catStyle(c.category).color};color:${EFProfile.catStyle(c.category).text}">${EF.esc(c.category)}</span></td>
         <td>${EF.esc(c.summit_ele_m)}</td><td>${EF.dec(c.length_km)}</td><td>${EF.dec(c.avg_gradient)}</td>
         <td>${EF.dec(c.max_gradient)}</td><td>${EF.dec(c.score)}</td>

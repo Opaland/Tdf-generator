@@ -16,7 +16,7 @@
 // Nécessite un accès réseau réel pour sa moitié « en ligne » (pas de repli
 // hors-ligne comme scripts/demo.js) : volontairement hors de `npm test`,
 // à lancer à part avec `npm run parity` quand le réseau est disponible —
-// même logique que scripts/demo-2027.js. `npm test` / `npm run demo`
+// même logique que scripts/sonde-etranger.js. `npm test` / `npm run demo`
 // restent les garde-fous qui doivent passer avant tout commit.
 //
 // Étape utilisée : Pau → Lourdes → Col du Soulor → Argelès-Gazost →

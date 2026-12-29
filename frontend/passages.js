@@ -11,9 +11,7 @@ const EFPassages = {
   /** Minuscules sans accents ni ponctuation, pour comparer des noms. */
   fold(s) {
     // « St »/« Ste » abrégés comme « Saint »/« Sainte » (relecture adverse).
-    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-      .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
-      .replace(/[^a-z0-9]+/g, ' ').trim()
+    return (typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js')).plier(s)
       .replace(/(^| )st(?= |$)/g, '$1saint').replace(/(^| )ste(?= |$)/g, '$1sainte');
   },
 
@@ -61,9 +59,10 @@ const EFPassages = {
   ETENDUE_KM: 15,
 
   /** Titre comparable d'un lieu (issue #1045) : sans « 1er passage » ni
-   * article élidé (« L'Alpe d'Huez » et « Alpe d'Huez »). */
+   * article initial (« L'Alpe d'Huez » et « Alpe d'Huez », « Le Mont
+   * Ventoux » et « Mont Ventoux »). */
   cleTitre(nom) {
-    return EFPassages.fold(nom).replace(/ \d+ ?(er|re|e|eme) passage( sur la ligne)?$/, '').replace(/^l /, '');
+    return EFPassages.fold(nom).replace(/ \d+ ?(er|re|e|eme) passage( sur la ligne)?$/, '').replace(/^(l|le|la|les) /, '');
   },
 
   /** Réunit les résultats d'un même lieu (issue #1045) : même titre
@@ -147,6 +146,31 @@ const EFPassages = {
     const page = g.page ? ` · <a href="partage/lieu-${encodeURIComponent(g.page)}.html">Page du lieu : ${EF.esc(g.label)}</a>` : '';
     return `<section class="passage-lieu"><h2>${EF.esc(g.label)}${nature}</h2>` +
       `<p class="meta-line">${n} passage${n > 1 ? 's' : ''}${dist}${page}</p><ul>${items}</ul></section>`;
+  },
+
+  /** Villes-étapes qui portent exactement ce nom, article initial à part
+   * (issue #1126 : Arcachon, étape de 1938, n'est dans aucun itinéraire
+   * transcrit). */
+  villesParNom(villes, q) {
+    const formes = (s) => EFPassages.formes(EFPassages.fold(s).replace(/^(l|le|la|les) /, ''));
+    const cherchees = formes(q);
+    return (villes || []).filter((v) => [v.nom, ...(v.noms || [])].some((n) => formes(n).some((x) => cherchees.includes(x))));
+  },
+
+  /** Bloc d'une ville-étape : ses accueils et sa fiche. Le Tour et le Tour
+   * Femmes sont comptés à part, et aucun ne s'ajoute aux passages. */
+  villeHtml(v) {
+    const compte = (n, femmes) => {
+      const ans = [...new Set((v.etapes || []).filter((e) => !!e.femmes === femmes).map((e) => e.annee))].sort((a, b) => a - b);
+      const quand = ans.length > 2 ? `de ${ans[0]} à ${ans[ans.length - 1]}` : ans.join(' et ');
+      return `${n} accueil${n > 1 ? 's' : ''}${quand ? `, ${quand}` : ''}`;
+    };
+    const texte = [
+      v.accueils ? `Ville-étape : ${compte(v.accueils, false)}` : '',
+      v.accueils_femmes ? `Ville-étape du Tour Femmes : ${compte(v.accueils_femmes, true)}` : '',
+    ].filter(Boolean).join(' ; ');
+    const nom = `${v.nom}${v.dep ? ` (${v.dep})` : ''}`;
+    return `<p class="note">${EF.esc(texte)}. <a href="${EF.esc(`/villes.html?id=${encodeURIComponent(v.id)}`)}">Fiche de la ville-étape ${EF.esc(nom)}</a></p>`;
   },
 
   /** Communes (story 49.8) dont le nom répond à la recherche : nom exact
@@ -407,12 +431,31 @@ if (typeof document !== 'undefined') {
     more.onclick = () => show(matches, what, true);
   }
 
+  // Villes-étapes depuis 1903 (issue #1126), demandées à la première
+  // recherche par nom ; `q` vide efface.
+  let villesIdx = null;
+  let jetonVilles = 0;
+  async function montrerVilles(q) {
+    const t = ++jetonVilles;
+    const zone = document.getElementById('passages-villes');
+    zone.innerHTML = '';
+    if (!q) return;
+    try {
+      if (!villesIdx) villesIdx = EF.api('/api/villes-etapes').catch((e) => { villesIdx = null; throw e; });
+      const { villes } = await villesIdx;
+      if (t === jetonVilles) zone.innerHTML = EFPassages.villesParNom(villes, q).map(EFPassages.villeHtml).join('');
+    } catch (err) {
+      if (t === jetonVilles) zone.innerHTML = `<p class="meta-line">Villes-étapes indisponibles : ${EF.esc(err.message)}</p>`;
+    }
+  }
+
   /** Lieux transcrits affichés d'emblée, dont les étapes ne se répètent pas. */
   const affiches = (m) => EFPassages.regrouper(m).slice(0, MAX_LIEUX).flatMap((x) => x.places);
 
   function chercher(q) {
     const m = EFPassages.byName(index.places, q);
     show(m, `pour « ${q.trim()} »`);
+    montrerVilles(q);
     montrerCommunes((l) => EFPassages.communesParNom(l, q), affiches(m), () => 'Aucune commune de France métropolitaine ne porte ce nom.');
   }
 
@@ -459,6 +502,7 @@ if (typeof document !== 'undefined') {
           const { latitude, longitude } = pos.coords;
           const m = EFPassages.near(index.places, latitude, longitude, r);
           show(m, `à moins de ${r} km de votre position`);
+          montrerVilles('');
           montrerCommunes((l) => EFPassages.communesPres(l, latitude, longitude, r), affiches(m),
             (n) => `Aucune des ${n} étapes tracées ne traverse, de façon sûre, une commune dont le centre est à moins de ${r} km.`);
         },

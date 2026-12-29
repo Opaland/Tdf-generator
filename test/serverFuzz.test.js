@@ -432,7 +432,7 @@ test('GET /api/stages/:id/roadbook.html : étape introuvable → erreur JSON pro
   assert.ok(!text.includes('/home/'), 'aucun chemin de fichier serveur dans la réponse');
 });
 
-test('une étape au statut "démo spéculative" (scripts/demo-2027.js) reste comparable comme n\'importe quelle autre — backlog #10, section D', async () => {
+test('une étape au statut "démo spéculative" (scripts/sonde-etranger.js) reste comparable comme n\'importe quelle autre — backlog #10, section D', async () => {
   // Investigation de l'item "étendre le comparateur aux étapes spéculatives" :
   // rien côté serveur ni dans frontend/compare.js (filtre uniquement sur
   // `state === 'done'`) ne distingue une étape par le contenu de son champ

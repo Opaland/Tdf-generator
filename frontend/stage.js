@@ -479,14 +479,14 @@ function setupProfileMapHover(payload, map) {
   svg.addEventListener('pointercancel', leave);
 }
 
-/** Ce que la carte peut relier. Trace masquée sur le site publié : `lignes`
- * ([lon, lat], une par portion continue) et `trous` ([a, b] en mètres le long
- * du tracé) viennent de la construction ; aucun trait ne traverse la zone de
+/** Ce que la carte peut relier. Trace masquée sur le site publié : le GeoJSON
+ * (une ligne par portion continue) et `trous` ([a, b] en mètres le long du
+ * tracé) viennent de la construction ; aucun trait ne traverse la zone de
  * confidentialité. Sinon, une seule ligne : `coords`. */
 function carteTrace(track, coords) {
   const trous = track.trous || [];
   return {
-    lignes: Array.isArray(track.lignes) ? track.lignes.map((l) => l.map(([lon, lat]) => [lat, lon])) : [coords],
+    lignes: track.geojson?.geometry?.type === 'MultiLineString' ? EF.lignesDuTrace(track.geojson) : [coords],
     // Recouvrement de plus d'un mètre : les distances publiées sont arrondies.
     relie: (a, b) => !trous.some(([x, y]) => x < b.dist_m - 1 && y > a.dist_m + 1),
   };
@@ -561,20 +561,25 @@ function drawTrack(map, track, coords, payload) {
 /** Ce que « hors ligne » veut dire pour cette fiche : d'une trace importée,
  * seules les altitudes sont simulées, rien n'y est reconstitué. */
 function texteHorsLigne(full) {
-  return full.track && full.track.router === 'trace'
-    ? 'altitudes simulées (données synthétiques) : le fichier n’en portait pas assez. Le tracé, lui, vient du fichier.'
-    : 'étape reconstituée avec le simulateur (données synthétiques).';
+  if (!full.track || full.track.router !== 'trace') return 'étape reconstituée avec le simulateur (données synthétiques).';
+  // Sans ce drapeau (import antérieur), « hors ligne » ne dit pas d'où
+  // viennent les altitudes : le fichier en avait peut-être (#1128).
+  return full.stage && full.stage.checks && full.stage.checks.altitudes_simulees
+    ? 'altitudes simulées : le fichier n’en portait pas assez. Le tracé, lui, vient du fichier.'
+    : 'trace importée hors ligne : ses altitudes ont pu être simulées. Le tracé, lui, vient du fichier.';
 }
 
 function renderFiche() {
   document.getElementById('loading').style.display = 'none';
   document.getElementById('fiche').style.display = 'block';
   const st = FULL.stage;
-  document.title = `ÉtapeForge — ${st.name}`;
+  document.title = `ÉtapeForge — ${EF.nomEtapeEdition(st.name, FULL.edition, FULL.cle_etape)}`;
   document.getElementById('st-name').textContent = st.name;
   const sansParcours = EF.sansParcours(st);
+  // Trace publiée dont il ne reste aucun point (zones de confidentialité).
+  const toutMasque = !!FULL.privacyMasked && !!FULL.track && !EF.lignesDuTrace(FULL.track.geojson).flat().length;
   // Profil, côtes, km par km et exports du tracé : masqués (style.css).
-  document.getElementById('fiche').classList.toggle('sans-parcours', sansParcours);
+  document.getElementById('fiche').classList.toggle('sans-parcours', sansParcours || toutMasque);
 
   const meta = [
     EF.day(st.date), st.stage_type, st.status,
@@ -626,6 +631,10 @@ function renderFiche() {
   // Bandeau reconstruction historique.
   const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
   let reconstruction = extremitesHtml(FULL.extremites);
+  if (toutMasque) {
+    reconstruction += '<div class="note" id="st-masque" role="note"><b>Tracé non publié.</b> Cette trace passe par des zones de confidentialité : ' +
+      'la carte, le profil, les côtes et le km par km ne sont pas montrés ici.</div>';
+  }
   if (sansParcours) {
     reconstruction += `<div class="note" id="st-sans-parcours" role="note"><b>Parcours non reconstitué.</b> Distance officielle : ${EF.esc(EF.dec(st.official_distance_km))} km. ` +
       'Cette page ne connaît que les lieux de départ et d’arrivée, trop proches pour en déduire la route : ni profil, ni côtes, ni dénivelé.' +
@@ -710,6 +719,9 @@ function renderFiche() {
       `Source : ${surf.source}. Décrit le tracé reconstitué, pas forcément celui de la course.`;
   }
 
+  if (FULL.track && FULL.track.router === 'trace') {
+    document.querySelector('#communes-section h2').textContent = 'Communes traversées par la trace';
+  }
   renderCommunes(FULL.track?.communes);
 
   // Réserves de confiance (backlog #10, section A/D) : affirmations à
@@ -747,7 +759,9 @@ function renderFiche() {
 
   // Côte par côte.
   const climbsBox = document.getElementById('climbs');
-  climbsBox.innerHTML = FULL.climbs.length ? '' : '<p class="meta-line">Aucune côte détectée (seuil : ≥ 1,5 km à ≥ 3 %).</p>';
+  climbsBox.innerHTML = FULL.climbs.length ? '' : `<p class="meta-line">${FULL.privacyMasked
+    ? 'Aucune côte à montrer (une côte qui toucherait une zone de confidentialité ne serait pas publiée).'
+    : 'Aucune côte détectée (seuil : ≥ 1,5 km à ≥ 3 %).'}</p>`;
   for (const [ci, c] of FULL.climbs.entries()) {
     const div = document.createElement('div');
     div.className = 'card climb-card';
@@ -842,7 +856,7 @@ function renderFiche() {
 
   // Carte.
   const track = FULL.track;
-  const coords = track ? track.geojson.geometry.coordinates.map(([lon, lat]) => [lat, lon]) : [];
+  const coords = track ? EF.lignesDuTrace(track.geojson).flat() : [];
   // Zones de confidentialité illisibles : la trace publiée n'a plus aucune
   // coordonnée, donc pas de carte.
   if (track && !coords.length) {
@@ -878,7 +892,7 @@ function renderFiche() {
     // GPX publié par build-site (issue #684) : tracé simplifié, écart écrit dedans.
     const gpx = document.getElementById('exp-gpx');
     gpx.href = `data/etape-${stageId}.gpx`;
-    gpx.setAttribute('download', `etape-${stageId}.gpx`);
+    gpx.setAttribute('download', EF.nomGpxFiche(FULL));
     gpx.textContent = 'Télécharger le GPX';
     // Pas de fichier sans échantillons (build-site, même condition) : pas de lien mort.
     if (!FULL || !Array.isArray(FULL.samples) || !FULL.samples.length) gpx.style.display = 'none';
@@ -1403,7 +1417,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { pointsAffiches, carteTrace, texteHorsLigne, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { toPayload, pointsAffiches, carteTrace, texteHorsLigne, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.

@@ -1,6 +1,6 @@
-name: Démo spéculative 2027 (surveillance)
+name: Sonde des services étrangers
 
-# scripts/demo-2027.js est le seul exercice du géocodage hors France (repli
+# scripts/sonde-etranger.js est le seul exercice du géocodage hors France (repli
 # Nominatim, Édimbourg/Carlisle) et du routage transfrontalier France → Italie
 # (Val-d'Isère → Sestriere, col difficilement routable) — jamais lancé par
 # aucune automatisation avant ce workflow (item de backlog issue #10, section
@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 jobs:
-  demo-2027:
+  sonde-etranger:
     runs-on: ubuntu-latest
     # Au-dessus du délai de l'étape de démo, qui doit expirer la première.
     timeout-minutes: 75
@@ -33,15 +33,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Démo spéculative 2027 en ligne (géocodage UK/Italie, routage transfrontalier)
+      - name: Sonde en ligne (géocodage UK/Italie, routage transfrontalier)
         # Une étape trop longue échoue, donc se signale ; un job expiré, non.
         timeout-minutes: 60
-        run: npm run demo:2027
+        run: npm run sonde:etranger
 
   # Ouvre une issue si la sonde échoue, la ferme quand elle repasse au vert
   # (story 41.3d). Job à part : lui seul peut écrire une issue.
   signaler:
-    needs: demo-2027
+    needs: sonde-etranger
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -58,5 +58,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DEPOT: ${{ github.repository }}
           URL_RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          RESULTAT: ${{ needs.demo-2027.result }}
-        run: node scripts/signaler-sources.js "$RESULTAT" demo-2027.yml "Démo spéculative 2027"
+          RESULTAT: ${{ needs.sonde-etranger.result }}
+        run: node scripts/signaler-sources.js "$RESULTAT" sonde-etranger.yml "Sonde des services étrangers"

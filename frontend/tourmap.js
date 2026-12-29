@@ -168,9 +168,13 @@ function renderStatTiles(data) {
   const byCat = {};
   for (const c of allClimbs) byCat[c.category] = (byCat[c.category] || 0) + 1;
   const highest = allClimbs.reduce((a, c) => (c.summit_ele_m > (a?.summit_ele_m || 0) ? c : a), null);
+  // Un tour de traces importées n'a rien de reconstitué (#1128).
+  const traces = data.stages.some((st) => st.track?.router === 'trace');
+  const distance = traces ? 'distance totale' : 'distance reconstituée';
+  document.querySelector('#tour-stages th[data-k="gen"]').textContent = traces ? 'Km' : 'Km reconst.';
   const tiles = [
     { v: rows.length, l: 'étapes' },
-    { v: totalKm.toFixed(0) + ' km', l: rows.some((r) => r.gen == null) ? `distance reconstituée (${rows.filter((r) => r.gen != null).length}/${rows.length} étapes)` : 'distance reconstituée' },
+    { v: totalKm.toFixed(0) + ' km', l: rows.some((r) => r.gen == null) ? `${distance} (${rows.filter((r) => r.gen != null).length}/${rows.length} étapes)` : distance },
     { v: 'D+ ' + totalDplus.toLocaleString('fr-FR') + ' m', l: 'dénivelé total' },
     { v: allClimbs.length, l: allClimbs.length > 1 ? 'côtes détectées' : 'côte détectée' },
     {
@@ -230,6 +234,8 @@ function enableSiteLink() {
 
 async function loadEdition(id) {
   TOURDATA = await EF.api(`/api/editions/${id}/mapdata`);
+  document.title = `ÉtapeForge — Carte globale, ${TOURDATA.edition.name}`;
+  document.getElementById('anim-msg').textContent = '';
   enableAnimButton();
   drawTour(TOURDATA);
   buildStatRows(TOURDATA);
@@ -256,14 +262,17 @@ async function animate() {
   if (!TOURDATA || animating) return;
   const btn = document.getElementById('btn-anim');
   const sel = document.getElementById('sel-edition');
+  // Une étape sans tracé n'a rien à montrer : pas d'attente pour elle (#1130).
+  const tracees = TOURDATA.stages.flatMap((st, i) => (st.track && st.track.coords.length ? [i] : []));
+  document.getElementById('anim-msg').textContent = tracees.length ? '' : 'Aucune étape de ce tour n’a de tracé : rien à animer.';
+  if (!tracees.length) return;
   animating = true;
   btn.disabled = true;
   sel.disabled = true; // empêche un changement d'édition de réassigner TOURDATA en cours de boucle
   try {
-    const n = TOURDATA.stages.length;
     const all = TOURDATA.stages.flatMap((st) => (st.track ? st.track.coords.map((c) => [c[1], c[0]]) : []));
     if (all.length) map.fitBounds(all, { padding: [30, 30] });
-    for (let i = 0; i < n; i++) {
+    for (const i of tracees) {
       drawTour(TOURDATA, i);
       await new Promise((r) => setTimeout(r, 900));
     }
@@ -287,10 +296,11 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
   const editions = await EF.api('/api/editions');
   const sel = document.getElementById('sel-edition');
   sel.innerHTML = editions.length
-    ? editions.map((e) => `<option value="${e.id}">${EF.esc(e.name)} (${e.done_count || 0}/${e.stage_count} ${window.EF_STATIC ? 'reconstituées' : 'générées'})</option>`).join('')
+    ? editions.map((e) => `<option value="${e.id}">${EF.esc(e.name)} (${e.done_count || 0}/${e.stage_count} ${window.EF_STATIC && !e.is_custom ? 'reconstituées' : 'générées'})</option>`).join('')
     : '<option value="">— aucun tour : importez une édition dans Archives —</option>';
   sel.addEventListener('change', () => {
     if (!sel.value) return;
+    document.getElementById('lien-inconnu').hidden = true;
     // L'adresse suit le choix (#1107) : le lien copié rouvre ce tour.
     const u = new URL(location.href);
     u.searchParams.set('edition', sel.value);
@@ -316,6 +326,9 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
     if (sel.value) u.searchParams.set('edition', sel.value);
     else u.searchParams.delete('edition');
     history.replaceState(null, '', u);
+    const msg = document.getElementById('lien-inconnu');
+    msg.textContent = `Lien vers un tour introuvable${sel.value ? ' : un autre tour est montré' : ''}.`;
+    msg.hidden = false;
   }
   if (sel.value) loadEdition(sel.value);
 });

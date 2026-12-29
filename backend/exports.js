@@ -10,6 +10,7 @@ const { loadStageFull } = require('../pipeline/generate');
 const { deWikipedia, nomLieu } = require('../pipeline/affichage');
 const { getSetting } = require('./settings');
 const { maskStage, parseZones, PRIVACY_ZONES_KEY } = require('../pipeline/privacy');
+const { etapesDuTour } = require('../pipeline/ordreEtapes');
 const csp = require('./csp');
 const { arrondi, arrondir } = require('../pipeline/ficheCompacte');
 const EF = require('../frontend/common.js');
@@ -208,16 +209,22 @@ function trackSegments(full) {
   return segments.filter((sg) => sg.length);
 }
 
-/** Fiche publiée d'une trace masquée : sa carte reçoit une ligne ([lon, lat])
- * par portion continue et les trous (mètres le long du tracé), pour ne pas
- * relier les deux côtés d'une zone (frontend/stage.js, carteTrace). */
+/** Fiche publiée d'une trace masquée : son GeoJSON a une ligne par portion
+ * continue (téléchargé tel quel, il ne franchit pas la zone, #1160) et les
+ * trous (mètres le long du tracé) disent à la carte quoi ne pas relier
+ * (frontend/stage.js, carteTrace). Une portion d'un seul point n'est pas une
+ * ligne (RFC 7946). */
 function couperCarte(full) {
-  if (!full || !full.privacyMasked || !full.track) return full;
+  if (!full || !full.privacyMasked || !full.track || !full.track.geojson?.geometry) return full;
+  const lignes = trackSegments(full).filter((sg) => sg.length > 1).map((sg) => sg.map((p) => [p.lon, p.lat]));
   return {
     ...full,
     track: {
       ...full.track,
-      lignes: trackSegments(full).map((sg) => sg.map((p) => [p.lon, p.lat])),
+      geojson: {
+        ...full.track.geojson,
+        geometry: lignes.length > 1 ? { type: 'MultiLineString', coordinates: lignes } : { type: 'LineString', coordinates: lignes[0] || [] },
+      },
       trous: trousEchantillons(full.samples || [], true).trous,
     },
   };
@@ -337,7 +344,9 @@ function stageToGpx(full, opts = {}) {
   const lignes = [];
   if (ed.name) lignes.push(`Édition : ${propre(ed.name, 120)}${ed.year ? ` (${propre(ed.year, 10)})` : ''}.`);
   if (trace) lignes.push('Trace enregistrée (GPS), pas un tracé reconstitué.');
-  else lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque)${gen > 0 ? ` : ${fr(gen)} km` : ''}${delta != null ? `, écart à la distance officielle (${fr(off)} km) : ${EF.formatDelta(delta)}` : ''}.`);
+  else if (EF.mentionAnnonce(full)) {
+    lignes.push(`${EF.mentionAnnonce(full)}${gen > 0 ? ` Tracé calculé sur le réseau routier actuel : ${fr(gen)} km` : ''}${gen > 0 && delta != null ? `, écart à la distance annoncée (${fr(off)} km) : ${EF.formatDelta(delta)}` : ''}${gen > 0 ? '.' : ''}`);
+  } else lignes.push(`Tracé reconstitué sur le réseau routier actuel (pas le parcours d'époque)${gen > 0 ? ` : ${fr(gen)} km` : ''}${delta != null ? `, écart à la distance officielle (${fr(off)} km) : ${EF.formatDelta(delta)}` : ''}.`);
   if (compte(gardes) !== compte(tous)) {
     const l0 = longueur(tous);
     const l1 = longueur(gardes);
@@ -356,15 +365,17 @@ function stageToGpx(full, opts = {}) {
         `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}">${Number.isFinite(p.ele) ? `<ele>${p.ele}</ele>` : ''}</trkpt>`
     )
     .join('\n')}\n    </trkseg>`).join('\n');
+  // Année et étape dans le nom de la trace (#1127).
+  const nom = trace ? stage.name : EF.nomEtapeEdition(stage.name, full.edition, full.cle_etape);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="ÉtapeForge" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
-    <name>${esc(stage.name)}</name>
+    <name>${esc(nom)}</name>
     <desc>${esc(lignes.join(' '))} Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</desc>
   </metadata>
 ${wpts}
   <trk>
-    <name>${esc(stage.name)}</name>
+    <name>${esc(nom)}</name>
 ${pts}
   </trk>
 </gpx>`;
@@ -481,7 +492,7 @@ function stageToTcx(full) {
         <Intensity>Active</Intensity>
       </Lap>
 ${tracks}
-      <Notes>${esc(stage.name)} — Généré par ÉtapeForge. Horaires synthétiques (vitesse moyenne conventionnelle 25 km/h), pas une sortie réellement enregistrée.</Notes>
+      <Notes>${esc(stage.name)} — ${EF.mentionAnnonce(full) ? `${esc(EF.mentionAnnonce(full))} ` : ''}Généré par ÉtapeForge. Horaires synthétiques (vitesse moyenne conventionnelle 25 km/h), pas une sortie réellement enregistrée.</Notes>
 ${coursePoints}
     </Course>
   </Courses>
@@ -554,7 +565,7 @@ function stageToKml(full) {
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>${esc(stage.name)}</name>
-    <description>Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</description>
+    <description>${EF.mentionAnnonce(full) ? `${esc(EF.mentionAnnonce(full))} ` : ''}Généré par ÉtapeForge — tracé © OpenStreetMap contributors (routage BRouter, repli OSRM), altimétrie IGN/Géoplateforme &amp; opentopodata.</description>
     <Style id="etapeforge-track">
       <LineStyle><color>ff20d3ff</color><width>4</width></LineStyle>
     </Style>
@@ -718,6 +729,8 @@ function stageToRoadbookHtml(stageId) {
     throw err;
   }
   const { stage, edition, waypoints, climbs, samples } = full;
+  // Une trace importée n'est pas un tracé reconstitué (#1128).
+  const trace = full.track?.router === 'trace';
 
   let fromIdx = 0;
   const lastWp = waypoints[waypoints.length - 1];
@@ -776,7 +789,7 @@ function stageToRoadbookHtml(stageId) {
 ${communes.communes.map((c) => `<tr><td>${frDec(Number(c.km).toFixed(1))}</td><td>${esc(c.nom)}</td><td>${esc(c.departement || '—')}</td></tr>`).join('\n')}
 </tbody>
 </table>
-<p class="note">Commune qui contient chaque point du tracé reconstitué, tous les ${frDec(Number(communes.stepM) / 1000)} km (source : geo.api.gouv.fr, France seulement). Une commune traversée n'est pas forcément un bourg traversé ; une traversée plus courte que le pas peut manquer.</p>
+<p class="note">Commune qui contient chaque point ${trace ? 'de la trace' : 'du tracé reconstitué'}, tous les ${frDec(Number(communes.stepM) / 1000)} km (source : geo.api.gouv.fr, France seulement). Une commune traversée n'est pas forcément un bourg traversé ; une traversée plus courte que le pas peut manquer.</p>
 `
     : '';
 
@@ -812,7 +825,7 @@ ${communes.communes.map((c) => `<tr><td>${frDec(Number(c.km).toFixed(1))}</td><t
 <button class="no-print" type="button">Imprimer / enregistrer en PDF</button>
 <h1>${esc(stage.name)}</h1>
 <p class="meta">${editionLine}${stage.date ? `${esc(frDay(stage.date))} · ` : ''}${dist}${stage.total_ascent_m != null ? ` · D+ ${esc(stage.total_ascent_m)} m` : ''}</p>
-
+${EF.mentionAnnonce(full) ? `<p><b>${esc(EF.mentionAnnonce(full))}</b></p>\n` : ''}
 <h2>Villes et points de passage</h2>
 <table>
 <thead><tr><th>Km</th><th>Temps écoulé (indicatif)</th><th>Type</th><th>Lieu</th><th>Altitude</th></tr></thead>
@@ -832,7 +845,7 @@ ${climbsHtml}
 </table>
 </div>
 
-${communesHtml}<p class="note">Ravitaillements : non représentés — ÉtapeForge ne dispose d'aucune source sur l'emplacement réel des zones de ravitaillement d'une étape reconstituée (donnée non publiée par ASO).</p>
+${communesHtml}<p class="note">Ravitaillements : non représentés — ÉtapeForge ne dispose d'aucune source sur l'emplacement réel des zones de ravitaillement ${trace ? 'de cette sortie' : "d'une étape reconstituée (donnée non publiée par ASO)"}.</p>
 
 <footer>${esc(ATTRIBUTIONS)} — ${INDEPENDENCE} — Généré par ÉtapeForge.</footer>
 <script>document.querySelector('button.no-print').addEventListener('click', () => window.print());</script>
@@ -860,7 +873,7 @@ function tourToStandaloneHtml(editionId) {
     throw err;
   }
   const stageRows = db
-    .prepare(`SELECT id FROM stages WHERE edition_id = ? ORDER BY stage_order, id`)
+    .prepare(etapesDuTour('s.id'))
     .all(editionId);
   // loadExportable : une trace rattachée au tour passe par les zones de
   // confidentialité, comme son export d'étape (relecture adverse).

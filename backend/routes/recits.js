@@ -34,6 +34,21 @@ function stageKey(db, id) {
   return { year: ed.year, key };
 }
 
+/** Clé publique (« 12a ») d'une étape d'une édition du Tour, femmes
+ * comprises, ou null (tour personnel, étape personnelle ou sans numéro).
+ * Sert au nom des fichiers : sans le contrôle de date de stageKey, qui
+ * protège les récits. Les étapes personnelles ne comptent pas dans les
+ * demi-étapes. */
+function cleEtape(db, id) {
+  const st = db.prepare('SELECT id, edition_id, stage_order, source FROM stages WHERE id = ?').get(id);
+  if (!st || st.edition_id == null || st.stage_order == null || EF.etapePersonnelle(st.source)) return null;
+  const ed = db.prepare('SELECT year, is_custom FROM editions WHERE id = ?').get(st.edition_id);
+  if (!ed || ed.is_custom || ed.year == null) return null;
+  const list = db.prepare('SELECT id, stage_order, source FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(st.edition_id)
+    .filter((r) => !EF.etapePersonnelle(r.source));
+  return stageLabels(list.map((r) => r.stage_order))[list.findIndex((r) => r.id === st.id)];
+}
+
 /** Itinéraire transcrit d'une étape de la base, ou null : stageKey, et la
  * clé doit exister dans l'itinéraire de l'année (un prologue non transcrit
  * donnait un lien vers « étape 0 », qui retombait sur la première étape). */
@@ -139,6 +154,7 @@ module.exports = function registerRecits(app) {
 module.exports.stageKey = stageKey;
 module.exports.reconstitutions = reconstitutions;
 module.exports.itineraireDe = itineraireDe;
+module.exports.cleEtape = cleEtape;
 module.exports.avecTypes = avecTypes;
 module.exports.recitsDeLAnnee = recitsDeLAnnee;
 module.exports.recitsEtEdition = recitsEtEdition;

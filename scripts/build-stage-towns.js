@@ -79,6 +79,8 @@ function writeStageTowns(doc, out = OUT, overrides = readOverrides()) {
   fs.writeFileSync(out, JSON.stringify(doc) + '\n');
   return n;
 }
+// Éditions courues seulement : un parcours annoncé (2027,
+// pipeline/parcoursAnnonces.js) n'entre pas dans les villes-étapes (#1120).
 const FEMMES_YEARS = [2022, 2023, 2024, 2025, 2026];
 
 const townCache = new Map();

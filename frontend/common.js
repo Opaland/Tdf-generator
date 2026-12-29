@@ -329,6 +329,45 @@ const EF = {
    * (« 12.0 », toFixed) est gardée telle quelle. Une valeur qui n'est pas un
    * nombre ressort échappée pour le HTML. */
   /** Nom d'une étape d'après sa clé : « 0 » est le prologue (#1028). */
+  /** Nom d'une étape reconstituée qui dit aussi son édition (#1127) : onglet,
+   * trace GPX. `cle` (« 12a ») distingue les demi-étapes, que le nom en base
+   * ne distingue pas. Étape d'un tour personnel, ou sans clé (étape
+   * personnelle rangée dans une édition du Tour) : son nom tel quel. */
+  nomEtapeEdition(nom, edition, cle) {
+    if (!edition || edition.is_custom || !edition.year || cle == null) return nom;
+    const tour = `Tour de France${edition.category === 'femmes' ? ' Femmes' : ''} ${edition.year}`;
+    const suite = String(nom).replace(/^(Étape \d+[a-z]?|Prologue)/, () => EF.etapeBas(cle));
+    return `${tour}, ${suite}`;
+  },
+  /** Étape créée à la main (ou par l'éditeur) ou trace importée : elle n'est
+   * pas une étape du Tour, même rangée dans une de ses éditions. `source` :
+   * objet ou JSON ; l'import d'une édition en écrit toujours une. */
+  etapePersonnelle(source) {
+    let s = source;
+    try { if (typeof s === 'string') s = JSON.parse(s); } catch { s = null; }
+    return !s || !!s.trace;
+  },
+  /** Ce que les exports d'une étape au parcours annoncé disent (#1120), ou
+   * null : course courue, ou étape personnelle. */
+  mentionAnnonce(full) {
+    let s = full.edition && full.edition.source;
+    try { if (typeof s === 'string') s = JSON.parse(s); } catch { s = null; }
+    if (!s || !s.annonce || EF.etapePersonnelle(full.stage.source)) return null;
+    return 'Parcours annoncé, course à venir : seules les villes de départ et d’arrivée sont connues, le tracé entre elles n’est pas le parcours du Tour.';
+  },
+  /** « tour-de-france-1978-etape-12a.gpx » (-prologue, -femmes-). */
+  nomGpxEdition(annee, cle, femmes = false) {
+    const etape = String(cle) === '0' ? 'prologue' : `etape-${String(cle).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+    return `tour-de-france-${femmes ? 'femmes-' : ''}${String(annee).replace(/[^0-9]/g, '')}-${etape}.gpx`;
+  },
+  /** Nom du GPX d'une étape reconstituée (#1127) : année et étape quand elle
+   * appartient à une édition du Tour, sinon son numéro en base. */
+  nomGpxFiche(full) {
+    const ed = full.edition;
+    const trace = full.track && full.track.router === 'trace';
+    if (ed && !ed.is_custom && ed.year && full.cle_etape != null && !trace) return EF.nomGpxEdition(ed.year, full.cle_etape, ed.category === 'femmes');
+    return `etape-${full.stage.id}.gpx`;
+  },
   etapeNom(key) {
     return String(key) === '0' ? 'Prologue' : `Étape ${key}`;
   },
@@ -496,7 +535,9 @@ const EF = {
   // seul un vrai 'fail' change le badge, pas n'importe quelle réserve.
   stateBadge(state, checks) {
     // Site public (issue #694) : « reconstituée », le mot du lecteur.
-    const fait = typeof window !== 'undefined' && window.EF_STATIC ? 'reconstituée' : 'générée';
+    // Une trace importée n'est ni générée ni reconstituée (#1128).
+    const fait = checks && checks.imported ? 'importée'
+      : typeof window !== 'undefined' && window.EF_STATIC ? 'reconstituée' : 'générée';
     const labels = { done: fait, generating: 'génération…', error: 'erreur', draft: 'brouillon' };
     if (state === 'done' && checks && checks.ok === false) {
       return `<span class="badge done-checkfail" title="au moins un contrôle en échec — voir la fiche étape">${fait} ⚠</span>`;
@@ -516,6 +557,14 @@ const EF = {
     if (!officialKm || !generatedKm) return null;
     return ((generatedKm - officialKm) / officialKm) * 100;
   },
+  /** Lignes [lat, lon] d'un tracé GeoJSON : une seule (LineString), ou une
+   * par portion visible d'une trace masquée publiée (MultiLineString). */
+  lignesDuTrace(geojson) {
+    const g = geojson && geojson.geometry;
+    if (!g || !Array.isArray(g.coordinates)) return [];
+    return (g.type === 'MultiLineString' ? g.coordinates : [g.coordinates]).map((l) => l.map(([lon, lat]) => [lat, lon]));
+  },
+
   /**
    * Étape sans parcours reconstitué : le tracé fait moins de 5 % de la
    * distance officielle. Presque toujours un circuit dont seul le lieu de
@@ -982,7 +1031,29 @@ const EF = {
     });
   },
 
+  /** Nouvelle issue GitHub préremplie avec l'adresse de la page (#1133) :
+   * rien d'autre n'est ajouté, et rien ne part sans le clic du visiteur. */
+  lienSignaler(adresse) {
+    return `https://github.com/Opaland/Tdf-generator/issues/new?title=${encodeURIComponent('Erreur sur une page')}` +
+      `&body=${encodeURIComponent(`Page : ${adresse}\n\nCe qui est faux :\n`)}`;
+  },
+
+  /** Les liens « La signaler » suivent l'adresse affichée (étape, commune
+   * choisie) : relue au moment de s'en servir. En local, sans l'hôte, qui
+   * peut nommer la machine ou le réseau du visiteur. */
+  brancherSignaler() {
+    for (const a of document.querySelectorAll('a[data-signaler]')) {
+      const maj = () => {
+        const { origin, pathname, search } = window.location;
+        a.href = EF.lienSignaler(`${window.EF_STATIC ? origin : ''}${pathname}${search}`);
+      };
+      for (const ev of ['pointerdown', 'focus', 'click', 'contextmenu']) a.addEventListener(ev, maj);
+      maj();
+    }
+  },
+
   async initChrome(active) {
+    EF.brancherSignaler();
     EF.registerServiceWorker();
     EF.poserAides();
     // La nav ne dépend d'aucun appel réseau (les liens sont statiques) — on

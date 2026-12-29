@@ -8,7 +8,7 @@ name: Démo en ligne (surveillance)
 # opentopodata/Wikipédia ne fait alors jamais échouer de build (backlog issue
 # #10, section F — "job CI en ligne qui échoue vraiment").
 #
-# Ce job, isolé dans son propre workflow comme demo-2027.yml, exerce le même
+# Ce job, isolé dans son propre workflow comme sonde-etranger.yml, exerce le même
 # `--online` mais SANS aucun repli : un échec ici est un vrai rouge visible.
 # Nocturne plutôt que sur chaque push, pour rester raisonnable sur les quotas
 # des APIs publiques gratuites (voir backlog issue #10, section E).
