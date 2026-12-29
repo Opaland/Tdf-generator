@@ -7515,7 +7515,7 @@ constat faux est noté tel quel, sans changement.
   départ. Constat réfuté : `pipeline/siteDocs.js`, qui génère ce fichier, la
   dit depuis #1036 (« jamais posé sur le tronçon parti du km 0 […] ») ; rien
   changé.
-- [ ] 53.28 (XS) Transcription partielle sans longueur arrêtée à un col ou une
+- [x] 53.28 (XS) Transcription partielle sans longueur arrêtée à un col ou une
   côte : pas comptée comme arrivée.
 - [ ] 53.29 (XS) `compare.html` et `tour.html` : un identifiant inconnu ne reste
   pas dans l'adresse.

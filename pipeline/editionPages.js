@@ -338,9 +338,12 @@ function readAlias() {
 }
 
 /** Transcription partielle arrêtée avant la fin de l'étape (2007/20 : 108 km
- * sur 146) : son dernier point n'est pas l'arrivée. */
+ * sur 146) : son dernier point n'est pas l'arrivée. Sans longueur connue, un
+ * dernier point qui est un col ou une côte ne dit pas qu'on y arrive. */
 function finManquante(st) {
-  return !!st.partial && Number.isFinite(st.length_km) && st.length_km - st.towns[st.towns.length - 1].km > 1;
+  if (!st.partial) return false;
+  const fin = st.towns[st.towns.length - 1];
+  return Number.isFinite(st.length_km) ? st.length_km - fin.km > 1 : fin.kind === 'col' || fin.kind === 'côte';
 }
 
 /** Nom comparable : sans accents, ligatures, casse ni ponctuation. */
