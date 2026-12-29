@@ -1,5 +1,9 @@
 # Revue UI/UX globale et proposition design system (17/10/2026)
 
+> **Revue datée du 17/10/2026, non tenue à jour.** L'option B a été mise en
+> œuvre depuis (jetons d'échelle, voir [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md)) ;
+> les chiffres et les écrans ci-dessous sont ceux de ce jour-là.
+
 Épic 19 (revue UI/UX globale) et Épic 20 (proposition design system) de
 `docs/SPRINT-STATUS.md`. Ce document **propose, ne décide pas** — Épic 20
 attend explicitement l'arbitrage de l'utilisateur avant toute implémentation

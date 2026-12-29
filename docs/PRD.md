@@ -35,9 +35,9 @@ Un chantier n'est livré que si :
    validation d'entrée) est relue avec l'œil sécurité avant merge, pas après.
 
 Le build seul ne suffit pas — un `npm run demo` vert avec un mode hors-ligne
-qui masque une vraie régression réseau ne compte pas comme testé (voir
-l'item F du backlog sur `pages.yml` : le job en ligne actuel ne fait
-qu'avertir, jamais échouer).
+qui masque une vraie régression réseau ne compte pas comme testé. `pages.yml`
+ne fait qu'avertir quand le mode en ligne échoue ; c'est
+`demo-online.yml`, chaque nuit et sans repli, qui échoue.
 
 ## Comment on décide de l'ordre
 
@@ -51,25 +51,25 @@ plutôt qu'à suivre aveuglément.
 - **Rigueur des données (section A)** avant tout enrichissement algorithmique
   qui en dépend : un score de côte plus fin (section C) ne vaut rien si les
   altitudes de référence qu'il compare ne sont pas centralisées et sourcées.
-- **Couverture de tests manquante (section F)** avant d'empiler de la
-  complexité dessus : `pipeline/geocode.js` (repli Nominatim) et
-  `pipeline/wikipedia.js` (mini-parseur regex, casse silencieusement sur un
-  changement de mise en page Wikipédia) sont les deux zones où une régression
-  serait aujourd'hui invisible.
+  (Fait : `pipeline/data/known_cols.json`.)
+- **Couverture de tests** avant d'empiler de la complexité dessus. Les deux
+  zones citées à l'origine sont couvertes : repli Nominatim de
+  `pipeline/geocode.js`, et lecture de Wikipédia, passée à un vrai parseur DOM
+  (`node-html-parser`).
 
-### 2. Les correctifs UI/UX P2 sont des quick wins isolés
+### 2. Les correctifs UI/UX P2 étaient des quick wins isolés
 
-Les [issues #20 à #23](https://github.com/Opaland/Tdf-generator/issues/20)
-(a11y clavier, flash sans nav au chargement, mur de texte Archives,
-affordance de scroll) ne dépendent de rien et ne bloquent rien — à picker
-librement entre deux chantiers plus lourds, une PR par item comme d'habitude.
+Les issues #20 à #23 (a11y clavier, flash sans nav au chargement, mur de texte
+Archives, affordance de scroll) sont closes depuis le 24/08/2026. La règle
+reste : un défaut d'interface isolé se prend entre deux chantiers plus lourds.
 
 ### 3. Le contenu (nouvelles années historiques) avance en parallèle
 
-La section B (1913, 1922, Ventoux, années emblématiques 1919-1998) ne
-partage aucune dépendance technique avec le reste — c'est le seul axe où
-« avancer en même temps qu'autre chose » est réellement sans risque de
-conflit ou de rework.
+La section B ne partage aucune dépendance technique avec le reste : c'est
+l'axe où « avancer en même temps qu'autre chose » est réellement sans risque de
+conflit ou de rework. Les années citées à l'origine (1913, 1922, le Ventoux,
+les années emblématiques) sont curées ; la curation en cours suit les issues
+`routine-curation`.
 
 ### 4. Les idées venues de l'étude concurrentielle (#14) s'évaluent au cas par
    cas contre `BRIEF.md`
@@ -83,10 +83,10 @@ export TCX en sont des exemples déjà passés par ce filtre et livrés.
 ### 5. L'infra self-hosted (section E) attend un besoin exprimé, pas une
    anticipation
 
-Sauvegarde automatique, notifications d'échec, dashboard de quotas : utiles,
-mais à construire quand un usage réel en Docker/Synology le réclame, pas en
-spéculant sur un besoin. Exception déjà traitée : le mur d'accès public
-(PR #12) répondait à une demande explicite, pas à une anticipation.
+À construire quand un usage réel en Docker/Synology le réclame, pas en
+spéculant sur un besoin. Déjà livrés : la sauvegarde automatique
+(`ETAPEFORGE_BACKUP_DIR`), la notification d'échec, le tableau des quotas sur
+`/diag.html` et le mur d'accès public (PR #12, demande explicite).
 
 ## Ce qui a changé de statut récemment
 

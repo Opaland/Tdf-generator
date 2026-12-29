@@ -683,8 +683,20 @@ cousin dont plusieurs idées de ce README/backlog sont directement reprises).
 | [`docs/PERF-PIPELINE.md`](./docs/PERF-PIPELINE.md) | La génération d'une étape est-elle lente — mesuré, pas supposé |
 | [`docs/VARIABLES.md`](./docs/VARIABLES.md) | Quelles variables d'environnement existent, et ce que vaut chacune par défaut |
 | [`docs/PRESENTATION.md`](./docs/PRESENTATION.md) | Présenter le projet en une séance — architecture, choix assumés, FAQ anticipée |
+| [`docs/TESTING.md`](./docs/TESTING.md) | Ce que chaque type de test attrape, quand le lancer, s'il bloque |
+| [`docs/SPRINT-STATUS.md`](./docs/SPRINT-STATUS.md) | Les epics et stories, livrées et en attente |
+| [`docs/APPRENTISSAGES.md`](./docs/APPRENTISSAGES.md) | Les erreurs de méthode de l'agent et la conduite à tenir |
+| [`docs/CURATION-REGLES.md`](./docs/CURATION-REGLES.md) | Comment placer un point et lire un profil |
+| [`docs/AGENT.md`](./docs/AGENT.md) | L'agent de curation, outil de développement |
+| [`docs/WIKIDATA-RECOUPEMENT.md`](./docs/WIKIDATA-RECOUPEMENT.md) · [`WIKIDATA-EXAMEN.md`](./docs/WIKIDATA-EXAMEN.md) | Les villes-étapes recoupées avec Wikidata, et l'examen des écarts |
+| [`docs/DEPLOY-PUBLIC.md`](./docs/DEPLOY-PUBLIC.md) · [`RASPBERRY-PI.md`](./docs/RASPBERRY-PI.md) · [`SYNOLOGY.md`](./docs/SYNOLOGY.md) | Héberger l'application : Internet, Raspberry Pi, NAS |
+| [`docs/SUUNTO.md`](./docs/SUUNTO.md) · [`STRAVA.md`](./docs/STRAVA.md) | Importer ses sorties |
+| [`docs/CONTINUITE-APIS.md`](./docs/CONTINUITE-APIS.md) | Que faire si une API publique tombe |
+| [`docs/ETUDE-CONCURRENTIELLE.md`](./docs/ETUDE-CONCURRENTIELLE.md) · [`MARKETING.md`](./docs/MARKETING.md) | Contre qui, et le positionnement proposé |
+| [`docs/ETUDE-NETATMO-SITE-TOUR.md`](./docs/ETUDE-NETATMO-SITE-TOUR.md) · [`PROPOSITION-VILLAGES-TRAVERSES.md`](./docs/PROPOSITION-VILLAGES-TRAVERSES.md) | Études et propositions datées |
+| [`docs/ARCHITECTURE-REVIEW.md`](./docs/ARCHITECTURE-REVIEW.md) · [`UI-UX-REVIEW.md`](./docs/UI-UX-REVIEW.md) · [`AUDIT_APPLICATIF_28_12.md`](./docs/AUDIT_APPLICATIF_28_12.md) · [`AUDIT_AGENTIQUE_PWA_28_12.md`](./docs/AUDIT_AGENTIQUE_PWA_28_12.md) | Revues et audits datés |
+| [`NOTICE.md`](./NOTICE.md) | Sources et licences des données |
 | [issue #10](https://github.com/Opaland/Tdf-generator/issues/10) | Le backlog détaillé, par thème |
-| [issue #14](https://github.com/Opaland/Tdf-generator/issues/14) | L'étude concurrentielle — contre qui, quelles idées en retenir |
 
 ## Application installable et mises à jour
 

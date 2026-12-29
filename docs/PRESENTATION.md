@@ -27,7 +27,8 @@ Express (backend/server.js) ── mur d'accès optionnel (backend/auth.js)
 Pipeline (pipeline/generate.js, orchestrateur)
   1. géocodage    (pipeline/geocode.js)    → IGN/Géoplateforme, repli Nominatim
   2. routage      (pipeline/routing.js)    → BRouter (profil vélo), repli OSRM
-  3. altimétrie   (pipeline/elevation.js)  → opentopodata
+  3. altimétrie   (pipeline/elevation.js)  → Géoplateforme en France,
+                                             opentopodata ailleurs
   4. côtes/descentes (pipeline/climbs.js, pipeline/descents.js) → géocodage
      inverse pour le nom (mêmes fournisseurs qu'à l'étape 1), catégorisation
      par calcul local
@@ -42,17 +43,25 @@ automatique optionnelle (backend/backup.js)
 Import historique : `pipeline/wikipedia.js` (parseur DOM réel,
 `node-html-parser`) lit la liste d'étapes d'une année sur Wikipédia,
 `pipeline/importer.js` crée les étapes + waypoints, puis le même pipeline
-ci-dessus les génère une par une — **aucun chemin de code séparé** entre une
-étape créée dans l'éditeur et une étape historique importée. **N'importe
-quelle année depuis 1903 s'importe** (villes de départ/arrivée), mais les
-points de passage intermédiaires sourcés (cols, villes d'époque vérifiées) —
-donc une reconstitution fidèle plutôt qu'une ligne droite — n'existent que
-pour **21 années curées à la main** (`pipeline/data/historic_routes.json` :
-1903-1913-1919-1922-1926-1934-1947-1951-1952-1975-1989, et 2020→2026 en
-détail). Une année non curée importe quand même — badge « reconstruction
-partielle » affiché, jamais masqué (`frontend/archives.js`). Si le public
-demande une année précise en direct, vérifier d'abord qu'elle est dans cette
-liste avant de promettre un tracé détaillé.
+ci-dessus les génère une par une. L'import lit villes de départ et d'arrivée
+pour **n'importe quelle année depuis 1903**. La fidélité du tracé vient
+ensuite de deux sources versionnées :
+
+- les **points de passage sourcés** (`pipeline/data/historic_routes.json` :
+  cols, villes d'époque). Au 29/12/2026 : 1903, 1905, 1910, 1911, 1913, 1919,
+  1922, 1926, 1934, 1947, 1951, 1952, 1975, 1989, 1992, 2002, 2015,
+  2017→2026, et le Tour Femmes 2022 ;
+- les **itinéraires transcrits village par village** depuis les profils
+  (`pipeline/data/stage_itineraries.json`, éditions 1951→2026, hommes), tracés
+  d'avance sur les routes d'aujourd'hui. En ligne, une étape importée sans
+  point curé ni point ajouté à la main suit ce tracé quand il est complet
+  (`pipeline/parcoursTranscrit.js`) ; hors ligne, le simulateur garde la main.
+
+Sans l'un ni l'autre, le tracé va simplement du départ à l'arrivée. L'écran
+Archives compte les étapes qui ont un point sourcé et affiche « reconstruction
+partielle » quand il en manque (`frontend/archives.js`). Si le public demande
+une année précise en direct, vérifier d'abord ce qu'elle a avant de promettre
+un tracé détaillé.
 
 **Offline-first, pas une option cachée** : `pipeline/http.js` bascule tout
 appel réseau vers un simulateur déterministe (`ETAPEFORGE_OFFLINE=1`) —
@@ -61,8 +70,9 @@ La suite de tests (`npm test`) reste elle aussi sans dépendance réseau
 réelle, par plusieurs mécanismes selon le fichier (voir la question « Ça
 marche sans connexion Internet ? » ci-dessous pour le détail — pas un
 mécanisme unique). `pipeline/rateLimiter.js` et `pipeline/cache.js`
-protègent les APIs publiques gratuites en usage réel (pas de clé payante nulle
-part, voir `docs/CONTINUITE-APIS.md`).
+protègent les APIs publiques gratuites en usage réel. Aucune clé payante n'est
+nécessaire (voir `docs/CONTINUITE-APIS.md`) ; les aides rédigées par Claude
+sont une option, avec la clé de la personne qui les lance.
 
 ## Choix assumés (pas des manques)
 
@@ -92,12 +102,13 @@ vraie altimétrie) a besoin d'un accès aux APIs publiques citées ci-dessus.
 Tout est stocké dans un seul fichier SQLite local. En usage par défaut, les
 seuls appels sortants sont vers les fournisseurs de géocodage/routage/
 altimétrie ci-dessus (coordonnées/requêtes de lieux, pas de donnée
-personnelle) — visibles en direct sur `GET /api/diagnostic`
-([`docs/CONTINUITE-APIS.md`](./CONTINUITE-APIS.md)). Deux intégrations
-**opt-in**, désactivées tant qu'elles ne sont pas explicitement configurées,
-font exception : la connexion Suunto (`backend/suunto.js`, OAuth2 vers
-`suunto.com`, pour importer ses propres activités) et un webhook de
-notification vers une URL au choix (`backend/notify.js`, Slack/Discord/ntfy).
+personnelle) ; `GET /api/diagnostic` dit lesquels répondent
+([`docs/CONTINUITE-APIS.md`](./CONTINUITE-APIS.md)). D'autres sorties sont
+**opt-in**, désactivées tant qu'elles ne sont pas configurées : les
+connexions Suunto et Strava (OAuth2, pour importer ses propres activités),
+un webhook de notification vers une URL au choix (`backend/notify.js`,
+Slack/Discord/ntfy) et les aides Claude de l'éditeur, avec sa propre clé
+(voir le README).
 
 **Combien de temps prend la génération d'une étape ?**
 Mesuré, pas supposé (CLAUDE.md règle 9) : le pipeline lui-même (calcul +
@@ -116,11 +127,9 @@ d'étape, jamais masqué pour paraître plus précis que la donnée ne l'est
 **C'est testé comment ?**
 Voir `npm test` pour le nombre à jour (chiffre volontairement non figé ici,
 il dérive à chaque ajout de test — bloquant avant chaque commit) — pipeline,
-sécurité
-(pas de dialogue navigateur natif, secrets Suunto jamais renvoyés par
-l'API — le stockage en base reste une limite connue, voir la question sur
-ce qui manque encore — contraste WCAG AA vérifié par calcul réel, pas
-recopié), parseur historique. En
+sécurité (pas de dialogue navigateur natif, secrets Suunto jamais renvoyés
+par l'API et chiffrés en base quand `ETAPEFORGE_SECRET_KEY` est définie,
+contraste WCAG AA vérifié par calcul réel, pas recopié), parseur historique. En
 complément, volontairement hors CI : monkey testing (`npm run monkey`,
 persona qui clique vite et teste des entrées hostiles) et tests de mutation
 (`npm run mutation`, vérifie que les tests détectent vraiment un bug plutôt
@@ -133,40 +142,23 @@ restent partagées entre tous les comptes, à ne partager qu'avec des
 personnes de confiance. Détail complet : [`DEPLOY-PUBLIC.md`](./DEPLOY-PUBLIC.md).
 
 **Qu'est-ce qui manque encore, volontairement ou pas ?**
-Détail complet, item par item avec sa raison : [issue #10](https://github.com/Opaland/Tdf-generator/issues/10)
-(backlog vivant, pas un engagement de calendrier). Deux catégories, à ne pas
-confondre :
-- **Bloqué, pas oublié** — la plupart des items encore ouverts butent sur le
-  même obstacle : ce sandbox de développement n'a pas de sortie réseau vers
-  les APIs externes du projet (test de parité simulateur vs vraies APIs,
-  détection de surface non goudonnée). La vérification croisée périodique
-  en CI existe : `demo-online.yml` tourne déjà chaque nuit sans repli
-  (backlog #10 section F), et sonde désormais aussi Nominatim/opentopodata
-  (`pipeline/diagnostic.js`, réutilisé de `GET /api/diagnostic`) — les deux
-  seuls des 5 services externes que la route 1903 (entièrement française)
-  n'exerçait jamais. Le chemin d'échec est vérifié depuis ce sandbox (réseau
-  coupé ici, détecté proprement, `allOk: false` avec le détail par hôte) ;
-  le chemin de succès tourne sur l'infrastructure GitHub Actions, pas ici —
-  son premier résultat réel reste à observer après fusion.
-  Le Tour de France Femmes n'a plus ce blocage d'architecture : `editions`
-  porte désormais une colonne `category` (hommes | femmes), et
-  `importEdition(year, { category })` écrase l'édition existante de la même
-  année **et catégorie**, jamais l'autre catégorie. Une fixture Wikipédia
-  existe pour 2022 (`pipeline/fixtures/wikipedia_2022_femmes_en.html`) —
-  l'import 2022 fonctionne même hors-ligne (vérifié en direct : 8 étapes
-  parsées). Aucune autre année Femmes n'a de fixture, et aucune n'a de
-  parcours curé (`historic_routes.json` ne porte encore aucune clé
-  `-femmes`) : ces imports restent bloqués par le même obstacle réseau que
-  le reste de cette liste, et échouent proprement, sans donnée inventée, en
-  attendant un accès réseau pour les peupler. Le **vrai parcours 2027**
+Détail, item par item : [issue #10](https://github.com/Opaland/Tdf-generator/issues/10)
+et les issues ouvertes du dépôt (pas un engagement de calendrier).
+- **Tour de France Femmes** — la page `femmes.html` montre les éditions
+  2022 à 2026 (départ, arrivée, distance, vainqueure). Leurs itinéraires ne
+  sont pas transcrits
+  ([issue #1141](https://github.com/Opaland/Tdf-generator/issues/1141)). Dans
+  l'application locale, l'édition 2022 s'importe aussi hors ligne (fixture
+  Wikipédia) et ses étapes 2 à 8 ont des points de passage curés.
+- Le **vrai parcours 2027**
   (`scripts/demo-2027.js` reste hypothétique) attend l'annonce officielle
   ASO, pas encore sortie — pas un blocage technique, un calendrier externe.
-- **Décision volontairement laissée à l'utilisateur, pas prise en autonome**
-  — durcissement des identifiants Suunto stockés en clair en base (acceptable
-  en LAN strict, à revoir si l'app est un jour exposée au-delà), points de
-  ravitaillement/villages traversés (coût d'un géocodage inverse à
-  l'échelle), candidature au programme partenaire Suunto (implique un usage
-  au-delà du strictement personnel).
+- **Tranché depuis** — les communes traversées sont calculées à la demande et
+  reprises dans le roadbook ; les ravitaillements restent absents, faute de
+  source. Les secrets des connecteurs sont chiffrés en base si
+  `ETAPEFORGE_SECRET_KEY` est définie, en clair sinon
+  ([`VARIABLES.md`](./VARIABLES.md)). Pas de candidature au programme
+  partenaire Suunto (décision du 18/10/2026).
 
 **Pourquoi pas React/Vue/un framework moderne ?**
 Choix assumé, pas un oubli : cohérent avec « aucune dépendance inutile »

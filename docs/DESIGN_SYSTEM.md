@@ -2,7 +2,7 @@
 
 Couleurs, espacement, composants — et pourquoi certaines duplications ne
 doivent pas être « corrigées ». Tout vit dans `frontend/style.css` (un seul
-fichier, environ 540 lignes) et `frontend/common.js` (namespace `EF`) ; pas de
+fichier) et `frontend/common.js` (namespace `EF`) ; pas de
 bibliothèque de composants, cohérent avec l'absence de framework frontend
 (voir `BRIEF.md`, « ce qu'on ne fera pas »).
 
@@ -170,8 +170,9 @@ gain cosmétique marginal.
 - Texte courant (`main p`, `main dd`) : largeur plafonnée à `--mesure`
   (68ch, environ 75 caractères par ligne) et interlignage `--lh-texte`
   (1,55). Les lignes couraient sur 1 120 px sans interlignage. Contrôlé par
-  l'e2e sur les pages qu'il charge (l'application locale ; `departements`,
-  `premieres`, `toit`, `victoires` et le site construit n'y sont pas).
+  l'e2e sur les pages qu'il charge (`npm run e2e` : toutes les pages de
+  l'application sauf `login.html` ; le contrôle du site construit,
+  `e2e:lisible`, ne mesure pas les paragraphes).
 - Liens : `a { color: var(--lien) }` (`#1b4b8f`, au moins 4,5:1 sur les sept
   fonds où un lien de texte apparaît, `test/contrast.test.js`). Les
   liens-boutons, la barre de navigation et la frise gardent leurs règles
@@ -271,13 +272,13 @@ Trouvés et corrigés un par un en PR #24 (audit UI/UX, [#16](https://github.com
 **pas un seul breakpoint global**, parce que chacun répond à un contenu qui
 déborde à une largeur différente :
 
-- **720px** : la nav (`header.topbar`) bascule en menu ☰. Les liens (8 sur le
-  site public, 9 en local) + logo + badge ne tiennent pas en dessous ; au-dessus,
+- **720px** : la nav (`header.topbar`) bascule en menu ☰. Les liens (5 sur le
+  site public, 7 en local, `EF.navLinks`) + logo + badge ne tiennent pas en dessous ; au-dessus,
   `EF.fitNav` bascule aussi en menu si la ligne déborde (issue #692).
 - **640px** : le tableau de comparaison (`#cmp-table`, 3 colonnes) passe de
   colonnes à blocs empilés par métrique. Plus étroit que 720px parce qu'un
-  tableau à 3 colonnes tolère un peu plus de compression qu'une nav à 6
-  liens avant de devenir illisible.
+  tableau à 3 colonnes tolère un peu plus de compression que la nav avant de
+  devenir illisible.
 - **600px** : la ligne de waypoint (idx + champ + select + coordonnées + 3
   boutons, `.wp-list li`) passe sur plusieurs lignes. Le plus étroit des
   trois parce que c'est la ligne la plus dense (~366px de contenu à taille
