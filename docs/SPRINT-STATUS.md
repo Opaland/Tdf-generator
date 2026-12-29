@@ -5581,6 +5581,17 @@ avant le 20/12/2026, par le secret `ANTHROPIC_API_KEY` des Actions.
   sur la démo hors ligne (route Claude simulée) : zone cachée sans Claude,
   remplie puis bilan après génération à 1280 px, aucune erreur, pas de
   débordement à 375 px.
+- [ ] 43.13 Lot « curation 29/12 » (déclaré avant les données). Critères :
+  (1) les deux étapes `horsSansNote` (1987/6, 1994/11) ont une cause vérifiée
+  ou dite « non établie », portant sur un tronçon mesuré (APPRENTISSAGES 38) ;
+  (2) les 18 étapes `voiture` sont repassées au BRouter public, un contrôle
+  n'est réécrit que s'il a moins de tronçons en voiture qu'avant ;
+  (3) chacune des 17 `okAllerRetour` a son point corrigé sur une source
+  (règles 6/17) ou une note qui dit que l'aller-retour reste et pourquoi ;
+  (4) 1994/7 : l'arrivée au Futuroscope est revérifiée et le point faux
+  corrigé ; (5) la mention « non remesurée » de 2002/20
+  (`historic_routes.json`) reprend la mesure du 28/12 ; `npm test`, lint et
+  démo verts.
 
 ## Epic 44 — Au-delà du besoin initial : veille du 04/12/2026
 
