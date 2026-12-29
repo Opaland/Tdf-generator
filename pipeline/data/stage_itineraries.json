@@ -25399,10 +25399,10 @@
        "label": "Côte de Laffrey",
        "km": 21,
        "kind": "côte",
-       "note": "910 m imprimés ; 2e cat. ; pastille « 2C »",
-       "lat": 45.01824,
-       "lon": 5.78622,
-       "how": "nominatim",
+       "note": "910 m imprimés ; 2e cat. ; pastille « 2C » ; placé à la mairie de Laffrey, au sommet de la rampe (route Napoléon), 911 m au MNT, comme en 1989/18 : l'ancien point était sur la route des Josserands (29/12/2026)",
+       "lat": 45.0246173,
+       "lon": 5.7729827,
+       "how": "mairie",
        "confidence": "ok"
       },
       {
@@ -25718,9 +25718,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 210.1,
+      "routed_km": 207.7,
       "profile_km": 211,
-      "delta_pct": -0.4,
+      "delta_pct": -1.6,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
@@ -79456,9 +79456,9 @@
        "label": "Col de Restefond",
        "km": 97,
        "kind": "col",
-       "note": "2802 m imprimés ; imprimé « COL DE RESTEFOND » ; badge « 1C » (1re cat.) ; km imprimé illisible (lu « 98ᵏ » ou « 96ᵏ », mesuré ≈ 97,1) ; imprimé « COL DE RESTEFOND » à 2 802 m : altitude du point haut de la route de la Bonette, qui contourne la cime, et non du col (2 678 m) ; placé à la Cime de la Bonette (Nominatim natural=peak, MNT 2 859 m), au plus près de ce point haut (règle 24, hypothèse) (28/11/2026) ; exception tolérée : col majeur, sommet de l'étape, km lu « 98 » ou « 96 » et mesuré ≈ 97,1 sur l'échelle (règle 4) (audit Mireille, 28/11/2026)",
-       "lat": 44.3215732,
-       "lon": 6.8068188,
+       "note": "2802 m imprimés ; imprimé « COL DE RESTEFOND » ; badge « 1C » (1re cat.) ; km imprimé illisible (lu « 98ᵏ » ou « 96ᵏ », mesuré ≈ 97,1) ; imprimé « COL DE RESTEFOND » à 2 802 m : altitude du point haut de la route de la Bonette, qui contourne la cime, et non du col (2 678 m) ; placé au point haut de la route de la Bonette (tracé BRouter, 2 803 m au MNT), même point qu'en 1962/18 : la cime (2 859 m au MNT) est au-dessus de la route (29/12/2026) ; exception tolérée : col majeur, sommet de l'étape, km lu « 98 » ou « 96 » et mesuré ≈ 97,1 sur l'échelle (règle 4) (audit Mireille, 28/11/2026)",
+       "lat": 44.320729,
+       "lon": 6.80655,
        "how": "manual",
        "confidence": "ok"
       },
@@ -79583,11 +79583,11 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Briançon → Prelles 7 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (+16,2 % à vélo ; +3,0 % en voiture) : Pont de la Mescla → La Roquette-sur-Var fait 52,7 km à vélo, 16,0 en voiture pour 15 au profil (9,1 à vol d'oiseau) ; le routeur vélo évite vraisemblablement la route de la vallée du Var (tunnels de la Mescla, hypothèse), d'où vraisemblablement ce détour et l'aller-retour de 5,2 km qu'il signale au pont (règle 20) ; l'écart à vélo n'est pas celui du parcours. Écart affiché sur la page : +0,5 % (234,6 km de tracé pour 233,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +16,2 %.",
+     "note": "Départ : Briançon → Prelles 7 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (+15,8 % à vélo ; +3,0 % en voiture) : Pont de la Mescla → La Roquette-sur-Var fait 52,7 km à vélo, 16,0 en voiture pour 15 au profil (9,1 à vol d'oiseau) ; le routeur vélo évite vraisemblablement la route de la vallée du Var (tunnels de la Mescla, hypothèse), d'où vraisemblablement ce détour et l'aller-retour de 5,2 km qu'il signale au pont (règle 20) ; l'écart à vélo n'est pas celui du parcours. Écart affiché sur la page : 0,0 % (233,6 km de tracé pour 233,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +15,8 % (Restefond au point de 1962/18).",
      "route_check": {
-      "routed_km": 271.4,
+      "routed_km": 270.4,
       "profile_km": 233.5,
-      "delta_pct": 16.2,
+      "delta_pct": 15.8,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
@@ -126939,8 +126939,11 @@
        "label": "Près Cazaunous",
        "km": 33.5,
        "kind": "lieu-dit",
-       "note": "486 m imprimés ; imprimé « PRES CAZONOUS » ; recherche bornée autour des voisins (Nominatim et index POI de la Géoplateforme, nom seul et variantes) : aucun lieu de ce nom compatible avec le profil ; non placé",
-       "confidence": "non-place"
+       "note": "486 m imprimés ; imprimé « PRES CAZONOUS » ; « Près X » au village de Cazaunous, point de 1966/12, 501 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 42.98348,
+       "lon": 0.73117,
+       "how": "adoption"
       },
       {
        "label": "Col de Buret",
@@ -127176,13 +127179,13 @@
      ],
      "note": "Départ : Luchon → Pont-de-Cazaux 8,7 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 169.9,
+      "routed_km": 170.1,
       "profile_km": 167,
-      "delta_pct": 1.7,
+      "delta_pct": 1.9,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -133232,8 +133235,11 @@
        "label": "Carrefour Le Pujol",
        "km": 195,
        "kind": "lieu-dit",
-       "note": "208 m imprimés ; imprimé « CARR. LE PUJOL » ; recherche bornée autour des voisins (Nominatim et index POI de la Géoplateforme, nom seul et variantes) : aucun lieu de ce nom compatible avec le profil ; non placé",
-       "confidence": "non-place"
+       "note": "208 m imprimés ; imprimé « CARR. LE PUJOL » ; lieu-dit le Pujol (Auriol), point de 1969/12, 261 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 43.36791,
+       "lon": 5.66128,
+       "how": "adoption"
       },
       {
        "label": "Col de l'Espigoulier",
@@ -133268,14 +133274,14 @@
      ],
      "note": "Départ : Nice → Cagnes-sur-Mer 9,4 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25). Carcès → Le Val : 11,7 km à vélo, 11,8 en voiture, pour 17 au profil ; même longueur en voiture : le parcours fait un détour que le profil ne nomme pas (règles 11, 20).",
      "route_check": {
-      "routed_km": 213.6,
+      "routed_km": 216,
       "profile_km": 216.5,
-      "delta_pct": -1.3,
+      "delta_pct": -0.2,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 20,
-      "suspect_legs": 1,
+      "legs": 21,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -135224,8 +135230,11 @@
        "label": "Carrefour la Miouze",
        "km": 175.5,
        "kind": "lieu-dit",
-       "note": "880 m imprimés ; imprimé « CARREFOUR LA MIOUZE » ; recherche bornée autour des voisins (Nominatim et index POI de la Géoplateforme, nom seul et variantes) : aucun lieu de ce nom compatible avec le profil ; non placé",
-       "confidence": "non-place"
+       "note": "880 m imprimés ; imprimé « CARREFOUR LA MIOUZE » ; hameau de La Miouze (Gelles), point de 1976/20, 696 m au MNT : le profil est décalé vers le haut sur tout ce tronçon (Champille 920 imprimés pour 788, Les Gardes 951 pour 817), le point est gardé (règle 14) (29/12/2026)",
+       "confidence": "ok",
+       "lat": 45.76166,
+       "lon": 2.82486,
+       "how": "adoption"
       },
       {
        "label": "Champille",
@@ -135299,7 +135308,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 1,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -182540,8 +182549,11 @@
        "label": "La Fayette",
        "km": 18.2,
        "kind": "lieu-dit",
-       "note": "imprimé LA FAYETTE ; sans altitude ; non placé : seules des routes et un lotissement homonymes, aucun lieu-dit La Fayette (règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé LA FAYETTE ; carrefour « Lafayette » des D 53, D 75 et D 36 (Saint-Georges-d'Espéranche), lu sur 1982/19 et retrouvé dans la BD TOPO (29/12/2026)",
+       "confidence": "ok",
+       "lat": 45.58486,
+       "lon": 5.0612,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Saint-Just-Chaleyssin",
@@ -182632,18 +182644,18 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en boucle à Saint-Priest (46,5 km imprimés). Hors tolérance : −6,7 % à vélo depuis que Le Fayet (hameau de Valencin) et Villette-de-Vienne sont placés à leur graduation (règle 4 précisée ; −23,5 % avant) : La Fayette et plusieurs carrefours restent non placés ; écart affiché, cause : points intermédiaires non placés. Aller-retour incertain de 1,7 km à Le Fayet vers Saint-Just-Chaleyssin : le point sauté est La Fayette (non placé), le routeur revient par la route de Valencin ; le −6,7 % compte donc ces km et n’est pas garanti (règle 24).",
+     "note": "Contre-la-montre individuel en boucle à Saint-Priest (46,5 km imprimés). La Fayette placée au carrefour des D 53, D 75 et D 36 (29/12/2026) : l'étape est dans la tolérance (0,0 % au contrôle, −0,3 % affiché ; −6,7 % avant), sans l'aller-retour qui était signalé au Fayet ; plusieurs carrefours restent non placés.",
      "route_check": {
-      "routed_km": 39.6,
+      "routed_km": 42.5,
       "profile_km": 42.5,
-      "delta_pct": -6.7,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 8,
+      "legs": 9,
       "suspect_legs": 0,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      }
     },
     "21": {
@@ -182810,8 +182822,11 @@
        "label": "Carrefour Belle-Croix",
        "km": 168.5,
        "kind": "lieu-dit",
-       "note": "imprimé CARREFOUR BELLE-CROIX ; non placé : carrefour forestier Belle-Croix introuvable tel quel (recherche bornée Nominatim et index POI)",
-       "confidence": "non-place"
+       "note": "imprimé CARREFOUR BELLE-CROIX ; la Belle Croix (Ozoir-la-Ferrière, index POI IGN), point de 1975/21 et 1980/21 ; le carrefour forestier lui-même n'est pas localisé (29/12/2026)",
+       "confidence": "ok",
+       "lat": 48.76099,
+       "lon": 2.69047,
+       "how": "adoption"
       },
       {
        "label": "Malnoue",
@@ -182871,15 +182886,15 @@
       }
      ],
      "circuit_km": 199.5,
-     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 199,5, 2e vers 203 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, km 0 réel non situé (règle 25). Hors tolérance : −8,5 % à vélo depuis que Fontaine-le-Port est placé à sa graduation (règle 4 précisée ; −10,3 % avant, −7,5 % en voiture, règle 20) : détours de la vallée de la Seine non transcrits (Montereau → Le Châtelet-en-Brie 17,9 km à vol d'oiseau pour 30,5, Le Châtelet → Melun 10,5 pour 16,5). Tronçons suspects (règle 11, à vélo) : Le Châtelet-en-Brie → Fontaine-le-Port 3,3 km à vol d’oiseau pour 2 (Le Châtelet imprimé 128, son pointillé vers 126 à l’échelle ; Fontaine-le-Port cohérent avec Melun) ; Melun → Coubert 15,0 km pour 13,5 et Malnoue → Noisy-le-Grand 4,1 pour 2 (Malnoue → Nogent-sur-Marne 7,9 pour 10,5) : mairies essayées : Melun, Coubert et Noisy-le-Grand y sont déjà (moins de 100 m), km vraisemblablement aux entrées de ville (hypothèse). Le 1er passage de Fontenay n'a pas de km imprimé : placé au point de l'arrivée et gardé pour la mesure du circuit (exception de mesure à la règle 4, audit Mireille).",
+     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 199,5, 2e vers 203 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, km 0 réel non situé (règle 25). Hors tolérance (−7,8 %) au contrôle, −7,9 % affiché, carrefour Belle-Croix placé le 29/12/2026 (−8,5 % avant ; −10,3 % avant le placement de Fontaine-le-Port à sa graduation ; −7,5 % alors en voiture, règle 20) : détours de la vallée de la Seine non transcrits (Montereau → Le Châtelet-en-Brie 17,9 km à vol d'oiseau pour 30,5, Le Châtelet → Melun 10,5 pour 16,5). Tronçons suspects (règle 11, à vélo) : Le Châtelet-en-Brie → Fontaine-le-Port 3,3 km à vol d’oiseau pour 2 (Le Châtelet imprimé 128, son pointillé vers 126 à l’échelle ; Fontaine-le-Port cohérent avec Melun) ; Melun → Coubert 15,0 km pour 13,5 et Malnoue → Noisy-le-Grand 4,1 pour 2 (Malnoue → Nogent-sur-Marne 7,9 pour 10,5) : mairies essayées : Melun, Coubert et Noisy-le-Grand y sont déjà (moins de 100 m), km vraisemblablement aux entrées de ville (hypothèse). Le 1er passage de Fontenay n'a pas de km imprimé : placé au point de l'arrivée et gardé pour la mesure du circuit (exception de mesure à la règle 4, audit Mireille).",
      "route_check": {
-      "routed_km": 170.6,
+      "routed_km": 171.9,
       "profile_km": 186.5,
-      "delta_pct": -8.5,
+      "delta_pct": -7.8,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -183092,11 +183107,11 @@
        "label": "Le Pavé-des-Gardes",
        "km": 134,
        "kind": "côte",
-       "note": "172 m imprimés ; 3c ; imprimé LE PAVE-DES-GARDES ; point de 1985/22",
+       "note": "172 m imprimés ; 3c ; imprimé LE PAVE-DES-GARDES ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
        "confidence": "ok",
-       "lat": 48.80817,
-       "lon": 2.19424,
-       "how": "nominatim"
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -183137,11 +183152,11 @@
       }
      ],
      "circuit_km": 150.5,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et 180,7, arrivée au km 186,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −7,7 % à vélo et −4,7 % en voiture le 25/12/2026, Dampierre recalé sur le village (#814) ; auparavant −6,6 % à vélo (−8,4 % avant le placement des Dix-Sept-Tournants le 09/12/2026 ; −6,8 % en voiture avant ce placement, règle 20 ; Courcouronnes placé à sa graduation, au quartier historique, ne change pas l’écart) : vallée de Chevreuse ; Côte de la Belle-Image → Côte de Bièvres 8,0 km à vol d'oiseau pour 14,5 ; Côte de Bièvres → Le Pavé-des-Gardes 5,7 pour 5 (Bièvres au bourg, côte routée au bourg).",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et 180,7, arrivée au km 186,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance (−8,0 %) au contrôle, −8,2 % affiché, le 29/12/2026, le Pavé des Gardes placé au sommet de la route ; −7,7 % à vélo et −4,7 % en voiture le 25/12/2026, Dampierre recalé sur le village (#814) ; auparavant −6,6 % à vélo (−8,4 % avant le placement des Dix-Sept-Tournants le 09/12/2026 ; −6,8 % en voiture avant ce placement, règle 20 ; Courcouronnes placé à sa graduation, au quartier historique, ne change pas l’écart) : vallée de Chevreuse ; Côte de la Belle-Image → Côte de Bièvres 8,0 km à vol d'oiseau pour 14,5 ; Côte de Bièvres → Le Pavé-des-Gardes 5,7 pour 5 (Bièvres au bourg, côte routée au bourg).",
      "route_check": {
-      "routed_km": 128.3,
+      "routed_km": 127.8,
       "profile_km": 139,
-      "delta_pct": -7.7,
+      "delta_pct": -8,
       "tolerance_pct": 5,
       "coverage_pct": 74,
       "car_legs": 0,
@@ -187886,8 +187901,11 @@
        "label": "La Fayette",
        "km": 20.5,
        "kind": "lieu-dit",
-       "note": "295 m imprimés ; imprimé « LA FAYETTE D53-D75-D36 » ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI de la Géoplateforme, règle 21)",
-       "confidence": "non-place"
+       "note": "295 m imprimés ; imprimé « LA FAYETTE D53-D75-D36 » ; carrefour des D 53, D 75 et D 36 dans la BD TOPO, route « Lafayette » (Saint-Georges-d'Espéranche), 291 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 45.58486,
+       "lon": 5.0612,
+       "how": "bdtopo-carrefour"
       },
       {
        "label": "Saint-Just-Chaleyssin",
@@ -187977,18 +187995,18 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en boucle au départ de Saint-Priest ; total coupé au bord de l'image, lu 48 sur la graduation. Hors tolérance : −5,4 % à vélo, −8,2 % en voiture : Valencin (Le Fayet) → Saint-Just-Chaleyssin 3,9 km à vol d'oiseau pour 8 au profil, par La Fayette (non placée, imprimée « D53-D75-D36 ») ; aller-retour incertain de 1,9 km au Fayet, le point non placé de La Fayette étant sauté ; sans ces 1,9 km comptés deux fois, l'étape serait vers −17 % (règle 24), le détour par La Fayette manquant à la mesure.",
+     "note": "Contre-la-montre individuel en boucle au départ de Saint-Priest ; total coupé au bord de l'image, lu 48 sur la graduation. La Fayette placée au carrefour des D 53, D 75 et D 36 (29/12/2026) : l'étape est dans la tolérance (+2,7 % au contrôle, +2,6 % affiché ; −5,4 % avant, avec un aller-retour incertain au Fayet qui n'est plus signalé).",
      "route_check": {
-      "routed_km": 31.2,
+      "routed_km": 33.9,
       "profile_km": 33,
-      "delta_pct": -5.4,
+      "delta_pct": 2.7,
       "tolerance_pct": 5,
       "coverage_pct": 69,
       "car_legs": 0,
-      "legs": 7,
+      "legs": 8,
       "suspect_legs": 0,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      }
     },
     "20": {
@@ -188485,11 +188503,11 @@
        "label": "Le Pavé-des-Gardes",
        "km": 134,
        "kind": "côte",
-       "note": "165 m imprimés ; 3e catégorie ; km imprimé sur la rangée haute ; point de 1985/22",
+       "note": "165 m imprimés ; 3e catégorie ; km imprimé sur la rangée haute ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
        "confidence": "ok",
-       "lat": 48.80817,
-       "lon": 2.19424,
-       "how": "nominatim"
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -188540,11 +188558,11 @@
       }
      ],
      "circuit_km": 150.5,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et vers 180,6 (illisible), arrivée au km 185,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance : −9,4 % à vélo et −7,1 % en voiture le 25/12/2026, Dampierre recalé sur le village (#814) ; auparavant −8,4 % (−10,1 % avant le placement des 17 Tournants le 09/12/2026, −11,3 % avant la reprise de la règle 4) à vélo, −7,3 % en voiture avant le placement : détours de la vallée de Chevreuse non transcrits (Le Marais → Angervilliers 3,2 km à vol d'oiseau pour 8,5 au profil), le circuit des Champs-Élysées est hors mesure (circuit_km). Carrefour N446/D117 placé au croisement D 446 / D 117 le 05/12/2026 : Côte de la Belle-Image → carrefour 6,5 km à vol d’oiseau pour 5,5, à la limite de la règle 11.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 147, 1er passage sur la ligne au km 150,5 (circuit_km, règle 19), passages suivants imprimés aux km 156,5, 162,6, 168,6, 174,7 et vers 180,6 (illisible), arrivée au km 185,8 ; seuls l'entrée et le 1er passage sont repris. Hors tolérance (−10,4 %) au contrôle, −10,5 % affiché, le 29/12/2026, le Pavé des Gardes placé au sommet de la route ; −9,4 % à vélo et −7,1 % en voiture le 25/12/2026, Dampierre recalé sur le village (#814) ; auparavant −8,4 % (−10,1 % avant le placement des 17 Tournants le 09/12/2026, −11,3 % avant la reprise de la règle 4) à vélo, −7,3 % en voiture avant le placement : détours de la vallée de Chevreuse non transcrits (Le Marais → Angervilliers 3,2 km à vol d'oiseau pour 8,5 au profil), le circuit des Champs-Élysées est hors mesure (circuit_km). Carrefour N446/D117 placé au croisement D 446 / D 117 le 05/12/2026 : Côte de la Belle-Image → carrefour 6,5 km à vol d’oiseau pour 5,5, à la limite de la règle 11.",
      "route_check": {
-      "routed_km": 128.6,
+      "routed_km": 127.3,
       "profile_km": 142,
-      "delta_pct": -9.4,
+      "delta_pct": -10.4,
       "tolerance_pct": 5,
       "coverage_pct": 76,
       "car_legs": 0,
@@ -194575,11 +194593,11 @@
        "label": "Côte du Pavé des Gardes",
        "km": 140.4,
        "kind": "côte",
-       "note": "170 m imprimés ; 3e catégorie (symbole) ; point de 1987/25 (arrêt « Pavé des Gardes », Chaville), MNT 111 m",
+       "note": "170 m imprimés ; 3e catégorie (symbole) ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
        "confidence": "ok",
-       "lat": 48.80817,
-       "lon": 2.19424,
-       "how": "nominatim"
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -194633,11 +194651,11 @@
       }
      ],
      "circuit_km": 157.1,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 153,5, 1er passage sur la ligne au km 157,1 (circuit_km, règle 19), passages suivants aux km 163,4, 169,7, 176, 182,3 et 188,6, arrivée au km 195 ; seuls l'entrée, le 1er passage et l'arrivée sont repris. Départ : Alfortville → Saint-Maur-des-Fossés 4,8 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11) : Saint-Maur-des-Fossés → Côte d'Ormesson-sur-Marne 5,6 km routés, 4,5 à vol d'oiseau, pour 9 (5,8 en voiture), détour non situé ; Côte des Dix-Sept Tournants → Côte de la Madeleine 9,5 km routés, 6,5 à vol d'oiseau, pour 6 (10,3 en voiture). Écart affiché sur la page : −6,0 % (144 km de tracé pour 153,1 imprimés), hors tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne −4,8 %.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 153,5, 1er passage sur la ligne au km 157,1 (circuit_km, règle 19), passages suivants aux km 163,4, 169,7, 176, 182,3 et 188,6, arrivée au km 195 ; seuls l'entrée, le 1er passage et l'arrivée sont repris. Départ : Alfortville → Saint-Maur-des-Fossés 4,8 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11) : Saint-Maur-des-Fossés → Côte d'Ormesson-sur-Marne 5,6 km routés, 4,5 à vol d'oiseau, pour 9 (5,8 en voiture), détour non situé ; Côte des Dix-Sept Tournants → Côte de la Madeleine 9,5 km routés, 6,5 à vol d'oiseau, pour 6 (10,3 en voiture). Écart affiché sur la page : −5,9 % (144,1 km de tracé pour 153,1 imprimés), hors tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne −5,7 % (−4,8 % avant le placement du Pavé des Gardes au sommet de sa route).",
      "route_check": {
-      "routed_km": 145.7,
+      "routed_km": 144.3,
       "profile_km": 153.1,
-      "delta_pct": -4.8,
+      "delta_pct": -5.7,
       "tolerance_pct": 5,
       "coverage_pct": 79,
       "car_legs": 0,
@@ -196675,8 +196693,11 @@
        "label": "La Grave-d'Ambarès",
        "km": 317,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "non placé : introuvable ou incompatible avec les voisins (Nominatim borné, altitude contrôlée)"
+       "confidence": "ok",
+       "note": "église Notre-Dame-de-La-Grave (Ambarès-et-Lagrave), point de 1986/11, 23 m au MNT (29/12/2026)",
+       "lat": 44.928435,
+       "lon": -0.471517,
+       "how": "adoption"
       },
       {
        "label": "Bordeaux",
@@ -196690,13 +196711,13 @@
      ],
      "note": "Départ : Nantes → La Planche 24,2 km à vol d'oiseau pour 23,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 305.3,
+      "routed_km": 305.7,
       "profile_km": 314.5,
-      "delta_pct": -2.9,
+      "delta_pct": -2.8,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -196819,8 +196840,11 @@
        "label": "Notre-Dame-des-Cyclistes",
        "km": 88,
        "kind": "ville",
-       "note": "95 m imprimés ; non placé : introuvable ou incompatible avec les voisins (Nominatim borné, altitude contrôlée)",
-       "confidence": "non-place"
+       "note": "95 m imprimés ; chapelle Notre-Dame-des-Cyclistes, point de 2023/4, 100 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 43.95531,
+       "lon": -0.16201,
+       "how": "adoption"
       },
       {
        "label": "Monclar-d'Armagnac",
@@ -197014,13 +197038,13 @@
      ],
      "note": "Départ : Langon → Roaillan 6,7 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Tronçons suspects (règle 11, à vélo) : Aire-sur-l'Adour → côte de Lourine 7,5 km routés, 3,7 à vol d'oiseau, pour 4,5, détour de la montée non situé ; Bizanos → Pau 1,9 km routés pour 5, arrivée par une boucle dans Pau non située.",
      "route_check": {
-      "routed_km": 199.9,
+      "routed_km": 200.6,
       "profile_km": 192,
-      "delta_pct": 4.1,
+      "delta_pct": 4.5,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 26,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -198677,8 +198701,11 @@
        "label": "Côte du Moulin",
        "km": 35.5,
        "kind": "côte",
-       "note": "770 m imprimés ; non placé : introuvable ou incompatible avec les voisins (Nominatim borné, altitude contrôlée)",
-       "confidence": "non-place"
+       "note": "770 m imprimés ; lieu-dit la Côte du Moulin (Saint-Pierre-de-Chartreuse, index POI IGN), point de 1983/17, 776 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 45.34843,
+       "lon": 5.78554,
+       "how": "adoption"
       },
       {
        "label": "Côte de Saint-Pierre-de-Chartreuse",
@@ -198859,13 +198886,13 @@
      ],
      "note": "Départ : Grenoble → Saint-Égrève 6,5 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Tronçon suspect (règle 11) : côte de Saint-Pierre-de-Chartreuse → col du Coq 8,9 km routés à vélo, 4,8 à vol d'oiseau, pour 13,5 au profil (9,4 en voiture), montée par une route non située.",
      "route_check": {
-      "routed_km": 142.1,
+      "routed_km": 142.2,
       "profile_km": 146.5,
       "delta_pct": -3,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -200507,8 +200534,11 @@
        "label": "La Croix-de-Villeroy",
        "km": 37.5,
        "kind": "ville",
-       "note": "70 m imprimés ; non placé : introuvable ou incompatible avec les voisins (Nominatim borné, altitude contrôlée)",
-       "confidence": "non-place"
+       "note": "70 m imprimés ; « Croix de Villeroy », point de 1987/8, 85 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 48.6605,
+       "lon": 2.5183,
+       "how": "adoption"
       },
       {
        "label": "Évry",
@@ -200725,7 +200755,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 75,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -206217,11 +206247,11 @@
        "label": "Le Pavé-des-Gardes",
        "km": 143,
        "kind": "côte",
-       "note": "170 m imprimés ; 3e catégorie ; point de 1987/25 (arrêt « Pavé des Gardes », Chaville), MNT 111 m",
+       "note": "170 m imprimés ; 3e catégorie ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
        "confidence": "ok",
-       "lat": 48.80817,
-       "lon": 2.19424,
-       "how": "nominatim"
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -206267,9 +206297,9 @@
      "circuit_km": 156,
      "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 156 (circuit_km, règle 19), 1er passage sur la ligne au km 159,7, passages suivants aux km 166,7, 171,8, 177,8, 183,9 et 189,9, arrivée au km 196 ; seuls l'entrée, le 1er passage et l'arrivée sont repris. Départ : Orléans → Fleury-les-Aubrais 3,3 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 159.3,
+      "routed_km": 157.9,
       "profile_km": 154,
-      "delta_pct": 3.4,
+      "delta_pct": 2.5,
       "tolerance_pct": 5,
       "coverage_pct": 79,
       "car_legs": 0,
@@ -210571,8 +210601,11 @@
        "label": "Côte des Demoiselles Coiffées",
        "km": 32,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "non trouvé par la recherche Nominatim bornée autour des voisins (33.12)"
+       "confidence": "ok",
+       "note": "arrêt « Demoiselles Coiffées » sur la D 954 (Le Sauze-du-Lac), point de 2005/12, 1 007 m au MNT (29/12/2026)",
+       "lat": 44.49466,
+       "lon": 6.34216,
+       "how": "adoption"
       },
       {
        "label": "Le Sauze",
@@ -210786,7 +210819,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -217326,7 +217359,7 @@
     "23": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_23.jpg",
      "length_km": 224.5,
-     "note": "Hors tolérance après tri (33.12) : +5,1 %, à la limite ; Oyonnax → Dortan fait 10,3 km routés pour 7,5, les deux points au centre de leur commune — cause non établie.",
+     "note": "Dans la tolérance (+4,1 % au contrôle, +2,5 % affiché, 29/12/2026 ; +5,1 % au tri précédent) ; Oyonnax → Dortan fait 10,3 km routés pour 7,5, les deux points au centre de leur commune — cause non établie.",
      "towns": [
       {
        "label": "Saint-Julien-en-Genevois",
@@ -217388,8 +217421,11 @@
        "label": "La Grande-Côte",
        "km": 32,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "non trouvé par la recherche Nominatim bornée autour des voisins (33.12)"
+       "confidence": "ok",
+       "note": "lieu-dit Grande Côte (Lancrans), point de 1998/18, 573 m au MNT (29/12/2026)",
+       "lat": 46.13752,
+       "lon": 5.83039,
+       "how": "adoption"
       },
       {
        "label": "Montanges",
@@ -217651,13 +217687,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 227.7,
+      "routed_km": 227.9,
       "profile_km": 219,
-      "delta_pct": 4,
+      "delta_pct": 4.1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 31,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -217973,10 +218009,10 @@
        "km": 137.5,
        "kind": "côte",
        "confidence": "ok",
-       "lat": 48.80817,
-       "lon": 2.19424,
-       "how": "nominatim",
-       "note": "arrêt « Pavé des Gardes », Chaville (Nominatim ne connaît le lieu que par cet arrêt et la rue) (Nominatim, recherche bornée, 33.12) ; MNT 114 m — était rattaché ou non placé, donc non routé (règle 21)"
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo",
+       "note": "sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -218010,9 +218046,9 @@
      ],
      "circuit_km": 150.5,
      "route_check": {
-      "routed_km": 147.7,
+      "routed_km": 146.3,
       "profile_km": 145.5,
-      "delta_pct": 1.5,
+      "delta_pct": 0.5,
       "tolerance_pct": 5,
       "coverage_pct": 76,
       "car_legs": 0,
@@ -220551,18 +220587,21 @@
        "label": "Villard-de-Lans (Côte 2000)",
        "km": 38,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "station Côte 2000 introuvable dans Nominatim ; la position de Villard-de-Lans fausserait la mesure"
+       "confidence": "ok",
+       "note": "arrivée sur la route de la Côte 2000, point de 2020/16, 1 138 m au MNT ; ligne exacte non sourcée (29/12/2026)",
+       "lat": 45.04831,
+       "lon": 5.55673,
+       "how": "adoption"
       }
      ],
      "route_check": {
-      "routed_km": 29.6,
-      "profile_km": 30.5,
-      "delta_pct": -3,
+      "routed_km": 33.8,
+      "profile_km": 34,
+      "delta_pct": -0.4,
       "tolerance_pct": 5,
-      "coverage_pct": 80,
+      "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 4,
+      "legs": 5,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -222048,7 +222087,7 @@
     "22": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1988/88_22.jpg",
      "length_km": 172,
-     "note": "Arrivée après six passages sur les Champs-Élysées (km 136,2 à 172) : seuls le quai André-Citroën et la Concorde sont repris. Hors tolérance après tri (33.12) : Jouy-en-Josas → Versailles fait 6,5 km routés pour 3 au profil, les deux points à leur mairie — cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 136,9 km, +11,7 % : ce n’est pas le routeur ; cause non établie confirmée.",
+     "note": "Arrivée après six passages sur les Champs-Élysées (km 136,2 à 172) : seuls le quai André-Citroën et la Concorde sont repris. Hors tolérance (+6,3 %) au contrôle, +6,1 % affiché, le 29/12/2026, le Pavé des Gardes placé au sommet de sa route (+7,1 % avant) : Jouy-en-Josas → Versailles fait 6,5 km routés pour 3 au profil, les deux points à leur mairie — cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points, avant le déplacement du Pavé des Gardes) : 136,9 km, +11,7 % : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Nemours",
@@ -222204,8 +222243,11 @@
        "label": "Côte du Pavé des Gardes",
        "km": 121,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "Nominatim connaît l’arrêt « Pavé des Gardes » et la rue, à Chaville (103 m au MNT pour 150 imprimés) : point de passage vraisemblable mais pas le sommet démontré — non placée (33.12, relecture adverse)"
+       "confidence": "ok",
+       "note": "150 m imprimés ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -222247,13 +222289,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 131.2,
+      "routed_km": 130.3,
       "profile_km": 122.5,
-      "delta_pct": 7.1,
+      "delta_pct": 6.3,
       "tolerance_pct": 5,
       "coverage_pct": 71,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -225457,18 +225499,21 @@
        "label": "Villard-de-Lans (Côte 2000)",
        "km": 91.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "station Côte 2000 introuvable dans Nominatim ; la position de Villard-de-Lans fausserait la mesure"
+       "confidence": "ok",
+       "note": "arrivée sur la route de la Côte 2000, point de 2020/16, 1 138 m au MNT ; ligne exacte non sourcée (29/12/2026)",
+       "lat": 45.04831,
+       "lon": 5.55673,
+       "how": "adoption"
       }
      ],
      "route_check": {
-      "routed_km": 73.1,
-      "profile_km": 74,
-      "delta_pct": -1.2,
+      "routed_km": 78.4,
+      "profile_km": 79.5,
+      "delta_pct": -1.4,
       "tolerance_pct": 5,
-      "coverage_pct": 81,
+      "coverage_pct": 87,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -227686,18 +227731,21 @@
        "label": "Villard-de-Lans (Côte 2000)",
        "km": 33.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "station Côte 2000 introuvable dans Nominatim ; la position de Villard-de-Lans fausserait la mesure"
+       "confidence": "ok",
+       "note": "arrivée sur la route de la Côte 2000, point de 2020/16, 1 138 m au MNT ; ligne exacte non sourcée (29/12/2026)",
+       "lat": 45.04831,
+       "lon": 5.55673,
+       "how": "adoption"
       }
      ],
      "route_check": {
-      "routed_km": 26.8,
-      "profile_km": 26.5,
-      "delta_pct": 1.2,
+      "routed_km": 31.1,
+      "profile_km": 31,
+      "delta_pct": 0.3,
       "tolerance_pct": 5,
-      "coverage_pct": 79,
+      "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 3,
+      "legs": 4,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -227983,8 +228031,11 @@
        "label": "Col de la Tourette",
        "km": 105,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "introuvable sur Nominatim, même en recherche bornée autour des voisins (33.12)"
+       "confidence": "ok",
+       "note": "col de la Tourette (index des lieux de la Géoplateforme), point de 1954/15, 822 m au MNT (29/12/2026)",
+       "lat": 44.539,
+       "lon": 3.57162,
+       "how": "adoption"
       },
       {
        "label": "Mende",
@@ -228075,7 +228126,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -296563,11 +296614,11 @@
        "label": "Côte de Laffrey",
        "km": 77,
        "kind": "côte",
-       "note": "886 m imprimés ; 1re catégorie ; point sur la route des Josserands (963 m au MNT pour 886), pas sur la rampe de Laffrey ; altitude à relire : 886 m ici contre 910 m imprimés par les autres éditions à la côte de Laffrey ; image du profil non relue le 29/12/2026 (ledicodutour.com inaccessible) (#1146)",
-       "lat": 45.01824,
-       "lon": 5.78622,
-       "how": "nominatim",
-       "confidence": "ambiguous"
+       "note": "886 m imprimés ; 1re catégorie ; mairie de Laffrey, au sommet de la rampe (route Napoléon), 911 m au MNT, comme en 1989/18 ; les autres éditions impriment 910 m : altitude à relire : 886 m ici, image du profil non relue (29/12/2026)",
+       "lat": 45.0246173,
+       "lon": 5.7729827,
+       "how": "mairie",
+       "confidence": "ok"
       },
       {
        "label": "Pierre-Châtel",
@@ -296638,9 +296689,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 160.1,
+      "routed_km": 157.7,
       "profile_km": 159.5,
-      "delta_pct": 0.4,
+      "delta_pct": -1.1,
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
@@ -296648,7 +296699,8 @@
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Écart affiché sur la page : −6,4 % (149,3 km de tracé pour 159,5 imprimés), hors tolérance ; le contrôle tronçon par tronçon donne −1,1 %. Avant le déplacement de la côte de Laffrey à la mairie (29/12/2026), la page donnait −4,9 % : l'ancien point, sur la route des Josserands, allongeait le tracé."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/2010/10_11_1.gif",
@@ -319969,7 +320021,7 @@
        "label": "La Roche-sur-Foron",
        "km": 96,
        "kind": "ville",
-       "note": "671 m imprimés ; non placé : le bourg (mairie, 547 m au MNT) est sous le passage imprimé, la route depuis le col des Fleuries est à 671 m environ 3 km de route avant ; aucun lieu nommé n’a été cherché ni sourcé à cet endroit (règle 14, issue #789, 23/12/2026)",
+       "note": "671 m imprimés ; non placé : le bourg (mairie, 547 m au MNT) est sous le passage imprimé, la route depuis le col des Fleuries est à 671 m environ 3 km de route avant ; aucun lieu nommé n’a été cherché ni sourcé à cet endroit (règle 14, issue #789, 23/12/2026) ; candidat de 1973/7b, candidat de 1982/18, candidat de 1992/12, candidat de 2002/18, candidat de 2020/18 et candidat de 2021/8, candidat de 2023/15 et candidat de 2026/15 refusé : même mairie, 124 m sous le passage imprimé (29/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -340908,8 +340960,11 @@
        "label": "Côte du Pavé des Gardes",
        "km": 43.3,
        "kind": "côte",
-       "note": "180 m imprimés ; 1,3 km à 6,5 % ; non placé : Nominatim ne connaît pas le Pavé des Gardes (il renvoie l'avenue de Verdun, en bord de Seine)",
-       "confidence": "non-place"
+       "note": "180 m imprimés ; 1,3 km à 6,5 % ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -345543,8 +345598,11 @@
        "label": "Côte du Pavé des Gardes",
        "km": 42.8,
        "kind": "côte",
-       "note": "180 m imprimés ; 1,3 km à 6,5 % ; non placé : Nominatim ne connaît pas le Pavé des Gardes (il renvoie l'avenue de Verdun, en bord de Seine)",
-       "confidence": "non-place"
+       "note": "180 m imprimés ; 1,3 km à 6,5 % ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Meudon",
@@ -355930,8 +355988,11 @@
        "label": "Côte du Pavé des Gardes",
        "km": 45.9,
        "kind": "côte",
-       "note": "180 m imprimés ; 700 m à 9,7 % ; non placé : Nominatim ne connaît pas le Pavé des Gardes (il renvoie l'avenue de Verdun)",
-       "confidence": "non-place"
+       "note": "180 m imprimés ; 700 m à 9,7 % ; sommet de la route du Pavé des Gardes (Chaville, BD TOPO), 171 m au MNT (29/12/2026)",
+       "confidence": "ok",
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "bdtopo"
       },
       {
        "label": "Issy-les-Moulineaux",
@@ -357807,7 +357868,7 @@
        "label": "Côte du Buisson-de-Cadouin",
        "km": 140.4,
        "kind": "côte",
-       "note": "200 m imprimés ; 2,2 km à 5,6 % ; non placé : sommet non situé (aucun lieu à 200 m entre Le Buisson et Lalinde)",
+       "note": "200 m imprimés ; 2,2 km à 5,6 % ; non placé : sommet non situé (aucun lieu à 200 m entre Le Buisson et Lalinde) ; candidat de 2017/10 refusé : centre de la commune du Buisson, au sud du bourg, pas le sommet (29/12/2026)",
        "confidence": "non-place"
       },
       {
