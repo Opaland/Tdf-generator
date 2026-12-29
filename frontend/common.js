@@ -584,20 +584,20 @@ const EF = {
     return d != null && !EF.sansParcours(st) && Math.abs(d) > EF.ECART_FORT_PCT;
   },
   /** Avertissement de la fiche d'étape, ou '' (contenu sans donnée libre). */
-  ecartFortHtml(st) {
+  ecartFortHtml(st, annonce) {
     if (!EF.ecartFort(st)) return '';
     const d = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
     return `<div class="note" id="st-ecart-fort" role="note"><b>Tracé peu fiable.</b> La reconstitution s'écarte de ${EF.formatDelta(d)} ` +
-      `de la distance officielle (plus de ${EF.ECART_FORT_PCT} %) : le profil, les côtes et le dénivelé de cette page ` +
-      'ne peuvent pas être tenus pour ceux de l\'étape courue.</div>';
+      `de la distance ${annonce ? 'annoncée' : 'officielle'} (plus de ${EF.ECART_FORT_PCT} %) : le profil, les côtes et le dénivelé de cette page ` +
+      `ne peuvent pas être tenus pour ceux de l'étape ${annonce ? 'à venir' : 'courue'}.</div>`;
   },
   /** Hors tolérance (5 %) sans être « peu fiable » : le relief est celui du
    * tracé reconstitué, pas forcément celui de la course (issue #182). */
-  reliefTraceHtml(st) {
+  reliefTraceHtml(st, annonce) {
     const d = st ? EF.distanceDelta(st.official_distance_km, st.generated_distance_km) : null;
     if (d == null || EF.sansParcours(st) || EF.ecartFort(st) || Math.abs(d) <= 5) return '';
     return `<div class="note" id="st-relief-trace" role="note">Côtes et dénivelé : ceux du tracé reconstitué, qui s'écarte de ${EF.formatDelta(d)} ` +
-      'de la distance officielle — pas forcément ceux de l\'étape courue.</div>';
+      `de la distance ${annonce ? 'annoncée' : 'officielle'} — pas forcément ceux de l'étape ${annonce ? 'à venir' : 'courue'}.</div>`;
   },
   // Nombre signé tel qu'il est lu : « +4,2 », « −6,5 », « 0 » — le vrai signe
   // moins, pas le trait d'union (#1096).

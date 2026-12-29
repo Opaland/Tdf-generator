@@ -42,7 +42,7 @@ test('#1021 : la liste des éditions compte les étapes très écartées', () =>
 });
 
 test('#1021 : fiche, archives, carte d’édition et mini-sites le signalent', () => {
-  assert.match(lire('frontend/stage.js'), /EF\.ecartFortHtml\(st\)/);
+  assert.match(lire('frontend/stage.js'), /EF\.ecartFortHtml\(st[,)]/);
   assert.match(lire('frontend/archives.js'), /EF\.ecartFort\(s\)/);
   assert.match(lire('frontend/archives.js'), /far_stage_count/);
   assert.match(lire('frontend/tourmap.js'), /EF\.ecartFort\(s\)/);
