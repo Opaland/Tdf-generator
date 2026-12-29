@@ -252,8 +252,8 @@ function extremites(full) {
   if (ech.length > 1) return { start: ech[0], end: ech[ech.length - 1] };
   let g = full && full.track && full.track.geojson;
   try { if (typeof g === 'string') g = JSON.parse(g); } catch { g = null; }
-  const c = g && g.geometry && Array.isArray(g.geometry.coordinates) ? g.geometry.coordinates : null;
-  if (c && c.length > 1) return { start: { lat: c[0][1], lon: c[0][0] }, end: { lat: c[c.length - 1][1], lon: c[c.length - 1][0] } };
+  const c = EF.lignesDuTrace(g).flat();
+  if (c.length > 1) return { start: { lat: c[0][0], lon: c[0][1] }, end: { lat: c[c.length - 1][0], lon: c[c.length - 1][1] } };
   const w = (full && Array.isArray(full.waypoints) ? full.waypoints : []).filter(ok);
   return w.length > 1 ? { start: w[0], end: w[w.length - 1] } : null;
 }

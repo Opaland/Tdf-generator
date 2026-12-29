@@ -540,6 +540,14 @@ const EF = {
     if (!officialKm || !generatedKm) return null;
     return ((generatedKm - officialKm) / officialKm) * 100;
   },
+  /** Lignes [lat, lon] d'un tracé GeoJSON : une seule (LineString), ou une
+   * par portion visible d'une trace masquée publiée (MultiLineString). */
+  lignesDuTrace(geojson) {
+    const g = geojson && geojson.geometry;
+    if (!g || !Array.isArray(g.coordinates)) return [];
+    return (g.type === 'MultiLineString' ? g.coordinates : [g.coordinates]).map((l) => l.map(([lon, lat]) => [lat, lon]));
+  },
+
   /**
    * Étape sans parcours reconstitué : le tracé fait moins de 5 % de la
    * distance officielle. Presque toujours un circuit dont seul le lieu de

@@ -209,16 +209,22 @@ function trackSegments(full) {
   return segments.filter((sg) => sg.length);
 }
 
-/** Fiche publiée d'une trace masquée : sa carte reçoit une ligne ([lon, lat])
- * par portion continue et les trous (mètres le long du tracé), pour ne pas
- * relier les deux côtés d'une zone (frontend/stage.js, carteTrace). */
+/** Fiche publiée d'une trace masquée : son GeoJSON a une ligne par portion
+ * continue (téléchargé tel quel, il ne franchit pas la zone, #1160) et les
+ * trous (mètres le long du tracé) disent à la carte quoi ne pas relier
+ * (frontend/stage.js, carteTrace). Une portion d'un seul point n'est pas une
+ * ligne (RFC 7946). */
 function couperCarte(full) {
-  if (!full || !full.privacyMasked || !full.track) return full;
+  if (!full || !full.privacyMasked || !full.track || !full.track.geojson?.geometry) return full;
+  const lignes = trackSegments(full).filter((sg) => sg.length > 1).map((sg) => sg.map((p) => [p.lon, p.lat]));
   return {
     ...full,
     track: {
       ...full.track,
-      lignes: trackSegments(full).map((sg) => sg.map((p) => [p.lon, p.lat])),
+      geojson: {
+        ...full.track.geojson,
+        geometry: lignes.length > 1 ? { type: 'MultiLineString', coordinates: lignes } : { type: 'LineString', coordinates: lignes[0] || [] },
+      },
       trous: trousEchantillons(full.samples || [], true).trous,
     },
   };

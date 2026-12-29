@@ -277,14 +277,14 @@ function main() {
   for (const s of stages) {
     const k = itineraireDe(db, s.id);
     // Itinéraire curé de l'étape (issue #697) : la fiche y renvoie.
-    const fiche = couperCarte(fullWithoutHr(exportOf(s.id)));
+    const fiche = fullWithoutHr(exportOf(s.id));
     if (k && fiche) fiche.itineraire = { year: k.year, key: k.key };
     const cle = cleEtape(db, s.id);
     if (cle != null && fiche) fiche.cle_etape = cle;
     const narrative = k ? currentNarrative(k.year, k.key) : null;
     // La fiche annonce son récit : sans lui, la page ne le demande pas (#1052).
     if (narrative && fiche) fiche.recit = true;
-    writeJson(`data/stage-${s.id}.json`, compacterFiche(fiche));
+    writeJson(`data/stage-${s.id}.json`, compacterFiche(couperCarte(fiche)));
     // GPX téléchargeable (issue #684) : même export masqué (zones de
     // confidentialité), tracé simplifié à 10 m, écart écrit dans le fichier.
     // Aucun pour une étape sans parcours reconstitué (issue #982).

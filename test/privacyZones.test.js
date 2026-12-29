@@ -160,7 +160,11 @@ test('trace masquée, zone au milieu : la carte de la fiche publiée ne relie pa
   const fiche = EF.deplierFiche(JSON.parse(fs.readFileSync(path.join(dist, 'data', `stage-${traceId}.json`), 'utf8')));
   global.EF = Object.assign(Object.create(EF), { qs: () => null });
   const { carteTrace } = require('../frontend/stage.js');
-  const coords = fiche.track.geojson.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+  // Le GeoJSON téléchargé lui-même est coupé (#1160).
+  const { type, coordinates } = fiche.track.geojson.geometry;
+  assert.strictEqual(type, 'MultiLineString');
+  for (const l of coordinates) assert.ok(l.every(([, lat]) => lat < 45.05) || l.every(([, lat]) => lat > 45.05), 'une ligne du GeoJSON traverse la zone');
+  const coords = EF.lignesDuTrace(fiche.track.geojson).flat();
   const { lignes, relie } = carteTrace(fiche.track, coords);
   assert.strictEqual(lignes.length, 2, 'liseré coupé en deux');
   for (const l of lignes) assert.ok(l.every(([lat]) => lat < 45.05) || l.every(([lat]) => lat > 45.05), 'un trait traverse la zone');
