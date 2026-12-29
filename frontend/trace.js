@@ -108,7 +108,8 @@ const EFTrace = {
 
   /** Premier tronçon depuis le km 0 : le calcul ne le juge pas (le départ
    * réel est souvent hors de la ville, et le km 0 n'est pas la ville), mais
-   * à 15 km et 40 % d'écart ce n'est plus un départ fictif (#1016). */
+   * à +40 % ou −30 %, avec 15 km d'écart au moins, ce n'est plus un départ
+   * fictif (#1016). */
   departDouteux(t, k, points) {
     if (k !== 1 || !points) return false;
     const a = points[t.lieux[0]];
@@ -183,6 +184,9 @@ const EFTrace = {
     return b;
   },
 
+  /** Lieux enjambés nommés au plus dans la légende. */
+  NOMMES_MAX: 6,
+
   /** Km du profil, « ≈ » devant quand il n'est pas imprimé sous le nom. */
   kmProfil(p) {
     return `${p.km_printed === false ? '≈ ' : ''}${EF.dec(p.km)}`;
@@ -207,9 +211,11 @@ const EFTrace = {
     const { resume, limites } = EFTrace.legendeParties(t, s);
     const pts = (s && s.points) || [];
     const plages = EFTrace.plagesIncertaines(t, pts);
-    const absents = pts.filter((p) => p.placed === false).map((p) => p.label);
+    // Ceux que `limites` nomme déjà ne sont pas répétés (#1166).
+    const nommes = new Set(EFTrace.bilan(t, pts).enjambes.slice(0, EFTrace.NOMMES_MAX));
+    const absents = pts.filter((p) => p.placed === false && !nommes.has(p)).map((p) => p.label);
     return `${resume} ${limites}${plages ? ` Tronçons incertains, en km du tracé : ${plages}.` : ''}` +
-      `${absents.length ? ` Lieux du profil non placés : ${absents.join(', ')}.` : ''}`;
+      `${absents.length ? ` ${nommes.size ? 'Autres lieux' : 'Lieux'} du profil non placés : ${absents.join(', ')}.` : ''}`;
   },
 
   /** Légende de la carte d'une étape, en deux parties : `resume`, toujours
@@ -228,9 +234,10 @@ const EFTrace = {
       ? ` En pointillé : ${n(b.incertains, 'tronçon incertain', 'tronçons incertains')} sur ${b.troncons} (${EF.dec(Math.round(b.km_incertains))} km ; ${details.join(', ')}).`
       : '';
     // Les lieux enjambés sont nommés : rien ne dit que la route y passe.
-    const noms = b.enjambes.slice(0, 6).map((p) => p.label).join(', ');
+    const max = EFTrace.NOMMES_MAX;
+    const noms = b.enjambes.slice(0, max).map((p) => p.label).join(', ');
     const saute = b.enjambes.length
-      ? ` ${n(b.enjambes.length, 'lieu du profil n\'a', 'lieux du profil n\'ont')} pas pu être placé${b.enjambes.length > 1 ? 's' : ''}, et rien ne dit que le tracé y passe : ${noms}${b.enjambes.length > 6 ? `, et ${b.enjambes.length - 6} autre${b.enjambes.length > 7 ? 's' : ''}` : ''}.`
+      ? ` ${n(b.enjambes.length, 'lieu du profil n\'a', 'lieux du profil n\'ont')} pas pu être placé${b.enjambes.length > 1 ? 's' : ''}, et rien ne dit que le tracé y passe : ${noms}${b.enjambes.length > max ? `, et ${b.enjambes.length - max} autre${b.enjambes.length > max + 1 ? 's' : ''}` : ''}.`
       : '';
     const circuit = t.circuit && s && s.circuit_km != null ? ` Le circuit final (à partir du km ${EF.dec(s.circuit_km)}) n'est pas tracé.` : '';
     // Bouts manquants : un départ ou une arrivée non placés ne sont pas

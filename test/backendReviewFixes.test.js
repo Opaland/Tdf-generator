@@ -32,7 +32,7 @@ test('recherche près d\'un lieu : un renommage d\'étape n\'est plus masqué pa
   const db = require('../backend/db').getDb();
   const line = JSON.stringify({ type: 'Feature', geometry: { type: 'LineString', coordinates: [[6.1778, 49.10], [6.1778, 49.14]] } });
   const ed = db.prepare('INSERT INTO editions (year, name, is_custom) VALUES (1950, ?, 0)').run('Ed 1950').lastInsertRowid;
-  const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 5, 'Ancien nom', '1950-07-18', 'done')").run(ed).lastInsertRowid;
+  const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state, source) VALUES (?, 5, 'Ancien nom', '1950-07-18', 'done', '{\"villes\":\"wikipedia\"}')").run(ed).lastInsertRowid;
   db.prepare("INSERT INTO tracks (stage_id, geojson, distance_m, router) VALUES (?, ?, 1000, 'brouter')").run(id, line);
   const search = async () => (await (await fetch(`${base}/api/search/near?q=Metz&radiusKm=5`)).json()).results.find((r) => r.stageId === id);
   const before1 = await search();

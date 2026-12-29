@@ -41,7 +41,7 @@ before(() => {
       const { stageDate } = require(${JSON.stringify(path.join(ROOT, 'pipeline/recits'))});
       const id2 = await importTrackAsStage(pts, { name: 'Bruxelles → Saint-Amand-les-Eaux' });
       const ed78 = db.prepare("INSERT INTO editions (name, year, category, source, is_custom) VALUES ('Tour 1978', 1978, 'hommes', ?, 0)").run(JSON.stringify({ wikipedia: 'test' })).lastInsertRowid;
-      db.prepare('UPDATE stages SET edition_id = ?, stage_order = 2, date = ? WHERE id = ?').run(ed78, stageDate(1978, '2'), id2);
+      db.prepare("UPDATE stages SET edition_id = ?, stage_order = 2, date = ?, source = '{}' WHERE id = ?").run(ed78, stageDate(1978, '2'), id2);
       // Un point de passage curé : l'étape compte comme « sourcée » (issue #915).
       db.prepare("INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon, source) VALUES (?, 0, 'Bruxelles', 'start', 45.3, 5.7, 'parcours curé')").run(id2);
     })().catch((e) => { console.error(e); process.exit(1); });`;
@@ -412,4 +412,12 @@ test('le premier écran du site tient dans son budget de taille', () => {
   const total = poids.reduce((s, [, n]) => s + n, 0);
   assert.ok(total <= BUDGET_PREMIER_ECRAN,
     `premier écran : ${total} octets pour un budget de ${BUDGET_PREMIER_ECRAN} (${poids.map(([f, n]) => `${f} ${n}`).join(', ')})`);
+});
+
+test('schéma des données : le seuil du départ « incertain » est celui du code (#1160)', () => {
+  const T = require('../frontend/trace.js');
+  const texte = require('../pipeline/siteDocs').schemaMd({ years: [1903] });
+  assert.match(texte, /au moins 40 % de plus ou 30 % de moins que le km imprimé, avec au moins 15 km d.écart/);
+  const douteux = (route, km) => T.departDouteux({ lieux: [0, 1], lieux_km: [0, route] }, 1, [{ km: 0 }, { km }]);
+  assert.deepStrictEqual([douteux(140, 100), douteux(139, 100), douteux(70, 100), douteux(71, 100), douteux(14, 10)], [true, false, true, false, false]);
 });

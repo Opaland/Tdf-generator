@@ -132,6 +132,20 @@ const JOURNAL = [
   [/dans cette PR\b/g, 'dans cette curation'],
   [/\(PR séparée\)/g, '(correctif séparé)'],
   [/\(test via script, pas par PR — voir historique de session\)/g, '(test par script)'],
+  // Fichier cité entre accents graves : ni son nom, ni les accents (#1160).
+  [/de tout `historic_routes(?:\.json)?`/g, 'de tous les parcours reconstitués'],
+  [/de `historic_routes(?:\.json)?`/g, 'du parcours reconstitué'],
+  [/`historic_routes(?:\.json)?`/g, 'le parcours reconstitué'],
+  // « Session » et « branche » : mots de l'atelier, pas du lecteur.
+  [/ sur cette branche(?: rebasée)?/g, ''],
+  [/une curation antérieure de cette session/g, 'une version antérieure de cette curation'],
+  [/\(même session\)/g, '(même curation)'],
+  [/de la session\b/g, 'de la curation'],
+  [/pour une session future/g, 'pour plus tard'],
+  [/(de|avant|après|depuis|pendant|par) cette (même )?session/gi, '$1 cette $2curation'],
+  [/(^|[.!?] )Cette session : /g, '$1Dans cette curation : '],
+  [/Cette session/g, 'Cette curation'],
+  [/cette (même )?session/g, 'lors de cette $1curation'],
   // CLAUDE.md, epics, stories, tâches.
   [/ ?\((?:règle )?CLAUDE\.md(?:,? (?:règle \d+|#\d+))?\)/g, ''],
   [/voir CLAUDE\.md, /g, ''],

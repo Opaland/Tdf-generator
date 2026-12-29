@@ -40,7 +40,7 @@ test('La recherche compte les arrivées à l’Alpe d’Huez (#1047)', () => {
   const g = R.chercher(R.entrees(require('../pipeline/recherche').rechercheIndex()), 'alpe d’huez').find((x) => x.groupe === 'cols');
   // Les 4 passages relevés comme col y finissent aussi l'étape (#1094).
   assert.strictEqual(g.items[0].detail, `col, ${total} arrivées d'étape`);
-  assert.strictEqual(R.entrees({ cols: [['x', 'X', 'col', 5, [], '', 2]] })[0].detail, "col, 5 passages dont 2 arrivées d'étape");
+  assert.strictEqual(R.entrees({ cols: [['x', 'X', 'col', 5, [], '', 2]] })[0].detail, "col, 3 passages et 2 arrivées d'étape");
   assert.strictEqual(g.items[0].poids, total);
   // Sans arrivée, rien de plus.
   assert.strictEqual(R.entrees({ cols: [['x', 'X', 'col', 2, [], '', 0]] })[0].detail, 'col, 2 passages');

@@ -289,7 +289,7 @@ async function runLoadEditions() {
       : `<span class="badge partial-badge">reconstruction partielle (${e.curated_stage_count || 0}/${e.stage_count} étapes sourcées)</span>`;
     const loin = Number(e.far_stage_count) || 0;
     const loinBadge = loin
-      ? ` <span class="badge partial-badge">${loin} étape${loin > 1 ? 's' : ''} à plus de ${EF.ECART_FORT_PCT} % de la distance officielle</span>`
+      ? ` <span class="badge partial-badge">${loin} étape${loin > 1 ? 's' : ''} à plus de ${EF.ECART_FORT_PCT} % de la distance ${e.source && e.source.annonce ? 'annoncée' : 'officielle'}</span>`
       : '';
     const resume = `
       <summary style="cursor:pointer;font-weight:700;padding:8px 0">${EF.esc(e.name)} — ${e.stage_count} étape${e.stage_count > 1 ? 's' : ''}

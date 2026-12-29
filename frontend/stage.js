@@ -630,7 +630,11 @@ function renderFiche() {
 
   // Bandeau reconstruction historique.
   const delta = EF.distanceDelta(st.official_distance_km, st.generated_distance_km);
+  // Parcours annoncé (#1166) : course à venir, et la référence est la
+  // distance annoncée, pas une distance courue.
+  const annonce = EF.mentionAnnonce(FULL);
   let reconstruction = extremitesHtml(FULL.extremites);
+  if (annonce) reconstruction += `<div class="note" id="st-annonce" role="note">${EF.esc(annonce)}</div>`;
   if (toutMasque) {
     reconstruction += '<div class="note" id="st-masque" role="note"><b>Tracé non publié.</b> Cette trace passe par des zones de confidentialité : ' +
       'la carte, le profil, les côtes et le km par km ne sont pas montrés ici.</div>';
@@ -642,12 +646,12 @@ function renderFiche() {
   } else if (delta != null) {
     reconstruction +=
       `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? ', par les villages du profil officiel' : ''} — ` +
-      `distance officielle ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
+      `distance ${annonce ? 'annoncée' : 'officielle'} ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;
   }
-  reconstruction += EF.ecartFortHtml(st);
-  reconstruction += EF.reliefTraceHtml(st);
+  reconstruction += EF.ecartFortHtml(st, !!annonce);
+  reconstruction += EF.reliefTraceHtml(st, !!annonce);
   reconstruction += correctionsHtml(st.source);
   reconstruction += vainqueurHtml(st.source, FULL.edition, st.stage_type, FULL.victoire_retiree);
   if (reconstruction) document.getElementById('st-reconstruction').innerHTML = reconstruction;
@@ -852,6 +856,7 @@ function renderFiche() {
     descList.appendChild(li);
   }
 
+  document.getElementById('km-masques').style.display = FULL.privacyMasked ? '' : 'none';
   renderKmTable();
 
   // Carte.

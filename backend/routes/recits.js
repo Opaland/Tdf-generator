@@ -15,21 +15,29 @@ const { texteCourant, communesAvecTexte, comparaison } = require('../../pipeline
  * chiffres, tirets. */
 const COL_ID_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
 
-/** Année et libellé (« 14 », « 12a ») d'une étape historique importée
- * d'une édition masculine, ou null. Une édition créée à la main (sans
- * `source`, même numérotée comme une année du Tour) n'en a pas ; et la date
- * de l'étape doit être celle des faits, pour qu'une étape réordonnée
- * (stage_order modifié) ne reçoive pas le récit d'une autre (relecture
- * adverse). */
+/** Libellé (« 14 », « 12a ») d'une étape parmi les étapes de son édition.
+ * Les étapes personnelles (créées à la main, traces) n'en ont pas et ne
+ * comptent pas dans les demi-étapes : une étape créée avec le numéro d'une
+ * vraie étape lui ferait perdre son libellé (#1166). */
+function libelle(db, st) {
+  if (st.stage_order == null || EF.etapePersonnelle(st.source)) return null;
+  const list = db.prepare('SELECT id, stage_order, source FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(st.edition_id)
+    .filter((r) => !EF.etapePersonnelle(r.source));
+  return stageLabels(list.map((r) => r.stage_order))[list.findIndex((r) => r.id === st.id)];
+}
+
+/** Année et libellé d'une étape historique importée d'une édition masculine,
+ * ou null. Une édition créée à la main (sans `source`, même numérotée comme
+ * une année du Tour) n'en a pas ; et la date de l'étape doit être celle des
+ * faits, pour qu'une étape réordonnée (stage_order modifié) ne reçoive pas le
+ * récit d'une autre (relecture adverse). */
 function stageKey(db, id) {
-  const st = db.prepare('SELECT id, edition_id, date FROM stages WHERE id = ?').get(id);
+  const st = db.prepare('SELECT id, edition_id, date, stage_order, source FROM stages WHERE id = ?').get(id);
   if (!st || st.edition_id == null) return null;
   const ed = db.prepare('SELECT year, is_custom, category, source FROM editions WHERE id = ?').get(st.edition_id);
   if (!ed || ed.is_custom || ed.year == null || !ed.source || (ed.category && ed.category !== 'hommes')) return null;
-  const list = db.prepare('SELECT id, stage_order FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(st.edition_id);
-  const labels = stageLabels(list.map((r) => r.stage_order));
-  const key = labels[list.findIndex((r) => r.id === st.id)];
-  const expected = stageDate(ed.year, key);
+  const key = libelle(db, st);
+  const expected = key && stageDate(ed.year, key);
   if (!expected || st.date !== expected) return null;
   return { year: ed.year, key };
 }
@@ -37,16 +45,13 @@ function stageKey(db, id) {
 /** Clé publique (« 12a ») d'une étape d'une édition du Tour, femmes
  * comprises, ou null (tour personnel, étape personnelle ou sans numéro).
  * Sert au nom des fichiers : sans le contrôle de date de stageKey, qui
- * protège les récits. Les étapes personnelles ne comptent pas dans les
- * demi-étapes. */
+ * protège les récits. */
 function cleEtape(db, id) {
   const st = db.prepare('SELECT id, edition_id, stage_order, source FROM stages WHERE id = ?').get(id);
-  if (!st || st.edition_id == null || st.stage_order == null || EF.etapePersonnelle(st.source)) return null;
+  if (!st || st.edition_id == null) return null;
   const ed = db.prepare('SELECT year, is_custom FROM editions WHERE id = ?').get(st.edition_id);
   if (!ed || ed.is_custom || ed.year == null) return null;
-  const list = db.prepare('SELECT id, stage_order, source FROM stages WHERE edition_id = ? ORDER BY stage_order, id').all(st.edition_id)
-    .filter((r) => !EF.etapePersonnelle(r.source));
-  return stageLabels(list.map((r) => r.stage_order))[list.findIndex((r) => r.id === st.id)];
+  return libelle(db, st);
 }
 
 /** Itinéraire transcrit d'une étape de la base, ou null : stageKey, et la

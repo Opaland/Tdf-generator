@@ -239,7 +239,9 @@ function runChecks({ stage, distanceM, waypointsOnTrack, approxSegments, climbs,
       id: 'circuit',
       label: 'Circuit final non tracé',
       status: 'warn',
-      detail: `le tracé s'arrête à l'entrée du circuit final (km ${frDec(circuitNonTrace.depuisKm)} du profil) : il manque ${frDec(circuitNonTrace.km)} km de tours`,
+      detail: circuitNonTrace.arret
+        ? `le tracé s'arrête à ${circuitNonTrace.arret.lieu} (km ${frDec(circuitNonTrace.arret.km)} du profil), avant l'entrée du circuit final (km ${frDec(circuitNonTrace.depuisKm)}) : il manque ${frDec(circuitNonTrace.km)} km, tours compris`
+        : `le tracé s'arrête à l'entrée du circuit final (km ${frDec(circuitNonTrace.depuisKm)} du profil) : il manque ${frDec(circuitNonTrace.km)} km de tours`,
     });
   }
 

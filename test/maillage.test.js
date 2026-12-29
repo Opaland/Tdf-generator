@@ -85,7 +85,7 @@ test('index des reconstitutions : seulement les étapes que stageKey reconnaît'
     const db = getDb();
     const towns = require('./pipeline/data/stage_towns.json').editions['1978'].stages;
     const ed = (source, custom, cat) => db.prepare('INSERT INTO editions (name, year, is_custom, category, source) VALUES (?, ?, ?, ?, ?)').run('E', 1978, custom, cat, source).lastInsertRowid;
-    const st = (e, ordre, date, state = 'done') => db.prepare("INSERT INTO stages (edition_id, name, date, stage_order, status, state) VALUES (?, 'S', ?, ?, 'ok', ?)").run(e, date, ordre, state).lastInsertRowid;
+    const st = (e, ordre, date, state = 'done') => db.prepare("INSERT INTO stages (edition_id, name, date, stage_order, status, state, source) VALUES (?, 'S', ?, ?, 'ok', ?, '{}')").run(e, date, ordre, state).lastInsertRowid;
     const bonne = ed('wikipedia', 0, 'hommes');
     // Toutes les étapes de 1978, la 5e à une date qui n'est pas la sienne.
     // La 7e en brouillon, la 8e en échec : pas de fiche à lier.

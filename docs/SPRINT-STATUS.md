@@ -7543,6 +7543,10 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   l'étape WebKit prend 39 s en CI (#1135).
 - [ ] 54.4 Curation : #1142 à #1148 livrées (2.5.0). #1149 : premier lot fait
   (1955/4, 1954/23, 1953/15, 1951/9, 1961/3), les autres lots restent.
+- [x] 54.6 (L) Deuxième vague (2.5.1) : restes de code (#1160, #1166, #1084),
+  #1081, #1082 et #1068 livrées ; #1149 passée en revue (1951-1969 en entier,
+  liste prioritaire 1981-2006 et 2002/1-2) ; reprises partielles de 1975 à
+  1980 (#561, #569, #573, #577, #581, #584), qui restent ouvertes.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 

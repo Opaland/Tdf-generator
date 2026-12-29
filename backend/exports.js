@@ -600,6 +600,10 @@ const degre = (v) => arrondi(num(v));
 function stagePayload(full, { maxSamples = 600, maxTrack = 900 } = {}) {
   const { stage, waypoints, track, samples, climbs, kmAnalysis } = full;
   return {
+    // Parcours annoncé (#1120, #1166) : dit par la fiche et le mini-site.
+    annonce: EF.mentionAnnonce(full),
+    // Trace masquée : le profil ne relie pas les bords d'une zone (#1166).
+    ...(full.privacyMasked ? { trous: trousEchantillons(samples, true).trous } : {}),
     stage: {
       id: num(stage.id),
       name: stage.name,
@@ -957,7 +961,8 @@ document.addEventListener('DOMContentLoaded', () => {
     card.innerHTML = '<h2>' + escHtml(st.stage.name) + '</h2>' +
       '<div class="meta">' + [escHtml(frDay(st.stage.date)), escHtml(st.stage.stage_type),
         ...(sansParcours(st.stage) ? [frDec(st.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(st.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(st.stage.total_ascent_m || '?') + ' m']),
-        delta != null && !sansParcours(st.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + frDelta(delta) + ')' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
+        st.annonce ? escHtml(st.annonce) : null,
+        delta != null && !sansParcours(st.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance ' + (st.annonce ? 'annoncée' : 'officielle') + ' : ' + frDec(st.stage.official_distance_km) + ' km / reconstitution : ' + frDec(st.stage.generated_distance_km) + ' km (écart ' + frDelta(delta) + ')' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
       ].filter(Boolean).join(' · ') + '</div>' +
       (sansParcours(st.stage) ? '' : st.profile.length ? EFProfile.renderProfileSVG(st, { width: 1000, height: 260 }) : '<em>non générée</em>');
     cont.appendChild(card);
@@ -1057,7 +1062,8 @@ document.addEventListener('DOMContentLoaded', () => {
   card.className = 'stagecard';
   card.innerHTML = '<div class="meta">' + [escHtml(frDay(STAGE.stage.date)), escHtml(STAGE.stage.stage_type),
       ...(sansParcours(STAGE.stage) ? [frDec(STAGE.stage.official_distance_km) + ' km', 'parcours non reconstitué'] : [(frDec(STAGE.stage.generated_distance_km) || '?') + ' km', 'D+ ' + escHtml(STAGE.stage.total_ascent_m || '?') + ' m']),
-      delta != null && !sansParcours(STAGE.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance officielle : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + frDelta(delta) + ')' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
+      STAGE.annonce ? escHtml(STAGE.annonce) : null,
+      delta != null && !sansParcours(STAGE.stage) ? 'tracé reconstitué sur le réseau routier actuel — distance ' + (STAGE.annonce ? 'annoncée' : 'officielle') + ' : ' + frDec(STAGE.stage.official_distance_km) + ' km / reconstitution : ' + frDec(STAGE.stage.generated_distance_km) + ' km (écart ' + frDelta(delta) + ')' + (Math.abs(delta) > ${ECART_FORT_PCT} ? ' — tracé peu fiable' : '') : null
     ].filter(Boolean).join(' · ') + '</div>' +
     (sansParcours(STAGE.stage) ? '' : STAGE.profile.length ? EFProfile.renderProfileSVG(STAGE, { width: 1000, height: 260 }) : '<em>non générée</em>') +
     STAGE.climbs.map(c => '<div class="climb"><b>' + escHtml(c.name) + '</b> — cat. ' + escHtml(c.category) +

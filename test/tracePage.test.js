@@ -318,3 +318,12 @@ test('editionPage : `traces` vrai seulement pour une édition qui a un tracé à
 test('EFTrace : pas de fonction que seuls les tests appellent (legendeTexte)', () => {
   assert.strictEqual(EFTrace.legendeTexte, undefined);
 });
+
+test('GPX : un lieu non placé n’est nommé qu’une fois dans la description (#1166)', () => {
+  const EFTrace = require('../frontend/trace.js');
+  const points = [{ label: 'Aa', km: 0 }, { label: 'Bb', km: 5, placed: false }, { label: 'Cc', km: 10 }, { label: 'Zz', km: 20, placed: false }];
+  const t = { etats: '1', rangs: [0, 1], lieux: [0, 2], lieux_km: [0, 10], km: 10 };
+  const texte = EFTrace.reserves(t, { points });
+  for (const nom of ['Bb', 'Zz']) assert.strictEqual(texte.split(nom).length - 1, 1, `${nom} : ${texte}`);
+  assert.match(texte, /Autres lieux du profil non placés : Zz\./);
+});

@@ -55,7 +55,7 @@ test('loadStageFull : expose les réserves de confiance de l\'édition/étape (b
   const db = getDb();
   const ed = db.prepare("INSERT INTO editions (year, name) VALUES (2023, 'Tour de France 2023')").run();
   const st = db.prepare(
-    `INSERT INTO stages (edition_id, stage_order, name, state) VALUES (?, 9, 'Étape 9', 'draft')`
+    `INSERT INTO stages (edition_id, stage_order, name, state, source) VALUES (?, 9, 'Étape 9', 'draft', '{"villes":"wikipedia"}')`
   ).run(ed.lastInsertRowid);
   const full = loadStageFull(st.lastInsertRowid);
   const expected = stageConfidence(2023, 9);

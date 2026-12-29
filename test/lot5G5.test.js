@@ -42,7 +42,7 @@ test('#1021 : la liste des éditions compte les étapes très écartées', () =>
 });
 
 test('#1021 : fiche, archives, carte d’édition et mini-sites le signalent', () => {
-  assert.match(lire('frontend/stage.js'), /EF\.ecartFortHtml\(st\)/);
+  assert.match(lire('frontend/stage.js'), /EF\.ecartFortHtml\(st[,)]/);
   assert.match(lire('frontend/archives.js'), /EF\.ecartFort\(s\)/);
   assert.match(lire('frontend/archives.js'), /far_stage_count/);
   assert.match(lire('frontend/tourmap.js'), /EF\.ecartFort\(s\)/);
@@ -83,6 +83,11 @@ test('#700 : un profil publié avant le contrôle des tunnels est corrigé au bu
   db.prepare('UPDATE tracks SET approx_segments = ? WHERE stage_id = ?').run(JSON.stringify([{ fromM: 0, toM: 3500 }]), transcrite);
   assert.strictEqual(corrigerTunnels(db), 1);
   assert.ok(haut(transcrite).m <= 1250, JSON.stringify(haut(transcrite)));
+  // Un sentier sous le « tunnel » : écarté à la génération, donc ici aussi.
+  const sentier = creer('brouter');
+  db.prepare('UPDATE tracks SET surfaces = ? WHERE stage_id = ?').run(JSON.stringify({ stretches: [{ fromM: 0, toM: 3500, cls: 'non_revetu_presume', surfaces: [] }] }), sentier);
+  assert.strictEqual(corrigerTunnels(db), 0);
+  assert.strictEqual(haut(sentier).m, 3756);
 });
 
 test('#728 : 1994/11 arrive à la station de Hautacam, pas dans la vallée', () => {
@@ -123,7 +128,7 @@ test('#728 : une étape en cache qui suit un ancien tracé est retracée', () =>
   const creer = (fin) => {
     // Une édition chacune : deux étapes 11 d'une même édition seraient 11a et 11b.
     const ed = db.prepare("INSERT INTO editions (year, name, source) VALUES (1994, 'Tour 1994', '{}')").run().lastInsertRowid;
-    const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, 11, 'É', ?, 'done')")
+    const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state, source) VALUES (?, 11, 'É', ?, 'done', '{}')")
       .run(ed, stageDate(1994, '11')).lastInsertRowid;
     const w = db.prepare('INSERT INTO waypoints (stage_id, idx, label, kind, lat, lon) VALUES (?, ?, ?, ?, ?, ?)');
     w.run(id, 0, 'Cahors', 'start', st.towns[0].lat, st.towns[0].lon);

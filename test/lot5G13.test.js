@@ -21,7 +21,7 @@ test('#182 : hors tolérance sans être « peu fiable », côtes et dénivelé s
   assert.strictEqual(EF.reliefTraceHtml(etape(300)), '', 'déjà dit par « Tracé peu fiable »');
   assert.strictEqual(EF.reliefTraceHtml({ generated_distance_km: 254.6 }), '', 'sans distance officielle');
   assert.strictEqual(EF.reliefTraceHtml(null), '');
-  assert.match(lire('stage.js'), /EF\.reliefTraceHtml\(st\)/);
+  assert.match(lire('stage.js'), /EF\.reliefTraceHtml\(st[,)]/);
 });
 
 test('#1018 : le prologue n\'est jamais « étape 0 » sur la page d\'une édition', () => {

@@ -56,9 +56,9 @@ function memeLieu(a, b) {
 /**
  * { depart, arrivee } : { lieu, lat, lon } ou null. Position fiable, et
  * seulement si le point de l'étape (`depart`, `arrivee` : ses libellés)
- * porte le nom de la ville : la curation part parfois d'ailleurs (Montgeron
- * et non Paris en 1903, col de Portet et non Saint-Lary-Soulan en 2021), et
- * l'éditeur peut changer un point.
+ * porte le nom de la ville : la curation part parfois d'ailleurs (col de
+ * Portet et non Saint-Lary-Soulan en 2021), et l'éditeur peut changer un
+ * point.
  */
 function positionsVerifiees(etape, toutes) {
   const s = etapeRelevee(etape, toutes);

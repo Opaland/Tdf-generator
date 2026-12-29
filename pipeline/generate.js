@@ -4,6 +4,7 @@
 // 1. géocodage des waypoints  2. routage  3. altimétrie  4. détection des côtes
 // 5. analyse km par km  6. audits qualité — le tout persisté en SQLite.
 
+const EF = require('../frontend/common.js');
 const { getDb } = require('../backend/db');
 const { geocode, geocodeCol, reverseGeocode, isColQuery } = require('./geocode');
 const { routeStage, COL_TOLERANCE_M } = require('./routing');
@@ -463,10 +464,12 @@ function loadStageFull(stageId) {
   // celui utilisé à l'import (pipeline/importer.js) pour calculer ces mêmes
   // valeurs, donc cohérent avec la clé choisie par reconstructionWaypoints().
   let confidence = [];
-  if (edition && edition.year) {
+  if (edition && edition.year && !EF.etapePersonnelle(stage.source)) {
+    // Une étape personnelle au même numéro ne scinde pas la vraie (#1166).
     const siblingStages = db
-      .prepare('SELECT id FROM stages WHERE edition_id = ? AND stage_order = ? ORDER BY id')
-      .all(stage.edition_id, stage.stage_order);
+      .prepare('SELECT id, source FROM stages WHERE edition_id = ? AND stage_order = ? ORDER BY id')
+      .all(stage.edition_id, stage.stage_order)
+      .filter((s) => !EF.etapePersonnelle(s.source));
     const occurrenceIndex = Math.max(0, siblingStages.findIndex((s) => s.id === stage.id));
     const occurrenceCount = siblingStages.length || 1;
     // Journal de curation : sans renvoi interne à l'affichage (#1116).

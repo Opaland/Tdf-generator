@@ -29,8 +29,8 @@ function setOffline(v) {
 // rateLimiter.js sérialise les appels par hôte (jamais deux requêtes
 // simultanées), donc un seul appel pendant gèle la file entière vers cet
 // hôte. Même principe que EF.api() (frontend/common.js) et les sondes de
-// GET /api/diagnostic (backend/server.js, 8 s), qui avaient déjà ce
-// garde-fou côté client/diagnostic mais pas ici, côté pipeline — la couche
+// GET /api/diagnostic (pipeline/diagnostic.js, 8 s puis 15 s), qui avaient
+// déjà ce garde-fou côté client/diagnostic mais pas ici, côté pipeline — la couche
 // réellement utilisée par géocodage/altimétrie/routage/Wikipédia.
 const DEFAULT_TIMEOUT_MS = 15000;
 

@@ -160,7 +160,7 @@ test('GET /api/search/near : tracé en base trouvé, traces personnelles et tour
   const line = JSON.stringify({ type: 'Feature', geometry: { type: 'LineString', coordinates: [[6.1778, 49.10], [6.1778, 49.14]] } });
   const add = (year, isCustom, router) => {
     const ed = db.prepare('INSERT INTO editions (year, name, is_custom) VALUES (?, ?, ?)').run(year, `Ed ${year}`, isCustom).lastInsertRowid;
-    const st = db.prepare("INSERT INTO stages (edition_id, stage_order, name, state) VALUES (?, 5, 'Étape 5', 'done')").run(ed, ).lastInsertRowid;
+    const st = db.prepare("INSERT INTO stages (edition_id, stage_order, name, state, source) VALUES (?, 5, 'Étape 5', 'done', '{\"villes\":\"wikipedia\"}')").run(ed).lastInsertRowid;
     db.prepare('INSERT INTO tracks (stage_id, geojson, distance_m, router) VALUES (?, ?, 1000, ?)').run(st, line, router);
     return st;
   };

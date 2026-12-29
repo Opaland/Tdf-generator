@@ -95,6 +95,18 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
   // Années dont au moins une étape est transcrite : la page de l'édition existe.
   const editionTranscrite = (annee) => { transcrite(annee, ''); return cles.get(annee).size > 0; };
 
+  // 1967 et 1968 (#1166) : Wikidata dit « prologue » et « étape 1 » là où
+  // notre liste d'étapes a deux demi-étapes numérotées 1 (1a, puis 1b).
+  const prologues = new Set(Object.values(victoires.coureurs).flatMap((c) => (Array.isArray(c && c.victoires) ? c.victoires : [])
+    .filter((v) => Array.isArray(v) && v[1] === 'prologue').map((v) => v[0])));
+  const demi = (annee, etape) => {
+    const liste = (editions && editions[String(annee)] && editions[String(annee)].stages) || [];
+    const uns = liste.filter((s) => s.number === 1);
+    if (uns.length !== 2 || !prologues.has(annee) || liste.some((s) => s.number === 0)) return null;
+    if (etape === 'prologue') return { numero: 1, cle: '1a', stage: uns[0] };
+    return etape === 'étape 1' ? { numero: 1, cle: '1b', stage: uns[1] } : null;
+  };
+
   let concordantes = 0;
   const ecarts = [];
   for (const [qid, c] of Object.entries(victoires.coureurs)) {
@@ -103,7 +115,8 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
     for (const v of Array.isArray(c.victoires) ? c.victoires : []) {
       const [annee, etape] = Array.isArray(v) ? v : [];
       if (!Number.isInteger(annee) || annee < 1903 || annee > 2100 || !ETAPE.test(etape || '')) continue;
-      const n = numeroEtape(etape);
+      const d = demi(annee, etape);
+      const n = d || numeroEtape(etape);
       const e = { annee, etape };
       if (n && transcrite(annee, n.cle)) e.cle = n.cle;
       f.etapes.push(e);
@@ -111,7 +124,7 @@ function construire({ victoires, palmares = null, editions = null, transcrites =
       // donne à l'étape du même numéro — plusieurs pour des demi-étapes.
       const ed = editions && editions[String(annee)];
       if (!ed || !n) { ecarts.push({ annee, etape, id: qid, wikidata: c.nom, nous: null }); continue; }
-      const noms = ed.stages.filter((s) => s.number === n.numero).map((s) => String(s.winner || ''));
+      const noms = (d ? [d.stage] : ed.stages.filter((s) => s.number === n.numero)).map((s) => String(s.winner || ''));
       if (noms.some((x) => pli(x).includes(pli(c.nom)))) concordantes++;
       else ecarts.push({ annee, etape, id: qid, wikidata: c.nom, nous: noms.length ? noms.join(' ; ') : null });
     }

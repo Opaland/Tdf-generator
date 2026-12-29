@@ -195,7 +195,7 @@ test('fiche : prologue avant l’étape 1 de son année, étapes dans l’ordre 
   // Page : la fiche précède l'introduction, et dit où signaler une erreur.
   const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'coureurs.html'), 'utf8');
   assert.ok(html.indexOf('id="coureur-fiche"') < html.indexOf('id="coureurs-intro"'));
-  assert.match(html, /href="https:\/\/github\.com\/Opaland\/Tdf-generator\/issues"[^>]*>La signaler/);
+  assert.match(html, /href="https:\/\/github\.com\/Opaland\/Tdf-generator\/issues\/new"[^>]*>La signaler/);
 });
 
 test('alias : seuls les alias en forme de nom sont gardés, cherchés et jamais affichés (issue #970)', () => {
@@ -262,4 +262,18 @@ test('relevé des alias : lignes SPARQL filtrées, fichier jamais écrasé par u
   assert.strictEqual(S.ecrireAliasSansRecul(f, doc(9)), 9);
   assert.deepStrictEqual(S.aliasNouveaux(f, { alias: { Q1: ['Alias', 'Neuf'], Q50: ['Autre'] } }), [['Q1', 'Neuf'], ['Q50', 'Autre']]);
   fs.rmSync(dir, { recursive: true });
+});
+
+test('1967 et 1968 : prologue et étape 1 mènent aux demi-étapes 1a et 1b (#1166)', () => {
+  const victoires = { coureurs: { Q1: { nom: 'Jean Dupont', victoires: [[1968, 'prologue']] }, Q2: { nom: 'Paul Martin', victoires: [[1968, 'étape 1'], [1969, 'étape 1']] } } };
+  const editions = {
+    1968: { stages: [{ number: 1, winner: 'Jean Dupont (FRA)' }, { number: 1, winner: 'Paul Martin (FRA)' }, { number: 2, winner: 'X' }] },
+    1969: { stages: [{ number: 1, winner: 'Paul Martin (FRA)' }, { number: 1, winner: 'Équipe' }] },
+  };
+  const v = C.construire({ victoires, editions, transcrites: () => ['1a', '1b'] });
+  const cles = (id) => v.coureurs.find((c) => c.id === id).etapes.map((e) => `${e.annee}:${e.cle || '-'}`);
+  assert.deepStrictEqual(cles('Q1'), ['1968:1a']);
+  // 1969 : pas de « prologue » chez Wikidata, « étape 1 » reste telle quelle.
+  assert.deepStrictEqual(cles('Q2'), ['1968:1b', '1969:-']);
+  assert.deepStrictEqual([v.recoupement.concordantes, v.recoupement.ecarts.length], [3, 0]);
 });

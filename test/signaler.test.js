@@ -16,8 +16,8 @@ test('l’issue proposée porte l’adresse de la page, et rien d’autre', () =
   assert.strictEqual(u.searchParams.get('body'), 'Page : https://exemple.fr/col.html?id=col-galibier&x=a b\n\nCe qui est faux :\n');
 });
 
-test('les quatre pages ont le lien et disent qu’il faut un compte GitHub', () => {
-  for (const p of ['passages', 'col', 'edition', 'stage']) {
+test('les pages à signalement ont le lien et disent qu’il faut un compte GitHub', () => {
+  for (const p of ['passages', 'col', 'edition', 'stage', 'coureurs']) {
     const html = fs.readFileSync(path.join(__dirname, '..', 'frontend', `${p}.html`), 'utf8');
     assert.match(html, /<a data-signaler href="https:\/\/github\.com\/Opaland\/Tdf-generator\/issues\/new"[^>]*>La signaler sur GitHub<\/a> \(il faut un compte GitHub\)/, p);
   }

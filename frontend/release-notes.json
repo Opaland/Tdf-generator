@@ -1,5 +1,30 @@
 [
   {
+    "version": "2.5.1",
+    "date": "2026-12-29",
+    "title": "Parcours mieux placés",
+    "resume": [
+      "Plus d'une centaine d'étapes historiques revues : moins d'allers-retours, des écarts expliqués, de nouveaux lieux placés.",
+      "Parcours annoncé : la fiche et les exports disent « course à venir » et « distance annoncée ».",
+      "Une étape que vous créez vous-même ne perturbe plus les étapes du Tour du même numéro."
+    ],
+    "moteur": {
+      "bugs": [
+        "Étapes personnelles hors des demi-étapes, des récits, des réserves et de la recherche par lieu.",
+        "Correction des tunnels : un tronçon non revêtu est écarté comme à la génération.",
+        "Récits masqués quand les faits de leur étape ont changé, en attendant une réécriture."
+      ]
+    },
+    "application": {
+      "bugs": [
+        "Trace masquée : le profil ne relie plus les deux bords de la zone.",
+        "Page Coureurs : 1967 et 1968 mènent aux demi-étapes, signalement prérempli.",
+        "Recherche : les « passages » d'un col ne comptent plus les arrivées.",
+        "Notes de vérification et fichiers GPX sans formules de travail ni doublons."
+      ]
+    }
+  },
+  {
     "version": "2.5.0",
     "date": "2026-12-29",
     "title": "Tour 2027 et curation",
