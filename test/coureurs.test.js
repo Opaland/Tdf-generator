@@ -263,3 +263,17 @@ test('relevé des alias : lignes SPARQL filtrées, fichier jamais écrasé par u
   assert.deepStrictEqual(S.aliasNouveaux(f, { alias: { Q1: ['Alias', 'Neuf'], Q50: ['Autre'] } }), [['Q1', 'Neuf'], ['Q50', 'Autre']]);
   fs.rmSync(dir, { recursive: true });
 });
+
+test('1967 et 1968 : prologue et étape 1 mènent aux demi-étapes 1a et 1b (#1166)', () => {
+  const victoires = { coureurs: { Q1: { nom: 'Jean Dupont', victoires: [[1968, 'prologue']] }, Q2: { nom: 'Paul Martin', victoires: [[1968, 'étape 1'], [1969, 'étape 1']] } } };
+  const editions = {
+    1968: { stages: [{ number: 1, winner: 'Jean Dupont (FRA)' }, { number: 1, winner: 'Paul Martin (FRA)' }, { number: 2, winner: 'X' }] },
+    1969: { stages: [{ number: 1, winner: 'Paul Martin (FRA)' }, { number: 1, winner: 'Équipe' }] },
+  };
+  const v = C.construire({ victoires, editions, transcrites: () => ['1a', '1b'] });
+  const cles = (id) => v.coureurs.find((c) => c.id === id).etapes.map((e) => `${e.annee}:${e.cle || '-'}`);
+  assert.deepStrictEqual(cles('Q1'), ['1968:1a']);
+  // 1969 : pas de « prologue » chez Wikidata, « étape 1 » reste telle quelle.
+  assert.deepStrictEqual(cles('Q2'), ['1968:1b', '1969:-']);
+  assert.deepStrictEqual([v.recoupement.concordantes, v.recoupement.ecarts.length], [3, 0]);
+});
