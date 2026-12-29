@@ -13,19 +13,20 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { LARGEUR, HAUTEUR } = require('../pipeline/imagePartage');
+const { retenue } = require('../pipeline/donneesOuvertes');
 
 const SORTIE = path.join(__dirname, '..', 'frontend', 'icons', 'partage.png');
 const CARTE = { x: 610, y: 25, taille: 560 };
 
-/** Villes-étapes sûres ou corrigées, une fois chacune, avec leur nombre
- * d'accueils. Tour masculin seul : le texte de l'image parle du Tour. */
+/** Villes-étapes, une fois chacune, avec leur nombre d'accueils : ni position
+ * douteuse, ni position corrigée d'après un profil (`retenue`). Tour masculin seul : le texte de l'image parle du Tour. */
 function villesEtapes(donnees) {
   const vues = new Map();
   for (const e of Object.values(donnees.editions)) {
     if (e.category !== 'hommes') continue;
     for (const s of e.stages) {
       for (const v of [s.start, s.finish]) {
-        if (!v || !Number.isFinite(v.lat) || !Number.isFinite(v.lon) || v.confidence === 'douteux') continue;
+        if (!v || !Number.isFinite(v.lat) || !Number.isFinite(v.lon) || v.confidence === 'douteux' || retenue(v)) continue;
         const cle = `${v.lat.toFixed(2)},${v.lon.toFixed(2)}`;
         const deja = vues.get(cle);
         if (deja) deja.n += 1;

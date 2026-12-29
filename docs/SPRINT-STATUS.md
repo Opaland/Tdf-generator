@@ -7389,7 +7389,7 @@ des dates futures ; textes.
 ## Préparer le site à être montré (#347, demande de Cédric du 29/12/2026)
 
 - [ ] #1086 (S) — image de partage et captures mobiles. CA : `og:image` de toutes
-  les pages construites pointe sur un PNG de 1200 × 630, taille et texte de
+  les pages construites (hors `404.html`) pointe sur un PNG de 1200 × 630, taille et texte de
   remplacement annoncés (testé) ; l'image ne montre aucun lieu traversé ni tracé
   transcrit du Dico du Tour ; quatre captures du site public à 390 px dans
   `docs/captures/site-mobile/`. Fusion après accord de Cédric sur l'image.

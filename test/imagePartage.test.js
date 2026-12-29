@@ -35,13 +35,13 @@ test('les trois gabarits portent les balises de l’image, une seule fois', () =
   }
 });
 
-test('villes de l’image : douteuses et Tour Femmes écartés, accueils comptés, étranger hors cadre omis', () => {
+test('villes de l’image : douteuses, tirées d’un profil et Tour Femmes écartés, accueils comptés, étranger hors cadre omis', () => {
   const v = (lat, lon, confidence = 'ok') => ({ lat, lon, confidence });
   const villes = villesEtapes({ editions: {
-    2000: { category: 'hommes', stages: [{ start: v(48, 2), finish: v(48, 2) }, { start: v(45, 1, 'douteux'), finish: v(41, 15) }] },
+    2000: { category: 'hommes', stages: [{ start: v(48, 2), finish: v(48, 2) }, { start: v(45, 1, 'douteux'), finish: v(41, 15) }, { start: { ...v(46, 2), note: 'position lue sur le profil du Dico du Tour' }, finish: v(48, 2) }] },
     '2022f': { category: 'femmes', stages: [{ start: v(47, 3), finish: v(47, 3) }] },
   } });
-  assert.deepStrictEqual(villes, [{ lat: 48, lon: 2, n: 2 }, { lat: 41, lon: 15, n: 1 }]);
+  assert.deepStrictEqual(villes, [{ lat: 48, lon: 2, n: 3 }, { lat: 41, lon: 15, n: 1 }]);
   const svg = svgVignette(villes, [{ code: '75', anneaux: [[[-5, 42], [8, 42], [8, 51], [-5, 51]]] }]);
   assert.strictEqual((svg.match(/<circle/g) || []).length, 1);
 });
