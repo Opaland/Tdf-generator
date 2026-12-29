@@ -76,6 +76,8 @@ jobs:
         run: npm run e2e
       - name: E2E des pages à lire, JavaScript désactivé (site construit)
         run: npm run e2e:lisible
+      - name: E2E des parcours (créer, importer, se connecter ; hors ligne)
+        run: node scripts/e2e-parcours.js
 
   docker:
     runs-on: ubuntu-latest
