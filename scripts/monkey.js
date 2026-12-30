@@ -92,6 +92,7 @@ const PAGES = [
   { path: '/femmes.html', name: 'femmes' },
   { path: '/chiffres.html', name: 'chiffres' },
   { path: '/departements.html', name: 'departements' },
+  { path: '/ensemble.html', name: 'ensemble' },
   { path: '/premieres.html', name: 'premieres' },
   { path: '/toit.html', name: 'toit' },
   { path: '/victoires.html', name: 'victoires' },

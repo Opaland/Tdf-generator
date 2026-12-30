@@ -67,7 +67,7 @@ const EF = {
   },
 
   /** Pages rangées sous « Explorer » : leur entrée de menu est celle-là. */
-  NAV_EXPLORER: ['tour', 'cols', 'compare', 'archives', 'premieres', 'villes', 'coureurs', 'femmes', 'chiffres', 'departements', 'toit', 'victoires'],
+  NAV_EXPLORER: ['tour', 'cols', 'compare', 'archives', 'premieres', 'villes', 'coureurs', 'femmes', 'chiffres', 'departements', 'toit', 'victoires', 'ensemble'],
 
   /** Entrée de menu à marquer pour une page. Sur le site public, la fiche
    * d'étape (« editeur » en local) est une page de tracé reconstitué. */
@@ -228,6 +228,7 @@ const EF = {
     else if (p === 'api/victoires-pays') file = 'data/victoires-pays.json';
     else if (p === 'api/departements') file = 'data/departements.json';
     else if (p === 'api/departements/lieux') file = 'data/departements-lieux.json';
+    else if (p === 'api/vue-ensemble') file = 'data/vue-ensemble.json';
     else if (p === 'api/premieres') file = 'data/premieres.json';
     else if (p === 'api/toit') file = 'data/toit.json';
     else if (p === 'api/villes-etapes') file = 'data/villes-etapes.json';

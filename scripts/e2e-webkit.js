@@ -44,6 +44,7 @@ const PAGES = [
   ['/femmes.html', '.femmes-edition tbody tr'],
   ['/chiffres.html', '#chiffres-series svg'],
   ['/departements.html', '#dep-table tr'],
+  ['/ensemble.html', '#ens-carte[data-pret] canvas'],
   ['/premieres.html', '#premieres-frise li'],
   ['/toit.html', '#toit-table tbody tr'],
   ['/victoires.html', '#victoires-barres li'],

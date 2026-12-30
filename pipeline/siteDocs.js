@@ -30,6 +30,12 @@ const FICHIERS = [
     cles: { racine: ['annee', 'profil', 'tolerance_m', 'pas_alt_m', 'etapes'] },
   },
   {
+    nom: 'vue-ensemble.json', motif: /^vue-ensemble\.json$/,
+    role: 'Tous les tracés routés à jour, simplifiés pour la carte d’ensemble, et la couverture de chaque année depuis 1903 (données © les contributeurs d’OpenStreetMap, ODbL). Routes d’aujourd’hui, pas le tracé officiel.',
+    champs: '`{ tolerance_m, precision, annees: [{ annee, total, tracees, manquantes: [clé d’étape], etapes: [[clé d’étape, latitudes, longitudes]], sans_tour? }] }` — `total` : étapes au programme (prologue et demi-étapes comptés chacun) ; `tracees` : étapes tracées, seules dessinées ; `manquantes` : étapes transcrites sans tracé à jour ; latitudes et longitudes : entiers (degrés × `precision`) en écarts successifs, encodés comme `alt` de `trace-<année>.json` ; ligne à moins de `tolerance_m` mètres du tracé, à l’arrondi près.',
+    cles: { racine: ['tolerance_m', 'precision', 'annees'], element: ['annee', 'total', 'tracees', 'manquantes', 'etapes'] },
+  },
+  {
     nom: 'victoires-pays.json', motif: /^victoires-pays\.json$/,
     role: 'Victoires d’étape par pays et par décennie, éditions masculines depuis 1903, lues dans Wikidata (CC0) et recoupées avec la Wikipédia anglaise (CC BY-SA).',
     champs: '`{ source, lu, decennies, pays: [{ qid, nom, total, decennies: { "1900": n } }], total, equipes: { total, decennies }, ambigues: [{ annee, etape, coureur: { qid, nom }, pays: [{ qid, nom }] }], exclues: [{ annee, etape, motif, coureur }], recoupement: { source, lu, pays: [{ code, qid, nom, wikipedia, wikidata, annees: [{ annee, wikipedia, wikidata, cause }] }] } }` — nationalité : « pays pour le sport » (P1532), sinon nationalité (P27), à la date de la victoire, telle que Wikidata la donne le jour `lu` ; `ambigues` : plusieurs pays possibles, victoire non attribuée ; `equipes` : contre-la-montre par équipes gagnés par une équipe, comptés à part ; `exclues` : `motif` « dechue » (déclassement inscrit dans Wikidata) ou « sans-vainqueur » (étape annulée ou neutralisée) ; ex aequo : chaque vainqueur compte ; `cause` d’un écart de recoupement : « ambigue », « clm-equipes », « ex-aequo », ou null si aucune ne l’explique.',

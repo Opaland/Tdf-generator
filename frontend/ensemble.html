@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#16243a">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>ÉtapeForge — Tous les tracés du Tour sur une carte</title>
+  <meta name="description" content="Par où le Tour de France est passé : les tracés d'étapes de toutes les éditions reconstituées, superposés et colorés par époque, avec la couverture année par année.">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <noscript><link rel="stylesheet" href="/noscript.css"></noscript>
+</head>
+<body>
+<main>
+  <h1>Tous les tracés du Tour</h1>
+  <p class="meta-line">Chaque étape tracée relie les lieux imprimés sur son profil par les routes
+    d'aujourd'hui : ce n'est pas le tracé officiel de l'époque. Une étape sans tracé n'est pas dessinée.
+    Touchez un tracé pour ouvrir son édition ; au clavier, passez par la frise. La carte
+    s'ouvre sur la France : dézoomez pour les départs à l'étranger.</p>
+  <p class="meta-line charge-js" id="ens-resume" role="status">Chargement…</p>
+  <fieldset class="ens-epoques" id="ens-epoques" hidden></fieldset>
+  <div class="carte-h560 ens-carte" id="ens-carte" role="region" aria-label="Carte des tracés de toutes les éditions"></div>
+  <h2>Couverture année par année</h2>
+  <p class="meta-line">Étapes tracées sur étapes au programme.</p>
+  <ol class="ens-frise" id="ens-frise"></ol>
+  <details>
+    <summary>Les étapes qui manquent aux éditions tracées en partie</summary>
+    <ul id="ens-manquantes"></ul>
+  </details>
+</main>
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/common.js"></script>
+<script src="/ensemble.js"></script>
+</body>
+</html>

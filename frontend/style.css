@@ -70,6 +70,12 @@
   /* Direction « Carnet de route » (story 47.3) : titres en serif système,
      aucune police à charger. */
   --titres: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  /* Époques de la carte de tous les tracés (#1169). */
+  --epoque-1: #5d4037;
+  --epoque-2: #6a1b9a;
+  --epoque-3: #0b5cad;
+  --epoque-4: #00796b;
+  --epoque-5: #b3003c;
 }
 * { box-sizing: border-box; }
 body {
@@ -882,3 +888,24 @@ ul.telecharger li > a { font-weight: 600; }
 @media print {
   #stage-note-bloc::details-content, .note-transcription::details-content, #stage-map-limites-bloc::details-content, #trace-limites-bloc::details-content { content-visibility: visible; display: block; height: auto; }
 }
+
+/* Tous les tracés (#1169). */
+.ens-epoques { border: 0; margin: 0 0 var(--space-2); padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.ens-epoques label { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; }
+.ens-cle { display: inline-block; width: 18px; height: 5px; }
+.ens-cle.ens-e1 { background: var(--epoque-1); }
+.ens-cle.ens-e2 { background: var(--epoque-2); }
+.ens-cle.ens-e3 { background: var(--epoque-3); }
+.ens-cle.ens-e4 { background: var(--epoque-4); }
+.ens-cle.ens-e5 { background: var(--epoque-5); }
+.ens-carte { height: min(560px, 70vh); }
+.ens-choix { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 3.5em); gap: 2px; }
+.ens-choix a { display: flex; align-items: center; justify-content: center; min-height: 32px; }
+.ens-frise { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5em, 1fr)); gap: var(--space-1); }
+.ens-frise li { display: flex; flex-direction: column; justify-content: center; text-align: center; min-height: 48px; border: 1px solid var(--bord); border-radius: var(--radius-xs); background: var(--carte); font-size: var(--fs-xs); }
+.ens-frise li span span, .ens-frise li b { display: block; }
+.ens-frise li b { font-size: var(--fs-sm); }
+.ens-frise a { display: flex; flex-direction: column; justify-content: center; min-height: 48px; color: inherit; text-decoration: none; }
+.ens-frise .ens-complet { border-bottom: 5px solid var(--noir); }
+.ens-frise .ens-partiel { border-bottom: 5px dashed var(--noir); }
+.ens-frise .ens-sans, .ens-frise .ens-sans-tour { background: var(--sable); border-style: dashed; color: var(--texte); }

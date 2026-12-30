@@ -52,7 +52,7 @@ const { pageEdition, pageCol, pageIndex, pageLieu, pagesLieux, communesParLieu, 
 const { completerEnTete, descriptionTour, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
 // Pages publiques qui ont un sens sans paramètre d'adresse (sitemap, #779).
-const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'coureurs.html', 'femmes.html', 'chiffres.html', 'departements.html', 'explorer.html'];
+const PAGES_SITEMAP = ['index.html', 'edition.html', 'passages.html', 'cols.html', 'archives.html', 'methode.html', 'toit.html', 'victoires.html', 'premieres.html', 'villes.html', 'coureurs.html', 'femmes.html', 'chiffres.html', 'departements.html', 'ensemble.html', 'explorer.html'];
 const { premieres } = require('../pipeline/premieres');
 // Tolérance de simplification des GPX publiés (issue #684), en mètres.
 const GPX_SIMPLIFIER_M = 10;
@@ -161,6 +161,7 @@ const TOKENS = [
   ['/methode.html', 'methode.html'],
   ['/victoires.html', 'victoires.html'],
   ['/departements.html', 'departements.html'],
+  ['/ensemble.html', 'ensemble.html'],
   ['/premieres.html', 'premieres.html'],
   ['/toit.html', 'toit.html'],
   ['/villes.html', 'villes.html'],
@@ -377,6 +378,8 @@ function main() {
   // Lieux de passage cumulés (#772), chargés à la demande par la même page.
   const lieuxDep = require('../pipeline/departementsTour').lieuxDepartements();
   if (lieuxDep) writeJson('data/departements-lieux.json', lieuxDep);
+  // Tous les tracés superposés (#1169), simplifiés.
+  writeJson('data/vue-ensemble.json', require('../pipeline/vueEnsemble').vueEnsemble());
   // Frise des premières fois (#776) : liens vérifiés contre les pages publiées.
   const frise = premieres();
   if (frise) writeJson('data/premieres.json', frise);

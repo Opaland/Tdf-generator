@@ -76,6 +76,7 @@ const READY = {
   '/explorer.html': 'header.topbar nav a[aria-current="page"]',
   // Pages d'histoire restées hors de l'e2e jusqu'à la story 50.5.
   '/departements.html': '#dep-table tr',
+  '/ensemble.html': '#ens-carte[data-pret] canvas',
   '/premieres.html': '#premieres-frise li',
   '/toit.html': '#toit-table tbody tr',
   '/victoires.html': '#victoires-barres li',
@@ -150,7 +151,7 @@ async function main() {
       '/explorer.html',
       // Départements, premières fois, toit du Tour, victoires par pays
       // (story 50.5 : publiées, liées depuis Explorer, jamais ouvertes ici).
-      '/departements.html', '/premieres.html', '/toit.html', '/victoires.html',
+      '/departements.html', '/ensemble.html', '/premieres.html', '/toit.html', '/victoires.html',
       // Ancre mal formée : la page reste entière (relecture adverse #702).
       '/methode.html#%E0%A4%A',
     ];
