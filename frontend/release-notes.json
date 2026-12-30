@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.7.0",
+    "date": "2026-12-30",
+    "title": "Tous les tracés sur une carte",
+    "resume": [
+      "Nouvelle page « Tous les tracés » : les étapes de toutes les éditions superposées, colorées par époque.",
+      "Un clic sur un tracé ouvre l'édition ; une frise montre les années couvertes.",
+      "Les étapes et les années sans tracé sont nommées."
+    ],
+    "application": {
+      "features": [
+        "Vue d'ensemble des tracés (ensemble.html), en local et sur le site public."
+      ]
+    }
+  },
+  {
     "version": "2.6.1",
     "date": "2026-12-30",
     "title": "Des routes qui ont disparu depuis la course",
