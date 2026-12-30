@@ -3688,6 +3688,19 @@ et côtes traversées avec leur kilomètre.
   les cinq étapes remesurées ; test d'invariant vert. Fait, en voiture quand
   BRouter refuse (`car_legs` publié) : à remesurer à vélo avec 1984.
 
+- [x] 33.39 (issue #1174, demande de Cédric du 30/12/2026) 1903, étapes 5 et 6 :
+  lieux de passage repris des tableaux « Distances et points de contrôle » des
+  pages d'étape de Wikipédia FR. CA : tous les lieux à km du tableau dans
+  `historic_routes.json`, avec ce km, la source citée et une position (Chouzé,
+  que la page dit évité, et La Ronde, sans km, écartés avec leur motif) ; Niort,
+  La Flèche, Le Mans et Nogent-le-Rotrou retirés ; écart remesuré au BRouter
+  public et affiché avec l'ancien. Résultat : étape 5 à 454,2 km pour 425
+  (+6,9 %, +0,8 % avec l'ancien parcours, qui tombait juste sur des lieux non
+  cités) ; étape 6 à 495,2 km pour 471 (+5,1 %, −17,0 % avant), tracée jusqu'à
+  Ville-d'Avray (km 462). Ces étapes ne sont pas versées dans
+  `stage_itineraries.json` : ce fichier et ses textes sont réservés aux profils
+  officiels (pas de tracé publié ni de communes traversées pour 1903).
+
 ## Epic 34 — Idées venues d'autres dépôts (veille du 18/10/2026)
 
 Veille open source (dépôts clonés, licences et derniers commits relevés,
