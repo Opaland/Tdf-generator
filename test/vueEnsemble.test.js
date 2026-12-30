@@ -106,3 +106,32 @@ test('page : branchée sur le site public et le serveur local', () => {
   assert.match(lire('frontend/explorer.html'), /href="\/ensemble\.html"/);
   assert.match(lire('scripts/build-site.js'), /'data\/vue-ensemble\.json'/);
 });
+
+test('intro : les éditions sans profil et les tronçons non distingués sont dits', () => {
+  const EF = require('../frontend/common.js');
+  const intro = lire('frontend/ensemble.html').match(/<p class="meta-line">([\s\S]*?)<\/p>/)[1].replace(/\s+/g, ' ');
+  for (const y of EF.ANNEES_ITINERAIRE) assert.match(intro, new RegExp(`${y} : .*itinéraire publié par un site tiers`));
+  assert.match(intro, /douteux ou routés en voiture ne sont pas distingués sur cette carte/);
+});
+
+test('étapes non transcrites : nommées, demi-étapes comprises', () => {
+  const v = V.construire({
+    programme: { 1970: 8 },
+    numeros: { 1970: [0, 1, 1, 2, 3, 3, 4, 5] },
+    transcrites: { 1970: ['1a', '2'] },
+    traces: () => ({ etapes: { '1a': trace } }),
+    sansTour: [],
+  });
+  assert.deepStrictEqual(v.annees[0].non_transcrites, ['prologue', '1 (une de ses 2 parties)', '3 (ses 2 parties)', '4', '5']);
+  const html = E.manquantesHtml(v.annees);
+  assert.match(html, /non transcrites : prologue, 1 \(une de ses 2 parties\), 3 \(ses 2 parties\), 4, 5/);
+  assert.doesNotMatch(html, /sans transcription/);
+});
+
+test('données du dépôt : chaque étape absente d’une édition tracée est nommée', () => {
+  const parties = (l) => Number((/\(ses (\d+) parties/.exec(l) || /\((\d+) de ses/.exec(l) || [])[1] || 1);
+  for (const a of V.vueEnsemble().annees.filter((x) => x.tracees)) {
+    const nommees = (a.non_transcrites || []).reduce((n, l) => n + parties(l), 0);
+    assert.strictEqual(a.tracees + a.manquantes.length + nommees, a.total, `${a.annee}`);
+  }
+});

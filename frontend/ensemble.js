@@ -115,10 +115,12 @@ const EFEnsemble = {
   /** Étapes absentes des éditions tracées en partie. */
   manquantesHtml(annees) {
     return annees.filter((a) => a.tracees && a.tracees < a.total).map((a) => {
+      const absentes = (a.non_transcrites || []).map((n) => String(n).replace(/[^\w() ]/g, ''));
       const hors = a.total - a.tracees - a.manquantes.length;
       const quoi = [
         a.manquantes.length ? `sans tracé : ${a.manquantes.map((k) => `<a href="${EFEnsemble.lien(a.annee, k)}">${k === '0' ? 'prologue' : String(k).replace(/[^\w-]/g, '')}</a>`).join(', ')}` : '',
-        hors > 0 ? `${hors} sans transcription` : '',
+        absentes.length ? `non transcrites : ${absentes.join(', ')}` : '',
+        !absentes.length && hors > 0 ? `${hors} sans transcription` : '',
       ].filter(Boolean).join(' ; ');
       return `<li><b>${a.annee}</b> — ${quoi}</li>`;
     }).join('');
