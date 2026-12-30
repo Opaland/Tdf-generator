@@ -418,11 +418,11 @@
        "label": "Grammont (Mur)",
        "km": 185,
        "kind": "col",
-       "note": "120 m imprimés ; imprimé « GRAMMONT (MUR) » ; aucun km imprimé (colonne mesurée ≈ 184.8) ; km 185 du road book (memoireducyclisme.fr, tdf1951_2), qui écrit « Grammont / Mur » ; placé à « Geraardsbergen » (Nominatim borné), MNT 32 m",
+       "note": "120 m imprimés ; imprimé « GRAMMONT (MUR) » ; aucun km imprimé (colonne mesurée ≈ 184.8) ; km 185 du road book (memoireducyclisme.fr, tdf1951_2), qui écrit « Grammont / Mur » ; placé à « Geraardsbergen » (Nominatim borné), MNT 32 m ; déplacé au contrôle du 30/12 du centre de Grammont (32 m) au Mur, parking « Muur / Oudenberg » (Nominatim), 92 m à EU-DEM pour 120 imprimés (règle 14)",
        "confidence": "ok",
-       "lat": 50.77158,
-       "lon": 3.88273,
-       "how": "nominatim"
+       "lat": 50.77357,
+       "lon": 3.89176,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Paricke",
@@ -6351,11 +6351,11 @@
        "label": "Le Pavé des Gardes",
        "km": 316,
        "kind": "lieu-dit",
-       "note": "pas d'altitude imprimée ; imprimé « LE PAVÉ DES GARDES » ; aucun km imprimé (colonne mesurée ≈ 310.3) ; lecture douteuse : lecture peu nette (image très petite) ; km 316 du road book (memoireducyclisme.fr, tdf1951_24) ; placé à « Avenue de Verdun » (Nominatim borné), MNT 33 m",
+       "note": "pas d'altitude imprimée ; imprimé « LE PAVÉ DES GARDES » ; aucun km imprimé (colonne mesurée ≈ 310.3) ; lecture douteuse : lecture peu nette (image très petite) ; km 316 du road book (memoireducyclisme.fr, tdf1951_24) ; placé à « Avenue de Verdun » (Nominatim borné), MNT 33 m ; déplacé au contrôle du 30/12 de l’avenue de Verdun (Meudon) au sommet de la route du Pavé des Gardes, point des éditions suivantes (règle 6)",
        "confidence": "ok",
-       "lat": 48.81853,
-       "lon": 2.2454,
-       "how": "nominatim"
+       "lat": 48.80869,
+       "lon": 2.2037,
+       "how": "manual"
       },
       {
        "label": "Sèvres (N 10)",
@@ -23671,7 +23671,7 @@
        "label": "Brissac-Quincé",
        "km": 12,
        "kind": "ville",
-       "note": "? m imprimés ; imprimé « BRISSAC » ; placé avec le km du road book (memoireducyclisme.fr, tdf1954_9 : « Brissac », km 12), le profil n'en donnant pas de lisible sous ce nom",
+       "note": "? m imprimés ; imprimé « BRISSAC » ; placé avec le km du road book (memoireducyclisme.fr, tdf1954_9 : « Brissac », km 12), le profil n'en donnant pas de lisible sous ce nom ; ligne droite de 10 km depuis Les Ponts-de-Cé pour 7 au road book : les deux bourgs sont certains, un des km est faux (règle 11)",
        "confidence": "ok",
        "lat": 47.35636,
        "lon": -0.44834,
@@ -28858,11 +28858,8 @@
        "label": "Le Val-d'Ajol",
        "km": 91,
        "kind": "ville",
-       "note": "525 m imprimés ; altitude imprimée 525 m, 355 m au MNT au centre de la commune (écart −170 m, règle 14) : commune étendue, la route de 1954 passait vraisemblablement par un écart plus haut ; point laissé au centre, à revoir ; la route actuelle Fougerolles → Le Val-d'Ajol → Faymont ne dépasse pas 397 m (Géoplateforme) ; le passage de 1954 n'est pas au village (règle 14, audit Mireille du 16/12/2026) ; replacé le 30/12 : le road book (memoireducyclisme.fr, tdf1954_21) signale un contrôle volant au Val d'Ajol (« km 91-CV »), le passage est donc au bourg et la cote de 525 m, que la route n'atteint pas, est un écart de la source (règle 14) ; mairie (Nominatim)",
-       "confidence": "ok",
-       "lat": 47.92617,
-       "lon": 6.48391,
-       "how": "mairie"
+       "note": "525 m imprimés ; altitude imprimée 525 m, 355 m au MNT au centre de la commune (écart −170 m, règle 14) : commune étendue, la route de 1954 passait vraisemblablement par un écart plus haut ; point laissé au centre, à revoir ; la route actuelle Fougerolles → Le Val-d'Ajol → Faymont ne dépasse pas 397 m (Géoplateforme) ; le passage de 1954 n'est pas au village (règle 14, audit Mireille du 16/12/2026) ; replacé le 30/12 : le road book (memoireducyclisme.fr, tdf1954_21) signale un contrôle volant au Val d'Ajol (« km 91-CV »), le passage est donc au bourg et la cote de 525 m, que la route n'atteint pas, est un écart de la source (règle 14) ; mairie (Nominatim) ; non placé : le point posé à la mairie le 30/12 est retiré au contrôle : 355 m au MNT pour 525 imprimés, le passage de 1954 n’est pas au village (audit du 16/12, règle 14)",
+       "confidence": "non-place"
       },
       {
        "label": "Faymont",
@@ -35882,11 +35879,8 @@
        "label": "Faimes",
        "km": 20,
        "kind": "ville",
-       "confidence": "ok",
-       "note": "1?0 m imprimés ; km imprimé illisible (mesuré ≈ 19,1-19,4 ; lu « 18,8 » ou « 19 ») ; placé avec le km du road book (memoireducyclisme.fr, tdf1956_2 : « Maives », km 19), le profil n'en donnant pas de lisible sous ce nom ; km 20 retenu sur l'échelle du profil",
-       "lat": 50.66522,
-       "lon": 5.26274,
-       "how": "nominatim"
+       "confidence": "non-place",
+       "note": "1?0 m imprimés ; km imprimé illisible (mesuré ≈ 19,1-19,4 ; lu « 18,8 » ou « 19 ») ; placé avec le km du road book (memoireducyclisme.fr, tdf1956_2 : « Maives », km 19), le profil n'en donnant pas de lisible sous ce nom ; km 20 retenu sur l'échelle du profil ; non placé : le point posé le 30/12 était le centre de la commune fusionnée, sans village de ce nom trouvé (règle 6) ; 22 km à vol d’oiseau de Liège pour 20 ; le road book écrit « Maives », lieu non identifié"
       },
       {
        "label": "Carrefour N 3-N 2?",
@@ -44490,11 +44484,8 @@
        "label": "Branne",
        "km": 130.5,
        "kind": "ville",
-       "confidence": "ok",
-       "note": "300 m imprimés ; imprimé « BRANNE » ; aucun km imprimé (mesuré ≈ 130,7) ; road book (memoireducyclisme.fr, tdf1957_8) : « Branne » au km 130,5 ; commune (Nominatim) (30/12/2026)",
-       "lat": 47.3763,
-       "lon": 6.47211,
-       "how": "nominatim-borne"
+       "confidence": "non-place",
+       "note": "300 m imprimés ; imprimé « BRANNE » ; aucun km imprimé (mesuré ≈ 130,7) ; road book (memoireducyclisme.fr, tdf1957_8) : « Branne » au km 130,5 ; commune (Nominatim) (30/12/2026) ; non placé : le village, hors de la route de Clerval à Hyèvre, forçait un aller-retour de 2,2 km à Clerval (règles 9 et 24)"
       },
       {
        "label": "Hyèvre-",
@@ -50530,10 +50521,10 @@
        "km": 119.5,
        "kind": "ville",
        "confidence": "ok",
-       "note": "10 m imprimés ; aucun km imprimé (mesuré ≈ 120,5, sur le trait de la limite Manche / Ille-et-Vilaine) ; « 79 m. » (sans nom) vers le km 128 (aucun km) ; road book (memoireducyclisme.fr, tdf1958_6) : « Pontorson » au km 119,5 ; commune (Nominatim) (30/12/2026)",
-       "lat": 48.57363,
-       "lon": -1.49812,
-       "how": "nominatim-borne"
+       "note": "10 m imprimés ; aucun km imprimé (mesuré ≈ 120,5, sur le trait de la limite Manche / Ille-et-Vilaine) ; « 79 m. » (sans nom) vers le km 128 (aucun km) ; road book (memoireducyclisme.fr, tdf1958_6) : « Pontorson » au km 119,5 ; commune (Nominatim) (30/12/2026) ; déplacé au contrôle du 30/12 à la mairie : le point précédent était à Moidrey, 2,4 km (commune fusionnée, règle 15)",
+       "lat": 48.5538,
+       "lon": -1.5098,
+       "how": "mairie"
       },
       {
        "label": "Baguer-Pican",
@@ -55278,7 +55269,7 @@
        "label": "Carrefour La Croisière",
        "km": 13,
        "kind": "lieu-dit",
-       "note": "301 m imprimés ; imprimé « Carr. LA CROISIERE » ; km peu lisible (lu « 14 », 13,4 à l'échelle : 13 ou 14) ; carrefour de La Croisière (Cernay, route nationale), 304 m au MNT pour 301 imprimés ; recherche bornée (règle 21)",
+       "note": "301 m imprimés ; imprimé « Carr. LA CROISIERE » ; km peu lisible (lu « 14 », 13,4 à l'échelle : 13 ou 14) ; carrefour de La Croisière (Cernay, route nationale), 304 m au MNT pour 301 imprimés ; recherche bornée (règle 21) ; aller-retour de 1,2 km vers Vieux-Thann au tracé à vélo : carrefour réel sur la route nationale, gardé (règle 24)",
        "lat": 47.79218,
        "lon": 7.17087,
        "how": "nominatim-borne",
@@ -60734,10 +60725,10 @@
        "km": 150.5,
        "kind": "ville",
        "confidence": "ok",
-       "note": "113 m imprimés ; aucun km imprimé visible (mesuré ≈ 151,1) ; road book (memoireducyclisme.fr, tdf1959_22) : « Troyes » au km 150,5 ; commune (Nominatim) (30/12/2026)",
-       "lat": 48.32009,
-       "lon": 4.15486,
-       "how": "nominatim-borne"
+       "note": "113 m imprimés ; aucun km imprimé visible (mesuré ≈ 151,1) ; road book (memoireducyclisme.fr, tdf1959_22) : « Troyes » au km 150,5 ; commune (Nominatim) (30/12/2026) ; déplacé au contrôle du 30/12 à la mairie : le point précédent tombait à Villechétif (centre d’arrondissement, 6,5 km)",
+       "lat": 48.2977,
+       "lon": 4.074,
+       "how": "mairie"
       },
       {
        "label": "La Malmaison",
@@ -60836,10 +60827,10 @@
        "km": 271,
        "kind": "ville",
        "confidence": "ok",
-       "note": "53 m imprimés ; aucun km imprimé visible (mesuré ≈ 271,2) ; road book (memoireducyclisme.fr, tdf1959_22) : « Melun » au km 271 ; commune (Nominatim) (30/12/2026)",
-       "lat": 48.56583,
-       "lon": 2.71393,
-       "how": "nominatim-borne"
+       "note": "53 m imprimés ; aucun km imprimé visible (mesuré ≈ 271,2) ; road book (memoireducyclisme.fr, tdf1959_22) : « Melun » au km 271 ; commune (Nominatim) (30/12/2026) ; déplacé au contrôle du 30/12 à la mairie : le point précédent tombait à Maincy (centre d’arrondissement, 4,9 km)",
+       "lat": 48.5398,
+       "lon": 2.6608,
+       "how": "mairie"
       },
       {
        "label": "Carrefour près Nandy",
@@ -62143,15 +62134,15 @@
      ],
      "note": "Hors tolérance (+9,5 %) au contrôle ; pire tronçon Bolbec → Pont de Tancarville : 22.9 km routés pour 14 km ; cause non établie. Road book (memoireducyclisme.fr, tdf1960_4) : 6 lieu(x) ajouté(s), 0 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : écart d'alors (+5,6 % à vélo, +10,7 % ; Rouville placé, audit Mireille en voiture) : Dozulé → Argences fait 14,5 km à vol d'oiseau pour 13,5 au profil (Dozulé et Argences à moins de 0,1 km de leur mairie), et Pont de Tancarville → Sainte-Opportune-la-Mare 13,1 km routés pour 11 ; cause non établie. Départ : la ligne droite du départ (mairie) au premier point fait 2,9 km pour 2 au profil, départ réel hors du centre, non situé (règle 25). chiffre de page d'alors sur la page : +4,5 % (218,5 km de tracé pour 209 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,6 %.",
      "route_check": {
-      "routed_km": 228.8,
+      "routed_km": 223.1,
       "profile_km": 209,
-      "delta_pct": 9.5,
+      "delta_pct": 6.8,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
       "legs": 34,
-      "suspect_legs": 1,
-      "backtracks": 1,
+      "suspect_legs": 0,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      }
     },
@@ -67881,7 +67872,7 @@
       "delta_pct": 6,
       "tolerance_pct": 5,
       "coverage_pct": 98,
-      "car_legs": 0,
+      "car_legs": 2,
       "legs": 39,
       "suspect_legs": 0,
       "backtracks": 0,
@@ -69185,8 +69176,8 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 26,
-      "suspect_legs": 1,
+      "legs": 25,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -80458,14 +80449,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 185.8,
+      "routed_km": 183.1,
       "profile_km": 182.5,
-      "delta_pct": 1.8,
+      "delta_pct": 0.3,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
       "legs": 12,
-      "suspect_legs": 0,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -129179,9 +129170,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 130.6,
+      "routed_km": 131.5,
       "profile_km": 132,
-      "delta_pct": -1,
+      "delta_pct": -0.4,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
@@ -142900,14 +142891,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 245,
+      "routed_km": 244.2,
       "profile_km": 243.5,
-      "delta_pct": 0.6,
+      "delta_pct": 0.3,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
       "legs": 28,
-      "suspect_legs": 2,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
