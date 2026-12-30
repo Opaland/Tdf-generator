@@ -289164,11 +289164,18 @@
        "kind": "lieu-dit",
        "note": "60 m imprimés ; sprint pendant le circuit des Champs-Élysées : nombre de tours avant ce passage non imprimé, non placé",
        "confidence": "non-place"
+      },
+      {
+       "label": "Paris Champs-Élysées",
+       "km": 146,
+       "kind": "ville",
+       "note": "arrivée ; aucun km imprimé : km 146, longueur de l'étape (stage_towns.json) ; non placé : sans le km d'entrée sur le circuit, le tracé irait de Châtenay-Malabry à l'arrivée d'un seul tronçon",
+       "confidence": "non-place"
       }
      ],
      "partial": true,
      "length_km": 146,
-     "note": "Transcription partielle : le profil imprime « 130 KM » mais place le 7e passage sur la ligne au km 133 (incohérent ; 146 km dans stage_towns), sans le km d'entrée sur le circuit des Champs-Élysées ni le nombre de tours. Repris jusqu'à Châtenay-Malabry (km 74), plus le sprint du haut des Champs-Élysées (km 108) non placé ; le 7e passage n'est pas repris. Pas de point d'arrivée : le km d'arrivée n'est pas imprimé, et sans km d'entrée sur le circuit, un point au km 146 (stage_towns) ferait mesurer Châtenay → Champs-Élysées d'un seul tronçon. Wikipédia donne aussi 146 km. Non contrôlable : les points routables (km 22,5 à 74) couvrent 51,5 km sur 146, moins de 50 % de l’étape."
+     "note": "Transcription partielle : le profil imprime « 130 KM » mais place le 7e passage sur la ligne au km 133 (incohérent ; 146 km dans stage_towns), sans le km d'entrée sur le circuit des Champs-Élysées ni le nombre de tours. Repris jusqu'à Châtenay-Malabry (km 74), plus le sprint du haut des Champs-Élysées (km 108) non placé ; le 7e passage n'est pas repris. L'arrivée est portée au km 146 sans être placée sur la carte : sans km d'entrée sur le circuit, elle ferait mesurer Châtenay → Champs-Élysées d'un seul tronçon. Wikipédia donne aussi 146 km. Écart affiché sur la page : −9,4 % (46,6 km de tracé pour 51,5 km imprimés, premier tronçon exclu), hors tolérance. Non contrôlable tronçon par tronçon : les points routables (km 22,5 à 74) couvrent 51,5 km sur 146, moins de 50 % de l’étape."
     }
    }
   },
@@ -340995,7 +341002,7 @@
       }
      ],
      "circuit_km": 61.2,
-     "note": "Circuit des Champs-Élysées : 1er passage sur la ligne au km 61,2 (circuit_km, règle 19 ; aucune entrée dans Paris n'est imprimée), passages imprimés jusqu'au 7e (km 102), arrivée au km 115,6 ; seul le 1er passage est repris. Non contrôlable selon scripts/check-itineraries.js (points routables insuffisants avant le circuit_km)."
+     "note": "Circuit des Champs-Élysées : 1er passage sur la ligne au km 61,2 (circuit_km, règle 19 ; aucune entrée dans Paris n'est imprimée), passages imprimés jusqu'au 7e (km 102), arrivée au km 115,6 ; seul le 1er passage est repris. Non contrôlable tronçon par tronçon : points routables insuffisants avant le circuit_km. Écart affiché sur la page : −15,3 % (43,4 km de tracé pour 51,2 km imprimés, premier tronçon exclu), hors tolérance."
     }
    }
   },

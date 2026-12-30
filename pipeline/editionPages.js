@@ -340,13 +340,25 @@ function readAlias() {
   return aliasCache;
 }
 
-/** Transcription partielle arrêtée avant la fin de l'étape (2007/20 : 108 km
- * sur 146) : son dernier point n'est pas l'arrivée. Sans longueur connue, un
- * dernier point qui est un col ou une côte ne dit pas qu'on y arrive. */
+/** Part de l'étape qu'un profil doit couvrir : même marge de 25 % que le
+ * contrôle `distance` de scripts/audit-curation.js. */
+const PART_MINIMALE = 0.75;
+
+/** Transcription partielle à qui il manque la fin : son dernier point ne dit
+ * pas qu'on y est arrivé. Soit il s'arrête avant la longueur connue, soit
+ * l'arrivée est portée sans être placée et le tracé s'arrête bien avant
+ * (2007/20 : dernier lieu placé au km 74 pour 146) ; le circuit final, jamais
+ * tracé, ne compte pas. Sans longueur connue, un dernier point qui est un col ou une
+ * côte ne dit pas qu'on y arrive. */
 function finManquante(st) {
   if (!st.partial) return false;
   const fin = st.towns[st.towns.length - 1];
-  return Number.isFinite(st.length_km) ? st.length_km - fin.km > 1 : fin.kind === 'col' || fin.kind === 'côte';
+  if (!Number.isFinite(st.length_km)) return fin.kind === 'col' || fin.kind === 'côte';
+  if (st.length_km - fin.km > 1) return true;
+  const place = (t) => Number.isFinite(t.lat) && Number.isFinite(t.lon);
+  if (place(fin)) return false;
+  const avant = st.towns.slice(0, -1).filter((t) => place(t) && !t.geocodeAs).pop();
+  return !!avant && avant.km < (Number.isFinite(st.circuit_km) ? st.circuit_km : st.length_km) * PART_MINIMALE;
 }
 
 /** Nom comparable : sans accents, ligatures, casse ni ponctuation. */
@@ -651,5 +663,5 @@ function colsCompute(editions, alias) {
 module.exports = {
   DATA_FILE, YEAR_RE, kmIsPrinted, printedAltitude, printedCategory,
   stageOrder, readEditions, editionPage, etapeWikipedia, vainqueurEtape, victoireRetiree, editionIndex, passagesIndex, distKm, MERGE_KM,
-  colsIndex, colIds, colSlug, colKey, foldName, NO_TOUR, COL_MERGE_KM, ARRIVEE_KM, ALIAS_FILE,
+  colsIndex, colIds, colSlug, colKey, foldName, finManquante, PART_MINIMALE, NO_TOUR, COL_MERGE_KM, ARRIVEE_KM, ALIAS_FILE,
 };
