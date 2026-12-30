@@ -105,7 +105,8 @@ const EF = {
     const b = footer.querySelector('.version-btn');
     if (!b) return;
     let box = null;
-    const fermer = () => { box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); };
+    // aria-controls ne désigne que la boîte ouverte : refermée, elle n'existe plus.
+    const fermer = () => { box.remove(); box = null; b.setAttribute('aria-expanded', 'false'); b.removeAttribute('aria-controls'); };
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || !box) return;
       fermer();

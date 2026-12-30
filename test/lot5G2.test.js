@@ -42,6 +42,7 @@ function fauxBouton() {
     attrs,
     focus: () => { attrs.focus = true; },
     setAttribute: (k, v) => { attrs[k] = v; },
+    removeAttribute: (k) => { delete attrs[k]; },
     addEventListener: (t, f) => clics.push(f),
     clic: () => Promise.all(clics.map((f) => f())),
   };
@@ -78,6 +79,12 @@ test('#1049 : Échap ferme la bulle de version', async () => {
     doc.envoyer('keydown', { key: 'Escape' });
     assert.strictEqual(bouton.attrs['aria-expanded'], 'false');
     assert.strictEqual(bouton.attrs.focus, true);
+    // #1166 : refermée, la boîte n'existe plus, aria-controls non plus.
+    assert.strictEqual(bouton.attrs['aria-controls'], undefined);
+    await bouton.clic();
+    assert.strictEqual(bouton.attrs['aria-controls'], 'version-notes');
+    await bouton.clic();
+    assert.strictEqual(bouton.attrs['aria-controls'], undefined);
   } finally {
     global.fetch = fetchReel;
     delete global.document;
