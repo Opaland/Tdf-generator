@@ -1,5 +1,25 @@
 [
   {
+    "version": "2.5.4",
+    "date": "2026-12-30",
+    "title": "Passages de col et parcours précisés",
+    "resume": [
+      "« Chez moi » compte les passages comme la fiche du col, départs et arrivées d'étape compris.",
+      "1956, 1987, 1993 et 1995 : quelques étapes passent par de nouveaux lieux, tirés des road books.",
+      "Deux notes d'étape citent désormais l'écart affiché sur la page."
+    ],
+    "moteur": {
+      "bugs": [
+        "Les arrivées au sommet comptent parmi les passages d'un col."
+      ]
+    },
+    "application": {
+      "features": [
+        "1956/15 passe par le col de La Vayède au bon kilomètre ; 1995/12 par Charpal."
+      ]
+    }
+  },
+  {
     "version": "2.5.3",
     "date": "2026-12-30",
     "title": "Moins de détours",
