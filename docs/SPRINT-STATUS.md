@@ -469,6 +469,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 30/12 : **pas de nouvelle édition** (#904). Lot 54.8 (curation
+      2.5.3) : allers-retours des étapes « ok », étapes en voiture rejouées,
+      points déjà placés et huit étapes de #1149, puis corrections de l'audit
+      Mireille. Aucune dépense d'API.
     - État au 29/12 : **pas de nouvelle édition** (#904). Lot 43.13 (#1083) :
       Sault 1956/16 et Futuroscope 1994/7 replacés, causes et allers-retours
       écrits, `okSansLui` ajouté à l'audit. Restes : #1081, #1082, #1084.
@@ -7553,6 +7557,25 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   n'est ni placé ni dans la tolérance.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
+
+- [x] 54.8 (L) Lot de curation du 30/12. CA : les 7 `okAllerRetour` (1955/7, 1956/15,
+  1957/7, 1957/8, 1959/1, 1959/20, 2015/19) et `okSansLui` 2016/15 traités (point
+  corrigé sur une source, règles 6 et 17, ou note disant pourquoi l'aller-retour
+  reste, avec l'écart sans lui, règle 24) ; les 24 étapes `voiture` rejouées au
+  BRouter public, un contrôle réécrit seulement s'il a moins de tronçons en
+  voiture, les 7 entrées depuis le compte de 17 expliquées ; les 4 `dejaPlace`
+  tranchés ; #1149 : 1983/12, 1984/1, 1986/1, 2, 20, 1987/3, 21, 24 (cause
+  vérifiée, point corrigé ou « non établie » confirmée) ; leçons de #1160 dans
+  `docs/APPRENTISSAGES.md`. Contrôles et traces régénérés par les scripts du dépôt.
+  Résultat : `okAllerRetour` 7 → 0 ; `okSansLui` 1 (2016/15, note mesurée :
+  −7,4 % sans le point de Cerdon : aller-retour expliqué mais non corrigé) ; `voiture` 24 → 22 (1952/17 et 1953/17),
+  `dejaPlace` 4 → 0. Les 7 étapes entrées depuis le compte de 17 doivent leurs
+  tronçons en voiture à la 2.5.x : 1983/21 (2.5.0) et six de la 2.5.2, où des
+  points ajoutés ont créé des tronçons que BRouter refuse (1952/5, 1955/3,
+  1959/15, 1974/13, 1983/21) ou qu'il n'avait pas rendus ce jour-là (1952/17,
+  1953/17, rejoués sans voiture). #1149 : 1987/24 dans la tolérance, 1983/12 et
+  1987/21 dans la tolérance au tracé affiché seulement (+5,4 et +5,9 % au
+  contrôle), 1984/1 réduit à −16,3 %, 1986/1, 2, 20 et 1987/3 « non établie ».
 
 ## Tracé 1992, étape 10 repris sur le road book (demande de Cédric du 29/12/2026)
 
