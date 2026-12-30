@@ -12981,18 +12981,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 197.4,
+      "routed_km": 194.8,
       "profile_km": 188,
-      "delta_pct": 5,
+      "delta_pct": 3.6,
       "tolerance_pct": 5,
       "coverage_pct": 92,
-      "car_legs": 3,
+      "car_legs": 0,
       "legs": 36,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Étape dans la tolérance (+5,0 % à vélo, 197,4 km routés pour 188, contrôle du 30/12/2026). Un lieu sans km imprimé ou lisible est placé au km du road book (memoireducyclisme.fr, tdf1952_17). Tronçons qui s’écartent du profil (règle 11) : Chaum → Cierp-Gaud 4,6 km routés pour 2. Lignes droites plus longues que le profil : Chaum → Cierp-Gaud 3 km à vol d’oiseau pour 2. 2 noms sur 40 non placés. 3 tronçon(s) routé(s) en voiture, faute de réponse à vélo de BRouter (règle 16). Départ réel non situé : Toulouse → Muret, 18,6 km à vol d’oiseau pour 16 au profil (règle 25, tronçon non mesuré)."
+     "note": "Étape dans la tolérance (+3,6 % à vélo, 194,8 km routés pour 188, contrôle rejoué le 30/12/2026). Un lieu sans km imprimé ou lisible est placé au km du road book (memoireducyclisme.fr, tdf1952_17). Tronçons qui s’écartent du profil (règle 11) : Chaum → Cierp-Gaud 4,6 km routés pour 2. Lignes droites plus longues que le profil : Chaum → Cierp-Gaud 3 km à vol d’oiseau pour 2. 2 noms sur 40 non placés. Départ réel non situé : Toulouse → Muret, 18,6 km à vol d’oiseau pour 16 au profil (règle 25, tronçon non mesuré)."
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1952/52_18.jpg",
@@ -19909,14 +19909,14 @@
        "confidence": "ok"
       }
      ],
-     "note": "Étape dans la tolérance (+0,4 % à vélo, 252,1 km routés pour 251, contrôle du 30/12/2026). Un lieu sans km imprimé ou lisible est placé au km du road book (memoireducyclisme.fr, tdf1953_17). Tronçons qui s’écartent du profil (règle 11) : Cros-de-Cagnes (Cagnes-sur-Mer) → Villeneuve-Loubet 5,6 km routés pour 3. Lignes droites plus longues que le profil : Cros-de-Cagnes (Cagnes-sur-Mer) → Villeneuve-Loubet 4 km à vol d’oiseau pour 3. 2 tronçon(s) routé(s) en voiture, faute de réponse à vélo de BRouter (règle 16).",
+     "note": "Étape dans la tolérance (+0,9 % à vélo, 253,3 km routés pour 251, contrôle rejoué le 30/12/2026). Un lieu sans km imprimé ou lisible est placé au km du road book (memoireducyclisme.fr, tdf1953_17). Tronçons qui s’écartent du profil (règle 11) : Cros-de-Cagnes (Cagnes-sur-Mer) → Villeneuve-Loubet 5,6 km routés pour 3. Lignes droites plus longues que le profil : Cros-de-Cagnes (Cagnes-sur-Mer) → Villeneuve-Loubet 4 km à vol d’oiseau pour 3.",
      "route_check": {
-      "routed_km": 252.1,
+      "routed_km": 253.3,
       "profile_km": 251,
-      "delta_pct": 0.4,
+      "delta_pct": 0.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
-      "car_legs": 2,
+      "car_legs": 0,
       "legs": 33,
       "suspect_legs": 1,
       "backtracks": 0,
@@ -90715,8 +90715,11 @@
        "label": "Carrefour N 165-D 16",
        "km": 100,
        "kind": "lieu-dit",
-       "note": "29 m imprimés ; imprimé « CAR. N. 165-D. 16 » ; aucun km propre : colonne sur la graduation 100 (mesuré ≈ 100,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1965 comme dans la série 1966-1985 (règle 4 précisée) ; non placé : aucun croisement de ces routes (ni de leurs renumérotations vraisemblables en D) dans la BD TOPO entre les voisins placés (27/11/2026)",
-       "confidence": "non-place"
+       "note": "29 m imprimés ; imprimé « CAR. N. 165-D. 16 » ; aucun km propre : colonne sur la graduation 100 (mesuré ≈ 100,2) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1965 comme dans la série 1966-1985 (règle 4 précisée) ; placé au point de 1956/7, même nom (croisement D 765 × D 16, BD TOPO ; numéro actuel déduit de la géométrie, hypothèse, règle 21) : le total routé ne change pas (30/12/2026)",
+       "confidence": "ok",
+       "lat": 47.72679,
+       "lon": -3.08778,
+       "how": "adopte"
       },
       {
        "label": "Auray",
@@ -90834,7 +90837,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -185153,8 +185156,11 @@
        "label": "Villard-de-la-Table",
        "km": 153.5,
        "kind": "lieu-dit",
-       "note": "900 m imprimés ; imprimé VILLARD-DE-LA-TABLE ; nom à confirmer ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "900 m imprimés ; imprimé VILLARD-DE-LA-TABLE ; nom à confirmer ; placé au point de 1972/14b (hameau le Villard de la Table, BD TOPO), le road book (memoireducyclisme.fr, tdf1980_18) l'imprimant au km 153,5 entre Bourget-en-Huile et Presle (30/12/2026)",
+       "confidence": "ok",
+       "lat": 45.472955,
+       "lon": 6.185089,
+       "how": "adopte"
       },
       {
        "label": "Arvillard",
@@ -185226,13 +185232,13 @@
      ],
      "note": "Allevard : entrée et sortie imprimées pour un seul km (168), donné à l'entrée par la position de sa colonne ; la sortie (vers 170,5) n'a aucun km imprimé. Aiton non placé : son point donnait un aller-retour de 1,3 km vers le col de Champlaurent (règle 9).",
      "route_check": {
-      "routed_km": 186.2,
+      "routed_km": 186.3,
       "profile_km": 188.5,
       "delta_pct": -1.2,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -228147,7 +228153,7 @@
        "km": 105,
        "kind": "col",
        "confidence": "non-place",
-       "note": "Nominatim ne connaît que le lieu « Struthof » (camp, 730 m au MNT pour 1 030 imprimés au sommet) : placé, il crée un tronçon suspect — non placé (33.12, règle 14)"
+       "note": "Nominatim ne connaît que le lieu « Struthof » (camp, 730 m au MNT pour 1 030 imprimés au sommet) : placé, il crée un tronçon suspect — non placé (33.12, règle 14) ; candidat de 1961/5 refusé : même lieu « Struthof » (OpenStreetMap), sous le passage imprimé ; le road book (memoireducyclisme.fr, tdf1988_9) place La Rothlach 3 km après, au km 108 (30/12/2026)"
       },
       {
        "label": "Klingenthal",
@@ -328478,7 +328484,7 @@
        "label": "La Roche-sur-Foron",
        "km": 96,
        "kind": "ville",
-       "note": "671 m imprimés ; non placé : le bourg (mairie, 547 m au MNT) est sous le passage imprimé, la route depuis le col des Fleuries est à 671 m environ 3 km de route avant ; aucun lieu nommé n’a été cherché ni sourcé à cet endroit (règle 14, issue #789, 23/12/2026) ; candidat de 1973/7b, candidat de 1982/18, candidat de 1992/12, candidat de 2002/18, candidat de 2020/18 et candidat de 2021/8, candidat de 2023/15 et candidat de 2026/15 refusé : même mairie, 124 m sous le passage imprimé (29/12/2026)",
+       "note": "671 m imprimés ; non placé : le bourg (mairie, 547 m au MNT) est sous le passage imprimé, la route depuis le col des Fleuries est à 671 m environ 3 km de route avant ; aucun lieu nommé n’a été cherché ni sourcé à cet endroit (règle 14, issue #789, 23/12/2026) ; candidat de 1973/7b, candidat de 1982/18, candidat de 1992/12, candidat de 2002/18, candidat de 2020/18 et candidat de 2021/8, candidat de 2023/15, candidat de 1951/22 et candidat de 2026/15 refusé : même mairie, 124 m sous le passage imprimé (29/12/2026)",
        "confidence": "non-place"
       },
       {
