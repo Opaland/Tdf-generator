@@ -237,3 +237,14 @@ test('2007/20 et 2022/21 : la note cite l’écart affiché par la page', () => 
     assert.ok(s.note.includes(`Écart affiché sur la page : ${pct}`), `${an}/${k} : ${pct} attendu`);
   }
 });
+
+// #1166 : le Pavé des Gardes se place au sommet de sa route (règle 6), pas à l'arrêt de bus.
+test('Pavé des Gardes : un même sommet dans toutes les éditions où la côte est placée', () => {
+  const positions = new Set();
+  for (const ed of Object.values(ep.readEditions())) {
+    for (const st of Object.values(ed.stages)) {
+      for (const t of st.towns) if (t.kind === 'côte' && /pav[ée].des.gardes/i.test(t.label) && Number.isFinite(t.lat)) positions.add(`${t.lat},${t.lon}`);
+    }
+  }
+  assert.deepStrictEqual([...positions], ['48.80869,2.2037']);
+});
