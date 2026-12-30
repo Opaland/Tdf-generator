@@ -10,6 +10,19 @@ const path = require('path');
 const D = require('../pipeline/donneesOuvertes');
 const { villesEtapes } = require('../pipeline/villesEtapes');
 
+/** Nom d'un fichier de pipeline/data lu, ou null. Sous Windows, le chemin
+ * porte des « \\ » (path.join). Autonome : recopiée dans un autre processus. */
+function donneeLue(chemin) {
+  const p = String(chemin).replace(/\\/g, '/');
+  return p.includes('pipeline/data/') ? p.slice(p.lastIndexOf('/') + 1) : null;
+}
+
+test('relevé des données lues : chemins POSIX et Windows', () => {
+  assert.strictEqual(donneeLue('/d/pipeline/data/stage_towns.json'), 'stage_towns.json');
+  assert.strictEqual(donneeLue('C:\\Users\\X Y\\d\\pipeline\\data\\stage_towns.json'), 'stage_towns.json');
+  assert.strictEqual(donneeLue('C:\\d\\package.json'), null);
+});
+
 /** Lecteur CSV minimal (RFC 4180) : le contrôle ne réutilise pas l'écrivain. */
 function lireCsv(texte) {
   const lignes = [];
@@ -47,7 +60,8 @@ test('rien du Dico du Tour : ni origine, ni colonne, ni fichier', () => {
   const { execFileSync } = require('child_process');
   const lus = JSON.parse(execFileSync(process.execPath, ['-e', `
     const fs = require('fs'); const lus = new Set(); const vrai = fs.readFileSync;
-    fs.readFileSync = function (f, ...a) { if (String(f).includes('pipeline/data/')) lus.add(require('path').basename(String(f))); return vrai.call(this, f, ...a); };
+    ${donneeLue}
+    fs.readFileSync = function (f, ...a) { const n = donneeLue(f); if (n) lus.add(n); return vrai.call(this, f, ...a); };
     require('./pipeline/donneesOuvertes').manifeste();
     console.log(JSON.stringify([...lus]));`], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }));
   assert.ok(lus.includes('stage_towns.json'), 'le relevé voit les lectures');
