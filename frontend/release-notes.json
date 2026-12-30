@@ -4,13 +4,13 @@
     "date": "2026-12-30",
     "title": "Passages de col et parcours précisés",
     "resume": [
-      "« Chez moi » compte les passages comme la fiche du col, départs et arrivées d'étape compris.",
+      "« Chez moi » précise que ses passages comprennent les départs et les arrivées d'étape.",
       "1956, 1987, 1993 et 1995 : quelques étapes passent par de nouveaux lieux, tirés des road books.",
       "Deux notes d'étape citent désormais l'écart affiché sur la page."
     ],
     "moteur": {
       "bugs": [
-        "Les arrivées au sommet comptent parmi les passages d'un col."
+        "L'outil qui liste les passages d'un col range les arrivées au sommet à part, comme la fiche du col."
       ]
     },
     "application": {
