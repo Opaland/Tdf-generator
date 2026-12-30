@@ -15,6 +15,12 @@ const fs = require('fs');
 const path = require('path');
 const { townsStageFor } = require('./placeSearch');
 const { kmIsPrinted, etapeWikipedia, finManquante, PART_MINIMALE } = require('./editionPages');
+const { ANNEES_ITINERAIRE } = require('../frontend/common.js');
+
+// Édition sans profil (CURATION-REGLES, règle 27) : les faits le disent et
+// la consigne change. Les faits des autres éditions restent identiques, donc
+// leurs textes restent à jour.
+const NATURE_ITINERAIRE = 'itinéraire publié par un site tiers, faute de profil : ni altitude ni catégorie';
 
 const DATA_DIR = path.join(__dirname, 'data');
 const NARRATIVES_FILE = path.join(DATA_DIR, 'stage_narratives.json');
@@ -119,7 +125,9 @@ function stageFacts(year, key) {
     // Distance de Wikipédia (stage_towns.json), pas une distance officielle
     // vérifiée : nommée d'après sa source.
     distance_wikipedia_km: Number.isFinite(st.distanceKm) ? st.distanceKm : null,
-    distance_profil_km: pts[pts.length - 1].km,
+    ...(ANNEES_ITINERAIRE.includes(Number(year))
+      ? { nature_source: NATURE_ITINERAIRE, distance_itineraire_km: pts[pts.length - 1].km }
+      : { distance_profil_km: pts[pts.length - 1].km }),
     contre_la_montre: /contre-la-montre/i.test(it.note || '') || undefined,
     points: pts.map((t) => {
       const p = { nom: t.label, type: KIND[t.kind] || t.kind };
@@ -202,7 +210,7 @@ function factCorpus(facts) {
   const stageNum = parseInt(facts.etape, 10);
   if (Number.isFinite(stageNum)) plain.add(stageNum);
   for (const n of numbersIn(facts.date_texte || '')) plain.add(n);
-  for (const k of [facts.distance_profil_km, facts.distance_wikipedia_km]) if (Number.isFinite(k)) km.add(k);
+  for (const k of [facts.distance_profil_km, facts.distance_itineraire_km, facts.distance_wikipedia_km]) if (Number.isFinite(k)) km.add(k);
   const words = new Set();
   const addWords = (v) => { for (const w of fold(v).split(/[^\p{L}\p{N}]+/u)) if (w) words.add(w); };
   for (const v of [facts.depart, facts.arrivee, facts.date_texte, facts.vainqueur]) if (v) addWords(v);
@@ -312,6 +320,14 @@ function costUsd(model, usage) {
  * double de test exposant beta.messages.create). Rend { text, model,
  * usage, cost_usd, attempts } si le texte passe la vérification, sinon
  * lève une erreur `code: 'UNVERIFIED'` (ou 'REFUSAL'). */
+/** Consigne du récit d'étape selon la nature de la source. */
+function systemRecit(facts) {
+  if (!facts.nature_source) return SYSTEM;
+  return SYSTEM
+    .replace(/- distance_profil_km est .*\n/, '- nature_source : cette étape n\'a pas de profil. Les lieux et les km viennent d\'un itinéraire publié par un site tiers : ne parle jamais de profil et ne donne ni altitude ni catégorie. distance_itineraire_km est la longueur de cet itinéraire ; distance_wikipedia_km vient de Wikipédia. Ne présente jamais l\'une ou l\'autre comme officielle.\n')
+    .replace('cols et côtes avec leur altitude et leur catégorie', 'cols et côtes');
+}
+
 /** Demande de récit d'une étape, commune à l'appel direct et au lot (#674) :
  * paramètres, message des faits, vérificateur et relance. */
 function narrativeRequest(facts, { model = DEFAULT_MODEL, effort = 'medium' } = {}) {
@@ -319,7 +335,7 @@ function narrativeRequest(facts, { model = DEFAULT_MODEL, effort = 'medium' } = 
     params: {
       model,
       max_tokens: 16000,
-      system: SYSTEM,
+      system: systemRecit(facts),
       output_config: { effort },
       // Repli côté serveur sur un refus de classifieur (sinon la demande
       // s'arrête) : forme « default », sans liste de modèles à entretenir.

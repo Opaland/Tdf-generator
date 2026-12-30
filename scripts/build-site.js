@@ -9,6 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const EF = require('../frontend/common.js'); // années sans profil (règle 27)
 // La correction des tunnels vaut pour le site construit, pas pour la base :
 // lancé en script, le build travaille sur une copie, sans verrou sur
 // l'originale (le serveur local peut tourner). Avant tout chargement de
@@ -47,7 +48,7 @@ const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
 const { tracesEdition } = require('../pipeline/traces');
 const { victoiresPays } = require('../pipeline/victoiresPays');
-const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
+const { pagesPartage, pagesLieuxAnciennes, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
 const { pageEdition, pageCol, pageIndex, pageLieu, pagesLieux, communesParLieu, villeEtapeDe, lieuxAvecPage, liensLieux, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
 const { completerEnTete, descriptionTour, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
@@ -125,7 +126,9 @@ function accrocheAccueil(annees) {
   const tours = 'Villes de départ et d’arrivée de toutes les éditions depuis 1903.';
   if (!annees.length) return `Le Tour de France, étape par étape. ${tours}`;
   const n = annees.length;
-  return `Le parcours du Tour de France village par village, transcrit des profils officiels : ${n} édition${n > 1 ? 's' : ''}, `
+  const sans = annees.filter((y) => EF.ANNEES_ITINERAIRE.includes(Number(y)));
+  const tiers = sans.length ? ` (${sans.join(', ')} : d’un itinéraire publié par un site tiers)` : '';
+  return `Le parcours du Tour de France village par village, transcrit des profils officiels${tiers} : ${n} édition${n > 1 ? 's' : ''}, `
     + `de ${Math.min(...annees)} à ${Math.max(...annees)}, et leurs cols. ${tours}`;
 }
 
@@ -597,6 +600,7 @@ function main() {
     // ou lieu-dit traversé au moins deux fois, et leur sommaire.
     ...lieuxPages.map((l) => pageLieu({ ...l, noms: passages.stage_names, annees: passages.years, recit: recitCommune(l.id).recit, ville: villeEtapeDe(l.place, villes && villes.villes), commune: communeDe(l), traversees, site })),
     ...pagesLieux({ lieux: lieuxPages, site }),
+    ...pagesLieuxAnciennes({ lieux: lieuxPages, site }),
     ...pagesPartage({ editions: [], cols: colsHistory.cols, site }).filter((pg) => pg.ancienne),
   ];
   for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));

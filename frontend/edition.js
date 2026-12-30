@@ -50,11 +50,15 @@ const EFEdition = {
    * Lien vers le profil source (story 41.10, issue #653) : le site cite le
    * profil par un lien et n'en republie jamais l'image. http(s) seulement.
    */
-  sourceHtml(url) {
+  sourceHtml(url, etape) {
     let u;
     try { u = url ? new URL(url) : null; } catch { u = null; }
     if (!u || !/^https?:$/.test(u.protocol) || !u.hostname) return '';
     const host = u.hostname;
+    if (EF.motSource(etape).tiers) {
+      return ` Source : itinéraire publié par un site tiers, <a href="${EF.esc(url)}" rel="noopener" target="_blank">${EF.esc(host)}</a>` +
+        ' (lieux et kilomètres seuls repris ; pas de profil, pas d\'altitude).';
+    }
     return ` Source du profil : <a href="${EF.esc(url)}" rel="noopener" target="_blank">${EF.esc(host)}</a>` +
       ' (image non reprise ici, ouverte sur le site source).';
   },
@@ -97,11 +101,20 @@ const EFEdition = {
     const k = c.cols;
     return `<h2>Par rapport à <a href="edition.html?annee=${EF.esc(String(a))}">${EF.esc(String(a))}</a></h2>` +
       '<p class="meta-line">Différences calculées entre les deux transcriptions, sans rédaction.' +
+      EFEdition.sourcesDifferentesText(a, c.edition) +
       (partielles.length ? ` Transcription partielle — ${EF.esc(partielles.join(' ; '))}.` : '') + '</p>' +
       `<p><b>Villes-étapes</b> : ${n(v.nombre)} (${n(v.nombre_precedente)} en ${n(a)}), dont ${n(v.communes)} déjà présentes.</p>` +
       liste('Nouvelles villes-étapes', v.nouvelles, 'aucune') + liste(`Villes-étapes de ${a} absentes`, v.absentes, 'aucune') +
       `<p><b>Cols et côtes imprimés</b> : ${n(k.nombre)} (${n(k.nombre_precedente)} en ${n(a)}), dont ${n(k.communs)} déjà franchis.</p>` +
       liste('Nouveaux cols et côtes', k.nouveaux, 'aucun') + liste(`Cols et côtes de ${a} absents`, k.absents, 'aucun');
+  },
+
+  /** Deux éditions lues sur des sources de nature différente : le dire. */
+  sourcesDifferentesText(a, b) {
+    const tiers = [a, b].filter((y) => EF.ANNEES_ITINERAIRE.includes(Number(y)));
+    return tiers.length === 1
+      ? ` Les sources diffèrent : ${tiers[0]} vient d'un itinéraire publié par un site tiers, faute de profils ; une différence peut tenir à la source plus qu'au parcours.`
+      : '';
   },
 
   /** Différences mises en mots par Claude (issue #680, partie 2) : texte
@@ -183,18 +196,18 @@ const EFEdition = {
 
   /** Laquelle des deux vues fait référence (issue #698) : l'itinéraire
    * transcrit ; la fiche de reconstitution, quand elle existe, est liée. */
-  referenceHtml(year, key, id) {
+  referenceHtml(year, key, id, etape) {
     if (!Number.isInteger(id)) return '';
-    return 'Pour le parcours, cet itinéraire transcrit du profil publié fait référence. '
+    return `Pour le parcours, cet itinéraire transcrit ${EF.motSource(etape).tiers ? 'd\'un itinéraire publié par un site tiers' : 'du profil publié'} fait référence. `
       + `<a href="${EF.esc(`stage.html?id=${id}`)}">Tracé routé ${String(key) === '0' ? 'du prologue' : `de l'étape ${EF.esc(key)}`} de ${EF.esc(year)}, avec son profil d'altitude</a> : `
       + 'il est calculé à part, à partir d\'autres points de passage, et peut passer ailleurs ou donner une autre distance.';
   },
 
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
-  checkText(c) {
+  checkText(c, etape) {
     if (!c) return 'non contrôlée';
     const part = `${c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : ''}${c.depart_exclu ? ', départ non compté' : ''}`;
-    return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
+    return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km ${EF.motSource(etape).au}${part} : ` +
       `${EF.signe(c.delta_pct)} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
   },
 
@@ -241,7 +254,7 @@ const EFEdition = {
   legendeCarteEdition(dessinees, tracees) {
     if (!tracees) return 'Les lieux placés de chaque étape, reliés en ligne droite entre voisins placés. Ce n\'est pas le tracé de la route.';
     const reste = dessinees - tracees;
-    return `${tracees === 1 ? 'Une étape tracée' : `${tracees} étapes tracées`} sur les routes d'aujourd'hui entre les lieux placés du profil ` +
+    return `${tracees === 1 ? 'Une étape tracée' : `${tracees} étapes tracées`} sur les routes d'aujourd'hui entre les lieux placés ` +
       '(BRouter, © les contributeurs d\'OpenStreetMap) — pas le tracé officiel de l\'époque ; en pointillé, les tronçons incertains.' +
       (reste > 0 ? ` ${reste === 1 ? 'Une autre étape est en lignes droites' : `${reste} autres étapes sont en lignes droites`} entre lieux placés, faute de tracé.` : '');
   },
@@ -259,9 +272,27 @@ const EFEdition = {
   },
 
   /** Profil des altitudes imprimées (km imprimés et mesurés), en SVG. */
-  profileSvg(points) {
+  /** Libellés de la page d'édition qui dépendent de la source : « profil »
+   * ne se dit pas d'une édition tirée d'un itinéraire (règle 27). */
+  libellesSource(stages) {
+    const tiers = stages.length > 0 && stages.every((s) => EF.motSource(s).tiers);
+    return tiers
+      ? { tiers, colonneKm: 'Itinéraire (km)', colonneControle: 'Part contrôlée : routés pour itinéraire (couverture)', relief: 'Altitudes', sansAltitude: 'L\'itinéraire publié par un site tiers ne donne pas d\'altitude.' }
+      : { tiers, colonneKm: 'Profil (km)', colonneControle: 'Part contrôlée : routés pour profil (couverture)', relief: 'Profil des altitudes imprimées', sansAltitude: 'Moins de deux altitudes imprimées : pas de profil.' };
+  },
+
+  /** En-têtes et colonnes de la page d'édition selon la source. */
+  appliquerSource(doc, stages) {
+    const lib = EFEdition.libellesSource(stages);
+    doc.getElementById('col-km').textContent = lib.colonneKm;
+    doc.getElementById('col-controle').textContent = lib.colonneControle;
+    // Sans altitude dans la source, la colonne serait vide d'un bout à l'autre.
+    doc.getElementById('stage-points').classList.toggle('sans-altitude', lib.tiers);
+  },
+
+  profileSvg(points, etape) {
     const pts = points.filter((p) => p.altitude_m != null && p.km != null);
-    if (pts.length < 2) return '<p class="meta-line">Moins de deux altitudes imprimées : pas de profil.</p>';
+    if (pts.length < 2) return `<p class="meta-line">${EF.esc(EFEdition.libellesSource(etape ? [etape] : []).sansAltitude)}</p>`;
     const W = 900;
     const H = 220;
     const pad = { l: 44, r: 12, t: 12, b: 28 };
@@ -429,7 +460,7 @@ if (typeof document !== 'undefined') {
   let etapeAffichee = null;
   function majReference() {
     const el = document.getElementById('stage-reference');
-    const ref = page && etapeAffichee != null ? EFEdition.referenceHtml(page.year, etapeAffichee, (reconstitutions[page.year] || {})[etapeAffichee]) : '';
+    const ref = page && etapeAffichee != null ? EFEdition.referenceHtml(page.year, etapeAffichee, (reconstitutions[page.year] || {})[etapeAffichee], page.stages.find((x) => x.key === etapeAffichee)) : '';
     el.innerHTML = ref;
     el.hidden = !ref;
   }
@@ -507,6 +538,7 @@ if (typeof document !== 'undefined') {
     // `edition.html` nu reste la page d'entrée des éditions (sitemap).
     EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'), undefined, anneeDansLAdresse);
     document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes, p.stages.some((e) => e.type));
+    EFEdition.appliquerSource(document, p.stages);
   }
 
   /** Carte de l'édition : une ligne par étape (lieux placés reliés en
@@ -599,10 +631,10 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-title').textContent = `${stageLabel(s)}${jour ? `, ${jour}` : ''}`;
     const gagne = (s.type ? `<p><strong>Type d'étape :</strong> ${EF.esc(EF.libelleType(s.type))}</p>` : '') +
       (s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '');
-    const src = EFEdition.sourceHtml(s.source_url);
+    const src = EFEdition.sourceHtml(s.source_url, s);
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
-    document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
-      ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
+    document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance ${EF.motSource(s).du} :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
+      ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check, s))}.${circuit}${src}</p>`;
     etapeAffichee = s.key;
     document.getElementById('etape-absente').style.display = 'none'; // ne vaut que pour l'étape demandée
     const voir = document.getElementById('voir-etape');
@@ -616,9 +648,9 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-map-legende').textContent = legende.resume;
     document.getElementById('stage-map-limites').textContent = legende.limites;
     document.getElementById('stage-map-limites-bloc').hidden = !legende.limites;
-    document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : 'Profil des altitudes imprimées';
+    document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : EFEdition.libellesSource([s]).relief;
     const boite = document.getElementById('stage-profile');
-    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s) : EFEdition.profileSvg(s.points);
+    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s) : EFEdition.profileSvg(s.points, s);
     document.getElementById('stage-profile-note').textContent = t ? EFTrace.chiffresTexte(t, traces.pas_alt_m, s) : '';
     const gpx = document.getElementById('stage-gpx');
     gpx.hidden = !t;

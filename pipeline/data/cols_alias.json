@@ -1,6 +1,13 @@
 {
- "_notes": "Fiches de col réunies ou tenues pour distinctes (issue #921, story 46.6). `memes` : identifiants de fiche (ceux que colsIndex produirait sans cette table) réunis en une fiche ; le premier de la liste donne l'identifiant et le nom, les autres y redirigent. `distincts` : paires posées à moins de 100 m (ou signalées en relecture) qui ne sont pas le même lieu, ou pas avec certitude. Un test refuse toute paire de fiches à moins de 100 m qui n'est dans aucune des deux listes : chaque coïncidence se tranche ici, avec son motif. `nom` (facultatif) : nom affiché de la fiche réunie quand son premier libellé porte une coquille.",
+ "_notes": "Fiches de col réunies ou tenues pour distinctes (issue #921, story 46.6). `memes` : identifiants de fiche (ceux que colsIndex produirait sans cette table) réunis en une fiche ; le premier de la liste donne l'identifiant et le nom, les autres y redirigent. `distincts` : paires posées à moins de 100 m (ou signalées en relecture) qui ne sont pas le même lieu, ou pas avec certitude. Un test refuse toute paire de fiches à moins de 100 m qui n'est dans aucune des deux listes : chaque coïncidence se tranche ici, avec son motif. `anciens` : ancien identifiant publié → identifiant actuel, quand un homonyme ajouté par une édition a suffixé la fiche (#1175). `nom` (facultatif) : nom affiché de la fiche réunie quand son premier libellé porte une coquille.",
  "memes": [
+  {
+   "ids": [
+    "col-badourade",
+    "col-babourade"
+   ],
+   "motif": "même col à Puivert : « Babourade » est la graphie de l'itinéraire de 1950 (memoireducyclisme.fr, tdf1950_12), à la position de la « côte de la Badourade » (Epic 28.7)"
+  },
   {
    "ids": [
     "sommet-puy-bort",
@@ -612,5 +619,8 @@
    ],
    "motif": "la Super Planche de 2022 prolonge l'arrivée au-delà de la Planche"
   }
- ]
+ ],
+ "anciens": {
+  "col-bataille": "col-bataille-449-52"
+ }
 }
