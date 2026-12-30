@@ -505,3 +505,15 @@ entrée : on la marque « absorbée par … ».
     trace dans une zone de confidentialité ; la carte des mini-sites la
     traversait d'une droite. Lister toutes les sorties d'une donnée masquée,
     dessins compris.
+59. **Une migration qui efface un marqueur d'après un recalcul suppose que le
+    calcul n'a pas changé** (29/12/2026, relecture de #1159). La migration
+    recalculait le drapeau « données synthétiques » des traces importées,
+    alors que le simulateur d'altitude avait changé depuis leur import : des
+    altitudes inventées seraient passées pour réelles. Elle a été retirée.
+    Avant d'écrire une telle migration, vérifier dans l'historique que le
+    calcul est le même qu'au moment de l'écriture de la donnée.
+60. **La version d'un commit se lit avant de demander son tag** (29/12/2026).
+    J'ai annoncé un « v2.0.1 » inexistant pour `c069bc0`, qui porte la
+    2.0.0. Lire la version dans le commit visé
+    (`git show <sha>:package.json`), jamais la déduire.
+

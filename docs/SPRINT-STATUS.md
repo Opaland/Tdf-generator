@@ -7554,7 +7554,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 
-- [ ] 54.8 (L) Lot de curation du 30/12. CA : les 7 `okAllerRetour` (1955/7, 1956/15,
+- [x] 54.8 (L) Lot de curation du 30/12. CA : les 7 `okAllerRetour` (1955/7, 1956/15,
   1957/7, 1957/8, 1959/1, 1959/20, 2015/19) et `okSansLui` 2016/15 traités (point
   corrigé sur une source, règles 6 et 17, ou note disant pourquoi l'aller-retour
   reste, avec l'écart sans lui, règle 24) ; les 24 étapes `voiture` rejouées au
@@ -7563,6 +7563,15 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   tranchés ; #1149 : 1983/12, 1984/1, 1986/1, 2, 20, 1987/3, 21, 24 (cause
   vérifiée, point corrigé ou « non établie » confirmée) ; leçons de #1160 dans
   `docs/APPRENTISSAGES.md`. Contrôles et traces régénérés par les scripts du dépôt.
+  Résultat : `okAllerRetour` 7 → 0 ; `okSansLui` 1 (2016/15, note mesurée :
+  −7,4 % sans le point de Cerdon) ; `voiture` 24 → 22 (1952/17 et 1953/17),
+  `dejaPlace` 4 → 0. Les 7 étapes entrées depuis le compte de 17 doivent leurs
+  tronçons en voiture à la 2.5.x : 1983/21 (2.5.0) et six de la 2.5.2, où des
+  points ajoutés ont créé des tronçons que BRouter refuse (1952/5, 1955/3,
+  1959/15, 1974/13, 1983/21) ou qu'il n'avait pas rendus ce jour-là (1952/17,
+  1953/17, rejoués sans voiture). #1149 : 1987/24 dans la tolérance, 1983/12 et
+  1987/21 dans la tolérance au tracé affiché seulement (+5,4 et +5,9 % au
+  contrôle), 1984/1 réduit à −16,3 %, 1986/1, 2, 20 et 1987/3 « non établie ».
 
 ## Tracé 1992, étape 10 repris sur le road book (demande de Cédric du 29/12/2026)
 
