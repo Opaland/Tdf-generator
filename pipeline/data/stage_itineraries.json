@@ -69064,11 +69064,8 @@
        "label": "La Petite-Bresse",
        "km": 114,
        "kind": "ville",
-       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1961_6) ; « La Petite Bresse » (OpenStreetMap, locality), cherché entre les points voisins (30/12/2026)",
-       "lat": 48.00804,
-       "lon": 6.88097,
-       "how": "nominatim",
-       "confidence": "ok"
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1961_6) ; « La Petite Bresse » (OpenStreetMap, locality), cherché entre les points voisins (30/12/2026) ; retiré (30/12/2026) : non placé : le lieu-dit trouvé était à 0,4 km de La Bresse pour 4,5 km au road book",
+       "confidence": "non-place"
       },
       {
        "label": "La Bresse",
@@ -79404,7 +79401,7 @@
        "km": 143.5,
        "kind": "ville",
        "confidence": "ok",
-       "note": "140 m imprimés ; imprimé « RANES » ; pas de km lisible sur le profil transcrit ; km 143,5 du road book (memoireducyclisme.fr, tdf1963_5) ; « Rânes » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "note": "140 m imprimés ; imprimé « RANES » ; pas de km lisible sur le profil transcrit ; km 143,5 du road book (memoireducyclisme.fr, tdf1963_5) ; « Rânes » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026) ; MNT 245 m pour 140 imprimés ; rien ne descend sous 204 m à 2 km : la cote de la source s’écarte, point gardé (30/12/2026)",
        "lat": 48.64205,
        "lon": -0.21094,
        "how": "nominatim"
@@ -80443,11 +80440,11 @@
        "label": "Le Hameau",
        "km": 192.5,
        "kind": "lieu-dit",
-       "note": "226 m imprimés ; pas de km lisible sur le profil transcrit ; km 192,5 du road book (memoireducyclisme.fr, tdf1963_9) ; « Le Hameau » (OpenStreetMap, locality), cherché entre les points voisins (30/12/2026)",
+       "note": "226 m imprimés ; pas de km lisible sur le profil transcrit ; km 192,5 du road book (memoireducyclisme.fr, tdf1963_9) ; « Le Hameau » (OpenStreetMap, locality), cherché entre les points voisins (30/12/2026) ; déplacé au quartier du Hameau de Pau, comme 1954/11 : le point précédent était un homonyme d’Idron (règles 6 et 7, 30/12/2026)",
        "confidence": "ok",
-       "lat": 43.29761,
-       "lon": -0.29833,
-       "how": "nominatim"
+       "lat": 43.30953,
+       "lon": -0.31693,
+       "how": "nominatim-manuel"
       },
       {
        "label": "Pau",
@@ -82623,7 +82620,7 @@
        "km": 220.5,
        "kind": "ville",
        "confidence": "ok",
-       "note": "418 m imprimés ; imprimé « CONLIÈGE » ; pas de km lisible sur le profil transcrit ; km 220,5 du road book (memoireducyclisme.fr, tdf1963_18) ; « Conliège » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "note": "418 m imprimés ; imprimé « CONLIÈGE » ; pas de km lisible sur le profil transcrit ; km 220,5 du road book (memoireducyclisme.fr, tdf1963_18) ; « Conliège » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026) ; MNT 317 m pour 418 imprimés ; le relief proche atteint cette cote : passage au-dessus du village non exclu, non tranché (image non relue) (30/12/2026)",
        "lat": 46.65467,
        "lon": 5.59891,
        "how": "nominatim"
@@ -99673,7 +99670,7 @@
        "km": 193.5,
        "kind": "ville",
        "confidence": "ok",
-       "note": "360 m imprimés ; km du road book (memoireducyclisme.fr, tdf1966_19) ; mairie (Nominatim) ; MNT 257 m pour 360 imprimés, rien ne dépasse 275 m à 2 km : la cote dévie (règle 14) ; placé le 30/12/2026",
+       "note": "360 m imprimés ; km du road book (memoireducyclisme.fr, tdf1966_19) ; mairie (Nominatim) ; MNT 257 m pour 360 imprimés, rien ne dépasse 275 m à 2 km : la cote dévie (règle 14) ; placé le 30/12/2026 ; MNT 257 m pour 360 imprimés ; rien ne dépasse 274 m à 2 km : la cote de la source s’écarte, point gardé (30/12/2026)",
        "lat": 45.32247,
        "lon": 4.99455,
        "how": "nominatim"
@@ -123484,7 +123481,7 @@
        "label": "Belbèze-en-Comminges",
        "km": 155.5,
        "kind": "ville",
-       "note": "220 m imprimés ; imprimé « BELBEZE-EN-COMMINGES » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_17) : « (Haute-Garonne) : D26 Belbèze-en-Comminges (km 155.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "note": "220 m imprimés ; imprimé « BELBEZE-EN-COMMINGES » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_17) : « (Haute-Garonne) : D26 Belbèze-en-Comminges (km 155.5) » : lieu placé à son village ou lieu-dit (index POI IGN) ; MNT 373 m pour 220 imprimés ; rien ne descend sous 294 m à 2 km : la cote de la source s’écarte, point gardé (30/12/2026)",
        "lat": 43.133388,
        "lon": 1.023765,
        "how": "ign",
@@ -128842,7 +128839,7 @@
        "label": "Pas-du-Frou",
        "km": 143,
        "kind": "lieu-dit",
-       "note": "500 m imprimés ; imprimé « PAS-DU-FROU » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1971_10) : « Pas-du-Frou (km 142.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "note": "500 m imprimés ; imprimé « PAS-DU-FROU » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1971_10) : « Pas-du-Frou (km 142.5) » : lieu placé à son village ou lieu-dit (index POI IGN) ; MNT 734 m pour 500 imprimés ; le relief proche couvre cette cote, mais la route du Pas du Frou est en corniche : point gardé, non tranché (image non relue) (30/12/2026)",
        "lat": 45.424825,
        "lon": 5.805541,
        "how": "ign",
@@ -129137,10 +129134,10 @@
        "label": "Forest-Saint-Julien",
        "km": 109,
        "kind": "ville",
-       "note": "1200 m imprimés ; imprimé « FOREST-ST-JULIEN » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1971_11) : « Forest-Saint-Julien (km 109) » : lieu placé à son village ou lieu-dit (index POI IGN)",
-       "lat": 44.644008,
-       "lon": 6.132026,
-       "how": "ign",
+       "note": "1200 m imprimés ; imprimé « FOREST-ST-JULIEN » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1971_11) : « Forest-Saint-Julien (km 109) » : lieu placé à son village ou lieu-dit (index POI IGN) ; déplacé à la mairie (MNT 1163 m pour 1200 imprimés ; 1045 m au point précédent) (règle 14, 30/12/2026)",
+       "lat": 44.6338137,
+       "lon": 6.1356121,
+       "how": "mairie",
        "confidence": "ok"
       },
       {
@@ -134747,7 +134744,7 @@
        "km": 51,
        "kind": "ville",
        "confidence": "ok",
-       "note": "459 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 51 (limite Haute-Garonne/Ariège) ; imprimé « PORTET-D' » ; bourg de Portet-d’Aspet (Nominatim) ; km 51 du road book (memoireducyclisme.fr, tdf1972_9) (30/12/2026)",
+       "note": "459 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 51 (limite Haute-Garonne/Ariège) ; imprimé « PORTET-D' » ; bourg de Portet-d’Aspet (Nominatim) ; km 51 du road book (memoireducyclisme.fr, tdf1972_9) (30/12/2026) ; MNT 855 m pour 459 imprimés ; rien ne descend sous 725 m à 2 km : la cote de la source s’écarte, point gardé (30/12/2026)",
        "lat": 42.9406504,
        "lon": 0.8656845,
        "how": "nominatim"
@@ -134786,7 +134783,7 @@
        "label": "Luzenac",
        "km": 73,
        "kind": "lieu-dit",
-       "note": "598 m imprimés ; hameau de Luzenac (Moulis, Nominatim) ; km 73 du road book (memoireducyclisme.fr, tdf1972_9) (30/12/2026)",
+       "note": "598 m imprimés ; hameau de Luzenac (Moulis, Nominatim) ; km 73 du road book (memoireducyclisme.fr, tdf1972_9) (30/12/2026) ; MNT 444 m pour 598 imprimés ; le relief proche atteint cette cote : passage au-dessus du hameau non exclu, non tranché (image non relue) (30/12/2026)",
        "confidence": "ok",
        "lat": 42.9538315,
        "lon": 1.0791651,
@@ -142809,9 +142806,9 @@
        "km": 190,
        "kind": "ville",
        "confidence": "ok",
-       "note": "152 m imprimés ; aucun km imprimé (colonne mesurée vers 190,8) ; pastille ronde sous la colonne ; Nominatim ; km 190 du road book (memoireducyclisme.fr, tdf1973_17) à la place du 191 mesuré (30/12/2026)",
-       "lat": 45.1745334,
-       "lon": 1.5792088,
+       "note": "152 m imprimés ; aucun km imprimé (colonne mesurée vers 190,8) ; pastille ronde sous la colonne ; Nominatim ; km 190 du road book (memoireducyclisme.fr, tdf1973_17) à la place du 191 mesuré (30/12/2026) ; déplacé à l’arrêt « Hôtel de Ville », comme 1969/20 : le point précédent était à 4,0 km de Brive pour 3 (règle 6, 30/12/2026)",
+       "lat": 45.1703825,
+       "lon": 1.5648475,
        "how": "nominatim"
       },
       {
@@ -145205,7 +145202,7 @@
        "label": "Carrefour D 30-N 785",
        "km": 58,
        "kind": "lieu-dit",
-       "note": "270 m imprimés ; imprimé « CARREFOUR D. 30-N. 785 » ; croisement D 30 × D 785 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "note": "270 m imprimés ; imprimé « CARREFOUR D. 30-N. 785 » ; croisement D 30 × D 785 (BD TOPO), numéros actuels déduits (30/12/2026) ; MNT 166 m pour 270 imprimés : écart non expliqué, croisement à vérifier (30/12/2026)",
        "confidence": "ok",
        "lat": 48.318216,
        "lon": -3.964381,
@@ -148229,7 +148226,7 @@
        "km": 210,
        "kind": "ville",
        "confidence": "ok",
-       "note": "312 m imprimés ; aucun km imprimé (colonne mesurée ≈ 209,5, sur le sommet du profil) ; imprimé « VENERQUE » ; bourg (Nominatim) ; km 210 du road book (memoireducyclisme.fr, tdf1974_14) à la place du 209,5 mesuré (30/12/2026)",
+       "note": "312 m imprimés ; aucun km imprimé (colonne mesurée ≈ 209,5, sur le sommet du profil) ; imprimé « VENERQUE » ; bourg (Nominatim) ; km 210 du road book (memoireducyclisme.fr, tdf1974_14) à la place du 209,5 mesuré (30/12/2026) ; MNT 174 m pour 312 imprimés ; rien ne dépasse 250 m à 2 km : la cote de la source s’écarte, point gardé (30/12/2026)",
        "lat": 43.4333976,
        "lon": 1.4424794,
        "how": "nominatim"
