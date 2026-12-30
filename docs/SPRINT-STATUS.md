@@ -7577,6 +7577,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   n'est ni placé ni dans la tolérance.
 - [x] 54.8 (L) Lots du 30/12 : 1975-1976 (#584, #581), relus, points mineurs en issue.
 - [x] 54.9 (L) Lot 1977-1978 (#577, #573), relu, points mineurs en issue.
+- [x] 54.10 (L) Lot 1979-1980 (#569, #561), relu, points mineurs en issue.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 
