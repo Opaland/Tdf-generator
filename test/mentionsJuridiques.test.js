@@ -53,5 +53,5 @@ test('source_url ne sert qu\'au lien de sourceHtml dans le frontend', () => {
       if (l.includes('source_url')) usages.push(`${f}: ${l.trim()}`);
     });
   }
-  assert.deepStrictEqual(usages, ['edition.js: const src = EFEdition.sourceHtml(s.source_url);']);
+  assert.deepStrictEqual(usages, ['edition.js: const src = EFEdition.sourceHtml(s.source_url, s);']);
 });
