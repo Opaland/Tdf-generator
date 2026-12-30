@@ -107277,9 +107277,9 @@
      ],
      "note": "Départ : Arlon → Habay-la-Neuve 12,9 km à vol d'oiseau pour 12 au profil, départ réel hors du centre, non situé (règle 25). Tronçons signalés au contrôle (règle 11) : Velaine → Ligny 8,1 km routés (5,1 à vol d'oiseau) pour 5,0 au profil : la ligne droite tient dans le profil, le routage à vélo fait un détour (routeur, règle 20).",
      "route_check": {
-      "routed_km": 196.5,
+      "routed_km": 196.6,
       "profile_km": 198.5,
-      "delta_pct": -1,
+      "delta_pct": -0.9,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
@@ -107573,15 +107573,21 @@
        "label": "Bosc-Bordel",
        "km": 207,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "230 m imprimés ; km imprimé illisible (étiquette présente) ; colonne du nom mesurée ≈ 207,2 ; km imprimé présent mais illisible, km de la colonne mesurée ; non placé : km imprimé illisible (règle 12 du projet : pas de km inventé)"
+       "confidence": "ok",
+       "note": "230 m imprimés ; km imprimé présent mais illisible, km de la colonne mesurée ; km du road book (memoireducyclisme.fr, tdf1968_4) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 49.59263,
+       "lon": 1.40777,
+       "how": "nominatim"
       },
       {
        "label": "Buchy",
        "km": 211,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "192 m imprimés ; km imprimé illisible (étiquette présente) ; colonne du nom mesurée ≈ 210,0-211,2 ; km imprimé présent mais illisible, km de la colonne mesurée ; non placé : km imprimé illisible (règle 12 du projet : pas de km inventé)"
+       "confidence": "ok",
+       "note": "192 m imprimés ; km imprimé présent mais illisible, km de la colonne mesurée ; km du road book (memoireducyclisme.fr, tdf1968_4) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 49.58434,
+       "lon": 1.35835,
+       "how": "nominatim"
       },
       {
        "label": "Le Bus",
@@ -107594,8 +107600,11 @@
        "label": "Blainville-Crevon",
        "km": 222,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "100 m imprimés ; km imprimé illisible ; colonne mesurée ≈ 221,8-222,3 ; km imprimé présent mais illisible, km de la colonne mesurée ; non placé : km imprimé illisible (règle 12 du projet : pas de km inventé)"
+       "confidence": "ok",
+       "note": "100 m imprimés ; km imprimé présent mais illisible, km de la colonne mesurée ; km du road book (memoireducyclisme.fr, tdf1968_4) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 49.5032,
+       "lon": 1.3011,
+       "how": "nominatim"
       },
       {
        "label": "Forgettes",
@@ -107616,13 +107625,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 236.4,
+      "routed_km": 239.6,
       "profile_km": 231.5,
-      "delta_pct": 2.1,
+      "delta_pct": 3.5,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 29,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -108277,11 +108286,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Loiré-sur-Nie",
+       "label": "Loiré",
        "km": 134.5,
        "kind": "ville",
-       "note": "12 m imprimés ; imprimé « LOIRÉ » ; km peu lisible (134½ ou 135 ; colonne ≈ 134,9-135,0) ; Loiré-sur-Nie (Charente-Maritime) est à plus de 55 km du parcours : nom à relire, non placé (règle 23)",
-       "confidence": "non-place"
+       "note": "12 m imprimés ; imprimé « LOIRÉ » ; km peu lisible (134½ ou 135 ; colonne ≈ 134,9-135,0) ; km 134,5 du road book (memoireducyclisme.fr, tdf1968_8), qui écrit « Loiré » ; village de Loiré à Vérines (Nominatim), 10 m au MNT, entre Sérigny (6,1 km à vol d’oiseau pour 7,5) et Fontpatour (#612) ; ce n’est pas la commune de Loiré-sur-Nie, à plus de 55 km",
+       "confidence": "ok",
+       "lat": 46.2096,
+       "lon": -0.99203,
+       "how": "nominatim"
       },
       {
        "label": "Fontpatour",
@@ -108397,13 +108409,13 @@
      ],
      "note": "Départ : Nantes → Viais 11,3 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25). Tronçons signalés au contrôle (règle 11) : Rochefort → Cadeuil 23,0 km routés (20,5 à vol d'oiseau) pour 34,5 au profil : détour non jalonné, Carrefour N 137-D 117 E4, Pont Saint-Clément, Carrefour près Saint-Fort non placé(s) entre les deux.",
      "route_check": {
-      "routed_km": 206.6,
+      "routed_km": 207.7,
       "profile_km": 214,
-      "delta_pct": -3.5,
+      "delta_pct": -2.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 24,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -108714,9 +108726,9 @@
       },
       {
        "label": "Laharie",
-       "km": 91.5,
+       "km": 91,
        "kind": "lieu-dit",
-       "note": "70 m imprimés ; retiré : le point de Laharie (Nominatim) faisait un aller-retour de 1,2 km vers Souquet au contrôle BRouter, et la mairie de la commune (Onesse-Laharie) est à Onesse (règles 9 et 17)",
+       "note": "70 m imprimés ; retiré : le point de Laharie (Nominatim) faisait un aller-retour de 1,2 km vers Souquet au contrôle BRouter, et la mairie de la commune (Onesse-Laharie) est à Onesse (règles 9 et 17) ; km 91,0 du road book (memoireducyclisme.fr, tdf1968_10)",
        "confidence": "non-place"
       },
       {
@@ -108832,7 +108844,7 @@
      ],
      "note": "Départ : Bordeaux → Jauge 18,4 km à vol d'oiseau pour 13,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (+5,5 %, 197,3 km pour 187) et plus encore en voiture (+10,3 %, 206,2 km) : Liposthey → Labouheyre fait 12,2 km à vol d'oiseau pour 12 au profil (15,1 à vélo), Le Muret → Liposthey 10,8 pour 11 — km imprimés vraisemblablement courts sur la N 10 ; Laharie et le Souquet ne sont pas placés ; écart non résolu (règle 20).",
      "route_check": {
-      "routed_km": 197.3,
+      "routed_km": 197.2,
       "profile_km": 187,
       "delta_pct": 5.5,
       "tolerance_pct": 5,
@@ -108938,8 +108950,11 @@
        "label": "Udiren",
        "km": 67,
        "kind": "lieu-dit",
-       "note": "113 m imprimés ; imprimé « UDIREN » (lecture peu sûre) ; recherche bornée autour des voisins (Nominatim, index POI de l'IGN, variantes du nom) sans candidat portant ce nom : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "113 m imprimés ; imprimé « UDIREN » (lecture peu sûre) ; hameau d’Undurein (Nominatim) ; placé le 30/12/2026",
+       "confidence": "ok",
+       "lat": 43.28272,
+       "lon": -0.87682,
+       "how": "nominatim"
       },
       {
        "label": "Mauléon-Soule",
@@ -109093,7 +109108,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 20,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
@@ -110238,10 +110253,13 @@
       },
       {
        "label": "Carmaux",
-       "km": 14.5,
+       "km": 15,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "254 m imprimés ; aucun km imprimé (mesuré ≈ 14,6) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "254 m imprimés ; km du road book (memoireducyclisme.fr, tdf1968_16) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 44.04963,
+       "lon": 2.1583,
+       "how": "nominatim"
       },
       {
        "label": "Almayrac",
@@ -110302,10 +110320,13 @@
       },
       {
        "label": "Rieupeyroux",
-       "km": 52.5,
+       "km": 53,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "718 m imprimés ; aucun km imprimé (mesuré ≈ 52,7) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "718 m imprimés ; km du road book (memoireducyclisme.fr, tdf1968_16) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 44.30671,
+       "lon": 2.2366,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour N 46-D 26",
@@ -110378,8 +110399,11 @@
        "label": "Saint-Parthem",
        "km": 107.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « St-PARTHEM » ; aucun km imprimé (un simple point dans la rangée des km) (mesuré ≈ 107,5) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « St-PARTHEM » ; km du road book (memoireducyclisme.fr, tdf1968_16) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 44.6263,
+       "lon": 2.31436,
+       "how": "nominatim"
       },
       {
        "label": "Viellevie",
@@ -110470,14 +110494,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 196.4,
+      "routed_km": 196.5,
       "profile_km": 195,
-      "delta_pct": 0.7,
+      "delta_pct": 0.8,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 20,
-      "suspect_legs": 3,
+      "legs": 23,
+      "suspect_legs": 4,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -110985,10 +111009,10 @@
        "label": "Saint-Pierre-d'Entremont",
        "km": 194,
        "kind": "ville",
-       "note": "644 m imprimés ; imprimé « St PIERRE D'ENTREMONT » ; km peu lisible (194 ou 193½)",
-       "lat": 45.41791,
-       "lon": 5.85514,
-       "how": "commune-ign",
+       "note": "644 m imprimés ; imprimé « St PIERRE D'ENTREMONT » ; km peu lisible (194 ou 193½) ; replacé au bourg, à son église Saint-Pierre, point de 1965/17 et 1987/20 (règle 6, #629) : le point de la commune iséroise était au sud du bourg",
+       "lat": 45.41505,
+       "lon": 5.85399,
+       "how": "manual",
        "confidence": "ok"
       },
       {
@@ -111034,9 +111058,9 @@
      ],
      "note": "Départ : Saint-Étienne → Col du Grand Bois 14 km à vol d'oiseau pour 13,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 224.3,
+      "routed_km": 224.7,
       "profile_km": 222,
-      "delta_pct": 1,
+      "delta_pct": 1.2,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
@@ -111538,10 +111562,13 @@
       },
       {
        "label": "Lac des Rouges-Truites",
-       "km": 139.5,
+       "km": 140,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "934 m imprimés ; imprimé « LAC DES ROUGES / TRUITES » ; aucun km imprimé (mesuré ≈ 139,4) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "934 m imprimés ; imprimé « LAC DES ROUGES / TRUITES » ; km du road book (memoireducyclisme.fr, tdf1968_20), qui écrit « N437 Le lac des rouges truites » ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.60712,
+       "lon": 5.99833,
+       "how": "nominatim"
       },
       {
        "label": "Foncine-le-Bas",
@@ -111613,8 +111640,11 @@
        "label": "L'Abergement-du-Navois",
        "km": 199.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "745 m imprimés ; imprimé « L'ABERGEMENT- / DU-NAVOIS » ; aucun km imprimé (mesuré ≈ 199,3 ; à 0,7 de la graduation 200) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "745 m imprimés ; imprimé « L'ABERGEMENT- / DU-NAVOIS » ; km du road book (memoireducyclisme.fr, tdf1968_20) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.97689,
+       "lon": 6.07881,
+       "how": "nominatim"
       },
       {
        "label": "Déservillers",
@@ -111628,10 +111658,13 @@
       },
       {
        "label": "Amancey",
-       "km": 208.5,
+       "km": 209,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "600 m imprimés ; aucun km imprimé (mesuré ≈ 208,6) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "600 m imprimés ; km du road book (memoireducyclisme.fr, tdf1968_20) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.03823,
+       "lon": 6.0711,
+       "how": "nominatim"
       },
       {
        "label": "Cléron",
@@ -111690,14 +111723,14 @@
      ],
      "note": "Départ : Sallanches → Magland 9,4 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25). Tronçons signalés au contrôle (règle 11) : Reignier → Genève 15,4 km routés (11,9 à vol d'oiseau) pour 22,5 au profil : détour non jalonné, Bas-Mornex, Collonges-sous-Salève non placé(s) entre les deux.",
      "route_check": {
-      "routed_km": 223.6,
+      "routed_km": 223.8,
       "profile_km": 234,
       "delta_pct": -4.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 26,
-      "suspect_legs": 1,
+      "legs": 29,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -111739,8 +111772,11 @@
        "label": "Marnay",
        "km": 19,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "230 m imprimés ; aucun km imprimé (mesuré ≈ 19,0) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "230 m imprimés ; km du road book (memoireducyclisme.fr, tdf1968_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.28974,
+       "lon": 5.77135,
+       "how": "nominatim"
       },
       {
        "label": "Chaumercenne",
@@ -112038,7 +112074,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 30,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -112290,10 +112326,13 @@
       },
       {
        "label": "Rumelange",
-       "km": 181,
+       "km": 182.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "296 m imprimés ; aucun km imprimé (mesuré ≈ 180,8) ; relié à Kayl par un crochet ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "296 m imprimés ; relié à Kayl par un crochet ; km du road book (memoireducyclisme.fr, tdf1968_1) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 49.46111,
+       "lon": 6.03072,
+       "how": "nominatim"
       },
       {
        "label": "Côte de Langengrund",
@@ -112314,18 +112353,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 175.1,
+      "routed_km": 178,
       "profile_km": 178,
-      "delta_pct": -1.6,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 21,
-      "suspect_legs": 1,
+      "legs": 22,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Tronçons signalés au contrôle (règle 11) : Kayl → Esch-sur-Alzette 6,8 km routés (4,2 à vol d'oiseau) pour 10,5 au profil : détour non jalonné, Rumelange, Côte de Langengrund non placé(s) entre les deux."
+     "note": "Kayl → Esch-sur-Alzette : Rumelange est placé depuis le 30/12/2026 (km du road book) ; la côte de Langengrund n’est pas placée."
     },
     "3b": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1968/68_3b.jpg",
@@ -112334,7 +112373,7 @@
        "label": "Anderlecht",
        "km": 0,
        "kind": "ville",
-       "note": "45 m imprimés ; départ ; imprimé « (FOREST) ANDERLECHT »",
+       "note": "45 m imprimés ; départ ; imprimé « (FOREST) ANDERLECHT » ; le road book (memoireducyclisme.fr, tdf1968_3) écrit « Forest - Anderlecht » ; 3 km de la maison communale d’Anderlecht, qui éloignerait encore le départ de Lennik (#612) : point gardé",
        "lat": 50.82869,
        "lon": 4.28956,
        "how": "nominatim",
@@ -113213,7 +113252,7 @@
        "label": "Limoges",
        "km": 16.4,
        "kind": "lieu-dit",
-       "note": "imprimé « LIMOGES » ; décimale peu lisible (16,4 ou 16,5), trait ≈ 16,5 ; Limoges-Fourches tombe à 5,2 km de Cramayel pour 3,9 : non placé (règle 21)",
+       "note": "imprimé « LIMOGES » ; décimale peu lisible (16,4 ou 16,5), trait ≈ 16,5 ; Limoges-Fourches tombe à 5,2 km de Cramayel pour 3,9 : non placé (règle 21) ; non placé : la commune de Limoges-Fourches (Nominatim) est à 5,2 km à vol d’oiseau de Cramayel pour 3,9 au profil (règle 11, 30/12/2026)",
        "confidence": "non-place"
       },
       {
