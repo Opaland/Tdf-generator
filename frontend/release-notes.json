@@ -1,5 +1,27 @@
 [
   {
+    "version": "2.5.2",
+    "date": "2026-12-30",
+    "title": "Des milliers de lieux en plus",
+    "resume": [
+      "Éditions 1951 à 1974 : plus d'un millier de villages et de carrefours placés, avec les road books de Mémoire du cyclisme.",
+      "Des étapes sans tracé ou sans contrôle en ont désormais un ; les écarts, parfois plus grands, restent affichés.",
+      "2007, dernière étape : l'arrivée aux Champs-Élysées est indiquée."
+    ],
+    "moteur": {
+      "bugs": [
+        "Le contrôle des itinéraires enregistre après chaque étape ; son aide ne lance plus rien.",
+        "Un tracé à circuit arrêté trop tôt n'est plus tenu pour complet."
+      ]
+    },
+    "application": {
+      "bugs": [
+        "Notes d'étape et écarts remis d'accord sur les éditions reprises.",
+        "Fenêtre des nouveautés : plus de référence à un élément disparu pour les lecteurs d'écran."
+      ]
+    }
+  },
+  {
     "version": "2.5.1",
     "date": "2026-12-29",
     "title": "Parcours mieux placés",

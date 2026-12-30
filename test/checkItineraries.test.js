@@ -11,7 +11,7 @@ process.env.ETAPEFORGE_OFFLINE = '1';
 
 const { test, after } = require('node:test');
 const assert = require('node:assert');
-const { checkStage, checkStoredStage, officialKm, measuredTowns, isSuspectLeg, isBacktrack, isUncertainBacktrack, retracedKm } = require('../scripts/check-itineraries');
+const { main, checkStage, checkStoredStage, officialKm, measuredTowns, isSuspectLeg, isBacktrack, isUncertainBacktrack, retracedKm } = require('../scripts/check-itineraries');
 
 after(() => {
   require('../backend/db').closeDb();
@@ -193,4 +193,36 @@ test('retracedKm : une petite boucle avant de reprendre la route d\'arrivée res
   // à 2,5 km, puis 1,5 km vers le sud dessus.
   const loop = [...line([0, 3], [0.2, 3], 2), ...line([0.2, 3], [0.2, 2.5], 5).slice(1), ...line([0.2, 2.5], [0, 2.5], 2).slice(1), ...line([0, 2.5], [0, 1], 15).slice(1)];
   assert.ok(retracedKm(IN, loop) >= 1.4, String(retracedKm(IN, loop)));
+});
+
+// #1166 : le fichier ne s'écrivait qu'en fin de lancement, et --help lançait tout.
+test('main : écrit après chaque étape ; --help et une option inconnue ne lancent rien', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-itinmain-'));
+  const file = path.join(dir, 'itineraires.json');
+  const etape = () => ({ length_km: 100, towns: [town('A', 0), town('A2', 1), town('B', 50), town('C', 100)] });
+  const contenu = JSON.stringify({ editions: { 1900: { stages: { 1: etape(), 2: etape() } } } });
+  fs.writeFileSync(file, contenu);
+  let appels = 0;
+  let vu = false;
+  const legRouter = async (a, b) => {
+    appels++;
+    // Pendant l'étape 2 : la mesure de l'étape 1 est déjà écrite.
+    if (appels === 4) vu = !!JSON.parse(fs.readFileSync(file, 'utf8')).editions[1900].stages[1].route_check;
+    return (b.km - a.km) * 1000;
+  };
+  const log = console.log;
+  const sorties = [];
+  console.log = (l) => sorties.push(l);
+  try {
+    await main(['--help'], { file, legRouter });
+    await assert.rejects(main(['--write', '--aide'], { file, legRouter }), /option inconnue : --aide/);
+    assert.strictEqual(appels, 0);
+    assert.strictEqual(fs.readFileSync(file, 'utf8'), contenu);
+    await main(['--write'], { file, legRouter });
+  } finally {
+    console.log = log;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  assert.ok(vu);
+  assert.match(sorties[0], /^Usage :/);
 });

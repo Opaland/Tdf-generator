@@ -60,6 +60,9 @@ dans la même PR que son correctif.
    1987/6). Exception tolérée : un col majeur indispensable à la mesure,
    ajouté avec « km lu sur la graduation » dans sa note (Col de
    Marie-Blanque 1986/12).
+   **Sauf avec le km d'un road book cité** (memoireducyclisme.fr,
+   30/12/2026) : un nom sans km imprimé se place au km que le road book de
+   l'étape lui donne, la note de chaque point citant la page et ce km.
    **Sauf un nom posé sur une graduation, dans la série 1969-1985**
    (décision de Cédric du 23/11/2026, issue #601) : sur ces profils,
    l'éditeur n'imprime pas le km d'un point quand il coïncide avec une

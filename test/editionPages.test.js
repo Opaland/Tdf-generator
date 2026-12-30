@@ -201,3 +201,50 @@ test('page à lire : distance inconnue écrite « — » (#1111)', () => {
   assert.match(typeof html === 'string' ? html : html.html, /<strong>Distance du profil :<\/strong> — km/);
   assert.doesNotMatch(typeof html === 'string' ? html : html.html, /Distance du profil :<\/strong> 0 km/);
 });
+
+// #1166, 2007/20 : arrivée portée alors que la fin du parcours n'est pas transcrite.
+test('finManquante : une arrivée portée ne suffit pas si le parcours s’arrête bien avant', () => {
+  const st = (avant, plus = {}, fin = {}) => ({ partial: true, length_km: 146, ...plus, towns: [
+    { label: 'A', km: 0, kind: 'ville', lat: 48, lon: 2 },
+    { label: 'B', km: avant, kind: 'ville', lat: 48.1, lon: 2 },
+    { label: 'Paris', km: 146, kind: 'ville', ...fin },
+  ] });
+  assert.strictEqual(ep.finManquante(st(74)), true);
+  assert.strictEqual(ep.finManquante(st(130)), false);
+  // Le circuit final, jamais tracé, ne compte pas comme un manque.
+  assert.strictEqual(ep.finManquante(st(74, { circuit_km: 80 })), false);
+  assert.strictEqual(ep.finManquante({ ...st(74), partial: false }), false);
+  // Arrivée placée : on y est arrivé, quel que soit le trou qui précède.
+  assert.strictEqual(ep.finManquante(st(74, {}, { lat: 48.87, lon: 2.3 })), false);
+});
+
+test('2007/20 : arrivée dite sur la page, étape toujours tenue pour incomplète', () => {
+  const it = ep.readEditions()['2007'].stages['20'];
+  assert.strictEqual(ep.editionPage(2007).stages.find((s) => s.key === '20').arrivee, 'Paris Champs-Élysées');
+  assert.strictEqual(ep.finManquante(it), true);
+  assert.strictEqual(require('../pipeline/recits').stageFacts(2007, '20'), null);
+});
+
+// #1166 : la page donne un écart là où la note disait seulement « non contrôlable ».
+test('2007/20 et 2022/21 : la note cite l’écart affiché par la page', () => {
+  const T = require('../pipeline/traces');
+  const trace = require('../frontend/trace.js');
+  const F = trace.EFTrace || trace;
+  for (const [an, k] of [[2007, '20'], [2022, '21']]) {
+    const s = ep.editionPage(an).stages.find((x) => x.key === k);
+    const vu = F.ecartAffiche(T.tracesEdition(an).etapes[k], s);
+    const pct = `${String(vu.delta_pct).replace('-', '−').replace('.', ',')} %`;
+    assert.ok(s.note.includes(`Écart affiché sur la page : ${pct}`), `${an}/${k} : ${pct} attendu`);
+  }
+});
+
+// #1166 : le Pavé des Gardes se place au sommet de sa route (règle 6), pas à l'arrêt de bus.
+test('Pavé des Gardes : un même sommet dans toutes les éditions où la côte est placée', () => {
+  const positions = new Set();
+  for (const ed of Object.values(ep.readEditions())) {
+    for (const st of Object.values(ed.stages)) {
+      for (const t of st.towns) if (t.kind === 'côte' && /pav[ée].des.gardes/i.test(t.label) && Number.isFinite(t.lat)) positions.add(`${t.lat},${t.lon}`);
+    }
+  }
+  assert.deepStrictEqual([...positions], ['48.80869,2.2037']);
+});

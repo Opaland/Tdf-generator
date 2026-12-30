@@ -39,11 +39,18 @@ function traceDe(db, stageId, lire = charger) {
   return trace ? { trace, etape: an.stages[k.key] } : null;
 }
 
-/** Le tracé part du premier lieu et finit au dernier, ou à l'entrée du
- * circuit final : sinon il lui manque un bout, le routage fait mieux. */
+/** Part, avant le circuit final, qu'un tracé à circuit doit au moins relier
+ * (la moitié, comme pour le contrôle des distances). */
+const PART_AVANT_CIRCUIT = 0.5;
+
+/** Le tracé part du premier lieu et finit au dernier : sinon il lui manque un
+ * bout, le routage fait mieux. Avec un circuit final, il peut s'arrêter avant
+ * son entrée (lieux non placés, dit par circuitNonTrace), pas avant la moitié. */
 function complet({ trace, etape }) {
   const der = trace.lieux[trace.lieux.length - 1];
-  return trace.lieux[0] === 0 && (trace.circuit === true || der === etape.towns.length - 1);
+  if (trace.lieux[0] !== 0) return false;
+  if (trace.circuit !== true) return der === etape.towns.length - 1;
+  return etape.towns[der].km >= etape.circuit_km * PART_AVANT_CIRCUIT;
 }
 
 /** Une étape à deux points posés par l'import : la curation (vias) et les

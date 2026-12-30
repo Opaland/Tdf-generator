@@ -14,7 +14,7 @@ after(() => fs.rmSync(dir, { recursive: true, force: true }));
 const { getDb } = require('../backend/db');
 const { stageDate } = require('../pipeline/recits');
 const T = require('../pipeline/traces');
-const { parcoursTranscrit, etapesARetracer, ROUTEUR } = require('../pipeline/parcoursTranscrit');
+const { complet, parcoursTranscrit, etapesARetracer, ROUTEUR } = require('../pipeline/parcoursTranscrit');
 const { aReprendre } = require('../scripts/reprendre-mal-placees');
 
 const db = getDb();
@@ -80,6 +80,10 @@ test('routage ordinaire : étape curée, modifiée, à soi, sans tracé, ou trac
   const sansFin = etape();
   delete sansFin.towns[5].lat;
   assert.strictEqual(suivre(creer(), lireDe(sansFin, tracer(sansFin))), null, 'arrivée non placée');
+  // Circuit : le tracé arrêté au km 10 sur 29 ne tient pas l'étape (#1166).
+  const court = { ...etape(), circuit_km: 29 };
+  for (const i of [3, 4]) delete court.towns[i].lat;
+  assert.strictEqual(complet({ trace: tracer(court), etape: court }), false, 'moins de la moitié avant le circuit');
   const circuit = { ...etape(), circuit_km: 26 };
   const r = suivre(creer(), lireDe(circuit, tracer(circuit)));
   assert.deepStrictEqual(r.circuitNonTrace, { depuisKm: 26, km: 4 }, 'circuit final non tracé : suivi, et dit');

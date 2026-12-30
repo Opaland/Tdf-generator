@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { townsStageFor } = require('./placeSearch');
-const { kmIsPrinted, etapeWikipedia } = require('./editionPages');
+const { kmIsPrinted, etapeWikipedia, finManquante, PART_MINIMALE } = require('./editionPages');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const NARRATIVES_FILE = path.join(DATA_DIR, 'stage_narratives.json');
@@ -93,10 +93,6 @@ function printedCategory(note) {
  * curation (hypothèses, écarts du profil) n'y entre : seulement ce que le
  * profil imprime et les champs structurés. null si l'étape n'est pas curée, n'a qu'un point, ou si son profil ne
  * couvre qu'une partie de l'étape. */
-/** Part de la distance de Wikipédia qu'un profil doit couvrir (même marge
- * de 25 % que le contrôle `distance` de scripts/audit-curation.js). */
-const PART_MINIMALE = 0.75;
-
 function stageFacts(year, key) {
   const { itineraries, towns } = sources();
   const it = itineraries[String(year)] && itineraries[String(year)].stages[String(key)];
@@ -105,6 +101,8 @@ function stageFacts(year, key) {
   const pts = it.towns || [];
   // Un seul point (profil incomplet) ne fait pas un parcours : « 0 km » (41.9s).
   if (pts.length < 2) return null;
+  // Arrivée portée mais fin du parcours non transcrite (2007/20).
+  if (finManquante(it)) return null;
   // Un profil d'un seul tour de circuit, ou coupé avant l'arrivée, ferait
   // annoncer une arrivée et une distance fausses (1982/1 : 23 km pour 207).
   const fin = pts[pts.length - 1];

@@ -7547,6 +7547,10 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   #1081, #1082 et #1068 livrées ; #1149 passée en revue (1951-1969 en entier,
   liste prioritaire 1981-2006 et 2002/1-2) ; reprises partielles de 1975 à
   1980 (#561, #569, #573, #577, #581, #584), qui restent ouvertes.
+- [x] 54.7 (L) Troisième vague (2.5.2) : reprises de 1951 à 1974 avec les road
+  books de memoireducyclisme.fr (règle 4 précisée), placements contrôlés, et
+  restes de code de #1166. Les issues d'édition restent ouvertes pour ce qui
+  n'est ni placé ni dans la tolérance.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 
