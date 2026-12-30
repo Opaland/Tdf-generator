@@ -7612,6 +7612,21 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   Porcelette, la recherche par lieu cite désormais Boucheporn (deux tests mis à
   jour).
 
+## Epic 55 — Vue d'ensemble des tracés (issue #1169)
+
+- [x] 55.1 (L) Une page « Tous les tracés » (`ensemble.html`, rangée sous
+  Explorer, sur le site public comme en local). CA :
+  - tous les tracés routés à jour (`pipeline/data/traces/`) superposés,
+    colorés par époque, sans transfert entre étapes ; un clic sur un tracé
+    ouvre son édition (plusieurs éditions sous le doigt : elles sont listées) ;
+  - aucune ligne droite présentée comme un tracé : une étape sans tracé n'est
+    pas dessinée, l'année ou l'étape qui manque est dite ;
+  - frise de couverture de 1903 à la dernière édition : étapes tracées sur
+    étapes au programme, « sans tracé », « pas de Tour » — en texte, pas
+    seulement par la couleur ;
+  - géométries simplifiées, `data/vue-ensemble.json` sous 400 Ko ; lisible à
+    390 px sans débordement ; aucune violation axe.
+
 ## Tour 1950 sur les itinéraires d'un site tiers (issue #1175, décision de Cédric du 30/12/2026)
 
 - [ ] 33.40 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil

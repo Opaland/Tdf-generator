@@ -67,6 +67,11 @@ module.exports = function registerItineraries(app) {
     res.json(v);
   });
 
+  // Tous les tracés (issue #1169) : même vue que data/vue-ensemble.json.
+  app.get('/api/vue-ensemble', (req, res) => {
+    res.json(require('../../pipeline/vueEnsemble').vueEnsemble());
+  });
+
   // Données ouvertes (issue #775) : manifeste et fichiers, mêmes contenus
   // que data/telecharger.json et data/<fichier> du site statique.
   app.get('/api/telecharger', (req, res) => {
