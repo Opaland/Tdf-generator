@@ -201,7 +201,7 @@ test('nearResultsHtml : échappement, couverture toujours affichée, « aucun r�
   assert.match(approx, /position du point approchée/);
   assert.doesNotMatch(approx, /homonyme possible/);
   assert.match(itin, /href="https:\/\/x\.test\/a&quot;b\.jpg"[^>]*>profil officiel/);
-  assert.match(itin, /1 étape\(s\) au profil officiel détaillé/);
+  assert.match(itin, /1 étape\(s\) au parcours détaillé/);
   const ok = nearResultsHtml({ ...data, results: [{ ...data.results[0], basis: 'itinerary-point', routeCheck: { deltaPct: 3.2, tolerancePct: 5, carLegs: 1, legs: 10 } }] });
   assert.match(ok, /itinéraire contrôlé : route à \+3,2 % du kilométrage officiel \(tolérance ±5 %\)/);
   const hors = nearResultsHtml({ ...data, results: [{ ...data.results[0], basis: 'itinerary-segment', routeCheck: { deltaPct: -9.5, tolerancePct: 5, carLegs: 6, legs: 10 } }] });

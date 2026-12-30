@@ -95,10 +95,12 @@ test('position corrigée d’après un profil : pas de coordonnées', () => {
   }
   assert.strictEqual(retenues.length, 8, 'Vassivière ×4, Eurotunnel ×1, Serre Chevalier (Villeneuve) ×2, Pal ×1');
   // Toute autre note qui nomme un itinéraire transcrit est connue : Andorre,
-  // fondée sur Wikipédia et Wikidata (voir donneesOuvertes.js).
+  // fondée sur Wikipédia et Wikidata (voir donneesOuvertes.js), et le Parc
+  // des Princes de l'arrivée 1950, point OpenStreetMap du stade déjà publié
+  // pour les éditions suivantes : l'itinéraire n'en donne que le nom.
   const autres = new Set();
   for (const e of Object.values(towns.editions)) for (const s of e.stages) for (const p of [s.start, s.finish]) if (p && p.note && /stage_itin|itin[eé]raire/i.test(p.note) && !D.retenue(p)) autres.add(p.label);
-  assert.deepStrictEqual([...autres], ['Andorra']);
+  assert.deepStrictEqual([...autres].sort(), ['Andorra', 'Paris']);
   assert.ok(!D.retenue({ note: 'ville (Nominatim boundary/city)' }) && !D.retenue({}) && !D.retenue(null));
   // Ces coordonnées ne sortent dans aucun fichier, villes comprises.
   const tout = D.fichiers().map((f) => f.contenu).join('\n');

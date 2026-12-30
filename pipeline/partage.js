@@ -40,7 +40,7 @@ function descriptionCol(c) {
   const [seule] = n + a === 1 ? [...c.passages, ...arrivees] : [];
   const quand = annees.length > 1 ? `de ${annees[0]} à ${annees[annees.length - 1]}` : `en ${annees[0]}${seule && seule.stage != null ? ` (${EF.etapeBas(seule.stage)})` : ''}`;
   // Arrivées d'étape dites à part des passages (issue #919).
-  return `${c.name} : ${[n || !a ? `${nb(n)} passage${n > 1 ? 's' : ''}` : '', a ? `${nb(a)} arrivée${a > 1 ? 's' : ''} d’étape` : ''].filter(Boolean).join(' et ')} du Tour de France ${quand}, dans les éditions transcrites village par village depuis les profils publiés.`;
+  return `${c.name} : ${[n || !a ? `${nb(n)} passage${n > 1 ? 's' : ''}` : '', a ? `${nb(a)} arrivée${a > 1 ? 's' : ''} d’étape` : ''].filter(Boolean).join(' et ')} du Tour de France ${quand}, dans les éditions transcrites village par village depuis les profils publiés${annees.some((y) => EF.ANNEES_ITINERAIRE.includes(Number(y))) ? ` (${EF.ANNEES_ITINERAIRE.join(', ')} : d’un itinéraire publié par un site tiers)` : ''}.`;
 }
 
 /** Page de partage : balises OpenGraph, lien visible et redirection vers la
@@ -111,6 +111,23 @@ function pagesPartage({ editions, cols, site = SITE }) {
   return pages;
 }
 
+/** Redirections des anciennes adresses de pages de lieu
+ * (data/lieux_alias.json) vers la page actuelle, qui existe. `lieux` : les
+ * pages de lieuxAvecPage. */
+function pagesLieuxAnciennes({ lieux, anciens = require('./data/lieux_alias.json').anciens, site = SITE }) {
+  site = base(site);
+  const parId = new Map(lieux.map((l) => [l.id, l]));
+  return Object.entries(anciens).filter(([ancien, actuel]) => !parId.has(ancien) && parId.has(actuel)).map(([ancien, actuel]) => {
+    const nom = parId.get(actuel).place[0];
+    const cible = `${DOSSIER}/lieu-${encodeURIComponent(actuel)}.html`;
+    return {
+      chemin: `${DOSSIER}/lieu-${encodeURIComponent(ancien)}.html`,
+      ancienne: true,
+      html: pagePartage({ site, chemin: cible, titre: `Le Tour de France à ${nom}`, description: `Les passages du Tour de France relevés à ${nom}.`, cible, lien: `Voir les passages : ${nom}` }),
+    };
+  });
+}
+
 /** Chemins des pages de partage à inscrire au sitemap : pas les anciennes
  * adresses des fiches réunies, qui ne font que rediriger. */
 function cheminsSitemap(pages) {
@@ -128,4 +145,4 @@ ${lignes.join('\n')}
 `;
 }
 
-module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, cheminsSitemap, sitemapXml };
+module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, pagesLieuxAnciennes, cheminsSitemap, sitemapXml };

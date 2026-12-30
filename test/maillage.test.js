@@ -67,7 +67,8 @@ test('une seule vérité par étape (#698) : l’itinéraire renvoie à la recon
   assert.strictEqual(E.referenceHtml(1978, '16', '8123"><img>'), '', 'identifiant non entier : rien');
   assert.ok(!E.referenceHtml(1978, '<b>', 1).includes('<b>'), 'clé échappée');
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'stage.js'), 'utf8');
-  assert.match(src, /transcrit du profil publié, il fait référence pour le parcours/);
+  assert.match(src, /transcrit \$\{motsSource\(it\.year\)\.transcrit\}, il fait référence pour le parcours/);
+  assert.match(src, /transcrit: 'du profil publié'/);
 });
 
 test('index des reconstitutions : seulement les étapes que stageKey reconnaît', () => {
