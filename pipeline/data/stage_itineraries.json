@@ -31399,7 +31399,7 @@
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Contrôle du 30/12/2026 (+0,3 % à vélo, 265,2 km routés pour 264,5) ; le tracé affiché donne +0,1 %. 5 points placés le 30/12 avec le km des road books (memoireducyclisme.fr, tdf1955_7) ; 6 restent non placés. Notes antérieures : Départ vraisemblablement fictif : Dietikon (km 3) est à 10,9 km à vol d'oiseau du point de Zurich ; le km 0 réel est hors de la ville, à l'ouest (règle 25), ce premier tronçon n'est pas contrôlé. Aller-retour d'environ 1,4 km à Willisau (règle 9) : le tracé fait demi-tour au carrefour nord de la ville (47.1310, 7.9982), d'où partent la route de Kottwil et celle de Gettnau, pour rejoindre le point de l'hôtel de ville ; il reste avec Gettnau placé (BRouter et OSRM en voiture, audit Mireille du 14/12) : la cause est la position du point de ville sur la route, pas le point sauté. Le « ok » à −0,5 % compte donc environ 1,4 km deux fois ; sans cet aller-retour l'écart serait d'environ −1,5 % (à remesurer). Expliqué, pas corrigé. Tronçons routés plus courts que le profil (règles 11 et 24) : Mosen → Beromünster 7,1 km routés pour 11, Villeneuve → Le Bouveret 7,8 pour 12 (Noville non placé) : la source compte long entre ces lieux ou le passage faisait un détour non nommé (hypothèse) ; le « ok » de l'étape ne dispense pas de ces écarts."
+     "note": "Contrôle du 30/12/2026 (+0,3 % à vélo, 265,2 km routés pour 264,5) ; le tracé affiché donne +0,1 %. 5 points placés le 30/12 avec le km des road books (memoireducyclisme.fr, tdf1955_7) ; 6 restent non placés. Notes antérieures : Départ vraisemblablement fictif : Dietikon (km 3) est à 10,9 km à vol d'oiseau du point de Zurich ; le km 0 réel est hors de la ville, à l'ouest (règle 25), ce premier tronçon n'est pas contrôlé. Aller-retour de 1,4 km à Willisau vers Gettnau (règle 9), gardé : le road book (memoireducyclisme.fr, tdf1955_7) place bien Willisau (km 62) avant Gettnau (km 66) puis Huttwil (km 77), et le point de Willisau est déjà à l'hôtel de ville (règle 17). Sans lui, l'écart passe vers −1,2 % (mesuré le 30/12/2026, dans la tolérance). Tronçons routés plus courts que le profil (règles 11 et 24) : Mosen → Beromünster 7,1 km routés pour 11, Villeneuve → Le Bouveret 7,8 pour 12 (Noville non placé) : la source compte long entre ces lieux ou le passage faisait un détour non nommé (hypothèse) ; le « ok » de l'étape ne dispense pas de ces écarts."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1955/55_08.jpg",
@@ -40107,6 +40107,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Saint-Étienne-du-Grès",
+       "km": 86,
+       "kind": "ville",
+       "lat": 43.7812,
+       "lon": 4.7312,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
        "label": "Saint-Rémy-de-Provence",
        "km": 95,
        "kind": "ville",
@@ -40146,6 +40156,16 @@
        "how": "nominatim"
       },
       {
+       "label": "Mouriès",
+       "km": 115,
+       "kind": "ville",
+       "lat": 43.6888,
+       "lon": 4.873,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
        "label": "Massane",
        "km": 116,
        "kind": "lieu-dit",
@@ -40153,11 +40173,41 @@
        "confidence": "non-place"
       },
       {
+       "label": "La Samatane",
+       "km": 122,
+       "kind": "lieu-dit",
+       "lat": 43.63982,
+       "lon": 4.91626,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; arrêt de bus « La Samatane », D 113 (Nominatim) (30/12/2026)"
+      },
+      {
+       "label": "Miramas",
+       "km": 132,
+       "kind": "ville",
+       "lat": 43.5805,
+       "lon": 5.0012,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
        "label": "Les Tuileries",
        "km": 134,
        "kind": "lieu-dit",
        "note": "imprimé « LES TUILERIES » ; non placé : seul « Lotissement les Tuileries 2 » (place/neighbourhood) répond à la recherche bornée du 11/12, incompatible avec les voisins ou d'une autre nature (38,8 km de Les Baux pour 28 ; 13,9 km de Les Guigues pour 17, à vol d'oiseau)",
        "confidence": "non-place"
+      },
+      {
+       "label": "Saint-Chamas",
+       "km": 138,
+       "kind": "ville",
+       "lat": 43.5505,
+       "lon": 5.0345,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
       },
       {
        "label": "Les Guigues",
@@ -40169,11 +40219,31 @@
        "how": "adoption"
       },
       {
+       "label": "La Fare-les-Oliviers",
+       "km": 152,
+       "kind": "ville",
+       "lat": 43.551,
+       "lon": 5.1946,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
        "label": "Moulin du Pin",
        "km": 159,
        "kind": "lieu-dit",
        "note": "61 m imprimés ; non placé : aucun lieu de ce nom (recherche bornée Nominatim du 11/12, libellé, nom sans article et variantes proches déjà placées dans le fichier)",
        "confidence": "non-place"
+      },
+      {
+       "label": "Aqueduc de Roquefavour",
+       "km": 164,
+       "kind": "lieu-dit",
+       "lat": 43.5161,
+       "lon": 5.3127,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; pont-aqueduc (Nominatim) (30/12/2026)"
       },
       {
        "label": "Carrefour D 65-N 543",
@@ -40186,6 +40256,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Calas",
+       "km": 171,
+       "kind": "ville",
+       "lat": 43.46045,
+       "lon": 5.35359,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; village (Nominatim) (30/12/2026)"
+      },
+      {
        "label": "Gardanne",
        "km": 186,
        "kind": "ville",
@@ -40194,6 +40274,26 @@
        "lon": 5.47107,
        "how": "commune-ign",
        "confidence": "ok"
+      },
+      {
+       "label": "Beaurecueil",
+       "km": 196,
+       "kind": "ville",
+       "lat": 43.5106,
+       "lon": 5.5448,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
+       "label": "Le Tholonet",
+       "km": 199,
+       "kind": "ville",
+       "lat": 43.5217,
+       "lon": 5.5124,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
       },
       {
        "label": "Aix-en-Provence",
@@ -40207,18 +40307,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 189,
+      "routed_km": 202.4,
       "profile_km": 195,
-      "delta_pct": -3.1,
+      "delta_pct": 3.8,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 25,
       "suspect_legs": 3,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contrôle du 30/12/2026 (−3,1 % à vélo, 189 km routés pour 195) ; le tracé affiché donne −3,2 %. 2 points placés le 30/12 avec le km des road books (memoireducyclisme.fr, tdf1956_15) ; 3 restent non placés. Notes antérieures : Avant le 30/12/2026 (−7,2 % à vélo, 181,0 km routés pour 195 ; voiture 194,8 km, −0,1 %, contrôle du 28/12/2026) : le routeur vélo coupe plus court sur presque tous les tronçons depuis Les Baux (voiture : Les Baux → Les Guigues 49,4 km pour 45). L'accord en voiture se fait par compensation : Col de la Vayède → Les Baux 0,5 km pour 6 (boucle autour des Baux non transcrite), Carrefour D 65-N 543 → Gardanne 15,6 pour 19, Gardanne → Aix-en-Provence 14,1 pour 18 (12,8 à vélo), Bellegarde → Beaucaire 12,5 pour 10. Les Baux → Les Guigues : 45 km sans point placé (Maussane, « Massane », Moulin du Pin non placés). Un aller-retour reste à Gardanne (3,5 km à vélo, 1,0 km en voiture), cause non établie. 96 % de l'étape mesurable."
+     "note": "Contrôle du 30/12/2026 (+3,8 % à vélo, 202,4 km routés pour 195) ; le tracé affiché donne +3,6 %. Dix lieux absents de la transcription, de Saint-Étienne-du-Grès au Tholonet, ajoutés avec les km du road book (memoireducyclisme.fr, tdf1956_15) : l'aller-retour de 3,5 km à Gardanne disparaît, la course repartant vers Beaurecueil et Le Tholonet avant Aix-en-Provence. Restent non placés Massane, Les Tuileries et Moulin du Pin. Tronçons plus longs ou plus courts que le profil, non tranchés (règle 11) : Bellegarde → Beaucaire 12,5 km routés pour 10, Saint-Rémy-de-Provence → Col de la Vayède 9,4 pour 5, Col de la Vayède → Les Baux 0,5 pour 6 (détour par les Baux non transcrit, hypothèse). Avant ces ajouts (−3,1 %), l'étape ne tenait dans la tolérance qu'avec l'aller-retour (−11,2 % sans lui)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_16.jpg",
@@ -44148,10 +44248,10 @@
        "km": 131,
        "kind": "ville",
        "confidence": "ok",
-       "note": "380 m imprimés ; aucun km imprimé (mesuré ≈ 129,6-131,0, trait sans chiffre) ; road book (memoireducyclisme.fr, tdf1957_7) : « Grandvillers » au km 131 ; commune (Nominatim) (30/12/2026)",
-       "lat": 48.2401,
-       "lon": 6.66136,
-       "how": "nominatim-borne"
+       "note": "380 m imprimés ; aucun km imprimé (mesuré ≈ 129,6-131,0, trait sans chiffre) ; road book (memoireducyclisme.fr, tdf1957_7) : « Grandvillers » au km 131 ; commune (Nominatim) (30/12/2026) ; placé au point des éditions de 1952 et de 1969 à 2012 (règle 6) : l'aller-retour de 1,0 km vers Bruyères disparaît (30/12/2026)",
+       "lat": 48.2402573,
+       "lon": 6.673444,
+       "how": "adopte"
       },
       {
        "label": "Bruyères",
@@ -44283,18 +44383,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 219.7,
+      "routed_km": 217.8,
       "profile_km": 216,
-      "delta_pct": 1.7,
+      "delta_pct": 0.8,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
       "legs": 27,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Dans la tolérance (+1,7 %, 219,7 km routés pour 216, 30/12/2026). Aller-retour de 1,0 km à Grandvillers (vers Bruyères), point au bourg (règle 24). Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1957_7. Départ : Metz → Jouy-aux-Arches 9,6 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Magnières (106) → Roville-aux-Chênes (112) 7,2 km pour 6."
+     "note": "Dans la tolérance (+0,8 %, 217,8 km routés pour 216, 30/12/2026). Grandvillers replacé au point des autres éditions : l'aller-retour de 1,0 km vers Bruyères disparaît (règle 6). Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1957_7. Départ : Metz → Jouy-aux-Arches 9,6 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Magnières (106) → Roville-aux-Chênes (112) 7,2 km pour 6."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_8.jpg",
@@ -44474,10 +44574,10 @@
        "label": "Clerval",
        "km": 127,
        "kind": "ville",
-       "note": "280 m imprimés ; imprimé « CLERVEL » (lecture peu nette) ; Clerval (Nominatim, commune du Doubs) ; le point précédent était Roche-lès-Clerval, à 3,7 km (audit Mireille du 07/12/2026)",
-       "lat": 47.4010231,
-       "lon": 6.484802,
-       "how": "nominatim-manuel",
+       "note": "280 m imprimés ; imprimé « CLERVEL » (lecture peu nette) ; Clerval (Nominatim, commune du Doubs) ; le point précédent était Roche-lès-Clerval, à 3,7 km (audit Mireille du 07/12/2026) ; placé à la mairie de Clerval (commune de Pays-de-Clerval, geo.api.gouv.fr) au lieu de l'ancien point : l'aller-retour de 2,2 km vers Branne disparaît (règle 17, 30/12/2026)",
+       "lat": 47.3934,
+       "lon": 6.4969,
+       "how": "commune-ign",
        "confidence": "ok"
       },
       {
@@ -44559,18 +44659,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 186.7,
+      "routed_km": 182.6,
       "profile_km": 178,
-      "delta_pct": 4.9,
+      "delta_pct": 2.6,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
       "legs": 21,
       "suspect_legs": 1,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Dans la tolérance (+4,9 %, 186,7 km routés pour 178, 30/12/2026). Aller-retour de 2,2 km à Clerval (vers Branne) et Belfort → Trétudans 8,6 km pour 5 : le total tient en partie à ces détours (règle 24). Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1957_8. Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Belfort (69) → Trétudans (74) 7,3 km pour 5."
+     "note": "Dans la tolérance (+2,6 %, 182,6 km routés pour 178, 30/12/2026). Clerval replacé à sa mairie : l'aller-retour de 2,2 km vers Branne disparaît (règle 17). Belfort → Trétudans 8,6 km pour 5 : le total tient en partie à ce détour, non expliqué. Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1957_8. Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Belfort (69) → Trétudans (74) 7,3 km pour 5."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_9.jpg",
@@ -55560,7 +55660,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Mulhouse → Lutterbach 4,6 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Départ : Mulhouse → Lutterbach 4,6 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25). Aller-retour de 1,2 km au Carrefour La Croisière vers Vieux-Thann, gardé : le road book (memoireducyclisme.fr, tdf1959_1) nomme ce carrefour au km 13,5 avant Vieux-Thann (règle 24). Sans lui, l'écart passe vers +3,7 % (mesuré le 30/12/2026 ; +4,8 % avec).",
      "route_check": {
       "routed_km": 246.4,
       "profile_km": 235,
@@ -60276,11 +60376,41 @@
        "label": "Saint-Amour",
        "km": 136.5,
        "kind": "ville",
-       "note": "231 m imprimés ; imprimé « ST-AMOUR » ; km « 136⁵ » ; aller-retour de 2,6 km signalé vers Le Villard : Saint-Amour est déjà à sa mairie (0,07 km), l'aller-retour reste avec le point à la mairie, traversée du bourg par la même route à l'entrée et à la sortie (règle 17)",
+       "note": "231 m imprimés ; imprimé « ST-AMOUR » ; km « 136⁵ » ; Saint-Amour est déjà à sa mairie (0,07 km) ; aller-retour de 1,9 km vers Balanod avec ce point, traversée du bourg par la même route à l'entrée et à la sortie (règle 17)",
        "lat": 46.43588,
        "lon": 5.34218,
        "how": "commune-ign",
        "confidence": "ok"
+      },
+      {
+       "label": "Balanod",
+       "km": 138.5,
+       "kind": "ville",
+       "lat": 46.4561,
+       "lon": 5.3551,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1959_20) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
+       "label": "Joudes",
+       "km": 140.5,
+       "kind": "ville",
+       "lat": 46.4682,
+       "lon": 5.3588,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1959_20) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
+       "label": "Cuiseaux",
+       "km": 144,
+       "kind": "ville",
+       "lat": 46.494,
+       "lon": 5.3889,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1959_20) ; mairie (geo.api.gouv.fr) (30/12/2026)"
       },
       {
        "label": "Le Villard",
@@ -60357,15 +60487,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aller-retour de 2,6 km à Saint-Amour (vers Le Villard), qui reste avec le point à la mairie : il compte dans le total (règle 24). Départ : Annecy → La Balme-de-S. 10,6 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+3,5 %, 201,4 km routés pour 194,5, 30/12/2026). Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1959_20.",
+     "note": "Aller-retour de 1,9 km à Saint-Amour vers Balanod, gardé : le point est à la mairie et le road book (memoireducyclisme.fr, tdf1959_20) place Saint-Amour (km 136,5) avant Balanod (km 138,5) ; il compte dans le total (règle 24). Sans lui, l'écart passe vers +0,9 % (mesuré le 30/12/2026). Départ : Annecy → La Balme-de-S. 10,6 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+3,9 %, 202,1 km routés pour 194,5, 30/12/2026) ; le tracé affiché donne +0,7 %. Balanod, Joudes et Cuiseaux, absents de la transcription, ajoutés avec les km du road book. Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1959_20.",
      "route_check": {
-      "routed_km": 201.4,
+      "routed_km": 202.1,
       "profile_km": 194.5,
-      "delta_pct": 3.5,
+      "delta_pct": 3.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 22,
       "suspect_legs": 0,
       "backtracks": 1,
       "backtracks_uncertain": 0
@@ -320013,6 +320143,36 @@
        "confidence": "ok"
       },
       {
+       "label": "L'Aiguillon",
+       "km": 36,
+       "kind": "lieu-dit",
+       "lat": 45.39829,
+       "lon": 6.27978,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2015_19) ; arrêt « L'Aiguillon » (Nominatim) (30/12/2026)"
+      },
+      {
+       "label": "Gondran",
+       "km": 37.5,
+       "kind": "lieu-dit",
+       "lat": 45.41296,
+       "lon": 6.2839,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2015_19) ; hameau (Nominatim) (30/12/2026)"
+      },
+      {
+       "label": "La Chapelle",
+       "km": 38.5,
+       "kind": "ville",
+       "lat": 45.4203,
+       "lon": 6.2775,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2015_19) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
        "label": "Épierre",
        "km": 42,
        "kind": "ville",
@@ -320021,6 +320181,36 @@
        "lon": 6.29453,
        "how": "commune-ign",
        "confidence": "ok"
+      },
+      {
+       "label": "Saint-Léger",
+       "km": 46,
+       "kind": "ville",
+       "lat": 45.436,
+       "lon": 6.2769,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2015_19) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
+       "label": "Le Grivolley",
+       "km": 49.5,
+       "kind": "lieu-dit",
+       "lat": 45.42004,
+       "lon": 6.26792,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2015_19) ; hameau (Nominatim) (30/12/2026)"
+      },
+      {
+       "label": "Les Étalons",
+       "km": 51,
+       "kind": "lieu-dit",
+       "lat": 45.40364,
+       "lon": 6.26855,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf2015_19) ; hameau (Nominatim) (30/12/2026)"
       },
       {
        "label": "Saint-Rémy-de-Maurienne",
@@ -320114,18 +320304,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 123.1,
+      "routed_km": 125.3,
       "profile_km": 122.5,
-      "delta_pct": 0.5,
+      "delta_pct": 2.2,
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 17,
       "suspect_legs": 0,
-      "backtracks": 1,
+      "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Le profil impose La Chambre → Épierre → Saint-Rémy-de-Maurienne : la course descend la vallée de l'Arc jusqu'à Épierre puis la remonte, vraisemblablement par l'autre rive (non sourcé). Le routeur reprend 8,1 km en sens inverse : le « ok » (+0,5 %) compte cet aller-retour et n'est pas probant. Retirer ce double passage donnerait −12,6 % par calcul, mais enlèverait aussi un parcours réel : ni +0,5 % ni −12,6 % ne mesurent l'étape (règle 24)."
+     "note": "Contrôle du 30/12/2026 (+2,2 % à vélo, 125,3 km routés pour 122,5 ; 89 % de l'étape). Six lieux du road book (memoireducyclisme.fr, tdf2015_19), de L'Aiguillon aux Étalons, ajoutés : la course descend par Gondran et La Chapelle jusqu'à Épierre et remonte la vallée par Saint-Léger (D 74). L'aller-retour de 8,1 km à Épierre, qui faisait à lui seul le « ok » précédent (+0,5 % avec, −12,8 % sans), disparaît. Les Granges (km 48) n'est pas situé."
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/2015/2015_20.jpg",
@@ -322689,7 +322879,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final non placée (point exact non sourcé). Ajoutés d'après le road book (memoireducyclisme.fr, tdf2016_15) : Le Mornay, Nurieux, Volognat, Ceignes et Labalme (29/12/2026). Écart du contrôle : +2,5 % (106,6 km routés pour 104) ; le tracé affiché donne +1,5 %. Ce « ok » n'est pas probant (règle 24) : Cerdon → Labalme reprend en sens inverse les 5 km de Ceignes → Cerdon ; sans lui, l'étape passe vers −11,8 % (calcul). Le road book confirme l'ordre Ceignes, Cerdon, Labalme mais ne dit pas la route entre Ceignes et Cerdon (8,9 km routés pour 6) : cause non établie.",
+     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final non placée (point exact non sourcé). Ajoutés d'après le road book (memoireducyclisme.fr, tdf2016_15) : Le Mornay, Nurieux, Volognat, Ceignes et Labalme (29/12/2026). Écart du contrôle : +2,5 % (106,6 km routés pour 104) ; le tracé affiché donne +1,5 %. Ce « ok » n'est pas probant (règle 24) : Cerdon → Labalme reprend en sens inverse les 5 km de Ceignes → Cerdon ; sans lui, l'étape passe vers −7,4 % (mesuré le 30/12/2026, sans le point de Cerdon). Le road book confirme l'ordre Ceignes, Cerdon, Labalme mais ne dit pas la route entre Ceignes et Cerdon (8,9 km routés pour 6) : la descente par la D 1084 passe à la bifurcation de Labalme, et un trajet BRouter qui l'évite fait 11,3 km pour 6 au profil. Cause non établie.",
      "route_check": {
       "routed_km": 106.6,
       "profile_km": 104,

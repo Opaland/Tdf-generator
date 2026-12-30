@@ -7554,6 +7554,16 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 
+- [ ] 54.8 (L) Lot de curation du 30/12. CA : les 7 `okAllerRetour` (1955/7, 1956/15,
+  1957/7, 1957/8, 1959/1, 1959/20, 2015/19) et `okSansLui` 2016/15 traités (point
+  corrigé sur une source, règles 6 et 17, ou note disant pourquoi l'aller-retour
+  reste, avec l'écart sans lui, règle 24) ; les 24 étapes `voiture` rejouées au
+  BRouter public, un contrôle réécrit seulement s'il a moins de tronçons en
+  voiture, les 7 entrées depuis le compte de 17 expliquées ; les 4 `dejaPlace`
+  tranchés ; #1149 : 1983/12, 1984/1, 1986/1, 2, 20, 1987/3, 21, 24 (cause
+  vérifiée, point corrigé ou « non établie » confirmée) ; leçons de #1160 dans
+  `docs/APPRENTISSAGES.md`. Contrôles et traces régénérés par les scripts du dépôt.
+
 ## Tracé 1992, étape 10 repris sur le road book (demande de Cédric du 29/12/2026)
 
 - [ ] 33.38 (S) Le tracé de 1992/10 (Luxembourg → Strasbourg) suit les lieux du
