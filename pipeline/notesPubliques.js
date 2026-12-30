@@ -195,7 +195,6 @@ const JOURNAL = [
   [/(reclassement automatique [^`]*?) par `generateStage`/g, '$1 à la génération'],
   [/`importEdition`/g, 'l’import de l’édition'],
   [/`generateStage`/g, 'la génération de l’étape'],
-  [/lecture de le résultat/g, 'lecture du résultat'],
   [/`detectBacktrackZones`/g, 'la détection d’aller-retour'],
   [/(détection automatique du profil) \(`detectClimbs`\)/g, '$1'],
   [/de `nameClimbs\(\)`/g, 'du nommage des côtes'],
@@ -209,6 +208,7 @@ const JOURNAL = [
   [/`geocode\("La Plagne", \{\}\)`/g, 'géocodage de « La Plagne »'],
   [/`geocode\(\)`/g, 'géocodage'],
   [/`kind: isColQuery\(finishLabel\) \? 'col' : 'finish'`/g, 'le type « col » d’après le seul nom'],
+  [/(son|un|le|ce) `kind`/g, '$1 type de point'],
   [/`kind`/g, 'le type de point'],
   [/`kind:'via'`/g, '« point de passage »'],
   [/`'(col|finish)'`/g, '« $1 »'],
@@ -229,6 +229,10 @@ const JOURNAL = [
   [/`(?:pipeline\/)?checks\.js`/g, 'le contrôle de qualité'],
   [/`test\/[\w.]+\.js`/g, 'un contrôle automatique'],
   [/`(?:pipeline\/)?[\w-]+\.js(?::\d+)?`/g, 'le code'],
+  // Contractions, devant les seuls noms mis à la place d'un identifiant
+  // (« de le vérifier » reste).
+  [/(?<!\p{L})de le (code|choix|calibrage|contrôle|résultat)(?!\p{L})/gu, 'du $1'],
+  [/(?<!\p{L})à le (code|choix|calibrage|contrôle|résultat)(?!\p{L})/gu, 'au $1'],
   // Tout autre texte cité reste, sans les accents.
   [/`([^`]*)`/g, '$1'],
   // « Session » et « branche » : mots de l'atelier, pas du lecteur.

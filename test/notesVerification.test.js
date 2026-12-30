@@ -86,6 +86,22 @@ test('notes affichées : aucun identifiant entre accents graves (#1149)', () => 
   assert.deepStrictEqual(restes, []);
 });
 
+test('notes affichées : les remplacements s\'accordent avec ce qui les précède', () => {
+  const { noteVerificationPublique } = require('../pipeline/notesPubliques');
+  assert.strictEqual(noteVerificationPublique('Le chaînage de `generate.js`, à `checks.js` près.'),
+    'Le chaînage du code, au contrôle de qualité près.');
+  assert.strictEqual(noteVerificationPublique('Faisait basculer son `kind` en col.'), 'Faisait basculer son type de point en col.');
+  assert.strictEqual(noteVerificationPublique('Avant de le vérifier.'), 'Avant de le vérifier.');
+  const restes = [];
+  (function parcourir(o) {
+    if (typeof o === 'string') {
+      const m = noteVerificationPublique(o).match(/.{0,40}(?<!\p{L})(de le (code|choix|calibrage|contrôle|résultat)|son le)(?!\p{L}).{0,40}/u);
+      if (m) restes.push(m[0]);
+    } else if (o && typeof o === 'object') Object.values(o).forEach(parcourir);
+  })(require('../pipeline/data/historic_routes.json'));
+  assert.deepStrictEqual(restes, []);
+});
+
 test('notes affichées : ni « cette session », ni « cette branche », ni fichier entre accents graves (#1160)', () => {
   const { noteVerificationPublique } = require('../pipeline/notesPubliques');
   assert.strictEqual(noteVerificationPublique('Balayage de tout `historic_routes.json` (tous les lieux).'),
