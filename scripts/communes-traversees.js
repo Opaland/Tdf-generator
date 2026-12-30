@@ -7,6 +7,8 @@
 // de pipeline/data/traces/ — un test échoue sinon.
 //
 //   node scripts/communes-traversees.js [--cache dossier] [--sortie fichier] [--traces dossier]
+//
+// --help : affiche l'usage sans rien lancer ; une option inconnue arrête tout.
 
 const fs = require('fs');
 const path = require('path');
@@ -41,7 +43,15 @@ function verifier(l, dep) {
   });
 }
 
+const USAGE = 'Usage : node scripts/communes-traversees.js [--cache dossier] [--sortie fichier] [--traces dossier]';
+
 async function main(argv) {
+  if (argv.includes('--help') || argv.includes('-h')) {
+    console.log(USAGE);
+    return;
+  }
+  const inconnue = argv.find((a, i) => !['--cache', '--sortie', '--traces'].includes(a) && !['--cache', '--sortie', '--traces'].includes(argv[i - 1]));
+  if (inconnue) throw new Error(`argument inconnu : ${inconnue}\n${USAGE}`);
   const opt = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
   const cache = opt('--cache', path.join(os.tmpdir(), 'etapeforge-communes'));
   fs.mkdirSync(cache, { recursive: true });
@@ -62,4 +72,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { communesDe, DEPARTEMENTS };
+module.exports = { main, communesDe, DEPARTEMENTS };

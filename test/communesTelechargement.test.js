@@ -31,3 +31,27 @@ test('communesDe : réponse vide refusée sans rester au cache, bonne réponse g
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('communes-traversees : --help et un argument inconnu ne téléchargent ni n’écrivent rien', async () => {
+  const { main } = require('../scripts/communes-traversees');
+  const fetchVrai = global.fetch;
+  const log = console.log;
+  const sorties = [];
+  let appels = 0;
+  global.fetch = async () => { appels++; throw new Error('aucun appel attendu'); };
+  console.log = (l) => sorties.push(l);
+  // Cache et sortie à part : une régression n'écraserait pas le fichier du dépôt.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-communes-help-'));
+  const ou = ['--cache', dir, '--sortie', path.join(dir, 'sortie.json')];
+  try {
+    await main(['--help', ...ou]);
+    await assert.rejects(main(['--aide', ...ou]), /argument inconnu : --aide/);
+    assert.deepStrictEqual(fs.readdirSync(dir), []);
+  } finally {
+    global.fetch = fetchVrai;
+    console.log = log;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  assert.strictEqual(appels, 0);
+  assert.match(sorties[0], /^Usage :/);
+});

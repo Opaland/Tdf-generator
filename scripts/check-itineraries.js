@@ -7,6 +7,7 @@
 // sens — un point mal placé allonge la route, une ville omise aussi.
 //
 // Usage : node scripts/check-itineraries.js [--write] [--legs] [année | année/étape …]   (réseau requis)
+// --help : affiche l'usage sans rien lancer ; une option inconnue arrête tout.
 // --legs : pour chaque étape, liste les tronçons suspects (isSuspectLeg) et
 // les allers-retours (isBacktrack).
 // --write : enregistre route_check {routed_km, profile_km, delta_pct,
@@ -15,7 +16,8 @@
 // est affiché par la recherche par lieu, jamais masqué (décision du
 // 18/10/2026 : mesurer et afficher, corriger les vraies erreurs une à une) ;
 // les décomptes de tronçons suspects et d'allers-retours restent dans le
-// fichier, pour la curation.
+// fichier, pour la curation. Le fichier s'écrit après chaque étape : un
+// lancement interrompu garde ses mesures.
 
 const fs = require('fs');
 const path = require('path');
@@ -190,31 +192,44 @@ function checkStoredStage(st, legRouter, townsStage) {
   return checkStage(measuredTowns(st), legRouter, officialKm(st, townsStage));
 }
 
-async function main() {
-  const args = process.argv.slice(2);
+const USAGE = 'Usage : node scripts/check-itineraries.js [--write] [--legs] [année | année/étape …]   (réseau requis)';
+
+/** Écriture par fichier voisin puis renommage : un arrêt en cours d'écriture
+ * laisse le fichier d'avant, entier. */
+function ecrire(file, doc) {
+  fs.writeFileSync(`${file}.tmp`, JSON.stringify(doc, null, 1) + '\n');
+  fs.renameSync(`${file}.tmp`, file);
+}
+
+async function main(args = process.argv.slice(2), { file = FILE, legRouter = (a, b) => routeLeg(a, b) } = {}) {
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(USAGE);
+    return;
+  }
+  const inconnue = args.find((a) => a.startsWith('-') && a !== '--write' && a !== '--legs');
+  if (inconnue) throw new Error(`option inconnue : ${inconnue}\n${USAGE}`);
   const write = args.includes('--write');
   const showLegs = args.includes('--legs');
   const only = args.filter((a) => !a.startsWith('--'));
-  const doc = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+  const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
   let townsDoc = null;
   try { townsDoc = JSON.parse(fs.readFileSync(TOWNS_FILE, 'utf8')); } catch { /* longueurs facultatives */ }
   const townsStage = (edition, stage) => townsStageFor(townsDoc?.editions?.[edition]?.stages, stage);
-  const router = (a, b) => routeLeg(a, b);
   for (const [edition, ed] of Object.entries(doc.editions)) {
     for (const [stage, st] of Object.entries(ed.stages)) {
       // Filtre : une édition entière (« 1987 ») ou une étape (« 1987/14 »).
       if (only.length && !only.includes(edition) && !only.includes(`${edition}/${stage}`)) continue;
       let r;
       try {
-        r = await checkStoredStage(st, router, townsStage(edition, stage));
+        r = await checkStoredStage(st, legRouter, townsStage(edition, stage));
       } catch (err) {
         console.log(`${edition}/${stage} : routage impossible (${err.message})`);
-        if (write) delete st.route_check; // jamais une mesure périmée affichée
+        if (write) { delete st.route_check; ecrire(file, doc); } // jamais une mesure périmée affichée
         continue;
       }
       if (!r) {
         console.log(`${edition}/${stage} : non contrôlable (points routables insuffisants ou longueur inconnue)`);
-        if (write) delete st.route_check;
+        if (write) { delete st.route_check; ecrire(file, doc); }
         continue;
       }
       const sign = r.deltaPct >= 0 ? '+' : '';
@@ -237,12 +252,12 @@ async function main() {
       if (write) {
         st.route_check = { routed_km: round1(r.routedKm), profile_km: r.profileKm, delta_pct: r.deltaPct,
           tolerance_pct: DIST_TOLERANCE_PCT, coverage_pct: r.coveragePct, car_legs: r.carLegs, legs: r.legs.length, suspect_legs: r.suspectLegs, backtracks: r.backtracks, backtracks_uncertain: r.uncertainBacktracks };
+        ecrire(file, doc);
       }
     }
   }
-  if (write) fs.writeFileSync(FILE, JSON.stringify(doc, null, 1) + '\n');
 }
 
-if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
+if (require.main === module) main().catch((err) => { console.error(err.message); process.exit(1); });
 
-module.exports = { checkStage, checkStoredStage, routablePoints, officialKm, measuredTowns, isSuspectLeg, isBacktrack, isUncertainBacktrack, retracedKm };
+module.exports = { main, checkStage, checkStoredStage, routablePoints, officialKm, measuredTowns, isSuspectLeg, isBacktrack, isUncertainBacktrack, retracedKm };
