@@ -26,7 +26,7 @@ test('#1027 : « partielle » est expliquée sur la page à lire et la page inte
   const fs = require('node:fs');
   const path = require('node:path');
   const lire = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-  assert.ok(lire('frontend/edition.html').includes('une partie seulement du profil'));
+  assert.ok(lire('frontend/edition.html').includes('une partie seulement du parcours'));
   const { pageEdition } = require('../pipeline/pagesLisibles');
   const { editionIndex, editionPage } = require('../pipeline/editionPages');
   const an = editionIndex().map((e) => e.year).find((y) => editionPage(y).stages.some((s) => s.partial));

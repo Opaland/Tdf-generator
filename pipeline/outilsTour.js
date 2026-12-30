@@ -10,7 +10,7 @@ const ep = require('./editionPages');
 const EF = require('../frontend/common.js');
 const EFPassages = require('../frontend/passages.js');
 
-const SOURCE = 'ÉtapeForge, itinéraires transcrits village par village depuis les profils officiels publiés '
+const SOURCE = 'ÉtapeForge, itinéraires transcrits village par village depuis les profils officiels publiés (1950 : itinéraire publié par un site tiers) '
   + '(pipeline/data/stage_itineraries.json, https://github.com/Opaland/Tdf-generator) ; seules les éditions '
   + 'transcrites sont couvertes.';
 const MAX_RESULTATS = 20;
@@ -138,6 +138,7 @@ const OUTILS = [
         etapes: page.stages.map((s) => ({
           etape: s.key, depart: s.depart, arrivee: s.arrivee, distance_km: s.distance_km,
           points_transcrits: s.points.length, source_du_profil: s.source_url || null,
+          ...(s.source_kind ? { nature_de_la_source: 'itinéraire publié par un site tiers, sans profil ni altitude' } : {}),
           ecart_reconstitution_pct: s.check ? s.check.delta_pct : null,
         })),
       };
@@ -226,6 +227,7 @@ const OUTILS = [
       return {
         annee: y, etape: k, transcrite: true, depart: s.depart, arrivee: s.arrivee, distance_km: s.distance_km,
         source_du_profil: s.source_url || null, controle_reconstitution: s.check || null,
+        ...(s.source_kind ? { nature_de_la_source: 'itinéraire publié par un site tiers, sans profil ni altitude' } : {}),
         points: s.points.map((p) => ({
           lieu: p.label, km: p.km, km_imprime_sur_le_profil: p.km_printed, nature: p.kind,
           altitude_m: p.altitude_m ?? null, altitude_douteuse: !!p.altitude_doubtful,

@@ -469,6 +469,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 30/12, second lancement (décision de Cédric, #1175) : **1950
+      verte si la PR fusionne**, d'après un itinéraire publié par un site
+      tiers, faute de profils (story 33.40, règle 27) ; 813 points placés sur
+      846.
     - État au 30/12 : **pas de nouvelle édition** (#904). Lot 54.8 (curation
       2.5.3) : allers-retours des étapes « ok », étapes en voiture rejouées,
       points déjà placés et huit étapes de #1149, puis corrections de l'audit
@@ -7607,3 +7611,57 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   le récit est masqué jusqu'à sa réécriture, payante, non autorisée ; près de
   Porcelette, la recherche par lieu cite désormais Boucheporn (deux tests mis à
   jour).
+
+## Tour 1950 sur les itinéraires d'un site tiers (issue #1175, décision de Cédric du 30/12/2026)
+
+- [ ] 33.40 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
+  n'est disponible (5 sur 22, #904) : la source est l'itinéraire lieu par
+  lieu et km par km de memoireducyclisme.fr
+  (`eta_tdf_1950_1959/tdf1950_<n>.html`, une page par étape, sans
+  demi-étape). CA, déclarés avant les données :
+  - 22 étapes dans `stage_itineraries.json`, chacune avec `source_url` vers sa
+    page et `source_kind: "itineraire"` ; seuls les noms de lieux et les km
+    sont repris (ni texte, ni photo, ni résultat, ni catégorie, ni
+    altitude) ; une coquille de km de la source est corrigée, notée, et
+    s'affiche « ≈ » ;
+  - la page d'édition, la page lisible, le détail d'étape, les fichiers GPX, la
+    recherche par lieu, les pages de col et de lieu et les outils disent
+    « itinéraire publié par un site tiers » pour ces étapes et jamais « profil
+    officiel » ; les en-têtes, l'accroche, le glossaire et les consignes de
+    rédaction nomment l'exception. Testé (`test/sourceItineraire.test.js`),
+    tests vus échouer sans le code ; les textes déjà rédigés gardent leur état
+    (mêmes compteurs avant et après) ;
+  - positions reprises des autres éditions quand le même nom tient dans les km,
+    puis géocodage (Nominatim une requête à la fois), carte IGN 1950 pour les
+    lieux disparus ou incertains ; un point sans candidat compatible reste non
+    placé et nommé ;
+  - BRouter public, 0 tronçon en voiture écrit ; écart affiché pour chaque
+    étape, cause notée hors tolérance ; `audit-curation.js 1950 --alti` trié ;
+    traces et communes traversées régénérées par les scripts du dépôt ;
+  - `npm test` et `npm run lint` avant chaque commit, `npm run demo` à la fin.
+
+  Fait le 30/12/2026 : 813 points placés sur 846, les 33 autres avec le
+  candidat testé ; 0 tronçon en voiture (OSRM) ; 8 étapes dans la tolérance au
+  contrôle (9, 10, 11, 12, 15, 16, 17, 19), les 14 autres de +5,2 à +10,8 %,
+  écart au contrôle et écart affiché notés. Audit de curation (Mireille) passé
+  une fois et repris ; restent les paires où le km de l'itinéraire est plus
+  court que le vol d'oiseau, notées.
+
+## Routes disparues ou changées depuis la course, 1961-1974 (issue #1179)
+
+- [x] 33.41 (S) Une note sourcée dit, sur chaque étape concernée de 1961 à 1974,
+  que la route de la course a disparu ou changé. CA, déclarés avant les
+  données :
+  - lac de Grand'Maison (1961/10, 1963/16, 1966/16), lac du Mont-Cenis
+    (1961/10), lac de Vouglans (1963/18), lac de Sainte-Croix (1967/12, à la
+    place de l'hypothèse écrite), tunnel du Galibier (1964/8, 1966/16,
+    1967/10, 1969/10, 1972/14a, 1973/8, 1974/11) ;
+  - chaque affirmation vérifiée (carte IGN d'époque, photographie actuelle,
+    Wikipédia, tracé publié) ; aucun chiffre sans mesure ni source ;
+  - aucune année hors de 1961-1974, aucun point déplacé, aucun tracé
+    redessiné ; aucun récit masqué ni texte périmé ;
+  - `npm test`, `npm run lint` et `npm run demo` passent.
+
+  Fait le 30/12/2026 : notes posées sur 11 étapes. Restent : la date du barrage
+  du Mont-Cenis n'est pas écrite (non vérifiée) ; les récits de 1963/18 et
+  1964/8 étaient déjà périmés avant ces notes et le restent.

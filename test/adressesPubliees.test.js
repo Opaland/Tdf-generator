@@ -1,0 +1,59 @@
+'use strict';
+// #1175 : ajouter une édition ne doit casser aucune adresse déjà publiée.
+// On compare les identifiants avec et sans 1950.
+const { test } = require('node:test');
+const assert = require('node:assert');
+const ep = require('../pipeline/editionPages');
+const { communes } = require('../pipeline/textes');
+const { villesEtapes } = require('../pipeline/villesEtapes');
+const { lieuxAvecPage } = require('../pipeline/pagesLisibles');
+const { pagesLieuxAnciennes, pagesPartage } = require('../pipeline/partage');
+
+const tout = ep.readEditions();
+const sans = { ...tout };
+delete sans['1950'];
+const villes = villesEtapes();
+const lieux = (editions) => {
+  const idx = ep.passagesIndex(editions);
+  return lieuxAvecPage(idx, communes(idx).ids, villes && villes.villes);
+};
+const passages = (l) => l.place[4].map((x) => `${x[0]}/${x[1]}/${x[2]}`);
+
+test('pages de lieu : chaque adresse publiée sans 1950 mène encore aux mêmes passages', () => {
+  const apres = lieux(tout);
+  const parId = new Map(apres.map((l) => [l.id, l]));
+  const redirigees = new Map(pagesLieuxAnciennes({ lieux: apres, site: 'https://exemple.test' })
+    .map((pg) => [pg.chemin, pg]));
+  const { anciens } = require('../pipeline/data/lieux_alias.json');
+  const perdues = [];
+  for (const l of lieux(sans)) {
+    let cible = parId.get(l.id);
+    if (!cible) {
+      const pg = redirigees.get(`partage/lieu-${encodeURIComponent(l.id)}.html`);
+      if (pg) {
+        assert.ok(pg.ancienne, l.id);
+        assert.ok(pg.html.includes(`url=../partage/lieu-${encodeURIComponent(anciens[l.id])}.html`), l.id);
+        cible = parId.get(anciens[l.id]);
+      }
+    }
+    const la = new Set(cible ? passages(cible) : []);
+    if (!passages(l).every((p) => la.has(p))) perdues.push(l.id);
+  }
+  assert.deepStrictEqual(perdues, []);
+});
+
+test('fiches de col : chaque identifiant publié sans 1950 mène encore à ses passages', () => {
+  const EFCol = require('../frontend/col.js');
+  const apres = ep.colsIndex(tout).cols;
+  const perdus = [];
+  for (const c of ep.colsIndex(sans).cols) {
+    for (const id of [c.id, ...(c.alias || [])]) {
+      const x = EFCol.trouver(apres, id);
+      const la = new Set(x ? x.col.passages.map((p) => `${p.year}/${p.stage}/${p.km}`) : []);
+      if (!c.passages.every((p) => la.has(`${p.year}/${p.stage}/${p.km}`))) perdus.push(id);
+    }
+  }
+  assert.deepStrictEqual(perdus, []);
+  const pages = pagesPartage({ editions: [], cols: apres, site: 'https://exemple.test' });
+  assert.ok(pages.some((p) => p.chemin === 'partage/col-col-bataille.html' && p.ancienne));
+});

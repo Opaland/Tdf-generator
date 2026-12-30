@@ -60,7 +60,9 @@ function csv(colonnes, lignes) {
  * ses coordonnées ne sortent pas (relecture adverse : Auphelle pour « Lac de
  * Vassivière », 1990 et 1995 ; terminal de Coquelles, 1994). Andorre (1964,
  * 1993) reste publiée : sa note fonde la position sur Wikipédia et Wikidata,
- * et ne fait que constater qu'un itinéraire donne le même point. */
+ * et ne fait que constater qu'un itinéraire donne le même point. De même
+ * l'arrivée 1950 au Parc des Princes : l'itinéraire nomme le stade, le point
+ * est celui d'OpenStreetMap, déjà publié pour les éditions suivantes. */
 const NOTE_PROFIL = /dico|profil/i;
 const retenue = (p) => !!(p && p.note && NOTE_PROFIL.test(p.note));
 
@@ -234,7 +236,7 @@ function fichiersCache() {
 /** Manifeste publié (telecharger.json) : tout sauf le contenu. */
 function manifeste() {
   return {
-    exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
+    exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour ni, pour 1950, de memoireducyclisme.fr (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
     fichiers: fichiersCache().map((f) => ({ nom: f.nom, titre: f.titre, note: f.note || null, lignes: f.lignes, octets: Buffer.byteLength(f.contenu), colonnes: f.colonnes, liens: f.liens || [], licence: f.licence, source: f.source, date: f.date })),
   };
 }
