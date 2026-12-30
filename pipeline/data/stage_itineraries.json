@@ -157344,16 +157344,16 @@
        "label": "Angers",
        "km": 173,
        "kind": "ville",
-       "note": "47 m imprimés ; arrivée",
-       "lat": 47.47399,
-       "lon": -0.55156,
-       "how": "stage_towns",
+       "note": "arrivée ; « Pl. de La Rochefoucauld » au road book (memoireducyclisme.fr, tdf1976_1) : quartier de la Doutre, au droit du quai Monge (Nominatim, « La Rochefoucauld »)",
+       "lat": 47.476091,
+       "lon": -0.557242,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
-     "note": "Départ imprimé « Merlin-Plage (Saint-Jean-de-Monts) ». « Angers (1er passage) » imprimé sans km (vers le km 169,5) avant l'arrivée au km 173 : circuit final non déclaré, premier passage non situé. Notre-Dame-de-Riez (graduation 10, règle 4 précisée) → Commequiers fait 6,1 km à vélo et 6,4 en voiture pour 10,5 au profil : cause non établie : ni le routeur (6,4 km en voiture) ni la colonne (relue sur la graduation 10) ; vraisemblablement un détour que le profil ne nomme pas (hypothèse). L'étape passe de −2,1 % à −5,1 % (hors tolérance).",
+     "note": "Départ imprimé « Merlin-Plage (Saint-Jean-de-Monts) ». « Angers (1er passage) » imprimé sans km (vers le km 169,5) avant l'arrivée au km 173 : circuit final non déclaré, premier passage non situé. Notre-Dame-de-Riez (graduation 10, règle 4 précisée) → Commequiers fait 6,1 km à vélo et 6,4 en voiture pour 10,5 au profil : cause non établie : ni le routeur (6,4 km en voiture) ni la colonne (relue sur la graduation 10) ; vraisemblablement un détour que le profil ne nomme pas (hypothèse). Dans la tolérance au contrôle du 30/12/2026 (−4,4 %), l'arrivée placée à la place de La Rochefoucauld (road book memoireducyclisme.fr, tdf1976_1) ; −5,1 % avant, −2,1 % avant Notre-Dame-de-Riez.",
      "route_check": {
-      "routed_km": 155.8,
+      "routed_km": 155.9,
       "profile_km": 163,
       "delta_pct": -4.4,
       "tolerance_pct": 5,
@@ -157582,8 +157582,11 @@
        "label": "La Sauvagère",
        "km": 155,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (graduation 155) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "aucun km imprimé (graduation 155) ; km 155 du road book (memoireducyclisme.fr, tdf1976_2) ; village, MNT 262 m",
+       "lat": 48.623403,
+       "lon": -0.416158,
+       "how": "nominatim"
       },
       {
        "label": "Bellou-en-Houlme",
@@ -157703,7 +157706,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 30,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -157906,8 +157909,11 @@
        "label": "Wevelgem",
        "km": 144,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "16 m imprimés ; nom peu lisible (imprimé WE?EL?EN, vraisemblablement WEVELGEM) ; non placé : nom peu lisible (« WE?EL?EN »), Wevelgem par hypothèse : non placé"
+       "confidence": "ok",
+       "note": "16 m imprimés ; nom peu lisible sur le profil : « Wewelgem » au km 144 du road book (memoireducyclisme.fr, tdf1976_4) ; bourg, MNT 18 m (EU-DEM)",
+       "lat": 50.808959,
+       "lon": 3.184101,
+       "how": "nominatim"
       },
       {
        "label": "Kortrijk",
@@ -158072,13 +158078,13 @@
      ],
      "note": "Total de l'étape coupé au bord droit de l'image : km de l'arrivée mesuré vers 253 (stage_towns : 258 km). Départ : Le Touquet-Paris-Plage → Beutin 10,3 km à vol d'oiseau pour 9,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 246,
+      "routed_km": 246.9,
       "profile_km": 243.5,
-      "delta_pct": 1,
+      "delta_pct": 1.4,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 31,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -158262,10 +158268,13 @@
       },
       {
        "label": "Mainville",
-       "km": 120,
+       "km": 114,
        "kind": "ville",
-       "note": "270 m imprimés ; aucun km imprimé (graduation 120) ; colonne remesurée ≈ 120,2 au zoom, aucun km imprimé dessous (28/11/2026) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km dans la série 1965-1985 (règle 4 précisée, issue #601) ; retiré : profil contradictoire à cette graduation, nom relu au zoom ×9 ; le village de Mainville (Nominatim place=village, Mairy-Mainville) est à 8,5 km à vol d'oiseau de Briey pour 5 au profil (28/11/2026)",
-       "confidence": "non-place"
+       "note": "270 m imprimés ; aucun km imprimé (graduation 120) ; km 114 du road book (memoireducyclisme.fr, tdf1976_6) ; village de Mainville, MNT 271 m",
+       "confidence": "ok",
+       "lat": 49.293199,
+       "lon": 5.842433,
+       "how": "nominatim"
       },
       {
        "label": "Briey",
@@ -158398,15 +158407,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Bastogne → Sibret 7 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Carrefour D 13-D 142 (graduation 150, croisement BD TOPO) → Onville : 14,5 km à vélo, 10,1 en voiture pour 11,5 au profil, détour du routeur vélo (règle 20) ; l'étape passe de +4,4 % à +5,1 %, +4,7 % en voiture. Écart affiché sur la page : +2,9 % (208,3 km de tracé pour 202,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,1 %.",
+     "note": "Départ : Bastogne → Sibret 7 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Carrefour D 13-D 142 (graduation 150, croisement BD TOPO) → Onville : 14,5 km à vélo, 10,1 en voiture pour 11,5 au profil, détour du routeur vélo (règle 20). Hors tolérance au contrôle tronçon par tronçon (+5,3 % le 30/12/2026, Mainville placé au km du road book) ; écart affiché sur la page : +3,1 %, dans la tolérance (tracé des 209 km imprimés).",
      "route_check": {
-      "routed_km": 212.9,
+      "routed_km": 213.2,
       "profile_km": 202.5,
-      "delta_pct": 5.1,
+      "delta_pct": 5.3,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -158790,11 +158799,24 @@
        "confidence": "non-place"
       },
       {
-       "label": "Frambouhans",
-       "km": 49,
+       "label": "Maîche",
+       "km": 44,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "865 m imprimés ; aucun km imprimé (graduation 49) ; non placé : km approché (règle 4)"
+       "note": "nom absent du profil transcrit : km 44 du road book (memoireducyclisme.fr, tdf1976_8) ; MNT 777 m",
+       "lat": 47.252057,
+       "lon": 6.800917,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Frambouhans",
+       "km": 48.5,
+       "kind": "ville",
+       "confidence": "ok",
+       "note": "865 m imprimés ; aucun km imprimé (graduation 49) ; km 48,5 du road book (memoireducyclisme.fr, tdf1976_8) ; bourg, MNT 874 m",
+       "lat": 47.220155,
+       "lon": 6.766555,
+       "how": "nominatim"
       },
       {
        "label": "Les Fontenelles",
@@ -159045,13 +159067,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 207,
+      "routed_km": 207.5,
       "profile_km": 210.5,
-      "delta_pct": -1.7,
+      "delta_pct": -1.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -159317,15 +159339,21 @@
        "label": "Brignoud",
        "km": 177,
        "kind": "lieu-dit",
-       "note": "420 m imprimés ; non placé : le village de Brignoud est à 240 m au MNT, la courbe culmine en bosse à 420 m imprimés au-dessus de la vallée : passage au-dessus du village, non situé (règle 14)",
-       "confidence": "non-place"
+       "note": "420 m imprimés ; km 177 du road book (memoireducyclisme.fr, tdf1976_9), qui fait suivre la N 523 dans la vallée (Froges, Brignoud, Villard-Bonnot, Domène) ; village, MNT 240 m : écart de la source sur l’altitude",
+       "confidence": "ok",
+       "lat": 45.258155,
+       "lon": 5.908406,
+       "how": "nominatim"
       },
       {
        "label": "Villard-Bonnot",
-       "km": 181,
+       "km": 180,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "236 m imprimés ; aucun km imprimé (graduation 180) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "236 m imprimés ; aucun km imprimé (graduation 180) ; km 180 du road book (memoireducyclisme.fr, tdf1976_9) ; MNT 229 m",
+       "lat": 45.238468,
+       "lon": 5.88821,
+       "how": "nominatim"
       },
       {
        "label": "Domène",
@@ -159445,7 +159473,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 33,
+      "legs": 35,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -159733,8 +159761,11 @@
        "label": "Mont-Dauphin (gare)",
        "km": 35,
        "kind": "lieu-dit",
-       "note": "1050 m imprimés ; imprimé « Mont-Dauphin (Gare) » ; recherche bornée : la gare de Mont-Dauphin-Guillestre (Nominatim, railway=station) tient la géométrie mais est à 888 m au MNT pour 1 050 imprimés, l'altitude de la ville forte : lieu exact incertain, non placé (règle 14)",
-       "confidence": "non-place"
+       "note": "1050 m imprimés ; imprimé « Mont-Dauphin (Gare) » ; « Mont-Dauphin / gare » au km 33 du road book (memoireducyclisme.fr, tdf1976_11) (km imprimé 35 gardé) ; gare de Montdauphin-Guillestre (Nominatim), MNT 888 m pour 1 050 imprimés : écart de la source",
+       "confidence": "ok",
+       "lat": 44.674633,
+       "lon": 6.615642,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Clément-sur-Durance",
@@ -159827,8 +159858,11 @@
        "label": "Seyne",
        "km": 109,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "1200 m imprimés ; imprimé Seyne-les-Alpes ; km peu lisible (109 ou 100) ; non placé : km imprimé « 100 » relu 109 d'après sa position : km douteux (règle 4)"
+       "confidence": "ok",
+       "note": "1200 m imprimés ; imprimé Seyne-les-Alpes ; km peu lisible sur le profil (109 ou 100) : km 109 du road book (memoireducyclisme.fr, tdf1976_11) ; bourg, MNT 1 196 m",
+       "lat": 44.352197,
+       "lon": 6.356323,
+       "how": "nominatim"
       },
       {
        "label": "Col de Maure",
@@ -159978,13 +160012,13 @@
      "circuit_km": 218,
      "note": "Au km 0, 1 370 m imprimés sans nom sous le titre Montgenèvre (1 854 m à l'arrivée de l'étape 10) : départ réel vraisemblablement en bas de la descente (hypothèse). Circuit final de Manosque : 1er passage au km 218 (circuit_km, règle 19), arrivée au km 224.",
      "route_check": {
-      "routed_km": 213,
+      "routed_km": 213.6,
       "profile_km": 215.5,
-      "delta_pct": -1.2,
+      "delta_pct": -0.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -160339,10 +160373,23 @@
       },
       {
        "label": "Latour-de-Carol",
+       "km": 8.5,
+       "kind": "ville",
+       "note": "« La Tour-de-Carol (km 8,5) » au road book (memoireducyclisme.fr, tdf1976_13) ; nom absent du profil transcrit ; MNT 1 253 m",
+       "lat": 42.465411,
+       "lon": 1.88799,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Tours de Carol",
        "km": 14,
        "kind": "ville",
-       "note": "1427 m imprimés ; imprimé Tours-Carol ; altitude 1 427 élevée pour Latour-de-Carol (à vérifier) ; non placé : imprimé « Tours-Carol » à 1 427 m, le village de Latour-de-Carol est à 1 253 m au MNT et la courbe monte en ligne droite au-dessus vers le Puymorens : passage au-dessus du village, non situé (règle 14)",
-       "confidence": "non-place"
+       "note": "1427 m imprimés ; imprimé « Tours-Carol » ; « Tours-Carol (km 14) » au road book (memoireducyclisme.fr, tdf1976_13), distinct de « La Tour-de-Carol (km 8,5) » : ruines des tours de Carol à Querol (Porta, Nominatim « Castell de Querol »), MNT 1 385 m ; identification déduite du road book et de l’altitude",
+       "confidence": "ok",
+       "lat": 42.498534,
+       "lon": 1.843552,
+       "how": "manual"
       },
       {
        "label": "Col de Puymorens",
@@ -160601,13 +160648,13 @@
      ],
      "note": "Titre imprimé « Font-Romeu », mais le profil commence à Bourg-Madame (km 0) : départ réel à Bourg-Madame vraisemblablement, après un départ fictif à Font-Romeu (hypothèse). Lassur → Les Cabannes : 4,5 km à vol d'oiseau (5,0 en voiture) pour 3,5 au profil (km 67 et 70,5 imprimés) ; Lassur est au centre de sa commune (MNT 625 m pour 620), Nominatim n'y connaît pas de bourg distinct.",
      "route_check": {
-      "routed_km": 182.1,
+      "routed_km": 182.5,
       "profile_km": 181.5,
-      "delta_pct": 0.3,
+      "delta_pct": 0.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 26,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -160815,10 +160862,13 @@
       },
       {
        "label": "Anéran-Camors",
-       "km": 101,
+       "km": 105.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "950 m imprimés ; aucun km imprimé (graduation 100) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "950 m imprimés ; aucun km imprimé (graduation 100) ; km 105,5 du road book (memoireducyclisme.fr, tdf1976_14) ; village d’Anéran, MNT 949 m",
+       "lat": 42.833264,
+       "lon": 0.41328,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour N 618 - D 25",
@@ -160898,7 +160948,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -161280,10 +161330,13 @@
       },
       {
        "label": "Rabastens-de-Bigorre",
-       "km": 45.7,
+       "km": 45.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "217 m imprimés ; imprimé RABASTENS-DE-BIGORRE ; aucun km imprimé (position lue vers 45,7 sur l'échelle) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "217 m imprimés ; aucun km imprimé ; km 45,5 du road book (memoireducyclisme.fr, tdf1976_16) ; bourg, MNT 216 m",
+       "lat": 43.387799,
+       "lon": 0.150249,
+       "how": "nominatim"
       },
       {
        "label": "Villecomtal-sur-Arros",
@@ -161386,11 +161439,14 @@
        "confidence": "ok"
       },
       {
-       "label": "Côte de Laverduns",
+       "label": "Côte de Lavardens",
        "km": 117.5,
        "kind": "côte",
-       "note": "230 m imprimés ; imprimé COTE DE LAVERDUNS ; 4e cat. ; recherche bornée autour des voisins (Nominatim et index POI de la Géoplateforme) : aucun lieu de ce nom compatible",
-       "confidence": "non-place"
+       "note": "230 m imprimés ; 4e cat. ; lu « LAVERDUNS » sur le profil : « Côte de Lavardens » au km 117,5 du road book (memoireducyclisme.fr, tdf1976_16) ; village de Lavardens, sur sa butte, MNT 197 m",
+       "confidence": "ok",
+       "lat": 43.76062,
+       "lon": 0.51249,
+       "how": "nominatim"
       },
       {
        "label": "Préchac",
@@ -161436,13 +161492,13 @@
      "circuit_km": 137,
      "note": "Circuit final de Fleurance : 1er passage au km 137 (circuit_km, règle 19), 2e et 3e passages imprimés aux km 142 et 147 (non repris), arrivée au km 152. Départ : Pau → Saint-Jammes 11,7 km à vol d'oiseau pour 9,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 124,
+      "routed_km": 124.2,
       "profile_km": 127.5,
-      "delta_pct": -2.8,
+      "delta_pct": -2.6,
       "tolerance_pct": 5,
       "coverage_pct": 84,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -161555,18 +161611,18 @@
        "label": "Auch",
        "km": 38.75,
        "kind": "ville",
-       "note": "120 m imprimés ; arrivée ; total imprimé 38,750 km",
-       "lat": 43.64636,
-       "lon": 0.58505,
-       "how": "stage_towns",
+       "note": "arrivée ; « piste de Moulias » au road book (memoireducyclisme.fr, tdf1976_17) (km 38,75) : stade du Moulias (Géoplateforme, POI ; stade Jacques-Fouroux depuis 2007, Wikipédia), MNT 131 m",
+       "lat": 43.633933,
+       "lon": 0.584973,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel Fleurance → Auch (38,750 km imprimés). Les cinq carrefours imprimés sont placés au croisement des routes (BD TOPO) : chaque tronçon entre Sainte-Radegonde et Roquelaure tombe à 0,4 km près du profil. Hors tolérance à vélo (−6,1 %, 29,4 km pour 31,4) comme en voiture (−5,4 %, 29,7 km) à cause du seul tronçon Roquelaure → Auch (9,2 km à vélo pour 10,9 au profil) : l'arrivée exacte dans Auch n'est pas sourcée (ancre du centre). Le premier tronçon, non mesuré, est court aussi (Fleurance → carrefour N 654-D 123 : 6 km à vélo pour 7,4) : départ réel vraisemblablement hors du centre de Fleurance, non situé.",
+     "note": "Contre-la-montre individuel Fleurance → Auch (38,750 km imprimés). Les cinq carrefours imprimés sont placés au croisement des routes (BD TOPO) ; arrivée au stade du Moulias (« piste de Moulias » au road book memoireducyclisme.fr, tdf1976_17). Dans la tolérance (−1,7 % à vélo au contrôle du 30/12/2026, −1,6 % sur la page ; −6,1 % avec l'ancre du centre d'Auch). Le premier tronçon, non mesuré, est court (Fleurance → carrefour N 654-D 123 : 6 km à vélo pour 7,4) : départ réel vraisemblablement hors du centre de Fleurance, non situé.",
      "route_check": {
-      "routed_km": 29.4,
+      "routed_km": 30.8,
       "profile_km": 31.35,
-      "delta_pct": -6.1,
+      "delta_pct": -1.7,
       "tolerance_pct": 5,
       "coverage_pct": 80,
       "car_legs": 0,
@@ -162828,7 +162884,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Auch → Langon, profil 76_18a.jpg. Wikipédia donne 86 km ; le profil imprime 133 km d’Auch à Langon : cause de l’écart non établie (profil relu le 26/12/2026).",
+     "note": "Demi-étape Auch → Langon, profil 76_18a.jpg. Le profil imprime le parcours prévu, 133 km d’Auch à Langon. Selon le road book (memoireducyclisme.fr, tdf1976_18), le secteur a été raccourci de 47 km devant la fatigue du peloton : départ à la ferme de la Plaine-du-Mage, aux limites du Gers, et 86 km jusqu’à Langon (le chiffre de Wikipédia). Le tracé suit le profil, pas la course telle qu’elle a été disputée.",
      "route_check": {
       "routed_km": 122,
       "profile_km": 117,

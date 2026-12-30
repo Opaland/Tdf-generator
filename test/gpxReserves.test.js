@@ -17,7 +17,7 @@ test('GPX de 1976/16 : réserves dans la description, « ≈ » devant les km ap
   const g = EFTrace.gpx(1976, s, t, fichier.pas_alt_m);
   const desc = g.match(/<metadata><name>[^<]*<\/name><desc>([^<]*)<\/desc>/)[1];
   assert.match(desc, /Le circuit final \(à partir du km [\d,]+\) n&apos;est pas tracé/);
-  assert.match(desc, /2 tronçons incertains sur 17 \(\d+ km/);
+  assert.match(desc, /1 tronçon incertain sur 19 \(\d+ km/);
   assert.match(desc, /Tronçons incertains, en km du tracé : \d+ à \d+/);
   const absents = s.points.filter((p) => !p.placed);
   assert.ok(absents.length, 'la page a des lieux non placés');
