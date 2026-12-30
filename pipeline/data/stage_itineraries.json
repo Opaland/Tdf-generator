@@ -163743,7 +163743,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Début d'étape repris sur le road book memoireducyclisme.fr tdf1977_2 (30/12/2026) : départ réel au carrefour N 21 / D 929 au sud d'Auch, Orbessan au km 10 et Seissan au km 16 (16 et 22 transcrits auparavant), Pavie, Ornézan, Masseube et Panassac ajoutés. Seissan → Masseube : 7,1 km à vol d'oiseau pour 6 au road book (écart de la source). Carrefour D 929 / D 161 non placé. Dans la tolérance (+3,5 %).",
+     "note": "Début d'étape repris sur le road book memoireducyclisme.fr tdf1977_2 (30/12/2026) : départ réel au carrefour N 21 / D 929 au sud d'Auch, Orbessan au km 10 et Seissan au km 16 (16 et 22 transcrits auparavant), Pavie, Ornézan, Masseube et Panassac ajoutés. Seissan → Masseube : 7,1 km à vol d'oiseau pour 6 au road book (écart de la source). Carrefour D 929 / D 161 non placé. Côte de Guindalos → Gelos : 6,1 km routés (3,2 à vol d'oiseau) pour 2,5 au road book, le tracé repartant vers le sud avant de rejoindre Gelos ; trois autres points de la D 234, plus au nord, sont plus loin encore (6,6 à 8,3 km), le point est gardé. Dans la tolérance (+3,5 %).",
      "route_check": {
       "routed_km": 259.7,
       "profile_km": 251,
@@ -167198,7 +167198,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ réel au Fayet (road book memoireducyclisme.fr tdf1977_17 : « le départ réel est donné au Fayet, à 17 kilomètres de Chamonix »), Chamonix n'étant que le titre du profil. Villard-Soffray, Saint-François-Longchamp, Le Planet et Cevins placés au km du road book. Allemond placé à sa mairie (823 m au MNT pour 750 imprimés). Dans la tolérance (+0,8 %).",
+     "note": "Départ réel au Fayet (road book memoireducyclisme.fr tdf1977_17 : « le départ réel est donné au Fayet, à 17 kilomètres de Chamonix »), Chamonix n'étant que le titre du profil. Villard-Soffray, Saint-François-Longchamp, Le Planet et Cevins placés au km du road book. Col de la Madeleine → Saint-François-Longchamp : 7,7 km routés (3,5 à vol d'oiseau) pour 4,5 au road book ; le point (mairie) est à 1 419 m au MNT pour 1 450 imprimés, c'est vraisemblablement le km 97,5 qui est court. Allemond placé à sa mairie (823 m au MNT pour 750 imprimés). Dans la tolérance (+0,8 %).",
      "route_check": {
       "routed_km": 182,
       "profile_km": 180.5,
@@ -172472,6 +172472,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Laschamp",
+       "km": 41.5,
+       "kind": "lieu-dit",
+       "note": "aucune altitude ; ajouté d'après le road book memoireducyclisme.fr tdf1978_14 (km 41,5) (règle 4) ; village de Laschamps (Saint-Genès-Champanelle)",
+       "lat": 45.74081,
+       "lon": 2.96671,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Carrefour D.68E/D.941",
        "km": 44,
        "kind": "lieu-dit",
@@ -172499,7 +172509,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en montée Besse-en-Chandesse → Puy de Dôme (52,5 km imprimés). Hors tolérance à vélo (−8,5 %) mais pas en voiture (−0,9 %, 45,1 km pour 45,5). Cause : l'ascension du Puy de Dôme à vélo par la route est interdite depuis le 26 mai 2012, train à crémaillère (Wikipédia, « Puy de Dôme ») ; BRouter refuse le dernier tronçon La Font de l'Arbre → Puy de Dôme, mesuré en voiture (car_legs). Le road book memoireducyclisme.fr tdf1978_14 ne nomme aucun lieu de plus que le profil.",
+     "note": "Contre-la-montre individuel en montée Besse-en-Chandesse → Puy de Dôme (52,5 km imprimés). Hors tolérance à vélo (−8,5 % : 41,6 km pour 45,5). Entièrement routé en voiture (mesure de contrôle), il ferait 45,2 km (−0,7 %), mais par compensation : la différence vient surtout de Randanne → Beaune-le-Chaud (vélo 7,4 km, voiture 9,8, profil 7,5) et de Saignes → La Garandie (8,2, 9,0 et 10,5). Le dernier tronçon, La Font de l'Arbre → Puy de Dôme, que BRouter refuse, est mesuré en voiture dans les deux cas (car_legs) : 3,8 km pour 6. Laschamp ajouté d'après le road book memoireducyclisme.fr tdf1978_14 (km 41,5).",
      "route_check": {
       "routed_km": 41.6,
       "profile_km": 45.5,
@@ -172507,7 +172517,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 88,
       "car_legs": 1,
-      "legs": 7,
+      "legs": 8,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -174068,7 +174078,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Lausanne → Penthaz 11 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25) ; « Orissier » imprimé tout près du départ, vraisemblablement Crissier (hypothèse). Le road book memoireducyclisme.fr tdf1978_19 nomme Les Hôpitaux-Vieux sans km et Remonot au km 83,5 ; il donne Penthaz au km 5, Cossonay au 6,5 et La Sarraz au 14 (à relire contre le profil).",
+     "note": "Départ : Lausanne → Penthaz 11 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25) ; « Orissier » imprimé tout près du départ, vraisemblablement Crissier (hypothèse). Le road book memoireducyclisme.fr tdf1978_19 nomme Les Hôpitaux-Vieux sans km et Remonot au km 83,5. Les deux sources diffèrent en début d'étape : le road book donne Penthaz au km 5, Cossonay au 6,5, la côte de Cossonay au 8,5 et La Sarraz au 14 ; le profil imprimé, suivi ici, porte Penthaz au 6,5, la côte de Cossonay au 8,5 et Arnex-sur-Orbe au 14.",
      "route_check": {
       "routed_km": 179.1,
       "profile_km": 175,
@@ -174814,7 +174824,7 @@
        "label": "Leiden",
        "km": 0,
        "kind": "ville",
-       "note": "18 m imprimés ; départ ; imprimé LEIDEN",
+       "note": "18 m imprimés ; départ ; imprimé LEIDEN ; le road book memoireducyclisme.fr tdf1978_1 donne « Leiden - Oegstgeest (km 0) » : lieu exact du départ réel non situé (règle 25)",
        "lat": 52.15182,
        "lon": 4.48111,
        "how": "nominatim",
@@ -175015,7 +175025,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Leiden → Sint Willebrord (135 km imprimés), profil 78_1a.jpg, complétée sur le road book memoireducyclisme.fr tdf1978_1 (30/12/2026 ; son titre dit 127 km, son dernier point 135) : le profil n'imprime que six noms, ce qui expliquait l'écart de −22,1 %. Kruisland et Rijswijk non placés. Lignes droites un peu plus longues que le road book : Den Haag → Scheveningen (3,9 km pour 2,5), Wateringen → Delft (6,6 pour 5), Klaaswaal → Numansdorp (4,7 pour 3). Dans la tolérance (−1,9 %).",
+     "note": "Demi-étape Leiden → Sint Willebrord (135 km imprimés), profil 78_1a.jpg, complétée sur le road book memoireducyclisme.fr tdf1978_1 (30/12/2026 ; son titre dit 127 km, son dernier point 135) : le profil n'imprime que six noms, ce qui expliquait l'écart de −22,1 %. Kruisland et Rijswijk non placés. Départ réel : « Leiden - Oegstgeest (km 0) » au road book, lieu exact non situé ; le point reste à Leiden, à 7,6 km à vol d'oiseau de Wassenaar pour 5,5 au road book (le centre d'Oegstgeest en est à 8,4 km). Le tronçon qui part du km 0 n'est pas mesuré. Lignes droites un peu plus longues que le road book : Den Haag → Scheveningen (3,9 km pour 2,5), Wateringen → Delft (6,6 pour 5), Klaaswaal → Numansdorp (4,7 pour 3). Dans la tolérance (−1,9 %).",
      "route_check": {
       "routed_km": 127,
       "profile_km": 129.5,
