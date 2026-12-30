@@ -471,7 +471,7 @@ et côtes traversées avec leur kilomètre.
       tentative 1/10.
     - État au 30/12, second lancement (décision de Cédric, #1175) : **1950
       verte si la PR fusionne**, d'après un itinéraire publié par un site
-      tiers, faute de profils (story 33.39, règle 27) ; 813 points placés sur
+      tiers, faute de profils (story 33.40, règle 27) ; 813 points placés sur
       846.
     - État au 30/12 : **pas de nouvelle édition** (#904). Lot 54.8 (curation
       2.5.3) : allers-retours des étapes « ok », étapes en voiture rejouées,
@@ -7614,7 +7614,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 
 ## Tour 1950 sur les itinéraires d'un site tiers (issue #1175, décision de Cédric du 30/12/2026)
 
-- [ ] 33.39 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
+- [ ] 33.40 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
   n'est disponible (5 sur 22, #904) : la source est l'itinéraire lieu par
   lieu et km par km de memoireducyclisme.fr
   (`eta_tdf_1950_1959/tdf1950_<n>.html`, une page par étape, sans

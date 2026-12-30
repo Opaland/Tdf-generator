@@ -1,5 +1,5 @@
 'use strict';
-// Story 33.39 (#1175), règle 27 : une étape tirée de l'itinéraire d'un site
+// Story 33.40 (#1175), règle 27 : une étape tirée de l'itinéraire d'un site
 // tiers ne se présente jamais comme un profil officiel.
 const { test } = require('node:test');
 const assert = require('node:assert');
