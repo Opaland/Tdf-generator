@@ -662,3 +662,18 @@ dans la même PR que son correctif.
     l'écrire, au lieu de retirer les lieux de proche en proche ; un lieu noyé
     depuis (Ubaye, lac de Serre-Ponçon) se repère sur la carte IGN d'époque
     mais ne se trace pas : le routeur ferait le tour du lac.
+
+28. **Un motif de non-placement cite le candidat testé** (audit de 1950). Il
+    dit l'un de trois faits, et aucun autre : « candidat testé : nom
+    (latitude ; longitude) ; incompatible : d km à vol d'oiseau de tel voisin
+    pour k km » ; « aucun lieu », avec les noms et les services interrogés ; ou
+    « requête refusée » (429, 5xx), qui n'est pas une absence : la requête se
+    refait plus tard avant d'écrire autre chose. « Aucun lieu » écrit après une
+    requête refusée, ou sans avoir essayé le bourg, les variantes de graphie et
+    la Géoplateforme, est faux (Caen, Tilloy-et-Bellay, Tupin, en 1950). Un
+    point n'est jamais choisi parmi des candidats d'après l'écart obtenu : le
+    nom et la route décident, les km ne font qu'écarter. Et un voisin mal placé
+    rend « incompatibles » de bons candidats (Paris pris au centre-ville pour
+    le Parc des Princes) : après un point corrigé, ses voisins non placés se
+    recherchent à nouveau.
+

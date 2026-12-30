@@ -7617,10 +7617,9 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
     traces et communes traversées régénérées par les scripts du dépôt ;
   - `npm test` et `npm run lint` avant chaque commit, `npm run demo` à la fin.
 
-  Fait le 30/12/2026, relecture adverse à passer avant de cocher (le code
-  d'affichage a changé) : 775 points placés sur 846, 71 non placés et motivés ;
-  0 tronçon en voiture (OSRM) au contrôle et aux tracés (les tracés comptent
-  18 tronçons au profil voiture de BRouter, méthode de la story 49.5) ; 9 étapes
-  dans la tolérance (6, 9, 10, 11, 12, 15, 16, 17, 19), les 13 autres
-  de +5,2 à +10,8 % avec la cause en note.
-
+  Fait le 30/12/2026 : 813 points placés sur 846, les 33 autres avec le
+  candidat testé ; 0 tronçon en voiture (OSRM) ; 8 étapes dans la tolérance au
+  contrôle (9, 10, 11, 12, 15, 16, 17, 19), les 14 autres de +5,2 à +10,8 %,
+  écart au contrôle et écart affiché notés. Audit de curation (Mireille) passé
+  une fois et repris ; restent les paires où le km de l'itinéraire est plus
+  court que le vol d'oiseau, notées.

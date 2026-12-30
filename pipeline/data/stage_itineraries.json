@@ -8,7 +8,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_1.html",
      "source_kind": "itineraire",
      "length_km": 307,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 333,5 km recalculés pour 305 km à l’itinéraire (+9,4 %), surtout Gravelotte → Moulins (12,9 km routés pour 7,5). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +9,2 % au contrôle (332,9 km pour 305 km à l’itinéraire) ; écart affiché sur la page : +6,1 % (tracé). Plus gros tronçon : Gravelotte → Moulins (12,9 km routés pour 7,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Nogent sur Marne",
@@ -214,17 +214,17 @@
        "label": "Chaintrix-Bierges",
        "km": 134,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1)",
-       "lat": 48.89354,
-       "lon": 4.09685,
-       "how": "commune-ign",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; placé au village de Chaintrix, bourg de la commune (Nominatim) : au hameau de Bierges (48,90967 ; 4,09444), le tracé faisait un aller-retour de 1,1 km (règle 9)",
+       "lat": 48.90134,
+       "lon": 4.1069,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
        "label": "Thibie",
        "km": 142.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; écart : 9,6 km à vol d'oiseau depuis Chaintrix-Bierges pour 8,5 km à l'itinéraire, les deux points sont retenus (kilomètre de l'itinéraire probablement arrondi ou court, à confirmer)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1)",
        "confidence": "ok",
        "lat": 48.929463,
        "lon": 4.215619,
@@ -254,8 +254,11 @@
        "label": "Tilloy-en-Bellay",
        "km": 173.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; non placé : à 14,2 km à vol d'oiseau de L'Épine pour 11,5 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; placé à l’église de Tilloy-et-Bellay (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 49.01772,
+       "lon": 4.6139,
+       "how": "manual"
       },
       {
        "label": "Auve",
@@ -351,14 +354,17 @@
        "label": "Blercourt",
        "km": 226.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; non placé : à 6,2 km à vol d'oiseau de Dombasle-en-Argonne pour 4 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; placé à Blercourt, lieu habité de Nixéville-Blercourt (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 49.11254,
+       "lon": 5.23698,
+       "how": "manual"
       },
       {
        "label": "N.3 / Voie Sacrée",
        "km": 231.5,
        "kind": "lieu-dit",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_1) ; non placé : carrefour non identifié. Candidats testés : le Moulin Brûlé, à Nixéville (49,12222 ; 5,29527), compatible avec les km mais nommé autrement ; la « Voie Sacrée » de Verdun (49,16273 ; 5,36950), à 13,3 km de Dombasle pour 9 km",
        "confidence": "non-place"
       },
       {
@@ -523,14 +529,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 333.5,
+      "routed_km": 332.9,
       "profile_km": 305,
-      "delta_pct": 9.4,
+      "delta_pct": 9.2,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 47,
-      "suspect_legs": 2,
+      "legs": 49,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -539,7 +545,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_2.html",
      "source_kind": "itineraire",
      "length_km": 241,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 251,6 km recalculés pour 239 km à l’itinéraire (+5,3 %), surtout Verviers → Theux (11,9 km routés pour 8,5). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +5,6 % au contrôle (252,4 km pour 239 km à l’itinéraire) ; écart affiché sur la page : +4,1 % (tracé). Plus gros tronçon : Verviers → Theux (11,9 km routés pour 8,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Metz",
@@ -635,7 +641,7 @@
        "label": "Haut-Roentgen",
        "km": 45,
        "kind": "ville",
-       "note": "aucun km publié : km approché (milieu des voisins) ; non placé : sans km publié (règle 4)",
+       "note": "aucun km publié : km approché (milieu des voisins) ; non placé : aucun lieu : rien de ce nom entre les points voisins (Nominatim sur « Roentgen » et « Haut Roentgen » ; la Géoplateforme ne donne que des rues et Basse-Rentgen, une autre commune)",
        "confidence": "non-place"
       },
       {
@@ -692,8 +698,11 @@
        "label": "Heisdorf",
        "km": 68.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_2) ; non placé : à 4,5 km à vol d'oiseau de Lorentzweiler pour 3 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_2) ; placé à le village de Heisdorf (Nominatim)",
+       "confidence": "ok",
+       "lat": 49.66892,
+       "lon": 6.14094,
+       "how": "nominatim"
       },
       {
        "label": "Lorentzweiler",
@@ -739,8 +748,11 @@
        "label": "Schieren",
        "km": 87.5,
        "kind": "ville",
-       "note": "aucun km publié : km approché (milieu des voisins) ; non placé : sans km publié (règle 4)",
-       "confidence": "non-place"
+       "note": "aucun km publié : km approché (milieu des voisins) ; placé à le village de Schieren (Nominatim)",
+       "confidence": "ok",
+       "lat": 49.83004,
+       "lon": 6.09662,
+       "how": "nominatim"
       },
       {
        "label": "Ettelbruck",
@@ -946,7 +958,7 @@
        "label": "Embourg",
        "km": 236,
        "kind": "ville",
-       "note": "aucun km publié : km approché (milieu des voisins) ; non placé : sans km publié (règle 4)",
+       "note": "aucun km publié : km approché (milieu des voisins) ; non placé : candidat testé : Embourg, Chaudfontaine (50,59164 ; 5,61057) ; incompatible : 6,5 km à vol d'oiseau de Liège pour 5 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -961,13 +973,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 251.6,
+      "routed_km": 252.4,
       "profile_km": 239,
-      "delta_pct": 5.3,
+      "delta_pct": 5.6,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 37,
+      "legs": 39,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -977,7 +989,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_3.html",
      "source_kind": "itineraire",
      "length_km": 232.5,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 238,2 km recalculés pour 226,5 km à l’itinéraire (+5,2 %), surtout Saint-Symphorien → Mons (7,2 km routés pour 5). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +5,2 % au contrôle (238,2 km pour 226,5 km à l’itinéraire) ; écart affiché sur la page : +5 % (tracé). Plus gros tronçon : Saint-Symphorien → Mons (7,2 km routés pour 5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Liège",
@@ -1083,14 +1095,14 @@
        "label": "Côte 260",
        "km": 77.5,
        "kind": "côte",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_3) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_3) ; non placé : aucun lieu : rien de ce nom entre les points voisins (nom de côte sans lieu ; Nominatim sur « Côte 260 »)",
        "confidence": "non-place"
       },
       {
        "label": "Sart-Saint-Laurent",
        "km": 82,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_3) ; position du point de 1952/5",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_3) ; position du point de 1952/5 ; tronçon suspect : 6,9 km routés depuis Gros-Buisson pour 11,5 km à l'itinéraire, cause non établie (aucun lieu entre les deux)",
        "lat": 50.40272,
        "lon": 4.74117,
        "how": "reprise",
@@ -1300,7 +1312,7 @@
        "label": "Anzin",
        "km": 177.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_3) ; non placé : à 2,1 km à vol d'oiseau de Valenciennes pour 1 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_3) ; non placé : candidat testé : Anzin, commune (50,37040 ; 3,50207) ; incompatible : 2,1 km à vol d'oiseau de Valenciennes pour 1 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -1431,7 +1443,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_4.html",
      "source_kind": "itineraire",
      "length_km": 231,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 252,4 km recalculés pour 229 km à l’itinéraire (+10,2 %), surtout les environs de Rouen (N.-D. de Bondeville → Maromme : 4,2 km routés pour 2). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +10,8 % au contrôle (253,7 km pour 229 km à l’itinéraire) ; écart affiché sur la page : +10,3 % (tracé). Plus gros tronçon : N.-D. de Bondeville → Maromme (4,2 km routés pour 2) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Lille / Pte de Béthune",
@@ -1657,8 +1669,11 @@
        "label": "Les 4 Routes",
        "km": 107.5,
        "kind": "lieu-dit",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_4) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_4) ; placé à Les Quatre Routes, à Domvast (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 50.21328,
+       "lon": 1.9121,
+       "how": "manual"
       },
       {
        "label": "Canchy",
@@ -1784,7 +1799,7 @@
        "label": "Menonval",
        "km": 165.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_4) ; non placé : à 3,1 km à vol d'oiseau de Vatierville pour 1 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_4) ; non placé : candidat testé : Ménonval, bourg (49,77189 ; 1,49195) ; incompatible : 3,1 km à vol d'oiseau de Vatierville pour 1 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -1831,8 +1846,11 @@
        "label": "Beuxéville",
        "km": 194.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_4) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_4) ; placé à Beuzeville-la-Giffarde, à Beaumont-le-Hareng (rapprochement de noms) (Géoplateforme)",
+       "confidence": "ambigu",
+       "lat": 49.65851,
+       "lon": 1.21287,
+       "how": "manual"
       },
       {
        "label": "Louvetot",
@@ -1936,13 +1954,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 252.4,
+      "routed_km": 253.7,
       "profile_km": 229,
-      "delta_pct": 10.2,
+      "delta_pct": 10.8,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 46,
+      "legs": 48,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -1952,7 +1970,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_5.html",
      "source_kind": "itineraire",
      "length_km": 316,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 340,9 km recalculés pour 312 km à l’itinéraire (+9,3 %), surtout Saint-Martin-des-Besaces → Villedieu (36,4 km routés pour 31,5). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +9,8 % au contrôle (344,8 km pour 314 km à l’itinéraire) ; écart affiché sur la page : +8,2 % (tracé). Plus gros tronçon : Saint-Martin des Besaces → Villedieu-lez-Poëles (36,4 km routés pour 31,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Rouen",
@@ -1968,8 +1986,11 @@
        "label": "Petit-Quevilly",
        "km": 2,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : à 3,2 km à vol d'oiseau de Rouen pour 2 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à l’église Saint-Antoine-de-Padoue du Petit-Quevilly (Géoplateforme)",
+       "confidence": "ambigu",
+       "lat": 49.43039,
+       "lon": 1.06496,
+       "how": "manual"
       },
       {
        "label": "Grand-Quevilly",
@@ -2015,8 +2036,11 @@
        "label": "Maison Brûlée",
        "km": 16.5,
        "kind": "lieu-dit",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : à 3,2 km à vol d'oiseau de Moulineaux pour 2 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à la Maison Brûlée, à La Bouille (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 49.34491,
+       "lon": 0.93196,
+       "how": "manual"
       },
       {
        "label": "St-Ouen de Thouberville",
@@ -2222,8 +2246,11 @@
        "label": "Caen",
        "km": 120,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : à 5,2 km à vol d'oiseau de Mondeville pour 3 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à la commune de Caen (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 49.18121,
+       "lon": -0.36721,
+       "how": "manual"
       },
       {
        "label": "Venoix",
@@ -2259,8 +2286,11 @@
        "label": "Mondrainville",
        "km": 132,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : à 5,0 km à vol d'oiseau de Verson pour 4 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à la commune de Mondrainville (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 49.13992,
+       "lon": -0.51222,
+       "how": "manual"
       },
       {
        "label": "Noyers",
@@ -2306,14 +2336,14 @@
        "label": "Pont-Farcy",
        "km": 179,
        "kind": "ville",
-       "note": "écrit « Ponttarcy » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : à 17,5 km à vol d'oiseau de Villedieu-les-Poêles pour 14 km à l'itinéraire (règle 11)",
+       "note": "écrit « Ponttarcy » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : candidat testé : Pont Farcy, Tessy-Bocage (48,93693 ; -1,03724) ; incompatible : 17,4 km à vol d'oiseau de Villedieu pour 14 km à l'itinéraire ; le lieu est sûr, c'est sans doute le km qui est court (31,5 km entre Saint-Martin-des-Besaces et Villedieu pour 33,7 à vol d'oiseau) (règle 11)",
        "confidence": "non-place"
       },
       {
        "label": "Villedieu-lez-Poëles",
        "km": 193,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à « Villedieu-les-Poêles » (Nominatim) ; écart : 33,7 km à vol d'oiseau depuis Saint-Martin des Besaces pour 31,5 km à l'itinéraire, les deux points sont retenus (à confirmer)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à « Villedieu-les-Poêles » (Nominatim) ; écart : 33,7 km à vol d'oiseau depuis Saint-Martin des Besaces pour 31,5 km à l'itinéraire, les deux points sont retenus (km de l'itinéraire probablement court, à confirmer)",
        "confidence": "ok",
        "lat": 48.83812,
        "lon": -1.22208,
@@ -2323,8 +2353,11 @@
        "label": "Sault Chevreuil",
        "km": 200,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à Saultchevreuil-du-Tronchet (Géoplateforme) ; tronçon suspect : 2,4 km routés depuis Villedieu pour 7 km à l'itinéraire, cause non établie",
+       "confidence": "ok",
+       "lat": 48.82752,
+       "lon": -1.23469,
+       "how": "manual"
       },
       {
        "label": "Saint-Plence-le-Parc",
@@ -2470,7 +2503,7 @@
        "label": "Trigavou",
        "km": 287.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : candidat testé : Trigavou, bourg (48,52630 ; -2,08022) ; incompatible : 8,4 km à vol d'oiseau de Dinan pour 0,5 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -2487,8 +2520,11 @@
        "label": "Ville-les-Monniers",
        "km": 308,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; non placé : à 7,1 km à vol d'oiseau de Ploubalay pour 3,5 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_5) ; placé à la Ville au Monnier, à Pleurtuit (rapprochement de noms) (Géoplateforme)",
+       "confidence": "ambigu",
+       "lat": 48.5931,
+       "lon": -2.10665,
+       "how": "manual"
       },
       {
        "label": "Saint-Lunaire",
@@ -2512,14 +2548,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 340.9,
-      "profile_km": 312,
-      "delta_pct": 9.3,
+      "routed_km": 344.8,
+      "profile_km": 314,
+      "delta_pct": 9.8,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 48,
-      "suspect_legs": 2,
+      "legs": 54,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -2528,7 +2564,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_6.html",
      "source_kind": "itineraire",
      "length_km": 78,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +6,1 % au contrôle (80,7 km pour 76 km à l’itinéraire) ; écart affiché sur la page : +6 % (tracé). Plus gros tronçon : Pluduno / carr. → Saint-Potan (4,6 km routés pour 2,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Dinard",
@@ -2544,8 +2580,11 @@
        "label": "Parc des Sports",
        "km": 2,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; placé à le Parc des Sports du Port-Blanc, à Dinard (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 48.63384,
+       "lon": -2.07945,
+       "how": "manual"
       },
       {
        "label": "Saint-Lunaire",
@@ -2591,7 +2630,7 @@
        "label": "La Ville des Comtes",
        "km": 16,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; non placé : candidat testé : la Ville-ès-Comtes, Beaussais-sur-Mer (48,56641 ; -2,18765) ; incompatible : 3,9 km à vol d'oiseau de Ploubalay pour 2 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -2608,9 +2647,9 @@
        "label": "Pluduno / carr.",
        "km": 30,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6)",
-       "lat": 48.50041,
-       "lon": -2.27146,
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; placé à le bourg de Pluduno (« près de X » : le bourg, faute de carrefour identifié) (Nominatim)",
+       "lat": 48.53167,
+       "lon": -2.2685,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -2618,15 +2657,21 @@
        "label": "Saint-Potan",
        "km": 32.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; placé à la commune de Saint-Pôtan (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 48.55633,
+       "lon": -2.29379,
+       "how": "manual"
       },
       {
        "label": "Matignon",
        "km": 37.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; placé à la commune de Matignon (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 48.60138,
+       "lon": -2.28689,
+       "how": "manual"
       },
       {
        "label": "Henanbihen",
@@ -2652,8 +2697,11 @@
        "label": "Le Poirier",
        "km": 59.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; placé à le lieu-dit Le Poirier, à Saint-Alban (Nominatim)",
+       "confidence": "ok",
+       "lat": 48.55399,
+       "lon": -2.54362,
+       "how": "nominatim"
       },
       {
        "label": "Planguenoual",
@@ -2709,22 +2757,22 @@
        "label": "Saint-Brieuc / vélodrome",
        "km": 78,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; arrivée ; écart : 4 km à vol d'oiseau depuis Langueux pour 2,5 km à l'itinéraire, les deux points sont retenus (kilomètre de l'itinéraire probablement arrondi ou court, à confirmer)",
-       "lat": 48.51411,
-       "lon": -2.76033,
-       "how": "stage_towns",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_6) ; arrivée ; placé au rond-point de l’Ancien Vélodrome (nom relevé par géocodage inverse) : emplacement du vélodrome supposé d’après ce nom",
+       "lat": 48.50379,
+       "lon": -2.74073,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 75.8,
-      "profile_km": 73.5,
-      "delta_pct": 3.1,
+      "routed_km": 80.7,
+      "profile_km": 76,
+      "delta_pct": 6.1,
       "tolerance_pct": 5,
-      "coverage_pct": 94,
+      "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 13,
-      "suspect_legs": 1,
+      "legs": 17,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -2733,7 +2781,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_7.html",
      "source_kind": "itineraire",
      "length_km": 248,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 244,1 km recalculés pour 227,5 km à l’itinéraire (+7,3 %), surtout Le Grée → Segré (15,9 km routés pour 12,5). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +7,3 % au contrôle (244,1 km pour 227,5 km à l’itinéraire) ; écart affiché sur la page : +7,1 % (tracé). Plus gros tronçon : Le Grée → Segré (15,9 km routés pour 12,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Saint-Brieuc",
@@ -3013,7 +3061,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_8.html",
      "source_kind": "itineraire",
      "length_km": 181,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 174,9 km recalculés pour 165,5 km à l’itinéraire (+5,7 %), surtout Pompaire → Reffannes (9,8 km routés pour 8). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +7,9 % au contrôle (191,6 km pour 177,5 km à l’itinéraire) ; écart affiché sur la page : +6,9 % (tracé). Plus gros tronçon : St-Martin-de-la-Place → St-Lambert-des-Levées (8,3 km routés pour 6,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Angers",
@@ -3029,15 +3077,21 @@
        "label": "Saint-Barthélémy",
        "km": 3.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : à 4,6 km à vol d'oiseau de Angers pour 3,5 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à le bourg de Saint-Barthélemy-d’Anjou (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 47.47019,
+       "lon": -0.49753,
+       "how": "manual"
       },
       {
        "label": "La Couturdière",
        "km": 10.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à la Coutardière, à Loire-Authion (rapprochement de noms) (Géoplateforme)",
+       "confidence": "ambigu",
+       "lat": 47.47286,
+       "lon": -0.41087,
+       "how": "manual"
       },
       {
        "label": "Corne",
@@ -3073,8 +3127,11 @@
        "label": "Les Rosiers",
        "km": 38,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à Les Rosiers-sur-Loire (Nominatim)",
+       "confidence": "ok",
+       "lat": 47.35274,
+       "lon": -0.22483,
+       "how": "nominatim"
       },
       {
        "label": "St-Clément-des-Levées",
@@ -3100,8 +3157,11 @@
        "label": "St-Lambert-des-Levées",
        "km": 52,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : à 7,5 km à vol d'oiseau de St-Martin-de-la-Place pour 6,5 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à Saint-Lambert-des-Levées, à Saumur (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 47.28037,
+       "lon": -0.07109,
+       "how": "manual"
       },
       {
        "label": "Saumur",
@@ -3257,8 +3317,11 @@
        "label": "Le Quarteron",
        "km": 145,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à le Quarteron, aux Châteliers (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 46.49304,
+       "lon": -0.17309,
+       "how": "manual"
       },
       {
        "label": "Saint-Maixent",
@@ -3312,13 +3375,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 174.9,
-      "profile_km": 165.5,
-      "delta_pct": 5.7,
+      "routed_km": 191.6,
+      "profile_km": 177.5,
+      "delta_pct": 7.9,
       "tolerance_pct": 5,
-      "coverage_pct": 91,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 29,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3534,7 +3597,7 @@
        "label": "Marsillac",
        "km": 107,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : aucun lieu : rien de ce nom entre les points voisins (Nominatim et Géoplateforme sur « Marsillac », « Marcillac » et « Cravans »)",
        "confidence": "non-place"
       },
       {
@@ -3591,8 +3654,11 @@
        "label": "La Garde",
        "km": 140,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à le lieu-dit la Garde, à Montlieu-la-Garde (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 45.24096,
+       "lon": -0.26681,
+       "how": "manual"
       },
       {
        "label": "Pierrebrune",
@@ -3668,8 +3734,11 @@
        "label": "Saint-Vincent-de-Paul",
        "km": 177,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : le point trouvé est trop loin du voisin à vol d'oiseau pour les km de l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à le bourg de Saint-Vincent-de-Paul (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 44.94876,
+       "lon": -0.46925,
+       "how": "manual"
       },
       {
        "label": "La Grave-d'Ambarès",
@@ -3715,7 +3784,7 @@
        "label": "La Souys",
        "km": 194,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : à 2,9 km à vol d'oiseau de Cenon pour 1,5 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : candidat testé : La Souys, Floirac (44,83029 ; -0,53616) ; incompatible : 2,9 km à vol d'oiseau de Cenon pour 1,5 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -3732,7 +3801,7 @@
        "label": "Bordeaux / Vélodrome",
        "km": 206,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; arrivée ; placé à le parc Lescure",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; arrivée ; placé à le parc Lescure ; tronçon suspect : 4 km routés depuis le Pont de Pierre pour 9 km à l'itinéraire, le parcours dans Bordeaux n'est pas connu",
        "lat": 44.82867,
        "lon": -0.59878,
        "how": "main",
@@ -3740,13 +3809,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 209.8,
+      "routed_km": 210,
       "profile_km": 200,
-      "delta_pct": 4.9,
+      "delta_pct": 5,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 36,
+      "legs": 38,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -3782,8 +3851,11 @@
        "label": "Bouscat",
        "km": 7,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; placé à Le Bouscaut, à Cadaujac (rapprochement de noms) (Géoplateforme)",
+       "confidence": "ambigu",
+       "lat": 44.75027,
+       "lon": -0.54789,
+       "how": "manual"
       },
       {
        "label": "Castres",
@@ -3909,7 +3981,7 @@
        "label": "Le Poteau",
        "km": 86,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : à 19,5 km à vol d'oiseau de Roquefort pour 18 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu : rien de ce nom entre les points voisins (Nominatim et Géoplateforme : les « Poteau » trouvés sont à des dizaines de kilomètres ou nommés autrement)",
        "confidence": "non-place"
       },
       {
@@ -3946,7 +4018,7 @@
        "label": "Saint-Gein",
        "km": 127,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : à 15,3 km à vol d'oiseau de Aire-sur-l'Adour pour 14 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : candidat testé : Saint-Gein, bourg (43,83590 ; -0,30124) ; incompatible : 15,3 km à vol d'oiseau d'Aire-sur-l'Adour pour 14 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -3973,7 +4045,7 @@
        "label": "Maoudy",
        "km": 156,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu : rien de ce nom entre les points voisins (Nominatim et Géoplateforme sur « Maoudy », « Maudy », « Mahoudy »)",
        "confidence": "non-place"
       },
       {
@@ -4040,7 +4112,7 @@
        "label": "Bretagne",
        "km": 189,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : candidat testé : Saint-Laurent-Bretagne (43,38448 ; -0,19987) ; incompatible : 5,2 km à vol d'oiseau de Saint-Jammes pour 3 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -4067,7 +4139,7 @@
        "label": "Le Hameau",
        "km": 201,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : le repère connu (quartier du Hameau de Pau, 1954/11 et 1963/9) se confond avec le stade d’arrivée, 1 km plus loin",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : le seul candidat neuf, Le Hameau d'Idron (43,29761 ; -0,29833), a été écarté comme homonyme en 1954/11 et 1963/9, et le repère qu'elles retiennent (quartier du Hameau de Pau) se confond avec le stade d'arrivée, 1 km plus loin",
        "confidence": "non-place"
       },
       {
@@ -4088,7 +4160,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -4098,7 +4170,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_11.html",
      "source_kind": "itineraire",
      "length_km": 230.5,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Entre Pau et Gan, 7,8 km à vol d’oiseau pour 4,5 km à l’itinéraire : le départ réel était probablement hors du centre de Pau (à confirmer).",
      "towns": [
       {
        "label": "Pau",
@@ -4494,7 +4566,7 @@
        "label": "Saint-Gaudens / circ. automobile",
        "km": 230.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; arrivée ; placé à les tribunes du circuit du Comminges",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; arrivée ; placé à les tribunes du circuit du Comminges ; tronçon suspect : 2,2 km routés depuis Valentine pour 10 km à l'itinéraire, sans doute le circuit d'arrivée, non détaillé (à confirmer)",
        "lat": 43.10988,
        "lon": 0.70713,
        "how": "main",
@@ -4534,7 +4606,7 @@
        "label": "Beauchalot",
        "km": 10.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; non placé : à 11,7 km à vol d'oiseau de Saint-Gaudens pour 10,5 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; non placé : candidat testé : Beauchalot, bourg (43,10855 ; 0,86885) ; incompatible : 11,7 km à vol d'oiseau de Saint-Gaudens pour 10,5 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -4611,8 +4683,11 @@
        "label": "Lorp",
        "km": 41,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; non placé : à 5,1 km à vol d'oiseau de Saint-Girons pour 4 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; placé à Lorp-Sentaraille (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 43.01565,
+       "lon": 1.11243,
+       "how": "manual"
       },
       {
        "label": "Saint-Girons",
@@ -4986,13 +5061,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 228.1,
+      "routed_km": 228.4,
       "profile_km": 218.5,
-      "delta_pct": 4.4,
+      "delta_pct": 4.5,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 43,
+      "legs": 44,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -5002,7 +5077,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_13.html",
      "source_kind": "itineraire",
      "length_km": 215,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 211,1 km recalculés pour 200,5 km à l’itinéraire (+5,3 %), surtout Saint-Jean-de-Védas → Montpellier (6,7 km routés pour 5). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +6,8 % au contrôle (228,5 km pour 214 km à l’itinéraire) ; écart affiché sur la page : +6,7 % (tracé). Plus gros tronçon : Le Verner → Salses (17,2 km routés pour 13,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Perpignan",
@@ -5018,8 +5093,11 @@
        "label": "Le Verner",
        "km": 1,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à le Bas Vernet, à Perpignan (« Le Verner » lu comme Le Vernet) (Géoplateforme)",
+       "confidence": "ambigu",
+       "lat": 42.71199,
+       "lon": 2.89609,
+       "how": "manual"
       },
       {
        "label": "Salses",
@@ -5185,7 +5263,7 @@
        "label": "Laverune",
        "km": 156,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; non placé : à 6,7 km à vol d'oiseau de Montpellier pour 3,5 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; non placé : candidat testé : Lavérune, bourg (43,58484 ; 3,80363) ; incompatible : 6,7 km à vol d'oiseau de Montpellier pour 3,5 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -5262,8 +5340,11 @@
        "label": "Baraque-de-Montpezat",
        "km": 197,
        "kind": "lieu-dit",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à les Baraques de Montpezat (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 43.86019,
+       "lon": 4.15935,
+       "how": "manual"
       },
       {
        "label": "Saint-Pierre-de-Vacquière",
@@ -5287,13 +5368,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 211.1,
-      "profile_km": 200.5,
-      "delta_pct": 5.3,
+      "routed_km": 228.5,
+      "profile_km": 214,
+      "delta_pct": 6.8,
       "tolerance_pct": 5,
-      "coverage_pct": 93,
+      "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 26,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -5303,7 +5384,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_14.html",
      "source_kind": "itineraire",
      "length_km": 222,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 229,1 km recalculés pour 214 km à l’itinéraire (+7,1 %), surtout Lignane → Aix (12,6 km routés pour 9). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Entre Nîmes et Saint-Gervasy, 9,8 km à vol d’oiseau pour 8 km à l’itinéraire : le départ réel était probablement hors du centre de Nîmes (à confirmer). Écart : +7,4 % au contrôle (229,8 km pour 214 km à l’itinéraire) ; écart affiché sur la page : +7,2 % (tracé). Plus gros tronçon : Lignane → Aix-en-Provence (12,6 km routés pour 9) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Nîmes",
@@ -5659,8 +5740,11 @@
        "label": "Laouque",
        "km": 199,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; placé à Laouque, au Castellet (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 43.22621,
+       "lon": 5.76184,
+       "how": "manual"
       },
       {
        "label": "Le Brulat",
@@ -5714,13 +5798,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 229.1,
+      "routed_km": 229.8,
       "profile_km": 214,
-      "delta_pct": 7.1,
+      "delta_pct": 7.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 38,
+      "legs": 39,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -5866,8 +5950,11 @@
        "label": "Saint-Pons-des-Mures",
        "km": 74,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; placé à Saint-Pons-les-Mûres, à Grimaud (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 43.28022,
+       "lon": 6.57857,
+       "how": "manual"
       },
       {
        "label": "Beauvallon",
@@ -5893,7 +5980,7 @@
        "label": "Val d'Esquières",
        "km": 89,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : le point trouvé est à l'écart de la route, le tracé y ferait un aller-retour de 1,1 km (règle 9)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : candidat testé : le Val d'Esquières, Roquebrune-sur-Argens (43,34652 ; 6,67484), compatible avec les km mais à l'écart de la route : le tracé y faisait un aller-retour de 1,1 km (règle 9)",
        "confidence": "non-place"
       },
       {
@@ -5980,7 +6067,7 @@
        "label": "Cros-de-Cagnes",
        "km": 159,
        "kind": "ville",
-       "note": "écrit « Cros de Cagne » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : le Cros-de-Cagnes est à 9,3 km à vol d'oiseau du point suivant pour 8 km (règle 11)",
+       "note": "écrit « Cros de Cagne » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : candidat testé : Cros-de-Cagnes, Cagnes-sur-Mer (43,65798 ; 7,17168) ; incompatible : 9,1 km à vol d'oiseau de Nice pour 8 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -6037,14 +6124,14 @@
        "label": "Fourche-Mont-des-Mules",
        "km": 194,
        "kind": "côte",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : candidat testé : le Mont des Mules, Beausoleil (43,74625 ; 7,42178), un sommet et non la fourche de la route ; aucun carrefour de ce nom trouvé",
        "confidence": "non-place"
       },
       {
        "label": "Roquebrune",
        "km": 200,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; tronçon suspect : 5,5 km routés depuis Monte-Carlo pour 11 km à l'itinéraire, la route suivie n'est pas connue (à confirmer)",
        "lat": 43.76354,
        "lon": 7.46069,
        "how": "commune-ign-prefixe",
@@ -6068,7 +6155,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 29,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -6224,8 +6311,11 @@
        "label": "La Californie",
        "km": 6,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; placé à le quartier de la Californie, à Nice (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 43.6728,
+       "lon": 7.22371,
+       "how": "manual"
       },
       {
        "label": "Pont de la Mando",
@@ -6271,8 +6361,11 @@
        "label": "ND-Pt-de-Cians",
        "km": 56,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; placé à le Pont du Cians, à Rigaud (Géoplateforme)",
+       "confidence": "ambigu",
+       "lat": 43.94925,
+       "lon": 6.98817,
+       "how": "manual"
       },
       {
        "label": "Beuil",
@@ -6338,9 +6431,9 @@
        "label": "Col de Cayolle",
        "km": 131,
        "kind": "col",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17)",
-       "lat": 44.25519,
-       "lon": 6.72538,
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; placé au col de la Cayolle, comme 1955/9 et 1973/9 (le point d’avant était au col de la Petite Cayolle)",
+       "lat": 44.25914,
+       "lon": 6.74397,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -6405,6 +6498,16 @@
        "how": "nominatim"
       },
       {
+       "label": "Le Martinet",
+       "km": 176,
+       "kind": "ville",
+       "note": "km 176 publié par l'itinéraire (memoireducyclisme.fr, tdf1950_17), listé après Le Lauzet (km 182) mais placé avant lui d'après ce km : le hameau du Martinet est entre Revel et Le Lauzet ; placé au hameau du Martinet, à Méolans-Revel (Nominatim)",
+       "confidence": "ok",
+       "lat": 44.39486,
+       "lon": 6.48124,
+       "how": "nominatim"
+      },
+      {
        "label": "Le Lauzet",
        "km": 182,
        "kind": "ville",
@@ -6415,24 +6518,17 @@
        "confidence": "ok"
       },
       {
-       "label": "Le Martinet",
-       "km": 186,
-       "kind": "ville",
-       "note": "km publié « 176 », contraire à l'ordre : 186 retenu, km approché ; non placé : à 5,2 km à vol d'oiseau de Ubaye pour 4 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
-      },
-      {
        "label": "Ubaye",
        "km": 190,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; non placé : village noyé depuis par le lac de Serre-Ponçon (repéré sur la carte IGN de 1950, vers 44,464 N 6,360 E) ; un point sous le lac ne peut pas être tracé sur les routes d'aujourd'hui",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; non placé : village noyé depuis par le lac de Serre-Ponçon, repéré sur la carte IGN de 1950 (44,46393 ; 6,35971) ; un point sous le lac ne se trace pas sur les routes d'aujourd'hui",
        "confidence": "non-place"
       },
       {
        "label": "L'Ile-de-Roussot",
        "km": 197,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_17) ; non placé : aucun lieu de ce nom (carte IGN de 1950 et recherches). Candidat testé : le village de Rousset (44,47794 ; 6,24925), un autre nom, qui n'est pas cette « île »",
        "confidence": "non-place"
       },
       {
@@ -6487,13 +6583,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 218.7,
-      "profile_km": 211,
-      "delta_pct": 3.7,
+      "routed_km": 228.4,
+      "profile_km": 223,
+      "delta_pct": 2.4,
       "tolerance_pct": 5,
-      "coverage_pct": 92,
+      "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 25,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -6503,7 +6599,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_18.html",
      "source_kind": "itineraire",
      "length_km": 165,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 167,3 km recalculés pour 155,5 km à l’itinéraire (+7,6 %), surtout Chorges → Le Lauzet (37 km routés pour 23,5) : la route de 1950 suivait la vallée de la Durance et de l’Ubaye, aujourd’hui sous le lac de Serre-Ponçon. Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +7,6 % au contrôle (167,4 km pour 155,5 km à l’itinéraire) ; écart affiché sur la page : +7,5 % (tracé). Plus gros tronçon : Chorges → Le Lauzet (37,0 km routés pour 23,5) ; le reste est diffus, cause non établie. Sur ce tronçon, la route de 1950 suivait la vallée de la Durance et de l’Ubaye, aujourd’hui sous le lac de Serre-Ponçon.",
      "towns": [
       {
        "label": "Gap",
@@ -6539,21 +6635,21 @@
        "label": "Grand-Pré",
        "km": 22.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; non placé : candidats testés : des rues, un panneau et une aire « Grand Pré » autour de Chorges (dont 44,50909 ; 6,31302), aucun n'est un lieu identifiable avec cette route",
        "confidence": "non-place"
       },
       {
        "label": "L'Île-de-Rousset",
        "km": 25,
        "kind": "ville",
-       "note": "écrit « L'lle-de-Rousset » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "écrit « L'lle-de-Rousset » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; non placé : aucun lieu de ce nom (carte IGN de 1950 et recherches). Candidat testé : le village de Rousset (44,47794 ; 6,24925), un autre nom, qui n'est pas cette « île »",
        "confidence": "non-place"
       },
       {
        "label": "Ubaye",
        "km": 32,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; non placé : village noyé depuis par le lac de Serre-Ponçon (repéré sur la carte IGN de 1950, vers 44,464 N 6,360 E) ; un point sous le lac ne peut pas être tracé sur les routes d'aujourd'hui",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; non placé : village noyé depuis par le lac de Serre-Ponçon, repéré sur la carte IGN de 1950 (44,46393 ; 6,35971) ; un point sous le lac ne se trace pas sur les routes d'aujourd'hui",
        "confidence": "non-place"
       },
       {
@@ -6710,8 +6806,11 @@
        "label": "Briançon / Ste-Catherine",
        "km": 162.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_18) ; placé à le quartier Sainte-Catherine de Briançon (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 44.89486,
+       "lon": 6.63556,
+       "how": "manual"
       },
       {
        "label": "Briançon / Champ de Mars",
@@ -6725,13 +6824,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 167.3,
+      "routed_km": 167.4,
       "profile_km": 155.5,
       "delta_pct": 7.6,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -6887,7 +6986,7 @@
        "label": "Jarrie",
        "km": 102,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_19)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_19) ; tronçon suspect : 6,3 km routés depuis Vizille pour 3 km à l'itinéraire, cause non établie",
        "lat": 45.1054,
        "lon": 5.74859,
        "how": "commune-ign",
@@ -7211,7 +7310,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_20.html",
      "source_kind": "itineraire",
      "length_km": 98,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 100,9 km recalculés pour 91 km à l’itinéraire (+10,8 %), surtout Flévieu → Feyzin (11,3 km routés pour 8,5), dans l’agglomération lyonnaise. Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +10,8 % au contrôle (100,9 km pour 91 km à l’itinéraire) ; écart affiché sur la page : +10,8 % (tracé). Plus gros tronçon : Flévieu → Feyzin (11,3 km routés pour 8,5) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Saint-Étienne",
@@ -7357,8 +7456,11 @@
        "label": "Tupin",
        "km": 60,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_20) ; non placé : à 3,0 km à vol d'oiseau de Ampuis pour 2 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_20) ; placé à le hameau de Tupin, à Tupin-et-Semons (Nominatim)",
+       "confidence": "ok",
+       "lat": 45.48401,
+       "lon": 4.79018,
+       "how": "nominatim"
       },
       {
        "label": "Ampuis",
@@ -7434,7 +7536,7 @@
        "label": "Feyzin",
        "km": 88,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_20) ; position du point de 1953/19 ; écart : 9,8 km à vol d'oiseau depuis Flévieu pour 8,5 km à l'itinéraire, les deux points sont retenus (kilomètre de l'itinéraire probablement arrondi ou court, à confirmer)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_20) ; position du point de 1953/19 ; écart : 9,8 km à vol d'oiseau depuis Flévieu pour 8,5 km à l'itinéraire, les deux points sont retenus (à confirmer)",
        "lat": 45.6738,
        "lon": 4.85831,
        "how": "reprise",
@@ -7468,7 +7570,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -7478,7 +7580,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_21.html",
      "source_kind": "itineraire",
      "length_km": 233,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 251,6 km recalculés pour 231 km à l’itinéraire (+8,9 %), surtout Taponas → Crèches-sur-Saône (16,4 km routés pour 13). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +8,9 % au contrôle (251,6 km pour 231 km à l’itinéraire) ; écart affiché sur la page : +8,8 % (tracé). Plus gros tronçon : Taponas → Crèches-sur-Saône (16,4 km routés pour 13) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Lyon / Vaise",
@@ -7544,7 +7646,7 @@
        "label": "St-Georges-de-Reneins",
        "km": 32,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : à 6,5 km à vol d'oiseau de Belleville pour 5 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : candidat testé : Saint-Georges-de-Reneins, bourg (46,06299 ; 4,72327) ; incompatible : 6,5 km à vol d'oiseau de Belleville pour 5 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -7571,14 +7673,14 @@
        "label": "La Maison-Blanche",
        "km": 44,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : candidat testé : La Maison Blanche, Romanèche-Thorins (46,18218 ; 4,74920) ; incompatible : 6,8 km à vol d'oiseau de Taponas pour 5 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
        "label": "Pontanevaux",
        "km": 49,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : à 4,2 km à vol d'oiseau de Crèches-sur-Saône pour 3 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : candidat testé : Pontanevaux, La Chapelle-de-Guinchay (46,20990 ; 4,77229) ; incompatible : 4,2 km à vol d'oiseau de Crèches pour 3 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -7615,7 +7717,7 @@
        "label": "Saint-Laurent",
        "km": 63,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : à 3,2 km à vol d'oiseau de Replonges / La Madeleine pour 2 km à l'itinéraire (règle 11)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_21) ; non placé : candidat testé : Saint-Laurent-sur-Saône (46,30468 ; 4,84110) ; incompatible : 3,2 km à vol d'oiseau de Replonges pour 2 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -8026,7 +8128,7 @@
      "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_22.html",
      "source_kind": "itineraire",
      "length_km": 314,
-     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 331,8 km recalculés pour 303 km à l’itinéraire (+9,5 %), surtout Essonnes → Viry-Châtillon (13,6 km routés pour 9,5), en banlieue sud de Paris. Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : +10,1 % au contrôle (333,7 km pour 303 km à l’itinéraire) ; écart affiché sur la page : +8,3 % (tracé). Plus gros tronçon : Saintry → Corbeil (5,8 km routés pour 2) ; le reste est diffus, cause non établie.",
      "towns": [
       {
        "label": "Dijon",
@@ -8192,7 +8294,7 @@
        "label": "Tanlay",
        "km": 103.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : candidat testé : Tanlay, bourg (47,84789 ; 4,08574) ; incompatible : 6,9 km à vol d'oiseau de Pimelles pour 3,5 km à l'itinéraire ; le lieu est sûr, c'est sans doute le km qui est faux (règle 11)",
        "confidence": "non-place"
       },
       {
@@ -8549,7 +8651,7 @@
        "label": "Corbeil",
        "km": 272.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; position du point de 1954/23",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; position du point de 1954/23 ; tronçon suspect : 5,8 km routés depuis Saintry pour 2 km à l'itinéraire (2,4 à vol d'oiseau, la Seine entre les deux), cause non établie",
        "lat": 48.59823,
        "lon": 2.46505,
        "how": "reprise",
@@ -8559,24 +8661,27 @@
        "label": "Essonnes",
        "km": 273.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22)",
-       "lat": 48.59725,
-       "lon": 2.46755,
-       "how": "nominatim",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; placé à Essonnes, lieu habité de Corbeil-Essonnes (Géoplateforme)",
+       "lat": 48.60438,
+       "lon": 2.46574,
+       "how": "manual",
        "confidence": "ok"
       },
       {
        "label": "Ris-Orangis",
        "km": 281,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : le point trouvé est trop loin du voisin à vol d'oiseau pour les km de l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; placé à le bourg de Ris-Orangis (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 48.64682,
+       "lon": 2.40379,
+       "how": "manual"
       },
       {
        "label": "Viry-Châtillon",
        "km": 283,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; position du point de 1993/20 ; écart : 10,6 km à vol d'oiseau depuis Essonnes pour 9,5 km à l'itinéraire, les deux points sont retenus (à confirmer)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; position du point de 1993/20 ; écart : 3,4 km à vol d'oiseau depuis Ris-Orangis pour 2 km à l'itinéraire, les deux points (bourgs) sont retenus (le Tour passait sans doute à l'est du bourg de Viry, à confirmer)",
        "lat": 48.67087,
        "lon": 2.37504,
        "how": "reprise",
@@ -8606,14 +8711,14 @@
        "label": "Belle-Épine",
        "km": 292.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : candidat testé : la Belle Épine, Rungis (48,75655 ; 2,36837) ; incompatible : 4,4 km à vol d'oiseau de Paray pour 3 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
        "label": "Croix-de-Berny",
        "km": 297,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; placé à « La Croix de Berny » (Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; placé à « La Croix de Berny » (Nominatim) ; tronçon suspect : 11,2 km routés depuis Paray pour 7,5 km à l'itinéraire, Belle-Épine non placée entre les deux",
        "confidence": "ok",
        "lat": 48.7623,
        "lon": 2.3046,
@@ -8643,52 +8748,61 @@
        "label": "Petit-Clamart",
        "km": 303,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : à 12,0 km à vol d'oiseau de Paris / Parc des Princes pour 11 km à l'itinéraire (règle 11)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; placé au quartier du Petit-Clamart, à Clamart (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 48.77833,
+       "lon": 2.22678,
+       "how": "manual"
       },
       {
        "label": "Bruyères-de-Sèvres",
        "km": 307.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; placé au quartier des Bruyères, à Sèvres (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 48.81413,
+       "lon": 2.21316,
+       "how": "manual"
       },
       {
        "label": "Sèvres",
        "km": 309.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
-       "confidence": "non-place"
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; placé à la commune de Sèvres (Géoplateforme)",
+       "confidence": "ok",
+       "lat": 48.81959,
+       "lon": 2.212,
+       "how": "manual"
       },
       {
        "label": "Boulogne-Billancourt",
        "km": 310.5,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; non placé : candidat testé : Boulogne-Billancourt, commune (48,83698 ; 2,24272) ; incompatible : 2,9 km à vol d'oiseau de Sèvres pour 1 km à l'itinéraire (règle 11)",
        "confidence": "non-place"
       },
       {
        "label": "Paris / Parc des Princes",
        "km": 314,
        "kind": "ville",
-       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; arrivée",
-       "lat": 48.8535,
-       "lon": 2.34839,
-       "how": "stage_towns",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_22) ; arrivée ; placé au Parc des Princes, comme les éditions 1952 et suivantes",
+       "lat": 48.84136,
+       "lon": 2.25307,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 331.8,
+      "routed_km": 333.7,
       "profile_km": 303,
-      "delta_pct": 9.5,
+      "delta_pct": 10.1,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 58,
+      "legs": 62,
       "suspect_legs": 3,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      }
     }
    }
