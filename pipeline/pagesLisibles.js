@@ -72,7 +72,7 @@ function versionHtml(notes = NOTES_VERSION, version = VERSION) {
 }
 
 /** Gabarit commun : en-tête complet, navigation sans script, pied. */
-function gabarit({ site, chemin, titre, description, corps, donnees, interactive, lienInteractif }) {
+function gabarit({ site, chemin, titre, description, corps, donnees, interactive, lienInteractif, tiers }) {
   const url = `${site}${chemin}`;
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -109,7 +109,7 @@ ${corps}
 ${interactive ? `<p><a class="btn" href="${esc(`../${interactive}`)}">${esc(lienInteractif)}</a> <a class="btn secondary" href="index.html">Toutes les éditions et tous les cols</a></p>` : ''}
 <p>Une erreur sur cette page ? <a href="${esc(EF.lienSignaler(url))}" rel="noopener">La signaler sur GitHub</a> (il faut un compte GitHub).</p>
 </main>
-<footer class="attrib">Parcours transcrits des profils officiels publiés par le Dico du Tour (ledicodutour.com), cités par lien, images non reprises · Dates et vainqueurs d'étape : Wikipédia (en), CC BY-SA · Palmarès : Wikidata (CC0) · Positions : © IGN/Géoplateforme, © OpenStreetMap contributors · <a href="../methode.html">Méthode et sources</a> · Site indépendant, non affilié à ASO ni au Tour de France. ${versionHtml()}</footer>
+<footer class="attrib">${tiers ? 'Parcours transcrit d\'un itinéraire publié par un site tiers (memoireducyclisme.fr), cité par lien, lieux et kilomètres seuls repris' : 'Parcours transcrits des profils officiels publiés par le Dico du Tour (ledicodutour.com), cités par lien, images non reprises ; 1950 : itinéraire publié par un site tiers (memoireducyclisme.fr)'} · Dates et vainqueurs d'étape : Wikipédia (en), CC BY-SA · Palmarès : Wikidata (CC0) · Positions : © IGN/Géoplateforme, © OpenStreetMap contributors · <a href="../methode.html">Méthode et sources</a> · Site indépendant, non affilié à ASO ni au Tour de France. ${versionHtml()}</footer>
 </body>
 </html>
 `;
@@ -164,7 +164,7 @@ function etapeHtml(page, s, recit, lieux, premieres = []) {
   const interactif = `../edition.html?annee=${encodeURIComponent(page.year)}&etape=${encodeURIComponent(s.key)}`;
   return `<section class="etape-lisible" id="${esc(ancreEtape(s.key))}">
 <h3>${esc(titreEtape(s))}${jour ? `, ${esc(jour)}` : ''}${partiel}</h3>
-${premieres.length ? `${premieresHtml(premieres)}\n` : ''}${gagne}<p><strong>Distance du profil :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check))}.${circuit}${EFEdition.sourceHtml(s.source_url)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
+${premieres.length ? `${premieresHtml(premieres)}\n` : ''}${gagne}<p><strong>Distance ${esc(EF.motSource(s).du)} :</strong> ${esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km. <strong>Contrôle par la route :</strong> ${esc(EFEdition.checkText(s.check, s))}.${circuit}${EFEdition.sourceHtml(s.source_url, s)} <a href="${esc(interactif)}">Carte et profil de l'étape</a>.</p>
 ${typeof s.note === 'string' && s.note.trim() ? `<details class="note-transcription"><summary>Note de transcription</summary><p class="meta-line">${esc(s.note)}</p></details>\n` : ''}${recitHtml(recit, 'Récit de l\'étape', 4)}
 <ol class="lieux">
 ${s.points.map((p) => lieuHtml(p, lieux ? lieux.get(clePassage(page.year, s.key, p.label, p.km)) : null)).join('\n')}
@@ -173,9 +173,13 @@ ${s.points.map((p) => lieuHtml(p, lieux ? lieux.get(clePassage(page.year, s.key,
 }
 
 /** Description d'une édition, sans rien affirmer que la page ne montre pas. */
+/** Édition dont aucune étape n'a de profil : toutes viennent d'un itinéraire
+ * publié par un site tiers. */
+const sansProfil = (page) => page.stages.length > 0 && page.stages.every((s) => EF.motSource(s).tiers);
+
 function descriptionEdition(page) {
   const points = page.stages.reduce((n, s) => n + s.points.length, 0);
-  return `Tour de France ${page.year} : ${EFEdition.resumeText(page).replace(/\.$/, '')} — ${points.toLocaleString('fr-FR')} lieux de passage, cols et côtes compris, avec les kilomètres et les altitudes que le profil imprime.`;
+  return `Tour de France ${page.year} : ${EFEdition.resumeText(page).replace(/\.$/, '')} — ${points.toLocaleString('fr-FR')} lieux de passage, cols et côtes compris, ${sansProfil(page) ? 'avec les kilomètres d\'un itinéraire publié par un site tiers' : 'avec les kilomètres et les altitudes que le profil imprime'}.`;
 }
 
 /**
@@ -219,17 +223,17 @@ ${recitHtml(textes.edition, 'L\'édition en quelques lignes')}
 <h2>Les étapes</h2>
 <div class="card scrollx" tabindex="0" role="region" aria-label="Étapes de l'édition (tableau défilant)">
 <table class="stats aligne">
-<thead><tr><th>Étape</th><th>Date</th><th>Départ → arrivée</th><th class="num">Profil (km)</th><th class="num">Dénivelé (m)</th><th>Vainqueur</th><th class="num">Écart</th></tr></thead>
+<thead><tr><th>Étape</th><th>Date</th><th>Départ → arrivée</th><th class="num">${sansProfil(page) ? 'Itinéraire' : 'Profil'} (km)</th><th class="num">Dénivelé (m)</th><th>Vainqueur</th><th class="num">Écart</th></tr></thead>
 <tbody>
 ${lignes}
 </tbody>
 </table>
 </div>
 <p class="meta-line">${esc(EFTrace.dPlusEdition(page.stages.map((s) => [s.key, trace(s), s]), page.stages.length))}</p>
-<p class="meta-line">Écart : la route calculée entre les lieux placés de l'étape, comparée aux kilomètres du profil — affiché tel quel, hors tolérance compris. ${page.stages.some((s) => s.partial) ? '« partielle » : une partie seulement du profil a pu être transcrite. ' : ''}${sourceEtapes}</p>
+<p class="meta-line">Écart : la route calculée entre les lieux placés de l'étape, comparée aux kilomètres ${sansProfil(page) ? 'de l\'itinéraire' : 'du profil'} — affiché tel quel, hors tolérance compris. ${page.stages.some((s) => s.partial) ? '« partielle » : une partie seulement du profil a pu être transcrite. ' : ''}${sourceEtapes}</p>
 ${palmares ? `<h2>Palmarès</h2>\n${palmares}` : ''}
 <h2>Village par village</h2>
-<p class="meta-line">Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.</p>
+<p class="meta-line">${sansProfil(page) ? 'Lieux et kilomètres tels que l\'itinéraire publié par un site tiers les donne ; aucune altitude ; « ≈ » : kilomètre corrigé ou non publié.' : 'Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.'}</p>
 ${page.stages.map((s) => etapeHtml(page, s, recits[s.key], lieux, premieresIci.filter((e) => e.etape === s.key))).join('\n')}`;
   // Pas de dates dans les données structurées : celles des étapes
   // transcrites ne sont pas celles de l'épreuve quand un prologue ou une
@@ -243,7 +247,7 @@ ${page.stages.map((s) => etapeHtml(page, s, recits[s.key], lieux, premieresIci.f
     isAccessibleForFree: true,
     about: { '@type': 'SportsEvent', name: `Tour de France ${page.year}`, sport: 'Cyclisme sur route' },
   };
-  return { chemin, html: gabarit({ site, chemin, titre, description: descriptionEdition(page), corps, donnees }) };
+  return { chemin, html: gabarit({ site, chemin, titre, description: descriptionEdition(page), corps, donnees, tiers: sansProfil(page) }) };
 }
 
 /** « étape 9 », « étape 9, prologue » : étapes des venues d'un col. */
@@ -256,7 +260,7 @@ function descriptionCol(c) {
   const ys = EFCol.annees(c);
   const [de, a] = [Math.min(...ys), Math.max(...ys)];
   const quand = de === a ? `en ${de}${ys.length === 1 ? ` (${etapesVenues(c)})` : ''}` : `de ${de} à ${a}`;
-  return `${c.name} dans le Tour de France : ${EFCol.comptesText(c)} ${quand}, dans les éditions transcrites village par village depuis les profils officiels.`;
+  return `${c.name} dans le Tour de France : ${EFCol.comptesText(c)} ${quand}, dans les éditions transcrites village par village.`;
 }
 
 /** « 1955 » ou « 1955–1970 » : années des venues d'un col. */
@@ -343,7 +347,7 @@ ${lignes}
 </tbody>
 </table>
 </div>
-<p class="meta-line">Kilomètre, altitude et catégorie tels que le profil de l'étape les imprime ; « ≈ » : kilomètre mesuré, non imprimé.</p>
+<p class="meta-line">Kilomètre, altitude et catégorie tels que le profil de l'étape les imprime ; « ≈ » : kilomètre mesuré, non imprimé.${col.passages.some((p) => EF.ANNEES_ITINERAIRE.includes(p.year)) ? ` ${EF.ANNEES_ITINERAIRE.join(', ')} : kilomètre d'un itinéraire publié par un site tiers, sans altitude ni catégorie.` : ''}</p>
 ${avecPremier ? '<p class="meta-line">Premier au sommet : connu seulement pour les passages qui furent le point le plus haut de leur édition, d\'après la <a href="https://en.wikipedia.org/wiki/List_of_highest_points_reached_in_the_Tour_de_France">Wikipédia anglaise</a> (CC BY-SA 4.0). « — » ne veut pas dire que personne n\'est passé en tête.</p>' : ''}`;
   const donnees = {
     '@context': 'https://schema.org',
@@ -503,7 +507,10 @@ function resumeLieu(p) {
   const ys = anneesLieu(p);
   const n = etapesLieu(p);
   const quand = ys.length > 1 ? `de ${ys[0]} à ${ys[ys.length - 1]}` : `en ${ys[0]}`;
-  return `Relevé sur le profil officiel de ${n} étape${n > 1 ? 's' : ''}, ${quand}, dans ${ys.length} édition${ys.length > 1 ? 's' : ''} transcrite${ys.length > 1 ? 's' : ''}`;
+  const tiers = ys.filter((y) => EF.ANNEES_ITINERAIRE.includes(Number(y)));
+  const source = !tiers.length ? 'le profil officiel' : tiers.length === ys.length ? 'l\'itinéraire publié par un site tiers'
+    : `le profil officiel (${tiers.join(', ')} : itinéraire publié par un site tiers)`;
+  return `Relevé sur ${source} de ${n} étape${n > 1 ? 's' : ''}, ${quand}, dans ${ys.length} édition${ys.length > 1 ? 's' : ''} transcrite${ys.length > 1 ? 's' : ''}`;
 }
 
 /** Un lieu imprimé qui porte le nom de la commune, jusqu'à cette distance de
@@ -630,7 +637,7 @@ function pageLieu({ id, place, noms = {}, annees = [], recit = null, points = 1,
   const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="lieux.html">Villes et lieux traversés</a></p>
 <h1>${esc(titre)}</h1>
 <p class="chapo">${esc(resumeLieu(place))}.${type !== 'ville' ? ` <span class="meta-line">(${esc(type)})</span>` : ''}</p>
-<p class="meta-line">Ce n'est pas la liste de tous les passages du Tour : seuls les lieux imprimés sur les profils officiels sont relevés.${esc(couverture)} ; les autres éditions ne sont pas couvertes.</p>
+<p class="meta-line">Ce n'est pas la liste de tous les passages du Tour : seuls les lieux imprimés sur les profils officiels sont relevés (en ${EF.ANNEES_ITINERAIRE.join(', ')} : ceux d'un itinéraire publié par un site tiers).${esc(couverture)} ; les autres éditions ne sont pas couvertes.</p>
 ${accueilsHtml(ville)}${graphies.length ? `<p class="meta-line">Aussi imprimé : ${graphies.map(esc).join(', ')}.</p>\n` : ''}${points > 1 ? `<p class="meta-line">${points} points relevés pour ce lieu, chacun à moins de ${RAYON_VILLE_KM} km d'un autre (centre, départ ou arrivée hors du centre) sont réunis ici.</p>\n` : ''}${homonymes.length ? `<p class="meta-line">Autres lieux du même nom : ${homonymes.map((h) => `<a href="lieu-${encodeURIComponent(h.id)}.html">${esc(position(h.lat, h.lon))}</a>`).join(', ')}.</p>\n` : ''}<p><a class="btn" href="${esc(`../passages.html?q=${encodeURIComponent(nom)}`)}">Chercher « ${esc(nom)} » parmi tous les lieux relevés</a></p>
 ${recitHtml(points > 1 ? null : recit, titreLieu(nom, type).replace('Le Tour de France', 'Le Tour'))}
 <h2>Passages, du plus récent au plus ancien</h2>
@@ -642,7 +649,7 @@ ${lignes}
 </tbody>
 </table>
 </div>
-<p class="meta-line">Une ligne par point relevé : une étape qui part et arrive dans le lieu, ou y repasse, en a plusieurs. Kilomètre tel que le profil de l'étape l'imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom. Km 0 : ville de départ.</p>
+<p class="meta-line">Une ligne par point relevé : une étape qui part et arrive dans le lieu, ou y repasse, en a plusieurs. Kilomètre tel que le profil de l'étape (ou, en ${EF.ANNEES_ITINERAIRE.join(', ')}, l'itinéraire) le donne ; « ≈ » : kilomètre mesuré, corrigé ou non imprimé sous le nom. Km 0 : ville de départ.</p>
 ${routeCalculeeHtml(commune, traversees, passages, noms)}`;
   const donnees = {
     '@context': 'https://schema.org',

@@ -87,7 +87,9 @@ la visualisation de cols, utilisé jusque dans les retransmissions TV) :
   détaillé, villes-étapes), dit ce qu'elle couvre et signale les estimations :
   « aucun résultat » ne veut pas dire « aucun Tour n'est passé ici ».
   Itinéraires détaillés : profils du [Dico du Tour](https://www.ledicodutour.com)
-  transcrits à la main, noms de lieux et kilomètres seulement, sans les images
+  transcrits à la main, noms de lieux et kilomètres seulement, sans les images ;
+  pour 1950, faute de profils, l'itinéraire publié par memoireducyclisme.fr
+ 
   (transcription en cours, voir la story 33.2 de `docs/SPRINT-STATUS.md`).
 - **Catalogue des cols** (`/cols.html`) : toutes les côtes détectées, toutes
   étapes confondues — liste triable et filtrable (catégorie, édition,

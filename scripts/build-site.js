@@ -125,7 +125,7 @@ function accrocheAccueil(annees) {
   const tours = 'Villes de départ et d’arrivée de toutes les éditions depuis 1903.';
   if (!annees.length) return `Le Tour de France, étape par étape. ${tours}`;
   const n = annees.length;
-  return `Le parcours du Tour de France village par village, transcrit des profils officiels : ${n} édition${n > 1 ? 's' : ''}, `
+  return `Le parcours du Tour de France village par village, transcrit des profils officiels (1950 : d’un itinéraire publié par un site tiers) : ${n} édition${n > 1 ? 's' : ''}, `
     + `de ${Math.min(...annees)} à ${Math.max(...annees)}, et leurs cols. ${tours}`;
 }
 

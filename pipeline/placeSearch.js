@@ -199,7 +199,7 @@ function stageItineraries() {
       const rc = st.route_check;
       const routeCheck = rc && Number.isFinite(rc.delta_pct) && Number.isFinite(rc.tolerance_pct)
         ? { deltaPct: rc.delta_pct, tolerancePct: rc.tolerance_pct, coveragePct: rc.coverage_pct ?? null, carLegs: rc.car_legs ?? null, legs: rc.legs ?? null } : null;
-      itinCache.push({ year: Number(m[1]), category: m[2] || 'hommes', stage, sourceUrl: st.source_url || null, routeCheck, points, segments });
+      itinCache.push({ year: Number(m[1]), category: m[2] || 'hommes', stage, sourceUrl: st.source_url || null, sourceKind: st.source_kind || null, routeCheck, points, segments });
     }
   }
   return itinCache;
@@ -265,7 +265,7 @@ function searchNear(place, radiusM, db, curated = curatedStages(), towns = stage
     if (d <= radiusM) {
       results.push({ year: it.year, category: it.category, stage: it.stage, stageId: null, name: null, date: dateOf.get(k) || null,
         distanceM: Math.round(d), basis: seg < near.d ? 'itinerary-segment' : 'itinerary-point',
-        nearestLabel: near.p.label, nearestKm: near.p.km, nearestPointM: Math.round(near.d), sourceUrl: it.sourceUrl,
+        nearestLabel: near.p.label, nearestKm: near.p.km, nearestPointM: Math.round(near.d), sourceUrl: it.sourceUrl, sourceKind: it.sourceKind,
         geocodeConfidence: near.p.confidence, routeCheck: it.routeCheck ?? null });
     }
   }

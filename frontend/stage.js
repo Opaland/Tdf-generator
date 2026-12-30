@@ -604,7 +604,7 @@ function renderFiche() {
     }
     p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
       `Itinéraire transcrit de l'étape, village par village (${EF.esc(it.year)}, ${EF.esc(EF.etapeBas(it.key))})</a>` +
-      ' : transcrit du profil publié, il fait référence pour le parcours.' +
+      (EF.ANNEES_ITINERAIRE.includes(Number(it.year)) ? ' : transcrit d\'un itinéraire publié par un site tiers, il fait référence pour le parcours.' : ' : transcrit du profil publié, il fait référence pour le parcours.') +
       (sansParcours ? '' : parVillages ? ' Le tracé de cette page le suit.'
         : ' Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.');
   }
@@ -645,7 +645,7 @@ function renderFiche() {
       `${it && it.year && it.key ? ' L’itinéraire transcrit, ci-dessus, donne les lieux traversés.' : ''}</div>`;
   } else if (delta != null) {
     reconstruction +=
-      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? ', par les villages du profil officiel' : ''} — ` +
+      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? (it && EF.ANNEES_ITINERAIRE.includes(Number(it.year)) ? ', par les villages d\'un itinéraire publié par un site tiers' : ', par les villages du profil officiel') : ''} — ` +
       `distance ${annonce ? 'annoncée' : 'officielle'} ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;

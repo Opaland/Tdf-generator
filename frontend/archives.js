@@ -394,8 +394,8 @@ const NEAR_BASIS = {
   trace: 'distance au tracé reconstitué',
   waypoint: 'distance au point de passage le plus proche (étape importée, pas encore générée)',
   'waypoint-segment': 'estimation : ligne droite entre deux points de passage proches (étape importée, pas encore générée)',
-  'itinerary-point': 'distance à la ville traversée la plus proche, d\'après le profil officiel de l\'étape',
-  'itinerary-segment': 'estimation : ligne droite entre deux villes voisines du profil officiel de l\'étape',
+  'itinerary-point': 'distance à la ville traversée la plus proche, d\'après les lieux transcrits de l\'étape',
+  'itinerary-segment': 'estimation : ligne droite entre deux villes voisines des lieux transcrits de l\'étape',
   'curated-point': 'distance au point de passage curé le plus proche (édition pas encore importée)',
   'curated-segment': 'estimation : ligne droite entre deux points de passage curés (édition pas encore importée)',
   endpoint: 'distance à la ville de départ ou d\'arrivée seulement : le parcours entre les deux n\'est pas connu pour cette étape',
@@ -432,7 +432,7 @@ function nearResultsHtml(data) {
   const km = (m) => (Number(m) / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
   const place = `<p class="meta-line">Lieu retenu : <b>${EF.esc(data.place.label)}</b> (${Number(data.place.lat).toFixed(4)}, ${Number(data.place.lon).toFixed(4)})</p>`;
   const c = data.coverage;
-  const coverage = `<p class="meta-line">Recherché dans ${Number(c.trackedStages)} étape(s) reconstituée(s), ${Number(c.waypointStages)} étape(s) importée(s) non générée(s), ${c.itineraryStages ? `${Number(c.itineraryStages)} étape(s) au profil officiel détaillé, ` : ''}${Number(c.curatedStages)} étape(s) curée(s)` +
+  const coverage = `<p class="meta-line">Recherché dans ${Number(c.trackedStages)} étape(s) reconstituée(s), ${Number(c.waypointStages)} étape(s) importée(s) non générée(s), ${c.itineraryStages ? `${Number(c.itineraryStages)} étape(s) au parcours détaillé, ` : ''}${Number(c.curatedStages)} étape(s) curée(s)` +
     `${c.townStages ? ` et, pour ${Number(c.townStages)} autre(s) étape(s), leurs seules villes de départ et d'arrivée` : ''}. ` +
     'Le passage entre deux villes n\'est connu que pour les étapes reconstituées, au profil détaillé ou curées : un village traversé en cours d\'étape peut manquer.</p>';
   if (!data.results.length) {
@@ -447,7 +447,7 @@ function nearResultsHtml(data) {
       : r.nearestLabel ? `, près de ${EF.esc(r.nearestLabel)}${Number.isFinite(r.nearestKm) ? ` (km ${EF.esc(Number(r.nearestKm).toLocaleString('fr-FR'))})` : ''}` : '';
     // Source citée (règle 12) : lien externe https seulement.
     const source = typeof r.sourceUrl === 'string' && /^https:\/\//.test(r.sourceUrl)
-      ? ` · <a href="${EF.esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">profil officiel</a>` : '';
+      ? ` · <a href="${EF.esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${r.sourceKind === 'itineraire' ? 'itinéraire publié par un site tiers' : 'profil officiel'}</a>` : '';
     const check = String(r.basis).startsWith('itinerary-') ? EF.esc(routeCheckText(r.routeCheck)) : '';
     const warn = r.basis === 'endpoint' || String(r.basis).startsWith('itinerary-') ? EF.esc(GEOCODE_WARN[r.geocodeConfidence] || '') : '';
     const date = r.date && /^\d{4}-\d{2}-\d{2}$/.test(r.date) ? ` (${EF.esc(new Date(r.date + 'T00:00:00Z').toLocaleDateString('fr-FR', { timeZone: 'UTC' }))})` : '';

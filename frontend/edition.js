@@ -50,11 +50,15 @@ const EFEdition = {
    * Lien vers le profil source (story 41.10, issue #653) : le site cite le
    * profil par un lien et n'en republie jamais l'image. http(s) seulement.
    */
-  sourceHtml(url) {
+  sourceHtml(url, etape) {
     let u;
     try { u = url ? new URL(url) : null; } catch { u = null; }
     if (!u || !/^https?:$/.test(u.protocol) || !u.hostname) return '';
     const host = u.hostname;
+    if (EF.motSource(etape).tiers) {
+      return ` Source : itinéraire publié par un site tiers, <a href="${EF.esc(url)}" rel="noopener" target="_blank">${EF.esc(host)}</a>` +
+        ' (lieux et kilomètres seuls repris ; pas de profil, pas d\'altitude).';
+    }
     return ` Source du profil : <a href="${EF.esc(url)}" rel="noopener" target="_blank">${EF.esc(host)}</a>` +
       ' (image non reprise ici, ouverte sur le site source).';
   },
@@ -183,18 +187,18 @@ const EFEdition = {
 
   /** Laquelle des deux vues fait référence (issue #698) : l'itinéraire
    * transcrit ; la fiche de reconstitution, quand elle existe, est liée. */
-  referenceHtml(year, key, id) {
+  referenceHtml(year, key, id, etape) {
     if (!Number.isInteger(id)) return '';
-    return 'Pour le parcours, cet itinéraire transcrit du profil publié fait référence. '
+    return `Pour le parcours, cet itinéraire transcrit ${EF.motSource(etape).tiers ? 'd\'un itinéraire publié par un site tiers' : 'du profil publié'} fait référence. `
       + `<a href="${EF.esc(`stage.html?id=${id}`)}">Tracé routé ${String(key) === '0' ? 'du prologue' : `de l'étape ${EF.esc(key)}`} de ${EF.esc(year)}, avec son profil d'altitude</a> : `
       + 'il est calculé à part, à partir d\'autres points de passage, et peut passer ailleurs ou donner une autre distance.';
   },
 
   /** Écart profil / reconstitution, en clair ; jamais masqué. */
-  checkText(c) {
+  checkText(c, etape) {
     if (!c) return 'non contrôlée';
     const part = `${c.coverage_pct != null ? ` sur ${c.coverage_pct} % de l'étape` : ''}${c.depart_exclu ? ', départ non compté' : ''}`;
-    return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km au profil${part} : ` +
+    return `${EF.dec(c.routed_km)} km routés pour ${EF.dec(c.profile_km)} km ${EF.motSource(etape).au}${part} : ` +
       `${EF.signe(c.delta_pct)} % (${c.within ? 'dans' : 'hors'} la tolérance de ±${c.tolerance_pct} %)`;
   },
 
@@ -241,7 +245,7 @@ const EFEdition = {
   legendeCarteEdition(dessinees, tracees) {
     if (!tracees) return 'Les lieux placés de chaque étape, reliés en ligne droite entre voisins placés. Ce n\'est pas le tracé de la route.';
     const reste = dessinees - tracees;
-    return `${tracees === 1 ? 'Une étape tracée' : `${tracees} étapes tracées`} sur les routes d'aujourd'hui entre les lieux placés du profil ` +
+    return `${tracees === 1 ? 'Une étape tracée' : `${tracees} étapes tracées`} sur les routes d'aujourd'hui entre les lieux placés ` +
       '(BRouter, © les contributeurs d\'OpenStreetMap) — pas le tracé officiel de l\'époque ; en pointillé, les tronçons incertains.' +
       (reste > 0 ? ` ${reste === 1 ? 'Une autre étape est en lignes droites' : `${reste} autres étapes sont en lignes droites`} entre lieux placés, faute de tracé.` : '');
   },
@@ -429,7 +433,7 @@ if (typeof document !== 'undefined') {
   let etapeAffichee = null;
   function majReference() {
     const el = document.getElementById('stage-reference');
-    const ref = page && etapeAffichee != null ? EFEdition.referenceHtml(page.year, etapeAffichee, (reconstitutions[page.year] || {})[etapeAffichee]) : '';
+    const ref = page && etapeAffichee != null ? EFEdition.referenceHtml(page.year, etapeAffichee, (reconstitutions[page.year] || {})[etapeAffichee], page.stages.find((x) => x.key === etapeAffichee)) : '';
     el.innerHTML = ref;
     el.hidden = !ref;
   }
@@ -599,10 +603,10 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-title').textContent = `${stageLabel(s)}${jour ? `, ${jour}` : ''}`;
     const gagne = (s.type ? `<p><strong>Type d'étape :</strong> ${EF.esc(EF.libelleType(s.type))}</p>` : '') +
       (s.vainqueur ? `<p><strong>Vainqueur de l'étape :</strong> ${EFEdition.vainqueurHtml(s.vainqueur)}</p>` : '');
-    const src = EFEdition.sourceHtml(s.source_url);
+    const src = EFEdition.sourceHtml(s.source_url, s);
     const circuit = s.circuit_km != null ? ` Circuit final à partir du km ${EF.esc(EF.dec(s.circuit_km))}.` : '';
-    document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance du profil :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
-      ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check))}.${circuit}${src}</p>`;
+    document.getElementById('stage-check').innerHTML = `${gagne}<p><strong>Distance ${EF.motSource(s).du} :</strong> ${EF.esc(s.distance_km == null ? '—' : EF.dec(s.distance_km))} km.` +
+      ` <strong>Reconstitution :</strong> ${EF.esc(EFEdition.checkText(s.check, s))}.${circuit}${src}</p>`;
     etapeAffichee = s.key;
     document.getElementById('etape-absente').style.display = 'none'; // ne vaut que pour l'étape demandée
     const voir = document.getElementById('voir-etape');

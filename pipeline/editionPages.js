@@ -208,6 +208,7 @@ function stage(key, s, ids = null, year = null) {
   };
   if (Number.isFinite(s.circuit_km)) out.circuit_km = s.circuit_km;
   if (s.partial) out.partial = true;
+  if (s.source_kind === 'itineraire') out.source_kind = s.source_kind;
   if (s.note) out.note = noteEtapePublique(s.note);
   out.placed = out.points.filter((p) => p.placed).length;
   if (year != null) Object.assign(out, etapeWikipedia(year, key));

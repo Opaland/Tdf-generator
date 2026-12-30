@@ -234,7 +234,7 @@ function fichiersCache() {
 /** Manifeste publié (telecharger.json) : tout sauf le contenu. */
 function manifeste() {
   return {
-    exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
+    exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour ni, pour 1950, de memoireducyclisme.fr (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
     fichiers: fichiersCache().map((f) => ({ nom: f.nom, titre: f.titre, note: f.note || null, lignes: f.lignes, octets: Buffer.byteLength(f.contenu), colonnes: f.colonnes, liens: f.liens || [], licence: f.licence, source: f.source, date: f.date })),
   };
 }

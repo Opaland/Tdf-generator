@@ -215,7 +215,7 @@ const EFTrace = {
     const nommes = new Set(EFTrace.bilan(t, pts).enjambes.slice(0, EFTrace.NOMMES_MAX));
     const absents = pts.filter((p) => p.placed === false && !nommes.has(p)).map((p) => p.label);
     return `${resume} ${limites}${plages ? ` Tronçons incertains, en km du tracé : ${plages}.` : ''}` +
-      `${absents.length ? ` ${nommes.size ? 'Autres lieux' : 'Lieux'} du profil non placés : ${absents.join(', ')}.` : ''}`;
+      `${absents.length ? ` ${nommes.size ? 'Autres lieux' : 'Lieux'} ${EF.motSource(s).du} non placés : ${absents.join(', ')}.` : ''}`;
   },
 
   /** Légende de la carte d'une étape, en deux parties : `resume`, toujours
@@ -237,19 +237,19 @@ const EFTrace = {
     const max = EFTrace.NOMMES_MAX;
     const noms = b.enjambes.slice(0, max).map((p) => p.label).join(', ');
     const saute = b.enjambes.length
-      ? ` ${n(b.enjambes.length, 'lieu du profil n\'a', 'lieux du profil n\'ont')} pas pu être placé${b.enjambes.length > 1 ? 's' : ''}, et rien ne dit que le tracé y passe : ${noms}${b.enjambes.length > max ? `, et ${b.enjambes.length - max} autre${b.enjambes.length > max + 1 ? 's' : ''}` : ''}.`
+      ? ` ${n(b.enjambes.length, `lieu ${EF.motSource(s).du} n'a`, `lieux ${EF.motSource(s).du} n'ont`)} pas pu être placé${b.enjambes.length > 1 ? 's' : ''}, et rien ne dit que le tracé y passe : ${noms}${b.enjambes.length > max ? `, et ${b.enjambes.length - max} autre${b.enjambes.length > max + 1 ? 's' : ''}` : ''}.`
       : '';
     const circuit = t.circuit && s && s.circuit_km != null ? ` Le circuit final (à partir du km ${EF.dec(s.circuit_km)}) n'est pas tracé.` : '';
     // Bouts manquants : un départ ou une arrivée non placés ne sont pas
     // reliés, et un lieu que la route calculée n'atteint pas est dit.
     const lieu = (k) => pts[t.lieux[k]];
     let bouts = '';
-    if (t.lieux[0] > 0 && lieu(0)) bouts += ` Il commence à ${lieu(0).label} (km ${EFTrace.kmProfil(lieu(0))} du profil) : le départ n'a pas pu être placé.`;
+    if (t.lieux[0] > 0 && lieu(0)) bouts += ` Il commence à ${lieu(0).label} (km ${EFTrace.kmProfil(lieu(0))} ${EF.motSource(s).du}) : le départ n'a pas pu être placé.`;
     const fin = t.lieux.length - 1;
-    if (!t.circuit && t.lieux[fin] < pts.length - 1 && lieu(fin)) bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EFTrace.kmProfil(lieu(fin))} du profil) : la fin de l'étape n'a pas pu être placée.`;
+    if (!t.circuit && t.lieux[fin] < pts.length - 1 && lieu(fin)) bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EFTrace.kmProfil(lieu(fin))} ${EF.motSource(s).du}) : la fin de l'étape n'a pas pu être placée.`;
     // Le tracé peut s'arrêter bien avant le circuit (#1017).
     if (t.circuit && s && s.circuit_km != null && lieu(fin) && s.circuit_km - lieu(fin).km >= 2) {
-      bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EFTrace.kmProfil(lieu(fin))} du profil) : de là au circuit final, rien n'est tracé non plus.`;
+      bouts += ` Il s'arrête à ${lieu(fin).label} (km ${EFTrace.kmProfil(lieu(fin))} ${EF.motSource(s).du}) : de là au circuit final, rien n'est tracé non plus.`;
     }
     let manques = '';
     for (const [k, d] of Object.entries(t.ecarts && typeof t.ecarts === 'object' ? t.ecarts : {})) {
@@ -271,7 +271,7 @@ const EFTrace = {
     const auto = b.auto ? ` ${n(b.auto, 'tronçon suit', 'tronçons suivent')} la route des voitures, hors autoroute et voie express : elle est plus proche du km imprimé que celle des vélos.` : '';
     return {
       resume: `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui${ecart}. Ce n'est pas le tracé officiel de l'époque.${bouts}${circuit}`,
-      limites: `Tracé calculé entre les lieux placés du profil (BRouter, © les contributeurs d'OpenStreetMap).${incertain}${vide}${auto}${saute}${manques}`,
+      limites: `Tracé calculé entre les lieux placés ${EF.motSource(s).du} (BRouter, © les contributeurs d'OpenStreetMap).${incertain}${vide}${auto}${saute}${manques}`,
     };
   },
 
@@ -384,7 +384,7 @@ const EFTrace = {
     return `Tracé : ${EF.dec(t.km)} km · point haut ${Math.max(...connus)} m · point bas ${Math.min(...connus)} m` +
       `${Number.isFinite(t.d_plus) ? ` · environ ${EFTrace.arrondi(t.d_plus)} m de dénivelé positif${partiel}` : ''}. ` +
       'Ligne : relief d\'aujourd\'hui le long du tracé (modèle de terrain SRTM, au pas de ' +
-      `${pasM} m). Points : altitudes imprimées sur le profil officiel ; cercle vide et « ≈ » : lieu non placé, posé d'après son km imprimé.`;
+      `${pasM} m). ${EF.motSource(etape).tiers ? 'L\'itinéraire publié par un site tiers ne donne pas d\'altitude : aucun point sur cette ligne.' : 'Points : altitudes imprimées sur le profil officiel ; cercle vide et « ≈ » : lieu non placé, posé d\'après son km imprimé.'}`;
   },
 
   /** Dénivelé écrit à 50 m près ; vers le bas quand on dit « plus de ». */
@@ -465,12 +465,13 @@ const EFTrace = {
       return a.alt + (b.alt - a.alt) * (f - Math.floor(f));
     };
     const nom = `Tour de France ${annee}, ${String(s.key) === '0' ? 'prologue' : `étape ${s.key}`} : ${s.depart || '?'} – ${s.arrivee || '?'}`;
-    const desc = `Reconstitution entre les lieux du profil officiel${s.distance_km != null ? ` (${EF.dec(s.distance_km)} km au profil)` : ''}. ` +
+    const M = EF.motSource(s);
+    const desc = `Reconstitution entre les lieux ${M.tiers ? 'd\'un itinéraire publié par un site tiers' : 'du profil officiel'}${s.distance_km != null ? ` (${EF.dec(s.distance_km)} km ${M.au})` : ''}. ` +
       `${EFTrace.reserves(t, s)} Les routes ont changé. Relief SRTM, données © les contributeurs d'OpenStreetMap (ODbL). ÉtapeForge, site indépendant, non affilié à ASO.`;
     const x = EFTrace.xml;
     const wpts = t.lieux.map((i) => s.points[i]).filter((p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lon))
       .map((p) => `  <wpt lat="${p.lat.toFixed(5)}" lon="${p.lon.toFixed(5)}">${p.altitude_m != null && !p.altitude_doubtful ? `<ele>${p.altitude_m}</ele>` : ''}` +
-        `<name>${x(p.label)}</name><desc>${x(`km ${EFTrace.kmProfil(p)} au profil${p.kind ? `, ${p.kind}` : ''}`)}</desc></wpt>`).join('\n');
+        `<name>${x(p.label)}</name><desc>${x(`km ${EFTrace.kmProfil(p)} ${M.au}${p.kind ? `, ${p.kind}` : ''}`)}</desc></wpt>`).join('\n');
     const trkpts = l.map((p, i) => {
       const e = altA(cum[i] * k);
       return `      <trkpt lat="${p[0].toFixed(5)}" lon="${p[1].toFixed(5)}">${e == null ? '' : `<ele>${Math.round(e)}</ele>`}</trkpt>`;
