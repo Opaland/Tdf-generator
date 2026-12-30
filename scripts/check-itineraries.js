@@ -258,6 +258,6 @@ async function main(args = process.argv.slice(2), { file = FILE, legRouter = (a,
   }
 }
 
-if (require.main === module) main().catch((err) => { console.error(err.message); process.exit(1); });
+if (require.main === module) main().catch((err) => { console.error(err.stack || err.message); process.exit(1); });
 
 module.exports = { main, checkStage, checkStoredStage, routablePoints, officialKm, measuredTowns, isSuspectLeg, isBacktrack, isUncertainBacktrack, retracedKm };
