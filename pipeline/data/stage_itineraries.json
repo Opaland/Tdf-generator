@@ -113767,10 +113767,13 @@
       },
       {
        "label": "Theux",
-       "km": 50.5,
+       "km": 50,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "160 m imprimés ; aucun km imprimé (colonne mesurée ≈ 50,4, juste après la graduation 50) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "160 m imprimés ; km du road book (memoireducyclisme.fr, tdf1969_3) ; commune (Nominatim) ; MNT 230 m pour 160 imprimés ; placé le 30/12/2026",
+       "lat": 50.53585,
+       "lon": 5.82372,
+       "how": "nominatim"
       },
       {
        "label": "Côte de Mont-Theux",
@@ -113883,8 +113886,11 @@
        "label": "On",
        "km": 115,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée ≈ 115,2), voir Doutes ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "km du road book (memoireducyclisme.fr, tdf1969_3) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 50.17142,
+       "lon": 5.286,
+       "how": "nominatim"
       },
       {
        "label": "Forrières",
@@ -113919,8 +113925,11 @@
        "label": "Bure",
        "km": 137,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "282 m imprimés ; aucun km imprimé (colonne mesurée ≈ 137,1) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "282 m imprimés ; km du road book (memoireducyclisme.fr, tdf1969_3) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 50.08853,
+       "lon": 5.26116,
+       "how": "nominatim"
       },
       {
        "label": "Tellin",
@@ -113934,17 +113943,23 @@
       },
       {
        "label": "Resteigne",
-       "km": 145,
+       "km": 144.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "219 m imprimés ; imprimé « RESTEIGNE » ; petit chiffre illisible (« 14? ») au-dessus de la rangée, entre 140 et 150 ; colonne mesurée ≈ 144,8 ; altitude peu lisible ; aucun km imprimé (graduation 145) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "219 m imprimés ; imprimé « RESTEIGNE » ; petit chiffre illisible (« 14? ») au-dessus de la rangée, entre 140 et 150 ; altitude peu lisible ; km du road book (memoireducyclisme.fr, tdf1969_3) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 50.08285,
+       "lon": 5.17781,
+       "how": "nominatim"
       },
       {
        "label": "Chanly",
        "km": 146.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée ≈ 146,3) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "km du road book (memoireducyclisme.fr, tdf1969_3) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 50.07865,
+       "lon": 5.156,
+       "how": "nominatim"
       },
       {
        "label": "Neupont",
@@ -114008,9 +114023,9 @@
       },
       {
        "label": "Côte de Laforêt",
-       "km": 187,
+       "km": 186.5,
        "kind": "côte",
-       "note": "365 m imprimés ; imprimé « CÔTE DE LAFORET » ; pas de pastille de catégorie ; km peu lisible (« 18? ») ; colonne mesurée ≈ 186,8 ; cherché par recherche bornée : village de Laforêt (Vresse-sur-Semois) à 227 m pour 365, sommet de la côte non situé ; non placé (règle 21)",
+       "note": "365 m imprimés ; imprimé « CÔTE DE LAFORET » ; pas de pastille de catégorie ; km peu lisible (« 18? ») ; colonne mesurée ≈ 186,8 ; cherché par recherche bornée : village de Laforêt (Vresse-sur-Semois) à 227 m pour 365, sommet de la côte non situé ; non placé (règle 21) ; km 186,5 du road book (memoireducyclisme.fr, tdf1969_3)",
        "confidence": "non-place"
       },
       {
@@ -114066,13 +114081,13 @@
      ],
      "note": "Départ : Maastricht → Margraten 9,7 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Masbourg → Grupont fait 3,4 km à vol d'oiseau pour 9,5 au profil (km relus sur l'image) : détour réel non jalonné.",
      "route_check": {
-      "routed_km": 205.6,
+      "routed_km": 207.1,
       "profile_km": 205.5,
-      "delta_pct": 0.1,
+      "delta_pct": 0.8,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 31,
+      "legs": 36,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -114457,8 +114472,11 @@
        "label": "Magnières",
        "km": 50.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "249 m imprimés ; imprimé « MAGNIÈRES » ; aucun km imprimé (colonne mesurée ≈ 50,4, juste après la graduation 50) ; limite Meurthe-et-Moselle / Vosges vers ce point ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "249 m imprimés ; imprimé « MAGNIÈRES » ; limite Meurthe-et-Moselle / Vosges vers ce point ; km du road book (memoireducyclisme.fr, tdf1969_5) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 48.4459,
+       "lon": 6.5663,
+       "how": "nominatim"
       },
       {
        "label": "Roville-aux-Chênes",
@@ -114551,8 +114569,11 @@
        "label": "Soultzeren",
        "km": 129,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "505 m imprimés ; aucun km imprimé (colonne mesurée ≈ 129,1) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "505 m imprimés ; km du road book (memoireducyclisme.fr, tdf1969_5) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 48.06289,
+       "lon": 7.10338,
+       "how": "nominatim"
       },
       {
        "label": "Munster",
@@ -114633,13 +114654,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 179.5,
+      "routed_km": 180.5,
       "profile_km": 180.5,
-      "delta_pct": -0.5,
+      "delta_pct": 0,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -115219,8 +115240,11 @@
        "label": "Massongex",
        "km": 51,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « MASSONGE » ; aucun km imprimé (colonne mesurée ≈ 50,8–51,3) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « MASSONGE » ; km du road book (memoireducyclisme.fr, tdf1969_9), qui écrit « Massonge » ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.24277,
+       "lon": 6.98797,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Maurice",
@@ -115234,10 +115258,13 @@
       },
       {
        "label": "Évionnaz",
-       "km": 60,
+       "km": 59.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « EVIONNAZ » ; aucun km imprimé (colonne mesurée ≈ 59,5–60) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « EVIONNAZ » ; km du road book (memoireducyclisme.fr, tdf1969_9) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.17945,
+       "lon": 7.02257,
+       "how": "nominatim"
       },
       {
        "label": "Vernayaz",
@@ -115322,13 +115349,13 @@
      ],
      "note": "Départ : Thonon-les-Bains → Évian 9,1 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 104.4,
+      "routed_km": 104.8,
       "profile_km": 103,
-      "delta_pct": 1.4,
+      "delta_pct": 1.8,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 15,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -116256,14 +116283,14 @@
      ],
      "note": "Départ : Aubagne → Pont de l'Étoile 4,4 km à vol d'oiseau pour 3,5 au profil, départ réel hors du centre, non situé (règle 25). Saint-Chamas → Miramas fait 8,2 km à vélo pour 5 au profil (4,5 à vol d'oiseau) : non résolu.",
      "route_check": {
-      "routed_km": 191.3,
+      "routed_km": 189.5,
       "profile_km": 184,
-      "delta_pct": 4,
+      "delta_pct": 3,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
       "legs": 18,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -116334,8 +116361,11 @@
        "label": "Villeveyrac",
        "km": 50,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée ≈ 49,9) ; voir Doutes (« 119 m. » au km 47) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "voir Doutes (« 119 m. » au km 47) ; km du road book (memoireducyclisme.fr, tdf1969_14) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 43.50172,
+       "lon": 3.6075,
+       "how": "nominatim"
       },
       {
        "label": "Côte de Cantagals",
@@ -116596,7 +116626,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 26,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -116797,10 +116827,13 @@
       },
       {
        "label": "Saint-Lary",
-       "km": 129,
+       "km": 128.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "675 m imprimés ; aucun km imprimé (colonne mesurée ≈ 128,7, juste avant la graduation 130) ; limite Ariège / Haute-Garonne vers 130 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "675 m imprimés ; limite Ariège / Haute-Garonne vers 130 ; km du road book (memoireducyclisme.fr, tdf1969_16) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 42.92889,
+       "lon": 0.89466,
+       "how": "nominatim"
       },
       {
        "label": "Col de Portet-d'Aspet",
@@ -116834,10 +116867,13 @@
       },
       {
        "label": "Saint-Béat",
-       "km": 159.5,
+       "km": 159,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "510 m imprimés ; imprimé « SAINT-BEAT » ; aucun km imprimé (colonne mesurée ≈ 159,4), voir Doutes ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "510 m imprimés ; imprimé « SAINT-BEAT » ; km du road book (memoireducyclisme.fr, tdf1969_16) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 42.9144,
+       "lon": 0.69281,
+       "how": "nominatim"
       },
       {
        "label": "Pont-du-Roi",
@@ -116882,13 +116918,13 @@
      ],
      "note": "Départ : Castelnaudary → Fendeille 5,6 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 196.9,
+      "routed_km": 197.5,
       "profile_km": 194.5,
-      "delta_pct": 1.3,
+      "delta_pct": 1.5,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 26,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -116931,8 +116967,11 @@
        "label": "Col de Peyresourde",
        "km": 13.5,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "1563 m imprimés ; imprimé « 1563 m. COL DE PEYRESOURDE » ; 2e cat. ; aucun km imprimé (colonne mesurée ≈ 13,6, confondue avec la limite Haute-Garonne / Hautes-Pyrénées) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "1563 m imprimés ; imprimé « 1563 m. COL DE PEYRESOURDE » ; 2e cat. ; km du road book (memoireducyclisme.fr, tdf1969_17) ; col (Nominatim) ; placé le 30/12/2026",
+       "lat": 42.80231,
+       "lon": 0.46308,
+       "how": "nominatim"
       },
       {
        "label": "Aneran-Camors",
@@ -117223,7 +117262,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 30,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -117420,8 +117459,11 @@
        "label": "Podensac",
        "km": 167,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "15 m imprimés ; aucun km imprimé (colonne mesurée ≈ 166,6–167,2) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "15 m imprimés ; km du road book (memoireducyclisme.fr, tdf1969_18) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 44.65082,
+       "lon": -0.35577,
+       "how": "nominatim"
       },
       {
        "label": "Portets",
@@ -117462,7 +117504,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 19,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -117620,10 +117662,13 @@
       },
       {
        "label": "Côte de Rivaux",
-       "km": 137,
+       "km": 138,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "imprimé « COTE DE RIVAUX » ; 4e cat. ; aucun km imprimé (colonne mesurée ≈ 137,2) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « COTE DE RIVAUX » ; 4e cat. ; km du road book (memoireducyclisme.fr, tdf1969_19) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 44.9098,
+       "lon": 1.18663,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour V.O. près Sarlat",
@@ -117678,13 +117723,13 @@
      ],
      "note": "Départ : Libourne → Grand-Bigaroux 7,2 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25). Les Réaux → Sainte-Foy-la-Grande fait 9 km à vol d'oiseau pour 16 au profil, détour non jalonné.",
      "route_check": {
-      "routed_km": 184,
+      "routed_km": 184.5,
       "profile_km": 186.5,
-      "delta_pct": -1.3,
+      "delta_pct": -1.1,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -117962,29 +118007,41 @@
        "label": "Le Cratère",
        "km": 15,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "imprimé « LE CRATERE » ; km imprimé illisible, chiffre et colonne mesurés ≈ 14,8–15,4 ; altitude illisible (≈ 790 ?) ; point haut du profil ; km imprimé illisible, colonne mesurée ≈ 15 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « LE CRATERE » ; altitude illisible (≈ 790 ?) ; point haut du profil ; hameau du Cratère (Nominatim) ; le road book écrit « km 5,5 », vraisemblablement 15,5 (km 15 mesuré gardé) ; placé le 30/12/2026",
+       "lat": 45.85837,
+       "lon": 3.0052,
+       "how": "nominatim"
       },
       {
        "label": "Volvic",
-       "km": 20,
+       "km": 19.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 19,6–19,9 ; altitude illisible (≈ 505 ?) ; km imprimé illisible, colonne mesurée ≈ 20 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 505 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 45.87254,
+       "lon": 3.03757,
+       "how": "nominatim"
       },
       {
        "label": "Châtel-Guyon",
-       "km": 26,
+       "km": 26.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « CHATEL-GUYON » ; km imprimé illisible, mesuré ≈ 26,0–26,7 ; altitude illisible (≈ 406 ?) ; km imprimé illisible, colonne mesurée ≈ 26 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « CHATEL-GUYON » ; altitude illisible (≈ 406 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 45.9205,
+       "lon": 3.06111,
+       "how": "nominatim"
       },
       {
        "label": "Combronde",
        "km": 39.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 39,2–39,9 ; altitude illisible (≈ 352 ?) ; km imprimé illisible, colonne mesurée ≈ 39.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 352 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 45.9819,
+       "lon": 3.0889,
+       "how": "nominatim"
       },
       {
        "label": "Jozerand",
@@ -117997,64 +118054,91 @@
        "label": "Les Boulards",
        "km": 51.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "imprimé « LES BOULARDS » ; km imprimé illisible, mesuré ≈ 51,6 ; pas d'altitude ; limite Puy-de-Dôme / Allier vers 56 ; km imprimé illisible, colonne mesurée ≈ 51.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « LES BOULARDS » ; pas d'altitude ; limite Puy-de-Dôme / Allier vers 56 ; km du road book (memoireducyclisme.fr, tdf1969_21) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.0708,
+       "lon": 3.10873,
+       "how": "nominatim"
       },
       {
        "label": "Ébreuil",
        "km": 58.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « EBREUIL » ; km imprimé illisible, mesuré ≈ 58,3–58,7 ; altitude illisible (≈ 310 ?) ; km imprimé illisible, colonne mesurée ≈ 58.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « EBREUIL » ; altitude illisible (≈ 310 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.1157,
+       "lon": 3.08829,
+       "how": "nominatim"
       },
       {
        "label": "Vicq",
        "km": 62.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé lu « VICO » (Q lu O vraisemblablement) ; km imprimé illisible, mesuré ≈ 62,5–63,2 ; altitude illisible (≈ 326 ?) ; km imprimé illisible, colonne mesurée ≈ 62.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé lu « VICO » (Q lu O vraisemblablement) ; altitude illisible (≈ 326 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.14667,
+       "lon": 3.09143,
+       "how": "nominatim"
       },
       {
        "label": "Bellenaves",
        "km": 68.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « BELLENAVES » ; km imprimé illisible, mesuré ≈ 68,3–68,9 ; altitude illisible ; km imprimé illisible, colonne mesurée ≈ 68.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « BELLENAVES » ; altitude illisible ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.19924,
+       "lon": 3.07817,
+       "how": "nominatim"
       },
       {
        "label": "Côte de la Villette",
        "km": 82,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "imprimé « COTE DE LA VILLETTE » ; 4e cat. ; km imprimé illisible, mesuré ≈ 81,8–82,1 ; km imprimé illisible, colonne mesurée ≈ 82 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « COTE DE LA VILLETTE » ; 4e cat. ; km du road book (memoireducyclisme.fr, tdf1969_21) ; village ou lieu-dit (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.25677,
+       "lon": 2.99491,
+       "how": "nominatim"
       },
       {
        "label": "Montmarault",
-       "km": 90,
+       "km": 90.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 89,4–90,5 ; altitude illisible (≈ 485 ?) ; km imprimé illisible, colonne mesurée ≈ 90 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 485 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.31856,
+       "lon": 2.95443,
+       "how": "nominatim"
       },
       {
        "label": "Sazeret",
-       "km": 93.5,
+       "km": 93,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « SAZERET » ; km imprimé illisible, mesuré ≈ 93,4–93,7 ; altitude illisible (≈ 428 ?) ; km imprimé illisible, colonne mesurée ≈ 93.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « SAZERET » ; altitude illisible (≈ 428 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.33956,
+       "lon": 2.95587,
+       "how": "nominatim"
       },
       {
        "label": "Chavenon",
        "km": 102,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « CHAVENON » ; km imprimé illisible, mesuré ≈ 102,2–102,4 ; altitude illisible (≈ 365 ?) ; km imprimé illisible, colonne mesurée ≈ 102 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « CHAVENON » ; altitude illisible (≈ 365 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.41421,
+       "lon": 2.94592,
+       "how": "nominatim"
       },
       {
        "label": "Buxières-les-Mines",
-       "km": 111.5,
+       "km": 111,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « BUXIERES-LES-MINES » ; km imprimé illisible, mesuré ≈ 111,5–111,7 ; altitude illisible (≈ 295 ?) ; km imprimé illisible, colonne mesurée ≈ 111.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « BUXIERES-LES-MINES » ; altitude illisible (≈ 295 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.46867,
+       "lon": 2.96148,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour D 69-D 11",
@@ -118065,10 +118149,13 @@
       },
       {
        "label": "Ygrande",
-       "km": 122.5,
+       "km": 122,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé lu « YGRANDE » (peu lisible) ; km imprimé illisible, mesuré ≈ 122,1–122,3 ; altitude illisible (≈ 330 ?) ; km imprimé illisible, colonne mesurée ≈ 122.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé lu « YGRANDE » (peu lisible) ; altitude illisible (≈ 330 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.55244,
+       "lon": 2.94375,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour D 17-D 223",
@@ -118086,143 +118173,200 @@
       },
       {
        "label": "Couleuvre",
-       "km": 139.5,
+       "km": 139,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « COULEUVRE » ; km imprimé illisible, mesuré ≈ 139,0–139,6 ; altitude illisible (≈ 267 ?) ; km imprimé illisible, colonne mesurée ≈ 139.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « COULEUVRE » ; altitude illisible (≈ 267 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.6727,
+       "lon": 2.90838,
+       "how": "nominatim"
       },
       {
        "label": "Lurcy-Lévis",
-       "km": 147,
+       "km": 146.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « LURCY-LEVIS » ; km imprimé illisible, mesuré ≈ 147,2 ; altitude illisible (≈ 230 ?) ; limite Allier / Cher vers 154 ; km imprimé illisible, colonne mesurée ≈ 147 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « LURCY-LEVIS » ; altitude illisible (≈ 230 ?) ; limite Allier / Cher vers 154 ; km du road book (memoireducyclisme.fr, tdf1969_21), qui écrit « N478 Lurcy-Levy » ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.73238,
+       "lon": 2.93787,
+       "how": "nominatim"
       },
       {
        "label": "Sancoins",
-       "km": 158.5,
+       "km": 158,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 158,3–158,9 ; altitude illisible (≈ 206 ?) ; km imprimé illisible, colonne mesurée ≈ 158.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 206 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.83088,
+       "lon": 2.92011,
+       "how": "nominatim"
       },
       {
        "label": "La Chapelle-Hugon",
-       "km": 168,
+       "km": 167.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « LA CHAPELLE-HUGON » ; km imprimé illisible, mesuré ≈ 168,0–168,4 ; altitude illisible (≈ 205 ?) ; km imprimé illisible, colonne mesurée ≈ 168 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « LA CHAPELLE-HUGON » ; altitude illisible (≈ 205 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.90493,
+       "lon": 2.94534,
+       "how": "nominatim"
       },
       {
        "label": "Torteron",
-       "km": 183,
+       "km": 182.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 182,5–183 ; altitude illisible (≈ 186 ?) ; km imprimé illisible, colonne mesurée ≈ 183 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 186 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.02114,
+       "lon": 2.96717,
+       "how": "nominatim"
       },
       {
        "label": "Près Jussy-le-Chaudrier",
-       "km": 198,
+       "km": 197.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "imprimé « près JUSSY-LE-CHAUDRIER » ; km imprimé illisible, mesuré ≈ 197,7–198,3 ; altitude illisible (≈ 180 ?) ; km imprimé illisible, colonne mesurée ≈ 198 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « près JUSSY-LE-CHAUDRIER » ; altitude illisible (≈ 180 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21), qui écrit « Pussy-le-Chaudrier (près de) » ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.12782,
+       "lon": 2.93483,
+       "how": "nominatim"
       },
       {
        "label": "Herry",
        "km": 209,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « HERRY » ; km imprimé illisible, mesuré ≈ 209,1–209,4 ; pas d'altitude ; km imprimé illisible, colonne mesurée ≈ 209 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « HERRY » ; pas d'altitude ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.21569,
+       "lon": 2.95307,
+       "how": "nominatim"
       },
       {
        "label": "Ménétréol",
-       "km": 222.5,
+       "km": 223,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « MENETREOL » ; km imprimé illisible, mesuré ≈ 221,9–223,4 ; altitude illisible (≈ 150 ?) ; km imprimé illisible, colonne mesurée ≈ 222.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « MENETREOL » ; altitude illisible (≈ 150 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21), qui écrit « Ménétrol » ; Ménétréol-sous-Sancerre (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.31693,
+       "lon": 2.85608,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Satur",
-       "km": 227,
+       "km": 226,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 227,1–227,4 ; altitude illisible (≈ 146 ?) ; limite Cher / Nièvre vers 234 ; km imprimé illisible, colonne mesurée ≈ 227 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 146 ?) ; limite Cher / Nièvre vers 234 ; km du road book (memoireducyclisme.fr, tdf1969_21), qui écrit « D9 Saint-Safrur » ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.33905,
+       "lon": 2.85405,
+       "how": "nominatim"
       },
       {
        "label": "Cosne",
        "km": 238,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « COSNE » ; km imprimé illisible, mesuré ≈ 238,2–238,5 ; altitude illisible (≈ 140 ?) ; km imprimé illisible, colonne mesurée ≈ 238 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « COSNE » ; altitude illisible (≈ 140 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; Cosne-Cours-sur-Loire (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.41126,
+       "lon": 2.92603,
+       "how": "nominatim"
       },
       {
        "label": "Alligny-Cosne",
-       "km": 247.5,
+       "km": 249.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « ALLIGNY-COSNE » ; un seul chiffre illisible (≈ 249,6) pour ce nom (colonne ≈ 247) et la côte suivante (≈ 251), voir Doutes ; altitude illisible (≈ 230 ?) ; km imprimé illisible, colonne mesurée ≈ 247.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « ALLIGNY-COSNE » ; un seul chiffre illisible (≈ 249,6) pour ce nom (colonne ≈ 247) et la côte suivante (≈ 251), voir Doutes ; altitude illisible (≈ 230 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.45389,
+       "lon": 3.06091,
+       "how": "nominatim"
       },
       {
        "label": "Côte du Champ Barochin",
-       "km": 251,
+       "km": 250,
        "kind": "côte",
        "confidence": "non-place",
-       "note": "imprimé lu « COTE DU CHAMP BAROCHIN » (peu lisible) ; 4e cat. ; colonne ≈ 251 (trait coudé vers la pastille), voir Doutes ; km imprimé illisible, colonne mesurée ≈ 251 ; non placé : km approché (règle 4)"
+       "note": "imprimé lu « COTE DU CHAMP BAROCHIN » (peu lisible) ; 4e cat. ; colonne ≈ 251 (trait coudé vers la pastille), voir Doutes ; km imprimé illisible, colonne mesurée ≈ 251 ; non placé : km approché (règle 4) ; km 250,0 du road book (memoireducyclisme.fr, tdf1969_21)"
       },
       {
        "label": "Saint-Amand-en-Puisaye",
        "km": 259.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « SAINT-AMAND-EN-PUISAYE » ; km imprimé illisible, mesuré ≈ 259,4–259,5 ; altitude illisible (≈ 190 ?) ; limite Nièvre / Yonne vers 262 ; km imprimé illisible, colonne mesurée ≈ 259.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « SAINT-AMAND-EN-PUISAYE » ; altitude illisible (≈ 190 ?) ; limite Nièvre / Yonne vers 262 ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.5294,
+       "lon": 3.07374,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Fargeau",
        "km": 272.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 272,4–272,5 ; altitude illisible (≈ 195 ?) ; km imprimé illisible, colonne mesurée ≈ 272.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 195 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.6403,
+       "lon": 3.07221,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Privé",
        "km": 280,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « SAINT-PRIVE » ; aucun km imprimé (colonne mesurée ≈ 280,3) ; altitude illisible (≈ 170 ?) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « SAINT-PRIVE » ; altitude illisible (≈ 170 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.68299,
+       "lon": 3,
+       "how": "nominatim"
       },
       {
        "label": "Bléneau",
-       "km": 284,
+       "km": 284.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « BLENEAU » ; km imprimé illisible, mesuré ≈ 284,1–284,4 ; altitude illisible (≈ 160 ?) ; km imprimé illisible, colonne mesurée ≈ 284 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « BLENEAU » ; altitude illisible (≈ 160 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21), qui écrit « BIéneau » ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.70051,
+       "lon": 2.94834,
+       "how": "nominatim"
       },
       {
        "label": "Rogny",
        "km": 293,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « ROGNY » ; km imprimé illisible, mesuré ≈ 292,5–293 ; altitude illisible (≈ 144 ?) ; limite Yonne / Loiret vers 298 ; km imprimé illisible, colonne mesurée ≈ 293 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « ROGNY » ; altitude illisible (≈ 144 ?) ; limite Yonne / Loiret vers 298 ; km du road book (memoireducyclisme.fr, tdf1969_21) ; Rogny-les-Sept-Écluses (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.74216,
+       "lon": 2.88095,
+       "how": "nominatim"
       },
       {
        "label": "Châtillon-Coligny",
-       "km": 303,
+       "km": 303.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé « CHATILLON-COLIGNY » ; km imprimé illisible, mesuré ≈ 303,0–303,1 ; altitude illisible (≈ 123 ?) ; km imprimé illisible, colonne mesurée ≈ 303 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « CHATILLON-COLIGNY » ; altitude illisible (≈ 123 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.82264,
+       "lon": 2.84816,
+       "how": "nominatim"
       },
       {
        "label": "Montbouy",
        "km": 308.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 308,4 ; altitude illisible (≈ 125 ?) ; km imprimé illisible, colonne mesurée ≈ 308.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 125 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.86173,
+       "lon": 2.82085,
+       "how": "nominatim"
       },
       {
        "label": "Montcresson",
        "km": 313.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible, mesuré ≈ 312,7–313,8 ; altitude illisible (≈ 119 ?) ; km imprimé illisible, colonne mesurée ≈ 313.5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "altitude illisible (≈ 119 ?) ; km du road book (memoireducyclisme.fr, tdf1969_21) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 47.90753,
+       "lon": 2.80496,
+       "how": "nominatim"
       },
       {
        "label": "Amilly",
@@ -118242,7 +118386,19 @@
        "confidence": "ok"
       }
      ],
-     "note": "Profil illisible à la source (image de 468 × 109 px) : aucun km intermédiaire ni presque aucune altitude ne se lit, même au zoom ; tous les points intermédiaires sont non placés (règle 4), seuls le départ et l'arrivée le sont. Étape non contrôlable : seuls le départ et l'arrivée sont placés."
+     "note": "Profil illisible (image de 468 × 109 px) : les points sont placés d’après les km du road book (memoireducyclisme.fr, tdf1969_21), ce qui rend l’étape contrôlable depuis le 30/12/2026 (#606). Le road book écrit « km 5,5 » au Cratère, vraisemblablement 15,5.  Écart affiché sur la page : −2,4 %, dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne −2,3 %.",
+     "route_check": {
+      "routed_km": 306.9,
+      "profile_km": 314,
+      "delta_pct": -2.3,
+      "tolerance_pct": 5,
+      "coverage_pct": 95,
+      "car_legs": 0,
+      "legs": 33,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "1a": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1969/69_1a.jpg",
@@ -118628,10 +118784,13 @@
       },
       {
        "label": "Col de Terramont",
-       "km": 110.5,
+       "km": 109.5,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "1100 m imprimés ; imprimé « 1 100 m. COL DE TERRAMONT » ; aucun km imprimé (sommet mesuré ≈ 110,5–111) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "1100 m imprimés ; imprimé « 1 100 m. COL DE TERRAMONT » ; km du road book (memoireducyclisme.fr, tdf1969_8) ; col (Nominatim) ; placé le 30/12/2026",
+       "lat": 46.24577,
+       "lon": 6.48855,
+       "how": "nominatim"
       },
       {
        "label": "Habère-Poche",
@@ -118687,11 +118846,11 @@
      "route_check": {
       "routed_km": 131.1,
       "profile_km": 128.5,
-      "delta_pct": 2.1,
+      "delta_pct": 2,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 19,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -118891,10 +119050,13 @@
       },
       {
        "label": "Yerres",
-       "km": 101,
+       "km": 100.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée ≈ 101) ; limite Essonne / Val-de-Marne vers 104 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "limite Essonne / Val-de-Marne vers 104 ; km du road book (memoireducyclisme.fr, tdf1969_22) ; commune (Nominatim) ; placé le 30/12/2026",
+       "lat": 48.71681,
+       "lon": 2.48798,
+       "how": "nominatim"
       },
       {
        "label": "Limeil-Brévannes",
@@ -118918,13 +119080,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 101.5,
+      "routed_km": 103,
       "profile_km": 98.5,
-      "delta_pct": 3.1,
+      "delta_pct": 4.6,
       "tolerance_pct": 5,
       "coverage_pct": 89,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
