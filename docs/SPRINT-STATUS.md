@@ -7614,7 +7614,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 
 ## Epic 55 — Vue d'ensemble des tracés (issue #1169)
 
-- [ ] 55.1 (L) Une page « Tous les tracés » (`ensemble.html`, rangée sous
+- [x] 55.1 (L) Une page « Tous les tracés » (`ensemble.html`, rangée sous
   Explorer, sur le site public comme en local). CA :
   - tous les tracés routés à jour (`pipeline/data/traces/`) superposés,
     colorés par époque, sans transfert entre étapes ; un clic sur un tracé
