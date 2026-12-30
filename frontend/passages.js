@@ -145,7 +145,7 @@ const EFPassages = {
     // Page à lire du lieu : sur le site construit seulement (story 50.10).
     const page = g.page ? ` · <a href="partage/lieu-${encodeURIComponent(g.page)}.html">Page du lieu : ${EF.esc(g.label)}</a>` : '';
     return `<section class="passage-lieu"><h2>${EF.esc(g.label)}${nature}</h2>` +
-      `<p class="meta-line">${n} passage${n > 1 ? 's' : ''}${dist}${page}</p><ul>${items}</ul></section>`;
+      `<p class="meta-line">${n} passage${n > 1 ? 's' : ''} (départs et arrivées d'étape compris)${dist}${page}</p><ul>${items}</ul></section>`;
   },
 
   /** Villes-étapes qui portent exactement ce nom, article initial à part

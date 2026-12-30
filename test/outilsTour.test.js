@@ -45,3 +45,18 @@ test('réponses bornées : total donné, coupure dite', () => {
   assert.strictEqual(petit.tronque, false);
   assert.strictEqual(petit.cols[0].passages.length, Math.min(60, petit.cols[0].passages_total));
 });
+
+test('passages_col : mêmes comptes que la fiche du col, arrivées à part (#1160)', () => {
+  const EFCol = require('../frontend/col.js');
+  const col = require('../pipeline/editionPages').colsIndex().cols.find((c) => c.name === 'Mont Ventoux' && c.passages.some((p) => p.arrivee));
+  const r = appeler('passages_col', { nom: 'Mont Ventoux' }).cols.find((c) => c.id === col.id);
+  assert.strictEqual(r.arrivees_total, EFCol.nbArrivees(col));
+  assert.strictEqual(r.passages_total, EFCol.venues(col) - EFCol.nbArrivees(col));
+});
+
+test('« Chez moi » : le compte dit ce que sont ses passages (#1160)', () => {
+  const EFPassages = require('../frontend/passages.js');
+  global.EF = require('../frontend/common.js');
+  const html = EFPassages.groupHtml({ label: 'Pau', kind: 'ville', page: null, distance: null, passages: [{ year: 1978, stage: '10', km: 0, printed: true, route: null }] });
+  assert.match(html, /1 passage \(départs et arrivées d'étape compris\)/);
+});

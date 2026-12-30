@@ -146,6 +146,11 @@ dans la même PR que son correctif.
    profil échappe au contrôle (Mons, Ronse, Douarnenez, Möhlin, Aulnay en
    1982, audit Mireille). Le dire dans la note d'étape, ou placer la
    seconde occurrence sur un lieu de sortie sourcé.
+   **La première occurrence ne se pose pas non plus sur l'ancre de la
+   seconde** : deux points confondus ne mesurent rien. La Roche-sur-Yon
+   (1981/8, km 100 et 101,5) est deux fois au même point. Placer l'une des
+   deux sur un lieu d'entrée ou de sortie sourcé, sinon le dire dans la
+   note d'étape. Exception : un passage sur la ligne (règle 19).
    **« Près X » se traite d'une seule façon** : le bourg de X si la
    ligne droite vers les deux voisins tient dans le profil (+1 km), sinon
    non placé avec la note (Dompaire et Saint-Aignan placés, Saint-Méloir
@@ -183,6 +188,18 @@ dans la même PR que son correctif.
    commune, mauvais ordre) — le corriger, ou le retirer avec une note.
    Seules exceptions : les circuits finaux en boucle (Champs-Élysées,
    Bordeaux), déclarés par `circuit_km`.
+   **Un point en cul-de-sac fait un aller-retour à lui seul** : circuit
+   automobile, stade, zone de loisirs, sommet ou village en bout de route,
+   placé en cours d'étape. Avant de le placer, regarder si la route le
+   traverse ; sinon ne pas le router ou ne pas le placer, et noter la
+   longueur reprise (Zolder, centre du paddock, 2,6 km, 1981/12b ; côte de
+   Fieux, 0,8 km, 1980/11 ; côte de Cherave, 1,3 km, 2015/3).
+   **Un « (près de) » de road book n'est pas un passage dans le bourg** : si
+   le bourg fait un aller-retour ou un détour que les km n'expliquent pas,
+   il reste non placé, la note citant le road book et la mesure (Bruniquel,
+   cul-de-sac de 0,9 km, 2011/11 ; Le Villaret, aller-retour de 1,5 km,
+   2018/10 ; Castelnau-le-Lez, 1956/15, hors de la N 113 que le road book
+   fait suivre).
    **Avant de refuser un point pour un aller-retour, regarder où il
    se produit** : `--legs` nomme le point de demi-tour, pas forcément
    celui qu'on vient d'ajouter. La Côte des Égats (1991/17) a été

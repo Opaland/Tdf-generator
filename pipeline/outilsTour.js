@@ -97,7 +97,7 @@ function rang(nom, q) {
 const OUTILS = [
   {
     name: 'chercher_commune',
-    description: 'Passages du Tour de France dans un lieu (commune, lieu-dit, col) des éditions transcrites : édition, étape (départ → arrivée), km de passage. Une absence ne prouve pas que le Tour n\'y est jamais passé.',
+    description: 'Passages du Tour de France dans un lieu (commune, lieu-dit, col) des éditions transcrites : édition, étape (départ → arrivée), km de passage (départs et arrivées d\'étape compris). Une absence ne prouve pas que le Tour n\'y est jamais passé.',
     inputSchema: { type: 'object', properties: { nom: { type: 'string', description: 'Nom du lieu, ex. « Bressuire »' } }, required: ['nom'], additionalProperties: false },
     run(args) {
       const q = texte(args, 'nom');
@@ -145,7 +145,7 @@ const OUTILS = [
   },
   {
     name: 'passages_col',
-    description: 'Passages d\'un col ou d\'une côte dans les éditions transcrites : édition, étape, km, altitude et catégorie imprimées sur le profil ; `arrivees_d_etape` : étapes qui s\'achèvent en ce lieu, comptées à part ; `arrivee_d_etape` sur un passage : l\'étape s\'achève aussi à ce col. Filtre facultatif par années.',
+    description: 'Passages d\'un col ou d\'une côte dans les éditions transcrites : édition, étape, km, altitude et catégorie imprimées sur le profil ; `arrivees_d_etape` : étapes qui s\'achèvent en ce lieu, comptées à part et absentes des passages. Filtre facultatif par années.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -166,7 +166,13 @@ const OUTILS = [
       const trouves = idx.cols.map((c) => ({ c, r: rangs(c).length ? Math.min(...rangs(c)) : null })).filter((x) => x.r != null)
         .sort((x, y) => x.r - y.r || y.c.passages.length - x.c.passages.length);
       const dans = (p) => (de == null || p.year >= de) && (a == null || p.year <= a);
-      const listes = trouves.slice(0, MAX_RESULTATS).map(({ c }) => ({ c, passages: c.passages.filter(dans), arrivees: (c.arrivees || []).filter(dans) }));
+      // Comme la fiche (#1160) : un col relevé au dernier point de l'étape est
+      // une arrivée, pas un passage.
+      const listes = trouves.slice(0, MAX_RESULTATS).map(({ c }) => ({
+        c,
+        passages: c.passages.filter((p) => !p.arrivee && dans(p)),
+        arrivees: [...(c.arrivees || []), ...c.passages.filter((p) => p.arrivee)].filter(dans).sort((x, y) => x.year - y.year),
+      }));
       // Passages et arrivées se partagent le même budget.
       const max = parts(listes.flatMap((l) => [l.passages.length, l.arrivees.length]));
       const cols = listes.map(({ c, passages, arrivees }, i) => ({
@@ -174,7 +180,6 @@ const OUTILS = [
         ...plafond(passages.map((p) => ({
           edition: p.year, etape: p.stage, km: p.km, km_imprime_sur_le_profil: p.km_printed,
           altitude_imprimee_m: p.altitude_m, categorie_imprimee: p.category,
-          ...(p.arrivee ? { arrivee_d_etape: true } : {}),
         })), max[2 * i]),
         // Arrivées d'étape en ce lieu, à part des passages (issue #919).
         arrivees_total: arrivees.length,
