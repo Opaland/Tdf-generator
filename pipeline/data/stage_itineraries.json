@@ -40039,6 +40039,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Baillargues",
+       "km": 13,
+       "kind": "ville",
+       "lat": 43.6609,
+       "lon": 4.0128,
+       "how": "mairie",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
+       "label": "Saint-Brès",
+       "km": 14,
+       "kind": "ville",
+       "lat": 43.6637,
+       "lon": 4.0315,
+       "how": "mairie",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15), qui imprime « Saint-Brès (près de) » ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
        "label": "Lunel-Viel",
        "km": 20,
        "kind": "ville",
@@ -40047,6 +40067,16 @@
        "lon": 4.09022,
        "how": "commune-ign",
        "confidence": "ok"
+      },
+      {
+       "label": "Lunel",
+       "km": 24,
+       "kind": "ville",
+       "lat": 43.6788,
+       "lon": 4.1322,
+       "how": "mairie",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15) ; mairie (geo.api.gouv.fr) (30/12/2026)"
       },
       {
        "label": "Aimargues",
@@ -40128,9 +40158,9 @@
       },
       {
        "label": "Col de la Vayède",
-       "km": 100,
+       "km": 104,
        "kind": "col",
-       "note": "228 m imprimés ; imprimé « COL DE LA VAYEDE » ; aucun km propre : colonne sur la graduation 100 (mesuré ≈ 100,2) ; pastille « 3 C » imprimée entre ce col et Les Baux ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1956 comme dans la série 1957-1985 (règle 4 précisée)",
+       "note": "228 m imprimés ; imprimé « COL DE LA VAYEDE » ; aucun km propre ; km 104 du road book (memoireducyclisme.fr, tdf1956_15 : « Col de La Vayède / Les Baux », aussi au classement de la montagne ; règle 4), et non la graduation 100 sous la colonne (mesurée ≈ 100,2) : le col touche Les Baux, à 9 km de route de Saint-Rémy-de-Provence pour 9 ; image non relue le 30/12/2026 ; pastille « 3 C » imprimée entre ce col et Les Baux",
        "lat": 43.74539,
        "lon": 4.79769,
        "how": "nominatim",
@@ -40307,18 +40337,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 202.4,
+      "routed_km": 204.2,
       "profile_km": 195,
-      "delta_pct": 3.8,
+      "delta_pct": 4.7,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 25,
-      "suspect_legs": 3,
+      "legs": 28,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contrôle du 30/12/2026 (+3,8 % à vélo, 202,4 km routés pour 195) ; le tracé affiché donne +3,6 %. Dix lieux absents de la transcription, de Saint-Étienne-du-Grès au Tholonet, ajoutés avec les km du road book (memoireducyclisme.fr, tdf1956_15) : l'aller-retour de 3,5 km à Gardanne disparaît, la course repartant vers Beaurecueil et Le Tholonet avant Aix-en-Provence. Restent non placés Massane, Les Tuileries et Moulin du Pin. Tronçons plus longs ou plus courts que le profil, non tranchés (règle 11) : Bellegarde → Beaucaire 12,5 km routés pour 10, Saint-Rémy-de-Provence → Col de la Vayède 9,4 pour 5, Col de la Vayède → Les Baux 0,5 pour 6. Le road book imprime « Col de La Vayède / Les Baux » au km 104, puis Maussane au km 108 : avec le col à ce km, et non au km 100 de la transcription, ces deux tronçons s'expliqueraient en grande partie ; non vérifié sur l'image, km inchangé. Avant ces ajouts (−3,1 %), l'étape ne tenait dans la tolérance qu'avec l'aller-retour (−11,2 % sans lui)."
+     "note": "Contrôle du 30/12/2026 (+4,7 % à vélo, 204,2 km routés pour 195) ; le tracé affiché donne +4,6 %. Lieux absents de la transcription, de Baillargues au Tholonet, ajoutés avec les km du road book (memoireducyclisme.fr, tdf1956_15) ; col de La Vayède déplacé du km 100 au km 104 de ce road book. Aucun aller-retour. Castelnau-le-Lez (« près de », km 3) n'est pas placé : posé à la mairie, hors de la N 113, l'étape sortait à +5,1 %. Restent non placés Massane, Les Tuileries et Moulin du Pin, et des carrefours du road book. Tronçon plus long que le profil, non tranché (règle 11) : Bellegarde → Beaucaire 12,5 km routés pour 10. Les Baux garde le km 106 du profil (peu lisible) quand le road book le donne au km 104 avec le col ; image non relue."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_16.jpg",
@@ -44394,7 +44424,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Dans la tolérance (+0,8 %, 217,8 km routés pour 216, 30/12/2026). Grandvillers replacé au point des autres éditions : l'aller-retour de 1,0 km vers Bruyères disparaît (règle 6). Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1957_7. Départ : Metz → Jouy-aux-Arches 9,6 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Magnières (106) → Roville-aux-Chênes (112) 7,2 km pour 6."
+     "note": "Dans la tolérance (+0,8 %, 217,8 km routés pour 216, 30/12/2026 ; le tracé affiché donne −1,2 %). Grandvillers replacé au point des autres éditions : l'aller-retour de 1,0 km vers Bruyères disparaît (règle 6). Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1957_7. Départ : Metz → Jouy-aux-Arches 9,6 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25). Lignes droites plus longues que le profil, non tranchées (km ou position, règle 11 ; mairie non essayée) : Magnières (106) → Roville-aux-Chênes (112) 7,2 km pour 6."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1957/57_8.jpg",
@@ -55660,7 +55690,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Mulhouse → Lutterbach 4,6 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25). Aller-retour de 1,2 km au Carrefour La Croisière vers Vieux-Thann, gardé : le road book (memoireducyclisme.fr, tdf1959_1) nomme ce carrefour au km 13,5 avant Vieux-Thann (règle 24). Sans lui, l'écart passe vers +3,7 % (mesuré le 30/12/2026 ; +4,8 % avec).",
+     "note": "Départ : Mulhouse → Lutterbach 4,6 km à vol d'oiseau pour 3 au profil, départ réel hors du centre, non situé (règle 25). Aller-retour de 1,2 km au Carrefour La Croisière vers Vieux-Thann, gardé : le road book (memoireducyclisme.fr, tdf1959_1) nomme ce carrefour au km 13,5 avant Vieux-Thann (règle 24). Sans lui, l'écart passe vers +3,7 % (mesuré le 30/12/2026 ; +4,8 % avec) ; le tracé affiché donne +1,9 %.",
      "route_check": {
       "routed_km": 246.4,
       "profile_km": 235,
@@ -226130,7 +226160,7 @@
     },
     "24": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_24.jpg",
-     "note": "Dans la tolérance (−2,7 %, 29,7 km routés pour 30,5, 30/12/2026 ; le tracé affiché donne −2,7 %). Cause de l'ancien écart établie : l'arrivée était posée au centre de Dijon, le road book (memoireducyclisme.fr, tdf1987_24) la place boulevard Maréchal-Joffre (+5,7 % avant). Sainte-Foy et Val-Suzon-Bas placés (−15,6 % avant : rattachés, la route coupait directement vers Darois). Tracé exact du contre-la-montre non sourcé.",
+     "note": "Dans la tolérance (−2,7 %, 29,7 km routés pour 30,5, 30/12/2026 ; le tracé affiché donne −2,7 %). Cause de l'ancien écart établie : l'arrivée était posée au centre de Dijon, le road book (memoireducyclisme.fr, tdf1987_24) la place boulevard Maréchal-Joffre (+5,7 % avant). Sainte-Foy et Val-Suzon-Bas placés (−15,6 % avant : rattachés, la route coupait directement vers Darois). Chemin des Presles (km 37, road book) placé à l’arrêt de bus « Presles » (30/12/2026). Tracé exact du contre-la-montre non sourcé.",
      "towns": [
       {
        "label": "Dijon",
@@ -226211,6 +226241,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Chemin des Presles",
+       "km": 37,
+       "kind": "lieu-dit",
+       "lat": 47.3555318,
+       "lon": 5.0342284,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1987_24), qui imprime « Dijon / Chemin des Presles » ; arrêt de bus « Presles » (Nominatim, limite de Fontaine-lès-Dijon), sur la route d'Ahuy à Dijon : identification du chemin déduite du nom (règle 21) (30/12/2026)"
+      },
+      {
        "label": "Dijon",
        "km": 38,
        "kind": "ville",
@@ -226224,11 +226264,11 @@
      "route_check": {
       "routed_km": 29.7,
       "profile_km": 30.5,
-      "delta_pct": -2.7,
+      "delta_pct": -2.5,
       "tolerance_pct": 5,
       "coverage_pct": 80,
       "car_legs": 0,
-      "legs": 6,
+      "legs": 7,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -248979,11 +249019,31 @@
        "confidence": "ambigu"
       },
       {
+       "label": "Roquefort-de-Sault",
+       "km": 77,
+       "kind": "ville",
+       "lat": 42.739168,
+       "lon": 2.2001977,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1993_15) ; commune (Nominatim) (30/12/2026)"
+      },
+      {
+       "label": "Le Bousquet",
+       "km": 81,
+       "kind": "ville",
+       "lat": 42.7436723,
+       "lon": 2.1633445,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1993_15) ; commune (Nominatim) (30/12/2026)"
+      },
+      {
        "label": "Col de Moulis",
        "km": 83.5,
        "kind": "col",
        "confidence": "non-place",
-       "note": "« Col des Moulis » (Nominatim mountain_pass/yes, recherche bornée), 1099 m au MNT ; non placé : 1 256 m imprimés ; le « Col des Moulis » d’OSM est à 1 099 m au MNT, 157 m sous la cote, et le relief atteint 1 262 m au col du Garavel, à 18 km du col de Jau par la route comme au profil : le passage imprimé est vraisemblablement le Garavel, sous un autre nom, non sourcé (règles 14 et 21, audit Mireille du 04/12/2026, issue #764)"
+       "note": "« Col des Moulis » (Nominatim mountain_pass/yes, recherche bornée), 1099 m au MNT ; non placé : 1 256 m imprimés ; le « Col des Moulis » d’OSM est à 1 099 m au MNT, 157 m sous la cote, et le relief atteint 1 262 m au col du Garavel, à 18 km du col de Jau par la route comme au profil : le passage imprimé est vraisemblablement le Garavel, sous un autre nom, non sourcé (règles 14 et 21, audit Mireille du 04/12/2026, issue #764) Le road book (memoireducyclisme.fr, tdf1993_15) imprime « Col de Moulis » au km 83,5, 2,5 km après Le Bousquet : l'IGN y porte un « Col du Garabeil » (index POI de la Géoplateforme, 1 261 m au RGE ALTI) ; identification des deux noms non sourcée, col laissé non placé (30/12/2026)"
       },
       {
        "label": "Côte de Puyvalador",
@@ -249098,17 +249158,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 205.4,
+      "routed_km": 205.5,
       "profile_km": 208,
       "delta_pct": -1.2,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 15,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Contrôle du 30/12/2026 (−1,2 % à vélo, 205,5 km routés pour 208) ; le tracé affiché donne −1,3 %. Roquefort-de-Sault et Le Bousquet ajoutés d'après le road book (memoireducyclisme.fr, tdf1993_15)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1993/93_16.jpg",
@@ -255482,6 +255543,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Barrage de Naussac",
+       "km": 142,
+       "kind": "lieu-dit",
+       "lat": 44.7481005,
+       "lon": 3.8249518,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1995_12) ; barrage (Nominatim waterway/dam) (30/12/2026)"
+      },
+      {
        "label": "Auroux",
        "km": 158.5,
        "kind": "ville",
@@ -255491,11 +255562,54 @@
        "confidence": "ok"
       },
       {
+       "label": "Pont de Braye",
+       "km": 162.5,
+       "kind": "lieu-dit",
+       "lat": 44.72619,
+       "lon": 3.747395,
+       "how": "geoplateforme",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1995_12 : « Pont-de-Braye ») ; « le Pont de Braye » à Chastanier (index POI de la Géoplateforme) (30/12/2026)"
+      },
+      {
+       "label": "Pierrefiche",
+       "km": 168,
+       "kind": "ville",
+       "lat": 44.6903,
+       "lon": 3.73298,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1995_12) ; commune (Nominatim) (30/12/2026)"
+      },
+      {
+       "label": "L'Habitarelle",
+       "km": 175.5,
+       "kind": "lieu-dit",
+       "lat": 44.6336656,
+       "lon": 3.6762571,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1995_12), qui imprime « km 17.5 » entre Pierrefiche (168) et la côte de Charpal (185,5) : coquille lue 175,5, hypothèse ; hameau (Nominatim) (30/12/2026)"
+      },
+      {
        "label": "Côte de Charpal",
        "km": 185.5,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "« Col de Charpal » (Nominatim mountain_pass/yes, recherche bornée), 1424 m au MNT ; 17.9 km de Auroux et 14.1 km de Montée du Causse à vol d'oiseau (reprise du 04/12/2026, issue #764) ; non placé : le col de Charpal (Nominatim mountain_pass, 1 424 m au MNT) tient entre ses voisins à vol d’oiseau, mais le routeur y fait un aller-retour de 4,6 km depuis Auroux, ce qui rendrait le « ok » non probant (règle 24) ; la route de 1995 vers le col reste à établir (issue #764)"
+       "confidence": "ok",
+       "note": "col de Charpal (Nominatim mountain_pass), 1424 m au MNT ; la route de 1995 est établie par le road book (memoireducyclisme.fr, tdf1995_12 : L'Habitarelle, « Côte de Charpal » km 185,5, Rieutort-de-Randon km 199) ; refusé le 04/12/2026 pour un aller-retour depuis Auroux, faute de ces passages (règle 24) (30/12/2026)",
+       "lat": 44.6138926,
+       "lon": 3.6128599,
+       "how": "nominatim"
+      },
+      {
+       "label": "Rieutort-de-Randon",
+       "km": 199,
+       "kind": "ville",
+       "lat": 44.6336776,
+       "lon": 3.4794295,
+       "how": "nominatim",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1995_12) ; village (Nominatim) (30/12/2026)"
       },
       {
        "label": "Montée du Causse",
@@ -255517,17 +255631,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 146.8,
-      "profile_km": 150,
-      "delta_pct": -2.1,
+      "routed_km": 188.3,
+      "profile_km": 190.5,
+      "delta_pct": -1.2,
       "tolerance_pct": 5,
-      "coverage_pct": 67,
+      "coverage_pct": 86,
       "car_legs": 0,
-      "legs": 10,
-      "suspect_legs": 0,
+      "legs": 16,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Contrôle du 30/12/2026 (−1,2 % à vélo, 188,3 km routés pour 190,5) ; le tracé affiché donne −2,3 %. Barrage de Naussac, Pont de Braye, Pierrefiche, L'Habitarelle, la côte de Charpal et Rieutort-de-Randon ajoutés ou placés d'après le road book (memoireducyclisme.fr, tdf1995_12), qui établit le passage au col de Charpal ; aucun aller-retour. Écarts de km non tranchés (règle 11) : Barrage de Naussac → Auroux 11,2 km routés pour 16,5 (le road book donne Auroux au km 148,5, la transcription au km 158,5 ; image non relue), Pierrefiche → L'Habitarelle 11,5 pour 7,5 (km de L'Habitarelle lu d'une coquille du road book), L'Habitarelle → Côte de Charpal 6,7 pour 10."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1995/95_13a.jpg",
