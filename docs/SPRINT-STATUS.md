@@ -7575,6 +7575,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   books de memoireducyclisme.fr (règle 4 précisée), placements contrôlés, et
   restes de code de #1166. Les issues d'édition restent ouvertes pour ce qui
   n'est ni placé ni dans la tolérance.
+- [x] 54.8 (L) Lots du 30/12 : 1975-1976 (#584, #581), relus, points mineurs en issue.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 
