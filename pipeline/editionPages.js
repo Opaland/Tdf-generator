@@ -587,6 +587,13 @@ function colsCompute(editions, alias) {
   }
   nommerFiches(groups, byKey);
   const fiches = reunirFiches(groups, byKey, alias);
+  // Adresses déjà publiées qu'un homonyme ajouté depuis a fait changer
+  // (#1175) : elles mènent encore à leur fiche.
+  for (const [ancien, actuel] of Object.entries((alias && alias.anciens) || {})) {
+    if (fiches.some((g) => g.id === ancien || (g.alias || []).includes(ancien))) continue;
+    const g = fiches.find((x) => x.id === actuel);
+    if (g) (g.alias = g.alias || []).push(ancien);
+  }
   // Arrivées d'étape au lieu d'une fiche de col (issue #919) : une arrivée
   // au sommet est le plus souvent transcrite comme dernier point de
   // l'étape, « ville » ou « lieu-dit » — L'Alpe d'Huez n'avait que 4

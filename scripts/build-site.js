@@ -48,7 +48,7 @@ const { CSP, withCspMeta } = require('../backend/csp');
 const { editionIndex, editionPage, passagesIndex, colsIndex, readEditions, NO_TOUR } = require('../pipeline/editionPages');
 const { tracesEdition } = require('../pipeline/traces');
 const { victoiresPays } = require('../pipeline/victoiresPays');
-const { pagesPartage, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
+const { pagesPartage, pagesLieuxAnciennes, cheminsSitemap, sitemapXml } = require('../pipeline/partage');
 const { pageEdition, pageCol, pageIndex, pageLieu, pagesLieux, communesParLieu, villeEtapeDe, lieuxAvecPage, liensLieux, DOSSIER: DOSSIER_LISIBLE } = require('../pipeline/pagesLisibles');
 const { completerEnTete, descriptionTour, DESCRIPTION_SITE } = require('../pipeline/enTetes');
 const { SITE: SITE_URL } = require('../pipeline/siteDocs');
@@ -600,6 +600,7 @@ function main() {
     // ou lieu-dit traversé au moins deux fois, et leur sommaire.
     ...lieuxPages.map((l) => pageLieu({ ...l, noms: passages.stage_names, annees: passages.years, recit: recitCommune(l.id).recit, ville: villeEtapeDe(l.place, villes && villes.villes), commune: communeDe(l), traversees, site })),
     ...pagesLieux({ lieux: lieuxPages, site }),
+    ...pagesLieuxAnciennes({ lieux: lieuxPages, site }),
     ...pagesPartage({ editions: [], cols: colsHistory.cols, site }).filter((pg) => pg.ancienne),
   ];
   for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));

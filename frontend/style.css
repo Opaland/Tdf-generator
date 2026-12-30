@@ -885,3 +885,4 @@ ul.telecharger li > a { font-weight: 600; }
 
 /* Source sans altitude (édition tirée d'un itinéraire) : colonne masquée. */
 #stage-points.sans-altitude th:nth-child(4), #stage-points.sans-altitude td:nth-child(4) { display: none; }
+#col-passages.sans-altitude th:nth-last-child(-n+2), #col-passages.sans-altitude td:nth-last-child(-n+2) { display: none; }

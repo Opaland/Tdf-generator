@@ -76,6 +76,12 @@ const EFCol = {
     return `altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'}`;
   },
 
+  /** Col connu seulement d'un itinéraire : les colonnes « Altitude
+   * imprimée » et « Catégorie » seraient vides d'un bout à l'autre. */
+  appliquerSource(table, col) {
+    table.classList.toggle('sans-altitude', EFCol.sansProfil(col));
+  },
+
   nonPlaceText(col) {
     return EFCol.sansProfil(col)
       ? 'Col non placé : un itinéraire publié par un site tiers le nomme, et le lieu reste à sourcer.'
@@ -415,6 +421,7 @@ if (typeof document !== 'undefined') {
     document.querySelector('#col-passages tbody').innerHTML = EFCol.lignesHtml(col, avecPremier);
     document.getElementById('col-arrivees-note').hidden = !EFCol.nbArrivees(col);
     EF.labelCells(document.getElementById('col-passages')); // colonnes .num (issue #706)
+    EFCol.appliquerSource(document.getElementById('col-passages'), col);
     const box = document.getElementById('col-map-box');
     if (col.lat == null) {
       box.innerHTML = `<h2>Position</h2><p class="meta-line">${col.at_village

@@ -185,3 +185,52 @@ test('faits donnés à la rédaction : la nature de la source, sans toucher aux 
   const commune = textes.communesEligibles().map((id) => textes.communeFacts(id)).find((x) => x.editions_sans_profil);
   assert.match(textes.requeteCommune(commune).params.system, /editions_sans_profil/);
 });
+
+test('consigne de rédaction d\'une édition : 1950 et la comparaison de 1951', () => {
+  const textes = require('../pipeline/textes');
+  const consigne = (y) => textes.requeteEdition(textes.editionFacts(y)).params.system;
+  assert.match(consigne('1950'), /editions_sans_profil ou nature_source/);
+  assert.match(textes.editionFacts('1951').par_rapport_a.nature_source, /faute de profil/);
+  assert.match(consigne('1951'), /editions_sans_profil ou nature_source/);
+  assert.ok(!('nature_source' in textes.editionFacts('1953').par_rapport_a));
+  assert.doesNotMatch(consigne('1953'), /editions_sans_profil/);
+});
+
+/** Document réduit aux éléments demandés par leur identifiant. */
+function fauxElement() {
+  const classes = new Set();
+  return { textContent: '', classes, classList: { toggle: (c, oui) => (oui ? classes.add(c) : classes.delete(c)) } };
+}
+
+test('page d\'édition : en-têtes et colonne d\'altitude suivent la source', () => {
+  const els = { 'col-km': fauxElement(), 'col-controle': fauxElement(), 'stage-points': fauxElement() };
+  const doc = { getElementById: (id) => els[id] };
+  EFEdition.appliquerSource(doc, ep.editionPage(1950).stages);
+  assert.strictEqual(els['col-km'].textContent, 'Itinéraire (km)');
+  assert.match(els['col-controle'].textContent, /itinéraire/);
+  assert.ok(els['stage-points'].classes.has('sans-altitude'));
+  EFEdition.appliquerSource(doc, ep.editionPage(1951).stages);
+  assert.strictEqual(els['col-km'].textContent, 'Profil (km)');
+  assert.ok(!els['stage-points'].classes.has('sans-altitude'));
+  const lire = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', f), 'utf8');
+  for (const id of ['col-km', 'col-controle', 'stage-points']) assert.ok(lire('edition.html').includes(`id="${id}"`), id);
+  // La colonne masquée est bien celle de l'altitude.
+  const entetes = lire('edition.html').split('id="stage-points">')[1].split('</thead>')[0].match(/<th(?: [^>]*)?>[^<]*/g);
+  assert.match(entetes[3], /Altitude/);
+  assert.match(lire('style.css'), /#stage-points\.sans-altitude th:nth-child\(4\), #stage-points\.sans-altitude td:nth-child\(4\) \{ display: none; \}/);
+});
+
+test('page d\'un col connu par 1950 seul : ni altitude ni catégorie en colonnes', () => {
+  global.EF = EF;
+  const C = require('../frontend/col.js');
+  const table = fauxElement();
+  const col = (year) => ({ passages: [{ year }] });
+  C.appliquerSource(table, col(1950));
+  assert.ok(table.classes.has('sans-altitude'));
+  C.appliquerSource(table, col(1951));
+  assert.ok(!table.classes.has('sans-altitude'));
+  const lire = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'frontend', f), 'utf8');
+  assert.match(lire('col.html'), /id="col-passages">\s*<thead><tr>.*<th class="num">Altitude imprimée<\/th><th>Catégorie<\/th><\/tr><\/thead>/);
+  assert.match(lire('style.css'), /#col-passages\.sans-altitude th:nth-last-child\(-n\+2\), #col-passages\.sans-altitude td:nth-last-child\(-n\+2\) \{ display: none; \}/);
+  assert.match(lire('col.js'), /EFCol\.appliquerSource\(document\.getElementById\('col-passages'\), col\)/);
+});

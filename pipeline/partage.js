@@ -111,6 +111,23 @@ function pagesPartage({ editions, cols, site = SITE }) {
   return pages;
 }
 
+/** Redirections des anciennes adresses de pages de lieu
+ * (data/lieux_alias.json) vers la page actuelle, qui existe. `lieux` : les
+ * pages de lieuxAvecPage. */
+function pagesLieuxAnciennes({ lieux, anciens = require('./data/lieux_alias.json').anciens, site = SITE }) {
+  site = base(site);
+  const parId = new Map(lieux.map((l) => [l.id, l]));
+  return Object.entries(anciens).filter(([ancien, actuel]) => !parId.has(ancien) && parId.has(actuel)).map(([ancien, actuel]) => {
+    const nom = parId.get(actuel).place[0];
+    const cible = `${DOSSIER}/lieu-${encodeURIComponent(actuel)}.html`;
+    return {
+      chemin: `${DOSSIER}/lieu-${encodeURIComponent(ancien)}.html`,
+      ancienne: true,
+      html: pagePartage({ site, chemin: cible, titre: `Le Tour de France à ${nom}`, description: `Les passages du Tour de France relevés à ${nom}.`, cible, lien: `Voir les passages : ${nom}` }),
+    };
+  });
+}
+
 /** Chemins des pages de partage à inscrire au sitemap : pas les anciennes
  * adresses des fiches réunies, qui ne font que rediriger. */
 function cheminsSitemap(pages) {
@@ -128,4 +145,4 @@ ${lignes.join('\n')}
 `;
 }
 
-module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, cheminsSitemap, sitemapXml };
+module.exports = { DOSSIER, descriptionEdition, descriptionCol, pagePartage, pagesPartage, pagesLieuxAnciennes, cheminsSitemap, sitemapXml };

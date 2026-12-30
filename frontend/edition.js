@@ -281,6 +281,15 @@ const EFEdition = {
       : { tiers, colonneKm: 'Profil (km)', colonneControle: 'Part contrôlée : routés pour profil (couverture)', relief: 'Profil des altitudes imprimées', sansAltitude: 'Moins de deux altitudes imprimées : pas de profil.' };
   },
 
+  /** En-têtes et colonnes de la page d'édition selon la source. */
+  appliquerSource(doc, stages) {
+    const lib = EFEdition.libellesSource(stages);
+    doc.getElementById('col-km').textContent = lib.colonneKm;
+    doc.getElementById('col-controle').textContent = lib.colonneControle;
+    // Sans altitude dans la source, la colonne serait vide d'un bout à l'autre.
+    doc.getElementById('stage-points').classList.toggle('sans-altitude', lib.tiers);
+  },
+
   profileSvg(points, etape) {
     const pts = points.filter((p) => p.altitude_m != null && p.km != null);
     if (pts.length < 2) return `<p class="meta-line">${EF.esc(EFEdition.libellesSource(etape ? [etape] : []).sansAltitude)}</p>`;
@@ -529,11 +538,7 @@ if (typeof document !== 'undefined') {
     // `edition.html` nu reste la page d'entrée des éditions (sitemap).
     EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'), undefined, anneeDansLAdresse);
     document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes, p.stages.some((e) => e.type));
-    const lib = EFEdition.libellesSource(p.stages);
-    document.getElementById('col-km').textContent = lib.colonneKm;
-    document.getElementById('col-controle').textContent = lib.colonneControle;
-    // Sans altitude dans la source, la colonne serait vide d'un bout à l'autre.
-    document.getElementById('stage-points').classList.toggle('sans-altitude', lib.tiers);
+    EFEdition.appliquerSource(document, p.stages);
   }
 
   /** Carte de l'édition : une ligne par étape (lieux placés reliés en
