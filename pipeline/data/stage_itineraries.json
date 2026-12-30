@@ -78541,10 +78541,13 @@
       },
       {
        "label": "Noisy-le-Grand",
-       "km": 5,
+       "km": 4,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "84 m imprimés ; aucun km imprimé (mesuré ≈ 5,2) ; imprimé « NOISY-LE-GRAND » ; traits de limite Seine / S.-O. / Seine-et-Marne vers 3,8 et 6,3 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "84 m imprimés ; imprimé « NOISY-LE-GRAND » ; pas de km lisible sur le profil transcrit ; km 4 du road book (memoireducyclisme.fr, tdf1963_1), à la place du 5 mesuré ; « Noisy-le-Grand » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.84922,
+       "lon": 2.55249,
+       "how": "nominatim"
       },
       {
        "label": "Jossigny",
@@ -78686,17 +78689,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 136,
-      "profile_km": 132.5,
-      "delta_pct": 2.6,
+      "routed_km": 152.7,
+      "profile_km": 148.5,
+      "delta_pct": 2.8,
       "tolerance_pct": 5,
-      "coverage_pct": 87,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 13,
+      "legs": 14,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
-     }
+     },
+     "note": "Contrôle : +2,8 %. Road book (memoireducyclisme.fr, tdf1963_1) : 0 lieu(x) ajouté(s), 1 point(s) placé(s) (30/12/2026)."
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_3.jpg",
@@ -78708,6 +78712,16 @@
        "note": "280 m imprimés ; départ ; « BELGRADE » imprimé en petit sous « JAMBES » ; courbe dessinée au niveau de 280 m sur les profils 2a et 3, relief ≤ 222 m dans un rayon de 3 km (sondage du 29/11/2026) : la source dévie, le lieu est certain, le point se garde (règle 14)",
        "lat": 50.45896,
        "lon": 4.87233,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mazy",
+       "km": 11,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Mazy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.51243,
+       "lon": 4.67614,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -78760,6 +78774,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Huizingen",
+       "km": 61,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Huizingen » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.74811,
+       "lon": 4.27673,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Beersel",
        "km": 66,
        "kind": "ville",
@@ -78800,6 +78824,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Kobbegem",
+       "km": 89,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Kobbegem » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.90916,
+       "lon": 4.24967,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Asse",
        "km": 93.5,
        "kind": "ville",
@@ -78820,11 +78854,31 @@
        "confidence": "ok"
       },
       {
+       "label": "Erpe-Mère",
+       "km": 113,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Erpe-Mere » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.92264,
+       "lon": 3.94599,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Zottegem",
        "km": 123.5,
        "kind": "ville",
        "note": "attribution douteuse : « 123ᵏ5 » sous un trait vers 123,8, l'étiquette « ZOTTEGEM » est centrée vers 127,3 (aucun autre nom ni trait voisin) ; retiré : « 123ᵏ5 » sous un trait vers 123,8 alors que l'étiquette est centrée vers 127,3, et 17,9 km à vol d'oiseau depuis Alost pour 16,5 : nom sans km propre (règle 3) (audit Mireille, 29/11/2026)",
        "confidence": "non-place"
+      },
+      {
+       "label": "Sint-Maria-Oudenhove",
+       "km": 133,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Sint-Maria-Oudenhove » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.83385,
+       "lon": 3.79494,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Nederbrakel",
@@ -78848,10 +78902,13 @@
       },
       {
        "label": "Anserœul",
-       "km": 165.5,
+       "km": 165,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (mesuré ≈ 165,5) ; imprimé « ANSEROEUL » ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « ANSEROEUL » ; pas de km lisible sur le profil transcrit ; km 165 du road book (memoireducyclisme.fr, tdf1963_3), à la place du 165,5 mesuré ; « Anserœul » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.72803,
+       "lon": 3.52056,
+       "how": "nominatim"
       },
       {
        "label": "Tournai",
@@ -78864,6 +78921,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Willemeau",
+       "km": 188,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Willemeau » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.57398,
+       "lon": 3.35003,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Bercu",
        "km": 195,
        "kind": "lieu-dit",
@@ -78871,6 +78938,26 @@
        "lat": 50.52371,
        "lon": 3.28117,
        "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bachy",
+       "km": 199,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Bachy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.5523,
+       "lon": 3.25961,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bourghelles",
+       "km": 200.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Bourghelles » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.56421,
+       "lon": 3.24188,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -78894,11 +78981,24 @@
        "confidence": "ok"
       },
       {
-       "label": "Ascq",
-       "km": 211,
+       "label": "Sainghin-en-Mélantois",
+       "km": 206,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "33 m imprimés ; aucun km imprimé (mesuré ≈ 210,8) ; imprimé « ASQ » (peu lisible) ; non placé : km approché (règle 4)"
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_3) ; « Sainghin-en-Mélantois » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.58938,
+       "lon": 3.16136,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ascq",
+       "km": 209,
+       "kind": "ville",
+       "confidence": "ok",
+       "note": "33 m imprimés ; imprimé « ASQ » (peu lisible) ; pas de km lisible sur le profil transcrit ; km 209 du road book (memoireducyclisme.fr, tdf1963_3), à la place du 211 mesuré ; « Ascq » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.61952,
+       "lon": 3.15994,
+       "how": "nominatim"
       },
       {
        "label": "Hem",
@@ -78921,15 +79021,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Total coupé au bord droit de l'image 63_3.jpg (« 2… » seul visible) : km de l'arrivée mesuré ≈ 218 en fin d'axe, non lu. Tronçons suspects : Zellik → Asse, 5,8 km à vol d'oiseau pour 10 au profil ; Hem → Roubaix, 4,2 km pour 3 (mairies), arrivée mesurée vers 218,6 au lieu de 218 à l'audit, soit 3,6 km au profil. Départ : Jambes → Sombreffe, 20,6 km à vol d'oiseau pour 16 au profil, départ réel hors du centre, non situé (règle 25).",
+     "note": "Écart affiché sur la page : +5,0 % (le contrôle et la page ne s'accordent pas). Hors tolérance (+5,2 %) au contrôle ; pire tronçon Anderlecht → Zellik : 8.7 km routés pour 6 km ; cause non établie. Road book (memoireducyclisme.fr, tdf1963_3) : 9 lieu(x) ajouté(s), 2 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Total coupé au bord droit de l'image 63_3.jpg (« 2… » seul visible) : km de l'arrivée mesuré ≈ 218 en fin d'axe, non lu. Tronçons suspects : Zellik → Asse, 5,8 km à vol d'oiseau pour 10 au profil ; Hem → Roubaix, 4,2 km pour 3 (mairies), arrivée mesurée vers 218,6 au lieu de 218 à l'audit, soit 3,6 km au profil. Départ : Jambes → Sombreffe, 20,6 km à vol d'oiseau pour 16 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 199.3,
-      "profile_km": 202,
-      "delta_pct": -1.3,
+      "routed_km": 217.8,
+      "profile_km": 207,
+      "delta_pct": 5.2,
       "tolerance_pct": 5,
-      "coverage_pct": 91,
+      "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 29,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -79019,11 +79119,24 @@
        "confidence": "ok"
       },
       {
+       "label": "Angres",
+       "km": 49.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Angres » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.40916,
+       "lon": 2.75611,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Souchez",
        "km": 51.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "75 m imprimés ; aucun km imprimé (mesuré ≈ 51,6) ; « 125 m. » (sans nom) imprimé au km ≈ 54,5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "75 m imprimés ; pas de km lisible sur le profil transcrit ; km 51,5 du road book (memoireducyclisme.fr, tdf1963_4) ; « Souchez » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.39101,
+       "lon": 2.74109,
+       "how": "nominatim"
       },
       {
        "label": "Arras",
@@ -79033,6 +79146,26 @@
        "lat": 50.29105,
        "lon": 2.77722,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Achicourt",
+       "km": 66,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Achicourt » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.27321,
+       "lon": 2.75775,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Wailly",
+       "km": 70,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Wailly » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.2466,
+       "lon": 2.72255,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79053,6 +79186,16 @@
        "note": "148 m imprimés ; aucun km imprimé (mesuré ≈ 78,8) ; non placé : km approché (règle 4)"
       },
       {
+       "label": "Foncquevillers",
+       "km": 83,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Foncquevillers » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.14874,
+       "lon": 2.63193,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Sailly-au-Bois",
        "km": 87,
        "kind": "ville",
@@ -79060,6 +79203,16 @@
        "lat": 50.11987,
        "lon": 2.59568,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Courcelles-au-Bois",
+       "km": 89.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Courcelles-au-Bois » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.10428,
+       "lon": 2.58361,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79073,6 +79226,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Acheux-en-Amiénois",
+       "km": 95.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Acheux-en-Amiénois » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.0729,
+       "lon": 2.53062,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Varennes",
+       "km": 98.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Varennes » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.04913,
+       "lon": 2.53471,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Contay",
        "km": 105,
        "kind": "ville",
@@ -79080,6 +79253,16 @@
        "lat": 50.00533,
        "lon": 2.47864,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beaucourt-sur-L'Hallue",
+       "km": 108,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Beaucourt-sur-l'Hallue » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.98695,
+       "lon": 2.4432,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79133,11 +79316,41 @@
        "confidence": "ok"
       },
       {
+       "label": "Brettencourt",
+       "km": 161,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Brettencourt » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.7433,
+       "lon": 1.88542,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Carrefour près Hescamps",
        "km": 162.5,
        "kind": "lieu-dit",
        "confidence": "non-place",
        "note": "201 m imprimés ; aucun km imprimé (mesuré ≈ 162,4) ; imprimé « CAR. PRÈS HERSCAMP » ; « 206 m. » (sans nom) imprimé au km ≈ 165,5 (limite Somme/Oise) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Romescamps",
+       "km": 168,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Romescamps » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.71166,
+       "lon": 1.80609,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bernapré",
+       "km": 169,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Bernapré » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.70414,
+       "lon": 1.78637,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Abancourt",
@@ -79147,6 +79360,16 @@
        "lat": 49.69771,
        "lon": 1.76468,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Secqueville",
+       "km": 175,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Secqueville » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.65859,
+       "lon": 1.75469,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79187,6 +79410,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Mauquenchy",
+       "km": 199.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Mauquenchy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.60389,
+       "lon": 1.4674,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Bosc-Bordel",
        "km": 205,
        "kind": "ville",
@@ -79194,6 +79427,16 @@
        "lat": 49.59263,
        "lon": 1.40777,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Buchy",
+       "km": 209,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Buchy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.58434,
+       "lon": 1.35835,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79214,11 +79457,34 @@
        "confidence": "ok"
       },
       {
-       "label": "Bois-Guillaume",
-       "km": 230.5,
+       "label": "Quincampoix",
+       "km": 225,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "159 m imprimés ; aucun km propre : colonne près de la graduation 230 (mesuré ≈ 230,7) ; non placé : km approché (règle 4)"
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Quincampoix » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.521,
+       "lon": 1.17464,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Isneauville",
+       "km": 228,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_4) ; « Isneauville » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.49884,
+       "lon": 1.14164,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bois-Guillaume",
+       "km": 231,
+       "kind": "ville",
+       "confidence": "ok",
+       "note": "159 m imprimés ; pas de km lisible sur le profil transcrit ; km 231 du road book (memoireducyclisme.fr, tdf1963_4), à la place du 230,5 mesuré ; « Bois-Guillaume » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.47048,
+       "lon": 1.11995,
+       "how": "nominatim"
       },
       {
        "label": "Rouen",
@@ -79232,18 +79498,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 237.7,
+      "routed_km": 242.6,
       "profile_km": 230,
-      "delta_pct": 3.4,
+      "delta_pct": 5.5,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 23,
+      "legs": 41,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Tronçon suspect : Vendeville → Seclin, 5,0 km à vol d'oiseau pour 4 au profil."
+     "note": "Hors tolérance (+5,5 %) au contrôle ; pire tronçon Vendeville → Seclin : 5.8 km routés pour 4 km ; cause non établie. Road book (memoireducyclisme.fr, tdf1963_4) : 16 lieu(x) ajouté(s), 2 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Tronçon suspect : Vendeville → Seclin, 5,0 km à vol d'oiseau pour 4 au profil."
     },
     "5": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_5.jpg",
@@ -79262,8 +79528,11 @@
        "label": "Grand-Couronne",
        "km": 8,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "16 m imprimés ; km imprimé illisible (mesuré ≈ 7,9 ; lecture probable « 8ᵏ ») ; imprimé « GRAND COURONNE » ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "16 m imprimés ; imprimé « GRAND COURONNE » ; pas de km lisible sur le profil transcrit ; km 8 du road book (memoireducyclisme.fr, tdf1963_5) ; « Grand-Couronne » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.3535,
+       "lon": 1.00435,
+       "how": "nominatim"
       },
       {
        "label": "Moulineaux",
@@ -79280,11 +79549,14 @@
        "note": "127 m imprimés ; km imprimé illisible (mesuré ≈ 22,5 ; lecture probable « 22ᵏ5 ») ; imprimé « BOURGTHEROULDE » ; non placé : km imprimé illisible (règle 4)"
       },
       {
-       "label": "Bosgouet",
+       "label": "Bosrobert",
        "km": 34,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "140 m imprimés ; km imprimé illisible (mesuré ≈ 34,0 ; lecture probable « 34ᵏ ») ; imprimé « BOSGOUET » ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "140 m imprimés ; imprimé « BOSGOUET » ; pas de km lisible sur le profil transcrit ; km 34 du road book (memoireducyclisme.fr, tdf1963_5) ; « Bosrobert » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.22366,
+       "lon": 0.75284,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Martin-du-Parc",
@@ -79292,6 +79564,16 @@
        "kind": "lieu-dit",
        "confidence": "non-place",
        "note": "38 m imprimés ; aucun km imprimé (mesuré ≈ 36,2) ; imprimé « S'-MARTIN-DU-PARC » (peu lisible) ; altitude peu lisible (28 ou 38) ; non placé : km approché (règle 4)"
+      },
+      {
+       "label": "Brionne",
+       "km": 39.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Brionne » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.19114,
+       "lon": 0.70463,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour N 138-N 13 (Malbrouck)",
@@ -79304,8 +79586,11 @@
        "label": "Bernay",
        "km": 54.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "105 m imprimés ; km imprimé illisible (mesuré ≈ 54,7 ; lecture probable « 54ᵏ5 ») ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "105 m imprimés ; pas de km lisible sur le profil transcrit ; km 54,5 du road book (memoireducyclisme.fr, tdf1963_5) ; « Bernay » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.09023,
+       "lon": 0.59892,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour D 131-D 49",
@@ -79330,10 +79615,13 @@
       },
       {
        "label": "Vimoutiers",
-       "km": 93,
+       "km": 92.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "100 m imprimés ; km imprimé illisible (mesuré ≈ 92,6-93,2 ; « 92ᵏ5 » ou « 93ᵏ5 ») ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "100 m imprimés ; pas de km lisible sur le profil transcrit ; km 92,5 du road book (memoireducyclisme.fr, tdf1963_5), à la place du 93 mesuré ; « Vimoutiers » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.92971,
+       "lon": 0.19709,
+       "how": "nominatim"
       },
       {
        "label": "L'Hôtellerie-Farault",
@@ -79350,46 +79638,81 @@
        "note": "60 m imprimés ; km imprimé illisible (mesuré ≈ 111,4) ; altitude peu lisible ; « 243 m. » (sans nom) imprimé au km ≈ 120 ; non placé : km imprimé illisible (règle 4)"
       },
       {
-       "label": "Argentan",
-       "km": 123,
+       "label": "Villedieu-les-Bailleul",
+       "km": 114.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "160 m imprimés ; km imprimé illisible (mesuré ≈ 122,9) ; non placé : km imprimé illisible (règle 4)"
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Villedieu-lès-Bailleul » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.81487,
+       "lon": 0.01819,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Argentan",
+       "km": 123.5,
+       "kind": "ville",
+       "confidence": "ok",
+       "note": "160 m imprimés ; pas de km lisible sur le profil transcrit ; km 123,5 du road book (memoireducyclisme.fr, tdf1963_5), à la place du 123 mesuré ; « Argentan » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.74289,
+       "lon": -0.02234,
+       "how": "nominatim"
       },
       {
        "label": "Écouché",
-       "km": 132.5,
+       "km": 132,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "150 m imprimés ; km imprimé illisible (mesuré ≈ 132,3) ; imprimé « ECOUCHE » ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "150 m imprimés ; imprimé « ECOUCHE » ; pas de km lisible sur le profil transcrit ; km 132 du road book (memoireducyclisme.fr, tdf1963_5), à la place du 132,5 mesuré ; « Écouché » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.71709,
+       "lon": -0.12472,
+       "how": "nominatim"
       },
       {
        "label": "Rânes",
        "km": 143.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "140 m imprimés ; km imprimé illisible (mesuré ≈ 143,6) ; imprimé « RANES » ; « 210 m. » (sans nom) imprimé au km ≈ 152,5 ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "140 m imprimés ; imprimé « RANES » ; pas de km lisible sur le profil transcrit ; km 143,5 du road book (memoireducyclisme.fr, tdf1963_5) ; « Rânes » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.64205,
+       "lon": -0.21094,
+       "how": "nominatim"
       },
       {
        "label": "La Ferté-Macé",
-       "km": 157,
+       "km": 156.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "200 m imprimés ; km imprimé illisible (mesuré ≈ 156,8-157,0) ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "200 m imprimés ; pas de km lisible sur le profil transcrit ; km 156,5 du road book (memoireducyclisme.fr, tdf1963_5), à la place du 157 mesuré ; « La Ferté-Macé » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.58955,
+       "lon": -0.35849,
+       "how": "nominatim"
+      },
+      {
+       "label": "Saint-Michel-des-Andaines",
+       "km": 161,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Saint-Michel-des-Andaines » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.57954,
+       "lon": -0.41612,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Bagnoles-de-l'Orne",
        "km": 164.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "170 m imprimés ; km imprimé illisible (mesuré ≈ 164,8 ; lecture probable « 164ᵏ5 ») ; non placé : km imprimé illisible (règle 4)"
+       "note": "170 m imprimés ; pas de km lisible sur le profil transcrit ; km 164,5 du road book (memoireducyclisme.fr, tdf1963_5) ; non placé : le lieu trouvé ajoute 1,9 km entre Saint-Michel-des-Andaines et Couterne (30/12/2026)"
       },
       {
        "label": "Couterne",
-       "km": 168,
+       "km": 169.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "130 m imprimés ; aucun km imprimé (mesuré ≈ 168,0) ; entrée dans la Mayenne vers le km 169,5 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "130 m imprimés ; pas de km lisible sur le profil transcrit ; km 169,5 du road book (memoireducyclisme.fr, tdf1963_5), à la place du 168 mesuré ; « Couterne » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.51309,
+       "lon": -0.41505,
+       "how": "nominatim"
       },
       {
        "label": "Lassay",
@@ -79397,6 +79720,16 @@
        "kind": "ville",
        "confidence": "non-place",
        "note": "160 m imprimés ; km imprimé illisible (mesuré ≈ 180,3) ; imprimé « LASSAY » (Lassay-les-Châteaux) ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Chantrigne",
+       "km": 186.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Chantrigné » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.41523,
+       "lon": -0.56896,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Ambrières-le-Grand",
@@ -79409,29 +79742,78 @@
        "label": "Gorron",
        "km": 205.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "km imprimé illisible (mesuré ≈ 205,3) ; nom peu lisible (« GORRON » ou « DORSON ») ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "pas de km lisible sur le profil transcrit ; km 205,5 du road book (memoireducyclisme.fr, tdf1963_5) ; « Gorron » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.41235,
+       "lon": -0.81298,
+       "how": "nominatim"
+      },
+      {
+       "label": "Hercé",
+       "km": 209,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Hercé » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.41788,
+       "lon": -0.8524,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Levaré",
        "km": 213.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "230 m imprimés ; km imprimé illisible (mesuré ≈ 213,5) ; nom peu lisible (« LEVARÉ » ou « LIVARÉ ») ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "230 m imprimés ; pas de km lisible sur le profil transcrit ; km 213,5 du road book (memoireducyclisme.fr, tdf1963_5) ; « Levaré » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.41846,
+       "lon": -0.91504,
+       "how": "nominatim"
+      },
+      {
+       "label": "La Tannière",
+       "km": 219.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « La Tannière » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.40743,
+       "lon": -0.98686,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Ellier-du-Maine",
        "km": 224,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "183 m imprimés ; km imprimé illisible (mesuré ≈ 223,7 ; lecture probable « 224ᵏ ») ; imprimé « S'-ELLIER-DU-MAINE » ; entrée en Ille-et-Vilaine (trait vers 223,7) ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "183 m imprimés ; imprimé « S'-ELLIER-DU-MAINE » ; pas de km lisible sur le profil transcrit ; km 224 du road book (memoireducyclisme.fr, tdf1963_5) ; « Saint-Ellier-du-Maine » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.39995,
+       "lon": -1.04637,
+       "how": "nominatim"
+      },
+      {
+       "label": "Le Loroux",
+       "km": 225.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Le Loroux » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.39482,
+       "lon": -1.0635,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Laignelet",
+       "km": 233,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Laignelet » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.37149,
+       "lon": -1.14774,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Fougères",
        "km": 237.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "129 m imprimés ; km imprimé illisible (mesuré ≈ 237,5) ; non placé : km imprimé illisible (règle 4)"
+       "note": "129 m imprimés ; pas de km lisible sur le profil transcrit ; km 237,5 du road book (memoireducyclisme.fr, tdf1963_5) ; non placé : le lieu trouvé ajoute 1,7 km entre Laignelet et Saint-Jean-sur-Couesnon (30/12/2026)"
       },
       {
        "label": "Romagné",
@@ -79441,11 +79823,31 @@
        "note": "93 m imprimés ; km imprimé illisible (mesuré ≈ 243,5) ; altitude peu lisible ; non placé : km imprimé illisible (règle 4)"
       },
       {
+       "label": "Saint-Jean-sur-Couesnon",
+       "km": 253,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Saint-Jean-sur-Couesnon » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.29037,
+       "lon": -1.36889,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Saint-Aubin-du-Cormier",
        "km": 258,
        "kind": "ville",
        "confidence": "non-place",
        "note": "117 m imprimés ; km imprimé illisible (mesuré ≈ 257,9) ; imprimé « S'-AUBIN-DU-CORMIER » ; non placé : km imprimé illisible (règle 4)"
+      },
+      {
+       "label": "Gosné",
+       "km": 262,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « Gosné » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.24599,
+       "lon": -1.46263,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Liffré",
@@ -79458,8 +79860,21 @@
        "label": "Fouillard",
        "km": 275.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "79 m imprimés ; km imprimé illisible (mesuré ≈ 275,3) ; imprimé « FOUILLARD » ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "79 m imprimés ; imprimé « FOUILLARD » ; pas de km lisible sur le profil transcrit ; km 275,5 du road book (memoireducyclisme.fr, tdf1963_5) ; « Fouillard » (OpenStreetMap, bus_stop), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.16045,
+       "lon": -1.58706,
+       "how": "nominatim"
+      },
+      {
+       "label": "La Victoire",
+       "km": 278,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_5) ; « La Victoire » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.14614,
+       "lon": -1.60676,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Rennes",
@@ -79472,7 +79887,19 @@
        "confidence": "ok"
       }
      ],
-     "note": "Rangée des km illisible sur toute l'image 63_5.jpg (285 km sur 468 px), même agrandie : tous les km sont mesurés à l'échelle, aucun n'est lu ; les points intermédiaires restent non placés (règle 4) et le total ≈ 284,5 est mesuré. Une meilleure source est à chercher."
+     "note": "Contrôle : +2,7 %. Road book (memoireducyclisme.fr, tdf1963_5) : 11 lieu(x) ajouté(s), 13 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Rangée des km illisible sur toute l'image 63_5.jpg (285 km sur 468 px), même agrandie : tous les km sont mesurés à l'échelle, aucun n'est lu ; les points intermédiaires restent non placés (règle 4) et le total ≈ 284,5 est mesuré. Une meilleure source est à chercher.",
+     "route_check": {
+      "routed_km": 283.9,
+      "profile_km": 276.5,
+      "delta_pct": 2.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 24,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     },
     "7": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_7.jpg",
@@ -79485,6 +79912,16 @@
        "lat": 47.47399,
        "lon": -0.55156,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Plessis",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Le Plessis » (OpenStreetMap, bus_stop), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.38557,
+       "lon": -0.49813,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79504,6 +79941,26 @@
        "note": "68 m imprimés ; imprimé « LES ALLEUDS »",
        "lat": 47.3186,
        "lon": -0.40863,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saulgé-L'Hôpital",
+       "km": 18.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Saulgé-l'Hôpital » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.29564,
+       "lon": -0.38294,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Noyant-la-Plaine",
+       "km": 21.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Noyant-la-Plaine » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.27516,
+       "lon": -0.358,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -79528,12 +79985,32 @@
        "confidence": "ok"
       },
       {
+       "label": "Montreuil-Bellay",
+       "km": 45.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Montreuil-Bellay » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.13082,
+       "lon": -0.15546,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "La Motte-Bourbon",
        "km": 52,
        "kind": "lieu-dit",
        "note": "50 m imprimés ; imprimé « LA MOTTE-BOURBON » ; limite Maine-et-Loire / Vienne juste après",
        "lat": 47.09724,
        "lon": -0.08742,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vaon",
+       "km": 60,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Vaon » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.06826,
+       "lon": 0.00367,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -79548,6 +80025,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Niré-le-Dolent",
+       "km": 67.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Niré le Dolent » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.0202,
+       "lon": 0.05719,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Loudun",
        "km": 69.5,
        "kind": "ville",
@@ -79558,6 +80045,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Angliers",
+       "km": 78,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Angliers » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.94621,
+       "lon": 0.11387,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Mirebeau",
        "km": 96.5,
        "kind": "ville",
@@ -79565,6 +80062,26 @@
        "lat": 46.786,
        "lon": 0.18138,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Varennes",
+       "km": 99.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Varennes » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.76063,
+       "lon": 0.19833,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Noiron",
+       "km": 101.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Noiron » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.74157,
+       "lon": 0.20421,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79655,6 +80172,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Berneuil",
+       "km": 206.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_7) ; « Berneuil » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.06828,
+       "lon": 1.1057,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Conore",
        "km": 218.5,
        "kind": "lieu-dit",
@@ -79683,18 +80210,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 242.3,
-      "profile_km": 225.5,
-      "delta_pct": 7.4,
+      "routed_km": 251.1,
+      "profile_km": 230.5,
+      "delta_pct": 8.9,
       "tolerance_pct": 5,
-      "coverage_pct": 96,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+7,4 %), et +12 % en voiture : Moulismes (171, peu lisible) retiré, à 29,6 km à vol d'oiseau de Bellac pour 28 au profil ; Loudun → Mirebeau, 31,3 km à vélo pour 27,6 en voiture (détour cyclable) ; Conore → Limoges, 18,5 km à vol d'oiseau pour 17,5 (lieu-dit Conore confirmé à Peyrilhac par géocodage inverse, audit Mireille). Départ : Angers → Brissac, 15,1 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Hors tolérance (+8,9 %) au contrôle ; pire tronçon Angliers → Mirebeau : 23.3 km routés pour 18.5 km ; cause non établie. Road book (memoireducyclisme.fr, tdf1963_7) : 10 lieu(x) ajouté(s), 0 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : écart d'alors (+7,4 %), et +12 % en voiture : Moulismes (171, peu lisible) retiré, à 29,6 km à vol d'oiseau de Bellac pour 28 au profil ; Loudun → Mirebeau, 31,3 km à vélo pour 27,6 en voiture (détour cyclable) ; Conore → Limoges, 18,5 km à vol d'oiseau pour 17,5 (lieu-dit Conore confirmé à Peyrilhac par géocodage inverse, audit Mireille). Départ : Angers → Brissac, 15,1 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_8.jpg",
@@ -79717,6 +80244,36 @@
        "lat": 45.75017,
        "lon": 1.28884,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Maurice-les-Brousses",
+       "km": 17.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Saint-Maurice-les-Brousses » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.69858,
+       "lon": 1.23606,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Plaine",
+       "km": 19.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « La Plaine » (OpenStreetMap, isolated_dwelling), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.68344,
+       "lon": 1.22605,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bétour",
+       "km": 22.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Betour » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.65993,
+       "lon": 1.22254,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79743,8 +80300,11 @@
        "label": "La Nouaille",
        "km": 54.5,
        "kind": "lieu-dit",
-       "note": "395 m imprimés ; aucun lieu « La Nouaille » trouvé entre Saint-Yrieix-la-Perche et Excideuil (géocodeur, recherche bornée) : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "395 m imprimés ; pas de km lisible sur le profil transcrit ; km 54,5 du road book (memoireducyclisme.fr, tdf1963_8) ; « Lanouaille » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "confidence": "ok",
+       "lat": 45.39229,
+       "lon": 1.13833,
+       "how": "nominatim"
       },
       {
        "label": "Excideuil",
@@ -79777,6 +80337,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Antonne-et-Trigonant",
+       "km": 90.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Antonne-et-Trigonant » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.2134,
+       "lon": 0.83128,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Charriéras",
+       "km": 93.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Charrieras » (OpenStreetMap, neighbourhood), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.20643,
+       "lon": 0.80363,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Périgueux",
        "km": 101,
        "kind": "ville",
@@ -79784,6 +80364,26 @@
        "lat": 45.18402,
        "lon": 0.71604,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Marsac-sur-l'Isle",
+       "km": 106,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Marsac-sur-l'Isle » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.18336,
+       "lon": 0.65616,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Moulineaux",
+       "km": 111,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Les Moulineaux » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.17457,
+       "lon": 0.611,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79797,6 +80397,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Montanceix",
+       "km": 115,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Montanceix » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.15036,
+       "lon": 0.57491,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le But",
+       "km": 128,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Le But » (OpenStreetMap, isolated_dwelling), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.07311,
+       "lon": 0.44829,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sourzac",
+       "km": 133,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Sourzac » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.05149,
+       "lon": 0.39568,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Mussidan",
        "km": 136,
        "kind": "ville",
@@ -79804,6 +80434,16 @@
        "lat": 45.03695,
        "lon": 0.3643,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bénevent",
+       "km": 146,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Benevent » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.0234,
+       "lon": 0.25135,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79827,6 +80467,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Capitourlan",
+       "km": 174,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Capitourlan » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 44.86476,
+       "lon": -0.01092,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Castillon-la-Bataille",
        "km": 177,
        "kind": "ville",
@@ -79837,12 +80487,52 @@
        "confidence": "ok"
       },
       {
+       "label": "Saint-Pey-d'Armens",
+       "km": 183,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Saint-Pey-d'Armens » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 44.85625,
+       "lon": -0.11221,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vignonet",
+       "km": 186,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Vignonet » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 44.84894,
+       "lon": -0.15012,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Branne",
        "km": 189,
        "kind": "ville",
        "lat": 44.83045,
        "lon": -0.18722,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Tizac-de-Curton",
+       "km": 194.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Tizac-de-Curton » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 44.82168,
+       "lon": -0.24868,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Magrine",
+       "km": 197.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_8) ; « Magrine » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 44.82319,
+       "lon": -0.29271,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -79897,18 +80587,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 228.2,
+      "routed_km": 231.1,
       "profile_km": 221.5,
-      "delta_pct": 3,
+      "delta_pct": 4.3,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 34,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Tronçons suspects : Camarsac → Les Bons-Enfants, 6,6 km à vol d'oiseau pour 5,5 au profil ; Pont-de-Pierre → Bordeaux (vélodrome), 3,0 km pour 9 (boucle d'arrivée non imprimée)."
+     "note": "Contrôle : +4,3 %. Road book (memoireducyclisme.fr, tdf1963_8) : 16 lieu(x) ajouté(s), 1 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Tronçons suspects : Camarsac → Les Bons-Enfants, 6,6 km à vol d'oiseau pour 5,5 au profil ; Pont-de-Pierre → Bordeaux (vélodrome), 3,0 km pour 9 (boucle d'arrivée non imprimée)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_9.jpg",
@@ -80051,8 +80741,11 @@
        "label": "Le Hameau",
        "km": 192.5,
        "kind": "lieu-dit",
-       "note": "226 m imprimés ; nom générique, plusieurs « Le Hameau » autour de Pau : non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "226 m imprimés ; pas de km lisible sur le profil transcrit ; km 192,5 du road book (memoireducyclisme.fr, tdf1963_9) ; « Le Hameau » (OpenStreetMap, locality), cherché entre les points voisins (30/12/2026)",
+       "confidence": "ok",
+       "lat": 43.29761,
+       "lon": -0.29833,
+       "how": "nominatim"
       },
       {
        "label": "Pau",
@@ -80066,18 +80759,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 179.4,
+      "routed_km": 185.8,
       "profile_km": 182.5,
-      "delta_pct": -1.7,
+      "delta_pct": 1.8,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 11,
-      "suspect_legs": 1,
+      "legs": 12,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Tronçon suspect : Anos → Pau, 13,1 km à vol d'oiseau pour 25 au profil (Le Hameau, au km 192,5, non placé ; arrivée au circuit automobile)."
+     "note": "Contrôle : +1,8 %. Road book (memoireducyclisme.fr, tdf1963_9) : 0 lieu(x) ajouté(s), 1 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Tronçon suspect : Anos → Pau, 13,1 km à vol d'oiseau pour 25 au profil (Le Hameau, au km 192,5, non placé ; arrivée au circuit automobile)."
     },
     "10": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_10.jpg",
@@ -80186,8 +80879,11 @@
        "label": "Arras-en-Lavedan",
        "km": 80.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "676 m imprimés ; aucun km imprimé (mesuré ≈ 80,6, juste après la graduation 80) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "676 m imprimés ; pas de km lisible sur le profil transcrit ; km 80,5 du road book (memoireducyclisme.fr, tdf1963_10) ; « Arras-en-Lavedan » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 42.99193,
+       "lon": -0.12668,
+       "how": "nominatim"
       },
       {
        "label": "Argelès-Gazost",
@@ -80271,18 +80967,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 143.1,
+      "routed_km": 143.2,
       "profile_km": 142,
-      "delta_pct": 0.8,
+      "delta_pct": 0.9,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Pau → Gan, 7,8 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Contrôle : +0,9 %. Road book (memoireducyclisme.fr, tdf1963_10) : 0 lieu(x) ajouté(s), 1 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Départ : Pau → Gan, 7,8 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "11": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_11.jpg",
@@ -80559,8 +81255,11 @@
        "label": "Engomer",
        "km": 70.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "460 m imprimés ; aucun km imprimé (mesuré ≈ 70,6, juste après la graduation 70) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "460 m imprimés ; pas de km lisible sur le profil transcrit ; km 70,5 du road book (memoireducyclisme.fr, tdf1963_12) ; « Engomer » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 42.94733,
+       "lon": 1.05919,
+       "how": "nominatim"
       },
       {
        "label": "Saint-Girons",
@@ -80663,15 +81362,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aucun total imprimé sur l'image 63_12.jpg : km de l'arrivée mesuré ≈ 172,5 en fin d'axe, non lu.",
+     "note": "Contrôle : +4,6 %. Road book (memoireducyclisme.fr, tdf1963_12) : 0 lieu(x) ajouté(s), 1 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Aucun total imprimé sur l'image 63_12.jpg : km de l'arrivée mesuré ≈ 172,5 en fin d'axe, non lu.",
      "route_check": {
-      "routed_km": 162.3,
+      "routed_km": 162.6,
       "profile_km": 155.5,
-      "delta_pct": 4.4,
+      "delta_pct": 4.6,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 16,
+      "legs": 17,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -80949,8 +81648,11 @@
        "label": "Col d'Eylac",
        "km": 38,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "1580 m imprimés ; imprimé « COL D'EYLAC » ; aucun km imprimé (mesuré ≈ 38,0) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "1580 m imprimés ; imprimé « COL D'EYLAC » ; pas de km lisible sur le profil transcrit ; km 38 du road book (memoireducyclisme.fr, tdf1963_14) ; « Col d'Eylac » (OpenStreetMap, col), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.11085,
+       "lon": 2.68495,
+       "how": "nominatim"
       },
       {
        "label": "Dienne",
@@ -80966,8 +81668,11 @@
        "label": "Col d'Entremont",
        "km": 52,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "1194 m imprimés ; imprimé « COL D'ENTREMONT » ; aucun km imprimé (mesuré ≈ 52,0) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "1194 m imprimés ; imprimé « COL D'ENTREMONT » ; pas de km lisible sur le profil transcrit ; km 52 du road book (memoireducyclisme.fr, tdf1963_14) ; « Col d'Entremont » (OpenStreetMap, col), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.14639,
+       "lon": 2.8154,
+       "how": "nominatim"
       },
       {
        "label": "Murat",
@@ -81135,12 +81840,12 @@
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 19,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Aurillac → Saint-Cirgues-de-Jordanne, 15,5 km à vol d'oiseau pour 14,5 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Contrôle : +4,9 %. Road book (memoireducyclisme.fr, tdf1963_14) : 0 lieu(x) ajouté(s), 2 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Départ : Aurillac → Saint-Cirgues-de-Jordanne, 15,5 km à vol d'oiseau pour 14,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "15": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_15.jpg",
@@ -81560,6 +82265,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Viclaire",
+       "km": 21.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Viclaire » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.60382,
+       "lon": 6.86006,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Séez",
        "km": 27.5,
        "kind": "ville",
@@ -81600,12 +82315,52 @@
        "confidence": "ok"
       },
       {
+       "label": "Morgex",
+       "km": 82,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Morgex » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.75802,
+       "lon": 7.03543,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Avise",
+       "km": 94.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Avise » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.70859,
+       "lon": 7.13975,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arvier",
+       "km": 97,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Arvier » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.70263,
+       "lon": 7.16685,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Villeneuve",
        "km": 100.5,
        "kind": "ville",
        "note": "670 m imprimés ; imprimé « VILLENEUVE » (Italie) ; commune de Villeneuve (Vallée d'Aoste, Nominatim), EU-DEM 662 m pour 670 (recherche bornée autour des voisins, règle 21)",
        "lat": 45.70242,
        "lon": 7.2075,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sarre",
+       "km": 104.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Sarre » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.7168,
+       "lon": 7.25915,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -81620,6 +82375,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Variney",
+       "km": 116.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Variney » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.76644,
+       "lon": 7.31211,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Gignod",
        "km": 118,
        "kind": "ville",
@@ -81627,6 +82392,26 @@
        "lat": 45.77919,
        "lon": 7.29568,
        "how": "manual",
+       "confidence": "ok"
+      },
+      {
+       "label": "Étroubles",
+       "km": 128.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Étroubles » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.82058,
+       "lon": 7.23057,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Oyen",
+       "km": 130.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Saint-Oyen » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.82464,
+       "lon": 7.21318,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -81660,12 +82445,52 @@
        "confidence": "ok"
       },
       {
+       "label": "Liddes",
+       "km": 164.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Liddes » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.9917,
+       "lon": 7.18652,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Orsières",
        "km": 172.5,
        "kind": "ville",
        "note": "877 m imprimés ; imprimé « ORSIÈRES »",
        "lat": 46.03007,
        "lon": 7.14536,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sembrancher",
+       "km": 178.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Sembrancher » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.07848,
+       "lon": 7.15172,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bovernier",
+       "km": 184,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Bovernier » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.08,
+       "lon": 7.08684,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Valettes",
+       "km": 185,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Les Valettes » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.07574,
+       "lon": 7.07513,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -81691,17 +82516,23 @@
       },
       {
        "label": "Trient",
-       "km": 205.5,
+       "km": 205,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "1270 m imprimés ; imprimé « TRIENT » ; km imprimé illisible (petits caractères entre 200 et 210, mesuré ≈ 205,4) ; non placé : km imprimé illisible (règle 4)"
+       "confidence": "ok",
+       "note": "1270 m imprimés ; imprimé « TRIENT » ; pas de km lisible sur le profil transcrit ; km 205 du road book (memoireducyclisme.fr, tdf1963_17), à la place du 205,5 mesuré ; « Trient » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.05595,
+       "lon": 6.99537,
+       "how": "nominatim"
       },
       {
        "label": "Le Châtelard",
        "km": 210.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "1125 m imprimés ; imprimé « LE CHATELARD » ; aucun km imprimé (mesuré ≈ 210,6, près de la graduation 210) ; frontière Suisse/France ; non placé : km approché (règle 4) ; colonne remesurée vers 210,2 à l'audit : à relire au zoom avant de la poser sur la graduation 210 (audit Mireille, 29/11/2026)"
+       "confidence": "ok",
+       "note": "1125 m imprimés ; imprimé « LE CHATELARD » ; pas de km lisible sur le profil transcrit ; km 210,5 du road book (memoireducyclisme.fr, tdf1963_17) ; « Le Châtelard » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.06059,
+       "lon": 6.95899,
+       "how": "nominatim"
       },
       {
        "label": "Col des Montets",
@@ -81717,8 +82548,21 @@
        "label": "Argentière",
        "km": 220.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "1252 m imprimés ; imprimé « ARGENTIÈRES » ; aucun km imprimé (mesuré ≈ 220,7, près de la graduation 220) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "1252 m imprimés ; imprimé « ARGENTIÈRES » ; pas de km lisible sur le profil transcrit ; km 220,5 du road book (memoireducyclisme.fr, tdf1963_17) ; « Argentière » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.98384,
+       "lon": 6.92986,
+       "how": "nominatim"
+      },
+      {
+       "label": "Les Tines",
+       "km": 224.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_17) ; « Les Tines » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.95326,
+       "lon": 6.90105,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Chamonix",
@@ -81732,18 +82576,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 197.6,
+      "routed_km": 201.8,
       "profile_km": 209.5,
-      "delta_pct": -5.7,
+      "delta_pct": -3.7,
       "tolerance_pct": 5,
       "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 15,
+      "legs": 31,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (−5,7 %) : Séez → col du Petit-Saint-Bernard, 21,0 km routés à vélo pour 27,0 en voiture et 28 au profil (le routeur vélo coupe par un chemin) ; en voiture, l'étape fait −1,2 % (comparaison du 29/11/2026)."
+     "note": "Contrôle : −3,7 %. Road book (memoireducyclisme.fr, tdf1963_17) : 13 lieu(x) ajouté(s), 3 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : écart d'alors (−5,7 %) : Séez → col du Petit-Saint-Bernard, 21,0 km routés à vélo pour 27,0 en voiture et 28 au profil (le routeur vélo coupe par un chemin) ; en voiture, l'étape fait −1,2 % (comparaison du 29/11/2026)."
     },
     "18": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_18.jpg",
@@ -81755,6 +82599,16 @@
        "note": "1037 m imprimés ; départ ; imprimé « CHAMONIX »",
        "lat": 45.9231,
        "lon": 6.87,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Bossons",
+       "km": 2.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Les Bossons » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.90715,
+       "lon": 6.84205,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -81779,6 +82633,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Domancy",
+       "km": 23.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Domancy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.91262,
+       "lon": 6.64901,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Sallanches",
        "km": 26.5,
        "kind": "ville",
@@ -81789,6 +82653,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Oex",
+       "km": 32,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Oex » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 45.9879,
+       "lon": 6.6338,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Magland",
+       "km": 36,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Magland » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.02035,
+       "lon": 6.62072,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Balme",
+       "km": 38.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Balme » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.04153,
+       "lon": 6.61161,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Cluses",
        "km": 42.5,
        "kind": "ville",
@@ -81796,6 +82690,16 @@
        "lat": 46.06032,
        "lon": 6.58042,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vougy",
+       "km": 50,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Vougy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.06652,
+       "lon": 6.49078,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -81816,6 +82720,16 @@
        "lat": 46.12749,
        "lon": 6.33957,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Nangy",
+       "km": 70,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Nangy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.15437,
+       "lon": 6.30565,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -81849,6 +82763,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Châtelaine",
+       "km": 98,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Châtelaine » (OpenStreetMap, suburb), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.21094,
+       "lon": 6.11447,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Ferney-Voltaire",
        "km": 106,
        "kind": "ville",
@@ -81859,12 +82783,32 @@
        "confidence": "ok"
       },
       {
+       "label": "Ornex",
+       "km": 108,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Ornex » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.27172,
+       "lon": 6.09718,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Maconnex",
        "km": 110,
        "kind": "lieu-dit",
        "note": "486 m imprimés ; imprimé « MACONNEX » ; aucun km propre : colonne sur la graduation 110 (mesuré ≈ 110,1) ; km de la graduation : nom posé sur la graduation, l'éditeur n'imprimant pas ce km en 1963 comme dans la série 1964-1985 (règle 4 précisée)",
        "lat": 46.28793,
        "lon": 6.08678,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Segny",
+       "km": 111.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_18) ; « Ségny » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.29646,
+       "lon": 6.07384,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -81892,8 +82836,11 @@
        "label": "Mijoux",
        "km": 136,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "985 m imprimés ; imprimé « MIJOUX » ; aucun km imprimé (mesuré ≈ 136,2) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "985 m imprimés ; imprimé « MIJOUX » ; pas de km lisible sur le profil transcrit ; km 136 du road book (memoireducyclisme.fr, tdf1963_18) ; « Mijoux » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.36622,
+       "lon": 5.99607,
+       "how": "nominatim"
       },
       {
        "label": "Lajoux",
@@ -81949,8 +82896,11 @@
        "label": "Moirans-en-Montagne",
        "km": 184,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "623 m imprimés ; imprimé « MOIRANS » ; aucun km imprimé (mesuré ≈ 184,2) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "623 m imprimés ; imprimé « MOIRANS » ; pas de km lisible sur le profil transcrit ; km 184 du road book (memoireducyclisme.fr, tdf1963_18) ; « Moirans-en-Montagne » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.43106,
+       "lon": 5.72557,
+       "how": "nominatim"
       },
       {
        "label": "Brillat",
@@ -81980,8 +82930,11 @@
        "label": "Conliège",
        "km": 220.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "418 m imprimés ; imprimé « CONLIÈGE » ; aucun km imprimé (mesuré ≈ 220,6, près de la graduation 220) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "418 m imprimés ; imprimé « CONLIÈGE » ; pas de km lisible sur le profil transcrit ; km 220,5 du road book (memoireducyclisme.fr, tdf1963_18) ; « Conliège » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 46.65467,
+       "lon": 5.59891,
+       "how": "nominatim"
       },
       {
        "label": "Lons-le-Saunier",
@@ -81995,18 +82948,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 226.3,
-      "profile_km": 219,
-      "delta_pct": 3.3,
+      "routed_km": 233,
+      "profile_km": 222.5,
+      "delta_pct": 4.7,
       "tolerance_pct": 5,
-      "coverage_pct": 97,
+      "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 19,
+      "legs": 32,
       "suspect_legs": 1,
       "backtracks": 1,
       "backtracks_uncertain": 0
      },
-     "note": "Aller-retour de 4,8 km à Monnetier (vers Genève), qui reste : le point est au village de Monnetier (nœud village, Nominatim), et la mairie de Monnetier-Mornex est à 1,7 km de là, hors du village. Sans lui, l'étape passe vers −1,1 % (règle 24) ; chiffre du contrôle tronçon par tronçon, le tracé affiché donne 0,0 %. Les Houches → Le Fayet : 19,8 km routés et 7,7 à vol d'oiseau pour 13,5 au profil, vraisemblablement un détour du routeur vélo hors de la N205, non comparé en voiture. Départ : Chamonix → Les Houches, 6,5 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Contrôle : +4,7 %. Road book (memoireducyclisme.fr, tdf1963_18) : 10 lieu(x) ajouté(s), 3 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Aller-retour de 4,8 km à Monnetier (vers Genève), qui reste : le point est au village de Monnetier (nœud village, Nominatim), et la mairie de Monnetier-Mornex est à 1,7 km de là, hors du village. Sans lui, l'étape passe vers −1,1 % (règle 24) ; chiffre du contrôle tronçon par tronçon, le tracé d'alors donne 0,0 %. Les Houches → Le Fayet : 19,8 km routés et 7,7 à vol d'oiseau pour 13,5 au profil, vraisemblablement un détour du routeur vélo hors de la N205, non comparé en voiture. Départ : Chamonix → Les Houches, 6,5 km à vol d'oiseau pour 6 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_19.jpg",
@@ -82512,8 +83465,11 @@
        "label": "Servins",
        "km": 60.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "144 m imprimés ; imprimé « SERVINS » ; aucun km imprimé (mesuré ≈ 60,7, près de la graduation 60) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "144 m imprimés ; imprimé « SERVINS » ; pas de km lisible sur le profil transcrit ; km 60,5 du road book (memoireducyclisme.fr, tdf1963_21) ; « Servins » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.32793,
+       "lon": 3.33822,
+       "how": "nominatim"
       },
       {
        "label": "Bray-sur-Seine",
@@ -82579,8 +83535,11 @@
        "label": "Carrefour près Nandy",
        "km": 134,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "imprimé « CAR. PRÈS NANDY » ; aucun km imprimé (mesuré ≈ 133,8) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé « CAR. PRÈS NANDY » ; pas de km lisible sur le profil transcrit ; km 134 du road book (memoireducyclisme.fr, tdf1963_21) ; « Nandy » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.58136,
+       "lon": 2.56402,
+       "how": "nominatim"
       },
       {
        "label": "Corbeil-Essonnes",
@@ -82636,15 +83595,18 @@
        "label": "Petit-Clamart",
        "km": 175.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "165 m imprimés ; imprimé « PETIT-CLAMART » ; aucun km imprimé (mesuré ≈ 175,5) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "165 m imprimés ; imprimé « PETIT-CLAMART » ; pas de km lisible sur le profil transcrit ; km 175,5 du road book (memoireducyclisme.fr, tdf1963_21) ; « Petit Clamart - RD906 » (OpenStreetMap, bus_stop), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.77756,
+       "lon": 2.23247,
+       "how": "nominatim"
       },
       {
        "label": "Sèvres",
        "km": 181.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "38 m imprimés ; imprimé « SEVRES » ; aucun km imprimé (mesuré ≈ 181,3) ; non placé : km approché (règle 4)"
+       "note": "38 m imprimés ; imprimé « SEVRES » ; pas de km lisible sur le profil transcrit ; km 181,5 du road book (memoireducyclisme.fr, tdf1963_21) ; non placé : le lieu trouvé ajoute 2,6 km entre Petit-Clamart et Paris (Parc des Princes) (30/12/2026)"
       },
       {
        "label": "Paris (Parc des Princes)",
@@ -82658,18 +83620,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 175.2,
+      "routed_km": 176.4,
       "profile_km": 172.5,
-      "delta_pct": 1.6,
+      "delta_pct": 2.3,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Troyes → Fontvannes, 15,0 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Contrôle : +2,3 %. Road book (memoireducyclisme.fr, tdf1963_21) : 0 lieu(x) ajouté(s), 3 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Départ : Troyes → Fontvannes, 15,0 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "2a": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_2a.jpg",
@@ -82682,6 +83644,16 @@
        "lat": 49.25779,
        "lon": 4.03193,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Linguet",
+       "km": 2,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Le Linguet » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.27383,
+       "lon": 4.08192,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -82715,6 +83687,26 @@
        "confidence": "ok"
       },
       {
+       "label": "La Cervelle",
+       "km": 28.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « La Cervelle » (OpenStreetMap, locality), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.46372,
+       "lon": 4.31875,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sault-les-Réthel",
+       "km": 34.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Sault-lès-Rethel » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.49497,
+       "lon": 4.36469,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Rethel",
        "km": 35.5,
        "kind": "ville",
@@ -82742,6 +83734,16 @@
        "lat": 49.59989,
        "lon": 4.4236,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Wagnon",
+       "km": 51,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Wagnon » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.62999,
+       "lon": 4.43032,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -82775,6 +83777,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Sormonne",
+       "km": 78.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Sormonne » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.8104,
+       "lon": 4.56652,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Lonny",
        "km": 80.5,
        "kind": "ville",
@@ -82782,6 +83794,26 @@
        "lat": 49.81556,
        "lon": 4.58761,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Renwez",
+       "km": 83.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Renwez » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.83874,
+       "lon": 4.60168,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Mazures",
+       "km": 90.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Les Mazures » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 49.8881,
+       "lon": 4.62584,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -82815,6 +83847,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Montigny-sur-Meuse",
+       "km": 115.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Montigny-sur-Meuse » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.0486,
+       "lon": 4.72134,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Vireux-Molhain",
        "km": 120,
        "kind": "ville",
@@ -82838,8 +83880,21 @@
        "label": "Heer-Agimont",
        "km": 134,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "120 m imprimés ; aucun km imprimé (mesuré ≈ 134,0) ; imprimé « HEER-AGIMONT » ; frontière France-Belgique juste avant (trait vers 133,7) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "120 m imprimés ; imprimé « HEER-AGIMONT » ; pas de km lisible sur le profil transcrit ; km 134 du road book (memoireducyclisme.fr, tdf1963_2) ; « Heer-Agimont » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.1705,
+       "lon": 4.82266,
+       "how": "nominatim"
+      },
+      {
+       "label": "Hastière-Lavaux",
+       "km": 139,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Hastière-Lavaux » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.21734,
+       "lon": 4.82588,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Onhaye",
@@ -82878,6 +83933,16 @@
        "confidence": "non-place"
       },
       {
+       "label": "Assesse",
+       "km": 168.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_2) ; « Assesse » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 50.36257,
+       "lon": 5.02006,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Jambes",
        "km": 184.5,
        "kind": "ville",
@@ -82889,18 +83954,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 192.9,
-      "profile_km": 179,
-      "delta_pct": 7.8,
+      "routed_km": 202.8,
+      "profile_km": 182.5,
+      "delta_pct": 11.1,
       "tolerance_pct": 5,
-      "coverage_pct": 96,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 18,
+      "legs": 29,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+7,8 %) : entre Spontin et Jambes, 26,7 km routés à vélo pour 21,3 en voiture et 25 au profil — détour cyclable autour de l'actuelle N4 à chaussées séparées ; en voiture, l'étape fait +2,4 % (comparaison du 29/11/2026). Autres tronçons : Witry-lès-Reims → Isles-sur-Suippe, 12,4 km routés pour 8,5 (9,4 à vol d'oiseau) ; Isles-sur-Suippe → Tagnon, 16,0 routés pour 11,5. Départ : Reims → Witry-lès-Reims, 7,1 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Hors tolérance (+11,1 %) au contrôle ; pire tronçon Assesse → Jambes : 21.8 km routés pour 16 km ; cause non établie. Road book (memoireducyclisme.fr, tdf1963_2) : 10 lieu(x) ajouté(s), 1 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : écart d'alors (+7,8 %) : entre Spontin et Jambes, 26,7 km routés à vélo pour 21,3 en voiture et 25 au profil — détour cyclable autour de l'actuelle N4 à chaussées séparées ; en voiture, l'étape fait +2,4 % (comparaison du 29/11/2026). Autres tronçons : Witry-lès-Reims → Isles-sur-Suippe, 12,4 km routés pour 8,5 (9,4 à vol d'oiseau) ; Isles-sur-Suippe → Tagnon, 16,0 routés pour 11,5. Départ : Reims → Witry-lès-Reims, 7,1 km à vol d'oiseau pour 5,5 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "2b": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_2b.jpg",
@@ -82956,6 +84021,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Vern-sur-Seiche",
+       "km": 7.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « Vern-sur-Seiche » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 48.04521,
+       "lon": -1.6046,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Corps-Nuds",
        "km": 15,
        "kind": "ville",
@@ -82963,6 +84038,26 @@
        "lat": 47.97802,
        "lon": -1.58737,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Janzé",
+       "km": 22,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « Janzé » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.95773,
+       "lon": -1.49724,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Theil-de-Bretagne",
+       "km": 29,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « Le Theil-de-Bretagne » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.92042,
+       "lon": -1.42938,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -83016,12 +84111,52 @@
        "confidence": "ok"
       },
       {
+       "label": "Bel-Air",
+       "km": 73,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « Bel-Air de Combrée » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.71097,
+       "lon": -0.99071,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Noyant-la-Gravoyère",
+       "km": 75.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « Noyant-la-Gravoyère » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.7052,
+       "lon": -0.95938,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Maison-Neuve",
+       "km": 80.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « La Maison Neuve » (OpenStreetMap, isolated_dwelling), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.69418,
+       "lon": -0.90014,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Segré",
        "km": 82.5,
        "kind": "ville",
        "note": "31 m imprimés ; imprimé « SEGRÉ »",
        "lat": 47.68467,
        "lon": -0.87062,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Chapelle-sur-Oudon",
+       "km": 85.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « La Chapelle-sur-Oudon » (OpenStreetMap, village), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.67914,
+       "lon": -0.82655,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -83043,6 +84178,16 @@
        "lat": 47.62704,
        "lon": -0.7131,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Grieul",
+       "km": 100.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1963_6) ; « Grieul » (OpenStreetMap, hamlet), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.59675,
+       "lon": -0.69621,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -83077,18 +84222,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 112.8,
-      "profile_km": 103.5,
-      "delta_pct": 9,
+      "routed_km": 122,
+      "profile_km": 111,
+      "delta_pct": 9.9,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 19,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance (+9,0 %) : la voiture est plus longue encore (+13 %) et l'écart se répartit sur tous les tronçons ; cause non établie (comparaison vélo / voiture du 29/11/2026). Départ : Rennes → Corps-Nuds, 16,3 km à vol d'oiseau pour 15 au profil, départ réel hors du centre, non situé (règle 25)."
+     "note": "Hors tolérance (+9,9 %) au contrôle ; pire tronçon Martigné-Ferchaud → La Touche : 11.1 km routés pour 8.5 km ; cause non établie. Road book (memoireducyclisme.fr, tdf1963_6) : 8 lieu(x) ajouté(s), 0 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : écart d'alors (+9,0 %) : la voiture est plus longue encore (+13 %) et l'écart se répartit sur tous les tronçons ; cause non établie (comparaison vélo / voiture du 29/11/2026). Départ : Rennes → Corps-Nuds, 16,3 km à vol d'oiseau pour 15 au profil, départ réel hors du centre, non situé (règle 25)."
     },
     "6b": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1957_1966/1963/63_6b.jpg",
@@ -83128,8 +84273,11 @@
        "label": "Cantenay-Épinard",
        "km": 16.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "30 m imprimés ; aucun km imprimé (mesuré ≈ 16,5) ; imprimé « CANTENAY-ÉPINARD » ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "30 m imprimés ; imprimé « CANTENAY-ÉPINARD » ; pas de km lisible sur le profil transcrit ; km 16,5 du road book (memoireducyclisme.fr, tdf1963_6) ; « Cantenay-Épinard » (OpenStreetMap, administrative), cherché entre les points voisins (30/12/2026)",
+       "lat": 47.53333,
+       "lon": -0.56667,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour D 103-D 107",
@@ -83149,7 +84297,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel d'Angers (24,5 km imprimés), axe gradué au km sans aucun km sous les noms : noms non placés (exception de la règle 4)."
+     "note": "Road book (memoireducyclisme.fr, tdf1963_6) : 0 lieu(x) ajouté(s), 1 point(s) placé(s) (30/12/2026). Note antérieure, avant ces points : Contre-la-montre individuel d'Angers (24,5 km imprimés), axe gradué au km sans aucun km sous les noms : noms non placés (exception de la règle 4)."
     }
    }
   },
