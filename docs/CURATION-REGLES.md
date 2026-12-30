@@ -404,6 +404,13 @@ dans la même PR que son correctif.
     des sponsors. Un « 1er passage » imprimé avant l'arrivée annonce un
     circuit final, comme une entrée de ville (règle 19 ; Berlin et
     Stuttgart, 1987/1 et 1987/3).
+    **Comparer chaque étape à son road book avant de la dire finie**
+    (1979-1980, 30/12/2026) : km par km et nom par nom. Cette comparaison a
+    trouvé « Perrières » pour Serrières (1980/19), le km d'Arboras donné à
+    Montpeyroux, omis (1980/14), et des dizaines de noms absents dont
+    l'ajout ramène des étapes dans la tolérance (1979/7, 1980/21). Un nom
+    ajouté ne prend que le km que le road book imprime pour lui : un lieu
+    cité sans km (note de parcours modifié) ne se place pas.
 19. **Une entrée de ville imprimée annonce un circuit final.** « Bordeaux
     - entrée » au km 184,5 (1993/18) : l'arrivée est 16 km plus loin sur
     un circuit — `circuit_km` au km de l'entrée, sinon le circuit fausse

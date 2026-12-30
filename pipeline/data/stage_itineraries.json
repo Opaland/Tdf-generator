@@ -182392,6 +182392,16 @@
        "confidence": "non-place"
       },
       {
+       "label": "Nivezé",
+       "km": 11,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_4), absent de la transcription du profil ; km du road book ; placé à « Nivezé » (Nominatim borné autour des voisins)",
+       "lat": 50.49755,
+       "lon": 5.90018,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Carrefour Spa - Liège",
        "km": 12,
        "kind": "lieu-dit",
@@ -182457,16 +182467,16 @@
        "confidence": "non-place"
       }
      ],
-     "note": "Contre-la-montre individuel sur le circuit de Spa-Francorchamps (33,400 km imprimés) : départ et arrivée à Francorchamps, passage au km 25,5 ; « entrée du circuit » au km 26,6. Départ : Francorchamps → Sart-lez-Spa 7,3 km à vol d'oiseau pour 4,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−20,0 % à vélo, 16,6 km routés pour 20,8 ; voiture 16,1 km, contrôle du 28/12/2026) : la cause est la traversée de Spa non située — Sart-lez-Spa → Spa 6,7 km pour 11,7, les deux autres tronçons faisant ensemble 9,9 km pour 9,1. 59 % de l'étape seulement est mesurable (arrivée sur le circuit non située).",
+     "note": "Contre-la-montre individuel sur le circuit de Spa-Francorchamps (33,400 km imprimés) : départ et arrivée à Francorchamps, passage au km 25,5 ; « entrée du circuit » au km 26,6. Départ : Francorchamps → Sart-lez-Spa 7,3 km à vol d'oiseau pour 4,7 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−13,1 % à vélo au contrôle, 18,1 km pour 20,8 ; −12,9 % sur la page, 30/12/2026 ; −20,0 % avant l’ajout de Nivezé, au road book, memoireducyclisme.fr, tdf1980_4) : la traversée de Spa n’est pas entièrement située ; 59 % de l’étape seulement est mesurable (arrivée sur le circuit non située).",
      "route_check": {
-      "routed_km": 16.6,
+      "routed_km": 18.1,
       "profile_km": 20.8,
-      "delta_pct": -20,
+      "delta_pct": -13.1,
       "tolerance_pct": 5,
       "coverage_pct": 59,
       "car_legs": 0,
-      "legs": 3,
-      "suspect_legs": 1,
+      "legs": 4,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -182488,8 +182498,11 @@
        "label": "Noville (carrefour N.37/N.417)",
        "km": 7.5,
        "kind": "lieu-dit",
-       "note": "180 m imprimés ; imprimé NOVILLE - CARR N.37/N.417 ; altitude peu lisible (180 ou 160) ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "180 m imprimés ; imprimé NOVILLE - CARR N.37/N.417 ; altitude peu lisible (180 ou 160) ; km 7,5 du road book (memoireducyclisme.fr, tdf1980_5, règle 4) ; placé au village de Noville (« près X », règle 5 : le carrefour n’est pas situé)",
+       "confidence": "ok",
+       "lat": 50.65993,
+       "lon": 5.38341,
+       "how": "nominatim"
       },
       {
        "label": "Braives (carrefour N.40/N.23)",
@@ -182653,8 +182666,11 @@
        "label": "Pommerœul",
        "km": 150,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "imprimé POMMEROEUL ; aucun km imprimé (graduation 150) ; aucune altitude imprimée ; colonne remesurée ≈ 150,9 au zoom, à 0,9 km de la graduation 150 (03/12/2026) : non placé, nom sans km (règle 4)"
+       "confidence": "ok",
+       "note": "imprimé POMMEROEUL ; aucun km lu sur le profil ; km 150 du road book (memoireducyclisme.fr, tdf1980_5, règle 4) ; placé à « Ville-Pommerœul » (Nominatim borné autour des voisins)",
+       "lat": 50.47197,
+       "lon": 3.72958,
+       "how": "nominatim"
       },
       {
        "label": "Péruwelz",
@@ -182796,16 +182812,16 @@
      ],
      "note": "Profil (80_5a.jpg) et schéma des secteurs pavés (80_5b.jpg, dessiné depuis Lille mais gradué depuis Liège : Lille y vaut 236,500 km) : les lieux du seul schéma sont repris au km imprimé sur le schéma ; deux secteurs sans nom (183–186 et 190–192) ne sont pas des points. Lille - Jardin botanique au km 231, arrivée au km 236,5 (règle 19 : pas de circuit). Départ : Liège → Hannut 35,1 km à vol d'oiseau pour 31 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance à vélo (−2,5 %) depuis que Jauche, Wavre et Péronnes sont placés à leur graduation (contrôle du 03/12/2026, règle 4 précisée rejouée) ; auparavant −8,2 % à vélo, +2,2 % en voiture. Tronçons suspects (règle 11) : Genappe → Nivelles 9,1 km à vol d'oiseau pour 7,5, Braine-le-Comte → Soignies 5,9 pour 4,5 et Lens → Baudour 12,5 pour 10 (villes placées, km du profil vraisemblablement arrondis ou décalés, hypothèse) ; Blehariès → Lesdain 3,5 km routés pour 7, deux secteurs pavés sans nom entre eux, détour non situé. Longueur : 236,5 km au profil et au schéma des pavés, 249 dans stage_towns. 2 point(s) placé(s) le 28/12/2026 (issue #561) ; au contrôle à vélo refait ensuite : −1,5 % (202,4 km routés pour 205,5). Jardin botanique placé au Jardin des plantes de Lille (hypothèse) le 29/12/2026 : +0,4 % à vélo (206,3 km routés pour 205,5).",
      "route_check": {
-      "routed_km": 206.3,
-      "profile_km": 205.5,
-      "delta_pct": 0.4,
+      "routed_km": 232.2,
+      "profile_km": 229,
+      "delta_pct": 1.4,
       "tolerance_pct": 5,
-      "coverage_pct": 83,
+      "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 27,
       "suspect_legs": 4,
       "backtracks": 0,
-      "backtracks_uncertain": 0
+      "backtracks_uncertain": 1
      }
     },
     "6": {
@@ -182819,6 +182835,16 @@
        "lat": 50.63657,
        "lon": 3.06353,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Wattignies",
+       "km": 3.3,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Wattignies » (Nominatim borné autour des voisins)",
+       "lat": 50.58788,
+       "lon": 3.05117,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -182842,6 +182868,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Thumeries",
+       "km": 22.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Thumeries » (Nominatim borné autour des voisins)",
+       "lat": 50.4725,
+       "lon": 3.06638,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Moncheaux",
+       "km": 26.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Moncheaux » (Nominatim borné autour des voisins)",
+       "lat": 50.45466,
+       "lon": 3.08257,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Raimbeaucourt",
+       "km": 28.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Raimbeaucourt » (Nominatim borné autour des voisins)",
+       "lat": 50.44044,
+       "lon": 3.10088,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Flines-lez-Raches",
        "km": 35,
        "kind": "ville",
@@ -182860,6 +182916,36 @@
        "lat": 50.4075,
        "lon": 3.28258,
        "how": "commune-ign"
+      },
+      {
+       "label": "Wandignies-Hamage",
+       "km": 49.3,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Wandignies-Hamage » (Nominatim borné autour des voisins)",
+       "lat": 50.39811,
+       "lon": 3.32564,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Erre",
+       "km": 53,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Erre » (Nominatim borné autour des voisins)",
+       "lat": 50.36155,
+       "lon": 3.31472,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Hornaing",
+       "km": 55.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Hornaing » (Nominatim borné autour des voisins)",
+       "lat": 50.3694,
+       "lon": 3.33736,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Hélesmes",
@@ -182882,6 +182968,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Haulchin",
+       "km": 67.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Haulchin » (Nominatim borné autour des voisins)",
+       "lat": 50.31711,
+       "lon": 3.433,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Thiant",
+       "km": 70,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Thiant » (Nominatim borné autour des voisins)",
+       "lat": 50.30459,
+       "lon": 3.44945,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Monchaux-sur-Écaillon",
+       "km": 75.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Monchaux-sur-Écaillon » (Nominatim borné autour des voisins)",
+       "lat": 50.28612,
+       "lon": 3.4554,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Verchain-Maugré",
        "km": 79,
        "kind": "ville",
@@ -182889,6 +183005,26 @@
        "lat": 50.26669,
        "lon": 3.47475,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saulzoir",
+       "km": 83,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Saulzoir » (Nominatim borné autour des voisins)",
+       "lat": 50.2391,
+       "lon": 3.44057,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Python",
+       "km": 90,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Saint-Python » (Nominatim borné autour des voisins)",
+       "lat": 50.19187,
+       "lon": 3.48191,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -182902,6 +183038,36 @@
        "how": "bdtopo-carrefour"
       },
       {
+       "label": "Quiévy",
+       "km": 95,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Quiévy » (Nominatim borné autour des voisins)",
+       "lat": 50.16594,
+       "lon": 3.4269,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Viesly",
+       "km": 98,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Viesly » (Nominatim borné autour des voisins)",
+       "lat": 50.15299,
+       "lon": 3.46705,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Inchy",
+       "km": 101.3,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Inchy » (Nominatim borné autour des voisins)",
+       "lat": 50.12205,
+       "lon": 3.46301,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Troisvilles",
        "km": 103,
        "kind": "ville",
@@ -182909,6 +183075,26 @@
        "lat": 50.10461,
        "lon": 3.47065,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Maurois",
+       "km": 107.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Maurois » (Nominatim borné autour des voisins)",
+       "lat": 50.07382,
+       "lon": 3.4659,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Busigny",
+       "km": 113,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Busigny » (Nominatim borné autour des voisins)",
+       "lat": 50.03508,
+       "lon": 3.46924,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -182922,6 +183108,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Fresnoy-le-Grand",
+       "km": 124,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Fresnoy-le-Grand » (Nominatim borné autour des voisins)",
+       "lat": 49.9469,
+       "lon": 3.41479,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lesdins",
+       "km": 133,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Lesdins » (Nominatim borné autour des voisins)",
+       "lat": 49.8975,
+       "lon": 3.32806,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Saint-Quentin",
        "km": 140.5,
        "kind": "ville",
@@ -182929,6 +183135,16 @@
        "lat": 49.84653,
        "lon": 3.28768,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Dallon",
+       "km": 144,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Dallon » (Nominatim borné autour des voisins)",
+       "lat": 49.8212,
+       "lon": 3.24345,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -182952,6 +183168,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Dury",
+       "km": 154.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Dury » (Nominatim borné autour des voisins)",
+       "lat": 49.7498,
+       "lon": 3.13089,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pithon",
+       "km": 158.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Pithon » (Nominatim borné autour des voisins)",
+       "lat": 49.7531,
+       "lon": 3.09782,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Ham",
        "km": 160.5,
        "kind": "ville",
@@ -182959,6 +183195,36 @@
        "lat": 49.74632,
        "lon": 3.0733,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Eppeville",
+       "km": 163,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Eppeville » (Nominatim borné autour des voisins)",
+       "lat": 49.74136,
+       "lon": 3.05124,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Esmery-Hallon",
+       "km": 166.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Esmery-Hallon » (Nominatim borné autour des voisins)",
+       "lat": 49.71724,
+       "lon": 3.01239,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Libermont",
+       "km": 171.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Libermont » (Nominatim borné autour des voisins)",
+       "lat": 49.69419,
+       "lon": 2.97323,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -182972,6 +183238,46 @@
        "confidence": "ok"
       },
       {
+       "label": "Frétoy-le-Château",
+       "km": 177.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Frétoy-le-Château » (Nominatim borné autour des voisins)",
+       "lat": 49.6606,
+       "lon": 2.97995,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Catigny",
+       "km": 181.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Catigny » (Nominatim borné autour des voisins)",
+       "lat": 49.63881,
+       "lon": 2.93792,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lagny",
+       "km": 185,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Lagny » (Nominatim borné autour des voisins)",
+       "lat": 49.61387,
+       "lon": 2.9175,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Plessis-Cacheleux",
+       "km": 188,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Plessis Cacheleux » (Nominatim borné autour des voisins)",
+       "lat": 49.5976,
+       "lon": 2.88314,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Dives",
        "km": 189.5,
        "kind": "ville",
@@ -182979,6 +183285,16 @@
        "lat": 49.58852,
        "lon": 2.88671,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Thiescourt",
+       "km": 192,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Thiescourt » (Nominatim borné autour des voisins)",
+       "lat": 49.56535,
+       "lon": 2.88343,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -182995,6 +183311,26 @@
        "note": "42 m imprimés ; imprimé RIBECOURT",
        "lat": 49.50702,
        "lon": 2.89753,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bailly",
+       "km": 205.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Bailly » (Nominatim borné autour des voisins)",
+       "lat": 49.4962,
+       "lon": 2.97061,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Léger-aux-Bois",
+       "km": 207.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_6), absent de la transcription du profil ; km du road book ; placé à « Saint-Léger-aux-Bois » (Nominatim borné autour des voisins)",
+       "lat": 49.48059,
+       "lon": 2.95471,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -183019,16 +183355,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "« Entrée de Marchiennes » imprimée au km 46 (point de passage). Départ : Lille → Avelin 11 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−5,7 % ; −5,1 % en voiture, 198,4 km pour 209) : Avelin → La Neuville 6,8 km routés pour 10, Denain → Verchain-Maugré 11,1 pour 16 et Ribécourt → Choisy-au-Bac 9,0 pour 13, détours non situés (côte de Thiescourt non placée) ; Dives → Ribécourt 16,1 routés pour 11,5 (9,1 à vol d'oiseau). Longueur : 219,5 km au profil, 216 dans stage_towns. Fontaine-lès-Clercs → Tugny-et-Pont 6,9 km à vol d'oiseau pour 5,5 : centres de commune (IGN), passage vraisemblablement par le hameau de Pont (hypothèse).",
+     "note": "« Entrée de Marchiennes » imprimée au km 46 (point de passage). Départ : Lille → Avelin 11 km à vol d'oiseau pour 10,5 au profil, départ réel hors du centre, non situé (règle 25). Le road book (memoireducyclisme.fr, tdf1980_6) signale un itinéraire modifié à cause du temps : de Wattignies, la course rejoint La Neuville par Seclin et Attiches (environ 7 km de moins). Lieux du road book absents de la transcription ajoutés le 30/12/2026. Hors tolérance (+5,6 % à vélo au contrôle, 228,4 km pour 216,2) ; écart affiché sur la page : +4,5 %, dans la tolérance (auparavant −5,7 %) : excès réparti entre des villages placés à leur centre (Ribécourt → Bailly 7,2 km pour 4,5, Wandignies → Erre 5,9 pour 3,7, Raimbeaucourt → Flines 8,3 pour 6,5). Côte de Thiescourt non située. Longueur : 219,5 km au profil, 216 dans stage_towns.",
      "route_check": {
-      "routed_km": 197.1,
-      "profile_km": 209,
-      "delta_pct": -5.7,
+      "routed_km": 228.4,
+      "profile_km": 216.2,
+      "delta_pct": 5.6,
       "tolerance_pct": 5,
-      "coverage_pct": 97,
+      "coverage_pct": 100,
       "car_legs": 0,
-      "legs": 18,
-      "suspect_legs": 5,
+      "legs": 50,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -184390,6 +184726,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Sallèles-d'Aude",
+       "km": 19,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Sallèles-d'Aude » (Nominatim borné autour des voisins)",
+       "lat": 43.25671,
+       "lon": 2.94858,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Cuxac-d'Aude",
        "km": 24,
        "kind": "ville",
@@ -184407,6 +184753,16 @@
        "lat": 43.2951,
        "lon": 3.0296,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Capestang",
+       "km": 33.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Capestang » (Nominatim borné autour des voisins)",
+       "lat": 43.32658,
+       "lon": 3.04572,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -184450,6 +184806,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Lenthéric",
+       "km": 75,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Lenthéric » (Nominatim borné autour des voisins)",
+       "lat": 43.51885,
+       "lon": 3.14281,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Laurens",
        "km": 80.5,
        "kind": "ville",
@@ -184457,6 +184823,16 @@
        "lat": 43.5225,
        "lon": 3.19507,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bel-Air",
+       "km": 85,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Bel-Air » (Nominatim borné autour des voisins)",
+       "lat": 43.56327,
+       "lon": 3.18255,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -184490,6 +184866,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Le Bousquet-d'Orb",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Le Bousquet d'Orb » (Nominatim borné autour des voisins)",
+       "lat": 43.69321,
+       "lon": 3.16483,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Lunas",
        "km": 108.5,
        "kind": "ville",
@@ -184513,8 +184899,11 @@
        "label": "Lodève",
        "km": 123,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "167 m imprimés ; imprimé « LODEVE » ; aucun km imprimé (graduation 120) ; colonne remesurée ≈ 123,6 au zoom, à 3,6 km de la graduation 120 (03/12/2026) : non placé, nom sans km (règle 4)"
+       "confidence": "ok",
+       "note": "167 m imprimés ; imprimé « LODEVE » ; aucun km lu sur le profil ; km 123 du road book (memoireducyclisme.fr, tdf1980_14, règle 4) ; placé à « Lodève » (Nominatim borné autour des voisins)",
+       "lat": 43.73106,
+       "lon": 3.31892,
+       "how": "nominatim"
       },
       {
        "label": "Côte de Soumont",
@@ -184537,17 +184926,40 @@
        "confidence": "ok"
       },
       {
+       "label": "Les Salces",
+       "km": 139,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Les Salces » (Nominatim borné autour des voisins)",
+       "lat": 43.75495,
+       "lon": 3.43557,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Côte des Salces",
        "km": 145,
        "kind": "côte",
-       "note": "511 m imprimés ; 3e cat. ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
-       "confidence": "non-place"
+       "note": "511 m imprimés ; 3e cat. ; « D153E Côte des Salces » au road book (memoireducyclisme.fr, tdf1980_14) ; placé au point culminant de la D 153E1 (BD TOPO, 512 m), à son débouché sur la D 9 (numéro actuel déduit)",
+       "confidence": "ok",
+       "lat": 43.73517,
+       "lon": 3.45798,
+       "how": "bdtopo"
+      },
+      {
+       "label": "Arboras",
+       "km": 148,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Arboras » (Nominatim borné autour des voisins)",
+       "lat": 43.71084,
+       "lon": 3.48554,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Montpeyroux",
-       "km": 148,
+       "km": 151.5,
        "kind": "ville",
-       "note": "289 m imprimés ; altitude peu lisible (289 ou 280) ; MNT 143 m pour 289 imprimés (« paraît élevé » à la lecture) : village bien placé entre Saint-Privat et Saint-Jean-de-Fos, chiffre imprimé vraisemblablement fautif (règle 14)",
+       "note": "289 m imprimés ; altitude peu lisible (289 ou 280) ; MNT 143 m pour 289 imprimés (« paraît élevé » à la lecture) : village bien placé entre Saint-Privat et Saint-Jean-de-Fos, chiffre imprimé vraisemblablement fautif (règle 14) ; km 151,5 du road book (memoireducyclisme.fr, tdf1980_14) : le 148 transcrit est celui d’Arboras, omis (règle 3)",
        "lat": 43.6943,
        "lon": 3.50823,
        "how": "commune-ign",
@@ -184561,6 +184973,16 @@
        "lat": 43.70079,
        "lon": 3.55137,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aniane",
+       "km": 160,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Aniane » (Nominatim borné autour des voisins)",
+       "lat": 43.68856,
+       "lon": 3.59167,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -184584,6 +185006,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Grabels",
+       "km": 182.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_14), absent de la transcription du profil ; km du road book ; placé à « Grabels » (Nominatim borné autour des voisins)",
+       "lat": 43.64739,
+       "lon": 3.79647,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "La Paillade, carrefour Z.U.P.",
        "km": 185.5,
        "kind": "lieu-dit",
@@ -184604,16 +185036,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Arrivée à Montpellier au km 189,5 (189,5 ou 189,6) ; « La Paillade, carrefour Z.U.P. » au km 185,5 (point de passage). Hors tolérance (+9,6 % (contrôle du 03/12/2026, règle 4 précisée rejouée), +9,1 % avant : Montels, le col du Buis et La Tour-sur-Orb, désormais placés, allongent le tracé de 0,9 km ; +11,8 % en voiture, 205,2 km pour 183,5) : Saint-Privat → Montpeyroux 20,7 km routés pour 10 (9,4 à vol d'oiseau), côte des Salces non placée (le hameau des Salces est à 0,8 km de Saint-Privat pour 7 au profil), route réelle vraisemblablement plus directe que celle du routeur (hypothèse) ; La Boissière → Montarnaud 10,1 routés pour 6,5 (4,7 à vol d'oiseau, centres de commune). Montpeyroux → Saint-Jean-de-Fos 3,9 km routés pour 7,5 : km relus sur l'image, détour non situé. La Paillade → Montpellier 5,0 km à vol d'oiseau pour 4 : arrivée au centre (ancre stage_towns), lieu exact de l'arrivée non situé. Écart affiché sur la page : +3,7 % (190,2 km de tracé pour 183,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +9,6 %.",
+     "note": "Arrivée à Montpellier au km 189,5 (189,5 ou 189,6) ; « La Paillade, carrefour Z.U.P. » au km 185,5 (point de passage). Hors tolérance (+8,6 % à vélo au contrôle, 199,2 km pour 183,5 ; +6,2 % sur la page, 30/12/2026 ; +9,6 % avant), la côte des Salces placée sur la D 153E1 et les lieux du road book ajoutés (memoireducyclisme.fr, tdf1980_14) : La Boissière → Montarnaud 10,1 km routés pour 6,5, Grabels → La Paillade 6,4 pour 3 et La Paillade → Montpellier 5,9 pour 4 (arrivée au centre, ancre stage_towns, lieu exact non situé).",
      "route_check": {
-      "routed_km": 201.2,
+      "routed_km": 199.2,
       "profile_km": 183.5,
-      "delta_pct": 9.6,
+      "delta_pct": 8.6,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 22,
-      "suspect_legs": 4,
+      "legs": 33,
+      "suspect_legs": 3,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -184892,10 +185324,13 @@
       },
       {
        "label": "Riez",
-       "km": 70.5,
+       "km": 71,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "528 m imprimés ; aucun km imprimé (graduation 70) ; colonne remesurée ≈ 71,4 au zoom, à 1,4 km de la graduation 70 (03/12/2026) : non placé, nom sans km (règle 4)"
+       "confidence": "ok",
+       "note": "528 m imprimés ; aucun km lu sur le profil ; km 71 du road book (70,5 à l’échelle du profil) (memoireducyclisme.fr, tdf1980_16, règle 4) ; placé à « Riez » (Nominatim borné autour des voisins)",
+       "lat": 43.81769,
+       "lon": 6.093,
+       "how": "nominatim"
       },
       {
        "label": "Puimoisson",
@@ -185120,13 +185555,13 @@
      ],
      "note": "Arrivée en montée à Pra-Loup (207,5 km imprimés). Départ : Trets → Pourrières 7,4 km à vol d'oiseau pour 7 au profil, départ réel hors du centre, non situé (règle 25). 3 point(s) placé(s) le 28/12/2026 (issue #561) ; au contrôle à vélo refait ensuite : +0,2 % (200,9 km routés pour 200,5).",
      "route_check": {
-      "routed_km": 200.9,
+      "routed_km": 201.3,
       "profile_km": 200.5,
-      "delta_pct": 0.2,
+      "delta_pct": 0.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 31,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -185860,11 +186295,21 @@
        "confidence": "ok"
       },
       {
-       "label": "Côte de Perrières",
+       "label": "Côte de Serrières",
        "km": 85.5,
        "kind": "côte",
-       "note": "339 m imprimés ; 3e cat. ; km imprimé dans la rangée des graduations ; imprimé COTE DE PERRIERES ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
+       "note": "339 m imprimés ; 3e cat. ; km imprimé dans la rangée des graduations ; transcrit « COTE DE PERRIERES » sur le profil ; le road book (memoireducyclisme.fr, tdf1980_19) donne « Côte de Serrières » au même km 85,5, entre Serrières (82,5) et Félines (87,5) : lecture corrigée ; non placé : sommet de la côte sans nom, non situé (règle 14)",
        "confidence": "non-place"
+      },
+      {
+       "label": "Félines",
+       "km": 87.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_19), absent de la transcription du profil ; km du road book ; placé à « Félines » (Nominatim borné autour des voisins)",
+       "lat": 45.31702,
+       "lon": 4.72812,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Col du Fayet",
@@ -185949,13 +186394,13 @@
      ],
      "note": "Arrivée à Saint-Étienne au km 136,5 ; « rue du Docteur-Destre » sans km imprimé, posée sur la graduation 130. Départ : Voreppe → La Buisse 4,7 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). La rue du Docteur-Destre est placée à sa graduation (km 130) (contrôle du 03/12/2026, règle 4 précisée rejouée) ; l'étape passe de −3,2 % à +2,7 %. Longueur : 136,5 km au profil, 140 dans stage_towns. 1 point(s) placé(s) le 28/12/2026 (issue #561) ; au contrôle à vélo refait ensuite : +2,7 % (135,5 km routés pour 132).",
      "route_check": {
-      "routed_km": 135.5,
+      "routed_km": 135.6,
       "profile_km": 132,
-      "delta_pct": 2.7,
+      "delta_pct": 2.8,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 21,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -186042,6 +186487,16 @@
        "how": "ign"
       },
       {
+       "label": "La Fouillouse",
+       "km": 25,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_20), absent de la transcription du profil ; km du road book ; placé à « La Fouillouse » (Nominatim borné autour des voisins)",
+       "lat": 45.50099,
+       "lon": 4.31572,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Molineaux",
        "km": 26.5,
        "kind": "lieu-dit",
@@ -186096,15 +186551,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en boucle à Saint-Étienne (34 km 500 imprimés), départ rue de la Tour. Hors tolérance (+8,6 % à vélo, 33,1 km pour 30,5 ; +18 % en voiture, 36,0 km, contrôle du 28/12/2026) : boucle dans les rues de Saint-Étienne, Saint-Étienne-Nouvelle non placé (90 % de l'étape mesurable). Excès réparti : La Talaudière → Sorbiers 2,4 pour 1, Sorbiers → Marthourey 5,7 pour 4,5, Marthourey → Saint-Héand 7,2 pour 6,5 ; cause non établie au-delà de la position des points dans les communes.",
+     "note": "Contre-la-montre individuel en boucle à Saint-Étienne (34 km 500 imprimés), départ rue de la Tour. Hors tolérance (+13,7 % à vélo au contrôle, 34,7 km pour 30,5 ; +13,6 % sur la page, 30/12/2026) : La Fouillouse, au road book (memoireducyclisme.fr, tdf1980_20) et absente de la transcription, est ajoutée et allonge le tracé (+8,6 % sans elle) ; boucle dans les rues de Saint-Étienne, Saint-Étienne-Nouvelle non situé. Excès réparti, dont La Talaudière → Sorbiers 2,4 km pour 1 ; cause non établie.",
      "route_check": {
-      "routed_km": 33.1,
+      "routed_km": 34.7,
       "profile_km": 30.5,
-      "delta_pct": 8.6,
+      "delta_pct": 13.7,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 10,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -186144,6 +186599,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Senan",
+       "km": 22.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Senan » (Nominatim borné autour des voisins)",
+       "lat": 47.91209,
+       "lon": 3.35847,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Paroy-sur-Tholon",
+       "km": 27.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Paroy-sur-Tholon » (Nominatim borné autour des voisins)",
+       "lat": 47.95551,
+       "lon": 3.37509,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Chamvres",
+       "km": 28.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Chamvres » (Nominatim borné autour des voisins)",
+       "lat": 47.95671,
+       "lon": 3.35924,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Thèmes",
        "km": 35,
        "kind": "lieu-dit",
@@ -186171,6 +186656,16 @@
        "lat": 48.05696,
        "lon": 3.23204,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Piffonds",
+       "km": 53.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Piffonds » (Nominatim borné autour des voisins)",
+       "lat": 48.05581,
+       "lon": 3.14763,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -186224,6 +186719,46 @@
        "confidence": "ok"
       },
       {
+       "label": "La Grande-Paroisse",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « La Grande-Paroisse » (Nominatim borné autour des voisins)",
+       "lat": 48.38606,
+       "lon": 2.90092,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vernou-sur-Seine",
+       "km": 107,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), qui écrit « Vernon-sur-Seine » ; absent de la transcription du profil ; km du road book ; placé à la mairie de Vernou-la-Celle-sur-Seine (règle 17)",
+       "lat": 48.3891,
+       "lon": 2.84685,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Celle-sur-Seine",
+       "km": 108.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « La Celle-sur-Seine » (Nominatim borné autour des voisins)",
+       "lat": 48.40685,
+       "lon": 2.83407,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Champagne-sur-Seine",
+       "km": 111.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Champagne-sur-Seine » (Nominatim borné autour des voisins)",
+       "lat": 48.39486,
+       "lon": 2.80286,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Côte de Champagne",
        "km": 113,
        "kind": "côte",
@@ -186231,11 +186766,34 @@
        "confidence": "non-place"
       },
       {
+       "label": "Fontaineroux",
+       "km": 116.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Fontaineroux » (Nominatim borné autour des voisins)",
+       "lat": 48.43715,
+       "lon": 2.80256,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Féricy",
+       "km": 120.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Féricy » (Nominatim borné autour des voisins)",
+       "lat": 48.4596,
+       "lon": 2.80121,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Le Châtelet-en-Brie",
        "km": 126,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "120 m imprimés ; imprimé CHATELET-EN-BRIE ; km illisible (vers 126) : chiffre lu 128 ou 126, trait à 126 ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "120 m imprimés ; imprimé CHATELET-EN-BRIE ; km 126 du road book (memoireducyclisme.fr, tdf1980_21, règle 4) ; placé à « Le Châtelet-en-Brie » (Nominatim)",
+       "lat": 48.50443,
+       "lon": 2.79287,
+       "how": "nominatim"
       },
       {
        "label": "Fontaine-le-Port",
@@ -186248,6 +186806,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Chartrettes",
+       "km": 134,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Chartrettes » (Nominatim borné autour des voisins)",
+       "lat": 48.48812,
+       "lon": 2.70053,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vaux-le-Pénil",
+       "km": 137.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Vaux-le-Pénil » (Nominatim borné autour des voisins)",
+       "lat": 48.52555,
+       "lon": 2.68316,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Melun",
        "km": 144.5,
        "kind": "ville",
@@ -186255,6 +186833,26 @@
        "lat": 48.53993,
        "lon": 2.66082,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lissy",
+       "km": 153.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Lissy » (Nominatim borné autour des voisins)",
+       "lat": 48.62589,
+       "lon": 2.69549,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Soignolles-en-Brie",
+       "km": 156.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Soignolles-en-Brie » (Nominatim borné autour des voisins)",
+       "lat": 48.65464,
+       "lon": 2.69684,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -186278,6 +186876,26 @@
        "how": "adopte"
       },
       {
+       "label": "Pontcarré",
+       "km": 172.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Pontcarré » (Nominatim borné autour des voisins)",
+       "lat": 48.79736,
+       "lon": 2.70453,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Croissy-Beaubourg",
+       "km": 178.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_21), absent de la transcription du profil ; km du road book ; placé à « Croissy-Beaubourg » (Nominatim borné autour des voisins)",
+       "lat": 48.82787,
+       "lon": 2.6584,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Malnoue (Émerainville)",
        "km": 185,
        "kind": "lieu-dit",
@@ -186298,10 +186916,13 @@
       },
       {
        "label": "Le Perreux-sur-Marne",
-       "km": 192.5,
+       "km": 193,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "50 m imprimés ; aucun km imprimé (graduation 190) ; altitude peu lisible (50 ou 60) ; sprint ; colonne remesurée ≈ 192,3 au zoom, à 2,3 km de la graduation 190 (03/12/2026) : non placé, nom sans km (règle 4)"
+       "confidence": "ok",
+       "note": "50 m imprimés ; km 193 du road book (memoireducyclisme.fr, tdf1980_21, règle 4) ; placé à « Le Perreux-sur-Marne » (Nominatim)",
+       "lat": 48.84063,
+       "lon": 2.50766,
+       "how": "nominatim"
       },
       {
        "label": "Nogent-sur-Marne (côte de Baltard)",
@@ -186335,16 +186956,16 @@
       }
      ],
      "circuit_km": 200,
-     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 200, 2e vers 203,5 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−7,7 % à vélo, 172,5 km routés pour 187 ; voiture 180,9 km, −3,3 %, contrôle du 28/12/2026) : Montereau → Fontaine-le-Port 21,7 km pour 32,5 (côte de Champagne et Le Châtelet-en-Brie non placés, détour non situé), soit l'essentiel du manque ; Fontaine-le-Port → Melun 11,1 pour 14,5 et Belle-Croix → Malnoue 13,3 pour 16,5 ; à l'inverse Malnoue → Noisy-le-Grand 5,2 pour 2 et Melun → Coubert 16,0 pour 13,5 (km relus sur l'image, passages réels non situés).",
+     "note": "Circuit final de Fontenay-sous-Bois : 1er passage vers le km 200, 2e vers 203,5 (aucun km imprimé, positions à l'échelle ; circuit_km au km approché, règle 19), arrivée au km 207 ; le 2e passage n'est pas repris. Départ : Auxerre → Bleury 14,2 km à vol d'oiseau pour 13 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+4,7 % à vélo au contrôle, 195,7 km pour 187 ; +4,6 % sur la page, 30/12/2026) depuis l’ajout des lieux du road book (memoireducyclisme.fr, tdf1980_21 ; auparavant −7,7 %) : le détour de Champagne-sur-Seine à Féricy explique l’essentiel du manque ; côte de Champagne non située. Restent Vernou → La Celle et Malnoue → Noisy-le-Grand plus longs que le profil.",
      "route_check": {
-      "routed_km": 172.5,
+      "routed_km": 195.7,
       "profile_km": 187,
-      "delta_pct": -7.7,
+      "delta_pct": 4.7,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 3,
+      "legs": 35,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -186363,6 +186984,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Champigny-sur-Marne",
+       "km": 2.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Champigny-sur-Marne » (Nominatim borné autour des voisins)",
+       "lat": 48.81378,
+       "lon": 2.51061,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Saint-Maur-des-Fossés",
        "km": 4.5,
        "kind": "ville",
@@ -186370,6 +187001,16 @@
        "lat": 48.80331,
        "lon": 2.4853,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bonneuil-sur-Marne",
+       "km": 8.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Bonneuil-sur-Marne » (Nominatim borné autour des voisins)",
+       "lat": 48.77427,
+       "lon": 2.4875,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -186392,6 +187033,13 @@
        "confidence": "ok"
       },
       {
+       "label": "Crosne",
+       "km": 19.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; non placé : au centre de Crosne, le point fait un aller-retour de 1,8 km vers Yerres (règle 9)",
+       "confidence": "non-place"
+      },
+      {
        "label": "Montgeron",
        "km": 21.5,
        "kind": "ville",
@@ -186412,6 +187060,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Draveil",
+       "km": 27,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Draveil » (Nominatim borné autour des voisins)",
+       "lat": 48.68515,
+       "lon": 2.40836,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Soisy-sur-Seine",
        "km": 31.5,
        "kind": "ville",
@@ -186419,6 +187077,36 @@
        "lat": 48.65029,
        "lon": 2.4491,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Évry",
+       "km": 34.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Évry » (Nominatim borné autour des voisins)",
+       "lat": 48.62417,
+       "lon": 2.42897,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Courcouronnes",
+       "km": 40,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Courcouronnes » (Nominatim borné autour des voisins)",
+       "lat": 48.61762,
+       "lon": 2.40872,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bondoufle",
+       "km": 43,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Bondoufle » (Nominatim borné autour des voisins)",
+       "lat": 48.61372,
+       "lon": 2.38051,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -186442,6 +187130,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Ollainville",
+       "km": 56,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Ollainville » (Nominatim borné autour des voisins)",
+       "lat": 48.59055,
+       "lon": 2.21681,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Bruyères-le-Châtel",
        "km": 59.5,
        "kind": "ville",
@@ -186449,6 +187147,26 @@
        "lat": 48.59226,
        "lon": 2.19095,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Marais",
+       "km": 67.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Le Marais » (Nominatim borné autour des voisins)",
+       "lat": 48.57621,
+       "lon": 2.10006,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Val-Saint-Germain",
+       "km": 70,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Le Val-Saint-Germain » (Nominatim borné autour des voisins)",
+       "lat": 48.56542,
+       "lon": 2.06039,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -186466,6 +187184,16 @@
        "lat": 48.59263,
        "lon": 2.06433,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bonnelles",
+       "km": 80,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Bonnelles » (Nominatim borné autour des voisins)",
+       "lat": 48.6182,
+       "lon": 2.02973,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -186489,6 +187217,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Dampierre-en-Yvelines",
+       "km": 93.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Dampierre-en-Yvelines » (Nominatim borné autour des voisins)",
+       "lat": 48.70501,
+       "lon": 1.98562,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Les 17 Tournants",
        "km": 95.5,
        "kind": "côte",
@@ -186499,6 +187237,16 @@
        "how": "adopte"
       },
       {
+       "label": "Chevreuse",
+       "km": 100.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Chevreuse » (Nominatim borné autour des voisins)",
+       "lat": 48.70797,
+       "lon": 2.0408,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Hautvilliers (côte de la Madeleine)",
        "km": 102,
        "kind": "côte",
@@ -186507,6 +187255,36 @@
        "lat": 48.71011,
        "lon": 2.04212,
        "how": "adopte"
+      },
+      {
+       "label": "Milon-la-Chapelle",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Milon-la-Chapelle » (Nominatim borné autour des voisins)",
+       "lat": 48.72592,
+       "lon": 2.05041,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Magny-les-Hameaux",
+       "km": 107,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Magny-les-Hameaux » (Nominatim borné autour des voisins)",
+       "lat": 48.72405,
+       "lon": 2.08396,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gomberville",
+       "km": 109.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Gomberville » (Nominatim borné autour des voisins)",
+       "lat": 48.72848,
+       "lon": 2.07935,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Cressely",
@@ -186529,6 +187307,16 @@
        "how": "nominatim"
       },
       {
+       "label": "Le Christ-de-Saclay",
+       "km": 117.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Christ de Saclay » (Nominatim borné autour des voisins)",
+       "lat": 48.72995,
+       "lon": 2.16141,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Jouy-en-Josas",
        "km": 122.5,
        "kind": "ville",
@@ -186549,6 +187337,26 @@
        "how": "nominatim"
       },
       {
+       "label": "Vélizy",
+       "km": 126.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Vélizy-Villacoublay » (Nominatim borné autour des voisins)",
+       "lat": 48.78095,
+       "lon": 2.19001,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Chaville",
+       "km": 130,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Chaville » (Nominatim borné autour des voisins)",
+       "lat": 48.80863,
+       "lon": 2.18829,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Le Pavé-des-Gardes",
        "km": 130.5,
        "kind": "côte",
@@ -186559,6 +187367,16 @@
        "how": "bdtopo"
       },
       {
+       "label": "Meudon",
+       "km": 132.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Meudon » (Nominatim borné autour des voisins)",
+       "lat": 48.81267,
+       "lon": 2.23854,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Issy-les-Moulineaux",
        "km": 136,
        "kind": "ville",
@@ -186566,6 +187384,16 @@
        "lat": 48.82505,
        "lon": 2.27346,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Quai André-Citroën",
+       "km": 138.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_22), absent de la transcription du profil ; km du road book ; placé à « Quai André Citroën » (Nominatim borné autour des voisins)",
+       "lat": 48.84783,
+       "lon": 2.28003,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -186600,15 +187428,15 @@
       }
      ],
      "circuit_km": 147,
-     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 143,5, 1er passage au km 147 (circuit_km, règle 19), passages suivants imprimés aux km 153, 159,1, 165,15, 171,2 et 177,25 (non repris), arrivée au km 183,3 (total coupé au bord de l'image). Départ : Fontenay-sous-Bois → Saint-Maur-des-Fossés 5,1 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−10,1 %) au contrôle, −10,2 % affiché, le 30/12/2026, le Pavé des Gardes placé au sommet de la route (Côte de l'Homme-Mort → Le Pavé-des-Gardes : 6,4 km routés pour 5) ; auparavant −9,2 % (−11,3 % avant le placement des 17 Tournants et de Hautvilliers le 09/12/2026 ; −7,7 % en voiture avant le placement, 131,5 km pour 142,5) : 77 % de l'étape mesurable (circuit des Champs-Élysées) ; Bruyères-le-Châtel → Angervilliers 10,8 km routés pour 16,5 (côte de Saint-Cyr-sous-Dourdan non placée) et, dans la vallée de Chevreuse, Les 17 Tournants → Hautvilliers 3,0 km à vol d’oiseau pour 6,5 et Hautvilliers → Cressely 3,7 pour 8,5 (points placés le 09/12/2026, l’écart demeure), détours de la vallée de Chevreuse non situés.",
+     "note": "Circuit des Champs-Élysées : entrée au pont de la Concorde au km 143,5, 1er passage au km 147 (circuit_km, règle 19), passages suivants imprimés aux km 153, 159,1, 165,15, 171,2 et 177,25 (non repris), arrivée au km 183,3 (total coupé au bord de l'image). Départ : Fontenay-sous-Bois → Saint-Maur-des-Fossés 5,1 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (−0,5 % à vélo au contrôle, 143,8 km pour 144,5 ; −0,6 % sur la page, 30/12/2026) depuis l’ajout des lieux du road book (memoireducyclisme.fr, tdf1980_22 ; auparavant −10,1 %) ; 78 % de l’étape mesurable (circuit des Champs-Élysées) ; côte de Saint-Cyr-sous-Dourdan non située.",
      "route_check": {
-      "routed_km": 128.1,
-      "profile_km": 142.5,
-      "delta_pct": -10.1,
+      "routed_km": 143.8,
+      "profile_km": 144.5,
+      "delta_pct": -0.5,
       "tolerance_pct": 5,
-      "coverage_pct": 77,
+      "coverage_pct": 78,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 41,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -186628,6 +187456,36 @@
        "confidence": "ok"
       },
       {
+       "label": "Neu-Isenburg",
+       "km": 2.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Neu-Isenburg » (Nominatim borné autour des voisins)",
+       "lat": 50.05525,
+       "lon": 8.69574,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sprendlingen",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Sprendlingen » (Nominatim borné autour des voisins)",
+       "lat": 50.02477,
+       "lon": 8.69368,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Dreieichenhain",
+       "km": 9.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Dreieichenhain » (Nominatim borné autour des voisins)",
+       "lat": 50.00304,
+       "lon": 8.71011,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Dreieich-Götzenhain",
        "km": 11.5,
        "kind": "ville",
@@ -186636,6 +187494,16 @@
        "lat": 49.99813,
        "lon": 8.7315,
        "how": "nominatim"
+      },
+      {
+       "label": "Offenthal",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Offenthal » (Nominatim borné autour des voisins)",
+       "lat": 49.98084,
+       "lon": 8.74348,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Rödermark-Urberach",
@@ -186648,12 +187516,32 @@
        "how": "nominatim"
       },
       {
+       "label": "Ober-Roden",
+       "km": 20.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Ober-Roden » (Nominatim borné autour des voisins)",
+       "lat": 49.97662,
+       "lon": 8.82394,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Rödermark-Waldacker",
        "km": 23,
        "kind": "ville",
        "note": "145 m imprimés ; imprimé RÖDERMARK-WALDACKER",
        "lat": 50.00265,
        "lon": 8.81575,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Dietzenbach",
+       "km": 25.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Dietzenbach » (Nominatim borné autour des voisins)",
+       "lat": 50.01719,
+       "lon": 8.78428,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -186688,6 +187576,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Bergen-Enkheim",
+       "km": 45,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Bergen-Enkheim » (Nominatim borné autour des voisins)",
+       "lat": 50.15352,
+       "lon": 8.75557,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Côte de Klingenweg",
        "km": 48,
        "kind": "côte",
@@ -186696,6 +187594,16 @@
        "lat": 50.15425,
        "lon": 8.73577,
        "how": "nominatim-borne"
+      },
+      {
+       "label": "Preungesheim",
+       "km": 53,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Preungesheim » (Nominatim borné autour des voisins)",
+       "lat": 50.15654,
+       "lon": 8.68782,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Francfort-Bonames",
@@ -186708,6 +187616,23 @@
        "confidence": "ok"
       },
       {
+       "label": "Nieder-Eschbach",
+       "km": 59,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Nieder-Eschbach » (Nominatim borné autour des voisins)",
+       "lat": 50.20231,
+       "lon": 8.67188,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ober-Eschbach",
+       "km": 60,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; non placé : au centre du quartier, 2,2 km à vol d’oiseau de Nieder-Eschbach pour 1 au profil (règle 11)",
+       "confidence": "non-place"
+      },
+      {
        "label": "Bad Homburg - Russische Kapelle",
        "km": 63.5,
        "kind": "lieu-dit",
@@ -186718,12 +187643,69 @@
        "how": "nominatim"
       },
       {
+       "label": "Dietigheimer Straße",
+       "km": 65.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Dietigheimer Straße » (Nominatim borné autour des voisins)",
+       "lat": 50.23235,
+       "lon": 8.60945,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bommersheim",
+       "km": 68,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; non placé : au centre du quartier, 4,0 km à vol d’oiseau de la Dietigheimer Straße pour 2,5 au profil (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Stierstadt",
+       "km": 71,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Stierstadt » (Nominatim borné autour des voisins)",
+       "lat": 50.18559,
+       "lon": 8.57813,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Kronberg-Oberhöchstadt-Waldsiedlung",
        "km": 74,
        "kind": "ville",
        "note": "202 m imprimés ; imprimé KRONBERG-OBERHÖCHSTADT-WALDSIEDLUNG",
        "lat": 50.18713,
        "lon": 8.55567,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Oberhöchstadt",
+       "km": 75,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Oberhöchstadt » (Nominatim borné autour des voisins)",
+       "lat": 50.18299,
+       "lon": 8.54072,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Schönberg",
+       "km": 76.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Schönberg » (Nominatim borné autour des voisins)",
+       "lat": 50.18327,
+       "lon": 8.51886,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Kronberg",
+       "km": 77,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Kronberg im Taunus » (Nominatim borné autour des voisins)",
+       "lat": 50.17966,
+       "lon": 8.50859,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -186738,11 +187720,51 @@
        "confidence": "ok"
       },
       {
+       "label": "Bad Soden",
+       "km": 86,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Bad Soden am Taunus » (Nominatim borné autour des voisins)",
+       "lat": 50.14291,
+       "lon": 8.50293,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Neuenhain",
+       "km": 88.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Neuenhain » (Nominatim borné autour des voisins)",
+       "lat": 50.15807,
+       "lon": 8.49075,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Côte de Königstein",
        "km": 91,
        "kind": "côte",
        "note": "385 m imprimés ; 3e catégorie ; imprimé COTE DE KÖNIGSTEIN ; non placé : aucun lieu de ce nom compatible avec les voisins (recherche bornée Nominatim et index POI, règle 21)",
        "confidence": "non-place"
+      },
+      {
+       "label": "Schneidhain",
+       "km": 96.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Schneidhain » (Nominatim borné autour des voisins)",
+       "lat": 50.17291,
+       "lon": 8.45479,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fischbach",
+       "km": 99.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Fischbach » (Nominatim borné autour des voisins)",
+       "lat": 50.15051,
+       "lon": 8.42552,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Eppstein",
@@ -186765,6 +187787,26 @@
        "confidence": "ok"
       },
       {
+       "label": "Rambach",
+       "km": 113.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Rambach » (Nominatim borné autour des voisins)",
+       "lat": 50.11735,
+       "lon": 8.27383,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sonnenberg",
+       "km": 115.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Sonnenberg » (Nominatim borné autour des voisins)",
+       "lat": 50.10168,
+       "lon": 8.26466,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Wiesbaden",
        "km": 117.5,
        "kind": "ville",
@@ -186775,11 +187817,24 @@
        "confidence": "ok"
       },
       {
+       "label": "Dotzheim",
+       "km": 124.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_1), absent de la transcription du profil ; km du road book ; placé à « Dotzheim » (Nominatim borné autour des voisins)",
+       "lat": 50.07124,
+       "lon": 8.19567,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Wiesbaden-Frauenstein",
        "km": 127,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "236 m imprimés ; imprimé WIESBADEN - FRAUENSTEIN ; aucun km imprimé (graduation 130) ; trait mesuré vers 127 ; colonne remesurée ≈ 127,0 au zoom, à 3,0 km de la graduation 130 (03/12/2026) : non placé, nom sans km (règle 4)"
+       "confidence": "ok",
+       "note": "236 m imprimés ; imprimé WIESBADEN - FRAUENSTEIN ; aucun km lu sur le profil ; km 127 du road book (memoireducyclisme.fr, tdf1980_1, règle 4) ; placé à « Frauenstein » (Nominatim borné autour des voisins)",
+       "lat": 50.06599,
+       "lon": 8.15485,
+       "how": "nominatim"
       },
       {
        "label": "Wiesbaden-Schierstein",
@@ -186792,16 +187847,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−17,0 % à vélo, 100,4 km routés pour 121 ; voiture 112,5 km, −7,0 %, contrôle du 28/12/2026) : Wiesbaden → Wiesbaden-Schierstein 6,7 km pour 15 (Frauenstein sans km imprimé, non placé, règle 4), Schwalbach → Eppstein 13,9 pour 18,5, Côte de Königstein non placée ; Kronberg → Schwalbach 6,4 pour 9,5 et Offenbach → Fechenheim → Klingenweg 8,0 pour 13, détours non situés ; à l'inverse Dietzenbach-Steinberg → Offenbach 9,8 pour 6 (8,8 à vol d'oiseau : la mairie est au même point, km relus sur l'image ; passage vraisemblablement par le sud d'Offenbach, hypothèse).",
+     "note": "Demi-étape Francfort → Wiesbaden-Schierstein (132,5 km imprimés). Départ : Francfort → Dreieich-Götzenhain 13 km à vol d'oiseau pour 11,5 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (−1,5 % à vélo au contrôle, 128,1 km pour 130 ; −1,7 % sur la page, 30/12/2026) depuis l’ajout des lieux du road book (memoireducyclisme.fr, tdf1980_1), Wiesbaden-Frauenstein compris (auparavant −17,0 %). Restent : Dietzenbach-Steinberg → Offenbach 9,8 km routés pour 6 (8,8 à vol d’oiseau : passage vraisemblablement par le sud d’Offenbach, hypothèse), Neuenhain → Schneidhain 4 pour 8 (côte de Königstein non située).",
      "route_check": {
-      "routed_km": 100.4,
-      "profile_km": 121,
-      "delta_pct": -17,
+      "routed_km": 128.1,
+      "profile_km": 130,
+      "delta_pct": -1.5,
       "tolerance_pct": 5,
-      "coverage_pct": 91,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 14,
-      "suspect_legs": 4,
+      "legs": 36,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -186979,6 +188034,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Margny-lès-Compiègne",
+       "km": 1.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Margny-lès-Compiègne » (Nominatim borné autour des voisins)",
+       "lat": 49.42461,
+       "lon": 2.81697,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Baugy",
        "km": 7.5,
        "kind": "ville",
@@ -187016,6 +188081,16 @@
        "lat": 49.49665,
        "lon": 2.66221,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Moyenneville",
+       "km": 19,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Moyenneville » (Nominatim borné autour des voisins)",
+       "lat": 49.49142,
+       "lon": 2.63744,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -187129,15 +188204,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Compiègne → Beauvais ; total = graduation finale 65, aucun autre total imprimé. Hors tolérance (+7,2 % ; +7,7 % en voiture, 61,9 km pour 57,5) : écart réparti, la voiture le confirme ; pire tronçon Fouquerolles → Nivillers (près) 4,4 km routés pour 3,5.",
+     "note": "Demi-étape Compiègne → Beauvais ; total = graduation finale 65, aucun autre total imprimé. Hors tolérance (+7,9 % à vélo au contrôle, 68,5 km pour 63,5 ; +7,6 % sur la page, 30/12/2026, Margny et Moyenneville ajoutés d’après le road book, memoireducyclisme.fr, tdf1980_7) : écart réparti ; pire tronçon Fouquerolles → Nivillers (près) 4,4 km routés pour 3,5.",
      "route_check": {
-      "routed_km": 61.7,
-      "profile_km": 57.5,
-      "delta_pct": 7.2,
+      "routed_km": 68.5,
+      "profile_km": 63.5,
+      "delta_pct": 7.9,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 16,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -187154,6 +188229,26 @@
        "lat": 49.4301,
        "lon": 2.08234,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Savignies",
+       "km": 7.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Savignies » (Nominatim borné autour des voisins)",
+       "lat": 49.46536,
+       "lon": 1.96543,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Détroit",
+       "km": 9,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Le Détroit » (Nominatim borné autour des voisins)",
+       "lat": 49.4787,
+       "lon": 1.95047,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -187174,6 +188269,16 @@
        "note": "152 m imprimés ; imprimé VILLEMBRAY ; aucun km imprimé (graduation 15) ; trait pointillé mesuré vers 15,1 ; colonne remesurée ≈ 15,6 au zoom, à 0,6 km de la graduation 15 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
+       "label": "Sénantes",
+       "km": 18.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Senantes » (Nominatim borné autour des voisins)",
+       "lat": 49.48593,
+       "lon": 1.83712,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Villers-sur-Auchy",
        "km": 21,
        "kind": "ville",
@@ -187181,6 +188286,16 @@
        "lat": 49.48526,
        "lon": 1.79481,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ferrières-en-Bray",
+       "km": 25.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Ferrières-en-Bray » (Nominatim borné autour des voisins)",
+       "lat": 49.48295,
+       "lon": 1.74459,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -187208,6 +188323,16 @@
        "note": "imprimé BEZU-LA-FORET ; aucun km imprimé (graduation 40) ; aucune altitude imprimée ; colonne confondue avec la limite Seine-Maritime/Eure ; colonne remesurée ≈ 39,2 au zoom, à 0,8 km de la graduation 40 (03/12/2026) : non placé, nom sans km (règle 4)"
       },
       {
+       "label": "Bosquentin",
+       "km": 44,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Bosquentin » (Nominatim borné autour des voisins)",
+       "lat": 49.41361,
+       "lon": 1.58643,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Fleury-la-Forêt",
        "km": 46,
        "kind": "ville",
@@ -187215,6 +188340,16 @@
        "lat": 49.41938,
        "lon": 1.55457,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beauficel-en-Lyons",
+       "km": 49,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Beauficel-en-Lyons » (Nominatim borné autour des voisins)",
+       "lat": 49.40829,
+       "lon": 1.52168,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -187235,6 +188370,16 @@
        "confidence": "non-place"
       },
       {
+       "label": "Les Tainières",
+       "km": 56.5,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Les Taisnières » (Nominatim borné autour des voisins)",
+       "lat": 49.40363,
+       "lon": 1.44379,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Perriers-sur-Andelle",
        "km": 64,
        "kind": "ville",
@@ -187252,6 +188397,26 @@
        "lat": 49.41188,
        "lon": 1.296,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montmain",
+       "km": 74,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Montmain » (Nominatim borné autour des voisins)",
+       "lat": 49.40904,
+       "lon": 1.23969,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Épinay",
+       "km": 76,
+       "kind": "ville",
+       "note": "nom du road book (memoireducyclisme.fr, tdf1980_7), absent de la transcription du profil ; km du road book ; placé à « Épinay » (Nominatim borné autour des voisins)",
+       "lat": 49.41454,
+       "lon": 1.2095,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -187292,15 +188457,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Beauvais → Rouen (92 km imprimés). Départ : Beauvais → Lhéraule 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (−8,2 % (contrôle du 03/12/2026, règle 4 précisée rejouée) ; −5,9 % en voiture, 76,2 km pour 81) : Saint-Léger-du-Bourg-Denis → Rouen 6,2 km routés pour 11, arrivée au centre de Rouen (stage_towns), arrivée réelle non située ; côtes Blanche, de Lyons et de Repainville non placées.",
+     "note": "Demi-étape Beauvais → Rouen (92 km imprimés). Départ : Beauvais → Lhéraule 12,7 km à vol d'oiseau pour 11 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (−3,7 % à vélo au contrôle, 81,4 km pour 84,5 ; −3,9 % sur la page, 30/12/2026) depuis l’ajout des lieux du road book (memoireducyclisme.fr, tdf1980_7 ; auparavant −8,2 %). Saint-Léger-du-Bourg-Denis → Rouen 6,2 km routés pour 11 : arrivée au centre de Rouen (stage_towns), le road book la donne place du Général-de-Gaulle après deux passages ; côtes Blanche, de Lyons et de Repainville non situées.",
      "route_check": {
-      "routed_km": 74.3,
-      "profile_km": 81,
-      "delta_pct": -8.2,
+      "routed_km": 81.4,
+      "profile_km": 84.5,
+      "delta_pct": -3.7,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 92,
       "car_legs": 0,
-      "legs": 9,
+      "legs": 18,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
