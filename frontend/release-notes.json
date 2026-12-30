@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.7.6",
+    "date": "2026-12-30",
+    "title": "ÉtapeForge sous Windows",
+    "resume": [
+      "Sous Windows, la construction du site ne plante plus à la fin.",
+      "Le compteur de dépense Claude ne perd plus de débit quand plusieurs processus écrivent.",
+      "Les tests qui échouaient à tort sous Windows sont corrigés."
+    ],
+    "moteur": {
+      "bugs": [
+        "Fichiers ouverts fermés avant suppression ; registre de dépense protégé par un verrou."
+      ]
+    }
+  },
+  {
     "version": "2.7.5",
     "date": "2026-12-30",
     "title": "Étapes de 2001 à 2025 reprises",

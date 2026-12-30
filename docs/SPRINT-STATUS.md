@@ -7580,6 +7580,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 - [x] 54.10 (L) Lot 1979-1980 (#569, #561), relu, points mineurs en issue.
 - [x] 54.11 (L) Lot 1981-2000 (#1149, #1171), relu, points mineurs en issue.
 - [x] 54.12 (L) Lot 2001-2026 (#1149), relu, points mineurs en issue.
+- [x] 54.13 (M) Défauts Windows trouvés sur le PC de Cédric le 30/12, relus, points mineurs en issue.
 - [ ] 54.5 Attendent une décision de Cédric : #1139 (mots de passe), #1140 (récits,
   payant), #1141 (Tour Femmes), #1150 (km illisibles).
 

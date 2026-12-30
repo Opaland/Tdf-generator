@@ -13,7 +13,11 @@ const assert = require('node:assert');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-lot5g4-'));
 process.env.ETAPEFORGE_DATA_DIR = path.join(dir, 'data');
 process.env.ETAPEFORGE_OFFLINE = '1';
-after(() => fs.rmSync(dir, { recursive: true, force: true }));
+// Base fermée avant : Windows ne supprime pas un fichier ouvert (EPERM).
+after(() => {
+  require('../backend/db').closeDb();
+  require('../pipeline/fsPortable').removeSync(dir);
+});
 
 const ROOT = path.join(__dirname, '..');
 const EF = require('../frontend/common.js');
