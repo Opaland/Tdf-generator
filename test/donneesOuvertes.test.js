@@ -9,6 +9,7 @@ const path = require('path');
 
 const D = require('../pipeline/donneesOuvertes');
 const { villesEtapes } = require('../pipeline/villesEtapes');
+const { nomLieu } = require('../pipeline/affichage');
 
 /** Lecteur CSV minimal (RFC 4180) : le contrôle ne réutilise pas l'écrivain. */
 function lireCsv(texte) {
@@ -88,11 +89,11 @@ test('position corrigée d’après un profil : pas de coordonnées', () => {
         const l = etapes.find((x) => x[col('edition')] === cle && x[col('ordre')] === String(i + 1));
         assert.strictEqual(l[col(`${c}_lat`)] + l[col(`${c}_lon`)], '', `${cle}/${s.number} ${c}`);
         assert.strictEqual(l[col(`${c}_confiance`)], 'non publiee');
-        assert.strictEqual(l[col(c)], p.label, 'le nom, lui, vient de Wikipédia');
+        assert.strictEqual(l[col(c)], nomLieu(p.label), 'le nom, lui, vient de Wikipédia');
       }
     });
   }
-  assert.strictEqual(retenues.length, 7, 'Vassivière ×4, Eurotunnel ×1, Serre Chevalier (Villeneuve) ×2');
+  assert.strictEqual(retenues.length, 8, 'Vassivière ×4, Eurotunnel ×1, Serre Chevalier (Villeneuve) ×2, Pal ×1');
   // Toute autre note qui nomme un itinéraire transcrit est connue : Andorre,
   // fondée sur Wikipédia et Wikidata (voir donneesOuvertes.js), et le Parc
   // des Princes de l'arrivée 1950, point OpenStreetMap du stade déjà publié
