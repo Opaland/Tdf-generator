@@ -7591,3 +7591,28 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   le récit est masqué jusqu'à sa réécriture, payante, non autorisée ; près de
   Porcelette, la recherche par lieu cite désormais Boucheporn (deux tests mis à
   jour).
+
+## Tour 1950 sur les itinéraires d'un site tiers (issue #1175, décision de Cédric du 30/12/2026)
+
+- [ ] 33.39 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
+  n'est disponible (5 sur 22, #904) : la source est l'itinéraire lieu par
+  lieu et km par km de memoireducyclisme.fr
+  (`eta_tdf_1950_1959/tdf1950_<n>.html`, une page par étape, sans
+  demi-étape). CA, déclarés avant les données :
+  - 22 étapes dans `stage_itineraries.json`, chacune avec `source_url` vers sa
+    page et `source_kind: "itineraire"` ; seuls les noms de lieux et les km
+    sont repris (ni texte, ni photo, ni résultat, ni catégorie, ni
+    altitude) ; une coquille de km de la source est corrigée, notée, et
+    s'affiche « ≈ » ;
+  - la page d'édition, la page lisible, la fiche, les exports, la recherche par
+    lieu et les outils disent « itinéraire publié par un site tiers » pour ces
+    étapes et jamais « profil officiel » ; les phrases d'ensemble (pied de
+    page, descriptions, glossaire) nomment l'exception. Testé, test vu échouer ;
+  - positions reprises des autres éditions quand le même nom tient dans les km,
+    puis géocodage (Nominatim une requête à la fois), carte IGN 1950 pour les
+    lieux disparus ou incertains ; un point sans candidat compatible reste non
+    placé et nommé ;
+  - BRouter public, 0 tronçon en voiture écrit ; écart affiché pour chaque
+    étape, cause notée hors tolérance ; `audit-curation.js 1950 --alti` trié ;
+    traces et communes traversées régénérées par les scripts du dépôt ;
+  - `npm test` et `npm run lint` avant chaque commit, `npm run demo` à la fin.
