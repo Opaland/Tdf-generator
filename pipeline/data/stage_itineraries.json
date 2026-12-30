@@ -139369,8 +139369,11 @@
        "label": "Carrefour N 402-N 401",
        "km": 126,
        "kind": "lieu-dit",
-       "note": "259 m imprimés ; imprimé « CARREFOUR N. 402-N. 401 » ; km peu lisible (126 ou 128 ; la colonne mesure ~126) ; altitude peu lisible (259 ou 250) ; croisement des deux numéros cherché dans la BD TOPO (Géoplateforme) : absent, numéros d'avant 1972 ou renumérotés ; non placé",
-       "confidence": "non-place"
+       "note": "259 m imprimés ; imprimé « CARREFOUR N. 402-N. 401 » ; km peu lisible (126 ou 128 ; la colonne mesure ~126) ; altitude peu lisible (259 ou 250) ; croisement D 902 × D 901 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "confidence": "ok",
+       "lat": 48.884996,
+       "lon": 5.413509,
+       "how": "ign"
       },
       {
        "label": "Chauvoncourt",
@@ -139423,8 +139426,11 @@
        "label": "Carrefour N 404-D 67",
        "km": 163,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "245 m imprimés ; imprimé « CARREFOUR N 404-D 67 » ; aucun km imprimé (colonne mesurée ~163, sur la limite Meuse/Meurthe-et-Moselle) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "245 m imprimés ; imprimé « CARREFOUR N 404-D 67 » ; aucun km imprimé (colonne mesurée ~163, sur la limite Meuse/Meurthe-et-Moselle) ; croisement D 904 × D 67 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "lat": 48.963842,
+       "lon": 5.82215,
+       "how": "ign"
       },
       {
        "label": "Pannes",
@@ -139460,8 +139466,11 @@
        "label": "Manonville",
        "km": 183,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "270 m imprimés ; aucun km imprimé (colonne mesurée ~182,5-183) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "270 m imprimés ; aucun km imprimé (colonne mesurée ~182,5-183) ; Nominatim ; colonne mesurée à 183 (30/12/2026)",
+       "lat": 48.8294808,
+       "lon": 5.9137289,
+       "how": "nominatim"
       },
       {
        "label": "Domèvre-en-Haye",
@@ -139536,13 +139545,13 @@
      ],
      "note": "Départ : Reims → Sillery 9,8 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 210.2,
+      "routed_km": 210.6,
       "profile_km": 205.5,
-      "delta_pct": 2.3,
+      "delta_pct": 2.5,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 30,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -139565,8 +139574,11 @@
        "label": "Jarville",
        "km": 3,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée ~2,5-3) ; aucune altitude imprimée ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "aucun km imprimé (colonne mesurée ~2,5-3) ; aucune altitude imprimée ; Jarville-la-Malgrange (Nominatim) ; colonne mesurée à 3 (30/12/2026)",
+       "lat": 48.6735375,
+       "lon": 6.2023462,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour D 112-D 115",
@@ -139860,13 +139872,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 183.4,
-      "profile_km": 178.5,
-      "delta_pct": 2.8,
+      "routed_km": 193.8,
+      "profile_km": 187,
+      "delta_pct": 3.6,
       "tolerance_pct": 5,
-      "coverage_pct": 95,
+      "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 29,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -140247,10 +140259,13 @@
       },
       {
        "label": "Notre-Dame-de-Briançon",
-       "km": 7,
+       "km": 7.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée ~7) ; imprimé « NOTRE-DAME-DE-BRIANCON » ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "aucun km imprimé (colonne mesurée ~7) ; imprimé « NOTRE-DAME-DE-BRIANCON » ; village (Nominatim) ; km 7,5 du road book (memoireducyclisme.fr, tdf1973_8) à la place du 7 mesuré (30/12/2026)",
+       "lat": 45.5310269,
+       "lon": 6.474126,
+       "how": "nominatim"
       },
       {
        "label": "Bonneval",
@@ -140312,8 +140327,11 @@
        "label": "Carrefour D 213-N 6",
        "km": 53.5,
        "kind": "lieu-dit",
-       "note": "432 m imprimés ; imprimé « CARREFOUR D. 213-N. 6 » ; croisement des deux numéros cherché dans la BD TOPO (Géoplateforme) : absent, numéros d'avant 1972 ou renumérotés ; non placé",
-       "confidence": "non-place"
+       "note": "432 m imprimés ; imprimé « CARREFOUR D. 213-N. 6 » ; croisement D 213 × D 1006 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "confidence": "ok",
+       "lat": 45.348383,
+       "lon": 6.306508,
+       "how": "ign"
       },
       {
        "label": "Saint-Jean-de-Maurienne",
@@ -140523,18 +140541,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 221.7,
-      "profile_km": 224,
-      "delta_pct": -1,
+      "routed_km": 231.4,
+      "profile_km": 230,
+      "delta_pct": 0.6,
       "tolerance_pct": 5,
-      "coverage_pct": 94,
+      "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 24,
-      "suspect_legs": 1,
+      "legs": 26,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Près les Salettes → Les Orres : 4,4 km à vélo, 4,3 en voiture, pour 8,5 au profil ; l'arrivée est à l'ancre du village des Orres, la montée à la station n'est pas mesurée (lieu d'arrivée non sourcé)."
+     "note": "Près les Salettes → Les Orres : 4,4 km à vélo, 4,3 en voiture, pour 8,5 au profil ; l'arrivée est à l'ancre du village des Orres, la montée à la station n'est pas mesurée (lieu d'arrivée non sourcé). Notre-Dame-de-Briançon → Bonneval : 9,7 km routés pour 6 au profil (1,7 à vol d’oiseau), Bonneval étant en hauteur ; passage non sourcé (30/12/2026)."
     },
     "9": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1973/73_9.jpg",
@@ -140684,10 +140702,13 @@
       },
       {
        "label": "Saint-Dalmas",
-       "km": 121,
+       "km": 120.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "1300 m imprimés ; aucun km imprimé (colonne mesurée ~120,7) ; imprimé « ST-DALMAS » ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "1300 m imprimés ; aucun km imprimé (colonne mesurée ~120,7) ; imprimé « ST-DALMAS » ; Saint-Dalmas (Valdeblore, Nominatim) ; km 120,5 du road book (memoireducyclisme.fr, tdf1973_9) à la place du 121 mesuré (30/12/2026)",
+       "lat": 44.068282,
+       "lon": 7.200714,
+       "how": "nominatim"
       },
       {
        "label": "Col Saint-Martin (La Colmiane)",
@@ -140851,13 +140872,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 225,
+      "routed_km": 225.2,
       "profile_km": 222.5,
-      "delta_pct": 1.1,
+      "delta_pct": 1.2,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 27,
+      "legs": 28,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -140950,8 +140971,11 @@
        "label": "Carrefour D 609-N 562 (Saint-Jacques)",
        "km": 43,
        "kind": "lieu-dit",
-       "note": "imprimé « CARR. D 609-N 562 (ST-JACQUES) » ; n° de la D peu lisible (609 ou 600) ; croisement des deux numéros cherché dans la BD TOPO (Géoplateforme) : absent, numéros d'avant 1972 ou renumérotés ; non placé",
-       "confidence": "non-place"
+       "note": "imprimé « CARR. D 609-N 562 (ST-JACQUES) » ; n° de la D peu lisible (609 ou 600) ; croisement D 609 × D 2562 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "confidence": "ok",
+       "lat": 43.641397,
+       "lon": 6.9116,
+       "how": "ign"
       },
       {
        "label": "Peymeinade",
@@ -141140,7 +141164,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 21,
+      "legs": 22,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -141427,8 +141451,11 @@
        "label": "Donos",
        "km": 151,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "40 m imprimés ; aucun km imprimé (colonne mesurée ~151) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "40 m imprimés ; aucun km imprimé (colonne mesurée ~151) ; domaine de Donos (Nominatim) ; km 151 du road book (memoireducyclisme.fr, tdf1973_11) (30/12/2026)",
+       "lat": 43.0783276,
+       "lon": 2.8015083,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour près Durban-Corbières",
@@ -141452,10 +141479,13 @@
       },
       {
        "label": "Col de Feuilla",
-       "km": 172,
+       "km": 172.5,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "236 m imprimés ; aucun km imprimé (colonne mesurée ~172,3) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "236 m imprimés ; aucun km imprimé (colonne mesurée ~172,3) ; col de Feuilla (Nominatim, mountain_pass) ; km 172,5 du road book (memoireducyclisme.fr, tdf1973_11) à la place du 172 mesuré (30/12/2026)",
+       "lat": 42.9385117,
+       "lon": 2.8810774,
+       "how": "nominatim"
       },
       {
        "label": "Côte de Treilles",
@@ -141497,8 +141527,11 @@
        "label": "Le Barcarès",
        "km": 207,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "20 m imprimés ; aucun km imprimé (colonne mesurée ~207) ; imprimé « LE BARCARES » ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "20 m imprimés ; aucun km imprimé (colonne mesurée ~207) ; imprimé « LE BARCARES » ; Nominatim ; km 207 du road book (memoireducyclisme.fr, tdf1973_11) (30/12/2026)",
+       "lat": 42.7946794,
+       "lon": 3.0335243,
+       "how": "nominatim"
       },
       {
        "label": "Torreilles",
@@ -141543,13 +141576,13 @@
      ],
      "note": "Départ : Montpellier → Pignan 9,8 km à vol d'oiseau pour 5 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 240.6,
+      "routed_km": 241.4,
       "profile_km": 236,
-      "delta_pct": 1.9,
+      "delta_pct": 2.3,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 33,
+      "legs": 36,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -141609,8 +141642,11 @@
        "label": "Carrefour N 20-N 20 B",
        "km": 30.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée ~30,5) ; imprimé « CARREFOUR N. 20-N. 20 B » ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "aucun km imprimé (colonne mesurée ~30,5) ; imprimé « CARREFOUR N. 20-N. 20 B » ; croisement N 320 × N 22 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "lat": 42.56447,
+       "lon": 1.782091,
+       "how": "ign"
       },
       {
        "label": "L'Hospitalet",
@@ -141910,7 +141946,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 31,
+      "legs": 32,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -141961,10 +141997,13 @@
       },
       {
        "label": "Izaourt",
-       "km": 27,
+       "km": 28,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "444 m imprimés ; km imprimé « 17 », net, sous la colonne (relu au zoom), mais colonne mesurée à 27,1 km : coquille de la source, incompatible avec l'ordre des points ; non placé : km imprimé fautif (règle 4)"
+       "confidence": "ok",
+       "note": "444 m imprimés ; km imprimé « 17 », net, sous la colonne (relu au zoom), mais colonne mesurée à 27,1 km : coquille de la source, incompatible avec l'ordre des points ; Izaourt (Nominatim) ; le km imprimé « 17 » est une coquille ; km 28 du road book (memoireducyclisme.fr, tdf1973_14) à la place du 27 mesuré (30/12/2026)",
+       "lat": 43.0164551,
+       "lon": 0.599196,
+       "how": "nominatim"
       },
       {
        "label": "Près Saint-Bertrand-de-Comminges",
@@ -142283,13 +142322,13 @@
      ],
      "note": "Départ : Luchon → Pont-de-Cazaux 8,7 km à vol d'oiseau pour 8 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 224.2,
+      "routed_km": 224.3,
       "profile_km": 219,
       "delta_pct": 2.4,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 32,
+      "legs": 33,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -142369,8 +142408,11 @@
        "label": "Carrefour N 643-D 5",
        "km": 50.5,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR N 643-D 5 » ; croisement des deux numéros cherché dans la BD TOPO (Géoplateforme) : absent, numéros d'avant 1972 ou renumérotés ; non placé",
-       "confidence": "non-place"
+       "note": "imprimé « CARREFOUR N 643-D 5 » ; croisement D 943 × D 5 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "confidence": "ok",
+       "lat": 43.511558,
+       "lon": 0.081603,
+       "how": "ign"
       },
       {
        "label": "Côte de Marciac",
@@ -142393,8 +142435,11 @@
        "label": "Carrefour N 643-D 159",
        "km": 64.5,
        "kind": "lieu-dit",
-       "note": "265 m imprimés ; « 64,5 » imprimé remonté dans la rangée des graduations ; croisement des deux numéros cherché dans la BD TOPO (Géoplateforme) : absent, numéros d'avant 1972 ou renumérotés ; non placé",
-       "confidence": "non-place"
+       "note": "265 m imprimés ; « 64,5 » imprimé remonté dans la rangée des graduations ; croisement D 943 × D 159 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "confidence": "ok",
+       "lat": 43.535362,
+       "lon": 0.23832,
+       "how": "ign"
       },
       {
        "label": "Carrefour N 643-N 646 (près Bassoues)",
@@ -142410,8 +142455,11 @@
        "label": "Ardens",
        "km": 80.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "aucun km imprimé (colonne mesurée vers 80,4 à 29,8 px/km) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "aucun km imprimé (colonne mesurée vers 80,4 à 29,8 px/km) ; village d’Ardens (Nominatim) ; colonne mesurée à 80,4 (30/12/2026)",
+       "lat": 43.6616264,
+       "lon": 0.2396519,
+       "how": "nominatim"
       },
       {
        "label": "Carrefour D 1-D 174",
@@ -142467,8 +142515,11 @@
        "label": "Carrefour D 103-N 130",
        "km": 109.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "173 m imprimés ; aucun km imprimé (colonne mesurée vers 109,3) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "173 m imprimés ; aucun km imprimé (colonne mesurée vers 109,3) ; croisement D 103 × D 930 (BD TOPO), numéros actuels déduits (30/12/2026)",
+       "lat": 43.758053,
+       "lon": 0.476309,
+       "how": "ign"
       },
       {
        "label": "Lavardens",
@@ -142515,11 +142566,11 @@
      "route_check": {
       "routed_km": 127.5,
       "profile_km": 124.19999999999999,
-      "delta_pct": 2.6,
+      "delta_pct": 2.7,
       "tolerance_pct": 5,
       "coverage_pct": 91,
       "car_legs": 0,
-      "legs": 14,
+      "legs": 18,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -142735,10 +142786,13 @@
       },
       {
        "label": "Collonges-la-Rouge",
-       "km": 167,
+       "km": 166.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "230 m imprimés ; aucun km imprimé (colonne mesurée vers 167) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "230 m imprimés ; aucun km imprimé (colonne mesurée vers 167) ; Nominatim ; km 166,5 du road book (memoireducyclisme.fr, tdf1973_17) à la place du 167 mesuré (30/12/2026)",
+       "lat": 45.0604597,
+       "lon": 1.6551231,
+       "how": "nominatim"
       },
       {
        "label": "Brive-la-Gaillarde",
@@ -142752,10 +142806,13 @@
       },
       {
        "label": "Malemort",
-       "km": 191,
+       "km": 190,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "152 m imprimés ; aucun km imprimé (colonne mesurée vers 190,8) ; pastille ronde sous la colonne ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "152 m imprimés ; aucun km imprimé (colonne mesurée vers 190,8) ; pastille ronde sous la colonne ; Nominatim ; km 190 du road book (memoireducyclisme.fr, tdf1973_17) à la place du 191 mesuré (30/12/2026)",
+       "lat": 45.1745334,
+       "lon": 1.5792088,
+       "how": "nominatim"
       },
       {
        "label": "Sainte-Féréole",
@@ -142846,14 +142903,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 243.6,
+      "routed_km": 245,
       "profile_km": 243.5,
-      "delta_pct": 0,
+      "delta_pct": 0.6,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 26,
-      "suspect_legs": 1,
+      "legs": 28,
+      "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
@@ -143097,6 +143154,16 @@
        "how": "adoption"
       },
       {
+       "label": "Mazaye",
+       "km": 180,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_18) ; Mazaye (Nominatim) (30/12/2026)",
+       "lat": 45.7860416,
+       "lon": 2.85913,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Champille",
        "km": 182,
        "kind": "lieu-dit",
@@ -143127,6 +143194,16 @@
        "how": "ign"
       },
       {
+       "label": "Durtol",
+       "km": 202,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_18) ; Durtol (Nominatim) (30/12/2026)",
+       "lat": 45.7952023,
+       "lon": 3.0519799,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Carrefour N 141 C-N 141 A",
        "km": 203,
        "kind": "lieu-dit",
@@ -143147,8 +143224,11 @@
        "label": "La Font-de-l'Arbre",
        "km": 211,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "828 m imprimés ; aucun km imprimé (colonne mesurée vers 211,3) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "828 m imprimés ; aucun km imprimé (colonne mesurée vers 211,3) ; hameau de La Font de l’Arbre (Orcines, Nominatim) ; le road book (memoireducyclisme.fr, tdf1973_18) le donne au km 210,5 (30/12/2026)",
+       "lat": 45.7695782,
+       "lon": 3.0087515,
+       "how": "nominatim"
       },
       {
        "label": "Puy de Dôme",
@@ -143162,18 +143242,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 196.1,
+      "routed_km": 204.4,
       "profile_km": 207.5,
-      "delta_pct": -5.5,
+      "delta_pct": -1.5,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 1,
-      "legs": 25,
-      "suspect_legs": 2,
+      "legs": 28,
+      "suspect_legs": 1,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      },
-     "note": "Hors tolérance à vélo (−5,5 %, 196,1 km pour 207,5) : Champille → Les Gardes fait 1,7 km routés pour 5 au profil, et Ternant → La Baraque 4,8 pour 12,5 — le carrefour N 141 C-N 141 A (numéros absents de la BD TOPO actuelle) et La Font-de-l'Arbre (sans km imprimé) ne sont pas placés, le tour des puys entre Ternant et La Baraque n'est donc pas mesuré. La Baraque → sommet du Puy de Dôme est routé en voiture, BRouter refusant le sommet (HTTP 400), comme en 1975/14."
+     "note": "Écart du contrôle −1,5 % (204,4 km pour 207,5), −5,5 % avant : Mazaye et Durtol (road book memoireducyclisme.fr, tdf1973_18) et La Font-de-l’Arbre sont placés. Champille → Les Gardes fait 1,7 km routés pour 5 au profil (règle 11, cause non établie) ; le carrefour N 141 C-N 141 A n’est pas placé. La Font-de-l’Arbre → sommet du Puy de Dôme est routé en voiture, BRouter refusant le sommet (HTTP 400) (30/12/2026)."
     },
     "19": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1973/73_19.jpg",
@@ -143290,10 +143370,13 @@
       },
       {
        "label": "Traînou",
-       "km": 117,
+       "km": 117.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "125 m imprimés ; aucun km imprimé (colonne mesurée vers 116,8) ; imprimé « TRAINOU » ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "125 m imprimés ; aucun km imprimé (colonne mesurée vers 116,8) ; imprimé « TRAINOU » ; Nominatim ; km 117,5 du road book (memoireducyclisme.fr, tdf1973_19) à la place du 117 mesuré (30/12/2026)",
+       "lat": 47.9704692,
+       "lon": 2.1028645,
+       "how": "nominatim"
       },
       {
        "label": "Loury",
@@ -143409,8 +143492,11 @@
        "label": "Angervilliers",
        "km": 203.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "130 m imprimés ; aucun km imprimé (colonne mesurée vers 203,6) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "130 m imprimés ; aucun km imprimé (colonne mesurée vers 203,6) ; Nominatim ; km 203,5 du road book (memoireducyclisme.fr, tdf1973_19) (30/12/2026)",
+       "lat": 48.59263,
+       "lon": 2.06433,
+       "how": "nominatim"
       },
       {
        "label": "Côte de Limours",
@@ -143472,13 +143558,13 @@
      ],
      "note": "Départ : Bourges → La Prinquette 17,3 km à vol d'oiseau pour 15 au profil, départ réel hors du centre, non situé (règle 25).",
      "route_check": {
-      "routed_km": 218.2,
+      "routed_km": 217.7,
       "profile_km": 218,
-      "delta_pct": 0.1,
+      "delta_pct": -0.1,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -143508,12 +143594,52 @@
        "how": "nominatim"
       },
       {
+       "label": "Grembergen",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Grembergen (Nominatim) (30/12/2026)",
+       "lat": 51.0540034,
+       "lon": 4.1070284,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Dendermonde",
+       "km": 13.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Dendermonde (Nominatim) (30/12/2026)",
+       "lat": 51.0312293,
+       "lon": 4.098112,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Saint-Gillis",
        "km": 15.5,
        "kind": "ville",
        "note": "8 m imprimés ; imprimé « SAINT-GILLIS » ; ravitaillement (roue) ; Sint-Gillis-bij-Dendermonde (Nominatim) : Hamme → Sint-Gillis 9 km à vol d'oiseau pour 11 au profil ; Sint-Gillis-Waas, au nord de Sint-Niklaas, est incompatible avec la suite (règle 7)",
        "lat": 51.0195213,
        "lon": 4.1105542,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lebbeke",
+       "km": 18,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Lebbeke (Nominatim) (30/12/2026)",
+       "lat": 51.0004013,
+       "lon": 4.1307711,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Wieze",
+       "km": 22.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Wieze (Nominatim) (30/12/2026)",
+       "lat": 50.9801493,
+       "lon": 4.0803159,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -143538,6 +143664,16 @@
        "how": "nominatim"
       },
       {
+       "label": "Welle",
+       "km": 34,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Welle (Nominatim) (30/12/2026)",
+       "lat": 50.9005405,
+       "lon": 4.0448599,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Ninove",
        "km": 44,
        "kind": "ville",
@@ -143546,6 +143682,46 @@
        "lat": 50.8355123,
        "lon": 4.0227268,
        "how": "nominatim"
+      },
+      {
+       "label": "Denderwindeke",
+       "km": 47.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Denderwindeke (Nominatim) (30/12/2026)",
+       "lat": 50.7986183,
+       "lon": 4.0241352,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Zandbergen",
+       "km": 51.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Zandbergen (Nominatim) (30/12/2026)",
+       "lat": 50.8013287,
+       "lon": 3.9673318,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Grimminge",
+       "km": 54,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Grimminge (Nominatim) (30/12/2026)",
+       "lat": 50.7945316,
+       "lon": 3.9525416,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Onkerzele",
+       "km": 56.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Onkerzele (Nominatim) (30/12/2026)",
+       "lat": 50.7820091,
+       "lon": 3.9109582,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Mur de Grammont",
@@ -143598,6 +143774,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Moustier",
+       "km": 90.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Moustier (Nominatim) (30/12/2026)",
+       "lat": 50.6557475,
+       "lon": 3.619931,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Hacquegnies",
        "km": 94,
        "kind": "ville",
@@ -143625,12 +143811,32 @@
        "confidence": "non-place"
       },
       {
+       "label": "Mourcourt",
+       "km": 106,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Mourcourt (Nominatim) (30/12/2026)",
+       "lat": 50.6530409,
+       "lon": 3.445164,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Mont Saint-Aubert",
        "km": 108.5,
        "kind": "côte",
        "note": "130 m imprimés ; 4e cat. ; imprimé « MONT SAINT-AUBERT »",
        "lat": 50.65544,
        "lon": 3.40002,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Kain",
+       "km": 111.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Kain (Nominatim) (30/12/2026)",
+       "lat": 50.6379097,
+       "lon": 3.3809106,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -143645,12 +143851,42 @@
        "confidence": "ok"
       },
       {
+       "label": "Pecq",
+       "km": 121,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Pecq (Nominatim) (30/12/2026)",
+       "lat": 50.685616,
+       "lon": 3.3407492,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Estaimbourg",
        "km": 122.5,
        "kind": "ville",
        "note": "aucune altitude imprimée",
        "lat": 50.68262,
        "lon": 3.31807,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Estaimpuis",
+       "km": 128.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Estaimpuis (Nominatim) (30/12/2026)",
+       "lat": 50.7038496,
+       "lon": 3.2652431,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Herseaux",
+       "km": 130,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1973_2) ; Herseaux (Nominatim) (30/12/2026)",
+       "lat": 50.7152221,
+       "lon": 3.2428979,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -143672,16 +143908,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Sint-Niklaas → Hamme 7,4 km à vol d'oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (−9,8 %, 120,4 km pour 133,5), moins en voiture (−3,7 %, 128,5 km) : le routeur vélo prend des raccourcis (Mont-Saint-Aubert → Obigies 4,8 km à vélo, 7,4 en voiture, pour 8 au profil ; Ninove → Mur de Grammont 13,7 à vélo, 14,2 en voiture, pour 16) ; le Mur de Grammont, posé sur la graduation 60 (règle 4 précisée), est désormais placé.",
+     "note": "Départ : Sint-Niklaas → Hamme 7,4 km à vol d’oiseau pour 4,5 au profil, départ réel hors du centre, non situé (règle 25). Les villages du road book (memoireducyclisme.fr, tdf1973_2) sont ajoutés : écart du contrôle −2,4 % (130,3 km pour 133,5), −9,8 % avant (30/12/2026).",
      "route_check": {
-      "routed_km": 120.4,
+      "routed_km": 130.3,
       "profile_km": 133.5,
-      "delta_pct": -9.8,
+      "delta_pct": -2.4,
       "tolerance_pct": 5,
       "coverage_pct": 97,
       "car_legs": 0,
-      "legs": 15,
-      "suspect_legs": 1,
+      "legs": 30,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -144184,7 +144420,7 @@
        "label": "Carrefour D 37-N 612",
        "km": 24.5,
        "kind": "lieu-dit",
-       "note": "imprimé « CARREFOUR D. 37-N. 612 » ; croisement des deux numéros cherché dans la BD TOPO (Géoplateforme) : absent, numéros d'avant 1972 ou renumérotés ; non placé",
+       "note": "imprimé « CARREFOUR D. 37-N. 612 » ; le seul croisement actuel D 37 × D 612A (BD TOPO, 42,6534 N 2,7948 E) est à 3,3 km à vol d’oiseau de Ponteilla et 4,1 de Thuir, soit 7,4 pour 7,3 au profil, plus que la route ne permet : non placé (règle 11) (30/12/2026)",
        "confidence": "non-place"
       },
       {
@@ -144278,8 +144514,11 @@
        "label": "Ria",
        "km": 34,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "400 m imprimés ; aucun km imprimé (colonne mesurée ~34) ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "400 m imprimés ; aucun km imprimé (colonne mesurée ~34) ; village de Ria (Nominatim) ; km 34 du road book (memoireducyclisme.fr, tdf1973_12) (30/12/2026)",
+       "lat": 42.6076419,
+       "lon": 2.3972813,
+       "how": "nominatim"
       },
       {
        "label": "Villefranche-de-Conflent",
@@ -144353,13 +144592,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 67.5,
+      "routed_km": 67.9,
       "profile_km": 68.5,
-      "delta_pct": -1.4,
+      "delta_pct": -0.9,
       "tolerance_pct": 5,
       "coverage_pct": 90,
       "car_legs": 0,
-      "legs": 11,
+      "legs": 12,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -144620,17 +144859,23 @@
       },
       {
        "label": "Magudas",
-       "km": 197,
+       "km": 196.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "un seul km « 198,5 » (ou 199,5) imprimé à cheval entre les colonnes de Magudas (≈196) et du Haillan (≈201,2), non attribuable (relu au zoom) ; non placé : km non lu (règle 4)"
+       "confidence": "ok",
+       "note": "un seul km « 198,5 » (ou 199,5) imprimé à cheval entre les colonnes de Magudas (≈196) et du Haillan (≈201,2), non attribuable (relu au zoom) ; Nominatim ; km 196,5 du road book (memoireducyclisme.fr, tdf1973_16) à la place du 197 mesuré (30/12/2026)",
+       "lat": 44.8639397,
+       "lon": -0.7306656,
+       "how": "nominatim"
       },
       {
        "label": "Le Haillan",
-       "km": 202,
+       "km": 201.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "40 m imprimés ; aucun km imprimé (colonne mesurée vers 201,9 à 37,5 px/km) ; le seul km voisin, « 198,5 », est à cheval entre Magudas et Le Haillan, non attribuable ; non placé : km approché (règle 4)"
+       "confidence": "ok",
+       "note": "40 m imprimés ; aucun km imprimé (colonne mesurée vers 201,9 à 37,5 px/km) ; le seul km voisin, « 198,5 », est à cheval entre Magudas et Le Haillan, non attribuable ; Nominatim ; km 201,5 du road book (memoireducyclisme.fr, tdf1973_16) à la place du 202 mesuré (30/12/2026)",
+       "lat": 44.872105,
+       "lon": -0.6761661,
+       "how": "nominatim"
       },
       {
        "label": "Eysines",
@@ -144654,13 +144899,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 204.8,
+      "routed_km": 205.8,
       "profile_km": 199,
-      "delta_pct": 2.9,
+      "delta_pct": 3.4,
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 27,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
