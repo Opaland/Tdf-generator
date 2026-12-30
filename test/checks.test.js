@@ -246,7 +246,7 @@ test(`distance : un point au-dessus de ±${DIST_TOLERANCE_PCT} % → fail`, () =
 
 // Un écart négatif franchit la même frontière : la tolérance est symétrique
 // (`Math.abs`), et le tracé trop court est le cas le plus fréquent sur les
-// reconstitutions historiques (démo 1903, étape 6 à -21,8 %).
+// reconstitutions historiques (démo 1903 du 24/09/2026, étape 6 à -21,8 %).
 test(`distance : hors tolérance par défaut (-${DIST_TOLERANCE_PCT + 1} %) → fail`, () => {
   const { items, ok } = runChecks({
     stage: { official_distance_km: CIBLE_KM },
