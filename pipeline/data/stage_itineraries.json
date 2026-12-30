@@ -200408,6 +200408,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Saint-Aignan",
+       "km": 49.5,
+       "kind": "ville",
+       "lat": 44.0185,
+       "lon": 1.075,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1983_12) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+      },
+      {
        "label": "Castelferrus",
        "km": 51,
        "kind": "ville",
@@ -200471,15 +200481,25 @@
        "label": "Près Montricoux",
        "km": 99,
        "kind": "lieu-dit",
-       "note": "altitude non imprimée ; non placé : imprimé « près Montricoux », point non situé",
+       "note": "altitude non imprimée ; non placé : imprimé « près Montricoux », point non situé ; mairie essayée le 30/12/2026 (road book memoireducyclisme.fr, tdf1983_12) : Montricoux et Bruniquel sont à 4,3 km l'un de l'autre à vol d'oiseau pour 3 km au profil, les deux restent non placés",
        "confidence": "non-place"
       },
       {
        "label": "Près Bruniquel",
        "km": 102,
        "kind": "lieu-dit",
-       "note": "altitude non imprimée ; non placé : imprimé « près Bruniquel », point non situé",
+       "note": "altitude non imprimée ; non placé : imprimé « près Bruniquel », point non situé ; mairie essayée le 30/12/2026 (road book memoireducyclisme.fr, tdf1983_12) : Montricoux et Bruniquel sont à 4,3 km l'un de l'autre à vol d'oiseau pour 3 km au profil, les deux restent non placés",
        "confidence": "non-place"
+      },
+      {
+       "label": "Penne",
+       "km": 109.5,
+       "kind": "ville",
+       "lat": 44.076,
+       "lon": 1.7326,
+       "how": "commune-ign",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1983_12) ; mairie (geo.api.gouv.fr) (30/12/2026)"
       },
       {
        "label": "Carrefour D 133 - D 33",
@@ -200697,18 +200717,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 256.2,
+      "routed_km": 256.7,
       "profile_km": 243.5,
-      "delta_pct": 5.2,
+      "delta_pct": 5.4,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 32,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 1
      },
-     "note": "Longueur : le profil imprime 254 km, stage_towns.json et Wikipédia 261 ; écart non tranché, affiché (règle 12). Aller-retour incertain de 1,0 km à Brousse-le-Château, le point voisin n'étant pas placé. Reprise de la règle 4 (12/12) : Monestiés placé sur sa graduation 150, l'étape passe de +4,7 % à +5,2 %, au-delà de la tolérance ; cause vraisemblable, la longueur imprimée (254 km pour 261 officiels), non établie. Écart affiché sur la page : +4,7 % (254,9 km de tracé pour 243,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,2 %. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 255,9 km, +5,1 % : ce n’est pas le routeur ; cause non établie confirmée."
+     "note": "Longueur : le profil imprime 254 km, stage_towns.json et Wikipédia 261 ; écart non tranché, affiché (règle 12). Hors tolérance (+5,4 %, 256,7 km routés pour 243,5, 30/12/2026 ; le tracé affiché donne +4,8 %, dans la tolérance) : Saint-Aignan et Penne, imprimés par le road book memoireducyclisme.fr, tdf1983_12, ajoutés (+5,2 % sans eux). En voiture (OSRM, mêmes points, 30/12/2026) : 259,3 km, +6,5 % : ce n'est pas le routeur ; cause non établie confirmée. Montricoux et Bruniquel (« près de ») restent non placés : ensemble, ils ne tiennent pas dans les 3 km du profil. Aller-retour incertain de 1,0 km à Brousse-le-Château, le point voisin n'étant pas placé."
     },
     "13": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1983/83_13.jpg",
@@ -203166,15 +203186,21 @@
        "label": "Neuilly-sur-Marne",
        "km": 34.5,
        "kind": "ville",
-       "note": "65 m imprimés ; km masqué par les flèches de département ; aucun km imprimé lisible, km interpolé entre les voisins pour l'ordre seulement, non placé (règle 4)",
-       "confidence": "non-place"
+       "note": "65 m imprimés ; km masqué par les flèches de département ; aucun km imprimé lisible, km interpolé entre les voisins pour l'ordre seulement, ; placé à la mairie (geo.api.gouv.fr), le road book (memoireducyclisme.fr, tdf1984_1) l'imprimant au km 34,5 (30/12/2026)",
+       "confidence": "ok",
+       "lat": 48.8569,
+       "lon": 2.5285,
+       "how": "commune-ign"
       },
       {
        "label": "Noisy-le-Grand",
        "km": 40,
        "kind": "ville",
-       "note": "85 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 39,5 (39,46 au trait de rappel, reprise du 13/12 et audit Mireille), à plus de 0,5 km de la graduation 40 ; non placé : km approché (règle 4)",
-       "confidence": "non-place"
+       "note": "85 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 39,5 (39,46 au trait de rappel, reprise du 13/12 et audit Mireille), à plus de 0,5 km de la graduation 40 ; placé à la mairie (geo.api.gouv.fr), le road book (memoireducyclisme.fr, tdf1984_1) l'imprimant au km 39,5 (30/12/2026)",
+       "confidence": "ok",
+       "lat": 48.8496,
+       "lon": 2.5524,
+       "how": "commune-ign"
       },
       {
        "label": "Neuilly-Plaisance",
@@ -203407,18 +203433,18 @@
        "confidence": "ok"
       }
      ],
-     "note": "Circuit (règle 19) : « Saint-Denis 1er passage » imprimé au km 120 (circuit_km) ; Épinay, L'Île-Saint-Denis, Saint-Ouen, Aubervilliers et Saint-Denis reviennent ensuite dans le même ordre : un tour répété, hors mesure. Hors tolérance (−22,3 % à vélo, 87,5 km routés pour 112,5, 76 % de l'étape mesurée, après la reprise de la règle 4 du 13/12 : Clichy-sous-Bois placé ; −24,4 % avant) : cause non résolue. Le contrôle du 13/12 voit un aller-retour incertain de 1,7 km à Neuilly-Plaisance vers Clichy-sous-Bois (un point non placé est sauté, Noisy-le-Grand) : non tranché. Les tronçons courts sont des boucles urbaines que le profil ne nomme pas (hypothèse) : Livry-Gargan → Les Pavillons-sous-Bois 2,4 pour 9, Épinay-sur-Seine → L'Île-Saint-Denis 3,4 pour 7 (3,6 en voiture). Saint-Ouen-sur-Seine → Aubervilliers 3,5 km à vol d'oiseau pour 2,5, km imprimés 114,5 et 117, le second passage donne 3 : écart de la source ou point de commune, non tranché. L'aller-retour incertain de Neuilly-Plaisance → Livry-Gargan, vu en voiture, n'existe pas à vélo (contrôle BRouter à vélo du 03/11/2026). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 96,6 km, −14,2 % : le routeur n’explique pas l’écart. Mairies de Montfermeil, de Livry-Gargan et des Pavillons-sous-Bois essayées (moins de 1 km de mieux chacune), non retenues ; cause non établie confirmée.",
+     "note": "Circuit (règle 19) : « Saint-Denis 1er passage » imprimé au km 120 (circuit_km) ; Épinay, L'Île-Saint-Denis, Saint-Ouen, Aubervilliers et Saint-Denis reviennent ensuite dans le même ordre : un tour répété, hors mesure. Hors tolérance (−16,3 % à vélo, 94,2 km routés pour 112,5, 76 % de l'étape mesurée, 30/12/2026) : Neuilly-sur-Marne et Noisy-le-Grand placés avec les km du road book memoireducyclisme.fr, tdf1984_1 (−22,3 % avant ; le tracé affiché donne −16,4 %). Ce road book imprime une vingtaine de passages absents de la transcription (Le Blanc-Mesnil, Drancy, Chelles, Sevran, Montreuil, Les Lilas…) : ajoutés aux mairies à titre d'essai, ils donnaient +19,4 % et quatre allers-retours, les mairies n'étant pas sur le passage ; non retenus (règle 9). La transcription est donc incomplète, mais les lieux de passage restent à situer. Les tronçons courts sont des boucles urbaines que le profil ne nomme pas (hypothèse) : Livry-Gargan → Les Pavillons-sous-Bois 2,4 pour 9, Épinay-sur-Seine → L'Île-Saint-Denis 3,4 pour 7 (3,6 en voiture). Comparaison avec la voiture (30/12/2026, OSRM, mêmes points) : 104,3 km, −7,3 % : le routeur vélo explique une part de l'écart, pas tout.",
      "route_check": {
-      "routed_km": 87.5,
+      "routed_km": 94.2,
       "profile_km": 112.5,
-      "delta_pct": -22.3,
+      "delta_pct": -16.3,
       "tolerance_pct": 5,
       "coverage_pct": 76,
       "car_legs": 0,
-      "legs": 18,
-      "suspect_legs": 4,
+      "legs": 20,
+      "suspect_legs": 3,
       "backtracks": 0,
-      "backtracks_uncertain": 1
+      "backtracks_uncertain": 0
      }
     },
     "2": {
@@ -214994,7 +215020,7 @@
     },
     "1": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_1.jpg",
-     "note": "Non repris : Côte de la Porte-Trivaux (205 m), sans km imprimé (règle 4). Hors tolérance après tri (33.12) : contre-la-montre en boucles dans les Hauts-de-Seine — le profil compte 79,5 km entre des centres de communes que le routage relie en 50,5 ; les boucles entre les points ne sont pas reconstituées, cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 56,8 km, −28,5 % : ce n’est pas le routeur ; cause non établie confirmée.",
+     "note": "Non repris : Côte de la Porte-Trivaux (205 m), sans km imprimé (règle 4). Hors tolérance après tri (33.12) : contre-la-montre en boucles dans les Hauts-de-Seine — le profil compte 79,5 km entre des centres de communes que le routage relie en 50,5 ; les boucles entre les points ne sont pas reconstituées, cause non établie. Le road book (memoireducyclisme.fr, tdf1986_1-2) imprime une vingtaine de passages absents de la transcription (La Garenne-Colombes, Colombes, Clichy, Neuilly, Puteaux, Suresnes, Rueil…) : ajoutés aux mairies à titre d'essai le 30/12/2026, ils donnaient +15,0 % et un aller-retour de 3,2 km à Villeneuve-la-Garenne ; non retenus, les mairies n'étant pas sur la boucle. La transcription est incomplète. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 56,8 km, −28,5 % : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Nanterre",
@@ -215190,7 +215216,7 @@
     },
     "2": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_2.jpg",
-     "note": "Non repris : Côte du Mesnil (165 m), sans km imprimé (33.12, règle 4). Hors tolérance après tri (33.12) : contre-la-montre par équipes entre centres de communes proches ; plusieurs tronçons plus longs que le profil (La Celle-Saint-Cloud → Bailly), cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 66,5 km, +26,7 %, plus long encore qu’à vélo : ce n’est pas le routeur ; cause non établie confirmée.",
+     "note": "Non repris : Côte du Mesnil (165 m), sans km imprimé (33.12, règle 4). Hors tolérance après tri (33.12) : contre-la-montre par équipes entre centres de communes proches ; plusieurs tronçons plus longs que le profil (La Celle-Saint-Cloud → Bailly), cause non établie. Le road book (memoireducyclisme.fr, tdf1986_1-2) ajoute Chaville, Marnes-la-Coquette, Garches, Vaucresson et Élancourt : essayés aux mairies le 30/12/2026, ils portaient l'écart à +25,9 % ; non retenus. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 66,5 km, +26,7 %, plus long encore qu’à vélo : ce n’est pas le routeur ; cause non établie confirmée.",
      "towns": [
       {
        "label": "Meudon",
@@ -219653,7 +219679,7 @@
     },
     "20": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1977_1986/1986/86_20.jpg",
-     "note": "Hors tolérance (+7,1 % au contrôle, +13,7 % avant le 29/12) : Saint-Just-Saint-Rambert, commune réunie, est désormais au village de Saint-Just-sur-Loire (par son centre, Saint-Genest-Lerpt → La Fouillouse faisait 19,5 km pour 14,5, et 15,9 aujourd’hui). Reste surtout Sorbiers → Saint-Chamond (6,5 km routés pour 4,5). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 58,3 km, +9,9 % : ce n’est pas le routeur ; cause du reste non établie. Écart affiché sur la page : +6,9 % (56,7 km de tracé pour 53 imprimés).",
+     "note": "Hors tolérance (+7,1 % au contrôle, +13,7 % avant le 29/12) : Saint-Just-Saint-Rambert, commune réunie, est désormais au village de Saint-Just-sur-Loire (par son centre, Saint-Genest-Lerpt → La Fouillouse faisait 19,5 km pour 14,5, et 15,9 aujourd’hui). Reste surtout Sorbiers → Saint-Chamond (6,5 km routés pour 4,5). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 58,3 km, +9,9 % : ce n’est pas le routeur ; cause du reste non établie. Le road book (memoireducyclisme.fr, tdf1986_20) ne donne aucun passage entre Sorbiers et Saint-Chamond (30/12/2026). Écart affiché sur la page : +6,9 % (56,7 km de tracé pour 53 imprimés).",
      "towns": [
       {
        "label": "Saint-Étienne",
@@ -220845,7 +220871,7 @@
     },
     "3": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_3.jpg",
-     "note": "Non repris : 1er au 4e passage du « Schwaben Bräu » (sprints dans la ville), sans commune. Hors tolérance après 33.20 : −6,7 % sur 85 % de l'étape, circuit final de Stuttgart retiré de la mesure (circuit_km au 1er passage, km 207,5) ; −5,6 % avant la remesure du 29/12, −5,4 % puis −11,5 % avant le tri 33.12 ; Ettlingen → Grötzingen et Neckarrems → Stuttgart-Mühlhausen sont bien plus courts que le profil (détours non nommés dans Karlsruhe et Stuttgart), cause non établie — en voiture aussi (OSRM : 15,9 km pour 19,5 et 5,9 pour 12), ce n'est donc pas le routeur (règle 20). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 200,7 km, +7,9 %, mais les deux tronçons courts le restent (15,9 et 5,9 km) : cause non établie confirmée.",
+     "note": "Non repris : 1er au 4e passage du « Schwaben Bräu » (sprints dans la ville), sans commune. Hors tolérance après 33.20 : −6,7 % sur 85 % de l'étape, circuit final de Stuttgart retiré de la mesure (circuit_km au 1er passage, km 207,5) ; −5,6 % avant la remesure du 29/12, −5,4 % puis −11,5 % avant le tri 33.12 ; Ettlingen → Grötzingen et Neckarrems → Stuttgart-Mühlhausen sont bien plus courts que le profil (détours non nommés dans Karlsruhe et Stuttgart), cause non établie — en voiture aussi (OSRM : 15,9 km pour 19,5 et 5,9 pour 12), ce n'est donc pas le routeur (règle 20). Comparaison avec la voiture (29/12, OSRM, mêmes points) : 200,7 km, +7,9 %, mais les deux tronçons courts le restent (15,9 et 5,9 km) : cause non établie confirmée. Le road book (memoireducyclisme.fr, tdf1987_3) ne nomme aucun passage de plus dans ces deux tronçons (30/12/2026).",
      "towns": [
       {
        "label": "Karlsruhe (Fest Platz)",
@@ -225326,7 +225352,7 @@
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_21.jpg",
      "length_km": 185.5,
-     "note": "Hors tolérance après tri (33.12) : Mâcot → La Plagne fait 18,5 km routés pour 15,5, et Saint-Michel → Saint-Jean-de-Maurienne 13,6 pour 11 — arrivée en station à point exact non sourcé, cause non établie. Écart affiché sur la page : +5,0 % (183,3 km de tracé pour 174,5 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +6,3 %. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 202,4 km, +16,0 %, et les tronçons cités restent longs (14,1 km de Saint-Michel à Saint-Jean, 18,4 de Mâcot à La Plagne) : cause non établie confirmée.",
+     "note": "Hors tolérance (+5,9 %, 184,8 km routés pour 174,5, 30/12/2026 ; le tracé affiché donne +4,6 %, dans la tolérance) : Saint-Jean-de-Maurienne, « près de » au road book (memoireducyclisme.fr, tdf1987_21), n'est plus traversé et Saint-Avre est ajouté (+6,3 % avant). Reste Mâcot → La Plagne, 18,5 km routés pour 15,5 : arrivée en station à point exact non sourcé (« place du Refuge » au road book, non trouvée par Nominatim), cause non établie. En voiture (OSRM, mêmes points, 30/12/2026) : 201,4 km, +15,4 %, plus long encore : ce n'est pas le routeur.",
      "towns": [
       {
        "label": "Le Bourg-d'Oisans",
@@ -225404,11 +225430,18 @@
        "label": "Saint-Jean-de-Maurienne",
        "km": 91.5,
        "kind": "ville",
-       "lat": 45.27755,
-       "lon": 6.34517,
+       "confidence": "non-place",
+       "note": "tronçon suspect (33.12) : 11 km au profil (80,5 → 91,5) pour 11,8 à vol d’oiseau entre les églises : profil légèrement court, laissé tel quel ; non placé : le road book (memoireducyclisme.fr, tdf1987_21) imprime « Saint-Jean-de-Maurienne (près de) » ; le bourg est à 12,1 km de Saint-Michel à vol d'oiseau pour 11 au profil (règle 11), la course ne le traversait vraisemblablement pas (30/12/2026)"
+      },
+      {
+       "label": "Saint-Avre",
+       "km": 102,
+       "kind": "ville",
+       "lat": 45.3523,
+       "lon": 6.3096,
        "how": "commune-ign",
        "confidence": "ok",
-       "note": "tronçon suspect (33.12) : 11 km au profil (80,5 → 91,5) pour 11,8 à vol d’oiseau entre les églises : profil légèrement court, laissé tel quel"
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1987_21) ; mairie (geo.api.gouv.fr) (30/12/2026)"
       },
       {
        "label": "La Chambre",
@@ -225513,14 +225546,14 @@
       }
      ],
      "route_check": {
-      "routed_km": 185.4,
+      "routed_km": 184.8,
       "profile_km": 174.5,
-      "delta_pct": 6.3,
+      "delta_pct": 5.9,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
       "legs": 18,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -226097,7 +226130,7 @@
     },
     "24": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_24.jpg",
-     "note": "Hors tolérance après tri (33.12) : +5,7 % au contrôle à vélo, le tracé affiché donne +5,5 % (32,2 km pour 30,5), Sainte-Foy et Val-Suzon-Bas placés (−15,6 % avant : rattachés, la route coupait directement vers Darois) ; Ahuy → Dijon fait 6,6 km pour 4 — tracé exact du contre-la-montre non sourcé, cause non établie. Comparaison avec la voiture (29/12, OSRM, mêmes points) : 33,4 km, +9,4 % : ce n’est pas le routeur ; cause non établie confirmée.",
+     "note": "Dans la tolérance (−2,7 %, 29,7 km routés pour 30,5, 30/12/2026 ; le tracé affiché donne −2,7 %). Cause de l'ancien écart établie : l'arrivée était posée au centre de Dijon, le road book (memoireducyclisme.fr, tdf1987_24) la place boulevard Maréchal-Joffre (+5,7 % avant). Sainte-Foy et Val-Suzon-Bas placés (−15,6 % avant : rattachés, la route coupait directement vers Darois). Tracé exact du contre-la-montre non sourcé.",
      "towns": [
       {
        "label": "Dijon",
@@ -226181,22 +226214,22 @@
        "label": "Dijon",
        "km": 38,
        "kind": "ville",
-       "lat": 47.32158,
-       "lon": 5.04147,
-       "how": "stage_towns",
+       "lat": 47.34415,
+       "lon": 5.04866,
+       "how": "nominatim",
        "confidence": "ok",
-       "note": "tronçon suspect (33.12) : arrivée placée au centre de Dijon : 4 km d’Ahuy au profil pour 5,7 à vol d’oiseau, l’arrivée réelle est vraisemblablement au nord du centre"
+       "note": "tronçon suspect (33.12) : arrivée placée au centre de Dijon : 4 km d’Ahuy au profil pour 5,7 à vol d’oiseau, l’arrivée réelle est vraisemblablement au nord du centre ; arrivée placée au boulevard Maréchal-Joffre (Nominatim), nommé par le road book (memoireducyclisme.fr, tdf1987_24 : « Dijon / bd Maréchal-Joffre ») (règle 18, 30/12/2026)"
       }
      ],
      "route_check": {
-      "routed_km": 32.2,
+      "routed_km": 29.7,
       "profile_km": 30.5,
-      "delta_pct": 5.7,
+      "delta_pct": -2.7,
       "tolerance_pct": 5,
       "coverage_pct": 80,
       "car_legs": 0,
       "legs": 6,
-      "suspect_legs": 1,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
