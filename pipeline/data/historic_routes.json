@@ -113,7 +113,7 @@
             "claim": "distance reconstituée en ligne vs 425 km officiels",
             "status": "UNSURE",
             "level": "moyenne",
-            "detail": "mesuré le 30/12/2026 (BRouter public, profil fastbike) : 454,2 km, soit +6,9 %, hors tolérance. L'ancien parcours (avec Niort, absent du tableau) donnait 428,3 km (+0,8 %) : il tombait plus juste, mais sur des lieux que le tableau ne cite pas. Les plus longs excès par rapport aux km du tableau : Jarnac-Champagne → Pons → Cognac → Dompierre-sur-Charente, Yves → La Rochelle et Belleville-sur-Vie → L'Herbergement. En voiture (OSRM), les trois premiers et Yves → La Rochelle restent au-dessus du tableau ; Belleville → L'Herbergement est proche du tableau (15,9 km pour 15 en voiture, 18,9 à vélo)."
+            "detail": "mesuré le 30/12/2026 (BRouter public, profil fastbike) : 454,2 km, soit +6,9 %, hors tolérance. L'ancien parcours (avec Niort, absent du tableau) donnait 428,3 km (+0,8 %) : il tombait plus juste, mais sur des lieux que le tableau ne cite pas. Excès à vélo (km routés pour km du tableau) : Belleville-sur-Vie → L'Herbergement (19 pour 15), Pons → Cognac (26,4 pour 23), Jarnac-Champagne → Pons (14,1 pour 11), Cognac → Dompierre-sur-Charente (16,9 pour 14), Yves → La Rochelle (18,6 pour 16), Saintes → Saint-Porchaire (16,4 pour 14), La Rochelle → Dompierre-sur-Mer (9,3 pour 7), Rochefort → Yves (16,8 pour 15). En voiture (OSRM), Jarnac-Champagne → Pons, Pons → Cognac, Cognac → Dompierre-sur-Charente et Yves → La Rochelle restent au-dessus du tableau, Belleville-sur-Vie → L'Herbergement en est proche (15,9 km) ; Rochefort → Yves (18,1 pour 15) et L'Herbergement → Montaigu (12,8 pour 10 ; 10,5 à vélo) s'en écartent davantage qu'à vélo. À Beychac, la voiture fait un aller-retour d'environ 1,2 km ; le tracé à vélo n'en fait pas."
           }
         ]
       },
@@ -157,7 +157,7 @@
           {"label": "Patay", "km": 338, "lat": 48.04853, "lon": 1.69385},
           {"label": "Sancheville", "km": 357, "lat": 48.19278, "lon": 1.57685},
           {"label": "Dammarie", "km": 375, "lat": 48.34429, "lon": 1.49405},
-          {"label": "Chartres", "km": 387, "lat": 48.4378, "lon": 1.46236},
+          {"label": "Chartres", "km": 387, "lat": 48.4439, "lon": 1.4891},
           {"label": "Gallardon", "km": 405, "lat": 48.52434, "lon": 1.68969},
           {"label": "Orphin", "km": 413, "lat": 48.57837, "lon": 1.77979},
           {"label": "Rambouillet", "km": 423, "lat": 48.64529, "lon": 1.81921},
@@ -167,13 +167,13 @@
           {"label": "Buc", "km": 455, "lat": 48.77411, "lon": 2.1259},
           {"label": "Versailles", "km": 458, "lat": 48.80384, "lon": 2.12465}
         ],
-        "note": "Lieux et km : tableau « Distances et points de contrôle » de la page de l'étape sur Wikipédia FR (CC BY-SA), https://fr.wikipedia.org/wiki/6e_étape_du_Tour_de_France_1903 ; `km` de chaque via = km du tableau. Arrivée placée à Ville-d'Avray (restaurant du Père Auto, km 462 du tableau, non situé : mairie), suivie d'un parcours neutralisé jusqu'au Parc des Princes (km 471), non tracé. Saumur est placée rue de Rouen (contrôle au Café de la Gare, 2, rue de Rouen). Chemin Nantais est placé à l'arrêt de bus de ce nom, La Croix-de-Lorraine sur la rue de ce nom (ancienne commune de Saint-Jean-de-Linières). Départ réel route d'Angers (restaurant Babonneau, sans km, non situé) : le tracé part de Nantes. La Ronde (Vivy), sans km au tableau, et Chouzé-sur-Loire (km 155) ne sont pas repris : bien que le tableau cite Chouzé, la page dit la levée de la Loire fermée à Saumur et Chouzé évitée. La Flèche, Le Mans et Nogent-le-Rotrou, qui figuraient dans l'ancien parcours, ne sont pas dans ce tableau : retirés.",
+        "note": "Lieux et km : tableau « Distances et points de contrôle » de la page de l'étape sur Wikipédia FR (CC BY-SA), https://fr.wikipedia.org/wiki/6e_étape_du_Tour_de_France_1903 ; `km` de chaque via = km du tableau. Arrivée placée à Ville-d'Avray (restaurant du Père Auto, km 462 du tableau, non situé : mairie), suivie d'un parcours neutralisé jusqu'au Parc des Princes (km 471), non tracé. Saumur est placée rue de Rouen (contrôle au Café de la Gare, 2, rue de Rouen). Chartres est placée à la mairie (Grand Café de France non situé). Chemin Nantais est placé à l'arrêt de bus de ce nom, La Croix-de-Lorraine sur la rue de ce nom (ancienne commune de Saint-Jean-de-Linières). Départ réel route d'Angers (restaurant Babonneau, sans km, non situé) : le tracé part de Nantes. La Ronde (Vivy), sans km au tableau, et Chouzé-sur-Loire (km 155) ne sont pas repris : bien que le tableau cite Chouzé, la page dit la levée de la Loire fermée à Saumur et Chouzé évitée. La Flèche, Le Mans et Nogent-le-Rotrou, qui figuraient dans l'ancien parcours, ne sont pas dans ce tableau : retirés.",
         "confidence": [
           {
             "claim": "distance reconstituée en ligne vs 471 km officiels",
             "status": "UNSURE",
             "level": "moyenne",
-            "detail": "mesuré le 30/12/2026 (BRouter public, profil fastbike) : 495,2 km, soit +5,1 %, hors tolérance de peu ; le tracé s'arrête à Ville-d'Avray, au km 462 du tableau (+7,2 % sur cette base), les 9 km neutralisés jusqu'au Parc des Princes n'étant pas tracés. L'ancien parcours (La Flèche, Le Mans, Nogent-le-Rotrou, absents du tableau) donnait 390,7 km (-17,0 %). Excès les plus nets par rapport aux km du tableau : Orléans → Saint-Péravy-la-Colombe (22,4 km pour 16 ; 18,9 km à vol d'oiseau), Chaumont-sur-Loire → Chouzy-sur-Cisse et Chartres → Gallardon ; la voiture (OSRM) les donne aussi au-dessus du tableau. Cause non établie au-delà : routes d'aujourd'hui, ou km du tableau approchés."
+            "detail": "mesuré le 30/12/2026 (BRouter public, profil fastbike) : 492,2 km, soit +4,5 %, dans la tolérance. Ce chiffre flatte le tracé : il s'arrête à Ville-d'Avray, au km 462 du tableau, les 9 km neutralisés jusqu'au Parc des Princes n'étant pas tracés ; sur la base de 462 km l'écart est de +6,5 %, hors tolérance. L'ancien parcours (La Flèche, Le Mans, Nogent-le-Rotrou, absents du tableau) donnait 390,7 km (-17,0 %). Par endroits la ligne droite dépasse déjà d'un kilomètre ou plus le tableau, alors qu'aucune route ne fait moins : Orléans → Saint-Péravy-la-Colombe (18,9 km pour 16 ; 22,4 à vélo), Les Rosiers-sur-Loire → Saint-Lambert-des-Levées (14,6 pour 13), Chaumont-sur-Loire → Chouzy-sur-Cisse (7,1 pour 6), Versailles → Ville-d'Avray (5,5 pour 4) et Saint-Jean-de-Linières → Angers (8 pour 7). Le km du tableau y est faux ; pour les deux derniers, où un point est approché, la position peut aussi jouer."
           }
         ]
       }

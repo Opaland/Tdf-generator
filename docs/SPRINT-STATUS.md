@@ -3696,8 +3696,11 @@ et côtes traversées avec leur kilomètre.
   La Flèche, Le Mans et Nogent-le-Rotrou retirés ; écart remesuré au BRouter
   public et affiché avec l'ancien. Résultat : étape 5 à 454,2 km pour 425
   (+6,9 %, +0,8 % avec l'ancien parcours, qui tombait juste sur des lieux non
-  cités) ; étape 6 à 495,2 km pour 471 (+5,1 %, −17,0 % avant), tracée jusqu'à
-  Ville-d'Avray (km 462). Ces étapes ne sont pas versées dans
+  cités) ; étape 6 à 492,2 km pour 471 (+4,5 %, −17,0 % avant), tracée jusqu'à
+  Ville-d'Avray (km 462, soit +6,5 % sur cette base). Audit : Chartres était
+  placée à la mairie de Lucé, corrigé ; points relus contre les communes de
+  geo.api.gouv.fr (hors communes fusionnées, seul écart restant : les Quatre
+  Pavillons, rendus à Cenon, à la limite de Lormont). Ces étapes ne sont pas versées dans
   `stage_itineraries.json` : ce fichier et ses textes sont réservés aux profils
   officiels (pas de tracé publié ni de communes traversées pour 1903).
 
