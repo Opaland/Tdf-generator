@@ -7646,3 +7646,22 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   écart au contrôle et écart affiché notés. Audit de curation (Mireille) passé
   une fois et repris ; restent les paires où le km de l'itinéraire est plus
   court que le vol d'oiseau, notées.
+
+## Routes disparues ou changées depuis la course, 1961-1974 (issue #1179)
+
+- [x] 33.41 (S) Une note sourcée dit, sur chaque étape concernée de 1961 à 1974,
+  que la route de la course a disparu ou changé. CA, déclarés avant les
+  données :
+  - lac de Grand'Maison (1961/10, 1963/16, 1966/16), lac du Mont-Cenis
+    (1961/10), lac de Vouglans (1963/18), lac de Sainte-Croix (1967/12, à la
+    place de l'hypothèse écrite), tunnel du Galibier (1964/8, 1966/16,
+    1967/10, 1969/10, 1972/14a, 1973/8, 1974/11) ;
+  - chaque affirmation vérifiée (carte IGN d'époque, photographie actuelle,
+    Wikipédia, tracé publié) ; aucun chiffre sans mesure ni source ;
+  - aucune année hors de 1961-1974, aucun point déplacé, aucun tracé
+    redessiné ; aucun récit masqué ni texte périmé ;
+  - `npm test`, `npm run lint` et `npm run demo` passent.
+
+  Fait le 30/12/2026 : notes posées sur 11 étapes. Restent : la date du barrage
+  du Mont-Cenis n'est pas écrite (non vérifiée) ; les récits de 1963/18 et
+  1964/8 étaient déjà périmés avant ces notes et le restent.
