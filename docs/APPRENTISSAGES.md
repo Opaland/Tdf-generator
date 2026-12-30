@@ -516,4 +516,3 @@ entrée : on la marque « absorbée par … ».
     J'ai annoncé un « v2.0.1 » inexistant pour `c069bc0`, qui porte la
     2.0.0. Lire la version dans le commit visé
     (`git show <sha>:package.json`), jamais la déduire.
-

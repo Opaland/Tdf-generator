@@ -469,6 +469,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 30/12 : **pas de nouvelle édition** (#904). Lot 54.8 (curation
+      2.5.3) : allers-retours des étapes « ok », étapes en voiture rejouées,
+      points déjà placés et huit étapes de #1149, puis corrections de l'audit
+      Mireille. Aucune dépense d'API.
     - État au 29/12 : **pas de nouvelle édition** (#904). Lot 43.13 (#1083) :
       Sault 1956/16 et Futuroscope 1994/7 replacés, causes et allers-retours
       écrits, `okSansLui` ajouté à l'audit. Restes : #1081, #1082, #1084.
@@ -7564,7 +7568,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   vérifiée, point corrigé ou « non établie » confirmée) ; leçons de #1160 dans
   `docs/APPRENTISSAGES.md`. Contrôles et traces régénérés par les scripts du dépôt.
   Résultat : `okAllerRetour` 7 → 0 ; `okSansLui` 1 (2016/15, note mesurée :
-  −7,4 % sans le point de Cerdon) ; `voiture` 24 → 22 (1952/17 et 1953/17),
+  −7,4 % sans le point de Cerdon : aller-retour expliqué mais non corrigé) ; `voiture` 24 → 22 (1952/17 et 1953/17),
   `dejaPlace` 4 → 0. Les 7 étapes entrées depuis le compte de 17 doivent leurs
   tronçons en voiture à la 2.5.x : 1983/21 (2.5.0) et six de la 2.5.2, où des
   points ajoutés ont créé des tronçons que BRouter refuse (1952/5, 1955/3,

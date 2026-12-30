@@ -40318,7 +40318,7 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contrôle du 30/12/2026 (+3,8 % à vélo, 202,4 km routés pour 195) ; le tracé affiché donne +3,6 %. Dix lieux absents de la transcription, de Saint-Étienne-du-Grès au Tholonet, ajoutés avec les km du road book (memoireducyclisme.fr, tdf1956_15) : l'aller-retour de 3,5 km à Gardanne disparaît, la course repartant vers Beaurecueil et Le Tholonet avant Aix-en-Provence. Restent non placés Massane, Les Tuileries et Moulin du Pin. Tronçons plus longs ou plus courts que le profil, non tranchés (règle 11) : Bellegarde → Beaucaire 12,5 km routés pour 10, Saint-Rémy-de-Provence → Col de la Vayède 9,4 pour 5, Col de la Vayède → Les Baux 0,5 pour 6 (détour par les Baux non transcrit, hypothèse). Avant ces ajouts (−3,1 %), l'étape ne tenait dans la tolérance qu'avec l'aller-retour (−11,2 % sans lui)."
+     "note": "Contrôle du 30/12/2026 (+3,8 % à vélo, 202,4 km routés pour 195) ; le tracé affiché donne +3,6 %. Dix lieux absents de la transcription, de Saint-Étienne-du-Grès au Tholonet, ajoutés avec les km du road book (memoireducyclisme.fr, tdf1956_15) : l'aller-retour de 3,5 km à Gardanne disparaît, la course repartant vers Beaurecueil et Le Tholonet avant Aix-en-Provence. Restent non placés Massane, Les Tuileries et Moulin du Pin. Tronçons plus longs ou plus courts que le profil, non tranchés (règle 11) : Bellegarde → Beaucaire 12,5 km routés pour 10, Saint-Rémy-de-Provence → Col de la Vayède 9,4 pour 5, Col de la Vayède → Les Baux 0,5 pour 6. Le road book imprime « Col de La Vayède / Les Baux » au km 104, puis Maussane au km 108 : avec le col à ce km, et non au km 100 de la transcription, ces deux tronçons s'expliqueraient en grande partie ; non vérifié sur l'image, km inchangé. Avant ces ajouts (−3,1 %), l'étape ne tenait dans la tolérance qu'avec l'aller-retour (−11,2 % sans lui)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_16.jpg",
@@ -60390,7 +60390,7 @@
        "lon": 5.3551,
        "how": "commune-ign",
        "confidence": "ok",
-       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1959_20) ; mairie (geo.api.gouv.fr) (30/12/2026)"
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1959_20), qui imprime « Balanod (près de) » ; mairie (geo.api.gouv.fr) (30/12/2026)"
       },
       {
        "label": "Joudes",
@@ -60487,7 +60487,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Aller-retour de 1,9 km à Saint-Amour vers Balanod, gardé : le point est à la mairie et le road book (memoireducyclisme.fr, tdf1959_20) place Saint-Amour (km 136,5) avant Balanod (km 138,5) ; il compte dans le total (règle 24). Sans lui, l'écart passe vers +0,9 % (mesuré le 30/12/2026). Départ : Annecy → La Balme-de-S. 10,6 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+3,9 %, 202,1 km routés pour 194,5, 30/12/2026) ; le tracé affiché donne +0,7 %. Balanod, Joudes et Cuiseaux, absents de la transcription, ajoutés avec les km du road book. Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1959_20.",
+     "note": "Aller-retour de 1,9 km à Saint-Amour vers Balanod, gardé : le point est à la mairie et le road book (memoireducyclisme.fr, tdf1959_20) place Saint-Amour (km 136,5) avant Balanod « près de » (km 138,5). Balanod n'en est pas la cause : sans ce point, l'aller-retour reste (2,6 km vers Joudes, +3,8 %, mesuré le 30/12/2026), Balanod est donc gardé (règle 9). L'aller-retour compte dans le total (règle 24). Sans lui, l'écart passe vers +0,9 % (mesuré le 30/12/2026). Départ : Annecy → La Balme-de-S. 10,6 km à vol d'oiseau pour 8,5 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+3,9 %, 202,1 km routés pour 194,5, 30/12/2026) ; le tracé affiché donne +0,7 %. Balanod, Joudes et Cuiseaux, absents de la transcription, ajoutés avec les km du road book. Points placés le 30/12/2026 sur les noms et les km du road book memoireducyclisme.fr, tdf1959_20.",
      "route_check": {
       "routed_km": 202.1,
       "profile_km": 194.5,
@@ -203186,7 +203186,7 @@
        "label": "Neuilly-sur-Marne",
        "km": 34.5,
        "kind": "ville",
-       "note": "65 m imprimés ; km masqué par les flèches de département ; aucun km imprimé lisible, km interpolé entre les voisins pour l'ordre seulement, ; placé à la mairie (geo.api.gouv.fr), le road book (memoireducyclisme.fr, tdf1984_1) l'imprimant au km 34,5 (30/12/2026)",
+       "note": "65 m imprimés ; km masqué par les flèches de département sur le profil ; placé à la mairie (geo.api.gouv.fr), le road book (memoireducyclisme.fr, tdf1984_1) l'imprimant au km 34,5 (30/12/2026)",
        "confidence": "ok",
        "lat": 48.8569,
        "lon": 2.5285,
@@ -203194,9 +203194,9 @@
       },
       {
        "label": "Noisy-le-Grand",
-       "km": 40,
+       "km": 39.5,
        "kind": "ville",
-       "note": "85 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 39,5 (39,46 au trait de rappel, reprise du 13/12 et audit Mireille), à plus de 0,5 km de la graduation 40 ; placé à la mairie (geo.api.gouv.fr), le road book (memoireducyclisme.fr, tdf1984_1) l'imprimant au km 39,5 (30/12/2026)",
+       "note": "85 m imprimés ; aucun km imprimé ; colonne mesurée ≈ 39,5 (39,46 au trait de rappel, reprise du 13/12 et audit Mireille), à plus de 0,5 km de la graduation 40 ; km 39,5 du road book (règle 4) ; placé à la mairie (geo.api.gouv.fr), le road book (memoireducyclisme.fr, tdf1984_1) l'imprimant au km 39,5 (30/12/2026)",
        "confidence": "ok",
        "lat": 48.8496,
        "lon": 2.5524,
@@ -225352,7 +225352,7 @@
     "21": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1987_1996/1987/87_21.jpg",
      "length_km": 185.5,
-     "note": "Hors tolérance (+5,9 %, 184,8 km routés pour 174,5, 30/12/2026 ; le tracé affiché donne +4,6 %, dans la tolérance) : Saint-Jean-de-Maurienne, « près de » au road book (memoireducyclisme.fr, tdf1987_21), n'est plus traversé et Saint-Avre est ajouté (+6,3 % avant). Reste Mâcot → La Plagne, 18,5 km routés pour 15,5 : arrivée en station à point exact non sourcé (« place du Refuge » au road book, non trouvée par Nominatim), cause non établie. En voiture (OSRM, mêmes points, 30/12/2026) : 201,4 km, +15,4 %, plus long encore : ce n'est pas le routeur.",
+     "note": "Hors tolérance (+5,9 %, 184,8 km routés pour 174,5, 30/12/2026 ; le tracé affiché donne +4,6 %, dans la tolérance) : Saint-Jean-de-Maurienne, « près de » au road book (memoireducyclisme.fr, tdf1987_21), n'est plus traversé et Saint-Avre est ajouté (+6,3 % avant). La décision est à la limite (12,1 km à vol d'oiseau pour 12 admis) et dépend du point de Saint-Michel retenu. Reste Mâcot → La Plagne, 18,5 km routés pour 15,5 : arrivée en station à point exact non sourcé (« place du Refuge » au road book, non trouvée par Nominatim), cause non établie. En voiture (OSRM, mêmes points, 30/12/2026) : 201,4 km, +15,4 %, plus long encore : ce n'est pas le routeur.",
      "towns": [
       {
        "label": "Le Bourg-d'Oisans",
@@ -225431,7 +225431,7 @@
        "km": 91.5,
        "kind": "ville",
        "confidence": "non-place",
-       "note": "tronçon suspect (33.12) : 11 km au profil (80,5 → 91,5) pour 11,8 à vol d’oiseau entre les églises : profil légèrement court, laissé tel quel ; non placé : le road book (memoireducyclisme.fr, tdf1987_21) imprime « Saint-Jean-de-Maurienne (près de) » ; le bourg est à 12,1 km de Saint-Michel à vol d'oiseau pour 11 au profil (règle 11), la course ne le traversait vraisemblablement pas (30/12/2026)"
+       "note": "non placé : le road book (memoireducyclisme.fr, tdf1987_21) imprime « Saint-Jean-de-Maurienne (près de) », et le bourg est à 12,1 km du point de Saint-Michel retenu à vol d'oiseau pour 11 au profil (80,5 → 91,5), 11,8 km entre les églises. Décision à la limite (profil + 1 km, soit 12, règle 11) : elle dépend du point de Saint-Michel retenu (30/12/2026)"
       },
       {
        "label": "Saint-Avre",
@@ -226218,7 +226218,7 @@
        "lon": 5.04866,
        "how": "nominatim",
        "confidence": "ok",
-       "note": "tronçon suspect (33.12) : arrivée placée au centre de Dijon : 4 km d’Ahuy au profil pour 5,7 à vol d’oiseau, l’arrivée réelle est vraisemblablement au nord du centre ; arrivée placée au boulevard Maréchal-Joffre (Nominatim), nommé par le road book (memoireducyclisme.fr, tdf1987_24 : « Dijon / bd Maréchal-Joffre ») (règle 18, 30/12/2026)"
+       "note": "arrivée placée au boulevard Maréchal-Joffre (Nominatim), nommé par le road book (memoireducyclisme.fr, tdf1987_24 : « Dijon / bd Maréchal-Joffre ») (règle 18, 30/12/2026) ; posée auparavant au centre de Dijon"
       }
      ],
      "route_check": {
@@ -322918,7 +322918,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final non placée (point exact non sourcé). Ajoutés d'après le road book (memoireducyclisme.fr, tdf2016_15) : Le Mornay, Nurieux, Volognat, Ceignes et Labalme (29/12/2026). Écart du contrôle : +2,5 % (106,6 km routés pour 104) ; le tracé affiché donne +1,5 %. Ce « ok » n'est pas probant (règle 24) : Cerdon → Labalme reprend en sens inverse les 5 km de Ceignes → Cerdon ; sans lui, l'étape passe vers −7,4 % (mesuré le 30/12/2026, sans le point de Cerdon). Le road book confirme l'ordre Ceignes, Cerdon, Labalme mais ne dit pas la route entre Ceignes et Cerdon (8,9 km routés pour 6) : la descente par la D 1084 passe à la bifurcation de Labalme, et un trajet BRouter qui l'évite fait 11,3 km pour 6 au profil. Cause non établie.",
+     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final non placée (point exact non sourcé). Ajoutés d'après le road book (memoireducyclisme.fr, tdf2016_15) : Le Mornay, Nurieux, Volognat, Ceignes et Labalme (29/12/2026). Écart du contrôle : +2,5 % (106,6 km routés pour 104) ; le tracé affiché donne +1,5 %. Aller-retour expliqué mais NON corrigé : ce « ok » n'est pas probant (règle 24). Cerdon → Labalme reprend en sens inverse les 5 km de Ceignes → Cerdon ; sans lui, l'étape passe vers −7,4 % (mesuré le 30/12/2026, sans le point de Cerdon). Le road book confirme l'ordre Ceignes, Cerdon, Labalme mais ne dit pas la route entre Ceignes et Cerdon (8,9 km routés pour 6) : la descente par la D 1084 passe à la bifurcation de Labalme, et un trajet BRouter qui l'évite fait 11,3 km pour 6 au profil. Cause non établie.",
      "route_check": {
       "routed_km": 106.6,
       "profile_km": 104,
