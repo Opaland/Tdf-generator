@@ -20,7 +20,11 @@ if (require.main === module) {
     || path.join(process.env.ETAPEFORGE_DATA_DIR || path.join(__dirname, '..', 'data'), 'etapeforge.sqlite');
   if (fs.existsSync(source)) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-build-'));
-    process.on('exit', () => require('../pipeline/fsPortable').removeSync(tmp));
+    // Windows ne supprime pas un fichier ouvert (EBUSY) : fermer la copie avant.
+    process.on('exit', () => {
+      require('../backend/db').closeDb();
+      require('../pipeline/fsPortable').removeSync(tmp);
+    });
     const Database = require('better-sqlite3');
     const base = new Database(source, { readonly: true });
     base.prepare('VACUUM INTO ?').run(path.join(tmp, 'etapeforge.sqlite'));

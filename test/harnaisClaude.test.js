@@ -359,11 +359,72 @@ test('garde : trois processus qui débitent ensemble ne plantent jamais', async 
   const doc = JSON.parse(fs.readFileSync(registre, 'utf8'));
   assert.deepStrictEqual(Object.keys(doc).length, 1);
   assert.deepStrictEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.tmp')), []);
-  // Sans verrou entre processus, des débits simultanés peuvent se recouvrir
-  // (limite documentée dans pipeline/claude.js), et n'importe lequel des
-  // trois peut y perdre : le total est seulement positif et borné (issue #715).
-  const total = Object.values(doc)[0];
-  assert.ok(total > 0 && total <= 6 + 1e-9, `total ${total}`);
+  // Aucun débit perdu : 3 × 200 × 0,01 $, registre et débits annexes compris.
+  const total = new claude.Garde({ registre, env: {} }).depenseDuJour();
+  assert.ok(Math.abs(total - 6) < 1e-6, `total ${total}`);
+  assert.ok(!fs.existsSync(`${registre}.verrou`), 'verrou libéré');
+});
+
+// Windows refuse de remplacer un fichier qu'un autre processus lit : EPERM
+// simulé sur le renommage du registre.
+function avecRenommageRefuse(fois, fn) {
+  const vrai = fs.renameSync;
+  let reste = fois;
+  fs.renameSync = (de, vers) => {
+    if (String(vers).endsWith('claude-depenses.json') && reste-- > 0) {
+      throw Object.assign(new Error('EPERM: operation not permitted, rename'), { code: 'EPERM' });
+    }
+    return vrai(de, vers);
+  };
+  try { return fn(); } finally { fs.renameSync = vrai; }
+}
+
+function registreNeuf(reglages = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'garde-'));
+  const registre = path.join(dir, 'claude-depenses.json');
+  const horloge = () => Date.parse('2026-12-02T10:00:00Z');
+  return { dir, registre, g: new claude.Garde({ registre, horloge, env: {}, plafondJourUsd: 1, ...reglages }) };
+}
+
+test('garde : EPERM passager au renommage du registre (Windows) : réessayé', () => {
+  const { dir, registre, g } = registreNeuf();
+  avecRenommageRefuse(3, () => g.debiter(0.6));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(registre, 'utf8')), { '2026-12-02': 0.6 });
+  assert.deepStrictEqual(fs.readdirSync(dir), ['claude-depenses.json']);
+});
+
+test('garde : renommage toujours refusé : le débit est gardé à part et compte dans le plafond', () => {
+  const { dir, g } = registreNeuf();
+  avecRenommageRefuse(Infinity, () => { g.debiter(0.6); g.debiter(0.5); });
+  assert.ok(Math.abs(g.depenseDuJour() - 1.1) < 1e-9);
+  refuse(() => g.autoriser({ ip: 'a' }), 503);
+  assert.deepStrictEqual(fs.readdirSync(dir).filter((f) => f.endsWith('.tmp') || f.endsWith('.verrou')), []);
+  // Le registre redevient écrivable : rien n'est compté deux fois.
+  g.debiter(0.1);
+  assert.ok(Math.abs(g.depenseDuJour() - 1.2) < 1e-9);
+});
+
+test('garde : verrou pris ou abandonné : jamais volé, débit jamais perdu', () => {
+  for (const age of [0, 60]) {
+    const { registre, g } = registreNeuf({ attenteVerrouMs: 50 });
+    g.debiter(0.2);
+    const verrou = `${registre}.verrou`;
+    fs.writeFileSync(verrou, '');
+    const date = new Date(Date.now() - age * 1000);
+    fs.utimesSync(verrou, date, date);
+    g.debiter(0.3);
+    assert.ok(fs.existsSync(verrou), 'verrou d’autrui laissé en place');
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(registre, 'utf8')), { '2026-12-02': 0.2 }, 'registre non touché sans le verrou');
+    assert.ok(Math.abs(g.depenseDuJour() - 0.5) < 1e-9);
+  }
+});
+
+test('garde : les débits annexes sont oubliés après les jours gardés', () => {
+  const { dir, registre, g } = registreNeuf({ joursGardes: 2 });
+  fs.writeFileSync(`${registre}.debit_2026-11-01_0.4_1-aa`, '');
+  fs.writeFileSync(`${registre}.debit_2026-12-01_0.4_1-bb`, '');
+  g.debiter(0.1);
+  assert.deepStrictEqual(fs.readdirSync(dir).filter((f) => f.includes('.debit_')), ['claude-depenses.json.debit_2026-12-01_0.4_1-bb']);
 });
 
 test('jetonsEstimes : une image compte IMAGE_JETONS, pas la longueur de son base64', () => {
