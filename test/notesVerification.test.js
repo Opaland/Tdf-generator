@@ -51,7 +51,7 @@ test('données réelles : aucun renvoi interne, aucune mesure perdue, parenthès
     assert.doesNotMatch(o, /(?<!\w)\(\s*\)|\(\s*[,;:]|\bvoir\s*[).,;]|\bqu'\s|\bl'\s|(?<![.\w])de\s*[).]|,\s*[).]/i, o);
     assert.deepStrictEqual(mesures(o), mesures(n), n);
     assert.strictEqual(solde(o), solde(n), n);
-    assert.strictEqual((o.match(/\w\(\)/g) || []).length, (n.match(/\w\(\)/g) || []).length, o);
+    assert.strictEqual((o.match(/\w\(\)/g) || []).length, (n.replace(/`[^`]*`/g, '').match(/\w\(\)/g) || []).length, o);
     assert.doesNotMatch(o, /—\s*\)|dépend de \(/, o);
   }
 });
@@ -67,6 +67,23 @@ test('fiche d\'étape : les notes de vérification arrivent sans renvoi interne'
   }
   assert.ok(details.length, 'aucune note : le test ne vérifie rien');
   for (const d of details) assert.doesNotMatch(d, RENVOI, d);
+});
+
+test('notes affichées : aucun identifiant entre accents graves (#1149)', () => {
+  const { noteVerificationPublique } = require('../pipeline/notesPubliques');
+  assert.strictEqual(noteVerificationPublique('Aucun `approximated`, biais `near` chaîné, 10 tours développés par `laps`.'),
+    'Aucun point placé par approximation, biais de proximité chaîné, 10 tours développés en tours répétés.');
+  const historique = require('../pipeline/data/historic_routes.json');
+  const restes = [];
+  (function parcourir(o) {
+    if (typeof o === 'string') {
+      const p = noteVerificationPublique(o);
+      // Et aucun accord cassé par un remplacement.
+      const m = p.match(/.{0,40}(`|(?<!\p{L})de le (choix|calibrage|résultat)| (le|un) arrivée ).{0,40}/u);
+      if (m) restes.push(m[0]);
+    } else if (o && typeof o === 'object') Object.values(o).forEach(parcourir);
+  })(historique);
+  assert.deepStrictEqual(restes, []);
 });
 
 test('notes affichées : ni « cette session », ni « cette branche », ni fichier entre accents graves (#1160)', () => {
