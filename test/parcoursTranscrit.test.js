@@ -9,7 +9,11 @@ const assert = require('node:assert');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-transcrit-'));
 process.env.ETAPEFORGE_DATA_DIR = dir;
 process.env.ETAPEFORGE_OFFLINE = '1';
-after(() => fs.rmSync(dir, { recursive: true, force: true }));
+// Base fermée avant : Windows ne supprime pas un fichier ouvert (EPERM).
+after(() => {
+  require('../backend/db').closeDb();
+  require('../pipeline/fsPortable').removeSync(dir);
+});
 
 const { getDb } = require('../backend/db');
 const { stageDate } = require('../pipeline/recits');
