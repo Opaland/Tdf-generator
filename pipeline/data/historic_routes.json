@@ -1,7 +1,7 @@
 {
   "1903": {
     "highlight": "Premier Tour de France",
-    "notes": "Points de passage d'après les parcours décrits sur Wikipédia (articles « 1903 Tour de France » et étapes détaillées, CC BY-SA), recoupés avec bikeraceinfo.com, mon-sejour-en-montagne.com et cols-cyclisme.com. Tracé reconstitué sur le réseau routier actuel : les distances diffèrent des distances officielles de 1903.",
+    "notes": "Points de passage d'après les parcours décrits sur Wikipédia (articles « 1903 Tour de France » et étapes détaillées, CC BY-SA), recoupés avec bikeraceinfo.com, mon-sejour-en-montagne.com et cols-cyclisme.com ; étapes 5 et 6 : tableaux des distances et points de contrôle de leurs pages sur Wikipédia FR. Tracé reconstitué sur le réseau routier actuel : les distances diffèrent des distances officielles de 1903.",
     "stages": {
       "1": {
         "start": "Montgeron",
@@ -70,33 +70,112 @@
         "note": "Langon ajouté le 24/09/2026 (audit tolérance ±5%) : sans ce via, la reconstitution en ligne (fastbike) donnait 251,1 km pour 268 km officiels (-6,3 %), hors tolérance. Langon est une ville réelle sur l'itinéraire direct Marmande → Bordeaux (vallée de la Garonne, actuelle RN113/A62) — avec ce via, 257,6 km (-3,9 %), dans la tolérance."
       },
       "5": {
+        "start": {"label": "Bordeaux (Lormont, Les Quatre Pavillons)", "lat": 44.86578, "lon": -0.51346},
+        "finish": {"label": "Nantes (vélodrome de Longchamp)", "lat": 47.23883, "lon": -1.57343},
         "vias": [
-          "Saintes",
-          "Rochefort",
-          "La Rochelle",
-          "Niort",
-          "La Roche-sur-Yon"
+          {"label": "Beychac", "km": 10, "lat": 44.87772, "lon": -0.39445},
+          {"label": "Libourne", "km": 25, "lat": 44.91337, "lon": -0.24272},
+          {"label": "Guîtres", "km": 40, "lat": 45.04135, "lon": -0.18578},
+          {"label": "Montguyon", "km": 62, "lat": 45.21716, "lon": -0.18819},
+          {"label": "Chevanceaux", "km": 72, "lat": 45.30353, "lon": -0.2319},
+          {"label": "Barbezieux-Saint-Hilaire", "km": 92, "lat": 45.4719, "lon": -0.15578},
+          {"label": "Archiac", "km": 105, "lat": 45.52278, "lon": -0.30124},
+          {"label": "Jarnac-Champagne", "km": 117, "lat": 45.5571, "lon": -0.40257},
+          {"label": "Pons", "km": 128, "lat": 45.57792, "lon": -0.54754},
+          {"label": "Cognac", "km": 151, "lat": 45.69316, "lon": -0.32502},
+          {"label": "Dompierre-sur-Charente (Le Pontreau)", "km": 165, "lat": 45.71801, "lon": -0.49295},
+          {"label": "Saintes", "km": 178, "lat": 45.74607, "lon": -0.63007},
+          {"label": "Saint-Porchaire", "km": 192, "lat": 45.82164, "lon": -0.7865},
+          {"label": "Tonnay-Charente", "km": 209, "lat": 45.94342, "lon": -0.89131},
+          {"label": "Rochefort", "km": 216, "lat": 45.93666, "lon": -0.96164},
+          {"label": "Yves (Le Marouillet)", "km": 231, "lat": 46.0415, "lon": -1.04455},
+          {"label": "La Rochelle", "km": 247, "lat": 46.1581, "lon": -1.15321},
+          {"label": "Dompierre-sur-Mer", "km": 254, "lat": 46.18861, "lon": -1.06382},
+          {"label": "Marans", "km": 271, "lat": 46.30961, "lon": -0.99325},
+          {"label": "Chaillé-les-Marais", "km": 282, "lat": 46.39888, "lon": -1.02516},
+          {"label": "Luçon", "km": 298, "lat": 46.45547, "lon": -1.17007},
+          {"label": "Mareuil-sur-Lay-Dissais", "km": 308, "lat": 46.53219, "lon": -1.21534},
+          {"label": "Saint-Florent-des-Bois", "km": 318, "lat": 46.59444, "lon": -1.31472},
+          {"label": "La Roche-sur-Yon", "km": 330, "lat": 46.67056, "lon": -1.42696},
+          {"label": "Belleville-sur-Vie", "km": 343, "lat": 46.78269, "lon": -1.42954},
+          {"label": "L'Herbergement", "km": 358, "lat": 46.90856, "lon": -1.37779},
+          {"label": "Montaigu", "km": 368, "lat": 46.97618, "lon": -1.31217},
+          {"label": "Clisson", "km": 383, "lat": 47.08838, "lon": -1.27805},
+          {"label": "Vallet", "km": 392, "lat": 47.16154, "lon": -1.26643},
+          {"label": "Le Landreau", "km": 398, "lat": 47.20575, "lon": -1.3066},
+          {"label": "Le Loroux-Bottereau", "km": 403, "lat": 47.23854, "lon": -1.34727},
+          {"label": "Saint-Julien-de-Concelles", "km": 407, "lat": 47.25345, "lon": -1.38596},
+          {"label": "Thouaré-sur-Loire", "km": 411, "lat": 47.26688, "lon": -1.44109}
+        ],
+        "note": "Lieux et km : tableau « Distances et points de contrôle » de la page de l'étape sur Wikipédia FR (CC BY-SA), https://fr.wikipedia.org/wiki/5e_étape_du_Tour_de_France_1903 ; `km` de chaque via = km du tableau. Départ réel (km 0) aux Quatre Pavillons, à Lormont ; arrivée au vélodrome de Longchamp, placée sur la rue du Vélodrome-de-Longchamp de Nantes. Le tableau nomme aussi le passage à niveau de Tasdon, à La Rochelle (neutralisation d'une demi-heure), sans km : non repris. Positions d'après OpenStreetMap (mairie ou chef-lieu ; Le Pontreau et Le Marouillet au hameau). Niort, qui figurait dans l'ancien parcours, n'est pas dans ce tableau : retiré.",
+        "confidence": [
+          {
+            "claim": "distance reconstituée en ligne vs 425 km officiels",
+            "status": "UNSURE",
+            "level": "moyenne",
+            "detail": "mesuré le 30/12/2026 (BRouter public, profil fastbike) : 454,2 km, soit +6,9 %, hors tolérance. L'ancien parcours (avec Niort, absent du tableau) donnait 428,3 km (+0,8 %) : il tombait plus juste, mais sur des lieux que le tableau ne cite pas. Excès à vélo (km routés pour km du tableau) : Belleville-sur-Vie → L'Herbergement (19 pour 15), Pons → Cognac (26,4 pour 23), Jarnac-Champagne → Pons (14,1 pour 11), Cognac → Dompierre-sur-Charente (16,9 pour 14), Yves → La Rochelle (18,6 pour 16), Saintes → Saint-Porchaire (16,4 pour 14), La Rochelle → Dompierre-sur-Mer (9,3 pour 7), Rochefort → Yves (16,8 pour 15). En voiture (OSRM), Jarnac-Champagne → Pons, Pons → Cognac, Cognac → Dompierre-sur-Charente et Yves → La Rochelle restent au-dessus du tableau, Belleville-sur-Vie → L'Herbergement en est proche (15,9 km) ; Rochefort → Yves (18,1 pour 15) et L'Herbergement → Montaigu (12,8 pour 10 ; 10,5 à vélo) s'en écartent davantage qu'à vélo. À Beychac, la voiture fait un aller-retour d'environ 1,2 km ; le tracé à vélo n'en fait pas."
+          }
         ]
       },
       "6": {
-        "finish": "Ville-d'Avray",
+        "finish": {"label": "Ville-d'Avray", "lat": 48.82839, "lon": 2.18954},
         "vias": [
-          "Angers",
-          "La Flèche",
-          "Le Mans",
-          "Nogent-le-Rotrou",
-          "Chartres",
-          "Versailles"
+          {"label": "Chemin Nantais", "km": 13, "lat": 47.2888, "lon": -1.43368},
+          {"label": "Oudon", "km": 29, "lat": 47.34714, "lon": -1.28433},
+          {"label": "Ancenis", "km": 38, "lat": 47.36481, "lon": -1.18161},
+          {"label": "Varades", "km": 51, "lat": 47.38468, "lon": -1.02851},
+          {"label": "Saint-Georges-sur-Loire", "km": 72, "lat": 47.40829, "lon": -0.76101},
+          {"label": "Saint-Jean-de-Linières (La Croix-de-Lorraine)", "km": 82, "lat": 47.45925, "lon": -0.65538},
+          {"label": "Angers", "km": 89, "lat": 47.47399, "lon": -0.55156},
+          {"label": "La Daguenière", "km": 100, "lat": 47.41976, "lon": -0.43396},
+          {"label": "Saint-Mathurin-sur-Loire", "km": 109, "lat": 47.40989, "lon": -0.32098},
+          {"label": "Les Rosiers-sur-Loire", "km": 120, "lat": 47.35274, "lon": -0.22483},
+          {"label": "Saint-Lambert-des-Levées", "km": 133, "lat": 47.27235, "lon": -0.07188},
+          {"label": "Saumur (rue de Rouen)", "km": 136, "lat": 47.27273, "lon": -0.06355},
+          {"label": "Allonnes", "km": 146, "lat": 47.2942, "lon": 0.02363},
+          {"label": "Bourgueil", "km": 157, "lat": 47.28277, "lon": 0.17889},
+          {"label": "Restigné", "km": 161, "lat": 47.28095, "lon": 0.22858},
+          {"label": "Saint-Patrice", "km": 169, "lat": 47.28635, "lon": 0.30601},
+          {"label": "Langeais", "km": 179, "lat": 47.32393, "lon": 0.4073},
+          {"label": "Cinq-Mars-la-Pile", "km": 185, "lat": 47.34791, "lon": 0.46049},
+          {"label": "Tours", "km": 203, "lat": 47.39005, "lon": 0.68893},
+          {"label": "Montlouis-sur-Loire", "km": 213, "lat": 47.3881, "lon": 0.82693},
+          {"label": "Lussault-sur-Loire", "km": 220, "lat": 47.39825, "lon": 0.92462},
+          {"label": "Amboise", "km": 225, "lat": 47.41104, "lon": 0.9837},
+          {"label": "Chargé", "km": 229, "lat": 47.43282, "lon": 1.03133},
+          {"label": "Mosnes", "km": 235, "lat": 47.4552, "lon": 1.09974},
+          {"label": "Rilly-sur-Loire", "km": 238, "lat": 47.46677, "lon": 1.13532},
+          {"label": "Chaumont-sur-Loire", "km": 241, "lat": 47.48009, "lon": 1.18295},
+          {"label": "Chouzy-sur-Cisse", "km": 247, "lat": 47.5269, "lon": 1.24631},
+          {"label": "Blois", "km": 258, "lat": 47.58769, "lon": 1.33376},
+          {"label": "Mer", "km": 277, "lat": 47.69974, "lon": 1.50858},
+          {"label": "Beaugency", "km": 290, "lat": 47.77788, "lon": 1.63119},
+          {"label": "Meung-sur-Loire", "km": 298, "lat": 47.82858, "lon": 1.69814},
+          {"label": "Saint-Ay", "km": 303, "lat": 47.86064, "lon": 1.75354},
+          {"label": "Orléans", "km": 316, "lat": 47.90309, "lon": 1.90851},
+          {"label": "Saint-Péravy-la-Colombe", "km": 332, "lat": 48.00011, "lon": 1.69957},
+          {"label": "Patay", "km": 338, "lat": 48.04853, "lon": 1.69385},
+          {"label": "Sancheville", "km": 357, "lat": 48.19278, "lon": 1.57685},
+          {"label": "Dammarie", "km": 375, "lat": 48.34429, "lon": 1.49405},
+          {"label": "Chartres", "km": 387, "lat": 48.4439, "lon": 1.4891},
+          {"label": "Gallardon", "km": 405, "lat": 48.52434, "lon": 1.68969},
+          {"label": "Orphin", "km": 413, "lat": 48.57837, "lon": 1.77979},
+          {"label": "Rambouillet", "km": 423, "lat": 48.64529, "lon": 1.81921},
+          {"label": "Cernay-la-Ville", "km": 435, "lat": 48.67322, "lon": 1.97149},
+          {"label": "Chevreuse", "km": 442, "lat": 48.70797, "lon": 2.0408},
+          {"label": "Saint-Rémy-lès-Chevreuse", "km": 445, "lat": 48.70594, "lon": 2.07263},
+          {"label": "Buc", "km": 455, "lat": 48.77411, "lon": 2.1259},
+          {"label": "Versailles", "km": 458, "lat": 48.80384, "lon": 2.12465}
         ],
+        "note": "Lieux et km : tableau « Distances et points de contrôle » de la page de l'étape sur Wikipédia FR (CC BY-SA), https://fr.wikipedia.org/wiki/6e_étape_du_Tour_de_France_1903 ; `km` de chaque via = km du tableau. Arrivée placée à Ville-d'Avray (restaurant du Père Auto, km 462 du tableau, non situé : mairie), suivie d'un parcours neutralisé jusqu'au Parc des Princes (km 471), non tracé. Saumur est placée rue de Rouen (contrôle au Café de la Gare, 2, rue de Rouen). Chartres est placée à la mairie (Grand Café de France non situé). Chemin Nantais est placé à l'arrêt de bus de ce nom, La Croix-de-Lorraine sur la rue de ce nom (ancienne commune de Saint-Jean-de-Linières). Départ réel route d'Angers (restaurant Babonneau, sans km, non situé) : le tracé part de Nantes. La Ronde (Vivy), sans km au tableau, et Chouzé-sur-Loire (km 155) ne sont pas repris : bien que le tableau cite Chouzé, la page dit la levée de la Loire fermée à Saumur et Chouzé évitée. La Flèche, Le Mans et Nogent-le-Rotrou, qui figuraient dans l'ancien parcours, ne sont pas dans ce tableau : retirés.",
         "confidence": [
           {
             "claim": "distance reconstituée en ligne vs 471 km officiels",
             "status": "UNSURE",
-            "level": "basse",
-            "detail": "vérifié le 25/09/2026 (audit tolérance ±5%) : 389,4 km reconstitués en accès réseau réel (profil BRouter fastbike de l'appli), soit -17,3 %, hors tolérance. Contrairement aux étapes 2 et 3 de cette édition, l'écart n'est pas concentré sur un ou deux legs anormaux : les 7 ratios routé/vol d'oiseau par segment sont tous modérés (1,04 à 1,19). Le ratio distance officielle / distance à vol d'oiseau entre les 7 villes curées (471 / 337,5 = 1,40) est lui-même anormalement élevé pour un parcours à plat sans relief notable, ce qui suggère que le tracé réel de 1903 s'écartait sensiblement d'une ligne directe entre ces villes plutôt qu'un simple sous-comptage de sinuosité routière. Recherche complémentaire effectuée (villes intermédiaires Nantes-Paris 1903) sans trouver de source citant une ville supplémentaire sourcée au-delà des 7 déjà curées — aucun via ajouté pour ne pas inventer un point de passage non sourcé."
+            "level": "moyenne",
+            "detail": "mesuré le 30/12/2026 (BRouter public, profil fastbike) : 492,2 km, soit +4,5 %, dans la tolérance. Ce chiffre flatte le tracé : il s'arrête à Ville-d'Avray, au km 462 du tableau, les 9 km neutralisés jusqu'au Parc des Princes n'étant pas tracés ; sur la base de 462 km l'écart est de +6,5 %, hors tolérance. L'ancien parcours (La Flèche, Le Mans, Nogent-le-Rotrou, absents du tableau) donnait 390,7 km (-17,0 %). Par endroits la ligne droite dépasse déjà d'un kilomètre ou plus le tableau, alors qu'aucune route ne fait moins : Orléans → Saint-Péravy-la-Colombe (18,9 km pour 16 ; 22,4 à vélo), Les Rosiers-sur-Loire → Saint-Lambert-des-Levées (14,6 pour 13), Chaumont-sur-Loire → Chouzy-sur-Cisse (7,1 pour 6), Versailles → Ville-d'Avray (5,5 pour 4) et Saint-Jean-de-Linières → Angers (8 pour 7). Le km du tableau y est faux ; pour les deux derniers, où un point est approché, la position peut aussi jouer."
           }
-        ],
-        "note": "Arrivée officielle à Ville-d'Avray, suivie d'un tour d'honneur au Parc des Princes."
+        ]
       }
     }
   },
