@@ -305,7 +305,7 @@ function noteTraceHtml(km, officielKm, ecart) {
   // circuit non tracé n'est pas un écart du tracé.
   const d = ecart && Number.isFinite(ecart.delta_pct) ? ecart.delta_pct : null;
   const fort = d != null && Math.abs(d) > EF.ECART_FORT_PCT;
-  return `<div class="note" id="st-sans-parcours" role="note">${fort ? `<b>Tracé peu fiable</b> : il s'écarte de ${EF.formatDelta(d)} du profil imprimé. ` : ''}<b>Tracé routé de l'itinéraire transcrit : ${EF.esc(EF.dec(km))} km</b>${EF.aide('trace')} ` +
+  return `<div class="note" id="st-sans-parcours" role="note">${fort ? `<b>Tracé peu fiable</b> : il s'écarte de ${EF.formatDelta(d)} des kilomètres publiés. ` : ''}<b>Tracé routé de l'itinéraire transcrit : ${EF.esc(EF.dec(km))} km</b>${EF.aide('trace')} ` +
     `(distance officielle : ${EF.esc(EF.dec(officielKm))} km). C'est une route d'aujourd'hui calculée entre les lieux transcrits, pas le tracé officiel de l'époque. ` +
     'La carte et le relief ci-dessous viennent de lui ; les contrôles de cohérence portent sur la reconstitution automatique de cette fiche, ' +
     'qui ne connaît que le départ et l’arrivée.</div>';
@@ -569,6 +569,14 @@ function texteHorsLigne(full) {
     : 'trace importée hors ligne : ses altitudes ont pu être simulées. Le tracé, lui, vient du fichier.';
 }
 
+/** D'où vient l'itinéraire d'une année : un profil, sinon (règle 27) un
+ * itinéraire publié par un site tiers. */
+function motsSource(annee) {
+  return EF.ANNEES_ITINERAIRE.includes(Number(annee))
+    ? { transcrit: 'd\'un itinéraire publié par un site tiers', villages: 'd\'un itinéraire publié par un site tiers' }
+    : { transcrit: 'du profil publié', villages: 'du profil officiel' };
+}
+
 function renderFiche() {
   document.getElementById('loading').style.display = 'none';
   document.getElementById('fiche').style.display = 'block';
@@ -604,7 +612,7 @@ function renderFiche() {
     }
     p.innerHTML = `<a href="${EF.esc(`/edition.html?annee=${encodeURIComponent(it.year)}&etape=${encodeURIComponent(it.key)}`)}">` +
       `Itinéraire transcrit de l'étape, village par village (${EF.esc(it.year)}, ${EF.esc(EF.etapeBas(it.key))})</a>` +
-      ' : transcrit du profil publié, il fait référence pour le parcours.' +
+      ` : transcrit ${motsSource(it.year).transcrit}, il fait référence pour le parcours.` +
       (sansParcours ? '' : parVillages ? ' Le tracé de cette page le suit.'
         : ' Le tracé de cette page est routé à part ; il peut passer ailleurs ou donner une autre distance.');
   }
@@ -645,7 +653,7 @@ function renderFiche() {
       `${it && it.year && it.key ? ' L’itinéraire transcrit, ci-dessus, donne les lieux traversés.' : ''}</div>`;
   } else if (delta != null) {
     reconstruction +=
-      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? ', par les villages du profil officiel' : ''} — ` +
+      `<div class="reconstruction">Tracé <b>reconstitué sur le réseau routier actuel</b>${EF.aide('reconstitution')}${parVillages ? `, par les villages ${motsSource(it && it.year).villages}` : ''} — ` +
       `distance ${annonce ? 'annoncée' : 'officielle'} ${FULL.edition && FULL.edition.year ? FULL.edition.year : ''} : ` +
       `<b>${EF.dec(st.official_distance_km)} km</b> / reconstitution : <b>${EF.dec(st.generated_distance_km)} km</b> ` +
       `(écart ${EF.formatDelta(delta)})${EF.aide('ecart')}${circuit ? `. Circuit final non tracé : ${EF.esc(circuit.detail)}` : ''}</div>`;
@@ -1422,7 +1430,7 @@ function renderHeartRate(st, samples) {
   renderHrZones(samples || []);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { toPayload, pointsAffiches, carteTrace, texteHorsLigne, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
+if (typeof module !== 'undefined' && module.exports) module.exports = { motsSource, toPayload, pointsAffiches, carteTrace, texteHorsLigne, confianceHtml, traceDeFiche, noteTraceHtml, detailControle, recitADemander, extremitesHtml, correctionsHtml, vainqueurHtml, surfaceSegments, hrSegments, csvRow, similarItemHtml, poll, climbNameSourceLabel, buildHrChart, hrZoneTimes, hrZoneBounds, buildZonesTable, HR_ZONES };
 
 // Communes traversées (Epic 12, option B) : calculées à la demande — environ
 // une requête geo.api.gouv.fr par kilomètre, donc jamais à la génération.

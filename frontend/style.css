@@ -909,3 +909,7 @@ ul.telecharger li > a { font-weight: 600; }
 .ens-frise .ens-complet { border-bottom: 5px solid var(--noir); }
 .ens-frise .ens-partiel { border-bottom: 5px dashed var(--noir); }
 .ens-frise .ens-sans, .ens-frise .ens-sans-tour { background: var(--sable); border-style: dashed; color: var(--texte); }
+
+/* Source sans altitude (édition tirée d'un itinéraire) : colonne masquée. */
+#stage-points.sans-altitude th:nth-child(4), #stage-points.sans-altitude td:nth-child(4) { display: none; }
+#col-passages.sans-altitude th:nth-last-child(-n+2), #col-passages.sans-altitude td:nth-last-child(-n+2) { display: none; }
