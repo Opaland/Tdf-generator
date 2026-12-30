@@ -7616,3 +7616,11 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
     étape, cause notée hors tolérance ; `audit-curation.js 1950 --alti` trié ;
     traces et communes traversées régénérées par les scripts du dépôt ;
   - `npm test` et `npm run lint` avant chaque commit, `npm run demo` à la fin.
+
+  Fait le 30/12/2026, relecture adverse à passer avant de cocher (le code
+  d'affichage a changé) : 775 points placés sur 846, 71 non placés et motivés ;
+  0 tronçon en voiture (OSRM) au contrôle et aux tracés (les tracés comptent
+  18 tronçons au profil voiture de BRouter, méthode de la story 49.5) ; 9 étapes
+  dans la tolérance (6, 9, 10, 11, 12, 15, 16, 17, 19), les 13 autres
+  de +5,2 à +10,8 % avec la cause en note.
+

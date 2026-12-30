@@ -656,5 +656,9 @@ dans la même PR que son correctif.
     trop, chiffre faux) : un km qui contredit l'ordre ou la suite est corrigé,
     la note cite le km publié et dit « km approché » pour qu'il s'affiche
     « ≈ ». Une arrivée modifiée en course (1950/15 et 16, frontière
-    italienne) suit l'itinéraire réellement couru, pas le programme.
-
+    italienne) suit l'itinéraire réellement couru, pas le programme. Deux leçons du premier essai (1950) : quand, après
+    retrait d'un point, l'excès de la règle 11 réapparaît entre deux lieux
+    sûrs, c'est le km de la source qui est court — garder les deux points et
+    l'écrire, au lieu de retirer les lieux de proche en proche ; un lieu noyé
+    depuis (Ubaye, lac de Serre-Ponçon) se repère sur la carte IGN d'époque
+    mais ne se trace pas : le routeur ferait le tour du lac.

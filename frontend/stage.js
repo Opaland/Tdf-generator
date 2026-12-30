@@ -305,7 +305,7 @@ function noteTraceHtml(km, officielKm, ecart) {
   // circuit non tracé n'est pas un écart du tracé.
   const d = ecart && Number.isFinite(ecart.delta_pct) ? ecart.delta_pct : null;
   const fort = d != null && Math.abs(d) > EF.ECART_FORT_PCT;
-  return `<div class="note" id="st-sans-parcours" role="note">${fort ? `<b>Tracé peu fiable</b> : il s'écarte de ${EF.formatDelta(d)} du profil imprimé. ` : ''}<b>Tracé routé de l'itinéraire transcrit : ${EF.esc(EF.dec(km))} km</b>${EF.aide('trace')} ` +
+  return `<div class="note" id="st-sans-parcours" role="note">${fort ? `<b>Tracé peu fiable</b> : il s'écarte de ${EF.formatDelta(d)} des kilomètres publiés. ` : ''}<b>Tracé routé de l'itinéraire transcrit : ${EF.esc(EF.dec(km))} km</b>${EF.aide('trace')} ` +
     `(distance officielle : ${EF.esc(EF.dec(officielKm))} km). C'est une route d'aujourd'hui calculée entre les lieux transcrits, pas le tracé officiel de l'époque. ` +
     'La carte et le relief ci-dessous viennent de lui ; les contrôles de cohérence portent sur la reconstitution automatique de cette fiche, ' +
     'qui ne connaît que le départ et l’arrivée.</div>';
