@@ -3008,6 +3008,3071 @@
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
+    },
+    "8": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_8.html",
+     "source_kind": "itineraire",
+     "length_km": 181,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 174,9 km recalculés pour 165,5 km à l’itinéraire (+5,7 %), surtout Pompaire → Reffannes (9,8 km routés pour 8). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "towns": [
+      {
+       "label": "Angers",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; départ ; position du point de 1951/7",
+       "lat": 47.47399,
+       "lon": -0.55156,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Barthélémy",
+       "km": 3.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : à 4,6 km à vol d'oiseau de Angers pour 3,5 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "La Couturdière",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Corne",
+       "km": 15.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 2004/6",
+       "lat": 47.47106,
+       "lon": -0.35146,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mazé",
+       "km": 22.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 47.45543,
+       "lon": -0.27245,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beaufort",
+       "km": 27,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 47.44119,
+       "lon": -0.21372,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les Rosiers",
+       "km": 38,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "St-Clément-des-Levées",
+       "km": 42,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 47.33116,
+       "lon": -0.1845,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "St-Martin-de-la-Place",
+       "km": 45.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 47.31528,
+       "lon": -0.1489,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "St-Lambert-des-Levées",
+       "km": 52,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : à 7,5 km à vol d'oiseau de St-Martin-de-la-Place pour 6,5 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Saumur",
+       "km": 54,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1987/10",
+       "lat": 47.25962,
+       "lon": -0.07852,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bagneux",
+       "km": 56.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à « Bagneux, à Saumur » (Nominatim)",
+       "confidence": "ok",
+       "lat": 47.24657,
+       "lon": -0.0933,
+       "how": "nominatim"
+      },
+      {
+       "label": "Distre",
+       "km": 59,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 47.22294,
+       "lon": -0.11101,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Coudray-Macouard",
+       "km": 62.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 47.20062,
+       "lon": -0.12446,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montreuil-Bellay",
+       "km": 70,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1951/8",
+       "lat": 47.13082,
+       "lon": -0.15546,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Brion",
+       "km": 79,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 47.0481,
+       "lon": -0.19099,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Thouars",
+       "km": 88,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1979/5",
+       "lat": 46.97902,
+       "lon": -0.21537,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Luzay",
+       "km": 95.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1954/9",
+       "lat": 46.9232,
+       "lon": -0.1956,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bouillé",
+       "km": 101.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à « Bouillé-Saint-Varent » (Nominatim)",
+       "confidence": "ok",
+       "lat": 46.87489,
+       "lon": -0.20552,
+       "how": "nominatim"
+      },
+      {
+       "label": "La Maucarrière",
+       "km": 107,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1954/9",
+       "lat": 46.82314,
+       "lon": -0.20803,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lageon",
+       "km": 117.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1954/9",
+       "lat": 46.73091,
+       "lon": -0.23671,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Viennay",
+       "km": 122,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1954/9",
+       "lat": 46.68951,
+       "lon": -0.24382,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Parthenay",
+       "km": 127,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1954/9",
+       "lat": 46.64813,
+       "lon": -0.24727,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pompaire",
+       "km": 131,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; position du point de 1954/9",
+       "lat": 46.60901,
+       "lon": -0.23526,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Reffannes",
+       "km": 139,
+       "kind": "ville",
+       "note": "écrit « Raffanes » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à « Reffannes » (Nominatim)",
+       "confidence": "ok",
+       "lat": 46.53696,
+       "lon": -0.18702,
+       "how": "nominatim"
+      },
+      {
+       "label": "Le Quarteron",
+       "km": 145,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Saint-Maixent",
+       "km": 155,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 46.41291,
+       "lon": -0.20689,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cerzeau",
+       "km": 161,
+       "kind": "ville",
+       "note": "écrit « Cerseau » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; placé à « Cerzeau, à Azay-le-Brûlé » (Nominatim)",
+       "confidence": "ok",
+       "lat": 46.39901,
+       "lon": -0.28811,
+       "how": "nominatim"
+      },
+      {
+       "label": "Cherveux",
+       "km": 168,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 46.4161,
+       "lon": -0.35682,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Gelais",
+       "km": 173,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8)",
+       "lat": 46.38384,
+       "lon": -0.39021,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Niort / Av. de Paris",
+       "km": 181,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_8) ; arrivée ; placé à l'avenue de Paris",
+       "lat": 46.33052,
+       "lon": -0.44065,
+       "how": "main",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 174.9,
+      "profile_km": 165.5,
+      "delta_pct": 5.7,
+      "tolerance_pct": 5,
+      "coverage_pct": 91,
+      "car_legs": 0,
+      "legs": 24,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "9": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_9.html",
+     "source_kind": "itineraire",
+     "length_km": 206,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude.",
+     "towns": [
+      {
+       "label": "Niort",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; départ",
+       "lat": 46.32392,
+       "lon": -0.46461,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Chervé",
+       "km": 6,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 46.26599,
+       "lon": -0.46575,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gript",
+       "km": 12,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 46.21332,
+       "lon": -0.46856,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Revetizon",
+       "km": 15,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « l'arrêt La Revêtizon, à Beauvoir-sur-Niort » (Nominatim)",
+       "confidence": "ok",
+       "lat": 46.19254,
+       "lon": -0.47225,
+       "how": "nominatim"
+      },
+      {
+       "label": "Beauvoir-sur-Niort",
+       "km": 16,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 46.18022,
+       "lon": -0.47415,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Charrière",
+       "km": 19,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « Prissé-la-Charrière » (Nominatim)",
+       "confidence": "ok",
+       "lat": 46.15198,
+       "lon": -0.48465,
+       "how": "nominatim"
+      },
+      {
+       "label": "Villeneuve-la-Comtesse",
+       "km": 26,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 46.09854,
+       "lon": -0.50734,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Tout-Y-Faut",
+       "km": 28,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 46.07436,
+       "lon": -0.50895,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Loulay",
+       "km": 31,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 46.04678,
+       "lon": -0.51206,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Denis-du-Pin",
+       "km": 38,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 45.98647,
+       "lon": -0.52085,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Jean-d'Angély",
+       "km": 43,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1975/7",
+       "lat": 45.9446,
+       "lon": -0.51958,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Asnières",
+       "km": 49.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 45.89372,
+       "lon": -0.51027,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Hilaire",
+       "km": 54,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « Saint-Hilaire-de-Villefranche » (Nominatim)",
+       "confidence": "ok",
+       "lat": 45.85608,
+       "lon": -0.53729,
+       "how": "nominatim"
+      },
+      {
+       "label": "Brizambourg",
+       "km": 59,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1962/9",
+       "lat": 45.82334,
+       "lon": -0.47977,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Burie",
+       "km": 67,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1962/9",
+       "lat": 45.77432,
+       "lon": -0.4209,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cognac",
+       "km": 79,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1954/9",
+       "lat": 45.69316,
+       "lon": -0.32502,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Salles-d'Angles",
+       "km": 87.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1954/9",
+       "lat": 45.61766,
+       "lon": -0.33217,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Fort-sur-le-Né",
+       "km": 92.5,
+       "kind": "ville",
+       "note": "écrit « Saint-Fort-sur-Ie-Né » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1962/9",
+       "lat": 45.57694,
+       "lon": -0.30491,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cierzac",
+       "km": 93.5,
+       "kind": "ville",
+       "note": "écrit « Clerzac » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « Cierzac » (Nominatim)",
+       "confidence": "ok",
+       "lat": 45.5686,
+       "lon": -0.3133,
+       "how": "nominatim"
+      },
+      {
+       "label": "Archiac",
+       "km": 99,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1954/9",
+       "lat": 45.52278,
+       "lon": -0.30124,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Marsillac",
+       "km": 107,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Barbezieux",
+       "km": 112,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 45.47197,
+       "lon": -0.156,
+       "how": "nominatim",
+       "confidence": "ambigu"
+      },
+      {
+       "label": "Reignac",
+       "km": 117.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 45.42271,
+       "lon": -0.18241,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Chevanceaux",
+       "km": 132,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1954/9",
+       "lat": 45.30353,
+       "lon": -0.2319,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pouillac",
+       "km": 136,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 45.26975,
+       "lon": -0.25268,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montlieu",
+       "km": 139,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 45.24349,
+       "lon": -0.25915,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Garde",
+       "km": 140,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Pierrebrune",
+       "km": 153,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9)",
+       "lat": 45.15061,
+       "lon": -0.35538,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cavignac",
+       "km": 159,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1953/8",
+       "lat": 45.10045,
+       "lon": -0.39039,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Croix-Merlet",
+       "km": 164,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « La Croix de Merlet, à Marsas » (Nominatim)",
+       "confidence": "ok",
+       "lat": 45.06181,
+       "lon": -0.39941,
+       "how": "nominatim"
+      },
+      {
+       "label": "Gueynard",
+       "km": 165,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « la rue de Gueynard, à Gauriaguet » (Nominatim)",
+       "confidence": "ok",
+       "lat": 45.05573,
+       "lon": -0.40116,
+       "how": "nominatim"
+      },
+      {
+       "label": "Saint-Antoine",
+       "km": 169,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1954/9",
+       "lat": 45.01621,
+       "lon": -0.42269,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "St-André-de-Cubzac",
+       "km": 172,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1953/8",
+       "lat": 44.99542,
+       "lon": -0.4441,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cubzac",
+       "km": 175,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « Cubzac-les-Ponts » (Nominatim)",
+       "lat": 44.97112,
+       "lon": -0.45472,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Vincent-de-Paul",
+       "km": 177,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : le point trouvé est trop loin du voisin à vol d'oiseau pour les km de l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "La Grave-d'Ambarès",
+       "km": 180,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1953/8",
+       "lat": 44.93033,
+       "lon": -0.47387,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carbon Blanc",
+       "km": 184.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1953/8",
+       "lat": 44.89377,
+       "lon": -0.50503,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Les 4 Pavillons",
+       "km": 188.5,
+       "kind": "lieu-dit",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1955/20",
+       "lat": 44.865632,
+       "lon": -0.514453,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cenon",
+       "km": 192.5,
+       "kind": "ville",
+       "note": "écrit « Cenan » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; placé à « Cenon » (Nominatim)",
+       "confidence": "ok",
+       "lat": 44.85528,
+       "lon": -0.52398,
+       "how": "nominatim"
+      },
+      {
+       "label": "La Souys",
+       "km": 194,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; non placé : à 2,9 km à vol d'oiseau de Cenon pour 1,5 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Pont de Pierre",
+       "km": 197,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; position du point de 1956/9",
+       "lat": 44.83841,
+       "lon": -0.56287,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bordeaux / Vélodrome",
+       "km": 206,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_9) ; arrivée ; placé à le parc Lescure",
+       "lat": 44.82867,
+       "lon": -0.59878,
+       "how": "main",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 209.8,
+      "profile_km": 200,
+      "delta_pct": 4.9,
+      "tolerance_pct": 5,
+      "coverage_pct": 97,
+      "car_legs": 0,
+      "legs": 36,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "10": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_10.html",
+     "source_kind": "itineraire",
+     "length_km": 202,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude.",
+     "towns": [
+      {
+       "label": "Bordeaux / Bagatelle",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; départ ; placé à Bagatelle, à Talence",
+       "confidence": "ok",
+       "lat": 44.80956,
+       "lon": -0.57403,
+       "how": "main"
+      },
+      {
+       "label": "Pont de la Maye",
+       "km": 3,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.78703,
+       "lon": -0.56981,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bouscat",
+       "km": 7,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Castres",
+       "km": 20,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1955/19",
+       "lat": 44.6966027,
+       "lon": -0.4450395,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Portets",
+       "km": 22,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.69597,
+       "lon": -0.42382,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arbanats",
+       "km": 24.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.67711,
+       "lon": -0.39412,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Virelade",
+       "km": 26.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.66563,
+       "lon": -0.38174,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Podensac",
+       "km": 29,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.65082,
+       "lon": -0.35577,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cerons",
+       "km": 32,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.63168,
+       "lon": -0.33491,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Barsac",
+       "km": 35,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.60502,
+       "lon": -0.32195,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Preignac",
+       "km": 38,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.58571,
+       "lon": -0.29526,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Langon",
+       "km": 43,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.55307,
+       "lon": -0.24493,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bazas",
+       "km": 58,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.43205,
+       "lon": -0.2126,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beaulac",
+       "km": 65.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.37185,
+       "lon": -0.24242,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Captieux",
+       "km": 75,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.29205,
+       "lon": -0.26148,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Poteau",
+       "km": 86,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : à 19,5 km à vol d'oiseau de Roquefort pour 18 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Roquefort",
+       "km": 104,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 44.03454,
+       "lon": -0.32228,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pille-L'Ardit",
+       "km": 112,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 43.96603,
+       "lon": -0.3153,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villeneuve-de-Marsan",
+       "km": 120,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1952/19",
+       "lat": 43.89176,
+       "lon": -0.30548,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Gein",
+       "km": 127,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : à 15,3 km à vol d'oiseau de Aire-sur-l'Adour pour 14 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Aire-sur-l'Adour",
+       "km": 141,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1951/12",
+       "lat": 43.70065,
+       "lon": -0.2647,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aurensan",
+       "km": 152,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 2018/18",
+       "lat": 43.61761,
+       "lon": -0.20298,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Maoudy",
+       "km": 156,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Conchez",
+       "km": 162,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10)",
+       "lat": 43.54501,
+       "lon": -0.16954,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cadillon",
+       "km": 164.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10)",
+       "lat": 43.52665,
+       "lon": -0.15866,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arricau-Bordes",
+       "km": 169,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1989/8",
+       "lat": 43.49348,
+       "lon": -0.1364,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Castillon",
+       "km": 170,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1989/8",
+       "lat": 43.48057,
+       "lon": -0.12837,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lembeye",
+       "km": 174,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1983/9",
+       "lat": 43.44902,
+       "lon": -0.11207,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Simacourbe",
+       "km": 180,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1973/15",
+       "lat": 43.44584,
+       "lon": -0.16626,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bretagne",
+       "km": 189,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Saint-Jammes",
+       "km": 192,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1976/16",
+       "lat": 43.35749,
+       "lon": -0.25173,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Morlaas",
+       "km": 194,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; position du point de 1973/15",
+       "lat": 43.34544,
+       "lon": -0.26495,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Hameau",
+       "km": 201,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; non placé : le repère connu (quartier du Hameau de Pau, 1954/11 et 1963/9) se confond avec le stade d’arrivée, 1 km plus loin",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Pau / Stade du Hameau",
+       "km": 202,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_10) ; arrivée ; placé à le stade du Hameau",
+       "lat": 43.30953,
+       "lon": -0.31693,
+       "how": "main",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 208.2,
+      "profile_km": 199,
+      "delta_pct": 4.6,
+      "tolerance_pct": 5,
+      "coverage_pct": 99,
+      "car_legs": 0,
+      "legs": 26,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "11": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_11.html",
+     "source_kind": "itineraire",
+     "length_km": 230.5,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude.",
+     "towns": [
+      {
+       "label": "Pau",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; départ ; position du point de 1952/18",
+       "lat": 43.29575,
+       "lon": -0.36857,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gan",
+       "km": 4.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1952/18 ; écart : 7,8 km à vol d'oiseau depuis Pau pour 4,5 km à l'itinéraire, les deux points sont retenus (départ réel probablement hors du centre, à confirmer)",
+       "confidence": "ok",
+       "lat": 43.22709,
+       "lon": -0.38783,
+       "how": "reprise"
+      },
+      {
+       "label": "Rebenacq",
+       "km": 12.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1953/10",
+       "lat": 43.15992,
+       "lon": -0.39646,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sévignac-Meyracq",
+       "km": 19,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1953/10",
+       "lat": 43.11313,
+       "lon": -0.41169,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Louvie-Juzon",
+       "km": 22.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1952/18",
+       "lat": 43.0865,
+       "lon": -0.41933,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Bielle",
+       "km": 26,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/13",
+       "lat": 43.05484,
+       "lon": -0.43295,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Laruns",
+       "km": 32.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/13",
+       "lat": 42.98824,
+       "lon": -0.42663,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Eaux-Bonnes",
+       "km": 38.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1952/18",
+       "lat": 42.97283,
+       "lon": -0.39276,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col d'Aubisque",
+       "km": 50.5,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/13",
+       "lat": 42.97658,
+       "lon": -0.33979,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de Soulor",
+       "km": 60.5,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1957/18",
+       "lat": 42.96062,
+       "lon": -0.26113,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arrens",
+       "km": 68.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/13",
+       "lat": 42.9562,
+       "lon": -0.21479,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Marsous",
+       "km": 70.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1952/18",
+       "lat": 42.96438,
+       "lon": -0.20161,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aucun",
+       "km": 71.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/13",
+       "lat": 42.97368,
+       "lon": -0.19379,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arras-en-Lavedan",
+       "km": 77.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1952/18",
+       "lat": 42.99193,
+       "lon": -0.12668,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Argelès Gazost",
+       "km": 80.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/13",
+       "lat": 43.00511,
+       "lon": -0.09977,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pierrefitte-Nestalas",
+       "km": 87,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.95933,
+       "lon": -0.0739,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Luz",
+       "km": 98.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.87211,
+       "lon": -0.00417,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Barèges",
+       "km": 106,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.89588,
+       "lon": 0.06224,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Tourmalet",
+       "km": 117,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.90839,
+       "lon": 0.1453,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gripp",
+       "km": 129.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.94664,
+       "lon": 0.2224,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Ste-Marie-de-Campan",
+       "km": 133.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.98481,
+       "lon": 0.22762,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Séoube",
+       "km": 136.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1952/17",
+       "lat": 42.96309,
+       "lon": 0.24957,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Espiadet",
+       "km": 141.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.94464,
+       "lon": 0.288,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col d'Aspin",
+       "km": 146.5,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.94233,
+       "lon": 0.32738,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Arreau",
+       "km": 159.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1951/14",
+       "lat": 42.90546,
+       "lon": 0.35898,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sarrancolin",
+       "km": 166.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1973/14",
+       "lat": 42.96667,
+       "lon": 0.37817,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Hèches",
+       "km": 174,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1973/14",
+       "lat": 43.01749,
+       "lon": 0.37374,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Barthe-de-Neste",
+       "km": 180.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1966/11",
+       "lat": 43.08105,
+       "lon": 0.38417,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Escala",
+       "km": 182.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1966/11",
+       "lat": 43.0828,
+       "lon": 0.40471,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Tuzaguet",
+       "km": 185.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11)",
+       "lat": 43.07947,
+       "lon": 0.4419,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Anères",
+       "km": 187.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1966/11",
+       "lat": 43.06857,
+       "lon": 0.46477,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Laurent-de-Neste",
+       "km": 189.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1983/11",
+       "lat": 43.07647,
+       "lon": 0.48445,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montrejeau",
+       "km": 196.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1954/13",
+       "lat": 43.08558,
+       "lon": 0.56853,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Seilhan-Labroquière",
+       "km": 203.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; placé à « Labroquère » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.0377,
+       "lon": 0.59289,
+       "how": "nominatim"
+      },
+      {
+       "label": "Lourès-Barousse",
+       "km": 205,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1954/13",
+       "lat": 43.02557,
+       "lon": 0.60237,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Barbazan",
+       "km": 207,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1957/17",
+       "lat": 43.0329,
+       "lon": 0.62425,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sauveterre",
+       "km": 211,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11)",
+       "lat": 43.03738,
+       "lon": 0.67331,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Loo",
+       "km": 214,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; placé à « Lôo, à Sauveterre-de-Comminges » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.05248,
+       "lon": 0.6848,
+       "how": "nominatim"
+      },
+      {
+       "label": "Valentine",
+       "km": 220.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; position du point de 1953/12",
+       "lat": 43.09491,
+       "lon": 0.70432,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Gaudens / circ. automobile",
+       "km": 230.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_11) ; arrivée ; placé à les tribunes du circuit du Comminges",
+       "lat": 43.10988,
+       "lon": 0.70713,
+       "how": "main",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 221.9,
+      "profile_km": 226,
+      "delta_pct": -1.8,
+      "tolerance_pct": 5,
+      "coverage_pct": 98,
+      "car_legs": 0,
+      "legs": 38,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "12": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_12.html",
+     "source_kind": "itineraire",
+     "length_km": 233,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude.",
+     "towns": [
+      {
+       "label": "Saint-Gaudens",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; départ ; position du point de 1953/12",
+       "lat": 43.10777,
+       "lon": 0.72472,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beauchalot",
+       "km": 10.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; non placé : à 11,7 km à vol d'oiseau de Saint-Gaudens pour 10,5 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Lestelle",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 43.1217,
+       "lon": 0.9125,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montsaunès",
+       "km": 18,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/17",
+       "lat": 43.1123,
+       "lon": 0.93681,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Salies-du-Salat",
+       "km": 20,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1989/11",
+       "lat": 43.10178,
+       "lon": 0.95818,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mane",
+       "km": 23,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1968/13",
+       "lat": 43.08184,
+       "lon": 0.9505,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Castagnède",
+       "km": 27,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1999/14",
+       "lat": 43.05388,
+       "lon": 0.97615,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Prat",
+       "km": 31.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1968/13",
+       "lat": 43.03144,
+       "lon": 1.02633,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Caumont",
+       "km": 37.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1968/13",
+       "lat": 43.03013,
+       "lon": 1.08156,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lorp",
+       "km": 41,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; non placé : à 5,1 km à vol d'oiseau de Saint-Girons pour 4 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Saint-Girons",
+       "km": 45,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1951/15",
+       "lat": 42.98419,
+       "lon": 1.14645,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lescure",
+       "km": 52,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 2005/15",
+       "lat": 43.00081,
+       "lon": 1.23453,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rimont",
+       "km": 56,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.99381,
+       "lon": 1.28105,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Castelnau-Durban",
+       "km": 61.5,
+       "kind": "ville",
+       "note": "écrit « Castelnau » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; placé à « Castelnau-Durban » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.00047,
+       "lon": 1.3407,
+       "how": "nominatim"
+      },
+      {
+       "label": "Segalas",
+       "km": 65,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; placé à « Ségalas, à Durban-sur-Arize » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.01788,
+       "lon": 1.36868,
+       "how": "nominatim"
+      },
+      {
+       "label": "La Bastide-de-Sérou",
+       "km": 70.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 43.01155,
+       "lon": 1.4284,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col Del Bouich",
+       "km": 81,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 2008/11",
+       "lat": 42.9933,
+       "lon": 1.54787,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Martin",
+       "km": 82,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; placé à « Saint-Martin-de-Caralp » (Nominatim)",
+       "confidence": "ok",
+       "lat": 42.99059,
+       "lon": 1.54372,
+       "how": "nominatim"
+      },
+      {
+       "label": "Foix",
+       "km": 87.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1955/16",
+       "lat": 42.9639,
+       "lon": 1.60538,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montgailhard",
+       "km": 92,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.93401,
+       "lon": 1.63576,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Paul-de-Jarrat",
+       "km": 96,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 2019/15",
+       "lat": 42.91222,
+       "lon": 1.66093,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Celles",
+       "km": 98,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.9165,
+       "lon": 1.6871,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Nalzen",
+       "km": 107,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 2019/15",
+       "lat": 42.91673,
+       "lon": 1.75759,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lavelanet",
+       "km": 115.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 2002/13",
+       "lat": 42.93321,
+       "lon": 1.84872,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "St-Jean-d'Aigues-Vives",
+       "km": 118,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.92471,
+       "lon": 1.87063,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "L'Aiguillon",
+       "km": 120.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.91638,
+       "lon": 1.90093,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Laborie",
+       "km": 125.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; placé à « Laborie, à Bélesta » (Nominatim)",
+       "confidence": "ok",
+       "lat": 42.91015,
+       "lon": 1.95419,
+       "how": "nominatim"
+      },
+      {
+       "label": "Les Bordes",
+       "km": 130.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 2019/15",
+       "lat": 42.90982,
+       "lon": 2.00843,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de Babourade",
+       "km": 131.5,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.90927,
+       "lon": 2.01937,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Puivert",
+       "km": 134.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.91991,
+       "lon": 2.04645,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Nebias",
+       "km": 141.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.89686,
+       "lon": 2.1149,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col du Portel",
+       "km": 145,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.87984,
+       "lon": 2.15449,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Quillan",
+       "km": 150.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.87515,
+       "lon": 2.18351,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Belvianes et Cavirac",
+       "km": 153.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.84728,
+       "lon": 2.2101,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Martin-Lys",
+       "km": 159.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.82734,
+       "lon": 2.22666,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col Camperie",
+       "km": 165,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.81072,
+       "lon": 2.27786,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lapradelles",
+       "km": 167.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; placé à « la gare de Lapradelle-Puilaurens » (Nominatim)",
+       "confidence": "ok",
+       "lat": 42.81063,
+       "lon": 2.31225,
+       "how": "nominatim"
+      },
+      {
+       "label": "Caudies-de-Fenouillèdes",
+       "km": 173.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.81318,
+       "lon": 2.37473,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Paul-de-Fenouillet",
+       "km": 184.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.81052,
+       "lon": 2.50424,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Maury",
+       "km": 192,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.81027,
+       "lon": 2.59358,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Estagel",
+       "km": 201.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1952/16",
+       "lat": 42.77191,
+       "lon": 2.69953,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de la Bataille",
+       "km": 209,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.72668,
+       "lon": 2.66925,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Millas",
+       "km": 215,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1993/15",
+       "lat": 42.69099,
+       "lon": 2.69483,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Feliu-d'Amont",
+       "km": 217,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12)",
+       "lat": 42.68591,
+       "lon": 2.72302,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Feliu-d'Aval",
+       "km": 219,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; placé à « Saint-Féliu-d'Avall » (Nominatim)",
+       "confidence": "ok",
+       "lat": 42.68026,
+       "lon": 2.74311,
+       "how": "nominatim"
+      },
+      {
+       "label": "Le Soler",
+       "km": 224,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; position du point de 1976/12",
+       "lat": 42.68199,
+       "lon": 2.79889,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Perpignan / Bd. Wilson",
+       "km": 233,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_12) ; arrivée ; placé à le boulevard Wilson",
+       "lat": 42.70194,
+       "lon": 2.89566,
+       "how": "main",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 228.1,
+      "profile_km": 218.5,
+      "delta_pct": 4.4,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 43,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "13": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_13.html",
+     "source_kind": "itineraire",
+     "length_km": 215,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 211,1 km recalculés pour 200,5 km à l’itinéraire (+5,3 %), surtout Saint-Jean-de-Védas → Montpellier (6,7 km routés pour 5). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "towns": [
+      {
+       "label": "Perpignan",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; départ ; position du point de 1952/15",
+       "lat": 42.69853,
+       "lon": 2.89531,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Verner",
+       "km": 1,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Salses",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1957/14",
+       "lat": 42.83338,
+       "lon": 2.91818,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cabanes",
+       "km": 24.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à « Les Cabanes de Fitou » (Nominatim)",
+       "confidence": "ok",
+       "lat": 42.89357,
+       "lon": 2.99646,
+       "how": "nominatim"
+      },
+      {
+       "label": "Les Cabanes",
+       "km": 31.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à « Les Cabanes de la Palme » (Nominatim)",
+       "confidence": "ok",
+       "lat": 42.95972,
+       "lon": 2.98329,
+       "how": "nominatim"
+      },
+      {
+       "label": "Sigean",
+       "km": 39.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1952/15",
+       "lat": 43.02905,
+       "lon": 2.98087,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Prat-de-Cest",
+       "km": 51.5,
+       "kind": "ville",
+       "note": "écrit « Prafs-de-Cest » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1952/15",
+       "lat": 43.11889,
+       "lon": 2.95369,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Narbonne",
+       "km": 60.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1952/15",
+       "lat": 43.18378,
+       "lon": 3.00419,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Coursan",
+       "km": 67.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1952/15",
+       "lat": 43.23474,
+       "lon": 3.05853,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Nissan",
+       "km": 76.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1957/14",
+       "lat": 43.28546,
+       "lon": 3.11901,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Béziers",
+       "km": 87.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1952/15",
+       "lat": 43.34266,
+       "lon": 3.21313,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Valros",
+       "km": 103.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1953/14",
+       "lat": 43.42006,
+       "lon": 3.36643,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pézenas",
+       "km": 110.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1953/14",
+       "lat": 43.46118,
+       "lon": 3.42283,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Montagnac",
+       "km": 116.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1981/3",
+       "lat": 43.48107,
+       "lon": 3.48369,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mèze",
+       "km": 128.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13)",
+       "lat": 43.4246,
+       "lon": 3.59884,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gigean",
+       "km": 141.5,
+       "kind": "ville",
+       "note": "écrit « Cigean » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à « Gigean » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.50083,
+       "lon": 3.71085,
+       "how": "nominatim"
+      },
+      {
+       "label": "Fabrègues",
+       "km": 149.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13)",
+       "lat": 43.55068,
+       "lon": 3.77763,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Jean-de-Vedas",
+       "km": 154.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13)",
+       "lat": 43.57518,
+       "lon": 3.82642,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Laverune",
+       "km": 156,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; non placé : à 6,7 km à vol d'oiseau de Montpellier pour 3,5 km à l'itinéraire (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Montpellier",
+       "km": 159.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à la place de la Comédie",
+       "lat": 43.60869,
+       "lon": 3.87992,
+       "how": "main",
+       "confidence": "ok"
+      },
+      {
+       "label": "Vendargues",
+       "km": 168.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à « Vendargues, église » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.65699,
+       "lon": 3.96971,
+       "how": "nominatim"
+      },
+      {
+       "label": "Castries",
+       "km": 171.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; placé à « Castries » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.67791,
+       "lon": 3.98689,
+       "how": "nominatim"
+      },
+      {
+       "label": "Restinclières",
+       "km": 178.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1961/13",
+       "lat": 43.7238,
+       "lon": 4.03747,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Boisseron",
+       "km": 184,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1961/13",
+       "lat": 43.76038,
+       "lon": 4.08161,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sommières",
+       "km": 186.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1961/13",
+       "lat": 43.78311,
+       "lon": 4.09045,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Souvignargues",
+       "km": 191,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; position du point de 1986/15",
+       "lat": 43.81478,
+       "lon": 4.12293,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Baraque-de-Montpezat",
+       "km": 197,
+       "kind": "lieu-dit",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Saint-Pierre-de-Vacquière",
+       "km": 201.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13)",
+       "lat": 43.86132,
+       "lon": 4.21309,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Nîmes / Bd. Jean Jaurès",
+       "km": 215,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_13) ; arrivée",
+       "lat": 43.83742,
+       "lon": 4.36007,
+       "how": "stage_towns",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 211.1,
+      "profile_km": 200.5,
+      "delta_pct": 5.3,
+      "tolerance_pct": 5,
+      "coverage_pct": 93,
+      "car_legs": 0,
+      "legs": 24,
+      "suspect_legs": 0,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "14": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_14.html",
+     "source_kind": "itineraire",
+     "length_km": 222,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude. Écart : 229,1 km recalculés pour 214 km à l’itinéraire (+7,1 %), surtout Lignane → Aix (12,6 km routés pour 9). Les routes d’aujourd’hui diffèrent de celles de 1950, et des lieux restent non placés.",
+     "towns": [
+      {
+       "label": "Nîmes",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; départ ; position du point de 1952/15",
+       "lat": 43.83742,
+       "lon": 4.36007,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Gervasy",
+       "km": 8,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1952/15 ; écart : 9,8 km à vol d'oiseau depuis Nîmes pour 8 km à l'itinéraire, les deux points sont retenus (départ réel probablement hors du centre, à confirmer)",
+       "confidence": "ok",
+       "lat": 43.8772,
+       "lon": 4.46935,
+       "how": "reprise"
+      },
+      {
+       "label": "Bezouce",
+       "km": 9.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1952/15",
+       "lat": 43.88129,
+       "lon": 4.48726,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Bonnet",
+       "km": 16.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14)",
+       "lat": 43.92426,
+       "lon": 4.54352,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Remoulins",
+       "km": 18.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1952/15",
+       "lat": 43.93939,
+       "lon": 4.56828,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Carrefour de la Begude",
+       "km": 26.5,
+       "kind": "lieu-dit",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; placé à « La Bégude, à Domazan » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.95543,
+       "lon": 4.659,
+       "how": "nominatim"
+      },
+      {
+       "label": "Avignon",
+       "km": 40.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/17",
+       "lat": 43.94925,
+       "lon": 4.8059,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Réalpanier",
+       "km": 44.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14)",
+       "lat": 43.95202,
+       "lon": 4.85833,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Morières",
+       "km": 48.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.94249,
+       "lon": 4.90476,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Châteauneuf-de-Gadagne",
+       "km": 53,
+       "kind": "ville",
+       "note": "écrit « Châteauneuf-de-Cadagne » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; placé à « Châteauneuf-de-Gadagne » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.9276,
+       "lon": 4.94427,
+       "how": "nominatim"
+      },
+      {
+       "label": "Le Thor",
+       "km": 57.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.92882,
+       "lon": 4.99458,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "L'Isle-sur-la-Sorgue",
+       "km": 62.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.91854,
+       "lon": 5.05154,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Coustellet",
+       "km": 72.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 2008/14",
+       "lat": 43.8676,
+       "lon": 5.14472,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beaumettes",
+       "km": 77.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.85849,
+       "lon": 5.20229,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Notre-Dame-de-Lumières",
+       "km": 80,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; placé à « Lumières, à Goult » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.85967,
+       "lon": 5.23296,
+       "how": "nominatim"
+      },
+      {
+       "label": "Pont-Julien",
+       "km": 86.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; placé à « le pont Julien » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.86272,
+       "lon": 5.30649,
+       "how": "nominatim"
+      },
+      {
+       "label": "Le Chêne",
+       "km": 90,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; placé à « Le Chêne, à Gargas » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.87996,
+       "lon": 5.33944,
+       "how": "nominatim"
+      },
+      {
+       "label": "Apt",
+       "km": 94.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.876,
+       "lon": 5.3944,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Pointu",
+       "km": 101.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1956/16",
+       "lat": 43.83576,
+       "lon": 5.3511,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lourmarin",
+       "km": 112,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1956/16",
+       "lat": 43.76382,
+       "lon": 5.36223,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cadenet",
+       "km": 116.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.73468,
+       "lon": 5.37379,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Christophe",
+       "km": 120,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.70873,
+       "lon": 5.36204,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rognes",
+       "km": 126,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14)",
+       "lat": 43.66383,
+       "lon": 5.3469,
+       "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Lignane",
+       "km": 136,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.58787,
+       "lon": 5.3759,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Aix-en-Provence",
+       "km": 145,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.52984,
+       "lon": 5.44747,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Barque",
+       "km": 155.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.4787,
+       "lon": 5.53822,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Pomme",
+       "km": 165,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1951/18",
+       "lat": 43.40594,
+       "lon": 5.5757,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Bouilladisse",
+       "km": 167,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/15",
+       "lat": 43.39342,
+       "lon": 5.59553,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Destrousse",
+       "km": 169,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/15",
+       "lat": 43.37658,
+       "lon": 5.60583,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Roquevaire",
+       "km": 173,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/15",
+       "lat": 43.34928,
+       "lon": 5.60461,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pont de l'Étoile",
+       "km": 175.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/15",
+       "lat": 43.3271,
+       "lon": 5.59706,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Gémenos",
+       "km": 180,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1957/12",
+       "lat": 43.29617,
+       "lon": 5.62952,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Col de l'Ange",
+       "km": 185.5,
+       "kind": "col",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/16",
+       "lat": 43.2658,
+       "lon": 5.66987,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cuges-les-Pins",
+       "km": 189,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/16",
+       "lat": 43.27482,
+       "lon": 5.70147,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Camp",
+       "km": 195.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1955/10",
+       "lat": 43.25686,
+       "lon": 5.75036,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Laouque",
+       "km": 199,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Le Brulat",
+       "km": 201.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14)",
+       "lat": 43.21237,
+       "lon": 5.77818,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Beausset",
+       "km": 205,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/16",
+       "lat": 43.19883,
+       "lon": 5.80072,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sainte-Anne",
+       "km": 209,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; placé à « Sainte-Anne-d'Évenos » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.17215,
+       "lon": 5.82988,
+       "how": "nominatim"
+      },
+      {
+       "label": "Ollioules",
+       "km": 214,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; position du point de 1953/16",
+       "lat": 43.13968,
+       "lon": 5.84836,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Toulon /Av. Amiral Aube",
+       "km": 222,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_14) ; arrivée ; placé à l'avenue Amiral-Aube",
+       "lat": 43.12695,
+       "lon": 5.9199,
+       "how": "main",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 229.1,
+      "profile_km": 214,
+      "delta_pct": 7.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 96,
+      "car_legs": 0,
+      "legs": 38,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
+    },
+    "15": {
+     "source_url": "https://memoireducyclisme.fr/eta_tdf_1950_1959/tdf1950_15.html",
+     "source_kind": "itineraire",
+     "length_km": 205.5,
+     "note": "Itinéraire publié par un site tiers (memoireducyclisme.fr), faute de profil : seuls les lieux et les km sont repris, sans altitude.",
+     "towns": [
+      {
+       "label": "Toulon",
+       "km": 0,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; départ ; position du point de 1953/16",
+       "lat": 43.12573,
+       "lon": 5.93049,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Bayorre",
+       "km": 13,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1957/12",
+       "lat": 43.12467,
+       "lon": 6.09909,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Hyères",
+       "km": 16,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1953/16",
+       "lat": 43.12026,
+       "lon": 6.13016,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Londe-les-Maures",
+       "km": 25,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1953/16",
+       "lat": 43.13813,
+       "lon": 6.23553,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Verrerie",
+       "km": 33,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.15068,
+       "lon": 6.30478,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Lavandou",
+       "km": 39,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1964/10a",
+       "lat": 43.13838,
+       "lon": 6.37013,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Saint-Clair",
+       "km": 41,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; placé à « Saint-Clair, au Lavandou » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.14573,
+       "lon": 6.38142,
+       "how": "nominatim"
+      },
+      {
+       "label": "Cavalière",
+       "km": 46,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.15519,
+       "lon": 6.42568,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Canadel",
+       "km": 50,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.15986,
+       "lon": 6.46403,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Le Rayol",
+       "km": 52,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.1589,
+       "lon": 6.47863,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cavalaire",
+       "km": 60,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.1723,
+       "lon": 6.53192,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Croix Valmer",
+       "km": 65,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.20372,
+       "lon": 6.56764,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Foux",
+       "km": 72,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; placé à « La Foux, à Gassin » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.26306,
+       "lon": 6.57683,
+       "how": "nominatim"
+      },
+      {
+       "label": "Saint-Pons-des-Mures",
+       "km": 74,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Beauvallon",
+       "km": 77,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; placé à « Beauvallon, à Grimaud » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.29527,
+       "lon": 6.59724,
+       "how": "nominatim"
+      },
+      {
+       "label": "Sainte-Maxime",
+       "km": 81,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1953/16",
+       "lat": 43.30871,
+       "lon": 6.63771,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Val d'Esquières",
+       "km": 89,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : le point trouvé est à l'écart de la route, le tracé y ferait un aller-retour de 1,1 km (règle 9)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Saint-Aygulf",
+       "km": 95,
+       "kind": "ville",
+       "note": "écrit « Saint-Auygulf » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; placé à « Saint-Aygulf » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.38592,
+       "lon": 6.72243,
+       "how": "nominatim"
+      },
+      {
+       "label": "Fréjus",
+       "km": 102,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1952/13",
+       "lat": 43.43303,
+       "lon": 6.73602,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Auberge des Adrets",
+       "km": 118,
+       "kind": "lieu-dit",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.51382,
+       "lon": 6.82707,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Napoule",
+       "km": 129,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1964/10a",
+       "lat": 43.54392,
+       "lon": 6.93591,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cannes",
+       "km": 137,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1952/13",
+       "lat": 43.55152,
+       "lon": 7.01344,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Golfe Juan",
+       "km": 142,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1964/10a",
+       "lat": 43.568826,
+       "lon": 7.0741016,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Juan-les-Pins",
+       "km": 146,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1952/13",
+       "lat": 43.56764,
+       "lon": 7.11417,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Antibes",
+       "km": 148,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1952/13",
+       "lat": 43.58139,
+       "lon": 7.1237,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Cros-de-Cagnes",
+       "km": 159,
+       "kind": "ville",
+       "note": "écrit « Cros de Cagne » par la source ; km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : le Cros-de-Cagnes est à 9,3 km à vol d'oiseau du point suivant pour 8 km (règle 11)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Nice",
+       "km": 167,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1952/13",
+       "lat": 43.70094,
+       "lon": 7.26839,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Villefranche",
+       "km": 173,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.70815,
+       "lon": 7.32142,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Beaulieu",
+       "km": 177,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; placé à « Beaulieu-sur-Mer » (Nominatim)",
+       "confidence": "ok",
+       "lat": 43.7088,
+       "lon": 7.33375,
+       "how": "nominatim"
+      },
+      {
+       "label": "Cap d'Ail",
+       "km": 184,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; position du point de 1953/16",
+       "lat": 43.72305,
+       "lon": 7.39694,
+       "how": "reprise",
+       "confidence": "ok"
+      },
+      {
+       "label": "Monte-Carlo",
+       "km": 189,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.7403,
+       "lon": 7.42656,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fourche-Mont-des-Mules",
+       "km": 194,
+       "kind": "côte",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; non placé : aucun lieu trouvé qui tienne dans les kilomètres de l'itinéraire (positions des autres éditions, puis Nominatim)",
+       "confidence": "non-place"
+      },
+      {
+       "label": "Roquebrune",
+       "km": 200,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15)",
+       "lat": 43.76354,
+       "lon": 7.46069,
+       "how": "commune-ign-prefixe",
+       "confidence": "ok"
+      },
+      {
+       "label": "Menton / Pl. d'Armes",
+       "km": 205.5,
+       "kind": "ville",
+       "note": "km de l'itinéraire (memoireducyclisme.fr, tdf1950_15) ; arrivée ; placé à la place d'Armes",
+       "lat": 43.76962,
+       "lon": 7.49254,
+       "how": "main",
+       "confidence": "ok"
+      }
+     ],
+     "route_check": {
+      "routed_km": 192.7,
+      "profile_km": 192.5,
+      "delta_pct": 0.1,
+      "tolerance_pct": 5,
+      "coverage_pct": 94,
+      "car_legs": 0,
+      "legs": 28,
+      "suspect_legs": 1,
+      "backtracks": 0,
+      "backtracks_uncertain": 0
+     }
     }
    }
   },
