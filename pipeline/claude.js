@@ -455,7 +455,29 @@ const GARDE_DEFAUT = {
   disjoncteurMs: 30 * 60 * 1000,
   plafondJourUsd: 5,
   joursGardes: 7,
+  attenteVerrouMs: 2000, // attente du verrou du registre
+  verrouMortMs: 10 * 1000, // au-delà, son porteur est tenu pour mort
 };
+
+/** Erreurs passagères de Windows : un fichier qu'un autre processus lit,
+ * renomme ou supprime au même instant. */
+const PASSAGERES = new Set(['EPERM', 'EACCES', 'EBUSY']);
+const ESSAIS = 20;
+
+/** Pause synchrone : debiter() l'est. Durée tirée au hasard, pour que les
+ * concurrents ne reviennent pas ensemble. */
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1 + Math.random() * ms);
+
+function insister(operation) {
+  for (let n = 1; ; n++) {
+    try {
+      return operation();
+    } catch (e) {
+      if (!PASSAGERES.has(e.code) || n >= ESSAIS) throw e;
+      pause(Math.min(2 * n, 25));
+    }
+  }
+}
 
 /** Jour UTC « AAAA-MM-JJ » : clé du registre de dépense (format propre à ce
  * fichier, jamais comparé à une date SQLite — règle 3). */
@@ -486,9 +508,22 @@ class Garde {
    * partager). Illisible ou corrompu : refus (jamais « dépense 0 »). */
   lireRegistre() {
     if (!this.registre) return { ...this.memoire };
+    const doc = this.lireFichier();
+    let annexes;
+    try {
+      annexes = this.debitsAnnexes();
+    } catch {
+      throw erreur('GARDE', 'registre de dépense illisible : appels refusés', { status: 503, reessayerDansMs: 0 });
+    }
+    for (const { j, usd } of annexes) doc[j] = (Number.isFinite(doc[j]) ? doc[j] : 0) + usd;
+    return doc;
+  }
+
+  /** Le fichier du registre seul, sans les débits annexes. */
+  lireFichier() {
     let brut;
     try {
-      brut = fs.readFileSync(this.registre, 'utf8');
+      brut = insister(() => fs.readFileSync(this.registre, 'utf8'));
     } catch (e) {
       if (e.code === 'ENOENT') return {};
       throw erreur('GARDE', 'registre de dépense illisible : appels refusés', { status: 503, reessayerDansMs: 0 });
@@ -510,7 +545,70 @@ class Garde {
     // le même fichier (relecture adverse : ENOENT et débits perdus).
     const tmp = `${this.registre}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(doc));
-    fs.renameSync(tmp, this.registre);
+    try {
+      insister(() => fs.renameSync(tmp, this.registre));
+    } catch (e) {
+      try { fs.unlinkSync(tmp); } catch { /* le registre, lui, est intact */ }
+      throw e;
+    }
+  }
+
+  /** Débits qui n'ont pas pu entrer dans le registre : un fichier vide par
+   * débit, jour et montant dans son nom. Sa création est atomique, sans
+   * verrou ni renommage ; il n'est jamais réécrit ni fusionné. */
+  debitsAnnexes() {
+    const prefixe = `${path.basename(this.registre)}.debit_`;
+    let noms;
+    try {
+      noms = fs.readdirSync(path.dirname(this.registre));
+    } catch (e) {
+      if (e.code === 'ENOENT') return [];
+      throw e;
+    }
+    return noms.filter((n) => n.startsWith(prefixe)).map((nom) => {
+      const [j, montant] = nom.slice(prefixe.length).split('_');
+      return { nom, j, usd: Number(montant) };
+    }).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.j) && Number.isFinite(d.usd) && d.usd > 0);
+  }
+
+  noterDebit(j, usd) {
+    fs.mkdirSync(path.dirname(this.registre), { recursive: true });
+    const nom = `${this.registre}.debit_${j}_${usd}_${process.pid}-${crypto.randomBytes(8).toString('hex')}`;
+    insister(() => fs.writeFileSync(nom, '', { flag: 'wx' }));
+  }
+
+  /** Exécute `operation` seul parmi les processus qui partagent le registre.
+   * Rend false sans l'exécuter si le verrou reste pris. Un verrou n'est
+   * jamais volé : deux voleurs entreraient ensemble. Celui d'un processus
+   * mort reste donc en place, et les débits passent en annexe. */
+  sousVerrou(operation) {
+    const verrou = `${this.registre}.verrou`;
+    fs.mkdirSync(path.dirname(this.registre), { recursive: true });
+    const fin = Date.now() + this.r.attenteVerrouMs;
+    let fd = null;
+    while (fd === null) {
+      try {
+        fd = fs.openSync(verrou, 'wx');
+      } catch (e) {
+        // Sous Windows, un verrou en cours de suppression répond EPERM.
+        if (e.code !== 'EEXIST' && !PASSAGERES.has(e.code)) throw e;
+        let age = 0;
+        try { age = Date.now() - fs.statSync(verrou).mtimeMs; } catch { /* libéré entre-temps */ }
+        if (age > this.r.verrouMortMs) {
+          console.warn(`[claude] verrou abandonné, à supprimer à la main : ${verrou}`);
+          return false;
+        }
+        if (Date.now() >= fin) return false;
+        pause(5);
+      }
+    }
+    try {
+      operation();
+    } finally {
+      fs.closeSync(fd);
+      try { insister(() => fs.unlinkSync(verrou)); } catch { /* vu comme abandonné ensuite */ }
+    }
+    return true;
   }
 
   depenseDuJour() {
@@ -575,23 +673,43 @@ class Garde {
     return { prevision };
   }
 
-  // Limite connue : sans verrou entre processus, deux débits strictement
-  // simultanés peuvent se recouvrir (l'un est perdu). L'éditeur local n'a
-  // qu'un processus ; un déploiement multi-processus devra verrouiller.
-
   /** Dépense réelle d'une demande autorisée (avec sa `prevision`), cumulée
    * dans le registre du jour ; la réservation est libérée. Fusion, jamais
-   * remplacement : un recul d'horloge n'efface pas les autres jours. */
+   * remplacement : un recul d'horloge n'efface pas les autres jours.
+   * Aucun débit perdu entre processus : verrou, et à défaut (verrou pris,
+   * registre impossible à lire ou à remplacer) débit annexe. */
   debiter(usd, { prevision = 0 } = {}) {
     this.reserve = Math.max(0, this.reserve - (Number.isFinite(prevision) ? prevision : 0));
     if (!Number.isFinite(usd)) throw erreur('BUDGET', 'coût inconnu : dépense impossible à compter');
     if (usd <= 0) return;
-    const j = jourUtc(this.horloge());
-    const doc = this.lireRegistre();
-    doc[j] = (Number.isFinite(doc[j]) ? doc[j] : 0) + usd;
-    const jours = Object.keys(doc).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
-    for (const k of jours.slice(0, Math.max(0, jours.length - this.r.joursGardes))) delete doc[k];
-    this.ecrireRegistre(doc);
+    const t = this.horloge();
+    const j = jourUtc(t);
+    const cumuler = (doc) => {
+      doc[j] = (Number.isFinite(doc[j]) ? doc[j] : 0) + usd;
+      const jours = Object.keys(doc).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+      for (const k of jours.slice(0, Math.max(0, jours.length - this.r.joursGardes))) delete doc[k];
+      return doc;
+    };
+    if (!this.registre) {
+      this.ecrireRegistre(cumuler({ ...this.memoire }));
+      return;
+    }
+    let ecrit = false;
+    try {
+      ecrit = this.sousVerrou(() => this.ecrireRegistre(cumuler(this.lireFichier())));
+    } catch { /* registre illisible ou impossible à remplacer : annexe */ }
+    if (!ecrit) this.noterDebit(j, usd);
+    this.oublierAnnexes(t);
+  }
+
+  /** Retire les débits annexes plus vieux que les jours gardés. */
+  oublierAnnexes(t) {
+    const limite = jourUtc(t - this.r.joursGardes * 86400000);
+    try {
+      for (const d of this.debitsAnnexes()) {
+        if (d.j < limite) fs.unlinkSync(path.join(path.dirname(this.registre), d.nom));
+      }
+    } catch { /* au prochain débit */ }
   }
 }
 
