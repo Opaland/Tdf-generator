@@ -230,7 +230,7 @@ ${lignes}
 </table>
 </div>
 <p class="meta-line">${esc(EFTrace.dPlusEdition(page.stages.map((s) => [s.key, trace(s), s]), page.stages.length))}</p>
-<p class="meta-line">Écart : la route calculée entre les lieux placés de l'étape, comparée aux kilomètres ${sansProfil(page) ? 'de l\'itinéraire' : 'du profil'} — affiché tel quel, hors tolérance compris. ${page.stages.some((s) => s.partial) ? '« partielle » : une partie seulement du profil a pu être transcrite. ' : ''}${sourceEtapes}</p>
+<p class="meta-line">Écart : la route calculée entre les lieux placés de l'étape, comparée aux kilomètres ${sansProfil(page) ? 'de l\'itinéraire' : 'du profil'} — affiché tel quel, hors tolérance compris. ${page.stages.some((s) => s.partial) ? `« partielle » : une partie seulement ${sansProfil(page) ? 'de l\'itinéraire' : 'du profil'} a pu être transcrite. ` : ''}${sourceEtapes}</p>
 ${palmares ? `<h2>Palmarès</h2>\n${palmares}` : ''}
 <h2>Village par village</h2>
 <p class="meta-line">${sansProfil(page) ? 'Lieux et kilomètres tels que l\'itinéraire publié par un site tiers les donne ; aucune altitude ; « ≈ » : kilomètre corrigé ou non publié.' : 'Lieux, kilomètres et altitudes tels que le profil officiel les imprime ; « ≈ » : kilomètre mesuré sur le profil, non imprimé sous le nom ; « ? » : altitude douteuse.'}</p>

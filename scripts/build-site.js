@@ -9,6 +9,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const EF = require('../frontend/common.js'); // années sans profil (règle 27)
 // La correction des tunnels vaut pour le site construit, pas pour la base :
 // lancé en script, le build travaille sur une copie, sans verrou sur
 // l'originale (le serveur local peut tourner). Avant tout chargement de
@@ -125,7 +126,9 @@ function accrocheAccueil(annees) {
   const tours = 'Villes de départ et d’arrivée de toutes les éditions depuis 1903.';
   if (!annees.length) return `Le Tour de France, étape par étape. ${tours}`;
   const n = annees.length;
-  return `Le parcours du Tour de France village par village, transcrit des profils officiels (1950 : d’un itinéraire publié par un site tiers) : ${n} édition${n > 1 ? 's' : ''}, `
+  const sans = annees.filter((y) => EF.ANNEES_ITINERAIRE.includes(Number(y)));
+  const tiers = sans.length ? ` (${sans.join(', ')} : d’un itinéraire publié par un site tiers)` : '';
+  return `Le parcours du Tour de France village par village, transcrit des profils officiels${tiers} : ${n} édition${n > 1 ? 's' : ''}, `
     + `de ${Math.min(...annees)} à ${Math.max(...annees)}, et leurs cols. ${tours}`;
 }
 

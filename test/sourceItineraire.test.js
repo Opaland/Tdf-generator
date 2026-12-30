@@ -48,8 +48,6 @@ test('détail d\'étape : source, contrôle et référence', () => {
 });
 
 test('GPX et chiffres du tracé : jamais « profil officiel »', () => {
-  const s = { key: '1', source_kind: 'itineraire', depart: 'A', arrivee: 'B', distance_km: 10,
-    points: [{ label: 'A', km: 0, kind: 'ville', lat: 48, lon: 2, km_printed: true }, { label: 'B', km: 10, kind: 'ville', lat: 48.05, lon: 2.05, km_printed: true }] };
   const page = ep.editionPage(1950);
   const t = require('../pipeline/traces').tracesEdition(1950);
   const e = page.stages[0];
@@ -58,7 +56,6 @@ test('GPX et chiffres du tracé : jamais « profil officiel »', () => {
     assert.doesNotMatch(texte, /(du|au) profil/);
   }
   assert.match(EFTrace.gpx(1950, e, t.etapes['1'], t.pas_alt_m), /itinéraire publié par un site tiers/);
-  assert.ok(s);
 });
 
 test('recherche par lieu : le lien dit d\'où vient l\'étape', () => {
@@ -83,4 +80,108 @@ test('textes d\'ensemble : ils nomment l\'exception', () => {
   ];
   for (const x of textes.filter((v) => OFFICIEL.test(v))) assert.match(x, /site tiers/);
   assert.match(EF.GLOSSAIRE.find((g) => g.id === 'sources').def, /site tiers/);
+});
+
+test('recherche par lieu : l\'origine de l\'étape suit le résultat', () => {
+  const { searchNear, stageItineraries } = require('../pipeline/placeSearch');
+  const its = stageItineraries();
+  assert.strictEqual(its.filter((i) => i.year === 1950).length, 22);
+  assert.ok(its.filter((i) => i.year === 1950).every((i) => i.sourceKind === 'itineraire'));
+  const it = its.find((i) => i.year === 1950);
+  const p = it.points[0];
+  const { results } = searchNear({ lat: p.lat, lon: p.lon }, 2000, { tracked: [], waypointed: [] }, [], [], [it]);
+  assert.strictEqual(results[0].sourceKind, 'itineraire');
+});
+
+test('fiche d\'étape : les mots de la source', () => {
+  global.EF = Object.assign(Object.create(EF), { qs: () => null });
+  global.location = { search: '' };
+  const { motsSource } = require('../frontend/stage.js');
+  assert.match(motsSource(1950).transcrit, /site tiers/);
+  assert.match(motsSource(1950).villages, /site tiers/);
+  assert.match(motsSource(1951).transcrit, /profil publié/);
+  assert.match(motsSource(1951).villages, /profil officiel/);
+});
+
+test('outils du Tour : nature de la source', () => {
+  const { OUTILS } = require('../pipeline/outilsTour');
+  const outil = (n) => OUTILS.find((o) => o.name === n);
+  const etapes = outil('etapes_edition').run({ annee: 1950 }).etapes;
+  assert.ok(etapes.every((e) => /site tiers/.test(e.nature_de_la_source)));
+  assert.ok(outil('etapes_edition').run({ annee: 1951 }).etapes.every((e) => !('nature_de_la_source' in e)));
+  const nom = OUTILS.find((o) => o.inputSchema.required && o.inputSchema.required.join() === 'annee,etape').name;
+  assert.match(outil(nom).run({ annee: 1950, etape: '1' }).nature_de_la_source, /site tiers/);
+  assert.ok(!('nature_de_la_source' in outil(nom).run({ annee: 1951, etape: '1' })));
+});
+
+test('en-têtes des pages et accroche du site : 1950 est dit', () => {
+  const { DESCRIPTIONS, DESCRIPTION_SITE } = require('../pipeline/enTetes');
+  for (const f of ['edition.html', 'col.html', 'passages.html']) assert.match(DESCRIPTIONS[f], /1950/, f);
+  assert.match(DESCRIPTION_SITE, /site tiers/);
+  const { accrocheAccueil } = require('../scripts/build-site');
+  assert.match(accrocheAccueil([1950, 1951]), /1950 : d’un itinéraire publié par un site tiers/);
+  assert.doesNotMatch(accrocheAccueil([1951, 1952]), /site tiers/);
+});
+
+test('pages de col : la note et la description disent l\'exception', () => {
+  global.EF = EF;
+  const C = require('../frontend/col.js');
+  const { pageCol } = require('../pipeline/pagesLisibles');
+  const { descriptionCol } = require('../pipeline/partage');
+  const col = (year) => ({ id: 'x', name: 'Col X', kind: 'col', passages: [{ year, stage: '1', km: 10, km_printed: true, altitude_m: null, category: null }] });
+  const page = (c) => pageCol({ col: c, idx: { cols: [c], years: [1950, 1951], no_tour: [] }, site: 'https://exemple.test' }).html;
+  assert.match(page(col(1950)), /1950 : kilomètre d'un itinéraire publié par un site tiers/);
+  assert.doesNotMatch(page(col(1951)), /site tiers : |itinéraire publié par un site tiers, sans/);
+  assert.match(descriptionCol(col(1950)), /site tiers/);
+  assert.doesNotMatch(descriptionCol(col(1951)), /site tiers/);
+  assert.match(C.altitudesText(col(1950)), /aucun profil/);
+  assert.match(C.altitudesText(col(1951)), /sur les profils : non imprimée/);
+  assert.match(C.nonPlaceText(col(1950)), /site tiers/);
+  assert.doesNotMatch(C.nonPlaceText(col(1951)), /site tiers/);
+  assert.match(C.autresNomsText({ ...col(1950), autres_noms: ['Y'] }), /^Aussi écrit/);
+  assert.match(C.couvertureText({ years: [1950, 1951], cols: [] }), /en 1950, faute de profils/);
+  assert.doesNotMatch(C.couvertureText({ years: [1951], cols: [] }), /site tiers/);
+});
+
+test('page d\'édition interactive : en-têtes, altitude, comparaison', () => {
+  const lib = (y) => EFEdition.libellesSource(ep.editionPage(y).stages);
+  assert.strictEqual(lib(1950).colonneKm, 'Itinéraire (km)');
+  assert.doesNotMatch(Object.values(lib(1950)).join(' '), /profil officiel|Profil \(km\)/);
+  assert.strictEqual(lib(1951).colonneKm, 'Profil (km)');
+  assert.match(EFEdition.profileSvg([], { source_kind: 'itineraire' }), /ne donne pas d.+altitude/);
+  assert.match(EFEdition.profileSvg([], {}), /pas de profil/);
+  for (const [a, b] of [[1950, 1951], [1949, 1950]]) assert.match(EFEdition.sourcesDifferentesText(a, b), /sources diffèrent/);
+  assert.strictEqual(EFEdition.sourcesDifferentesText(1951, 1952), '');
+  const c = { precedente: 1950, edition: 1951, transcriptions: {}, villes_etapes: { nouvelles: [], absentes: [] }, cols: { nouveaux: [], absents: [] } };
+  assert.match(EFEdition.comparaisonHtml(c), /sources diffèrent/);
+});
+
+test('légende du tracé : « km de l\'itinéraire », jamais « km imprimés »', () => {
+  const t = require('../pipeline/traces').tracesEdition(1950);
+  for (const s of ep.editionPage(1950).stages) {
+    const l = EFTrace.legendeParties(t.etapes[s.key], s);
+    assert.doesNotMatch(`${l.resume} ${l.limites}`, /km imprimés?/, `étape ${s.key}`);
+  }
+});
+
+test('faits donnés à la rédaction : la nature de la source, sans toucher aux autres éditions', () => {
+  const recits = require('../pipeline/recits');
+  const textes = require('../pipeline/textes');
+  const f = recits.stageFacts(1950, '1');
+  assert.match(f.nature_source, /faute de profil/);
+  assert.ok(!('distance_profil_km' in f) && Number.isFinite(f.distance_itineraire_km));
+  assert.match(recits.narrativeRequest(f).params.system, /n'a pas de profil/);
+  assert.doesNotMatch(recits.narrativeRequest(f).params.system, /imprimée sur le profil/);
+  const autre = recits.stageFacts(1951, '1');
+  assert.ok(!('nature_source' in autre) && Number.isFinite(autre.distance_profil_km));
+  assert.match(recits.narrativeRequest(autre).params.system, /imprimée sur le profil/);
+  assert.match(textes.editionFacts('1950').nature_source, /faute de profil/);
+  assert.deepStrictEqual(textes.comparaisonFacts(1951).editions_sans_profil, [1950]);
+  assert.match(textes.TYPES.comparaison.requete(textes.comparaisonFacts(1951)).params.system, /sources diffèrent/);
+  assert.ok(!('editions_sans_profil' in textes.comparaisonFacts(1953)));
+  assert.doesNotMatch(textes.TYPES.comparaison.requete(textes.comparaisonFacts(1953)).params.system, /editions_sans_profil/);
+  const avecColDe1950 = textes.colsEligibles().map((id) => textes.colFacts(id)).find((x) => x.editions_sans_profil);
+  assert.match(textes.requeteCol(avecColDe1950).params.system, /editions_sans_profil/);
+  const commune = textes.communesEligibles().map((id) => textes.communeFacts(id)).find((x) => x.editions_sans_profil);
+  assert.match(textes.requeteCommune(commune).params.system, /editions_sans_profil/);
 });

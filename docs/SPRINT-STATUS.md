@@ -469,6 +469,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 30/12, second lancement (décision de Cédric, #1175) : **1950
+      verte si la PR fusionne**, d'après un itinéraire publié par un site
+      tiers, faute de profils (story 33.39, règle 27) ; 813 points placés sur
+      846.
     - État au 30/12 : **pas de nouvelle édition** (#904). Lot 54.8 (curation
       2.5.3) : allers-retours des étapes « ok », étapes en voiture rejouées,
       points déjà placés et huit étapes de #1149, puis corrections de l'audit
@@ -7620,10 +7624,13 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
     sont repris (ni texte, ni photo, ni résultat, ni catégorie, ni
     altitude) ; une coquille de km de la source est corrigée, notée, et
     s'affiche « ≈ » ;
-  - la page d'édition, la page lisible, la fiche, les exports, la recherche par
-    lieu et les outils disent « itinéraire publié par un site tiers » pour ces
-    étapes et jamais « profil officiel » ; les phrases d'ensemble (pied de
-    page, descriptions, glossaire) nomment l'exception. Testé, test vu échouer ;
+  - la page d'édition, la page lisible, le détail d'étape, les fichiers GPX, la
+    recherche par lieu, les pages de col et de lieu et les outils disent
+    « itinéraire publié par un site tiers » pour ces étapes et jamais « profil
+    officiel » ; les en-têtes, l'accroche, le glossaire et les consignes de
+    rédaction nomment l'exception. Testé (`test/sourceItineraire.test.js`),
+    tests vus échouer sans le code ; les textes déjà rédigés gardent leur état
+    (mêmes compteurs avant et après) ;
   - positions reprises des autres éditions quand le même nom tient dans les km,
     puis géocodage (Nominatim une requête à la fois), carte IGN 1950 pour les
     lieux disparus ou incertains ; un point sans candidat compatible reste non

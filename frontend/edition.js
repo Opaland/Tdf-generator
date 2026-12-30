@@ -101,11 +101,20 @@ const EFEdition = {
     const k = c.cols;
     return `<h2>Par rapport à <a href="edition.html?annee=${EF.esc(String(a))}">${EF.esc(String(a))}</a></h2>` +
       '<p class="meta-line">Différences calculées entre les deux transcriptions, sans rédaction.' +
+      EFEdition.sourcesDifferentesText(a, c.edition) +
       (partielles.length ? ` Transcription partielle — ${EF.esc(partielles.join(' ; '))}.` : '') + '</p>' +
       `<p><b>Villes-étapes</b> : ${n(v.nombre)} (${n(v.nombre_precedente)} en ${n(a)}), dont ${n(v.communes)} déjà présentes.</p>` +
       liste('Nouvelles villes-étapes', v.nouvelles, 'aucune') + liste(`Villes-étapes de ${a} absentes`, v.absentes, 'aucune') +
       `<p><b>Cols et côtes imprimés</b> : ${n(k.nombre)} (${n(k.nombre_precedente)} en ${n(a)}), dont ${n(k.communs)} déjà franchis.</p>` +
       liste('Nouveaux cols et côtes', k.nouveaux, 'aucun') + liste(`Cols et côtes de ${a} absents`, k.absents, 'aucun');
+  },
+
+  /** Deux éditions lues sur des sources de nature différente : le dire. */
+  sourcesDifferentesText(a, b) {
+    const tiers = [a, b].filter((y) => EF.ANNEES_ITINERAIRE.includes(Number(y)));
+    return tiers.length === 1
+      ? ` Les sources diffèrent : ${tiers[0]} vient d'un itinéraire publié par un site tiers, faute de profils ; une différence peut tenir à la source plus qu'au parcours.`
+      : '';
   },
 
   /** Différences mises en mots par Claude (issue #680, partie 2) : texte
@@ -263,9 +272,18 @@ const EFEdition = {
   },
 
   /** Profil des altitudes imprimées (km imprimés et mesurés), en SVG. */
-  profileSvg(points) {
+  /** Libellés de la page d'édition qui dépendent de la source : « profil »
+   * ne se dit pas d'une édition tirée d'un itinéraire (règle 27). */
+  libellesSource(stages) {
+    const tiers = stages.length > 0 && stages.every((s) => EF.motSource(s).tiers);
+    return tiers
+      ? { tiers, colonneKm: 'Itinéraire (km)', colonneControle: 'Part contrôlée : routés pour itinéraire (couverture)', relief: 'Altitudes', sansAltitude: 'L\'itinéraire publié par un site tiers ne donne pas d\'altitude.' }
+      : { tiers, colonneKm: 'Profil (km)', colonneControle: 'Part contrôlée : routés pour profil (couverture)', relief: 'Profil des altitudes imprimées', sansAltitude: 'Moins de deux altitudes imprimées : pas de profil.' };
+  },
+
+  profileSvg(points, etape) {
     const pts = points.filter((p) => p.altitude_m != null && p.km != null);
-    if (pts.length < 2) return '<p class="meta-line">Moins de deux altitudes imprimées : pas de profil.</p>';
+    if (pts.length < 2) return `<p class="meta-line">${EF.esc(EFEdition.libellesSource(etape ? [etape] : []).sansAltitude)}</p>`;
     const W = 900;
     const H = 220;
     const pad = { l: 44, r: 12, t: 12, b: 28 };
@@ -511,6 +529,11 @@ if (typeof document !== 'undefined') {
     // `edition.html` nu reste la page d'entrée des éditions (sitemap).
     EF.pageLisible(document, `partage/edition-${p.year}.html`, document.getElementById('edition-voisines'), undefined, anneeDansLAdresse);
     document.getElementById('edition-source-etapes').innerHTML = EFEdition.sourceEtapesHtml(p.source_etapes, p.stages.some((e) => e.type));
+    const lib = EFEdition.libellesSource(p.stages);
+    document.getElementById('col-km').textContent = lib.colonneKm;
+    document.getElementById('col-controle').textContent = lib.colonneControle;
+    // Sans altitude dans la source, la colonne serait vide d'un bout à l'autre.
+    document.getElementById('stage-points').classList.toggle('sans-altitude', lib.tiers);
   }
 
   /** Carte de l'édition : une ligne par étape (lieux placés reliés en
@@ -620,9 +643,9 @@ if (typeof document !== 'undefined') {
     document.getElementById('stage-map-legende').textContent = legende.resume;
     document.getElementById('stage-map-limites').textContent = legende.limites;
     document.getElementById('stage-map-limites-bloc').hidden = !legende.limites;
-    document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : 'Profil des altitudes imprimées';
+    document.getElementById('stage-profile-titre').textContent = t ? 'Relief le long du tracé' : EFEdition.libellesSource([s]).relief;
     const boite = document.getElementById('stage-profile');
-    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s) : EFEdition.profileSvg(s.points);
+    boite.innerHTML = t ? EFTrace.profilSvg(t, traces.pas_alt_m, s.points, boite.clientWidth, s) : EFEdition.profileSvg(s.points, s);
     document.getElementById('stage-profile-note').textContent = t ? EFTrace.chiffresTexte(t, traces.pas_alt_m, s) : '';
     const gpx = document.getElementById('stage-gpx');
     gpx.hidden = !t;

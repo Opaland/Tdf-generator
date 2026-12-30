@@ -55,7 +55,39 @@ const EFCol = {
 
   autresNomsText(col) {
     const n = EFCol.autresNoms(col);
-    return n.length ? `Aussi imprimé sur les profils sous ${n.length > 1 ? 'les noms' : 'le nom'} ${n.map((x) => `« ${x} »`).join(', ')} : même lieu, une seule fiche.` : '';
+    const ou = EFCol.sansProfil(col) ? 'Aussi écrit' : 'Aussi imprimé sur les profils sous';
+    return n.length ? `${ou} ${n.length > 1 ? 'les noms' : 'le nom'} ${n.map((x) => `« ${x} »`).join(', ')} : même lieu, une seule fiche.` : '';
+  },
+
+  /** Années tirées d'un itinéraire publié par un site tiers (règle 27). */
+  anneesSansProfil() {
+    return (typeof EF !== 'undefined' && EF.ANNEES_ITINERAIRE ? EF : require('./common.js')).ANNEES_ITINERAIRE;
+  },
+
+  /** Vrai si le col n'est connu que par ces années-là : aucun profil. */
+  sansProfil(col) {
+    const tous = [...(col.passages || []), ...(col.arrivees || [])];
+    return tous.length > 0 && tous.every((p) => EFCol.anneesSansProfil().includes(Number(p.year)));
+  },
+
+  altitudesText(col) {
+    const alt = EFCol.altitudes(col);
+    if (EFCol.sansProfil(col)) return 'aucun profil (itinéraire publié par un site tiers, sans altitude)';
+    return `altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'}`;
+  },
+
+  nonPlaceText(col) {
+    return EFCol.sansProfil(col)
+      ? 'Col non placé : un itinéraire publié par un site tiers le nomme, et le lieu reste à sourcer.'
+      : 'Col non placé : son nom est imprimé sur le profil sans km propre, ou le lieu reste à sourcer.';
+  },
+
+  couvertureText(idx) {
+    const tiers = idx.years.filter((y) => EFCol.anneesSansProfil().includes(Number(y)));
+    const debut = tiers.length
+      ? `Cols et côtes relevés dans les ${idx.years.length} éditions dont le parcours a été transcrit village par village, sur les profils (en ${tiers.join(', ')}, faute de profils : dans un itinéraire publié par un site tiers) `
+      : `Cols et côtes imprimés sur les profils des ${idx.years.length} éditions dont le parcours a été transcrit village par village `;
+    return `${debut}(${idx.cols.length} cols et côtes). Les autres éditions ne sont pas couvertes.`;
   },
 
   /** Fiche d'un identifiant, y compris un ancien identifiant réuni à une
@@ -351,7 +383,7 @@ if (typeof document !== 'undefined') {
     const alt = EFCol.altitudes(col);
     const ys = EFCol.annees(col);
     document.getElementById('col-facts').textContent =
-      `${col.kind === 'côte' ? 'Côte' : 'Col'} — ${EFCol.altitude(col) !== (alt[0] ?? null) ? `altitude : ${EFCol.altitude(col)} m (référentiel des cols) ; ` : ''}altitude imprimée sur les profils : ${alt.length ? alt.map((a) => `${a} m`).join(', ') : 'non imprimée'} ; ` +
+      `${col.kind === 'côte' ? 'Côte' : 'Col'} — ${EFCol.altitude(col) !== (alt[0] ?? null) ? `altitude : ${EFCol.altitude(col)} m (référentiel des cols) ; ` : ''}${EFCol.altitudesText(col)} ; ` +
       `${EFCol.comptesText(col)} dans les étapes transcrites, ${Math.min(...ys) === Math.max(...ys) ? `en ${Math.min(...ys)}` : `de ${Math.min(...ys)} à ${Math.max(...ys)}`}.`;
     const autres = document.getElementById('col-autres-noms');
     autres.textContent = EFCol.autresNomsText(col);
@@ -387,7 +419,7 @@ if (typeof document !== 'undefined') {
     if (col.lat == null) {
       box.innerHTML = `<h2>Position</h2><p class="meta-line">${col.at_village
         ? 'Côte placée au village éponyme, pas sur la route : pas de position propre sur la carte.'
-        : 'Col non placé : son nom est imprimé sur le profil sans km propre, ou le lieu reste à sourcer.'}${EF.aide('place')}</p>`;
+        : EFCol.nonPlaceText(col)}${EF.aide('place')}</p>`;
       return;
     }
     const map = L.map('map');
@@ -407,9 +439,7 @@ if (typeof document !== 'undefined') {
       status(`Index indisponible : ${err.message}`);
       return;
     }
-    document.getElementById('col-coverage').textContent =
-      `Cols et côtes imprimés sur les profils des ${idx.years.length} éditions dont le parcours a été transcrit village par village ` +
-      `(${idx.cols.length} cols et côtes). Les autres éditions ne sont pas couvertes.`;
+    document.getElementById('col-coverage').textContent = EFCol.couvertureText(idx);
     // Avant l'affichage : la liste sort aussi pour un identifiant inconnu.
     document.getElementById('col-tri').addEventListener('change', () => showList(idx, document.getElementById('col-q').value));
     document.getElementById('col-form').addEventListener('submit', (ev) => {

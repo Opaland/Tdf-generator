@@ -227,8 +227,11 @@ const EFTrace = {
     const n = (x, un, des) => `${x} ${x > 1 ? des : un}`;
     const details = [];
     if (b.voiture) details.push(`${n(b.voiture, 'routé', 'routés')} en voiture, sans relief`);
-    if (b.douteux) details.push(`${n(b.douteux, 'contredit', 'contredisent')} le km imprimé`);
-    if (EFTrace.departDouteux(t, 1, pts) && !(EFTrace.etat(t, 1) & EFTrace.DOUTEUX)) details.push('le départ contredit le km imprimé');
+    const M = EF.motSource(s);
+    const kmDit = M.tiers ? `le km ${M.du}` : 'le km imprimé';
+    const kmsDits = M.tiers ? `km ${M.du}` : 'km imprimés';
+    if (b.douteux) details.push(`${n(b.douteux, 'contredit', 'contredisent')} ${kmDit}`);
+    if (EFTrace.departDouteux(t, 1, pts) && !(EFTrace.etat(t, 1) & EFTrace.DOUTEUX)) details.push(`le départ contredit ${kmDit}`);
     if (b.sommets) details.push(`${n(b.sommets, 'enjambe', 'enjambent')} un col ou une côte non placé`);
     const incertain = b.incertains
       ? ` En pointillé : ${n(b.incertains, 'tronçon incertain', 'tronçons incertains')} sur ${b.troncons} (${EF.dec(Math.round(b.km_incertains))} km ; ${details.join(', ')}).`
@@ -261,14 +264,14 @@ const EFTrace = {
     const c = EFTrace.ecartAffiche(t, s);
     let ecart = '';
     if (c && c.depart_exclu) {
-      ecart = ` ; hors premier tronçon (le départ réel est souvent hors de la ville), ${EF.dec(c.routed_km)} km pour ${EF.dec(c.profile_km)} km imprimés (${EFTrace.pourcent(c.delta_pct / 100)})`;
+      ecart = ` ; hors premier tronçon (le départ réel est souvent hors de la ville), ${EF.dec(c.routed_km)} km pour ${EF.dec(c.profile_km)} ${kmsDits} (${EFTrace.pourcent(c.delta_pct / 100)})`;
     } else if (c && Number.isFinite(imprime) && imprime > 0) {
-      ecart = `, pour ${EF.dec(Math.round(imprime * 10) / 10)} km imprimés entre les lieux reliés (${EFTrace.pourcent(c.delta_pct / 100)})`;
+      ecart = `, pour ${EF.dec(Math.round(imprime * 10) / 10)} ${kmsDits} entre les lieux reliés (${EFTrace.pourcent(c.delta_pct / 100)})`;
     } else if (!c) ecart = ', sur moins de la moitié de l\'étape : trop peu pour un écart';
     // Un long trou entre deux lieux : la route y est le seul choix du routeur.
     const trou = Math.max(...t.lieux_km.slice(1).map((km, k) => km - t.lieux_km[k]));
     const vide = trou >= 40 ? ` Le plus long trajet sans lieu placé fait ${EF.dec(Math.round(trou))} km : la route y est le seul choix du calcul.` : '';
-    const auto = b.auto ? ` ${n(b.auto, 'tronçon suit', 'tronçons suivent')} la route des voitures, hors autoroute et voie express : elle est plus proche du km imprimé que celle des vélos.` : '';
+    const auto = b.auto ? ` ${n(b.auto, 'tronçon suit', 'tronçons suivent')} la route des voitures, hors autoroute et voie express : elle est plus proche ${M.tiers ? `du km ${M.du}` : 'du km imprimé'} que celle des vélos.` : '';
     return {
       resume: `Tracé de ${EF.dec(t.km)} km sur les routes d'aujourd'hui${ecart}. Ce n'est pas le tracé officiel de l'époque.${bouts}${circuit}`,
       limites: `Tracé calculé entre les lieux placés ${EF.motSource(s).du} (BRouter, © les contributeurs d'OpenStreetMap).${incertain}${vide}${auto}${saute}${manques}`,

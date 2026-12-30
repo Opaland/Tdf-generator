@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const recits = require('./recits');
+const { ANNEES_ITINERAIRE } = require('../frontend/common.js');
 const { stageLabels } = require('./placeSearch');
 const editionPages = require('./editionPages');
 
@@ -134,6 +135,14 @@ function villesEtapes(year) {
   return out;
 }
 
+// Éditions sans profil (CURATION-REGLES, règle 27) : signalées dans les faits
+// et dans la consigne. Les faits qui ne les touchent pas sont inchangés.
+const sansProfil = (y) => ANNEES_ITINERAIRE.includes(Number(y));
+const NATURE_ITINERAIRE = 'itinéraire publié par un site tiers, faute de profil : ni altitude ni catégorie';
+const REGLE_SANS_PROFIL = '\n- editions_sans_profil ou nature_source : ces éditions n\'ont pas de profil, leurs lieux et leurs km viennent d\'un itinéraire publié par un site tiers. Ne dis jamais qu\'un nom, un km, une altitude ou une catégorie de ces éditions est imprimé sur un profil ; elles n\'ont ni altitude ni catégorie. Si tu compares avec une autre édition, dis que les sources diffèrent.';
+const consigne = (system, facts) => (facts.editions_sans_profil || facts.nature_source || (facts.par_rapport_a && facts.par_rapport_a.nature_source)
+  ? system + REGLE_SANS_PROFIL : system);
+
 /** Cols et côtes imprimés d'une édition curée : [{ nom, etape, altitude_m?, categorie? }]. */
 function colsEdition(year) {
   const ed = recits.sources().itineraries[String(year)];
@@ -219,6 +228,8 @@ function editionFacts(year) {
     };
   }
   for (const k of Object.keys(facts)) if (facts[k] == null) delete facts[k];
+  if (sansProfil(y)) facts.nature_source = NATURE_ITINERAIRE;
+  if (facts.par_rapport_a && sansProfil(prec)) facts.par_rapport_a.nature_source = NATURE_ITINERAIRE;
   return facts;
 }
 
@@ -294,9 +305,11 @@ function comparaisonFacts(year) {
   };
   const v = c.villes_etapes;
   const k = c.cols;
+  const tiers = [c.precedente, c.edition].filter(sansProfil);
   return {
     edition: c.edition,
     precedente: c.precedente,
+    ...(tiers.length ? { editions_sans_profil: tiers } : {}),
     transcription_edition: tr(c.edition),
     transcription_precedente: tr(c.precedente),
     villes_etapes: { nombre: v.nombre, nombre_precedente: v.nombre_precedente, communes_aux_deux: v.communes, nouvelles_nombre: v.nouvelles.length, nouvelles: t(v.nouvelles), absentes_nombre: v.absentes.length, absentes: t(v.absentes) },
@@ -342,7 +355,7 @@ function verifierComparaison(text, facts) {
 function requeteComparaison(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
   return {
     params: {
-      model, max_tokens: 16000, system: SYSTEM_COMPARAISON, output_config: { effort },
+      model, max_tokens: 16000, system: consigne(SYSTEM_COMPARAISON, facts), output_config: { effort },
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     },
     messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
@@ -371,7 +384,7 @@ Règles strictes :
 function requeteEdition(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
   return {
     params: {
-      model, max_tokens: 16000, system: SYSTEM_EDITION, output_config: { effort },
+      model, max_tokens: 16000, system: consigne(SYSTEM_EDITION, facts), output_config: { effort },
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     },
     messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
@@ -433,7 +446,9 @@ function colFacts(id, idx = editionPages.colsIndex()) {
     x.passages++;
     cats.set(c, x);
   }
+  const tiers = [...new Set(P.map((p) => p.year).filter(sansProfil))];
   return {
+    ...(tiers.length ? { editions_sans_profil: tiers } : {}),
     nom: col.name,
     nature: col.kind === 'côte' ? 'côte' : 'col',
     passages_transcrits: P.length,
@@ -481,7 +496,7 @@ function verifierCol(text, facts) {
 function requeteCol(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
   return {
     params: {
-      model, max_tokens: 16000, system: SYSTEM_COL, output_config: { effort },
+      model, max_tokens: 16000, system: consigne(SYSTEM_COL, facts), output_config: { effort },
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     },
     messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
@@ -605,6 +620,8 @@ function communeFactsCalcul(id, idx, editions) {
     passages_par_decennie: [...decennies].map(([d, n]) => ({ decennie: d, passages: n })),
     passages,
   };
+  const tiers = [...new Set(passages.map((x) => x.edition).filter(sansProfil))];
+  if (tiers.length) facts.editions_sans_profil = tiers;
   if (cols.length) { facts.rayon_cols_km = RAYON_COLS_KM; facts.cols_et_cotes_proches = cols; }
   return facts;
 }
@@ -636,7 +653,7 @@ function verifierCommune(text, facts) {
 function requeteCommune(facts, { model = recits.DEFAULT_MODEL, effort = 'medium' } = {}) {
   return {
     params: {
-      model, max_tokens: 16000, system: SYSTEM_COMMUNE, output_config: { effort },
+      model, max_tokens: 16000, system: consigne(SYSTEM_COMMUNE, facts), output_config: { effort },
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
     },
     messages: [{ role: 'user', content: `FAITS :\n${JSON.stringify(facts, null, 1)}` }],
