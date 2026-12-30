@@ -119323,8 +119323,11 @@
        "label": "Carrefour Puy Gaillard",
        "km": 18.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "imprimé « CARR. PUY GAILLARD » ; aucun km imprimé (colonne mesurée ≈ 18,6) ; non placé : km approché (règle 4)"
+       "note": "imprimé « CARR. PUY GAILLARD » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_1) : « Carr. Puy Gaillard (km 20) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 45.92602,
+       "lon": 1.043235,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Oradour-sur-Glane",
@@ -119499,8 +119502,11 @@
        "label": "La Touche",
        "km": 128,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "68 m imprimés ; aucun km imprimé (colonne mesurée ≈ 128,2), voir Doutes ; non placé : km approché (règle 4)"
+       "note": "68 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_1) : « La Touche (km 127) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 45.988455,
+       "lon": -0.152176,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Néré",
@@ -119639,8 +119645,11 @@
        "label": "Dompierre-sur-Mer (Carrefour N 22)",
        "km": 210.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "15 m imprimés ; imprimé « DOMPIERRE (CARR. N. 22) » ; aucun km imprimé (colonne mesurée ≈ 210,6, juste après la graduation 210) ; non placé : km approché (règle 4)"
+       "note": "15 m imprimés ; imprimé « DOMPIERRE (CARR. N. 22) » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_1) : « Dompierre (km 210) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 46.189993,
+       "lon": -1.069454,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Xandre",
@@ -119674,13 +119683,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 232.2,
+      "routed_km": 233.2,
       "profile_km": 222.5,
-      "delta_pct": 4.4,
+      "delta_pct": 4.8,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 33,
+      "legs": 36,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -119754,8 +119763,11 @@
        "label": "Carrefour N 137-N 138 ter",
        "km": 21,
        "kind": "lieu-dit",
-       "note": "imprimé « CARR. N. 137-N. 138 TER » ; croisement cherché dans la BD TOPO (numéros d'époque et renumérotés D, D9, D1) : aucune extrémité commune compatible avec les voisins, non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé « CARR. N. 137-N. 138 TER » ; croisement actuel des D 137 et D 938 ter (BD TOPO), numéros départementaux déduits de la géométrie ; road book memoireducyclisme.fr (eta_tdf_1970_1979/tdf1970_2) : « N137 Carr. N138ter (km 21) » (règle 21)",
+       "lat": 46.32338,
+       "lon": -0.99371,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "L'Île-d'Elle",
@@ -119771,15 +119783,21 @@
        "label": "Carrefour N 138 ter-D 25",
        "km": 33,
        "kind": "lieu-dit",
-       "note": "imprimé « CARR. N. 138 TER-D. 25 » ; croisement cherché dans la BD TOPO (numéros d'époque et renumérotés D, D9, D1) : aucune extrémité commune compatible avec les voisins, non placé (règle 21)",
-       "confidence": "non-place"
+       "note": "imprimé « CARR. N. 138 TER-D. 25 » ; croisement actuel des D 938 ter et D 25 (BD TOPO), N 138 ter devenue D 938 ter (déduit de la géométrie) ; road book memoireducyclisme.fr (eta_tdf_1970_1979/tdf1970_2) : « N138ter Carr. D25 (km 33) » (règle 21)",
+       "lat": 46.3705,
+       "lon": -0.87259,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Carrefour près Fontaines",
        "km": 41,
        "kind": "lieu-dit",
-       "note": "15 m imprimés ; imprimé « CARR. PRES FONTAINES » ; « carrefour près » : Fontaines (Doix-lès-Fontaines, église 46.42213, −0.81836) essayé : Fontaines → Fontenay-le-Comte fait 6,9 km à vélo pour 4 au profil et fait passer l'étape de +5,4 % à +7 % ; le carrefour n'est pas au bourg, non placé (règles 5 et 21, audit Mireille)",
-       "confidence": "non-place"
+       "note": "15 m imprimés ; imprimé « CARR. PRES FONTAINES » ; croisement de la D 938 ter (ex-N 138 ter) et de la D 20, qui passe à Fontaines (BD TOPO), à 1,5 km de son église ; carrefour déduit : le profil ne donne que « près Fontaines » ; 4,1 km à vol d'oiseau de Fontenay-le-Comte pour 4 au profil (règles 5 et 21)",
+       "lat": 46.43309,
+       "lon": -0.8299,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Fontenay-le-Comte",
@@ -119903,10 +119921,13 @@
       },
       {
        "label": "Saint-Pierre-des-Échaubrognes",
-       "km": 112,
+       "km": 113.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "167 m imprimés ; imprimé « SAINT-PIERRE DES ECHAUBROGNES » ; aucun km imprimé (colonne mesurée ≈ 112) ; symbole en roue (rayons) sur la courbe ; non placé : km approché (règle 4)"
+       "note": "167 m imprimés ; imprimé « SAINT-PIERRE DES ECHAUBROGNES » ; aucun km imprimé sur le profil (colonne mesurée ≈ 112), km du road book repris ; road book memoireducyclisme.fr (tdf1970_2) : « D41 Saint-Pierre-des-Échaubrognes (km 113.5-sprint) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 46.984572,
+       "lon": -0.747572,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Maulévrier",
@@ -119959,10 +119980,10 @@
        "label": "La Jumellière",
        "km": 149,
        "kind": "ville",
-       "note": "83 m imprimés ; imprimé « LA JUMELLIERE »",
-       "lat": 47.28738,
-       "lon": -0.72686,
-       "how": "nominatim",
+       "note": "83 m imprimés ; imprimé « LA JUMELLIERE » ; bourg de La Jumellière (index POI IGN) : le point de la commune tombait 0,7 km au nord du village (règle 6)",
+       "lat": 47.281692,
+       "lon": -0.731786,
+       "how": "ign",
        "confidence": "ok"
       },
       {
@@ -120054,18 +120075,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 208.8,
+      "routed_km": 210.4,
       "profile_km": 198,
-      "delta_pct": 5.4,
+      "delta_pct": 6.3,
       "tolerance_pct": 5,
       "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 30,
+      "legs": 34,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : La Rochelle → Puilboreau 3,8 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (+5,4 %, 208,8 km pour 198) et plus encore en voiture (+7,1 %, 212 km) : Chemillé → La Jumellière fait 9,8 km à vélo pour 8 au profil, le carrefour N 161-N 161 bis n'étant pas placé ; écart non résolu (règle 20). Écart affiché sur la page : +4,5 % (207 km de tracé pour 198 imprimés), dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les autres mesures de cette note, donne +5,4 %."
+     "note": "Départ : La Rochelle → Puilboreau 3,8 km à vol d'oiseau pour 2 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (+6,3 %, 210,4 km pour 198) : les trois carrefours des N 137, N 138 ter, D 25 et « près Fontaines » sont placés (croisements actuels des D 137, D 938 ter, D 25 et D 20) et l'écart reste ; il est réparti sur de nombreux tronçons, le plus long étant Mauléon → Saint-Pierre-des-Échaubrognes (9,0 km à vélo pour 7,5) ; le carrefour N 161-N 161 bis n'est pas placé ; écart non résolu (règle 20). Écart affiché sur la page : +5,0 %, dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les mesures de cette note, donne +6,3 %."
     },
     "4": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1970/1970_4.jpg",
@@ -120570,8 +120591,11 @@
        "label": "Lempire",
        "km": 72,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "134 m imprimés ; aucun km imprimé (colonne mesurée ≈ 71,6–72) ; limite Somme / Aisne ; non placé : km approché (règle 4)"
+       "note": "134 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_6) : « (Aisne) : Lempire (km 71.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 49.991389,
+       "lon": 3.170197,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Vendhuile",
@@ -120677,8 +120701,11 @@
        "label": "Quérénaing",
        "km": 127,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "81 m imprimés ; imprimé « QUERENAING » ; aucun km imprimé (colonne mesurée ≈ 126,9) ; non placé : km approché (règle 4)"
+       "note": "81 m imprimés ; imprimé « QUERENAING » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_6) : « N358 Querenaing (km 127) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 50.286994,
+       "lon": 3.512405,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Artres",
@@ -120712,18 +120739,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 131.8,
+      "routed_km": 133.1,
       "profile_km": 126.5,
-      "delta_pct": 4.2,
+      "delta_pct": 5.2,
       "tolerance_pct": 5,
       "coverage_pct": 93,
       "car_legs": 0,
-      "legs": 20,
+      "legs": 22,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Amiens → Daours 10,9 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25). Lesdain → Crèvecœur-sur-l'Escaut fait 1,5 km à vol d'oiseau (mairies) pour 0,5 au profil, Cambrai → Naves 6,7 pour 5 (mairies) : km imprimés vraisemblablement courts, non résolu."
+     "note": "Départ : Amiens → Daours 10,9 km à vol d'oiseau pour 9 au profil, départ réel hors du centre, non situé (règle 25). Lesdain → Crèvecœur-sur-l'Escaut fait 1,5 km à vol d'oiseau (mairies) pour 0,5 au profil, Cambrai → Naves 6,7 pour 5 (mairies) : km imprimés vraisemblablement courts, non résolu. Hors tolérance (+5,2 %, 133,1 km pour 126,5) : le routage à vélo mesuré le 30/12/2026 donne 1,3 km de plus qu'au contrôle précédent sur les mêmes points (+4,2 %) ; pire tronçon Cambrai → Naves (6,9 km pour 5). Écart affiché sur la page : +5,0 %, dans la tolérance ; le contrôle tronçon par tronçon, dont viennent les mesures de cette note, donne +5,2 %."
     },
     "8": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1970/1970_8.jpg",
@@ -121494,8 +121521,11 @@
        "label": "Frambouhans",
        "km": 63,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "865 m imprimés ; aucun km imprimé (colonne mesurée ≈ 62,7–62,9) ; non placé : km approché (règle 4)"
+       "note": "865 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_10) : « Frambouhans (km 62.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 47.218509,
+       "lon": 6.769529,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Les Fontenelles",
@@ -121698,8 +121728,11 @@
        "label": "La Cure",
        "km": 197.5,
        "kind": "lieu-dit",
-       "confidence": "non-place",
-       "note": "1150 m imprimés ; aucun km imprimé (colonne mesurée ≈ 197,4) ; non placé : km approché (règle 4)"
+       "note": "1150 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_10) : « La Cure (km 197) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 46.464602,
+       "lon": 6.072538,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Les Tuffes",
@@ -121757,13 +121790,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 231.6,
+      "routed_km": 232.3,
       "profile_km": 235,
-      "delta_pct": -1.4,
+      "delta_pct": -1.1,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 30,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -122643,6 +122676,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Carrefour D 17-N 576",
+       "km": 23.5,
+       "kind": "lieu-dit",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_15) ; « D17 Carr. N576 » : croisement actuel des D 17 et D 976, N 576 devenue D 976 (déduit de la géométrie, règle 21)",
+       "lat": 44.08063,
+       "lon": 4.77734,
+       "how": "bdtopo-carrefour",
+       "confidence": "ok"
+      },
+      {
        "label": "Roquemaure",
        "km": 27.5,
        "kind": "ville",
@@ -122673,6 +122716,16 @@
        "confidence": "ok"
       },
       {
+       "label": "La Baraquette",
+       "km": 43.5,
+       "kind": "lieu-dit",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_15) ; carrefour des D 108 et N 100 à la Baraquette (BD TOPO) : le lieu-dit du même nom est 0,5 km à l'est, hors de la route",
+       "lat": 43.95579,
+       "lon": 4.65459,
+       "how": "bdtopo-carrefour",
+       "confidence": "ok"
+      },
+      {
        "label": "Côte du Mas de Bel Air",
        "km": 44.5,
        "kind": "côte",
@@ -122681,10 +122734,23 @@
       },
       {
        "label": "Domazan",
-       "km": 46,
+       "km": 46.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "20 m imprimés ; aucun km imprimé ; trait coudé jusqu'à la courbe vers km 46 ; non placé : km approché (règle 4)"
+       "note": "20 m imprimés ; aucun km imprimé sur le profil, km 46,5 du road book memoireducyclisme.fr (tdf1970_15) ; mairie de Domazan (index POI IGN)",
+       "lat": 43.928923,
+       "lon": 4.651393,
+       "how": "ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Théziers",
+       "km": 50,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_15) ; village (index POI IGN)",
+       "lat": 43.899569,
+       "lon": 4.620565,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Près Montfrin",
@@ -122705,6 +122771,16 @@
        "lat": 43.85353,
        "lon": 4.60513,
        "how": "nominatim"
+      },
+      {
+       "label": "Carrefour D 102-N 99",
+       "km": 62.5,
+       "kind": "lieu-dit",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_15) ; « D102 Carr. N99 » : croisement actuel des D 102 et D 999, N 99 devenue D 999 (déduit de la géométrie, règle 21)",
+       "lat": 43.83121,
+       "lon": 4.57063,
+       "how": "bdtopo-carrefour",
+       "confidence": "ok"
       },
       {
        "label": "Bellegarde",
@@ -122767,6 +122843,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Saint-Just",
+       "km": 118.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_15) ; mairie (index POI IGN)",
+       "lat": 43.657337,
+       "lon": 4.113801,
+       "how": "mairie",
+       "confidence": "ok"
+      },
+      {
        "label": "Lansargues",
        "km": 122,
        "kind": "ville",
@@ -122774,6 +122860,16 @@
        "lat": 43.65088,
        "lon": 4.07273,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mudaison",
+       "km": 125,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_15) ; mairie (index POI IGN)",
+       "lat": 43.649118,
+       "lon": 4.041474,
+       "how": "mairie",
        "confidence": "ok"
       },
       {
@@ -122800,26 +122896,26 @@
        "label": "Montpellier",
        "km": 140.5,
        "kind": "ville",
-       "note": "32 m imprimés ; arrivée ; total imprimé « 140,5 km » ; le point de 2013/7 (hôtel de ville de la place Georges-Frêche, construit en 2011) écarté pour l'époque : arrivée laissée au centre (règle 22)",
-       "lat": 43.61124,
-       "lon": 3.87673,
-       "how": "stage_towns",
+       "note": "32 m imprimés ; arrivée ; total imprimé « 140,5 km » ; road book memoireducyclisme.fr (tdf1970_15) : « Montpellier / Stade Richter » : stade Richter (1968-1990), coordonnées de Wikipédia en anglais, « Stade Richter » ; l'actuel hôtel de ville n'est pas en cause",
+       "lat": 43.60222,
+       "lon": 3.89806,
+       "how": "manual",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 150.3,
+      "routed_km": 150.1,
       "profile_km": 138,
-      "delta_pct": 8.9,
+      "delta_pct": 8.8,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 17,
-      "suspect_legs": 1,
+      "legs": 24,
+      "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Carpentras → Monteux 4,7 km à vol d'oiseau pour 2,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (+8,9 %, 150,3 km pour 138) et plus encore en voiture (+14,6 %, 158,2 km) : Les Garrigues → Montpellier fait 9,4 km à vélo pour 6 au profil (6,6 à vol d'oiseau), arrivée laissée au centre de Montpellier (l'hôtel de ville de 2011 écarté pour l'époque) ; la côte du Mas de Bel-Air n'est pas située ; écart non résolu (règle 20)."
+     "note": "Départ : Carpentras → Monteux 4,7 km à vol d'oiseau pour 2,5 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance (+8,8 %, 150,1 km pour 138) : l'arrivée est au stade Richter et les villages et carrefours du road book (memoireducyclisme.fr, tdf1970_15) sont placés ; il reste Près Tavel → Rochefort-du-Gard (6,2 km à vélo pour 4, « près Tavel » posé au village, règle 5), Monteux → Bédarrides (9,3 pour 7,5) et la côte du Mas de Bel-Air, non située ; écart non résolu (règle 20)."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1970/1970_16.jpg",
@@ -123388,8 +123484,11 @@
        "label": "Belbèze-en-Comminges",
        "km": 155.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "220 m imprimés ; imprimé « BELBEZE-EN-COMMINGES » ; aucun km imprimé (colonne mesurée ≈ 155,6) ; limite Ariège / Haute-Garonne ; non placé : km approché (règle 4)"
+       "note": "220 m imprimés ; imprimé « BELBEZE-EN-COMMINGES » ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_17) : « (Haute-Garonne) : D26 Belbèze-en-Comminges (km 155.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 43.133388,
+       "lon": 1.023765,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Mazères-sur-Salat",
@@ -123456,7 +123555,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 25,
+      "legs": 26,
       "suspect_legs": 2,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -123767,8 +123866,11 @@
        "label": "La Mongie",
        "km": 23,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "1770 m imprimés ; imprimé « LA MONGIE » ; aucun km imprimé (colonne mesurée ≈ 22–23,3) ; non placé : km approché (règle 4)"
+       "note": "1770 m imprimés ; imprimé « LA MONGIE » ; aucun km imprimé sous le nom ; le road book memoireducyclisme.fr (tdf1970_19) le nomme et son récit dit La Mongie à 2 km au-delà du km 22 : station de La Mongie (index POI IGN)",
+       "lat": 42.910154,
+       "lon": 0.175113,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Col du Tourmalet",
@@ -123979,13 +124081,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 182.8,
+      "routed_km": 183.6,
       "profile_km": 181,
-      "delta_pct": 1,
+      "delta_pct": 1.4,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
-      "legs": 22,
+      "legs": 23,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -124383,8 +124485,11 @@
        "label": "Villamblain",
        "km": 117,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "135 m imprimés ; aucun km imprimé (colonne mesurée ≈ 117,2) ; court passage Loiret (case « LOIRET » sous la graduation 120) ; non placé : km approché (règle 4)"
+       "note": "135 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_22) : « (Loiret) : Villamblain (km117.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 48.009728,
+       "lon": 1.551776,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Péronville",
@@ -124450,8 +124555,11 @@
        "label": "Voise",
        "km": 169.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "52 m imprimés ; aucun km imprimé (colonne mesurée ≈ 169,6, creux de la courbe) ; altitude peu lisible ; non placé : km approché (règle 4)"
+       "note": "52 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_22) : « Voise (km 169.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 48.399493,
+       "lon": 1.707867,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Saint-Léger-des-Aubées",
@@ -124561,7 +124669,7 @@
       "tolerance_pct": 5,
       "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 29,
+      "legs": 31,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -125349,6 +125457,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Bry",
+       "km": 14.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.31654,
+       "lon": 3.68263,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Roisin",
        "km": 16.5,
        "kind": "ville",
@@ -125362,8 +125480,11 @@
        "label": "Côte d'Autreppe",
        "km": 20.5,
        "kind": "côte",
-       "confidence": "non-place",
-       "note": "100 m imprimés ; imprimé « COTE D'AUTREPPE » ; 4e cat. ; aucun km imprimé (pointillé terminé par un point sans chiffre, colonne mesurée ≈ 20,4) ; non placé : km approché (règle 4)"
+       "note": "100 m imprimés ; imprimé « COTE D'AUTREPPE » ; 4e cat. ; aucun km imprimé sur le profil, km 20,5 du road book memoireducyclisme.fr (tdf1970_7) ; village d'Autreppe (Honnelles)",
+       "lat": 50.34632,
+       "lon": 3.73171,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Fayt-le-Franc",
@@ -125376,12 +125497,62 @@
        "confidence": "ok"
       },
       {
+       "label": "Athis",
+       "km": 25,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.36465,
+       "lon": 3.77614,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Blaugies",
+       "km": 27.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.37274,
+       "lon": 3.80541,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Warquignies",
        "km": 31,
        "kind": "ville",
        "note": "120 m imprimés",
        "lat": 50.40092,
        "lon": 3.82203,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Wasmes",
+       "km": 33.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.42189,
+       "lon": 3.8438,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Pâturages",
+       "km": 34.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.41315,
+       "lon": 3.86373,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "La Bouverie",
+       "km": 36.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.40795,
+       "lon": 3.87756,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -125411,6 +125582,16 @@
        "note": "100 m imprimés",
        "lat": 50.45496,
        "lon": 3.95196,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Obourg",
+       "km": 51.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.47603,
+       "lon": 4.00622,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -125455,12 +125636,32 @@
        "confidence": "ok"
       },
       {
+       "label": "Pont de Feluy",
+       "km": 72,
+       "kind": "lieu-dit",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7) ; placé au village de Feluy, le pont nommé n'est pas situé",
+       "lat": 50.56251,
+       "lon": 4.25078,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Ronquières",
        "km": 78.5,
        "kind": "ville",
        "note": "110 m imprimés ; imprimé « RONQUIERES »",
        "lat": 50.60843,
        "lon": 4.22355,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Fauquez",
+       "km": 80,
+       "kind": "lieu-dit",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7) ; imprimé « Fauquez-Pied-d'Eau » par le road book : hameau de Fauquez",
+       "lat": 50.62451,
+       "lon": 4.22276,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -125481,6 +125682,16 @@
        "note": "70 m imprimés",
        "lat": 50.67007,
        "lon": 4.21679,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Clabecq",
+       "km": 92,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.68969,
+       "lon": 4.2218,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -125515,29 +125726,49 @@
        "confidence": "ok"
       },
       {
+       "label": "Drogenbos",
+       "km": 113.5,
+       "kind": "ville",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.78653,
+       "lon": 4.31735,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Uccle-Stalle",
+       "km": 114.5,
+       "kind": "lieu-dit",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1970_7)",
+       "lat": 50.79847,
+       "lon": 4.33313,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Forest",
        "km": 119,
        "kind": "ville",
-       "note": "40 m imprimés ; arrivée ; total imprimé « 119 km »",
-       "lat": 50.8118,
-       "lon": 4.31812,
-       "how": "stage_towns",
+       "note": "40 m imprimés ; arrivée ; total imprimé « 119 km » ; road book memoireducyclisme.fr (tdf1970_7) : « Forest (Vorst) / Av. du Globe » : avenue du Globe",
+       "lat": 50.80635,
+       "lon": 4.32687,
+       "how": "nominatim",
        "confidence": "ok"
       }
      ],
      "route_check": {
-      "routed_km": 107.9,
+      "routed_km": 118.7,
       "profile_km": 115,
-      "delta_pct": -6.2,
+      "delta_pct": 3.3,
       "tolerance_pct": 5,
       "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 19,
-      "suspect_legs": 0,
+      "legs": 32,
+      "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Départ : Valenciennes → Préseau 6,3 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Hors tolérance à vélo (−6,2 %, 107,9 km pour 115) mais pas en voiture (+3,9 %, 119,5 km) : de Marche-lez-Écaussinnes à Forest, BRouter prend des routes plus courtes que la route de 1970, que la voiture suit — c'est le routeur, les points restent (règle 20)."
+     "note": "Départ : Valenciennes → Préseau 6,3 km à vol d'oiseau pour 4 au profil, départ réel hors du centre, non situé (règle 25). Dans la tolérance (+3,3 %, 118,7 km pour 115) depuis l'ajout des villages du road book (memoireducyclisme.fr, tdf1970_7), absents de la transcription du profil, et de l'arrivée avenue du Globe à Forest ; avant, le routeur vélo coupait au plus court (−6,2 %)."
     },
     "11b": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1967_1976/1970/1970_11b.jpg",
@@ -125726,8 +125957,11 @@
        "label": "Onnion",
        "km": 99.5,
        "kind": "ville",
-       "confidence": "non-place",
-       "note": "790 m imprimés ; aucun km imprimé (colonne mesurée ≈ 99,4–99,8) ; non placé : km approché (règle 4)"
+       "note": "790 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_11) : « Onnion (km 100) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 46.172422,
+       "lon": 6.474974,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Mégevette",
@@ -125743,8 +125977,11 @@
        "label": "Col de Jambaz",
        "km": 108.5,
        "kind": "col",
-       "confidence": "non-place",
-       "note": "1027 m imprimés ; aucun km imprimé (point « . » entre 104 et 110,5 ; colonne mesurée ≈ 107,5–108,8) ; non placé : km approché (règle 4)"
+       "note": "1027 m imprimés ; aucun km imprimé sur le profil ; road book memoireducyclisme.fr (tdf1970_11) : « Col de Jambaz (km 108.5) » : lieu placé à son village ou lieu-dit (index POI IGN)",
+       "lat": 46.234931,
+       "lon": 6.520183,
+       "how": "ign",
+       "confidence": "ok"
       },
       {
        "label": "Col des Mouilles",
@@ -125818,13 +126055,13 @@
       }
      ],
      "route_check": {
-      "routed_km": 133.7,
+      "routed_km": 134.6,
       "profile_km": 131.5,
-      "delta_pct": 1.7,
+      "delta_pct": 2.4,
       "tolerance_pct": 5,
       "coverage_pct": 94,
       "car_legs": 0,
-      "legs": 24,
+      "legs": 26,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
