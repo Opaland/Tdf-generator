@@ -170647,7 +170647,7 @@
        "label": "Civray",
        "km": 48,
        "kind": "ville",
-       "note": "137 m imprimés ; sprint ; km illisible (étiquette lue 45, colonne mesurée à 47,8 entre les graduations 40 et 50, audit) ; km imprimé peu lisible (45 ou 48), tranché à l'échelle (colonne 47,9-48,1) ; placé à la mairie de Civray, place Albert-Suire (Nominatim amenity=townhall), MNT 116 m (règle 3) (audit Mireille, 01/12/2026)",
+       "note": "137 m imprimés ; sprint ; km illisible (étiquette lue 45, colonne mesurée à 47,8 entre les graduations 40 et 50, audit) ; km imprimé peu lisible (45 ou 48), tranché à l'échelle (colonne 47,9-48,1) ; placé à la mairie de Civray, place Albert-Suire (Nominatim amenity=townhall), MNT 116 m (règle 3) (audit Mireille, 01/12/2026) ; km 48 confirmé par le road book memoireducyclisme.fr tdf1978_7",
        "lat": 46.1487992,
        "lon": 0.2951475,
        "how": "nominatim",
@@ -170977,6 +170977,16 @@
        "confidence": "non-place"
       },
       {
+       "label": "Saint-Christophe-des-Bardes",
+       "km": 3.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_8 (km 3,5) (règle 4)",
+       "lat": 44.8959,
+       "lon": -0.12364,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Saint-Laurent-des-Combes",
        "km": 6,
        "kind": "ville",
@@ -171014,6 +171024,16 @@
        "lat": 44.92337,
        "lon": -0.07367,
        "how": "commune-ign",
+       "confidence": "ok"
+      },
+      {
+       "label": "Roques",
+       "km": 20,
+       "kind": "lieu-dit",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_8 (« Roques (près de) », km 20) ; lieu-dit de Puisseguin (Nominatim) (règle 4)",
+       "lat": 44.9452,
+       "lon": -0.0665,
+       "how": "nominatim",
        "confidence": "ok"
       },
       {
@@ -171108,15 +171128,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel Saint-Émilion → Sainte-Foy-la-Grande (59,3 km imprimés). Hors tolérance à vélo (−7,0 % depuis le rejeu de la règle 4 du 01/12/2026 qui place Carsac-de-Gurson, −9,4 % avant) et en voiture (−9,9 %, 48 km pour 53,3) après retrait de Lussac (aller-retour, règle 24) : Puisseguin → Monbadon 3,9 km routés pour 10,5 au profil, le détour par Lussac n'est pas reconstitué. En passant par le bourg de Lussac, Puisseguin → Monbadon ferait 9,9 km pour 10,5 au profil (mesure du 29/12/2026), mais avec un aller-retour : la route de sortie du bourg reste inconnue.",
+     "note": "Contre-la-montre individuel Saint-Émilion → Sainte-Foy-la-Grande (59,3 km imprimés). Saint-Christophe-des-Bardes et Roques ajoutés d'après le road book memoireducyclisme.fr tdf1978_8. Lussac (km 22) reste non placé : au bourg, le tracé fait un aller-retour (règle 24) et le road book ne nomme pas la route de sortie ; Roques → Monbadon fait 2,4 km routés pour 8 au road book. Dans la tolérance (−3,6 % ; −7,0 % avant), en partie par compensation : le détour par Lussac manque.",
      "route_check": {
-      "routed_km": 49.6,
-      "profile_km": 53.3,
-      "delta_pct": -7,
+      "routed_km": 53.8,
+      "profile_km": 55.8,
+      "delta_pct": -3.6,
       "tolerance_pct": 5,
-      "coverage_pct": 90,
+      "coverage_pct": 95,
       "car_legs": 0,
-      "legs": 10,
+      "legs": 12,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -172479,7 +172499,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Contre-la-montre individuel en montée Besse-en-Chandesse → Puy de Dôme (52,5 km imprimés). Hors tolérance à vélo (−8,5 %) mais pas en voiture (−0,9 %, 45,1 km pour 45,5) ; le dernier tronçon La Font de l'Arbre → Puy de Dôme est refusé par BRouter (route du sommet fermée aux vélos et voitures aujourd'hui) et mesuré en voiture (car_legs).",
+     "note": "Contre-la-montre individuel en montée Besse-en-Chandesse → Puy de Dôme (52,5 km imprimés). Hors tolérance à vélo (−8,5 %) mais pas en voiture (−0,9 %, 45,1 km pour 45,5). Cause : l'ascension du Puy de Dôme à vélo par la route est interdite depuis le 26 mai 2012, train à crémaillère (Wikipédia, « Puy de Dôme ») ; BRouter refuse le dernier tronçon La Font de l'Arbre → Puy de Dôme, mesuré en voiture (car_legs). Le road book memoireducyclisme.fr tdf1978_14 ne nomme aucun lieu de plus que le profil.",
      "route_check": {
       "routed_km": 41.6,
       "profile_km": 45.5,
@@ -174048,7 +174068,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Lausanne → Penthaz 11 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25) ; « Orissier » imprimé tout près du départ, vraisemblablement Crissier (hypothèse).",
+     "note": "Départ : Lausanne → Penthaz 11 km à vol d'oiseau pour 6,5 au profil, départ réel hors du centre, non situé (règle 25) ; « Orissier » imprimé tout près du départ, vraisemblablement Crissier (hypothèse). Le road book memoireducyclisme.fr tdf1978_19 nomme Les Hôpitaux-Vieux sans km et Remonot au km 83,5 ; il donne Penthaz au km 5, Cossonay au 6,5 et La Sarraz au 14 (à relire contre le profil).",
      "route_check": {
       "routed_km": 179.1,
       "profile_km": 175,
@@ -174220,11 +174240,34 @@
        "confidence": "ok"
       },
       {
+       "label": "Cumières",
+       "km": 2,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_21 (km 2) (règle 4)",
+       "lat": 49.07208,
+       "lon": 3.92653,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Côte d'Hautvillers",
        "km": 4.5,
        "kind": "côte",
-       "note": "267 m imprimés ; 3e cat. ; non placé : le point de 2019/3 (route de Cumières, MNT 163 m) est sur la montée, pas au sommet imprimé à 267 m ; sommet non situé (règles 14, 22)",
-       "confidence": "non-place"
+       "note": "267 m imprimés ; 3e cat. ; km 4,5 (road book memoireducyclisme.fr tdf1978_21) ; sommet placé sur la route montant de Cumières, au premier point à 267 m (BRouter), à 3,5 km de Cumières par la route pour 2,5 au profil (règle 14)",
+       "confidence": "ok",
+       "lat": 49.09131,
+       "lon": 3.94104,
+       "how": "manual"
+      },
+      {
+       "label": "Marfaux",
+       "km": 14,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_21 (km 14) (règle 4)",
+       "lat": 49.16676,
+       "lon": 3.89204,
+       "how": "nominatim",
+       "confidence": "ok"
       },
       {
        "label": "Chaumuzy",
@@ -174477,15 +174520,15 @@
        "confidence": "ok"
       }
      ],
-     "note": "Deux « étapes volantes » imprimées : Soissons (SAVAM) au km 78,5 puis Soissons centre, et Compiègne au km 137. Hors tolérance à vélo avant le rejeu de la règle 4 (−7,5 %), dans la tolérance depuis (−4,0 %, 01/12/2026, noms posés sur leur graduation placés) ; en voiture, avant le rejeu : (−2,3 %, 185,6 km pour 190 ; la Côte d'Hautvillers, km 4,5, n'est pas placée) : le routeur vélo coupe au plus court.",
+     "note": "Deux « étapes volantes » imprimées : Soissons (SAVAM) au km 78,5 puis Soissons centre, et Compiègne au km 137. Cumières, Marfaux et le sommet de la côte d'Hautvillers placés d'après le road book memoireducyclisme.fr tdf1978_21. Chavonne (km 57,5 au road book) reste non placé : la courbe culmine au-dessus du village. Dans la tolérance (−3,6 %).",
      "route_check": {
-      "routed_km": 182.4,
-      "profile_km": 190,
-      "delta_pct": -4,
+      "routed_km": 198.1,
+      "profile_km": 205.5,
+      "delta_pct": -3.6,
       "tolerance_pct": 5,
-      "coverage_pct": 92,
+      "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 17,
+      "legs": 20,
       "suspect_legs": 0,
       "backtracks": 0,
       "backtracks_uncertain": 0
@@ -174778,6 +174821,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Wassenaar",
+       "km": 5.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 5,5) (règle 4)",
+       "lat": 52.14361,
+       "lon": 4.37097,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
        "label": "Den Haag",
        "km": 16,
        "kind": "ville",
@@ -174788,12 +174841,49 @@
        "confidence": "ok"
       },
       {
+       "label": "Scheveningen",
+       "km": 18.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 18,5) (règle 4)",
+       "lat": 52.10674,
+       "lon": 4.27369,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Wateringen",
+       "km": 30,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 30) (règle 4)",
+       "lat": 52.02351,
+       "lon": 4.27459,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rijswijk",
+       "km": 30.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 30,5) (règle 4) ; non placé : au centre, 3,6 km à vol d'oiseau de Wateringen pour 0,5 km au road book (règle 11)",
+       "confidence": "non-place"
+      },
+      {
        "label": "Delft",
        "km": 35,
        "kind": "ville",
        "note": "22 m imprimés",
        "lat": 51.99946,
        "lon": 4.36272,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Berkel en Rodenrijs",
+       "km": 47.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 47,5) (règle 4)",
+       "lat": 51.99144,
+       "lon": 4.47391,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -174808,12 +174898,109 @@
        "confidence": "ok"
       },
       {
+       "label": "Heinenoordtunnel",
+       "km": 68,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 68) (règle 4)",
+       "lat": 51.83234,
+       "lon": 4.51285,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Mijnsheerenland",
+       "km": 75,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 75) (règle 4)",
+       "lat": 51.79874,
+       "lon": 4.4875,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Klaaswaal",
+       "km": 80.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 80,5) (règle 4)",
+       "lat": 51.76837,
+       "lon": 4.44445,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Numansdorp",
+       "km": 83.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 83,5) (règle 4)",
+       "lat": 51.72662,
+       "lon": 4.43744,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Haringvlietbrug",
+       "km": 90,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 90) (règle 4)",
+       "lat": 51.71578,
+       "lon": 4.40078,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Heijningen",
+       "km": 98.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 98,5) (règle 4)",
+       "lat": 51.65656,
+       "lon": 4.41001,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Oud Gastel",
+       "km": 110.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 110,5) (règle 4)",
+       "lat": 51.58765,
+       "lon": 4.45997,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Kruisland",
+       "km": 120.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 120,5) (règle 4) ; non placé : au village, 5,2 km à vol d'oiseau de Roosendaal pour 1 km au road book (règle 11)",
+       "confidence": "non-place"
+      },
+      {
        "label": "Roosendaal",
        "km": 121.5,
        "kind": "ville",
        "note": "25 m imprimés ; imprimé ROOSENDAAL ; centre de Roosendaal (Markt) vérifié par géocodage inverse (29/12/2026)",
        "lat": 51.53315,
        "lon": 4.45613,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Rucphen",
+       "km": 131,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 131) (règle 4)",
+       "lat": 51.53309,
+       "lon": 4.55896,
+       "how": "nominatim",
+       "confidence": "ok"
+      },
+      {
+       "label": "Sprundel",
+       "km": 133.5,
+       "kind": "ville",
+       "note": "ajouté d'après le road book memoireducyclisme.fr tdf1978_1 (km 133,5) (règle 4)",
+       "lat": 51.53724,
+       "lon": 4.59672,
        "how": "nominatim",
        "confidence": "ok"
       },
@@ -174828,16 +175015,16 @@
        "confidence": "ok"
       }
      ],
-     "note": "Demi-étape Leiden → Sint Willebrord (135 km imprimés), profil 78_1a.jpg. Hors tolérance à vélo (−22,1 %) et en voiture (−15,1 %, 101 km pour 119) : six noms seulement sont imprimés (Leiden, Den Haag, Delft, Rotterdam, Roosendaal, Sint Willebrord), le tracé fait entre eux des détours non imprimés (Den Haag → Delft : 19 km au profil pour 9,6 à vol d'oiseau).",
+     "note": "Demi-étape Leiden → Sint Willebrord (135 km imprimés), profil 78_1a.jpg, complétée sur le road book memoireducyclisme.fr tdf1978_1 (30/12/2026 ; son titre dit 127 km, son dernier point 135) : le profil n'imprime que six noms, ce qui expliquait l'écart de −22,1 %. Kruisland et Rijswijk non placés. Lignes droites un peu plus longues que le road book : Den Haag → Scheveningen (3,9 km pour 2,5), Wateringen → Delft (6,6 pour 5), Klaaswaal → Numansdorp (4,7 pour 3). Dans la tolérance (−1,9 %).",
      "route_check": {
-      "routed_km": 92.7,
-      "profile_km": 119,
-      "delta_pct": -22.1,
+      "routed_km": 127,
+      "profile_km": 129.5,
+      "delta_pct": -1.9,
       "tolerance_pct": 5,
-      "coverage_pct": 88,
+      "coverage_pct": 96,
       "car_legs": 0,
-      "legs": 4,
-      "suspect_legs": 1,
+      "legs": 17,
+      "suspect_legs": 5,
       "backtracks": 0,
       "backtracks_uncertain": 0
      }
@@ -243513,11 +243700,8 @@
        "label": "Mont de l'Enclus",
        "km": 22,
        "kind": "côte",
-       "geocodeAs": "Kluisbergen",
-       "lat": 50.7783,
-       "lon": 3.52125,
-       "how": "nominatim",
-       "confidence": "ok"
+       "confidence": "non-place",
+       "note": "non placé : le point était le centre de Kluisbergen ; seul le sommet du Kluisberg porte ce nom, hors de la route, comme 1978/2 et 1982/4 (règles 6, 21)"
       },
       {
        "label": "Côte de Kwaremont",
@@ -243644,9 +243828,9 @@
       }
      ],
      "route_check": {
-      "routed_km": 156,
+      "routed_km": 156.5,
       "profile_km": 163,
-      "delta_pct": -4.3,
+      "delta_pct": -4,
       "tolerance_pct": 5,
       "coverage_pct": 98,
       "car_legs": 0,
