@@ -45,7 +45,7 @@ const PROFIL_HOLE_FAIL_RATIO = 0.5;
 // une dans des PR séparées qui suivent celle-ci — chacune est la preuve
 // vérifiable de son propre écart mesuré, pas ce commentaire. Conséquence
 // *aussi* mesurée sur la démo 1903 hors ligne (simulateur, pas le réseau
-// réel, celle-ci reproductible par `npm run demo`) : seule l'étape 1
+// réel ; relevée à cette date, le parcours de 1903 a changé depuis) : seule l'étape 1
 // (-1,4 %) reste « ok », les étapes 2 à 6 passent à « fail » (+7,8 % à
 // -21,8 %) — le simulateur hors-ligne n'a jamais été calibré pour ±5 %,
 // c'est un chantier séparé de la correction des points de passage curés
