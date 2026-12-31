@@ -139,7 +139,7 @@ function villesEtapes(year) {
 // et dans la consigne. Les faits qui ne les touchent pas sont inchangés.
 const sansProfil = (y) => ANNEES_ITINERAIRE.includes(Number(y));
 const NATURE_ITINERAIRE = 'itinéraire publié par un site tiers, faute de profil : ni altitude ni catégorie';
-const REGLE_SANS_PROFIL = '\n- editions_sans_profil ou nature_source : ces éditions n\'ont pas de profil, leurs lieux et leurs km viennent d\'un itinéraire publié par un site tiers. Ne dis jamais qu\'un nom, un km, une altitude ou une catégorie de ces éditions est imprimé sur un profil ; elles n\'ont ni altitude ni catégorie. Si tu compares avec une autre édition, dis que les sources diffèrent.';
+const REGLE_SANS_PROFIL = '\n- editions_sans_profil ou nature_source : ces éditions n\'ont pas de profil, leurs lieux et leurs km viennent d\'un itinéraire publié par un site tiers. Ne dis jamais qu\'un nom, un km, une altitude ou une catégorie de ces éditions est imprimé sur un profil ; elles n\'ont ni altitude ni catégorie. Si tu les compares avec une édition lue sur ses profils, dis que les sources diffèrent.';
 const consigne = (system, facts) => (facts.editions_sans_profil || facts.nature_source || (facts.par_rapport_a && facts.par_rapport_a.nature_source)
   ? system + REGLE_SANS_PROFIL : system);
 

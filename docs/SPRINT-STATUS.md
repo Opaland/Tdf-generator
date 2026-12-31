@@ -469,6 +469,10 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 31/12 : **1949 verte si la PR fusionne**, d'après un itinéraire
+      publié par un site tiers, faute de profils (story 33.42, règle 27) ;
+      591 points placés sur 600. Restes de #1171 : Castelnau-le-Lez (1956/15)
+      placé ; 2016/15, arrêté préfectoral trouvé mais route non établie.
     - État au 30/12, second lancement (décision de Cédric, #1175) : **1950
       verte si la PR fusionne**, d'après un itinéraire publié par un site
       tiers, faute de profils (story 33.40, règle 27) ; 813 points placés sur
@@ -7686,3 +7690,35 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   Fait le 30/12/2026 : notes posées sur 11 étapes. Restent : la date du barrage
   du Mont-Cenis n'est pas écrite (non vérifiée) ; les récits de 1963/18 et
   1964/8 étaient déjà périmés avant ces notes et le restent.
+
+## Tour 1949 sur les itinéraires d'un site tiers (routine du 31/12/2026)
+
+- [ ] 33.42 (L) Les 21 étapes de 1949 transcrites et tracées. Comme pour 1950
+  (33.40, règle 27), la source est l'itinéraire lieu par lieu et km par km de
+  memoireducyclisme.fr (`eta_tdf_1947_1949/tdf1949_<n>.html`, une page par
+  étape, sans demi-étape), faute de profils. CA, déclarés avant les données :
+  - 21 étapes dans `stage_itineraries.json`, chacune avec `source_url` vers sa
+    page et `source_kind: "itineraire"` ; seuls les noms de lieux et les km
+    sont repris (ni texte, ni photo, ni résultat, ni catégorie, ni altitude) ;
+    une coquille de km de la source est corrigée, notée, et s'affiche « ≈ » ;
+  - 1949 rejoint `ANNEES_ITINERAIRE` : les pages, les fichiers, les outils et
+    les consignes de rédaction disent « itinéraire publié par un site tiers »
+    et nomment les deux années (1949 et 1950), jamais « profil officiel ».
+    Tests vus échouer sans le code ; les textes déjà rédigés gardent leur état
+    (mêmes compteurs avant et après), aucun appel à Claude ;
+  - positions reprises des autres éditions quand le même nom tient dans les km,
+    puis géocodage (Nominatim une requête à la fois), carte IGN 1950 pour les
+    lieux disparus ou incertains ; un point sans candidat compatible reste non
+    placé, sa note citant le candidat testé (règle 28) ; départs et arrivées
+    réels (vélodromes, stades, Parc des Princes) ; une ville au GPM ne devient
+    pas une côte ; aucune adresse publiée cassée ;
+  - BRouter public, 0 tronçon en voiture écrit ; écart affiché pour chaque
+    étape, cause notée hors tolérance ; `audit-curation.js 1949 --alti` trié ;
+    traces et communes traversées régénérées par les scripts du dépôt ;
+  - `npm test` et `npm run lint` avant chaque commit, `npm run demo` à la fin.
+  - Réalisé le 31/12 : 591 points placés sur 600, les 9 autres avec leur
+    motif ; 14 étapes sur 21 dans la tolérance à l'écart affiché (1, 3, 4, 9,
+    10, 12 et 21 hors tolérance, causes écrites). Aucun tronçon OSRM.
+  - Audit Mireille et relecture passés ; leurs trouvailles sont reprises
+    (Sainte-Croix et col de la Gineste en identification déduite, Lille,
+    La Napoule, Saint-Geours, libellés alignés, page de col sans profil).

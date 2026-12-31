@@ -91,7 +91,7 @@ const EFCol = {
   couvertureText(idx) {
     const tiers = idx.years.filter((y) => EFCol.anneesSansProfil().includes(Number(y)));
     const debut = tiers.length
-      ? `Cols et côtes relevés dans les ${idx.years.length} éditions dont le parcours a été transcrit village par village, sur les profils (en ${tiers.join(', ')}, faute de profils : dans un itinéraire publié par un site tiers) `
+      ? `Cols et côtes relevés dans les ${idx.years.length} éditions dont le parcours a été transcrit village par village, sur les profils (en ${(typeof EF !== 'undefined' && EF.listeAnnees ? EF : require('./common.js')).listeAnnees(tiers)}, faute de profils : dans un itinéraire publié par un site tiers) `
       : `Cols et côtes imprimés sur les profils des ${idx.years.length} éditions dont le parcours a été transcrit village par village `;
     return `${debut}(${idx.cols.length} cols et côtes). Les autres éditions ne sont pas couvertes.`;
   },

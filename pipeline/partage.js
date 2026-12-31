@@ -40,7 +40,7 @@ function descriptionCol(c) {
   const [seule] = n + a === 1 ? [...c.passages, ...arrivees] : [];
   const quand = annees.length > 1 ? `de ${annees[0]} à ${annees[annees.length - 1]}` : `en ${annees[0]}${seule && seule.stage != null ? ` (${EF.etapeBas(seule.stage)})` : ''}`;
   // Arrivées d'étape dites à part des passages (issue #919).
-  return `${c.name} : ${[n || !a ? `${nb(n)} passage${n > 1 ? 's' : ''}` : '', a ? `${nb(a)} arrivée${a > 1 ? 's' : ''} d’étape` : ''].filter(Boolean).join(' et ')} du Tour de France ${quand}, dans les éditions transcrites village par village depuis les profils publiés${annees.some((y) => EF.ANNEES_ITINERAIRE.includes(Number(y))) ? ` (${EF.ANNEES_ITINERAIRE.join(', ')} : d’un itinéraire publié par un site tiers)` : ''}.`;
+  return `${c.name} : ${[n || !a ? `${nb(n)} passage${n > 1 ? 's' : ''}` : '', a ? `${nb(a)} arrivée${a > 1 ? 's' : ''} d’étape` : ''].filter(Boolean).join(' et ')} du Tour de France ${quand}, dans les éditions transcrites village par village depuis les profils publiés${annees.some((y) => EF.ANNEES_ITINERAIRE.includes(Number(y))) ? ` (${EF.listeAnnees(EF.ANNEES_ITINERAIRE)} : d’un itinéraire publié par un site tiers)` : ''}.`;
 }
 
 /** Page de partage : balises OpenGraph, lien visible et redirection vers la

@@ -415,7 +415,7 @@ if (typeof document !== 'undefined') {
       status(`Aucun passage trouvé ${what} dans les étapes transcrites village par village.`);
       vide.innerHTML = `<p>Ce n'est pas la preuve qu'aucun Tour n'y est passé : ` +
         `${manque.length ? `les éditions ${EF.esc(manque.join(', '))} ne sont pas encore transcrites ici, ` : ''}` +
-        'et seuls les lieux imprimés sur les profils officiels sont recensés (en 1950 : ceux d\'un itinéraire publié par un site tiers).</p>' +
+        'et seuls les lieux imprimés sur les profils officiels sont recensés (en 1949 et 1950 : ceux d\'un itinéraire publié par un site tiers).</p>' +
         '<p><button type="button" class="secondary" id="btn-vide-here">Chercher autour de ma position</button> ' +
         '<a class="btn secondary" href="/archives.html">Voir les Archives depuis 1903</a></p>';
       vide.style.display = '';
