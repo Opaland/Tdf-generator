@@ -7748,5 +7748,5 @@ Stories déclarées avant le code.
   adresses à chaque commit qui change la version, de 2.0.0 à 2.8.0, 55 (51
   lieux, 3 cols, 1 ville-étape) ont été servies puis perdues sans
   redirection ; elles ne sont ni redirigées ni dans la liste.
-- [ ] 33.45 (XS) Les mentions « 1949 et 1950 » de la page de lieu et le filtre
+- [x] 33.45 (XS) Les mentions « 1949 et 1950 » de la page de lieu et le filtre
   d'années de la note de col sont testés (mutations rouges).

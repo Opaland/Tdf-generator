@@ -277,3 +277,28 @@ test('comparaison de 1949 à 1950 : la consigne ne dit les sources différentes 
   assert.deepStrictEqual(f.editions_sans_profil, [1949, 1950]);
   assert.match(textes.TYPES.comparaison.requete(f).params.system, /avec une édition lue sur ses profils/);
 });
+
+// Story 33.45 (#1197).
+test('page d\'un lieu : « 1949 et 1950 » dit partout où l\'exception est nommée', () => {
+  const { pageLieu } = require('../pipeline/pagesLisibles');
+  const place = ['Metz', 49.1197, 6.1764, 'ville', [[1949, '1', 0, 1], [1950, '2', 10, 1], [1951, '1', 5, 1]]];
+  const { html } = pageLieu({ id: 'metz', place, annees: [1949, 1950, 1951], site: 'https://exemple.test' });
+  assert.match(html, /Relevé sur le profil officiel \(1949 et 1950 : itinéraire publié par un site tiers\) de 3 étapes/);
+  assert.match(html, /profils officiels sont relevés \(en 1949 et 1950 : ceux d'un itinéraire publié par un site tiers\)/);
+  assert.match(html, /Kilomètre tel que le profil de l'étape \(ou, en 1949 et 1950, l'itinéraire\) le donne/);
+});
+
+test('note sous les passages d\'un col : les seules années du col tirées d\'un itinéraire, une fois, dans l\'ordre', () => {
+  const { pageCol } = require('../pipeline/pagesLisibles');
+  const note = (...years) => {
+    const c = { id: 'x', name: 'Col X', kind: 'col', passages: years.map((year) => ({ year, stage: '1', km: 10, km_printed: true, altitude_m: null, category: null })) };
+    return pageCol({ col: c, idx: { cols: [c], years: [1949, 1950, 1951], no_tour: [] }, site: 'https://exemple.test' })
+      .html.split('<h2>Passages')[1].split('</main>')[0];
+  };
+  const PHRASE = /(\d{4}(?:, \d{4})*(?: et \d{4})?) : kilomètre d'un itinéraire/;
+  const annees = (...years) => (PHRASE.exec(note(...years)) || [])[1];
+  assert.strictEqual(annees(1949, 1951), '1949');
+  assert.strictEqual(annees(1950, 1951), '1950');
+  assert.strictEqual(annees(1950, 1949, 1950), '1949 et 1950');
+  assert.strictEqual(annees(1951), undefined);
+});
