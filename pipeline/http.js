@@ -182,12 +182,17 @@ const readBinaryOrError = async (res) => (res.ok ? { res, buffer: Buffer.from(aw
  * `minDelayMs` = délai minimal entre deux requêtes vers cet hôte.
  * `timeoutMs` = délai avant abandon d'une tentative (retryable, comme un 5xx).
  * `retryIf(status, corps)` = autres refus passagers à retenter (issue #895).
+ * `attentesRefus` (ms) : sur 403 ou 429, attendre chaque délai puis réessayer ;
+ * épuisés, l'erreur porte `refusPersistant` (#1197), sans bascule hors ligne :
+ * l'appelant décide (arrêt ou repli). Retry-After allonge l'attente, au plus jusqu'au
+ * dernier délai.
  */
-async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null } = {}) {
+async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null, attentesRefus = null } = {}) {
   const host = new URL(url).host;
   return rateLimited(host, minDelayMs, async () => {
     let lastErr;
     let lastRes;
+    let refus = 0;
     for (let attempt = 0; attempt <= retries; attempt++) {
       lastRes = undefined;
       try {
@@ -195,6 +200,17 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
         const { res, body, refusal } = await fetchWithTimeout(url, {
           headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...headers },
         }, timeoutMs, retryIf ? readJsonOrRefusal : readIfOk('json'));
+        if (attentesRefus && (res.status === 403 || res.status === 429)) {
+          if (refus >= attentesRefus.length) {
+            throw Object.assign(new Error(`${host} refuse toujours (HTTP ${res.status}) après ${refus} attente(s)`),
+              { nonRetryable: true, refusPersistant: true });
+          }
+          const demande = res.status === 429 && res.headers.get('retry-after') ? retryDelayMs(res, 0) : 0;
+          await sleep(Math.max(attentesRefus[refus], Math.min(demande, attentesRefus[attentesRefus.length - 1])));
+          refus++;
+          attempt--; // ces attentes ne consomment pas les reprises d'une panne
+          continue;
+        }
         const busy = !res.ok && retryIf?.(res.status, refusal);
         if (res.status === 429 || res.status >= 500 || busy) {
           lastErr = new Error(`HTTP ${res.status} sur ${host}${refusal ? ` — ${refusal}` : ''}`);

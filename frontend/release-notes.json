@@ -1,5 +1,21 @@
 [
   {
+    "version": "2.8.1",
+    "date": "2026-12-31",
+    "title": "Moins de tracés calculés pour la voiture",
+    "resume": [
+      "Si le service d'itinéraires à vélo refuse de répondre, ÉtapeForge patiente et réessaie.",
+      "S'il refuse encore, l'étape suit les routes pour voitures, et sa fiche le signale.",
+      "La génération peut alors prendre une minute de plus."
+    ],
+    "application": {
+      "bugs": [
+        "Un refus passager du service d'itinéraires à vélo ne donne plus aussitôt un tracé pour voitures.",
+        "Des liens partagés vers des lieux, des cols et une ville-étape fonctionnent de nouveau."
+      ]
+    }
+  },
+  {
     "version": "2.8.0",
     "date": "2026-12-31",
     "title": "Le Tour 1949",

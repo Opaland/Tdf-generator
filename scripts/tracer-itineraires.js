@@ -24,7 +24,8 @@
 // carte), elle est découpée jusqu'au tronçon fautif, qui est routé en
 // voiture par OSRM et marqué comme tel. Une panne (délai, 5xx) n'est pas
 // un refus : l'étape est laissée pour la prochaine passe, jamais tracée en
-// voiture faute de réponse.
+// voiture faute de réponse. Un 403 ou un 429 s'attend, puis arrête la passe
+// (#1197).
 
 const fs = require('fs');
 const os = require('os');
@@ -111,8 +112,10 @@ async function routerEtape(pts, { brouter, osrm }) {
  * qui tiennent à la carte (lieu hors du réseau, île sans accès) sont des
  * refus ; le reste est une panne, à retenter plus tard.
  */
-const MOTIF_REFUS = /island|not mapped|no track found|position not/i;
 function lireRefus(err) {
+  // Requis ici : en tête de fichier, la base s'ouvrirait avant que main()
+  // ait choisi son dossier (AGENTS.md règle 4).
+  const { MOTIF_REFUS } = require('../pipeline/routing');
   const m = /HTTP 400 sur \S+ — (.*)$/s.exec((err && err.message) || '');
   if (!err || !err.nonRetryable || !m || !MOTIF_REFUS.test(m[1])) return null;
   const s = /section (\d+)/.exec(m[1]);
@@ -314,14 +317,13 @@ function ligneBrouter(coords) {
   });
 }
 
-async function main() {
+async function main(args = process.argv.slice(2)) {
   process.env.ETAPEFORGE_DATA_DIR = process.env.ETAPEFORGE_DATA_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-traces-'));
   const { httpJson } = require('../pipeline/http');
-  const { routeLegOsrm, brouterSurcharge, BROUTER_BASE } = require('../pipeline/routing');
+  const { routeLegOsrm, brouterSurcharge, BROUTER_BASE, ATTENTES_REFUS_MS } = require('../pipeline/routing');
   const { isSuspectLeg } = require('./check-itineraries');
   const { stageOrder } = require('../pipeline/editionPages');
 
-  const args = process.argv.slice(2);
   const CONNUES = ['--tout', '--force', '--cache-seul', '--sans-second-avis', '--sortie', '--cache'];
   const AVEC_VALEUR = ['--sortie', '--cache'];
   const opts = {};
@@ -350,7 +352,7 @@ async function main() {
     let json;
     try {
       json = await httpJson(`${BROUTER_BASE}?lonlats=${lonlats}&profile=${profil}&alternativeidx=0&format=geojson`,
-        { minDelayMs: 1500, timeoutMs: 120000, retryIf: brouterSurcharge });
+        { minDelayMs: 1500, timeoutMs: 120000, retryIf: brouterSurcharge, attentesRefus: ATTENTES_REFUS_MS });
     } catch (err) {
       throw lireRefus(err) || err;
     }
@@ -407,6 +409,10 @@ async function main() {
         bilan.tracees++; bilan.voitures += nv; bilan.douteux += nd; bilan.km += t.km;
         console.log(`${annee}/${k} : ${t.km} km, ${t.etats.length} tronçons${nv ? `, ${nv} en voiture` : ''}${nd ? `, ${nd} douteux` : ''}${na ? `, ${na} au profil voiture` : ''}, D+ ${t.d_plus ?? '—'} m (${Date.now() - t0} ms)`);
       } catch (err) {
+        if (err.refusPersistant) {
+          if (change) ecrireEdition(sortie, annee, etapes, ordre);
+          throw new Error(`Arrêt à ${annee}/${k} : ${err.message}. Étape non tracée, aucune voiture à la place ; relancer plus tard.`, { cause: err });
+        }
         bilan.echecs++;
         console.log(`${annee}/${k} : ÉCHEC — ${String(err.message).slice(0, 200)}`);
       }
@@ -421,4 +427,4 @@ async function main() {
 
 if (require.main === module) main().catch((err) => { console.error(err); process.exit(1); });
 
-module.exports = { routerEtape, tracerEtape, secondAvis, estLong, autoroutes, etatsDesTroncons, estRefus, lireRefus, cacheDisque, ecrireEdition, tracesExistantes, ligneBrouter };
+module.exports = { main, routerEtape, tracerEtape, secondAvis, estLong, autoroutes, etatsDesTroncons, estRefus, lireRefus, cacheDisque, ecrireEdition, tracesExistantes, ligneBrouter };
