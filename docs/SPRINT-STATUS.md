@@ -471,7 +471,8 @@ et côtes traversées avec leur kilomètre.
       tentative 1/10.
     - État au 31/12 : **1949 verte si la PR fusionne**, d'après un itinéraire
       publié par un site tiers, faute de profils (story 33.42, règle 27) ;
-      591 points placés sur 600.
+      591 points placés sur 600. Restes de #1171 : Castelnau-le-Lez (1956/15)
+      placé ; 2016/15, arrêté préfectoral trouvé mais route non établie.
     - État au 30/12, second lancement (décision de Cédric, #1175) : **1950
       verte si la PR fusionne**, d'après un itinéraire publié par un site
       tiers, faute de profils (story 33.40, règle 27) ; 813 points placés sur

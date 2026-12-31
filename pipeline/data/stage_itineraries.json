@@ -55269,6 +55269,16 @@
        "confidence": "ok"
       },
       {
+       "label": "Castelnau-le-Lez",
+       "km": 3,
+       "kind": "ville",
+       "lat": 43.62971,
+       "lon": 3.8991,
+       "how": "bdtopo",
+       "confidence": "ok",
+       "note": "absent de la transcription du profil, km du road book (memoireducyclisme.fr, tdf1956_15), qui imprime « Castelnau-le-Lez (près de) » ; point de l'avenue de l'Europe (BD TOPO, l'ancienne N 113) le plus proche de la mairie (31/12/2026)"
+      },
+      {
        "label": "Vendargues",
        "km": 9,
        "kind": "ville",
@@ -55581,18 +55591,18 @@
       }
      ],
      "route_check": {
-      "routed_km": 204.2,
-      "profile_km": 195,
-      "delta_pct": 4.7,
+      "routed_km": 211.1,
+      "profile_km": 201,
+      "delta_pct": 5,
       "tolerance_pct": 5,
-      "coverage_pct": 96,
+      "coverage_pct": 99,
       "car_legs": 0,
-      "legs": 28,
+      "legs": 29,
       "suspect_legs": 1,
       "backtracks": 0,
       "backtracks_uncertain": 0
      },
-     "note": "Contrôle du 30/12/2026 (+4,7 % à vélo, 204,2 km routés pour 195) ; le tracé affiché donne +4,6 %. Lieux absents de la transcription, de Baillargues au Tholonet, ajoutés avec les km du road book (memoireducyclisme.fr, tdf1956_15) ; col de La Vayède déplacé du km 100 au km 104 de ce road book. Aucun aller-retour. Castelnau-le-Lez (« près de », km 3) n'est pas placé : posé à la mairie, hors de la N 113, l'étape sortait à +5,1 %. Restent non placés Massane, Les Tuileries et Moulin du Pin, et des carrefours du road book. Tronçon plus long que le profil, non tranché (règle 11) : Bellegarde → Beaucaire 12,5 km routés pour 10. Les Baux garde le km 106 du profil (peu lisible) quand le road book le donne au km 104 avec le col ; image non relue."
+     "note": "Contrôle du 31/12/2026 (+5,0 % à vélo, 211,1 km routés pour 201) ; le tracé affiché donne +4,9 %. Lieux absents de la transcription, de Baillargues au Tholonet, ajoutés avec les km du road book (memoireducyclisme.fr, tdf1956_15) ; col de La Vayède déplacé du km 100 au km 104 de ce road book. Aucun aller-retour. Castelnau-le-Lez (« près de », km 3) est placé sur l'ancienne N 113 (31/12/2026). Restent non placés Massane, Les Tuileries et Moulin du Pin, et des carrefours du road book. Tronçon plus long que le profil, non tranché (règle 11) : Bellegarde → Beaucaire 12,5 km routés pour 10. Les Baux garde le km 106 du profil (peu lisible) quand le road book le donne au km 104 avec le col ; image non relue."
     },
     "16": {
      "source_url": "https://www.ledicodutour.com/images/cartes_etapes/1947_1956/1956/56_16.jpg",
@@ -347821,7 +347831,7 @@
        "confidence": "ok"
       }
      ],
-     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final non placée (point exact non sourcé). Ajoutés d'après le road book (memoireducyclisme.fr, tdf2016_15) : Le Mornay, Nurieux, Volognat, Ceignes et Labalme (29/12/2026). Écart du contrôle : +2,5 % (106,6 km routés pour 104) ; le tracé affiché donne +1,5 %. Aller-retour expliqué mais NON corrigé : ce « ok » n'est pas probant (règle 24). Cerdon → Labalme reprend en sens inverse les 5 km de Ceignes → Cerdon ; sans lui, l'étape passe vers −7,4 % (mesuré le 30/12/2026, sans le point de Cerdon). Le road book confirme l'ordre Ceignes, Cerdon, Labalme mais ne dit pas la route entre Ceignes et Cerdon (8,9 km routés pour 6) : la descente par la D 1084 passe à la bifurcation de Labalme, et un trajet BRouter qui l'évite fait 11,3 km pour 6 au profil. À noter : de Ceignes à Labalme par Cerdon, le routage fait 14,0 km (8,9 puis 5,1) pour 14 au road book ; le total concorde, pas la répartition, et l’aller-retour reste possible sans être prouvé. Cause non établie.",
+     "note": "Départ : Bourg-en-Bresse → Bohas 13,5 km à vol d'oiseau pour 9 au profil, départ réel hors de la ville, non situé (règle 25). Entrée sur le circuit final non placée (point exact non sourcé). Ajoutés d'après le road book (memoireducyclisme.fr, tdf2016_15) : Le Mornay, Nurieux, Volognat, Ceignes et Labalme (29/12/2026). Écart du contrôle : +2,5 % (106,6 km routés pour 104) ; le tracé affiché donne +1,5 %. Aller-retour expliqué mais NON corrigé : ce « ok » n'est pas probant (règle 24). Cerdon → Labalme reprend en sens inverse les 5 km de Ceignes → Cerdon ; sans lui, l'étape passe vers −7,4 % (mesuré le 30/12/2026, sans le point de Cerdon). Le road book confirme l'ordre Ceignes, Cerdon, Labalme mais ne dit pas la route entre Ceignes et Cerdon (8,9 km routés pour 6) : la descente par la D 1084 passe à la bifurcation de Labalme, et un trajet BRouter qui l'évite fait 11,3 km pour 6 au profil. À noter : de Ceignes à Labalme par Cerdon, le routage fait 14,0 km (8,9 puis 5,1) pour 14 au road book ; le total concorde, pas la répartition, et l’aller-retour reste possible sans être prouvé. Cause non établie. Source officielle consultée le 31/12/2026 : arrêté de la préfecture de l'Ain (recueil spécial du 6 juillet 2016), qui cite parmi les routes de l'étape les D 979, D 11, D 1084 et D 57 et ferme la D 1084 entre Maillat et Leymiat (Poncin), en aval de Cerdon. La course est donc peut-être descendue jusqu'à Leymiat avant de remonter vers Labalme (hypothèse : l'arrêté ne donne pas le détail carrefour par carrefour) ; le tracé n'est pas modifié.",
      "route_check": {
       "routed_km": 106.6,
       "profile_km": 104,
