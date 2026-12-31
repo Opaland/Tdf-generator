@@ -1,6 +1,7 @@
 'use strict';
 // #1175 : ajouter une édition ne doit casser aucune adresse déjà publiée.
-// On compare les identifiants avec et sans 1950.
+// On compare les identifiants avec et sans les éditions ajoutées : 1949 et
+// 1950 ensemble (avant la 2.6.0), puis 1949 seule (avant la 2.8.0).
 const { test } = require('node:test');
 const assert = require('node:assert');
 const ep = require('../pipeline/editionPages');
@@ -10,8 +11,8 @@ const { lieuxAvecPage } = require('../pipeline/pagesLisibles');
 const { pagesLieuxAnciennes, pagesPartage } = require('../pipeline/partage');
 
 const tout = ep.readEditions();
-const sans = { ...tout };
-delete sans['1950'];
+const sansAnnees = (...annees) => Object.fromEntries(Object.entries(tout).filter(([y]) => !annees.includes(y)));
+const AVANT = [['1949', '1950'], ['1949']];
 const villes = villesEtapes();
 const lieux = (editions) => {
   const idx = ep.passagesIndex(editions);
@@ -19,7 +20,8 @@ const lieux = (editions) => {
 };
 const passages = (l) => l.place[4].map((x) => `${x[0]}/${x[1]}/${x[2]}`);
 
-test('pages de lieu : chaque adresse publiée sans 1950 mène encore aux mêmes passages', () => {
+for (const ajout of AVANT) test(`pages de lieu : chaque adresse publiée sans ${ajout.join(' ni ')} mène encore aux mêmes passages`, () => {
+  const sans = sansAnnees(...ajout);
   const apres = lieux(tout);
   const parId = new Map(apres.map((l) => [l.id, l]));
   const redirigees = new Map(pagesLieuxAnciennes({ lieux: apres, site: 'https://exemple.test' })
@@ -42,7 +44,8 @@ test('pages de lieu : chaque adresse publiée sans 1950 mène encore aux mêmes 
   assert.deepStrictEqual(perdues, []);
 });
 
-test('fiches de col : chaque identifiant publié sans 1950 mène encore à ses passages', () => {
+for (const ajout of AVANT) test(`fiches de col : chaque identifiant publié sans ${ajout.join(' ni ')} mène encore à ses passages`, () => {
+  const sans = sansAnnees(...ajout);
   const EFCol = require('../frontend/col.js');
   const apres = ep.colsIndex(tout).cols;
   const perdus = [];

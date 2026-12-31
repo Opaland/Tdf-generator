@@ -18,8 +18,8 @@ Deux produits, deux publics :
 Chiffres d'un build local du 28/12/2026 (`npm run build:site`) : 76 éditions
 (1951-2026), 1 609 étapes tracées ; sur 1 610 étapes contrôlées, 1 201 dans la
 tolérance de distance. À relire sur la page Méthode avant de les citer. Ces
-chiffres précèdent l'ajout de 1950, qui n'est pas tiré des profils officiels
-(itinéraire d'un site tiers) : ne pas la présenter comme telle.
+chiffres précèdent l'ajout de 1949 et 1950, qui ne sont pas tirés des profils
+officiels (itinéraire d'un site tiers) : ne pas les présenter comme tels.
 
 ## Positionnement proposé
 

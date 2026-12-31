@@ -150,7 +150,9 @@ test('page d\'édition interactive : en-têtes, altitude, comparaison', () => {
   assert.strictEqual(lib(1951).colonneKm, 'Profil (km)');
   assert.match(EFEdition.profileSvg([], { source_kind: 'itineraire' }), /ne donne pas d.+altitude/);
   assert.match(EFEdition.profileSvg([], {}), /pas de profil/);
-  for (const [a, b] of [[1950, 1951], [1949, 1950]]) assert.match(EFEdition.sourcesDifferentesText(a, b), /sources diffèrent/);
+  for (const [a, b] of [[1950, 1951], [1948, 1949]]) assert.match(EFEdition.sourcesDifferentesText(a, b), /sources diffèrent/);
+  // Deux éditions de même nature : rien à dire.
+  assert.strictEqual(EFEdition.sourcesDifferentesText(1949, 1950), '');
   assert.strictEqual(EFEdition.sourcesDifferentesText(1951, 1952), '');
   const c = { precedente: 1950, edition: 1951, transcriptions: {}, villes_etapes: { nouvelles: [], absentes: [] }, cols: { nouveaux: [], absents: [] } };
   assert.match(EFEdition.comparaisonHtml(c), /sources diffèrent/);
@@ -233,4 +235,29 @@ test('page d\'un col connu par 1950 seul : ni altitude ni catégorie en colonnes
   assert.match(lire('col.html'), /id="col-passages">\s*<thead><tr>.*<th class="num">Altitude imprimée<\/th><th>Catégorie<\/th><\/tr><\/thead>/);
   assert.match(lire('style.css'), /#col-passages\.sans-altitude th:nth-last-child\(-n\+2\), #col-passages\.sans-altitude td:nth-last-child\(-n\+2\) \{ display: none; \}/);
   assert.match(lire('col.js'), /EFCol\.appliquerSource\(document\.getElementById\('col-passages'\), col\)/);
+});
+
+test('les textes fixes qui nomment l\'exception nomment toutes les années', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const fichiers = ['frontend/common.js', 'frontend/passages.js', 'frontend/departements.js', 'frontend/departements.html', 'frontend/edition.html',
+    'frontend/ensemble.html', 'pipeline/siteDocs.js', 'pipeline/enTetes.js', 'pipeline/pagesLisibles.js', 'pipeline/outilsTour.js',
+    'pipeline/donneesOuvertes.js', 'backend/exports.js', 'README.md', 'NOTICE.md'];
+  const fautes = [];
+  for (const f of fichiers) {
+    // Par paragraphe : les textes longs passent à la ligne.
+    const texte = fs.readFileSync(path.join(__dirname, '..', f), 'utf8')
+      .replace(/1950-1965|SCAN[ -]?50[^'\s]*|Carte 1950|-?\d+\.1950/g, '');
+    for (const m of texte.matchAll(/\b1950\b/g)) {
+      if (!/\b1949\b/.test(texte.slice(Math.max(0, m.index - 120), m.index))) fautes.push(`${f} : …${texte.slice(Math.max(0, m.index - 60), m.index + 20)}…`);
+    }
+  }
+  assert.deepStrictEqual(fautes, []);
+});
+
+test('comparaison de 1949 à 1950 : la consigne ne dit les sources différentes que face à un profil', () => {
+  const textes = require('../pipeline/textes');
+  const f = textes.comparaisonFacts(1950);
+  assert.deepStrictEqual(f.editions_sans_profil, [1949, 1950]);
+  assert.match(textes.TYPES.comparaison.requete(f).params.system, /avec une édition lue sur ses profils/);
 });
