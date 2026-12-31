@@ -516,3 +516,8 @@ entrée : on la marque « absorbée par … ».
     J'ai annoncé un « v2.0.1 » inexistant pour `c069bc0`, qui porte la
     2.0.0. Lire la version dans le commit visé
     (`git show <sha>:package.json`), jamais la déduire.
+61. **Un point repris d'une autre édition se lit avec sa note** (31/12/2026,
+    Tour 1949). « Lille » repris de 1960/1a était à Hellemmes, départ réel
+    de 1960 : posé comme traversée de Lille en 1949, il était à 3,3 km du
+    centre. Avant de reprendre un point, lire sa note et vérifier qu'il
+    désigne le même lieu, pas un départ ou une arrivée de cette année-là.
