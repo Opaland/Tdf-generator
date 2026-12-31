@@ -9,7 +9,8 @@
 // Usage : node scripts/check-itineraries.js [--write] [--legs] [--voiture] [année | année/étape …]   (réseau requis)
 // --voiture : comparaison volontaire, tout en voiture (OSRM) ; rien ne s'écrit.
 // Un 403/429 persistant ou une panne de BRouter arrête tout (#1197) : jamais un
-// contrôle routé en voiture faute de réponse.
+// contrôle routé en voiture faute de réponse. Un échec d'OSRM (tronçon que la
+// carte refuse) laisse le contrôle précédent.
 // --help : affiche l'usage sans rien lancer ; une option inconnue arrête tout.
 // --legs : pour chaque étape, liste les tronçons suspects (isSuspectLeg) et
 // les allers-retours (isBacktrack).
@@ -234,7 +235,7 @@ async function main(args = process.argv.slice(2), { file = FILE, legRouter = (a,
           throw new Error(`Arrêt à ${edition}/${stage} : ${err.message}. Rien n'est écrit pour cette étape (son contrôle précédent reste tel quel) ; relancer plus tard.`, { cause: err });
         }
         console.log(`${edition}/${stage} : routage impossible (${err.message})`);
-        if (write) { delete st.route_check; ecrire(file, doc); } // jamais une mesure périmée affichée
+        if (write && !err.garderControle) { delete st.route_check; ecrire(file, doc); } // jamais une mesure périmée affichée
         continue;
       }
       if (!r) {

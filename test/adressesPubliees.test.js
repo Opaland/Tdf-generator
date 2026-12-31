@@ -67,7 +67,7 @@ const { adressesServies, lireListe, comparer } = require('../scripts/adresses-pu
 
 test('aucune adresse publiée de lieu, col ou ville-étape ne disparaît', () => {
   const { nouvelles, perdues } = comparer(lireListe(), adressesServies());
-  assert.deepStrictEqual(perdues, [], 'adresses à rediriger (pipeline/data/lieux_alias.json ou cols_alias.json)');
+  assert.deepStrictEqual(perdues, [], 'adresses à rediriger (lieux_alias.json ou cols_alias.json) ; seule une ligne absente de la liste sur origin/main, jamais publiée, peut en être retirée');
   assert.deepStrictEqual(nouvelles, [], 'adresses nouvelles : lancer node scripts/adresses-publiees.js');
 });
 

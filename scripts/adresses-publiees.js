@@ -8,6 +8,10 @@
 // Usage : node scripts/adresses-publiees.js   (sans réseau)
 // Ajoute à la liste les adresses nouvelles, n'en retire jamais aucune ; sort
 // en échec si une adresse inscrite n'est plus servie.
+// Une seule exception, à la main : une ligne absente de la liste sur
+// origin/main (ajoutée par la branche en cours, jamais publiée) peut être
+// retirée si la branche ne la sert plus
+// (`git show origin/main:test/fixtures/adresses-publiees.txt`).
 
 const fs = require('fs');
 const path = require('path');

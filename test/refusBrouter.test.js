@@ -1,6 +1,6 @@
 'use strict';
-// Story 33.43 (#1197) : un 403 ou un 429 de BRouter s'attend, il ne se
-// contourne pas en voiture. fetch est simulé pour BRouter et OSRM seuls ;
+// Story 33.43 (#1197) : un 403 ou un 429 de BRouter s'attend. La génération
+// finit en voiture s'il persiste ; ce qui écrit dans pipeline/data s'arrête. fetch est simulé pour BRouter et OSRM seuls ;
 // tout autre appel passe au vrai (AGENTS.md règle 6).
 
 const os = require('os');
@@ -40,6 +40,7 @@ beforeEach(() => {
   appels = [];
   brouter = () => new Response('Forbidden', { status: 403 });
   routing.ATTENTES_REFUS_MS.splice(0, Infinity, 1, 2, 3);
+  routing.oublierRefus();
   global.fetch = async (url, opts) => {
     if (hote(url) === 'brouter.de') { appels.push(String(url)); return brouter(url); }
     if (hote(url) === 'router.project-osrm.org') { appels.push(String(url)); return voiture(url); }
@@ -74,14 +75,40 @@ for (const statut of [403, 429]) {
     assert.strictEqual(vers('router.project-osrm.org'), 0);
   });
 
-  test(`routage : un ${statut} persistant arrête, sans voiture ni bascule hors ligne`, async () => {
+  test(`génération : un ${statut} persistant finit en voiture, après les attentes, sans bascule hors ligne`, async () => {
     brouter = () => new Response('non', { status: statut });
-    await assert.rejects(routing.routeLeg(...paire(statut % 10 + 2)), (err) => err.refusPersistant === true && err.message.includes(`HTTP ${statut}`));
+    const route = await routing.routeStage(paire(statut % 10 + 2));
+    assert.strictEqual(route.router, 'osrm', 'signalé sur la fiche');
     assert.strictEqual(vers('brouter.de'), 4, 'un essai puis un par attente');
-    assert.strictEqual(vers('router.project-osrm.org'), 0);
     assert.strictEqual(isOffline(), false);
   });
+
+  test(`contrôle : un ${statut} persistant arrête, sans voiture`, async () => {
+    brouter = () => new Response('non', { status: statut });
+    await assert.rejects(routing.routeLeg(...paire(statut % 10 + 4), { repli: 'carte' }), (err) => err.refusPersistant === true && err.message.includes(`HTTP ${statut}`));
+    assert.strictEqual(vers('brouter.de'), 4);
+    assert.strictEqual(vers('router.project-osrm.org'), 0);
+  });
 }
+
+test('génération : après un refus persistant, plus d\'attente pendant la pause, puis de nouveau', async (t) => {
+  // Horloge non simulée : la file par hôte (rateLimiter) la lit aussi.
+  const pause = routing.PAUSE_REFUS.ms;
+  t.after(() => { routing.PAUSE_REFUS.ms = pause; });
+  assert.ok(pause >= 60000);
+  const essais = async (n, opts) => { appels = []; try { await routing.routeLeg(...paire(n), opts); } catch { /* contrôle */ } return vers('brouter.de'); };
+  assert.strictEqual(await essais(30), 4);
+  assert.strictEqual(await essais(31), 1, 'en pause : un essai, puis la voiture');
+  assert.strictEqual(vers('router.project-osrm.org'), 1);
+  assert.strictEqual(await essais(32, { repli: 'carte' }), 4, 'le contrôle attend toujours');
+  routing.PAUSE_REFUS.ms = 0; // la pause est passée
+  assert.strictEqual(await essais(33), 4);
+  routing.PAUSE_REFUS.ms = pause;
+  brouter = velo;
+  assert.strictEqual(await essais(34), 1);
+  brouter = () => new Response('Forbidden', { status: 403 });
+  assert.strictEqual(await essais(35), 4, 'un succès lève la pause');
+});
 
 test('routage : un lieu hors de la carte passe toujours en voiture, même en repli « carte »', async () => {
   brouter = () => new Response('target island detected', { status: 400 });
@@ -119,6 +146,24 @@ for (const [nom, reponse, motif] of [['un 403', () => new Response('non', { stat
   });
 }
 
+// 429 : OSRM épuisé fait passer hors ligne, on s'arrête ; 400 : on continue.
+for (const [statut, lat] of [[429, 53], [400, 54]]) {
+  test(`contrôle --write : un OSRM en ${statut} n'efface pas le contrôle précédent`, async () => {
+    brouter = () => new Response('target island detected', { status: 400 });
+    const faux = global.fetch;
+    global.fetch = async (url, opts) => (hote(url) === 'router.project-osrm.org'
+      ? new Response('non', { status: statut, headers: { 'retry-after': '0' } }) : faux(url, opts));
+    const { setOffline } = require('../pipeline/http');
+    const file = fichier(lat);
+    const avant = JSON.parse(fs.readFileSync(file, 'utf8'));
+    try {
+      const passe = main(['--write', '1999/1'], { file });
+      if (statut === 429) await assert.rejects(passe, /Arrêt à 1999\/1/); else await passe;
+    } finally { setOffline(false); }
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(file, 'utf8')), avant);
+  });
+}
+
 test('contrôle --voiture : la comparaison en voiture reste possible, sans rien écrire', async () => {
   const file = fichier(52);
   const avant = fs.readFileSync(file, 'utf8');
@@ -136,38 +181,4 @@ test('tracé : un 403 persistant arrête la passe, sans étape écrite ni voitur
   assert.strictEqual(vers('brouter.de'), 4, 'aucune autre étape demandée');
   assert.strictEqual(vers('router.project-osrm.org'), 0);
   assert.strictEqual(fs.existsSync(path.join(sortie, '1975.json')), false);
-});
-
-const persistant = () => Object.assign(new Error('brouter.de refuse toujours (HTTP 403)'), { refusPersistant: true });
-
-function baseAvec(n, state) {
-  const { getDb } = require('../backend/db');
-  const db = getDb();
-  const ed = db.prepare("INSERT INTO editions (year, name) VALUES (1996, 'T')").run().lastInsertRowid;
-  for (let i = 1; i <= n; i++) {
-    const id = db.prepare("INSERT INTO stages (edition_id, stage_order, name, date, state) VALUES (?, ?, 'Étape : A → B', '1996-07-02', ?)").run(ed, i, state).lastInsertRowid;
-    // Profil à tunnel (test/tunnels.test.js) : la reprise retient l'étape.
-    [1180, 1190, 1200, 1320, 1480, 1650, 1820, 1900, 1810, 1650, 1480, 1330, 1250, 1240, 1230].forEach((ele, k) =>
-      db.prepare('INSERT INTO elevation_samples (stage_id, idx, dist_m, lat, lon, ele_raw_m, ele_smooth_m) VALUES (?, ?, ?, 45, 6, ?, ?)').run(id, k, k * 250, ele, ele));
-  }
-  return db;
-}
-
-test('reprise du site : un refus persistant n\'entame plus d\'étape', async () => {
-  const db = baseAvec(20, 'done');
-  const { reprendreTout, aReprendre } = require('../scripts/reprendre-mal-placees');
-  const total = aReprendre(db).length;
-  let n = 0;
-  const lignes = [];
-  await reprendreTout(db, { generer: async () => { n++; throw persistant(); }, log: (l) => lignes.push(l) });
-  assert.ok(total >= 20 && n < total / 2, `${n} essais sur ${total}`);
-  assert.ok(lignes.some((l) => /^::warning::.*BRouter refuse/.test(l)));
-});
-
-test('génération en masse : un refus persistant arrête la passe en échec', async () => {
-  const db = baseAvec(40, 'draft');
-  const { generateAllRemaining } = require('../scripts/import-all-and-generate');
-  let n = 0;
-  await assert.rejects(generateAllRemaining(db, { generer: async () => { n++; throw persistant(); } }), /403/);
-  assert.ok(n > 0 && n < 20, `${n} essais`);
 });

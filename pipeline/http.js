@@ -183,8 +183,8 @@ const readBinaryOrError = async (res) => (res.ok ? { res, buffer: Buffer.from(aw
  * `timeoutMs` = délai avant abandon d'une tentative (retryable, comme un 5xx).
  * `retryIf(status, corps)` = autres refus passagers à retenter (issue #895).
  * `attentesRefus` (ms) : sur 403 ou 429, attendre chaque délai puis réessayer ;
- * épuisés, l'erreur porte `refusPersistant` (#1197) : l'appelant s'arrête, sans
- * repli ni bascule hors ligne. Retry-After allonge l'attente, au plus jusqu'au
+ * épuisés, l'erreur porte `refusPersistant` (#1197), sans bascule hors ligne :
+ * l'appelant décide (arrêt ou repli). Retry-After allonge l'attente, au plus jusqu'au
  * dernier délai.
  */
 async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null, attentesRefus = null } = {}) {
@@ -202,7 +202,7 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
         }, timeoutMs, retryIf ? readJsonOrRefusal : readIfOk('json'));
         if (attentesRefus && (res.status === 403 || res.status === 429)) {
           if (refus >= attentesRefus.length) {
-            throw Object.assign(new Error(`${host} refuse toujours (HTTP ${res.status}) après ${refus} attentes : réessayer plus tard`),
+            throw Object.assign(new Error(`${host} refuse toujours (HTTP ${res.status}) après ${refus} attente(s)`),
               { nonRetryable: true, refusPersistant: true });
           }
           const demande = res.status === 429 && res.headers.get('retry-after') ? retryDelayMs(res, 0) : 0;

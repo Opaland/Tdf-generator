@@ -7731,13 +7731,18 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 Stories déclarées avant le code.
 
 - [x] 33.43 (S) Un refus 403 ou 429 de BRouter n'écrit jamais un contrôle ni
-  un tracé en voiture. CA : attentes croissantes et bornées, puis nouvel
-  essai ; à l'épuisement, arrêt avec un message, sans repli OSRM, dans la
-  génération (donc ses scripts), `check-itineraries.js` et
-  `tracer-itineraires.js` ; `check-itineraries.js` n'écrit pas non plus de
-  contrôle après une panne de BRouter (seul un refus de la carte passe en
-  voiture) ; la comparaison voiture volontaire reste possible ; tests sans
-  réseau, vus échouer.
+  un tracé en voiture dans `pipeline/data`. CA : attentes croissantes et
+  bornées, puis nouvel essai ; `check-itineraries.js` et
+  `tracer-itineraires.js` s'arrêtent avec un message, sans repli OSRM ;
+  `check-itineraries.js` n'écrit pas non plus de contrôle après une panne de
+  BRouter (seul un refus de la carte passe en voiture) et n'efface pas le
+  contrôle précédent sur un échec d'OSRM ; la comparaison voiture volontaire
+  reste possible. La génération (application, `demo.js`, génération en masse,
+  reprise du site, donc `pages.yml`) attend puis garde le repli voiture,
+  signalé sur la fiche, sans attendre de nouveau pendant 5 min. Tests sans
+  réseau, vus échouer par mutation.
+  La relecture a écarté l'arrêt de la génération : `pages.yml` aurait
+  publié la petite démo à la place du catalogue, ou un site au simulateur.
 - [x] 33.44 (S) Une adresse publiée de lieu, de col ou de ville-étape ne
   disparaît pas sans redirection, quel que soit le changement de données.
   CA : liste de référence versionnée, un script qui ne fait qu'y ajouter, un

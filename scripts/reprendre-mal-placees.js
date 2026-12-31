@@ -61,9 +61,8 @@ async function reprendreTout(db, { generer = generateStage, log = console.log, m
   const echecs = [];
   let i = 0;
   let reprises = 0;
-  let refus = null; // BRouter refuse toujours (#1197) : plus d'étape entamée
   await Promise.all(Array.from({ length: CONCURRENCE }, async () => {
-    while (!refus && i < liste.length && maintenant() < fin) {
+    while (i < liste.length && maintenant() < fin) {
       const s = liste[i++];
       try {
         await reprendre(db, s.id, borne, { oublier: s.oublier });
@@ -71,15 +70,13 @@ async function reprendreTout(db, { generer = generateStage, log = console.log, m
         log(`✔ ${s.year} ${s.name} (${s.motif})`);
       } catch (err) {
         echecs.push(s.id);
-        if (err && err.refusPersistant) refus = err;
         log(`✘ ${s.year} ${s.name} (${s.motif}) : ${String((err && err.message) || err)} — ancien tracé gardé`);
       }
     }
   }));
   clearTimeout(minuteur);
   const restent = aReprendre(db).length;
-  if (refus) log(`::warning::Reprise du site arrêtée : BRouter refuse (${refus.message}). ${liste.length - i} étape(s) non commencée(s).`);
-  else if (i < liste.length) log(`::warning::Reprise du site : arrêt après ${minutes} min : ${liste.length - i} étape(s) non commencée(s), relancer pour continuer.`);
+  if (i < liste.length) log(`::warning::Reprise du site : arrêt après ${minutes} min : ${liste.length - i} étape(s) non commencée(s), relancer pour continuer.`);
   log(`Terminé : ${reprises} reprise(s), ${echecs.length} échec(s), ${restent} encore à reprendre.`);
   return { reprises, restent, echecs };
 }

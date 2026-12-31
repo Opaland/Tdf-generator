@@ -656,7 +656,8 @@ dans la même PR que son correctif.
 Après un changement de données, `node scripts/adresses-publiees.js` inscrit
 les adresses nouvelles de lieu, de col et de ville-étape et signale celles qui
 ne sont plus servies : chacune reçoit une redirection (`lieux_alias.json`,
-`cols_alias.json`) dans la même PR, jamais un retrait de la liste (#1197).
+`cols_alias.json`) dans la même PR (#1197). Seule une ligne absente de la
+liste sur `origin/main`, donc jamais publiée, peut en être retirée.
 
 ## Une édition sans profil
 
