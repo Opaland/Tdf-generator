@@ -651,6 +651,13 @@ dans la même PR que son correctif.
     la correction ne change rien (2002/13 et 2002/19, story 39.5). Importer
     dans un `ETAPEFORGE_DATA_DIR` jetable, puis générer l'étape.
 
+## Adresses publiées
+
+Après un changement de données, `node scripts/adresses-publiees.js` inscrit
+les adresses nouvelles de lieu, de col et de ville-étape et signale celles qui
+ne sont plus servies : chacune reçoit une redirection (`lieux_alias.json`,
+`cols_alias.json`) dans la même PR, jamais un retrait de la liste (#1197).
+
 ## Une édition sans profil
 
 27. **Sans profil, la source est l'itinéraire d'un site tiers, et elle se dit**

@@ -7738,11 +7738,15 @@ Stories déclarées avant le code.
   contrôle après une panne de BRouter (seul un refus de la carte passe en
   voiture) ; la comparaison voiture volontaire reste possible ; tests sans
   réseau, vus échouer.
-- [ ] 33.44 (S) Une adresse publiée de lieu, de col ou de ville-étape ne
+- [x] 33.44 (S) Une adresse publiée de lieu, de col ou de ville-étape ne
   disparaît pas sans redirection, quel que soit le changement de données.
   CA : liste de référence versionnée, un script qui ne fait qu'y ajouter, un
   test rouge si une adresse de la liste n'est plus servie ou si une page
   nouvelle n'y est pas ; retirer l'alias `castelnau-le-lez` rend le test
   rouge.
+  Reste, non fait : la liste part de l'état du 31/12. En reconstruisant les
+  adresses à chaque commit qui change la version, de 2.0.0 à 2.8.0, 55 (51
+  lieux, 3 cols, 1 ville-étape) ont été servies puis perdues sans
+  redirection ; elles ne sont ni redirigées ni dans la liste.
 - [ ] 33.45 (XS) Les mentions « 1949 et 1950 » de la page de lieu et le filtre
   d'années de la note de col sont testés (mutations rouges).

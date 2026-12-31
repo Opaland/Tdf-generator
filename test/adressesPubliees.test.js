@@ -60,3 +60,18 @@ for (const ajout of AVANT) test(`fiches de col : chaque identifiant publié sans
   const pages = pagesPartage({ editions: [], cols: apres, site: 'https://exemple.test' });
   assert.ok(pages.some((p) => p.chemin === 'partage/col-col-bataille.html' && p.ancienne));
 });
+
+// Story 33.44 (#1197) : la comparaison ci-dessus ne voit pas une adresse perdue
+// par un point ajouté dans une édition à profil. La liste versionnée, si.
+const { adressesServies, lireListe, comparer } = require('../scripts/adresses-publiees');
+
+test('aucune adresse publiée de lieu, col ou ville-étape ne disparaît', () => {
+  const { nouvelles, perdues } = comparer(lireListe(), adressesServies());
+  assert.deepStrictEqual(perdues, [], 'adresses à rediriger (pipeline/data/lieux_alias.json ou cols_alias.json)');
+  assert.deepStrictEqual(nouvelles, [], 'adresses nouvelles : lancer node scripts/adresses-publiees.js');
+});
+
+test('la liste de référence ne fait que grandir', () => {
+  assert.deepStrictEqual(comparer(['col/a', 'lieu/b'], new Set(['lieu/b', 'ville/c'])),
+    { liste: ['col/a', 'lieu/b', 'ville/c'], nouvelles: ['ville/c'], perdues: ['col/a'] });
+});
