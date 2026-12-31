@@ -143,6 +143,22 @@ test('pages de col : la note et la description disent l\'exception', () => {
   assert.doesNotMatch(C.couvertureText({ years: [1951], cols: [] }), /site tiers/);
 });
 
+test('page statique d\'un col connu des seules éditions sans profil : ni profil, ni colonnes altitude et catégorie', () => {
+  const { pageCol } = require('../pipeline/pagesLisibles');
+  const passage = (year) => ({ year, stage: '1', km: 10, km_printed: true, altitude_m: null, category: null });
+  const html = (passages) => {
+    const c = { id: 'x', name: 'Col X', kind: 'col', passages };
+    return pageCol({ col: c, idx: { cols: [c], years: [1949, 1950, 1951], no_tour: [] }, site: 'https://exemple.test' }).html.split('<h2>Passages')[1].split('</main>')[0];
+  };
+  const sans = html([passage(1949), passage(1950)]);
+  assert.doesNotMatch(sans, /Altitude imprimée|Catégorie<\/th>|le profil de l'étape/);
+  assert.match(sans, /1949 et 1950 : kilomètre d'un itinéraire publié par un site tiers/);
+  assert.strictEqual((sans.match(/<td/g) || []).length, 2 * 3, 'année, étape, kilomètre');
+  const mixte = html([passage(1949), passage(1950), passage(1951)]);
+  assert.match(mixte, /Altitude imprimée/);
+  assert.match(mixte, /1949 et 1950 : kilomètre d'un itinéraire/);
+});
+
 test('page d\'édition interactive : en-têtes, altitude, comparaison', () => {
   const lib = (y) => EFEdition.libellesSource(ep.editionPage(y).stages);
   assert.strictEqual(lib(1950).colonneKm, 'Itinéraire (km)');

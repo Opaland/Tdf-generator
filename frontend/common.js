@@ -138,6 +138,12 @@ const EF = {
    * profil (CURATION-REGLES, règle 27). Un test les compare à la donnée. */
   ANNEES_ITINERAIRE: [1949, 1950],
 
+  /** « 1949 et 1950 », « 1949, 1950 et 1951 ». */
+  listeAnnees(annees) {
+    const a = [...annees].map(String);
+    return a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} et ${a[a.length - 1]}`;
+  },
+
   /** D'où vient une étape : « profil », ou « itinéraire » d'un site tiers. */
   motSource(etape) {
     return etape && etape.source_kind === 'itineraire'

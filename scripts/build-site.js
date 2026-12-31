@@ -131,7 +131,7 @@ function accrocheAccueil(annees) {
   if (!annees.length) return `Le Tour de France, étape par étape. ${tours}`;
   const n = annees.length;
   const sans = annees.filter((y) => EF.ANNEES_ITINERAIRE.includes(Number(y)));
-  const tiers = sans.length ? ` (${sans.join(', ')} : d’un itinéraire publié par un site tiers)` : '';
+  const tiers = sans.length ? ` (${EF.listeAnnees(sans)} : d’un itinéraire publié par un site tiers)` : '';
   return `Le parcours du Tour de France village par village, transcrit des profils officiels${tiers} : ${n} édition${n > 1 ? 's' : ''}, `
     + `de ${Math.min(...annees)} à ${Math.max(...annees)}, et leurs cols. ${tours}`;
 }

@@ -471,7 +471,7 @@ et côtes traversées avec leur kilomètre.
       tentative 1/10.
     - État au 31/12 : **1949 verte si la PR fusionne**, d'après un itinéraire
       publié par un site tiers, faute de profils (story 33.42, règle 27) ;
-      585 points placés sur 600.
+      591 points placés sur 600.
     - État au 30/12, second lancement (décision de Cédric, #1175) : **1950
       verte si la PR fusionne**, d'après un itinéraire publié par un site
       tiers, faute de profils (story 33.40, règle 27) ; 813 points placés sur
@@ -7715,7 +7715,9 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
     étape, cause notée hors tolérance ; `audit-curation.js 1949 --alti` trié ;
     traces et communes traversées régénérées par les scripts du dépôt ;
   - `npm test` et `npm run lint` avant chaque commit, `npm run demo` à la fin.
-  - Réalisé le 31/12 : 585 points placés sur 600, les 15 autres avec leur
-    motif ; 13 étapes sur 21 dans la tolérance à l'écart affiché (1, 3, 4, 9,
-    10, 12, 14 et 21 hors tolérance, causes écrites). Aucun tronçon OSRM.
-    Reste avant « done » : relecture adverse et audit Mireille.
+  - Réalisé le 31/12 : 591 points placés sur 600, les 9 autres avec leur
+    motif ; 14 étapes sur 21 dans la tolérance à l'écart affiché (1, 3, 4, 9,
+    10, 12 et 21 hors tolérance, causes écrites). Aucun tronçon OSRM.
+  - Audit Mireille et relecture passés ; leurs trouvailles sont reprises
+    (Sainte-Croix et col de la Gineste en identification déduite, Lille,
+    La Napoule, Saint-Geours, libellés alignés, page de col sans profil).
