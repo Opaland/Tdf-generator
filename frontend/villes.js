@@ -4,6 +4,11 @@
 // (pipeline/villesEtapes.js). Le relevé de Wikipédia est attribué (CC BY-SA).
 
 const EFVilles = {
+  /** Fiche d'un identifiant, ancien compris (`alias`), ou undefined. */
+  trouver(villes, id) {
+    return villes.find((v) => v.id === id) || villes.find((v) => (v.alias || []).includes(id));
+  },
+
   /** Texte comparable : sans accents, casse ni ponctuation. */
   fold(s) {
     return (typeof EF !== 'undefined' && EF.plier ? EF : require('./common.js')).plier(s);
@@ -134,7 +139,9 @@ if (typeof document !== 'undefined') {
 
       const id = EF.qs('id');
       if (id) {
-        const v = villes.find((x) => x.id === id);
+        const v = EFVilles.trouver(villes, id);
+        // Ancienne adresse d'une fiche réunie : l'adresse devient la sienne.
+        if (v && v.id !== id) window.history.replaceState(null, '', `${window.location.pathname}?id=${encodeURIComponent(v.id)}`);
         const fiche = document.getElementById('ville-fiche');
         fiche.hidden = false;
         if (v) {

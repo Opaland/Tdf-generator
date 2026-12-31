@@ -14,6 +14,10 @@ const { departementDe } = require('./departementDe');
 const TOWNS = path.join(__dirname, 'data', 'stage_towns.json');
 const WIKI = path.join(__dirname, 'data', 'villes_wikipedia.json');
 const ITINERAIRES = path.join(__dirname, 'data', 'stage_itineraries.json');
+/** Identifiants publiés que les données ne produisent plus → fiche actuelle
+ * (#1197). « pal-andorra » : l'arrivée 1993/15 est dans la fiche d'Andorre. */
+const ANCIENNES_ADRESSES = { 'pal-andorra': 'andorra' };
+
 /** Deux points de même nom au-delà de cette distance sont deux villes (homonymes). */
 const HOMONYME_KM = 25;
 /** Deux noms dont l'un contient tous les mots de l'autre (« Cherbourg » et
@@ -186,6 +190,7 @@ function construire({ editions, wiki, transcrites = new Set() }) {
   }
 
   const ids = new Map();
+  const anciens = Object.entries(ANCIENNES_ADRESSES);
   const sortie = villes.map((v) => {
     const releve = [...v.noms.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
     // Affiché en français (#1046) ; l'identifiant et `noms` gardent le relevé.
@@ -199,8 +204,9 @@ function construire({ editions, wiki, transcrites = new Set() }) {
     // Années de toutes les venues, Tour Femmes compris (une ville du seul
     // Tour Femmes a aussi une première et une dernière année).
     const annees = v.etapes.map((x) => x.annee);
+    const alias = anciens.filter(([, actuel]) => actuel === id).map(([ancien]) => ancien);
     return {
-      id, nom, noms: [...v.noms.keys()].sort(),
+      id, nom, noms: [...v.noms.keys()].sort(), ...(alias.length ? { alias } : {}),
       // Sans département au relevé (Brest, L'Alpe d'Huez) : celui du point.
       // L'identifiant, lui, ne change pas : il est dans des liens publiés.
       dep: v.dep || departementDe(v.lat, v.lon, nom), lat: v.lat, lon: v.lon, ambigu: v.ambigu,
@@ -242,4 +248,4 @@ function recoupement(villes, wiki) {
   });
 }
 
-module.exports = { villesEtapes, recoupement, cleNom, nomAffiche, HOMONYME_KM, VARIANTE_KM };
+module.exports = { ANCIENNES_ADRESSES, villesEtapes, recoupement, cleNom, nomAffiche, HOMONYME_KM, VARIANTE_KM };

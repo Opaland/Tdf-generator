@@ -7749,9 +7749,16 @@ Stories déclarées avant le code.
   test rouge si une adresse de la liste n'est plus servie ou si une page
   nouvelle n'y est pas ; retirer l'alias `castelnau-le-lez` rend le test
   rouge.
-  Reste, non fait : la liste part de l'état du 31/12. En reconstruisant les
-  adresses à chaque commit qui change la version, de 2.0.0 à 2.8.0, 55 (51
-  lieux, 3 cols, 1 ville-étape) ont été servies puis perdues sans
-  redirection ; elles ne sont ni redirigées ni dans la liste.
+  La liste part de l'état du 31/12 ; les adresses perdues avant : 33.46.
 - [x] 33.45 (XS) Les mentions « 1949 et 1950 » de la page de lieu et le filtre
   d'années de la note de col sont testés (mutations rouges).
+- [x] 33.46 (S) Les 55 adresses servies à un commit de version entre 2.0.0 et
+  2.8.0 puis perdues mènent de nouveau au même lieu. CA : preuve par l'étape,
+  le kilomètre et la position au commit où l'adresse était servie, jamais par
+  le seul nom ; aucune donnée curée modifiée ; adresses inscrites à la liste.
+  Fait : 54 redirigées (50 lieux, 3 cols, 1 ville-étape), chaque page cible
+  porte tous les anciens passages (position à 2,1 km au plus quand
+  l'ancienne en avait une). Non redirigée : `lieu-chamonix-mont-blanc`. Le
+  passage de 1977/16 (km 121) reste transcrit mais un seul passage ne fait
+  pas de page ; celui de 1977/17 (km 0) est devenu Le Fayet, à 13 km, qui
+  n'est pas le même lieu.

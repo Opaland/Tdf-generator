@@ -75,3 +75,13 @@ test('la liste de référence ne fait que grandir', () => {
   assert.deepStrictEqual(comparer(['col/a', 'lieu/b'], new Set(['lieu/b', 'ville/c'])),
     { liste: ['col/a', 'lieu/b', 'ville/c'], nouvelles: ['ville/c'], perdues: ['col/a'] });
 });
+
+test('ville-étape : un ancien identifiant mène à sa fiche, celle qui porte sa venue', () => {
+  const EFVilles = require('../frontend/villes.js');
+  const toutes = villesEtapes().villes;
+  const v = EFVilles.trouver(toutes, 'pal-andorra');
+  assert.strictEqual(v && v.id, 'andorra');
+  assert.ok(v.etapes.some((e) => e.annee === 1993 && e.etape === 15 && e.role === 'arrivée'));
+  assert.strictEqual(EFVilles.trouver(toutes, 'andorra'), v);
+  assert.strictEqual(EFVilles.trouver(toutes, 'inconnue'), undefined);
+});

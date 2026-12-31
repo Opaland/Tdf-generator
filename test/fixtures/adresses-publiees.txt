@@ -68,6 +68,7 @@ col/col-balitres
 col/col-ballon-alsace
 col/col-banchet-448-57
 col/col-banchet-453-46
+col/col-banchet-sans-position
 col/col-bannstein
 col/col-baraque-bral
 col/col-baraques
@@ -1350,6 +1351,7 @@ col/cote-lausanne
 col/cote-lavardens
 col/cote-lavaur
 col/cote-lavercantiere
+col/cote-laverduns
 col/cote-lavet
 col/cote-lavey
 col/cote-lavoir
@@ -1910,6 +1912,7 @@ col/cote-sainte-anastaise
 col/cote-sainte-anne
 col/cote-sainte-anne-vers-473-50
 col/cote-sainte-anne-vers-485-o20
+col/cote-sainte-anne-vers-485-o22
 col/cote-sainte-barbe
 col/cote-sainte-croix
 col/cote-sainte-dode-aux-croix
@@ -2368,6 +2371,7 @@ lieu/ambillou-chateau
 lieu/amblainville
 lieu/amboise
 lieu/ambrieres-les-vallees
+lieu/amiens
 lieu/amiens-49p89-2p30
 lieu/ancenis-47p36-m1p18
 lieu/andance
@@ -2410,6 +2414,7 @@ lieu/antagnac
 lieu/antheor
 lieu/antibes
 lieu/antichan-de-frontignes
+lieu/antignac
 lieu/antignac-42p83-0p60
 lieu/antoing
 lieu/antonne-et-trigonant
@@ -2535,6 +2540,7 @@ lieu/auboue
 lieu/aubure
 lieu/aubusson
 lieu/aucazein
+lieu/auch
 lieu/auch-43p65-0p59
 lieu/auchy-la-montagne
 lieu/auchy-les-mines
@@ -2653,6 +2659,7 @@ lieu/barcillonnette
 lieu/bardos
 lieu/bareges
 lieu/barjols
+lieu/barr-48p41-7p44
 lieu/barr-48p41-7p45
 lieu/barrage-de-grand-maison
 lieu/barrage-de-roselend
@@ -2727,6 +2734,7 @@ lieu/belesta
 lieu/belfort
 lieu/belhade
 lieu/beliet
+lieu/belin
 lieu/belin-44p49-m0p78
 lieu/bellac
 lieu/belle-epine
@@ -2858,6 +2866,7 @@ lieu/bolandoz
 lieu/bolbec
 lieu/bollene
 lieu/bollwiller
+lieu/bologne
 lieu/bologne-48p20-5p14
 lieu/bomal
 lieu/bondoufle
@@ -2881,6 +2890,7 @@ lieu/bordeaux-esplanade-des-quinconces
 lieu/bordeaux-lac
 lieu/bordeaux-le-lac
 lieu/bordeaux-velodrome
+lieu/bordeaux-velodrome-44p84-m0p58
 lieu/borderes-louron
 lieu/borgo-san-dalmazzo
 lieu/bort-les-orgues
@@ -3173,6 +3183,7 @@ lieu/carrefour-n-542-n-542-a
 lieu/carrefour-n-6-n-527
 lieu/carrefour-n-618-d-25
 lieu/carrefour-n-636-d-10
+lieu/carrefour-n-783-d-44
 lieu/carrefour-n-783-d-44-2
 lieu/carrefour-n-838-d-21
 lieu/carrefour-n-854-d-7
@@ -3269,6 +3280,7 @@ lieu/chalamont
 lieu/chalet-reynard
 lieu/challans
 lieu/challes-les-eaux
+lieu/chalon-sur-saone
 lieu/chalon-sur-saone-46p78-4p85
 lieu/chalonnes-sur-loire
 lieu/chalons
@@ -3389,6 +3401,7 @@ lieu/chaum
 lieu/chaumeil
 lieu/chaumercenne
 lieu/chaumergy
+lieu/chaumont
 lieu/chaumont-48p11-5p14
 lieu/chaumont-en-vexin
 lieu/chaumont-gistoux
@@ -3453,9 +3466,11 @@ lieu/clermont-43p04-1p30
 lieu/clermont-49p38-2p41
 lieu/clermont-creans
 lieu/clermont-en-argonne
+lieu/clermont-ferrand
 lieu/clermont-ferrand-45p78-3p08
 lieu/clermont-l-herault
 lieu/cleron
+lieu/clery
 lieu/clery-2
 lieu/clery-saint-andre
 lieu/clery-sur-somme
@@ -3492,11 +3507,13 @@ lieu/compigny
 lieu/comps
 lieu/concarneau
 lieu/conches-en-ouche
+lieu/condat
 lieu/condat-45p34-2p76
 lieu/conde-sur-noireau
 lieu/condom
 lieu/confolens
 lieu/congenies
+lieu/conore
 lieu/conore-2
 lieu/cons-la-grandville
 lieu/contamine
@@ -3663,11 +3680,13 @@ lieu/dieulouard
 lieu/dieval
 lieu/digne-les-bains
 lieu/digoin
+lieu/dijon
 lieu/dijon-47p32-5p04
 lieu/dijon-prenois
 lieu/dinan
 lieu/dinant
 lieu/dinard
+lieu/dinoze
 lieu/dinoze-2
 lieu/disneyland-paris
 lieu/diusse
@@ -3732,6 +3751,7 @@ lieu/eaux-bonnes
 lieu/eauze
 lieu/ebreuil
 lieu/echallon
+lieu/echarcon
 lieu/echarcon-2
 lieu/echassieres
 lieu/echirolles
@@ -3815,6 +3835,7 @@ lieu/estarvielle
 lieu/estenos
 lieu/estensan
 lieu/estissac
+lieu/estivareilles
 lieu/estivareilles-45p42-4p01
 lieu/estoublon
 lieu/estry
@@ -3842,6 +3863,7 @@ lieu/evionnaz
 lieu/evrange
 lieu/evrecy
 lieu/evreux
+lieu/evry
 lieu/evry-48p62-2p43
 lieu/excideuil
 lieu/exmes
@@ -3901,6 +3923,7 @@ lieu/firminy
 lieu/fismes
 lieu/flayosc
 lieu/flers-48p75-m0p57
+lieu/flers-48p75-m0p58
 lieu/fleurance
 lieu/fleurbaix
 lieu/fleure-46p48-0p52
@@ -3973,6 +3996,7 @@ lieu/franois
 lieu/frappe
 lieu/frasnes-lez-buissenal
 lieu/frayssinet-le-gelat
+lieu/freiburg-im-breisgau
 lieu/freigne
 lieu/frejus
 lieu/frelinghien
@@ -4278,6 +4302,7 @@ lieu/ingrandes-46p60-0p96
 lieu/inguiniel
 lieu/innenheim
 lieu/intville-la-guetard
+lieu/ire-le-sec
 lieu/ire-le-sec-2
 lieu/irissarry
 lieu/irodouer
@@ -4445,6 +4470,7 @@ lieu/la-cure
 lieu/la-destrousse
 lieu/la-fare-en-champsaur
 lieu/la-fare-les-oliviers
+lieu/la-fare-les-oliviers-43p55-5p19
 lieu/la-fayette-45p58-5p06
 lieu/la-ferriere-46p31-0p41
 lieu/la-ferriere-airoux
@@ -4572,6 +4598,7 @@ lieu/la-targette
 lieu/la-terrasse
 lieu/la-thuile-45p49-6p43
 lieu/la-thuile-45p72-6p95
+lieu/la-touche
 lieu/la-touche-47p78-m1p24
 lieu/la-touche-d-erbray
 lieu/la-tour-d-auvergne
@@ -4747,6 +4774,7 @@ lieu/le-chatellier
 lieu/le-chesne
 lieu/le-cheylas
 lieu/le-chinaillon
+lieu/le-christ-de-saclay
 lieu/le-christ-de-saclay-2
 lieu/le-clapier
 lieu/le-claux
@@ -4782,6 +4810,7 @@ lieu/le-lauza
 lieu/le-lauzet
 lieu/le-lauzet-ubaye
 lieu/le-lavandou
+lieu/le-lion-d-angers
 lieu/le-lion-d-angers-47p63-m0p71
 lieu/le-lioran
 lieu/le-logis-du-pin
@@ -4815,6 +4844,7 @@ lieu/le-pave-des-gardes
 lieu/le-perier
 lieu/le-perreux-sur-marne
 lieu/le-petit-bornand
+lieu/le-petit-clamart
 lieu/le-planet
 lieu/le-plessis-47p39-m0p50
 lieu/le-plot
@@ -4826,6 +4856,7 @@ lieu/le-pont-de-claix
 lieu/le-pont-de-montvert
 lieu/le-pontet
 lieu/le-ponthou
+lieu/le-port
 lieu/le-port-42p87-1p37
 lieu/le-poujol-sur-orb
 lieu/le-pouzin
@@ -4993,6 +5024,7 @@ lieu/lessines
 lieu/lestelle
 lieu/lestelle-betharram
 lieu/lestelle-de-saint-martory
+lieu/leuven
 lieu/leuze
 lieu/levallois-perret
 lieu/levare
@@ -5119,7 +5151,9 @@ lieu/lussac-les-chateaux
 lieu/lussault-sur-loire
 lieu/lutterbach
 lieu/luvigny
+lieu/lux
 lieu/lux-47p49-5p21
+lieu/luxembourg
 lieu/luxembourg-49p61-6p13
 lieu/luxembourg-avenue-de-la-liberte
 lieu/luxeuil-les-bains
@@ -5128,11 +5162,13 @@ lieu/luz
 lieu/luz-ardiden
 lieu/luz-saint-sauveur
 lieu/luzay
+lieu/luzenac
 lieu/luzenac-42p76-1p76
 lieu/luzinay
 lieu/luzy
 lieu/lyon-45p76-4p83
 lieu/lyon-parc-municipal
+lieu/lyon-parc-municipal-45p72-4p83
 lieu/lyons-la-foret
 lieu/maastricht
 lieu/machecoul-46p99-m1p82
@@ -5563,12 +5599,14 @@ lieu/moussages
 lieu/moustajon
 lieu/moustey
 lieu/mouthe
+lieu/moutiers
 lieu/moutiers-2
 lieu/mouxy
 lieu/mouzeuil-saint-martin
 lieu/moydans
 lieu/moyen
 lieu/moyenmoutier
+lieu/moyenneville
 lieu/moyenneville-50p07-1p75
 lieu/mugron
 lieu/mulhouse
@@ -5754,6 +5792,7 @@ lieu/orgeres-en-beauce
 lieu/orgibet
 lieu/orgon
 lieu/origne
+lieu/origne-44p49-m0p50
 lieu/orleans-47p90-1p91
 lieu/orly
 lieu/ornans
@@ -5860,6 +5899,7 @@ lieu/perrignier
 lieu/perros-guirec
 lieu/pertuis
 lieu/pervijze
+lieu/perwez
 lieu/perwez-50p62-4p81
 lieu/pesmes
 lieu/pessoux
@@ -6154,6 +6194,7 @@ lieu/rambervillers
 lieu/rambouillet-48p65-1p82
 lieu/ranes
 lieu/rang-du-fliers
+lieu/ransart
 lieu/ransart-50p21-2p69
 lieu/raon-l-etape
 lieu/raon-sur-plaine
@@ -6375,6 +6416,7 @@ lieu/saint-benoit-en-woevre
 lieu/saint-benoit-la-chipotte
 lieu/saint-berain-sous-sanvignes
 lieu/saint-beron
+lieu/saint-bertrand-de-comminges
 lieu/saint-bertrand-de-comminges-2
 lieu/saint-blaise-la-roche
 lieu/saint-blin
@@ -6569,6 +6611,7 @@ lieu/saint-just-43p66-4p11
 lieu/saint-just-chaleyssin
 lieu/saint-just-en-chaussee
 lieu/saint-just-ibarre
+lieu/saint-just-saint-rambert
 lieu/saint-just-saint-rambert-45p50-4p24
 lieu/saint-justin
 lieu/saint-lary-42p93-0p89
@@ -6693,6 +6736,7 @@ lieu/saint-philbert-de-grand-lieu
 lieu/saint-pience
 lieu/saint-pierre-d-albigny
 lieu/saint-pierre-d-allevard
+lieu/saint-pierre-d-entremont-45p42-5p85
 lieu/saint-pierre-d-entremont-45p42-5p86
 lieu/saint-pierre-d-irube
 lieu/saint-pierre-de-chartreuse
@@ -6878,6 +6922,7 @@ lieu/saujon
 lieu/saulcy-sur-meurthe
 lieu/saulge-l-hopital
 lieu/sault
+lieu/sault-44p09-5p41
 lieu/sault-chevreuil
 lieu/sault-de-navailles
 lieu/saulzoir
@@ -6917,6 +6962,7 @@ lieu/sees
 lieu/seez
 lieu/seglien
 lieu/segny
+lieu/segny-2
 lieu/segre
 lieu/segrie
 lieu/segry
@@ -7082,6 +7128,7 @@ lieu/talmont-46p47-m1p62
 lieu/talmont-saint-hilaire
 lieu/tamines
 lieu/taninges
+lieu/taninges-46p11-6p59
 lieu/tanlay
 lieu/tanus
 lieu/tarare
@@ -7184,6 +7231,7 @@ lieu/tournes
 lieu/tournon-sur-rhone
 lieu/tourrette-levens
 lieu/tourrettes-sur-loup
+lieu/tours
 lieu/tours-47p39-0p69
 lieu/tours-en-savoie
 lieu/toussus-le-noble
@@ -7252,6 +7300,7 @@ lieu/uriage-les-bains
 lieu/urmatt
 lieu/urrugne
 lieu/ussat
+lieu/ussat-les-bains
 lieu/ussat-les-bains-42p82-1p62
 lieu/ussel-45p08-2p94
 lieu/ussel-45p55-2p31
@@ -7315,6 +7364,7 @@ lieu/vanzy
 lieu/vaon
 lieu/vaour
 lieu/varages
+lieu/varangeville
 lieu/varangeville-2
 lieu/varaville
 lieu/varennes-46p76-0p20
@@ -7340,6 +7390,7 @@ lieu/vaux-en-beaujolais
 lieu/vaux-le-penil
 lieu/vayrac
 lieu/veigne
+lieu/velaine
 lieu/velaine-50p47-4p61
 lieu/velizy
 lieu/velizy-villacoublay
@@ -7398,6 +7449,7 @@ lieu/viane-50p74-3p93
 lieu/vias
 lieu/vic-d-oust
 lieu/vic-en-bigorre
+lieu/vic-fezensac
 lieu/vic-fezensac-43p76-0p30
 lieu/vicdessos
 lieu/vich
@@ -7452,6 +7504,7 @@ lieu/villecomtal-sur-arros
 lieu/villedaigne
 lieu/villedieu-43p83-5p86
 lieu/villedieu-la-blouere
+lieu/villedieu-les-bailleul
 lieu/villedieu-les-bailleul-2
 lieu/villedieu-les-poeles
 lieu/villefort
@@ -8190,6 +8243,7 @@ ville/orcieres-merlette
 ville/orleans-45
 ville/orthez-64
 ville/oyonnax-01
+ville/pal-andorra
 ville/palaiseau-91
 ville/pamiers-09
 ville/pamplona

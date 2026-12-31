@@ -3,7 +3,8 @@
 // Liste de référence des adresses publiées (story 33.44, issue #1197) : pages
 // de lieu (communes comprises), fiches de col et villes-étapes. Une adresse
 // qui y est inscrite doit rester servie, par sa page ou par une redirection
-// (pipeline/data/lieux_alias.json, cols_alias.json) : test/adressesPubliees.test.js.
+// (pipeline/data/lieux_alias.json, cols_alias.json, ANCIENNES_ADRESSES de pipeline/villesEtapes.js) :
+// test/adressesPubliees.test.js.
 //
 // Usage : node scripts/adresses-publiees.js   (sans réseau)
 // Ajoute à la liste les adresses nouvelles, n'en retire jamais aucune ; sort
@@ -33,7 +34,7 @@ function adressesServies(editions = ep.readEditions()) {
   return new Set([
     ...[...lieux.map((l) => l.id), ...anciennes].map((id) => `lieu/${id}`),
     ...ep.colsIndex(editions).cols.flatMap((c) => [c.id, ...(c.alias || [])]).map((id) => `col/${id}`),
-    ...((villes && villes.villes) || []).map((v) => `ville/${v.id}`),
+    ...((villes && villes.villes) || []).flatMap((v) => [v.id, ...(v.alias || [])]).map((id) => `ville/${id}`),
   ]);
 }
 
