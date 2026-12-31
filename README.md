@@ -130,7 +130,8 @@ d'édition dessine alors la route à la place des lignes droites, le relief
 le long du tracé avec les altitudes imprimées en repère, et propose le GPX.
 
 - Un tronçon que la carte de BRouter refuse est routé en voiture (OSRM) et
-  marqué ; un 403 ou un 429 s'attend puis arrête la passe du script ; un tronçon dont la longueur contredit le km imprimé l'est aussi : pointillé
+  marqué ; un tronçon dont la longueur contredit le km imprimé l'est aussi (dans
+  le script de tracé, un 403 ou un 429 s'attend puis arrête la passe) : pointillé
   sur la carte.
 - Un tracé porte l'empreinte de la transcription dont il vient. Dès que
   celle-ci change, il n'est plus servi (retour aux lignes droites) jusqu'à

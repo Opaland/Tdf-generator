@@ -108,6 +108,8 @@ test('génération : après un refus persistant, plus d\'attente pendant la paus
   assert.strictEqual(await essais(34), 1);
   brouter = () => new Response('Forbidden', { status: 403 });
   assert.strictEqual(await essais(35), 4, 'un succès lève la pause');
+  assert.strictEqual(await essais(34), 0, 'tronçon lu en cache');
+  assert.strictEqual(await essais(36), 1, 'un succès lu en cache ne lève pas la pause');
 });
 
 test('routage : un lieu hors de la carte passe toujours en voiture, même en repli « carte »', async () => {

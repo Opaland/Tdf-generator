@@ -67,7 +67,7 @@ const refusDeCarte = (err) => {
 };
 
 /** Route un leg a→b via BRouter (profil vélo). Lève en cas d'échec — le repli OSRM est géré par routeLeg(). */
-async function routeLegBrouter(a, b, profile = BROUTER_PROFILE, attentes = ATTENTES_REFUS_MS) {
+async function routeLegBrouter(a, b, profile = BROUTER_PROFILE, attentes = ATTENTES_REFUS_MS, surReponse = () => {}) {
   const req = { a: { lat: r5(a.lat), lon: r5(a.lon) }, b: { lat: r5(b.lat), lon: r5(b.lon) }, profile };
   const { value } = await cached('api', 'brouter', req, async () => {
     const lonlats = `${r5(a.lon)},${r5(a.lat)}|${r5(b.lon)},${r5(b.lat)}`;
@@ -97,6 +97,7 @@ async function routeLegBrouter(a, b, profile = BROUTER_PROFILE, attentes = ATTEN
     // ancien n'a pas ce champ : traité comme « inconnu » en aval, jamais
     // comme revêtu.
     const surfaces = brouterSurfaceStretches(feature.properties?.messages);
+    surReponse(); // BRouter a vraiment répondu (un tronçon en cache ne passe pas ici)
     return { points, distanceM, router: 'brouter', surfaces };
   });
   return {
@@ -151,9 +152,7 @@ async function routeLeg(a, b, { profile, repli } = {}) {
   const strict = repli === 'carte';
   const enPause = !strict && Date.now() - refusDepuis < PAUSE_REFUS.ms;
   try {
-    const leg = await routeLegBrouter(a, b, profile || BROUTER_PROFILE, enPause ? [] : ATTENTES_REFUS_MS);
-    oublierRefus();
-    return leg;
+    return await routeLegBrouter(a, b, profile || BROUTER_PROFILE, enPause ? [] : ATTENTES_REFUS_MS, oublierRefus);
   } catch (err) {
     if (strict && !refusDeCarte(err)) throw err.refusPersistant ? err : Object.assign(err, { sansRepli: true });
     if (err.refusPersistant && !enPause) refusDepuis = Date.now();
