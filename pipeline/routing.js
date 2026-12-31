@@ -47,13 +47,25 @@ function r5(x) {
 /** Refus passager du serveur public sous charge, rendu en 400 (issue #895). */
 const brouterSurcharge = (status, corps) => status === 400 && /thread-priority-watchdog/.test(corps);
 
+/** Attentes sur un 403 ou un 429 (#1197). Leur somme (50 s) reste sous les
+ * 60 s qu'un appel du navigateur accorde. Tableau modifiable par les tests. */
+const ATTENTES_REFUS_MS = [5000, 15000, 30000];
+
+/** Motifs de refus qui tiennent à la carte (lieu hors du réseau, île sans
+ * accès) ; tout autre 400 est une panne. */
+const MOTIF_REFUS = /island|not mapped|no track found|position not/i;
+const refusDeCarte = (err) => {
+  const m = /HTTP 400 sur \S+ — (.*)$/s.exec(err.message || '');
+  return !!m && MOTIF_REFUS.test(m[1]);
+};
+
 /** Route un leg a→b via BRouter (profil vélo). Lève en cas d'échec — le repli OSRM est géré par routeLeg(). */
 async function routeLegBrouter(a, b, profile = BROUTER_PROFILE) {
   const req = { a: { lat: r5(a.lat), lon: r5(a.lon) }, b: { lat: r5(b.lat), lon: r5(b.lon) }, profile };
   const { value } = await cached('api', 'brouter', req, async () => {
     const lonlats = `${r5(a.lon)},${r5(a.lat)}|${r5(b.lon)},${r5(b.lat)}`;
     const url = `${BROUTER_BASE}?lonlats=${lonlats}&profile=${profile}&format=geojson`;
-    const json = await httpJson(url, { minDelayMs: 1000, retryIf: brouterSurcharge }); // courtoisie serveur public, sans politique de débit publiée
+    const json = await httpJson(url, { minDelayMs: 1000, retryIf: brouterSurcharge, attentesRefus: ATTENTES_REFUS_MS }); // courtoisie serveur public, sans politique de débit publiée
     const feature = json.features && json.features[0];
     if (!feature || feature.geometry?.type !== 'LineString' || !feature.geometry.coordinates?.length) {
       throw new Error(`BRouter sans itinéraire entre ${req.a.lat},${req.a.lon} et ${req.b.lat},${req.b.lon}`);
@@ -114,8 +126,11 @@ async function routeLegOsrm(a, b) {
   return value;
 }
 
-/** Route un leg a→b. Retourne { points, distanceM, snapStartM, snapEndM, router }. */
-async function routeLeg(a, b, { profile } = {}) {
+/** Route un leg a→b. Retourne { points, distanceM, snapStartM, snapEndM, router }.
+ * Un 403 ou 429 persistant lève toujours (`refusPersistant`), sans voiture.
+ * `repli: 'carte'` (contrôle écrit, #1197) : la voiture seulement si la carte
+ * refuse la demande ; une panne lève (`sansRepli`). */
+async function routeLeg(a, b, { profile, repli } = {}) {
   if (isOffline()) {
     const req = { a: { lat: r5(a.lat), lon: r5(a.lon) }, b: { lat: r5(b.lat), lon: r5(b.lon) } };
     const { value } = await cached('api', 'simulateur-route', req, async () => {
@@ -127,6 +142,8 @@ async function routeLeg(a, b, { profile } = {}) {
   try {
     return await routeLegBrouter(a, b, profile || BROUTER_PROFILE);
   } catch (err) {
+    if (err.refusPersistant) throw err;
+    if (repli === 'carte' && !refusDeCarte(err)) throw Object.assign(err, { sansRepli: true });
     // Repli OSRM (profil voiture, moins fidèle qu'un vrai tracé vélo mais
     // mieux qu'un échec total) — même esprit que le repli Nominatim de
     // pipeline/geocode.js quand Géoplateforme échoue. L'erreur BRouter est
@@ -258,4 +275,4 @@ async function routeStage(waypoints, { onProgress, profile } = {}) {
   return { points: allPoints, distanceM: cum, waypointsOnTrack: wpOnTrack, approxSegments, legs, router, surfaceStretches };
 }
 
-module.exports = { brouterSurcharge, routeStage, routeLeg, routeLegOsrm, COL_TOLERANCE_M, OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, ALLOWED_PROFILES };
+module.exports = { brouterSurcharge, routeStage, routeLeg, routeLegOsrm, COL_TOLERANCE_M, OSRM_BASE, BROUTER_BASE, BROUTER_PROFILE, ALLOWED_PROFILES, ATTENTES_REFUS_MS, MOTIF_REFUS };

@@ -67,7 +67,7 @@ async function importAll() {
   return imported;
 }
 
-async function generateAllRemaining(db) {
+async function generateAllRemaining(db, { generer = generateStage } = {}) {
   // state != 'done' couvre aussi bien les étapes fraîchement importées
   // ('draft') qu'une reprise après interruption ('generating', 'error').
   const rows = db.prepare(`SELECT id, edition_id FROM stages WHERE state != 'done' ORDER BY id`).all();
@@ -78,17 +78,19 @@ async function generateAllRemaining(db) {
   let done = 0;
   let ok = 0;
   const genFailed = [];
+  let refus = null; // BRouter refuse toujours (#1197) : la passe s'arrête
   const startedAt = Date.now();
 
   async function worker() {
-    while (idx < rows.length) {
+    while (!refus && idx < rows.length) {
       const i = idx++;
       const { id, edition_id: editionId } = rows[i];
       const year = editionYear.get(editionId);
       try {
-        await generateStage(id, { onProgress: () => {} });
+        await generer(id, { onProgress: () => {} });
         ok++;
       } catch (err) {
+        if (err && err.refusPersistant) refus = err;
         genFailed.push({ id, year, error: String((err && err.message) || err) });
         console.log(`[${ts()}]   ÉCHEC génération étape ${id} (${year}) : ${String((err && err.message) || err)}`);
       }
@@ -111,6 +113,8 @@ async function generateAllRemaining(db) {
     console.log(`[${ts()}] Détail des échecs :`);
     for (const f of genFailed) console.log(`  - étape ${f.id} (${f.year}) : ${f.error}`);
   }
+  // Sans lever, le marqueur de passe complète serait écrit.
+  if (refus) throw new Error(`Passe arrêtée : ${refus.message}. ${rows.length - idx} étape(s) non commencée(s) ; relancer plus tard.`);
 }
 
 async function main() {
@@ -121,7 +125,11 @@ async function main() {
   fs.writeFileSync(COMPLETE_MARKER, new Date().toISOString());
 }
 
-main().then(() => process.exit(0)).catch((err) => {
-  console.error(`[${ts()}] ERREUR FATALE :`, err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().then(() => process.exit(0)).catch((err) => {
+    console.error(`[${ts()}] ERREUR FATALE :`, err);
+    process.exit(1);
+  });
+}
+
+module.exports = { generateAllRemaining };

@@ -7609,7 +7609,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 
 ## Tracé 1992, étape 10 repris sur le road book (demande de Cédric du 29/12/2026)
 
-- [ ] 33.38 (S) Le tracé de 1992/10 (Luxembourg → Strasbourg) suit les lieux du
+- [x] 33.38 (S) Le tracé de 1992/10 (Luxembourg → Strasbourg) suit les lieux du
   road book (memoireducyclisme.fr, tdf1992_10). CA : départ à Hesperange ;
   villages absents de la transcription ajoutés avec leur km, dont Valmont, Buhl,
   Niderviller et Lutzelbourg ; tracé, relief et communes traversées recalculés ;
@@ -7621,6 +7621,9 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   le récit est masqué jusqu'à sa réécriture, payante, non autorisée ; près de
   Porcelette, la recherche par lieu cite désormais Boucheporn (deux tests mis à
   jour).
+  Livrée par #1162. Les restes ci-dessus ne sont pas faits : l'écart hors
+  tolérance, l'aller-retour de Sparsbrod, le relief d'époque non comparé et le
+  récit non réécrit.
 
 ## Epic 55 — Vue d'ensemble des tracés (issue #1169)
 
@@ -7722,3 +7725,24 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
   - Audit Mireille et relecture passés ; leurs trouvailles sont reprises
     (Sainte-Croix et col de la Gineste en identification déduite, Lille,
     La Napoule, Saint-Geours, libellés alignés, page de col sans profil).
+
+## Restes de code de la routine du 31/12 (issue #1197)
+
+Stories déclarées avant le code.
+
+- [x] 33.43 (S) Un refus 403 ou 429 de BRouter n'écrit jamais un contrôle ni
+  un tracé en voiture. CA : attentes croissantes et bornées, puis nouvel
+  essai ; à l'épuisement, arrêt avec un message, sans repli OSRM, dans la
+  génération (donc ses scripts), `check-itineraries.js` et
+  `tracer-itineraires.js` ; `check-itineraries.js` n'écrit pas non plus de
+  contrôle après une panne de BRouter (seul un refus de la carte passe en
+  voiture) ; la comparaison voiture volontaire reste possible ; tests sans
+  réseau, vus échouer.
+- [ ] 33.44 (S) Une adresse publiée de lieu, de col ou de ville-étape ne
+  disparaît pas sans redirection, quel que soit le changement de données.
+  CA : liste de référence versionnée, un script qui ne fait qu'y ajouter, un
+  test rouge si une adresse de la liste n'est plus servie ou si une page
+  nouvelle n'y est pas ; retirer l'alias `castelnau-le-lez` rend le test
+  rouge.
+- [ ] 33.45 (XS) Les mentions « 1949 et 1950 » de la page de lieu et le filtre
+  d'années de la note de col sont testés (mutations rouges).

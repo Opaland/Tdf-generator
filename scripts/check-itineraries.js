@@ -6,7 +6,10 @@
 // droite (une route n'est jamais plus courte) ; ce contrôle vérifie l'autre
 // sens — un point mal placé allonge la route, une ville omise aussi.
 //
-// Usage : node scripts/check-itineraries.js [--write] [--legs] [année | année/étape …]   (réseau requis)
+// Usage : node scripts/check-itineraries.js [--write] [--legs] [--voiture] [année | année/étape …]   (réseau requis)
+// --voiture : comparaison volontaire, tout en voiture (OSRM) ; rien ne s'écrit.
+// Un 403/429 persistant ou une panne de BRouter arrête tout (#1197) : jamais un
+// contrôle routé en voiture faute de réponse.
 // --help : affiche l'usage sans rien lancer ; une option inconnue arrête tout.
 // --legs : pour chaque étape, liste les tronçons suspects (isSuspectLeg) et
 // les allers-retours (isBacktrack).
@@ -25,7 +28,7 @@ const os = require('os');
 
 process.env.ETAPEFORGE_DATA_DIR = process.env.ETAPEFORGE_DATA_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'etapeforge-itincheck-'));
 
-const { routeLeg } = require('../pipeline/routing');
+const { routeLeg, routeLegOsrm } = require('../pipeline/routing');
 const { DIST_TOLERANCE_PCT } = require('../pipeline/checks');
 const { buildItinerary, townsStageFor } = require('../pipeline/placeSearch');
 const { haversine } = require('../pipeline/geo');
@@ -192,7 +195,7 @@ function checkStoredStage(st, legRouter, townsStage) {
   return checkStage(measuredTowns(st), legRouter, officialKm(st, townsStage));
 }
 
-const USAGE = 'Usage : node scripts/check-itineraries.js [--write] [--legs] [année | année/étape …]   (réseau requis)';
+const USAGE = 'Usage : node scripts/check-itineraries.js [--write] [--legs] [--voiture] [année | année/étape …]   (réseau requis)';
 
 /** Écriture par fichier voisin puis renommage : un arrêt en cours d'écriture
  * laisse le fichier d'avant, entier. */
@@ -201,15 +204,19 @@ function ecrire(file, doc) {
   fs.renameSync(`${file}.tmp`, file);
 }
 
-async function main(args = process.argv.slice(2), { file = FILE, legRouter = (a, b) => routeLeg(a, b) } = {}) {
+async function main(args = process.argv.slice(2), { file = FILE, legRouter = (a, b) => routeLeg(a, b, { repli: 'carte' }) } = {}) {
   if (args.includes('--help') || args.includes('-h')) {
     console.log(USAGE);
     return;
   }
-  const inconnue = args.find((a) => a.startsWith('-') && a !== '--write' && a !== '--legs');
+  const inconnue = args.find((a) => a.startsWith('-') && a !== '--write' && a !== '--legs' && a !== '--voiture');
   if (inconnue) throw new Error(`option inconnue : ${inconnue}\n${USAGE}`);
   const write = args.includes('--write');
   const showLegs = args.includes('--legs');
+  if (args.includes('--voiture')) {
+    if (write) throw new Error('--voiture compare sans écrire : incompatible avec --write');
+    legRouter = routeLegOsrm;
+  }
   const only = args.filter((a) => !a.startsWith('--'));
   const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
   let townsDoc = null;
@@ -223,6 +230,9 @@ async function main(args = process.argv.slice(2), { file = FILE, legRouter = (a,
       try {
         r = await checkStoredStage(st, legRouter, townsStage(edition, stage));
       } catch (err) {
+        if (err.refusPersistant || err.sansRepli) {
+          throw new Error(`Arrêt à ${edition}/${stage} : ${err.message}. Rien n'est écrit pour cette étape (son contrôle précédent reste tel quel) ; relancer plus tard.`, { cause: err });
+        }
         console.log(`${edition}/${stage} : routage impossible (${err.message})`);
         if (write) { delete st.route_check; ecrire(file, doc); } // jamais une mesure périmée affichée
         continue;

@@ -129,8 +129,8 @@ altitudes comprises — et écrit `pipeline/data/traces/1975.json`. La page
 d'édition dessine alors la route à la place des lignes droites, le relief
 le long du tracé avec les altitudes imprimées en repère, et propose le GPX.
 
-- Un tronçon que BRouter refuse est routé en voiture (OSRM) et marqué ; un
-  tronçon dont la longueur contredit le km imprimé l'est aussi : pointillé
+- Un tronçon que la carte de BRouter refuse est routé en voiture (OSRM) et
+  marqué ; un 403 ou un 429 s'attend puis arrête la passe ; un tronçon dont la longueur contredit le km imprimé l'est aussi : pointillé
   sur la carte.
 - Un tracé porte l'empreinte de la transcription dont il vient. Dès que
   celle-ci change, il n'est plus servi (retour aux lignes droites) jusqu'à
@@ -151,7 +151,9 @@ le long du tracé avec les altitudes imprimées en repère, et propose le GPX.
    et leur altitude vérifiée par altimétrie.
 2. **Routage** — BRouter public (`brouter.de`, profil vélo `fastbike`), leg
    par leg (cache par paire de waypoints). Repli sur OSRM public
-   (`router.project-osrm.org`, profil voiture) si BRouter échoue sur un leg —
+   (`router.project-osrm.org`, profil voiture) si BRouter échoue sur un leg,
+   sauf sur un 403 ou un 429 : on attend (5, 15 puis 30 s), puis la génération
+   s'arrête avec un message —
    migration du 31/08/2026 (issue #169) : OSRM ignore le profil demandé et
    sert toujours un itinéraire voiture, moins fidèle à un tracé cycliste réel.
    Si un col est contourné (tracé > 500 m du sommet), routage jusqu'au pied

@@ -253,8 +253,9 @@ dans la même PR que son correctif.
     obligatoire ; « dans la tolérance » ne prouve pas la transcription.
 13. **L'écart s'affiche, il ne se masque pas** (CLAUDE.md, règle 12) :
     une étape hors tolérance après correction reste hors tolérance, avec
-    sa cause dans la note d'étape. BRouter renvoie parfois 403 : les
-    tronçons routés en voiture sont remesurés plus tard, jamais cachés.
+    sa cause dans la note d'étape. BRouter renvoie parfois 403 : le
+    contrôle attend puis s'arrête, à relancer plus tard (#1197). Un tronçon
+    que sa carte refuse reste routé en voiture, jamais caché.
     **La note cite l'écart affiché** (#1147) : la page publie l'écart du
     tracé (`EFTrace.ecartAffiche`), pas celui de `route_check`. Quand les
     deux ne donnent pas le même verdict, la note donne les deux chiffres ;
@@ -372,15 +373,16 @@ dans la même PR que son correctif.
     Boueilh-Boueilho-Lasque est à Boueilh, 2,1 km du hameau de Boueilho
     nommé par le profil (1955/19) ; la règle 17 ne s'applique qu'au lieu
     nommé.
-16. **Trier sur un passage BRouter, pas sur le repli voiture.** Un BRouter
+16. **Trier sur un passage BRouter, pas sur la voiture.** Un BRouter
     auto-hébergé (`ETAPEFORGE_BROUTER=http://127.0.0.1:17777/brouter`,
     tuiles `segments4` de brouter.de, profil `fastbike` de la même
     version) n'a renvoyé aucun 403 ni aucun repli voiture sur deux contrôles
-    complets de 1997 (21/10/2026), de quelques minutes chacun. Quand
-    BRouter refuse (403), OSRM route en voiture : 1992 passait de 10
-    étapes hors tolérance à 6, et ses allers-retours changeaient, entre
-    un passage voiture et un passage vélo. Relancer avant de trier ; un
-    aller-retour qui n'apparaît qu'en voiture se note comme tel.
+    complets de 1997 (21/10/2026), de quelques minutes chacun. Avant #1197,
+    un 403 faisait router en voiture : 1992 passait de 10 étapes hors
+    tolérance à 6, et ses allers-retours changeaient. Pour comparer
+    volontairement à la voiture : `check-itineraries.js --voiture` (sans
+    écriture) ; un aller-retour qui n'apparaît qu'en voiture se note comme
+    tel.
 17. **Un aller-retour ou un tronçon suspect sur un point de commune :
     essayer la mairie avant d'écrire « traversée » ou « laissé tel
     quel ».** Pas seulement pour les allers-retours : Tourrettes-sur-Loup
@@ -444,7 +446,7 @@ dans la même PR que son correctif.
     `circuit_km` sans km d'entrée imprimé : l'écart s'affiche, avec la boucle
     pour cause dans la note d'étape.
 20. **Avant d'accuser la transcription — ou d'écrire « cause non
-    établie » —, comparer au routage voiture.** Pontorson → Précey
+    établie » —, comparer au routage voiture (`--voiture`).** Pontorson → Précey
     (1993/4), noté « cause non établie », faisait 12,8 km en voiture pour
     12 au profil.
     BRouter (vélo) évite certaines routes (tunnels, routes de gorges) :

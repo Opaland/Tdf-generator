@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.8.1",
+    "date": "2026-12-31",
+    "title": "Pas de tracé en voiture par défaut d'attente",
+    "resume": [
+      "Quand le service de routage vélo refuse une demande, la génération patiente.",
+      "S'il refuse encore, elle s'arrête avec un message au lieu de tracer en voiture.",
+      "Relancez la génération de l'étape un peu plus tard."
+    ],
+    "application": {
+      "bugs": [
+        "Un refus 403 ou 429 de BRouter ne donne plus un tracé routé en voiture."
+      ]
+    }
+  },
+  {
     "version": "2.8.0",
     "date": "2026-12-31",
     "title": "Le Tour 1949",
