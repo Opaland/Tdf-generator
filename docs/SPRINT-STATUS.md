@@ -471,7 +471,10 @@ et côtes traversées avec leur kilomètre.
       tentative 1/10.
     - État au 01/01 : **1948 verte si la PR fusionne**, d'après un itinéraire
       publié par un site tiers, faute de profils (story 33.47, règle 27) ; 506 points
-      placés sur 510.
+      placés sur 510. Point de #1194 vérifié : Baillargues (km 13), Saint-Brès
+      (km 14) et Lunel (km 24) de 1956/15 et le chemin des Presles (km 37) de
+      1987/24 sont déjà dans les données, avec les km du road book
+      (memoireducyclisme.fr, ajoutés par #1173) ; rien à ajouter.
     - État au 31/12 : **1949 verte si la PR fusionne**, d'après un itinéraire
       publié par un site tiers, faute de profils (story 33.42, règle 27) ;
       591 points placés sur 600. Restes de #1171 : Castelnau-le-Lez (1956/15)
