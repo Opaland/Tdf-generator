@@ -7842,8 +7842,8 @@ Stories déclarées avant le code.
     pas 1977.
   - 33.50 : dépassement réel dans le pire cas simulé (13 tronçons refusés
     trois fois chacun : 766 s, 896 s avec Retry-After, pour 300 s au
-    navigateur) ; un refus persistant seul restait à 108 s. Routage arrêté à
-    220 s de la demande, réponse 502 « réessayer plus tard » ; les tronçons
+    navigateur) ; un refus persistant seul restait à 108 s. Passé 220 s de la demande, plus aucune attente sur un
+    refus (un routage servi va à son terme) : 502 « réessayer plus tard » ; les tronçons
     déjà obtenus restent en cache, l'appel à Claude est à refaire. Non
     couverts : un BRouter qui ne répond pas du tout (le tronçon en cours à
     l'échéance finit ses essais de 15 s, puis le repli voiture) et une réponse

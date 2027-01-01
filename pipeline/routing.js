@@ -233,7 +233,6 @@ async function routeStage(waypoints, { onProgress, profile, echeance } = {}) {
         percent: Math.round((i / (waypoints.length - 1)) * 100),
       });
     }
-    if (echeance && Date.now() >= echeance) throw Object.assign(new Error('délai accordé au routage dépassé'), { horsDelai: true });
     const leg = await routeLeg(a, b, { profile, echeance });
     legs.push({
       from: a.label || `wp${i}`,

@@ -11,9 +11,10 @@ const { creerSocle } = require('../claudeLocal');
 const { faitsVias, requeteVias, verifierProposition, parseSuggestions } = require('../../pipeline/viasProposees');
 const { idDe } = require('./ecarts');
 
-/** Temps accordé à la demande avant d'arrêter le routage de vérification : le
- * navigateur abandonne à 300 s (frontend/stage.js) ; la marge couvre le
- * tronçon en cours à l'échéance (#1204). */
+/** Passé ce temps depuis la demande, plus aucune attente sur un refus de
+ * BRouter : le navigateur abandonne à 300 s (frontend/stage.js, #1204). Un
+ * routage que BRouter sert n'est pas interrompu, même après un appel à Claude
+ * lent ; des pannes ou des délais de requête peuvent encore dépasser 300 s. */
 const DELAI_ROUTAGE_MS = 220000;
 
 /**

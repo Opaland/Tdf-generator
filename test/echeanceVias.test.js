@@ -64,9 +64,15 @@ test('routeStage : à l’échéance, arrêt sans attente de trop ni repli voitu
   assert.ok(!appels.includes('osrm'));
 });
 
-test('routeStage : l’échéance passée, aucun tronçon n’est plus demandé', async () => {
-  await assert.rejects(() => routing.routeStage(points(46), { echeance: Date.now() - 1 }), (e) => e.horsDelai === true);
-  assert.deepStrictEqual(appels, []);
+test('routeStage : échéance passée (Claude ou géocodage lents), BRouter sain répond quand même', async () => {
+  refusParTroncon = 0;
+  const r = await routing.routeStage(points(46), { echeance: Date.now() - 1 });
+  assert.strictEqual(r.router, 'brouter');
+});
+
+test('routeStage : échéance passée et refus, arrêt au premier refus sans attendre', async () => {
+  await assert.rejects(() => routing.routeStage(points(49), { echeance: Date.now() - 1 }), (e) => e.horsDelai === true);
+  assert.deepStrictEqual(appels, ['brouter']);
 });
 
 test('routeStage sans échéance (génération) : attend chaque tronçon, comme avant', async () => {
