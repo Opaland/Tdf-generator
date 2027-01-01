@@ -75,6 +75,17 @@ function sansProfils(editions) {
     [cle, { ...e, stages: e.stages.map((s) => ({ ...s, start: lieu(s.start), finish: lieu(s.finish) })) }]));
 }
 
+/** Position que sa note dit hypothèse (champ `hypothese` de
+ * stage_towns_overrides.json, jamais une lecture du texte de la note) :
+ * confiance « hypothese » (#1204). Occurrence avant libellé, comme
+ * applyOverrides ; une position « douteux » le reste. */
+function marquerHypotheses(editions, { towns = {}, occurrences = {} }) {
+  const lieu = (p, cle) => (p && p.confidence !== 'douteux' && (occurrences[cle] || towns[p.label])?.hypothese ? { ...p, confidence: 'hypothese' } : p);
+  return Object.fromEntries(Object.entries(editions).map(([cle, e]) => [cle, { ...e, stages: e.stages.map((s) => ({
+    ...s, start: lieu(s.start, `${cle}/${s.number}/start`), finish: lieu(s.finish, `${cle}/${s.number}/finish`),
+  })) }]));
+}
+
 /** Coordonnées d'un lieu ; une position « douteux » n'est jamais publiée. */
 function position(p) {
   const ok = p && p.confidence !== 'douteux' && typeof p.lat === 'number' && typeof p.lon === 'number';
@@ -181,7 +192,7 @@ function vainqueursEtapes(doc, cles = new Set()) {
  */
 function fichiers() {
   const brut = lire('stage_towns.json');
-  const towns = { ...brut, editions: sansProfils(brut.editions) };
+  const towns = { ...brut, editions: sansProfils(marquerHypotheses(brut.editions, lire('stage_towns_overrides.json'))) };
   // Appel avec ses sources : sans cela villesEtapes() lit aussi la liste des
   // années transcrites (stage_itineraries.json), inutile ici.
   const v = villesEtapes({ editions: towns.editions, wiki: lire('villes_wikipedia.json') });
@@ -191,10 +202,10 @@ function fichiers() {
   const retirees = victoiresRetirees(lire('victoires_pays.json'));
   pousser('etapes.csv', etapes(towns, retirees), {
     titre: 'Étapes du Tour de France et du Tour Femmes depuis 1903 : date, distance, départ, arrivée, vainqueur',
-    note: 'Une ligne par étape ou demi-étape ; (edition, ordre) désigne une seule ligne. La date est celle du relevé des étapes et des positions ; les vainqueurs viennent d’une relecture ultérieure des mêmes articles. Coordonnées laissées vides quand la position est jugée douteuse, ou corrigée d’après un profil non redistribué (confiance « non publiee »). etape_cle : clé de jointure avec vainqueurs-etapes.csv (avec annee, categorie « hommes ») : 0 pour un prologue, 12a et 12b pour des demi-étapes. vainqueur : la cellule de l’article, telle quelle ; victoire_retiree vaut 1 quand Wikidata déclare une victoire retirée sur cette étape (déclassement) et que la cellule nomme le coureur déchu ou aucun vainqueur ; 0 quand elle nomme déjà le coureur reclassé.',
+    note: 'Une ligne par étape ou demi-étape ; (edition, ordre) désigne une seule ligne. La date est celle du relevé des étapes et des positions ; les vainqueurs viennent d’une relecture ultérieure des mêmes articles. Coordonnées laissées vides quand la position est jugée douteuse, ou corrigée d’après un profil non redistribué (confiance « non publiee »). Confiance « hypothese » : la position est un choix qu’aucune source ne confirme (lieu exact d’arrivée ou de départ) ; les coordonnées sont publiées. etape_cle : clé de jointure avec vainqueurs-etapes.csv (avec annee, categorie « hommes ») : 0 pour un prologue, 12a et 12b pour des demi-étapes. vainqueur : la cellule de l’article, telle quelle ; victoire_retiree vaut 1 quand Wikidata déclare une victoire retirée sur cette étape (déclassement) et que la cellule nomme le coureur déchu ou aucun vainqueur ; 0 quand elle nomme déjà le coureur reclassé.',
     licence: `${WIKIPEDIA} ; victoire_retiree : ${WIKIDATA}`, source: `${SOURCE_ETAPES} ; victoire_retiree : Wikidata`, date: towns.generatedAt,
     liens: [...LIENS_WIKIPEDIA, ...LIENS_WIKIDATA],
-    origines: ['stage_towns.json', 'victoires_pays.json'],
+    origines: ['stage_towns.json', 'stage_towns_overrides.json', 'victoires_pays.json'],
   });
   if (v) {
     const tv = villes(v);
@@ -243,4 +254,4 @@ function manifeste() {
   };
 }
 
-module.exports = { fichiers: fichiersCache, manifeste, champ, csv, retenue, etapes, victoiresRetirees, vainqueursEtapes, ORIGINES_EXCLUES };
+module.exports = { fichiers: fichiersCache, manifeste, champ, csv, retenue, marquerHypotheses, etapes, victoiresRetirees, vainqueursEtapes, ORIGINES_EXCLUES };

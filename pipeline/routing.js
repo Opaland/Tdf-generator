@@ -48,8 +48,9 @@ function r5(x) {
 const brouterSurcharge = (status, corps) => status === 400 && /thread-priority-watchdog/.test(corps);
 
 /** Attentes sur un 403 ou un 429 (#1197), 50 s au total pour un tronçon. Avec
- * les autres tronçons, une route synchrone (vias proposés) peut dépasser les
- * 60 s qu'un appel du navigateur accorde. Tableau modifiable par les tests. */
+ * les autres tronçons, cela dépasse ce qu'un appel du navigateur accorde : une
+ * route synchrone passe une `echeance` à routeStage (#1204). Tableau
+ * modifiable par les tests. */
 const ATTENTES_REFUS_MS = [5000, 15000, 30000];
 /** Après un refus qui a survécu aux attentes, la génération n'attend plus
  * pendant ce délai : un essai par tronçon, puis la voiture. Sans cela, une
@@ -67,12 +68,12 @@ const refusDeCarte = (err) => {
 };
 
 /** Route un leg a→b via BRouter (profil vélo). Lève en cas d'échec — le repli OSRM est géré par routeLeg(). */
-async function routeLegBrouter(a, b, profile = BROUTER_PROFILE, attentes = ATTENTES_REFUS_MS, surReponse = () => {}) {
+async function routeLegBrouter(a, b, profile = BROUTER_PROFILE, attentes = ATTENTES_REFUS_MS, surReponse = () => {}, echeance = null) {
   const req = { a: { lat: r5(a.lat), lon: r5(a.lon) }, b: { lat: r5(b.lat), lon: r5(b.lon) }, profile };
   const { value } = await cached('api', 'brouter', req, async () => {
     const lonlats = `${r5(a.lon)},${r5(a.lat)}|${r5(b.lon)},${r5(b.lat)}`;
     const url = `${BROUTER_BASE}?lonlats=${lonlats}&profile=${profile}&format=geojson`;
-    const json = await httpJson(url, { minDelayMs: 1000, retryIf: brouterSurcharge, attentesRefus: attentes }); // courtoisie serveur public, sans politique de débit publiée
+    const json = await httpJson(url, { minDelayMs: 1000, retryIf: brouterSurcharge, attentesRefus: attentes, echeance }); // courtoisie serveur public, sans politique de débit publiée
     const feature = json.features && json.features[0];
     if (!feature || feature.geometry?.type !== 'LineString' || !feature.geometry.coordinates?.length) {
       throw new Error(`BRouter sans itinéraire entre ${req.a.lat},${req.a.lon} et ${req.b.lat},${req.b.lon}`);
@@ -140,7 +141,7 @@ async function routeLegOsrm(a, b) {
  * `repli: 'carte'` (contrôle écrit dans pipeline/data) : la voiture seulement
  * si la carte refuse la demande ; refus persistant ou panne lèvent
  * (`refusPersistant`, `sansRepli`), et un échec d'OSRM porte `garderControle`. */
-async function routeLeg(a, b, { profile, repli } = {}) {
+async function routeLeg(a, b, { profile, repli, echeance } = {}) {
   if (isOffline()) {
     const req = { a: { lat: r5(a.lat), lon: r5(a.lon) }, b: { lat: r5(b.lat), lon: r5(b.lon) } };
     const { value } = await cached('api', 'simulateur-route', req, async () => {
@@ -152,8 +153,10 @@ async function routeLeg(a, b, { profile, repli } = {}) {
   const strict = repli === 'carte';
   const enPause = !strict && Date.now() - refusDepuis < PAUSE_REFUS.ms;
   try {
-    return await routeLegBrouter(a, b, profile || BROUTER_PROFILE, enPause ? [] : ATTENTES_REFUS_MS, oublierRefus);
+    return await routeLegBrouter(a, b, profile || BROUTER_PROFILE, enPause ? [] : ATTENTES_REFUS_MS, oublierRefus, echeance);
   } catch (err) {
+    // À l'échéance : ni voiture, ni pause de la génération.
+    if (err.horsDelai) throw err;
     if (strict && !refusDeCarte(err)) throw err.refusPersistant ? err : Object.assign(err, { sansRepli: true });
     if (err.refusPersistant && !enPause) refusDepuis = Date.now();
     // Repli OSRM (profil voiture, moins fidèle qu'un vrai tracé vélo mais
@@ -196,7 +199,7 @@ function interpolateSegment(from, to) {
  *   approxSegments: [{fromM, toM, reason}], router
  * }
  */
-async function routeStage(waypoints, { onProgress, profile } = {}) {
+async function routeStage(waypoints, { onProgress, profile, echeance } = {}) {
   if (profile != null && !ALLOWED_PROFILES.includes(profile)) {
     throw new Error(`Profil de routage inconnu : ${profile} (autorisés : ${ALLOWED_PROFILES.join(', ')})`);
   }
@@ -230,7 +233,8 @@ async function routeStage(waypoints, { onProgress, profile } = {}) {
         percent: Math.round((i / (waypoints.length - 1)) * 100),
       });
     }
-    const leg = await routeLeg(a, b, { profile });
+    if (echeance && Date.now() >= echeance) throw Object.assign(new Error('délai accordé au routage dépassé'), { horsDelai: true });
+    const leg = await routeLeg(a, b, { profile, echeance });
     legs.push({
       from: a.label || `wp${i}`,
       to: b.label || `wp${i + 1}`,

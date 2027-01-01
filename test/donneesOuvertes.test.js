@@ -332,3 +332,43 @@ test('villes-etapes.csv : « accueils » n’est pas défini comme un nombre d�
   assert.ok(!/nombre d’éditions/.test(note), note);
   assert.match(note, /arrivée suivie du départ de l’étape suivante/);
 });
+
+// Story 33.48 (#1204) : une position que sa note dit hypothèse ne sort ni
+// « verifie » ni « ok ». Le marqueur est le champ `hypothese` de
+// stage_towns_overrides.json, jamais le texte de la note.
+const lirePosition = (csvTexte, edition, etape, cote) => {
+  const [h, ...l] = lireCsv(csvTexte);
+  const x = l.find((r) => r[h.indexOf('edition')] === edition && r[h.indexOf('etape')] === etape);
+  return { confiance: x[h.indexOf(`${cote}_confiance`)], lat: x[h.indexOf(`${cote}_lat`)] };
+};
+
+test('etapes.csv : une position marquée hypothèse sort « hypothese »', () => {
+  const etapes = D.fichiers().find((f) => f.nom === 'etapes.csv');
+  const bordeaux = lirePosition(etapes.contenu, '1948', '5', 'arrivee');
+  assert.strictEqual(bordeaux.confiance, 'hypothese');
+  assert.ok(bordeaux.lat, 'les coordonnées restent publiées');
+  assert.strictEqual(lirePosition(etapes.contenu, '1996', '7', 'arrivee').confiance, 'hypothese'); // Les Arcs
+  assert.match(etapes.note, /hypothese/);
+  assert.ok(etapes.origines.includes('stage_towns_overrides.json'));
+});
+
+test('marquage : occurrence avant libellé ; une position douteuse le reste', () => {
+  const p = (label, confidence) => ({ label, confidence, lat: 1, lon: 2 });
+  const eds = { 2000: { stages: [{ number: 1, start: p('A', 'ok'), finish: p('A', 'verifie') }, { number: 2, start: p('B', 'douteux'), finish: p('C', 'ok') }] } };
+  const r = D.marquerHypotheses(eds, { towns: { A: { hypothese: true }, B: { hypothese: true } }, occurrences: { '2000/1/finish': {} } });
+  const conf = r[2000].stages.flatMap((s) => [s.start.confidence, s.finish.confidence]);
+  assert.deepStrictEqual(conf, ['hypothese', 'verifie', 'douteux', 'ok']);
+  assert.strictEqual(eds[2000].stages[0].start.confidence, 'ok'); // source intacte
+});
+
+test('toute note qui dit hypothèse ou non sourcé porte le marqueur, sinon elle est écartée ici par écrit', () => {
+  const o = require('../pipeline/data/stage_towns_overrides.json');
+  // Le lieu est sourcé (circuit de Montjuïc), seule la ligne exacte manque :
+  // même précision qu'un départ donné « à » une ville.
+  const ecartes = new Set(['Montjuïc circuit']);
+  const oublis = [...Object.entries(o.towns), ...Object.entries(o.occurrences)]
+    .filter(([cle, x]) => /hypoth|non sourcé|déduit|suppos/i.test(x.note) && !x.hypothese
+      && x.confidence !== 'douteux' && !D.retenue(x) && !ecartes.has(cle))
+    .map(([cle]) => cle);
+  assert.deepStrictEqual(oublis, []);
+});

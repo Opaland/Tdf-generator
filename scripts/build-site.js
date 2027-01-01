@@ -607,7 +607,7 @@ function main() {
     // ou lieu-dit traversé au moins deux fois, et leur sommaire.
     ...lieuxPages.map((l) => pageLieu({ ...l, noms: passages.stage_names, annees: passages.years, recit: recitCommune(l.id).recit, ville: villeEtapeDe(l.place, villes && villes.villes), commune: communeDe(l), traversees, site })),
     ...pagesLieux({ lieux: lieuxPages, site }),
-    ...pagesLieuxAnciennes({ lieux: lieuxPages, site }),
+    ...pagesLieuxAnciennes({ lieux: lieuxPages, villes: villes ? villes.villes : [], site }),
     ...pagesPartage({ editions: [], cols: colsHistory.cols, site }).filter((pg) => pg.ancienne),
   ];
   for (const pg of partages) write(pg.chemin, withCspMeta(pg.html, CSP));
