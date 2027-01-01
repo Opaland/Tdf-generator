@@ -1,5 +1,21 @@
 [
   {
+    "version": "2.9.1",
+    "date": "2027-01-01",
+    "title": "Hypothèses signalées et liens réparés",
+    "resume": [
+      "Dans le fichier des étapes à télécharger, une position qui n'est qu'une hypothèse est désormais signalée.",
+      "L'ancien lien vers les passages à Chamonix mène de nouveau à la ville.",
+      "Les points de passage proposés ne restent plus sans réponse quand le calcul d'itinéraire est saturé."
+    ],
+    "application": {
+      "features": [
+        "Fichier etapes.csv : confiance « hypothese » pour les arrivées de Bordeaux en 1948 et des Arcs en 1996.",
+        "Points proposés : message clair quand la vérification de l'itinéraire ne peut pas aboutir à temps."
+      ]
+    }
+  },
+  {
     "version": "2.9.0",
     "date": "2027-01-01",
     "title": "Le Tour 1948",

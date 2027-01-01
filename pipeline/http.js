@@ -186,8 +186,10 @@ const readBinaryOrError = async (res) => (res.ok ? { res, buffer: Buffer.from(aw
  * épuisés, l'erreur porte `refusPersistant` (#1197), sans bascule hors ligne :
  * l'appelant décide (arrêt ou repli). Retry-After allonge l'attente, au plus jusqu'au
  * dernier délai.
+ * `echeance` (ms, horloge Date.now) : aucune de ces attentes ne la dépasse ;
+ * l'erreur porte alors `horsDelai` (#1204).
  */
-async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null, attentesRefus = null } = {}) {
+async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null, attentesRefus = null, echeance = null } = {}) {
   const host = new URL(url).host;
   return rateLimited(host, minDelayMs, async () => {
     let lastErr;
@@ -206,7 +208,12 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
               { nonRetryable: true, refusPersistant: true });
           }
           const demande = res.status === 429 && res.headers.get('retry-after') ? retryDelayMs(res, 0) : 0;
-          await sleep(Math.max(attentesRefus[refus], Math.min(demande, attentesRefus[attentesRefus.length - 1])));
+          const pause = Math.max(attentesRefus[refus], Math.min(demande, attentesRefus[attentesRefus.length - 1]));
+          if (echeance && Date.now() + pause > echeance) {
+            throw Object.assign(new Error(`${host} refuse encore (HTTP ${res.status}) et le délai accordé est atteint`),
+              { nonRetryable: true, horsDelai: true });
+          }
+          await sleep(pause);
           refus++;
           attempt--; // ces attentes ne consomment pas les reprises d'une panne
           continue;

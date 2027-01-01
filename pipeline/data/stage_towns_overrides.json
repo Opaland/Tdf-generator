@@ -146,7 +146,8 @@
    "lat": 45.5734,
    "lon": 6.77879,
    "how": "nominatim",
-   "note": "station d'Arc 1800, Savoie (OSM node/548638117) ; le géocodeur prenait Les Arcs dans le Var. Station d'arrivée exacte non sourcée (issue #980)"
+   "note": "station d'Arc 1800, Savoie (OSM node/548638117) ; le géocodeur prenait Les Arcs dans le Var. Station d'arrivée exacte non sourcée (issue #980)",
+   "hypothese": true
   },
   "Ciney": {
    "lat": 50.29649,
@@ -821,7 +822,8 @@
    "lon": -0.598264,
    "how": "manuel",
    "confidence": "verifie",
-   "note": "arrivée au vélodrome du parc Lescure (comme 1949/8 ; la page de 1948 ne nomme pas le lieu : hypothèse)"
+   "note": "arrivée au vélodrome du parc Lescure (comme 1949/8 ; la page de 1948 ne nomme pas le lieu : hypothèse)",
+   "hypothese": true
   },
   "1948/8/finish": {
    "lat": 43.583226,

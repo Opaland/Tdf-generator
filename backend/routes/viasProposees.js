@@ -11,11 +11,17 @@ const { creerSocle } = require('../claudeLocal');
 const { faitsVias, requeteVias, verifierProposition, parseSuggestions } = require('../../pipeline/viasProposees');
 const { idDe } = require('./ecarts');
 
+/** Passé ce temps depuis la demande, plus aucune attente sur un refus de
+ * BRouter : le navigateur abandonne à 300 s (frontend/stage.js, #1204). Un
+ * routage que BRouter sert n'est pas interrompu, même après un appel à Claude
+ * lent ; des pannes ou des délais de requête peuvent encore dépasser 300 s. */
+const DELAI_ROUTAGE_MS = 220000;
+
 /**
  * @param o.socle     socle B partagé (server.js) ; sinon construit (tests)
  * @param o.charger   (id) => étape complète (tests)
  * @param o.geocoder  (suggestion, depart) => { lat, lon } | null (tests)
- * @param o.router    (points) => { distanceM } (tests)
+ * @param o.router    (points, profile, echeance) => { distanceM } (tests)
  */
 function viasRoutes(app, o = {}) {
   const socle = o.socle || creerSocle(o);
@@ -26,7 +32,7 @@ function viasRoutes(app, o = {}) {
     return s.kind === 'col' || isColQuery(s.label) ? geocodeCol(s.label, { near }) : geocode(s.label, { near });
   });
   // Même profil de routage que la regénération (relecture adverse, M1).
-  const router = o.router || ((points, profile) => require('../../pipeline/routing').routeStage(points, { profile }));
+  const router = o.router || ((points, profile, echeance) => require('../../pipeline/routing').routeStage(points, { profile, echeance }));
   const horsLigne = o.horsLigne || (() => require('../../pipeline/http').isOffline());
 
   app.get('/api/stages/:id/vias-proposees', (req, res) => {
@@ -38,6 +44,7 @@ function viasRoutes(app, o = {}) {
   });
 
   app.post('/api/stages/:id/vias-proposees', wrap(async (req, res) => {
+    const echeance = Date.now() + DELAI_ROUTAGE_MS;
     socle.verifierAppelant(req);
     // Hors ligne, le géocodeur simule tout lieu : une distance « vérifiée »
     // serait fausse (relecture adverse, L2).
@@ -54,11 +61,13 @@ function viasRoutes(app, o = {}) {
     try {
       verif = await verifierProposition(suggestions, full, {
         geocoder: (s) => geocoder(s, depart),
-        router: (points) => router(points, full.stage.routing_profile || undefined),
+        router: (points) => router(points, full.stage.routing_profile || undefined, echeance),
       });
     } catch (e) {
       console.error(`points de passage proposés : routage en échec (${e.code || 'erreur'})`);
-      throw httpError(502, 'proposition reçue, mais le routage de vérification a échoué : réessayer plus tard');
+      throw httpError(502, e.horsDelai
+        ? 'proposition reçue, mais BRouter refuse trop de demandes pour la vérifier à temps : réessayer plus tard'
+        : 'proposition reçue, mais le routage de vérification a échoué : réessayer plus tard');
     }
     if (verif.distance_km == null && verif.pannes) throw httpError(502, 'proposition reçue, mais le géocodage est en panne : réessayer plus tard');
     res.json({ faits, ...verif, cout_usd: r.cost_usd });

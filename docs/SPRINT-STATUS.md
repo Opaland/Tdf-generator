@@ -7806,3 +7806,45 @@ Stories déclarées avant le code.
     la page de 1948 ne nomme pas le lieu) et au Stadium de Toulouse, causes
     des écarts tirées des tronçons mesurés. Megève : le km 93 publié n’est
     pas rétabli, le vol d’oiseau depuis Flumet (9,1 km) l’exclut.
+
+## Restes de la routine du 01/01/2027 (issue #1204)
+
+Stories déclarées avant le code.
+
+- [x] 33.48 (S) Une position que sa note dit être une hypothèse ne sort pas
+  « verifie » ni « ok » dans `etapes.csv`. CA : un marqueur structuré
+  (`hypothese: true` dans `stage_towns_overrides.json`, pas une lecture du
+  texte de la note) donne la confiance « hypothese », documentée dans la
+  notice du fichier ; les positions douteuses ou non publiées le restent ;
+  toute note qui dit « hypothèse » ou « non sourcé » porte le marqueur ou est
+  écartée par écrit dans le test ; test vu échouer.
+- [x] 33.49 (S) Une redirection de lieu mène à une page qui porte les passages
+  de l'ancienne adresse. CA : table versionnée des passages par ancienne
+  adresse, tirée des commits de version où elle était servie ; test rouge si
+  la cible n'en porte pas un (mutation : `amiens` vers la cible de `dijon`) ou
+  si une redirection manque à la table. `lieu-chamonix-mont-blanc` redirigée
+  seulement vers une page qui montre le même lieu et ses deux passages.
+- [x] 33.50 (S) « Points proposés » : la réponse part avant le délai du
+  navigateur (300 s, `frontend/stage.js`) quand BRouter refuse plusieurs
+  tronçons. CA : pire temps mesuré avec un fetch simulé ; échéance passée au
+  routage, sans repli voiture à l'échéance ; génération et contrôles
+  inchangés ; tests vus échouer.
+
+  Réalisé le 01/01 (version 2.9.1) :
+  - 33.48 : deux positions marquées (Bordeaux 1948/5, Les Arcs 1996/7, dont
+    la station n'est pas sourcée). Écartée : Montjuïc 1957/15 (circuit sourcé,
+    seule la ligne exacte manque). Vassivière et Gavarnie restent
+    « douteux », Serre Chevalier et Coquelles « non publiee ».
+    `villes-etapes.csv` n'a pas de colonne de confiance : inchangé.
+  - 33.49 : 73 redirections, toutes portent déjà les passages de l'ancienne
+    adresse. Chamonix mène à la ville-étape `chamonix` (1977/16 à l'arrivée,
+    1977/17 au départ) : la page de lieu « Chamonix », au même point, ne porte
+    pas 1977.
+  - 33.50 : dépassement réel dans le pire cas simulé (13 tronçons refusés
+    trois fois chacun : 766 s, 896 s avec Retry-After, pour 300 s au
+    navigateur) ; un refus persistant seul restait à 108 s. Passé 220 s de la demande, plus aucune attente sur un
+    refus (un routage servi va à son terme) : 502 « réessayer plus tard » ; les tronçons
+    déjà obtenus restent en cache, l'appel à Claude est à refaire. Non
+    couverts : un BRouter qui ne répond pas du tout (le tronçon en cours à
+    l'échéance finit ses essais de 15 s, puis le repli voiture) et une réponse
+    de Claude à elle seule plus longue que le délai du navigateur.

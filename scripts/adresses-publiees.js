@@ -30,7 +30,7 @@ function adressesServies(editions = ep.readEditions()) {
   const idx = ep.passagesIndex(editions);
   const villes = villesEtapes();
   const lieux = lieuxAvecPage(idx, communes(idx).ids, villes && villes.villes);
-  const anciennes = pagesLieuxAnciennes({ lieux }).map((pg) => decodeURIComponent(/lieu-(.*)\.html$/.exec(pg.chemin)[1]));
+  const anciennes = pagesLieuxAnciennes({ lieux, villes: (villes && villes.villes) || [] }).map((pg) => decodeURIComponent(/lieu-(.*)\.html$/.exec(pg.chemin)[1]));
   return new Set([
     ...[...lieux.map((l) => l.id), ...anciennes].map((id) => `lieu/${id}`),
     ...ep.colsIndex(editions).cols.flatMap((c) => [c.id, ...(c.alias || [])]).map((id) => `col/${id}`),

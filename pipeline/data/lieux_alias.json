@@ -1,5 +1,8 @@
 {
- "_notes": "Anciennes adresses des pages de lieu (partage/lieu-<id>.html) : l'ajout d'une édition peut donner un homonyme (identifiant suffixé par la position), déplacer le premier point d'un lieu ou changer son nom principal. Chaque ancienne adresse redirige vers la page qui porte les mêmes passages. Un test compare les identifiants avec et sans 1949 et 1950 (#1175, story 33.42). Story 33.46 (#1197) : adresses perdues entre 2.0.0 et 2.8.0, chacune redirigée vers la page qui porte les mêmes passages (étape et kilomètre).",
+ "_notes": "Anciennes adresses des pages de lieu (partage/lieu-<id>.html) : l'ajout d'une édition peut donner un homonyme (identifiant suffixé par la position), déplacer le premier point d'un lieu ou changer son nom principal. Chaque ancienne adresse redirige vers la page qui porte les mêmes passages. Un test compare les identifiants avec et sans 1949 et 1950 (#1175, story 33.42). Story 33.46 (#1197) : adresses perdues entre 2.0.0 et 2.8.0, chacune redirigée vers la page qui porte les mêmes passages (étape et kilomètre). vers_ville : adresse dont aucune page de lieu ne porte plus les passages, menée à la ville-étape qui les montre (#1204).",
+ "vers_ville": {
+  "chamonix-mont-blanc": "chamonix"
+ },
  "anciens": {
   "caen-49p18-m0p36": "caen-49p18-m0p37",
   "castelnau-le-lez": "castelnau-le-lez-43p64-3p91",
