@@ -10,7 +10,7 @@ const ep = require('./editionPages');
 const EF = require('../frontend/common.js');
 const EFPassages = require('../frontend/passages.js');
 
-const SOURCE = 'ÉtapeForge, itinéraires transcrits village par village depuis les profils officiels publiés (1949 et 1950 : itinéraire publié par un site tiers) '
+const SOURCE = 'ÉtapeForge, itinéraires transcrits village par village depuis les profils officiels publiés (1948, 1949 et 1950 : itinéraire publié par un site tiers) '
   + '(pipeline/data/stage_itineraries.json, https://github.com/Opaland/Tdf-generator) ; seules les éditions '
   + 'transcrites sont couvertes.';
 const MAX_RESULTATS = 20;

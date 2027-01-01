@@ -33,7 +33,7 @@ const EFDepartements = {
     const det = v.detaillees.filter((x) => x >= de && x <= a).length;
     const part = (v.partielles || []).filter((x) => x >= de && x <= a).length;
     return `${EFDepartements.pluriel(det, 'édition détaillée', 'éditions détaillées')} sur ${EFDepartements.pluriel(disputees, 'disputée', 'disputées')} de ${de} à ${a}`
-      + `${part ? `, dont ${part} en partie seulement` : ''}. Seuls les lieux relevés sur les profils (en 1949 et 1950 : dans un itinéraire publié par un site tiers) et situés sur la carte comptent : `
+      + `${part ? `, dont ${part} en partie seulement` : ''}. Seuls les lieux relevés sur les profils (en 1948, 1949 et 1950 : dans un itinéraire publié par un site tiers) et situés sur la carte comptent : `
       + (quoi === 'lieux'
         ? 'une zone sans point a pu être traversée entre deux de ces lieux, ou par une étape non transcrite.'
         : 'un département sans passage relevé a pu être traversé entre deux de ces lieux, ou par une étape non transcrite.');

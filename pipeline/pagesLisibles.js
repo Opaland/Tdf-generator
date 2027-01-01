@@ -109,7 +109,7 @@ ${corps}
 ${interactive ? `<p><a class="btn" href="${esc(`../${interactive}`)}">${esc(lienInteractif)}</a> <a class="btn secondary" href="index.html">Toutes les éditions et tous les cols</a></p>` : ''}
 <p>Une erreur sur cette page ? <a href="${esc(EF.lienSignaler(url))}" rel="noopener">La signaler sur GitHub</a> (il faut un compte GitHub).</p>
 </main>
-<footer class="attrib">${tiers ? 'Parcours transcrit d\'un itinéraire publié par un site tiers (memoireducyclisme.fr), cité par lien, lieux et kilomètres seuls repris' : 'Parcours transcrits des profils officiels publiés par le Dico du Tour (ledicodutour.com), cités par lien, images non reprises ; 1949 et 1950 : itinéraire publié par un site tiers (memoireducyclisme.fr)'} · Dates et vainqueurs d'étape : Wikipédia (en), CC BY-SA · Palmarès : Wikidata (CC0) · Positions : © IGN/Géoplateforme, © OpenStreetMap contributors · <a href="../methode.html">Méthode et sources</a> · Site indépendant, non affilié à ASO ni au Tour de France. ${versionHtml()}</footer>
+<footer class="attrib">${tiers ? 'Parcours transcrit d\'un itinéraire publié par un site tiers (memoireducyclisme.fr), cité par lien, lieux et kilomètres seuls repris' : 'Parcours transcrits des profils officiels publiés par le Dico du Tour (ledicodutour.com), cités par lien, images non reprises ; 1948, 1949 et 1950 : itinéraire publié par un site tiers (memoireducyclisme.fr)'} · Dates et vainqueurs d'étape : Wikipédia (en), CC BY-SA · Palmarès : Wikidata (CC0) · Positions : © IGN/Géoplateforme, © OpenStreetMap contributors · <a href="../methode.html">Méthode et sources</a> · Site indépendant, non affilié à ASO ni au Tour de France. ${versionHtml()}</footer>
 </body>
 </html>
 `;
