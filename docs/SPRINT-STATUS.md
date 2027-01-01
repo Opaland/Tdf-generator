@@ -470,7 +470,8 @@ et côtes traversées avec leur kilomètre.
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
     - État au 01/01 : **1948 verte si la PR fusionne**, d'après un itinéraire
-      publié par un site tiers, faute de profils (story 33.47, règle 27).
+      publié par un site tiers, faute de profils (story 33.47, règle 27) ; 506 points
+      placés sur 510.
     - État au 31/12 : **1949 verte si la PR fusionne**, d'après un itinéraire
       publié par un site tiers, faute de profils (story 33.42, règle 27) ;
       591 points placés sur 600. Restes de #1171 : Castelnau-le-Lez (1956/15)
@@ -7644,7 +7645,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 
 ## Tour 1950 sur les itinéraires d'un site tiers (issue #1175, décision de Cédric du 30/12/2026)
 
-- [ ] 33.40 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
+- [x] 33.40 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
   n'est disponible (5 sur 22, #904) : la source est l'itinéraire lieu par
   lieu et km par km de memoireducyclisme.fr
   (`eta_tdf_1950_1959/tdf1950_<n>.html`, une page par étape, sans
@@ -7767,7 +7768,7 @@ Stories déclarées avant le code.
 
 ## Tour 1948 sur les itinéraires d'un site tiers (routine du 01/01/2027)
 
-- [ ] 33.47 (L) Les 21 étapes de 1948 transcrites et tracées. Comme pour 1949
+- [x] 33.47 (L) Les 21 étapes de 1948 transcrites et tracées. Comme pour 1949
   (33.42) et 1950 (33.40), règle 27 : la source est l'itinéraire lieu par lieu
   et km par km de memoireducyclisme.fr
   (`eta_tdf_1947_1949/tdf1948_<n>.html`, une page par étape, sans
@@ -7793,8 +7794,12 @@ Stories déclarées avant le code.
     communes traversées régénérées par les scripts du dépôt ;
   - version 2.9.0 et ses nouveautés ; `npm test` et `npm run lint` avant chaque
     commit, `npm run demo` à la fin.
-  - Réalisé le 01/01 : 510 points d’itinéraire, 504 placés ; les 6 autres
-    avec leur motif (Saint-Étienne-du-Rouvray, La Poste, Pont de la Pierre,
-    Argentière sans km publié, Cote 260, Roubaix / Av. de Paris). Aucun
-    tronçon OSRM dans les contrôles ni dans les tracés. Relecture adverse et
-    audit Mireille : non passés à ce stade.
+  - Réalisé le 01/01 : 510 points d’itinéraire, 506 placés ; les 4 autres
+    avec leur motif (Pont de la Pierre, Argentière sans km publié, Cote 260,
+    Roubaix / Av. de Paris). Aucun tronçon OSRM dans les contrôles ni dans les
+    tracés. Relecture adverse et audit passés le 01/01, corrections faites :
+    Saint-Étienne-du-Vauvray et la Poste de Gesvres placés, mairies et bourgs
+    à la place de centres de commune, arrivées au parc Lescure (hypothèse,
+    la page de 1948 ne nomme pas le lieu) et au Stadium de Toulouse, causes
+    des écarts tirées des tronçons mesurés. Megève : le km 93 publié n’est
+    pas rétabli, le vol d’oiseau depuis Flumet (9,1 km) l’exclut.

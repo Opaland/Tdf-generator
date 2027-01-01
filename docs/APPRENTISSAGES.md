@@ -526,3 +526,11 @@ entrée : on la marque « absorbée par … ».
     voiture et s'écrit, même quand la consigne est de n'écrire aucun tronçon
     en voiture : ici un point posé dans un parc fermé (Montretout). Déplacer
     le point sur une voie ouverte et recontrôler l'étape.
+63. **Un « incompatible » ou un « aucun autre point sourcé » est une affirmation
+    à vérifier** (01/01/2027, Tour 1948). « Vouvray » était
+    Saint-Étienne-du-Vauvray, « La Poste » un hameau de Treillières, et la
+    mairie d'Elbeuf levait l'aller-retour dit sans autre point. Des causes
+    d'écart citaient des tronçons depuis le km 0, que le contrôle ne mesure
+    pas. Avant d'écrire une impossibilité : chercher l'autre orthographe et le
+    hameau, essayer la mairie ou le bourg, et tirer la cause des tronçons
+    réellement mesurés.

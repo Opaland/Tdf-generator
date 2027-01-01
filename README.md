@@ -5,8 +5,8 @@
 **L'histoire du Tour de France, village par village**, et un générateur d'étapes. Deux usages :
 
 - **Consulter le site** : <https://opaland.github.io/Tdf-generator/>, sans installation ni compte.
-  Les parcours des éditions transcrites depuis les profils officiels, les cols, les communes
-  traversées, les coureurs. L'écart entre distance officielle et reconstitution y est toujours
+  Les parcours des éditions transcrites depuis les profils officiels (1948, 1949 et 1950 : depuis un itinéraire publié par un site tiers),
+  les cols, les communes traversées, les coureurs. L'écart entre distance officielle et reconstitution y est toujours
   affiché. Le site est statique : il n'appelle aucun service d'IA.
 - **Créer ses étapes chez soi** : application web 100 % locale (Node.js + SQLite + Leaflet/SVG),
   aucun compte par défaut, aucune dépendance cloud propriétaire au fonctionnement. En option :

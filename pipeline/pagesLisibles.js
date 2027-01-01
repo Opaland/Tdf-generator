@@ -604,7 +604,9 @@ function routeCalculeeHtml(commune, traversees, passages, noms) {
   const doutes = cles(ligne[5]);
   if (!surs.length && !doutes.length) return '';
   const ys = traversees.etapes.map((e) => Number(e.split('/')[0]));
-  const imprime = (e) => (nonPlacees.has(e) ? ' <span class="meta-line">(imprimé sur le profil, position non établie)</span>' : '');
+  // 1948, 1949 et 1950 : pas de profil, la commune n'est citée que par un itinéraire publié.
+  const source = (e) => (EF.ANNEES_ITINERAIRE.includes(Number(e.split('/')[0])) ? 'cité par l\'itinéraire publié' : 'imprimé sur le profil');
+  const imprime = (e) => (nonPlacees.has(e) ? ` <span class="meta-line">(${source(e)}, position non établie)</span>` : '');
   const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, ${EF.etapeBas(k)}`)}${imprime(e)}`).join(' · ');
   return `<h2>${surs.length ? 'Aussi traversé' : 'Peut-être aussi traversé'}, d'après la route calculée</h2>
 <p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length} (${anneesParIntervalles(ys)}).</p>
@@ -711,6 +713,7 @@ function pagesLieux({ lieux, site }) {
   const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="index.html">Éditions et cols</a></p>
 <h1>Villes et lieux traversés</h1>
 <p class="chapo">${esc(description)}</p>
+<p class="meta-line">Relevés sur les profils officiels (en ${EF.listeAnnees(EF.ANNEES_ITINERAIRE)} : sur un itinéraire publié par un site tiers).</p>
 <p class="meta-line">Un lieu relevé dans une seule étape se lit dans la page de son édition ; la <a href="../passages.html">recherche par commune</a> les trouve tous. Les cols et les côtes ont leurs pages dans le <a href="index.html">sommaire des éditions et des cols</a>.</p>
 <h2>Par initiale</h2>
 ${lettres(null)}

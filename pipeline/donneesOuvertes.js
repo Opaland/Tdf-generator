@@ -62,7 +62,9 @@ function csv(colonnes, lignes) {
  * 1993) reste publiée : sa note fonde la position sur Wikipédia et Wikidata,
  * et ne fait que constater qu'un itinéraire donne le même point. De même
  * les arrivées 1948, 1949 et 1950 au Parc des Princes : l'itinéraire nomme le stade, le point
- * est celui d'OpenStreetMap, déjà publié pour les éditions suivantes. */
+ * est celui d'OpenStreetMap, déjà publié pour les éditions suivantes. Même
+ * cas pour l'arrivée 1948 au Stadium de Toulouse : la page de l'itinéraire le
+ * cite, le point est celui d'OpenStreetMap. */
 const NOTE_PROFIL = /dico|profil/i;
 const retenue = (p) => !!(p && p.note && NOTE_PROFIL.test(p.note));
 
