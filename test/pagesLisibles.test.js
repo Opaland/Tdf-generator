@@ -272,6 +272,7 @@ test('site construit : sommaire, récits, redirections, renvois et llms.txt sont
     assert.match(lire(`partage/${premier}`), /<h1>Le Tour de France à /);
     assert.ok(sitemap.includes('partage/lieux.html') && sitemap.includes(`partage/${premier}`));
     assert.match(sommaire, /<a class="btn secondary" href="lieux\.html">/);
+    assert.doesNotMatch(lieux, /relevés sur le profil/, 'des éditions sans profil sont comptées');
     assert.match(lire('partage/edition-1978.html'), /<a href="lieu-[a-z0-9-]+\.html">/);
     assert.match(lire('partage/lieu-pau.html'), /accueils<\/b> du Tour masculin, de 1930 à /);
     const { communesAvecTexte } = require('../pipeline/textes');

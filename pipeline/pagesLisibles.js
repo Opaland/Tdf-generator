@@ -609,7 +609,7 @@ function routeCalculeeHtml(commune, traversees, passages, noms) {
   const imprime = (e) => (nonPlacees.has(e) ? ` <span class="meta-line">(${source(e)}, position non établie)</span>` : '');
   const doutesHtml = doutes.map((e) => `${lien(e, (y, k) => `${y}, ${EF.etapeBas(k)}`)}${imprime(e)}`).join(' · ');
   return `<h2>${surs.length ? 'Aussi traversé' : 'Peut-être aussi traversé'}, d'après la route calculée</h2>
-<p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length} (${anneesParIntervalles(ys)}).</p>
+<p class="meta-line">Étapes absentes du tableau ci-dessus. La route est recalculée entre les lieux placés, sur le réseau d'aujourd'hui : une reconstitution, pas une preuve. Le profil ou l'itinéraire publié peut aussi citer la commune sous un autre nom. Étapes tracées à ce jour : ${traversees.etapes.length} (${anneesParIntervalles(ys)}).</p>
 ${surs.length ? `<p>${surs.length} étape${surs.length > 1 ? 's' : ''} dont la route passe dans la commune (${esc(ligne[1])}) :</p>
 <ul>
 ${surs.map((e) => `<li>${lien(e, (y, k) => `${y}, ${EF.etapeBas(k)}`)}${noms[e] ? ` <span class="meta-line">${esc(noms[e])}</span>` : ''}${imprime(e)}</li>`).join('\n')}
@@ -708,7 +708,7 @@ function pagesLieux({ lieux, site }) {
   const lettres = (active) => `<nav aria-label="Lieux par initiale"><p>${[...parLettre.keys()].map((c) => (c === active
     ? `<b aria-current="page">${esc(nomLettre(c))}</b>` : `<a href="${esc(fichier(c))}">${esc(nomLettre(c))}</a>`)).join(' · ')}</p></nav>`;
   const titre = 'Le Tour de France, ville par ville : les lieux traversés';
-  const description = `${lieux.length.toLocaleString('fr-FR')} villes et lieux-dits relevés sur le profil d'au moins ${PASSAGES_MIN_LIEU} étapes du Tour de France dans les éditions transcrites village par village, chacun avec la liste de ses passages.`;
+  const description = `${lieux.length.toLocaleString('fr-FR')} villes et lieux-dits relevés dans au moins ${PASSAGES_MIN_LIEU} étapes du Tour de France dans les éditions transcrites village par village, chacun avec la liste de ses passages.`;
   const premiers = [...tries].sort((a, b) => etapesLieu(b.place) - etapesLieu(a.place)).slice(0, LIEUX_EN_TETE);
   const corps = `<p class="fil"><a href="../index.html">Accueil</a> › <a href="index.html">Éditions et cols</a></p>
 <h1>Villes et lieux traversés</h1>
