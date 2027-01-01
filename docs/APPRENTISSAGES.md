@@ -521,3 +521,8 @@ entrée : on la marque « absorbée par … ».
     de 1960 : posé comme traversée de Lille en 1949, il était à 3,3 km du
     centre. Avant de reprendre un point, lire sa note et vérifier qu'il
     désigne le même lieu, pas un départ ou une arrivée de cette année-là.
+62. **Après un `check-itineraries --write`, lire `car_legs`** (01/01/2027, Tour
+    1948). Un refus de la carte de BRouter (« no track found ») passe en
+    voiture et s'écrit, même quand la consigne est de n'écrire aucun tronçon
+    en voiture : ici un point posé dans un parc fermé (Montretout). Déplacer
+    le point sur une voie ouverte et recontrôler l'étape.

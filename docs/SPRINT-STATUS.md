@@ -469,6 +469,8 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 01/01 : **1948 verte si la PR fusionne**, d'après un itinéraire
+      publié par un site tiers, faute de profils (story 33.47, règle 27).
     - État au 31/12 : **1949 verte si la PR fusionne**, d'après un itinéraire
       publié par un site tiers, faute de profils (story 33.42, règle 27) ;
       591 points placés sur 600. Restes de #1171 : Castelnau-le-Lez (1956/15)
@@ -7791,3 +7793,8 @@ Stories déclarées avant le code.
     communes traversées régénérées par les scripts du dépôt ;
   - version 2.9.0 et ses nouveautés ; `npm test` et `npm run lint` avant chaque
     commit, `npm run demo` à la fin.
+  - Réalisé le 01/01 : 510 points d’itinéraire, 504 placés ; les 6 autres
+    avec leur motif (Saint-Étienne-du-Rouvray, La Poste, Pont de la Pierre,
+    Argentière sans km publié, Cote 260, Roubaix / Av. de Paris). Aucun
+    tronçon OSRM dans les contrôles ni dans les tracés. Relecture adverse et
+    audit Mireille : non passés à ce stade.
