@@ -682,7 +682,11 @@ liste sur `origin/main`, donc jamais publiée, peut en être retirée.
     sûrs, c'est le km de la source qui est court — garder les deux points et
     l'écrire, au lieu de retirer les lieux de proche en proche ; un lieu noyé
     depuis (Ubaye, lac de Serre-Ponçon) se repère sur la carte IGN d'époque
-    mais ne se trace pas : le routeur ferait le tour du lac.
+    mais ne se trace pas : le routeur ferait le tour du lac. **L'ancre
+    d'arrivée réelle se pose avant le premier géocodage** (1948/21) : restée au
+    centre de Paris au lieu du Parc des Princes, elle a fait refuser
+    Versailles, Boulogne et les lieux voisins comme « trop loin de
+    l'arrivée ».
 
 28. **Un motif de non-placement cite le candidat testé** (audit de 1950). Il
     dit l'un de trois faits, et aucun autre : « candidat testé : nom

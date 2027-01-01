@@ -29,7 +29,7 @@ licence, distincte du code qui les traite.
   étape citant l'URL de son profil. Seuls des faits (noms de lieux,
   kilomètres) sont repris, jamais les images. Coordonnées : IGN/Géoplateforme
   et Nominatim / OpenStreetMap (ODbL), ajoutées par
-  `scripts/geocode-itineraries.js`. **1949 et 1950, faute de profils** : lieux et
+  `scripts/geocode-itineraries.js`. **1948, 1949 et 1950, faute de profils** : lieux et
   kilomètres de l'itinéraire publié par memoireducyclisme.fr (un site tiers,
   page citée par étape, `source_kind: "itineraire"`), rien d'autre recopié.
 - **`pipeline/data/traces/<année>.json`** : tracé routé de chaque étape
@@ -156,7 +156,7 @@ issue #653).
   aucune image : le profil s'ouvre sur le site source. Le pied de chaque
   page nomme cette source. *Statut d'une compilation de faits tirée d'un
   site tiers : à confirmer avec le Dico du Tour avant une ouverture large.*
-- **Itinéraires de 1949 et 1950** (memoireducyclisme.fr) : seuls les noms de lieux et
+- **Itinéraires de 1948, 1949 et 1950** (memoireducyclisme.fr) : seuls les noms de lieux et
   les kilomètres sont repris, avec un lien vers la page de chaque étape ;
   aucune licence ni mention de droits n'a été vue sur les pages lues. *Même
   réserve que ci-dessus, à confirmer avec le site.*

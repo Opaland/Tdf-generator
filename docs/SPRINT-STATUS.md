@@ -469,6 +469,12 @@ et côtes traversées avec leur kilomètre.
       contrôlable ; audit Mireille (lieux manqués et mairies corrigés).
       Restes : #900. Aucune dépense d'API. Édition prévue demain : 1950,
       tentative 1/10.
+    - État au 01/01 : **1948 verte si la PR fusionne**, d'après un itinéraire
+      publié par un site tiers, faute de profils (story 33.47, règle 27) ; 506 points
+      placés sur 510. Point de #1194 vérifié : Baillargues (km 13), Saint-Brès
+      (km 14) et Lunel (km 24) de 1956/15 et le chemin des Presles (km 37) de
+      1987/24 sont déjà dans les données, avec les km du road book
+      (memoireducyclisme.fr, ajoutés par #1173) ; rien à ajouter.
     - État au 31/12 : **1949 verte si la PR fusionne**, d'après un itinéraire
       publié par un site tiers, faute de profils (story 33.42, règle 27) ;
       591 points placés sur 600. Restes de #1171 : Castelnau-le-Lez (1956/15)
@@ -7642,7 +7648,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 
 ## Tour 1950 sur les itinéraires d'un site tiers (issue #1175, décision de Cédric du 30/12/2026)
 
-- [ ] 33.40 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
+- [x] 33.40 (L) Les 22 étapes de 1950 transcrites et tracées. Aucun profil
   n'est disponible (5 sur 22, #904) : la source est l'itinéraire lieu par
   lieu et km par km de memoireducyclisme.fr
   (`eta_tdf_1950_1959/tdf1950_<n>.html`, une page par étape, sans
@@ -7696,7 +7702,7 @@ onze fermées (livrées ou reprises ailleurs), les autres remises à l'état ré
 
 ## Tour 1949 sur les itinéraires d'un site tiers (routine du 31/12/2026)
 
-- [ ] 33.42 (L) Les 21 étapes de 1949 transcrites et tracées. Comme pour 1950
+- [x] 33.42 (L) Les 21 étapes de 1949 transcrites et tracées. Comme pour 1950
   (33.40, règle 27), la source est l'itinéraire lieu par lieu et km par km de
   memoireducyclisme.fr (`eta_tdf_1947_1949/tdf1949_<n>.html`, une page par
   étape, sans demi-étape), faute de profils. CA, déclarés avant les données :
@@ -7762,3 +7768,41 @@ Stories déclarées avant le code.
   passage de 1977/16 (km 121) reste transcrit mais un seul passage ne fait
   pas de page ; celui de 1977/17 (km 0) est devenu Le Fayet, à 13 km, qui
   n'est pas le même lieu.
+
+## Tour 1948 sur les itinéraires d'un site tiers (routine du 01/01/2027)
+
+- [x] 33.47 (L) Les 21 étapes de 1948 transcrites et tracées. Comme pour 1949
+  (33.42) et 1950 (33.40), règle 27 : la source est l'itinéraire lieu par lieu
+  et km par km de memoireducyclisme.fr
+  (`eta_tdf_1947_1949/tdf1948_<n>.html`, une page par étape, sans
+  demi-étape), faute de profils. CA, déclarés avant les données :
+  - 21 étapes dans `stage_itineraries.json`, chacune avec `source_url` vers sa
+    page et `source_kind: "itineraire"` ; seuls les noms de lieux et les km
+    sont repris (ni texte, ni photo, ni résultat, ni catégorie, ni altitude) ;
+    une coquille de km de la source est corrigée, notée, et s'affiche « ≈ » ;
+  - 1948 rejoint `ANNEES_ITINERAIRE` : les pages, les fichiers, les outils et
+    les consignes de rédaction disent « itinéraire publié par un site tiers »
+    et nomment les trois années (1948, 1949 et 1950), jamais « profil
+    officiel ». Tests vus échouer sans le code ; les textes déjà rédigés
+    gardent leur état (mêmes compteurs avant et après), aucun appel à Claude ;
+  - positions reprises des autres éditions quand le même nom tient dans les km
+    (note du point lue : départ réel ≠ ville), puis géocodage (Nominatim une
+    requête à la fois), recherche bornée avant tout « non placé » (règles 21
+    et 28) ; hameau nommé plutôt que centre de commune ; départs et arrivées
+    nommés par la source placés à leur adresse ; aucune adresse publiée
+    cassée ;
+  - BRouter public, 0 tronçon en voiture écrit ; écart affiché pour chaque
+    étape, cause notée hors tolérance ; allers-retours et tronçons plus longs
+    que l'itinéraire notés ; `audit-curation.js 1948 --alti` trié ; traces et
+    communes traversées régénérées par les scripts du dépôt ;
+  - version 2.9.0 et ses nouveautés ; `npm test` et `npm run lint` avant chaque
+    commit, `npm run demo` à la fin.
+  - Réalisé le 01/01 : 510 points d’itinéraire, 506 placés ; les 4 autres
+    avec leur motif (Pont de la Pierre, Argentière sans km publié, Cote 260,
+    Roubaix / Av. de Paris). Aucun tronçon OSRM dans les contrôles ni dans les
+    tracés. Relecture adverse et audit passés le 01/01, corrections faites :
+    Saint-Étienne-du-Vauvray et la Poste de Gesvres placés, mairies et bourgs
+    à la place de centres de commune, arrivées au parc Lescure (hypothèse,
+    la page de 1948 ne nomme pas le lieu) et au Stadium de Toulouse, causes
+    des écarts tirées des tronçons mesurés. Megève : le km 93 publié n’est
+    pas rétabli, le vol d’oiseau depuis Flumet (9,1 km) l’exclut.

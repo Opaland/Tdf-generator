@@ -272,6 +272,7 @@ test('site construit : sommaire, récits, redirections, renvois et llms.txt sont
     assert.match(lire(`partage/${premier}`), /<h1>Le Tour de France à /);
     assert.ok(sitemap.includes('partage/lieux.html') && sitemap.includes(`partage/${premier}`));
     assert.match(sommaire, /<a class="btn secondary" href="lieux\.html">/);
+    assert.doesNotMatch(lieux, /relevés sur le profil/, 'des éditions sans profil sont comptées');
     assert.match(lire('partage/edition-1978.html'), /<a href="lieu-[a-z0-9-]+\.html">/);
     assert.match(lire('partage/lieu-pau.html'), /accueils<\/b> du Tour masculin, de 1930 à /);
     const { communesAvecTexte } = require('../pipeline/textes');
@@ -622,6 +623,12 @@ test('route calculée : les étapes que le profil n\'imprime pas, dites reconsti
   assert.doesNotMatch(avec(1971, '3', { lat: 46, lon: 5 }), /position non établie/, 'un homonyme placé ailleurs ne compte pas');
   assert.match(avec(1971, '3', { label: 'Pau (centre)' }), /1971, étape 3<\/a>.*position non établie/);
   assert.match(avec(1972, '4b', {}), /1972, étape 4b<\/a>[^<]*<span class="meta-line">\(imprimé sur le profil/, 'tronçon incertain');
+  // Édition sans profil (itinéraire d'un site tiers) : pas « imprimé sur le profil ».
+  const sans = { etapes: ['1948/3'], communes: [['64445', 'Pau', 43.3, -0.36, [0], []]] };
+  const hs = pageLieu({ id: 'pau', place, noms: {}, site: SITE, traversees: sans,
+    commune: communesParLieu(sans, idx, { 1948: { stages: { 3: { towns } } } })({ place }) }).html;
+  assert.match(hs, /1948, étape 3<\/a>.*\(cité par l'itinéraire publié, position non établie\)/);
+  assert.doesNotMatch(hs.slice(hs.indexOf('<h2>')), /imprimé sur le profil/);
   // Années : un trou d'un an se voit, une année en double ne compte qu'une fois.
   const trous = pageLieu({ id: 'pau', place, noms: {}, commune: { ligne: ['64445', 'Pau', 43.3, -0.36, [1]] }, site: SITE,
     traversees: { etapes: ['1960/1', '1960/2', '1961/1', '1963/1'], communes: [] } }).html;
@@ -671,4 +678,14 @@ test('altitude d\'un col : référentiel s\'il est proche d\'une valeur imprimé
   assert.strictEqual(elevation(page('cime-bonette')), 2802);
   // Sans référentiel : la dernière imprimée.
   assert.strictEqual(elevation(page('col-saxel')), 944);
+});
+
+test('le sommaire des lieux et le README disent quelles éditions n\'ont pas de profil (33.47)', () => {
+  const EFc = require('../frontend/common');
+  const annees = EFc.listeAnnees(EFc.ANNEES_ITINERAIRE);
+  const place = ['Pau', 43.3, -0.36, 'ville', [[1970, '2', 0, 1], [1975, '1', 0, 1]]];
+  const [sommaire] = pagesLieux({ lieux: [{ id: 'pau', place, homonymes: [] }], site: SITE });
+  assert.ok(sommaire.html.includes(`en ${annees} : sur un itinéraire publié par un site tiers`), 'sommaire des lieux');
+  const readme = require('fs').readFileSync(require('path').join(__dirname, '..', 'README.md'), 'utf8');
+  assert.ok(readme.includes(`${annees} : depuis un itinéraire publié par un site tiers`), 'README');
 });

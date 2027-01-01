@@ -110,7 +110,7 @@ test('page : branchée sur le site public et le serveur local', () => {
 test('intro : les éditions sans profil et les tronçons non distingués sont dits', () => {
   const EF = require('../frontend/common.js');
   const intro = lire('frontend/ensemble.html').match(/<p class="meta-line">([\s\S]*?)<\/p>/)[1].replace(/\s+/g, ' ');
-  assert.match(intro, new RegExp(`${EF.ANNEES_ITINERAIRE.join(' et ')} : .*itinéraire publié par un site tiers`));
+  assert.match(intro, new RegExp(`${EF.listeAnnees(EF.ANNEES_ITINERAIRE)} : .*itinéraire publié par un site tiers`));
   assert.match(intro, /douteux ou routés en voiture ne sont pas distingués sur cette carte/);
 });
 

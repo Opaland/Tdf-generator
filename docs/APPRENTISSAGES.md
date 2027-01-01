@@ -521,3 +521,16 @@ entrée : on la marque « absorbée par … ».
     de 1960 : posé comme traversée de Lille en 1949, il était à 3,3 km du
     centre. Avant de reprendre un point, lire sa note et vérifier qu'il
     désigne le même lieu, pas un départ ou une arrivée de cette année-là.
+62. **Après un `check-itineraries --write`, lire `car_legs`** (01/01/2027, Tour
+    1948). Un refus de la carte de BRouter (« no track found ») passe en
+    voiture et s'écrit, même quand la consigne est de n'écrire aucun tronçon
+    en voiture : ici un point posé dans un parc fermé (Montretout). Déplacer
+    le point sur une voie ouverte et recontrôler l'étape.
+63. **Un « incompatible » ou un « aucun autre point sourcé » est une affirmation
+    à vérifier** (01/01/2027, Tour 1948). « Vouvray » était
+    Saint-Étienne-du-Vauvray, « La Poste » un hameau de Treillières, et la
+    mairie d'Elbeuf levait l'aller-retour dit sans autre point. Des causes
+    d'écart citaient des tronçons depuis le km 0, que le contrôle ne mesure
+    pas. Avant d'écrire une impossibilité : chercher l'autre orthographe et le
+    hameau, essayer la mairie ou le bourg, et tirer la cause des tronçons
+    réellement mesurés.
