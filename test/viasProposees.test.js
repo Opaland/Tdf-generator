@@ -158,3 +158,36 @@ test('serveur : la route est montée avec le socle partagé, hors serveur public
   const fin = src.indexOf('\n}\n', debut);
   assert.ok(debut >= 0 && montage > debut && montage < fin, 'montée dans le bloc !AUTH_REQUIRED');
 });
+
+test('distance de vérification du routage voiture : comptée par la route, dite à l’écran (#1211)', async () => {
+  const EF = require('../frontend/common.js');
+  const legs = (...r) => async () => ({ distanceM: 199000, legs: r.map((router) => ({ router })) });
+  // Sa propre application : la Garde limite à 5 appels par minute.
+  const demander = async (router) => {
+    const app = express();
+    app.use(express.json());
+    require('../backend/routes/viasProposees')(app, {
+      env: {}, client: () => fauxClient([reponse(PROPOSITION)]), garde: new claude.Garde({ env: {} }), charger: () => etape(),
+      geocoder: async () => ({ lat: 45, lon: 6 }), router, horsLigne: () => false,
+    });
+    const s = await new Promise((r) => { const x = app.listen(0, '127.0.0.1', () => r(x)); });
+    try {
+      return await (await fetch(`http://127.0.0.1:${s.address().port}/api/stages/1/vias-proposees`, { method: 'POST', headers: { 'Content-Type': 'application/json' } })).json();
+    } finally { s.close(); }
+  };
+  const mixte = await demander(legs('brouter', 'osrm', 'brouter'));
+  assert.deepStrictEqual([mixte.troncons_voiture, mixte.troncons], [1, 3]);
+  const velo = await demander(legs('brouter', 'brouter'));
+  assert.deepStrictEqual([velo.troncons_voiture, velo.troncons], [0, 2]);
+  assert.strictEqual(EF.avisRoutageVoiture(velo), '');
+  assert.strictEqual(EF.avisRoutageVoiture(mixte),
+    'Attention : un des 3 tronçons de cette distance suit un itinéraire pour les voitures, le calcul pour les vélos n’ayant pas abouti. À vélo, la distance peut être différente.');
+  assert.strictEqual(EF.avisRoutageVoiture({ troncons_voiture: 2, troncons: 3 }),
+    'Attention : 2 des 3 tronçons de cette distance suivent un itinéraire pour les voitures, le calcul pour les vélos n’ayant pas abouti. À vélo, la distance peut être différente.');
+  for (const n of [1, 3]) {
+    assert.strictEqual(EF.avisRoutageVoiture({ troncons_voiture: n, troncons: n }),
+      'Attention : cette distance suit un itinéraire pour les voitures, le calcul pour les vélos n’ayant pas abouti. À vélo, elle peut être différente.');
+  }
+  const stageJs = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'stage.js'), 'utf8');
+  assert.match(stageJs, /EF\.avisRoutageVoiture\(proposition\)/);
+});

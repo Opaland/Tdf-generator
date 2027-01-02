@@ -618,6 +618,15 @@ const EF = {
     return `<div class="note" id="st-relief-trace" role="note">Côtes et dénivelé : ceux du tracé reconstitué, qui s'écarte de ${EF.formatDelta(d)} ` +
       `de la distance ${annonce ? 'annoncée' : 'officielle'} — pas forcément ceux de l'étape ${annonce ? 'à venir' : 'courue'}.</div>`;
   },
+  /** Points proposés : la distance de vérification contient des tronçons du
+   * routage voiture (#1211). Chaîne vide si tout est routé à vélo. */
+  avisRoutageVoiture({ troncons_voiture: voiture, troncons } = {}) {
+    if (!voiture) return '';
+    const pourquoi = 'le calcul pour les vélos n’ayant pas abouti. À vélo,';
+    if (voiture === troncons) return `Attention : cette distance suit un itinéraire pour les voitures, ${pourquoi} elle peut être différente.`;
+    const qui = voiture === 1 ? `un des ${troncons} tronçons de cette distance suit` : `${voiture} des ${troncons} tronçons de cette distance suivent`;
+    return `Attention : ${qui} un itinéraire pour les voitures, ${pourquoi} la distance peut être différente.`;
+  },
   // Nombre signé tel qu'il est lu : « +4,2 », « −6,5 », « 0 » — le vrai signe
   // moins, pas le trait d'union (#1096).
   signe(v) {
