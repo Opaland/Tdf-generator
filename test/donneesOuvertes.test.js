@@ -114,7 +114,7 @@ test('position corrigée d’après un profil : pas de coordonnées', () => {
   // pour les éditions suivantes : l'itinéraire n'en donne que le nom. De même
   // le Stadium de Toulouse, arrivée 1948 : point OpenStreetMap ; et, en 1947,
   // le Croisé-Laroche (Lille) et le parc de
-  // Lescure (Bordeaux), nommés par l'itinéraire seul.
+  // Lescure (Bordeaux, 1947 et 1949), nommés par l’itinéraire seul.
   const autres = new Set();
   for (const e of Object.values(towns.editions)) for (const s of e.stages) for (const p of [s.start, s.finish]) if (p && p.note && /stage_itin|itin[eé]raire/i.test(p.note) && !D.retenue(p)) autres.add(p.label);
   assert.deepStrictEqual([...autres].sort(), ['Andorra', 'Bordeaux', 'Lille', 'Paris', 'Toulouse']);

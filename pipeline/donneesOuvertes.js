@@ -65,7 +65,7 @@ function csv(colonnes, lignes) {
  * est celui d'OpenStreetMap, déjà publié pour les éditions suivantes. Même
  * cas pour l'arrivée 1948 au Stadium de Toulouse : la page de l'itinéraire le
  * cite, le point est celui d'OpenStreetMap. Même cas pour les arrivées 1947
- * au Croisé-Laroche et au parc de Lescure. */
+ * au Croisé-Laroche et au parc de Lescure, et l’arrivée 1949 au stade Lescure. */
 const NOTE_PROFIL = /dico|profil/i;
 const retenue = (p) => !!(p && p.note && NOTE_PROFIL.test(p.note));
 
