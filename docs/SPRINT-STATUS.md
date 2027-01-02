@@ -7916,3 +7916,20 @@ Stories déclarées avant le code.
   changement de résultat. CA : usages recensés ; mêmes sorties avant et après
   (paquet comparé, pages de test analysées, site construit hors dépôt) ;
   version 2.10.1 et ses nouveautés.
+
+  Réalisé le 02/01 (version 2.10.1), relecture adverse à passer avant de
+  cocher :
+  - 33.52 : pire cas mesuré avant, 885 s (13 tronçons, BRouter muet) ; après,
+    220 s, 233 s et 265 s pour un Claude à 0, 150 et 250 s. Passé 220 s, un
+    essai en panne n'est plus repris, sans repli voiture ; un essai servi et un
+    refus de la carte gardent leur cours. Non bornés : géocodage, file par
+    hôte, réponse de Claude à elle seule au-delà de 300 s. Après l'échéance,
+    une panne passagère (un seul 503) n'est plus réessayée.
+  - 33.53 : `troncons` et `troncons_voiture` rendus par la route, phrase
+    d'avertissement à l'écran ; captures avant/après à 1280 et 375 px.
+  - 33.54 : « amiens : manque 1961/2/109.5, … ».
+  - 33.55 : parseur utilisé par `pipeline/wikipedia.js` (import) et
+    `scripts/wikipedia-toit.js`. 119 pages Wikipédia analysées avec les deux
+    versions : 2488 étapes et 113 toits identiques, même HTML sérialisé et
+    même texte des tableaux ; seul `structuredText`, non utilisé, change. Site
+    non reconstruit : il ne lit le parseur qu'à travers cet import.

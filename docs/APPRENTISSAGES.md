@@ -120,6 +120,11 @@ entrée : on la marque « absorbée par … ».
     committer, fusionner `main`, garder le côté de la branche, cocher la
     story fusionnée, relancer `npm test` avant le commit de fusion.
 
+50. **Le scratchpad d'un sous-agent est celui de la session** (02/01/2027).
+    Story 33.53 : extraire HEAD dans `<scratchpad>/avant` a écrit dans un
+    dossier du même nom laissé par un travail antérieur. Avant d'écrire :
+    créer un sous-dossier neuf (`mkdir` sans `-p`, qui échoue s'il existe).
+
 ## Commandes et processus
 
 6. **Lancer en arrière-plan avec l'outil, pas avec `&`** (08/11/2026). Un

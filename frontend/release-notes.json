@@ -1,5 +1,23 @@
 [
   {
+    "version": "2.10.1",
+    "date": "2027-01-02",
+    "title": "Points de passage proposés : réponse et précision",
+    "resume": [
+      "Quand le calcul d'itinéraire ne répond pas, les points de passage proposés vous le disent au lieu de rester sans réponse.",
+      "La distance affichée avec ces points précise désormais quand une partie suit un itinéraire pour les voitures.",
+      "Un composant qui lit les pages Wikipédia a été mis à jour, sans changement attendu dans les étapes."
+    ],
+    "application": {
+      "bugs": [
+        "Points proposés : la demande se termine par un message avant que la page n'abandonne, même si le calcul d'itinéraire reste muet."
+      ],
+      "features": [
+        "Points proposés : avertissement quand la distance de vérification vient en partie ou en totalité du calcul pour les voitures."
+      ]
+    }
+  },
+  {
     "version": "2.10.0",
     "date": "2027-01-02",
     "title": "Le Tour 1947",
