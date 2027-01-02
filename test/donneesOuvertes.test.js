@@ -118,6 +118,17 @@ test('position corrigée d’après un profil : pas de coordonnées', () => {
   const autres = new Set();
   for (const e of Object.values(towns.editions)) for (const s of e.stages) for (const p of [s.start, s.finish]) if (p && p.note && /stage_itin|itin[eé]raire/i.test(p.note) && !D.retenue(p)) autres.add(p.label);
   assert.deepStrictEqual([...autres].sort(), ['Andorra', 'Bordeaux', 'Lille', 'Paris', 'Toulouse']);
+  // Deux arrivées à Bordeaux, à ne pas confondre : en 1947 le « Parc des
+  // sports » est identifié à Lescure (hypothèse), en 1949 la page de
+  // l'itinéraire nomme le stade.
+  const arrivee = (an, n) => towns.editions[an].stages.find((s) => String(s.number) === n).finish;
+  const overrides = require('../pipeline/data/stage_towns_overrides.json').occurrences;
+  for (const cle of ['1947/16/finish', '1949/8/finish']) {
+    const [an, n] = cle.split('/');
+    assert.strictEqual(arrivee(an, n).note, overrides[cle].note, cle);
+  }
+  assert.strictEqual(overrides['1947/16/finish'].hypothese, true);
+  assert.ok(!('hypothese' in overrides['1949/8/finish']));
   assert.ok(!D.retenue({ note: 'ville (Nominatim boundary/city)' }) && !D.retenue({}) && !D.retenue(null));
   // Ces coordonnées ne sortent dans aucun fichier, villes comprises.
   const tout = D.fichiers().map((f) => f.contenu).join('\n');

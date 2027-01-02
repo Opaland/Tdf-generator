@@ -7870,8 +7870,9 @@ Stories déclarées avant le code.
     recherche bornée avant tout « non placé » (règles 21 et 28), homonyme
     vérifié par les km avant « incompatible » ; hameau ou mairie plutôt que
     centre de commune ; départs et arrivées nommés par la source placés à leur
-    adresse ; une position supposée porte `hypothese` ; aucune adresse publiée
-    cassée ;
+    adresse ; une position supposée le dit dans la note du point (le champ
+    `hypothese` n'existe que dans `stage_towns_overrides.json`) ; aucune
+    adresse publiée cassée ;
   - BRouter public, 0 tronçon en voiture écrit ; écart affiché pour chaque
     étape, cause notée hors tolérance sur des tronçons mesurés ;
     allers-retours et tronçons plus longs que l'itinéraire notés ;
@@ -7884,8 +7885,11 @@ Stories déclarées avant le code.
   motif noté : 4 sans km publié, Col d'Alaric, La Pissolette,
   Chevreuil-du-Tronchet), 0 tronçon en voiture. Au contrôle, 9 étapes dans la
   tolérance de ±5 % (6 à 12, 15 et 16), 12 hors tolérance, chacune avec sa
-  note d'écart. Positions supposées ou déduites à relire : parc des sports de
-  Lescure (arrivée 16, `hypothese`), jonction des N 202 et N 517 (étape 9).
-  Audit : 18 tronçons plus courts à l'itinéraire qu'à vol d'oiseau et 2 départs
-  loin de l'ancre (Pierrefitte, Saint-André-de-Cubzac), laissés tels que la
-  source les donne. Textes déjà rédigés : mêmes compteurs avant et après.
+  note d'écart. Identifications déduites, dites dans la note du point :
+  « La Batte » lu La Bâtie-Montgascon, Beugné-l'Abbé, Porh-Legal,
+  Moustoir-Talhouët, Brée, Sainte-Croix, col de la Gineste (« Col de
+  Carpiagne »), carrefour N 202 / N 517 ; parc des sports de Lescure (arrivée
+  16, `hypothese`). Textes déjà rédigés : mêmes compteurs avant et après.
+  Audit et relecture : Les Sables-d'Olonne replacé en ville (1947/17-18,
+  1949/6-7, 1993/1-2, 2005/2, 2011/1, 2018/1, et les villes-étapes de 1919 à
+  1993), leçon ajoutée à `CURATION-REGLES.md` (règle 15).
