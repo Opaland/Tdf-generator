@@ -113,12 +113,12 @@ async function routeLegBrouter(a, b, profile = BROUTER_PROFILE, attentes = ATTEN
 }
 
 /** Route un leg a→b via OSRM (profil voiture — repli seulement, voir routeLeg()). */
-async function routeLegOsrm(a, b) {
+async function routeLegOsrm(a, b, echeance = null) {
   const req = { a: { lat: r5(a.lat), lon: r5(a.lon) }, b: { lat: r5(b.lat), lon: r5(b.lon) } };
   const { value } = await cached('api', 'osrm', req, async () => {
     const coords = `${r5(a.lon)},${r5(a.lat)};${r5(b.lon)},${r5(b.lat)}`;
     const url = `${OSRM_BASE}/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=false`;
-    const json = await httpJson(url, { minDelayMs: 700 }); // courtoisie serveur public
+    const json = await httpJson(url, { minDelayMs: 700, echeance }); // courtoisie serveur public
     if (json.code !== 'Ok' || !json.routes || !json.routes.length) {
       throw new Error(`OSRM sans itinéraire (${json.code}) entre ${req.a.lat},${req.a.lon} et ${req.b.lat},${req.b.lon}`);
     }
@@ -155,7 +155,7 @@ async function routeLeg(a, b, { profile, repli, echeance } = {}) {
   try {
     return await routeLegBrouter(a, b, profile || BROUTER_PROFILE, enPause ? [] : ATTENTES_REFUS_MS, oublierRefus, echeance);
   } catch (err) {
-    // À l'échéance : ni voiture, ni pause de la génération.
+    // À l'échéance (refus ou panne) : ni voiture, ni pause de la génération.
     if (err.horsDelai) throw err;
     if (strict && !refusDeCarte(err)) throw err.refusPersistant ? err : Object.assign(err, { sansRepli: true });
     if (err.refusPersistant && !enPause) refusDepuis = Date.now();
@@ -172,7 +172,7 @@ async function routeLeg(a, b, { profile, repli, echeance } = {}) {
     // retomber toute génération sur OSRM sans qu'aucun signal ne le montre.
     console.warn(`[routing] BRouter a échoué, repli OSRM (profil voiture) : ${err.message}`);
     try {
-      return await routeLegOsrm(a, b);
+      return await routeLegOsrm(a, b, echeance);
     } catch (errOsrm) {
       // Contrôle : un OSRM muet n'efface pas la mesure précédente. S'il a
       // fait passer hors ligne, la suite serait simulée : on s'arrête.

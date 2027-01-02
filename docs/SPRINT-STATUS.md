@@ -7893,3 +7893,26 @@ Stories déclarées avant le code.
   Audit et relecture : Les Sables-d'Olonne replacé en ville (1947/17-18,
   1949/6-7, 1993/1-2, 2005/2, 2011/1, 2018/1, et les villes-étapes de 1919 à
   1993), leçon ajoutée à `CURATION-REGLES.md` (règle 15).
+
+## Restes de #1205 et dépendances de #1207 (issue #1211, 02/01/2027)
+
+Stories déclarées avant le code.
+
+- [ ] 33.52 (S) « Points proposés » avec un BRouter qui ne répond pas : la
+  réponse part avant les 300 s du navigateur (`frontend/stage.js`). CA : pire
+  temps mesuré en temps virtuel (BRouter muet, puis OSRM muet aussi, puis
+  après un Claude lent) ; génération et contrôles inchangés (sans échéance,
+  mêmes essais) ; le message ne parle de refus de BRouter que sur un 403 ou un
+  429 ; un routage servi après un Claude lent n'est pas interrompu, et un
+  refus de la carte garde son repli ; tests vus échouer.
+- [ ] 33.53 (S) Points proposés : quand la distance de vérification contient
+  des tronçons du routage voiture, l'écran le dit. CA : nombre de tronçons
+  rendu par la route ; phrase pour un utilisateur, testée (aucune phrase si
+  tout est routé à vélo) ; captures avant/après à 1280 et 375 px, sans appel
+  réel.
+- [ ] 33.54 (S) `test/redirectionsLieux.test.js` : l'échec nomme le passage
+  manquant, pas seulement l'ancienne adresse. CA : test vu échouer.
+- [ ] 33.55 (S) Mise à jour de `node-html-parser` (9.0.23 → 9.0.25) : aucun
+  changement de résultat. CA : usages recensés ; mêmes sorties avant et après
+  (paquet comparé, pages de test analysées, site construit hors dépôt) ;
+  version 2.10.1 et ses nouveautés.
