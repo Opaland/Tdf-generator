@@ -130,7 +130,14 @@ async function verifierProposition(suggestions, full, { geocoder, router }) {
   const km = arrondi(route.distanceM / 1000);
   const off = full.stage.official_distance_km;
   const ecart = arrondi(((km - off) / off) * 100);
-  return { vias, pannes, distance_km: km, ecart_pct: ecart, dans_tolerance: Math.abs(ecart) <= DIST_TOLERANCE_PCT };
+  // Tronçons de cette distance routés en voiture (repli OSRM) : l'écran le dit.
+  const legs = route.legs || [];
+  // Un tronçon simulé (bascule hors ligne) n'est pas une distance vérifiée.
+  if (legs.some((l) => l.router === 'simulateur')) throw new Error('routage simulé : distance non vérifiée');
+  return {
+    vias, pannes, distance_km: km, ecart_pct: ecart, dans_tolerance: Math.abs(ecart) <= DIST_TOLERANCE_PCT,
+    troncons: legs.length, troncons_voiture: legs.filter((l) => l.router === 'osrm').length,
+  };
 }
 
 module.exports = { faitsVias, requeteVias, verifierProposition, verifierSuggestions, parseSuggestions, SYSTEM_VIAS, VIAS_MAX, KINDS, CONFIDENCES };

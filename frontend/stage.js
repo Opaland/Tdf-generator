@@ -1138,7 +1138,8 @@ async function loadVias() {
         info.textContent = 'Aucun lieu proposé n’a pu être géocodé : rien à appliquer.';
       } else {
         const remplaces = proposition.faits.vias_actuels;
-        info.textContent = `Distance obtenue par le routage avec ces points : ${EF.dec(proposition.distance_km)} km pour ${EF.dec(proposition.faits.distance_officielle_km)} km officiels (${EF.signe(proposition.ecart_pct)} %), ${proposition.dans_tolerance ? 'dans la tolérance' : 'toujours hors tolérance'}. À vérifier avant d’appliquer : un lieu plausible n’est pas un lieu sourcé. Appliquer remplace ${remplaces.length ? `les points intermédiaires actuels (${remplaces.join(', ')})` : 'aucun point intermédiaire (il n’y en a pas)'} ; le départ et l’arrivée restent.`;
+        const voiture = EF.avisRoutageVoiture(proposition);
+        info.textContent = `Distance obtenue par le routage avec ces points : ${EF.dec(proposition.distance_km)} km pour ${EF.dec(proposition.faits.distance_officielle_km)} km officiels (${EF.signe(proposition.ecart_pct)} %), ${proposition.dans_tolerance ? 'dans la tolérance' : 'toujours hors tolérance'}. ${voiture ? `${voiture} ` : ''}À vérifier avant d’appliquer : un lieu plausible n’est pas un lieu sourcé. Appliquer remplace ${remplaces.length ? `les points intermédiaires actuels (${remplaces.join(', ')})` : 'aucun point intermédiaire (il n’y en a pas)'} ; le départ et l’arrivée restent.`;
         ligne.hidden = false;
       }
     } catch (e) {

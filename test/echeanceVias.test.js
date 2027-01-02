@@ -20,6 +20,7 @@ const vrai = { fetch: global.fetch, setTimeout: global.setTimeout, clearTimeout:
 // Jamais reculée : la file par hôte (pipeline/rateLimiter.js) garde l'heure de
 // son dernier appel d'un test à l'autre.
 let horloge = Date.now(); let appels; let refusParTroncon;
+let muet; let lenteurOsrm; let refusCarte;
 const vus = new Map();
 
 // Objet simple et non Response : son corps se lit sans passer par un flux,
@@ -28,20 +29,34 @@ const reponseHttp = (status, corps = {}) => ({ ok: status < 300, status, headers
 
 beforeEach(() => {
   appels = []; vus.clear(); refusParTroncon = 3;
+  muet = { brouter: false, osrm: false }; lenteurOsrm = null; refusCarte = false;
   routing.oublierRefus();
   Date.now = () => horloge;
   global.setTimeout = (fn, ms = 0) => setImmediate(() => { horloge += ms; fn(); });
   global.clearTimeout = (t) => clearImmediate(t);
   global.fetch = async (url, opts) => {
     const u = new URL(url);
+    // Muet : la demande ne finit que par l'abandon du délai (pipeline/http.js).
+    const silence = () => new Promise((_, reject) => opts.signal.addEventListener('abort',
+      () => reject(Object.assign(new Error('abandon'), { name: 'AbortError' }))));
     if (u.host === 'brouter.de') {
-      appels.push('brouter'); horloge += 2000;
+      appels.push('brouter');
+      if (muet.brouter) return silence();
+      horloge += 2000;
+      if (refusCarte) return { ...reponseHttp(400), text: async () => 'target island detected for section 0' };
       const n = (vus.get(u.search) || 0) + 1; vus.set(u.search, n);
       if (n <= refusParTroncon) return reponseHttp(429);
       const coords = u.searchParams.get('lonlats').split('|').map((c) => c.split(',').map(Number));
       return reponseHttp(200, { features: [{ geometry: { type: 'LineString', coordinates: coords }, properties: { 'track-length': '15000' } }] });
     }
-    if (u.host === 'router.project-osrm.org') { appels.push('osrm'); throw new Error('non attendu'); }
+    if (u.host === 'router.project-osrm.org') {
+      appels.push('osrm');
+      if (muet.osrm) return silence();
+      if (lenteurOsrm === null) throw new Error('non attendu');
+      horloge += lenteurOsrm;
+      const coords = u.pathname.split('/').pop().split(';').map((c) => c.split(',').map(Number));
+      return reponseHttp(200, { code: 'Ok', routes: [{ distance: 15000, geometry: { coordinates: coords } }] });
+    }
     return vrai.fetch(url, opts);
   };
 });
@@ -82,19 +97,79 @@ test('routeStage sans échéance (génération) : attend chaque tronçon, comme 
   assert.ok(Date.now() - debut > 300000, 'ce pire cas dépasse le délai du navigateur : il justifie l’échéance');
 });
 
-test('route des points proposés : 13 tronçons refusés, réponse avant le délai du navigateur', async () => {
+const ECHEANCE_MS = 220000; // DELAI_ROUTAGE_MS de la route
+
+/** Durée (s) d'un routage de 12 vias qui doit s'arrêter faute de temps. */
+async function dureeJusquArret(base, echeanceDans = ECHEANCE_MS) {
+  const debut = Date.now();
+  await assert.rejects(() => routing.routeStage(points(base), { echeance: debut + echeanceDans }),
+    (e) => e.horsDelai === true && e.refus !== true);
+  return (Date.now() - debut) / 1000;
+}
+
+test('BRouter muet, voiture servie : arrêt avant le délai du navigateur', async () => {
+  muet.brouter = true; lenteurOsrm = 1000;
+  const s = await dureeJusquArret(50);
+  assert.ok(s <= 260, `${s} s`);
+});
+
+test('BRouter muet, voiture lente (14 s) : arrêt avant le délai du navigateur', async () => {
+  muet.brouter = true; lenteurOsrm = 14000;
+  const s = await dureeJusquArret(51);
+  assert.ok(s <= 260, `${s} s`);
+});
+
+test('BRouter et voiture muets : le premier tronçon échoue, bien avant le délai', async () => {
+  muet.brouter = true; muet.osrm = true;
+  const debut = Date.now();
+  await assert.rejects(() => routing.routeStage(points(52), { echeance: debut + ECHEANCE_MS }), /router\.project-osrm\.org/);
+  assert.ok(Date.now() - debut <= 140000, `${(Date.now() - debut) / 1000} s`);
+});
+
+test('voiture muette et échéance proche : arrêt sans reprise de la voiture', async () => {
+  muet.brouter = true; muet.osrm = true;
+  const s = await dureeJusquArret(56, 70000);
+  assert.ok(s <= 100, `${s} s`);
+});
+
+test('BRouter muet après un Claude lent : un seul essai, ni reprise ni voiture', async () => {
+  muet.brouter = true;
+  const s = await dureeJusquArret(53, -1);
+  assert.deepStrictEqual(appels, ['brouter']);
+  assert.ok(s <= 16, `${s} s`);
+});
+
+test('échéance passée, refus de la carte servi vite : le repli voiture reste', async () => {
+  refusCarte = true; lenteurOsrm = 1000;
+  const r = await routing.routeStage(points(54), { echeance: Date.now() - 1 });
+  assert.strictEqual(r.router, 'osrm');
+});
+
+test('sans échéance (génération), BRouter muet : quatre essais par tronçon puis la voiture', async () => {
+  muet.brouter = true; lenteurOsrm = 1000;
+  const r = await routing.routeStage(points(55).slice(0, 3));
+  assert.strictEqual(r.router, 'osrm');
+  assert.strictEqual(appels.filter((a) => a === 'brouter').length, 8);
+});
+
+const stageJs = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'stage.js'), 'utf8');
+const delaiNavigateur = Number(/vias-proposees`, \{ method: 'POST', timeoutMs: (\d+) \}/.exec(stageJs)[1]);
+
+/** Appelle la vraie route, avec un Claude qui répond après `dureeClaudeMs`. */
+async function demanderVias(base, dureeClaudeMs = 0) {
   const express = require('express');
   const claude = require('../pipeline/claude');
   const { fauxClient, reponse } = require('./helpers/fauxClaude');
-  const stageJs = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'stage.js'), 'utf8');
-  const delaiNavigateur = Number(/vias-proposees`, \{ method: 'POST', timeoutMs: (\d+) \}/.exec(stageJs)[1]);
-  const vias = JSON.stringify(points(48).slice(1, -1).map((p) => ({ label: p.label, kind: 'via', confidence: 'plausible', rationale: 'x' })));
-  const wps = points(48);
+  const vias = JSON.stringify(points(base).slice(1, -1).map((p) => ({ label: p.label, kind: 'via', confidence: 'plausible', rationale: 'x' })));
+  const wps = points(base);
   const full = { stage: { id: 1, name: 'x', state: 'done', official_distance_km: 200, generated_distance_km: 150 }, waypoints: [wps[0], wps[13]] };
+  const client = fauxClient([reponse(vias)]);
+  const creer = client.beta.messages.create;
+  client.beta.messages.create = async (p) => { horloge += dureeClaudeMs; return creer(p); };
   const app = express();
   app.use(express.json());
   require('../backend/routes/viasProposees')(app, {
-    env: {}, client: () => fauxClient([reponse(vias)]), garde: new claude.Garde({ env: {} }), charger: () => full,
+    env: {}, client: () => client, garde: new claude.Garde({ env: {} }), charger: () => full,
     geocoder: async (s) => wps[Number(s.label.slice(1))], horsLigne: () => false,
   });
   const srv = await new Promise((r) => { const s = app.listen(0, '127.0.0.1', () => r(s)); });
@@ -106,13 +181,29 @@ test('route des points proposés : 13 tronçons refusés, réponse avant le dél
       const req = require('node:http').request({ host: '127.0.0.1', port: srv.address().port, path: '/api/stages/1/vias-proposees', method: 'POST', headers: { 'Content-Type': 'application/json' }, agent: false }, (r) => {
         let corps = '';
         r.on('data', (d) => { corps += d; });
-        r.on('end', () => resolve({ status: r.statusCode, error: JSON.parse(corps).error }));
+        r.on('end', () => resolve({ status: r.statusCode, ...JSON.parse(corps) }));
       });
       req.on('error', reject);
       req.end();
     });
-    assert.ok(Date.now() - debut < delaiNavigateur, `${(Date.now() - debut) / 1000} s`);
-    assert.strictEqual(res.status, 502);
-    assert.match(res.error, /BRouter refuse trop/);
+    return { ...res, ms: Date.now() - debut };
   } finally { srv.closeAllConnections(); srv.close(); }
+}
+
+test('route des points proposés : 13 tronçons refusés, réponse avant le délai du navigateur', async () => {
+  const res = await demanderVias(48);
+  assert.ok(res.ms < delaiNavigateur, `${res.ms / 1000} s`);
+  assert.strictEqual(res.status, 502);
+  assert.match(res.error, /BRouter refuse trop/);
+});
+
+test('route des points proposés : BRouter muet, réponse avant le délai du navigateur, sans parler de refus', async () => {
+  muet.brouter = true; lenteurOsrm = 1000;
+  for (const [base, claudeMs] of [[60, 0], [61, 150000], [62, 250000]]) {
+    const res = await demanderVias(base, claudeMs);
+    assert.ok(res.ms < delaiNavigateur, `Claude ${claudeMs / 1000} s : ${res.ms / 1000} s`);
+    assert.strictEqual(res.status, 502);
+    assert.match(res.error, /calcul d’itinéraire n’a pas abouti à temps/);
+    assert.doesNotMatch(res.error, /refuse/);
+  }
 });

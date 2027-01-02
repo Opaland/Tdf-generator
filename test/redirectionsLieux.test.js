@@ -21,16 +21,18 @@ const villes = villesEtapes().villes;
 const lieux = lieuxAvecPage(idx, communes(idx).ids, villes);
 const SITE = 'https://exemple.test/';
 
-/** Anciennes adresses dont la redirection ne montre pas leurs passages : la
- * page de lieu cible par étape et kilomètre, la ville-étape cible (qui ne
- * liste que départs et arrivées) par étape. */
+/** Anciennes adresses dont la redirection ne montre pas leurs passages, avec
+ * les passages qui manquent : la page de lieu cible par étape et kilomètre, la
+ * ville-étape cible (qui ne liste que départs et arrivées) par étape. */
 function egarees(anciens, versVille) {
   const parLieu = new Map(lieux.map((l) => [l.id, new Set(l.place[4].map((x) => x.slice(0, 3).join('/')))]));
   const parVille = new Map(villes.map((v) => [v.id, new Set(v.etapes.map((e) => `${e.annee}/${e.etape}`))]));
-  return Object.entries(table).filter(([ancien, passages]) => {
-    if (anciens[ancien]) return !passages.every((p) => parLieu.get(anciens[ancien])?.has(p));
-    return !passages.every((p) => parVille.get(versVille[ancien])?.has(p.split('/').slice(0, 2).join('/')));
-  }).map(([ancien]) => ancien);
+  return Object.entries(table).flatMap(([ancien, passages]) => {
+    const manquants = passages.filter((p) => (anciens[ancien]
+      ? !parLieu.get(anciens[ancien])?.has(p)
+      : !parVille.get(versVille[ancien])?.has(p.split('/').slice(0, 2).join('/'))));
+    return manquants.length ? [`${ancien} : manque ${manquants.join(', ')}`] : [];
+  });
 }
 
 test('chaque redirection de lieu mène à une page qui porte les passages de l’ancienne adresse', () => {
@@ -41,8 +43,9 @@ test('chaque redirection de lieu mène à une page qui porte les passages de l�
 });
 
 test('une redirection vers un autre lieu est vue', () => {
-  assert.deepStrictEqual(egarees({ ...alias.anciens, amiens: alias.anciens.dijon }, alias.vers_ville), ['amiens']);
-  assert.deepStrictEqual(egarees(alias.anciens, { 'chamonix-mont-blanc': 'dijon-21' }), ['chamonix-mont-blanc']);
+  assert.deepStrictEqual(egarees({ ...alias.anciens, amiens: alias.anciens.dijon }, alias.vers_ville), [`amiens : manque ${table.amiens.join(', ')}`]);
+  assert.deepStrictEqual(egarees(alias.anciens, { 'chamonix-mont-blanc': 'dijon-21' }),
+    ['chamonix-mont-blanc : manque 1977/16/121, 1977/17/0']);
 });
 
 test('chaque redirection est écrite : page servie, cible exacte, hors sitemap', () => {

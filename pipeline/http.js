@@ -186,8 +186,10 @@ const readBinaryOrError = async (res) => (res.ok ? { res, buffer: Buffer.from(aw
  * épuisés, l'erreur porte `refusPersistant` (#1197), sans bascule hors ligne :
  * l'appelant décide (arrêt ou repli). Retry-After allonge l'attente, au plus jusqu'au
  * dernier délai.
- * `echeance` (ms, horloge Date.now) : aucune de ces attentes ne la dépasse ;
- * l'erreur porte alors `horsDelai` (#1204).
+ * `echeance` (ms, horloge Date.now) : aucune de ces attentes ne la dépasse, et
+ * un essai en panne (sans réponse, 5xx, surcharge) n'est plus repris une fois
+ * qu'elle serait passée (#1211) ; l'erreur porte alors `horsDelai`, et `refus`
+ * si c'est un 403 ou un 429 attendu (`attentesRefus`, #1204). Un essai servi va à son terme.
  */
 async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null, attentesRefus = null, echeance = null } = {}) {
   const host = new URL(url).host;
@@ -211,7 +213,7 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
           const pause = Math.max(attentesRefus[refus], Math.min(demande, attentesRefus[attentesRefus.length - 1]));
           if (echeance && Date.now() + pause > echeance) {
             throw Object.assign(new Error(`${host} refuse encore (HTTP ${res.status}) et le délai accordé est atteint`),
-              { nonRetryable: true, horsDelai: true });
+              { nonRetryable: true, horsDelai: true, refus: true });
           }
           await sleep(pause);
           refus++;
@@ -234,7 +236,11 @@ async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeou
         if (err.nonRetryable) throw err;
         lastErr = erreurReseau(err, host, timeoutMs);
       }
-      if (attempt < retries) await sleep(retryDelayMs(lastRes, attempt));
+      const pause = attempt < retries ? retryDelayMs(lastRes, attempt) : 0;
+      if (echeance && Date.now() + pause > echeance) {
+        throw Object.assign(new Error(`${lastErr.message} — le délai accordé est atteint`), { horsDelai: true });
+      }
+      if (pause) await sleep(pause);
     }
     if (autoOffline && !lastErr.serviceBusy) {
       forcedOffline = true;

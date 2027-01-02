@@ -11,10 +11,11 @@ const { creerSocle } = require('../claudeLocal');
 const { faitsVias, requeteVias, verifierProposition, parseSuggestions } = require('../../pipeline/viasProposees');
 const { idDe } = require('./ecarts');
 
-/** Passé ce temps depuis la demande, plus aucune attente sur un refus de
- * BRouter : le navigateur abandonne à 300 s (frontend/stage.js, #1204). Un
- * routage que BRouter sert n'est pas interrompu, même après un appel à Claude
- * lent ; des pannes ou des délais de requête peuvent encore dépasser 300 s. */
+/** Passé ce temps depuis la demande, plus aucune attente sur un refus ni
+ * reprise après une panne (BRouter muet compris) : le navigateur abandonne à
+ * 300 s (frontend/stage.js, #1204, #1211). Un routage servi n'est pas
+ * interrompu, même après un appel à Claude lent. Non borné : le géocodage, la
+ * file d'attente par hôte, et un Claude qui répond à lui seul trop tard. */
 const DELAI_ROUTAGE_MS = 220000;
 
 /**
@@ -65,9 +66,15 @@ function viasRoutes(app, o = {}) {
       });
     } catch (e) {
       console.error(`points de passage proposés : routage en échec (${e.code || 'erreur'})`);
-      throw httpError(502, e.horsDelai
-        ? 'proposition reçue, mais BRouter refuse trop de demandes pour la vérifier à temps : réessayer plus tard'
-        : 'proposition reçue, mais le routage de vérification a échoué : réessayer plus tard');
+      // « BRouter refuse » seulement sur un 403 ou un 429 : une panne ou une
+      // lenteur venue d'ailleurs ne l'accuse pas.
+      let cause = 'le routage de vérification a échoué';
+      if (e.horsDelai) {
+        cause = e.refus
+          ? 'BRouter refuse trop de demandes pour la vérifier à temps'
+          : 'le calcul d’itinéraire n’a pas abouti à temps pour la vérifier';
+      }
+      throw httpError(502, `proposition reçue, mais ${cause} : réessayer plus tard`);
     }
     if (verif.distance_km == null && verif.pannes) throw httpError(502, 'proposition reçue, mais le géocodage est en panne : réessayer plus tard');
     res.json({ faits, ...verif, cout_usd: r.cost_usd });
