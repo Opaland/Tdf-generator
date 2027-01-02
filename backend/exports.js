@@ -865,7 +865,7 @@ const ATTRIBUTIONS =
   '© OpenStreetMap contributors · Routage BRouter (brouter.de), repli OSRM · ' +
   'Altimétrie hors France : opentopodata.org (EU-DEM) · ' +
   'Données historiques : Wikipédia (CC BY-SA), recoupées avec bikeraceinfo.com · ' +
-  'Villages traversés : transcrits des profils du Dico du Tour (ledicodutour.com), cités par lien, images non reprises ; 1948, 1949 et 1950 : d’un itinéraire publié par un site tiers (memoireducyclisme.fr), cité par lien';
+  'Villages traversés : transcrits des profils du Dico du Tour (ledicodutour.com), cités par lien, images non reprises ; 1947, 1948, 1949 et 1950 : d’un itinéraire publié par un site tiers (memoireducyclisme.fr), cité par lien';
 
 /** Page HTML autonome d'un tour : profils SVG inline + carte Leaflet (CDN) + données embarquées. */
 function tourToStandaloneHtml(editionId) {

@@ -7848,3 +7848,48 @@ Stories déclarées avant le code.
     couverts : un BRouter qui ne répond pas du tout (le tronçon en cours à
     l'échéance finit ses essais de 15 s, puis le repli voiture) et une réponse
     de Claude à elle seule plus longue que le délai du navigateur.
+
+## Tour 1947 sur les itinéraires d'un site tiers (routine du 02/01/2027)
+
+- [x] 33.51 (L) Les 21 étapes de 1947 transcrites et tracées. Comme pour 1948
+  (33.47) et 1949 (33.42), règle 27 : la source est l'itinéraire lieu par lieu
+  et km par km de memoireducyclisme.fr
+  (`eta_tdf_1947_1949/tdf1947_<n>.html`, une page par étape, sans
+  demi-étape), faute de profils. CA, déclarés avant les données :
+  - 21 étapes dans `stage_itineraries.json`, chacune avec `source_url` vers sa
+    page et `source_kind: "itineraire"` ; seuls les noms de lieux et les km
+    sont repris (ni texte, ni photo, ni résultat, ni catégorie, ni altitude) ;
+    une coquille de km de la source est corrigée, notée, et s'affiche « ≈ » ;
+  - 1947 rejoint `ANNEES_ITINERAIRE` : les pages, les fichiers, les outils et
+    les consignes de rédaction disent « itinéraire publié par un site tiers »
+    et nomment les quatre années (1947 à 1950), jamais « profil officiel ».
+    Tests vus échouer sans le code ; les textes déjà rédigés gardent leur état
+    (mêmes compteurs avant et après), aucun appel à Claude ;
+  - positions reprises des autres éditions quand le même nom tient dans les km
+    (note du point lue), puis géocodage (Nominatim une requête à la fois),
+    recherche bornée avant tout « non placé » (règles 21 et 28), homonyme
+    vérifié par les km avant « incompatible » ; hameau ou mairie plutôt que
+    centre de commune ; départs et arrivées nommés par la source placés à leur
+    adresse ; une position supposée le dit dans la note du point (le champ
+    `hypothese` n'existe que dans `stage_towns_overrides.json`) ; aucune
+    adresse publiée cassée ;
+  - BRouter public, 0 tronçon en voiture écrit ; écart affiché pour chaque
+    étape, cause notée hors tolérance sur des tronçons mesurés ;
+    allers-retours et tronçons plus longs que l'itinéraire notés ;
+    `audit-curation.js 1947 --alti` trié ; traces et communes traversées
+    régénérées par les scripts du dépôt ;
+  - version 2.10.0 et ses nouveautés ; `npm test` et `npm run lint` avant
+    chaque commit, `npm run demo` à la fin.
+
+  Résultat (02/01/2027) : 21 étapes, 689 points placés sur 696 (les 7 autres,
+  motif noté : 4 sans km publié, Col d'Alaric, La Pissolette,
+  Chevreuil-du-Tronchet), 0 tronçon en voiture. Au contrôle, 9 étapes dans la
+  tolérance de ±5 % (6 à 12, 15 et 16), 12 hors tolérance, chacune avec sa
+  note d'écart. Identifications déduites, dites dans la note du point :
+  « La Batte » lu La Bâtie-Montgascon, Beugné-l'Abbé, Porh-Legal,
+  Moustoir-Talhouët, Brée, Sainte-Croix, col de la Gineste (« Col de
+  Carpiagne »), carrefour N 202 / N 517 ; parc des sports de Lescure (arrivée
+  16, `hypothese`). Textes déjà rédigés : mêmes compteurs avant et après.
+  Audit et relecture : Les Sables-d'Olonne replacé en ville (1947/17-18,
+  1949/6-7, 1993/1-2, 2005/2, 2011/1, 2018/1, et les villes-étapes de 1919 à
+  1993), leçon ajoutée à `CURATION-REGLES.md` (règle 15).

@@ -52,7 +52,7 @@ ensuite de deux sources versionnées :
   1922, 1926, 1934, 1947, 1951, 1952, 1975, 1989, 1992, 2002, 2015,
   2017→2026, et le Tour Femmes 2022 ;
 - les **itinéraires transcrits village par village** depuis les profils
-  (`pipeline/data/stage_itineraries.json`, éditions 1948→2026, hommes ; 1948, 1949 et 1950, faute de profils, d'un itinéraire publié par un site tiers), tracés
+  (`pipeline/data/stage_itineraries.json`, éditions 1947→2026, hommes ; 1947, 1948, 1949 et 1950, faute de profils, d'un itinéraire publié par un site tiers), tracés
   d'avance sur les routes d'aujourd'hui. En ligne, une étape importée sans
   point curé ni point ajouté à la main suit ce tracé quand il est complet
   (`pipeline/parcoursTranscrit.js`) ; hors ligne, le simulateur garde la main.

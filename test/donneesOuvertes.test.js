@@ -112,10 +112,23 @@ test('position corrigée d’après un profil : pas de coordonnées', () => {
   // fondée sur Wikipédia et Wikidata (voir donneesOuvertes.js), et le Parc
   // des Princes de l'arrivée 1950, point OpenStreetMap du stade déjà publié
   // pour les éditions suivantes : l'itinéraire n'en donne que le nom. De même
-  // le Stadium de Toulouse, arrivée 1948 : point OpenStreetMap.
+  // le Stadium de Toulouse, arrivée 1948 : point OpenStreetMap ; et, en 1947,
+  // le Croisé-Laroche (Lille) et le parc de
+  // Lescure (Bordeaux, 1947 et 1949), nommés par l’itinéraire seul.
   const autres = new Set();
   for (const e of Object.values(towns.editions)) for (const s of e.stages) for (const p of [s.start, s.finish]) if (p && p.note && /stage_itin|itin[eé]raire/i.test(p.note) && !D.retenue(p)) autres.add(p.label);
-  assert.deepStrictEqual([...autres].sort(), ['Andorra', 'Paris', 'Toulouse']);
+  assert.deepStrictEqual([...autres].sort(), ['Andorra', 'Bordeaux', 'Lille', 'Paris', 'Toulouse']);
+  // Deux arrivées à Bordeaux, à ne pas confondre : en 1947 le « Parc des
+  // sports » est identifié à Lescure (hypothèse), en 1949 la page de
+  // l'itinéraire nomme le stade.
+  const arrivee = (an, n) => towns.editions[an].stages.find((s) => String(s.number) === n).finish;
+  const overrides = require('../pipeline/data/stage_towns_overrides.json').occurrences;
+  for (const cle of ['1947/16/finish', '1949/8/finish']) {
+    const [an, n] = cle.split('/');
+    assert.strictEqual(arrivee(an, n).note, overrides[cle].note, cle);
+  }
+  assert.strictEqual(overrides['1947/16/finish'].hypothese, true);
+  assert.ok(!('hypothese' in overrides['1949/8/finish']));
   assert.ok(!D.retenue({ note: 'ville (Nominatim boundary/city)' }) && !D.retenue({}) && !D.retenue(null));
   // Ces coordonnées ne sortent dans aucun fichier, villes comprises.
   const tout = D.fichiers().map((f) => f.contenu).join('\n');
@@ -371,4 +384,12 @@ test('toute note qui dit hypothèse ou non sourcé porte le marqueur, sinon elle
       && x.confidence !== 'douteux' && !D.retenue(x) && !ecartes.has(cle))
     .map(([cle]) => cle);
   assert.deepStrictEqual(oublis, []);
+});
+
+test('Les Sables-d’Olonne : les deux graphies sont en ville, pas à Olonne-sur-Mer (#1200)', () => {
+  const villes = require('../pipeline/data/stage_towns.json');
+  const sables = Object.values(villes.editions).flatMap((a) => a.stages)
+    .flatMap((e) => [e.start, e.finish]).filter((v) => v && /^Les Sables.d.Olonne$/.test(v.label));
+  assert.ok(sables.length >= 18);
+  assert.deepStrictEqual([...new Set(sables.map((v) => `${v.lat},${v.lon}`))], ['46.49694,-1.78434']);
 });

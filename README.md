@@ -5,7 +5,7 @@
 **L'histoire du Tour de France, village par village**, et un générateur d'étapes. Deux usages :
 
 - **Consulter le site** : <https://opaland.github.io/Tdf-generator/>, sans installation ni compte.
-  Les parcours des éditions transcrites depuis les profils officiels (1948, 1949 et 1950 : depuis un itinéraire publié par un site tiers),
+  Les parcours des éditions transcrites depuis les profils officiels (1947, 1948, 1949 et 1950 : depuis un itinéraire publié par un site tiers),
   les cols, les communes traversées, les coureurs. L'écart entre distance officielle et reconstitution y est toujours
   affiché. Le site est statique : il n'appelle aucun service d'IA.
 - **Créer ses étapes chez soi** : application web 100 % locale (Node.js + SQLite + Leaflet/SVG),
@@ -88,7 +88,7 @@ la visualisation de cols, utilisé jusque dans les retransmissions TV) :
   « aucun résultat » ne veut pas dire « aucun Tour n'est passé ici ».
   Itinéraires détaillés : profils du [Dico du Tour](https://www.ledicodutour.com)
   transcrits à la main, noms de lieux et kilomètres seulement, sans les images ;
-  pour 1948, 1949 et 1950, faute de profils, l'itinéraire publié par memoireducyclisme.fr
+  pour 1947, 1948, 1949 et 1950, faute de profils, l'itinéraire publié par memoireducyclisme.fr
   (transcription en cours, voir la story 33.2 de `docs/SPRINT-STATUS.md`).
 - **Catalogue des cols** (`/cols.html`) : toutes les côtes détectées, toutes
   étapes confondues — liste triable et filtrable (catégorie, édition,

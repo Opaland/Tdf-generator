@@ -15,9 +15,9 @@ const { balisesImage } = require('./imagePartage');
 /** Description des pages qui n'en portent pas dans leur HTML. Une page qui
  * en porte une la garde : elle est écrite près de son contenu. */
 const DESCRIPTIONS = {
-  'edition.html': 'Le parcours du Tour de France, édition par édition : les étapes transcrites village par village, avec les kilomètres et altitudes du profil (1948, 1949 et 1950 : d\u2019un site tiers), la carte et le contrôle par la route.',
-  'col.html': 'Les cols et les côtes du Tour de France dans l’histoire : passages et arrivées d’étape année par année, altitudes et catégories telles que les profils officiels les impriment (aucune en 1948, 1949 ni 1950).',
-  'passages.html': 'Le Tour de France est-il passé chez vous ? Cherchez une commune ou utilisez votre position : les étapes passées, année par année, d’après les profils transcrits (1948, 1949 et 1950 : un itinéraire de site tiers).',
+  'edition.html': 'Le parcours du Tour de France, édition par édition : les étapes transcrites village par village, avec les kilomètres et altitudes du profil (1947, 1948, 1949 et 1950 : d\u2019un site tiers), carte et contrôle par la route.',
+  'col.html': 'Les cols et les côtes du Tour de France dans l’histoire : passages et arrivées d’étape année par année, altitudes et catégories telles que les profils officiels les impriment (aucune en 1947, 1948, 1949 ni 1950).',
+  'passages.html': 'Le Tour de France est-il passé chez vous ? Cherchez une commune ou utilisez votre position : les étapes passées, année par année, d’après les profils transcrits (1947, 1948, 1949 et 1950 : un itinéraire de site tiers).',
   'cols.html': 'Catalogue des côtes détectées sur les étapes reconstituées du Tour de France : sommet, longueur, pentes moyenne et maximale calculés sur le tracé routé, à trier et à filtrer.',
   'archives.html': 'Les éditions du Tour de France depuis 1903 : villes de départ et d’arrivée, distance officielle de chaque étape et, pour les étapes reconstituées, tracé sur le réseau routier d’aujourd’hui avec l’écart entre les deux.',
   'compare.html': 'Comparer deux étapes reconstituées du Tour de France : distances, dénivelés, côtes et profils d’altitude côte à côte.',
@@ -27,7 +27,7 @@ const DESCRIPTIONS = {
 
 /** Description du site public, pour son manifeste (celui du dépôt décrit
  * l'application locale et le suivi de sorties). */
-const DESCRIPTION_SITE = 'Les parcours du Tour de France transcrits village par village depuis les profils officiels (1948, 1949 et 1950 : depuis un itinéraire publié par un site tiers), les cols édition après édition, et les étapes passées par votre commune.';
+const DESCRIPTION_SITE = 'Les parcours du Tour de France transcrits village par village depuis les profils officiels (1947, 1948, 1949 et 1950 : depuis un itinéraire publié par un site tiers), les cols édition après édition, et les étapes passées par votre commune.';
 
 /** Pages dont le contenu dépend d'un paramètre d'adresse (`?id=`,
  * `?annee=`, `?q=`) : ni adresse de référence ni `og:url` fixes. Un lien

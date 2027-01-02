@@ -372,7 +372,11 @@ dans la même PR que son correctif.
     mairie d'une commune fusionnée aussi : celle de
     Boueilh-Boueilho-Lasque est à Boueilh, 2,1 km du hameau de Boueilho
     nommé par le profil (1955/19) ; la règle 17 ne s'applique qu'au lieu
-    nommé.
+    nommé. **Le centre officiel d'une commune nouvelle n'est pas la ville
+    dont elle a gardé le nom** : depuis 2019, celui des Sables-d'Olonne tombe
+    à Olonne-sur-Mer, à 3,5 km (audit de 1947, présent aussi en 1949, 1993,
+    2005, 2011 et 2018). Géocodage inverse : l'ancienne commune (`oldcity`)
+    doit être celle que la source nomme.
 16. **Trier sur un passage BRouter, pas sur la voiture.** Un BRouter
     auto-hébergé (`ETAPEFORGE_BROUTER=http://127.0.0.1:17777/brouter`,
     tuiles `segments4` de brouter.de, profil `fastbike` de la même

@@ -19,7 +19,7 @@ const FICHIERS = [
   },
   {
     nom: 'itinerary-<année>.json', motif: /^itinerary-\d{4}\.json$/,
-    role: 'Parcours d’une édition, village par village, transcrit des profils officiels publiés (1948, 1949 et 1950 : d’un itinéraire publié par un site tiers, étapes marquées `source_kind: "itineraire"`, sans altitude ; source citée par étape), avec son palmarès et ses liens externes (Wikidata).',
+    role: 'Parcours d’une édition, village par village, transcrit des profils officiels publiés (1947, 1948, 1949 et 1950 : d’un itinéraire publié par un site tiers, étapes marquées `source_kind: "itineraire"`, sans altitude ; source citée par étape), avec son palmarès et ses liens externes (Wikidata).',
     champs: '`{ year, liens, palmares, precedente, suivante, source_etapes?, traces?, stages: [{ key, depart, arrivee, distance_km, source_url, check, points, note, placed, date?, vainqueur?, type?, circuit_km?, partial?, source_kind? }] }`. `precedente`, `suivante` : années des éditions transcrites voisines, ou null. `traces: true` : l’édition a un fichier `trace-<année>.json`. `distance_km` d’une étape : null quand un seul lieu est transcrit. `note` : mesures et réserves de la transcription, sans les renvois internes du dépôt. `type` d’une étape : plaine, accidentée, montagne, clm, clm par équipes, demi-étape ou le libellé de la source, lu dans la même page à l’import ; absent sans donnée. `date` (AAAA-MM-JJ) et `vainqueur` d’une étape : lus dans la page Wikipédia (en) de l’édition, citée par `source_etapes` (CC BY-SA), absents sans correspondance sûre ; `vainqueur` : `{ coureurs: [{ nom, pays, id? }], retiree? }` (`id` : élément Wikidata de la fiche du coureur, absent quand les sources ne s’accordent pas ; plusieurs coureurs : arrivée partagée ; `retiree: true` : victoire retirée depuis, d’après Wikidata, CC0) ou `{ equipe }` pour un contre-la-montre par équipes. `distance_km` : longueur imprimée sur le profil quand la transcription la donne, sinon le km du dernier point (arrivée), lui-même parfois non lu avec certitude. `circuit_km` : km d’entrée sur un circuit final. `points[]` : `{ label, km, km_printed, kind, altitude_m, altitude_doubtful, placed, lat, lon, category?, col_id?, at_village? }` — `km_printed: false` : km non lu avec certitude sur le profil (mesuré à l’échelle, posé sur une graduation, illisible ou approché) ; `kind` : ville, lieu-dit, côte, col ; `category` : catégorie imprimée (null si non imprimée ou illisible) ; `placed: false` : point sans position propre sur la carte. `check` : écart du tracé routé (`trace-<année>.json`) quand l’étape en a un, sinon contrôle par routage de la transcription ; null si l’étape n’est pas contrôlée ou si le tracé en couvre moins de la moitié ; `depart_exclu: true` : le premier tronçon depuis le km 0 n’est pas compté ; `{ routed_km, profile_km, delta_pct, tolerance_pct, coverage_pct, within, car_legs }` — `profile_km` : km du profil entre le premier et le dernier point routables (circuit final exclu), écart = (km routés − profile_km) ÷ profile_km, tolérance par défaut ±5 %, `coverage_pct` : part de l’étape contrôlée. `liens` : `{ qid, liens: [{ libelle, url, note? }] }`, pages de l’édition ailleurs (Wikipédia, Commons, Wikidata, ProCyclingStats et FirstCycling en liens seulement), identifiants lus dans Wikidata (CC0) ; `qid: null` et `liens: []` sans correspondance Wikidata. `palmares` : `{ qid, source, lignes: [{ cle, libelle, coureur?: { qid, nom, url }, vacant? }] }` ou null sans donnée — vainqueur, 2e, 3e, meilleur grimpeur, classement par points, meilleur jeune, lus dans Wikidata (CC0) ; `vacant: true` : place déclarée vacante, jamais comblée par le suivant.',
     cles: { racine: ['year', 'liens', 'palmares', 'stages', 'precedente', 'suivante'], facultatives: ['source_etapes', 'traces'], element: ['key', 'depart', 'arrivee', 'distance_km', 'source_url', 'check', 'points', 'placed'] },
   },
@@ -223,7 +223,7 @@ const LICENCE = 'Code : licence MIT. Données : chacune sous sa propre licence, 
   + `(${DEPOT}/blob/main/NOTICE.md). Listes d’étapes, villes et distances issues de Wikipédia : CC BY-SA `
   + '(attribution et partage dans les mêmes conditions) ; premiers au sommet (cols-history.json) de la Wikipédia anglaise, CC BY-SA 4.0. Coordonnées : IGN/Géoplateforme et © OpenStreetMap '
   + 'contributors (ODbL ; portée exacte des obligations à confirmer). Villages et km transcrits des profils publiés '
-  + 'par le Dico du Tour (faits seuls, profil cité par lien ; statut de cette compilation à confirmer avec la source) ; 1948, 1949 et 1950 : d’un itinéraire publié par memoireducyclisme.fr (lieux et km seuls, cité par lien). '
+  + 'par le Dico du Tour (faits seuls, profil cité par lien ; statut de cette compilation à confirmer avec la source) ; 1947, 1948, 1949 et 1950 : d’un itinéraire publié par memoireducyclisme.fr (lieux et km seuls, cité par lien). '
   + 'Palmarès et liens externes des éditions : Wikidata (CC0). Victoires d’étape par pays : Wikidata (CC0), recoupées avec la Wikipédia anglaise (CC BY-SA). '
   + 'Récits : textes générés par Claude à partir de ces faits. Site indépendant, non affilié à ASO ni au Tour de France.';
 
@@ -234,7 +234,7 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
   const annees = premiere && derniere ? ` de ${premiere} à ${derniere}` : '';
   l.push('# ÉtapeForge — le Tour de France, étape par étape');
   l.push('');
-  l.push(`> Les parcours du Tour de France transcrits village par village${annees} à partir des profils publiés (1948, 1949 et 1950 : d’un itinéraire publié par un site tiers), et des étapes reconstituées sur le réseau routier actuel depuis 1903. Les km imprimés sur les profils et les km reconstitués sont toujours distingués ; l’écart entre les deux est affiché, jamais masqué.`);
+  l.push(`> Les parcours du Tour de France transcrits village par village${annees} à partir des profils publiés (1947, 1948, 1949 et 1950 : d’un itinéraire publié par un site tiers), et des étapes reconstituées sur le réseau routier actuel depuis 1903. Les km imprimés sur les profils et les km reconstitués sont toujours distingués ; l’écart entre les deux est affiché, jamais masqué.`);
   l.push('');
   l.push(`Site : ${site}`);
   l.push(`Code source : ${DEPOT}`);
@@ -250,7 +250,7 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
   l.push(`- [partage/index.html](${url('partage/index.html')}): sommaire de toutes les éditions transcrites et de tous les cols et côtes, en liens`);
   l.push('- partage/edition-<année>.html: une édition entière — étapes, dates, vainqueurs, écart du contrôle, puis chaque étape village par village (km, altitudes imprimés)');
   l.push(`- [partage/lieux.html](${url('partage/lieux.html')}): sommaire des villes et lieux-dits traversés au moins deux fois, par ordre alphabétique`);
-  l.push('- partage/lieu-<id>.html: « Le Tour de France à <commune> » — chaque passage relevé sur un profil officiel (1948, 1949 et 1950 : un itinéraire publié par un site tiers), avec l’étape et le kilomètre');
+  l.push('- partage/lieu-<id>.html: « Le Tour de France à <commune> » — chaque passage relevé sur un profil officiel (1947, 1948, 1949 et 1950 : un itinéraire publié par un site tiers), avec l’étape et le kilomètre');
   l.push('- partage/col-<id>.html: un col ou une côte — passages et arrivées d’étape, édition par édition, liés à l’étape concernée');
   l.push('');
   l.push('## Données (JSON, CSV et GeoJSON, lecture seule)');
@@ -272,7 +272,7 @@ function llmsTxt(attributions, { premiere, derniere, site = SITE } = {}) {
 function schemaMd() {
   const l = ['# Schéma des données publiées', '',
     'Fichiers JSON servis dans `data/`, en lecture seule (les CSV et le GeoJSON à télécharger sont décrits par `telecharger.json`). Distances en km sauf mention (`_m` : mètres), altitudes en mètres, pentes en %. '
-    + '« Profil » : km et altitudes imprimés sur le profil officiel publié (1948, 1949 et 1950 : km d’un itinéraire publié par un site tiers, sans altitude) ; « reconstitution » : tracé recalculé sur le réseau routier actuel, '
+    + '« Profil » : km et altitudes imprimés sur le profil officiel publié (1947, 1948, 1949 et 1950 : km d’un itinéraire publié par un site tiers, sans altitude) ; « reconstitution » : tracé recalculé sur le réseau routier actuel, '
     + 'qui n’est pas le chemin d’époque. Licences : NOTICE.md du dépôt.', ''];
   for (const f of FICHIERS) {
     l.push(`## ${f.nom}${f.facultatif ? ' (facultatif)' : ''}`, '', f.role, '', f.champs, '');

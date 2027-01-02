@@ -2,7 +2,7 @@
 // #1175 : ajouter une édition ne doit casser aucune adresse déjà publiée.
 // On compare les identifiants avec et sans les éditions ajoutées depuis : les
 // trois (avant la 2.6.0), 1949 seule (avant la 2.8.0), 1948 seule (avant la
-// 2.9.0).
+// 2.9.0), 1947 seule (avant la 2.10.0).
 const { test } = require('node:test');
 const assert = require('node:assert');
 const ep = require('../pipeline/editionPages');
@@ -13,7 +13,7 @@ const { pagesLieuxAnciennes, pagesPartage } = require('../pipeline/partage');
 
 const tout = ep.readEditions();
 const sansAnnees = (...annees) => Object.fromEntries(Object.entries(tout).filter(([y]) => !annees.includes(y)));
-const AVANT = [['1948', '1949', '1950'], ['1949'], ['1948']];
+const AVANT = [['1947', '1948', '1949', '1950'], ['1949'], ['1948'], ['1947']];
 const villes = villesEtapes();
 const lieux = (editions) => {
   const idx = ep.passagesIndex(editions);
