@@ -61,10 +61,11 @@ function csv(colonnes, lignes) {
  * Vassivière », 1990 et 1995 ; terminal de Coquelles, 1994). Andorre (1964,
  * 1993) reste publiée : sa note fonde la position sur Wikipédia et Wikidata,
  * et ne fait que constater qu'un itinéraire donne le même point. De même
- * les arrivées 1948, 1949 et 1950 au Parc des Princes : l'itinéraire nomme le stade, le point
+ * les arrivées 1947, 1948, 1949 et 1950 au Parc des Princes : l'itinéraire nomme le stade, le point
  * est celui d'OpenStreetMap, déjà publié pour les éditions suivantes. Même
  * cas pour l'arrivée 1948 au Stadium de Toulouse : la page de l'itinéraire le
- * cite, le point est celui d'OpenStreetMap. */
+ * cite, le point est celui d'OpenStreetMap. Même cas pour les arrivées 1947
+ * au Croisé-Laroche et au parc de Lescure. */
 const NOTE_PROFIL = /dico|profil/i;
 const retenue = (p) => !!(p && p.note && NOTE_PROFIL.test(p.note));
 
@@ -249,7 +250,7 @@ function fichiersCache() {
 /** Manifeste publié (telecharger.json) : tout sauf le contenu. */
 function manifeste() {
   return {
-    exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour ni, pour 1948, 1949 et 1950, de memoireducyclisme.fr (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
+    exclus: 'Ces fichiers ne reprennent rien des itinéraires transcrits du Dico du Tour ni, pour 1947, 1948, 1949 et 1950, de memoireducyclisme.fr (lieux traversés, cols, kilomètres) ni des tracés qui en dépendent : le statut de cette compilation reste à confirmer avec sa source.',
     fichiers: fichiersCache().map((f) => ({ nom: f.nom, titre: f.titre, note: f.note || null, lignes: f.lignes, octets: Buffer.byteLength(f.contenu), colonnes: f.colonnes, liens: f.liens || [], licence: f.licence, source: f.source, date: f.date })),
   };
 }

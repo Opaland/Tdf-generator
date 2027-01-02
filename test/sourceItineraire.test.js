@@ -166,10 +166,11 @@ test('page d\'édition interactive : en-têtes, altitude, comparaison', () => {
   assert.strictEqual(lib(1951).colonneKm, 'Profil (km)');
   assert.match(EFEdition.profileSvg([], { source_kind: 'itineraire' }), /ne donne pas d.+altitude/);
   assert.match(EFEdition.profileSvg([], {}), /pas de profil/);
-  for (const [a, b] of [[1950, 1951], [1947, 1948]]) assert.match(EFEdition.sourcesDifferentesText(a, b), /sources diffèrent/);
+  for (const [a, b] of [[1950, 1951], [1951, 1947]]) assert.match(EFEdition.sourcesDifferentesText(a, b), /sources diffèrent/);
   // Deux éditions de même nature : rien à dire.
   assert.strictEqual(EFEdition.sourcesDifferentesText(1949, 1950), '');
   assert.strictEqual(EFEdition.sourcesDifferentesText(1948, 1949), '');
+  assert.strictEqual(EFEdition.sourcesDifferentesText(1947, 1948), '');
   assert.strictEqual(EFEdition.sourcesDifferentesText(1951, 1952), '');
   const c = { precedente: 1950, edition: 1951, transcriptions: {}, villes_etapes: { nouvelles: [], absentes: [] }, cols: { nouveaux: [], absents: [] } };
   assert.match(EFEdition.comparaisonHtml(c), /sources diffèrent/);
@@ -267,7 +268,7 @@ test('les textes fixes qui nomment l\'exception nomment toutes les années', () 
       .replace(/1950-1965|SCAN[ -]?50[^'\s]*|Carte 1950|-?\d+\.1950/g, '');
     for (const m of texte.matchAll(/\b1950\b/g)) {
       const avant = texte.slice(Math.max(0, m.index - 120), m.index);
-      if (!/\b1948\b/.test(avant) || !/\b1949\b/.test(avant)) fautes.push(`${f} : …${texte.slice(Math.max(0, m.index - 60), m.index + 20)}…`);
+      if (!['1947', '1948', '1949'].every((a) => new RegExp(`\\b${a}\\b`).test(avant))) fautes.push(`${f} : …${texte.slice(Math.max(0, m.index - 60), m.index + 20)}…`);
     }
   }
   assert.deepStrictEqual(fautes, []);
@@ -276,6 +277,11 @@ test('les textes fixes qui nomment l\'exception nomment toutes les années', () 
 test('comparaison de 1948 à 1949 : les deux éditions sont sans profil', () => {
   const textes = require('../pipeline/textes');
   assert.deepStrictEqual(textes.comparaisonFacts(1949).editions_sans_profil, [1948, 1949]);
+});
+
+test('comparaison de 1947 à 1948 : les deux éditions sont sans profil', () => {
+  const textes = require('../pipeline/textes');
+  assert.deepStrictEqual(textes.comparaisonFacts(1948).editions_sans_profil, [1947, 1948]);
 });
 
 test('comparaison de 1949 à 1950 : la consigne ne dit les sources différentes que face à un profil', () => {
@@ -291,8 +297,8 @@ test('page d\'un lieu : les années du lieu, puis toutes les années, dites part
   const place = ['Metz', 49.1197, 6.1764, 'ville', [[1949, '1', 0, 1], [1950, '2', 10, 1], [1951, '1', 5, 1]]];
   const { html } = pageLieu({ id: 'metz', place, annees: [1949, 1950, 1951], site: 'https://exemple.test' });
   assert.match(html, /Relevé sur le profil officiel \(1949 et 1950 : itinéraire publié par un site tiers\) de 3 étapes/);
-  assert.match(html, /profils officiels sont relevés \(en 1948, 1949 et 1950 : ceux d'un itinéraire publié par un site tiers\)/);
-  assert.match(html, /Kilomètre tel que le profil de l'étape \(ou, en 1948, 1949 et 1950, l'itinéraire\) le donne/);
+  assert.match(html, /profils officiels sont relevés \(en 1947, 1948, 1949 et 1950 : ceux d'un itinéraire publié par un site tiers\)/);
+  assert.match(html, /Kilomètre tel que le profil de l'étape \(ou, en 1947, 1948, 1949 et 1950, l'itinéraire\) le donne/);
 });
 
 test('note sous les passages d\'un col : les seules années du col tirées d\'un itinéraire, une fois, dans l\'ordre', () => {
@@ -308,5 +314,6 @@ test('note sous les passages d\'un col : les seules années du col tirées d\'un
   assert.strictEqual(annees(1950, 1951), '1950');
   assert.strictEqual(annees(1950, 1949, 1950), '1949 et 1950');
   assert.strictEqual(annees(1950, 1948, 1949), '1948, 1949 et 1950');
+  assert.strictEqual(annees(1950, 1947, 1948, 1949), '1947, 1948, 1949 et 1950');
   assert.strictEqual(annees(1951), undefined);
 });

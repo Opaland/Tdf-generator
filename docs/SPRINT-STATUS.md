@@ -7851,7 +7851,7 @@ Stories déclarées avant le code.
 
 ## Tour 1947 sur les itinéraires d'un site tiers (routine du 02/01/2027)
 
-- [ ] 33.51 (L) Les 21 étapes de 1947 transcrites et tracées. Comme pour 1948
+- [x] 33.51 (L) Les 21 étapes de 1947 transcrites et tracées. Comme pour 1948
   (33.47) et 1949 (33.42), règle 27 : la source est l'itinéraire lieu par lieu
   et km par km de memoireducyclisme.fr
   (`eta_tdf_1947_1949/tdf1947_<n>.html`, une page par étape, sans
@@ -7879,3 +7879,13 @@ Stories déclarées avant le code.
     régénérées par les scripts du dépôt ;
   - version 2.10.0 et ses nouveautés ; `npm test` et `npm run lint` avant
     chaque commit, `npm run demo` à la fin.
+
+  Résultat (02/01/2027) : 21 étapes, 689 points placés sur 696 (les 7 autres,
+  motif noté : 4 sans km publié, Col d'Alaric, La Pissolette,
+  Chevreuil-du-Tronchet), 0 tronçon en voiture. Au contrôle, 9 étapes dans la
+  tolérance de ±5 % (6 à 12, 15 et 16), 12 hors tolérance, chacune avec sa
+  note d'écart. Positions supposées ou déduites à relire : parc des sports de
+  Lescure (arrivée 16, `hypothese`), jonction des N 202 et N 517 (étape 9).
+  Audit : 18 tronçons plus courts à l'itinéraire qu'à vol d'oiseau et 2 départs
+  loin de l'ancre (Pierrefitte, Saint-André-de-Cubzac), laissés tels que la
+  source les donne. Textes déjà rédigés : mêmes compteurs avant et après.
