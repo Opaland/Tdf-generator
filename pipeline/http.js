@@ -189,7 +189,7 @@ const readBinaryOrError = async (res) => (res.ok ? { res, buffer: Buffer.from(aw
  * `echeance` (ms, horloge Date.now) : aucune de ces attentes ne la dépasse, et
  * un essai en panne (sans réponse, 5xx, surcharge) n'est plus repris une fois
  * qu'elle serait passée (#1211) ; l'erreur porte alors `horsDelai`, et `refus`
- * si c'est un 403 ou un 429 (#1204). Un essai servi va à son terme.
+ * si c'est un 403 ou un 429 attendu (`attentesRefus`, #1204). Un essai servi va à son terme.
  */
 async function httpJson(url, { minDelayMs = 0, headers = {}, retries = 3, timeoutMs = DEFAULT_TIMEOUT_MS, retryIf = null, attentesRefus = null, echeance = null } = {}) {
   const host = new URL(url).host;

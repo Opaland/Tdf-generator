@@ -191,3 +191,11 @@ test('distance de vérification du routage voiture : comptée par la route, dite
   const stageJs = require('fs').readFileSync(require('path').join(__dirname, '..', 'frontend', 'stage.js'), 'utf8');
   assert.match(stageJs, /EF\.avisRoutageVoiture\(proposition\)/);
 });
+
+test('un tronçon simulé (bascule hors ligne) ne donne pas de distance vérifiée (#1211)', async () => {
+  const full = { stage: { official_distance_km: 100 }, waypoints: [{ label: 'A', lat: 45, lon: 5 }, { label: 'B', lat: 45.5, lon: 5.5 }] };
+  await assert.rejects(() => verifierProposition([{ label: 'X', kind: 'via', confidence: 'haute' }], full, {
+    geocoder: async () => ({ lat: 45.2, lon: 5.2 }),
+    router: async () => ({ distanceM: 100000, legs: [{ router: 'osrm' }, { router: 'simulateur' }] }),
+  }), /routage simulé/);
+});
