@@ -385,3 +385,11 @@ test('toute note qui dit hypothèse ou non sourcé porte le marqueur, sinon elle
     .map(([cle]) => cle);
   assert.deepStrictEqual(oublis, []);
 });
+
+test('Les Sables-d’Olonne : les deux graphies sont en ville, pas à Olonne-sur-Mer (#1200)', () => {
+  const villes = require('../pipeline/data/stage_towns.json');
+  const sables = Object.values(villes.editions).flatMap((a) => a.stages)
+    .flatMap((e) => [e.start, e.finish]).filter((v) => v && /^Les Sables.d.Olonne$/.test(v.label));
+  assert.ok(sables.length >= 18);
+  assert.deepStrictEqual([...new Set(sables.map((v) => `${v.lat},${v.lon}`))], ['46.49694,-1.78434']);
+});
